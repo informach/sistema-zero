@@ -13,6 +13,7 @@ import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-rout
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
+import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
@@ -5287,6 +5288,7 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    ...communityAgreementsGatewayRoutes(hubInternalTransforms),
     {
       id: 'hub-thread-react-add',
       methods: ['POST'],

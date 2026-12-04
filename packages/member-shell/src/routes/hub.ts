@@ -32,6 +32,7 @@ import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '..
 import { capturePrivateReviewReadWindow } from '../server/pinta-lesson-read-view'
 import { r2PresignGetUgc, r2PresignPutUgc, r2PutObject, r2PutObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import { createCommunityAgreementsRoutes } from './community-agreements'
 
 export type HubRoutes = ReturnType<typeof createHubRoutes>
 
@@ -776,6 +777,7 @@ export function createHubRoutes(deps: {
   }
 
   return {
+    hubCommunityAgreements: createCommunityAgreementsRoutes({ hub, requireWritableSession }),
     hubSpaces,
     hubSpace,
     hubChannels,

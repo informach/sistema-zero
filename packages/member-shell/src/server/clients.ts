@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
+import type {
+  CommunityAgreementCommand,
+  CommunityAgreementState,
+} from '@sistemazero/core/community-agreements'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseView } from '@sistemazero/core/family-membership'
@@ -1956,6 +1960,14 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       gw.gatewayFetchReadonly('/hub/my-walls', { timeoutMs: 1500 }),
   )
   return {
+    communityAgreementState(): Promise<GatewayResponse<CommunityAgreementState>> {
+      return gw.gatewayFetch('/hub/community-agreements')
+    },
+    acceptCommunityAgreement(
+      command: CommunityAgreementCommand,
+    ): Promise<GatewayResponse<CommunityAgreementState>> {
+      return gw.gatewayFetch('/hub/community-agreements', { method: 'POST', body: command })
+    },
     listSpaces(): Promise<GatewayResponse<{ items: HubSpaceView[] }>> {
       return gw.gatewayFetch('/hub/spaces', { query: { audience } })
     },

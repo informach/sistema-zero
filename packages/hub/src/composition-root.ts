@@ -9,6 +9,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from './application/community-admin/community-admin.service'
+import { CommunityAgreementsService } from './application/community-agreements.service'
 import { InstitutionWallService } from './application/institution-walls/institution-wall.service'
 import { DeliverGeneralModerationService } from './application/moderation/deliver-general-moderation.service'
 import { ModerationFeedbackService } from './application/moderation/feedback.service'
@@ -53,6 +54,7 @@ import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzle/attachment.repository'
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
+import { DrizzleCommunityAgreementsRepository } from './infrastructure/persistence/drizzle/community-agreements.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleGeneralModerationRepository } from './infrastructure/persistence/drizzle/general-moderation.repository'
@@ -338,6 +340,11 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   const generalModerationDeliveries = new DrizzleGeneralModerationDeliveryRepository(db)
   const server = createServer({
+    communityAgreements: {
+      actors,
+      service: new CommunityAgreementsService(new DrizzleCommunityAgreementsRepository(db)),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     moderationDelivery: {
       repository: generalModerationDeliveries,
       internalToken: env.INTERNAL_API_TOKEN,

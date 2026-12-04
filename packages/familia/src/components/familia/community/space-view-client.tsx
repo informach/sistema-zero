@@ -32,6 +32,8 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { ChannelTile, CommunityAgreements, channelSubtitle, hasChannelLook } from './channel-look'
+import { CommunityAgreementPanel } from './community-agreement-panel'
+import { useCommunityAgreement } from './use-community-agreement'
 
 const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
 
@@ -117,6 +119,7 @@ export function SpaceViewClient({
    */
   embedded?: { title: string; lead: string } | null
 }) {
+  const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
   const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
@@ -321,6 +324,7 @@ export function SpaceViewClient({
   }
 
   async function createThread() {
+    if (!agreements.canParticipate) return
     if (!channel || !newTitle.trim() || !newBody.trim()) {
       toast.error('Preencha título e mensagem.')
       return
@@ -347,6 +351,8 @@ export function SpaceViewClient({
       await loadThreads(channel.id)
     } catch (err) {
       const e = err as ApiError
+      if (e.code === 'COMMUNITY_AGREEMENT_REQUIRED' || e.code === 'COMMUNITY_AGREEMENT_CONFLICT')
+        void agreements.refresh()
       toast.error(
         e.code === 'POSTING_NOT_ALLOWED'
           ? 'Você não pode publicar neste canal.'
@@ -362,6 +368,7 @@ export function SpaceViewClient({
   }
 
   async function sendComment() {
+    if (!agreements.canParticipate) return
     if (!thread || !commentBody.trim()) return
     setBusy(true)
     try {
@@ -382,6 +389,8 @@ export function SpaceViewClient({
       }
     } catch (err) {
       const e = err as ApiError
+      if (e.code === 'COMMUNITY_AGREEMENT_REQUIRED' || e.code === 'COMMUNITY_AGREEMENT_CONFLICT')
+        void agreements.refresh()
       toast.error(
         e.code === 'USER_MUTED'
           ? 'Você está silenciado neste servidor.'
@@ -416,6 +425,7 @@ export function SpaceViewClient({
   }
 
   async function react(target: 'threads' | 'comments', id: string, emoji: string, mine: boolean) {
+    if (!mine && !agreements.canParticipate) return
     applyReaction(target, id, emoji, mine)
     try {
       if (mine) {
@@ -424,6 +434,11 @@ export function SpaceViewClient({
         await apiSend(`/api/hub/${target}/${id}/reactions`, 'POST', { emoji })
       }
     } catch (err) {
+      if (
+        (err as ApiError).code === 'COMMUNITY_AGREEMENT_REQUIRED' ||
+        (err as ApiError).code === 'COMMUNITY_AGREEMENT_CONFLICT'
+      )
+        void agreements.refresh()
       applyReaction(target, id, emoji, !mine) // reverte o otimismo
       toast.error((err as ApiError).message ?? 'Não foi possível reagir.')
     }
@@ -499,6 +514,7 @@ export function SpaceViewClient({
       onReport={report}
       authorLabel={authorLabel}
       canInteract={space.canInteract}
+      participationAllowed={agreements.canParticipate}
       attachmentsAllowed={attachmentsAllowed}
     />
   ) : null
@@ -608,6 +624,14 @@ export function SpaceViewClient({
     <>
       {band}
       <PageBody className="gap-6 pt-7">
+        {slug === CREATOR_CLUB_SLUGS.adult && space.canInteract && !agreements.canParticipate ? (
+          <p role="note" className="sz-soft m-0 p-4">
+            <a className="sz-link" href="#community-agreements">
+              Leia e aceite os combinados para participar.
+            </a>{' '}
+            Você pode continuar lendo e denunciar.
+          </p>
+        ) : null}
         <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_24rem_minmax(0,1fr)]">
           <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
             <nav
@@ -662,7 +686,19 @@ export function SpaceViewClient({
                 <p className="px-3 py-2 text-muted-foreground">Sem canais ainda.</p>
               ) : null}
             </nav>
-            <CommunityAgreements className="max-lg:order-last" />
+            {slug === CREATOR_CLUB_SLUGS.adult ? (
+              <div
+                id="community-agreements"
+                className="flex scroll-mt-5 flex-col gap-3 max-lg:order-last"
+              >
+                <CommunityAgreements />
+                <CommunityAgreementPanel
+                  phase={agreements.phase}
+                  onAccept={() => void agreements.accept()}
+                  onRetry={() => void agreements.refresh()}
+                />
+              </div>
+            ) : null}
           </div>
 
           <section
@@ -692,6 +728,7 @@ export function SpaceViewClient({
                     setThread(null)
                     setShowNew((v) => !v)
                   }}
+                  disabled={!agreements.canParticipate}
                   aria-expanded={showNew}
                   className="sz-btn sz-btn-sm"
                 >
@@ -739,7 +776,7 @@ export function SpaceViewClient({
             )}
           </section>
 
-          {showNew && space.canInteract ? (
+          {showNew && space.canInteract && agreements.canParticipate ? (
             <section
               aria-labelledby="novo-topico"
               className="sz-card flex min-w-0 flex-col gap-4 p-5 md:p-7"
@@ -957,7 +994,9 @@ function ReactionBar({
   id,
   reactions,
   onReact,
+  canAdd = true,
 }: {
+  canAdd?: boolean
   target: 'threads' | 'comments'
   id: string
   reactions: HubThreadView['reactions']
@@ -992,6 +1031,7 @@ function ReactionBar({
             type="button"
             key={emoji}
             aria-pressed={mine}
+            disabled={!mine && !canAdd}
             onClick={() => onReact(target, id, emoji, mine)}
             className={cn(
               'inline-flex min-h-[2.4rem] min-w-[2.4rem] items-center justify-center gap-1 rounded-full border-2 px-2.5 text-[0.9rem] transition-colors',
@@ -1037,7 +1077,9 @@ function CommentCard({
   authorLabel,
   onReact,
   onReport,
+  participationAllowed = true,
 }: {
+  participationAllowed?: boolean
   comment: HubCommentView
   authorLabel: (authorId: string | null) => string
   onReact: ReactHandler | null
@@ -1074,6 +1116,7 @@ function CommentCard({
             id={comment.id}
             reactions={comment.reactions}
             onReact={onReact}
+            canAdd={participationAllowed}
           />
           <ReportButton compact onClick={() => onReport('comments', comment.id)} />
         </div>
@@ -1101,6 +1144,7 @@ export function ThreadDetail({
   onReact,
   onReport,
   authorLabel,
+  participationAllowed = true,
   canInteract = true,
   attachmentsAllowed = true,
 }: {
@@ -1124,6 +1168,7 @@ export function ThreadDetail({
   onReport: (target: 'threads' | 'comments', id: string) => void
   authorLabel: (authorId: string | null) => string
   /** `false` (visitante do Mural): sem comentar nem reagir, com o recado da continuidade. */
+  participationAllowed?: boolean
   canInteract?: boolean
   attachmentsAllowed?: boolean
 }) {
@@ -1191,6 +1236,7 @@ export function ThreadDetail({
           id={thread.id}
           reactions={thread.reactions}
           onReact={reactHandler}
+          canAdd={participationAllowed}
         />
         <ReportButton onClick={() => onReport('threads', thread.id)} />
       </div>
@@ -1209,6 +1255,7 @@ export function ThreadDetail({
             authorLabel={authorLabel}
             onReact={reactHandler}
             onReport={onReport}
+            participationAllowed={participationAllowed}
           />
         ))}
         {hasMoreComments ? (
@@ -1228,12 +1275,18 @@ export function ThreadDetail({
             authorLabel={authorLabel}
             onReact={reactHandler}
             onReport={onReport}
+            participationAllowed={participationAllowed}
           />
         ))}
       </section>
 
       {!canInteract ? (
         <ReadOnlyNote origem={thread.isShowcase ? 'mural-visitante' : 'comunidade-visitante'} />
+      ) : !participationAllowed ? (
+        <p role="status" className="sz-soft p-4">
+          Para publicar, comentar ou reagir, aceite os combinados da Comunidade. Leitura e denúncia
+          continuam disponíveis.
+        </p>
       ) : thread.isLocked ? (
         <p className="sz-soft p-4 text-center text-muted-foreground">
           Tópico trancado para novos comentários.

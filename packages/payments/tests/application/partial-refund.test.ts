@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { PartialRefundService } from '../../src/application/partial-refund/partial-refund.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
+import { PartialRefundConflictError } from '../../src/domain/payment/partial-refund'
 import { PaymentAggregate, type PaymentSnapshot } from '../../src/domain/payment/payment.aggregate'
 import { assertRefundMetadataNotSupplied } from '../../src/domain/payment/refund-operation'
 import type { Currency } from '../../src/domain/value-objects/money'
@@ -68,6 +69,40 @@ const message = async (promise: Promise<unknown>) => {
 }
 
 describe('devolução parcial por componente (Pix)', () => {
+  test('duas chamadas com a mesma chave e valores diferentes não recebem o mesmo aceite', async () => {
+    const ctx = setup()
+    await ctx.seed()
+    const save = ctx.repo.save.bind(ctx.repo)
+    let contenders = 0
+    let release!: () => void
+    const ready = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    ctx.repo.save = async (payment) => {
+      if (payment.version === 1 && payment.partialRefunds[0]?.key === 'same-key') {
+        if (++contenders === 2) release()
+        await ready
+      }
+      return save(payment)
+    }
+    const results = await Promise.allSettled(
+      [1000, 2000].map((amountCents) =>
+        ctx.service.request('funnel', {
+          paymentId: ctx.id,
+          key: 'same-key',
+          amountCents,
+          reason: 'R.',
+        }),
+      ),
+    )
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const refused = results.find((result) => result.status === 'rejected')
+    expect(refused?.status === 'rejected' ? refused.reason : null).toBeInstanceOf(
+      PartialRefundConflictError,
+    )
+    expect(ctx.gateway.refundedPix).toHaveLength(1)
+  })
+
   test('cada componente devolve a sua parte, com a liquidação confirmada pelo id da devolução', async () => {
     const ctx = setup()
     await ctx.seed()

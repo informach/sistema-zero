@@ -4,6 +4,7 @@ import type {
 } from '@sistemazero/core/commerce/family-order'
 import {
   type PartialRefund,
+  PartialRefundConflictError,
   partialRefundSettledCents,
   partialRefundTerminal,
 } from '../../domain/payment/partial-refund'
@@ -43,19 +44,18 @@ export class PartialRefundService {
       },
       this.clock(),
     )
-    if (!created) return this.reconcileByKey(command.paymentId, consumerId, command.key)
+    if (!created) return this.reconcileByKey(consumerId, command)
     try {
       await this.payments.save(payment)
     } catch (error) {
-      if (error instanceof ConcurrencyConflictError)
-        return this.reconcileByKey(command.paymentId, consumerId, command.key)
+      if (error instanceof ConcurrencyConflictError) return this.reconcileByKey(consumerId, command)
       throw error
     }
     const authority = (await this.load(command.paymentId, consumerId)).partialRefunds.find(
       (item) => item.id === refund.id,
     )
     if (!authority || !this.executorAlive(authority, true))
-      return this.reconcileByKey(command.paymentId, consumerId, command.key)
+      return this.reconcileByKey(consumerId, command)
     try {
       await this.gateway.refundPixCharge({
         txid: refund.txid,
@@ -84,20 +84,23 @@ export class PartialRefundService {
       'PENDING',
       'REQUEST_ACCEPTED',
     )
-    return this.reconcileByKey(command.paymentId, consumerId, command.key)
+    return this.reconcileByKey(consumerId, command)
   }
 
   /** Consulta SOMENTE LEITURA no provedor; não reenvia o PUT. */
   private async reconcileByKey(
-    paymentId: string,
     consumerId: string,
-    key: string,
+    command: PartialRefundCommand,
   ): Promise<PartialRefundReceipt> {
+    const { paymentId, key } = command
     const payment = await this.load(paymentId, consumerId)
     const refund = payment.partialRefunds.find(
       (item) => item.consumerId === consumerId && item.key === key,
     )
     if (!refund) throw new RefundInProgressError()
+    // Também após perder um CAS: a chave do vencedor não autoriza outro valor/motivo.
+    if (refund.amountInCents !== String(command.amountCents) || refund.reason !== command.reason)
+      throw new PartialRefundConflictError('Esta devolução já foi pedida com outro valor.')
     if (partialRefundTerminal(refund) || this.executorAlive(refund, false))
       return toReceipt(payment, refund)
     try {

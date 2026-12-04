@@ -108,7 +108,7 @@ export interface EarlyExitStore {
   candidates(familyId: string, now: Date): Promise<readonly EarlyExitCandidateFacts[]>
   list(familyId: string): Promise<readonly EarlyExitRecord[]>
   /** Saídas em aberto sem movimento desde `cutoff`. */
-  due(cutoff: Date, limit: number): Promise<readonly string[]>
+  due(cutoff: Date, limit: number, attemptedAt: Date): Promise<readonly string[]>
 }
 
 export type EarlyExitDeps = Readonly<{
@@ -419,7 +419,12 @@ export function createEarlyExits(deps: EarlyExitDeps) {
 
     /** Ciclo: retoma saídas paradas (Members sem resposta, devolução ainda sem liquidação). */
     async cycle(): Promise<number> {
-      const due = await store.due(new Date(clock().getTime() - RESUME_AFTER_MS), 20)
+      const attemptedAt = clock()
+      const due = await store.due(
+        new Date(attemptedAt.getTime() - RESUME_AFTER_MS),
+        20,
+        attemptedAt,
+      )
       for (const operationId of due)
         try {
           await run(operationId)

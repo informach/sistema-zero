@@ -1,3 +1,4 @@
+import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
 import { House, Megaphone, Puzzle, ShieldCheck, Smartphone } from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
 import { cn } from '@/lib/cn'
@@ -53,7 +54,7 @@ export function channelSubtitle(channel: {
 /** Os combinados da Comunidade, como a proposta escreve na tela. */
 export function CommunityAgreements({ className }: { className?: string }) {
   return (
-    <p
+    <aside
       role="note"
       className={cn(
         'm-0 flex gap-3 rounded-2xl bg-(--aviso-tint) p-4 text-(--aviso-texto) text-[0.9rem] leading-relaxed',
@@ -61,10 +62,14 @@ export function CommunityAgreements({ className }: { className?: string }) {
       )}
     >
       <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 flex-none" />
-      <span>
-        Combinados: sem fotos de crianças, sem venda e com respeito. Aqui a gente compartilha
-        experiências; cada família é única.
-      </span>
-    </p>
+      <div className="min-w-0">
+        <p className="m-0 font-bold">Combinados da Comunidade</p>
+        <ul className="m-0 flex list-disc flex-col gap-2 pl-4">
+          {COMMUNITY_AGREEMENT.text.split('\n').map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </div>
+    </aside>
   )
 }

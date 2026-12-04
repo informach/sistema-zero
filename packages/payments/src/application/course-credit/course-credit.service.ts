@@ -13,6 +13,7 @@ import {
   CourseCreditReleasePendingError,
   CourseCreditSourceBusyError,
 } from '../../domain/payment/course-credit-claim'
+import { partialRefundCommittedCents } from '../../domain/payment/partial-refund'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { CourseCreditLookup } from '../../domain/ports/course-credit-lookup.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
@@ -84,7 +85,10 @@ export class CourseCreditService {
         ownerAccountId: owner,
         paidCents: Number(payment.amount.amountInCents),
         settled: payment.status === 'PAID' || payment.status === 'REFUNDED',
-        refunded: payment.status === 'REFUNDED' || (!!refund && refund.state !== 'REJECTED'),
+        refunded:
+          payment.status === 'REFUNDED' ||
+          (!!refund && refund.state !== 'REJECTED') ||
+          partialRefundCommittedCents(payment.partialRefunds) > 0n,
         claim: claim && claim.state !== 'RELEASED' ? toCourseCreditView(claim) : null,
       })
     }

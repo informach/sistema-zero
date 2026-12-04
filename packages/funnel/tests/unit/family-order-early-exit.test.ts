@@ -251,13 +251,21 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
     async list() {
       return [...rows.values()]
     },
-    async due(cutoff) {
-      return [...rows.values()]
+    async due(cutoff, limit, attemptedAt) {
+      const selected = [...rows.values()]
         .filter(
           (row) =>
             ['requested', 'refunding'].includes(row.state) && Date.parse(row.updatedAt) < +cutoff,
         )
-        .map((row) => row.operationId)
+        .sort(
+          (a, b) =>
+            Date.parse(a.updatedAt) - Date.parse(b.updatedAt) ||
+            a.operationId.localeCompare(b.operationId),
+        )
+        .slice(0, limit)
+      for (const row of selected)
+        rows.set(row.operationId, { ...row, updatedAt: attemptedAt.toISOString() })
+      return selected.map((row) => row.operationId)
     },
   }
   return { store, rows, candidates }

@@ -1,3 +1,7 @@
+import { communityAgreementReceipts } from './community-agreements.schema'
+
+export { communityAgreementReceipts } from './community-agreements.schema'
+
 import {
   generalContentSubjects,
   generalModerationDecisions,
@@ -746,6 +750,7 @@ export const learningPublicationSubjects = hub.table(
 )
 
 export const schema = {
+  communityAgreementReceipts,
   generalContentSubjects,
   generalModerationSeen,
   generalModerationDecisions,

@@ -13,6 +13,7 @@ import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
+import { communityAgreementsRoutes } from './routes/community-agreements.routes'
 import { familyShowcaseRoutes } from './routes/family-showcase.routes'
 import { generalModerationDeliveryRoutes } from './routes/general-moderation-delivery.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
@@ -35,6 +36,7 @@ export interface HttpDeps {
   /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
+  communityAgreements: Parameters<typeof communityAgreementsRoutes>[0]
   readiness: ReadinessProbe
   spaces: SpacesRoutesDeps
   threads: ThreadsRoutesDeps
@@ -121,6 +123,7 @@ export function createServer(deps: HttpDeps) {
 
   return app
     .use(healthRoutes(deps.readiness))
+    .use(communityAgreementsRoutes(deps.communityAgreements))
     .use(spacesRoutes(deps.spaces))
     .use(threadsRoutes(deps.threads))
     .use(attachmentsRoutes(deps.attachments))

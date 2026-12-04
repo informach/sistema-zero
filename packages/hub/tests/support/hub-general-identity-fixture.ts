@@ -11,10 +11,12 @@ import {
 } from '../../src/domain/identity/hub-actor-identity'
 
 /** Provas privadas sintéticas para SQL: passam pelo capturador real, não são prova Auth. */
-export function hubGeneralIdentityFixture(same: string = randomUUID()) {
+export function hubGeneralIdentityFixture(
+  same: string = randomUUID(),
+  generation = '2026-01-01T00:00:00.123456Z',
+) {
   let time = Date.now()
   const started = time,
-    generation = '2026-01-01T00:00:00.123456Z',
     creator = randomUUID(),
     authorizer = randomUUID(),
     familyId = randomUUID()

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import type {
@@ -78,6 +79,20 @@ describe('anexos', () => {
     const ctx = buildApp()
     const { channelId } = await seedChannel(ctx, { space: { slug: CREATOR_CLUB_SLUGS.adult } })
     const headers = studentHeaders(randomUUID())
+    expect(
+      (
+        await ctx.app.handle(
+          jsonRequest('POST', '/hub/community-agreements', {
+            headers,
+            body: {
+              operationId: randomUUID(),
+              version: COMMUNITY_AGREEMENT.version,
+              documentHash: COMMUNITY_AGREEMENT.documentHash,
+            },
+          }),
+        )
+      ).status,
+    ).toBe(200)
     const created = await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
         headers,
@@ -86,6 +101,17 @@ describe('anexos', () => {
     )
     expect(created.status).toBe(201)
     const { id: threadId } = (await created.json()) as { id: string }
+    const attempt = await registerAttachment(ctx, headers)
+    const { id: extraAttachmentId } = await attempt.json()
+    const edited = await ctx.app.handle(
+      jsonRequest('PATCH', `/hub/threads/${threadId}`, {
+        headers,
+        body: { version: 0, body: 'Texto editado', attachmentIds: [extraAttachmentId] },
+      }),
+    )
+    expect(edited.status).toBe(200)
+    expect((await edited.json()).attachments).toHaveLength(0)
+    expect(ctx.attachmentRepo.rows.find((a) => a.id === extraAttachmentId)?.threadId).toBeNull()
     for (const actor of [headers, adminHeaders()]) {
       const registered = await registerAttachment(ctx, actor)
       expect(registered.status).toBe(201)

@@ -118,6 +118,38 @@ async function charge(
 }
 
 describe('crédito do curso avulso no pagamento do curso (proposta Família)', () => {
+  test('devolução parcial incerta ou liquidada impede oferecer e reservar crédito integral do curso', async () => {
+    for (const state of ['EXECUTING', 'UNKNOWN', 'PENDING', 'SUCCEEDED', 'REJECTED'] as const) {
+      const f = await setup()
+      const payment = await f.repo.findById(f.source.id)
+      if (!payment) throw new Error('Fonte ausente.')
+      const now = new Date('2026-12-04T12:00:00.000Z')
+      const { refund } = payment.requestPartialRefund(
+        {
+          consumerId: consumer,
+          key: 'parcial',
+          amountInCents: 1000n,
+          reason: 'Devolução de parte do curso.',
+        },
+        now,
+      )
+      if (state !== 'EXECUTING') payment.observePartialRefund(refund.executionId, state, state, now)
+      await f.repo.save(payment)
+      expect((await f.repo.findById(f.source.id))?.status).toBe('PAID')
+      const facts = await f.service.sources(consumer, {
+        accountIds: [owner],
+        paymentIds: [f.source.id],
+      })
+      expect(facts[0]?.refunded).toBe(state !== 'REJECTED')
+      if (state === 'REJECTED')
+        expect((await f.service.reserve(consumer, f.command)).created).toBe(true)
+      else
+        expect(await failure(f.service.reserve(consumer, f.command))).toBeInstanceOf(
+          CourseCreditNotEligibleError,
+        )
+    }
+  })
+
   test('repetição da reserva liberada conserva o recibo depois de outra reserva no mesmo curso', async () => {
     const { repo, service, command, source } = await setup()
     const a = await service.reserve(consumer, command)

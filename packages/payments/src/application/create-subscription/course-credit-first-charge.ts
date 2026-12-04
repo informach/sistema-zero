@@ -2,6 +2,7 @@ import {
   CourseCreditConflictError,
   courseCreditAuthorizesCharge,
 } from '../../domain/payment/course-credit-claim'
+import { partialRefundCommittedCents } from '../../domain/payment/partial-refund'
 import type { CourseCreditLookup } from '../../domain/ports/course-credit-lookup.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
@@ -60,6 +61,7 @@ export class CourseCreditFirstChargeGuard {
         source.consumerId !== command.consumerId ||
         source.status !== 'PAID' ||
         (refund && refund.state !== 'REJECTED') ||
+        partialRefundCommittedCents(source.partialRefunds) > 0n ||
         claim?.id !== claimId ||
         !courseCreditAuthorizesCharge(claim, charge, this.clock())
       )

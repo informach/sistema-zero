@@ -389,7 +389,11 @@ O PDF (página40) exige aceite antes da primeira participação. O fluxo entregu
 sem recibo. Correção isolada em andamento no Hub e no Família: versão/hash únicos no Core,
 recibo do adulto atual e guarda transacional também em comentários, reações e edição própria.
 Leitura, denúncia, remoção da própria reação e moderação não exigem aceite. Sem aceite fictício
-para contas antigas. Migration Hub0033 reservada; backend e interface serão publicados juntos.
+para contas antigas. Migration Hub0033 integrada junto com o backend e a interface. Provas repetidas pela coordenação:
+SQL12/61, contratos/BFF/Gateway/UI9/50, sem falhas; o wrapper UI roda quatro cenários DOM.
+Auth e Hub reais; Gateway dessa prova usa headers declarados. A prova TCP entrou também nas
+listas do CI, evitando que o banco fique silenciosamente fora da execução. Formatação corrigida
+no arquivo de integração; a prova de navegador ampliada aguarda o CI, sem alegar execução local.
 
 ## FAM-27 — acervo administrativo completo
 
@@ -413,3 +417,30 @@ a autenticação HTTP e o transporte TCP do Payments são reais. Nenhuma cobran�
 
 Remoto0a00874a5 incorporado emc6f682457: saída antecipada e devolução parcial por componente,
 Funnel0036. Está sob revisão; o merge não é aceite da função nem da implantação.
+
+## FAM-29 — devolução parcial também invalida a oferta de crédito do curso
+
+A nova devolução parcial mantém o pagamento PAID. RED mostrou que o leitor ainda oferecia o
+valor integral desse curso como crédito e o agregado permitia reservá-lo. Fatos e reserva agora
+consideram devoluções parciais executando, pendentes, incertas ou liquidadas; só REJECTED é
+recusa comprovada. A primeira cobrança repete essa conferência. A reserva antiga de troca de
+plano também não pode reutilizar dinheiro comprometido numa devolução parcial. Nenhum PAID ou
+valor histórico foi reescrito. Testes exercitam os cinco estados pelo domínio real persistido.
+
+## FAM-30 — disputa da chave de devolução não aceita outro comando
+
+Dois pedidos concorrentes com a mesma chave e valores diferentes recebiam sucesso depois de
+um perder o CAS: a retomada consultava a chave vencedora sem comparar o comando. RED confirmado,
+sem devolução dupla alegada. A conciliação agora verifica valor e motivo, inclusive após perder
+o CAS. Mesmo comando conserva idempotência; comando divergente recebe conflito. Provas conjuntas
+FAM29/30:57 testes/313 verificações em quatro arquivos, sem falhas; dois REDs antes dos ajustes.
+O banco/provedor dessa prova são dublês declarados; nenhum pagamento ou estorno real.
+
+## FAM-31 — retomada de saídas não prende o mesmo prefixo em falha
+
+RED PostgreSQL com21 saídas: sem ACK do Members, toda volta selecionava as mesmas20; o item21
+não era tentado. A seleção agora grava a tentativa na mesma transação, com SKIP LOCKED e ordem
+estável, antes do RPC. Não marca liquidação, recibo ou conclusão; estado e endsAt permanecem.
+Outro worker recebe linhas distintas e um processo reiniciado alcança o restante. Provas SQL2/23
+incluem disputa de duas seleções e regressão da saída anual; unitários11/60 verdes. Sem DDL,
+nenhum HTTP dentro da trava, nenhum estorno real.
