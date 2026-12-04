@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { currentFamilySchemaReceipt } from '../../../../scripts/multiplayer/schema-receipt-file'
 import { readMultiplayerSchemaReport } from '../../src/infrastructure/persistence/drizzle/schema-report'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
@@ -12,9 +13,7 @@ test('recibo da integração Família corresponde aos objetos e journals reais, 
       select hash,created_at from drizzle.multiplayer_migrations order by created_at`
     const members = await rig.db.sql`
       select hash,created_at from drizzle.members_migrations order by created_at`
-    const receipt: unknown = await Bun.file(
-      new URL('../../../../docs/qa/multiplayer/MP-09-banco-familia-20261203.json', import.meta.url),
-    ).json()
+    const receipt: unknown = await Bun.file(currentFamilySchemaReceipt).json()
     expect(receipt).toEqual({
       ...report,
       journals: { multiplayer: [...multiplayer], members: [...members] },
