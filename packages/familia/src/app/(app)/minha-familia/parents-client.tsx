@@ -1,5 +1,6 @@
 'use client'
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import type { AdultPublicIdentityView } from '@sistemazero/core/family-membership'
 import {
   canAddProfile,
   type ProfileAllowance,
@@ -7,6 +8,7 @@ import {
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { BookOpen, ChevronRight, Info } from 'lucide-react'
 import Link from 'next/link'
+import { PublicIdentityCard } from '@/components/familia/parents/public-identity-card'
 import type { ProfileView } from '@/lib/types'
 import { AttentionList, attentionItems } from './_components/attention-list'
 import { ChildSummaryRow } from './_components/child-card'
@@ -63,6 +65,7 @@ export function ParentsClient({
   initialAccess = {},
   studentDestination,
   voiceAvailable = false,
+  publicIdentity = null,
 }: {
   accountId: string
   parentName?: string
@@ -76,6 +79,8 @@ export function ParentsClient({
   studentDestination?: string
   /** A fala da criança está ligada no servidor: mostra a novidade e o passo. */
   voiceAvailable?: boolean
+  /** O apelido e o "para quem é" das boas-vindas; `null` quando o Auth não respondeu. */
+  publicIdentity?: AdultPublicIdentityView | null
 }) {
   const profiles = initialProfiles
   const stats = useChildrenStats(profiles.length > 0)
@@ -105,8 +110,8 @@ export function ParentsClient({
             <h2 className="font-extrabold">Esse link abre no Sistema Zero Kids</h2>
             <p className="mt-1 text-muted-foreground text-sm">
               A aula do link é da criança, não do responsável. Confira se o acesso dela está
-              preparado neste aparelho e clique em Área da criança: a criança escolhe o perfil e a
-              aula abre em seguida.
+              preparado neste aparelho e clique em Ir para a área da criança: a criança escolhe o
+              perfil e a aula abre em seguida.
             </p>
           </div>
         </section>
@@ -172,6 +177,7 @@ export function ParentsClient({
           <SkillOfTheWeekCard profiles={profiles} stats={stats} ownedParentCourseSlugs={[]} />
         </div>
         <aside className="flex flex-col gap-6">
+          {publicIdentity ? <PublicIdentityCard identity={publicIdentity} /> : null}
           <ParentCoursesCard />
         </aside>
       </div>

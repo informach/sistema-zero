@@ -70,6 +70,8 @@ jobs:
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Entrega do aparelho à criança com duas abas abertas (Família)
         run: node packages/familia/tests/device-handoff-browser.mjs
+      - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
+        run: node packages/familia/tests/welcome-browser.mjs
       - name: Aceite do convite de responsável na identidade visual Kids
         run: node packages/community-kids/tests/guardian-management-browser.mjs
       - name: Gestão, convites e encerramento de responsáveis na Minha família (Família)

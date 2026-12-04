@@ -36,6 +36,7 @@ export const proxy = createMemberProxy({
     '/molda',
     '/pensa',
     '/como-fazer',
+    '/boas-vindas',
   ],
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.

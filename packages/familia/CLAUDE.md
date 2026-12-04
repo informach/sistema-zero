@@ -10,6 +10,26 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Boas-vindas do adulto (proposta Família 1.8a, 04/12/2026)
+
+"Cada adulto usa sua conta, completa o nome do certificado e escolhe seu apelido público. A
+pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
+- **Tela:** `app/boas-vindas/` (fora do grupo `(app)`, protegida no `proxy.ts`): nome e sobrenome
+  (privados, certificado), apelido público (a régua `adultNicknameIssue` do core, a mesma do Auth,
+  confere antes do envio) e "Com quem você vai usar o Sistema Zero?" (opcional; "Pular esta
+  pergunta" só antes da primeira resposta, porque o Auth não apaga a que valeu).
+- **Quem chega lá:** o `(app)/layout.tsx` lê `GET /auth/me/public-identity`
+  (`server/public-identity.ts`, somente leitura, 2,5 s) na conta adulta própria e manda para
+  `/boas-vindas` quem está sem apelido (inclusive o moderado). Auth fora: segue sem mandar.
+- **Gravação:** `POST /api/familia/boas-vindas` (`server/welcome.ts`, fábrica testável): sessão
+  própria (suporte, perfil e Kids 403) → corpo estrito → `PATCH /auth/me` só se o nome mudou (antes:
+  o Auth confere o apelido contra o nome ATUAL) → `PUT /auth/me/public-identity` → `next`
+  (`me_and_child_now` → `/minha-familia/criancas`, o resto → Início). Erro do upstream volta só
+  com código e frase.
+- **Mudar depois:** cartão "Você no Sistema Zero" no Resumo de Minha família
+  (`components/familia/parents/public-identity-card.tsx`).
+- Provas: `tests/welcome.test.ts` e `tests/welcome-browser.mjs` (1280 e 390 px).
+
 ## Entregar o aparelho à criança (proposta Família 1.7, 04/12/2026)
 
 "Abrir o Kids do Theo" bloqueia a área adulta no aparelho compartilhado, também nas abas abertas;

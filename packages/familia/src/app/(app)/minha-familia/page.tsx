@@ -7,7 +7,9 @@ import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unava
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { getProfileAllowanceReadonly, listChildAvatarsReadonly } from '@/server/members'
+import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
+import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
 import { parentDirectoryGroups } from './parent-directory-presentation'
 import { childHref } from './parent-routes'
@@ -23,9 +25,10 @@ export default async function ParentsPage({
   const session = await getSession()
   if (!session || !canViewParentArea(session)) redirect('/login')
   const params = await searchParams
-  const [profilesRes, allowanceRes] = await Promise.all([
+  const [profilesRes, allowanceRes, publicIdentity] = await Promise.all([
     readParentLearnerDirectory(),
     getProfileAllowanceReadonly(),
+    isOwnAdultAccountSession(session) ? readPublicIdentityReadonly() : null,
   ])
   if (profilesRes.kind === 'unauthorized') redirect('/login')
   if (profilesRes.kind !== 'ok') return <ProfilesUnavailable />
@@ -64,6 +67,7 @@ export default async function ParentsPage({
       initialAccess={access}
       studentDestination={studentDestination}
       voiceAvailable={isVoiceInputConfigured()}
+      publicIdentity={publicIdentity}
     />
   )
 }
