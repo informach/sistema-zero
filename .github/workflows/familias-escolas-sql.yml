@@ -23,4 +23,4 @@ jobs:
           docker pull redis@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
           docker pull postgres@sha256:4b7183ac05f8ef417db21fd72d71047a4238340c261d3cc3ddb6d579ab5071ae
       - name: Crescimento após aquecer o plano em tabela pequena
-        run: bun --no-env-file .cache/verify-mp-owned-sql.ts ./.cache/access-plan-mode.test.ts
+        run: bun --no-env-file .cache/verify-mp-owned-sql.ts ./.cache/access-plan-${{ matrix.mode }}.test.ts
