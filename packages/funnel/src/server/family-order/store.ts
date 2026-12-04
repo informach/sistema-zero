@@ -39,6 +39,13 @@ import type { AttentionInput } from './attention'
 import { stableUuid } from './build-order'
 import { deriveDelivery, deriveOrderState, planOperations } from './plan'
 import { FamilyOrderConflictError } from './ports'
+import {
+  endRidersOfCharge,
+  ensureRecurringRiders,
+  recurringRiderDependents,
+  recurringRiderPlans,
+  riderBaseVersion,
+} from './recurring-rider-store'
 import { readOrderSnapshot } from './snapshot'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -213,6 +220,7 @@ export function createFamilyOrderStore(db: Database) {
         charges,
         cycles,
         operations,
+        riders: await recurringRiderPlans(tx, orderId),
       })
       for (const review of plan.reviews) {
         const component = components.find((item) => item.componentId === review.componentId)
@@ -235,6 +243,9 @@ export function createFamilyOrderStore(db: Database) {
             .returning()),
         )
     }
+    // Extra coterminal entregue numa base mensal passa a acompanhar a mensalidade (fila própria).
+    if (read.ok)
+      await ensureRecurringRiders(tx, { order, snapshot: read.snapshot, operations, now })
     for (const component of components) {
       const before = detail.components.find((item) => item.componentId === component.componentId)
       component.deliveryState = deriveDelivery(
@@ -294,6 +305,12 @@ export function createFamilyOrderStore(db: Database) {
       authorization?.assertCurrent()
       const result = await effect(tx)
       await settle(tx, orderId, now)
+      // A base mudou: os pedidos das extras que a acompanham na mensalidade derivam de novo (um
+      // ciclo da base entregue renova a extra). Mesma ordem de travas: família, depois pedidos.
+      for (const dependent of await recurringRiderDependents(tx, orderId)) {
+        await lockKey(tx, `family-order-state:${dependent}`)
+        await settle(tx, dependent, now)
+      }
       authorization?.assertCurrent()
       return result
     })
@@ -754,6 +771,16 @@ export function createFamilyOrderStore(db: Database) {
      * Cobrança recusada ou vencida. Se nada mais foi cobrado nem tentado, o pedido inteiro é
      * encerrado e a família pode comprar de novo. Cobrança paga nunca é encerrada aqui.
      */
+    /** Assinatura da base encerrada (cancelada a pedido ou pela operadora): as extras param. */
+    async endRecurringRiders(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date) {
+      return change(charge.orderId, now, (tx) => endRidersOfCharge(tx, charge.id, now))
+    },
+
+    /** Versão da base no ciclo que esta geração da extra entrega (`null` = não conferível). */
+    riderBaseVersion: (
+      operation: Pick<OperationRow, 'orderId' | 'componentId' | 'cyclePaymentId'>,
+    ) => riderBaseVersion(db, operation),
+
     async closeCharge(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date) {
       await change(charge.orderId, now, async (tx) => {
         const [closed] = await tx

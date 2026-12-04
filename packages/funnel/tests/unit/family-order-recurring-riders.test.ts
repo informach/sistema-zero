@@ -1,0 +1,370 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type {
+  FamilyRecurringRiderView,
+  RecurringAmountReceipt,
+} from '@sistemazero/core/commerce/family-order'
+import { createGatewayClient } from '../../src/lib/gateway-client'
+import { gatewayRecurringAmounts } from '../../src/server/family-order/gateway-adapters'
+import {
+  FamilyOrderNotFoundError,
+  OrderDependencyUnavailableError,
+  type RecurringAmountResult,
+} from '../../src/server/family-order/ports'
+import {
+  createRecurringRiders,
+  FAMILY_PLAN_ITEM_NAME,
+  type PendingRiderChange,
+  type PreparedRiderChange,
+  type RecurringRiderStore,
+  type RiderOutcome,
+  recurringItemName,
+  recurringRiderKey,
+  riderOutcome,
+  riderRetryDelay,
+} from '../../src/server/family-order/recurring-riders'
+
+const subscriptionId = randomUUID()
+const change: PendingRiderChange = {
+  key: recurringRiderKey(randomUUID(), randomUUID(), 'join', 0),
+  direction: 'join',
+  amountCents: 34690,
+  previousCents: 29700,
+  itemName: recurringItemName(1),
+}
+function receipt(overrides: Partial<RecurringAmountReceipt> = {}): RecurringAmountReceipt {
+  return {
+    subscriptionId,
+    key: change.key,
+    previousCents: change.previousCents,
+    amountCents: change.amountCents,
+    state: 'confirmed',
+    requestedAt: '2026-12-04T12:00:00.000Z',
+    resolvedAt: '2026-12-04T12:01:00.000Z',
+    currentCents: change.amountCents,
+    ...overrides,
+  }
+}
+const ok = (overrides: Partial<RecurringAmountReceipt> = {}): RecurringAmountResult => ({
+  kind: 'receipt',
+  receipt: receipt(overrides),
+})
+
+describe('criança extra na mensalidade: regras puras', () => {
+  test('o nome na fatura conta as extras que vão junto', () => {
+    expect(recurringItemName(0)).toBe(FAMILY_PLAN_ITEM_NAME)
+    expect(recurringItemName(1)).toBe(`${FAMILY_PLAN_ITEM_NAME} + 1 criança extra`)
+    expect(recurringItemName(3)).toBe(`${FAMILY_PLAN_ITEM_NAME} + 3 crianças extras`)
+  })
+
+  test('a chave nomeia pedido, componente, sentido e sequência', () => {
+    expect(recurringRiderKey('o', 'c', 'leave', 2)).toBe('rider:o:c:leave:2')
+  })
+
+  test('a espera dobra a partir de 1 min e para em 30 min', () => {
+    expect([0, 1, 2, 3, 6, 20].map(riderRetryDelay)).toEqual([
+      60_000,
+      60_000,
+      120_000,
+      240_000,
+      30 * 60_000,
+      30 * 60_000,
+    ])
+  })
+
+  test('o recibo só confirma quando bate com o que foi pedido', () => {
+    expect(riderOutcome(change, subscriptionId, ok())).toEqual({
+      kind: 'confirmed',
+      resolvedAt: new Date('2026-12-04T12:01:00.000Z'),
+    })
+    expect(
+      riderOutcome(change, subscriptionId, ok({ state: 'requested', resolvedAt: null })),
+    ).toEqual({ kind: 'retry', error: expect.any(String) })
+    expect(riderOutcome(change, subscriptionId, ok({ state: 'abandoned' }))).toEqual({
+      kind: 'abandoned',
+    })
+    const review = (result: RecurringAmountResult) =>
+      riderOutcome(change, subscriptionId, result).kind
+    expect(review(ok({ state: 'review' }))).toBe('review')
+    expect(review(ok({ key: 'outra' }))).toBe('review')
+    expect(review(ok({ subscriptionId: randomUUID() }))).toBe('review')
+    expect(review(ok({ amountCents: 1 }))).toBe('review')
+    // A mensalidade de antes não é a esperada: alguém mexeu na assinatura no meio.
+    expect(review(ok({ previousCents: 31000 }))).toBe('review')
+    expect(review(ok({ resolvedAt: null }))).toBe('review')
+    expect(review({ kind: 'conflict', message: 'outra mudança' })).toBe('review')
+    expect(review({ kind: 'not_found' })).toBe('review')
+    expect(review({ kind: 'unavailable', message: 'perto da cobrança' })).toBe('unavailable')
+  })
+})
+
+type Resolved = { orderId: string; componentId: string; key: string; outcome: RiderOutcome }
+
+function fakeStore(
+  prepared: Record<string, PreparedRiderChange | null | Error>,
+  extra: Partial<RecurringRiderStore> = {},
+) {
+  const resolved: Resolved[] = []
+  const store: RecurringRiderStore = {
+    async claim() {
+      return Object.keys(prepared).map((orderId) => ({ orderId, componentId: `${orderId}-c` }))
+    },
+    async prepare(orderId) {
+      const value = prepared[orderId]
+      if (value instanceof Error) throw value
+      return value ?? null
+    },
+    async resolve(orderId, componentId, key, outcome) {
+      resolved.push({ orderId, componentId, key, outcome })
+    },
+    async list() {
+      return []
+    },
+    async requestLeave() {
+      return null
+    },
+    ...extra,
+  }
+  return { store, resolved }
+}
+
+function service(
+  store: RecurringRiderStore,
+  payments: (id: string) => Promise<RecurringAmountResult>,
+  family: { familyId: string; current?: boolean } = { familyId: randomUUID() },
+) {
+  const logs: { message: string; meta?: Record<string, unknown> }[] = []
+  const sent: { subscriptionId: string; key: string }[] = []
+  const riders = createRecurringRiders({
+    store,
+    payments: {
+      async change(id, command) {
+        sent.push({ subscriptionId: id, key: command.key })
+        return payments(id)
+      },
+    },
+    family: {
+      async buyerFamily() {
+        return {
+          familyId: family.familyId,
+          assertCurrent() {
+            if (family.current === false) throw new OrderDependencyUnavailableError('P1-02', 'x')
+          },
+        }
+      },
+    },
+    clock: () => new Date('2026-12-04T12:00:00.000Z'),
+    log: (message, meta) => logs.push({ message, meta }),
+  })
+  return { riders, logs, sent }
+}
+
+const prepared = (orderId: string): PreparedRiderChange => ({
+  orderId,
+  componentId: `${orderId}-c`,
+  subscriptionId,
+  change,
+})
+
+describe('criança extra na mensalidade: a fila', () => {
+  test('pede ao Payments a mudança gravada e guarda o desfecho conferido', async () => {
+    const { store, resolved } = fakeStore({ a: prepared('a'), b: null })
+    const { riders, logs, sent } = service(store, async () => ok())
+    expect(await riders.cycle()).toBe(2)
+    expect(sent).toEqual([{ subscriptionId, key: change.key }])
+    expect(resolved).toEqual([
+      {
+        orderId: 'a',
+        componentId: 'a-c',
+        key: change.key,
+        outcome: expect.objectContaining({ kind: 'confirmed' }),
+      },
+    ])
+    expect(logs.map((item) => item.message)).toEqual(['family_order.recurring_rider_changed'])
+  })
+
+  test('sem resposta do Payments a mesma chave é consultada depois', async () => {
+    const { store, resolved } = fakeStore({ a: prepared('a') })
+    const { riders } = service(store, async () => {
+      throw new OrderDependencyUnavailableError('payments', 'fora do ar')
+    })
+    await riders.cycle()
+    expect(resolved[0]?.outcome).toEqual({ kind: 'retry', error: 'fora do ar' })
+  })
+
+  test('uma extra com problema não segura as outras', async () => {
+    const { store, resolved } = fakeStore({
+      a: new OrderDependencyUnavailableError('payments', 'x'),
+      b: prepared('b'),
+    })
+    const { riders, logs } = service(store, async () => ok({ state: 'review' }))
+    expect(await riders.cycle()).toBe(2)
+    expect(resolved.map((item) => [item.orderId, item.outcome.kind])).toEqual([['b', 'review']])
+    expect(logs.map((item) => item.message)).toEqual([
+      'family_order.recurring_rider_cycle_failed',
+      'family_order.recurring_rider_review_failed',
+    ])
+    expect(logs[0]?.meta).toMatchObject({ orderId: 'a', dependency: 'payments' })
+  })
+})
+
+describe('criança extra na mensalidade: listar e retirar', () => {
+  const familyId = randomUUID()
+  const accountId = randomUUID()
+  const view: FamilyRecurringRiderView = {
+    orderId: randomUUID(),
+    componentId: randomUUID(),
+    state: 'leaving',
+    monthlyCents: 4990,
+    coveredUntil: '2026-12-11T15:00:00.000Z',
+    joinedAt: '2026-12-02T10:00:00.000Z',
+    leftAt: null,
+    leaveRequestedAt: '2026-12-04T12:00:00.000Z',
+  }
+
+  test('só quem cuida da cobrança da família vê e retira', async () => {
+    const requests: unknown[] = []
+    const { store } = fakeStore(
+      {},
+      {
+        async list(id) {
+          return id === familyId ? [view] : []
+        },
+        async requestLeave(input) {
+          requests.push(input)
+          return view
+        },
+      },
+    )
+    const { riders, logs } = service(store, async () => ok(), { familyId })
+    expect(await riders.list({ accountId, familyId })).toEqual({ riders: [view] })
+    const left = await riders.leave({
+      accountId,
+      familyId,
+      orderId: view.orderId,
+      componentId: view.componentId,
+    })
+    expect(left).toEqual(view)
+    expect(requests).toEqual([
+      {
+        familyId,
+        orderId: view.orderId,
+        componentId: view.componentId,
+        now: new Date('2026-12-04T12:00:00.000Z'),
+      },
+    ])
+    expect(logs.at(-1)).toEqual({
+      message: 'family_order.recurring_rider_leave_requested',
+      meta: { orderId: view.orderId, componentId: view.componentId, state: 'leaving' },
+    })
+
+    // Outra família responde como inexistente; autoridade vencida não decide.
+    const other = service(store, async () => ok(), { familyId: randomUUID() }).riders
+    expect(
+      await other.list({ accountId, familyId }).then(
+        () => null,
+        (e) => e,
+      ),
+    ).toBeInstanceOf(FamilyOrderNotFoundError)
+    const stale = service(store, async () => ok(), { familyId, current: false }).riders
+    expect(
+      await stale.list({ accountId, familyId }).then(
+        () => null,
+        (e) => e,
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+  })
+
+  test('extra que não é da família, ou pedido malformado, não muda nada', async () => {
+    const { store } = fakeStore({})
+    const { riders } = service(store, async () => ok(), { familyId })
+    const input = { accountId, familyId, orderId: randomUUID(), componentId: randomUUID() }
+    expect(
+      await riders.leave(input).then(
+        () => null,
+        (e) => e,
+      ),
+    ).toBeInstanceOf(FamilyOrderNotFoundError)
+    expect(
+      await riders.leave({ ...input, extra: true }).then(
+        () => null,
+        (e) => e,
+      ),
+    ).toBeInstanceOf(Error)
+  })
+})
+
+describe('criança extra na mensalidade: o adaptador do Payments', () => {
+  type Call = { url: string; body: unknown }
+  function adapter(status: number, body: unknown, calls: Call[] = []) {
+    const fetchImpl: typeof fetch = Object.assign(
+      async (target: string | URL | Request, init?: RequestInit) => {
+        calls.push({ url: String(target), body: init?.body ? JSON.parse(String(init.body)) : null })
+        return Response.json(body, { status })
+      },
+      { preconnect() {} },
+    )
+    return gatewayRecurringAmounts(
+      createGatewayClient({
+        baseUrl: 'http://payments.test',
+        consumerId: 'funnel',
+        hmacSecret: 'segredo-de-teste',
+        fetchImpl,
+      }),
+    )
+  }
+  const command = { key: change.key, amountCents: change.amountCents, itemName: change.itemName }
+  const errorOf = (work: Promise<unknown>) =>
+    work.then(
+      () => null,
+      (error: unknown) => error,
+    )
+
+  test('recibo da mesma chave e assinatura volta como recibo', async () => {
+    const calls: Call[] = []
+    expect(await adapter(200, receipt(), calls).change(subscriptionId, command)).toEqual({
+      kind: 'receipt',
+      receipt: receipt(),
+    })
+    expect(calls).toEqual([
+      {
+        url: `http://payments.test/payments/subscriptions/${subscriptionId}/recurring-amount`,
+        body: command,
+      },
+    ])
+  })
+
+  test('recusas só por código canônico', async () => {
+    const refusal = (status: number, code: string) =>
+      adapter(status, { error: { code, message: 'recado' } }).change(subscriptionId, command)
+    expect(await refusal(409, 'RECURRING_AMOUNT_CONFLICT')).toEqual({
+      kind: 'conflict',
+      message: 'recado',
+    })
+    expect(await refusal(409, 'RECURRING_AMOUNT_UNAVAILABLE')).toEqual({
+      kind: 'unavailable',
+      message: 'recado',
+    })
+    expect(await refusal(404, 'SUBSCRIPTION_NOT_FOUND')).toEqual({ kind: 'not_found' })
+    for (const [status, code] of [
+      [404, 'NOT_FOUND'],
+      [409, 'OUTRO'],
+      [422, 'RECURRING_AMOUNT_CONFLICT'],
+      [500, 'UNEXPECTED_ERROR'],
+      [503, 'RECURRING_AMOUNT_UNAVAILABLE'],
+    ] as const)
+      expect(await errorOf(refusal(status, code))).toBeInstanceOf(OrderDependencyUnavailableError)
+  })
+
+  test('recibo de outra chave, outra assinatura ou fora do contrato é indisponibilidade', async () => {
+    for (const body of [
+      receipt({ key: 'outra' }),
+      receipt({ subscriptionId: randomUUID() }),
+      { ...receipt(), extra: 1 },
+      { ok: true },
+    ])
+      expect(await errorOf(adapter(200, body).change(subscriptionId, command))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
+  })
+})

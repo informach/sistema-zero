@@ -5,7 +5,6 @@ import {
   FamilyPricingQuoteSchema,
   type PurchasedOfferComponent,
   type PurchasedOfferSnapshotV2,
-  prorateByRemainingDays,
 } from '@sistemazero/core/family-commerce'
 import { buildFamilyOrder } from '../../src/server/family-order/build-order'
 import {
@@ -21,6 +20,7 @@ import {
   ANNUAL_LIBRARY,
   ANNUAL_PLAN,
   acceptancesFor,
+  cotermQuote,
   familyQuote,
   MONTHLY_EXTRA,
   MONTHLY_PLAN,
@@ -54,6 +54,19 @@ function edited(
   return { ...snapshot, components: snapshot.components.map(change) }
 }
 const empty = { fundings: [], charges: [], cycles: [], operations: [] }
+
+function buildCoterm(quote: ReturnType<typeof cotermQuote>['quote']) {
+  return buildFamilyOrder({
+    orderId: randomUUID(),
+    accountId: randomUUID(),
+    quote,
+    acceptances: acceptancesFor(quote),
+    libraryIds: {},
+    workshops: [],
+    courseCredit: null,
+    acceptedAt: '2026-12-01T12:02:00.000Z',
+  })
+}
 
 describe('P1-05: regras do pedido familiar', () => {
   test('FAM-25: base e extras têm calendário único; biblioteca conserva seu financiamento', () => {
@@ -117,68 +130,10 @@ describe('P1-05: regras do pedido familiar', () => {
   })
 
   test('proposta Família: criança extra numa base vigente é cobrança única que termina com a base', () => {
-    const original = familyQuote([MONTHLY_EXTRA])
-    const component = original.components[0],
-      line = original.snapshot.lines[0]
-    if (!component || !line) throw new Error('Componente ausente.')
-    const licenseId = randomUUID()
-    const base = {
-      licenseId,
-      licenseVersion: 3,
-      pricingMode: 'subscription' as const,
-      periodStart: '2026-11-11T15:00:00.000Z',
-      periodEnd: '2026-12-11T15:00:00.000Z',
-      extraProfiles: 0,
-    }
-    const proration = prorateByRemainingDays({
-      referenceCents: line.grossCents,
-      referenceStart: base.periodStart,
-      referenceEnd: base.periodEnd,
-      componentStart: original.snapshot.quotedAt,
-    })
-    const charged = proration.chargedCents
-    const quote = FamilyPricingQuoteSchema.parse({
-      ...original,
-      snapshot: {
-        ...original.snapshot,
-        lines: [
-          {
-            ...line,
-            discountCents: line.grossCents - charged,
-            netCents: charged,
-            newMoneyCents: charged,
-          },
-        ],
-        saleTotalCents: charged,
-        newMoneyChargedCents: charged,
-      },
-      eligibility: {
-        ...original.eligibility,
-        coverage: {
-          ...original.eligibility.coverage,
-          activeFamilyPlan: {
-            includesGame: true,
-            includesFreeTools: true,
-            includesDigitalCatalog: true,
-            base,
-          },
-          admittedProfiles: 2,
-        },
-      },
-      components: [{ ...component, coTerm: { licenseId, licenseVersion: 3, proration } }],
-    })
+    const { original, line, base, licenseId, charged, quote } = cotermQuote()
     expect(charged).toBeGreaterThan(0)
     expect(charged).toBeLessThan(line.grossCents)
-    const built = buildFamilyOrder({
-      orderId: randomUUID(),
-      accountId: randomUUID(),
-      quote,
-      acceptances: acceptancesFor(quote),
-      libraryIds: {},
-      workshops: [],
-      courseCredit: null,
-      acceptedAt: '2026-12-01T12:02:00.000Z',
-    })
+    const built = buildCoterm(quote)
     const extra = built.snapshot.components[0]
     expect(extra).toMatchObject({
       grossCents: line.grossCents,
@@ -217,6 +172,119 @@ describe('P1-05: regras do pedido familiar', () => {
     expect(plan.operations).toMatchObject([
       { generation: 1, cyclePaymentId: null, period: { endsAt: base.periodEnd } },
     ])
+  })
+
+  test('proposta Família: a extra na mensalidade renova só nos ciclos da base pagos com ela', () => {
+    const { base, quote } = cotermQuote()
+    const built = buildCoterm(quote)
+    const extraId = built.snapshot.components[0]?.id as string
+    const first = {
+      componentId: extraId,
+      generation: 1,
+      state: 'completed' as const,
+      period: { startsAt: '2026-12-01T12:05:00.000Z', endsAt: base.periodEnd },
+      cyclePaymentId: null,
+    }
+    const cycle = (paidAt: string, startsAt: string, endsAt: string, baseDelivered = true) => ({
+      paymentId: randomUUID(),
+      paidAt: new Date(paidAt),
+      period: { startsAt, endsAt },
+      baseDelivered,
+    })
+    const january = cycle('2026-12-11T15:10:00.000Z', base.periodEnd, '2027-01-11T15:00:00.000Z')
+    const february = cycle(
+      '2027-01-11T15:10:00.000Z',
+      '2027-01-11T15:00:00.000Z',
+      '2027-02-11T15:00:00.000Z',
+    )
+    const plan = (rider: Parameters<typeof planOperations>[0]['riders']) =>
+      planOperations({
+        ...empty,
+        snapshot: built.snapshot,
+        components: [funded(extraId)],
+        operations: [first],
+        riders: rider,
+      })
+    const joinedAt = new Date('2026-12-02T10:00:00.000Z')
+    // Entrou na mensalidade antes da renovação: cada ciclo pago da base é uma geração nova.
+    expect(
+      plan([{ componentId: extraId, joinedAt, leftAt: null, cycles: [february, january] }]),
+    ).toEqual({
+      operations: [
+        {
+          componentId: extraId,
+          generation: 2,
+          fundedAt: january.paidAt,
+          period: january.period,
+          cyclePaymentId: january.paymentId,
+        },
+        {
+          componentId: extraId,
+          generation: 3,
+          fundedAt: february.paidAt,
+          period: february.period,
+          cyclePaymentId: february.paymentId,
+        },
+      ],
+      reviews: [],
+    })
+    // Saiu antes da cobrança de fevereiro: fevereiro não leva a extra (o pago fica).
+    expect(
+      plan([
+        {
+          componentId: extraId,
+          joinedAt,
+          leftAt: new Date('2027-01-05T00:00:00.000Z'),
+          cycles: [january, february],
+        },
+      ]).operations.map((item) => item.generation),
+    ).toEqual([2])
+    // Ciclo pago antes de a extra entrar não a renova.
+    expect(
+      plan([
+        {
+          componentId: extraId,
+          joinedAt: new Date('2026-12-20T00:00:00.000Z'),
+          cycles: [january],
+          leftAt: null,
+        },
+      ]).operations,
+    ).toEqual([])
+    // A base daquele ciclo ainda não foi entregue: espera, sem pular para o seguinte.
+    expect(
+      plan([
+        {
+          componentId: extraId,
+          joinedAt,
+          leftAt: null,
+          cycles: [{ ...january, baseDelivered: false }, february],
+        },
+      ]).operations,
+    ).toEqual([])
+    // Ciclo que não emenda no período da extra vai para a equipe.
+    expect(
+      plan([{ componentId: extraId, joinedAt, leftAt: null, cycles: [february] }]).reviews,
+    ).toEqual([{ componentId: extraId, reason: expect.stringContaining('não emenda') }])
+    // Geração já planejada para o ciclo não se repete; sem a extra registrada, nada renova.
+    expect(
+      planOperations({
+        ...empty,
+        snapshot: built.snapshot,
+        components: [funded(extraId)],
+        operations: [
+          first,
+          {
+            componentId: extraId,
+            generation: 2,
+            state: 'pending',
+            period: january.period,
+            cyclePaymentId: january.paymentId,
+          },
+        ],
+        riders: [{ componentId: extraId, joinedAt, leftAt: null, cycles: [january] }],
+      }).operations,
+    ).toEqual([])
+    expect(plan(undefined).operations).toEqual([])
   })
 
   test('proposta Família: a renovação do plano de 12 meses começa no fim do atual e leva a extra junto', () => {

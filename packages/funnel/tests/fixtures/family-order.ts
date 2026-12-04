@@ -18,6 +18,7 @@ import {
   type PricingQuoteSnapshot,
   type PurchasedOfferComponent,
   PurchasedOfferComponentSchema,
+  prorateByRemainingDays,
 } from '@sistemazero/core/family-commerce'
 import {
   type ChargeResult,
@@ -212,6 +213,73 @@ export const ANNUAL_EXTRA: Item = {
   cents: 53900,
   monthly: false,
   months: 12,
+}
+
+/**
+ * Criança extra mensal cotada numa base MENSAL vigente (coterminal, pró-rata), como o Catalog a
+ * devolve: `coTerm` com a licença e a versão da base e a memória da proporção.
+ */
+export function cotermQuote(
+  base: Readonly<{
+    licenseId: string
+    licenseVersion: number
+    periodStart: string
+    periodEnd: string
+  }> = {
+    licenseId: randomUUID(),
+    licenseVersion: 3,
+    periodStart: '2026-11-11T15:00:00.000Z',
+    periodEnd: '2026-12-11T15:00:00.000Z',
+  },
+) {
+  const original = familyQuote([MONTHLY_EXTRA])
+  const component = original.components[0],
+    line = original.snapshot.lines[0]
+  if (!component || !line) throw new Error('Componente ausente.')
+  const term = { ...base, pricingMode: 'subscription' as const, extraProfiles: 0 }
+  const proration = prorateByRemainingDays({
+    referenceCents: line.grossCents,
+    referenceStart: base.periodStart,
+    referenceEnd: base.periodEnd,
+    componentStart: original.snapshot.quotedAt,
+  })
+  const charged = proration.chargedCents
+  const quote = FamilyPricingQuoteSchema.parse({
+    ...original,
+    snapshot: {
+      ...original.snapshot,
+      lines: [
+        {
+          ...line,
+          discountCents: line.grossCents - charged,
+          netCents: charged,
+          newMoneyCents: charged,
+        },
+      ],
+      saleTotalCents: charged,
+      newMoneyChargedCents: charged,
+    },
+    eligibility: {
+      ...original.eligibility,
+      coverage: {
+        ...original.eligibility.coverage,
+        activeFamilyPlan: {
+          includesGame: true,
+          includesFreeTools: true,
+          includesDigitalCatalog: true,
+          base: term,
+        },
+        admittedProfiles: 2,
+      },
+    },
+    components: [
+      {
+        ...component,
+        coTerm: { licenseId: base.licenseId, licenseVersion: base.licenseVersion, proration },
+      },
+    ],
+  })
+  return { original, line, base: term, licenseId: base.licenseId, charged, quote }
 }
 
 /** Cotação reservada como o Catalog (P1-04) a devolve, validada pelo schema do Core. */

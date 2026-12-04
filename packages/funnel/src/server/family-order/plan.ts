@@ -43,6 +43,24 @@ type Component = Readonly<{
   reviewReason: string | null
 }>
 
+/**
+ * Criança extra numa base mensal que entrou na mensalidade (`recurring_riders`): os ciclos pagos
+ * da assinatura da base, com a entrega da base daquele ciclo já concluída (`baseDelivered`).
+ * Só os ciclos pagos depois da entrada confirmada e antes da saída confirmada levam a extra.
+ */
+export type RiderCycle = Readonly<{
+  paymentId: string
+  paidAt: Date
+  period: Period
+  baseDelivered: boolean
+}>
+export type RiderPlan = Readonly<{
+  componentId: string
+  joinedAt: Date
+  leftAt: Date | null
+  cycles: readonly RiderCycle[]
+}>
+
 export type PlannedOperation = Readonly<{
   componentId: string
   generation: number
@@ -124,6 +142,7 @@ export function planOperations(
     charges: readonly Charge[]
     cycles: readonly Cycle[]
     operations: readonly Operation[]
+    riders?: readonly RiderPlan[]
   }>,
 ): OperationPlan {
   const rows = new Map(input.components.map((row) => [row.componentId, row]))
@@ -153,7 +172,11 @@ export function planOperations(
     }
     const own = input.operations.filter((item) => item.componentId === component.id)
     if (component.duration.kind !== 'billing_cycle') {
-      if (own.length) continue
+      if (own.length) {
+        const rider = input.riders?.find((item) => item.componentId === component.id)
+        if (rider) planRider(component.id, rider, own, operations, reviews)
+        continue
+      }
       const group = familyFunding.get(component.id)
       if (group?.kind === 'waiting') continue
       if (group?.kind === 'review') {
@@ -222,6 +245,56 @@ export function planOperations(
     }
   }
   return { operations, reviews }
+}
+
+/**
+ * A extra renova a cada ciclo da base que a família pagou com ela na mensalidade: geração seguinte
+ * da mesma fonte, com o período do ciclo da base. Espera a base daquele ciclo ser entregue (a
+ * versão da base renovada é o pai da extra). Um ciclo que não começa onde a extra termina vai para
+ * a equipe: a Efí cobrou um período que a extra não emenda.
+ */
+function planRider(
+  componentId: string,
+  rider: RiderPlan,
+  own: readonly Operation[],
+  operations: PlannedOperation[],
+  reviews: { componentId: string; reason: string }[],
+): void {
+  let generation = Math.max(0, ...own.map((item) => item.generation))
+  let coveredUntil = Math.max(
+    0,
+    ...own.map((item) => (item.period?.endsAt ? Date.parse(item.period.endsAt) : 0)),
+  )
+  const cycles = [...rider.cycles].sort(
+    (a, b) =>
+      Date.parse(a.period.startsAt) - Date.parse(b.period.startsAt) ||
+      a.paidAt.getTime() - b.paidAt.getTime(),
+  )
+  for (const cycle of cycles) {
+    if (own.some((item) => item.cyclePaymentId === cycle.paymentId)) continue
+    if (cycle.paidAt.getTime() <= rider.joinedAt.getTime()) continue
+    if (rider.leftAt && cycle.paidAt.getTime() >= rider.leftAt.getTime()) continue
+    const endsAt = Date.parse(cycle.period.endsAt)
+    if (endsAt <= coveredUntil) continue
+    if (!cycle.baseDelivered) return
+    if (Date.parse(cycle.period.startsAt) !== coveredUntil) {
+      reviews.push({
+        componentId,
+        reason:
+          'A mensalidade da base renovou com um período que não emenda no da criança extra; conferir a cobrança.',
+      })
+      return
+    }
+    generation += 1
+    coveredUntil = endsAt
+    operations.push({
+      componentId,
+      generation,
+      fundedAt: cycle.paidAt,
+      period: { startsAt: cycle.period.startsAt, endsAt: cycle.period.endsAt },
+      cyclePaymentId: cycle.paymentId,
+    })
+  }
 }
 
 /** A entrega do componente é a da primeira geração ainda não concluída (renovação inclusive). */

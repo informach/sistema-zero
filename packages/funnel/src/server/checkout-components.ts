@@ -12,7 +12,11 @@ import type {
   CourseCreditReceipt,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
-import { familyAnnualRenewal, familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+import {
+  familyAnnualRenewal,
+  familyQuoteLibraryScope,
+  riderCycleComponent,
+} from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
@@ -330,9 +334,27 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     const read = readOrderSnapshot(order)
     if (!read.ok) return review(read.reason)
     const components = read.snapshot.components
-    const component = components.find((item) => item.id === operation.componentId)
-    if (!component) return review('Componente ausente do snapshot.')
-    const fundedAt = operation.fundedAt.toISOString()
+    const purchased = components.find((item) => item.id === operation.componentId)
+    if (!purchased) return review('Componente ausente do snapshot.')
+    let component = purchased
+    let fundedAt = operation.fundedAt.toISOString()
+    // Criança extra que acompanha a mensalidade da base: o período novo da base, pelo preço aceito.
+    // Coterminal começa no `fundedAt` (contrato do Core): a geração do ciclo começa onde o período
+    // da base começa, que o plano já conferiu ser o fim do período anterior da extra.
+    if (
+      operation.generation > 1 &&
+      purchased.delivery.kind === 'family_profile_extension' &&
+      purchased.delivery.parent.kind === 'existing_family_license'
+    ) {
+      const licenseVersion = await deps.store.riderBaseVersion(operation)
+      if (licenseVersion === null || !operation.period?.endsAt)
+        return review('Renovação da criança extra sem a entrega da base conferida.')
+      component = riderCycleComponent(purchased, {
+        licenseVersion,
+        periodEndsAt: operation.period.endsAt,
+      })
+      fundedAt = operation.period.startsAt
+    }
     // Só a oficina não tem vigência aqui (o Members não abre licença para ela, P1-16).
     const period =
       operation.period ??
@@ -1081,6 +1103,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         await deps.store.closeCharge(charge, deps.clock())
         await settleCredit(charge.orderId)
       }
+      // Sem assinatura da base, nenhuma criança extra renova com ela nem muda o valor.
+      if (event.kind === 'subscription' && charge.kind === 'subscription')
+        await deps.store.endRecurringRiders(charge, deps.clock())
       if (
         event.kind === 'subscription' &&
         charge.kind === 'subscription' &&

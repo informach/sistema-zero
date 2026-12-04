@@ -1,0 +1,657 @@
+import type { FamilyRecurringRiderView } from '@sistemazero/core/commerce/family-order'
+import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
+import { and, asc, eq, inArray, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import type { Database } from '../../db/client'
+import {
+  familyOrders,
+  fulfillmentOperations,
+  orderCharges,
+  orderCycles,
+  recurringRiders,
+} from '../../db/schema'
+import type { RiderPlan } from './plan'
+import { FamilyOrderConflictError } from './ports'
+import {
+  type PreparedRiderChange,
+  type RecurringRiderStore,
+  RIDER_ABANDONED_RETRY_MS,
+  RIDER_BUSY_RETRY_MS,
+  RIDER_UNAVAILABLE_RETRY_MS,
+  recurringItemName,
+  recurringRiderKey,
+  riderRetryDelay,
+} from './recurring-riders'
+import { readOrderSnapshot } from './snapshot'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Reader = Pick<Database, 'select' | 'execute'>
+type RiderRow = typeof recurringRiders.$inferSelect
+type OperationRow = typeof fulfillmentOperations.$inferSelect
+
+const MISSED_RENEWAL_NOTE =
+  'A mensalidade da base renovou antes de a criança extra entrar nela; a extra termina no fim do período pago.'
+const BASE_INACTIVE_NOTE = 'A assinatura da base não está mais ativa.'
+
+async function lockKey(tx: Tx, key: string) {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
+}
+
+/** Criança extra numa base VIGENTE (pai `existing_family_license`, duração coterminal). */
+function cotermExtra(component: PurchasedOfferSnapshotV2['components'][number]) {
+  return (
+    component.delivery.kind === 'family_profile_extension' &&
+    component.delivery.parent.kind === 'existing_family_license' &&
+    component.duration.kind === 'co_termed'
+  )
+}
+
+/** Fim do período já entregue de um componente (a maior vigência das gerações concluídas). */
+function coveredUntil(
+  operations: readonly Pick<OperationRow, 'componentId' | 'state' | 'period'>[],
+  componentId: string,
+): number {
+  return Math.max(
+    0,
+    ...operations
+      .filter((item) => item.componentId === componentId && item.state === 'completed')
+      .map((item) => (item.period?.endsAt ? Date.parse(item.period.endsAt) : 0)),
+  )
+}
+
+/**
+ * Sob a trava do pedido (dentro do `settle`): cria a linha da extra coterminal entregue cuja base
+ * é a assinatura MENSAL de outro pedido da família. A base é achada pela entrega concluída da
+ * geração 1 com a fonte que a extra cita (`licenseId`); base de 12 meses, mês zerado pelo crédito
+ * ou sem assinatura paga não têm mensalidade para acompanhar (a extra termina com o período).
+ */
+export async function ensureRecurringRiders(
+  tx: Tx,
+  input: Readonly<{
+    order: Readonly<{ id: string; familyId: string }>
+    snapshot: PurchasedOfferSnapshotV2
+    operations: readonly OperationRow[]
+    now: Date
+  }>,
+): Promise<void> {
+  const extras = input.snapshot.components.filter(
+    (component) =>
+      cotermExtra(component) &&
+      input.operations.some(
+        (item) =>
+          item.componentId === component.id && item.generation === 1 && item.state === 'completed',
+      ),
+  )
+  if (!extras.length) return
+  const known = await tx
+    .select({ componentId: recurringRiders.componentId })
+    .from(recurringRiders)
+    .where(eq(recurringRiders.orderId, input.order.id))
+  for (const extra of extras) {
+    if (known.some((row) => row.componentId === extra.id)) continue
+    if (
+      extra.delivery.kind !== 'family_profile_extension' ||
+      extra.delivery.parent.kind !== 'existing_family_license'
+    )
+      continue
+    const base = await monthlyBase(tx, input.order, extra.delivery.parent.licenseId)
+    if (!base) continue
+    await tx
+      .insert(recurringRiders)
+      .values({
+        orderId: input.order.id,
+        componentId: extra.id,
+        familyId: input.order.familyId,
+        baseOrderId: base.orderId,
+        baseComponentId: base.componentId,
+        baseChargeId: base.chargeId,
+        monthlyCents: extra.grossCents,
+        state: 'joining',
+        createdAt: input.now,
+        updatedAt: input.now,
+      })
+      .onConflictDoNothing()
+  }
+}
+
+async function monthlyBase(
+  tx: Tx,
+  order: Readonly<{ id: string; familyId: string }>,
+  licenseId: string,
+): Promise<{ orderId: string; componentId: string; chargeId: string } | null> {
+  const candidates = await tx
+    .select({
+      orderId: fulfillmentOperations.orderId,
+      componentId: fulfillmentOperations.componentId,
+      order: familyOrders,
+    })
+    .from(fulfillmentOperations)
+    .innerJoin(familyOrders, eq(familyOrders.id, fulfillmentOperations.orderId))
+    .where(
+      and(
+        eq(familyOrders.familyId, order.familyId),
+        ne(familyOrders.id, order.id),
+        eq(fulfillmentOperations.generation, 1),
+        eq(fulfillmentOperations.state, 'completed'),
+        sql`${fulfillmentOperations.receipt}->'source'->>'id' = ${licenseId}`,
+      ),
+    )
+    .limit(5)
+  const monthly = candidates.filter((row) => {
+    const read = readOrderSnapshot(row.order)
+    const component = read.ok
+      ? read.snapshot.components.find((item) => item.id === row.componentId)
+      : null
+    return component?.duration.kind === 'billing_cycle' && component.duration.intervalMonths === 1
+  })
+  if (monthly.length !== 1) return null
+  const [base] = monthly
+  if (!base) return null
+  const [charge] = await tx
+    .select({ id: orderCharges.id })
+    .from(orderCharges)
+    .where(
+      and(
+        eq(orderCharges.orderId, base.orderId),
+        eq(orderCharges.kind, 'subscription'),
+        eq(orderCharges.state, 'paid'),
+        isNotNull(orderCharges.subscriptionId),
+        sql`${orderCharges.componentIds} @> ${JSON.stringify([base.componentId])}::jsonb`,
+      ),
+    )
+    .limit(1)
+  return charge
+    ? { orderId: base.orderId, componentId: base.componentId, chargeId: charge.id }
+    : null
+}
+
+/** O que o plano de entrega precisa das extras deste pedido que já entraram na mensalidade. */
+export async function recurringRiderPlans(reader: Reader, orderId: string): Promise<RiderPlan[]> {
+  const riders = await reader
+    .select()
+    .from(recurringRiders)
+    .where(
+      and(
+        eq(recurringRiders.orderId, orderId),
+        isNotNull(recurringRiders.joinedAt),
+        // Em conferência, nenhuma geração nova: a equipe decide com a cobrança na mão.
+        inArray(recurringRiders.state, ['active', 'leaving', 'ended']),
+      ),
+    )
+  const plans: RiderPlan[] = []
+  for (const rider of riders) {
+    if (!rider.joinedAt) continue
+    const cycles = await reader
+      .select()
+      .from(orderCycles)
+      .where(and(eq(orderCycles.chargeId, rider.baseChargeId), eq(orderCycles.state, 'verified')))
+    const base = await reader
+      .select({
+        cyclePaymentId: fulfillmentOperations.cyclePaymentId,
+        state: fulfillmentOperations.state,
+      })
+      .from(fulfillmentOperations)
+      .where(
+        and(
+          eq(fulfillmentOperations.orderId, rider.baseOrderId),
+          eq(fulfillmentOperations.componentId, rider.baseComponentId),
+          isNotNull(fulfillmentOperations.cyclePaymentId),
+        ),
+      )
+    plans.push({
+      componentId: rider.componentId,
+      joinedAt: rider.joinedAt,
+      leftAt: rider.leftAt,
+      cycles: cycles.flatMap((cycle) =>
+        cycle.period
+          ? [
+              {
+                paymentId: cycle.paymentId,
+                paidAt: cycle.paidAt,
+                period: cycle.period,
+                baseDelivered: base.some(
+                  (item) => item.cyclePaymentId === cycle.paymentId && item.state === 'completed',
+                ),
+              },
+            ]
+          : [],
+      ),
+    })
+  }
+  return plans
+}
+
+/** Pedidos de extras que acompanham esta base: o `settle` da base os deriva de novo. */
+export async function recurringRiderDependents(
+  reader: Pick<Database, 'selectDistinct'>,
+  baseOrderId: string,
+): Promise<string[]> {
+  const rows = await reader
+    .selectDistinct({ orderId: recurringRiders.orderId })
+    .from(recurringRiders)
+    .where(
+      and(
+        eq(recurringRiders.baseOrderId, baseOrderId),
+        ne(recurringRiders.orderId, baseOrderId),
+        isNotNull(recurringRiders.joinedAt),
+      ),
+    )
+    .orderBy(asc(recurringRiders.orderId))
+  return rows.map((row) => row.orderId)
+}
+
+/** Assinatura da base encerrada: nenhuma extra dela renova nem muda o valor. */
+export async function endRidersOfCharge(tx: Tx, chargeId: string, now: Date): Promise<number> {
+  const ended = await tx
+    .update(recurringRiders)
+    .set({
+      state: 'ended',
+      leftAt: now,
+      pendingChange: null,
+      leaseUntil: null,
+      retryAt: null,
+      note: BASE_INACTIVE_NOTE,
+      updatedAt: now,
+    })
+    .where(
+      and(
+        eq(recurringRiders.baseChargeId, chargeId),
+        inArray(recurringRiders.state, ['joining', 'active', 'leaving']),
+      ),
+    )
+    .returning({ orderId: recurringRiders.orderId })
+  return ended.length
+}
+
+/**
+ * Versão da base no ciclo que a geração da extra entrega: a do recibo da entrega da base daquele
+ * mesmo ciclo. `null` sem extra registrada ou sem a entrega da base concluída.
+ */
+export async function riderBaseVersion(
+  reader: Pick<Database, 'select'>,
+  operation: Pick<OperationRow, 'orderId' | 'componentId' | 'cyclePaymentId'>,
+): Promise<number | null> {
+  if (!operation.cyclePaymentId) return null
+  const [rider] = await reader
+    .select()
+    .from(recurringRiders)
+    .where(
+      and(
+        eq(recurringRiders.orderId, operation.orderId),
+        eq(recurringRiders.componentId, operation.componentId),
+      ),
+    )
+  if (!rider) return null
+  const [base] = await reader
+    .select({ receipt: fulfillmentOperations.receipt })
+    .from(fulfillmentOperations)
+    .where(
+      and(
+        eq(fulfillmentOperations.orderId, rider.baseOrderId),
+        eq(fulfillmentOperations.componentId, rider.baseComponentId),
+        eq(fulfillmentOperations.cyclePaymentId, operation.cyclePaymentId),
+        eq(fulfillmentOperations.state, 'completed'),
+      ),
+    )
+  return base?.receipt?.status === 'completed' ? base.receipt.source.version : null
+}
+
+function view(row: RiderRow, covered: number): FamilyRecurringRiderView {
+  return {
+    orderId: row.orderId,
+    componentId: row.componentId,
+    state: row.state,
+    monthlyCents: row.monthlyCents,
+    coveredUntil: covered > 0 ? new Date(covered).toISOString() : null,
+    joinedAt: row.joinedAt?.toISOString() ?? null,
+    leftAt: row.leftAt?.toISOString() ?? null,
+    leaveRequestedAt: row.leaveRequestedAt?.toISOString() ?? null,
+  }
+}
+
+export function createRecurringRiderStore(db: Database): RecurringRiderStore {
+  async function coverage(reader: Pick<Database, 'select'>, rows: readonly RiderRow[]) {
+    const orderIds = [...new Set(rows.map((row) => row.orderId))]
+    if (!orderIds.length) return []
+    return reader
+      .select({
+        orderId: fulfillmentOperations.orderId,
+        componentId: fulfillmentOperations.componentId,
+        state: fulfillmentOperations.state,
+        period: fulfillmentOperations.period,
+      })
+      .from(fulfillmentOperations)
+      .where(inArray(fulfillmentOperations.orderId, orderIds))
+  }
+
+  /** Trava da família (a mesma de todo pedido dela) e a linha da extra. */
+  async function locked<T>(
+    orderId: string,
+    componentId: string,
+    effect: (tx: Tx, rider: RiderRow) => Promise<T>,
+  ): Promise<T | null> {
+    return db.transaction(async (tx) => {
+      const [owner] = await tx
+        .select({ familyId: recurringRiders.familyId })
+        .from(recurringRiders)
+        .where(
+          and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
+        )
+      if (!owner) return null
+      await lockKey(tx, `family-order:${owner.familyId}`)
+      const [rider] = await tx
+        .select()
+        .from(recurringRiders)
+        .where(
+          and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
+        )
+        .for('update')
+      return rider ? effect(tx, rider) : null
+    })
+  }
+
+  async function finish(tx: Tx, rider: RiderRow, values: Partial<RiderRow>, now: Date) {
+    await tx
+      .update(recurringRiders)
+      .set({ leaseUntil: null, ...values, updatedAt: now })
+      .where(
+        and(
+          eq(recurringRiders.orderId, rider.orderId),
+          eq(recurringRiders.componentId, rider.componentId),
+        ),
+      )
+  }
+
+  return {
+    async claim(input) {
+      return db.transaction(async (tx) => {
+        const rows = await tx
+          .select({ orderId: recurringRiders.orderId, componentId: recurringRiders.componentId })
+          .from(recurringRiders)
+          .where(
+            and(
+              inArray(recurringRiders.state, ['joining', 'leaving']),
+              or(isNull(recurringRiders.retryAt), lte(recurringRiders.retryAt, input.now)),
+              or(isNull(recurringRiders.leaseUntil), lte(recurringRiders.leaseUntil, input.now)),
+            ),
+          )
+          .orderBy(asc(recurringRiders.createdAt), asc(recurringRiders.orderId))
+          .limit(input.limit)
+          .for('update', { skipLocked: true })
+        for (const row of rows)
+          await tx
+            .update(recurringRiders)
+            .set({ leaseUntil: new Date(input.now.getTime() + input.leaseMs) })
+            .where(
+              and(
+                eq(recurringRiders.orderId, row.orderId),
+                eq(recurringRiders.componentId, row.componentId),
+              ),
+            )
+        return rows
+      })
+    },
+
+    async prepare(orderId, componentId, now) {
+      const result = await locked(
+        orderId,
+        componentId,
+        async (tx, rider): Promise<PreparedRiderChange | null> => {
+          if (rider.state !== 'joining' && rider.state !== 'leaving') {
+            await finish(tx, rider, {}, now)
+            return null
+          }
+          const [charge] = await tx
+            .select()
+            .from(orderCharges)
+            .where(eq(orderCharges.id, rider.baseChargeId))
+          const subscriptionId = charge?.subscriptionId
+          if (rider.pendingChange) {
+            if (!subscriptionId) {
+              await finish(
+                tx,
+                rider,
+                { state: 'review', pendingChange: null, note: BASE_INACTIVE_NOTE },
+                now,
+              )
+              return null
+            }
+            return { orderId, componentId, subscriptionId, change: rider.pendingChange }
+          }
+          if (!subscriptionId || charge.kind !== 'subscription' || charge.state !== 'paid') {
+            await finish(tx, rider, { state: 'ended', leftAt: now, note: BASE_INACTIVE_NOTE }, now)
+            return null
+          }
+          // Retirada antes de entrar: nada a mudar na mensalidade.
+          if (rider.state === 'joining' && rider.leaveRequestedAt) {
+            await finish(tx, rider, { state: 'ended', leftAt: now }, now)
+            return null
+          }
+          if (rider.state === 'joining') {
+            const operations = await tx
+              .select()
+              .from(fulfillmentOperations)
+              .where(eq(fulfillmentOperations.orderId, orderId))
+            const covered = coveredUntil(operations, componentId)
+            const renewed = await tx
+              .select({ period: orderCycles.period })
+              .from(orderCycles)
+              .where(
+                and(
+                  eq(orderCycles.chargeId, rider.baseChargeId),
+                  eq(orderCycles.state, 'verified'),
+                ),
+              )
+            if (
+              renewed.some((cycle) => cycle.period && Date.parse(cycle.period.startsAt) >= covered)
+            ) {
+              await finish(
+                tx,
+                rider,
+                { state: 'ended', leftAt: now, note: MISSED_RENEWAL_NOTE },
+                now,
+              )
+              return null
+            }
+          }
+          const siblings = await tx
+            .select()
+            .from(recurringRiders)
+            .where(eq(recurringRiders.baseChargeId, rider.baseChargeId))
+          const others = siblings.filter(
+            (item) => item.orderId !== orderId || item.componentId !== componentId,
+          )
+          // Uma mudança por assinatura; extra em conferência segura as outras (valor incerto).
+          if (others.some((item) => item.pendingChange || item.state === 'review')) {
+            await finish(tx, rider, { retryAt: new Date(now.getTime() + RIDER_BUSY_RETRY_MS) }, now)
+            return null
+          }
+          const inside = siblings.filter(
+            (item) => item.state === 'active' || item.state === 'leaving',
+          )
+          const previousCents =
+            charge.amountCents + inside.reduce((sum, item) => sum + item.monthlyCents, 0)
+          const direction = rider.state === 'joining' ? 'join' : 'leave'
+          const amountCents =
+            direction === 'join'
+              ? previousCents + rider.monthlyCents
+              : previousCents - rider.monthlyCents
+          const extras = inside.length + (direction === 'join' ? 1 : -1)
+          const change = {
+            key: recurringRiderKey(orderId, componentId, direction, rider.changeSeq),
+            direction,
+            amountCents,
+            previousCents,
+            itemName: recurringItemName(extras),
+          } as const
+          await tx
+            .update(recurringRiders)
+            .set({ pendingChange: change, updatedAt: now })
+            .where(
+              and(
+                eq(recurringRiders.orderId, orderId),
+                eq(recurringRiders.componentId, componentId),
+              ),
+            )
+          return { orderId, componentId, subscriptionId, change }
+        },
+      )
+      return result ?? null
+    },
+
+    async resolve(orderId, componentId, key, outcome, now) {
+      await locked(orderId, componentId, async (tx, rider) => {
+        const change = rider.pendingChange
+        if (!change || change.key !== key) return
+        if (outcome.kind === 'confirmed') {
+          const values: Partial<RiderRow> =
+            change.direction === 'join'
+              ? {
+                  state: rider.leaveRequestedAt ? 'leaving' : 'active',
+                  joinedAt: outcome.resolvedAt,
+                }
+              : { state: 'ended', leftAt: outcome.resolvedAt }
+          await finish(
+            tx,
+            rider,
+            {
+              ...values,
+              pendingChange: null,
+              changeSeq: rider.changeSeq + 1,
+              attempts: 0,
+              retryAt: null,
+              note: null,
+            },
+            now,
+          )
+          return
+        }
+        if (outcome.kind === 'retry') {
+          await finish(
+            tx,
+            rider,
+            {
+              attempts: rider.attempts + 1,
+              retryAt: new Date(now.getTime() + riderRetryDelay(rider.attempts + 1)),
+              note: outcome.error.slice(0, 500),
+            },
+            now,
+          )
+          return
+        }
+        if (outcome.kind === 'abandoned') {
+          await finish(
+            tx,
+            rider,
+            {
+              pendingChange: null,
+              changeSeq: rider.changeSeq + 1,
+              attempts: 0,
+              retryAt: new Date(now.getTime() + RIDER_ABANDONED_RETRY_MS),
+            },
+            now,
+          )
+          return
+        }
+        if (outcome.kind === 'unavailable') {
+          // A chave não foi gravada no Payments (só chave nova é recusada assim): fica para depois.
+          await finish(
+            tx,
+            rider,
+            {
+              pendingChange: null,
+              attempts: 0,
+              retryAt: new Date(now.getTime() + RIDER_UNAVAILABLE_RETRY_MS),
+            },
+            now,
+          )
+          return
+        }
+        await finish(
+          tx,
+          rider,
+          { state: 'review', pendingChange: null, retryAt: null, note: outcome.note.slice(0, 500) },
+          now,
+        )
+      })
+    },
+
+    async list(familyId) {
+      const rows = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.familyId, familyId))
+        .orderBy(asc(recurringRiders.createdAt), asc(recurringRiders.orderId))
+        .limit(50)
+      const operations = await coverage(db, rows)
+      return rows.map((row) =>
+        view(
+          row,
+          coveredUntil(
+            operations.filter((item) => item.orderId === row.orderId),
+            row.componentId,
+          ),
+        ),
+      )
+    },
+
+    async requestLeave(input) {
+      return db.transaction(async (tx) => {
+        await lockKey(tx, `family-order:${input.familyId}`)
+        const [rider] = await tx
+          .select()
+          .from(recurringRiders)
+          .where(
+            and(
+              eq(recurringRiders.orderId, input.orderId),
+              eq(recurringRiders.componentId, input.componentId),
+              eq(recurringRiders.familyId, input.familyId),
+            ),
+          )
+          .for('update')
+        if (!rider) return null
+        if (rider.state === 'review')
+          throw new FamilyOrderConflictError(
+            'A equipe está conferindo a mensalidade desta criança extra. Fale com a ajuda.',
+          )
+        let next = rider
+        if (rider.state === 'active' || (rider.state === 'joining' && rider.pendingChange)) {
+          ;[next = rider] = await tx
+            .update(recurringRiders)
+            .set({
+              state: rider.state === 'active' ? 'leaving' : rider.state,
+              leaveRequestedAt: rider.leaveRequestedAt ?? input.now,
+              retryAt: null,
+              updatedAt: input.now,
+            })
+            .where(
+              and(
+                eq(recurringRiders.orderId, input.orderId),
+                eq(recurringRiders.componentId, input.componentId),
+              ),
+            )
+            .returning()
+        } else if (rider.state === 'joining') {
+          // Ainda fora da mensalidade e sem mudança no meio: só não entra.
+          ;[next = rider] = await tx
+            .update(recurringRiders)
+            .set({
+              state: 'ended',
+              leftAt: input.now,
+              leaveRequestedAt: input.now,
+              retryAt: null,
+              updatedAt: input.now,
+            })
+            .where(
+              and(
+                eq(recurringRiders.orderId, input.orderId),
+                eq(recurringRiders.componentId, input.componentId),
+              ),
+            )
+            .returning()
+        }
+        const operations = await coverage(tx, [next])
+        return view(next, coveredUntil(operations, next.componentId))
+      })
+    },
+  }
+}

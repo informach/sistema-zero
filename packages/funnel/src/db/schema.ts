@@ -8,6 +8,8 @@ import {
   type FamilyOrderState,
   FULFILLMENT_OPERATION_STATES,
   type FulfillmentOperationState,
+  RECURRING_RIDER_STATES,
+  type RecurringRiderState,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_SUBSCRIPTION_RULES,
@@ -878,9 +880,70 @@ export const componentEarlyExits = funil.table(
   ],
 )
 
+/**
+ * Criança extra comprada numa base MENSAL vigente que acompanha a mensalidade (proposta Família:
+ * "No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito").
+ * Uma linha por componente coterminal entregue (pedido da extra), ligada à assinatura da base
+ * (`base_charge_id`). `pending_change` é a mudança de valor pedida ao Payments, gravada ANTES da
+ * chamada (a chave é reaproveitada até o desfecho). `joined_at`/`left_at` são os instantes em que
+ * o Payments confirmou a mudança: os ciclos da base pagos entre os dois renovam a extra.
+ */
+export const recurringRiders = funil.table(
+  'recurring_riders',
+  {
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    baseOrderId: uuid('base_order_id').notNull(),
+    baseComponentId: uuid('base_component_id').notNull(),
+    baseChargeId: uuid('base_charge_id').notNull(),
+    monthlyCents: integer('monthly_cents').notNull(),
+    state: text('state').$type<RecurringRiderState>().notNull(),
+    joinedAt: timestamp('joined_at', { withTimezone: true }),
+    leftAt: timestamp('left_at', { withTimezone: true }),
+    leaveRequestedAt: timestamp('leave_requested_at', { withTimezone: true }),
+    pendingChange: jsonb('pending_change').$type<{
+      key: string
+      direction: 'join' | 'leave'
+      amountCents: number
+      previousCents: number
+      itemName: string
+    } | null>(),
+    changeSeq: integer('change_seq').notNull().default(0),
+    note: text('note'),
+    attempts: integer('attempts').notNull().default(0),
+    retryAt: timestamp('retry_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.orderId, t.componentId], name: 'recurring_riders_pk' }),
+    index('recurring_riders_family_idx').on(t.familyId),
+    index('recurring_riders_base_order_idx').on(t.baseOrderId),
+    index('recurring_riders_base_charge_idx').on(t.baseChargeId),
+    index('recurring_riders_due_idx')
+      .on(t.retryAt)
+      .where(sql`${t.state} in ('joining', 'leaving')`),
+    check('recurring_riders_state_check', sql`${t.state} in (${sqlList(RECURRING_RIDER_STATES)})`),
+    check('recurring_riders_monthly_check', sql`${t.monthlyCents} > 0`),
+    check('recurring_riders_seq_check', sql`${t.changeSeq} >= 0 and ${t.attempts} >= 0`),
+    check(
+      'recurring_riders_joined_check',
+      sql`${t.state} not in ('active', 'leaving') or ${t.joinedAt} is not null`,
+    ),
+    check('recurring_riders_ended_check', sql`(${t.state} = 'ended') = (${t.leftAt} is not null)`),
+    check(
+      'recurring_riders_pending_check',
+      sql`${t.pendingChange} is null or (${t.state} in ('joining', 'leaving') and jsonb_typeof(${t.pendingChange}) = 'object')`,
+    ),
+  ],
+)
+
 export const schema = {
   familyOrders,
   componentEarlyExits,
+  recurringRiders,
   purchasedComponents,
   componentAcceptances,
   orderCharges,

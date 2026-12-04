@@ -8,6 +8,7 @@ import {
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from './ports'
+import type { RecurringRiders } from './recurring-riders'
 
 const StatusBody = z.strictObject({ accountId: z.uuid(), orderId: z.uuid() })
 
@@ -16,7 +17,10 @@ const StatusBody = z.strictObject({ accountId: z.uuid(), orderId: z.uuid() })
  * do BFF autenticado; a tela da família é da P1-18 e a venda ativada, da P1-21.
  * Ações: `create`, `status`, `select-profiles`, `attention`, `course-credit-options` (cursos
  * avulsos dos adultos e quanto cada um abate da base mostrada) e as do titular do curso:
- * `course-credit-authorizations`, `course-credit-authorize` e `course-credit-authorization-revoke`.
+ * `course-credit-authorizations`, `course-credit-authorize` e `course-credit-authorization-revoke`,
+ * e as crianças extras na mensalidade: `recurring-riders` (`{accountId, familyId}`) e
+ * `recurring-rider-leave` (`{accountId, familyId, orderId, componentId}`), só para quem cuida da
+ * cobrança da família.
  */
 export async function handleFamilyOrderAction(
   request: Request,
@@ -34,6 +38,7 @@ export async function handleFamilyOrderAction(
       | 'authorizeCourseCredit'
       | 'revokeCourseCreditAuthorization'
     >
+    riders: Pick<RecurringRiders, 'list' | 'leave'>
   }>,
 ): Promise<Response> {
   const token = request.headers.get('x-internal-token')
@@ -69,7 +74,11 @@ export async function handleFamilyOrderAction(
                     ? await deps.orders.authorizeCourseCredit(body)
                     : action === 'course-credit-authorization-revoke'
                       ? await deps.orders.revokeCourseCreditAuthorization(body)
-                      : null
+                      : action === 'recurring-riders'
+                        ? await deps.riders.list(body)
+                        : action === 'recurring-rider-leave'
+                          ? await deps.riders.leave(body)
+                          : null
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
     return json(result, 200, { 'cache-control': 'private, no-store' })
   } catch (error) {

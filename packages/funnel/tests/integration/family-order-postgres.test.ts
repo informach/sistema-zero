@@ -9,7 +9,7 @@ import {
   familyQuoteLibraryScope,
 } from '@sistemazero/core/family-commerce'
 import { FAMILY_BONUS_BASIS_KEYS } from '@sistemazero/core/referrals'
-import { eq, inArray, sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -25,6 +25,7 @@ import {
   orderCycles,
   orderFundings,
   purchasedComponents,
+  recurringRiders,
   schema,
 } from '../../src/db/schema'
 import { createGatewayClient } from '../../src/lib/gateway-client'
@@ -42,7 +43,13 @@ import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
+  type RecurringAmountResult,
 } from '../../src/server/family-order/ports'
+import { createRecurringRiderStore } from '../../src/server/family-order/recurring-rider-store'
+import {
+  createRecurringRiders,
+  recurringItemName,
+} from '../../src/server/family-order/recurring-riders'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
@@ -52,6 +59,7 @@ import {
   acceptancesFor,
   CARD,
   COURSE_PAYMENT_ID,
+  cotermQuote,
   courseCreditFacts,
   familyQuote,
   inMemoryCredits,
@@ -61,6 +69,7 @@ import {
   PAYER,
   paymentEvents,
   pendingStageDoubles,
+  QUOTED_AT,
   recordingPayments,
   verifiedPeriod,
 } from '../fixtures/family-order'
@@ -70,6 +79,14 @@ const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
 if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !url)
   throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL obrigatória nesta bateria.')
 const TOKEN = 'funnel-internal-token-p105'
+const NO_RIDERS = {
+  list: async () => {
+    throw new Error('as extras na mensalidade não entram neste teste')
+  },
+  leave: async () => {
+    throw new Error('as extras na mensalidade não entram neste teste')
+  },
+}
 const PAID_AT = '2026-12-01T12:05:00.000Z'
 /** Período explicitamente conferido pelo produtor de teste; o consumidor não o calcula. */
 const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
@@ -1387,7 +1404,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           body: JSON.stringify(body),
         }),
         'attention',
-        { internalToken: TOKEN, orders: ctx.service },
+        { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
       )
       expect(response.status).toBe(422)
     }
@@ -1421,7 +1438,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
             body: JSON.stringify({ limit: 100, ...(after ? { after } : {}) }),
           }),
           'attention',
-          { internalToken: TOKEN, orders: ctx.service },
+          { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
         )
         expect(response.status).toBe(200)
         expect(response.headers.get('cache-control')).toBe('private, no-store')
@@ -2401,7 +2418,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
             body: JSON.stringify(body),
           }),
           action,
-          { internalToken: TOKEN, orders: ctx.service },
+          { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
         )
       const listed = await call('course-credit-authorizations', { accountId: owner })
       expect(listed.status).toBe(200)
@@ -2433,4 +2450,278 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(calls)
     })
   })
+
+  /**
+   * Base MENSAL entregue e `extras` crianças extras coterminais (cada uma num pedido da mesma
+   * família) pagas e entregues. A extra termina onde a mensalidade de janeiro começa.
+   */
+  async function riderFamily(extras: number) {
+    const ctx = setup([MONTHLY_PLAN])
+    const base = await ctx.create()
+    now = new Date('2026-12-01T12:06:00.000Z')
+    expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+    expect((await ctx.status(base.orderId)).state).toBe('fulfilled')
+    const [baseOperation] = await operationsOf(base.orderId)
+    if (baseOperation?.receipt?.status !== 'completed') throw new Error('Base não entregue.')
+    const source = baseOperation.receipt.source
+    const orders = []
+    for (let index = 0; index < extras; index += 1) {
+      ctx.requote(
+        [MONTHLY_EXTRA],
+        () =>
+          cotermQuote({
+            licenseId: source.id,
+            licenseVersion: source.version,
+            periodStart: QUOTED_AT,
+            periodEnd: JANUARY.period.startsAt,
+          }).quote,
+      )
+      const order = await ctx.create()
+      const payment = ctx.payments.created.find((item) => item.orderId === order.orderId)
+      if (!payment) throw new Error('Cobrança da extra ausente.')
+      now = new Date(now.getTime() + 60_000)
+      expect(
+        await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString())),
+      ).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const componentId = order.components[0]?.componentId
+      if (!componentId) throw new Error('Extra sem componente.')
+      orders.push({ orderId: order.orderId, componentId })
+    }
+    const [baseCharge] = await db
+      .select()
+      .from(orderCharges)
+      .where(eq(orderCharges.orderId, base.orderId))
+    if (!baseCharge) throw new Error('Cobrança da base ausente.')
+    /** Valor que o Payments diz que as próximas cobranças levam. */
+    let current = baseCharge.amountCents
+    let mode: 'confirm' | 'requested' = 'confirm'
+    const sent: { subscriptionId: string; key: string; amountCents: number; itemName: string }[] =
+      []
+    const riders = createRecurringRiders({
+      store: createRecurringRiderStore(db),
+      payments: {
+        async change(subscriptionId, command): Promise<RecurringAmountResult> {
+          sent.push({ subscriptionId, ...command })
+          const resolved = mode === 'confirm'
+          const receipt = {
+            subscriptionId,
+            key: command.key,
+            previousCents: current,
+            amountCents: command.amountCents,
+            state: resolved ? ('confirmed' as const) : ('requested' as const),
+            requestedAt: now.toISOString(),
+            resolvedAt: resolved ? now.toISOString() : null,
+            currentCents: resolved ? command.amountCents : current,
+          }
+          if (resolved) current = command.amountCents
+          return { kind: 'receipt', receipt }
+        },
+      },
+      family: ctx.stages.family,
+      clock: () => now,
+      log: () => {},
+    })
+    const rider = async (extra: { orderId: string; componentId: string }) => {
+      const [row] = await db
+        .select()
+        .from(recurringRiders)
+        .where(
+          and(
+            eq(recurringRiders.orderId, extra.orderId),
+            eq(recurringRiders.componentId, extra.componentId),
+          ),
+        )
+      if (!row) throw new Error('Extra sem linha na mensalidade.')
+      return row
+    }
+    const leave = (extra: { orderId: string; componentId: string }) =>
+      riders.leave({ accountId: ctx.accountId, familyId: ctx.stages.familyId, ...extra })
+    const later = (minutes: number) => {
+      now = new Date(now.getTime() + minutes * 60_000)
+    }
+    return {
+      ctx,
+      base,
+      baseCharge,
+      orders,
+      riders,
+      sent,
+      rider,
+      leave,
+      later,
+      setMode: (value: typeof mode) => {
+        mode = value
+      },
+    }
+  }
+
+  test('proposta Família: a extra entra na mensalidade, renova com a base e sai mantendo o pago', async () => {
+    const family = await riderFamily(2)
+    const { ctx, base, baseCharge, riders, sent, rider, later } = family
+    const [first, second] = family.orders
+    if (!first || !second) throw new Error('Extras ausentes.')
+    const firstRow = await rider(first)
+    expect(firstRow).toMatchObject({
+      state: 'joining',
+      baseOrderId: base.orderId,
+      baseChargeId: baseCharge.id,
+      monthlyCents: MONTHLY_EXTRA.cents,
+      joinedAt: null,
+    })
+    expect((await rider(second)).state).toBe('joining')
+
+    // Efí ainda sem o valor novo: só a primeira extra pede; a segunda espera a vez.
+    family.setMode('requested')
+    expect(await riders.cycle()).toBe(2)
+    const plan = baseCharge.amountCents
+    expect(sent).toEqual([
+      {
+        subscriptionId: baseCharge.subscriptionId as string,
+        key: `rider:${first.orderId}:${first.componentId}:join:0`,
+        amountCents: plan + MONTHLY_EXTRA.cents,
+        itemName: recurringItemName(1),
+      },
+    ])
+    expect((await rider(first)).pendingChange?.key).toBe(sent[0]?.key)
+    expect((await rider(second)).pendingChange).toBeNull()
+
+    // Confirmada pela mesma chave; a segunda soma sobre a primeira.
+    family.setMode('confirm')
+    later(6)
+    await riders.cycle()
+    const joinKey = sent[0]?.key as string
+    expect(sent.slice(1).map((item) => [item.key, item.amountCents, item.itemName])).toEqual([
+      [joinKey, plan + MONTHLY_EXTRA.cents, recurringItemName(1)],
+      [
+        `rider:${second.orderId}:${second.componentId}:join:0`,
+        plan + 2 * MONTHLY_EXTRA.cents,
+        recurringItemName(2),
+      ],
+    ])
+    const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
+    expect(listed.riders.map((item) => [item.orderId, item.state, item.coveredUntil])).toEqual([
+      [first.orderId, 'active', JANUARY.period.startsAt],
+      [second.orderId, 'active', JANUARY.period.startsAt],
+    ])
+    expect(listed.riders.every((item) => item.joinedAt === now.toISOString())).toBe(true)
+
+    // Janeiro pago com as duas na mensalidade: a base e cada extra ganham a geração do ciclo.
+    const { subscriptionId } = ctx.payments.subscription()
+    now = new Date('2027-01-01T12:03:00.000Z')
+    const january = randomUUID()
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(january, subscriptionId, '2027-01-01T12:02:00.000Z', JANUARY),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await generations(base.orderId)).toEqual(['1:completed', '2:completed'])
+    for (const extra of family.orders) {
+      expect(await generations(extra.orderId)).toEqual(['1:completed', '2:completed'])
+      const renewal = (await operationsOf(extra.orderId)).find((item) => item.generation === 2)
+      expect(renewal).toMatchObject({ cyclePaymentId: january, period: JANUARY.period })
+      const command = ctx.members.commands.find(
+        (item) => item.orderId === extra.orderId && item.generation === 2,
+      )
+      expect(command).toMatchObject({ fundedAt: JANUARY.period.startsAt, period: JANUARY.period })
+      expect(command?.component).toMatchObject({
+        netCents: MONTHLY_EXTRA.cents,
+        discountCents: 0,
+        duration: { endsAt: JANUARY.period.endsAt, parentContractVersion: 2 },
+        delivery: { parent: { kind: 'existing_family_license', expectedLicenseVersion: 2 } },
+      })
+    }
+
+    // Retirar a primeira: o valor baixa; o período pago (até fevereiro) continua.
+    later(1)
+    expect(await family.leave(first)).toMatchObject({
+      state: 'leaving',
+      coveredUntil: JANUARY.period.endsAt,
+    })
+    later(1)
+    await riders.cycle()
+    expect(sent.at(-1)).toMatchObject({
+      key: `rider:${first.orderId}:${first.componentId}:leave:1`,
+      amountCents: plan + MONTHLY_EXTRA.cents,
+      itemName: recurringItemName(1),
+    })
+    expect(await rider(first)).toMatchObject({ state: 'ended', leftAt: now })
+
+    // Fevereiro pago depois da saída: só a extra que ficou renova.
+    now = new Date('2027-02-01T12:03:00.000Z')
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-02-01T12:02:00.000Z',
+          FEBRUARY,
+        ),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await generations(first.orderId)).toEqual(['1:completed', '2:completed'])
+    expect(await generations(second.orderId)).toEqual(['1:completed', '2:completed', '3:completed'])
+
+    // A família cancela a mensalidade: a extra que ficou não renova nem muda valor.
+    later(5)
+    expect(await ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER'))).toBe(
+      200,
+    )
+    expect(await rider(second)).toMatchObject({
+      state: 'ended',
+      note: 'A assinatura da base não está mais ativa.',
+    })
+    const calls = sent.length
+    later(60)
+    expect(await riders.cycle()).toBe(0)
+    expect(sent).toHaveLength(calls)
+  }, 90_000)
+
+  test('proposta Família: base renovada antes de a extra entrar encerra a extra; retirar antes não muda a mensalidade', async () => {
+    const family = await riderFamily(2)
+    const { ctx, riders, sent, rider } = family
+    const [first, second] = family.orders
+    if (!first || !second) throw new Error('Extras ausentes.')
+
+    // Ainda fora da mensalidade e sem mudança pedida: só não entra.
+    expect(await family.leave(second)).toMatchObject({ state: 'ended', leftAt: now.toISOString() })
+
+    // A base renovou antes do pedido de valor novo: a extra termina com o período pago.
+    const { subscriptionId } = ctx.payments.subscription()
+    now = new Date('2027-01-01T12:03:00.000Z')
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-01-01T12:02:00.000Z',
+          JANUARY,
+        ),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await riders.cycle()).toBe(1)
+    expect(sent).toEqual([])
+    expect(await rider(first)).toMatchObject({ state: 'ended', joinedAt: null })
+    expect((await rider(first)).note).toContain('renovou antes')
+    expect(await generations(first.orderId)).toEqual(['1:completed'])
+
+    // Em conferência, a família não retira sozinha.
+    await db
+      .update(recurringRiders)
+      .set({ state: 'review', leftAt: null })
+      .where(
+        and(
+          eq(recurringRiders.orderId, first.orderId),
+          eq(recurringRiders.componentId, first.componentId),
+        ),
+      )
+    expect(await failure(family.leave(first))).toBeInstanceOf(FamilyOrderConflictError)
+    // De outra família, a extra não existe.
+    expect(
+      await failure(riders.leave({ accountId: ctx.accountId, familyId: randomUUID(), ...first })),
+    ).toBeInstanceOf(Error)
+  }, 90_000)
 })
