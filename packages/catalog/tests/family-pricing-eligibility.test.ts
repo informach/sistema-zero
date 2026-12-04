@@ -381,6 +381,69 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     expect(FamilyPricingQuoteSchema.safeParse(result).success).toBe(true)
   })
 
+  // Proposta Família, "Plano de 12 meses": aviso 30 e 7 dias antes do fim, com novo aceite.
+  test('renovação do plano de 12 meses: abre 30 dias antes, começa no fim e dura 12 meses', () => {
+    const ending = (renewed?: boolean) => {
+      const coverage = withBase(
+        'one_time',
+        '2025-12-20T15:00:00.000Z',
+        '2026-12-20T15:00:00.000Z',
+        2,
+      )
+      const plan = coverage.activeFamilyPlan
+      if (!plan?.base) throw new Error('Base ausente.')
+      return { ...coverage, activeFamilyPlan: { ...plan, base: { ...plan.base, renewed } } }
+    }
+    const result = quote(
+      [
+        ['familia-completa-12-meses-v2', 1],
+        ['perfil-extra-12-meses-v2', 3],
+      ],
+      ending(false),
+    )
+    const [base, extra] = result.components
+    expect(base?.renewsLicense).toEqual({
+      licenseId: '0b6f6d1e-6a43-4c58-9b8e-1f2a3c4d5e6f',
+      licenseVersion: 1,
+      startsAt: '2026-12-20T15:00:00.000Z',
+      endsAt: '2027-12-20T15:00:00.000Z',
+    })
+    // As extras do período atual terminam com ele: as três do carrinho entram no período novo
+    // pelo preço cheio, sem proporcionalidade.
+    expect(extra?.coTerm).toBeUndefined()
+    expect(result.snapshot.saleTotalCents).toBe(319000 + 3 * 53900)
+    expect(Date.parse(result.snapshot.expiresAt)).toBeLessThanOrEqual(
+      Date.parse('2026-12-20T15:00:00.000Z'),
+    )
+    expect(refusal(() => quote([['familia-completa-12-meses-v2', 1]], ending(true))).message).toBe(
+      'O próximo período do plano já está contratado.',
+    )
+    expect(refusal(() => quote([['familia-completa-12-meses-v2', 1]], ending())).message).toBe(
+      'O próximo período do plano já está contratado.',
+    )
+    expect(
+      refusal(() => quote([['familia-completa-mensal-v2', 1]], ending(false))).message,
+    ).toContain('troca de plano')
+    // Ainda longe do fim: a tela diz quando abre.
+    const early = withBase('one_time', '2026-05-30T03:00:00.000Z', '2027-05-30T03:00:00.000Z')
+    const earlyPlan = early.activeFamilyPlan
+    if (!earlyPlan?.base) throw new Error('Base ausente.')
+    const earlyBase = earlyPlan.base
+    expect(
+      refusal(() =>
+        quote([['familia-completa-12-meses-v2', 1]], {
+          ...early,
+          activeFamilyPlan: { ...earlyPlan, base: { ...earlyBase, renewed: false } },
+        }),
+      ).message,
+    ).toBe('A renovação do plano de 12 meses abre em 30/04/2027, 30 dias antes do fim.')
+    // A assinatura mensal não renova assim: continua sendo troca de plano.
+    const monthly = withBase('subscription', '2026-11-20T15:00:00.000Z', '2026-12-20T15:00:00.000Z')
+    expect(refusal(() => quote([['familia-completa-12-meses-v2', 1]], monthly)).message).toContain(
+      'troca de plano',
+    )
+  })
+
   test('biblioteca avulsa: cada licença atende dois perfis da família sem assinatura', () => {
     const family = { ...newFamily, admittedProfiles: 3 }
     const result = quote([[libraryCode(schoolLibrary, '12-meses'), 2]], family)

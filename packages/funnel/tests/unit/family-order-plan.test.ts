@@ -17,7 +17,9 @@ import {
 import { FamilyOrderValidationError } from '../../src/server/family-order/ports'
 import { readOrderSnapshot, snapshotSha256 } from '../../src/server/family-order/snapshot'
 import {
+  ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
+  ANNUAL_PLAN,
   acceptancesFor,
   familyQuote,
   MONTHLY_EXTRA,
@@ -154,6 +156,76 @@ describe('P1-05: regras do pedido familiar', () => {
     })
     expect(plan.operations).toMatchObject([
       { generation: 1, cyclePaymentId: null, period: { endsAt: base.periodEnd } },
+    ])
+  })
+
+  test('proposta Família: a renovação do plano de 12 meses começa no fim do atual e leva a extra junto', () => {
+    const original = familyQuote([ANNUAL_PLAN, ANNUAL_EXTRA])
+    const [plan, extra] = original.components
+    if (!plan || !extra) throw new Error('Componente ausente.')
+    const licenseId = randomUUID()
+    const END = '2026-12-20T15:00:00.000Z'
+    const NEXT_END = '2027-12-20T15:00:00.000Z'
+    const renewsLicense = { licenseId, licenseVersion: 2, startsAt: END, endsAt: NEXT_END }
+    const quote = FamilyPricingQuoteSchema.parse({
+      ...original,
+      eligibility: {
+        ...original.eligibility,
+        coverage: {
+          ...original.eligibility.coverage,
+          activeFamilyPlan: {
+            includesGame: true,
+            includesFreeTools: true,
+            includesDigitalCatalog: true,
+            base: {
+              licenseId,
+              licenseVersion: 2,
+              pricingMode: 'one_time',
+              periodStart: '2025-12-20T15:00:00.000Z',
+              periodEnd: END,
+              extraProfiles: 1,
+              renewed: false,
+            },
+          },
+          admittedProfiles: 3,
+        },
+      },
+      components: [{ ...plan, renewsLicense }, extra],
+    })
+    const built = buildFamilyOrder({
+      orderId: randomUUID(),
+      accountId: randomUUID(),
+      quote,
+      acceptances: acceptancesFor(quote),
+      libraryIds: {},
+      workshops: [],
+      creditCents: 0,
+      acceptedAt: '2026-12-01T12:02:00.000Z',
+    })
+    const [base, child] = built.snapshot.components
+    expect(base?.acquisition).toEqual({
+      kind: 'renew_license',
+      targetLicenseId: licenseId,
+      expectedLicenseVersion: 2,
+      acquiredStartsAt: END,
+      acquiredEndsAt: NEXT_END,
+    })
+    // A extra da renovação entra no período novo pelo preço cheio, sem proporcionalidade.
+    expect(child).toMatchObject({
+      netCents: ANNUAL_EXTRA.cents,
+      acquisition: { kind: 'scheduled_license', startsAt: END, endsAt: NEXT_END },
+      autoRenew: false,
+      billingAgreementRef: null,
+    })
+    // O período entregue é o da renovação, mesmo pago antes do fim do plano atual.
+    const planned = planOperations({
+      ...empty,
+      snapshot: built.snapshot,
+      components: [funded(base?.id as string), funded(child?.id as string)],
+    })
+    expect(planned.operations.map((item) => item.period)).toEqual([
+      { startsAt: END, endsAt: NEXT_END },
+      { startsAt: END, endsAt: NEXT_END },
     ])
   })
 

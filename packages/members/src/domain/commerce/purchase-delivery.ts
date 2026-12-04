@@ -132,6 +132,55 @@ function existingBaseTemplates(
   return templates
 }
 
+/**
+ * Base familiar que a renovação do plano de 12 meses continua (`renew_license`), lida sob a trava
+ * dela: a fonte, se algum período pago dela termina exatamente onde o novo começa, e quantas outras
+ * bases da mesma família já começam nesse instante.
+ */
+export type RenewedFamilyBase = Readonly<{
+  source: Readonly<{
+    version: number
+    state: string
+    beneficiaryKind: string
+    beneficiaryId: string
+  }> | null
+  endsWhereRenewalStarts: boolean
+  otherSuccessors: number
+}>
+
+/**
+ * Renovação com novo aceite (proposta Família, "Plano de 12 meses"): a base nova continua a cotada
+ * (mesma versão, confirmada, da mesma família), começa no fim de um período pago dela e ninguém
+ * renovou antes. Fora disso a entrega vai para revisão; `null` = pode entregar.
+ */
+export function renewalReview(
+  command: ComponentFulfillmentCommand,
+  renewed: RenewedFamilyBase | undefined,
+): ComponentFulfillmentReceipt | null {
+  const acquisition = command.component.acquisition
+  if (acquisition.kind !== 'renew_license') return null
+  const beneficiary = command.beneficiary
+  if (!isFamilyBaseDelivery(command.component.delivery) || beneficiary.kind !== 'family')
+    return needsReview(command, 'Só o plano principal da família renova outro plano.')
+  const source = renewed?.source
+  if (!renewed || !source) return needsReview(command, 'O plano renovado não foi encontrado.')
+  if (source.state !== 'confirmed' || source.version !== acquisition.expectedLicenseVersion)
+    return needsReview(
+      command,
+      'O plano renovado mudou desde a cotação; a entrega precisa de revisão.',
+    )
+  if (
+    source.beneficiaryKind !== 'family' ||
+    source.beneficiaryId.toLowerCase() !== beneficiary.familyId.toLowerCase()
+  )
+    return needsReview(command, 'O plano renovado é de outra família.')
+  if (!renewed.endsWhereRenewalStarts)
+    return needsReview(command, 'A renovação não começa no fim do período do plano renovado.')
+  if (renewed.otherSuccessors > 0)
+    return needsReview(command, 'O próximo período deste plano já foi contratado.')
+  return null
+}
+
 /** Only the acquired component supplies resources; pending workshops never become a broad grant. */
 export function purchaseDeliveryPlan(
   command: ComponentFulfillmentCommand,

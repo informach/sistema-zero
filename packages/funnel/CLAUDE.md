@@ -1,5 +1,15 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Pedido familiar: renovação do plano de 12 meses (proposta Família, 04/12/2026)
+
+`buildFamilyOrder` (`family-order/build-order.ts`, `acquisitionOf`): a base cotada com
+`renewsLicense` vira a aquisição `renew_license` (licença e versão renovadas, período novo da
+cotação) e cada criança extra da mesma cotação (sem `coTerm`) vira `scheduled_license` com o mesmo
+período; o resto continua `new_license`. Assim o pagamento antes do fim nunca adianta o período: o
+plano de entrega usa o período congelado. Os avisos D-30/D-7 ainda não saem do funil. Fixtures
+`ANNUAL_PLAN`/`ANNUAL_EXTRA`; teste: o caso "renovação do plano de 12 meses" em
+`tests/unit/family-order-plan.test.ts`.
+
 ## Pedido familiar: assinatura paga cancelada a pedido (proposta Família, 04/12/2026)
 
 `handleClosed` (`checkout-components.ts`) recebe do webhook o `cancellationOrigin` do

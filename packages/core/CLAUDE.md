@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/core
 
+## Renovação do plano de 12 meses com novo aceite (proposta Família, 04/12/2026)
+
+`family-commerce/family-quote.ts`: `familyAnnualRenewal(base, agora)` é a régua única da janela
+("Plano de 12 meses: aviso 30 e 7 dias antes do fim, com novo aceite para renovar"): `open`
+(`startsAt` = fim do período atual, `endsAt` = +`FAMILY_ANNUAL_RENEWAL_MONTHS` pelo calendário de
+São Paulo) a partir de 30 dias civis antes do fim (o maior aviso de `FAMILY_SUBSCRIPTION_RULES`) até
+o dia do fim; `not_yet` com `opensOn`; `not_annual` (mensal), `renewed` e `ended`.
+`FamilyPlanBaseSchema.renewed` é opcional e só `false` explícito abre a janela (documento antigo
+nunca renova no escuro). O componente da cotação ganhou `renewsLicense {licenseId, licenseVersion,
+startsAt, endsAt}`: só no `family_contract` de 12 meses (`one_time`, `fixed`), contra a base
+congelada na mesma cotação, com a janela aberta e as datas exatas. Numa cotação de renovação a
+criança extra NÃO leva `coTerm` (entra no período novo pelo preço cheio). O funil traduz para a
+aquisição `renew_license` que o contrato do pedido já tinha. Teste: `tests/family-annual-renewal.test.ts`.
+
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
 `family-commerce/subscription-rules.ts`: `FamilyPauseReminderDays` (30 | 60),

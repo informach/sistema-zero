@@ -4,7 +4,8 @@ import {
   FamilyQuoteCoverageSchema,
   FamilyQuoteLibrarySelectionSchema,
 } from '@sistemazero/core/family-commerce'
-import { and, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import { type GrantEvidence, GrantEvidenceSchema } from '../../../domain/access-rights/access-facts'
 import { classifyLegacyRight } from '../../../domain/access-rights/legacy-coverage'
@@ -31,6 +32,8 @@ type CoverageTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
  * base vigente na mesma família também responde `null` (a cotação recusa o extra em vez de
  * escolher uma). Mesma transação e snapshot das concessões.
  */
+const currentBase = alias(accessGrantSources, 'current_base')
+
 async function currentPlanBase(
   tx: CoverageTransaction,
   plans: readonly (readonly ReturnType<typeof AccessGrantSchema.parse>[])[],
@@ -74,6 +77,37 @@ async function currentPlanBase(
       ),
     )
     .where(and(current, eq(purchaseSourcePeriods.baseSourceId, row.sourceId)))
+  // Renovação do plano de 12 meses já contratada: outra base confirmada da mesma família começa
+  // exatamente no fim desta (o período novo de `renew_license`).
+  const [successor] = await tx
+    .select({ sourceId: purchaseSourcePeriods.sourceId })
+    .from(purchaseSourcePeriods)
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, purchaseSourcePeriods.sourceKind),
+        eq(accessGrantSources.id, purchaseSourcePeriods.sourceId),
+        eq(accessGrantSources.state, 'confirmed'),
+      ),
+    )
+    .innerJoin(
+      currentBase,
+      and(
+        eq(currentBase.kind, 'purchase'),
+        eq(currentBase.id, row.sourceId),
+        eq(currentBase.beneficiaryKind, accessGrantSources.beneficiaryKind),
+        eq(currentBase.beneficiaryId, accessGrantSources.beneficiaryId),
+      ),
+    )
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        isNull(purchaseSourcePeriods.baseSourceId),
+        eq(purchaseSourcePeriods.periodStartsAt, row.periodEndsAt),
+        ne(purchaseSourcePeriods.sourceId, row.sourceId),
+      ),
+    )
+    .limit(1)
   return {
     licenseId: row.sourceId,
     licenseVersion,
@@ -81,6 +115,7 @@ async function currentPlanBase(
     periodStart: row.periodStartsAt.toISOString(),
     periodEnd: row.periodEndsAt.toISOString(),
     extraProfiles: Number(extras?.total ?? 0),
+    renewed: successor !== undefined,
   }
 }
 

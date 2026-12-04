@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Renovação do plano de 12 meses na cotação (proposta Família, 04/12/2026)
+
+`family-quote-eligibility.ts` (`renewalIneligibility`): com uma base vigente, o pacote só passa
+quando é a renovação do plano de 12 meses (base `one_time`, carrinho com a base de 12 meses) e a
+janela do core (`familyAnnualRenewal`) está aberta; senão recusa com a frase do caso (troca de
+plano tem fluxo próprio, a data em que a renovação abre, já renovado, período terminado). Na
+renovação as extras do período atual não contam no teto e as novas não têm proporcionalidade.
+`buildFamilyQuote` (`family-price-revision.ts`) põe `renewsLicense` na base e limita o `expiresAt`
+ao início do período novo. Teste: "renovação do plano de 12 meses…" em
+`tests/family-pricing-eligibility.test.ts`.
+
 ## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
 
 `tests/family-pricing-eligibility.test.ts` compara `grace`, `pause_reminder_days`,

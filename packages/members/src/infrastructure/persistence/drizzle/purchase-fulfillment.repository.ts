@@ -12,7 +12,7 @@ import {
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import {
@@ -23,6 +23,8 @@ import {
   purchaseDeliveryPlan,
   purchaseSourceId,
   purchaseSourceTerm,
+  type RenewedFamilyBase,
+  renewalReview,
 } from '../../../domain/commerce/purchase-delivery'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { PurchaseFulfillment } from '../../../domain/ports/purchase-fulfillment.port'
@@ -90,6 +92,71 @@ async function recordPurchaseSourcePeriod(
     throw new EntitlementConflictError(
       'Período já registrado com outro conteúdo; revisão necessária.',
     )
+}
+
+/**
+ * Renovação do plano de 12 meses: trava a base renovada (antes da própria fonte, como a criança
+ * extra) e lê no mesmo snapshot a fonte, o período que termina onde o novo começa e as outras
+ * bases da família que já começam ali. Duas renovações da mesma base entram uma de cada vez.
+ */
+async function readRenewedFamilyBase(
+  tx: AccessSourceTransaction,
+  command: ComponentFulfillmentCommand,
+): Promise<RenewedFamilyBase | undefined> {
+  const acquisition = command.component.acquisition
+  if (acquisition.kind !== 'renew_license' || command.beneficiary.kind !== 'family')
+    return undefined
+  const baseId = acquisition.targetLicenseId
+  await lockSource(tx, { kind: 'purchase', id: baseId })
+  const [source] = await tx
+    .select()
+    .from(accessGrantSources)
+    .where(and(eq(accessGrantSources.kind, 'purchase'), eq(accessGrantSources.id, baseId)))
+  if (!source) return { source: null, endsWhereRenewalStarts: false, otherSuccessors: 0 }
+  const startsAt = new Date(acquisition.acquiredStartsAt)
+  const [ending] = await tx
+    .select({ sourceId: purchaseSourcePeriods.sourceId })
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        eq(purchaseSourcePeriods.sourceId, baseId),
+        isNull(purchaseSourcePeriods.baseSourceId),
+        eq(purchaseSourcePeriods.periodEndsAt, startsAt),
+      ),
+    )
+    .limit(1)
+  const [successors] = await tx
+    .select({ total: sql<number>`count(*)::int` })
+    .from(purchaseSourcePeriods)
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, purchaseSourcePeriods.sourceKind),
+        eq(accessGrantSources.id, purchaseSourcePeriods.sourceId),
+        eq(accessGrantSources.state, 'confirmed'),
+      ),
+    )
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        isNull(purchaseSourcePeriods.baseSourceId),
+        eq(purchaseSourcePeriods.periodStartsAt, startsAt),
+        ne(purchaseSourcePeriods.sourceId, purchaseSourceId(command.orderId, command.componentId)),
+        eq(accessGrantSources.beneficiaryKind, 'family'),
+        eq(accessGrantSources.beneficiaryId, command.beneficiary.familyId),
+      ),
+    )
+  return {
+    source: {
+      version: source.version,
+      state: source.state,
+      beneficiaryKind: source.beneficiaryKind,
+      beneficiaryId: source.beneficiaryId,
+    },
+    endsWhereRenewalStarts: ending !== undefined,
+    otherSuccessors: Number(successors?.total ?? 0),
+  }
 }
 
 /**
@@ -322,6 +389,8 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         ComponentFulfillmentReceiptSchema,
       )
       if (prior) return prior
+      const renewal = renewalReview(command, await readRenewedFamilyBase(tx, command))
+      if (renewal) return renewal
       const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command))
       if (plan.status !== 'ready') return plan
       await lockSource(tx, plan.source)

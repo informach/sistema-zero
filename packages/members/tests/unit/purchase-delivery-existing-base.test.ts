@@ -12,6 +12,8 @@ import {
   purchaseDeliveryPlan,
   purchaseSourceId,
   purchaseSourceTerm,
+  type RenewedFamilyBase,
+  renewalReview,
 } from '../../src/domain/commerce/purchase-delivery'
 
 /**
@@ -272,5 +274,87 @@ describe('proposta Família: cancelar o mensal a pedido, acesso até o fim pago'
         paidEnd,
       ),
     ).toBeNull()
+  })
+})
+
+// Proposta Família, "Plano de 12 meses": novo aceite para renovar; o período novo começa no fim do
+// atual. A entrega confere a base renovada sob a trava dela.
+describe('proposta Família: renovação do plano de 12 meses', () => {
+  const renewStart = '2027-01-15T15:00:00.000Z'
+  const renewEnd = '2028-01-15T15:00:00.000Z'
+  function renewal() {
+    const item = PurchasedOfferComponentSchema.parse({
+      ...extra(),
+      description: 'Assinatura familiar por 12 meses',
+      grossCents: 319000,
+      discountCents: 0,
+      netCents: 319000,
+      delivery: {
+        kind: 'resource_access',
+        resources: [
+          { kind: 'digital_catalog', audience: 'family' },
+          { kind: 'journey', audience: 'kids' },
+        ],
+        actions: ['read', 'start'],
+        profileCapacity: 2,
+      },
+      acquisition: {
+        kind: 'renew_license',
+        targetLicenseId: baseId,
+        expectedLicenseVersion: 2,
+        acquiredStartsAt: renewStart,
+        acquiredEndsAt: renewEnd,
+      },
+      duration: { kind: 'calendar_months', months: 12 },
+    })
+    return { ...command(item), fundedAt: start, period: { startsAt: renewStart, endsAt: renewEnd } }
+  }
+  const source = {
+    version: 2,
+    state: 'confirmed',
+    beneficiaryKind: 'family',
+    beneficiaryId: familyId,
+  }
+  const renewed: RenewedFamilyBase = {
+    source,
+    endsWhereRenewalStarts: true,
+    otherSuccessors: 0,
+  }
+
+  test('continua a base cotada e grava o período novo, do fim dela por mais 12 meses', () => {
+    const delivered = renewal()
+    expect(renewalReview(delivered, renewed)).toBeNull()
+    const plan = purchaseDeliveryPlan(delivered)
+    if (plan.status !== 'ready') throw new Error(`Plano não pronto: ${JSON.stringify(plan)}`)
+    expect(plan.grants.map((grant) => [grant.startsAt, grant.endsAt])).toEqual([
+      [renewStart, renewEnd],
+      [renewStart, renewEnd],
+    ])
+    expect(purchaseSourceTerm(delivered, plan.source.id)).toMatchObject({
+      periodStartsAt: renewStart,
+      periodEndsAt: renewEnd,
+      pricingMode: 'one_time',
+      baseSourceId: null,
+    })
+  })
+
+  test('base mudada, de outra família, fora do fim do período ou já renovada vai para revisão', () => {
+    const reason = (value: RenewedFamilyBase | undefined) => {
+      const review = renewalReview(renewal(), value)
+      return review?.status === 'needs_review' ? review.reason : null
+    }
+    expect(reason(undefined)).toContain('não foi encontrado')
+    expect(reason({ ...renewed, source: null })).toContain('não foi encontrado')
+    expect(reason({ ...renewed, source: { ...source, version: 3 } })).toContain('mudou')
+    expect(reason({ ...renewed, source: { ...source, state: 'revoked' } })).toContain('mudou')
+    expect(reason({ ...renewed, source: { ...source, beneficiaryId: randomUUID() } })).toContain(
+      'outra família',
+    )
+    expect(reason({ ...renewed, endsWhereRenewalStarts: false })).toContain('não começa no fim')
+    expect(reason({ ...renewed, otherSuccessors: 1 })).toContain('já foi contratado')
+  })
+
+  test('compra que não renova não passa pela conferência', () => {
+    expect(renewalReview(command(), undefined)).toBeNull()
   })
 })

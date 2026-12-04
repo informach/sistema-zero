@@ -196,6 +196,21 @@ export const MONTHLY_EXTRA: Item = {
   terms: terms('perfil-extra'),
 }
 
+export const ANNUAL_PLAN: Item = {
+  ...MONTHLY_PLAN,
+  description: 'Família completa por 12 meses',
+  cents: 319000,
+  monthly: false,
+  months: 12,
+}
+export const ANNUAL_EXTRA: Item = {
+  ...MONTHLY_EXTRA,
+  description: 'Perfil extra por 12 meses',
+  cents: 53900,
+  monthly: false,
+  months: 12,
+}
+
 /** Cotação reservada como o Catalog (P1-04) a devolve, validada pelo schema do Core. */
 export function familyQuote(items: readonly Item[]): FamilyPricingQuote {
   const components = items.map((item) => ({ ...item, componentId: randomUUID() }))

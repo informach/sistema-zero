@@ -8,6 +8,7 @@ import {
   type FamilyPricingQuote,
   FamilyPricingQuoteSchema,
   FamilyQuoteCoverageSchema,
+  familyAnnualRenewal,
   prorateByRemainingDays,
 } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -162,6 +163,9 @@ export function buildFamilyQuote(
     { now: options.now, maxCoverageAgeSeconds: options.ttlSeconds },
   )
   if (ineligible !== null) throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', ineligible)
+  const renewing =
+    parsed.coverage.activeFamilyPlan !== null &&
+    revisions.some((revision) => revision.draft.benefits.familyProfileCapacity > 0)
   let expiresAt = options.now.getTime() + options.ttlSeconds * 1_000
   if (options.availabilityEndsAt !== null)
     expiresAt = Math.min(expiresAt, Date.parse(InstantSchema.parse(options.availabilityEndsAt)))
@@ -186,8 +190,21 @@ export function buildFamilyQuote(
     // Criança extra numa base vigente: termina com a base e paga só os dias que faltam do
     // período cheio de referência. O preço cheio fica como bruto; a diferença, como desconto.
     const planBase = parsed.coverage.activeFamilyPlan?.base ?? null
+    // Renovação do plano de 12 meses (a elegibilidade já conferiu a janela): a base nova começa no
+    // fim da vigente; as extras do carrinho entram no período novo, sem proporcionalidade.
+    const renewal = renewing && planBase ? familyAnnualRenewal(planBase, options.now) : null
+    const renewsLicense =
+      draft.benefits.familyProfileCapacity > 0 && planBase && renewal?.state === 'open'
+        ? {
+            licenseId: planBase.licenseId,
+            licenseVersion: planBase.licenseVersion,
+            startsAt: renewal.startsAt,
+            endsAt: renewal.endsAt,
+          }
+        : null
+    if (renewsLicense) expiresAt = Math.min(expiresAt, Date.parse(renewsLicense.startsAt))
     const coTerm =
-      draft.schedule.unit === 'additional_profile' && planBase
+      draft.schedule.unit === 'additional_profile' && planBase && !renewing
         ? {
             licenseId: planBase.licenseId,
             licenseVersion: planBase.licenseVersion,
@@ -220,6 +237,7 @@ export function buildFamilyQuote(
       unit: draft.schedule.unit,
       quantity: item.quantity,
       ...(coTerm ? { coTerm } : {}),
+      ...(renewsLicense ? { renewsLicense } : {}),
       pricingMode: draft.pricingMode,
       billingIntervalMonths: draft.billingIntervalMonths,
       accessPolicy: draft.accessPolicy,

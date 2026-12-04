@@ -2,9 +2,11 @@ import { z } from 'zod'
 import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { addSaoPauloCalendarMonths, saoPauloDayKey } from '../time/sao-paulo'
 import { type FamilyOfferBenefits, FamilyOfferBenefitsSchema } from './benefits'
 import { type PriceUnit, PriceUnitSchema, PricingQuoteSnapshotSchema } from './pricing'
-import { ProrationMemorySchema } from './proration'
+import { contractDaysBetween, ProrationMemorySchema } from './proration'
+import { FAMILY_SUBSCRIPTION_RULES } from './subscription-rules'
 
 export const CommercialTermsSchema = z
   .strictObject({
@@ -39,6 +41,11 @@ export const FamilyPlanBaseSchema = z
     periodEnd: InstantSchema,
     /** Crianças extras já ligadas a esta base no período atual. */
     extraProfiles: profileCount,
+    /**
+     * O período seguinte desta base já foi contratado (renovação do plano de 12 meses com novo
+     * aceite). Ausente nos documentos antigos: quem renova exige `false` explícito.
+     */
+    renewed: z.boolean().optional(),
   })
   .refine(
     (base) => Date.parse(base.periodEnd) > Date.parse(base.periodStart),
@@ -207,6 +214,19 @@ export const FamilyPricingQuoteSchema = z
               })
               .readonly()
               .optional(),
+            /**
+             * Renovação do plano de 12 meses com novo aceite (proposta Família): a nova base
+             * começa exatamente no fim da base vigente e dura 12 meses.
+             */
+            renewsLicense: z
+              .strictObject({
+                licenseId: IdentityUuidSchema,
+                licenseVersion: VersionSchema,
+                startsAt: InstantSchema,
+                endsAt: InstantSchema,
+              })
+              .readonly()
+              .optional(),
             pricingMode: z.enum(['one_time', 'subscription']),
             billingIntervalMonths: z.literal(1).nullable(),
             accessPolicy: z
@@ -252,7 +272,15 @@ export const FamilyPricingQuoteSchema = z
         path: ['eligibility'],
         message: 'Cobertura posterior à emissão da cotação.',
       })
+    const renewing = quote.components.some((component) => component.renewsLicense)
     for (const component of quote.components) {
+      const renewalIssue = renewalProblem(
+        component,
+        quote.eligibility.coverage,
+        quote.snapshot.quotedAt,
+      )
+      if (renewalIssue)
+        ctx.addIssue({ code: 'custom', path: ['components'], message: renewalIssue })
       if (component.libraryBinding && component.libraryBinding.slug !== component.benefits.library)
         ctx.addIssue({
           code: 'custom',
@@ -306,6 +334,7 @@ export const FamilyPricingQuoteSchema = z
         lines.get(component.componentId),
         quote.eligibility.coverage,
         quote.snapshot.quotedAt,
+        renewing,
       )
       if (coTermIssue) ctx.addIssue({ code: 'custom', path: ['components'], message: coTermIssue })
     }
@@ -336,9 +365,13 @@ function coTermProblem(
   line: QuoteLine | undefined,
   coverage: FamilyQuoteCoverage,
   quotedAt: string,
+  renewing: boolean,
 ): string | null {
   const plan = coverage.activeFamilyPlan
   const coTerm = component.coTerm
+  // Na renovação, a criança extra entra no período novo junto com a nova base do carrinho.
+  if (renewing)
+    return coTerm ? 'Na renovação, a criança extra acompanha o novo período da base.' : null
   if (!coTerm)
     return component.unit === 'additional_profile' && plan
       ? 'Criança extra em plano vigente precisa terminar junto com a base.'
@@ -362,6 +395,81 @@ function coTermProblem(
     line.discountCents !== line.grossCents - line.netCents
   )
     return 'Valor proporcional divergente da memória de cálculo.'
+  return null
+}
+
+/** Meses do plano de 12 meses que a renovação compra. */
+export const FAMILY_ANNUAL_RENEWAL_MONTHS = 12
+
+export type FamilyAnnualRenewal =
+  | Readonly<{ state: 'open'; startsAt: string; endsAt: string }>
+  /** `opensOn`: o dia civil de São Paulo (AAAA-MM-DD) em que a renovação abre. */
+  | Readonly<{ state: 'not_yet'; opensOn: string }>
+  | Readonly<{ state: 'not_annual' | 'renewed' | 'ended' }>
+
+/**
+ * Renovação do plano de 12 meses (proposta Família: "aviso 30 e 7 dias antes do fim, com novo
+ * aceite para renovar"). Abre no primeiro aviso (`annualNoticeDays`, 30 dias civis de São Paulo
+ * antes do fim) e fecha no dia do fim. O período novo começa no fim do atual e dura 12 meses;
+ * nada renova sozinho. Régua única do Catalog (cotar), do Core (validar) e das telas.
+ */
+export function familyAnnualRenewal(base: FamilyPlanBase, now: Date | string): FamilyAnnualRenewal {
+  if (base.pricingMode !== 'one_time') return { state: 'not_annual' }
+  if (base.renewed !== false) return { state: 'renewed' }
+  const nowIso = typeof now === 'string' ? now : now.toISOString()
+  const days = contractDaysBetween(nowIso, base.periodEnd)
+  if (days === 0 || Date.parse(nowIso) >= Date.parse(base.periodEnd)) return { state: 'ended' }
+  const window = Math.max(...FAMILY_SUBSCRIPTION_RULES.annualNoticeDays)
+  if (days > window) {
+    const [year, month, day] = saoPauloDayKey(new Date(base.periodEnd)).split('-').map(Number)
+    const opens = new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, (day ?? 1) - window))
+    return { state: 'not_yet', opensOn: opens.toISOString().slice(0, 10) }
+  }
+  return {
+    state: 'open',
+    startsAt: new Date(base.periodEnd).toISOString(),
+    endsAt: addSaoPauloCalendarMonths(
+      new Date(base.periodEnd),
+      FAMILY_ANNUAL_RENEWAL_MONTHS,
+    ).toISOString(),
+  }
+}
+
+type RenewalCandidate = Readonly<{
+  unit: PriceUnit
+  pricingMode: 'one_time' | 'subscription'
+  accessPolicy: Readonly<{ mode: 'billing_cycle' } | { mode: 'fixed'; months: 6 | 12 }>
+  renewsLicense?:
+    | Readonly<{ licenseId: string; licenseVersion: number; startsAt: string; endsAt: string }>
+    | undefined
+}>
+
+/** A renovação só existe na base de 12 meses, sobre a base congelada e na janela da régua. */
+function renewalProblem(
+  component: RenewalCandidate,
+  coverage: FamilyQuoteCoverage,
+  quotedAt: string,
+): string | null {
+  const renews = component.renewsLicense
+  if (!renews) return null
+  const base = coverage.activeFamilyPlan?.base
+  if (
+    component.unit !== 'family_contract' ||
+    component.pricingMode !== 'one_time' ||
+    component.accessPolicy.mode !== 'fixed' ||
+    component.accessPolicy.months !== FAMILY_ANNUAL_RENEWAL_MONTHS ||
+    !base ||
+    base.licenseId !== renews.licenseId ||
+    base.licenseVersion !== renews.licenseVersion
+  )
+    return 'Só o plano de 12 meses vigente renova com novo aceite.'
+  const window = familyAnnualRenewal(base, quotedAt)
+  if (
+    window.state !== 'open' ||
+    Date.parse(window.startsAt) !== Date.parse(renews.startsAt) ||
+    Date.parse(window.endsAt) !== Date.parse(renews.endsAt)
+  )
+    return 'Renovação fora da janela ou do período do plano atual.'
   return null
 }
 

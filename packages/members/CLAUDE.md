@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Renovação do plano de 12 meses: entrega e cobertura (proposta Família, 04/12/2026)
+
+- Cobertura (`family-commerce-coverage.repository.ts`, `currentPlanBase`): `base.renewed` = existe
+  um período de base confirmado da mesma família começando no fim do atual (outra fonte). É o que
+  fecha a janela de renovação na cotação.
+- Entrega (`purchase-fulfillment.repository.ts`): componente com aquisição `renew_license` passa por
+  `readRenewedFamilyBase` (trava a fonte renovada, confere o período que termina no início pedido e
+  conta outros sucessores) e por `renewalReview` (`domain/commerce/purchase-delivery.ts`) antes do
+  plano de entrega: só o plano principal renova, a fonte existe, na mesma versão e família, o início
+  é o fim dela e não há outra renovação; qualquer falha vira `needs_review` com o motivo. A entrega
+  grava o período [fim atual, fim + 12 meses] como uma base nova (o replay é idempotente).
+- Testes: o bloco "renovação do plano de 12 meses" de `tests/unit/purchase-delivery-existing-base.test.ts`
+  e o caso real de `tests/db/commerce-fulfillment.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Cancelar o mensal a pedido: acesso até o fim pago (proposta Família, 04/12/2026)
 
 `POST /members/internal/commerce/subscription-ends` (mesma guarda da entrega: funil pelo Gateway,

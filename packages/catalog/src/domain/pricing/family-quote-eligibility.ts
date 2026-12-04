@@ -1,7 +1,9 @@
 import {
   contractDaysBetween,
+  FAMILY_ANNUAL_RENEWAL_MONTHS,
   FAMILY_COVERAGE_CLOCK_SKEW_SECONDS,
   type FamilyQuoteCoverage,
+  familyAnnualRenewal,
 } from '@sistemazero/core/family-commerce'
 import { type FamilyDraftOffer, familyPricingSource } from './pricing-table'
 
@@ -41,6 +43,40 @@ function resourceOf(draft: FamilyDraftOffer) {
 }
 
 /**
+ * Plano no carrinho com plano vigente: só a renovação do plano de 12 meses, com novo aceite, na
+ * janela da régua do Core (`familyAnnualRenewal`). Trocar de plano continua tendo fluxo próprio.
+ */
+function renewalIneligibility(
+  draft: FamilyDraftOffer,
+  planBase: NonNullable<FamilyQuoteCoverage['activeFamilyPlan']>['base'] | null,
+  now: Date,
+): string | null {
+  if (!planBase || planBase.pricingMode !== 'one_time')
+    return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
+  if (
+    draft.pricingMode !== 'one_time' ||
+    draft.accessPolicy.mode !== 'fixed' ||
+    draft.accessPolicy.months !== FAMILY_ANNUAL_RENEWAL_MONTHS
+  )
+    return 'O plano de 12 meses renova com outro plano de 12 meses; a troca de plano tem fluxo próprio.'
+  const renewal = familyAnnualRenewal(planBase, now)
+  switch (renewal.state) {
+    case 'open':
+      return null
+    case 'not_yet': {
+      const [year, month, day] = renewal.opensOn.split('-')
+      return `A renovação do plano de 12 meses abre em ${day}/${month}/${year}, 30 dias antes do fim.`
+    }
+    case 'renewed':
+      return 'O próximo período do plano já está contratado.'
+    case 'ended':
+      return 'O período do plano atual terminou; faça uma nova contratação.'
+    default:
+      return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
+  }
+}
+
+/**
  * Regras de cotação familiar (política `family-quote-eligibility-v1`). Devolve o motivo
  * da recusa, em linguagem de responsável, ou `null` quando a seleção pode ser cotada.
  * Continuidade/renovação explícita de licença e escolha tardia de perfis são da P1-05. As crianças
@@ -64,12 +100,17 @@ export function familyQuoteIneligibility(
   // Quantidade e unicidade do plano base são validadas antes, na estrutura da cotação.
   const base = items.find((item) => item.draft.benefits.familyProfileCapacity > 0)?.draft ?? null
   const plan = coverage.activeFamilyPlan
-  if (base && plan) return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
+  const renewing = base !== null && plan !== null
+  if (renewing) {
+    const refusal = renewalIneligibility(base, plan.base ?? null, options.now)
+    if (refusal) return refusal
+  }
   for (const { draft } of items) {
     if (draft.schedule.unit !== 'additional_profile') continue
     // Criança extra num plano vigente entra no contrato da base, com o mesmo término e o valor
-    // proporcional aos dias que faltam (proposta Família). Só a compra direta tem base.
-    if (plan) {
+    // proporcional aos dias que faltam (proposta Família). Só a compra direta tem base. Na
+    // renovação, ela entra no período novo junto com a base do carrinho.
+    if (plan && !renewing) {
       if (!plan.base)
         return 'O plano atual da família não recebe criança extra por aqui; fale com a equipe.'
       if (draft.pricingMode !== plan.base.pricingMode)
@@ -86,7 +127,8 @@ export function familyQuoteIneligibility(
     (sum, item) => sum + item.draft.benefits.additionalProfileCapacity * item.quantity,
     0,
   )
-  if ((plan?.base?.extraProfiles ?? 0) + cartExtras > extraProfileLimit())
+  // As extras do período atual terminam com ele; na renovação só contam as do carrinho.
+  if ((renewing ? 0 : (plan?.base?.extraProfiles ?? 0)) + cartExtras > extraProfileLimit())
     return `A assinatura aceita até ${extraProfileLimit()} crianças extras.`
   const profiles =
     Math.max(coverage.admittedProfiles, base?.benefits.familyProfileCapacity ?? 0) + cartExtras

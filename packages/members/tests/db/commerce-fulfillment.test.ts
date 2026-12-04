@@ -798,6 +798,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         periodStart: fundedAt,
         periodEnd: '2027-01-01T12:05:00.000Z',
         extraProfiles: 2,
+        renewed: false,
       })
       // Na carência o plano continua (não abre uma segunda base), mas o período pago acabou: não
       // há base para cotar a criança extra.
@@ -1070,6 +1071,100 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .from(purchaseSourcePeriods)
           .where(eq(purchaseSourcePeriods.operationId, single.operationId)),
       ).toHaveLength(0)
+    }, 30_000)
+    test('proposta Família: renovação do plano de 12 meses começa no fim do atual, uma vez só', async () => {
+      const annual = (patch: Partial<ComponentInput> = {}) =>
+        component({
+          description: 'Assinatura familiar por 12 meses',
+          duration: { kind: 'calendar_months', months: 12 },
+          billingAgreementRef: null,
+          autoRenew: false,
+          ...patch,
+        })
+      const currentEnd = '2027-12-01T12:05:00.000Z'
+      const nextEnd = '2028-12-01T12:05:00.000Z'
+      const first = annual()
+      const current = command(first, { period: { startsAt: fundedAt, endsAt: currentEnd } })
+      if (current.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(current)
+      const currentId = purchaseSourceId(current.orderId, first.id)
+      const renewing = (patch: { version?: number; startsAt?: string } = {}) => {
+        const startsAt = patch.startsAt ?? currentEnd
+        const endsAt = patch.startsAt ? '2028-11-01T12:05:00.000Z' : nextEnd
+        const item = annual({
+          acquisition: {
+            kind: 'renew_license',
+            targetLicenseId: currentId,
+            expectedLicenseVersion: patch.version ?? 1,
+            acquiredStartsAt: startsAt,
+            acquiredEndsAt: endsAt,
+          },
+        })
+        return {
+          item,
+          command: command(item, {
+            beneficiary: current.beneficiary,
+            fundedAt: '2027-11-10T12:00:00.000Z',
+            period: { startsAt, endsAt },
+          }),
+        }
+      }
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const scope = {
+        familyId: current.beneficiary.familyId,
+        familyVersion: 1,
+        legacyAccountIds: [],
+        profileIds: [],
+      }
+      const before = await coverage.read(scope, new Date('2027-11-10T12:00:00.000Z'), () => {})
+      expect(before.activeFamilyPlan?.base).toMatchObject({ licenseId: currentId, renewed: false })
+
+      // Outra família, outra versão ou um início que não é o fim do período: revisão, nada entregue.
+      const stranger = renewing()
+      expect(
+        await service.fulfill({
+          ...stranger.command,
+          beneficiary: { kind: 'family', familyId: randomUUID() },
+        }),
+      ).toMatchObject({ status: 'needs_review', reason: 'O plano renovado é de outra família.' })
+      expect(await service.fulfill(renewing({ version: 2 }).command)).toMatchObject({
+        status: 'needs_review',
+        reason: 'O plano renovado mudou desde a cotação; a entrega precisa de revisão.',
+      })
+      expect(
+        await service.fulfill(renewing({ startsAt: '2027-11-01T12:05:00.000Z' }).command),
+      ).toMatchObject({
+        status: 'needs_review',
+        reason: 'A renovação não começa no fim do período do plano renovado.',
+      })
+
+      const renewal = renewing()
+      expect(await service.fulfill(renewal.command)).toMatchObject({ status: 'completed' })
+      const grants = await grantsOf(renewal.command.orderId, renewal.item.id)
+      expect(
+        grants.map((grant) => [grant.startsAt.toISOString(), grant.endsAt?.toISOString()]),
+      ).toEqual([
+        [currentEnd, nextEnd],
+        [currentEnd, nextEnd],
+      ])
+      // A cotação seguinte vê o período novo já contratado: não renova de novo.
+      const after = await coverage.read(scope, new Date('2027-11-12T12:00:00.000Z'), () => {})
+      expect(after.activeFamilyPlan?.base).toMatchObject({ licenseId: currentId, renewed: true })
+      // Repetir a mesma entrega devolve o recibo; outra renovação da mesma base vai para revisão.
+      expect(await service.fulfill(renewal.command)).toMatchObject({ status: 'completed' })
+      expect(await service.fulfill(renewing().command)).toMatchObject({
+        status: 'needs_review',
+        reason: 'O próximo período deste plano já foi contratado.',
+      })
+      // No período novo, a base vigente é a renovada, ainda sem renovação.
+      const next = await coverage.read(scope, new Date('2028-01-10T12:00:00.000Z'), () => {})
+      expect(next.activeFamilyPlan?.base).toMatchObject({
+        licenseId: purchaseSourceId(renewal.command.orderId, renewal.item.id),
+        periodStart: currentEnd,
+        periodEnd: nextEnd,
+        pricingMode: 'one_time',
+        renewed: false,
+      })
     }, 30_000)
   },
 )
