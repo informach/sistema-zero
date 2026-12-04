@@ -111,12 +111,12 @@ const trainingEngineSource = `
     '.szt{position:fixed;inset:0;display:flex;flex-direction:column;font-family:' + FONT + ';color:#1b2340;overflow:hidden;user-select:none}',
     '.szt *{box-sizing:border-box}',
     '.szt-top{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}',
-    '.szt-pill{background:#ffffffe6;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 #0000001a}',
+    '.szt-pill{color:#1b2340;background:#ffffffe6;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 #0000001a}',
     '.szt-dots{display:flex;gap:4px}.szt-dots i{width:10px;height:10px;border-radius:50%;background:#c7cdea;display:block}.szt-dots i.ok{background:#22a06b}.szt-dots i.now{background:#4f46e5}',
     '.szt-icons{margin-left:auto;display:flex;gap:8px}',
-    '.szt-icon{width:44px;height:44px;border-radius:14px;border:0;background:#ffffffe6;display:grid;place-items:center;box-shadow:0 2px 0 #0000001a;cursor:pointer;font:inherit;font-size:20px}',
+    '.szt-icon{color:#1b2340;width:44px;height:44px;border-radius:14px;border:0;background:#ffffffe6;display:grid;place-items:center;box-shadow:0 2px 0 #0000001a;cursor:pointer;font:inherit;font-size:20px}',
     '.szt-icon:focus-visible,.szt-ans:focus-visible,.szt-btn:focus-visible{outline:3px solid #4f46e5;outline-offset:2px}',
-    '.szt-q{margin:8px 14px 0;background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:clamp(16px,2.6vw,22px);line-height:1.3;display:flex;gap:12px;align-items:center;box-shadow:0 3px 0 #0000001a}',
+    '.szt-q{color:#1b2340;margin:8px 14px 0;background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:clamp(16px,2.6vw,22px);line-height:1.3;display:flex;gap:12px;align-items:center;box-shadow:0 3px 0 #0000001a}',
     '.szt-host{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden}',
     '.szt-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 12px;min-height:0}',
     '.szt-msg{min-height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(15px,2.2vw,19px);padding:0 14px;text-align:center}',
@@ -128,11 +128,11 @@ const trainingEngineSource = `
     '.szt-btn{min-height:56px;border-radius:18px;border:0;background:#22a06b;color:#fff;font:inherit;font-weight:800;font-size:19px;box-shadow:0 4px 0 #15774d;cursor:pointer;padding:0 20px}',
     '.szt-btn.ind{background:#4f46e5;box-shadow:0 4px 0 #2e2a8f}',
     '.szt-btn.light{background:#fff;color:#1b2340;border:2px solid #d6deea;box-shadow:0 3px 0 #b9c6d9}',
-    '.szt-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#eef0ffeb;text-align:center;padding:24px}',
+    '.szt-over{color:#1b2340;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#eef0ffeb;text-align:center;padding:24px}',
     '.szt-over h2{margin:0;font-size:clamp(26px,4vw,40px)}',
     '.szt-over p{margin:0;font-size:clamp(16px,2.4vw,20px);font-weight:700;max-width:460px}',
     '.szt-panel{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;width:min(420px,92%)}',
-    '.szt-tg{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;background:#f3f6fb;padding:10px 14px;font-weight:800;border:0;font:inherit;cursor:pointer}',
+    '.szt-tg{color:#1b2340;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;background:#f3f6fb;padding:10px 14px;font-weight:800;border:0;font:inherit;cursor:pointer}',
     '.szt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}',
     '.szt.calm *{animation:none!important;transition:none!important}'
   ].join('\\n');
@@ -183,7 +183,7 @@ const trainingEngineSource = `
     q.appendChild(el('span', '', c.question || 'Qual é a resposta?'));
     S.root.appendChild(q);
     var stage = el('div', 'szt-stage');
-    (PIECE[c.piece && c.piece.kind] || PIECE.numero)(stage, c.piece || { kind: 'numero', a: '', b: '' }, S.look.object, ART);
+    if (c.piece) (PIECE[c.piece.kind] || PIECE.numero)(stage, c.piece, S.look.object, ART);
     S.root.appendChild(stage);
     var msg = el('div', 'szt-msg' + (c.feedback ? ' ' + c.feedback.kind : ''), c.feedback ? c.feedback.text : '');
     msg.setAttribute('role', 'status');
@@ -224,7 +224,11 @@ const trainingEngineSource = `
       var wrong = c.textOptions
         ? c.textOptions.filter(function (o) { return !same(o, c.answer); })
         : distractors(c.answer, c.wrong, Math.max(1, S.rules.options - 1));
-      c.choices = shuffle([c.answer].concat(wrong.slice(0, Math.max(1, S.rules.options - 1))));
+      var unique = [];
+      wrong.forEach(function (o) {
+        if (!unique.some(function (u) { return same(u, o); })) unique.push(o);
+      });
+      c.choices = shuffle([c.answer].concat(unique.slice(0, Math.max(1, S.rules.options - 1))));
     }
     render();
     speak(c.question);
@@ -527,6 +531,7 @@ const trainingEngineSource = `
     st.scenes[String(id)] = String(text);
     st.last = String(id);
     S.current.answer = 'boa';
+    setDefaultQuestion(S.current, 'O que você faz?');
     S.current.successText = 'Boa escolha!';
     S.current.missText = 'Pense de novo: o que pode acontecer depois?';
   };
