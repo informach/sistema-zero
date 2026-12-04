@@ -175,7 +175,9 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
           )
         },
         async send(input) {
-          const id = input.recipient.email.slice(0, input.recipient.email.indexOf('@'))
+          const email = input.recipient.email
+          if (!email) throw new Error('O aviso de teste exige destinatário por email')
+          const id = email.slice(0, email.indexOf('@'))
           if (refused.has(id)) return false
           sent.push(id)
           return true
