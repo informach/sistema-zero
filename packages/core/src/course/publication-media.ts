@@ -21,6 +21,7 @@ export interface CourseMediaResource {
 const MAX_DEPTH = STUDIO_PROJECT_JSON_LIMITS.depth + 64
 const MAX_NODES = STUDIO_PROJECT_JSON_LIMITS.nodes * 8
 const MAX_TEXT_CHARS = STUDIO_PROJECT_JSON_LIMITS.textChars
+const MAX_REFERENCE_PATH_CHARS = 16_000_000
 const MAX_REFERENCES = 20_000
 const pointer = (value: string) => value.replaceAll('~', '~0').replaceAll('/', '~1')
 const uriTokens = (value: string) =>
@@ -102,11 +103,17 @@ function mapTree(
   const ancestors = new Set<object>()
   let nodes = 1
   let textChars = 0
+  let referencePathChars = 0
   // Paths share linked segments. Materialize only actual media references, rather
   // than retain a growing string at every level of a long Blockly chain.
   const pathOf = (path: Path | null) => () => {
     const segments: string[] = []
-    for (let item = path; item; item = item.parent) segments.push(item.segment)
+    for (let item = path; item; item = item.parent) {
+      referencePathChars += item.segment.length + 1
+      if (referencePathChars > MAX_REFERENCE_PATH_CHARS)
+        throw new Error('O curso excede o teto de caminhos de mídia')
+      segments.push(item.segment)
+    }
     return segments.length ? `/${segments.reverse().join('/')}` : ''
   }
   const reserveText = (text: string) => {
