@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { familyAnnualNoticeDue } from '@sistemazero/core/family-commerce'
 import type { GatewayClient, SendMessageInput } from '../../src/lib/gateway-client'
 import {
   type AnnualNoticeCandidate,
+  type AnnualNoticeClaim,
   type AnnualNoticeDeps,
   createAnnualRenewalNotices,
   gatewayAnnualNoticeRecipients,
@@ -31,8 +34,37 @@ function harness(rows: AnnualNoticeCandidate[], options: { delivered?: boolean }
         queries.push(input)
         return rows
       },
-      async record(input) {
-        recorded.push(input)
+      async claim(input) {
+        queries.push(input)
+        return rows.flatMap((row) => {
+          const noticeDays = familyAnnualNoticeDue({
+            periodEnd: row.periodEnd,
+            now: input.now,
+            sent: row.sentDays,
+          })
+          return noticeDays === null
+            ? []
+            : [
+                {
+                  ...row,
+                  noticeDays,
+                  leaseToken: randomUUID(),
+                  leaseUntil: new Date(input.now.getTime() + input.leaseMs).toISOString(),
+                  attempt: 1,
+                },
+              ]
+        })
+      },
+      async finish(claim: AnnualNoticeClaim, input) {
+        if (input.outcome === 'sent')
+          recorded.push({
+            orderId: claim.orderId,
+            componentId: claim.componentId,
+            noticeDays: claim.noticeDays,
+            periodEnd: claim.periodEnd,
+            sentAt: input.at,
+          })
+        return true
       },
     },
     async recipients(ids) {

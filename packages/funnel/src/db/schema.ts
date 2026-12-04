@@ -23,6 +23,7 @@ import {
   boolean,
   check,
   date,
+  foreignKey,
   index,
   integer,
   jsonb,
@@ -791,6 +792,50 @@ export const annualRenewalNotices = funil.table(
   ],
 )
 
+/** Tentativas operacionais por aviso; nenhum contato ou conteúdo da mensagem é persistido. */
+export const annualRenewalNoticeAttempts = funil.table(
+  'annual_renewal_notice_attempts',
+  {
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    noticeDays: integer('notice_days').notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    attempts: integer('attempts').notNull(),
+    lastAttemptAt: timestamp('last_attempt_at', { withTimezone: true }).notNull(),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token').notNull(),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastOutcome: text('last_outcome', {
+      enum: ['sent', 'recipient_missing', 'contacts_unavailable', 'delivery_failed', 'stale_due'],
+    }),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.orderId, t.componentId, t.noticeDays],
+      name: 'annual_notice_attempts_pk',
+    }),
+    foreignKey({
+      name: 'annual_notice_attempts_component_fk',
+      columns: [t.orderId, t.componentId],
+      foreignColumns: [purchasedComponents.orderId, purchasedComponents.componentId],
+    }).onDelete('restrict'),
+    index('annual_notice_attempts_retry_idx').on(t.nextAttemptAt, t.lastAttemptAt),
+    check(
+      'annual_notice_attempts_days_ck',
+      sql`${t.noticeDays} in (${sql.raw(FAMILY_SUBSCRIPTION_RULES.annualNoticeDays.join(', '))})`,
+    ),
+    check('annual_notice_attempts_count_ck', sql`${t.attempts}>0`),
+    check(
+      'annual_notice_attempts_outcome_ck',
+      sql`${t.lastOutcome} is null or ${t.lastOutcome} in ('sent','recipient_missing','contacts_unavailable','delivery_failed','stale_due')`,
+    ),
+    check(
+      'annual_notice_attempts_dates_ck',
+      sql`isfinite(${t.periodEndsAt}) and isfinite(${t.lastAttemptAt}) and isfinite(${t.nextAttemptAt}) and ${t.nextAttemptAt}>=${t.lastAttemptAt} and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.lastAttemptAt}))`,
+    ),
+  ],
+)
+
 export const schema = {
   familyOrders,
   purchasedComponents,
@@ -800,6 +845,7 @@ export const schema = {
   orderCycles,
   fulfillmentOperations,
   annualRenewalNotices,
+  annualRenewalNoticeAttempts,
   memberCustomers,
   memberCheckouts,
   memberProductClaims,
