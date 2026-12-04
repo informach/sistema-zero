@@ -1,0 +1,133 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Jornada única (J4a) no PostgreSQL real, com as migrations oficiais 0249-0251: a distribuição
+ * explícita de cada curso (origem e destino), o preenchimento e a compatibilidade com a versão que
+ * ainda cria curso sem esses campos durante o deploy.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada única)', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+  }, 120_000)
+  afterAll(async () => {
+    await database?.close()
+  }, 30_000)
+
+  // Como a versão anterior grava: sem origem nem destino.
+  async function legacyCourse(
+    audience: 'kids' | 'adult',
+    learner: 'child' | 'parents' = 'child',
+    metadata: Record<string, unknown> | null = null,
+  ) {
+    const id = randomUUID()
+    await database.connection.sql`insert into members.courses
+      (id, slug, title, audience, learner, status, metadata, created_at, updated_at)
+      values (${id}, ${`distribuicao-${id}`}, 'Curso', ${audience}, ${learner}, 'draft',
+        ${metadata === null ? null : JSON.stringify(metadata)}::jsonb, now(), now())`
+    return id
+  }
+  async function distribution(id: string) {
+    const [row] = await database.connection.sql<{ origin: string; destination: string | null }[]>`
+      select origin, destination from members.courses where id = ${id}`
+    return row
+  }
+
+  test('curso criado sem distribuição recebe o destino pelo público e pelo tipo de aluno', async () => {
+    expect(await distribution(await legacyCourse('kids'))).toEqual({
+      origin: 'app_specific',
+      destination: 'kids',
+    })
+    expect(await distribution(await legacyCourse('adult'))).toEqual({
+      origin: 'app_specific',
+      destination: 'familia',
+    })
+    expect(await distribution(await legacyCourse('kids', 'parents'))).toEqual({
+      origin: 'app_specific',
+      destination: 'familia',
+    })
+  })
+
+  test('o banco recusa origem e destino que não combinam', async () => {
+    const id = await legacyCourse('kids')
+    const refused = async (origin: string, destination: string | null) =>
+      database.connection
+        .sql`update members.courses set origin = ${origin}, destination = ${destination}
+        where id = ${id}`.then(
+        () => false,
+        () => true,
+      )
+    expect(await refused('shared_journey', 'kids')).toBe(true)
+    expect(await refused('journey_copy', 'kids')).toBe(true)
+    expect(await refused('app_specific', null)).toBe(true)
+    expect(await refused('escola', null)).toBe(true)
+    expect(await refused('shared_journey', null)).toBe(false)
+    // O curso da Jornada é o canônico: não vira curso adulto nem curso para pais.
+    const { sql } = database.connection
+    const changes = async (statement: Promise<unknown>) =>
+      statement.then(
+        () => true,
+        () => false,
+      )
+    expect(await changes(sql`update members.courses set audience = 'adult' where id = ${id}`)).toBe(
+      false,
+    )
+    const copy = await legacyCourse('adult')
+    expect(
+      await changes(
+        sql`update members.courses set origin = 'journey_copy', destination = 'familia', audience = 'kids' where id = ${copy}`,
+      ),
+    ).toBe(false)
+  })
+
+  test('curso específico que muda de público ou de tipo de aluno troca de destino', async () => {
+    const { sql } = database.connection
+    const id = await legacyCourse('kids')
+    await sql`update members.courses set learner = 'parents' where id = ${id}`
+    expect(await distribution(id)).toEqual({ origin: 'app_specific', destination: 'familia' })
+    await sql`update members.courses set learner = 'child' where id = ${id}`
+    expect(await distribution(id)).toEqual({ origin: 'app_specific', destination: 'kids' })
+    // Curso do Escola só muda pela edição explícita.
+    await sql`update members.courses set destination = 'escola' where id = ${id}`
+    await sql`update members.courses set learner = 'parents' where id = ${id}`
+    expect(await distribution(id)).toEqual({ origin: 'app_specific', destination: 'escola' })
+  })
+
+  test('o preenchimento marca a Jornada compartilhada e a cópia provada', async () => {
+    const { sql } = database.connection
+    const cited = await legacyCourse('kids')
+    const canonical = await legacyCourse('kids')
+    const copy = await legacyCourse('adult')
+    const unproven = await legacyCourse('adult')
+    const parents = await legacyCourse('kids', 'parents')
+    const seeded = await legacyCourse('kids', 'child', { creatorSeed: { key: 'k' } })
+    const cloned = await legacyCourse('kids', 'child', {
+      creatorSeed: { key: 'k' },
+      clonedFrom: 'jornada-k',
+    })
+    const [{ next } = { next: 1 }] = await sql<{ next: number }[]>`
+      select coalesce(max(version), 0)::int + 1 as next from members.creator_journey_curriculum_revisions`
+    await sql`insert into members.creator_journey_curriculum_revisions
+      (version, previous_version, curriculum, curriculum_hash, kids_policy_version, source)
+      values (${next}, ${next > 1 ? next - 1 : null},
+        ${JSON.stringify({ stages: [{ base2dCourseId: cited, extras: [{ courseId: parents }] }] })}::jsonb,
+        ${'b'.repeat(64)}, 1, 'kids_publication')`
+    await sql`insert into members.course_equivalences
+      (legacy_course_id, canonical_course_id, source, proof, proof_hash, recorded_by)
+      values (${copy}, ${canonical}, 'content_mirror', '{}'::jsonb, ${'c'.repeat(64)}, 'prova J4')`
+    // A regra única do banco (0250), a mesma da publicação da Jornada e da equivalência.
+    await sql`select members.sync_course_distribution()`
+
+    expect(await distribution(cited)).toEqual({ origin: 'shared_journey', destination: null })
+    expect(await distribution(canonical)).toEqual({ origin: 'shared_journey', destination: null })
+    expect(await distribution(copy)).toEqual({ origin: 'journey_copy', destination: 'familia' })
+    // Sem prova, a cópia continua específica do Família; curso para pais nunca é da Jornada.
+    expect(await distribution(unproven)).toEqual({ origin: 'app_specific', destination: 'familia' })
+    expect(await distribution(parents)).toEqual({ origin: 'app_specific', destination: 'familia' })
+    // O curso do seed é da Jornada, como o seed o grava; o clone dele nasce específico.
+    expect(await distribution(seeded)).toEqual({ origin: 'shared_journey', destination: null })
+    expect(await distribution(cloned)).toEqual({ origin: 'app_specific', destination: 'kids' })
+  })
+})

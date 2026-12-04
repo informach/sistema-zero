@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { fileURLToPath } from 'node:url'
 
-test('editor adulto permite planejar etapas sem vincular cursos', async () => {
+test('editor adulto preserva o planejamento legado e abre a autoria do currículo compartilhado', async () => {
   const child = Bun.spawn([process.execPath, 'test', './tests/fixtures/adult-journey-editor.tsx'], {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
     stdout: 'pipe',

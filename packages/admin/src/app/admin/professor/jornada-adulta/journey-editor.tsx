@@ -15,6 +15,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { CreatorCurriculumEditor } from '@/components/admin/creator-curriculum-editor'
 import { LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
+import { setPlatform } from '@/components/admin/platform-store'
 import { JornadaTabs } from '@/components/admin/section-tabs'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { journeyLensHref } from '@/lib/platform-transition'
@@ -210,12 +211,7 @@ export function AdultJourneyEditor() {
                       Criador, e chega aqui com os cursos adultos de cada curso. Esta página mostra
                       como ele está para os adultos.
                     </p>
-                    <Button
-                      variant="outline"
-                      onClick={() =>
-                        router.push(journeyLensHref(KIDS_JOURNEY_PATH, window.location.search))
-                      }
-                    >
+                    <Button variant="outline" onClick={() => setPlatform('kids')}>
                       Abrir a Jornada do Criador
                     </Button>
                   </Card>

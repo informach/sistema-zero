@@ -2391,3 +2391,22 @@ e a asserção do tipo na versão com repositórios completos e três cenários.
 seis verificações e o Biome foram repetidos após a composição com J3. Os novos arquivos de
 currículo foram preservados; sua incorporação não constitui aceite da Jornada nem qualifica
 as migrations novas pelo SQL anterior.
+
+### Qualificação da coordenação — entrada da prévia adulta na autoria J3 (04/12/2026)
+
+A coordenação assumiu somente o botão de `admin/.../jornada-adulta/journey-editor.tsx`
+e as provas `tests/{adult-journey-editor.test.ts,fixtures/adult-journey-editor.tsx}`.
+Revisão independente confirmou: navegar à rota Kids mantendo lente adulta retorna à prévia.
+RED React reproduzido. O botão usa o `setPlatform('kids')` oficial; o efeito já existente
+faz a navegação preservando `?preparacao=...`. Guards, hook e BFF Kids permanecem intactos.
+Não há novo estado de autorização, política duplicada ou alteração dos arquivos reservados
+à J5. A autoria independente da lente continua sendo requisito da J5, ainda sem aceite.
+
+Dois cenários do componente passaram com 20 verificações: planejamento legado e entrada no
+currículo compartilhado. Runner isolado, navegação e editor Kids existentes também verdes;
+Biome limpo. O transporte e a navegação são controlados; não é prova de browser/servidor real.
+O happy-dom recebeu origem HTTP válida para que history e cookie representem o contexto.
+
+Novo avanço `885da5f84` (uma base por família no pedido) foi incorporado por fast-forward,
+sem interseção com este delta Admin. Tipos 5/5, interfaces e SQL 9/9 de `0260fbbdf` passaram;
+isso não qualifica automaticamente o delta financeiro posterior ou a nova correção de UI.

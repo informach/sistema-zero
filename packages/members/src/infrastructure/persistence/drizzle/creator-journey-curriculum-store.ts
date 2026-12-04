@@ -5,8 +5,10 @@ import {
   adultCopiesByCanonical,
   translateCreatorCurriculum,
 } from '../../../domain/journey-unification/curriculum-translation'
+import { KidsJourneyCatalogBusyError } from '../../../domain/kids-journey/kids-journey.errors'
 import { syncAdultJourneyCurriculum } from './adult-journey.repository'
 import type { Database } from './db'
+import { lockUnavailable } from './kids-journey-catalog-fence'
 import {
   courseEquivalences,
   courses,
@@ -28,6 +30,24 @@ export type CreatorJourneyAdultSyncOutcome =
  * - A Jornada adulta recebe a revisão traduzida pelas equivalências provadas; faltando prova, ela
  *   fica como está e o recibo lista os cursos sem equivalência.
  */
+/**
+ * Jornada única (J4): aplica a regra única da distribuição (`members.sync_course_distribution()`,
+ * migration 0250). Na publicação, a transação já segura a trava SHARE da cerca do catálogo; a
+ * ROW EXCLUSIVE de `courses` é pedida sem esperar (NOWAIT), porque esperar segurando a cerca pode
+ * travar com outra transação que também a segura. Ocupado vira o erro de catálogo ocupado.
+ */
+export async function syncCourseDistribution(tx: Transaction, opts: { nowait: boolean }) {
+  if (opts.nowait) {
+    try {
+      await tx.execute(sql`lock table ${courses} in row exclusive mode nowait`)
+    } catch (error) {
+      if (lockUnavailable(error)) throw new KidsJourneyCatalogBusyError()
+      throw error
+    }
+  }
+  await tx.execute(sql`select members.sync_course_distribution()`)
+}
+
 export async function publishCreatorJourneyCurriculum(
   tx: Transaction,
   input: { curriculum: CreatorJourneyCurriculum; kidsPolicyVersion: number; now: Date },
@@ -58,6 +78,8 @@ export async function publishCreatorJourneyCurriculum(
         encode(sha256(convert_to(${json}::jsonb::text, 'UTF8')), 'hex'),
         ${input.kidsPolicyVersion}, 'kids_publication', ${input.now.toISOString()}::timestamptz)`)
   }
+  // Curso citado pela primeira vez no currículo passa a ser da Jornada compartilhada.
+  await syncCourseDistribution(tx, { nowait: true })
 
   const equivalences = await tx
     .select({

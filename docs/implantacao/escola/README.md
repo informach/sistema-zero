@@ -68,9 +68,10 @@ publicar antes no mesmo número, esta frente gera o seguinte.
 | Hub | 0032 | 0033 (se precisar) |
 | Catalog | 0019 | 0020 (se precisar) |
 
-Uso até agora no Members: 0239 e 0245 (J1) e 0241–0244 (J2). A 0240 (`learning_saved_courses`) é da
-frente Família, publicada em `f16b825fb` enquanto o J2 estava aberto. As migrations do J2 foram
-geradas de novo depois dela, com `when` posterior.
+Uso até agora no Members: 0239 e 0245 (J1), 0241–0244 (J2), 0246–0247 (J3) e 0249–0251 (J4a).
+A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na base) são da frente
+Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
+foram geradas de novo depois delas, com `when` posterior.
 
 ## Lotes
 
@@ -210,3 +211,51 @@ Desenho, na ordem da "Sequência segura" do documento da Jornada (passo 3 antes 
   publicações: sem equivalências, o recibo fica pendente; com elas, sai uma revisão nova e a
   Jornada adulta recebe o currículo traduzido. Confere também a recusa de alterar uma revisão.
   Teste da tradução: `members/tests/unit/curriculum-translation.test.ts`.
+
+### J4. Distribuição e autorização (em partes)
+
+A J4 é dividida em três partes. Cada uma pode subir sozinha para a staging:
+
+1. **J4a, distribuição no curso.** Colunas `origin` e `destination` em `courses`, sem nenhum leitor
+   novo.
+2. **J4b, app atestado pelo Auth.** A sessão passa a dizer de qual app ela veio (`app`: kids,
+   familia ou escola), e o gateway repassa isso no cabeçalho `x-auth-app`. Nada vem do navegador.
+3. **J4c, autorização pelo sujeito e pelo destino.** A V1 e a comparação em sombra continuam
+   valendo. Curso específico só vale no app de destino. Compra pelo slug `-adulto` passa a valer no
+   curso canônico pela equivalência.
+
+Ordem para a produção: a J4c faz o curso canônico servir aos dois públicos. Por isso ela só pode
+chegar à produção depois do contrato do J2 (J2b), e o J2b só depois de a expansão do J2 estar
+rodando na produção.
+
+**J4a (feito):**
+- Migrations:
+  - 0249: as colunas. `origin` tem padrão `app_specific`, então a tabela não é reescrita.
+  - 0250: o preenchimento, a regra única e o gatilho.
+  - 0251: o CHECK que amarra origem, destino, público e tipo de aluno, com `is not null`
+    explícito, porque CHECK que dá NULL passa. Curso da Jornada é sempre Kids com criança e a
+    cópia `-adulto` é sempre do público adulto.
+- Preenchimento:
+  - cursos de app viram específicos: Kids com criança vai para o Kids, o resto (adulto, curso
+    para pais) para o Família;
+  - depois roda a regra única (abaixo).
+- Regra única, a função `members.sync_course_distribution()` da 0250. Roda no preenchimento,
+  em cada publicação da Jornada (na mesma transação, pedindo a trava sem esperar) e em cada
+  equivalência gravada. Ela só promove:
+  - vira **curso da Jornada** o curso Kids com criança que está citado na revisão atual do
+    currículo, que é canônico de uma equivalência provada ou que foi gerado pelo seed (o clone
+    de um curso do seed fica de fora);
+  - vira **cópia da Jornada** o curso adulto com equivalência provada (destino Família).
+- Curso que nasce fora da Jornada recebe a distribuição explícita no próprio insert: cadastro,
+  clone, cópia entre públicos e promoção entre ambientes. O seed segue a mesma regra do banco.
+- Gatilho `course_destination_default`, com `ENABLE ALWAYS`:
+  - dá o destino ao curso criado sem ele (a versão anterior, durante o deploy);
+  - troca o destino quando um curso específico do Kids ou do Família muda de público ou de
+    tipo de aluno. Curso do Escola só muda pela edição explícita.
+- A sincronização entre públicos e ambientes não leva a distribuição. Cada banco decide a sua, e
+  a conferência final compara só o conteúdo.
+- Limites:
+  - curso que sai do currículo continua da Jornada até a decisão editorial no cadastro (J6);
+  - o curso promovido da staging chega específico na produção e vira da Jornada na primeira
+    publicação da Jornada lá, ou pelo seed.
+- Prova: `members/tests/db/course-distribution.test.ts`.

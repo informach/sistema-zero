@@ -26,6 +26,7 @@ import {
   JourneySlotConflictError,
   NoShowcaseBlockError,
 } from '../../../domain/course/course.errors'
+import { appSpecificDistribution } from '../../../domain/course/course-distribution'
 import {
   assertCreatorPlannedLessonsKept,
   CreatorSeedMetadataSchema,
@@ -434,7 +435,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       updatedAt: now,
     }
     try {
-      await this.db.insert(courses).values(row)
+      await this.db.insert(courses).values({ ...row, ...appSpecificDistribution(row) })
     } catch (error) {
       if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
@@ -502,7 +503,8 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         updatedAt: now,
       }
       try {
-        await tx.insert(courses).values(row)
+        // O clone nunca herda a Jornada: nasce específico, como o cadastro.
+        await tx.insert(courses).values({ ...row, ...appSpecificDistribution(row) })
       } catch (error) {
         if (isSlugUniqueViolation(error))
           throw new DuplicateSlugError('Já existe um curso com esse slug')
