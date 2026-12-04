@@ -46,13 +46,15 @@ export class DrizzleWebhookDeliveryRepository implements WebhookDeliveryReposito
   }
 
   async claimDue(limit: number, leaseMs: number): Promise<WebhookDelivery[]> {
-    const now = new Date()
     return this.db.transaction(async (tx) => {
       const locked = await tx
         .select({ id: webhookDeliveries.id })
         .from(webhookDeliveries)
         .where(
-          and(eq(webhookDeliveries.status, 'PENDING'), lte(webhookDeliveries.nextAttemptAt, now)),
+          and(
+            eq(webhookDeliveries.status, 'PENDING'),
+            lte(webhookDeliveries.nextAttemptAt, sql`statement_timestamp()`),
+          ),
         )
         .orderBy(asc(webhookDeliveries.nextAttemptAt))
         .limit(limit)
@@ -61,7 +63,6 @@ export class DrizzleWebhookDeliveryRepository implements WebhookDeliveryReposito
       if (locked.length === 0) return []
 
       const ids = locked.map((r) => r.id)
-      const lease = new Date(now.getTime() + leaseMs)
       // Incrementa `attempts` ATOMICAMENTE no claim (espelha claimPendingCharges):
       // se o worker morrer (OOM/SIGKILL) entre o claim e o reschedule/markDead, a
       // re-reivindicação pós-lease conta como nova tentativa → o teto `maxAttempts`
@@ -72,8 +73,10 @@ export class DrizzleWebhookDeliveryRepository implements WebhookDeliveryReposito
       const rows = await tx
         .update(webhookDeliveries)
         .set({
-          nextAttemptAt: lease,
-          updatedAt: now,
+          // Defaults and due comparisons belong to this database's clock. A JavaScript
+          // Date truncates microseconds and may also drift between service replicas.
+          nextAttemptAt: sql`statement_timestamp() + ${leaseMs} * interval '1 millisecond'`,
+          updatedAt: sql`statement_timestamp()`,
           attempts: sql`${webhookDeliveries.attempts} + 1`,
         })
         .where(inArray(webhookDeliveries.id, ids))

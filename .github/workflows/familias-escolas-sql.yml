@@ -27,3 +27,9 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_clock_test
         run: bun --no-env-file test tests/db/webhook-delivery-clock.test.ts
+      - name: Preparar imagens dos serviços próprios
+        run: |
+          docker pull redis@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
+          docker pull postgres@sha256:4b7183ac05f8ef417db21fd72d71047a4238340c261d3cc3ddb6d579ab5071ae
+      - name: Estorno pela outbox, HTTP assinado e consumidor nativos
+        run: bun --no-env-file scripts/multiplayer/qa-sql-clock.ts packages/members/tests/integration/first-financial-purchase.test.ts -t 'native outbox and signed HTTP'
