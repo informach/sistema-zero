@@ -28,6 +28,8 @@ export async function grantProvedFinancialFixture(
   catalog: CatalogGateway,
   options: {
     canceledAt?: Date
+    /** Controlled processing clock for historical SQL proofs; real callers use wall time. */
+    asOf?: Date
     additionalCaptures?: FinancialSourceObservation['snapshot']['facts']['captures']
   } = {},
 ) {
@@ -74,7 +76,7 @@ export async function grantProvedFinancialFixture(
     billingIntervalMonths: input.subscription?.intervalMonths ?? null,
     purchasedAt: input.grantedAt,
   })
-  const now = new Date(),
+  const now = options.asOf ? new Date(options.asOf) : new Date(),
     consumerId = 'controlled-repository-money-authority'
   const snapshot: FinancialSourceObservation['snapshot'] = {
     version: 1,
@@ -134,7 +136,10 @@ export async function grantProvedFinancialFixture(
       ? { subscription: { ...input.subscription, billingPeriod: period } }
       : {}),
   })
-  const result = await new DrizzleFinancialSourceUnitOfWork(db).run(
+  const result = await new DrizzleFinancialSourceUnitOfWork(
+    db,
+    options.asOf ? () => new Date(now) : undefined,
+  ).run(
     {
       accountId: input.userId,
       expectedConsumerId: consumerId,

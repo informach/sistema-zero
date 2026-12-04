@@ -6,11 +6,12 @@ import { LearningCreationContext } from '../../src/domain/creations/learning-cre
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
-import {
-  canonicalLearnerProfiles,
-  entitlements,
-} from '../../src/infrastructure/persistence/drizzle/schema'
+import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import {
+  grantProvedIndependentEntitlement,
+  revokeProvedIndependentEntitlement,
+} from '../fixtures/proved-independent-course'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2027-04-02T12:00:00.000Z'),
@@ -45,35 +46,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
   async function grant(payer: string) {
     const id = randomUUID(),
       productId = randomUUID()
-    await db()
-      .insert(entitlements)
-      .values({
-        id,
-        userId: payer,
+    await grantProvedIndependentEntitlement(db(), {
+      id,
+      userId: payer,
+      productId,
+      productKind: 'content',
+      accessType: 'community',
+      courseRef: 'pinta',
+      sourceId: `fixture:${id}`,
+      idempotencyKey: id,
+      snapshot: {
+        offerId: id,
+        offerSlug: 'fixture-reserva',
         productId,
-        productKind: 'content',
+        sku: 'pinta',
+        name: 'Produto QA',
+        kind: 'content',
         accessType: 'community',
         courseRef: 'pinta',
-        sourceKind: 'manual',
-        sourceId: `fixture:${id}`,
-        idempotencyKey: id,
-        snapshot: {
-          offerId: id,
-          offerSlug: 'fixture-reserva',
-          productId,
-          sku: 'pinta',
-          name: 'Produto QA',
-          kind: 'content',
-          accessType: 'community',
-          courseRef: 'pinta',
-          fulfillment: null,
-          resolvedAt: clock().toISOString(),
-        },
-        grantedAt: clock(),
-        expiresAt: null,
-        createdAt: clock(),
-        updatedAt: clock(),
-      })
+        fulfillment: null,
+        resolvedAt: clock().toISOString(),
+      },
+      grantedAt: clock(),
+      expiresAt: null,
+    })
     return id
   }
   function subject() {
@@ -102,11 +98,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       ).length === 0
     )
   }
-  async function waitBlocked(pid: number) {
+  async function waitBlocked(pid: number, minimum = 1) {
     const end = Date.now() + 1000
     do {
       const [state] = await db().execute<{ waiting: boolean }>(
-        sql`select exists(select 1 from pg_stat_activity a where ${pid}=any(pg_blocking_pids(a.pid))) as waiting`,
+        sql`select count(*) >= ${minimum} as waiting from pg_stat_activity a where ${pid}=any(pg_blocking_pids(a.pid))`,
       )
       if (state?.waiting) return
       await new Promise((resolve) => setTimeout(resolve, 5))
@@ -116,10 +112,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
   test('revogação antes do aceite é relida; outra fonte independente conserva o acesso', async () => {
     const f = subject(),
       first = await grant(f.payer)
-    await db()
-      .update(entitlements)
-      .set({ status: 'revoked', revokedAt: clock() })
-      .where(eq(entitlements.id, first))
+    await revokeProvedIndependentEntitlement(db(), first, clock())
     expect(await failure(reserve(f))).toBeInstanceOf(AccessDeniedError)
     expect(await absent(f.id)).toBe(true)
     await grant(f.payer)
@@ -135,10 +128,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     const holder = db().transaction(async (tx) => {
       const [row] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
       holderPid = row?.pid ?? 0
-      await tx
-        .update(entitlements)
-        .set({ status: 'revoked', revokedAt: clock() })
-        .where(eq(entitlements.id, id))
+      await revokeProvedIndependentEntitlement(tx, id, clock())
       arrived.open()
       await release.wait
     })
@@ -162,7 +152,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       await pending
     }
   })
-  test('licença inserida durante a disputa só pode liberar reserva se ela própria ficar travada', async () => {
+  test('nova concessão espera a revogação; reserva só aceita uma licença que mantém travada', async () => {
     const f = subject(),
       first = await grant(f.payer),
       held = barrier(),
@@ -172,14 +162,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     let firstPid = 0,
       reservationPid = 0,
       pending: Promise<unknown> | undefined,
-      revocation: Promise<unknown> | undefined
+      revocation: Promise<unknown> | undefined,
+      nextGrant: Promise<string> | undefined
     const holder = db().transaction(async (tx) => {
       const [row] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
       firstPid = row?.pid ?? 0
-      await tx
-        .update(entitlements)
-        .set({ status: 'revoked', revokedAt: clock() })
-        .where(eq(entitlements.id, first))
+      await revokeProvedIndependentEntitlement(tx, first, clock())
       held.open()
       await releaseFirst.wait
     })
@@ -205,10 +193,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
         ),
       )
       await waitBlocked(firstPid)
-      // G2 não fazia parte do snapshot que encontrou/travou G1.
-      const second = await grant(f.payer)
+      // The real writer serializes grants with the pending Admin mutation on the owner.
+      // Both the reservation and the next grant must wait for that transaction.
+      nextGrant = grant(f.payer)
+      await waitBlocked(firstPid, 2)
       releaseFirst.open()
       await holder
+      const second = await nextGrant
       const state = await Promise.race([
         accepted.wait.then(() => 'accepted'),
         pending.then(() => 'ended'),
@@ -217,11 +208,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
         expect(await pending).toBeInstanceOf(AccessDeniedError)
         expect(await absent(f.id)).toBe(true)
       } else {
-        revocation = db()
-          .update(entitlements)
-          .set({ status: 'revoked', revokedAt: clock() })
-          .where(eq(entitlements.id, second))
-          .then(() => null)
+        revocation = revokeProvedIndependentEntitlement(db(), second, clock()).then(() => null)
         expect(
           await Promise.race([
             waitBlocked(reservationPid).then(() => 'blocked'),
@@ -238,6 +225,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       await holder
       await pending
       await revocation
+      await nextGrant
     }
   })
   test('licença permanece sob SHARE até COMMIT e a revogação seguinte impede nova reserva', async () => {
@@ -266,11 +254,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
           throw new Error('Reserva não atingiu a barreira.')
         }),
       ])
-      pending = db()
-        .update(entitlements)
-        .set({ status: 'revoked', revokedAt: clock() })
-        .where(eq(entitlements.id, id))
-        .then(() => null)
+      pending = revokeProvedIndependentEntitlement(db(), id, clock()).then(() => null)
       await waitBlocked(ownerPid)
       release.open()
       await accepted

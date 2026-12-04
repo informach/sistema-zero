@@ -13,11 +13,11 @@ import {
   adultJourneyPolicy,
   canonicalLearnerProfiles,
   creationSubjectGenerations,
-  entitlements,
   parentControls,
   usageTimeDays,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { grantProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -71,35 +71,30 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     ) {
       const id = randomUUID(),
         productId = randomUUID()
-      await db()
-        .insert(entitlements)
-        .values({
-          id,
-          userId: owner,
+      await grantProvedIndependentEntitlement(db(), {
+        id,
+        userId: owner,
+        productId,
+        productKind: 'content',
+        accessType,
+        courseRef: ref,
+        sourceId: `fixture:${id}`,
+        idempotencyKey: id,
+        snapshot: {
+          offerId: id,
+          offerSlug: options.code ? 'plano-familia-codigo-anual' : 'fixture',
           productId,
-          productKind: 'content',
+          sku: ref ?? 'curso',
+          name: 'Produto QA',
+          kind: 'content',
           accessType,
           courseRef: ref,
-          sourceKind: 'manual',
-          sourceId: `fixture:${id}`,
-          idempotencyKey: id,
-          snapshot: {
-            offerId: id,
-            offerSlug: options.code ? 'plano-familia-codigo-anual' : 'fixture',
-            productId,
-            sku: ref ?? 'curso',
-            name: 'Produto QA',
-            kind: 'content',
-            accessType,
-            courseRef: ref,
-            fulfillment: null,
-            resolvedAt: clock().toISOString(),
-          },
-          grantedAt: clock(),
-          expiresAt: options.expiresAt ?? null,
-          createdAt: clock(),
-          updatedAt: clock(),
-        })
+          fulfillment: null,
+          resolvedAt: clock().toISOString(),
+        },
+        grantedAt: clock(),
+        expiresAt: options.expiresAt ?? null,
+      })
       return id
     }
     const failure = (promise: Promise<unknown>) =>

@@ -8,10 +8,10 @@ import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastru
 import { numberedCreationIntents } from '../../src/infrastructure/persistence/drizzle/numbered-creation-intent.schema'
 import {
   accountDeletionFences,
-  entitlements,
   learningCreations,
   learningMoldaObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { revokeProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import {
@@ -126,10 +126,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('intenção numerada canônica aceita'
     if (!first.ok) throw new Error('Reserva ausente.')
     const proof = numberedProofFixture(first)
     f.setTime(base + 3000)
-    await db()
-      .update(entitlements)
-      .set({ status: 'revoked', revokedAt: f.clock() })
-      .where(eq(entitlements.id, f.license))
+    await revokeProvedIndependentEntitlement(db(), f.license, f.clock())
     expect(
       await failure(() =>
         f.repo.commit(old, { ...command, revision: first.revision, numberedProof: proof }),

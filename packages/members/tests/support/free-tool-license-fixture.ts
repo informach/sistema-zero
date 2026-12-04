@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
-import { entitlements } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 
 /** Matrícula V1 persistida, só em banco descartável. Não simula decisão de acesso. */
 export async function insertFreeToolLicenseFixture(
@@ -9,14 +9,13 @@ export async function insertFreeToolLicenseFixture(
 ) {
   const id = randomUUID(),
     productId = randomUUID()
-  await db.insert(entitlements).values({
+  await grantProvedIndependentEntitlement(db, {
     id,
     userId: input.payer,
     productId,
     productKind: 'content',
     accessType: 'community',
     courseRef: input.ref,
-    sourceKind: 'manual',
     sourceId: `fixture:${id}`,
     idempotencyKey: id,
     snapshot: {
@@ -33,8 +32,6 @@ export async function insertFreeToolLicenseFixture(
     },
     grantedAt: input.at,
     expiresAt: null,
-    createdAt: input.at,
-    updatedAt: input.at,
   })
   return id
 }

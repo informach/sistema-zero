@@ -1,10 +1,17 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
+import { and, eq } from 'drizzle-orm'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
+import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
 import { DrizzleAdultJourneyRepository } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleFinancialSourceUnitOfWork } from '../../src/infrastructure/persistence/drizzle/financial-source.transaction'
+import { financialEntitlementSourceHeads } from '../../src/infrastructure/persistence/drizzle/financial-source-schema'
 import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persistence/drizzle/studio-unlock.repository'
+import { FakeCatalogGateway } from '../fakes/in-memory'
+import { grantProvedFinancialFixture } from '../fixtures/proved-financial-purchase'
 import { openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -22,7 +29,7 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
   let conn: DbConnection
   let owned: Awaited<ReturnType<typeof openAccessRightsDatabase>> | undefined
   let entitlements: DrizzleEntitlementRepository
-  const marca = '1985-journey-'
+  const subscriptions = { adult: randomUUID(), kids: randomUUID(), pinta: randomUUID() }
   const adult = randomUUID()
   const account = randomUUID()
   const child = randomUUID()
@@ -51,24 +58,46 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
   }
 
   test('expireLapsed, expired e canceled da assinatura não tocam em jornada nem paleta', async () => {
-    const seed = async (
-      userId: string,
-      ref: string,
-      subscriptionId: string,
-      expiresAt: string,
-      label: string,
-    ) => {
-      await conn.sql`insert into members.entitlements
-        (id, user_id, product_id, access_type, product_kind, course_ref, status, source_kind, source_id,
-         subscription_id, expires_at, idempotency_key, snapshot, granted_at, created_at, updated_at)
-        values (${randomUUID()}, ${userId}, ${randomUUID()}, 'community', 'tool', ${ref}, 'active', 'payment',
-          ${`${marca}${label}`}, ${subscriptionId}, ${expiresAt}, ${`${marca}${label}`},
-          ${JSON.stringify({ sku: ref, accessType: 'community', courseRef: ref })}::jsonb,
-          ${now.toISOString()}, ${now.toISOString()}, ${now.toISOString()})`
+    const seed = async (userId: string, ref: string, subscriptionId: string, grantedAt: Date) => {
+      const catalog = new FakeCatalogGateway(),
+        offerSlug = `journey-retention-${randomUUID()}`
+      catalog.set(offerSlug, {
+        offerId: randomUUID(),
+        offerSlug,
+        items: [
+          {
+            productId: randomUUID(),
+            sku: ref,
+            name: 'Ferramenta de teste',
+            kind: 'tool',
+            isPrimary: true,
+            fulfillment: { accessType: 'community', courseRef: ref },
+          },
+        ],
+      })
+      const result = await grantProvedFinancialFixture(
+        conn.db,
+        {
+          userId,
+          offerRef: offerSlug,
+          paymentId: randomUUID(),
+          grantedAt,
+          subscription: { subscriptionId, intervalMonths: 1 },
+          accessPolicy: { mode: 'billing_cycle', durationValue: null, durationUnit: null },
+        },
+        catalog,
+        { asOf: now },
+      )
+      expect(result.granted).toBe(1)
     }
-    await seed(adult, 'adult-estudio-completo', `${marca}sub-adult`, '1985-05-01T00:00:00Z', 'a1')
-    await seed(account, 'estudio-completo', `${marca}sub-kids`, '1985-07-01T00:00:00Z', 'k1')
-    await seed(account, 'pinta', `${marca}sub-kids-2`, '1985-07-01T00:00:00Z', 'k2')
+    await seed(
+      adult,
+      'adult-estudio-completo',
+      subscriptions.adult,
+      new Date('1985-04-01T00:00:00Z'),
+    )
+    await seed(account, 'estudio-completo', subscriptions.kids, now)
+    await seed(account, 'pinta', subscriptions.pinta, now)
 
     // Estado conquistado: capacidades e piso adultos pelo repositório real, posto Kids e paleta.
     await conn.sql`insert into members.adult_journey_policy
@@ -101,19 +130,76 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
       'estudio-completo',
     )
 
-    // 1) A varredura do ciclo de retenção vence a assinatura adulta (fim do período pago).
+    // 1) Natural expiry uses the recorded deadline. Subscription events below retain the
+    // real financial writer, completed receipt and normalization in the same transaction.
     await entitlements.expireLapsed(now, 1000)
-    // 2) O provedor expira uma assinatura Kids; 3) cancela a outra.
-    await entitlements.expireBySubscriptionId(`${marca}sub-kids`, now)
-    await entitlements.revokeBySubscriptionId(`${marca}sub-kids-2`, now)
-    const statuses = await conn.sql<{ source_id: string; status: string }[]>`
-      select source_id, status from members.entitlements where source_id like ${`${marca}%`}
-      order by source_id`
-    expect(statuses.map((row) => row.status)).toEqual(['expired', 'expired', 'revoked'])
+    const closedAt = new Date('1985-08-01T00:00:00Z')
+    const endSubscription = async (subscriptionId: string, status: 'EXPIRED' | 'CANCELED') => {
+      const [head] = await conn.db
+        .select()
+        .from(financialEntitlementSourceHeads)
+        .where(
+          and(
+            eq(financialEntitlementSourceHeads.sourceKind, 'subscription'),
+            eq(financialEntitlementSourceHeads.sourceId, subscriptionId),
+          ),
+        )
+      if (!head) throw new Error('A compra original da assinatura está ausente.')
+      // Controlled provider boundary: a later original source event, never a fabricated receipt row.
+      const snapshot = {
+        ...head.snapshot,
+        sourceVersion: head.sourceVersion + 1,
+        capturedAt: closedAt.toISOString(),
+        facts: {
+          ...head.snapshot.facts,
+          status,
+          renewalStoppedAt: status === 'CANCELED' ? closedAt.toISOString() : null,
+        },
+      }
+      const reference = {
+        version: 1 as const,
+        eventId: randomUUID(),
+        source: snapshot.facts.source,
+        consumerId: head.consumerId,
+        sourceVersion: snapshot.sourceVersion,
+        snapshotHash: await sha256Hex(canonicalJson(snapshot)),
+      }
+      await new DrizzleFinancialSourceUnitOfWork(conn.db, () => closedAt).run(
+        {
+          accountId: head.accountId,
+          expectedConsumerId: head.consumerId,
+          requested: reference,
+          observation: { version: 1, reference, snapshot, observedAt: closedAt.toISOString() },
+          contractHash: head.contractHash,
+        },
+        async (scope) => {
+          const lifecycle = new RevokeEntitlementService({
+            entitlements: scope.entitlements,
+            clock: scope.clock,
+          })
+          const result = await (status === 'CANCELED'
+            ? lifecycle.cancel(subscriptionId)
+            : lifecycle.expire(subscriptionId))
+          expect(result.affected).toBe(1)
+          await scope.normalizeRights()
+        },
+      )
+    }
+    // 2) Provider expiry and 3) cancellation, after the actual paid period has ended.
+    await endSubscription(subscriptions.kids, 'EXPIRED')
+    await endSubscription(subscriptions.pinta, 'CANCELED')
+    const statuses = await conn.sql<{ course_ref: string; status: string }[]>`
+      select course_ref, status from members.entitlements where user_id in (${adult}, ${account})
+      order by course_ref`
+    expect(Array.from(statuses)).toEqual([
+      { course_ref: 'adult-estudio-completo', status: 'expired' },
+      { course_ref: 'estudio-completo', status: 'expired' },
+      { course_ref: 'pinta', status: 'revoked' },
+    ])
 
     // Ferramentas voltam a exigir licença...
-    expect((await access(adult, 'adult-estudio-completo', now)).communities).toEqual([])
-    expect((await access(account, 'estudio-completo', now)).communities).toEqual([])
+    expect((await access(adult, 'adult-estudio-completo', closedAt)).communities).toEqual([])
+    expect((await access(account, 'estudio-completo', closedAt)).communities).toEqual([])
     // ...e nada do que foi conquistado mudou.
     expect(await journeyRows()).toEqual(before)
     expect(await adultJourney.listGranted(adult)).toEqual(
