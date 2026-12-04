@@ -467,7 +467,23 @@ test('a entrada Pro e os dez descritores usam o compilador comum sem confiar no 
         : result.rules
     if (id === 'world-3d') expect(result.world3dMap).toBeDefined()
     expect<unknown>(authored).toEqual(is3d ? hybrid : fixture)
+    // The SDK checks author declarations before engine-owned map augmentation. It must not
+    // infer author data by stripping names from the final authoritative artifact.
+    expect<unknown>(result.declarationRules).toEqual(is3d ? hybrid : fixture)
   }
+})
+
+test('alterar as declarações preparadas do SDK invalida a compilação retida', async () => {
+  const original = project('javascript', source('javascript'))
+  const result = await compile('javascript')
+  if (!result.ok) throw new Error(JSON.stringify(result))
+  expect(
+    await compilationMatchesProject(result, original, descriptor('javascript'), 'c'.repeat(64), 2),
+  ).toBe(true)
+  Reflect.set(result, 'declarationRules', { ...result.rules, compilerVersion: 'alterado' })
+  expect(
+    await compilationMatchesProject(result, original, descriptor('javascript'), 'c'.repeat(64), 2),
+  ).toBe(false)
 })
 
 test('a entrada de servidor carrega num processo sem DOM', async () => {
