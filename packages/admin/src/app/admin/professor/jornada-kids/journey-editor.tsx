@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { JornadaTabs } from '@/components/admin/section-tabs'
 import { cn } from '@/lib/cn'
 import {
   KIDS_POST_LABELS,
@@ -269,6 +270,7 @@ export function KidsJourneyEditor({ initialPreparation }: { initialPreparation?:
           </Button>
         }
       />
+      <JornadaTabs />
       {editor.platform !== 'kids' && draftNotKept ? (
         <Card role="alert" className="space-y-3 p-5">
           <h2 className="font-semibold">O rascunho da Jornada do Criador não foi guardado</h2>

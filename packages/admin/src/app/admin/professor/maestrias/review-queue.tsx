@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
+import { CaixaTabs } from '@/components/admin/section-tabs'
 import { apiGet, apiSend } from '@/lib/api'
 import { MasteryProjectEvidence } from './project-evidence'
 
@@ -116,6 +117,7 @@ export function MasteryReviewQueue({ reviewerId }: { reviewerId: string }) {
           </Link>
         }
       />
+      <CaixaTabs />
       {error && (
         <p
           role="alert"

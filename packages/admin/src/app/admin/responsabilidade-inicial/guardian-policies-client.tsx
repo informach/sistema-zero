@@ -14,6 +14,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { communityPage, useCommunityRequests } from '@/components/admin/community-page'
 import { EmptyState } from '@/components/admin/empty-state'
 import { setPlatform } from '@/components/admin/platform-store'
+import { PoliticasTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { GUARDIAN_POLICY_STATE_LABELS, guardianValidity } from '@/lib/guardianship-policies'
 import type { Platform } from '@/lib/platform'
@@ -96,6 +97,7 @@ function GuardianPolicies({ audience, operatorId }: { audience: Platform; operat
           title="Responsabilidade inicial"
           description="Políticas para a criação do perfil infantil."
         />
+        <PoliticasTabs />
         <EmptyState
           title="Responsabilidade na Comunidade dos Criadores"
           description="Abra o espaço das crianças para revisar os textos e as regras das famílias."
@@ -117,6 +119,7 @@ function GuardianPolicies({ audience, operatorId }: { audience: Platform; operat
           </Button>
         }
       />
+      <PoliticasTabs />
       <Card className="space-y-2 p-5 text-sm">
         <div className="flex items-center gap-2 font-semibold">
           <ShieldCheck className="size-4 text-primary" />

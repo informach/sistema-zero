@@ -21,8 +21,8 @@ feito na worktree `D:/sz-admin-20261203`.
 
 | Lote | Escopo | Serviços | Estado |
 |---|---|---|---|
-| 0 | Preparação, registro na coordenação | docs | em andamento |
-| 1 | Menu de 21 itens, público como filtro, abas que juntam telas | admin | pendente |
+| 0 | Preparação, registro na coordenação | docs | publicado (c815541df) |
+| 1 | Menu de 21 itens, público como filtro, abas que juntam telas | admin | publicado |
 | 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | pendente |
 | 3 | Configuração › Equipe e filas | admin | pendente |
 | 4 | Caixa única | admin, members (leitura) | pendente |
@@ -71,3 +71,42 @@ Cada lote registra aqui:
 - o sha publicado;
 - o que rodou na máquina: Biome e testes de um arquivo;
 - o que ficou com o CI: suítes, tipos, SQL e navegador.
+
+### Lote 1: menu, filtro de público e abas
+
+O que entrou:
+- `nav.ts` com as cinco partes, as listas `*_TABS` de cada item e `RESTRICTED_PATHS` para as abas
+  só da administração (Origem e Histórico de aprendizagem);
+- `hrefFor`, que leva quem não abre a primeira aba para a que pode abrir;
+- o filtro "Público" ao lado do título (`community-chip.tsx`), que substitui a chave do topo da
+  coluna. Usa o mesmo `platform-store` e o mesmo cookie;
+- Hoje em `/admin/hoje`. `/`, `/admin` e `/admin/professor` redirecionam para lá;
+- a antiga Visão geral virou Vendas › Resumo.
+
+Até o lote que constrói cada tela, o menu tem os itens que já existem:
+- Caixa abre Projetos e junta as filas como abas;
+- Famílias abre a lista de alunos.
+
+Revisão (`code-review` high): 3 achados importantes e 6 menores, todos tratados.
+- Mapa de habilidades segue o filtro.
+- Moderação tem chip próprio na Comunidade.
+- Atendimento virou aba da Caixa.
+- Direitos tem selo fixo da Comunidade dos Criadores.
+- Os índices de Vendas e de Ofertas abrem a primeira aba nova.
+- Preços familiares fica visível à equipe.
+- O título de Análises foi corrigido.
+- Hoje repete o gate por seção.
+- O chip diz o público.
+
+A ficha da conta (`/admin/membros/[userId]`) continua sem filtro de público, por decisão
+registrada em teste: a conta pode estar nas duas comunidades. A escolha fica resolvida no Lote 7,
+na ficha da família.
+
+Provas na máquina:
+- `nav.test.ts` 18/18;
+- `platform`, `admin-header`, `platform-provider`, `turma-community-scope`;
+- 15 arquivos de tela tocados: jornada, campanhas, curso, desafio, ranking, origem, habilidades,
+  ficha, políticas, histórico, maestrias, moderação;
+- Biome nos 44 arquivos.
+
+Suítes, tipos e navegador ficam com o CI.

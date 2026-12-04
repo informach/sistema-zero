@@ -17,7 +17,7 @@ import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { CursosTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet } from '@/lib/api'
 import { createForegroundPriority, runLatestForeground } from '@/lib/latest-wins'
@@ -90,10 +90,10 @@ export function AnalisesClient() {
   return (
     <div className="space-y-6">
       <AdminHeader
-        title="Alunos"
+        title="Análises"
         description="Quantos começaram e quantos terminaram cada curso, e em que aula a turma mais para."
       />
-      <AlunosTabs />
+      <CursosTabs />
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <Card className="overflow-x-auto">

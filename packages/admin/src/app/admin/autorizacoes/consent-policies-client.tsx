@@ -25,6 +25,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { communityPage, useCommunityRequests } from '@/components/admin/community-page'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { setPlatform } from '@/components/admin/platform-store'
+import { PoliticasTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import {
   CONSENT_CONTEXT_LABELS,
@@ -100,6 +101,7 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
           title="Autorizações"
           description="Textos e versões apresentados às famílias."
         />
+        <PoliticasTabs />
         <EmptyState
           title="Autorizações da Comunidade dos Criadores"
           description="Abra o espaço das crianças para revisar os textos apresentados aos responsáveis."
@@ -128,6 +130,7 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
           </Button>
         }
       />
+      <PoliticasTabs />
       <Card className="space-y-2 p-5 text-sm">
         <p className="font-semibold">Uma decisão clara para cada finalidade</p>
         <p className="max-w-3xl text-muted-foreground">

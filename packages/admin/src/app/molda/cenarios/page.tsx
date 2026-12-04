@@ -16,7 +16,8 @@ const ROTA_DA_OFICINA = '/molda/cenarios'
 export default async function CenariosPage() {
   const user = await getSession()
   if (!user) redirect('/login')
-  if (user.status !== 'active' || !['admin', 'superadmin'].includes(user.role)) redirect('/admin')
+  if (user.status !== 'active' || !['admin', 'superadmin'].includes(user.role))
+    redirect('/admin/hoje')
   const env = getEnv()
 
   const destinos = [
@@ -29,7 +30,7 @@ export default async function CenariosPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col justify-center gap-4 p-6">
       <Link
-        href="/admin"
+        href="/admin/hoje"
         className="inline-flex items-center gap-2 self-start text-muted-foreground text-sm hover:text-foreground"
       >
         <ArrowLeft aria-hidden="true" className="size-4" /> Voltar ao painel

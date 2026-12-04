@@ -17,7 +17,7 @@ export default async function LoginPage({
   const user = await getSession()
   if (user && isAdminRole(user.role)) {
     const { next } = await searchParams
-    redirect(safeNextPath(next) ?? '/admin/professor')
+    redirect(safeNextPath(next) ?? '/admin/hoje')
   }
 
   // A entrada da sala da equipe (23/10/2026): de um lado a noite da Comunidade dos Criadores, com

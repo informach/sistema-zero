@@ -35,6 +35,7 @@ import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { StatusBadge, statusLabel } from '@/components/admin/status-badge'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { useConfirm } from '@/components/admin/use-confirm'
@@ -587,6 +588,7 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
           </Button>
         }
       />
+      <FamiliasTabs />
       {canWrite ? null : <ReadOnlyNotice />}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
