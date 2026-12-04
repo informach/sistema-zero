@@ -8,6 +8,7 @@ on:
       - 'packages/core/**'
       - 'packages/ui/**'
       - 'packages/community-kids/**'
+      - 'packages/familia/**'
       - 'packages/member-shell/**'
       - '.github/workflows/familias-escolas-ui.yml'
   workflow_dispatch:
@@ -36,10 +37,10 @@ jobs:
       - name: Instalar Chromium da prova Pinta e Estúdio
         working-directory: packages/community-kids
         run: node node_modules/@playwright/test/cli.js install chromium
-      - name: Cadastro parental e autorizações com leitura de limites pendente
-        run: node packages/community-kids/tests/parent-profile-details-browser.mjs
-      - name: Navegação parental por guarda na identidade visual dos responsáveis
-        run: node packages/community-kids/tests/guarded-parent-browser.mjs
+      - name: Cadastro parental e autorizações com leitura de limites pendente (Família)
+        run: node packages/familia/tests/parent-profile-details-browser.mjs
+      - name: Navegação parental por guarda na Minha família (Família)
+        run: node packages/familia/tests/guarded-parent-browser.mjs
       - name: Envio do desenho da aula, continuidade e uso real no jogo
         working-directory: packages/community-kids
         run: bun run e2e:art-slots
@@ -57,14 +58,26 @@ jobs:
         run: node packages/admin/tests/assurance-policies-browser.mjs
       - name: Responsabilidade inicial, texto, permissões e versões
         run: node packages/admin/tests/guardianship-policies-browser.mjs
-      - name: Autorizações na identidade visual dos responsáveis
-        run: node packages/community-kids/tests/parent-consent-browser.mjs
-      - name: Ajuda da criança, pedido guardado, relato protegido e recados do filho
+      - name: Autorizações da criança na Minha família (Família)
+        run: node packages/familia/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado e relato protegido (Kids)
         run: node packages/community-kids/tests/help-routing-browser.mjs
-      - name: Convites e gestão de responsáveis na identidade visual Kids
+      - name: Recados do filho na Minha família (Família)
+        run: node packages/familia/tests/help-routing-browser.mjs
+      - name: Player de atividades (Kids)
+        run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Dupla de irmãos na Minha família (Família)
+        run: node packages/familia/tests/pairs-browser.mjs
+      - name: Entrega do aparelho à criança com duas abas abertas (Família)
+        run: node packages/familia/tests/device-handoff-browser.mjs
+      - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
+        run: node packages/familia/tests/welcome-browser.mjs
+      - name: Aceite do convite de responsável na identidade visual Kids
         run: node packages/community-kids/tests/guardian-management-browser.mjs
-      - name: Criação familiar, recuperação de pedidos e escolha da família administrável
-        run: node packages/community-kids/tests/family-profile-creation-browser.mjs
+      - name: Gestão, convites e encerramento de responsáveis na Minha família (Família)
+        run: node packages/familia/tests/guardian-management-browser.mjs
+      - name: Criação familiar, recuperação de pedidos e escolha da família administrável (Família)
+        run: node packages/familia/tests/family-profile-creation-browser.mjs
       - name: Autoedição na identidade visual Kids e retomada de conflitos
         run: node packages/community-kids/tests/learner-profile-browser.mjs
       - uses: actions/upload-artifact@v4

@@ -1,4 +1,6 @@
 import 'server-only'
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import {
   isLessonSetStatus,
   type LessonSetCourseOption,
@@ -7,7 +9,6 @@ import {
 import type { StudioAuthoringOptions } from '@sistemazero/core/studio/authoring-catalog'
 import { LESSON_SET_NOT_FOUND_MESSAGE } from '@/lib/lesson-sets'
 import type { PensaFunnelView } from '@/lib/pensa-funnel'
-import type { MemberToolUsageView } from '@/lib/tool-usage'
 import type {
   AdminEntitlementView,
   AiUsageStatsView,
@@ -40,8 +41,14 @@ export function getStudioAuthoringOptions(): Promise<GatewayResponse<StudioAutho
  */
 export function getAiUsageStats(
   month?: string,
+  excludeAccountIds?: readonly string[],
 ): Promise<GatewayResponse<Omit<AiUsageStatsView, 'topAccounts'> & AiUsageStatsRaw>> {
-  return gatewayFetch('/members/admin/ai-usage', { query: { month } })
+  return gatewayFetch('/members/admin/ai-usage', {
+    query: {
+      month,
+      ...(excludeAccountIds?.length ? { excludeAccountIds: excludeAccountIds.join(',') } : {}),
+    },
+  })
 }
 
 /** Cobertura do Mapa de habilidades por curso do público (Famílias e Escolas, lote 6), staff+. */
@@ -187,12 +194,12 @@ export function getProfilesOverview(
  * members (hub fora → campos `null`) — a chamada nunca vira 500 por causa do hub.
  */
 export function getMemberToolUsage(
-  userId: string,
-  profileIds: string[] = [],
-): Promise<GatewayResponse<MemberToolUsageView>> {
-  return gatewayFetch(`/members/admin/members/${encodeURIComponent(userId)}/tool-usage`, {
-    query: { profileIds: profileIds.length > 0 ? profileIds.join(',') : undefined },
-  })
+  subject: LearningSubject,
+): Promise<GatewayResponse<SubjectToolUsage>> {
+  const id = subject.kind === 'adult_account' ? subject.accountId : subject.profileId
+  return gatewayFetch(
+    `/members/admin/learners/${subject.kind}/${encodeURIComponent(id)}/tool-usage`,
+  )
 }
 
 /**
@@ -221,17 +228,23 @@ export function getMemberActivity(
 /** Certificados emitidos para o aprendiz: `GET /members/admin/members/:userId/certificates`. */
 export function getMemberCertificates(
   userId: string,
-  scope: { audience?: string; learner?: string } = {},
+  scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ certificates: MemberCertificateView[] }>> {
-  return gatewayFetch(`/members/admin/members/${enc(userId)}/certificates`, { query: scope })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/certificates`, {
+    query,
+  })
 }
 
 /** Classificações dadas pelo aprendiz: `GET /members/admin/members/:userId/ratings`. */
 export function getMemberRatings(
   userId: string,
-  scope: { audience?: string; learner?: string } = {},
+  scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ ratings: MemberRatingView[] }>> {
-  return gatewayFetch(`/members/admin/members/${enc(userId)}/ratings`, { query: scope })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/ratings`, {
+    query,
+  })
 }
 
 /** Revoga um certificado emitido: `POST /members/admin/certificates/:id/revoke`. */
@@ -460,13 +473,13 @@ export function reviewStudioSubmission(
 // ── Conversas com o aluno (canal de retorno) ────────────────────────────────
 /** Conversa da Entrega/Mural por CONTEXTO: `GET /members/admin/teacher-threads/by-context`. */
 export function getTeacherThreadByContext(q: {
-  userId: string
+  subject: import('@sistemazero/core/learning-identity').LearningSubject
   contextType: string
   contextRef: string
   before?: string
 }): Promise<GatewayResponse<{ thread: TeacherThreadView | null }>> {
   const qs = new URLSearchParams({
-    userId: q.userId,
+    subject: JSON.stringify(q.subject),
     contextType: q.contextType,
     contextRef: q.contextRef,
     ...(q.before ? { before: q.before } : {}),
@@ -474,7 +487,7 @@ export function getTeacherThreadByContext(q: {
   return gatewayFetch(`/members/admin/teacher-threads/by-context?${qs.toString()}`)
 }
 /** Professor abre/continua uma conversa por CONTEXTO: `POST /members/admin/teacher-threads`. */
-export function postTeacherThread(body: unknown): Promise<GatewayResponse<TeacherThreadView>> {
+export function postTeacherThread(body: unknown): Promise<GatewayResponse> {
   return gatewayFetch('/members/admin/teacher-threads', { method: 'POST', body })
 }
 

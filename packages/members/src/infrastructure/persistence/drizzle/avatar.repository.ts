@@ -8,10 +8,13 @@ import type { Database } from './db'
 import { avatarConfigs, avatarInventory } from './schema'
 
 export class DrizzleAvatarRepository implements AvatarRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Pick<Database, 'select' | 'insert'>,
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
 
   async getConfig(userId: string, audience: CourseAudience): Promise<AvatarConfig | null> {
-    const row = await readAvatarConfiguration(this.db, userId, audience)
+    const row = await readAvatarConfiguration(this.db, userId, audience, this.beforeSql)
     return row?.equipped ?? null
   }
 
@@ -22,6 +25,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
     config: AvatarConfig,
     now: Date,
   ): Promise<void> {
+    await this.beforeSql()
     await this.db
       .insert(avatarConfigs)
       .values({
@@ -41,6 +45,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
   }
 
   async listInventory(userId: string, audience: CourseAudience): Promise<string[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select({ partId: avatarInventory.partId })
       .from(avatarInventory)
@@ -54,6 +59,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
     partId: string,
     now: Date,
   ): Promise<{ added: boolean }> {
+    await this.beforeSql()
     const inserted = await this.db
       .insert(avatarInventory)
       .values({ id: randomUUID(), userId, audience, partId, acquiredAt: now })
@@ -65,6 +71,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
   }
 
   async getPhotoUrl(userId: string, audience: CourseAudience): Promise<string | null> {
+    await this.beforeSql()
     const [row] = await this.db
       .select({ photoUrl: avatarConfigs.photoUrl })
       .from(avatarConfigs)
@@ -79,6 +86,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
   ): Promise<Map<string, string>> {
     const map = new Map<string, string>()
     if (profileIds.length === 0) return map
+    await this.beforeSql()
     const rows = await this.db
       .select({ userId: avatarConfigs.userId, photoUrl: avatarConfigs.photoUrl })
       .from(avatarConfigs)
@@ -94,6 +102,7 @@ export class DrizzleAvatarRepository implements AvatarRepository {
     photoUrl: string,
     now: Date,
   ): Promise<void> {
+    await this.beforeSql()
     await this.db
       .insert(avatarConfigs)
       .values({

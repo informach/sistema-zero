@@ -104,7 +104,17 @@ function setup(
     env.app.handle(
       new Request(`http://localhost/members${path}`, {
         method,
-        headers: { 'content-type': 'application/json', 'x-auth-user-id': USER, ...headers },
+        headers: {
+          'content-type': 'application/json',
+          'x-auth-user-id': USER,
+          ...(audience === 'kids'
+            ? {
+                'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+                'x-auth-kids-context': 'student',
+              }
+            : {}),
+          ...headers,
+        },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       }),
     )
@@ -130,7 +140,7 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     const headers = {
       'x-auth-user-id': '22222222-2222-4222-8222-222222222222',
       'x-auth-account-id': USER,
-      'x-auth-kids-context': 'child',
+      'x-auth-kids-context': 'student',
     }
     for (const role of ['customer', 'admin']) {
       const actor = { ...headers, 'x-auth-user-role': role, 'x-auth-user-status': 'active' }
@@ -154,7 +164,7 @@ describe('objetivos que rodam o jogo, no servidor', () => {
     const headers = {
       'x-auth-user-id': childId,
       'x-auth-account-id': USER,
-      'x-auth-kids-context': 'child',
+      'x-auth-kids-context': 'student',
     }
     expect((await ctx.check(COM_LACO, headers)).status).toBe(200)
     expect(fake.calls).toHaveLength(1)

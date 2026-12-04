@@ -73,6 +73,10 @@ import type {
   ModuleFields,
 } from '../../domain/ports/content-admin-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import {
+  type EditorialPublicationGate,
+  NO_EDITORIAL_GATE,
+} from '../../domain/ports/editorial-repository.port'
 import type { StudioAuthoringPolicy } from '../../domain/studio/authoring-policy'
 import { studioChainCandidate } from '../../domain/studio/chain-environment'
 import type { LearningService } from '../learning/learning.service'
@@ -115,6 +119,8 @@ export class CourseAdminService {
     private readonly content: ContentAdminRepository,
     private readonly courses: CourseRepository,
     private readonly creatorCurriculumEnabled: () => Promise<boolean> = async () => false,
+    /** Trava da Publicação: curso com item na esteira só publica qualificado. */
+    private readonly editorial: EditorialPublicationGate = NO_EDITORIAL_GATE,
   ) {}
 
   async list(
@@ -349,6 +355,9 @@ export class CourseAdminService {
       const withShowcase = await this.content.listCourseIdsWithShowcaseBlock([id])
       if (withShowcase.length === 0) throw new NoShowcaseBlockError()
     }
+    // Sem item na esteira, nada muda (cursos gravados seguem publicando como sempre).
+    const publishing = merged.status === 'published' && existing.status !== 'published'
+    if (publishing) await this.editorial.assertReady('course', id, { goingLive: true })
     const ok = await this.content.updateCourse(merged)
     if (!ok) throw new CourseConflictError()
     const fresh = await this.courses.findCourseById(id)
@@ -601,6 +610,8 @@ export class LessonAdminService {
     private readonly content: ContentAdminRepository,
     private readonly courses: CourseRepository,
     private readonly learning: LearningService,
+    /** Trava da Publicação: aula com item na esteira só publica qualificada. */
+    private readonly editorial: EditorialPublicationGate = NO_EDITORIAL_GATE,
   ) {}
 
   async create(moduleId: string, fields: LessonFields): Promise<LessonView> {
@@ -618,6 +629,8 @@ export class LessonAdminService {
       await this.assertNotLastPublished(existing.courseId, id)
     }
     if (fields.isPublished) await this.learning.assertPublishable(id)
+    if (fields.isPublished && !existing.isPublished)
+      await this.editorial.assertReady('lesson', id, { goingLive: true })
     // Publicar ou despublicar muda de quem a criança recebe o desenho de cada vaga de arte (só de
     // aula publicada): passa pela mesma conferência do curso, sob a trava dele.
     const updated =

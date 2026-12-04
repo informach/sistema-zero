@@ -1,5 +1,70 @@
 # CLAUDE.md — @sistemazero/members
 
+## Publicação e leituras do Admin (revisão, 04/12/2026)
+
+- `withEditorialPublicationInTransaction` mantém qualificação, efeito de conteúdo e fechamento
+  do cartão na mesma transação. Publishers e metadados compartilham travas ordenadas por alvo;
+  os avisos do serviço não autorizam a escrita. Não recriar fechamento tolerante após o commit.
+  Remover autor invalida revisão final; trocar alvo invalida conferências anteriores.
+- Saúde usa fatos nativos de download obrigatório da revisão atual, entre os mesmos concluintes,
+  com binding imutável e namespace por sujeito. Sem marco de coleta comprovado, `downloadsSince`
+  é nulo. Fonte de conversas em hold afeta somente dúvidas, com estado explícito.
+- Trilhas também qualificam bindings e distinguem adulto/perfil de UUID igual. Dado sem
+  classificação não vira contagem zero. Piso de privacidade protege grupos e complementos;
+  número oculto pode ser maior que dez, portanto não rotulá-lo automaticamente como 'menos de dez'.
+- `editorialTrackAudience` no Core define o destinatário: curso parental já cadastrado no Kids
+  pode ser referenciado na trilha adulta. Nenhum curso, progresso ou direito é duplicado ou
+  movido; cursos parentais continuam fora da vitrine infantil e oficinas ao vivo ficam separadas.
+- Dúvidas das aulas usam paginação por segundo de vídeo, timestamp PostgreSQL com seis casas e
+  ID, com nulos no fim. Preservar os microssegundos; não converter cursor via Date. A leitura
+  exige a fonte canônica de conversas, e a UI oferece páginas anteriores/próximas.
+
+## `adult_profiles.display_name` deixou de ser nome público (04/12/2026)
+
+O nome público do adulto é o apelido do Auth (`adult_public_identities`, proposta Família). O Hub
+não lê mais o `displayName` da jornada adulta (`/members/internal/adult-creator-state`: só
+`publicEnabled` e as capacidades valem). A coluna e o `PUT /members/adult/profile` continuam por
+compatibilidade até as telas do Família (1.8) passarem a gravar só no Auth; não acrescente novo
+leitor de `display_name` como nome público.
+
+## Responsável pelos dois portadores de sessão (04/12/2026)
+
+A área dos responsáveis está saindo do Kids para o app Família, onde o adulto age com a sessão
+REGULAR própria. `resolveParentActor` (`interfaces/http/parent-actor.ts`) lê o ator pela regra
+única do core (`guardianSessionFromGatewayHeaders`, `@sistemazero/core/security`, a mesma do
+Auth): a sessão adulta do Kids (`x-auth-kids-*`) OU a regular (`x-auth-regular-session-id`),
+nunca as duas, nunca perfil, aluno, suporte (`x-auth-impersonator-id` ou
+`x-auth-impersonation-mode`) ou desktop. O `sessionId` do `ParentProfileActor` é o id da família
+de refresh nos dois casos, e o Auth (`guardian-authorization`) confere guarda, permissão e sessão
+atuais: sessão regular sem guarda recebe 404, sem dado da criança.
+- As três cópias inline (`family-access`, `family-profile-sources`, `scholarship` da família)
+  passaram a chamar `resolveParentActor`. ⚠️ Rota nova da área dos pais chama `resolveParentActor`;
+  não volte a comparar `x-auth-kids-context === 'parent'`.
+- `ParentReportPrefsService` aceita `sessionKind` `parent` ou `regular` (sempre `adult_account`);
+  a rota já exigiu o portador. A sessão de estudo nunca configura o relatório.
+- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) NÃO mudou: o adulto que aprende
+  continua `own_regular_session`, e o `parentSessionId` só vem do contexto Kids.
+- Testes: `tests/parent-actor-carriers.test.ts` (matriz do ator, as três rotas e o 404 sem guarda).
+
+## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
+
+- Módulo próprio: `activity-player.composition.ts` (1 linha no `composition-root`), serviços em
+  `application/activity-attempts`, `shared-learning` e `journey-executions`, repositório
+  `activity-attempts.repository.ts`, rotas `activity-player.routes.ts`. Guia:
+  `docs/implantacao/fase-1/player-atividades.md`.
+- Tabelas novas em `schema.ts` (`activity_attempts`, `attempt_project_revisions`,
+  `participation_evidence`, `activity_attempt_operations`, `shared_learning_*`,
+  `journey_executions`) criadas pela migration gerada `0234_activity_player` (só as sete tabelas,
+  FKs e índices delas). As correções de proveniência pedidas na revisão
+  (`docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md`) entram por migration nova,
+  nunca editando a 0234.
+- Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
+  licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
+- O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
+- `ruleRef` executável ainda sem convenção (F3): `UNRESOLVED_ACTIVITY_RULES` responde
+  indisponível. A conferência usa `SectionProgressionService.evaluateObjectives`, sem editar o
+  arquivo.
+
 ## Ajuda, recados e roteamento (P1-14, 02/12/2026)
 
 Migration `0208_kind_angel`: `help_requests` (pedido da criança, `UNIQUE (profile_id,
@@ -2655,7 +2720,7 @@ Guia operacional para trabalhar neste package. Leia antes de editar.
 ## O que é
 
 **Área de membros** (só back-end/API; o front-end do aluno é o
-**[@sistemazero/community](../community)**, que consome via api-gateway).
+**[@sistemazero/familia](../familia)**, que consome via api-gateway).
 Dois bounded contexts no mesmo serviço: **acesso** (matrícula/entitlement — visão
 materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
 (cursos → módulos → aulas polimórficas/compostas + conclusão por aluno). Runtime:

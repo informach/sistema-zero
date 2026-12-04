@@ -10,12 +10,12 @@ import type { ListSiblingsService } from '../../../application/profiles/list-sib
 import type { SelectProfileService } from '../../../application/profiles/select-profile.service'
 import type { UpdateProfileDetailsService } from '../../../application/profiles/update-profile.service'
 import { VOICE_INPUT_PARENT_ONLY_MESSAGE } from '../../../application/profiles/voice-input.policy'
-import { isRecentParentAuth } from '../../../domain/study-access/policy'
 import {
   type AuthContext,
   isPrivilegedRole,
   resolveClientIp,
   resolveGatewayActor,
+  resolveGatewayGuardianAuthRecent,
   resolveGatewayKidsContext,
 } from '../auth'
 import {
@@ -108,14 +108,16 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
     return actor.id
   }
 
-  // Sessão de RESPONSÁVEL do Kids: o login tem até 15 min? `undefined` nos outros produtos
-  // (e no suporte), que não ganham a exigência. Arquivar, mudar nascimento ou perfil
-  // público e LIGAR a fala pedem o MESMO "entre de novo" (`PARENT_REAUTH_REQUIRED`) das
-  // ações de aparelho.
-  const parentAuthRecent = (headers: Record<string, string | undefined>) => {
-    const kids = resolveGatewayKidsContext(headers)
-    return kids?.kind === 'parent' ? isRecentParentAuth(kids.authenticatedAt) : undefined
-  }
+  // Sessão do RESPONSÁVEL (a adulta do Kids ou a regular própria do adulto, o portador único
+  // de `resolveGatewayGuardianSession`): a autenticação tem até 15 min? Na sessão regular a
+  // hora vem de `x-auth-session-auth-time`; ausente ou ilegível vale como login antigo e a
+  // pessoa confirma a identidade em `POST /auth/session/step-up`. `undefined` só onde não há
+  // responsável declarado: sessão de perfil (a criança edita o próprio perfil), suporte,
+  // desktop e chamada sem SID regular, que seguem sem a exigência. Arquivar, mudar nascimento
+  // ou perfil público e LIGAR a fala pedem o MESMO "entre de novo" (`PARENT_REAUTH_REQUIRED`)
+  // das ações de aparelho.
+  const parentAuthRecent = (headers: Record<string, string | undefined>) =>
+    resolveGatewayGuardianAuthRecent(headers)
   const kidsContext = (headers: Record<string, string | undefined>) =>
     resolveGatewayKidsContext(headers)?.kind ?? null
   // Sessão de SUPORTE: o gateway injeta o ATOR (claim `act.sub`) em `x-auth-impersonator-id`.

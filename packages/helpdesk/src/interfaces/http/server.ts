@@ -13,7 +13,10 @@ import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type KbRoutesDeps, kbRoutes } from './routes/kb.routes'
 import { learnerReportsRoutes } from './routes/learner-reports.routes'
 import { type OAuthRoutesDeps, oauthRoutes } from './routes/oauth.routes'
+import { protectedHubReportsRoutes } from './routes/protected-hub-reports.routes'
 import { type SettingsRoutesDeps, settingsRoutes } from './routes/settings.routes'
+import { type TeamRoutesDeps, teamRoutes } from './routes/team.routes'
+import { teamOwnHoursRoutes } from './routes/team-own-hours.routes'
 import { type TicketsRoutesDeps, ticketsRoutes } from './routes/tickets.routes'
 
 export interface HttpDeps {
@@ -23,8 +26,11 @@ export interface HttpDeps {
   readiness: ReadinessProbe
   tickets: TicketsRoutesDeps
   customerTickets: CustomerTicketsRoutesDeps
+  protectedHubReports?: Parameters<typeof protectedHubReportsRoutes>[0]
   kb: KbRoutesDeps
   settings: SettingsRoutesDeps
+  /** Operação da equipe: filas da Caixa, ausências e "Passar para". */
+  team?: TeamRoutesDeps
   connection: ConnectionRoutesDeps
   oauth: OAuthRoutesDeps
 }
@@ -89,8 +95,13 @@ export function createServer(deps: HttpDeps) {
     .use(ticketsRoutes(deps.tickets))
     .use(customerTicketsRoutes(deps.customerTickets))
     .use(learnerReportsRoutes(deps.customerTickets))
+    .use(
+      deps.protectedHubReports ? protectedHubReportsRoutes(deps.protectedHubReports) : new Elysia(),
+    )
     .use(kbRoutes(deps.kb))
     .use(settingsRoutes(deps.settings))
+    .use(deps.team ? teamOwnHoursRoutes(deps.team) : new Elysia())
+    .use(deps.team ? teamRoutes(deps.team) : new Elysia())
     .use(connectionRoutes(deps.connection))
     .use(oauthRoutes(deps.oauth))
 }

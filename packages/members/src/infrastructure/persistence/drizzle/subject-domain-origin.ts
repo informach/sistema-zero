@@ -1,0 +1,332 @@
+import { randomUUID } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import {
+  canonicalSubjectDomainOrigin,
+  type SubjectDomain,
+  type SubjectDomainOrigin,
+} from '@sistemazero/core/subject-domain-origin'
+import { and, eq, inArray, sql } from 'drizzle-orm'
+import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
+import { OwnParentLearningContext } from '../../../domain/learning/own-parent-learning-context'
+import { GuardianSubjectContext } from '../../../domain/parent-controls/guardian-subject-context'
+import {
+  insertCreationSubjectGenerationOn,
+  readCreationSubjectGenerationOn,
+} from './creation-subject-generation-sql'
+import type { Database } from './db'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
+import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import {
+  creationSubjectGenerations,
+  subjectDomainOrigins,
+  subjectDomainReviewReceipts,
+} from './schema'
+import { readSubjectDomainInventoryOn } from './subject-domain-inventory'
+import {
+  parseSubjectDomainOriginRecord,
+  parseSubjectDomainReviewRecord,
+  SubjectDomainOriginIntegrityError,
+} from './subject-domain-origin-records'
+import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+export type SubjectDomainAuthority =
+  | LearningCreationContext
+  | GuardianSubjectContext
+  | OwnParentLearningContext
+function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
+  if (
+    !(
+      context instanceof LearningCreationContext ||
+      context instanceof GuardianSubjectContext ||
+      context instanceof OwnParentLearningContext
+    )
+  )
+    throw new SubjectDomainOriginIntegrityError()
+  context.assertCurrent()
+  const source = context.originSourceKind
+  if (
+    (source === 'guardian_subject_context_v1' && domain !== 'parent_controls') ||
+    (source === 'own_parent_lesson_creation_v1' && domain !== 'creations') ||
+    (source === 'own_parent_learning_v1' &&
+      !['curriculum', 'learning', 'certificates', 'gamification'].includes(domain))
+  )
+    throw new SubjectDomainOriginIntegrityError()
+  return { identity: context.identity, authCreatedAtUTC6: context.authCreatedAtUTC6, domain }
+}
+const columns = {
+  origin: subjectDomainOrigins,
+  birth: sql<string>`to_char(${subjectDomainOrigins.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+  accepted: sql<string>`to_char(${subjectDomainOrigins.acceptedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+  review: subjectDomainReviewReceipts,
+  reviewBirth: sql<
+    string | null
+  >`to_char(${subjectDomainReviewReceipts.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+  reviewAccepted: sql<
+    string | null
+  >`to_char(${subjectDomainReviewReceipts.acceptedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+  anchorBirth: sql<string>`to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+  anchorOrigin: creationSubjectGenerations.creatorAccountSnapshotId,
+  anchorHashValid: sql<boolean>`${creationSubjectGenerations.generationHash}=encode(sha256(convert_to(jsonb_build_array(
+    'creation-subject-generation-v1',${creationSubjectGenerations.subjectKind},${creationSubjectGenerations.subjectId},
+    ${creationSubjectGenerations.creatorAccountSnapshotId},to_char(${creationSubjectGenerations.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))::text,'UTF8')),'hex')`,
+}
+function query(tx: Tx) {
+  return tx
+    .select(columns)
+    .from(subjectDomainOrigins)
+    .innerJoin(
+      creationSubjectGenerations,
+      and(
+        eq(creationSubjectGenerations.subjectKind, subjectDomainOrigins.subjectKind),
+        eq(creationSubjectGenerations.subjectId, subjectDomainOrigins.subjectId),
+      ),
+    )
+    .leftJoin(
+      subjectDomainReviewReceipts,
+      eq(subjectDomainReviewReceipts.receiptRef, subjectDomainOrigins.reviewReceiptRef),
+    )
+}
+type Row = Awaited<ReturnType<ReturnType<typeof query>['execute']>>[number]
+function decode(row: Row): SubjectDomainOrigin {
+  const value = row.origin,
+    identity =
+      value.subjectKind === 'adult_account'
+        ? { kind: 'adult_account' as const, accountId: value.subjectId }
+        : {
+            kind: 'learner_profile' as const,
+            profileId: value.subjectId,
+            creatorAccountSnapshotId: value.creatorAccountSnapshotId,
+          },
+    key = { identity, authCreatedAtUTC6: row.birth, domain: value.domain }
+  if (
+    row.anchorHashValid !== true ||
+    row.anchorOrigin !== value.creatorAccountSnapshotId ||
+    row.anchorBirth !== row.birth
+  )
+    throw new SubjectDomainOriginIntegrityError()
+  const origin = parseSubjectDomainOriginRecord({
+    source: 'members-subject-domain-origin-v1',
+    key,
+    receiptRef: value.receiptRef,
+    proof:
+      value.originKind === 'empty_initialization'
+        ? {
+            kind: 'empty_initialization',
+            source: value.sourceKind,
+            sourceFrameSha256: value.sourceFrameSha256,
+            domainSnapshotHash: value.domainSnapshotHash,
+          }
+        : {
+            kind: 'historical_review',
+            source: value.sourceKind,
+            sourceFrameSha256: value.sourceFrameSha256,
+            domainSnapshotHash: value.domainSnapshotHash,
+            reviewReceiptRef: value.reviewReceiptRef,
+            reviewReceiptHash: value.reviewReceiptHash,
+            disposition: value.reviewDisposition,
+          },
+    acceptedAtUTC6: row.accepted,
+    originHash: value.originHash,
+  })
+  if (origin.proof.kind === 'historical_review') {
+    const review = row.review
+    if (!review || !row.reviewBirth || !row.reviewAccepted)
+      throw new SubjectDomainOriginIntegrityError()
+    const receipt = parseSubjectDomainReviewRecord({
+      source: 'members-subject-domain-review-v1',
+      key: { identity, authCreatedAtUTC6: row.reviewBirth, domain: review.domain },
+      receiptRef: review.receiptRef,
+      operationId: review.operationId,
+      requestHash: review.requestHash,
+      reviewScopeHash: review.reviewScopeHash,
+      beforeSnapshotHash: review.beforeSnapshotHash,
+      afterSnapshotHash: review.afterSnapshotHash,
+      dispositionHash: review.dispositionHash,
+      disposition: review.disposition,
+      operatorAccountId: review.operatorAccountId,
+      authorityFrameSha256: review.authorityFrameSha256,
+      record: review.record,
+      recordHash: review.recordHash,
+      acceptedAtUTC6: row.reviewAccepted,
+      receiptHash: review.receiptHash,
+    })
+    if (
+      receipt.disposition !== 'confirmed_for_generation' ||
+      canonicalJson(receipt.key) !== canonicalJson(origin.key) ||
+      receipt.receiptHash !== origin.proof.reviewReceiptHash ||
+      receipt.afterSnapshotHash !== origin.proof.domainSnapshotHash ||
+      receipt.authorityFrameSha256 !== origin.proof.sourceFrameSha256 ||
+      review.subjectKind !== value.subjectKind ||
+      review.subjectId !== value.subjectId ||
+      review.creatorAccountSnapshotId !== value.creatorAccountSnapshotId
+    )
+      throw new SubjectDomainOriginIntegrityError()
+  }
+  return origin
+}
+
+/** Não cria/adota nada. O chamador conserva a mesma TX/RR e sua própria autoridade. */
+export async function readSubjectDomainOriginOn(
+  tx: Tx,
+  context: SubjectDomainAuthority,
+  domain: SubjectDomain,
+  budget: LearningStorageSqlBudget,
+) {
+  const key = scope(context, domain),
+    owner = learningSubjectCoordinates(key.identity)
+  await budget(context.validUntil)
+  context.assertCurrent()
+  const rows = await query(tx)
+    .where(
+      and(
+        eq(subjectDomainOrigins.subjectKind, key.identity.kind),
+        eq(subjectDomainOrigins.subjectId, owner.userId),
+        eq(subjectDomainOrigins.domain, domain),
+      ),
+    )
+    .limit(2)
+  context.assertCurrent()
+  const [row, extra] = rows
+  if (!row) return null
+  if (extra) throw new SubjectDomainOriginIntegrityError()
+  const result = decode(row)
+  if (canonicalJson(result.key) !== canonicalJson(key))
+    throw new LearningSubjectClassificationRequiredError()
+  return result
+}
+export async function requireSubjectDomainOriginOn(
+  tx: Tx,
+  context: SubjectDomainAuthority,
+  domain: SubjectDomain,
+  budget: LearningStorageSqlBudget,
+) {
+  const result = await readSubjectDomainOriginOn(tx, context, domain, budget)
+  if (!result) throw new LearningSubjectClassificationRequiredError()
+  return result
+}
+
+/** Caller detém A→perfil→quota; origem vazia é aceita ANTES do efeito, na MESMA TX. */
+export async function initializeEmptySubjectDomainOn(
+  tx: Tx,
+  context: SubjectDomainAuthority,
+  domain: SubjectDomain,
+  budget: LearningStorageSqlBudget,
+) {
+  const key = scope(context, domain),
+    owner = learningSubjectCoordinates(key.identity),
+    beforeSql = async () => {
+      context.assertCurrent()
+      await budget(context.validUntil)
+      context.assertCurrent()
+    },
+    existing = await readSubjectDomainOriginOn(tx, context, domain, budget)
+  if (existing) return existing
+  const snapshot = await readSubjectDomainInventoryOn(tx, key, beforeSql)
+  context.assertCurrent()
+  if (snapshot.tables.some((table) => table.rowCount !== 0))
+    throw new LearningSubjectClassificationRequiredError()
+  const anchor = await readCreationSubjectGenerationOn(tx, key.identity, beforeSql)
+  if (!anchor) {
+    if (await hasUnanchoredSubjectHistoryOn(tx, key.identity, beforeSql))
+      throw new LearningSubjectClassificationRequiredError()
+    await insertCreationSubjectGenerationOn(
+      tx,
+      {
+        identity: key.identity,
+        authCreatedAtUTC6: key.authCreatedAtUTC6,
+        sourceFrameSha256: context.sourceFrameSha256,
+        acceptedAt: new Date(context.assertCurrent()),
+      },
+      beforeSql,
+    )
+  } else if (
+    anchor.hashValid !== true ||
+    anchor.origin !== owner.accountId ||
+    anchor.birth !== key.authCreatedAtUTC6
+  )
+    throw new LearningSubjectClassificationRequiredError()
+  const proposed = {
+      source: 'members-subject-domain-origin-v1' as const,
+      key,
+      receiptRef: randomUUID(),
+      proof: {
+        kind: 'empty_initialization' as const,
+        source: context.originSourceKind,
+        sourceFrameSha256: context.sourceFrameSha256,
+        domainSnapshotHash: sha256Hex(canonicalJson(snapshot)),
+      },
+      acceptedAtUTC6: new Date(context.assertCurrent()).toISOString().replace('Z', '000Z'),
+    },
+    originHash = sha256Hex(canonicalSubjectDomainOrigin(proposed))
+  await beforeSql()
+  await tx
+    .insert(subjectDomainOrigins)
+    .values({
+      subjectKind: key.identity.kind,
+      subjectId: owner.userId,
+      creatorAccountSnapshotId: owner.accountId,
+      authCreatedAt: key.authCreatedAtUTC6,
+      domain,
+      receiptRef: proposed.receiptRef,
+      originKind: 'empty_initialization',
+      sourceKind: context.originSourceKind,
+      sourceFrameSha256: context.sourceFrameSha256,
+      domainSnapshotHash: proposed.proof.domainSnapshotHash,
+      acceptedAt: proposed.acceptedAtUTC6,
+      originHash,
+    })
+    .onConflictDoNothing()
+  context.assertCurrent()
+  return requireSubjectDomainOriginOn(tx, context, domain, budget)
+}
+
+export type SubjectDomainPhysicalKey = Readonly<{
+  physicalAudience: 'kids' | 'adult'
+  userId: string
+  accountId: string
+}>
+/** Em lote na RR do chamador. Namespace vem da origem íntegra; audiência só confere compatibilidade depois. */
+export async function readSubjectDomainOriginsOn(
+  tx: Tx,
+  keys: readonly SubjectDomainPhysicalKey[],
+  beforeSql: () => Promise<void>,
+) {
+  if (keys.length > 200) throw new SubjectDomainOriginIntegrityError()
+  if (!keys.length) return []
+  const normalized = keys.map((key) => ({
+      ...key,
+      userId: IdentityUuidSchema.parse(key.userId),
+      accountId: IdentityUuidSchema.parse(key.accountId),
+    })),
+    ids = [...new Set(normalized.map((key) => key.userId))]
+  await beforeSql()
+  const rows = await query(tx).where(
+      and(
+        inArray(subjectDomainOrigins.subjectId, ids),
+        eq(subjectDomainOrigins.domain, 'gamification'),
+      ),
+    ),
+    origins = rows.map(decode)
+  return normalized.map((key) => {
+    const matching = origins.filter((origin) => {
+      const owner = learningSubjectCoordinates(origin.key.identity)
+      return (
+        owner.userId === key.userId &&
+        owner.accountId === key.accountId &&
+        learningAudience(origin.key.identity.kind) === key.physicalAudience
+      )
+    })
+    const [origin, extra] = matching
+    if (!origin || extra) throw new LearningSubjectClassificationRequiredError()
+    return {
+      key,
+      target: { identity: origin.key.identity, generationCreatedAt: origin.key.authCreatedAtUTC6 },
+      originHash: origin.originHash,
+      receiptRef: origin.receiptRef,
+    }
+  })
+}

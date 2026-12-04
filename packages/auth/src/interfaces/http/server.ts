@@ -19,6 +19,7 @@ import type { ConsentService } from '../../application/consents/consent.service'
 import type { ConsentPolicyService } from '../../application/consents/consent-policy.service'
 import type { DesktopSessionService } from '../../application/desktop/desktop-session.service'
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
+import type { FamilyMembershipService } from '../../application/family/family-membership.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
 import type { GuardianService } from '../../application/guardians/guardian.service'
@@ -31,11 +32,14 @@ import type { InstitutionLinksService } from '../../application/institution-link
 import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { AdultRemovalOperationService } from '../../application/internal/adult-removal-operation.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
+import type { ParentReportDeliveryService } from '../../application/internal/parent-report-delivery.service'
+import type { ParentReportGamesService } from '../../application/internal/parent-report-games.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
 import type { ReadAdultRemovalPurposeService } from '../../application/internal/read-adult-removal-purpose.service'
 import type { ReadConversationDeliveryLifecycleService } from '../../application/internal/read-conversation-delivery-lifecycle.service'
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
+import type { ReadGuardianSubjectContextService } from '../../application/internal/read-guardian-subject-context.service'
 import type { ReadLearnerCertificateIdentityService } from '../../application/internal/read-learner-certificate-identity.service'
 import type { ReadLearnerLegacyAccessOriginService } from '../../application/internal/read-learner-legacy-access-origin.service'
 import type { ReadLearnerLegacyAccessOriginV2Service } from '../../application/internal/read-learner-legacy-access-origin-v2.service'
@@ -43,12 +47,15 @@ import type { ReadLearnerStorageService } from '../../application/internal/read-
 import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
+import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
+import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
+import type { ReadTeamOperationAuthorityService } from '../../application/internal/read-team-operation-authority.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
 import type { LogoutService } from '../../application/logout/logout.service'
@@ -64,8 +71,10 @@ import type { FamilyProfileCreationService } from '../../application/profiles/fa
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
+import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
+import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
@@ -75,6 +84,7 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { adminFamiliesRoutes } from './routes/admin-families.routes'
 import { adultRemovalAdminRoutes } from './routes/adult-removal-admin.routes'
 import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
 import { adultRemovalOperationRoutes } from './routes/adult-removal-operation.routes'
@@ -92,9 +102,11 @@ import {
   familyCommerceAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from './routes/family-authority.routes'
+import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
+import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
 import { guardiansRoutes } from './routes/guardians.routes'
 import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
@@ -114,18 +126,29 @@ import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.rout
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
+import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.routes'
+import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
+import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
+import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
+import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
-  familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
+  familyManagement?: {
+    guardians: GuardianService
+    invitations: GuardianInvitationService
+    /** Pertença adulta, apelido e saídas (proposta Família, 1.5). */
+    membership?: FamilyMembershipService
+  }
   /** Criação por fonte + admissão canônica (P1-02); exige também `familyManagement`. */
   familyProfiles?: {
     creation: FamilyProfileCreationService
@@ -143,8 +166,16 @@ export interface HttpDeps {
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  teamOperationAuthority?: ReadTeamOperationAuthorityService
+  /** Leitura da família para a equipe (busca e ficha no admin). */
+  familyDirectory?: FamilyDirectoryReader
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
+  pensaParticipantFacts?: ReadPensaParticipantFactsService
+  guardianSubjectContext?: ReadGuardianSubjectContextService
+  parentReportDelivery?: ParentReportDeliveryService
+  parentReportGames?: ParentReportGamesService
+  rankingCohortFacts?: ReadRankingCohortFactsService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -213,6 +244,8 @@ export interface HttpDeps {
   createImpersonationToken: CreateImpersonationTokenService
   exchangeImpersonationToken: ExchangeImpersonationTokenService
   changeImpersonationMode: ChangeImpersonationModeService
+  /** Confirmação de identidade da sessão regular própria (`/auth/session/step-up*`). */
+  sessionStepUp?: SessionStepUpService
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
   users: UserRepository
   profilesRepo: ProfileRepository
@@ -292,6 +325,14 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+    if (deps.familyManagement.membership)
+      app.use(
+        familyMembershipRoutes({
+          membership: deps.familyManagement.membership,
+          guardians: deps.familyManagement.guardians,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
     // P1-02/A7: consentimentos e cadastro canônico pela sessão do responsável (Auth revalida).
     if (deps.consents)
       app.use(
@@ -440,6 +481,41 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.parentReportDelivery)
+    app.use(
+      parentReportDeliveryRoutes({
+        service: deps.parentReportDelivery,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.rankingCohortFacts)
+    app.use(
+      rankingCohortFactsRoutes({
+        service: deps.rankingCohortFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.parentReportGames)
+    app.use(
+      parentReportGamesRoutes({
+        service: deps.parentReportGames,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.pensaParticipantFacts)
+    app.use(
+      pensaParticipantFactsRoutes({
+        service: deps.pensaParticipantFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.guardianSubjectContext)
+    app.use(
+      guardianSubjectContextRoutes({
+        service: deps.guardianSubjectContext,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.learningEventDeliveryLifecycle)
     app.use(
       learningEventDeliveryLifecycleRoutes({
@@ -454,10 +530,24 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.familyDirectory)
+    app.use(
+      adminFamiliesRoutes({
+        reader: deps.familyDirectory,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.staffRecipientDirectory)
     app.use(
       staffRecipientDirectoryRoutes({
         service: deps.staffRecipientDirectory,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.teamOperationAuthority)
+    app.use(
+      teamOperationAuthorityRoutes({
+        service: deps.teamOperationAuthority,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
@@ -608,6 +698,16 @@ export function createServer(deps: HttpDeps) {
         exchange: deps.exchangeImpersonationToken,
         changeMode: deps.changeImpersonationMode,
       }),
+    )
+    .use(
+      deps.sessionStepUp
+        ? sessionStepUpRoutes({
+            service: deps.sessionStepUp,
+            tokenIssuer: deps.tokenIssuer,
+            trustProxy: deps.env.TRUST_PROXY,
+            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          })
+        : new Elysia(),
     )
     .use(profilesRoutes(deps.profiles))
     .use(

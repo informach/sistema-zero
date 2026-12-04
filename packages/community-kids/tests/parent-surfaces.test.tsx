@@ -8,48 +8,11 @@ import {
   CREDIT_USES,
   FamilyAiCredits,
 } from '../src/app/pais/_components/ai-credits-card'
-import { ChildProgress } from '../src/app/pais/_components/child-progress'
 import { ParentSubscriptions, PurchaseHistory } from '../src/app/pais/_components/purchase-history'
-import type { ChildrenStats } from '../src/app/pais/_components/use-children-stats'
-import { WeeklyReportToggle } from '../src/app/pais/_components/weekly-report-toggle'
 import { HelpContent } from '../src/app/pais/ajuda/help-content'
-import type { ChildDashboardView, MySubscriptionView, PaymentView } from '../src/lib/types'
+import type { MySubscriptionView, PaymentView } from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
-
-const child: ChildDashboardView = {
-  profileId: 'profile-1',
-  name: 'Lia',
-  avatarUrl: null,
-  xp: 480,
-  streak: { current: 4, best: 8 },
-  badgesCount: 3,
-  coursesInProgress: 2,
-  coursesCompleted: 1,
-  projectsCount: 5,
-  submissionsCount: 5,
-  rankingPosition: 7,
-  week: {
-    xpEarned: 80,
-    lessonsCompleted: 2,
-    quizzesPassed: 1,
-    badgesUnlocked: 1,
-    projectsSubmitted: 1,
-    submissionsSubmitted: 1,
-  },
-  games: [{ title: 'Corre Dino', playId: 'play-1', publishedAt: '2026-10-09T12:00:00.000Z' }],
-  career: {
-    level: 'coder',
-    nextLevel: 'hacker',
-    pendingPublications: [{ courseSlug: 'cade', title: 'Cadê Todo Mundo?' }],
-    tools: [
-      { id: 'estudio-completo', owned: true, state: 'available', requiredLevel: 'coder' },
-      { id: 'pensa', owned: true, state: 'career-locked', requiredLevel: 'hacker' },
-      { id: 'molda', owned: false, state: 'not-included', requiredLevel: 'explorer' },
-    ],
-  },
-}
-
 const payment: PaymentView = {
   id: 'payment-1',
   consumerId: 'consumer-1',
@@ -98,80 +61,7 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-describe('o progresso de uma criança', () => {
-  test('mostra a semana, a jornada, as ferramentas e o cartão do jogo', () => {
-    render(<ChildProgress profileId="profile-1" stats={{ state: 'ready', children: [child] }} />)
-    const week = screen.getByRole('region', { name: 'Esta semana' })
-    expect(within(week).getByText('+80')).toBeTruthy()
-    expect(within(week).getByText('aulas concluídas')).toBeTruthy()
-    expect(within(week).getByText('Corre Dino')).toBeTruthy()
-    // O cartão monta o endereço absoluto do jogo a partir da origem da página.
-    ;(window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(
-      'https://kids.test/pais/acompanhamento',
-    )
-    fireEvent.click(within(week).getByRole('button', { name: /Cartão do jogo/ }))
-    expect(screen.getByRole('dialog')).toBeTruthy()
-
-    const journey = screen.getByRole('region', { name: 'Jornada do Criador' })
-    expect(within(journey).getByText('Cadê Todo Mundo?')).toBeTruthy()
-    const tools = screen.getByRole('region', { name: 'Ferramentas' })
-    expect(within(tools).getByText('Liberado')).toBeTruthy()
-    expect(within(tools).getByText(/^Libera no /)).toBeTruthy()
-    expect(within(tools).getByText('Não incluído na conta')).toBeTruthy()
-    const totals = screen.getByRole('region', { name: 'No total' })
-    expect(within(totals).getByText('7º lugar')).toBeTruthy()
-    expect(within(totals).getByText('4 (recorde 8)')).toBeTruthy()
-  })
-
-  // O e-mail semanal manda desligar o resumo no Acompanhamento: o interruptor não pode depender
-  // de a criança ter números nem de a consulta ter dado certo.
-  test('o que vai ao lado aparece em todo estado', () => {
-    const aside = <p>interruptor do resumo</p>
-    const estados: ChildrenStats[] = [
-      { state: 'loading' },
-      { state: 'failed' },
-      { state: 'ready', children: [] },
-      { state: 'ready', children: [child] },
-    ]
-    for (const stats of estados) {
-      const view = render(<ChildProgress profileId="profile-1" stats={stats} aside={aside} />)
-      expect(screen.getByText('interruptor do resumo')).toBeTruthy()
-      view.unmount()
-    }
-  })
-
-  test('falha da consulta oferece tentar de novo; criança sem dados ganha um recado', () => {
-    const failed = render(<ChildProgress profileId="profile-1" stats={{ state: 'failed' }} />)
-    expect(screen.getByText('Não conseguimos consultar o acompanhamento')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeTruthy()
-    failed.unmount()
-    render(<ChildProgress profileId="outra" stats={{ state: 'ready', children: [child] }} />)
-    expect(screen.getByText(/O acompanhamento aparece quando a criança começa/)).toBeTruthy()
-  })
-})
-
 describe('os cartões da conta', () => {
-  test('o resumo da semana é um interruptor que grava a escolha', async () => {
-    const calls = installFetch((path, method) => {
-      if (path === '/api/parents/report-prefs' && method === 'PUT')
-        return Response.json({ disabled: true })
-      if (path === '/api/parents/report-prefs') return Response.json({ disabled: false })
-      throw new Error(`fetch de teste não previsto: ${method} ${path}`)
-    })
-    render(<WeeklyReportToggle />)
-    const toggle = await screen.findByRole('switch', {
-      name: /Receber o resumo da semana por e-mail/,
-    })
-    expect((toggle as HTMLInputElement).checked).toBe(true)
-    fireEvent.click(toggle)
-    await waitFor(() =>
-      expect(calls.find((call) => call.method === 'PUT')?.body).toBe(
-        JSON.stringify({ disabled: true }),
-      ),
-    )
-    await waitFor(() => expect((toggle as HTMLInputElement).checked).toBe(false))
-  })
-
   test('os créditos do Zappy e do Pensa da família aparecem com a barra do mês, o que gasta e as ideias', async () => {
     installFetch((path) => {
       if (path === '/api/parents/ai-credits')
@@ -391,14 +281,12 @@ describe('os cartões da conta', () => {
     render(
       <>
         <FamilyAiCredits />
-        <WeeklyReportToggle />
         <PurchaseHistory />
       </>,
     )
     expect(await screen.findByText(/Nenhuma compra ainda/)).toBeTruthy()
     await waitFor(() => {
       expect(screen.queryByRole('heading', { name: /Créditos do Zappy e do Pensa/ })).toBeNull()
-      expect(screen.queryByRole('switch')).toBeNull()
     })
   })
 })

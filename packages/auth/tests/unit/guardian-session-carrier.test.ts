@@ -1,0 +1,168 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import {
+  guardianSessionFromGatewayHeaders,
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+} from '@sistemazero/core/security'
+import { guardianSessionFromClaims } from '../../src/domain/guardian-session/guardian-session-carrier'
+import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import { verifyGuardianSessionRow } from '../../src/infrastructure/persistence/drizzle/parent-session-state'
+import {
+  resolveGatewayGuardianAuthRecent,
+  resolveGatewayGuardianSession,
+} from '../../src/interfaces/http/auth'
+
+const sid = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
+const authTime = 1_796_300_000
+const base: AccessTokenClaims = {
+  sub: randomUUID(),
+  email: 'responsavel@example.test',
+  firstName: 'Responsável',
+  lastName: 'Teste',
+  role: 'customer',
+  status: 'active',
+}
+
+describe('portador a partir das claims do access token', () => {
+  test('regular (sid) e Kids do responsável portam; cada um com a sua hora', () => {
+    expect(guardianSessionFromClaims({ ...base, sid, authTime })).toEqual({
+      carrier: 'regular',
+      sessionId: sid,
+      authenticatedAt: authTime,
+    })
+    expect(guardianSessionFromClaims({ ...base, sid })).toEqual({
+      carrier: 'regular',
+      sessionId: sid,
+      authenticatedAt: 0,
+    })
+    expect(
+      guardianSessionFromClaims({
+        ...base,
+        kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime },
+      }),
+    ).toEqual({ carrier: 'kids_parent', sessionId: sid, authenticatedAt: authTime })
+  })
+
+  test('aluno, perfil, suporte, desktop, token sem SID e mistura de contextos não portam', () => {
+    const id = randomUUID()
+    const refused: Partial<AccessTokenClaims>[] = [
+      {},
+      {
+        kids: { kind: 'student', sessionId: sid, deviceId: id, grantId: id },
+        pfl: { accountId: id },
+      },
+      { sid, pfl: { accountId: id } },
+      { sid, act: { sub: id, mode: 'write' } },
+      { sid, act: { sub: id } },
+      { sid, desktop: { app: 'marketing', deviceId: id, sessionId: id } },
+      { sid, kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime } },
+      {
+        kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime },
+        pfl: { accountId: id },
+      },
+      { kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime }, act: { sub: id } },
+    ]
+    for (const patch of refused) expect(guardianSessionFromClaims({ ...base, ...patch })).toBeNull()
+  })
+})
+
+describe('portador a partir dos headers do Gateway', () => {
+  const identity = { 'x-auth-user-id': base.sub, 'x-auth-user-role': 'customer' }
+  const regular = { ...identity, [REGULAR_SESSION_HEADER]: sid }
+  const kids = {
+    ...identity,
+    [KIDS_IDENTITY_HEADERS.context]: 'parent',
+    [KIDS_IDENTITY_HEADERS.sessionId]: sid,
+    [KIDS_IDENTITY_HEADERS.authTime]: String(authTime),
+  }
+
+  test('os leitores HTTP do Auth são os do core (uma regra só)', () => {
+    expect(resolveGatewayGuardianSession).toBe(guardianSessionFromGatewayHeaders)
+    expect(resolveGatewayGuardianSession(kids)?.carrier).toBe('kids_parent')
+    expect(resolveGatewayGuardianSession(regular)?.carrier).toBe('regular')
+  })
+
+  test('login recente: os dois portadores seguem os 15 minutos; sem responsável declarado não há exigência; declaração inválida falha fechada', () => {
+    const now = new Date(authTime * 1000 + 60_000)
+    const late = new Date(authTime * 1000 + 15 * 60_000 + 1_000)
+    const withTime = { ...regular, [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authTime) }
+    expect(resolveGatewayGuardianAuthRecent(withTime, now)).toBe(true)
+    expect(resolveGatewayGuardianAuthRecent(withTime, late)).toBe(false)
+    expect(resolveGatewayGuardianAuthRecent(regular, now)).toBe(false)
+    expect(resolveGatewayGuardianAuthRecent(kids, now)).toBe(true)
+    expect(resolveGatewayGuardianAuthRecent(kids, late)).toBe(false)
+    // Perfil (a criança), suporte, desktop e chamada sem SID: sem exigência, como sempre.
+    for (const headers of [
+      identity,
+      { ...identity, 'x-auth-account-id': randomUUID() },
+      { ...identity, 'x-auth-impersonator-id': randomUUID() },
+      { ...identity, 'x-auth-desktop-device-id': randomUUID() },
+      {
+        ...identity,
+        'x-auth-account-id': randomUUID(),
+        [KIDS_IDENTITY_HEADERS.context]: 'student',
+        [KIDS_IDENTITY_HEADERS.sessionId]: sid,
+      },
+    ])
+      expect(resolveGatewayGuardianAuthRecent(headers, now)).toBeUndefined()
+    // Declara o responsável mas não forma um portador: vale como login antigo.
+    for (const headers of [
+      { ...withTime, ...kids },
+      { ...withTime, 'x-auth-account-id': randomUUID() },
+      { ...withTime, 'x-auth-impersonator-id': randomUUID() },
+      { ...kids, 'x-auth-account-id': randomUUID() },
+      { ...identity, [REGULAR_SESSION_HEADER]: 'nao-e-uuid' },
+    ])
+      expect(resolveGatewayGuardianAuthRecent(headers, now)).toBe(false)
+  })
+})
+
+describe('portador a partir da família lida no banco', () => {
+  const row = {
+    id: sid,
+    kidsContext: null,
+    impersonatorUserId: null,
+    desktopContext: null,
+    authenticatedAt: new Date(authTime * 1000 + 999),
+    expiresAt: new Date('2027-01-01T00:00:00.000Z'),
+  }
+
+  test('família regular: hora em segundos inteiros; NULL vira 0', () => {
+    expect(verifyGuardianSessionRow(row)).toEqual({
+      carrier: 'regular',
+      sessionId: sid,
+      authenticatedAt: authTime,
+      expiresAt: row.expiresAt,
+    })
+    expect(verifyGuardianSessionRow({ ...row, authenticatedAt: null })?.authenticatedAt).toBe(0)
+  })
+
+  test('família Kids: claim estrita e presa ao id; a coluna da hora regular é ignorada', () => {
+    const kidsContext = { kind: 'parent', sessionId: sid, authenticatedAt: authTime - 50 }
+    expect(verifyGuardianSessionRow({ ...row, kidsContext })).toMatchObject({
+      carrier: 'kids_parent',
+      authenticatedAt: authTime - 50,
+    })
+    for (const invalid of [
+      { ...kidsContext, sessionId: randomUUID() },
+      { ...kidsContext, authenticatedAt: 0 },
+      { kind: 'parent', sessionId: sid },
+      { kind: 'student', sessionId: sid, deviceId: randomUUID(), grantId: randomUUID() },
+      {},
+      'parent',
+    ])
+      expect(verifyGuardianSessionRow({ ...row, kidsContext: invalid })).toBeNull()
+  })
+
+  test('linha de suporte ou desktop nunca vira portador, mesmo se a consulta a devolvesse', () => {
+    expect(verifyGuardianSessionRow({ ...row, impersonatorUserId: randomUUID() })).toBeNull()
+    expect(
+      verifyGuardianSessionRow({
+        ...row,
+        desktopContext: { app: 'marketing', deviceId: randomUUID(), sessionId: sid },
+      }),
+    ).toBeNull()
+  })
+})

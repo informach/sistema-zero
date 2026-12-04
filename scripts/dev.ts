@@ -44,7 +44,7 @@ const SERVICES: ServiceDef[] = [
   // Painel admin (Next.js). Não usa banco próprio — é um BFF que chama o gateway.
   { name: 'admin', dir: 'admin', script: 'dev:admin', port: 3005 },
   // Área do aluno (Next.js). Também é só um BFF que chama o gateway (sem banco próprio).
-  { name: 'community', dir: 'community', script: 'dev:community', port: 3007 },
+  { name: 'community', dir: 'familia', script: 'dev:familia', port: 3007 },
   // Plataforma kids (Next.js) — mesmo padrão BFF do community, vitrine kids do members.
   { name: 'kids', dir: 'community-kids', script: 'dev:kids', port: 3008 },
   // Fiscal: emissão automática de NFS-e pós-garantia (em dev usa a Produção Restrita).

@@ -1,6 +1,8 @@
 import * as Sentry from '@sentry/bun'
+import { ACTIVITY_ATTEMPT_ERROR_STATUS } from '@sistemazero/core/activity-attempts'
 import type { ActivityPublicationIssue } from '@sistemazero/core/activity-library'
 import type { PintaPaletteHead } from '@sistemazero/core/creations/pinta-palette-writer'
+import { EDITORIAL_ERROR_STATUS } from '@sistemazero/core/editorial'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
@@ -11,6 +13,7 @@ import {
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
+import { LESSON_QUESTION_ERROR_STATUS } from '@sistemazero/core/lesson-questions'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
 import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
@@ -43,9 +46,18 @@ export type { ErrorEnvelope }
 
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
+  PARENT_REPORT_DELIVERY_UNAVAILABLE: 503,
+  OWN_GAMIFICATION_UNAVAILABLE: 503,
+  HUB_MODERATION_DELIVERY_CONFLICT: 409,
+  HUB_MODERATION_DELIVERY_UNAVAILABLE: 503,
+  CANONICAL_RETIREMENT_CONFLICT: 409,
+  CANONICAL_RETIREMENT_UNAVAILABLE: 503,
   ...SCHOLARSHIP_ERROR_STATUS,
   ...HELP_ERROR_STATUS,
+  ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
+  ...EDITORIAL_ERROR_STATUS,
+  ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,
@@ -64,7 +76,12 @@ const DOMAIN_STATUS: Record<string, number> = {
   KIDS_JOURNEY_INITIALIZING: 503,
   KIDS_JOURNEY_UNAVAILABLE: 503,
   LEARNING_IDENTITY_UNAVAILABLE: 503,
+  LEARNING_STORAGE_UNAVAILABLE: 503,
+  LEARNING_EVENT_DELIVERY_LIFECYCLE_UNAVAILABLE: 503,
   LEARNING_SUBJECT_CLASSIFICATION_REQUIRED: 409,
+  CREATION_SUBJECT_GENERATION_CONFLICT: 409,
+  CREATION_OBJECT_NOT_PROMOTABLE: 409,
+  FREE_TOOL_ACCESS_UNAVAILABLE: 503,
   ZAPPY_CONTEXT_CONFLICT: 409,
   STUDIO_AI_UNAVAILABLE: 503,
   STUDIO_PYTHON_PROJECT_CHECK_UNAVAILABLE: 503,
@@ -93,6 +110,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   CONVERSATION_HISTORY_BACKUP_CONFLICT: 409,
   CONVERSATION_HISTORY_BACKUP_UNAVAILABLE: 503,
   CONVERSATION_HISTORY_IMPORT_CONFLICT: 409,
+  SYSTEM_TEAM_BROADCAST_CONFLICT: 409,
   PROFILE_CAPACITY_UNAVAILABLE: 503,
   PROFILE_CAPACITY_FULL: 409,
   PROFILE_SOURCE_UNAVAILABLE: 409,
@@ -119,7 +137,6 @@ const DOMAIN_STATUS: Record<string, number> = {
   OFFER_NOT_FOUND: 404,
   QUIZ_BLOCK_NOT_FOUND: 404,
   LEARNING_CONFLICT: 409,
-  SYSTEM_TEAM_BROADCAST_CONFLICT: 409,
   STUDIO_PROJECT_SYNCING: 409,
   // 424 e não 503: o defeito é do executor (dependência), não do members. Um 5xx aqui entraria
   // na conta do disjuntor do gateway e uma queda do executor fecharia TODAS as rotas do members.

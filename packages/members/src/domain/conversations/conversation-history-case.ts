@@ -53,6 +53,11 @@ interface CaseReference {
 export type ConversationHistoryCase = CaseReference &
   (
     | { state: 'missing'; currentSourceHash: null }
+    | {
+        state: 'erased'
+        currentSourceHash: null
+        erasure: { operationId: string; purgedAt: string }
+      }
     | { state: 'changed'; currentSourceHash: string }
     | {
         state: 'current'

@@ -35,10 +35,10 @@ import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repo
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
-import type { CheckAccessService } from '../access/check-access.service'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 import type { SubmitStudioProjectService } from '../submit-studio-project/submit-studio-project.service'
 import type { LearningActor } from './learning.service'
+import type { LessonDeliveryCourseAccess } from './lesson-delivery-protocol'
 import type { SectionProgressionService } from './section-progression.service'
 import type { StudioGallerySourceService } from './studio-gallery-source.service'
 
@@ -87,12 +87,12 @@ class GalleryAlreadyCommitted extends DomainError {
 export class GalleryDeliveryService {
   constructor(
     private readonly courses: CourseRepository,
-    private readonly access: CheckAccessService,
-    private readonly progress: ProgressRepository,
-    private readonly sections: SectionProgressionService,
-    private readonly creations: CreationsRepository,
-    private readonly submissions: StudioSubmissionRepository,
-    private readonly submit: SubmitStudioProjectService,
+    private readonly access: LessonDeliveryCourseAccess,
+    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
+    private readonly sections: Pick<SectionProgressionService, 'assertBlock'>,
+    private readonly creations: Pick<CreationsRepository, 'get'>,
+    private readonly submissions: Pick<StudioSubmissionRepository, 'getOne'>,
+    private readonly submit: Pick<SubmitStudioProjectService, 'execute'>,
     private readonly copies: Pick<GalleryCopyRepository, 'reserve' | 'assertActive'>,
     private readonly studioSource?: Pick<StudioGallerySourceService, 'load'>,
     private readonly pintaCausal?: PintaCausalGallery,

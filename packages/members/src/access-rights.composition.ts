@@ -128,6 +128,7 @@ export function createAccessRights(input: {
     admin,
     legacyMigration: new DrizzleLegacyEntitlementMigrationRepository(db, clock),
     legacyFamilyBridge: auth ? createScholarshipFamilyDirectoryHttpGateway(auth) : undefined,
+    familySources: operations,
   })
   const shadow = new AccessShadowService({
     rights,

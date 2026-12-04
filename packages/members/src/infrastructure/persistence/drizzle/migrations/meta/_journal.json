@@ -1464,6 +1464,216 @@
       "when": 1796247804302,
       "tag": "0208_kind_angel",
       "breakpoints": true
+    },
+    {
+      "idx": 209,
+      "version": "7",
+      "when": 1796248381978,
+      "tag": "0209_wealthy_gideon",
+      "breakpoints": true
+    },
+    {
+      "idx": 210,
+      "version": "7",
+      "when": 1796250370275,
+      "tag": "0210_loud_rhodey",
+      "breakpoints": true
+    },
+    {
+      "idx": 211,
+      "version": "7",
+      "when": 1796252645457,
+      "tag": "0211_silky_captain_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 212,
+      "version": "7",
+      "when": 1796256655808,
+      "tag": "0212_purple_stick",
+      "breakpoints": true
+    },
+    {
+      "idx": 213,
+      "version": "7",
+      "when": 1796257398821,
+      "tag": "0213_conversation_adult_erasure_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 214,
+      "version": "7",
+      "when": 1796260652689,
+      "tag": "0214_silly_bug",
+      "breakpoints": true
+    },
+    {
+      "idx": 215,
+      "version": "7",
+      "when": 1796260656583,
+      "tag": "0215_chief_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 216,
+      "version": "7",
+      "when": 1796265098635,
+      "tag": "0216_salty_stingray",
+      "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1796266263340,
+      "tag": "0217_powerful_valkyrie",
+      "breakpoints": true
+    },
+    {
+      "idx": 218,
+      "version": "7",
+      "when": 1796269756541,
+      "tag": "0218_special_madame_hydra",
+      "breakpoints": true
+    },
+    {
+      "idx": 219,
+      "version": "7",
+      "when": 1796269759325,
+      "tag": "0219_creation_source_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 220,
+      "version": "7",
+      "when": 1796272893006,
+      "tag": "0220_creation_protocol_subject_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 221,
+      "version": "7",
+      "when": 1796273245126,
+      "tag": "0221_ordinary_luminals",
+      "breakpoints": true
+    },
+    {
+      "idx": 222,
+      "version": "7",
+      "when": 1796276575121,
+      "tag": "0222_flashy_slipstream",
+      "breakpoints": true
+    },
+    {
+      "idx": 223,
+      "version": "7",
+      "when": 1796276783877,
+      "tag": "0223_creation_generation_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 224,
+      "version": "7",
+      "when": 1796278340961,
+      "tag": "0224_wide_madripoor",
+      "breakpoints": true
+    },
+    {
+      "idx": 225,
+      "version": "7",
+      "when": 1796285338049,
+      "tag": "0225_peaceful_william_stryker",
+      "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1796285581653,
+      "tag": "0226_broad_green_goblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1796287547680,
+      "tag": "0227_kind_black_panther",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1796291273461,
+      "tag": "0228_rich_juggernaut",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1796305728667,
+      "tag": "0229_slimy_mikhail_rasputin",
+      "breakpoints": true
+    },
+    {
+      "idx": 230,
+      "version": "7",
+      "when": 1796311431264,
+      "tag": "0230_open_rattler",
+      "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1796311449872,
+      "tag": "0231_subject_domain_origins_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 232,
+      "version": "7",
+      "when": 1796311628933,
+      "tag": "0232_many_logan",
+      "breakpoints": true
+    },
+    {
+      "idx": 233,
+      "version": "7",
+      "when": 1796311638588,
+      "tag": "0233_creation_source_cut_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 234,
+      "version": "7",
+      "when": 1796322763949,
+      "tag": "0234_activity_player",
+      "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1796351989462,
+      "tag": "0235_editorial_pipeline",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1796353810474,
+      "tag": "0236_editorial_tracks",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1796355009403,
+      "tag": "0237_lesson_questions",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1796356122148,
+      "tag": "0238_lesson_material_downloads",
+      "breakpoints": true
     }
   ]
 }

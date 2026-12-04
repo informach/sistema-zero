@@ -1,12 +1,104 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A área dos pais foi para o Sistema Zero Família (proposta Família 1.6, 04/12/2026)
+
+A gestão dos filhos (Resumo, crianças, cadastro, página de cada filho, responsáveis, duplas,
+acompanhamento, oficinas e as conversas das crianças com a equipe) saiu daqui por `git mv` e mora
+em `familia/src/app/(app)/minha-familia/**` (seção do CLAUDE.md de lá), com `api/parents/**` →
+`api/familia/**`. O que subiu para os dois apps foi para o member-shell (seção de lá).
+- **Os endereços antigos redirecionam:** `app/pais/page.tsx` e `app/pais/[...movido]/page.tsx`
+  montam `FamiliaHandoff` (`components/kids/familia-handoff.tsx`). A tabela é
+  `lib/familia-handoff.ts` (`familiaPathFor`: `/pais` → `/minha-familia`, `familia` →
+  `criancas`, `crianca/<uuid>` → a página do filho, `recados`, `ajuda/atendimento` → a Ajuda do
+  Família…; `familiaUrlFor` leva só `aba`, `aluno`, `child` e `canal`). A origem é
+  `familiaBaseUrl()` (`COMMUNITY_URL`, opcional): com ela, redireciona; sem ela, a página explica
+  "A área dos pais agora fica no Sistema Zero Família". Caminho fora da tabela = 404. ⚠️ Rota
+  estática vence o catch-all: o que continua aqui tem página própria, o resto cai no handoff.
+- **Fica no Kids** (até as etapas seguintes): cursos para pais (`/pais/cursos`, Etapa 3),
+  certificados, Conta e Planos (`/pais/conta/**`, Etapa 2), a Ajuda dos pais com as dúvidas dos
+  cursos (`/pais/ajuda`, que agora aponta "Ver as conversas no Sistema Zero Família" para
+  `/pais/recados`) e o aceite do convite de responsável (`/pais/responsaveis/convite` e
+  `/convite/responsavel`, com o `guardian-ui.tsx` fino sobre o do member-shell; sai junto com a
+  sessão parental daqui, ver a seção 1.7). As
+  rotas de entrada da criança (`api/study/{device,enter,redeem,prepare,profile,session,leave}`)
+  também ficam.
+- **Casca enxuta:** `pais/_components/parent-shell.tsx` tem só Minha família (um `<a>` para
+  `/pais`, navegação completa até o handoff), Cursos para pais, Conta e Ajuda; no celular, as
+  mesmas quatro abas e "Mais". `pais/parent-routes.ts` perdeu as abas do filho e os links da
+  família (`childHref`, `NEW_CHILD_HREF`, `studentEntryFor`...). O `StudentAreaButton`
+  (`components/kids/student-area-button.tsx`, que sai do estudo antes de `/perfis`) continua.
+- ⚠️ **Pendência:** `COMMUNITY_URL` precisa ser criada no serviço `community-kids` do Railway antes
+  de entrar em `.railway/variables.ts`.
+
+## A criança chega pela entrega do aparelho (proposta Família 1.7, 04/12/2026)
+
+No Família, "Abrir o Kids de <nome>" revoga a sessão adulta e traz o navegador a
+`/login/aluno?perfil=<uuid>&next=<aula>` (CLAUDE.md do Família, seção 1.7). O perfil NÃO é
+credencial: a página só o valida (`z.string().uuid()`) e passa `preferredProfileId` ao
+`StudentEntry`. Com acesso neste aparelho, o cartão dele vem primeiro e com o foco; sem acesso, o
+código abre já com o nome dele; perfil que o aparelho não conhece abre o código com "Este aparelho
+ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`.
+- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
+  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
+  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
+  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+
+## Marca do Sistema Zero Kids (03/12/2026)
+
+A logo e os favicons são os arquivos oficiais da marca por área. `KidsLogo`
+(`components/kids/kids-logo.tsx`, mesma API `fundo`/`size`) agora só embrulha o
+`SystemLogo system="kids"` do `@sistemazero/ui`, que serve `public/marca/*.svg` por `<img>`. As cores
+são fixas: a logo não fica mais rosa no tema Pink. Os SVGs antigos `public/logo_kids_*.svg` foram
+apagados. `public/marca/`, os favicons PNG e `src/app/favicon.ico` são gerados por
+`bun scripts/marca/gerar-icones.ts` a partir de `packages/ui/assets/marca/`; não edite as cópias.
+O proxy deixa `/marca/*` e os favicons passarem sem sessão (não estão em nenhum prefixo protegido).
+
+## Sem telas de instituição (proposta Família, 03/12/2026)
+
+Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais
+o produto de instituições. A futura "Escola" será um sistema próprio, feito depois.
+- **Saiu daqui:** a inscrição pelo código (`/codigo/[codigo]`, `/pais/codigo/[codigo]`,
+  `/pais/inscricao/[id]`, `api/codigo/**`, `api/parents/codigo`, `lib/codigo-inscricao.ts`,
+  `codigo-retry-field.tsx`, `enrollment-checkout.tsx`, o aceite da cortesia e a autorização do
+  mural da clínica), o "Tenho um código" da Conta e da tela Planos (`code-dialog.tsx`), "Quem
+  acompanha" e a inscrição em "Precisa da sua atenção" no Início dos pais, o plano combinado na
+  aba Progresso (`child-plan-block.tsx`) e no Início da criança (`child-plan-card.tsx`), as
+  inscrições em "De onde vem o acesso de cada filho" e no cartão do plano pelo código, e o mural de
+  cada instituição (`/murais/[instituicao]`, `kids-institution-wall.tsx`, `institution-seal.tsx`, os
+  filhos por mural no menu, os filtros por ano e "Os meus", o cartão com o ano e o "Novo",
+  `'/murais'` no `proxy.ts`). O shim `server/institution-enrollments.ts` saiu: o que a Conta e os
+  Planos leem (`readCodePlanOffers`, `readCommunityOffer`) vem de `server/family-plans.ts`.
+- **Ficou** o que não é de instituição: a régua do Mural dos Criadores fora do degrau da conta
+  (`creators === 'not-in-plan'`, que também vale para o plano pelo código): `navWallsOf`
+  (`{hideCreators}`), `creatorsNotInPlan`, `courseMuralHref` e `showChallengeCard` em
+  `lib/kids-walls-screens.ts`; `GET /api/hub/my-walls` e o Compartilhar com murais (hoje só o Mural
+  dos Criadores); a Conta, os Planos e o plano pelo código (o comércio é revisto numa etapa
+  posterior; o cartão do código ainda diz "Para famílias de escolas e instituições parceiras, com
+  o código delas.", sem botão); a cortesia nos Planos; o cartão de consentimento dos pais e a
+  Ajuda roteada.
+- **Fica parado, sem tela:** o serviço `packages/institutions`, os contratos de
+  `@sistemazero/core/institutions`, as rotas de instituição da borda (a política Kids da borda
+  recusa todo `/institutions/*`), os vínculos do Auth (a claim `inst`) e os murais de instituição do
+  Hub (todo espaço de instituição responde "indisponível").
+
+## Bibliotecas de atividades e dupla (P1-11, 03/12/2026)
+
+- `/bibliotecas/**` dentro de Cursos (`navMatch` e `protectedPrefixes`), "Continuar atividade"
+  no Início e entrada em `/cursos`; `/pais/duplas` para o responsável.
+- BFF `@sistemazero/member-shell/routes/activity-player` (fábrica testável, subiu do Kids em
+  04/12/2026) e `server/activity-player.ts`
+  (bucket privado `R2_PRIVATE_BUCKET`): projeto e materiais só na chave que o Members autoriza,
+  com o SHA-256 conferido. Testes: `tests/activity-player.test.tsx` e a prova de navegador
+  `tests/activity-player-browser.mjs` (editor do Estúdio por dublê rotulado).
+
 ## Ajuda da criança e recados do filho (P1-14, 02/12/2026)
 
 `/recados` ganhou a central de ajuda (`help-center.tsx`): dúvida geral, pedidos guardados
 (tentar de novo, cancelar) e "Quero contar algo que me incomodou" (só a confirmação; nada
 listado). A ajuda da aula da criança liga `helpRouting` no player. `/pais/ajuda`: recados de
 cada filho (`children-help.tsx`, só leitura) e atalhos dos canais próprios
-(`/pais/ajuda/atendimento?canal=`). BFFs em `server/support-routing-route.ts`, remontados pelos
+(`/pais/ajuda/atendimento?canal=`). BFFs em `@sistemazero/member-shell/routes/support-routing`
+(composto em `server/support-routing.ts`), remontados pelos
 contratos do Core. Prova de navegador: `tests/help-routing-browser.mjs`.
 Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 
@@ -70,144 +162,39 @@ RankingOff preservados. UI19/89 passou. Browserfixture usa o ProfileClient real;
 requalificar capturas no GitHub. Runtime exige Gateway/Auth verificados antes dos
 apps na onda automática atual; push não é rollout. Ver autoedicao-estudo.md.
 
-## A B10, "Quem acompanha", o plano na aba Progresso e o cartão do plano no Início (29/11/2026, Famílias e Escolas, lote 19)
-
-Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 10, 12.3 e 15.7). Frases e
-vistas do core (`@sistemazero/core/institutions`, `area.ts`: `followUpTexts`, `followUpCardTexts`,
-`familyPlanTexts`, `childPlanCardTexts`, `enrollmentEndedByInstitutionText`, `FOLLOW_UP_TEXTS`).
-Quem decide o que cada um vê é o serviço `institutions` (pela conta e pelo vínculo do token).
-- **Member-shell (as notas moram aqui, não no CLAUDE.md de lá):** `server/institution-enrollments.ts`
-  ganhou `readEnrollmentFollowUp(id)` (`GET /institutions/enrollments/:id/follow-up`, JWT do
-  responsável; id fora do uuid nem vai à borda; 404 `ENROLLMENT_NOT_FOUND` = `not-found`; 409, rota
-  ausente, 5xx e resposta torta = `unavailable`; prazo de 5 s) e `readChildPlans()` (`GET
-  /institutions/me/plans`; `null` em qualquer falha ou cartão torto; prazo de 2,5 s, porque entra
-  no Início). A fábrica NÃO lê a sessão: quem chama decide (só sessão de perfil). Guardas novas em
-  `lib/institution-enrollment.ts`: `isEnrollmentFollowUpView`, `isChildPlanCardView` (uuids,
-  contagens inteiras, estado da aula do vocabulário ou `null`) e `isInstitutionEnrollmentView`
-  aceita `endedBy` ausente, `null` ou de `INSTITUTION_ENROLLMENT_ENDED_BY`. Shim
-  `server/institution-enrollments.ts` daqui reexporta as duas. Teste:
-  `member-shell/tests/institution-follow-up-reads.test.ts`.
-- **B10** (`pais/inscricao/[id]`): na inscrição CONFIRMADA de clínica ou projeto (`hasFollowUp` em
-  `lib/codigo-inscricao.ts`) a página lê o acompanhamento (melhor esforço) e mostra "← Início", o
-  título ("O que a Clínica Girassol vê", h1), a linha de quem atende e da autorização, "A clínica
-  vê" e "A clínica não vê" (projeto: "O projeto vê"), "Quem são as pessoas com acesso" (o
-  profissional ou `FOLLOW_UP_TEXTS.noProfessional`, e a coordenação), "Ver o plano combinado na
-  página de <nome>" (só com plano; `childHref(profileId, 'progresso')`), o mural do lote 17 e
-  "Encerrar o acompanhamento" numa seção `#encerrar` com a frase nova e a janela de sempre (a frase
-  da regra 31 continua). O acompanhamento lido vence a inscrição (quem atende pode ter mudado). Sem
-  ele, `followUpFromEnrollment` monta a mesma vista com o que a inscrição diz, sem as pessoas e sem
-  o plano. A escola (contraturno) fica como era (B4 sempre e "O que a escola vê").
-- **O "pronto" (B4) só com `?pronto=1`** na clínica e no projeto: `enrollmentHref(id, {pronto:
-  true})` no "Ver os próximos passos" do mini checkout (`enrollment-checkout.tsx`) e nos dois
-  sucessos de `codigo/[codigo]/inscricao-client.tsx` (sem pagar e a cortesia). Com ele, os passos
-  (`ProntoSteps`) vêm antes da B10, que vira h2. ⚠️ Acréscimo: escolher a criança na inscrição que
-  esperava (`aguardando_crianca` → confirmada) também mostra os passos (estado `finished`), como
-  antes.
-- **Encerrada pela instituição** (`endedBy === 'instituicao'`): "A Clínica Girassol encerrou o
-  acompanhamento em 3 de outubro." no lugar da frase de sempre.
-- **"Quem acompanha"** no Início dos pais (`_components/institution-follow-up-card.tsx`), depois da
-  habilidade da semana: um cartão por inscrição confirmada de clínica ou projeto, montado por
-  `followUpCards(enrollments)` (sem chamada nova), com "O que <Camila L.> vê" (a B10) e "Encerrar o
-  acompanhamento" (`#encerrar`). Sem cartão, a seção some.
-- **Aba Progresso** (`pais/crianca/[id]`): a página lê as inscrições, filtra as da criança
-  (`childFollowUpEnrollments`) e lê o acompanhamento de cada; o `ChildProgress` recebe
-  `institutionPlans` e mostra `_components/child-plan-block.tsx` entre as habilidades do mês e a
-  Jornada (sem estatísticas, embaixo do recado). Leitura falha = o bloco some.
-- **Cartão do plano no Início da criança** (`components/kids/child-plan-card.tsx`): `(app)/page.tsx`
-  lê `readChildPlans()` no `Promise.all` só com `readsChildPlans(user)` (sessão de perfil); até 2
-  cartões logo depois do `ContinueHero`, com a origem, o objetivo, o ritmo, as aulas com o estado e
-  "Continuar a aula N" (`/cursos/<slug>/aulas/<id>`, o slug achado nos cursos da criança pelo
-  `course.id`; curso fora da lista = sem botão). Com plano, a frase da saudação vira "Você tem um
-  plano combinado com Camila L." (`childPlanGreeting`). ⚠️ Nada de oferta, preço ou compra (o teste
-  varre). Confira as frases do ritmo de 1 aula por semana do core ("O combinado é 1 aula por
-  semana.", "Você ainda não fez a aula desta semana.").
-- Testes: `tests/b10-follow-up.test.tsx`, `tests/parents-follow-up-card.test.tsx`,
-  `tests/child-plan-card.test.tsx`, `tests/inscricao-pronto.test.tsx` (com `pronto`) e os links com
-  `?pronto=1` em `codigo-inscricao.test.tsx` e `codigo-cortesia.test.tsx`. Os doubles do shim nas
-  fixtures `codigo-cortesia-guard` e `conta-planos-guard` ganharam as duas leituras.
-
-## O mural de cada instituição, a autorização na inscrição e a chave do Clube (29/11/2026, Famílias e Escolas, lote 17)
+## O Mural dos Criadores fora do degrau da conta e a chave do Clube (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 7, 8 e 13). O BFF, o
-`lib/kids-walls.ts` e o Compartilhar moram no member-shell (seção de mesmo nome lá); quem decide o
-acesso é o hub, pelo vínculo do token.
+`lib/kids-walls.ts` e o Compartilhar moram no member-shell; quem decide o acesso é o hub. A página
+e as telas do mural de cada instituição saíram em 03/12/2026 (seção do alto).
 - **Leitura:** `server/hub.ts` (`getMyWallsReadonly`, `cache`, só sessão de perfil, prazo de 1,5 s;
-  qualquer falha = `null` e as telas de hoje). Réguas puras das telas em `lib/kids-walls-screens.ts`
-  (`creatorsNotInPlan`, `communityHeroFor`, `courseMuralHref`, `showChallengeCard`).
-- **Menu** (`nav.ts`): `navWallsOf(view)` → `NavWalls {hideCreators, walls}`; `visibleChildren(item,
-  tools, walls)` põe um filho por mural de instituição (`/murais/<id>`, `wallNavLabel`, `Sparkles`)
-  logo depois do Mural dos Criadores, que sai SÓ com `creators === 'not-in-plan'`; `navMatch` da
-  Comunidade inclui `/murais` (acende e dá a setinha de volta). O layout lê os murais uma vez e passa
-  ao `AppSidebar` e ao `MobileTabbar` (`walls`); leitura falha = o menu de hoje.
-- **Comunidade:** `CommunityHeroBlock` (`components/kids/community-hero.tsx`): o herói do Mural dos
-  Criadores; com `not-in-plan`, o do primeiro mural de instituição (rótulo do menu, "Abrir o mural");
-  sem mural, nenhum. **Início:** o `ChallengeCard` some com `not-in-plan`. **Curso:** o
-  `PublicationStatus` recebe `muralHref` (`null` tira o link).
-- **Página `/murais/[instituicao]`** (`page.tsx` e `loading.tsx`, `'/murais'` no `proxy.ts`): id que
-  não é uuid ou fora da lista da criança = `notFound()`; leitura falha = `KidsAccessUnavailable`.
-  Monta o `KidsSpaceViewClient` com `slug = institutionWallSlug(id)`, `mode="wall"`, `challenge={null}`,
-  o `remixTier` de `server/remix-tier.ts` (`loadRemixTier`, a MESMA régua que o Mural dos Criadores
-  passou a usar) e `institutionWall = {wall, label, publishHref}` ("Publicar um jogo" leva a `/criar`
-  só com o Estúdio no menu, pela régua do `menuTools`).
-- **A C4** (`components/kids/kids-institution-wall.tsx`): `InstitutionWallHeader` (título, subtítulo
-  `wallSubtitle` com os anos do `space.wall.grades`, "Publicar um jogo" com o mural aberto, os
-  recados de pausado e de sem ano, os filtros e os Avisos da equipe), `InstitutionWallEmpty` (com o
-  filtro ligado a frase fala dele, `wallEmptyText`: "Nenhum jogo seu aqui ainda." com o convite, ou
-  "Nenhum jogo do 6º ano aqui ainda." sem ele),
-  `InstitutionWallNoGrade` e `InstitutionWallClosing` ("Quem cuida deste mural"). No
-  `KidsSpaceViewClient` a prop `institutionWall` troca o cabeçalho, o vazio e o fim, e os chips viram
-  os filtros (`WallFilter` em `mural-sort.ts`: "Todos os jogos", um por ano na escola, "Os meus"; a
-  lista manda `grade`/`mine=1` por `threadsQuery`/`wallFilterQuery`, também no "Carregar mais"; não
-  há "Mais jogados" nem "Novidades", como na tela). O `ShowcaseCard` com `wallCard` diz "de Sofia · 6º
-  ano" (`wallAuthorLine`) e mostra o selo "Novo" (`isNewWallPost`). `pickInitialChannel` no mural
-  escolhe `parede` ou o primeiro canal (o hub só devolve o segmento da criança).
+  qualquer falha = `null` e as telas de sempre). Réguas puras das telas em `lib/kids-walls-screens.ts`
+  (`creatorsNotInPlan`, `courseMuralHref`, `showChallengeCard`).
+- **Menu** (`nav.ts`): `navWallsOf(view)` → `NavWalls {hideCreators}`; `visibleChildren(item, tools,
+  walls)` tira o Mural dos Criadores da Comunidade SÓ com `creators === 'not-in-plan'`. O layout lê
+  os murais uma vez e passa ao `AppSidebar` e ao `MobileTabbar` (`walls`); leitura falha = o menu de
+  sempre. Um mural de instituição que o hub ainda devolva não vira item.
+- **Comunidade:** `CommunityHeroBlock` (`components/kids/community-hero.tsx`) é o herói do Mural dos
+  Criadores; a página não o monta com `not-in-plan`. **Início:** o `ChallengeCard` some com
+  `not-in-plan`. **Curso:** o `PublicationStatus` recebe `muralHref` (`null` tira o link).
 - **Compartilhar:** o player da aula passa `shareWalls` (`createStudioShareWalls`) e o Estúdio livre
   liga os murais no `useStudioShare`. Atalho `app/api/hub/my-walls`.
-- **Página da inscrição** (`inscricao-status-client.tsx`): só na inscrição confirmada de clínica com
-  `mural` (`enrollmentMuralOf`) o bloco "Mural <da clínica>" com os textos de `muralConsentTexts`. A
-  caixa "Deixar <nome> participar do mural da clínica…" e o "Salvar" (desligado sem mudança) chamam
-  `POST /api/codigo/inscricoes/<id>/mural {consent}`, e a inscrição que volta vira o estado; depois,
-  "Autorização guardada." ou "<nome> não participa mais do mural da clínica.".
-  `MURAL_CONSENT_NOT_ALLOWED` mostra a frase do servidor. Nada na escola, no projeto ou com o serviço
-  de antes. Atalho `app/api/codigo/inscricoes/[id]/mural` (`requireParentGateAccountOnly`).
 - **Aba Limites:** "Deixar <nome> participar do Clube dos Criadores" (campo `clube` da régua do core).
 - **Clube desligado pelos pais:** `/clube-dos-criadores` lê o espaço no servidor (sessão de perfil, de
   melhor esforço) e, com `lockReason === 'parent'`, mostra `KidsClubeOffByParent`
   (`components/kids/kids-clube-off.tsx`, `CLUBE_OFF_BY_PARENT_MESSAGE`, "Ver os meus cursos", sem
   compra); o `KidsSpaceViewClient` também recebe `parentOffView`, que vence o `lockedView` (com compra)
   quando a leitura do cliente traz o motivo.
-- Testes: `tests/institution-wall-page.test.tsx` (os textos, os filtros, "Os meus", o "Novo", pausado,
-  sem ano, e a página num processo próprio: `tests/fixtures/institution-wall-page.fixture.tsx`),
-  `tests/kids-nav-walls.test.ts`, `tests/comunidade-walls.test.tsx`, `tests/clube-parent-off.test.tsx`,
-  `tests/inscricao-mural.test.tsx` e os avisos com `removedBy` em `tests/moderation-notices.test.tsx`.
+- Testes: `tests/kids-nav-walls.test.ts`, `tests/comunidade-walls.test.tsx`,
+  `tests/clube-parent-off.test.tsx` e os avisos com `removedBy` em `tests/moderation-notices.test.tsx`.
   ⚠️ `tests/kids-space-content.test.tsx` conta só as idas do sino (desde o lote 7 o cabeçalho do Clube
-  também pede os avisos), e `nav-back`/`space-channel` seguem a régua nova.
+  também pede os avisos).
 
-## O plano de cortesia da instituição (29/11/2026, Famílias e Escolas, lote 16)
+## O plano de cortesia da instituição na Conta e nos Planos (29/11/2026, Famílias e Escolas, lote 16)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (textos das seções 10.3 e
-10.5). O BFF e as leituras moram no member-shell (seção de mesmo nome lá). Só a área dos pais: a
-criança nunca vê preço, oferta nem cortesia (`tests/fixtures/codigo-cortesia-guard.fixture.tsx`
-confere a página da inscrição, num processo próprio).
-- **`/pais/codigo/[codigo]`** com `options.courtesy` (a indicação para o e-mail da conta): o passo
-  do pagamento vira "5. Plano de cortesia" ("2." na escola, `courtesyStepTitle`) com as frases de
-  `courtesyLines` e o botão "Inscrever <nome> com a cortesia", que grava a inscrição de sempre
-  (`POST /api/codigo/inscricoes`) e chama `POST /api/codigo/inscricoes/<id>/cortesia`; pronto, vai
-  a `/pais/inscricao/<id>`. A inscrição esperando o pagamento só chama a cortesia. Se a cortesia
-  falha depois de gravar, a frase aparece, a página relê e tentar de novo usa a MESMA inscrição
-  (`createdId`), a não ser que o nome ou o nascimento da criança nova mudem: aí grava de novo (o
-  serviço atualiza a pendente). As recusas que dizem que a indicação mudou
-  (`courtesyErrorIsStale`: `COURTESY_NOT_FOUND`, `_UNAVAILABLE`, `_STATE`, `_INVALID`, `_TAKEN`)
-  relêem a página; `COURTESY_STATE` sem frase do servidor diz `COURTESY_GONE_TEXT` ("Esta cortesia
-  não está mais disponível. Fale com a instituição."). As crianças já inscritas aqui (`confirmada`/`aguardando_crianca`) ganham o bloco
-  "Plano de cortesia <de inst>" com "Usar a cortesia na inscrição de <nome>". A família que já PAGA
-  o plano (`plan-options` com `current.state === 'active'`, lido só com a cortesia, de melhor
-  esforço) aceita igual e vê `COURTESY_PAID_PLAN_TEXT` (regra adotada 53); nunca vai ao
-  `plano-existente` nem ao mini checkout. A coluna da direita: "O plano da família, com a cortesia
-  <de inst>", os itens do plano sem preço e "Sem custo para a família enquanto a cortesia valer";
-  saem "Já tem o plano", o destino do pagamento e a letra miúda. A criança nova começa com o nome
-  que a instituição escreveu (`courtesy.childName`). Erros: `courtesyErrorMessage` (a frase do
-  serviço vence; `SERVICE_UNAVAILABLE`/5xx = "Não foi possível liberar a cortesia agora…").
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (textos da seção 10.5). O aceite
+da cortesia na inscrição saiu em 03/12/2026 (seção do alto); ficou o que a Conta e os Planos mostram
+de um plano de cortesia que o funil ainda devolva.
 - **Conta e Planos** (`current.state === 'manual'` com `courtesy`): "Plano de cortesia da
   instituição." e "Sem cobrança. O acesso vale até <último dia do mês liberado> e é renovado…"
   (`courtesyPayingToday`; ⚠️ o `accessUntil` traz a folga de 2 dias: `courtesyLastDayFrom` volta
@@ -220,8 +207,7 @@ confere a página da inscrição, num processo próprio).
   cortesia da instituição termina em <último dia>. Para continuar, assine um plano.") no cartão do
   código, os cartões mostram "Assinar este plano" com as escolhas que a cotação libera (`purchase`),
   e a Conta diz o mesmo no lugar de "é renovado todo mês". Antes do último dia, tudo como antes.
-- Atalho `app/api/codigo/inscricoes/[id]/cortesia` (atrás de `requireParentGateAccountOnly`).
-- Testes: `tests/codigo-cortesia.test.tsx` e o bloco do lote 16 em `tests/conta-planos.test.tsx`.
+- Teste: o bloco do lote 16 em `tests/conta-planos.test.tsx`.
 
 ## Conta (B8) e Planos (B9) (29/11/2026, Famílias e Escolas, lote 15)
 
@@ -230,15 +216,15 @@ da revisão no pedido guardado). O BFF e a leitura moram no member-shell (seçã
 quem cota e decide é o funil. Só o responsável chega às duas páginas (a criança vai ao login do
 responsável e nunca vê preço nem oferta; `tests/fixtures/conta-planos-guard.fixture.tsx` confere,
 num processo próprio).
-- **`/pais/conta`** (`page.tsx` lê, de melhor esforço: `readFamilyPlanOptions`, as inscrições, os
-  perfis, o teto, o `/auth/me` e o "até N filhos" das ofertas): "Você paga hoje"
+- **`/pais/conta`** (`page.tsx` lê, de melhor esforço: `readFamilyPlanOptions`, os perfis, o teto, o
+  `/auth/me` e o "até N filhos" das ofertas): "Você paga hoje"
   (`_components/paying-today.tsx`: os estados da 9.1, os perfis extras, a troca guardada, "Ver os
   planos" e, com a assinatura do plano renovando, "Trocar o cartão" e "Cancelar o plano"), "De onde
-  vem o acesso de cada filho" (`children-access.tsx`: inscrições confirmadas, por onde entra, o link
-  de cada inscrição, o recado de cobertura e o do perfil extra sem plano), "Minhas compras" (mesmo
-  título e mesmo conteúdo), "Se algo mudar" (`if-something-changes.tsx`), "Seus dados"
-  (`account-data.tsx`, o `PATCH /api/auth/me` de sempre) e o botão "Tenho um código"
-  (`code-dialog.tsx` → `POST /api/parents/codigo` → `/pais/codigo/<CÓDIGO>`).
+  vem o acesso de cada filho" (`children-access.tsx`: por onde entra, com a instituição da
+  elegibilidade do funil no plano pelo código (`childAccessLine(view)`), o recado de cobertura e o
+  do perfil extra sem plano), "Minhas compras" (mesmo título e mesmo conteúdo), "Se algo mudar"
+  (`if-something-changes.tsx`) e "Seus dados" (`account-data.tsx`, o `PATCH /api/auth/me` de
+  sempre). O botão "Tenho um código" saiu em 03/12/2026.
 - **`/pais/conta/planos`** (`planos-client.tsx`): os dois cartões com os preços do catálogo e as
   ações pela cotação de cada alvo (`planChoices`: "Mensal no cartão", "6 meses no Pix", "Anual no
   cartão", "Anual no Pix"); compra comum abre o mini checkout direto; `now`, `scheduled` e
@@ -269,62 +255,16 @@ num processo próprio).
   de cancelar qualquer coisa: a janela mostra a frase e a tela relê.
 - Textos e réguas em `lib/planos.ts` (puro; preços das ofertas da leitura, datas por extenso com
   `longDayText`, `institutionPhrase` para a instituição, sem pronome para a criança).
-- **9.4 (a regra adotada 22 saiu):** `alreadyHasPlan` termina com `CODE_PLAN_SWITCH_TEXT` (a mesma
-  frase do funil) e o passo do pagamento com a Comunidade ativa mostra `CODE_PLAN_SWITCH_HINT` com o
-  link "Ver os planos". `profileLimitMessage(limite, perfis, canBuyExtraProfile)` só aponta o perfil
-  extra quando dá para comprá-lo agora (`canBuyExtraProfileNow` de `lib/planos.ts`: plano ativo,
-  `canBuy` e a oferta no `plan-options`; a página do código lê os planos só no teto); senão, "fale com
-  o Atendimento" (limite de 3, sem plano, sem a oferta, sem o módulo ou a leitura falhou). Encerrar a
-  última inscrição que dá o preço do código (`isLastCodePriceEnrollment`) com o plano pelo código ganha
-  a frase da regra adotada 31 (`lastCodePlanEnrollmentText`; a página da inscrição lê o plano pelo
-  `plan-options` com `lastCodePlanFrom`, senão pelo members): só a mensal que RENOVA "continua até
-  você cancelar"; a já cancelada e o plano adiantado (`kind: 'until'`) dizem até quando vale. O plano
-  nunca é cancelado ali.
+- As frases da 9.4 que moravam em `lib/codigo-inscricao.ts` (`alreadyHasPlan`,
+  `profileLimitMessage`, `lastCodePlanEnrollmentText`) saíram com a inscrição pelo código.
+  `canBuyExtraProfileNow` continua em `lib/planos.ts`.
 - **Teto na Família:** `ProfileAllowanceNote` com `extraProfile` (`extraProfileOffer`: plano ativo e
   `canBuy`) diz o preço da oferta e "Incluir um perfil extra" (→ Planos).
-- Atalhos `app/api/parents/planos` (GET), `planos/troca`, `planos/cancelar` e `api/parents/codigo`,
-  atrás de `requireParentGateAccountOnly`. Shim `server/family-plans.ts`.
-- Testes: `tests/conta-planos.test.tsx`, `tests/planos-troca.test.tsx` (fixtures em
-  `tests/fixtures/family-plan-options.ts`) e os blocos do lote 15 em `tests/codigo-inscricao.test.tsx`
-  e `tests/inscricao-pronto.test.tsx`.
-
-## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
-
-Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (telas E1, B3 e B4; textos da
-seção 7). O BFF e as leituras moram no member-shell (seção de mesmo nome lá).
-- **`/codigo/[codigo]`** (`app/(auth)/codigo/[codigo]/`, pública, na moldura do login, fora dos
-  `protectedPrefixes`): a página decide e `codigo-publico.tsx` desenha. Código fora da forma
-  canônica → redireciona para ela; responsável logado → `/pais/codigo/<CÓDIGO>`; criança logada →
-  só "Esta página é para os responsáveis…" e "Sou o responsável" (o código nem é consultado:
-  nenhum preço, oferta ou instituição); sem sessão → o convite (7.2), "Já tenho conta no Sistema
-  Zero" (login do responsável com o `next`) e "Criar minha conta" (`codigo-conta.tsx`: nome
-  completo vira nome e sobrenome, senha de 10, e a entrada é por navegação de documento, os
-  cookies mudaram). Os estados da 7.3 vêm do `institutionCodeStateMessage` do core.
-- **`/pais/codigo/[codigo]`** (`inscricao-client.tsx`): quem atende (clínica) ou acompanha (projeto)
-  a criança, com "Ainda não sei"; a conta ("Não é você? Sair"); a criança (perfis com a idade pelo
-  dia de São Paulo, a já inscrita desligada com "Ver a inscrição", a que espera o pagamento, e
-  "Cadastrar outra criança", desligado acima do teto previsto `max(teto de hoje, maxProfiles da
-  oferta)`); o ano escolar na escola; a autorização (`enrollmentAuthorization` do core, a mesma do
-  servidor) e o pagamento. Sem plano: grava a inscrição e abre o mini checkout numa janela
-  (`_components/enrollment-checkout.tsx`: origem da inscrição, lugar `pais-codigo`, "Pronto" com
-  "Ver os próximos passos"); com o plano da família ativo (`readFamilyPlan`): "Inscrever <nome>"
-  grava e chama `plano-existente`, sem cobrar; inscrição esperando o pagamento: "Ver o pagamento"
-  (recupera a compra) sem gravar de novo. A página nunca abre sem as ofertas do plano no catálogo.
-- **`/pais/inscricao/[id]`** (`inscricao-status-client.tsx`): "pronto" (B4: os três passos com a aba
-  Aparelhos do filho, a área dos pais e o curso para pais `PARENT_ENTRY_COURSE` com o número de
-  aulas e a primeira, quando a conta já o tem), outro filho, o que a instituição vê e "Encerrar o
-  acompanhamento" (confirmação; o plano continua); esperando o pagamento ("Ver o pagamento",
-  "Cancelar a inscrição"); esperando a criança (escolher uma da conta; sem perfil, o Atendimento);
-  cancelada e encerrada.
-- **Início dos pais:** cada inscrição `aguardando_crianca` entra em "Precisa da sua atenção" ("A
-  inscrição de <nome> <na instituição> espera você.", `enrollmentAlerts`). Leitura de melhor esforço.
-- Textos e réguas em `lib/codigo-inscricao.ts` (preços, garantia e prazos das ofertas; o "R$ 97" da
-  principal da Comunidade, senão "o plano completo"). ⚠️ Nenhuma frase usa artigo ou pronome para
-  a criança ou o profissional. As frases de troca para o plano pelo código ("…em Conta, na tela
-  Planos") voltaram no lote 15 (seção de cima).
-- Atalhos `app/api/codigo/conta` (público) e `app/api/codigo/inscricoes/**` (atrás de
-  `requireParentGateAccountOnly`). Chamadas do navegador por `sessionFetch`/`apiSend`.
-- Testes: `tests/codigo-inscricao.test.tsx` e `tests/inscricao-pronto.test.tsx`.
+- Atalhos `app/api/parents/planos` (GET), `planos/troca` e `planos/cancelar`, atrás de
+  `requireParentGateAccountOnly`. Shim `server/family-plans.ts` (`readFamilyPlanOptions`,
+  `readCodePlanOffers`, `readCommunityOffer`).
+- Testes: `tests/conta-planos.test.tsx` e `tests/planos-troca.test.tsx` (fixtures em
+  `tests/fixtures/family-plan-options.ts`).
 
 ## Ranking e liga fora deste espaço (29/11/2026, Famílias e Escolas, lote 12)
 
@@ -1054,7 +994,7 @@ e evidências de validação: [plano](../../docs/plans/2026-09-11-kids-recados-p
 > jose, Zod, etc.). Para **pesquisa/exploração**, use o **MCP do Octocode**.
 
 Plataforma de cursos **KIDS/infanto-juvenil (8–13 anos)** do Sistema Zero — segundo app de área
-do aluno, irmão do [`@sistemazero/community`](../community/CLAUDE.md). Next.js 16 + React 19 +
+do aluno, irmão do [`@sistemazero/familia`](../familia/CLAUDE.md). Next.js 16 + React 19 +
 Tailwind v4, porta **3008**. Visual "estilo Duolingo" (redesign 06/2026) que desde 11/09/2026
 veste a **PALETA DO PEN** (as telas-modelo dela): um fundo só por página, o menu como âncora
 ESCURA, a cor de ação AZUL `#1B5CF3` e dois temas, **Padrão** e **Pink** (não existe mais
@@ -1298,7 +1238,8 @@ escuro e logo) e `52de024f` (3D).
   rótulo ativo na ação clara (`--pen-acao-clara`; a ação crua dava 3,2:1 no navy). As iniciais do
   responsável (sessão da conta) ganham o par da ação por `[&>span]` (as classes do `UserAvatar`
   vêm depois do `className`). Viewport: `colorScheme: 'light'`, `themeColor` na cor do menu.
-- **Logo e favicons (PackLogo):** `kids-logo.tsx` é SVG EMBUTIDO gerado de
+- **Logo e favicons (HISTÓRICO desde 03/12/2026, ver "Marca do Sistema Zero Kids" no alto):**
+  `kids-logo.tsx` era SVG EMBUTIDO gerado de
   `public/logo_kids_dark.svg` (fundo escuro) e `logo_kids_white.svg` (fundo claro), com
   `fundo="escuro" | "claro"` (padrão claro) e `size="nav" | "auth"`. O azul da logo lê
   `--logo-zero` e fica rosa no Pink (no fundo claro o selo "kids" também, porque é o mesmo azul);
@@ -4300,3 +4241,22 @@ Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
 A página `/arquipelago` continua usando o `ArquipelagoHost`. A ferramenta nova usa o shim existente `/api/arquipelago/cartas`, sem rota de escrita ou configuração nova.
 
 Contrato e intérprete em `arquipelago-contracts/src/rotina-*.ts`; plano `docs/plans/2026-10-29-mini-estudio-lumis.md`, regras §8.2. Prévia isolada, salvamento V10 intacto, releitura das conquistas e limites mantidos. JavaScript/TypeScript somente; não executa código livre.
+
+
+## P1-02 E6/E7 — curso nativo, prévia e certificados próprios (02/12/2026)
+
+- `getMyCourse[Readonly]` retorna `NativeCourseDetailView`: `study` conserva os fatos reais;
+  `content_preview` tem metadados e progresso nulo. Páginas de curso/aula distinguem os modos
+  antes de consultar avatar/perfil/gamificação. Retomada usa `studyCourseOf`, sem progresso fictício.
+- `LessonContentPreview` remove explicitamente o contexto de estudo. `LessonContentLocation`
+  fornece só curso/aula para materiais e e-books: o BFF autoriza cada leitura com fonte atual;
+  nenhuma evidência de aluno é enviada. Autoria isolada continua sem URL protegida.
+- `CertificateStateView` também distingue estudo/prévia. Já emitido baixa por ID com GET;
+  uma emissão nova usa POST idempotente e relê o estado real depois do PDF. A lista própria
+  `/certificados` (e `/pais/certificados` no Kids) independe da licença atual do curso.
+- Cursor da lista preserva UTC6; pendência de classificação não vira ausência. Corpo público
+  não recebe `readReceipt`. Downloads/ACKs tardios são ignorados após troca de alvo/sessão.
+- Conferência dirigida: `native-course-pages`, `native-course-presentation`,
+  `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
+  São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
+  Não representam aceite/deploy de P1-02 nem substituem os checks remotos.

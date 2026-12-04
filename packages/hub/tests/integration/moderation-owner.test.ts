@@ -45,10 +45,17 @@ describe('P1-14: moderação pelo dono do espaço', () => {
         body: { reason: 'Tentativa fora do próprio mural.' },
       }),
     )
-    expect(response.status).toBe(404)
+    // A moderação pela instituição está contida (não há autoridade institucional atual): a rota
+    // recusa antes de olhar o alvo, com o erro documentado, e o post segue no ar sem marca.
+    expect(response.status).toBe(503)
+    expect((await json<{ error: { code: string } }>(response)).error.code).toBe(
+      'HUB_INSTITUTION_AUTHORITY_UNAVAILABLE',
+    )
     expect(ctx.threadRepo.threads.find((thread) => thread.id === creatorsPost)?.status).toBe(
       'visible',
     )
+    expect(ctx.moderationRepo.marks.has(`thread:${creatorsPost}`)).toBe(false)
+    expect(ctx.moderationRepo.actions).toHaveLength(0)
   })
 
   test('a equipe do Sistema Zero modera o próprio espaço', async () => {

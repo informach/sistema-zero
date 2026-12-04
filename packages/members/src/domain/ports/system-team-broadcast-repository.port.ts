@@ -6,6 +6,7 @@ import type {
   ResolvedStaffConversationAuthorization,
   StaffRecipientDirectory,
 } from '@sistemazero/core/staff'
+import type { BroadcastEligibility } from '../conversations/broadcast-eligibility'
 import type {
   AppendSystemTeamBroadcastRecipients,
   ConfirmSystemTeamBroadcast,
@@ -22,6 +23,10 @@ import type {
 
 /** Storage/purpose ledger only. Does not form or authorize the commercial/attendance audience. */
 export interface SystemTeamBroadcastRepository {
+  prepared(
+    authority: ResolvedStaffConversationAuthorization,
+    id: string,
+  ): Promise<PrepareSystemTeamBroadcast | null>
   list(
     authority: ResolvedStaffConversationAuthorization,
     query: SystemTeamBroadcastListQuery,
@@ -38,6 +43,8 @@ export interface SystemTeamBroadcastRepository {
   append(
     directory: StaffRecipientDirectory,
     command: AppendSystemTeamBroadcastRecipients,
+    eligibility?: BroadcastEligibility,
+    management?: ResolvedStaffConversationAuthorization,
   ): Promise<void>
   preview(
     authority: ResolvedStaffConversationAuthorization,
@@ -48,9 +55,13 @@ export interface SystemTeamBroadcastRepository {
     command: ConfirmSystemTeamBroadcast,
   ): Promise<void>
   cancel(authority: ResolvedStaffConversationAuthorization, id: string): Promise<void>
-  pending(): Promise<ConversationDeliveryLifecycleRequest | null>
+  deliveryAudience(
+    request: ConversationDeliveryLifecycleRequest,
+  ): Promise<PrepareSystemTeamBroadcast['audience']>
+  pending(id?: string): Promise<ConversationDeliveryLifecycleRequest | null>
   deliver(
     facts: ConversationDeliveryLifecycle,
     request: ConversationDeliveryLifecycleRequest,
+    eligibility: BroadcastEligibility,
   ): Promise<SystemTeamBroadcastDeliveryResult[]>
 }

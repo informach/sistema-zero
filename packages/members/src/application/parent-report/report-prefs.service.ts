@@ -1,4 +1,7 @@
-import type { ParentReportRepository } from '../../domain/ports/parent-report-repository.port'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import type { ParentReportOwnPreferencesRepository } from '../../domain/ports/parent-report-own-preferences.port'
+import type { LearningCourseRequest } from '../learning/learning-course-authorization'
+import type { LearningOwnIdentityService } from '../learning/learning-own-identity.service'
 
 export interface ParentReportPrefsView {
   /** `true` = o responsável DESATIVOU o resumo semanal por e-mail. */
@@ -7,20 +10,39 @@ export interface ParentReportPrefsView {
 
 /**
  * Preferência do report semanal (opt-out) — toggle na Área dos pais. Keyada na
- * CONTA (o e-mail vai ao responsável); a rota resolve a conta pelo header.
+ * CONTA; a fonte OwnParent atual autoriza a identidade até a leitura/escrita.
  */
 export class ParentReportPrefsService {
   constructor(
-    private readonly reports: ParentReportRepository,
-    private readonly clock: () => Date,
+    private readonly own: {
+      identity: Pick<LearningOwnIdentityService, 'resolve'>
+      preferences: ParentReportOwnPreferencesRepository
+    },
   ) {}
 
-  async get(accountId: string): Promise<ParentReportPrefsView> {
-    return { disabled: await this.reports.isDisabled(accountId) }
+  private async currentParent(request: LearningCourseRequest) {
+    const identity = await this.own.identity.resolve(request)
+    // O responsável age com a sessão adulta do Kids (`parent`) ou com a regular própria do app
+    // Família (`regular`); a rota já exigiu o portador do responsável (`resolveParentActor`). A
+    // sessão de estudo (a criança) nunca configura o relatório.
+    if (identity.sessionKind === 'study' || identity.context.kind !== 'adult_account')
+      throw new AccessDeniedError('Use a sessão do responsável para configurar os relatórios.')
+    identity.assertCurrent()
+    return identity
   }
-
-  async set(accountId: string, disabled: boolean): Promise<ParentReportPrefsView> {
-    await this.reports.setDisabled(accountId, disabled, this.clock())
+  async getForCurrentParent(request: LearningCourseRequest): Promise<ParentReportPrefsView> {
+    const identity = await this.currentParent(request)
+    const disabled = await this.own.preferences.readOwn(identity)
+    identity.assertCurrent()
+    return { disabled }
+  }
+  async setForCurrentParent(
+    request: LearningCourseRequest,
+    disabled: boolean,
+  ): Promise<ParentReportPrefsView> {
+    const identity = await this.currentParent(request)
+    await this.own.preferences.writeOwn(identity, disabled)
+    identity.assertCurrent()
     return { disabled }
   }
 }

@@ -102,3 +102,29 @@ export class AiNotConfiguredError extends DomainError {
     super(message)
   }
 }
+
+// ── Operação da equipe (filas, ausências, "Passar para") ─────────────────────
+export class TeamInputInvalidError extends DomainError {
+  readonly code = 'TEAM_INPUT_INVALID'
+  constructor(message = 'Dados da equipe inválidos') {
+    super(message)
+  }
+}
+export class WeeklyReviewClosedError extends DomainError {
+  readonly code = 'WEEKLY_REVIEW_CLOSED'
+  constructor(message = 'Esta semana já foi fechada.') {
+    super(message)
+  }
+}
+export class WeeklyAgreementNotFoundError extends DomainError {
+  readonly code = 'WEEKLY_AGREEMENT_NOT_FOUND'
+  constructor(message = 'Combinado não encontrado.') {
+    super(message)
+  }
+}
+export class TeamAbsenceNotFoundError extends DomainError {
+  readonly code = 'TEAM_ABSENCE_NOT_FOUND'
+  constructor(message = 'Ausência não encontrada') {
+    super(message)
+  }
+}

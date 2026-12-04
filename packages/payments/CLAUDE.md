@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Leituras financeiras do Admin (revisão, 04/12/2026)
+
+`ListPaymentsQuery.customerEmail` é igualdade normalizada antes de COUNT/LIMIT; `q` permanece
+busca textual. A ficha da família usa o filtro exato, sem selecionar depois de paginar.
+
+Conversão de avulso respeita consumidor e exclusões tanto na compra quanto na assinatura alvo.
+`usedCredit` só atribui crédito ao curso com a ligação factual da compra à assinatura, validada
+pelos parsers financeiros existentes. Carteira aplicada no pedido não prova qual compra gerou
+seu saldo. Evidência insuficiente retorna null, mostrado como atribuição não qualificada;
+nunca contar aplicação de outro pedido da mesma conta. Este recorte não altera cobranças ou razão.
+
 ## Execução financeira durável, revisão045/001 (01/12/2026)
 
 IdempotencyStore.claimExecution CAS por consumidor/chave/hash/dono/lease válida
@@ -459,7 +470,7 @@ ligado por `SENTRY_DSN` (ausente = no-op; projeto `sistema-zero-payments` na org
   desconhecido exige consulta; processamento não marca REFUNDED. O worker só consulta a fonte,
   com identidade/valor exatos. Pix usa ID de devolução durável; cartão não é reenviado às cegas.
 
-## Minhas compras (app @sistemazero/community — self-service do comprador)
+## Minhas compras (app @sistemazero/familia — self-service do comprador)
 
 Rotas de leitura sob `/payments/my*` para o COMPRADOR ver as próprias compras
 (`GET /payments/my` paginada + `GET /payments/my/:id`). A auth real é do **gateway**

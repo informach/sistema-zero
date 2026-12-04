@@ -64,11 +64,11 @@
     "test:messaging": "bun run --filter @sistemazero/messaging test",
     "db:messaging:generate": "bun run --filter @sistemazero/messaging db:generate",
     "db:messaging:migrate": "bun run --filter @sistemazero/messaging db:migrate",
-    "dev:community": "bun run --filter @sistemazero/community dev",
-    "build:community": "cd packages/community && bun run build",
-    "start:community": "bun run --filter @sistemazero/community start",
-    "typecheck:community": "bun run --filter @sistemazero/community typecheck",
-    "test:community": "bun run --filter @sistemazero/community test",
+    "dev:familia": "bun run --filter @sistemazero/familia dev",
+    "build:familia": "cd packages/familia && bun run build",
+    "start:familia": "bun run --filter @sistemazero/familia start",
+    "typecheck:familia": "bun run --filter @sistemazero/familia typecheck",
+    "test:familia": "bun run --filter @sistemazero/familia test",
     "dev:kids": "bun run --filter @sistemazero/community-kids dev",
     "build:kids": "cd packages/community-kids && bun run build",
     "start:kids": "bun run --filter @sistemazero/community-kids start",
@@ -94,8 +94,8 @@
     "test:helpdesk-app": "bun run --filter @sistemazero/helpdesk-app test",
     "dev:institutions": "bun run --filter @sistemazero/institutions dev",
     "test:institutions": "bun run --filter @sistemazero/institutions test",
-    "lesson-theme:gen": "bun packages/ui/scripts/lesson-theme.mjs packages/community/src/app/globals.css packages/community/src/app/globals.generated.css",
-    "lesson-theme:check": "bun packages/ui/scripts/lesson-theme.mjs packages/community/src/app/globals.css packages/community/src/app/globals.generated.css --check"
+    "lesson-theme:gen": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css",
+    "lesson-theme:check": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

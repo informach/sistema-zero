@@ -22,7 +22,7 @@ const postcss = createRequire(tailwindPath)('postcss')
 const styles = new Map<string, string>()
 for (const [skin, app] of [
   ['kids', 'community-kids'],
-  ['adult', 'community'],
+  ['adult', 'familia'],
 ] as const) {
   const cssPath = resolve(root, `packages/${app}/src/app/globals.css`)
   styles.set(

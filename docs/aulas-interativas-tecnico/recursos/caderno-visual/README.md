@@ -31,7 +31,7 @@ Função `capaHtml`. A capa é sempre a mesma composição, com medidas fixas pa
 | Título | Duas linhas em Baloo 2 extra-negrito, maiúsculas, centralizadas: a primeira branca (92 px), a segunda amarela (86 px) |
 | Frase | "Todos os passos para construir ..." em 21 px, numa cor clara do painel |
 | Frase de baixo | A promessa do curso ("Do primeiro ... ao ...") em 17 px, branca |
-| Logo | Sistema Zero kids no pé, a partir de `packages/community-kids/public/logo_kids_vertical.svg` |
+| Logo | Sistema Zero Kids no pé, usando a marca canônica `packages/ui/assets/marca/sistema-zero-kids-vertical-fundo-escuro.svg`, sem recolorir ou copiar outro arquivo |
 
 Cada curso define, na classe `capa--<curso>`:
 

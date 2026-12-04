@@ -26,7 +26,7 @@ const TIMEOUT_MS = 1_000
  * um Map de módulo daria uma ida ao gateway POR BUNDLE. A rajada de prefetch RSC de uma
  * navegação é exatamente o caso em que isso apareceria.
  */
-const INFLIGHT_KEY = Symbol.for('@sistemazero/community:palette-inflight')
+const INFLIGHT_KEY = Symbol.for('@sistemazero/familia:palette-inflight')
 
 function inflight(): Map<string, Promise<PaletteFetchResult>> {
   const store = globalThis as Record<symbol, unknown>

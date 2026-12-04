@@ -167,6 +167,46 @@ export type ProfileAccessState = Readonly<{
   }>[]
 }>
 
+/**
+ * De onde vem o acesso de uma família (melhoria do admin, ficha da família): as fontes com a
+ * família como beneficiária (assinatura, compra familiar, bolsa), os direitos que elas dão e a
+ * vaga de cada criança. Só leitura.
+ */
+export type FamilyAccessSources = Readonly<{
+  familyId: string
+  /** A família tem mais fontes ou direitos do que a leitura traz: a ficha avisa. */
+  truncated: boolean
+  sources: readonly Readonly<{
+    kind: string
+    id: string
+    version: number
+    state: string
+    profileCapacity: number | null
+    updatedAt: string
+    ending: Readonly<{ cause: string; endedAt: string }> | null
+  }>[]
+  grants: readonly Readonly<{
+    id: string
+    source: Readonly<{ kind: string; id: string; version: number }>
+    resource: ResourceRef
+    actions: readonly AccessAction[]
+    startsAt: string
+    endsAt: string | null
+    status: string
+  }>[]
+  allocations: readonly Readonly<{
+    profileId: string
+    source: Readonly<{ kind: string; id: string }>
+    state: string
+    startsAt: string
+    endsAt: string | null
+  }>[]
+}>
+
+export interface FamilyAccessSourcesReader {
+  familySources(familyId: string): Promise<FamilyAccessSources>
+}
+
 /** Operação da equipe, continuidade, sombra e inventário, só sobre o schema do Members. */
 export interface AccessRightsOperations {
   grantManual(

@@ -1,4 +1,5 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { sectionProjectEvents } from '../../../domain/gamification/learning-awards'
 import {
   type LearningLessonPublication,
   LearningLessonPublicationSchema,
@@ -8,11 +9,13 @@ import type {
   SaveLearningSectionProgress,
 } from '../../../domain/ports/learning-section-progress-repository.port'
 import type { Database } from './db'
+import { awardLearningEvents } from './learning-award'
 import {
   assertLearningLessonPublication,
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { readSectionProgress, writeSectionProgress } from './section-progress-store'
 
 /** Subject, catalogue, provenance and effect window are qualified in one transaction. */
@@ -49,17 +52,27 @@ export class DrizzleLearningSectionProgressRepository implements LearningSection
           await assertLearningLessonPublication(tx, command.lessonId, metadata.course, expected)
         },
       )
-      return
+      return null
     }
-    await withLearningLessonWrite(
-      this.db,
-      context,
-      command.lessonId,
-      this.clock,
-      async (tx, coordinates, _at, course) => {
-        await assertLearningLessonPublication(tx, command.lessonId, course, expected)
-        await writeSectionProgress(tx, coordinates, command)
-      },
+    return withPrivateLearningStorage(() =>
+      withLearningLessonWrite(
+        this.db,
+        context,
+        command.lessonId,
+        this.clock,
+        async (tx, coordinates, at, course, identity) => {
+          await assertLearningLessonPublication(tx, command.lessonId, course, expected)
+          await writeSectionProgress(tx, coordinates, command)
+          return awardLearningEvents(
+            tx,
+            identity,
+            course.learner === 'parents'
+              ? []
+              : sectionProjectEvents(command.lessonId, command.evidence),
+            at,
+          )
+        },
+      ),
     )
   }
 }

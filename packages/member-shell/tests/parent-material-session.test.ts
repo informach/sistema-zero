@@ -5,11 +5,12 @@ const { createMediaModule } = await import('../src/server/media')
 const { createShellRoutes } = await import('../src/routes')
 
 const user = {
-  id: 'parent-account',
+  id: '11111111-1111-4111-8111-111111111111',
   email: 'parent@example.com',
   role: 'customer',
+  sessionExpiresAt: '2099-01-01T00:00:00Z',
   status: 'active',
-  kids: { kind: 'parent', sessionId: 'parent-session', authenticatedAt: 123 },
+  kids: { kind: 'parent', sessionId: '22222222-2222-4222-8222-222222222222', authenticatedAt: 123 },
 }
 const media = createMediaModule({
   session: {
@@ -30,6 +31,17 @@ describe('materiais na sessão do responsável', () => {
           status: 200,
           body: {
             label: 'Material',
+            sizeBytes: null,
+            readReceipt: {
+              authority: {
+                actor: { userId: user.id, sessionId: user.kids.sessionId },
+                subject: { kind: 'adult_account', accountId: user.id },
+                sessionKind: 'parent',
+                jwtExpiresAt: user.sessionExpiresAt,
+              },
+              checkedAt: new Date().toISOString(),
+              validUntil: new Date(Date.now() + 2000).toISOString(),
+            },
             storageRef: 'https://files.example/material.zip',
             fileType: 'application/zip',
           },

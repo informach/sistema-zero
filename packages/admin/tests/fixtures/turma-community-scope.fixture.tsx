@@ -38,16 +38,22 @@ const { PlatformProvider } = await import('../../src/components/admin/platform-p
 const { setPlatform } = await import('../../src/components/admin/platform-store')
 const { RecadosClient } = await import('../../src/app/admin/professor/recados/recados-client')
 const { EntregasClient } = await import('../../src/app/admin/professor/entregas/entregas-client')
-const { waitingItems } = await import('../../src/app/admin/professor/professor-home-client')
 
 const calls: Array<{ path: string; params: URLSearchParams; method: string; body: unknown }> = []
 const originalFetch = globalThis.fetch
 const close: Array<() => Promise<void>> = []
 
+/** Sujeito de cada recado: a busca do nome vai pelo sujeito, nunca por quem criou a conta. */
+const SUBJECTS: Record<string, { kind: 'learner_profile'; profileId: string }> = {
+  t1: { kind: 'learner_profile', profileId: '11111111-1111-4111-8111-111111111111' },
+  t9: { kind: 'learner_profile', profileId: '99999999-9999-4999-8999-999999999999' },
+}
+
 function threadRow(id: string, audience: 'kids' | 'adult', childName: string | null) {
   return {
     id,
     userId: `u-${id}`,
+    subject: SUBJECTS[id],
     accountId: `a-${id}`,
     audience,
     contextType: 'general',
@@ -85,7 +91,7 @@ beforeEach(() => {
         return Response.json({ updated: 0 })
       if (url.pathname === '/api/members/teacher-threads') {
         // O recado t9 não está na primeira página: só aparece nos recados de quem mandou.
-        if (url.searchParams.get('userId') === 'u-t9')
+        if (url.searchParams.get('subject') === JSON.stringify(SUBJECTS.t9))
           return Response.json({ threads: [threadRow('t9', 'kids', 'Bia')] })
         return Response.json({ threads: [threadRow('t1', 'kids', 'Davi')] })
       }
@@ -145,9 +151,15 @@ async function choose(select: HTMLSelectElement, value: string) {
   await settle()
 }
 
-/** O selo de comunidade ao lado do título da tela. */
-const chip = (container: HTMLElement) =>
-  container.querySelector('h1')?.nextElementSibling?.textContent
+/**
+ * Ao lado do título: o filtro de público (o botão marcado diz a comunidade) ou, quando a fila
+ * mostra as duas comunidades, o selo neutro.
+ */
+const chip = (container: HTMLElement) => {
+  const vizinho = container.querySelector('h1')?.nextElementSibling
+  const marcado = vizinho?.querySelector('[aria-pressed="true"]')
+  return marcado ? marcado.textContent : vizinho?.textContent
+}
 
 function lastList(path: string) {
   return calls.filter((call) => call.path === path && call.method === 'GET').at(-1)
@@ -162,12 +174,12 @@ test('Recados: o filtro Comunidade nasce na lente, junta as duas e volta para a 
   ])
   expect(select.value).toBe('kids')
   expect(lastList('/api/members/teacher-threads')?.params.get('audience')).toBe('kids')
-  expect(chip(container)).toBe('Comunidade dos Criadores')
+  expect(chip(container)).toBe('Kids')
 
   await choose(select, '')
   expect(lastList('/api/members/teacher-threads')?.params.has('audience')).toBe(false)
   // O selo acompanha o filtro: a fila mostra as duas comunidades.
-  expect(chip(container)).toBe('Kids e Adultos juntos')
+  expect(chip(container)).toBe('Família e Kids juntos')
   // As duas comunidades: cada recado diz de qual comunidade é.
   expect(container.textContent).toContain('Kids')
 
@@ -198,9 +210,9 @@ test('Projetos: "As duas comunidades" tira o filtro de audiência da fila', asyn
   const select = container.querySelector('#ent-community') as HTMLSelectElement
   expect(select.value).toBe('kids')
   expect(lastList('/api/members/studio-submissions')?.params.get('audience')).toBe('kids')
-  expect(chip(container)).toBe('Comunidade dos Criadores')
+  expect(chip(container)).toBe('Kids')
   await choose(select, '')
-  expect(chip(container)).toBe('Kids e Adultos juntos')
+  expect(chip(container)).toBe('Família e Kids juntos')
   const list = calls.filter(
     (call) => call.path === '/api/members/studio-submissions' && call.params.get('limit') === '30',
   )
@@ -213,26 +225,12 @@ test('Recados aberto pela Home: o nome vem dos recados de quem mandou, nunca do 
   await settle()
   const dialog = container.querySelector('[role="dialog"]')
   expect(dialog?.getAttribute('aria-label')).toBe('Recados com Bia')
-  const byUser = calls.find(
-    (call) => call.path === '/api/members/teacher-threads' && call.params.get('userId') === 'u-t9',
+  const bySubject = calls.find(
+    (call) =>
+      call.path === '/api/members/teacher-threads' &&
+      call.params.get('subject') === JSON.stringify(SUBJECTS.t9),
   )
-  expect(byUser?.params.get('audience')).toBe('kids')
+  expect(bySubject?.params.get('audience')).toBe('kids')
+  expect(bySubject?.params.has('userId')).toBe(false)
   expect(replaced.at(-1)).toBe('/admin/professor/recados')
-})
-
-test('Hoje: o link de um recado leva só o id, sem o nome da criança', () => {
-  const items = waitingItems(
-    {
-      counts: { pendingSubmissions: 0, unreadThreads: 1, moderationPending: 0, openReports: 0 },
-      recent: {
-        submissions: [],
-        threads: [threadRow('t1', 'kids', 'Davi')] as never,
-      },
-    },
-    'kids',
-  )
-  const recado = items.find((item) => item.kind === 'recados')
-  expect(recado?.href).toBe('/admin/professor/recados?abrir=t1')
-  expect(recado?.href.includes('Davi')).toBe(false)
-  expect(recado?.name).toBe('Davi')
 })

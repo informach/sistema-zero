@@ -210,7 +210,7 @@ describe('leitura do aluno com resolução de acesso', () => {
     expect(await lapsed.json()).toMatchObject({ canInteract: false })
   })
 
-  test('oficina libera apenas o Mural e o perfil matriculado, sem contaminar irmãos da mesma conta', async () => {
+  test('oficina legada sem namespace não abre Mural, nem o perfil indicado nem os irmãos', async () => {
     const accountId = randomUUID(),
       learner = randomUUID(),
       sibling = randomUUID()
@@ -240,17 +240,23 @@ describe('leitura do aluno com resolução de acesso', () => {
     const fetchMural = (id: string, account = accountId) =>
       ctx.app.handle(
         jsonRequest('GET', '/hub/spaces/mural-dos-criadores', {
-          headers: studentHeaders(id, { 'x-auth-account-id': account }),
+          headers: studentHeaders(id, {
+            'x-auth-account-id': account,
+            'x-auth-kids-context': 'student',
+          }),
         }),
       )
-    expect(await (await fetchMural(learner)).json()).toMatchObject({ canInteract: true })
+    expect((await fetchMural(learner)).status).toBe(403)
     expect((await fetchMural(sibling)).status).toBe(403)
     expect((await fetchMural(learner, randomUUID())).status).toBe(403)
     expect(
       (
         await ctx.app.handle(
           jsonRequest('GET', '/hub/spaces/curso-a-srv', {
-            headers: studentHeaders(learner, { 'x-auth-account-id': accountId }),
+            headers: studentHeaders(learner, {
+              'x-auth-account-id': accountId,
+              'x-auth-kids-context': 'student',
+            }),
           }),
         )
       ).status,
@@ -394,13 +400,15 @@ describe('leitura do aluno com resolução de acesso', () => {
     expect(body.items.map((c) => c.slug)).toEqual(['aberto'])
   })
 
-  test('micro-cache evita martelar o members', async () => {
+  test('cada operação revalida acesso atual; cache antigo não preserva licença revogada', async () => {
     const cached = buildApp({ accessCacheTtlMs: 60_000 })
     await cached.repo.createSpace(space({ slug: 'curso-a-srv', name: 'A', accessConfig: COURSE_A }))
     const userId = randomUUID()
     const headers = studentHeaders(userId)
-    await listSlugs(cached.app, headers)
-    await listSlugs(cached.app, headers)
-    expect(cached.members.calls).toBe(1)
+    cached.members.grantsByUser.set(userId, new Set(['curso-a']))
+    expect(await listSlugs(cached.app, headers)).toContain('curso-a-srv')
+    cached.members.grantsByUser.delete(userId)
+    expect(await listSlugs(cached.app, headers)).not.toContain('curso-a-srv')
+    expect(cached.members.calls).toBe(2)
   })
 })

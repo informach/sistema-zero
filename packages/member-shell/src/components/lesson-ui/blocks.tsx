@@ -149,7 +149,12 @@ function BlockRenderer({
       return (
         <div className="kids-unit-lime flex flex-col gap-3">
           <BlockChip icon={ListChecks} label="Responda" themeClass="kids-unit-lime" />
-          <LessonQuiz blockId={block.id} content={content} quizState={block.quizState ?? null} />
+          <LessonQuiz
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            quizState={block.quizState ?? null}
+          />
         </div>
       )
     case 'embed':
@@ -188,6 +193,7 @@ function BlockRenderer({
           <BlockChip icon={Box} label="Modele" themeClass="kids-unit-verde" />
           <MoldaBlockView
             blockId={block.id}
+            blockRevision={block.blockRevision}
             content={content}
             moldaState={block.moldaState ?? null}
           />
@@ -298,6 +304,7 @@ export function CreatorStudioBlock({
       <BlockChip icon={Code2} label="Crie" themeClass="kids-unit-verde" />
       <StudioBlockView
         blockId={block.id}
+        blockRevision={block.blockRevision}
         content={content}
         studioState={block.studioState ?? null}
         enableShare={enableShare && Boolean(content.showcase?.enabled)}

@@ -134,6 +134,7 @@ const EnvSchema = z
     // assinada com o `GATEWAY_HMAC_SECRET` acima (o hub verifica com ele). OPCIONAL
     // (ausente = não notifica; o TTL do hub, ~30s, cobre como rede de segurança).
     HUB_BASE_URL: z.string().url().optional(),
+    HUB_INTERNAL_TOKEN: z.string().min(16).optional(),
     HUB_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(4_000),
 
     // Defesa em profundidade da API do ALUNO: o gateway injeta `x-internal-token` com

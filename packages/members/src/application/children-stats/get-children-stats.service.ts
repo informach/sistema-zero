@@ -73,6 +73,7 @@ export interface ChildStatsView {
    * degrada sem a lista; NUNCA falha por causa dela).
    */
   games: ChildWeekGameView[] | null
+  gamesState?: 'unavailable'
   /**
    * Mapa de habilidades da semana e do mês (Famílias e Escolas, lote 6). `null` = a leitura falhou
    * (a área dos pais e o e-mail seguem sem o bloco); listas vazias = nada marcado foi praticado.
@@ -99,7 +100,7 @@ export class GetChildrenStatsService {
     private readonly clock: () => Date,
     private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getOwnedStates'>,
     /** Jogos da semana no Mural (S2S direto, best-effort — `null` degrada). */
-    private readonly hub?: HubGateway,
+    _legacyHub?: HubGateway,
   ) {}
 
   async execute(
@@ -185,12 +186,14 @@ export class GetChildrenStatsService {
     const { from: weekFrom } = weekBoundsUtc(weekKey)
     const { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
     const skillsSince = weekFrom < monthFrom ? weekFrom : monthFrom
-    const [weekXpByProfile, weekGames] = await Promise.all([
-      this.gamification.sumWeeklyXp(audience, authorizedIds, weekFrom, now),
-      this.hub
-        ? this.hub.listShowcaseByAuthors(authorizedIds, weekFrom, now)
-        : Promise.resolve(null),
-    ])
+    // This financial legacy report has no current guardian or durable delivery purpose.
+    // Native interactive games use GetGuardianGamesService; a weekly job cannot invent its SID.
+    const weekXpByProfile = await this.gamification.sumWeeklyXp(
+      audience,
+      authorizedIds,
+      weekFrom,
+      now,
+    )
 
     // 4) Por filho (em paralelo): badges + progresso + entregas + contadores da semana.
     return Promise.all(
@@ -342,11 +345,8 @@ export class GetChildrenStatsService {
             submissionsSubmitted: weekSubmissions,
             projectsSubmitted: weekSubmissions,
           },
-          games: weekGames
-            ? weekGames
-                .filter((g) => g.authorId === profileId)
-                .map((g) => ({ title: g.title, playId: g.playId, publishedAt: g.createdAt }))
-            : null,
+          games: null,
+          gamesState: 'unavailable' as const,
           skills,
         }
       }),

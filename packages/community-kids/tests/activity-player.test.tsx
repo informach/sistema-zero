@@ -1,0 +1,407 @@
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
+
+/**
+ * P1-11 no Kids: o player (etapas, jogar, fechar e concluir), os BFFs da criança (projeto e
+ * material pelo bucket privado, com o hash conferido) e a dupla na área dos pais.
+ */
+mock.module('server-only', () => ({}))
+const { ActivityPlayer } = await import(
+  '@sistemazero/member-shell/components/activity-library/activity-player'
+)
+const { createActivityPlayerApi } = await import(
+  '@sistemazero/member-shell/components/activity-library/activity-player-api'
+)
+const { createActivityPlayerRoutes, createGuardianPairRoutes } = await import(
+  '@sistemazero/member-shell/routes/activity-player'
+)
+
+const originalFetch = globalThis.fetch
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+})
+
+type Call = { url: string; method: string; body: unknown }
+function fakeFetch(handler: (call: Call) => Response) {
+  const calls: Call[] = []
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const call = {
+      url: String(input),
+      method: init?.method ?? 'GET',
+      body: init?.body ? JSON.parse(String(init.body)) : null,
+    }
+    calls.push(call)
+    return handler(call)
+  }) as unknown as typeof fetch
+  return calls
+}
+
+const PROJECT_TEXT = JSON.stringify({ blocksState: { blocks: { blocks: [] } } })
+const Workspace = ({ onRevision }: { onRevision: (saved: never) => void }) => (
+  <button
+    type="button"
+    onClick={() => onRevision({ revision: 1, sha256: 'x', text: PROJECT_TEXT } as never)}
+  >
+    projeto salvo
+  </button>
+)
+const PlayStage = ({ title }: { title: string }) => <p>jogo {title}</p>
+
+describe('player da atividade', () => {
+  test('jogar pendente: concluir fica bloqueado; a partida vai com a revisão do projeto', async () => {
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : Response.json(playerView({ missing: [] })),
+    )
+    render(
+      <ActivityPlayer
+        initial={playerView()}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
+      'disabled',
+      true,
+    )
+    expect(screen.getByText('Jogue a versão mais recente do projeto.')).toBeTruthy()
+    // A etapa de jogar abre a revisão salva pelo BFF.
+    fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
+    await waitFor(() =>
+      expect(screen.queryByText('jogo Regra que muda o jogo') !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Tive ajuda de alguém' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Joguei esta versão' }))
+    await waitFor(() =>
+      expect(calls.some((call) => call.url.endsWith('/participation-records'))).toBe(true),
+    )
+    const declared = calls.find((call) => call.url.endsWith('/participation-records'))
+    expect(declared?.body).toMatchObject({
+      stepId: PLAYER_IDS.play,
+      criterionId: null,
+      projectRevision: 1,
+      withSupport: true,
+    })
+    expect(Object.keys(declared?.body as object)).not.toContain('completed')
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
+      ).toBe(false),
+    )
+  })
+
+  test('conferir manda o texto salvo e mostra o resultado do servidor; sem XP na tela', async () => {
+    const calls = fakeFetch(() =>
+      Response.json(
+        playerView({
+          checks: [
+            {
+              stepId: PLAYER_IDS.build,
+              criterionId: PLAYER_IDS.criterion,
+              revision: 1,
+              result: 'not_yet',
+            },
+          ],
+        }),
+      ),
+    )
+    const { container } = render(
+      <ActivityPlayer
+        initial={playerView()}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /Construir: Construir a regra/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'projeto salvo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await waitFor(() =>
+      expect(calls.some((call) => call.url.endsWith('/verifications'))).toBe(true),
+    )
+    expect(calls.find((call) => call.url.endsWith('/verifications'))?.body).toMatchObject({
+      stepId: PLAYER_IDS.build,
+      revision: 1,
+      project: JSON.parse(PROJECT_TEXT),
+    })
+    await waitFor(() => expect(screen.queryByText(/Ainda não/) !== null).toBe(true))
+    expect(/\bXP\b|ranking|moedas?/i.test(container.textContent ?? '')).toBe(false)
+  })
+
+  test('falha ao concluir mostra a mensagem do servidor e não muda o estado', async () => {
+    fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : Response.json(
+            {
+              error: {
+                code: 'ATTEMPT_VERSION_CONFLICT',
+                message: 'A atividade mudou em outra tela.',
+              },
+            },
+            { status: 409 },
+          ),
+    )
+    render(
+      <ActivityPlayer
+        initial={playerView({ missing: [] })}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
+    await waitFor(() =>
+      expect(screen.queryByText('A atividade mudou em outra tela.') !== null).toBe(true),
+    )
+    expect(screen.getByRole('button', { name: 'Pausar' })).toBeTruthy()
+  })
+})
+
+describe('BFFs do player', () => {
+  const ID = PLAYER_IDS.attempt
+  const STEP = PLAYER_IDS.build
+  const sessionOf = (user: unknown) => ({ getSession: async () => user as never })
+  const student = { status: 'active', kids: { kind: 'student' }, activeProfile: { id: ID } }
+  const parent = {
+    id: '22222222-aaaa-4222-8222-222222222222',
+    status: 'active',
+    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+  }
+  const params = <T,>(value: T) => ({ params: Promise.resolve(value) })
+  const memoryStorage = () => {
+    const objects = new Map<string, Uint8Array>()
+    return {
+      objects,
+      storage: {
+        read: async (key: string) => {
+          const bytes = objects.get(key)
+          if (!bytes) throw new Error('sem objeto')
+          return { bytes, contentType: 'application/json' }
+        },
+        create: async (key: string, bytes: Uint8Array) => {
+          if (!objects.has(key)) objects.set(key, bytes)
+        },
+      },
+    }
+  }
+
+  test('só a sessão de estudo; suporte só lê; o responsável não pede pela criança', async () => {
+    const { storage } = memoryStorage()
+    const asParent = createActivityPlayerRoutes({
+      session: sessionOf({ ...parent, activeProfile: { id: ID } }),
+      gateway: async () => ({ status: 200, body: {} }),
+      storage,
+    })
+    expect((await asParent.home.GET(new Request('http://kids.test/api/bibliotecas'))).status).toBe(
+      403,
+    )
+    const support = createActivityPlayerRoutes({
+      session: sessionOf({ ...student, act: { mode: 'readonly' } }),
+      gateway: async () => ({ status: 200, body: {} }),
+      storage,
+    })
+    expect(
+      (
+        await support.attempts.POST(
+          new Request('http://kids.test/api/bibliotecas/tentativas', {
+            method: 'POST',
+            body: '{}',
+          }),
+        )
+      ).status,
+    ).toBe(403)
+  })
+
+  test('salvar: o BFF calcula hash e tamanho, grava na chave do Members e só então confirma', async () => {
+    const { storage, objects } = memoryStorage()
+    const calls: { path: string; body?: unknown }[] = []
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage,
+      gateway: async (path, options) => {
+        calls.push({ path, body: options.body })
+        if (path.includes('/key/'))
+          return { status: 200, body: { storageKey: `activity-attempts/${ID}/${STEP}/k.json` } }
+        return {
+          status: 200,
+          body: { stepId: STEP, revision: 1, sha256: (options.body as { sha256: string }).sha256 },
+        }
+      },
+    })
+    const project = { blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } } }
+    const operationId = randomUUID()
+    const saved = await routes.project.POST(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}/projetos/${STEP}`, {
+        method: 'POST',
+        body: JSON.stringify({ operationId, expectedRevision: 0, project }),
+      }),
+      params({ attemptId: ID, stepId: STEP }),
+    )
+    expect(saved.status).toBe(200)
+    const text = JSON.stringify(project)
+    const sha = createHash('sha256').update(text).digest('hex')
+    expect(calls[0]?.path).toBe(`/members/activity-attempts/${ID}/projects/${STEP}/key/${sha}`)
+    expect(objects.has(`activity-attempts/${ID}/${STEP}/k.json`)).toBe(true)
+    expect(calls[1]?.body).toEqual({
+      operationId,
+      expectedRevision: 0,
+      sha256: sha,
+      bytes: Buffer.byteLength(text),
+    })
+    // O navegador não informa hash nem tamanho.
+    const forged = await routes.project.POST(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}/projetos/${STEP}`, {
+        method: 'POST',
+        body: JSON.stringify({ operationId, expectedRevision: 0, project, sha256: 'f'.repeat(64) }),
+      }),
+      params({ attemptId: ID, stepId: STEP }),
+    )
+    expect(forged.status).toBe(400)
+  })
+
+  test('abrir projeto e material confere o hash do bucket com o que o Members fixou', async () => {
+    const { storage, objects } = memoryStorage()
+    const good = new TextEncoder().encode(PROJECT_TEXT)
+    const sha = createHash('sha256').update(good).digest('hex')
+    objects.set(`activity-materials/${sha}`, good)
+    objects.set(`activity-materials/${'e'.repeat(64)}`, good)
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage,
+      gateway: async (path) =>
+        path.includes('/materials/')
+          ? {
+              status: 200,
+              body: {
+                materialId: 'doc-1',
+                sha256: 'e'.repeat(64),
+                mime: 'text/plain',
+                bytes: 10,
+                title: 'Doc',
+              },
+            }
+          : {
+              status: 200,
+              body: { kind: 'material', materialId: 'baseline-1', sha256: sha, revision: 0 },
+            },
+    })
+    const opened = await routes.project.GET(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}/projetos/${STEP}`),
+      params({ attemptId: ID, stepId: STEP }),
+    )
+    expect(opened.status).toBe(200)
+    expect(await opened.json()).toMatchObject({ revision: 0, text: PROJECT_TEXT })
+    // Bytes que não batem com o hash fixado: indisponível, nunca servidos.
+    const material = await routes.material.GET(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}/materiais/doc-1`),
+      params({ attemptId: ID, materialId: 'doc-1' }),
+    )
+    expect(material.status).toBe(503)
+  })
+
+  test('ficha da atividade: remontada pelo contrato do conteúdo da criança', async () => {
+    const { storage } = memoryStorage()
+    const content = playerView().content
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage,
+      gateway: async () => ({
+        status: 200,
+        body: {
+          activityId: PLAYER_IDS.activity,
+          libraryId: PLAYER_IDS.library,
+          revisionId: PLAYER_IDS.revision,
+          number: 1,
+          current: true,
+          withdrawn: false,
+          variants: [{ id: PLAYER_IDS.variant, title: 'Construção em casa' }],
+          content,
+        },
+      }),
+    })
+    const sheet = await routes.sheet.GET(
+      new Request(
+        `http://kids.test/api/bibliotecas/fichas/${PLAYER_IDS.activity}/${PLAYER_IDS.revision}`,
+      ),
+      params({ activityId: PLAYER_IDS.activity, revisionId: PLAYER_IDS.revision }),
+    )
+    expect(sheet.status).toBe(200)
+    expect(await sheet.json()).toMatchObject({ content: { title: content.title } })
+  })
+
+  test('resposta do Members fora do contrato vira indisponível; recusa chega como recusa', async () => {
+    const { storage } = memoryStorage()
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage,
+      gateway: async (path) =>
+        path.endsWith('/complete')
+          ? {
+              status: 422,
+              body: { error: { code: 'ATTEMPT_INCOMPLETE', message: 'Ainda falta uma parte.' } },
+            }
+          : { status: 200, body: { attempt: { id: ID }, extra: true } },
+    })
+    const view = await routes.attempt.GET(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}`),
+      params({ attemptId: ID }),
+    )
+    expect(view.status).toBe(503)
+    const refused = await routes.action.POST(
+      new Request(`http://kids.test/api/bibliotecas/tentativas/${ID}/complete`, {
+        method: 'POST',
+        body: JSON.stringify({ operationId: randomUUID(), expectedVersion: 1 }),
+      }),
+      params({ attemptId: ID, action: 'complete' }),
+    )
+    expect(refused.status).toBe(422)
+    expect(await refused.json()).toEqual({
+      error: { code: 'ATTEMPT_INCOMPLETE', message: 'Ainda falta uma parte.' },
+    })
+  })
+
+  test('dupla: só a sessão do responsável, duas crianças e escrita auditável', async () => {
+    const calls: string[] = []
+    const routes = createGuardianPairRoutes({
+      session: sessionOf(parent),
+      gateway: async (path, options) => {
+        calls.push(`${options.method} ${path} ${JSON.stringify(options.query ?? {})}`)
+        return { status: 200, body: [] }
+      },
+    })
+    const a = randomUUID(),
+      b = randomUUID()
+    expect(
+      (
+        await routes.options.GET(
+          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a}`),
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await routes.options.GET(
+          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a},${b}`),
+        )
+      ).status,
+    ).toBe(200)
+    expect(calls[0]).toContain('/members/parents/shared-learning-options')
+    const asChild = createGuardianPairRoutes({
+      session: sessionOf(student),
+      gateway: async () => ({ status: 200, body: [] }),
+    })
+    expect(
+      (
+        await asChild.create.POST(
+          new Request('http://kids.test/api/parents/duplas', { method: 'POST', body: '{}' }),
+        )
+      ).status,
+    ).toBe(403)
+  })
+})

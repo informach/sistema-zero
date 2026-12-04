@@ -1096,6 +1096,8 @@ export const LearningHelpBody = t.Object({
   body: t.String({ minLength: 1, maxLength: 8000 }),
   /** Pedido FALADO e transcrito pelo servidor (voz para texto). Ausente = digitado. */
   spoken: t.Optional(t.Boolean()),
+  /** O segundo do vídeo da parte quando a pessoa perguntou (Lote 10 da melhoria do admin). */
+  videoSecond: t.Optional(t.Integer({ minimum: 0, maximum: 86_400 })),
 })
 const Answers = t.Record(
   t.String({ pattern: '^[a-zA-Z][\\w-]{0,79}$' }),
@@ -1119,7 +1121,6 @@ export const LearningProgressBody = t.Object({
   positionSeconds: t.Nullable(t.Integer({ minimum: 0, maximum: 86400 })),
 })
 export const LearningAttemptBody = t.Object({ ...ProgressFields, id: Id })
-export const LearningReportQuery = t.Object({ userId: Id, accountId: Id })
 const LearningImportModeSchema = t.Optional(t.Union([t.Literal('preserve'), t.Literal('replace')]))
 export const LearningImportPreviewBody = t.Object({
   document: t.Unknown(),

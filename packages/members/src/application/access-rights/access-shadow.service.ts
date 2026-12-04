@@ -1,3 +1,4 @@
+import type { AccessAction, ResourceRef } from '@sistemazero/core/access-rights'
 import type { Logger } from '@sistemazero/core/logging'
 import { licenseCoverage } from '../../domain/access-rights/access-decision'
 import { legacyToolOf } from '../../domain/access-rights/legacy-coverage'
@@ -39,6 +40,68 @@ export class AccessShadowService {
       .finally(() => {
         this.inFlight -= 1
       })
+  }
+
+  /** Curso gravado continua no guard V1; a licença preparada nunca muda a resposta desta observação. */
+  observeRecordedCourse(
+    profileId: string,
+    courseId: string,
+    legacyAllowed: boolean,
+    action: AccessAction = 'read',
+  ): void {
+    if (this.inFlight >= (this.deps.maxInFlight ?? 20)) return
+    this.inFlight++
+    void this.compareRecordedCourse(profileId, courseId, legacyAllowed, action)
+      .catch((error) =>
+        this.deps.logger.warn('access.shadow.failed', {
+          error: error instanceof Error ? error.name : 'unknown',
+        }),
+      )
+      .finally(() => {
+        this.inFlight--
+      })
+  }
+
+  private async compareRecordedCourse(
+    profileId: string,
+    courseId: string,
+    legacyAllowed: boolean,
+    action: AccessAction,
+  ) {
+    const resources: ResourceRef[] = [
+        { kind: 'course', courseId },
+        { kind: 'journey', audience: 'kids' },
+      ],
+      at = this.deps.clock(),
+      results = await Promise.all(
+        resources.map(async (resource) => ({
+          resource,
+          coverage: licenseCoverage(
+            { profileId, resource, action },
+            await this.deps.rights.evidence({ profileId, resource, action }),
+            at,
+          ),
+        })),
+      ),
+      selected =
+        results.find((item) => item.coverage.state === 'covered') ??
+        results.find((item) => item.coverage.state === 'unavailable') ??
+        results[0]
+    if (!selected) return
+    const outcome = shadowOutcome(legacyAllowed, selected.coverage.state)
+    this.deps.logger.info('access.shadow.observed', { surface: 'recorded_course_guard', outcome })
+    if ((this.deps.random ?? Math.random)() >= this.deps.sampleRate) return
+    await this.deps.operations.recordShadow({
+      id: this.deps.id(),
+      surface: 'recorded_course_guard',
+      profileId,
+      resource: selected.resource,
+      action,
+      legacyAllowed,
+      licenseState: selected.coverage.state,
+      outcome,
+      observedAt: at,
+    })
   }
 
   private async compareTools(profileId: string, legacy: Readonly<Record<string, boolean>>) {

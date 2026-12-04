@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
 import { LogoutButton } from '@/components/admin/logout-button'
 import { PlatformProvider } from '@/components/admin/platform-provider'
+import { SessionRoleProvider } from '@/components/admin/session-role'
 import { getEnv } from '@/lib/env'
 import { PLATFORM_COOKIE, parsePlatform } from '@/lib/platform'
 import { isAdminRole } from '@/lib/types'
@@ -50,12 +51,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <PlatformProvider initialPlatform={initialPlatform}>
-      <div className="flex min-h-screen flex-col bg-background md:flex-row">
-        <AdminSidebar user={user} apps={apps} />
-        <main className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-10 md:py-10">{children}</div>
-        </main>
-      </div>
+      <SessionRoleProvider role={user.role}>
+        <div className="flex min-h-screen flex-col bg-background md:flex-row">
+          <AdminSidebar user={user} apps={apps} />
+          <main className="min-w-0 flex-1">
+            <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-10 md:py-10">{children}</div>
+          </main>
+        </div>
+      </SessionRoleProvider>
     </PlatformProvider>
   )
 }

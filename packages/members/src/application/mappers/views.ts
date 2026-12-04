@@ -114,7 +114,9 @@ export interface CertificateView {
   workloadHours: number | null
 }
 
-export function toCertificateView(record: CertificateRecord): CertificateView {
+export function toCertificateView(
+  record: Omit<CertificateRecord, 'userId' | 'accountId'>,
+): CertificateView {
   return {
     id: record.id,
     serial: record.serial,
@@ -797,6 +799,33 @@ export function toCourseDetailView(
   /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
   claimedUnitIds: Set<string> | null = null,
 ): CourseDetailView {
+  return toCourseDetailViewWithAccess(
+    course,
+    modules,
+    completedLessonIds,
+    toAccessView(entitlement),
+    progress,
+    continueLessonId,
+    myRating,
+    lockedLessonIds,
+    claimedUnitIds,
+  )
+}
+
+export function toCourseDetailViewWithAccess(
+  course: Course,
+  modules: ModuleWithLessons[],
+  completedLessonIds: Set<string>,
+  access: AccessView,
+  progress: CourseProgressView,
+  continueLessonId: string | null,
+  myRating: CourseRating | null,
+  // Aulas TRAVADAS pela trava sequencial (já resolvido pelo service: vazio quando a
+  // trava está desligada ou para equipe interna). Default vazio = nada travado.
+  lockedLessonIds: Set<string> = new Set(),
+  /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
+  claimedUnitIds: Set<string> | null = null,
+): CourseDetailView {
   return {
     id: course.id,
     slug: course.slug,
@@ -808,7 +837,7 @@ export function toCourseDetailView(
     level: course.level,
     track: course.track,
     careerSlot: course.careerSlot,
-    access: toAccessView(entitlement),
+    access,
     progress,
     continueLessonId,
     myRating: myRating ? toCourseRatingView(myRating) : null,

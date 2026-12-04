@@ -6,6 +6,12 @@ import {
   isInstitutionWallStaffRole,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
+import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import type { Actor } from '../../application/access/access-resolution.service'
 import { KidsOnlyError, NotWallStaffError } from '../../domain/hub-errors'
 
@@ -93,20 +99,19 @@ function decodeIdentity(value: string | undefined): string | undefined {
 }
 
 /**
- * Primeiro nome do AUTOR para a vitrine (Mural). Em sessão de PERFIL o gateway injeta
- * `x-auth-profile-name` (claim `pfl.name` — o nome da CRIANÇA); fora dela cai no nome
- * da conta (`x-auth-user-name`). NUNCA vem do corpo — é a fonte confiável do nome.
+ * Nome do AUTOR na sessão de PERFIL: o gateway injeta `x-auth-profile-name` (claim `pfl.name`, o
+ * apelido/nome da CRIANÇA, projetado depois pelo Members). Fora dela o adulto não tem nome no
+ * cabeçalho que sirva para publicar: o nome público dele é o apelido do Auth
+ * (`AdultAuthorNames`), nunca o nome da conta. NUNCA vem do corpo.
  */
 export function resolveDisplayName(headers: Record<string, string | undefined>): string {
-  const nickname = decodeIdentity(headers['x-auth-profile-name'])?.trim()
-  if (nickname) return nickname
-  const full = (
-    decodeIdentity(headers['x-auth-profile-name']) ??
-    decodeIdentity(headers['x-auth-user-name']) ??
-    ''
-  ).trim()
-  const first = full.split(/\s+/)[0] ?? ''
-  return first || 'Criador'
+  return decodeIdentity(headers['x-auth-profile-name'])?.trim() || 'Criador(a)'
+}
+
+/** Primeiro nome de quem MODERA (recado da equipe ao aluno), da conta da equipe. */
+export function resolveStaffFirstName(headers: Record<string, string | undefined>): string {
+  const full = (decodeIdentity(headers['x-auth-user-name']) ?? '').trim()
+  return full.split(/\s+/)[0] || 'Equipe'
 }
 
 /**
@@ -119,7 +124,9 @@ export function resolveProfilePublic(headers: Record<string, string | undefined>
 
 /** Monta o ator confiável a partir dos headers `X-Auth-User-*` (gateway). */
 export function resolveActor(headers: Record<string, string | undefined>): Actor {
+  const learningActor = resolveLearningActor(headers)
   return {
+    ...(learningActor ? { learningActor } : {}),
     kidsContext: Boolean(headers['x-auth-kids-context'] || headers['x-auth-profile-name']),
     userId: resolveUserId(headers),
     accountId: resolveAccountId(headers),
@@ -131,6 +138,35 @@ export function resolveActor(headers: Record<string, string | undefined>): Actor
     // Lote 17: os vínculos vêm do token (a borda escreve o cabeçalho e remove o do navegador).
     institutions: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]),
   }
+}
+
+/** O namespace vem do contexto autenticado, nunca da audiência de um curso ou igualdade de UUID. */
+export function resolveLearningActor(headers: Record<string, string | undefined>) {
+  if (headers['x-auth-impersonator-id'] || headers['x-auth-desktop-device-id']) return undefined
+  const sessionExpiresAt = headers[SESSION_EXPIRATION_HEADER],
+    userId = headers['x-auth-user-id'],
+    context = headers[KIDS_IDENTITY_HEADERS.context]
+  const parsed = LearningDeliveryActorSchema.safeParse(
+    context === 'student'
+      ? {
+          kind: 'learner_profile',
+          actor: {
+            userId: headers['x-auth-account-id'],
+            profileId: userId,
+            sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
+          },
+          sessionExpiresAt,
+        }
+      : context || headers['x-auth-account-id']
+        ? null
+        : {
+            kind: 'adult_account',
+            accountId: userId,
+            sessionId: headers[REGULAR_SESSION_HEADER],
+            sessionExpiresAt,
+          },
+  )
+  return parsed.success ? parsed.data : undefined
 }
 
 /**

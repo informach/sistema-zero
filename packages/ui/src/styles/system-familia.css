@@ -1,0 +1,48 @@
+/*
+ * O SISTEMA ZERO FAMÍLIA — TOKENS SEMÂNTICOS DO PÚBLICO (proposta Família, 03/12/2026).
+ *
+ * Vale sob `data-sz-system="familia"` no <html> do app Família. Este arquivo NÃO tem cor: só diz
+ * qual papel cada token da paleta (`--sz-community-*`, gerada em `packages/ui/src/tokens`) cumpre
+ * no Família. A cor escolhida pela pessoa (`data-sz-palette`) continua valendo; a paleta azul é a
+ * das telas da proposta (menu marinho, fundo claro, ação azul, chamada amarela).
+ *
+ * Componentes compartilhados seguem lendo os tokens de sempre; nenhum decide cor por público.
+ * Teste de contrato: `packages/ui/tests/system-familia.test.ts`.
+ */
+[data-sz-system="familia"] {
+  /* A bancada: a página clara, o cartão branco, a tinta e a ação. */
+  --sz-familia-page: var(--sz-community-surface-2);
+  --sz-familia-page-alt: var(--sz-community-ground);
+  --sz-familia-card: var(--sz-community-card);
+  --sz-familia-card-step: var(--sz-community-card-step);
+  --sz-familia-line: var(--sz-community-line);
+  --sz-familia-field: var(--sz-community-field);
+  --sz-familia-ink: var(--sz-community-ink);
+  --sz-familia-ink-muted: var(--sz-community-ink-muted);
+  --sz-familia-action: var(--sz-community-action);
+  --sz-familia-action-hover: var(--sz-community-action-hover);
+  --sz-familia-action-step: var(--sz-community-action-step);
+  --sz-familia-action-light: var(--sz-community-action-light);
+  --sz-familia-on-action: var(--sz-community-on-action);
+  --sz-familia-over-action: var(--sz-community-over-action);
+
+  /* O escuro: o menu lateral, as abas do celular e os destaques ("Continue assistindo"). */
+  --sz-familia-dark: var(--sz-community-menu);
+  --sz-familia-dark-2: var(--sz-community-menu-2);
+  --sz-familia-dark-line: var(--sz-community-menu-2);
+  --sz-familia-dark-ink: var(--sz-community-card);
+  --sz-familia-dark-ink-muted: var(--sz-community-menu-text);
+  --sz-familia-dark-icon: var(--sz-community-menu-icon);
+  --sz-familia-dark-glass: var(--sz-community-menu-glass);
+
+  /* A chamada principal: o amarelo com o degrau, a mesma em toda paleta (ninguém procura a ação). */
+  --sz-familia-cta: var(--sz-community-yellow);
+  --sz-familia-cta-step: var(--sz-community-amber);
+  --sz-familia-cta-ink: var(--sz-community-ink);
+  --sz-familia-cta-surface: var(--sz-community-yellow-surface);
+
+  /* Estado: não segue a cor escolhida. */
+  --sz-familia-success: var(--sz-community-green);
+  --sz-familia-success-surface: var(--sz-community-mint);
+  --sz-familia-danger: var(--sz-community-red);
+}

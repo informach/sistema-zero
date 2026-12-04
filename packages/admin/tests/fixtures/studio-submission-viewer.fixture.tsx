@@ -390,3 +390,133 @@ describe('entrega do bloco de Molda (29/11/2026)', () => {
     }
   })
 })
+
+describe('revisão pelo contexto factual da conversa', () => {
+  async function nativeViewer(conflict = false) {
+    const calls: Array<{ path: string; method: string; body: unknown }> = []
+    let revision = 'a'.repeat(64),
+      reviewed = false,
+      name = 'Projeto da conversa'
+    const detail = () => ({
+      project: project(name),
+      submittedAt: '2026-11-29T12:00:00.000Z',
+      message: null,
+      messageSpoken: false,
+      reviewedAt: reviewed ? '2026-11-29T12:01:00.000Z' : null,
+      reviewed,
+      previousSubmittedAt: '2026-11-28T12:00:00.000Z',
+      revision,
+    })
+    const originalFetch = globalThis.fetch
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL, init?: RequestInit | BunFetchRequestInit) => {
+        const path = String(input),
+          method = init?.method ?? 'GET',
+          body: unknown = init?.body ? JSON.parse(String(init.body)) : null
+        calls.push({ path, method, body })
+        if (path === '/api/members/teacher-threads/conversa-factual/submission' && method === 'GET')
+          return Response.json(detail())
+        if (path.endsWith('/submission/review') && method === 'POST') {
+          expect(body).toEqual({ expectedRevision: 'a'.repeat(64), reviewed: true })
+          reviewed = true
+          revision = 'b'.repeat(64)
+          return Response.json(detail())
+        }
+        if (path.endsWith('/submission/restore') && method === 'POST') {
+          if (conflict) {
+            revision = 'd'.repeat(64)
+            name = 'Versão que chegou depois'
+            return Response.json(
+              { error: { code: 'LEARNING_CONFLICT', message: 'A entrega mudou.' } },
+              { status: 409 },
+            )
+          }
+          expect(body).toEqual({ expectedRevision: 'b'.repeat(64) })
+          revision = 'c'.repeat(64)
+          name = 'Versão anterior restaurada'
+          return Response.json(detail())
+        }
+        throw new Error(`Unexpected private review call ${method} ${path}`)
+      },
+      { preconnect: () => {} },
+    ) satisfies typeof fetch
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    await act(async () =>
+      root.render(
+        <StudioSubmissionViewer
+          conversationId="conversa-factual"
+          open
+          onClose={() => {}}
+          blockId="bloco-antigo"
+          userId="aluno-contexto"
+          studentName="Lia"
+          audience="kids"
+          courseId="curso"
+          lessonId="aula"
+          lessonTitle="Aula"
+        />,
+      ),
+    )
+    await waitForElement(() => document.querySelector('[data-testid="studio-project"]'))
+    return {
+      calls,
+      async close() {
+        globalThis.fetch = originalFetch
+        await act(async () => root.unmount())
+        container.remove()
+      },
+    }
+  }
+  test('leitura, visto e restauração usam conversa e revisão retornada, preservando controles', async () => {
+    const fixture = await nativeViewer()
+    try {
+      const review = await waitForElement(() => buttonWithText('Marcar como visto'))
+      await act(async () => review.click())
+      await waitForElement(() => buttonWithText('Tirar o visto'))
+      const restore = await waitForElement(() => buttonWithText('Restaurar versão anterior'))
+      await act(async () => restore.click())
+      const confirm = await waitForElement(() => buttonWithText('Restaurar'))
+      await act(async () => confirm.click())
+      await waitForElement(() =>
+        document.querySelector('[data-testid="studio-project"]')?.textContent ===
+        'Versão anterior restaurada'
+          ? document.querySelector('[data-testid="studio-project"]')
+          : null,
+      )
+      expect(fixture.calls.map((call) => call.path)).toEqual([
+        '/api/members/teacher-threads/conversa-factual/submission',
+        '/api/members/teacher-threads/conversa-factual/submission/review',
+        '/api/members/teacher-threads/conversa-factual/submission/restore',
+        '/api/members/teacher-threads/conversa-factual/submission',
+      ])
+    } finally {
+      await fixture.close()
+    }
+  })
+  test('conflito de versão recarrega o projeto atual e não repete o swap automaticamente', async () => {
+    const fixture = await nativeViewer(true)
+    try {
+      const restore = await waitForElement(() => buttonWithText('Restaurar versão anterior'))
+      await act(async () => restore.click())
+      const confirm = await waitForElement(() => buttonWithText('Restaurar'))
+      await act(async () => confirm.click())
+      await waitForElement(() =>
+        document.querySelector('[data-testid="studio-project"]')?.textContent ===
+        'Versão que chegou depois'
+          ? document.querySelector('[data-testid="studio-project"]')
+          : null,
+      )
+      expect(fixture.calls.filter((call) => call.method === 'POST')).toEqual([
+        {
+          path: '/api/members/teacher-threads/conversa-factual/submission/restore',
+          method: 'POST',
+          body: { expectedRevision: 'a'.repeat(64) },
+        },
+      ])
+    } finally {
+      await fixture.close()
+    }
+  })
+})

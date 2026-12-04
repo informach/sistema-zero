@@ -81,7 +81,11 @@ export class ActivityAuthoringService {
   recordReview(actorId: string, body: unknown) {
     return this.repository.recordReview(actorId, RecordEditorialReviewCommandSchema.parse(body))
   }
-  publish(actorId: string, body: unknown) {
+  /**
+   * A trava da Publicação roda dentro da operação nova: a repetição de um pedido já aplicado
+   * devolve o resultado guardado sem conferir nem fechar nada de novo.
+   */
+  async publish(actorId: string, body: unknown) {
     return this.repository.publish(actorId, PublishActivityDraftCommandSchema.parse(body))
   }
   withdraw(actorId: string, body: unknown) {

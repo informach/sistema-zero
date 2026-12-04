@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
+
+// 1.8 (proposta Família): as boas-vindas do adulto, com o CSS e as fontes reais. O apelido é
+// conferido antes do envio com a mesma régua do Auth; a resposta "para quem é" é opcional e decide
+// o próximo passo. Transporte controlado: a gravação é do Auth (`tests/welcome.test.ts`).
+const posts = []
+
+await runFamiliaComponentBrowser(
+  {
+    entry: 'tests/fixtures/welcome-browser.tsx',
+    artifacts: 'boas-vindas',
+    sessionId: '66666666-aaaa-4666-8666-666666666666',
+    async api(request, url, send) {
+      if (request.method === 'POST' && url.pathname === '/api/familia/boas-vindas') {
+        let raw = ''
+        for await (const chunk of request) raw += chunk
+        const body = JSON.parse(raw)
+        posts.push(body)
+        if (body.nickname === 'mariana costa')
+          return send(
+            {
+              error: {
+                code: 'ADULT_NICKNAME_REFUSED',
+                message: 'Escolha um apelido diferente do seu nome completo.',
+              },
+            },
+            400,
+          )
+        return send({ ok: true, next: '/minha-familia/criancas' })
+      }
+      return send({ error: { code: 'NOT_FOUND' } }, 404)
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(`${origin}/boas-vindas`)
+    await page.getByRole('heading', { name: 'Boas-vindas, Mariana!' }).waitFor()
+    await assertFonts()
+    await page.screenshot({ path: join(artifacts, 'boas-vindas-1280.png'), fullPage: true })
+
+    // Sem apelido: o erro fica preso ao campo e nada vai ao servidor.
+    await page.getByRole('button', { name: 'Continuar' }).click()
+    const nickname = page.getByLabel('Apelido público')
+    assert.equal(await nickname.getAttribute('aria-invalid'), 'true')
+    assert.equal(await nickname.evaluate((el) => el === document.activeElement), true)
+    assert.equal(posts.length, 0)
+
+    // Nome completo como apelido: a mesma frase do Auth aparece no campo, antes do envio.
+    await nickname.fill('mariana costa')
+    await page.getByRole('button', { name: 'Continuar' }).click()
+    await page.getByText('Escolha um apelido diferente do seu nome completo.').waitFor()
+    assert.equal(posts.length, 0, 'a régua local já barra o nome completo')
+
+    await nickname.fill('Lua Criadora')
+    assert.equal(await nickname.getAttribute('aria-invalid'), null, 'o erro sai ao corrigir')
+    await page.getByRole('radio', { name: /Para mim e meu filho agora/ }).check()
+    await page.getByRole('button', { name: 'Pular esta pergunta' }).waitFor()
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      true,
+      'as boas-vindas não rolam para o lado no celular',
+    )
+    await page.screenshot({ path: join(artifacts, 'boas-vindas-390.png'), fullPage: true })
+
+    await Promise.all([
+      page.waitForURL((url) => url.pathname === '/minha-familia/criancas'),
+      page.getByRole('button', { name: 'Continuar' }).click(),
+    ])
+    assert.equal(posts.length, 1)
+    const [sent] = posts
+    assert.equal(sent.nickname, 'Lua Criadora')
+    assert.equal(sent.welcomeAudience, 'me_and_child_now')
+    assert.equal(sent.firstName, 'Mariana')
+    assert.equal(sent.expectedVersion, 0)
+  },
+)
+console.log('Boas-vindas: apelido conferido, resposta opcional e próximo passo certo.')

@@ -1320,10 +1320,7 @@ describe('o cabeçalho da aula e da parte, numa linha só', () => {
 describe('os players entregam o título da aula ao cabeçalho, e não renderizam o seu', () => {
   const players = [
     ['kids', 'src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
-    [
-      'adulto',
-      '../community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
-    ],
+    ['adulto', '../familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
   ] as const
 
   test.each(players)('o player do %s passa lessonTitle e não abre um <h1> próprio', (_, rel) => {

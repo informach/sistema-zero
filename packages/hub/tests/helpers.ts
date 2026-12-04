@@ -1,6 +1,12 @@
 import { randomUUID } from 'node:crypto'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { z } from 'zod'
 import { AccessResolutionService } from '../src/application/access/access-resolution.service'
+import { AdultAuthorNames } from '../src/application/adult-author-names'
 import { AttachmentService } from '../src/application/attachments/attachment.service'
 import {
   ChannelAdminService,
@@ -8,6 +14,7 @@ import {
 } from '../src/application/community-admin/community-admin.service'
 import { InstitutionWallService } from '../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
+import { GeneralModerationService } from '../src/application/moderation/general-moderation.service'
 import { ModerationService } from '../src/application/moderation/moderation.service'
 import { ReportService } from '../src/application/moderation/report.service'
 import { PurgeUserDataService } from '../src/application/purge-user-data/purge-user-data.service'
@@ -26,6 +33,12 @@ import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-g
 import { MicroCache } from '../src/infrastructure/cache/micro-cache'
 import type { Env } from '../src/infrastructure/config/env'
 import { createServer } from '../src/interfaces/http/server'
+import { FakeAdultPublicIdentities } from './fakes/adult-public-identities'
+import {
+  protocolModerationDecisions,
+  protocolModerationTargets,
+  systemModerationReads,
+} from './fakes/general-moderation-protocol'
 import {
   FakeMembersGateway,
   InMemoryAttachmentRepository,
@@ -38,6 +51,7 @@ import {
   InMemoryThreadRepository,
   silentLogger,
 } from './fakes/in-memory'
+import { ProtocolHubActors, protocolHubAccess } from './support/hub-protocol-actor'
 
 /** Segredo HMAC dos webhooks nos testes (o gateway re-assina como consumer `gateway`). */
 export const TEST_WEBHOOK_SECRET = 'test-gateway-hmac-secret-0001'
@@ -71,8 +85,12 @@ export function buildApp(
     deletedAccountIds?: string[]
     /** P1-14: escolha do responsável sobre publicar (dublê do Auth `consent-state`). */
     publicationConsent?: PublicationConsentSource
+    /** Dublê do apelido público adulto do Auth (proposta Família). */
+    adultNicknames?: FakeAdultPublicIdentities
   } = {},
 ) {
+  const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
+  const adultNames = new AdultAuthorNames(adultNicknames)
   const repo = new InMemoryCommunityAdminRepository()
   const threadRepo = new InMemoryThreadRepository()
   threadRepo.scopeForChannel = (id) =>
@@ -104,7 +122,8 @@ export function buildApp(
   // O create de tópico/comentário vincula anexos atomicamente (espelha o repo Drizzle).
   threadRepo.attachments = attachmentRepo
   const processedWebhookRepo = new InMemoryProcessedWebhookRepository()
-  const members = new FakeMembersGateway()
+  const clock = opts.clock ?? (() => new Date())
+  const members = new FakeMembersGateway(clock)
   const internalToken = opts.internalToken ?? TEST_INTERNAL_API_TOKEN
   const cache = new MicroCache<{
     granted: Set<string>
@@ -117,15 +136,19 @@ export function buildApp(
     cache,
     wallRepo,
     new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
+    protocolHubAccess(members, clock),
   )
-  const clock = opts.clock ?? (() => new Date())
+  const actors = new ProtocolHubActors(members, clock)
   const showcaseService = () =>
     new ShowcaseService(repo, threadRepo, members, clock, () => randomUUID(), access, {
       channelSlug: opts.showcaseWallChannelSlug ?? 'parede',
       adultWalls: new Set(['mural-dos-criadores-adulto']),
       consent: opts.publicationConsent,
+      // Como na composição real: a licença da Mostra adulta pede a identidade atual da sessão.
+      qualifyActor: (actor) => actors.resolve(actor),
+      adultNames,
     })
-  const moderationService = new ModerationService(
+  const legacyModerationProtocol = new ModerationService(
     threadRepo,
     moderationRepo,
     attachmentRepo,
@@ -134,6 +157,32 @@ export function buildApp(
     repo,
     members,
   )
+  // A fronteira da equipe do Sistema Zero (espelho de `general-moderation-boundary.ts`): filas,
+  // pedidos, restrições e decisões só alcançam espaços sem instituição.
+  const institutionalSpace = (spaceId: string) =>
+    Boolean(repo.spaces.find((space) => space.id === spaceId)?.institution)
+  const staffModerationReads = systemModerationReads(moderationRepo, institutionalSpace)
+  const moderationService = new GeneralModerationService({
+    threads: threadRepo,
+    moderation: staffModerationReads,
+    decisions: protocolModerationDecisions(
+      legacyModerationProtocol,
+      threadRepo,
+      institutionalSpace,
+    ),
+    targets: protocolModerationTargets(members, clock),
+    reads: () =>
+      new ModerationService(
+        threadRepo,
+        staffModerationReads,
+        attachmentRepo,
+        clock,
+        opts.studioArtifacts,
+        repo,
+        members,
+      ),
+    clock,
+  })
   const limits = TEST_ATTACHMENT_LIMITS
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env
 
@@ -145,10 +194,12 @@ export function buildApp(
     },
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
     spaces: {
+      actors,
       read: new ReadCommunityService(repo, access, readStateRepo, threadRepo),
       internalToken,
     },
     threads: {
+      actors,
       threads: new ThreadService(
         repo,
         access,
@@ -160,10 +211,12 @@ export function buildApp(
         clock,
         () => randomUUID(),
         members,
+        adultNames,
       ),
       internalToken,
     },
     attachments: {
+      actors,
       attachments: new AttachmentService(
         attachmentRepo,
         repo,
@@ -177,12 +230,18 @@ export function buildApp(
       internalToken,
     },
     reactions: {
+      actors,
       reactions: new ReactionService(repo, access, threadRepo, reactionRepo, moderationRepo, clock),
       readState: new ReadStateService(repo, access, readStateRepo, clock),
       internalToken,
     },
     report: {
-      report: new ReportService(repo, access, threadRepo, moderationRepo, clock),
+      actors,
+      report: new ReportService(access, {
+        read: async () => {
+          throw new Error('Fonte privada não composta nesta fixture.')
+        },
+      }),
       feedback: new ModerationFeedbackService(repo, threadRepo, moderationRepo, clock),
       internalToken,
     },
@@ -212,6 +271,7 @@ export function buildApp(
       }),
     },
     moderation: {
+      actors,
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken,
       moderation: moderationService,
@@ -229,23 +289,25 @@ export function buildApp(
     },
     institution: {
       walls: new InstitutionWallService(wallRepo, access, clock, () => randomUUID()),
-      moderation: moderationService,
       internalToken,
     },
   })
 
   return {
     app,
+    actors,
     repo,
     threadRepo,
     reactionRepo,
     readStateRepo,
     moderationRepo,
+    legacyModerationProtocol,
     attachmentRepo,
     processedWebhookRepo,
     members,
     access,
     wallRepo,
+    adultNicknames,
   }
 }
 
@@ -256,6 +318,8 @@ export function adminHeaders(extra: Record<string, string> = {}): Record<string,
     'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
     'x-auth-user-role': 'admin',
     'x-auth-user-status': 'active',
+    [REGULAR_SESSION_HEADER]: '90000000-0000-4000-8000-000000000003',
+    [SESSION_EXPIRATION_HEADER]: '2099-01-01T00:00:00.000Z',
     'x-internal-token': TEST_INTERNAL_API_TOKEN,
     ...extra,
   }
@@ -271,6 +335,10 @@ export function studentHeaders(
     'x-auth-user-id': userId,
     'x-auth-user-role': 'customer',
     'x-auth-user-status': 'active',
+    ...(extra[KIDS_IDENTITY_HEADERS.context] === 'student'
+      ? { [KIDS_IDENTITY_HEADERS.sessionId]: '90000000-0000-4000-8000-000000000004' }
+      : { [REGULAR_SESSION_HEADER]: '90000000-0000-4000-8000-000000000003' }),
+    [SESSION_EXPIRATION_HEADER]: '2099-01-01T00:00:00.000Z',
     'x-internal-token': TEST_INTERNAL_API_TOKEN,
     ...extra,
   }
@@ -385,3 +453,5 @@ export async function readStudioReserved(response: Pick<Response, 'json'>) {
 export async function readStudioPublication(response: Pick<Response, 'json'>) {
   return z.object({ thread: studioThreadSchema, deduped: z.boolean() }).parse(await response.json())
 }
+
+export { TEST_SHOWCASE_COURSE_ID } from './fakes/in-memory'

@@ -5,12 +5,12 @@
  * além das MENSAGENS que a lógica compartilhada emite (os avisos de salvar, comprar, colocar), e
  * essas frases estão aqui exatamente como eram. `skin="adult"` (direção de arte de 18/10/2026) troca
  * o texto e o desenho: frases de adulto para adulto, sem emoji, ícones de linha no lugar das
- * figurinhas e as classes `sz-cos-*` que moram em `community/src/app/cosmetics-adult.css`.
+ * figurinhas e as classes `sz-cos-*` que moram em `familia/src/app/cosmetics-adult.css`.
  *
  * ⭐ TODO texto da pele adulta que o member-shell desenha mora neste arquivo; nada de frase solta
  * nos componentes adultos. ⚠️ O guarda de vocabulário do Kids (`copy-vocabulario.test.ts`) varre o
  * member-shell inteiro: frase adulta com curso, aula, seção, professor ou aluno mora no APP e
- * chega por prop (as dicas dos troféus: `community/src/lib/adult-trophy-hints.ts`).
+ * chega por prop (as dicas dos troféus: `familia/src/lib/adult-trophy-hints.ts`).
  */
 
 import type { AvatarFilter } from '@sistemazero/core/avatar'

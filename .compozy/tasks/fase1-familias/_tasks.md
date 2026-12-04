@@ -1,5 +1,13 @@
 # Implementação da fase 1
 
+03/12: direção vigente da usuária é Root implementar/revisar/integrar e concluir
+P1-02/P1-03/P1-05/P1-09; as quatro seguem abertas. Repasses externos anteriores
+não transferem os ajustes finais. Relatórios qualificados passaram o probe real
+Auth+Members+Gateway+Messaging/PG1/7 sem provedor; criação V2 teve os dois achados
+da revisão corrigidos com RED/GREEN. Corte de armazenamento, G3/coortes, jogos,
+CI/rollout/aceite integrado continuam gates. Ver checkpoint e coordenação atuais;
+notas anteriores sobre responsabilidade externa são históricas.
+
 Direção posterior02/12: usuária determinou retomar agora A1+A2 etapa 2 e
 preservar os commits parciais P1-10 7d579dd29/26ea8b8c5/3cb0e8f1e, ainda sem aceite.
 

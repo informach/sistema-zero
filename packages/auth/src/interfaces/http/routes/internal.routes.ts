@@ -16,6 +16,7 @@ import {
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
+import { internalProfileIdentitiesRoutes } from './internal-profile-identities.routes'
 
 export interface InternalRoutesDeps {
   /**
@@ -318,21 +319,11 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           }),
         },
       )
-      .post(
-        '/profiles/batch',
-        async ({ body, headers }) => {
-          requireInternalToken(headers, deps.internalToken)
-          const found = await deps.profiles.listActiveByIds([...new Set(body.ids)])
-          return {
-            profiles: found.map((p) => ({
-              id: p.id,
-              name: p.displayName,
-              publicNickname: p.publicNickname,
-              publicProfileEnabled: p.publicProfileEnabled,
-            })),
-          }
-        },
-        { body: BatchGetUsersBody },
+      .use(
+        internalProfileIdentitiesRoutes({
+          profiles: deps.profiles,
+          internalToken: deps.internalToken,
+        }),
       )
   )
 }

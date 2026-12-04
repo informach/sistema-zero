@@ -31,15 +31,19 @@ function sourceFailure(result: GatewayResponse) {
 export function createParentReportRoute<Params>(
   session: Pick<SessionModule, 'getSession'>,
   gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
-  resolve: (params: Params) => ReportTarget | null,
+  resolve: (params: Params, request: Request) => ReportTarget | null,
+  queryKeys: readonly string[] = [],
 ) {
   return {
     GET: async (request: Request, context: { params: Promise<Params> }) => {
       const parent = await readParentDocumentSession(session, request)
       if (parent instanceof Response) return parent
-      const target = resolve(await context.params)
+      const target = resolve(await context.params, request)
       request.signal.throwIfAborted()
-      if (!target || new URL(request.url).searchParams.size > 0)
+      if (
+        !target ||
+        [...new URL(request.url).searchParams.keys()].some((key) => !queryKeys.includes(key))
+      )
         return error('VALIDATION_ERROR', 'A consulta de progresso é inválida.', 400)
       let result: GatewayResponse
       try {

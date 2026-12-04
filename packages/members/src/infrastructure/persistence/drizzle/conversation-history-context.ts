@@ -1,13 +1,14 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
-import { eq, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import {
   captureStaffConversationWindow,
   StaffConversationAuthorityUnavailableError,
 } from '../../../domain/conversations/staff-conversation-authorization'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
-import { accountDeletionFences } from './schema'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { transientSqlFailure } from './transient-sql-failure'
 
 export type ConversationHistoryTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -46,11 +47,7 @@ export async function withConversationHistoryAuthority<T>(
             await tx.execute(
               sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${id}`},0))`,
             )
-        const [fence] = await tx
-          .select({ id: accountDeletionFences.accountId })
-          .from(accountDeletionFences)
-          .where(eq(accountDeletionFences.accountId, actor))
-        if (fence) throw new ForbiddenError('Esta conta foi excluída.')
+        await assertAdultNamespaceOpen(tx, actor)
         current.assertCurrent()
         const result = await work(tx, current.authorization, at)
         current.assertCurrent()
@@ -60,6 +57,6 @@ export async function withConversationHistoryAuthority<T>(
     )
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
-    throw cause
+    return withPrivateLearningStorage(() => Promise.reject(cause))
   }
 }

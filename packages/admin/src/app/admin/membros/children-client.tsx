@@ -19,7 +19,7 @@ import { toast } from 'sonner'
 import type { ChildListRow } from '@/app/api/admin/children/route'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { ageFrom } from '@/lib/age'
 import { type ApiError, apiGet } from '@/lib/api'
@@ -83,7 +83,7 @@ export function ChildrenClient() {
         title="Alunos"
         description={`As crianças da ${COMMUNITY_NAMES.kids}. Busque pelo nome da criança ou de quem responde pela conta.`}
       />
-      <AlunosTabs />
+      <FamiliasTabs />
 
       <div className="relative">
         <Search className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-4 text-muted-foreground" />

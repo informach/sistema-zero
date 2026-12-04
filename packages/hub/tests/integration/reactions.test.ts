@@ -146,10 +146,7 @@ describe('reações', () => {
 describe('estado de leitura (novidades)', () => {
   test('hasUnread alterna com /seen e nova atividade', async () => {
     let ms = Date.parse('2026-06-01T00:00:00.000Z')
-    const clock = () => {
-      ms += 1000
-      return new Date(ms)
-    }
+    const clock = () => new Date(ms)
     const ctx = buildApp({ clock })
     const { spaceSlug, channelId } = await seed(ctx)
     const user = randomUUID()
@@ -162,6 +159,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ id: string; hasUnread: boolean }> }
     expect(before.items[0]?.hasUnread).toBe(true)
 
+    ms += 1000
     await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/seen`, { headers: studentHeaders(user) }),
     ) // visto t2 > t1
@@ -173,6 +171,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ hasUnread: boolean }> }
     expect(afterSeen.items[0]?.hasUnread).toBe(false)
 
+    ms += 1000
     await createThread(ctx, channelId, user) // atividade t3 > t2
     const afterNew = (await (
       await ctx.app.handle(

@@ -68,6 +68,7 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
         <MoldaBlockView
           key={block.id}
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as MoldaBlock}
           moldaState={block.moldaState ?? null}
         />
@@ -77,6 +78,7 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
         <StudioBlockView
           key={block.id}
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as StudioBlock}
           studioState={block.studioState ?? null}
         />

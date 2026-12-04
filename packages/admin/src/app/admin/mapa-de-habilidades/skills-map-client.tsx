@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
+import { CursosTabs } from '@/components/admin/section-tabs'
 import { apiGet } from '@/lib/api'
 import type { SkillsCoverageCourseView } from '@/lib/types'
 
@@ -23,6 +24,7 @@ export function SkillsMapClient() {
         title="Mapa de habilidades"
         description="As seis habilidades que as famílias e as escolas leem, e quanto de cada curso já está marcado."
       />
+      <CursosTabs />
       <SkillsList />
       <Coverage key={platform} platform={platform} />
     </div>

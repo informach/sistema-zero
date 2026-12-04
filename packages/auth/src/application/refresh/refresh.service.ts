@@ -191,6 +191,8 @@ export class RefreshService {
       }
     }
     return this.tokens.rotate(user, record.familyId, {
+      // A rotação PRESERVA a hora da autenticação da família regular (relida após o claim).
+      authenticatedAt: claimedRecord.familyAuthenticatedAt,
       kids: record.kidsContext ?? undefined,
       familyExpiresAt: record.kidsContext ? record.familyExpiresAt : undefined,
       userAgent: command.userAgent,

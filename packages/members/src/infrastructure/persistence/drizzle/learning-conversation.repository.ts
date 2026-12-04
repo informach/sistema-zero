@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import type {
-  LearningStorageContext,
-  LearningStorageIdentity,
+import {
+  type LearningStorageContext,
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
 } from '@sistemazero/core/learning-identity'
-import { and, desc, eq, gt, isNull, lt, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, lt, sql } from 'drizzle-orm'
 import {
   type LearningConversationCursor,
   LearningConversationCursorSchema,
@@ -20,24 +21,44 @@ import {
 } from '../../../domain/conversations/learning-conversation'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
-import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { LearningConversationRepository } from '../../../domain/ports/learning-conversation-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   learningConversations as conversations,
+  courses,
   learningConversationMessages as messages,
-  teacherThreads,
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Conversation = typeof conversations.$inferSelect
 
-function toView(row: Conversation, unread: boolean) {
+export async function readLearningConversationCourseTitle(
+  tx: Transaction,
+  courseId: string | null,
+) {
+  if (courseId === null) return null
+  const [course] = await tx
+    .select({ title: courses.title })
+    .from(courses)
+    .where(eq(courses.id, courseId))
+  return course?.title ?? null
+}
+
+function toView(row: Conversation, unread: boolean, courseTitle?: string | null) {
   return {
     id: row.id,
+    subject:
+      row.subjectKind === 'learner_profile'
+        ? { kind: 'learner_profile' as const, profileId: row.subjectId }
+        : { kind: 'adult_account' as const, accountId: row.subjectId },
+    audience: row.audience,
+    lastMessageSequence: row.lastMessageSequence,
+    courseTitle,
     contextType: row.contextType,
     contextRef: row.contextRef,
     courseId: row.courseId,
@@ -49,25 +70,6 @@ function toView(row: Conversation, unread: boolean) {
     unread,
     createdAt: row.createdAt,
   }
-}
-
-/** Migration fence, never a legacy read fallback. Removed only after qualified cutover. */
-async function assertNoUnclassifiedHistory(tx: Transaction, identity: LearningStorageIdentity) {
-  const coordinates = learningSubjectCoordinates(identity)
-  const [unclassified] = await tx
-    .select({ id: teacherThreads.id })
-    .from(teacherThreads)
-    .leftJoin(
-      conversations,
-      and(
-        eq(conversations.id, teacherThreads.id),
-        eq(conversations.subjectId, teacherThreads.userId),
-        eq(conversations.audience, teacherThreads.audience),
-      ),
-    )
-    .where(and(eq(teacherThreads.userId, coordinates.userId), isNull(conversations.id)))
-    .limit(1)
-  if (unclassified) throw new LearningSubjectClassificationRequiredError()
 }
 
 function owner(identity: LearningStorageIdentity, scope: LearningConversationScope) {
@@ -166,11 +168,180 @@ export async function readLearningConversationMessagePage(
 }
 
 /** Canonical learner storage only. Access/routing decisions and staff/job purposes are separate. */
+/** Caller has qualified and locked the storage subject; the outer window guards the full transaction. */
+/** Read-only confirmation of the exact student command; metadata from first delivery is historical. */
+export async function readAcceptedLearningConversationMessage(
+  tx: Transaction,
+  identity: LearningStorageIdentity,
+  scope: LearningConversationScope,
+  command: LearningConversationPost,
+) {
+  const coordinates = owner(identity, scope)
+  const [previous] = await tx
+    .select({ message: messages, conversation: conversations })
+    .from(messages)
+    .innerJoin(conversations, eq(conversations.id, messages.conversationId))
+    .where(eq(messages.id, command.id))
+  if (previous) {
+    assertProvenance(previous.conversation, identity, scope)
+    const message = previous.message
+    if (
+      !message.request ||
+      stableJson(message.request) !== stableJson(command) ||
+      message.authorRole !== 'student' ||
+      message.authorId !== coordinates.userId ||
+      message.body !== command.body ||
+      message.spoken !== command.spoken ||
+      message.authorName !== command.authorName ||
+      stableJson(message.helpContext) !== stableJson(command.helpContext)
+    )
+      throw new LearningConflictError()
+    return {
+      conversationId: previous.conversation.id,
+      messageId: message.id,
+      createdAt: message.createdAt.toISOString(),
+      state: 'replayed' as const,
+    }
+  }
+  return null
+}
+
+export async function postLearningConversationInTransaction(
+  tx: Transaction,
+  identityInput: LearningStorageIdentity,
+  scopeInput: LearningConversationScope,
+  commandInput: LearningConversationPost,
+  metadataInput: LearningConversationMetadata,
+  atInput: Date,
+) {
+  const identity = LearningStorageIdentitySchema.parse(identityInput),
+    scope = LearningConversationScopeSchema.parse(scopeInput),
+    command = LearningConversationPostSchema.parse(structuredClone(commandInput)),
+    metadata = LearningConversationMetadataSchema.parse(metadataInput),
+    at = new Date(atInput)
+  if (!Number.isFinite(at.getTime())) throw new LearningConflictError()
+  await assertCanonicalConversationSource(tx)
+  const coordinates = owner(identity, scope)
+  const previous = await readAcceptedLearningConversationMessage(tx, identity, scope, command)
+  if (previous) return previous
+  let conversation: Conversation
+  const target = command.target
+  if (target.kind === 'conversation') {
+    conversation = await findOwned(tx, identity, scope, target.conversationId, true)
+  } else {
+    // Same tuple in advisory, lookup and UNIQUE. JSON serialization prevents delimiter aliases.
+    const key = stableJson([
+      identity.kind,
+      coordinates.userId,
+      scope.audience,
+      scope.scopeKey,
+      target.contextType,
+      target.contextRef,
+    ])
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`learning-conversation:${key}`},0))`,
+    )
+    const [existing] =
+      target.contextRef === null
+        ? []
+        : await tx
+            .select()
+            .from(conversations)
+            .where(
+              and(
+                subjectWhere(identity, scope),
+                eq(conversations.contextType, target.contextType),
+                eq(conversations.contextRef, target.contextRef),
+              ),
+            )
+            .for('update')
+    if (existing) {
+      assertProvenance(existing, identity, scope)
+      conversation = existing
+    } else {
+      const [created] = await tx
+        .insert(conversations)
+        .values({
+          id: randomUUID(),
+          subjectKind: identity.kind,
+          subjectId: coordinates.userId,
+          creatorAccountSnapshotId: coordinates.accountId,
+          ...scope,
+          ...metadata,
+          contextType: target.contextType,
+          contextRef: target.contextRef,
+          workflowStatus: 'waiting_teacher',
+          lastMessageAt: at,
+          createdAt: at,
+          lastMessageSequence: 0,
+          studentReadSequence: 0,
+        })
+        .returning()
+      if (!created) throw new LearningConflictError()
+      conversation = created
+    }
+  }
+  if (conversation.lastMessageSequence >= 2_147_483_647) throw new LearningConflictError()
+  const sequence = conversation.lastMessageSequence + 1
+  const [inserted] = await tx
+    .insert(messages)
+    .values({
+      id: command.id,
+      conversationId: conversation.id,
+      sequence,
+      authorRole: 'student',
+      authorId: coordinates.userId,
+      authorName: command.authorName,
+      body: command.body,
+      spoken: command.spoken,
+      helpContext: command.helpContext,
+      videoSecond: command.videoSecond ?? null,
+      request: command,
+      createdAt: at,
+    })
+    .onConflictDoNothing({ target: messages.id })
+    .returning({ id: messages.id })
+  if (!inserted) throw new LearningConflictError()
+  await tx
+    .update(conversations)
+    .set({
+      lastMessageSequence: sequence,
+      studentReadSequence: sequence,
+      workflowStatus: 'waiting_teacher',
+      lastMessageAt: sql`greatest(${conversations.lastMessageAt},${at.toISOString()}::timestamptz)`,
+      studentLastReadAt: sql`greatest(${conversations.studentLastReadAt},${at.toISOString()}::timestamptz)`,
+    })
+    .where(eq(conversations.id, conversation.id))
+  return {
+    conversationId: conversation.id,
+    messageId: command.id,
+    createdAt: at.toISOString(),
+    state: 'recorded' as const,
+  }
+}
+
 export class DrizzleLearningConversationRepository implements LearningConversationRepository {
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
+
+  async unreadCount(context: LearningStorageContext, scopeInput: LearningConversationScope) {
+    const scope = LearningConversationScopeSchema.parse(scopeInput)
+    return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
+      await assertCanonicalConversationSource(tx)
+      return tx.$count(
+        conversations,
+        and(
+          subjectWhere(identity, scope),
+          sql`exists(
+        select 1 from ${messages} incoming where incoming.conversation_id=${conversations.id}
+        and incoming.author_role='teacher' and incoming.sequence>${conversations.studentReadSequence}
+      )`,
+        ),
+      )
+    })
+  }
 
   async list(
     context: LearningStorageContext,
@@ -181,7 +352,7 @@ export class DrizzleLearningConversationRepository implements LearningConversati
       query = LearningConversationInboxQuerySchema.parse(input),
       before = query.before
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
-      await assertNoUnclassifiedHistory(tx, identity)
+      await assertCanonicalConversationSource(tx)
       const unreadMessages = tx
         .select({ id: messages.id })
         .from(messages)
@@ -199,6 +370,9 @@ export class DrizzleLearningConversationRepository implements LearningConversati
           lastMessagePreview: sql<string | null>`left(${messages.body},140)`,
           lastMessageRole: messages.authorRole,
           messageCount: tx.$count(messages, eq(messages.conversationId, conversations.id)),
+          courseTitle: sql<
+            string | null
+          >`(select title from ${courses} course where course.id=${conversations.courseId})`,
           unread: sql<boolean>`exists(${unreadMessages})`,
         })
         .from(conversations)
@@ -244,129 +418,11 @@ export class DrizzleLearningConversationRepository implements LearningConversati
     const scope = LearningConversationScopeSchema.parse(scopeInput),
       command = LearningConversationPostSchema.parse(structuredClone(commandInput)),
       metadata = LearningConversationMetadataSchema.parse(metadataInput)
-    return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity, at) => {
-      const coordinates = owner(identity, scope)
-      await assertNoUnclassifiedHistory(tx, identity)
-      const [previous] = await tx
-        .select({ message: messages, conversation: conversations })
-        .from(messages)
-        .innerJoin(conversations, eq(conversations.id, messages.conversationId))
-        .where(eq(messages.id, command.id))
-      if (previous) {
-        assertProvenance(previous.conversation, identity, scope)
-        const message = previous.message
-        if (
-          !message.request ||
-          stableJson(message.request) !== stableJson(command) ||
-          message.authorRole !== 'student' ||
-          message.authorId !== coordinates.userId ||
-          message.body !== command.body ||
-          message.spoken !== command.spoken ||
-          message.authorName !== command.authorName ||
-          stableJson(message.helpContext) !== stableJson(command.helpContext)
-        )
-          throw new LearningConflictError()
-        return {
-          conversationId: previous.conversation.id,
-          messageId: message.id,
-          createdAt: message.createdAt.toISOString(),
-          state: 'replayed' as const,
-        }
-      }
-      let conversation: Conversation
-      const target = command.target
-      if (target.kind === 'conversation') {
-        conversation = await findOwned(tx, identity, scope, target.conversationId, true)
-      } else {
-        // Same tuple in advisory, lookup and UNIQUE. JSON serialization prevents delimiter aliases.
-        const key = stableJson([
-          identity.kind,
-          coordinates.userId,
-          scope.audience,
-          scope.scopeKey,
-          target.contextType,
-          target.contextRef,
-        ])
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`learning-conversation:${key}`},0))`,
-        )
-        const [existing] =
-          target.contextRef === null
-            ? []
-            : await tx
-                .select()
-                .from(conversations)
-                .where(
-                  and(
-                    subjectWhere(identity, scope),
-                    eq(conversations.contextType, target.contextType),
-                    eq(conversations.contextRef, target.contextRef),
-                  ),
-                )
-                .for('update')
-        if (existing) {
-          assertProvenance(existing, identity, scope)
-          conversation = existing
-        } else {
-          const [created] = await tx
-            .insert(conversations)
-            .values({
-              id: randomUUID(),
-              subjectKind: identity.kind,
-              subjectId: coordinates.userId,
-              creatorAccountSnapshotId: coordinates.accountId,
-              ...scope,
-              ...metadata,
-              contextType: target.contextType,
-              contextRef: target.contextRef,
-              workflowStatus: 'waiting_teacher',
-              lastMessageAt: at,
-              createdAt: at,
-              lastMessageSequence: 0,
-              studentReadSequence: 0,
-            })
-            .returning()
-          if (!created) throw new LearningConflictError()
-          conversation = created
-        }
-      }
-      if (conversation.lastMessageSequence >= 2_147_483_647) throw new LearningConflictError()
-      const sequence = conversation.lastMessageSequence + 1
-      const [inserted] = await tx
-        .insert(messages)
-        .values({
-          id: command.id,
-          conversationId: conversation.id,
-          sequence,
-          authorRole: 'student',
-          authorId: coordinates.userId,
-          authorName: command.authorName,
-          body: command.body,
-          spoken: command.spoken,
-          helpContext: command.helpContext,
-          request: command,
-          createdAt: at,
-        })
-        .onConflictDoNothing({ target: messages.id })
-        .returning({ id: messages.id })
-      if (!inserted) throw new LearningConflictError()
-      await tx
-        .update(conversations)
-        .set({
-          lastMessageSequence: sequence,
-          studentReadSequence: sequence,
-          workflowStatus: 'waiting_teacher',
-          lastMessageAt: sql`greatest(${conversations.lastMessageAt},${at.toISOString()}::timestamptz)`,
-          studentLastReadAt: sql`greatest(${conversations.studentLastReadAt},${at.toISOString()}::timestamptz)`,
-        })
-        .where(eq(conversations.id, conversation.id))
-      return {
-        conversationId: conversation.id,
-        messageId: command.id,
-        createdAt: at.toISOString(),
-        state: 'recorded' as const,
-      }
-    })
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(this.db, context, this.clock, (tx, identity, at) =>
+        postLearningConversationInTransaction(tx, identity, scope, command, metadata, at),
+      ),
+    )
   }
 
   async read(
@@ -379,7 +435,7 @@ export class DrizzleLearningConversationRepository implements LearningConversati
       id = IdentityUuidSchema.parse(idInput),
       before = beforeInput ? LearningConversationCursorSchema.parse(beforeInput) : undefined
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
-      await assertNoUnclassifiedHistory(tx, identity)
+      await assertCanonicalConversationSource(tx)
       const row = await findOwned(tx, identity, scope, id)
       const [unread] = await tx
         .select({ id: messages.id })
@@ -393,7 +449,11 @@ export class DrizzleLearningConversationRepository implements LearningConversati
         )
         .limit(1)
       return {
-        conversation: toView(row, Boolean(unread)),
+        conversation: toView(
+          row,
+          Boolean(unread),
+          await readLearningConversationCourseTitle(tx, row.courseId),
+        ),
         ...(await readLearningConversationMessagePage(tx, id, before)),
       }
     })
@@ -407,7 +467,7 @@ export class DrizzleLearningConversationRepository implements LearningConversati
     const scope = LearningConversationScopeSchema.parse(scopeInput),
       id = IdentityUuidSchema.parse(idInput)
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
-      await assertNoUnclassifiedHistory(tx, identity)
+      await assertCanonicalConversationSource(tx)
       const row = await findOwned(tx, identity, scope, id, true)
       const [last] = await tx
         .select({ sequence: messages.sequence, createdAt: messages.createdAt })
@@ -426,8 +486,4 @@ export class DrizzleLearningConversationRepository implements LearningConversati
   }
 }
 
-export {
-  assertNoUnclassifiedHistory as assertNoUnclassifiedConversationHistory,
-  findOwned as findOwnedLearningConversation,
-  toView as toLearningConversationView,
-}
+export { findOwned as findOwnedLearningConversation, toView as toLearningConversationView }

@@ -1,0 +1,43 @@
+{
+  "unit": "P1-02 FREE-NATIVE U1a: persistência preparada e binding físico; NÃO ativar DI",
+  "status": "prepared_review_pending_historical_tool_and_file_cutover",
+  "fullFiles": [
+    "packages/members/src/domain/ports/learning-creations-repository.port.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creations.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creation-context.ts",
+    "packages/members/tests/db/learning-creations.test.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/0216_salty_stingray.sql",
+    "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0216_snapshot.json",
+    "docs/superpowers/plans/2026-12-02-criacoes-livres-por-sujeito.md"
+  ],
+  "partialOnly": [
+    { "file": "packages/members/src/infrastructure/persistence/drizzle/schema.ts", "scope": "Somente nova creationSubjectBindings e export correspondente; preservar todas alterações das outras frentes." },
+    { "file": "packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json", "scope": "Somente append oficial216; prefixo<=215 imutável." },
+    { "file": "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts", "scope": "CreationSqlStore compartilhada, wrappers contextuais, guard de conta/perfil, reader compartilhado e exports; DrizzleCreationsRepository mantém API legada." },
+    { "file": "packages/members/src/domain/creations/creation.ts", "scope": "Somente alias ProductCreationTool exportado; preservar demais alterações anteriores." },
+    { "file": "packages/members/src/infrastructure/persistence/drizzle/private-learning-storage.ts", "scope": "Somente preservar PintaPaletteWriteError tipado e seguro, sem alterar status/cause dos outros erros." },
+    { "file": "packages/members/tests/unit/private-learning-storage.test.ts", "scope": "Caso do PintaPaletteWriteError preservado; demais testes pertencem à unidade E8 anterior." }
+  ],
+  "evidence": [
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-subject-red.log", "result": "Referência legado produtivo0/2: criança com criador cercado recusada; adulto após recibo aceito." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-history-namespace-red.log", "result": "Guard preparado anterior0/1: histórico adulto-Kids adotado pelo perfil de UUID igual. Bytes restaurados em finally e comparados exatamente." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-binding-green.log", "result": "SQL real15/66, GUID limpo. Snapshot215→216 só1tabela nova, zero alteração de tabela existente." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-binding-rollback-green.log", "result": "Focal posterior1/7: falha após INSERTcreation reverte creation+binding+canonical, erro privado sem cause/query/params. Nenhuma execução full16 alegada." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-index.log", "result": "Legado SQL23/209 em banco próprio." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-palette.log", "result": "Paleta legada SQL6/63 em banco próprio." },
+    { "file": "D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-legacy-studio.log", "result": "Estúdio legado SQL1/26;1caso opcional de artefato externo predecessor não executado." }
+  ],
+  "limits": [
+    "Suite15/66 integral e caso adicional1/7 focal qualificados separadamente; não alegar uma execução full16.",
+    "Não houve nova rota/DI/BFF nem ativação do repositório preparado.",
+    "Não classifica histórico por audience, UUID, origem coincidente ou papel atual. GET/commit recusam fatos sem binding.",
+    "U1b captura/prévia/classificação administrativa e recuperação por chave física ainda é gate obrigatório antes do corteU2.",
+    "Histórico adulto-Kids pode colidir com endereço infantil igual. Preservar fonte/R2/recibos; resolver endereço físico e cache sem UUID fictício nem reatribuição de binding.",
+    "Pisos/unidades/objetos órfãos exigem classificação. O inventário compartilhado inclui lesson-* por causa de quotas; sem liberação parcial desses fatos.",
+    "Reader E8 de criações/arquivos e todos escritores sealed/causal/R2/jobs deverão cortar juntos; U1a não os considera convertidos.",
+    "Registrar tratamento do novo binding/auditoria em política de remoção e R2 antes da ativação; não alterar recibos publicados.",
+    "Sem geração Auth no contexto não inventar birth a partir de canonicalLearnerProfiles.createdAt.",
+    "Legacy RFperfil sem Study e origem financeira privada ausente permanecem dependências reais já reportadas ao root.",
+    "P102/046002/046003 continuam abertas; V2false, sem banco remoto, commit/push ou tsc/build/browser/global local."
+  ]
+}

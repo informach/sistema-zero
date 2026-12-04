@@ -1,4 +1,10 @@
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import {
+  type GatewayKidsContext,
+  gatewayKidsContextFromHeaders,
+  guardianSessionFromGatewayHeaders,
+  REGULAR_SESSION_HEADER,
+} from '@sistemazero/core/security'
+import { isRecentParentAuth } from '../../domain/study-access/policy'
 import { isPrivilegedUserRole, isUserRole, type UserRole } from '../../domain/user/user.role'
 import { isUserStatus, type UserStatus } from '../../domain/user/user.status'
 
@@ -33,25 +39,34 @@ export function resolveGatewayActor(
   return { id, role, status }
 }
 
-/** Contexto Kids que o GATEWAY injeta a partir da claim `kids` verificada. */
-export type GatewayKidsContext = { kind: 'parent'; authenticatedAt: number } | { kind: 'student' }
-
 /**
- * Lê o contexto Kids dos headers de identidade do gateway (`x-auth-kids-*`, removidos da
- * entrada como os `x-auth-user-*`; só valem depois do `requireInternalToken`). Ausente =
- * sessão de outro produto (ou suporte), que NÃO ganha as exigências do Kids. ⚠️ Responsável
- * com hora de login ilegível vale como login ANTIGO (0): a exigência de login recente falha
+ * Leitores dos headers de identidade do Gateway (Kids e portador do responsável). A regra mora
+ * no core (`@sistemazero/core/security`), a MESMA dos outros serviços que recebem esses headers
+ * (members, arquipelago-api). ⚠️ Só valem depois do `requireInternalToken`; hora ausente ou
+ * ilegível vale como login ANTIGO (`authenticatedAt: 0`): a exigência de login recente falha
  * fechada.
  */
-export function resolveGatewayKidsContext(
+export type { GatewayKidsContext }
+export const resolveGatewayKidsContext = gatewayKidsContextFromHeaders
+export const resolveGatewayGuardianSession = guardianSessionFromGatewayHeaders
+
+/**
+ * A sessão do responsável tem autenticação de até 15 minutos? Para as rotas que só recebem os
+ * headers do Gateway (perfis). `undefined` = não há responsável declarado (sessão de perfil,
+ * suporte, desktop ou chamada sem SID): essas seguem sem a exigência, como sempre. Headers que
+ * DECLARAM o responsável (Kids `parent` ou SID regular) mas não formam um portador válido
+ * (os dois juntos, misturados com perfil/suporte, SID ilegível) valem como login ANTIGO.
+ */
+export function resolveGatewayGuardianAuthRecent(
   headers: Record<string, string | undefined>,
-): GatewayKidsContext | null {
-  const kind = headers[KIDS_IDENTITY_HEADERS.context]?.trim()
-  if (kind === 'student') return { kind: 'student' }
-  if (kind !== 'parent') return null
-  const raw = headers[KIDS_IDENTITY_HEADERS.authTime]?.trim() ?? ''
-  const authenticatedAt = /^\d{1,12}$/.test(raw) ? Number(raw) : 0
-  return { kind: 'parent', authenticatedAt }
+  now = new Date(),
+): boolean | undefined {
+  const session = resolveGatewayGuardianSession(headers)
+  if (session) return isRecentParentAuth(session.authenticatedAt, now)
+  const declared =
+    resolveGatewayKidsContext(headers)?.kind === 'parent' ||
+    headers[REGULAR_SESSION_HEADER] !== undefined
+  return declared ? false : undefined
 }
 
 /**

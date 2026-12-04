@@ -83,7 +83,6 @@ export interface FakeGatewayState {
     products: string[]
     redirects: number
     /** Lote 14: as chamadas ao serviço `institutions`. */
-    institutionLookups: string[]
     institutionChecks: Array<{ enrollmentId: string; accountId: string }>
     institutionConfirms: Array<{ input: ConfirmInstitutionEnrollmentInput }>
     /** Lote 15: a elegibilidade ao preço do código e o cancelamento da troca. */
@@ -139,8 +138,6 @@ export interface FakeGatewayState {
   setLinkResult: (status: number, body?: unknown) => void
   /** Resposta de resolveCampaignRedirects (default 200 sem endereços). */
   setRedirectResult: (status: number, body?: unknown) => void
-  /** Resposta de lookupInstitutionCode (default 404 `INSTITUTION_CODE_NOT_FOUND`). */
-  setInstitutionCodeResult: (status: number, body?: unknown) => void
   /**
    * Resposta de checkInstitutionEnrollment. Default: 200 pagável, ecoando o id pedido (clínica,
    * `aguardando_pagamento`). `null` volta ao default.
@@ -205,7 +202,6 @@ export function createFakeGateway(): FakeGatewayState {
     links: [],
     products: [],
     redirects: 0,
-    institutionLookups: [],
     institutionChecks: [],
     institutionConfirms: [],
     codePlanEligibility: [],
@@ -256,12 +252,6 @@ export function createFakeGateway(): FakeGatewayState {
   const offerConfigs = new Map<string, FakeOfferConfig>() // slug → config (default one_time)
   const productPrimary = new Map<string, string | null>() // sku → slug da oferta principal
   let productStatus: number | null = null
-  let institutionCodeResult: { status: number; body: unknown } = {
-    status: 404,
-    body: {
-      error: { code: 'INSTITUTION_CODE_NOT_FOUND', message: 'Não encontramos este código.' },
-    },
-  }
   let institutionCheckResult: { status: number; body?: unknown } | null = null
   let institutionConfirmResult: { status: number; body?: unknown } | null = null
   let codePlanEligibilityResult: { status: number; body?: unknown } | null = null
@@ -502,10 +492,6 @@ export function createFakeGateway(): FakeGatewayState {
       calls.pixUpdates.push({ token, pixKey })
       return pixResult
     },
-    async lookupInstitutionCode(code): Promise<GatewayResult> {
-      calls.institutionLookups.push(code)
-      return institutionCodeResult
-    },
     async checkInstitutionEnrollment(input): Promise<GatewayResult> {
       calls.institutionChecks.push(input)
       if (institutionCheckResult)
@@ -626,9 +612,6 @@ export function createFakeGateway(): FakeGatewayState {
     },
     setRedirectResult: (status: number, body?: unknown) => {
       redirectResult = { status, body: body ?? null }
-    },
-    setInstitutionCodeResult: (status: number, body?: unknown) => {
-      institutionCodeResult = { status, body: body ?? null }
     },
     setInstitutionCheckResult: (result) => {
       institutionCheckResult = result

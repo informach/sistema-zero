@@ -1,6 +1,6 @@
 /**
  * A pele adulta do jogo, por cima do `ESTILOS` do Kids e só dentro de `.arq-raiz.arq-adulto`. Usa
- * os tokens do "Estúdio à noite" da comunidade adulta (`community/src/app/globals.css`): a raiz
+ * os tokens do "Estúdio à noite" da comunidade adulta (`familia/src/app/globals.css`): a raiz
  * do jogo mora dentro da página do community e herda as variáveis. Os valores depois da vírgula
  * são os mesmos literais de lá, para o playground (sem a página) ficar igual.
  *

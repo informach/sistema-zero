@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ConversationPageSchema, ConversationViewSchema } from '@sistemazero/core/conversations'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   blockCheckpoint,
   defaultLessonSection,
@@ -7,6 +9,7 @@ import {
   isLearningAnswers,
 } from '@sistemazero/core/learning'
 import { readExperimentSession, sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
+import { z } from 'zod'
 
 /**
  * ⚠️⚠️ A resposta da pergunta que a experimentação HERDA do modelo da cena.
@@ -344,8 +347,11 @@ describe('learning activities and sections', () => {
     expect((await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', body)).status).toBe(
       200,
     )
-    expect(ctx.teacherThreadsRepo.messages).toHaveLength(1)
-    expect(ctx.teacherThreadsRepo.messages[0]?.helpContext).toMatchObject({
+    const receipt = z.strictObject({ threadId: IdentityUuidSchema }).parse(await first.json()),
+      read = () => ctx.request(`/teacher-threads/${receipt.threadId}?audience=adult`)
+    const conversation = ConversationViewSchema.parse(await (await read()).json())
+    expect(conversation.messages).toHaveLength(1)
+    expect(conversation.messages[0]?.helpContext).toMatchObject({
       courseSlug: ctx.slug,
       sectionId: section.id,
       sectionTitle: section.title,
@@ -357,11 +363,42 @@ describe('learning activities and sections', () => {
           body: 'Outro texto',
         })
       ).status,
+    ).toBe(409)
+    expect(ConversationViewSchema.parse(await (await read()).json()).messages).toHaveLength(1)
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
+    // Lote 10: o minuto do vídeo viaja com a pergunta; fora de 0 a 86400 é recusado na borda.
+    const withMinute = await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', {
+      requestId: randomUUID(),
+      sectionId: section.id,
+      body: 'No minuto 3 o personagem some.',
+      videoSecond: 185,
+    })
+    expect(withMinute.status).toBe(200)
+    const minuteThread = z
+      .strictObject({ threadId: IdentityUuidSchema })
+      .parse(await withMinute.json())
+    // O contrato da conversa que os apps leem não muda: o minuto não aparece no helpContext.
+    const minuteView = ConversationViewSchema.parse(
+      await (await ctx.request(`/teacher-threads/${minuteThread.threadId}?audience=adult`)).json(),
+    )
+    expect(minuteView.messages.at(-1)?.helpContext).not.toHaveProperty('videoSecond')
+    expect(
+      (
+        await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', {
+          requestId: randomUUID(),
+          sectionId: section.id,
+          body: 'Minuto inválido.',
+          videoSecond: -1,
+        })
+      ).status,
     ).toBe(400)
-    expect(ctx.teacherThreadsRepo.messages).toHaveLength(1)
   })
   test('P1-14: a criança não usa o caminho antigo da ajuda da aula (o servidor decide o destino)', async () => {
-    const ctx = setup()
+    const token = 'native-help-integration',
+      ctx = setup({ internalToken: token })
+    const course = ctx.courses.courses.find((course) => course.id === ctx.courseId)
+    if (!course) throw new Error('Curso da fixture ausente')
+    course.audience = 'kids'
     const section = defaultLessonSection(
       randomUUID(),
       'Minha dúvida',
@@ -371,25 +408,31 @@ describe('learning activities and sections', () => {
       revision: randomUUID(),
       sections: [section],
     })
-    // Com acesso ao curso, a única barreira é a sessão de estudo (sem ela, o recado seria gravado).
+    // Acesso financeiro e Study atual existem; a recusa deve ser a fronteira de roteamento, não ACCESS_DENIED.
     const profileId = randomUUID()
-    grantLifetime(ctx.entitlements, { userId: profileId, courseRef: ctx.slug })
+    const headers: Record<string, string> = {
+      'content-type': 'application/json',
+      'x-internal-token': token,
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'student',
+      'x-auth-kids-session-id': randomUUID(),
+      'x-auth-user-id': profileId,
+      'x-auth-account-id': USER,
+    }
     const response = await ctx.app.handle(
       new Request(`http://localhost/members/lessons/${ctx.lessonId}/section-help`, {
         method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-auth-user-status': 'active',
-          'x-auth-kids-context': 'student',
-          'x-auth-kids-session-id': randomUUID(),
-          'x-auth-user-id': profileId,
-          'x-auth-account-id': USER,
-        },
+        headers,
         body: JSON.stringify({ requestId: randomUUID(), sectionId: section.id, body: 'Socorro' }),
       }),
     )
     expect(response.status).toBe(403)
     expect(JSON.stringify(await response.json())).toContain('Preciso de ajuda')
+    const own = await ctx.app.handle(
+      new Request('http://localhost/members/teacher-threads?audience=kids', { headers }),
+    )
+    expect(own.status).toBe(200)
+    expect(ConversationPageSchema.parse(await own.json()).threads).toHaveLength(0)
     expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
   })
   for (const kind of ['studio', 'pinta'] as const) {
@@ -498,7 +541,7 @@ describe('learning activities and sections', () => {
           `/admin/lessons/${ctx.lessonId}/learning-report?userId=${USER}&accountId=${USER}`,
         )
       ).status,
-    ).toBe(401)
+    ).toBe(404)
   })
 
   test('section authoring preserves IDs, checks coverage, and detects a stale edit', async () => {
@@ -566,10 +609,18 @@ describe('learning activities and sections', () => {
     })
     expect(digitado.status).toBe(200)
 
-    expect(ctx.teacherThreadsRepo.messages.map((m) => [m.body, m.spoken])).toEqual([
+    const own = await ctx.request(`/teacher-threads/${threadId}?audience=adult`)
+    expect(own.status).toBe(200)
+    expect(
+      ConversationViewSchema.parse(await own.json()).messages.map((message) => [
+        message.body,
+        message.spoken,
+      ]),
+    ).toEqual([
       ['Não sei onde fica o bloco de pular.', true],
       ['E o de girar?', false],
     ])
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
     const open = await ctx.request(
       `/admin/teacher-threads/${threadId}`,
       'GET',

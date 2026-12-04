@@ -26,6 +26,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { HubAccessFields, PUBLIC_ACCESS } from '@/components/admin/hub-access-fields'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { ComunidadeTabs } from '@/components/admin/section-tabs'
 import { useSortableItem } from '@/components/dnd/use-sortable-item'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { HubAccessConfig, HubAudience, HubSpaceView } from '@/lib/hub-types'
@@ -163,6 +164,7 @@ export function ServersClient({ currentRole }: { currentRole: string }) {
           </Button>
         }
       />
+      <ComunidadeTabs />
 
       {!canWrite ? <ReadOnlyNotice /> : null}
 

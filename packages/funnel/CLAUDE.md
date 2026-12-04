@@ -56,22 +56,19 @@ recusa retomada/período/hash e aceite P1-05 continuam pendentes.
 - Regressões: `tests/integration/family-plan-change.test.ts` (`review002`/`review003`),
   `tests/unit/extra-profile-slots.test.ts` e o teste SQL de slots na mesma revisão.
 
-## `/entrar`: escolher a área (29/11/2026, Famílias e Escolas, lote 19)
+## `/entrar`: Família e Kids (proposta Família, 03/12/2026)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 2.1, 12.1 e 15.8; tela D6).
-- **Página** `src/pages/entrar.astro` (`prerender = false`, `no-store`, `noindex`, tema Kids, a logo
-  no alto e o `Footer audience="kids"`): "Onde você quer entrar?", o cartão da área dos pais
-  (`KIDS_COMMUNITY_URL/login/responsavel`) e o da área da instituição
-  (`COMMUNITY_URL/login?voltar=%2Finstituicao`), o rodapé da página e a seção `#ajuda` (o link
-  "Preciso de ajuda para entrar" do alto leva até ela) com as duas ajudas (`/ajuda/entrar` de cada
-  app). Nenhuma variável nova.
-- **Textos e links** em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks`: as bases sem a
-  barra final, nunca `//login`). ⚠️ Regra adotada 110: o cartão do trabalho fala SÓ das
-  instituições parceiras; o texto da proposta com escola, turmas, tarefas, recados e formação volta
-  nos lotes 24, 25 e 27.
-- **Rodapé:** `Footer.astro` ganhou "Entrar" (`/entrar`) em "Recursos", antes da Política de
-  Privacidade (o único caminho do site para a D6). A página não chama a borda: fica fora do
-  `rate-limit-paths.ts` e do sitemap (`noindex`).
+Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html` ("Três sistemas. Uma identidade
+por pessoa."). A página (`src/pages/entrar.astro`, `prerender = false`, `no-store`, `noindex`, tema
+Kids) tem dois cartões: **Sistema Zero Família** (adultos responsáveis: e-mail e senha ou código
+enviado ao e-mail) e **Sistema Zero Kids** (a criança, no aparelho autorizado pelo código de acesso).
+O Escola é etapa posterior e não aparece (nada de "em breve"). O cartão da instituição saiu.
+- Textos e links em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks({ kidsUrl })`).
+- ⚠️ **Transição:** enquanto as funções dos pais moram no Kids (até a etapa 1.7 do plano), o cartão
+  do Família leva a `KIDS_COMMUNITY_URL/login/responsavel`, e a ajuda é uma só
+  (`/ajuda/entrar` do Kids). Na 1.7 o cartão passa ao login do app Família (`COMMUNITY_URL`).
+- O rodapé do site (`Footer.astro`) leva a `/entrar`; a página não chama a borda (fora do teto de
+  GET por IP).
 - Teste: `tests/unit/entrar-page.test.ts` (textos, links, guardas de cópia, a página e o rodapé).
 
 ## O plano de cortesia na leitura do plano (29/11/2026, Famílias e Escolas, lote 16)
@@ -209,7 +206,7 @@ grava no banco. O ciclo reivindica em transação curta e chama fora.
   cobrança, preço e o ciclo pago).
 - Testes: `tests/integration/family-plan-change.test.ts`, `tests/unit/plan-change-cycle.test.ts`,
   `tests/unit/family-plan-funnel.test.ts`, blocos do lote 15 em `member-commerce-origin.test.ts`,
-  `codigo-page.test.ts`, `gateway-client.test.ts`, `message-templates-contract.test.ts` e
+  `gateway-client.test.ts`, `message-templates-contract.test.ts` e
   `member-commerce-postgres.test.ts` (opt-in: índice único parcial, CHECKs, transições, conclusão
   atômica, SKIP LOCKED e lease, a troca na hora com pool de uma conexão). O gateway falso ganhou
   `setCodePlanEligibilityResult`/`setPlanChangeCancelResult` (padrões: 404 genérico e 200
@@ -278,29 +275,18 @@ inscrição pagável de instituição.
   ⚠️ Acerto 2: o termo diz só o que existe (nada de "preço do código enquanto durar o vínculo",
   fim do vínculo ou troca de plano). Texto para a Helena conferir antes da produção. Fora de
   `/codigo/termos` porque `TERMOS` seria um código válido.
-- **Páginas:** `/codigo` (UM campo, `components/codigo/CodigoCampo.astro`) envia ao `POST
-  /api/codigo` (`handleCodigoSubmit`: normaliza com `normalizeInstitutionCode`; JSON → `{location}`,
-  formulário → 303; formato impossível → a frase da 7.1). ⚠️ O script manda JSON de propósito: o
-  `checkOrigin` do Astro recusa POST de formulário atrás do proxy (sem `security.allowedDomains` a
-  URL vista pelo servidor é `http://localhost`, nunca a do navegador). ⚠️ Lote 28: o ramo do bilhete
-  entra no `handleCodigoSubmit` ANTES do da instituição, e o código do bilhete nunca vai à URL.
-  `/codigo/<CÓDIGO>` (`pages/codigo/[codigo].astro`, `no-store` + `noindex`, forma não canônica →
-  301) consulta `POST /institutions/internal/codes/lookup` (`gateway.lookupInstitutionCode`) e, só
-  no estado `disponivel`, a oferta mensal (`CODE_PLAN_DEFAULT_OFFER_SLUG`) com a irmã do alternador
-  e a principal da Comunidade Kids (o "R$ 97"; sem ela, "o plano completo"). A página é a função
-  pura `codigoPage` (`server/codigo-page.ts`): estados da 7.3 (`institutionCodeStateMessage`), E1
-  (clínica e parceira) e B3 (escola) da 7.2 com `institutionPhrase`; sem as duas ofertas, "não
-  conseguimos conferir" (nunca abre sem preço); `kind` desconhecido = "não encontramos"; nada de
-  pessoas. Os botões levam ao app Kids (`KIDS_COMMUNITY_URL/codigo/<CÓDIGO>` e
-  `/login/responsavel?next=/pais/codigo/<CÓDIGO>`). As frases "Se preferir, pode trocar para o plano
-  pelo código, em Conta…" ficaram fora no lote 14 e voltaram no lote 15 (seção acima).
-  `/codigo` entrou no teto de GET por IP (`rate-limit-paths.ts`).
-- **Cliente da borda:** `lookupInstitutionCode`, `checkInstitutionEnrollment` e
-  `confirmInstitutionEnrollment` (15 s, `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel`. No fake: `setInstitutionCodeResult`,
-  `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
+- **Páginas `/codigo`: SAÍRAM em 03/12/2026** (proposta Família, sem produto de instituições):
+  `pages/codigo/*`, `pages/api/codigo.ts`, `components/codigo/*`, `server/codigo-page.ts` e o
+  teste. O preço mensal da Comunidade Kids usado pelo ciclo da troca de plano mudou para
+  `server/community-price.ts` (`readCommunityMonthlyCents`, `formatarPreco`). O termo do plano pelo
+  código e o comércio dele continuam (revistos na Etapa 2); o "Voltar" dos termos vai à página
+  inicial.
+- **Cliente da borda:** `checkInstitutionEnrollment` e `confirmInstitutionEnrollment` (15 s,
+  `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel` (a consulta pública do código saiu com a
+  página). No fake: `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
   (padrão: `confirmada`) e `calls.institution*`. A loja falsa compartilhada é
   `tests/fakes/fake-member-commerce-store.ts` (chaves pelo `commerceOriginKey`, como a real).
-- Testes: `tests/integration/member-commerce-institution.test.ts`, `tests/unit/codigo-page.test.ts`,
+- Testes: `tests/integration/member-commerce-institution.test.ts`,
   `tests/unit/member-commerce-origin.test.ts`, blocos do lote 14 em `offer.test.ts`,
   `rate-limit-paths.test.ts`, `gateway-client.test.ts` e `member-commerce-postgres.test.ts` (opt-in).
   O bloco do lote 13 de `member-commerce.test.ts` passou a comprar o plano pelo código pela origem da

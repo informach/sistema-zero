@@ -1,0 +1,48 @@
+import 'server-only'
+import { createLogger } from '@sistemazero/core/logging'
+import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
+import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
+import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
+import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
+import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
+import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
+import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
+import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
+import { shell } from './shell'
+
+const logger = createLogger({ level: 'error' })
+export const guardianManagement = createGuardianManagementRoutes({
+  session: shell.session,
+  gateway: shell.gateway.gatewayFetch,
+  logger,
+})
+export const familyProfileCreation = createFamilyProfileCreationRoutes({
+  session: shell.session,
+  gateway: shell.gateway.gatewayFetch,
+  logger,
+})
+/** Autorizações por propósito: o Auth confere a guarda atual e o login recente do responsável. */
+export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
+/** Cadastro canônico: só o responsável principal, sessão atual, login recente e versões (CAS). */
+export const familyProfileDetails = createParentProfileDetailsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentLearnerDirectory = createParentLearnerDirectoryRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentCourseProgress = createParentCourseProgressRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentDashboard = createParentDashboardRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+export const parentGames = createParentGamesRoutes(shell.session, shell.gateway.gatewayFetch)
+export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)

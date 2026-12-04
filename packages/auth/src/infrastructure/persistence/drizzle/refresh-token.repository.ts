@@ -62,6 +62,12 @@ export class DrizzleRefreshTokenRepository implements RefreshTokenRepository {
           kidsContext: input.kidsContext ?? null,
           impersonatorUserId: input.impersonatorUserId ?? null,
           impersonationWritable: input.impersonationWritable ?? false,
+          // Só a família REGULAR da conta guarda a hora da autenticação, e só ao nascer: na
+          // rotação a família já existe e o `onConflictDoNothing` preserva o valor gravado.
+          authenticatedAt:
+            input.kidsContext || input.impersonatorUserId || input.activeProfileId
+              ? null
+              : (input.authenticatedAt ?? null),
           expiresAt: input.expiresAt,
         })
         .onConflictDoNothing()
@@ -302,6 +308,7 @@ function toRecord(row: RefreshRow, family: RefreshFamilyRow): RefreshTokenRecord
     familyId: row.familyId,
     familyExpiresAt: family.expiresAt,
     familyRevokedAt: family.revokedAt,
+    familyAuthenticatedAt: family.authenticatedAt,
     tokenHash: row.tokenHash,
     expiresAt: row.expiresAt,
     rotatedAt: row.rotatedAt,

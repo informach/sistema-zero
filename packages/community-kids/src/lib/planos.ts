@@ -14,9 +14,6 @@ import {
   COURTESY_PAYERS_PER_SLOT,
   courtesyLastDay,
   courtesyMonthOf,
-  INSTITUTION_GRADE_LABELS,
-  type InstitutionEnrollmentView,
-  type InstitutionKind,
   institutionPhrase,
 } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -319,21 +316,8 @@ export function payingToday(
 
 // ── B8: "De onde vem o acesso de cada filho" ─────────────────────────────────────────────────
 
-/** A linha de uma inscrição confirmada: "Colégio Araucária, contraturno, 6º ano". */
-export function enrollmentLine(enrollment: InstitutionEnrollmentView): string {
-  const name = enrollment.institutionName
-  if (enrollment.institutionKind === 'escola')
-    return enrollment.grade
-      ? `${name}, contraturno, ${INSTITUTION_GRADE_LABELS[enrollment.grade]}`
-      : `${name}, contraturno`
-  return enrollment.institutionKind === 'clinica' ? `${name}, atendimento` : `${name}, projeto`
-}
-
-/** A segunda linha do cartão de cada filho: por onde a criança entra hoje. */
-export function childAccessLine(
-  view: FamilyPlanOptionsView,
-  childEnrollments: readonly InstitutionEnrollmentView[],
-): string | null {
+/** A linha do cartão de cada filho: por onde a criança entra hoje. */
+export function childAccessLine(view: FamilyPlanOptionsView): string | null {
   const { current, offers } = view
   if (current.state === 'unknown') return null
   if (current.state === 'none') return 'Sem o plano da família agora.'
@@ -343,12 +327,8 @@ export function childAccessLine(
     const community = offers.communityMonthly ? money(offers.communityMonthly.priceCents) : null
     return community ? `Entra pelo seu plano de ${community}.` : 'Entra pelo seu plano completo.'
   }
-  // Regra adotada 38: a instituição da inscrição da criança (a que dá o preço, se houver mais de
-  // uma); sem inscrição, a primeira da elegibilidade (a confirmada mais antiga).
-  const eligible = new Set(view.eligibility.institutions.map((item) => item.name))
-  const confirmed = childEnrollments.filter((item) => item.status === 'confirmada')
-  const own = confirmed.find((item) => eligible.has(item.institutionName)) ?? confirmed[0]
-  const name = own?.institutionName ?? view.eligibility.institutions[0]?.name
+  // A instituição que dá o preço do código: a primeira da elegibilidade que o funil devolve.
+  const name = view.eligibility.institutions[0]?.name
   return name
     ? `Entra pelo seu plano, com o código ${institutionPhrase(name, 'de')}.`
     : 'Entra pelo seu plano pelo código.'
@@ -647,10 +627,9 @@ export function cancelExtraText(
   return `Você não é cobrado de novo, e este perfil extra${until}.${after} Nenhum perfil é apagado.`
 }
 
-/** Os itens do cartão "Plano pelo código" (9.2), com o acompanhamento das inscrições. */
+/** Os itens do cartão "Plano pelo código" (9.2). */
 export function codePlanItems(input: {
   maxProfiles: number | null
-  enrollments: readonly InstitutionEnrollmentView[]
   sixMonths: FamilyPlanOfferSummary | null
 }): string[] {
   const items = [
@@ -659,30 +638,9 @@ export function codePlanItems(input: {
   ]
   if (input.maxProfiles)
     items.push(`Até ${input.maxProfiles} ${input.maxProfiles === 1 ? 'filho' : 'filhos'}`)
-  const followUp = followUpPhrase(input.enrollments)
-  if (followUp) items.push(followUp)
   items.push('Os cursos para pais e a área dos pais para você')
   if (input.sixMonths) items.push(`Ou 6 meses por ${money(input.sixMonths.priceCents)}, no Pix`)
   return items
-}
-
-const FOLLOW_UP: Record<InstitutionKind, (name: string) => string> = {
-  clinica: (name) => `o acompanhamento ${institutionPhrase(name, 'de')}`,
-  parceira: (name) => `o acompanhamento ${institutionPhrase(name, 'de')}`,
-  escola: (name) => `o encontro do contraturno ${institutionPhrase(name, 'de')}`,
-}
-
-/** "O acompanhamento da Clínica Girassol e o encontro do contraturno do Colégio Araucária". */
-export function followUpPhrase(enrollments: readonly InstitutionEnrollmentView[]): string | null {
-  const seen = new Set<string>()
-  const parts: string[] = []
-  for (const item of enrollments) {
-    if (item.status !== 'confirmada' || seen.has(item.institutionName)) continue
-    seen.add(item.institutionName)
-    parts.push(FOLLOW_UP[item.institutionKind](item.institutionName))
-  }
-  const joined = joinNames(parts)
-  return joined ? joined.charAt(0).toUpperCase() + joined.slice(1) : null
 }
 
 /** Os itens do cartão "Plano de R$ 97" (9.2). */

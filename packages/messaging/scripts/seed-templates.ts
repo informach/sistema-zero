@@ -9,7 +9,7 @@
  * (`EMAIL_LOGO_URL` — default aponta p/ o bucket de DEV `testes`; em produção
  * suba a mesma PNG no bucket público de prod e exporte a env antes de rodar).
  * A PNG fonte está em `assets/logo-sistema-zero.png` (gerada do
- * `community/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
+ * `familia/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
  */
 import { EmailSender } from '../src/domain/sender/email-sender.aggregate'
 import { Template } from '../src/domain/template/template.aggregate'
@@ -1651,6 +1651,33 @@ export const seeds = [
       footerNote: 'Você recebeu este e-mail porque é responsável por um perfil Kids na sua conta.',
     }),
   },
+  // Convite do SEGUNDO ADULTO para a família (proposta Família, 04/12/2026), enviado pelo AUTH.
+  // E-mail só. CONTRATO: `quem_convida` (apelido de quem convidou ou o primeiro nome),
+  // `validade` (dd/mm/aaaa) e `link` (app Família, com o segredo no fragmento).
+  {
+    key: 'family-adult-invitation',
+    channel: 'email' as const,
+    name: 'Convite para participar da família (e-mail)',
+    subject: '{{quem_convida}} convidou você para a família no Sistema Zero',
+    variables: ['quem_convida', 'validade', 'link'],
+    body: emailLayout({
+      preheader: 'Aceite o convite para participar da família como responsável.',
+      title: 'Você recebeu um convite',
+      content: [
+        p(
+          '{{quem_convida}} convidou você para participar da família no Sistema Zero como responsável familiar.',
+        ),
+        p(
+          'Entre com este e-mail para aceitar. Se você já tem conta, ela é usada; nada é duplicado. O acompanhamento de cada criança é confirmado depois do aceite.',
+        ),
+        ctaButton('Ver o convite', '{{link}}'),
+        fallbackLink('{{link}}'),
+        p('O convite vale até {{validade}}.'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque alguém informou este endereço num convite. Se não reconhece o convite, ignore esta mensagem.',
+    }),
+  },
   // Lembrete de RENOVAÇÃO do plano anual à vista (assinaturas, 07/2026) — enviado
   // pelo MEMBERS (consumer HMAC `members` via gateway) ~7 dias antes da validade
   // da matrícula vencer. CONTRATO de variáveis com o members
@@ -2322,6 +2349,8 @@ export const seeds = [
   // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
   // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
   // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  // ⚠️ PARADO desde 03/12/2026 (proposta Família): a página do link saiu e nada no produto envia
+  // este e-mail. Fica com o serviço `institutions` (parado), base do futuro Sistema Zero Escola.
   {
     key: 'institutions-staff-invite',
     channel: 'email' as const,

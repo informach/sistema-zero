@@ -76,13 +76,7 @@ export type CommerceView =
       config: CommerceBlock
       redemption?: { status: string; expiresAt: string | null; canResume: boolean } | null
     }
-  | {
-      mode: 'manage'
-      manageUrl: string
-      message: string
-      /** O texto do botão (lote 14: "Inscrever sem pagar"); sem ele, "Ver meus acessos e compras". */
-      manageLabel?: string
-    }
+  | { mode: 'manage'; manageUrl: string; message: string }
 export interface PromotionCardView {
   origin?: CommerceOrigin
   offerRef: string

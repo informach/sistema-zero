@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection } from '@sistemazero/core/learning'
 import type { LessonDetailView } from '../../src/application/mappers/views'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 function setup(studio = false, backfill = true) {
   const env = buildApp(),
@@ -86,8 +86,10 @@ function setup(studio = false, backfill = true) {
       positionSeconds,
       hintsUsed: 0,
     })
-  const quiz = (answer = 'a') =>
+  const quiz = async (answer = 'a') =>
     request(`/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+      operationId: randomUUID(),
+      revision: await quizRevisionForTest(env.app, quizId),
       answers: { q: [answer] },
     })
   return {

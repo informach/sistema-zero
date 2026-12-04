@@ -16,7 +16,7 @@ import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
-import { communityHeroFor } from '@/lib/kids-walls-screens'
+import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
 
@@ -79,8 +79,8 @@ async function lerSelos(): Promise<{ recados: string | null; conquistas: string 
 }
 
 export default async function ComunidadePage() {
-  // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, o do mural da
-  // instituição (quem não lê o Mural dos Criadores pelo degrau da conta) ou nenhum.
+  // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, e some para quem não o lê
+  // pelo degrau da conta.
   const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])
   const seloDe = (href: string) =>
     href === '/recados' ? selos.recados : href === '/ranking' ? selos.conquistas : null
@@ -94,7 +94,7 @@ export default async function ComunidadePage() {
           title="Comunidade"
           subtitle="Um lugar para mostrar suas ideias, aprender com outros jogos e ajudar a turma."
         />
-        <CommunityHeroBlock hero={communityHeroFor(walls)} />
+        {creatorsNotInPlan(walls) ? null : <CommunityHeroBlock />}
       </KidsBand>
 
       <KidsBand tone="menta">

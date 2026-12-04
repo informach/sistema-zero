@@ -5,7 +5,7 @@ import type {
   StudioAiFundingSource,
   StudioAiSettlement,
 } from '@sistemazero/core/ai-credits'
-import { and, eq, gt, isNull, sql } from 'drizzle-orm'
+import { and, eq, gt, isNull, notInArray, sql } from 'drizzle-orm'
 import { StudioAiConflictError } from '../../../domain/ai-usage/studio-ai.errors'
 import type {
   StudioAiReserveInput,
@@ -460,7 +460,7 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
         ),
       )
   }
-  stats(month: string, now: Date) {
+  stats(month: string, now: Date, excludeAccountIds: readonly string[] = []) {
     const confirmed = sql`coalesce((select sum(${studioAiAttempts.actualMicroUsd}) from ${studioAiAttempts} where ${studioAiAttempts.runId} = ${studioAiRuns.id}), 0)`
     return this.db
       .select({
@@ -481,7 +481,12 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
       })
       .from(studioAiRuns)
       .where(
-        sql`${studioAiRuns.day} >= ${`${month}-01`}::date and ${studioAiRuns.day} < ${`${month}-01`}::date + interval '1 month'`,
+        and(
+          sql`${studioAiRuns.day} >= ${`${month}-01`}::date and ${studioAiRuns.day} < ${`${month}-01`}::date + interval '1 month'`,
+          excludeAccountIds.length
+            ? notInArray(studioAiRuns.accountId, [...excludeAccountIds])
+            : undefined,
+        ),
       )
       .groupBy(
         studioAiRuns.source,

@@ -74,3 +74,33 @@ test('adapter exige token configurado e valida seleção antes da rede', async (
   await expect(gateway.authorize({ ...request, profileId: 'perfil-inválido' })).rejects.toThrow()
   expect(calls).toBe(0)
 })
+test('redirect307 real não encaminha token interno nem pedido parental a outro listener', async () => {
+  let captured = 0
+  const destination = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch: () => {
+        captured++
+        return Response.json(answer)
+      },
+    }),
+    origin = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch: () => Response.redirect(new URL('/capture', destination.url), 307),
+    })
+  try {
+    const gateway = createGuardianAuthorizationHttpGateway({
+        baseUrl: origin.url.origin,
+        internalToken: 'test-guardian-private-source-token',
+      }),
+      result = await gateway.authorize(request).then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect({ captured, refused: result instanceof Error }).toEqual({ captured: 0, refused: true })
+  } finally {
+    await origin.stop(true)
+    await destination.stop(true)
+  }
+})

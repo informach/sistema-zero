@@ -54,11 +54,12 @@ export function createArtSlotsStorage(
           new Request(url, {
             method: opts.method ?? 'GET',
             signal: opts.signal,
+            // Como a borda: a chamada de serviço (HMAC) chega sem identidade de usuário; o ator vai
+            // no corpo e o members recusa `x-auth-*` nessas rotas.
             headers: {
               'x-internal-token': token,
-              'x-auth-user-id': userId,
               'content-type': 'application/json',
-              ...(consumer ? { 'x-consumer-id': consumer } : {}),
+              ...(consumer ? { 'x-consumer-id': consumer } : { 'x-auth-user-id': userId }),
             },
             ...(opts.body === undefined ? {} : { body: JSON.stringify(opts.body) }),
           }),
@@ -68,7 +69,10 @@ export function createArtSlotsStorage(
       const gateway = {
         gatewayFetch: forward,
         gatewayFetchHmac: (path: string, opts: CallOpts) => forward(path, opts, 'member-shell'),
+        // A sessão abaixo nunca expira durante o ensaio; se o envio pedir renovação, é defeito.
+        refreshSession: async () => ({ state: 'unavailable' }),
       } as unknown as GatewayModule
+      // Os envios da aula exigem o portador verificado (SID regular e validade), como o BFF real.
       const session = {
         audience: 'adult',
         getSession: async () =>
@@ -79,6 +83,8 @@ export function createArtSlotsStorage(
             lastName: '',
             role: 'customer',
             status: 'active',
+            regularSessionId: '7c1b8f0e-5d2a-4e63-9b7a-2f4d6c8e0a13',
+            sessionExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
           }) as SessionUser,
       } as SessionModule
       const members = createMembersClient(gateway, { audience: 'adult' })

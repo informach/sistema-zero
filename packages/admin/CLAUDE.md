@@ -1,5 +1,81 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
+
+Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,
+Família (adulto aprendiz) e Escola (formação dos docentes). Outros cursos são exclusivos
+do seu destino. O editor deverá ser único, com prévias dos aplicativos. Não gerar três
+cópias nem usar `learner=parents` para representar o adulto aprendendo criação.
+Fonte, leitores, persistência e direitos precisam ser cortados em conjunto; a estrutura atual
+ainda tem duas políticas e seed duplicado. Ler
+`docs/implantacao/admin-melhoria/jornada-compartilhada.md` antes de alterar essas fronteiras.
+Escola não ganha licença pela existência do papel Professor de autoria no Admin.
+
+## Melhoria do admin (03 e 04/12/2026)
+
+Lotes, provas e limites ficam em `docs/implantacao/admin-melhoria/README.md`. Leia esse
+documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou nos papéis.
+
+**Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
+- dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
+- Pessoas: Famílias;
+- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
+  Jogo;
+- Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
+- Configuração: Equipe e filas, Políticas, Auditoria, Transição.
+
+As telas que saíram do menu viraram abas (`*_TABS`) e continuam no mesmo endereço. O `alsoMatch`
+liga cada uma ao item dono. O público (Família, Kids) é um filtro no `AdminHeader`, no mesmo
+`platform-store`.
+
+**Caixa** (`server/caixa.ts` + `lib/caixa.ts`). Junta as filas que já existem numa lista só:
+- projetos, recados, dúvidas das aulas, Atendimento e comunidade;
+- casos protegidos, só para superadmin e admin (`canReadProtected`);
+- o dono, o substituto e o prazo de cada fila vêm de Equipe e filas, no Helpdesk.
+
+Cada fonte falha sozinha e aparece como "Não carregou", nunca como lista vazia. O chip do menu lê
+`?resumo=1`. O navegador deduplica e limita as leituras; o BFF sempre revalida as fontes,
+sem reutilizar contagens após mudanças de papel ou afastamento de um caso protegido.
+
+**Leituras novas:**
+- Indicadores (`/admin/indicadores`), em três abas, com contas de teste fora;
+- Revisão da semana (`/admin/revisao`), com sinais lidos pelo BFF e congelados ao fechar;
+- horas da equipe ("Semana em horas" no Hoje);
+- Publicação, trilhas, Dúvidas das aulas e a aba Saúde do curso.
+
+**Papéis:**
+- `ADMIN_ROLES` (quem entra) inclui o `professor`;
+- `isTeamRole` (superadmin, admin, staff) é a régua das rotas e telas da equipe;
+- `canWriteRole` (superadmin, admin) continua para quem muda configuração.
+
+**Professor** (Lote 16). Entra com o menu reduzido: Hoje (o Hoje da professora), Caixa (só as
+dúvidas das aulas dele), Indicadores (só Aprendizagem), Publicação e Meus cursos.
+- O resto do painel fica fechado por lista de permitidos (`teachingMayOpen`, no `proxy.ts`).
+- Toda rota nova do BFF que não seja do professor confere `isTeamRole`, ou deixa a borda
+  recusar.
+- Nunca use `isAdminRole` como régua de rota da equipe.
+
+Na revisão de 04/12, Professor cadastrado ganha somente `Minhas horas` no Hoje, pelas folhas
+`/api/team/hours/mine`. Equipe e filas, capacidade agregada e horas de outras pessoas continuam
+fechadas. A capacidade semanal é histórica e imutável; ausência de prova ou de submissões não
+significa carga baixa. Sinais da revisão semanal são calculados e assinados no BFF, preservando
+o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem custo registrado
+não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
+sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
+
+## Sem console de instituições (proposta Família, 03/12/2026)
+
+A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
+é etapa futura, com projeto próprio. O grupo "Instituições" do menu, as telas
+`/admin/instituicoes`, o BFF `api/admin/institutions` e os testes deles saíram. O serviço
+`packages/institutions`, os contratos do core e as rotas do gateway continuam parados, só na
+staging, como base do Escola. Não recrie telas de instituição aqui.
+
+## Hold do histórico de denúncias (03/12/2026)
+
+`readLegacyReports` reconhece somente503 com código `HUB_LEGACY_REPORT_HISTORY_HELD`. A aba mostra situação de encaminhamento protegido, sem contador ou falso vazio; pendências e recursos continuam carregando. Falha genérica não é convertida em hold. Não atribuir autorização protegida ao papel Admin da fila comum.
+
+
 ## Preços familiares e bibliotecas livres (03/12/2026)
 
 `/admin/catalogo/familias` conserva9ofertas gerais e prepara2condições por biblioteca escolhida.
@@ -23,7 +99,6 @@ Provas: `tests/family-catalog-bff.test.ts`, `tests/family-library-prices-ui.test
 em processo isolado, transporte explicitamente simulado) e `tests/family-catalog-browser.mjs`
 (5larguras, execução somente no CI). Não usar a prova de UI como aceite da fonte/checkout;
 SQL/TCP Members→Catalog e gates remotos são separados. Sem mudança no MemberShell.
-
 
 ## Origem e destino dos recados (P1-14, 02/12/2026)
 
@@ -126,22 +201,7 @@ ao workflow de interfaces; qualificação remota/visual pendente. Runbook:
 - Ficha do membro, aba Certificados: coluna "Carga horária".
 - Testes: `tests/certificate-block-form.test.ts` e o caso em `tests/course-form-default.test.tsx`.
 
-## Instituições: a entrada da equipe abre o espaço (29/11/2026, Famílias e Escolas, lote 19)
-
-Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 11, 12.4 e 15.8; regra
-adotada 109). Nenhuma rota nova: o registro é o `POST …/entries` de sempre, e quem confere a visita
-de 2 horas é o serviço `institutions`.
-- `instituicoes/[id]/page.tsx` passa `communityUrl = getEnv().COMMUNITY_URL ?? null` (a env opcional
-  que o Admin já tinha) ao `InstitutionDetailClient`, que passa ao `InstitutionEntries` junto com o
-  tipo da instituição.
-- `institution-entries.tsx`: depois de registrar, numa clínica ou num projeto e com a URL,
-  "Entrada registrada." ganha o link "Abrir o espaço na comunidade" (`institutionSpaceHref`:
-  `<COMMUNITY_URL>/instituicao/<id>`, sem barra dupla, nova aba com `noopener noreferrer`) e a nota
-  "Abre na comunidade com a sua conta da equipe, só para olhar, por 2 horas.". Escola, ou sem a URL:
-  só "Entrada registrada.". A frase de que a área estava sendo preparada saiu.
-- Teste: `tests/institution-entries.test.tsx`.
-
-## Conteúdo › Conjuntos e o bloco "Tarefas e planos" (29/11/2026, Famílias e Escolas, lote 18)
+## Conteúdo › Conjuntos (29/11/2026, Famílias e Escolas, lote 18)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seções 2.7, 10, 12.1, 12.2 e 15.6).
 Todos os textos, réguas e tipos são do core (`@sistemazero/core/lesson-sets` e
@@ -177,75 +237,7 @@ Todos os textos, réguas e tipos são do core (`@sistemazero/core/lesson-sets` e
   recados moram em `lib/lesson-sets.ts` (`lessonSetErrorMessage`: `LESSON_SET_INVALID`, `_STATE` e
   `_NOT_FOUND` com a frase do members; 424 e o 404 genérico da borda = "Os conjuntos ainda não estão
   ligados neste ambiente.").
-- **Bloco "Tarefas e planos"** (`instituicoes/[id]/institution-assignments.tsx`), depois do Mural, em
-  todo tipo, só leitura: a contagem por fase (só as fases com algo), uma linha por item
-  (`assignmentAdminRowText`), "Mostrando N de M" quando a lista corta, o vazio
-  (`ASSIGNMENT_ADMIN_EMPTY_MESSAGE`) e o rodapé (`ASSIGNMENT_ADMIN_FOOTNOTE`). Nunca nome de criança,
-  objetivo do plano nem fatos (regra adotada 86). BFF `api/admin/institutions/[id]/assignments` (GET)
-  sobre `getInstitutionAssignments` (`server/institutions.ts`), que REMONTA a vista campo a campo
-  (`institutionAssignmentsAdminViewOf` em `lib/institutions.ts`): campo a mais nunca chega à tela, e
-  item fora da forma vira 502 `UPSTREAM_ERROR` (fase ausente nas contagens conta 0).
-- Testes: `tests/lesson-sets.test.tsx`, `tests/lesson-sets-bff.test.ts`,
-  `tests/institutions-assignments.test.tsx`, o bloco do lote 18 em `tests/institutions-bff.test.ts` e
-  `tests/nav.test.ts`.
-
-## Instituições: o mural e quem tirou do ar (29/11/2026, Famílias e Escolas, lote 17)
-
-Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 5.3, 12.4 e 13.5). A E6
-("Mural da clínica") mora aqui até o Lote 19 (regra adotada 42).
-- **Bloco "Mural"** (`instituicoes/[id]/institution-mural.tsx`), na página da instituição depois
-  da cortesia e antes das pessoas, em TODO tipo. As frases são do core: `muralAdminTexts` (o
-  estado; na clínica com quantas famílias autorizaram, "Nenhuma família autorizou ainda." com
-  zero) e `MURAL_PENDING_SYNC_MESSAGE` ("O mural ainda está sendo preparado.") enquanto
-  `pendingSync`. Só com `toggleable` (o servidor diz: só a clínica) e `canWrite` (Admin) aparece o
-  botão do core ("Ligar o mural da Clínica Girassol" ou "Desligar o mural"), que abre o motivo de
-  10 a 500 (`normalizeStaffEntryReason`, a régua do "Entrar no espaço"; campo
-  `#inst-mural-motivo`, nunca o `#inst-motivo` das entradas). Mudar grava uma entrada da equipe:
-  o bloco chama o `onChanged` e a página relê as entradas. Escola e projeto: só a frase, sem
-  botão. Recusa do servidor mostra a frase e relê o bloco (a releitura pode tirar o botão).
-- **BFF** `api/admin/institutions/[id]/mural` (GET da equipe, POST de Admin; o gateway e o serviço
-  conferem o papel) sobre `server/institutions.ts` (`getInstitutionMural`, `setInstitutionMural`
-  com só `on` e `reason`). `MURAL_NOT_CLINIC` = "Só o mural da clínica liga e desliga."
-  (`FIXED_MESSAGES` em `lib/institutions.ts`).
-- **Moderação:** `HubAppealView.removedBy?` (`WallRemovedBy` do core); o pedido de revisão mostra
-  "Quem tirou do ar: a equipe | a escola | a clínica | o projeto" (`removedByLabel` em
-  `moderacao/moderation-client.tsx`). Campo ausente (hub antigo) ou fora do vocabulário NÃO mostra
-  a linha: melhor não dizer do que dizer "a equipe" sem saber.
-- Testes: `tests/institutions-mural.test.tsx`, o bloco do lote 17 em
-  `tests/institutions-bff.test.ts` e o caso do `removedBy` em
-  `tests/fixtures/moderation-appeals.fixture.tsx` (rodado por `tests/moderation-appeals.test.ts`).
-
-## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
-
-Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 6.8, 10.2, 12.2 e 13.7).
-A tela E6 da instituição mora aqui até o Lote 19 (regra adotada 42).
-- **Bloco "Plano de cortesia"** (`instituicoes/[id]/institution-courtesy.tsx`), na página da
-  instituição depois dos códigos, SÓ com o modo `codigo` (sem ele não há cortesia nem contagem).
-  A contagem do dia (`courtesyCountSentence` + `COURTESY_COUNT_FOOTNOTE` do core: o NÚMERO de
-  famílias que pagam pelo código, nunca quem paga), as vagas livres ("Bolsista ainda não
-  indicado.", `courtesyFreeSlotsText`), o bloqueio (`indicateBlocked`: instituição fora do código ou
-  sem código ativo), "Contar de novo agora" (contorno; `COURTESY_COUNT_BUSY` mostra a frase e a
-  contagem de antes fica), "Indicar o bolsista" (e-mail do responsável, como a criança é chamada e
-  o motivo de 10 a 500, conferidos no cliente pelas réguas do core; "Indicar e mandar o e-mail";
-  com `emailSent: false` o recado diz o código ATIVO MAIS ANTIGO, `oldestActiveCode`, regra adotada
-  56) e a lista: cada cortesia pela `courtesyItemSentence(item, COURTESY_PAYERS_PER_SLOT)` (o
-  `rank` vem preenchido na `ativa`), "Cancelar a indicação" na `indicada` (direto, sem janela, como
-  o contrato) e "Parar a renovação" na `ativa` que ainda renova, com a janela
-  (`courtesyStopDialog`). Só no Admin: quem indicou (`courtesyIndicatedByText`), os meses
-  liberados (`courtesyGrantsText`) e a última falha (`courtesyGrantIssue`: pendente depois de
-  tentar = "O members não respondeu na última tentativa."; recusada = o mês recusado). Indicar
-  grava uma entrada da equipe: o bloco chama o `onChanged` e a página relê as entradas. Os erros
-  que dizem que a lista ficou para trás (`COURTESY_STATE`, `_NOT_FOUND`, `_NO_SLOT`,
-  `_UNAVAILABLE`) relêem o bloco. Leitura da equipe; as ações são de Admin (`canWrite`).
-- **BFF** `api/admin/institutions/[id]/courtesy` (GET), `…/courtesy/recount`, `…/courtesies`,
-  `…/courtesies/[courtesyId]/cancel` e `…/stop` sobre `server/institutions.ts`
-  (`getInstitutionCourtesy`, `recountInstitutionCourtesy`, `indicateInstitutionCourtesy` com só
-  `email`, `childName` e `reason`, `cancelInstitutionCourtesy`, `stopInstitutionCourtesy`; os POST
-  vão com `{}`). Id da cortesia fora do uuid = 404 `COURTESY_NOT_FOUND` sem ir ao gateway
-  (`courtesyNotFoundResponse`). Os erros `COURTESY_*` mostram a frase do servidor, com a do
-  contrato de reserva (`SERVER_PHRASE_CODES` em `lib/institutions.ts`).
-- Testes: `tests/institutions-courtesy.test.tsx` e o bloco do lote 16 em
-  `tests/institutions-bff.test.ts`.
+- Testes: `tests/lesson-sets.test.tsx`, `tests/lesson-sets-bff.test.ts` e `tests/nav.test.ts`.
 
 ## Bloco de aula do Molda (29/11/2026)
 
@@ -292,35 +284,6 @@ O bloco `molda` (modelo 3D na aula; forma e régua no core, `moldaLessonBlockIss
   `dependencies`, no `transpilePackages` e nos `watchPatterns` de `.railway/services/admin.json`.
 - Testes: `tests/molda-block-authoring.test.ts`, `tests/molda-block-ui.test.tsx` e o cenário Molda
   de `tests/fixtures/studio-submission-viewer.fixture.tsx`.
-
-## Instituições: Escolas e parceiras (28/11/2026, Famílias e Escolas, lote 11)
-
-Grupo novo do menu, **Instituições** (`nav.ts`, id `instituicoes`, entre Conteúdo e Negócio como na
-prancha A1), com "Escolas e parceiras" (`/admin/instituicoes`). Da equipe inteira: a equipe lê,
-Admin cria e convida (`canWriteRole`; a faixa `ReadOnlyNotice` para staff); a entrada no espaço é
-de toda a equipe. A tela não é de uma comunidade (`community={false}`, fora do escopo da lente).
-- **Lista** (`instituicoes/institutions-client.tsx`): filtro Todas/Escolas/Clínicas/Projetos
-  educativos (`KIND_FILTERS`), colunas Instituição, Tipo, Como contrata, Situação. **Nova
-  instituição** (`new-institution-form.tsx`): nome, tipo, modos (`contractModesFor`, a grade sai ao
-  trocar para clínica/parceira), CNPJ opcional (validação no serviço), e-mail de quem cuida;
-  cria (`POST`) e convida em seguida com `stewardRoleFor` (gestão na escola, coordenação nas
-  outras). Convite que falha depois da criação vira recado com o atalho para a página da
-  instituição. Fora da prancha: a coluna "Crianças" (sem dado) e o "Termo assinado" (sem upload).
-- **Página** (`instituicoes/[id]/`): situação (`PATCH`), modos e CNPJ, códigos
-  (`institution-codes.tsx`, vazio = o serviço propõe), pessoas (`institution-people.tsx`: rótulos
-  `INSTITUTION_PERSON_STATUS_LABELS` do core; reenviar e cancelar no pendente/vencido, retirar no
-  ativo, os dois últimos por `useConfirm`; `INVITATION_EXISTS` mostra "Reenviar o convite" do
-  convite aberto daquele e-mail, depois de LER A LISTA DE NOVO: outra pessoa ou outra aba pode ter
-  convidado depois que a página abriu) e entradas da equipe (`institution-entries.tsx`, motivo de 10 a 500
-  pela `normalizeStaffEntryReason`; a área das instituições ainda não existe, então a tela só diz
-  que a entrada ficou registrada).
-- **BFF** `api/admin/institutions/...` (um `route.ts` por rota do contrato
-  `docs/familias-e-escolas/contratos/lote-11-api.md`) sobre `server/institutions.ts`: os corpos
-  são remontados só com os campos do contrato e id fora do uuid para em 404 sem ir ao gateway. Os
-  recados dos erros moram em `lib/institutions.ts` (`institutionErrorMessage`; `INSTITUTION_INVALID`
-  e `INSTITUTION_UNAVAILABLE`, a instituição pausada ou encerrada ao convidar ou reenviar, mostram a
-  frase do servidor). Tipos e rótulos sempre do `@sistemazero/core/institutions`.
-- Testes: `tests/institutions-bff.test.ts`, `tests/institutions-screens.test.tsx` e `tests/nav.test.ts`.
 
 ## Moderação: pedidos de revisão e motivo (28/11/2026, Famílias e Escolas, lote 7)
 
@@ -703,14 +666,23 @@ copy das funções que já existiam. Rotas, BFF e permissões não mudaram.
   `AlunosTabs`). As duas jornadas são UM item que segue a lente (`platformHref` +
   `alsoMatch`, `hrefForPlatform`); cada página da jornada faz `router.replace` para a outra quando
   a lente muda.
-- **Todo mundo entra por Hoje** (`/admin/professor`): o `/`, o login, o proxy e o logo levam
-  para lá. Hoje junta os encontros do dia (o mesmo fetch da agenda, `use-live-agenda.ts`) e uma
-  fila única de projetos, recados, aprovações e denúncias; cada item abre o próprio item
-  (`?abrir=` em Projetos e Recados, `?aba=` em Moderação).
-- **A lente das comunidades** (`platform-switcher.tsx`): Kids no amarelo do Zappy, Adultos no
-  verde-água; apagada nas telas globais ("Esta área mostra as duas comunidades."). O cabeçalho
-  (`AdminHeader`) mostra o selo da comunidade (`CommunityChip`: Comunidade dos Criadores, Comunidade
-  Sistema Zero ou "Kids e Adultos juntos"). Como fazer segue a lente.
+- **Todo mundo entra por Hoje** (`/admin/hoje`, melhoria do admin): o `/`, o `/admin`, o
+  `/admin/professor`, o login, o proxy e o logo levam para lá. Hoje (`hoje-client.tsx`) junta:
+  - o aviso de quem está fora e quem cobre;
+  - o que vence hoje ou amanhã com a pessoa, lido da Caixa (`/api/admin/caixa`);
+  - as filas da equipe com dono, já com ausência e cobertura;
+  - os encontros do dia (`components/admin/today-meetings.tsx`);
+  - como foi ontem, com Família e Kids juntos.
+
+  A fila de cada item mora na Caixa (`/admin/caixa`, `lib/caixa.ts`, `server/caixa.ts`). Cada item
+  abre onde se responde: `?abrir=` em Projetos e Recados, `?aba=` em Moderação, e o app do
+  Atendimento em outra aba.
+- **O filtro de público** (`community-chip.tsx`): fica ao lado do título.
+  - Cores: Kids no amarelo do Zappy, Família no verde-água.
+  - Aparece nas telas que seguem o filtro (`pathIsPlatformScoped`).
+  - Nas telas que mostram as duas comunidades, um selo neutro diz "Família e Kids juntos".
+  - A chave do topo da coluna saiu.
+  - Como fazer segue o filtro.
 - **Visual**: o chassi console continua a fonte dos três painéis; só o `globals.css` do admin
   veste a sala por cima (chão `#eef2fb`, menu `#121a30`, tokens `menu*`, `lens-*`, `sun`,
   `warning`), as letras da comunidade adulta (Atkinson Hyperlegible Next, Bricolage Grotesque nos

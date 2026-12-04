@@ -1,0 +1,17 @@
+# Primeira âncora — fix congelado
+
+Manifesto `.tmp/first-subject-generation-guard-manifest.json`: cinco arquivos exatos; nenhum schema/DDL/Core/Auth/rota alterado. Root selecionou essa unidade para snapshot17 sobre a tree16. Não alterei os hunks Root de budget FREE, guarda HTTP, ParentActor ou fonte C/coorte.
+
+RED0/1 demonstrou a cadeia real de aplicação/SQL: histórico sem geração recusado por G3/persona → FREE customer com V1 atual e grant de ferramenta antigo reserva →222 é criada → G3 expõe XP777 e persona saldo333. Frame Auth sintético identificado, sem alegação de fonte Auth real nesse RED. O log está em `.tmp/cross-domain-generation-anchor-red.log`.
+
+A correção lê222 primeiro e valida hash/origem/AuthUTC6 se existente. Ausente, o mesmo predicate compartilhado recusa histórico em READ e WRITE; só sujeito vazio pode INSERT222 sob A→perfil→quota. Releitura exige a geração exata; reader nunca insere. V2 reutiliza o predicate e mantém sua recusa extra de registry preexistente antes de materializar. Não há teste de data para atribuir fatos, GUC, flag, bypass ou papel privilegiado que crie geração sobre legado.
+
+Predicate: gamification_profiles, xp_events, coin_events, user_badges, mission_claims, avatar_configs/inventory, room_state/inventory, morada_houses, creator_journey_course_grants, mastery_submissions/awards, studio_block_grants no segmento que o consumidor efetivamente lê; learning_lesson_subjects e seis stores canônicos por subject_kind/id exatos. Child inclui earned, controles/uso e vagas profile-keyed; adulto inclui grants/reached próprios. Entitlements/C, metadados de catálogo e políticas globais não são tratados como identidade histórica. A seleção apenas recusa adoção: não atribui namespace a dado ambíguo pelo catálogo.
+
+GREEN3/17 em `.tmp/cross-domain-generation-anchor-green-final-fixed.log`: FREE nega antes de criar222, WRITE direto também, histórico intacto; sujeito limpo e adulto/perfilUUIDigual ficam isolados; V2 recusa coin_events órfão sem registry/âncora. Primeira extensão do caso coin republicava seed Kids no mesmoGUID e falhou na fixture; agora seed única beforeAll, sem relaxamento do guard. Essa falha permanece separada dos RED de produto.
+
+Callers: V2, canonical-creations-budget e native-free-creations-application passaram os13 casos do lote `.tmp/cross-domain-generation-callers-first.log`. Três fixtures FREE gravavam fatos de segurança/capacidade antes de qualquer222; agora aceitam a geração nominal vazia pelo helper real sob withLearningStorageWrite ANTES dos fatos atuais. Não há INSERT de222 nem backfill desses históricos. FREE7/20 verde em `.tmp/cross-domain-generation-free-fixtures-final.log`. Probe real Auth/Study/Members/PG após o fix passou1/26 em `.tmp/cross-domain-generation-p102-actual.log`.
+
+Limites de implantação: a primeira âncora não impede um writer legado de gravar depois do commit sem respeitar as mesmas travas. Writers raw/antigos continuam gate do corte integrado. Inicialização adulta antes de E1/E5/E7 e controle parental ainda pending são dependências reais: não remover parent_controls do guard nem fazer GET adotar estado. A revisão de legado precisa abranger todos os domínios, não apenas uma decisão do importador de arquivos. As anchors já existentes em cada ambiente precisam inventário/qualificação por Root; nenhum estado remoto foi presumido.
+
+Nenhum processo SQL ativo desta unidade, GUIDs limpos. Plano da próxima unidade, ainda sem código ou DDL: `docs/superpowers/plans/2026-12-03-geracao-antes-aprendizagem-controles.md`.

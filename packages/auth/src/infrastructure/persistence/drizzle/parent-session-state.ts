@@ -1,9 +1,13 @@
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, inArray, isNull, notExists, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
+import {
+  type GuardianSessionCarrier,
+  resolveGuardianSessionCarrier,
+} from '../../../domain/guardian-session/guardian-session-carrier'
 import type { VerifiedParentSession } from '../../../domain/ports/family-repository.port'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
 import {
@@ -12,56 +16,126 @@ import {
 } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { refreshTokenFamilies, userDeletionReceipts, users } from './schema'
+import { ownLiveFamilyPredicate, regularRefreshState } from './regular-session-state'
+import { refreshTokenFamilies, users } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** Lê a sessão parental atual inclusive dentro de uma transação do Auth. */
-export async function readCurrentParentSession(
+/**
+ * Estado SQL do PORTADOR da sessão do responsável, para compor em qualquer consulta que una
+ * `refresh_token_families` a `users`. Dois portadores, uma definição:
+ *
+ * - família adulta do Kids (`kids_context.kind = 'parent'`, a regra de sempre);
+ * - família regular própria (`regularRefreshState`: sem contexto, refresh vivo da conta e
+ *   nenhum refresh vivo com perfil ativo).
+ *
+ * Ambas sobre `ownLiveFamilyPredicate` (conta ativa sem recibo de exclusão, família viva, sem
+ * suporte nem desktop). `columns` é o que `verifyGuardianSessionRow` precisa; `expiresAt` da
+ * regular é o menor entre a família e o último refresh vivo.
+ */
+export function guardianSessionState(db: Pick<Database, 'select'>, at: Date) {
+  const regular = regularRefreshState(db, at)
+  return {
+    predicate: sql`(${ownLiveFamilyPredicate(db, at)} and (${refreshTokenFamilies.kidsContext}->>'kind' = 'parent' or ${regular.predicate}))`,
+    columns: {
+      id: refreshTokenFamilies.id,
+      kidsContext: refreshTokenFamilies.kidsContext,
+      impersonatorUserId: refreshTokenFamilies.impersonatorUserId,
+      desktopContext: refreshTokenFamilies.desktopContext,
+      authenticatedAt: refreshTokenFamilies.authenticatedAt,
+      expiresAt:
+        sql<Date>`case when ${refreshTokenFamilies.kidsContext} is null then ${regular.expiresAt} else ${refreshTokenFamilies.expiresAt} end`.mapWith(
+          refreshTokenFamilies.expiresAt,
+        ),
+    },
+  }
+}
+
+type GuardianSessionRow = {
+  id: string
+  kidsContext: unknown
+  impersonatorUserId: string | null
+  desktopContext: unknown
+  authenticatedAt: Date | null
+  expiresAt: Date
+}
+
+/**
+ * Interpreta a linha lida com `guardianSessionState`. A claim Kids continua lida de forma
+ * estrita e presa ao id da família; a família regular leva `authenticated_at` em segundos,
+ * ou `0` quando NULL (as checagens de login recente falham fechadas e pedem a confirmação).
+ */
+export function verifyGuardianSessionRow(
+  row: GuardianSessionRow,
+): (GuardianSessionCarrier & { expiresAt: Date }) | null {
+  const claim = row.kidsContext === null ? null : parseKidsSessionClaim(row.kidsContext)
+  const carrier = resolveGuardianSessionCarrier({
+    kidsPresent: row.kidsContext !== null,
+    kidsParent: claim?.kind === 'parent' ? claim : null,
+    regularSessionId: row.kidsContext === null ? row.id : null,
+    regularAuthenticatedAt: row.authenticatedAt
+      ? Math.floor(row.authenticatedAt.getTime() / 1_000)
+      : null,
+    // Perfil ativo é fato das linhas de refresh: o predicado SQL já o excluiu.
+    profile: false,
+    impersonation: row.impersonatorUserId !== null,
+    desktop: row.desktopContext !== null,
+  })
+  return carrier && carrier.sessionId === row.id ? { ...carrier, expiresAt: row.expiresAt } : null
+}
+
+/** O portador atual (qual sessão, hora da autenticação e prazo) com a versão da conta. */
+export async function readGuardianSession(
   db: Pick<Database, 'select'>,
   userId: string,
   sessionId: string,
   now: Date,
-): Promise<VerifiedParentSession | null> {
+) {
+  const state = guardianSessionState(db, now)
   const [row] = await db
-    .select({ user: users, session: refreshTokenFamilies })
+    .select({ userId: users.id, userVersion: users.version, session: state.columns })
     .from(refreshTokenFamilies)
     .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
     .where(
       and(
         eq(refreshTokenFamilies.id, sessionId),
         eq(refreshTokenFamilies.userId, userId),
-        activeAccountPredicate(),
-        notExists(
-          db
-            .select({ id: userDeletionReceipts.userId })
-            .from(userDeletionReceipts)
-            .where(eq(userDeletionReceipts.userId, users.id)),
-        ),
-        isNull(refreshTokenFamilies.revokedAt),
-        isNull(refreshTokenFamilies.impersonatorUserId),
-        isNull(refreshTokenFamilies.desktopContext),
-        gt(refreshTokenFamilies.expiresAt, now),
+        state.predicate,
       ),
     )
     .limit(1)
   if (!row) return null
-  const claim = parseKidsSessionClaim(row.session.kidsContext)
-  if (claim?.kind !== 'parent' || claim.sessionId !== row.session.id) return null
+  const session = verifyGuardianSessionRow(row.session)
+  return session ? { ...session, userId: row.userId, userVersion: row.userVersion } : null
+}
+
+/**
+ * Lê a sessão atual do responsável inclusive dentro de uma transação do Auth. Aceita os dois
+ * portadores de `guardianSessionState`; a guarda de cada criança é conferida por quem chama.
+ * `authenticatedAt` é `0` na sessão regular sem hora conhecida: nunca conta como login recente.
+ */
+export async function readCurrentParentSession(
+  db: Pick<Database, 'select'>,
+  userId: string,
+  sessionId: string,
+  now: Date,
+): Promise<VerifiedParentSession | null> {
+  const session = await readGuardianSession(db, userId, sessionId, now)
+  if (!session) return null
   const actor = VerifiedActorSchema.safeParse({
-    actorId: row.user.id,
-    sessionId: row.session.id,
+    actorId: session.userId,
+    sessionId: session.sessionId,
     familyId: null,
     kind: 'adult',
     effectiveProfileId: null,
     supportCaseId: null,
-    authorizationVersion: row.user.version + 1,
+    authorizationVersion: session.userVersion + 1,
   })
   return actor.success
     ? {
         actor: actor.data,
-        authenticatedAt: claim.authenticatedAt,
-        expiresAt: row.session.expiresAt.toISOString(),
+        authenticatedAt: session.authenticatedAt,
+        expiresAt: session.expiresAt.toISOString(),
       }
     : null
 }

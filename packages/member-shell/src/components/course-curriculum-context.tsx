@@ -4,6 +4,7 @@ import {
   CREATOR_POST_LABELS,
   type CreatorJourneySkin,
   creatorCourseAccessNote,
+  creatorMasteryHref,
   creatorPostHref,
   curriculumRoleLabel,
 } from '../lib/creator-journey-presentation'
@@ -29,7 +30,7 @@ export function CourseCurriculumContext({
   const href = placement?.level
     ? creatorPostHref(placement.level, skin)
     : placement?.masteryId
-      ? `/maestrias/${placement.masteryId}`
+      ? creatorMasteryHref(placement.masteryId, skin)
       : null
   const where = placement?.level
     ? `Trilha ${CREATOR_POST_LABELS[placement.level]}`

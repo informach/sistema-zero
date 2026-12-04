@@ -148,7 +148,7 @@ test('a new parent login changes the callback binding, and foreign origins or ov
   const first = f.calls[0]!.action
   f.setUser({
     ...user,
-    kids: { kind: 'parent', sessionId: 'new-parent-session', authenticatedAt: 2 },
+    kids: { kind: 'parent', sessionId: '7a6f6f0e-0d5c-4d1e-9b0a-3c2b1a090807', authenticatedAt: 2 },
   })
   await f.studioOpenRouterCallback.GET(request('/callback?state=x&code=y', 'GET'))
   const second = f.calls[1]!.action

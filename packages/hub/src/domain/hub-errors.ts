@@ -51,6 +51,12 @@ export class AccessUnavailableError extends DomainError {
     super(message)
   }
 }
+export class LearningPublicationClassificationRequiredError extends DomainError {
+  readonly code = 'LEARNING_PUBLICATION_CLASSIFICATION_REQUIRED'
+  constructor() {
+    super('A origem desta publicação precisa ser conferida pela equipe antes de continuar.')
+  }
+}
 /** Canal só permite staff postar, ou tópico travado. → 403. */
 export class PostingNotAllowedError extends DomainError {
   readonly code = 'POSTING_NOT_ALLOWED'

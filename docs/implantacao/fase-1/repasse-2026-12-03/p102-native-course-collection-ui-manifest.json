@@ -1,0 +1,88 @@
+{
+  "unit": "P1-02 E6 coleção frontend separada de Detail/Cert",
+  "status": "implementado e provas focadas verdes; aguarda backend coleção, tipos remotos e review integrado",
+  "fullFiles": [
+    "packages/member-shell/src/components/course-collection-preview.tsx",
+    "packages/community/src/app/(app)/cursos/page.tsx",
+    "packages/community/src/app/(app)/cursos/etapa/[id]/page.tsx",
+    "packages/community/src/app/(app)/maestrias/[areaId]/page.tsx",
+    "packages/community/src/app/(app)/progresso/page.tsx",
+    "packages/community/src/app/(app)/criar/page.tsx",
+    "packages/community-kids/src/app/(app)/page.tsx",
+    "packages/community-kids/src/app/(app)/cursos/page.tsx",
+    "packages/community-kids/src/app/(app)/cursos/trilha/[level]/page.tsx",
+    "packages/community-kids/src/app/(app)/maestrias/[areaId]/page.tsx",
+    "packages/community-kids/src/app/(app)/criar/page.tsx",
+    "packages/community-kids/src/app/pais/cursos/page.tsx",
+    "packages/community-kids/src/app/pais/parent-access.ts",
+    "packages/community-kids/src/server/creator-journey.ts",
+    "packages/community/tests/native-course-collection.test.ts",
+    "packages/community/tests/fixtures/native-course-collection.fixture.tsx",
+    "packages/community-kids/tests/native-course-collection.test.ts",
+    "packages/community-kids/tests/fixtures/native-course-collection.fixture.tsx",
+    "packages/community-kids/tests/parent-course-collection.test.ts"
+  ],
+  "sharedPartialOnly": [
+    {
+      "path": "packages/member-shell/src/lib/types.ts",
+      "scope": "CourseCollectionPreviewEntry/NativeCourseCollectionView; demais DTOs Detail/Cert no manifesto anterior"
+    },
+    {
+      "path": "packages/member-shell/src/lib/course-view.ts",
+      "scope": "studyCoursesOf/requireStudyCourses; helpers Detail anteriores preservados"
+    },
+    {
+      "path": "packages/member-shell/src/server/clients.ts",
+      "scope": "listMyCourses/listParentCourses retornam NativeCourseCollectionView; demais regiões compartilhadas preservadas"
+    },
+    {
+      "path": "packages/member-shell/tests/native-course-client.test.ts",
+      "scope": "inclui listMyCourses/listParentCourses e query parental"
+    },
+    {
+      "path": "packages/member-shell/tests/native-course-presentation.test.ts",
+      "scope": "anotação PublicOwnCertificateList+coleção não aceita prévia como estudo"
+    },
+    {
+      "path": "packages/community/src/app/(app)/page.tsx",
+      "scope": "coleção antes consultas pessoais; hunk detalhe studyCourseOf anterior"
+    },
+    {
+      "path": "packages/community/src/app/(app)/cursos/trilha/[track]/page.tsx",
+      "scope": "coleção antes consultas pessoais; hunk detalhe studyCourseOf anterior"
+    },
+    {
+      "path": "packages/community/tests/fixtures/creator-remote-integration.fixture.tsx",
+      "scope": "listMyCourses fixture possui viewMode study explícito"
+    },
+    {
+      "path": "packages/community-kids/tests/fixtures/journey-required-courses.tsx",
+      "scope": "listMyCourses fixture possui viewMode study explícito"
+    },
+    {
+      "path": "packages/community-kids/tests/parent-courses.test.tsx",
+      "scope": "somente factory lidos: body.viewMode study; outras correções conversas são do peer"
+    }
+  ],
+  "evidence": {
+    "native-course-collection-adult-final.log": "15/46; SSR isolado interno coleção 7 casos/38, não somar cobertura do wrapper",
+    "native-course-collection-kids-final.log": "27/85 em5 arquivos; SSR isolado interno coleção7casos/35; não somar cobertura do wrapper",
+    "native-course-collection-parents-final.log": "2/4; discriminação sem inferência de compra e diretório guardado independente",
+    "native-types-shell-final.log": "24/179; apresentação/client/voice + Python contexto real domain com boundary BFF dublê",
+    "native-types-certificate-bff-final.log": "25/88; PDF/rota própria incluindo null config + nova fonte perto da entrega"
+  },
+  "limits": [
+    "Nenhum Auth real substituído nas provas SSR; dublês de transporte rotulados. Backend tem prova real do peer separada.",
+    "Nenhum build/tsc/browser local; tipos remotos ainda necessários.",
+    "catálogo.hasAccess e preço ainda responsabilidade root/comércio; UI não infere licença por A/B/C.",
+    "P102/046/021001 não encerradas por esta unidade.",
+    "Hook storage-event corrigido pelo root, não neste delta."
+  ],
+  "behavior": [
+    "Prévia é metadado de equipe sem progresso/opinião/retomada/conquistas; clique exige autoridade específica de conteúdo no backend.",
+    "Leitura de coleção ocorre antes de leitores pessoais em páginas de estudo; modo ausente falha, não vira estudo vazio.",
+    "Criar conserva direitos de ferramentas livres e obras próprios; apenas bloco de cursos discrimina preview.",
+    "Listas próprias de cursos parentais preservam público/skin; preview não prova compra ou ausência."
+  ],
+  "verification": "Biome19arquivos focados limpo; nenhuma compilação local"
+}

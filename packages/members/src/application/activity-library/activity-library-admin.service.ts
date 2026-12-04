@@ -38,7 +38,8 @@ export class ActivityLibraryAdminService {
   update(actorId: string, body: unknown) {
     return this.repository.updateLibrary(actorId, UpdateActivityLibraryCommandSchema.parse(body))
   }
-  changeState(actorId: string, body: unknown) {
+  /** A trava da Publicação roda dentro da operação nova (a repetição devolve o guardado). */
+  async changeState(actorId: string, body: unknown) {
     return this.repository.changeLibraryState(
       actorId,
       ChangeActivityLibraryStateCommandSchema.parse(body),

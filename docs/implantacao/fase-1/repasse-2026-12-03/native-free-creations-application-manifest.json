@@ -1,0 +1,41 @@
+{
+  "unit": "P1-02 U2 — aplicação preparada de criações livres por sujeito",
+  "status": "frozen_for_root_review",
+  "plan": "docs/superpowers/plans/2026-12-03-aplicacao-criacoes-livres-nativa.md",
+  "newFiles": [
+    "packages/members/src/application/creations/creation-application-rules.ts",
+    "packages/members/src/application/creations/native-free-creations.service.ts",
+    "packages/members/tests/db/native-free-creations-application.test.ts",
+    "packages/auth/tests/proposta/p1-02-native-free-creations.test.ts"
+  ],
+  "partialOnly": [
+    { "path": "packages/members/src/application/creations/creations.service.ts", "scope": "Extração literal de validação/normalização/DTOs/cursor/projeções para regras compartilhadas; serviços antigos delegam sem mudar guards, ordem, cache/Jornada ou fluxo lesson-*. Tipos/constantes reexportados no caminho antigo. Commit também usa creationLimits compartilhado." },
+    { "path": "packages/core/src/creations/free-tool-access.ts", "scope": "Literal aditivo confirm_accepted na operação; demais contratos preservados." },
+    { "path": "packages/members/src/application/creations/free-tool-access.service.ts", "scope": "confirm_accepted usa a ramificação de identidade/geração/terminalidade atual, sem leitor comercial/Jornada, modo own_library e canReserve null." },
+    { "path": "packages/members/src/domain/creations/authorized-free-tool-context.ts", "scope": "confirm_accepted reconhecido como operação exata sem reserva; contexto não vira reserve/remoção." },
+    { "path": "packages/members/tests/unit/free-tool-access.service.test.ts", "scope": "Um caso novo confirma sem licença/reader comercial, mantém identidade e recusa conversão em reserve/remove_own." }
+  ],
+  "orchestration": {
+    "inputs": "LearningDeliveryActor real + seleção tool/catálogo + comando clonado antes da RPC. Não aceita fonte estrutural fabricada ou chama legado com privileged:true; armazenamento deriva sujeito/origem A da fonte nominal, não de C/autor B/visual.",
+    "methods": "list, usage, reserve, confirm, download, remove e heads/tickets de paleta/Studio; apenas studio/pinta/molda. lesson-* continua fora da nova aplicação.",
+    "reserve": "FreeToolAccessService reserve seguido da fachada canônica. Guard V1 transacional Root já ligado mantém licença atéCOMMIT; tetos/metadados vêm das mesmas regras do legado.",
+    "confirmation": "confirm_accepted captura identidade atual e geração/terminalidade; SQL exige intenção/revisão/prova aceita. Não refaz compra/Jornada ou cria licença/reserva. Nova reserva após perda comercial é negada. Mesmo contexto/janela atravessa commit e leitura de resumo; falha após commit é ACK perdido e exige replay, não afirma rollback de efeito já confirmado.",
+    "receipt": "Resposta {result,readReceipt} é preparada e privada; readReceipt genérico não prova arquivo/item/revisão/hash. Não deve ser entregue ao browser nem usado sozinho para assinar R2.",
+    "keys": "Projeções literais usam existing creationStorageKey/resolveCreationPartKey e canonicalCreationObjectKey para derivados; refs persistidas não são prefixadas novamente. Helper/fila Root inalterados.",
+    "recovery": "Listar/baixar/remover próprios não exigem assinatura. Geração, fonte atual e terminalidade continuam obrigatórias; a prova do item concreto fica no repositório e futura composição Root."
+  },
+  "verification": [
+    { "scope": "HTTP legado após extração", "result": "56 pass / 577 asserts / 0 fail", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/native-creation-rules-legacy-first.log" },
+    { "scope": "Core/FREE/helper BFF", "result": "13 pass / 49 asserts / 0 fail, incluindo novo confirm_accepted", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/confirm-accepted-contract-final.log" },
+    { "scope": "Aplicação Members SQL real, frames Auth sintéticos declarados", "result": "3 pass / 21 asserts / 0 fail, 6,56s. Vencimento da compra, confirmação/ACK/recuperação/lápide, sessão, UUID igual/namespace e mutação durante fonte.", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/native-free-creations-application-sql-first.log" },
+    { "scope": "Auth HTTP/Study e Members SQL reais", "result": "1 pass / 9 asserts / 0 fail, 12,88s. A/P/B/C distintos e A/C ausentes; revogação comercial nega reserva, conserva confirmar/replay/download, SID revogado nega confirmação. Não qualifica bytes/codec/R2.", "log": "D:/sistema-zero-review-fase1-20261129-evidencias/native-free-creations-auth-real-final.log", "fixtureFailurePreserved": "D:/sistema-zero-review-fase1-20261129-evidencias/native-free-creations-auth-real-first.log — status ficou active ao alterar só revokedAt. Corrigido apenas para status revoked; nenhum bug/RED produtivo alegado." },
+    { "scope": "Biome/import/diff", "result": "Nove arquivos limpos; imports reais legado/regras/aplicação passaram; diff-check sem pendência. Sem tsc/build/global/browser." }
+  ],
+  "remainingGates": [
+    "Root ainda precisa integrar prova exata de item/revisão/hash/codec/intenção aceita, assinatura PUT/GET e recuperação/retirada R2. Recibo genérico não autoriza arquivo.",
+    "Sem DI, rotas, BFF/UI, R2, DDL ou corte legado desta unidade. Nenhuma mudança na fachada/budget congelados ou fila/helper canonical Root.",
+    "Múltiplas TXs dentro da janela original podem produzir ACK perdido após efeito confirmado; consumidor deve repetir o comando, nunca apagar chave viva por indisponibilidade genérica.",
+    "Qualificação estática remota e revisão Root pendentes; não fecha U2/046002/P102."
+  ],
+  "sqlStatus": "Todos GUIDs/processos limpos; janela liberada diretamente à aprendizagem; nenhuma execução ativa."
+}

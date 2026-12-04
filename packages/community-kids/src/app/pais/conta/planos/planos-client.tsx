@@ -1,7 +1,6 @@
 'use client'
 
 import type { FamilyPlanOfferSummary, FamilyPlanOptionsView } from '@sistemazero/core/family-plan'
-import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import { money } from '@sistemazero/member-shell/components/commerce/commerce-copy'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -47,7 +46,6 @@ import { ParentShell } from '../../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
 import { PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { CancelPlanDialog } from '../_components/cancel-plan-dialog'
-import { CodeButton } from '../_components/code-dialog'
 import { PlanosCheckout, type PlanosCheckoutTarget } from '../_components/planos-checkout'
 
 export interface PlanosClientProps {
@@ -56,8 +54,6 @@ export interface PlanosClientProps {
   view: FamilyPlanOptionsView | null
   /** Quantas crianças cada plano cobre (`content.maxProfiles` do catálogo). */
   maxProfiles: { code: number | null; community: number | null }
-  /** As inscrições da conta (o acompanhamento no cartão do plano pelo código). */
-  enrollments: InstitutionEnrollmentView[]
   /** Os nomes dos filhos (a janela de cancelar: "Tudo o que Theo e Lia criaram…"). */
   childNames: string[]
   /** O teto de perfis da conta hoje (`null` = ilimitado ou sem leitura). */
@@ -121,7 +117,6 @@ export function PlanosClient({
   parentName,
   view,
   maxProfiles,
-  enrollments,
   childNames,
   profileLimit,
 }: PlanosClientProps) {
@@ -256,12 +251,9 @@ export function PlanosClient({
       ) : null
     if (card === 'code' && plans.eligibility.codePlan !== 'yes' && !mine)
       return (
-        <div className="flex flex-col gap-2">
-          <p className="m-0 text-sm">
-            Para famílias de escolas e instituições parceiras, com o código delas.
-          </p>
-          <CodeButton linkStyle />
-        </div>
+        <p className="m-0 text-sm">
+          Para famílias de escolas e instituições parceiras, com o código delas.
+        </p>
       )
     if (mine && current.state === 'active') {
       const others = cardChoices.filter((choice) => choice.offer.slug !== current.offerSlug)
@@ -500,7 +492,6 @@ export function PlanosClient({
             price={offers.codeMonthly ? priceLine(offers.codeMonthly) : priceLine(codeOffer)}
             items={codePlanItems({
               maxProfiles: maxProfiles.code,
-              enrollments,
               sixMonths: offers.codeMonthly ? offers.codeSixMonths : null,
             })}
             actions={cardActions('code')}

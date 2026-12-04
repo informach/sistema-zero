@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import type { GamificationDelta, GamificationMeView } from '../src/lib/types'
 
-// Famílias e Escolas, lote 3: a sequência sem compra nem aviso de perda, a chave dos pais que a
-// esconde e o aviso, para a criança, de que os responsáveis acompanham.
+// Famílias e Escolas, lote 3: a sequência sem compra nem aviso de perda, a tela da criança com a
+// sequência escondida pelos pais e o aviso, para a criança, de que os responsáveis acompanham. A
+// chave dos pais (aba Limites) mudou para o Família (`packages/familia/tests/parent-streak.test.tsx`).
 
 // O cartão do protetor usa `useRouter`. Mesma receita dos outros mocks do pacote: espalhe o módulo
 // inteiro e não restaure no fim (o bun:test não isola mocks de módulo por arquivo).
@@ -13,18 +14,13 @@ mock.module('next/navigation', () => ({
   ...nav,
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
 }))
-const { ChildLimits } = await import('../src/app/pais/_components/child-limits')
 const { StreakProtection } = await import('../src/components/kids/streak-protection')
 const { StreakWidget } = await import('../src/components/kids/streak-widget')
 const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
 const { FamilyWatchNotice } = await import('../src/components/kids/family-watch-notice')
 const { BadgeShowcase } = await import('../src/components/kids/badge-showcase')
 
-const originalFetch = globalThis.fetch
-const PERFIL = '11111111-1111-4111-8111-111111111111'
-
 afterEach(() => {
-  globalThis.fetch = originalFetch
   cleanup()
 })
 
@@ -40,55 +36,6 @@ function gamification(streakOn?: boolean): GamificationMeView {
       : { parentControls: { ...DEFAULT_PARENT_CONTROLS, streak: streakOn } }),
   } as GamificationMeView
 }
-
-describe('aba Limites: dias seguidos', () => {
-  test('a chave da sequência grava { streak: false } e a página diz que a criança sabe', async () => {
-    const calls: { url: string; init?: RequestInit }[] = []
-    globalThis.fetch = Object.assign(
-      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
-        calls.push({ url: String(input), init })
-        return init?.method === 'PUT'
-          ? Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, streak: false } })
-          : Response.json({ controls: DEFAULT_PARENT_CONTROLS })
-      }),
-      { preconnect: originalFetch.preconnect },
-    )
-    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    const chave = await screen.findByRole('switch', {
-      name: /Mostrar a sequência de dias para Gabriel/,
-    })
-    expect((chave as HTMLInputElement).checked).toBe(true)
-    expect(document.body.textContent).toContain('Falhar um dia não tira nada')
-    expect(document.body.textContent).toContain('Gabriel sabe que você acompanha')
-    fireEvent.click(chave)
-    await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
-    const put = calls.find((call) => call.init?.method === 'PUT')
-    expect(JSON.parse(String(put?.init?.body))).toEqual({ streak: false })
-    await waitFor(() => expect((chave as HTMLInputElement).checked === false).toBe(true))
-  })
-
-  test('enquanto uma chave grava, a outra espera (a tela nunca mostra o que não foi salvo)', async () => {
-    let soltar: (() => void) | undefined
-    globalThis.fetch = Object.assign(
-      mock(async (_input: RequestInfo | URL, init?: RequestInit) => {
-        if (init?.method !== 'PUT') return Response.json({ controls: DEFAULT_PARENT_CONTROLS })
-        await new Promise<void>((resolve) => {
-          soltar = resolve
-        })
-        return Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, aiChat: false } })
-      }),
-      { preconnect: originalFetch.preconnect },
-    )
-    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    const zappy = await screen.findByRole('switch', { name: /conversar com o Zappy/ })
-    const sequencia = screen.getByRole('switch', { name: /sequência de dias/ })
-    fireEvent.click(zappy)
-    await waitFor(() => expect((sequencia as HTMLInputElement).disabled).toBe(true))
-    soltar?.()
-    await waitFor(() => expect((sequencia as HTMLInputElement).disabled).toBe(false))
-    expect((sequencia as HTMLInputElement).checked).toBe(true)
-  })
-})
 
 describe('a sequência escondida pelos pais', () => {
   test('o menu tira o fogo e fica com o XP e as moedas', () => {

@@ -39,13 +39,13 @@ export function kidsMayAccess(
       ].includes(pathname)
     )
       return true
-    // Lote 19: o cartão do plano combinado no Início da criança (o serviço confere a sessão de
-    // perfil e os vínculos `aluno` do token). Só o GET exato: o resto de `/institutions/*` fica
-    // fechado ao aluno.
-    if (method === 'GET' && pathname === '/institutions/me/plans') return true
     // P1-14: "Quero contar algo que me incomodou" vai direto ao canal protegido do Atendimento.
     // Só o POST exato; o resto de `/helpdesk/*` (portal adulto e equipe) segue fechado à criança.
-    if (method === 'POST' && pathname === '/helpdesk/learner/protected-reports') return true
+    if (
+      method === 'POST' &&
+      ['/helpdesk/learner/protected-reports', '/helpdesk/protected-hub-reports'].includes(pathname)
+    )
+      return true
   }
   if (/(^|\/)(admin|internal)(\/|$)/i.test(pathname)) return false
   if (
@@ -89,21 +89,10 @@ export function kidsMayAccess(
       // e confere o que a conta já comprou. Sem estas duas leituras o gateway recusava, e o
       // Início dizia "Não foi possível conferir as ofertas agora" mesmo sem nada quebrado.
       (method === 'GET' &&
-        ['/catalog/member-promotions', '/members/commerce/access'].includes(pathname)) ||
-      // A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14): o
-      // responsável lê as opções, cria, lê, escolhe a criança e encerra; desde o lote 16, também
-      // aceita o plano de cortesia (`/:id/courtesy`) e, desde o lote 17, autoriza o mural da
-      // clínica (`/:id/mural`). O resto de `/institutions/*` (equipe, convite, internas e o espaço
-      // da instituição) continua fechado; o aluno não alcança nada. Lote 19: o acompanhamento
-      // que a família vê (`GET /:id/follow-up`, a B10 e a aba Progresso).
-      (method === 'GET' &&
-        /^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36}(?:\/follow-up)?)?$/i.test(
-          pathname,
-        )) ||
-      (method === 'POST' &&
-        /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end|courtesy|mural))?$/i.test(
-          pathname,
-        ))
+        ['/catalog/member-promotions', '/members/commerce/access'].includes(pathname))
+      // Sem telas de instituição (proposta Família, 03/12/2026): nada de `/institutions/*` fica
+      // ao alcance da sessão Kids, nem do responsável nem da criança. As rotas do serviço seguem
+      // declaradas na borda (`institutions-routes.ts`), paradas.
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false

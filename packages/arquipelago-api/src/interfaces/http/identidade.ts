@@ -1,6 +1,10 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { safeEqual } from '@sistemazero/core/security'
+import {
+  guardianSessionFromGatewayHeaders,
+  REGULAR_SESSION_HEADER,
+  safeEqual,
+} from '@sistemazero/core/security'
 import { type Equipe, type Jogador, PAPEIS_DA_EQUIPE, type Responsavel } from '../../domain/jogador'
 
 type Cabecalhos = Record<string, string | undefined>
@@ -66,12 +70,29 @@ export function lerJogador(h: Cabecalhos): Jogador {
   }
 }
 
-/** O responsável do Kids, na própria conta (sem perfil). */
+/**
+ * O responsável, na própria conta (sem perfil), por um dos dois portadores:
+ * - a sessão REGULAR própria (`x-auth-regular-session-id`, a do app Família), lida pela regra
+ *   única do core (`guardianSessionFromGatewayHeaders`, a mesma do Auth e do Members): nunca junto
+ *   do contexto Kids, de perfil, de suporte ou de desktop;
+ * - a sessão adulta do Kids (contexto `parent`), como sempre (o suporte nela só lê).
+ * O `sessaoId` é o id da família de refresh; a cobertura de cada perfil é conferida no Auth.
+ */
 export function lerResponsavel(h: Cabecalhos): Responsavel {
   const { id, papel, somenteLeitura } = base(h)
-  if (h['x-auth-account-id'] !== undefined || h['x-auth-kids-context'] !== 'parent') {
-    throw new ForbiddenError('Só o responsável muda o tempo do jogo')
+  const negado = () => new ForbiddenError('Só o responsável muda o tempo do jogo')
+  if (h['x-auth-account-id'] !== undefined) throw negado()
+  if (h[REGULAR_SESSION_HEADER] !== undefined) {
+    const portador = guardianSessionFromGatewayHeaders(h)
+    if (portador?.carrier !== 'regular') throw negado()
+    return {
+      contaId: id,
+      equipe: PAPEIS_DA_EQUIPE.has(papel),
+      somenteLeitura,
+      sessaoId: portador.sessionId,
+    }
   }
+  if (h['x-auth-kids-context'] !== 'parent') throw negado()
   return {
     contaId: id,
     equipe: PAPEIS_DA_EQUIPE.has(papel),

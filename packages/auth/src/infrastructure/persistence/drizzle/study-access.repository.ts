@@ -31,7 +31,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from './guardian-authorization.repository'
-import { readCurrentParentSession } from './parent-session-state'
+import { readCurrentParentSession, readGuardianSession } from './parent-session-state'
 import {
   auditLogs,
   familyAccounts,
@@ -759,8 +759,10 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
   ): Promise<boolean> {
     if (claim.kind === 'parent') {
       if (profileId !== null) return false
-      const parent = await readCurrentParentSession(this.db, accountUserId, claim.sessionId, now)
-      return parent !== null && parent.authenticatedAt === claim.authenticatedAt
+      // Valida a claim `kids.parent` de um JWT: só a família adulta do Kids a sustenta. A sessão
+      // regular também porta o responsável, mas nunca empresta validade a uma claim Kids.
+      const parent = await readGuardianSession(this.db, accountUserId, claim.sessionId, now)
+      return parent?.carrier === 'kids_parent' && parent.authenticatedAt === claim.authenticatedAt
     }
     if (!profileId) return false
     const session = await readCurrentStudentSession(this.db, accountUserId, claim.sessionId, now)

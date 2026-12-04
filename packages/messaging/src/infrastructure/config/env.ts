@@ -55,6 +55,9 @@ const EnvSchema = z
     // Token interno injetado pelo gateway nas rotas de envio (S2S), espelhando o
     // padrão do members. Quando AUSENTE/vazio, a checagem é desligada (dev).
     MESSAGING_INTERNAL_TOKEN: optionalSecret('MESSAGING_INTERNAL_TOKEN'),
+    // Fonte qualificada do relatório: consumer HMAC exclusivo no API Gateway.
+    GATEWAY_URL: z.url().optional(),
+    MESSAGING_HMAC_SECRET: optionalSecret('MESSAGING_HMAC_SECRET'),
     AUTH_CONSUMER_ID: z.string().min(1).max(100).default('auth'),
 
     // ── Provedores (opcionais no boot; o worker falha o envio se faltar) ────────

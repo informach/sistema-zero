@@ -38,6 +38,7 @@ import { CreatorJourneyGrid } from '@/components/admin/creator-journey-grid'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { CursosTabs } from '@/components/admin/section-tabs'
 import { StatusBadge, statusLabel } from '@/components/admin/status-badge'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { useConfirm } from '@/components/admin/use-confirm'
@@ -260,6 +261,7 @@ export function CoursesClient({
           </Button>
         }
       />
+      <CursosTabs />
       {canWrite ? null : <ReadOnlyNotice />}
 
       {curriculumState.status !== 'ready' ? (

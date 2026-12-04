@@ -37,6 +37,7 @@ import {
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
+  lessonMaterialDownloads,
   lessonNavigation,
   lessonProgress,
   lessonSectionProgress,
@@ -333,6 +334,10 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
+      // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
+      await tx
+        .delete(lessonMaterialDownloads)
+        .where(inArray(lessonMaterialDownloads.userId, userIds))
       await tx.delete(quizAttempts).where(inArray(quizAttempts.userId, userIds))
       await tx.delete(courseRatings).where(inArray(courseRatings.userId, userIds))
       // Grants have no account column or cascading profile FK. Resolve ownership

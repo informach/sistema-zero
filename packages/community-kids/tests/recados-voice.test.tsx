@@ -14,10 +14,13 @@ const VIEWER = '11111111-1111-4111-8111-111111111111'
 
 const conversa: TeacherThreadView = {
   id: THREAD,
-  userId: VIEWER,
-  accountId: null,
+  subject: { kind: 'learner_profile', profileId: VIEWER },
   audience: 'kids',
-  contextType: 'section_help',
+  workflowStatus: 'waiting_student',
+  lastMessageSequence: 1,
+  studentLastReadAt: null,
+  unread: true,
+  contextType: 'general',
   contextRef: null,
   courseId: null,
   lessonId: null,
@@ -26,7 +29,10 @@ const conversa: TeacherThreadView = {
   createdAt: '2026-10-14T12:00:00.000Z',
   messages: [
     {
-      id: 'm1',
+      id: '77777777-7777-4777-8777-777777777777',
+      authorId: '88888888-8888-4888-8888-888888888888',
+      spoken: false,
+      helpContext: null,
       threadId: THREAD,
       authorRole: 'teacher',
       authorName: 'Helena',
@@ -35,7 +41,7 @@ const conversa: TeacherThreadView = {
     },
   ],
   nextCursor: null,
-} as unknown as TeacherThreadView
+}
 
 afterEach(desinstalarMicrofone)
 
@@ -71,6 +77,10 @@ describe('Recados: responder falando', () => {
     expect(caixa.value).toBe('meu personagem não pula')
     fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }))
     await waitFor(() => expect(enviadas).toHaveLength(1))
-    expect(enviadas[0]).toEqual({ body: 'meu personagem não pula', spoken: true })
+    expect(enviadas[0]).toEqual({
+      id: expect.any(String),
+      body: 'meu personagem não pula',
+      spoken: true,
+    })
   })
 })

@@ -22,6 +22,7 @@ export function createActivityLibrary(input: {
   env: Readonly<{ INTERNAL_API_TOKEN?: string }>
   clock: () => Date
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
+  /** Trava da Publicação (melhoria do admin, Lote 8); ausente = nada muda. */
 }): {
   learner: ActivityLearnerService
   httpDeps: {

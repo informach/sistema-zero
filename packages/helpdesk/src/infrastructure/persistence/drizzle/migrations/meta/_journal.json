@@ -155,6 +155,55 @@
       "when": 1796248078993,
       "tag": "0021_abnormal_veda",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796278861075,
+      "tag": "0022_cute_lady_vermin",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796347581010,
+      "tag": "0023_clean_killmonger",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796359521563,
+      "tag": "0024_team_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796360801319,
+      "tag": "0025_weekly_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796361877358,
+      "tag": "0026_team_hours",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796373266225,
+      "tag": "0027_cool_random",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796373273422,
+      "tag": "0028_team_week_capacity_guards",
+      "breakpoints": true
     }
   ]
 }

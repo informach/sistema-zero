@@ -696,6 +696,7 @@ export function normalizeModerationNote(value?: string | null): string | null {
 
 /** Recurso na fila da equipe (Famílias e Escolas, lote 7). */
 export interface AppealView {
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   targetType: ModeratableTarget
   targetId: string
@@ -730,7 +731,8 @@ function toAppealView(a: AppealRecord): AppealView {
     spaceId: a.spaceId,
     audience: a.spaceAudience,
     authorId: a.authorId,
-    authorAccountId: a.authorAccountId,
+    authorKind: a.authorSubject?.subjectKind ?? 'unknown',
+    authorAccountId: null,
     authorDisplayName: a.authorDisplayName,
     message: a.message,
     status: a.status,

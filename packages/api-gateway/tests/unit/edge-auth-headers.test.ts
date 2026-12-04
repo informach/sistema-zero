@@ -5,6 +5,7 @@ import {
   EDGE_AUTH_HEADERS,
   headerSafeValue,
   injectIdentityHeaders,
+  redactHeaders,
   stripEdgeAuthHeaders,
 } from '../../src/infrastructure/proxy/header-rules'
 import { createResigner } from '../../src/infrastructure/upstream/resign.transformer'
@@ -313,5 +314,114 @@ describe('request-transform stage: credenciais de borda', () => {
       await stage.run(ctx)
       expect(ctx.upstreamHeaders.get('x-internal-token')).toBe(null)
     }
+  })
+})
+
+test('prazo de sessão recebido do navegador é retirado; só o valor resolvido é injetado', () => {
+  const h = new Headers({ 'x-auth-session-expires-at': '2099-01-01T00:00:00.000Z' })
+  injectIdentityHeaders(h, {
+    id: 'account-1',
+    email: 'a@example.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'customer',
+    status: 'active',
+  })
+  expect(h.has('x-auth-session-expires-at')).toBe(false)
+  injectIdentityHeaders(h, {
+    id: 'account-1',
+    email: 'a@example.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'customer',
+    status: 'active',
+    sessionExpiresAt: '2026-12-02T23:00:00.000Z',
+  })
+  expect(h.get('x-auth-session-expires-at')).toBe('2026-12-02T23:00:00.000Z')
+})
+
+describe('hora da autenticação da sessão regular (x-auth-session-auth-time)', () => {
+  const sid = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
+  const account = {
+    id: 'account-1',
+    email: 'a@example.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'customer',
+    status: 'active',
+  }
+
+  test('o valor do navegador é retirado; só o resolvido da claim é injetado, ao lado do SID', () => {
+    const forged = new Headers({ 'x-auth-session-auth-time': '9999999999' })
+    injectIdentityHeaders(forged, { ...account, regularSessionId: sid })
+    expect(forged.get('x-auth-regular-session-id')).toBe(sid)
+    expect(forged.has('x-auth-session-auth-time')).toBe(false)
+
+    const trusted = new Headers({ 'x-auth-session-auth-time': '9999999999' })
+    injectIdentityHeaders(trusted, {
+      ...account,
+      regularSessionId: sid,
+      regularSessionAuthTime: 1_796_300_000,
+    })
+    expect(trusted.get('x-auth-session-auth-time')).toBe('1796300000')
+  })
+
+  test('sem SID regular, ou em sessão Kids/suporte/perfil/desktop, a hora nunca é injetada', () => {
+    for (const patch of [
+      { regularSessionId: undefined },
+      { kidsContext: 'parent' as const, kidsSessionId: sid, kidsAuthTime: 1_796_300_000 },
+      { kidsContext: 'student' as const, kidsSessionId: sid, accountId: 'conta-1' },
+      { impersonatorId: 'admin-9' },
+      { accountId: 'conta-1' },
+      { desktopDeviceId: '2c6a1a52-6d51-4f63-9a3e-0f1e8d0a7b11' },
+    ]) {
+      const headers = new Headers({ 'x-auth-session-auth-time': '9999999999' })
+      injectIdentityHeaders(headers, {
+        ...account,
+        regularSessionId: sid,
+        regularSessionAuthTime: 1_796_300_000,
+        ...patch,
+      })
+      expect(headers.has('x-auth-session-auth-time')).toBe(false)
+      expect(headers.has('x-auth-regular-session-id')).toBe(false)
+    }
+  })
+
+  test('hora que não é inteiro positivo não vira header', () => {
+    for (const regularSessionAuthTime of [0, -5, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      const headers = new Headers()
+      injectIdentityHeaders(headers, { ...account, regularSessionId: sid, regularSessionAuthTime })
+      expect(headers.get('x-auth-regular-session-id')).toBe(sid)
+      expect(headers.has('x-auth-session-auth-time')).toBe(false)
+    }
+  })
+
+  test('etapa de transformação: spoof removido mesmo sem usuário e em passthrough; redigido no log', async () => {
+    for (const upstreamAuth of [undefined, 'passthrough' as const]) {
+      const ctx = makeContext({
+        method: 'POST',
+        body: '{}',
+        headers: {
+          'x-auth-session-auth-time': '9999999999',
+          'x-auth-regular-session-id': sid,
+        },
+      })
+      ctx.route = routeMatch(upstreamAuth ? { upstreamAuth } : {})
+      const stage = createRequestTransformStage({ getTransformers: () => [] })
+      await stage.run(ctx)
+      expect(ctx.upstreamHeaders.get('x-auth-session-auth-time')).toBe(null)
+      expect(ctx.upstreamHeaders.get('x-auth-regular-session-id')).toBe(null)
+    }
+    const ctx = makeContext({
+      method: 'POST',
+      body: '{}',
+      headers: { 'x-auth-session-auth-time': '9999999999' },
+    })
+    ctx.route = routeMatch({})
+    ctx.user = { ...account, regularSessionId: sid, regularSessionAuthTime: 1_796_300_000 }
+    const stage = createRequestTransformStage({ getTransformers: () => [] })
+    await stage.run(ctx)
+    expect(ctx.upstreamHeaders.get('x-auth-session-auth-time')).toBe('1796300000')
+    expect(redactHeaders(ctx.upstreamHeaders)['x-auth-session-auth-time']).toBe('[REDACTED]')
   })
 })

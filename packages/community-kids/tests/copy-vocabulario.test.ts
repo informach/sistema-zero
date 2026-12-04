@@ -10,7 +10,7 @@ import { KIDS_LESSON_COPY } from '../src/lib/lesson-copy'
 import { listarFontes, literaisVisiveis, naoETextoDeTela, varrerCopy } from './helpers/copy-scan'
 
 const pacotes = join(import.meta.dir, '../..')
-const raizes = ['community-kids/src', 'community/src', 'member-shell/src']
+const raizes = ['community-kids/src', 'familia/src', 'member-shell/src']
 
 test('as duas comunidades usam o mesmo contrato e mantêm os dois marcos acessíveis distintos', () => {
   expect(KIDS_LESSON_COPY).toBe(COMMON_LESSON_COPY)

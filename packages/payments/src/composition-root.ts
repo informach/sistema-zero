@@ -1,3 +1,7 @@
+import {
+  BusinessMetricsService,
+  RecordExitReasonService,
+} from './application/business-metrics/business-metrics.service'
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
@@ -45,6 +49,7 @@ import { createLogger, type Logger } from './infrastructure/logging/logger'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { OutboxPoller } from './infrastructure/outbox/outbox-poller'
 import { CachingConsumerRepository } from './infrastructure/persistence/caching-consumer-repository'
+import { DrizzleBusinessMetricsRepository } from './infrastructure/persistence/drizzle/business-metrics.repository'
 import { PG_CHANNELS } from './infrastructure/persistence/drizzle/channels'
 import { DrizzleConsumerRepository } from './infrastructure/persistence/drizzle/consumer.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
@@ -496,8 +501,13 @@ export function createApplication(env: Env): Application {
     return { ready: checks.db === 'ok' && efiWarmupSettled, checks }
   }
 
+  // Melhoria do admin, Lote 12: leituras de negócio, contas de teste e o motivo da saída.
+  const businessMetricsRepository = new DrizzleBusinessMetricsRepository(db)
+
   // Borda HTTP
   const server = createServer({
+    businessMetrics: new BusinessMetricsService(businessMetricsRepository),
+    recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
     recoveryPolicy,
     env,

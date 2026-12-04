@@ -8,12 +8,8 @@ import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzlePensaProjectRepository } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { seedLegacyConversationControlFixture } from './conversation-control-fixture'
-import {
-  kidsJourneyTestTarget,
-  OwnedKidsJourneyTestWork,
-  openKidsJourneyTestDatabase,
-} from './kids-journey-database'
+import { kidsJourneyTestTarget, OwnedKidsJourneyTestWork } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = process.env.KIDS_JOURNEY_PURGE_TEST_DATABASE_URL
 if (target !== undefined) kidsJourneyTestTarget(target) // Invalid explicit targets fail, never skip/fallback.
@@ -29,17 +25,8 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     () =>
       ownedWork.track(async () => {
         // Additive real migration history in an explicit owned DB. Never DROP, FORCE or port fallback.
-        conn = await openKidsJourneyTestDatabase(target!)
-        // One initial owned reset belongs to bootstrap. Every case uses new account/profile UUIDs;
-        // all subsequent checks are owner-scoped, and no singleton/configuration is reused.
-        const tables = await conn.sql<{ name: string }[]>`
-      select format('%I.%I', schemaname, tablename) as name
-      from pg_tables where schemaname = 'members'
-    `
-        await conn.sql.unsafe(
-          `truncate table ${tables.map((table) => table.name).join(', ')} cascade`,
-        )
-        await seedLegacyConversationControlFixture(conn)
+        conn = await openOwnedKidsJourneyTestDatabase(target!)
+        // Every suite starts from real migration seeds in its own GUID; cases use new identities.
       }),
     60_000,
   )
@@ -77,6 +64,10 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     await conn.sql`insert into members.lesson_section_progress
       (user_id, account_id, lesson_id, section_id, revision)
       values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision')`
+    // Saúde do curso (Lote 11 da melhoria do admin): quem baixou o material também sai.
+    await conn.sql`insert into members.lesson_material_downloads
+      (lesson_id, course_id, attachment_id, user_id, first_at, last_at)
+      values (${lessonId}, ${courseId}, ${randomUUID()}, ${profileId}, now(), now())`
   }
 
   test('remove dados de todas as tabelas pessoais, inclusive as adicionadas recentemente', async () => {
@@ -173,6 +164,7 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       'renewal_reminders_sent',
       'adult_journey_grants',
       'adult_journey_reached',
+      'lesson_material_downloads',
     ]
     for (const table of tables) {
       const rows = await conn.sql.unsafe<{ count: number }[]>(

@@ -1,0 +1,746 @@
+import { randomUUID } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import type { SectionProjectLiveContext } from '@sistemazero/core/learning'
+import { playbackLessonStructure } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type LearningShowcaseRequest,
+  LearningShowcaseRequestSchema,
+  type LearningShowcaseSource,
+  LearningShowcaseSourceSchema,
+} from '@sistemazero/core/learning-identity'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  type StudioLessonRuntimeRequest,
+  StudioLessonRuntimeRequestSchema,
+} from '@sistemazero/core/studio/runtime-authorization'
+import {
+  LessonNotFoundError,
+  submissionBlockNotFoundError,
+} from '../../domain/course/course.errors'
+import type { SubmissionBlockKind } from '../../domain/course/lesson-block'
+import { hasComingSoonBlock } from '../../domain/course/lesson-block'
+import type { QuizAnswers } from '../../domain/course/quiz'
+import { deterministicSourceId } from '../../domain/gamification/source-id'
+import type { LearningProgressInput } from '../../domain/learning/activity-preparation'
+import { captureLearningEventLifecycle } from '../../domain/learning/learning-event-lifecycle'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
+import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
+import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
+import type { LearningLessonAssetsReader } from '../../domain/ports/learning-lesson-assets-reader.port'
+import type { LearningRepository } from '../../domain/ports/learning-repository.port'
+import type { LearningStudioConfirmation } from '../../domain/ports/learning-studio-binding-repository.port'
+import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
+import { computeProgress } from '../../domain/progress/progress'
+import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
+import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
+import {
+  buildLessonBaseView,
+  decorateLessonDetailView,
+} from '../get-lesson/lesson-detail-projection'
+import { assertLessonUnlockedFromState, usesSequentialLock } from '../lesson-locking/lesson-locking'
+import { toCourseProgressView, toGamificationDeltaView } from '../mappers/views'
+import { AuthorizeLessonRuntimeService } from '../studio/authorize-lesson-runtime.service'
+import type { SubmitStudioProjectOptions } from '../submit-studio-project/submit-studio-project.service'
+import type { LearnerActivityService } from './learner-activity.service'
+import type { LearnerLessonStateService } from './learner-lesson-state.service'
+import type { LearnerLessonViewService } from './learner-lesson-view.service'
+import type { LearnerProjectCheckService } from './learner-project-check.service'
+import type { LearnerQuizService } from './learner-quiz.service'
+import type { LearnerSectionProgressionService } from './learner-section-progression.service'
+import type { LearnerStudioBindingService } from './learner-studio-binding.service'
+import type { LearnerSubmissionInput, LearnerSubmissionService } from './learner-submission.service'
+import type {
+  LearningExecutionRequest,
+  LearningLessonExecutionAuthorization,
+} from './learning-execution-request'
+import type {
+  AuthorizedLearningLesson,
+  LearningLessonAuthorization,
+} from './learning-lesson-authorization'
+
+export type { LearningExecutionRequest } from './learning-execution-request'
+
+import type { SectionProgressionService } from './section-progression.service'
+
+/** Public lesson operations over native subject repositories. No legacy writer or owner fallback. */
+export class LearningExecutionService implements LearningLessonExecutionAuthorization {
+  constructor(
+    private readonly deps: {
+      authorization: Pick<LearningLessonAuthorization, 'lesson'>
+      sections: LearnerSectionProgressionService
+      activities: LearnerActivityService
+      view: LearnerLessonViewService
+      states: LearnerLessonStateService
+      quizzes: LearnerQuizService
+      progress: LearningCourseProgressReader
+      content: Pick<LearningRepository, 'getStructure'>
+      conversations: Pick<LearningConversationRepository, 'post'>
+      projects: Pick<LearnerProjectCheckService, 'check'>
+      projectWarmup: Pick<SectionProgressionService, 'warmProjectCheck'>
+      submissions: Pick<LearningSubmissionRepository, 'find'>
+      assets: LearningLessonAssetsReader
+      lifecycle: LearningEventDeliveryLifecycleSource
+      runtimePolicy?: StudioRuntimePolicy
+      bindings: LearnerStudioBindingService
+      submissionDelivery: Pick<LearnerSubmissionService, 'execute'>
+
+      clock: () => Date
+      id?: () => string
+    },
+  ) {}
+
+  /** Composição interna de entregas; não é DTO nem uma autorização transferível ao navegador. */
+  authorizeLesson(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    action: 'read' | 'continue' | 'execute' = 'read',
+    expectedCourseSlug?: string,
+  ): Promise<AuthorizedLearningLesson> {
+    return this.authorize(request, lessonId, action, expectedCourseSlug)
+  }
+
+  submit(
+    request: LearningExecutionRequest,
+    input: LearnerSubmissionInput,
+    options: Pick<SubmitStudioProjectOptions, 'signal' | 'gallery' | 'pintaDocument'> = {},
+  ) {
+    const { project, ...metadata } = input
+    const captured = { ...structuredClone(metadata), project: copyStudioProjectJson(project) }
+    return this.deps.submissionDelivery.execute(
+      () => this.authorize(request, captured.lessonId, 'execute'),
+      captured,
+      options,
+    )
+  }
+
+  async carryover(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+    kind: 'studio' | 'pinta' = 'studio',
+  ) {
+    const blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId)
+    if (scope.privileged) {
+      scope.assertCurrent()
+      return { project: null }
+    }
+    const { facts } = await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId),
+      result = await this.deps.assets.carryover(
+        scope.context,
+        { lessonId: scope.lesson.id, blockId, publication: facts.publication },
+        kind,
+      )
+    scope.assertCurrent()
+    return result
+  }
+
+  async artSlots(request: LearningExecutionRequest, lessonId: string, blockInput: string) {
+    const blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId)
+    if (scope.privileged) {
+      scope.assertCurrent()
+      return { slots: [] }
+    }
+    const { facts } = await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId),
+      result = await this.deps.assets.artSlots(scope.context, {
+        lessonId: scope.lesson.id,
+        blockId,
+        publication: facts.publication,
+      })
+    scope.assertCurrent()
+    return result
+  }
+
+  async showcase(request: LearningExecutionRequest, lessonId: string, blockInput: string) {
+    return (await this.showcaseRead(request, lessonId, blockInput)).payload
+  }
+
+  async showcaseSource(
+    request: LearningExecutionRequest,
+    input: LearningShowcaseRequest,
+  ): Promise<LearningShowcaseSource> {
+    const command = LearningShowcaseRequestSchema.parse(input),
+      { scope, payload } = await this.showcaseRead(request, command.lessonId, command.blockId),
+      context = scope.context,
+      actor = command.actor,
+      window = context.executionWindow
+    if (
+      !window ||
+      (actor.kind === 'learner_profile'
+        ? context.kind !== 'learner_profile' ||
+          canonicalJson(actor.actor) !== canonicalJson(context.scope.actor)
+        : context.kind !== 'adult_account' ||
+          actor.accountId !== context.accountId ||
+          actor.sessionId !== request.actor.regularSessionId)
+    )
+      throw new LearningIdentityUnavailableError()
+    let deadline = Math.min(Date.parse(window.validUntil), Date.parse(actor.sessionExpiresAt))
+    if (scope.assertCurrent() >= deadline) throw new LearningIdentityUnavailableError()
+    const lifecycleRequest = {
+        purpose: 'learning_event_delivery_lifecycle' as const,
+        operationId: this.deps.id?.() ?? randomUUID(),
+        subjects: [
+          context.kind === 'adult_account'
+            ? { kind: 'adult_account' as const, accountId: context.accountId }
+            : { kind: 'learner_profile' as const, profileId: context.scope.identity.profileId },
+        ],
+      },
+      lifecycle = captureLearningEventLifecycle(
+        await this.deps.lifecycle.read(lifecycleRequest),
+        lifecycleRequest,
+        this.deps.clock,
+      ),
+      record = lifecycle.facts.records[0]
+    let learnerProfileCreatedAt: string | null = null
+    if (context.kind === 'learner_profile') {
+      if (
+        record?.kind !== 'learner_profile' ||
+        !record.profile ||
+        record.profile.profileId !== context.scope.identity.profileId ||
+        record.profile.creatorAccountSnapshotId !==
+          context.scope.identity.creatorAccountSnapshotId ||
+        record.profile.status !== 'active' ||
+        record.profile.admissionState !== 'ready' ||
+        (record.profile.custody?.kind === 'family_account'
+          ? record.profile.custody.familyId
+          : null) !== context.scope.verifiedActor.familyId
+      )
+        throw new LearningIdentityUnavailableError()
+      learnerProfileCreatedAt = record.profile.createdAt
+    } else if (
+      record?.kind !== 'adult_account' ||
+      record.accountId !== context.accountId ||
+      !record.account?.active
+    )
+      throw new LearningIdentityUnavailableError()
+    deadline = Math.min(deadline, Date.parse(lifecycle.facts.validUntil))
+    lifecycle.assertCurrent()
+    if (scope.assertCurrent() >= deadline) throw new LearningIdentityUnavailableError()
+    const result = LearningShowcaseSourceSchema.parse({
+      learnerProfileCreatedAt,
+      request: command,
+      identity:
+        context.kind === 'adult_account'
+          ? { kind: context.kind, accountId: context.accountId }
+          : context.scope.identity,
+      checkedAt: window.checkedAt,
+      validUntil: new Date(deadline).toISOString(),
+      payload,
+    })
+    if (scope.assertCurrent() >= deadline) throw new LearningIdentityUnavailableError()
+    return result
+  }
+
+  private async showcaseRead(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+  ) {
+    const blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId)
+    if (scope.privileged || hasComingSoonBlock(scope.lesson.blocks)) {
+      scope.assertCurrent()
+      return {
+        scope,
+        payload: {
+          eligible: false,
+          title: '',
+          summary: '',
+          defaultCoverUrl: null,
+          chain: null,
+          courseId: scope.course.id,
+          audience: scope.course.audience,
+        },
+      }
+    }
+    const { facts } = await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId),
+      result = await this.deps.assets.showcase(scope.context, {
+        lessonId: scope.lesson.id,
+        blockId,
+        publication: facts.publication,
+      })
+    scope.assertCurrent()
+    return { scope, payload: result }
+  }
+
+  async lessonRuntime(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+    audience: 'kids' | 'adult',
+    input: StudioLessonRuntimeRequest,
+  ) {
+    const command = StudioLessonRuntimeRequestSchema.parse({
+        ...input,
+        subject: copyStudioProjectJson(input.subject),
+      }),
+      blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId, 'execute')
+    if (scope.privileged) throw new ForbiddenError('A prévia da equipe não executa como aluno.')
+    if (scope.course.audience !== audience) throw new LessonNotFoundError()
+    const baseline = await this.deps.bindings.open(scope.context, scope.lesson, blockId),
+      runtime = new AuthorizeLessonRuntimeService(
+        { execute: async () => baseline },
+        this.deps.runtimePolicy,
+        () => this.deps.clock().getTime(),
+      ),
+      result = await runtime.execute(
+        { ...request.actor, audience, readOnly: false },
+        { lessonId: scope.lesson.id, blockId },
+        command,
+      )
+    scope.assertCurrent()
+    return result
+  }
+
+  async pintaModel(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+    signal?: AbortSignal,
+  ) {
+    const blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId)
+    signal?.throwIfAborted()
+    if (hasComingSoonBlock(scope.lesson.blocks)) throw new LessonNotFoundError()
+    if (!scope.privileged)
+      await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId, false, { signal })
+    const block = scope.lesson.blocks.find((item) => item.id === blockId),
+      model = PintaLessonModelSchema.safeParse(
+        block?.content.kind === 'pinta' ? block.content.initialAsset : null,
+      )
+    if (!model.success) throw new LessonNotFoundError('Esta atividade não tem um modelo completo.')
+    scope.assertCurrent()
+    signal?.throwIfAborted()
+    return { model: model.data }
+  }
+
+  async ownSubmission(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+    kind: SubmissionBlockKind = 'studio',
+  ) {
+    const blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId),
+      block = scope.lesson.blocks.find((item) => item.id === blockId)
+    if (!scope.privileged)
+      await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId)
+    if (block?.content.kind !== kind) throw submissionBlockNotFoundError(kind)
+    const submission = scope.privileged
+      ? null
+      : await this.deps.submissions.find(scope.context, scope.lesson.id, blockId)
+    scope.assertCurrent()
+    return { project: submission?.project ?? null }
+  }
+
+  async studioContext(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockInput: string,
+    audience: 'kids' | 'adult',
+    confirmation?: LearningStudioConfirmation,
+  ) {
+    const captured = confirmation ? structuredClone(confirmation) : undefined,
+      blockId = IdentityUuidSchema.parse(blockInput),
+      scope = await this.authorize(request, lessonId, 'execute'),
+      block = scope.lesson.blocks.find((item) => item.id === blockId)
+    if (scope.course.audience !== audience || block?.content.kind !== 'studio')
+      throw new LessonNotFoundError()
+    if (scope.privileged) {
+      if (captured) throw new ForbiddenError('A prévia da equipe não vincula projeto de aluno.')
+      scope.assertCurrent()
+      return {
+        ...studioLessonBaseline({
+          blockId,
+          lessonId: scope.lesson.id,
+          courseId: scope.course.id,
+          configuration: block.content,
+        }),
+        bound: false,
+        readOnly: true,
+      }
+    }
+    const result = await this.deps.bindings.open(scope.context, scope.lesson, blockId, captured)
+    scope.assertCurrent()
+    return result
+  }
+
+  projectCheck(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    sectionId: string,
+    revision: string,
+    project: unknown,
+    options: { signal?: AbortSignal; liveContext?: SectionProjectLiveContext },
+  ) {
+    return this.deps.projects.check(
+      () => this.authorize(request, lessonId, 'execute'),
+      sectionId,
+      revision,
+      project,
+      options,
+    )
+  }
+
+  async warmProject(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    sectionId: string,
+    revision: string,
+    signal?: AbortSignal,
+  ) {
+    const scope = await this.authorize(request, lessonId, 'execute')
+    signal?.throwIfAborted()
+    if (!scope.privileged)
+      await this.deps.sections.assertSection(scope.context, scope.lesson, sectionId, { signal })
+    const owner =
+        scope.context.kind === 'adult_account'
+          ? { userId: scope.context.accountId, accountId: scope.context.accountId }
+          : {
+              userId: scope.context.scope.identity.profileId,
+              accountId: scope.context.scope.identity.creatorAccountSnapshotId,
+            },
+      result = await this.deps.projectWarmup.warmProjectCheck(
+        owner,
+        scope.lesson,
+        sectionId,
+        revision,
+      )
+    scope.assertCurrent()
+    return result
+  }
+
+  async checkAction(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    sectionId: string,
+    commandInput: { revision: string; operationId: string },
+  ) {
+    const command = {
+        id: IdentityUuidSchema.parse(commandInput.operationId),
+        sectionId: IdentityUuidSchema.parse(sectionId),
+        revision: commandInput.revision,
+      },
+      scope = await this.authorize(request, lessonId, 'execute')
+    if (scope.privileged) throw new ForbiddenError('A prévia da equipe não registra ação do aluno.')
+    const result = await this.deps.sections.checkAction(scope.context, scope.lesson, command)
+    scope.assertCurrent()
+    return result
+  }
+
+  /** Server-only origin inspection for routed help. Does not post, settle or invent a learner. */
+  async helpOrigin(request: LearningExecutionRequest, lessonId: string, sectionId: string) {
+    const sectionKey = IdentityUuidSchema.parse(sectionId),
+      scope = await this.authorize(request, lessonId, 'read')
+    if (scope.privileged) throw new ForbiddenError('A prévia da equipe não pede ajuda como aluno.')
+    const { facts, sectionProgress } = await this.deps.sections.assertSection(
+        scope.context,
+        scope.lesson,
+        sectionKey,
+      ),
+      section = facts.structure.sections.find((item) => item.id === sectionKey)
+    if (!section) throw new LessonNotFoundError('Seção não encontrada')
+    scope.assertCurrent()
+    return {
+      audience: scope.course.audience,
+      courseId: scope.course.id,
+      lessonId: scope.lesson.id,
+      title: `${scope.lesson.title} · ${section.title}`.slice(0, 300),
+      helpContext: {
+        courseSlug: scope.course.slug,
+        lessonId: scope.lesson.id,
+        sectionId: sectionKey,
+        sectionTitle: section.title,
+        revision: sectionProgress?.revision ?? null,
+        pending: sectionProgress?.sections.find((item) => item.id === sectionKey)?.pending ?? [],
+      },
+      context: scope.context,
+      assertCurrent: scope.assertCurrent,
+    }
+  }
+
+  async help(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    sectionId: string,
+    bodyInput: string,
+    options: { requestId?: string; spoken?: boolean; videoSecond?: number } = {},
+  ) {
+    const captured = { body: bodyInput, ...options },
+      id = captured.requestId
+        ? deterministicSourceId(
+            '899563d8-62ce-4e0c-8c59-40da6e90d047',
+            `${request.actor.userId}:${lessonId}:${sectionId}:${captured.requestId}`,
+          )
+        : (this.deps.id ?? randomUUID)(),
+      sectionKey = IdentityUuidSchema.parse(sectionId),
+      scope = await this.authorize(request, lessonId, 'continue')
+    if (scope.context.kind === 'learner_profile')
+      throw new ForbiddenError('O pedido de ajuda da criança passa pelo "Preciso de ajuda".')
+    if (scope.privileged) throw new ForbiddenError('A prévia da equipe não envia ajuda como aluno.')
+    const { facts, sectionProgress } = await this.deps.sections.assertSection(
+        scope.context,
+        scope.lesson,
+        sectionKey,
+      ),
+      section = facts.structure.sections.find((item) => item.id === sectionKey)
+    if (!section) throw new LessonNotFoundError('Seção não encontrada')
+    const result = await this.deps.conversations.post(
+      scope.context,
+      { audience: scope.course.audience, scopeKey: 'profile' },
+      {
+        id,
+        target: {
+          kind: 'context',
+          contextType: 'lesson_section',
+          contextRef: `${scope.lesson.id}:${sectionKey}`,
+        },
+        body: captured.body,
+        spoken: captured.spoken === true,
+        authorName: null,
+        helpContext: {
+          courseSlug: scope.course.slug,
+          lessonId: scope.lesson.id,
+          sectionId: sectionKey,
+          sectionTitle: section.title,
+          revision: sectionProgress?.revision ?? null,
+          pending: sectionProgress?.sections.find((item) => item.id === sectionKey)?.pending ?? [],
+        },
+        // O minuto do vídeo em que a pessoa ficou com dúvida (a triagem agrupa por ele). Só entra
+        // quando veio: um pedido gravado antes do minuto existir continua igual na repetição.
+        ...(captured.videoSecond !== undefined ? { videoSecond: captured.videoSecond } : {}),
+      },
+      {
+        courseId: scope.course.id,
+        lessonId: scope.lesson.id,
+        title: `${scope.lesson.title} · ${section.title}`.slice(0, 300),
+      },
+    )
+    scope.assertCurrent()
+    return { threadId: result.conversationId }
+  }
+
+  private async authorize(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    action: 'read' | 'continue' | 'execute' = 'read',
+    expectedCourseSlug?: string,
+  ) {
+    const scope = await this.deps.authorization.lesson(
+      request.actor,
+      request.storage,
+      lessonId,
+      action,
+      expectedCourseSlug,
+    )
+    if (!scope.privileged && usesSequentialLock(scope.course)) {
+      const progress = await this.deps.progress.read(scope.context, scope.course.id)
+      assertLessonUnlockedFromState(
+        scope.course,
+        scope.lesson.id,
+        {
+          completedLessonIds: progress.completedLessonIds,
+          orderedPublishedLessonIds: progress.modules.flatMap((module) =>
+            module.lessons.map((lesson) => lesson.id),
+          ),
+        },
+        false,
+      )
+    }
+    scope.assertCurrent()
+    return scope
+  }
+
+  async open(
+    request: LearningExecutionRequest,
+    courseSlug: string,
+    lessonId: string,
+    audience?: 'kids' | 'adult',
+  ) {
+    const scope = await this.authorize(request, lessonId, 'read', courseSlug)
+    if (scope.course.slug !== courseSlug || (audience && scope.course.audience !== audience))
+      throw new LessonNotFoundError()
+    if (scope.privileged) {
+      // Staff preview is content only. Never read child facts with the staff account's UUID.
+      const structure = playbackLessonStructure(
+        scope.lesson,
+        await this.deps.content.getStructure(lessonId),
+      )
+      const view = buildLessonBaseView({
+        lesson: scope.lesson,
+        course: scope.course,
+        completed: false,
+        positionSeconds: null,
+        summaries: new Map(),
+        studioSummaries: new Map(),
+        now: this.deps.clock(),
+        privileged: true,
+      })
+      const result = decorateLessonDetailView({
+        view: { ...view, commerceAccessSource: null },
+        lesson: scope.lesson,
+        course: scope.course,
+        completed: false,
+        structure: { ...structure, progress: { sectionId: null, blocks: [] } },
+        sectionProgress: undefined,
+        accessible: null,
+        certificateIssued: false,
+        privileged: true,
+      })
+      scope.assertCurrent()
+      return result
+    }
+    const result = {
+      ...(await this.deps.view.read(scope.context, scope.lesson)),
+      commerceAccessSource: scope.commerceAccessSource,
+    }
+    scope.assertCurrent()
+    return result
+  }
+
+  async complete(request: LearningExecutionRequest, lessonId: string) {
+    const scope = await this.authorize(request, lessonId, 'continue')
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não registra conclusão do aluno.')
+    const completion = await this.deps.states.complete(scope.context, scope.lesson)
+    const progress = await this.deps.progress.read(scope.context, scope.course.id),
+      gamification = completion.award ? toGamificationDeltaView(completion.award) : null,
+      showcaseBlock = scope.lesson.blocks.find(
+        (block) => block.content.kind === 'studio' && block.content.showcase?.enabled === true,
+      ),
+      showcase =
+        showcaseBlock?.content.kind === 'studio'
+          ? {
+              blockId: showcaseBlock.id,
+              title: showcaseBlock.content.showcase?.title?.trim() || scope.lesson.title,
+            }
+          : null
+    scope.assertCurrent()
+    return {
+      ...toCourseProgressView(
+        computeProgress(progress.completedLessons, progress.totalLessons),
+        progress.lastCompletedAt,
+      ),
+      gamification: gamification
+        ? { ...gamification, unitCompleted: completion.unitCompleted }
+        : null,
+      showcase,
+    }
+  }
+
+  async position(
+    request: LearningExecutionRequest,
+    courseSlug: string,
+    lessonId: string,
+    seconds: number,
+  ) {
+    const scope = await this.authorize(request, lessonId, 'continue', courseSlug)
+    if (scope.course.slug !== courseSlug) throw new LessonNotFoundError()
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não grava a retomada do aluno.')
+    const result = await this.deps.states.savePosition(scope.context, scope.lesson, seconds)
+    scope.assertCurrent()
+    return result
+  }
+
+  async quiz(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockId: string,
+    answers: QuizAnswers,
+    operationId: string,
+    revision: string,
+    questionId?: string,
+  ) {
+    const captured = structuredClone(answers),
+      id = IdentityUuidSchema.parse(operationId),
+      scope = await this.authorize(request, lessonId, 'execute'),
+      block = scope.lesson.blocks.find((item) => item.id === IdentityUuidSchema.parse(blockId))
+    if (!block?.contentRevision) {
+      await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId)
+      throw new LessonNotFoundError()
+    }
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não registra tentativa do aluno.')
+    const result = await this.deps.quizzes.check(scope.context, scope.lesson, blockId, {
+        id,
+        revision,
+        answers: captured,
+        ...(questionId === undefined ? {} : { questionId }),
+      }),
+      gamification =
+        result.state !== 'observation' && result.award
+          ? toGamificationDeltaView(result.award)
+          : null
+    scope.assertCurrent()
+    return {
+      score: result.score,
+      passed: result.passed,
+      passingScore: result.passingScore,
+      attemptsCount: result.attemptsCount,
+      retryAvailableAt: result.retryAvailableAt,
+      questions: result.questions,
+      gamification,
+    }
+  }
+
+  async navigate(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    sectionId: string,
+    opening = false,
+  ) {
+    const scope = await this.authorize(request, lessonId, 'continue')
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não grava navegação do aluno.')
+    const result = await this.deps.activities.navigate(
+      scope.context,
+      scope.lesson,
+      sectionId,
+      opening,
+    )
+    scope.assertCurrent()
+    return result
+  }
+
+  async save(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockId: string,
+    command: LearningProgressInput,
+  ) {
+    const captured = structuredClone(command)
+    const scope = await this.authorize(request, lessonId, 'execute')
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não grava progresso do aluno.')
+    const result = await this.deps.activities.save(scope.context, scope.lesson, blockId, captured)
+    scope.assertCurrent()
+    return result
+  }
+
+  async attempt(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    blockId: string,
+    command: Omit<LearningProgressInput, 'positionSeconds'> & { id: string },
+  ) {
+    const captured = structuredClone(command)
+    const scope = await this.authorize(request, lessonId, 'execute')
+    if (scope.privileged)
+      throw new ForbiddenError('A prévia da equipe não grava tentativa do aluno.')
+    const result = await this.deps.activities.attempt(
+      scope.context,
+      scope.lesson,
+      blockId,
+      captured,
+    )
+    scope.assertCurrent()
+    return result
+  }
+}

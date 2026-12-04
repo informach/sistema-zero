@@ -54,7 +54,7 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 | [`@sistemazero/members`](packages/members) | 3004 | Área de membros: matrícula/entitlement + cursos/aulas (blocos polimórficos) + progresso — DDD/Hexagonal |
 | [`@sistemazero/admin`](packages/admin) | 3005 | Painel admin (Next.js 16, BFF via gateway): catálogo, usuários, pagamentos, membros |
 | [`@sistemazero/messaging`](packages/messaging) | 3006 | Mensageria transacional: e-mail (SendGrid) + WhatsApp (Evolution), templates no banco — DDD/Hexagonal |
-| [`@sistemazero/community`](packages/community) | 3007 | Área do aluno (Next.js 16, BFF via gateway): login (senha/OTP), cursos/player, catálogo "todos os cursos", materiais c/ marca d'água do aluno, perfil c/ foto, compras |
+| [`@sistemazero/familia`](packages/familia) | 3007 | Área do aluno (Next.js 16, BFF via gateway): login (senha/OTP), cursos/player, catálogo "todos os cursos", materiais c/ marca d'água do aluno, perfil c/ foto, compras |
 | [`@sistemazero/community-kids`](packages/community-kids) | 3008 | Área do aluno infantil (Next.js 16, BFF via gateway): redesign Duolingo + gamificação (XP/streak/badges/ranking) |
 | [`@sistemazero/fiscal`](packages/fiscal) | 3009 | Emissão automática de NFS-e pós-garantia (Efí/prefeitura) — DDD/Hexagonal |
 | [`@sistemazero/hub`](packages/hub) | 3010 | Comunidade em fórum: servidores/canais/tópicos/comentários + reações + moderação — DDD/Hexagonal |
@@ -184,9 +184,9 @@ Aceita subconjunto (`bun run dev:up auth payments`). Só para ambiente local.
 | Comando | O quê |
 |---|---|
 | `bun run dev:up` / `dev:down` / `dev:restart` / `dev:status` / `dev:logs <svc>` | orquestrador de dev (sobe/para/reinicia tudo em background) |
-| `bun run dev:gateway` / `dev:payments` / `dev:auth` / `dev:catalog` / `dev:members` / `dev:messaging` / `dev:funnel` / `dev:admin` / `dev:community` | sobe cada serviço |
-| `bun run test:gateway` / `test:payments` / `test:auth` / `test:catalog` / `test:members` / `test:messaging` / `test:funnel` / `test:community` | testes por serviço |
-| `bun run build:admin` / `build:community` / `build:funnel` · `typecheck:admin` / `typecheck:community` | build/typecheck dos frontends |
+| `bun run dev:gateway` / `dev:payments` / `dev:auth` / `dev:catalog` / `dev:members` / `dev:messaging` / `dev:funnel` / `dev:admin` / `dev:familia` | sobe cada serviço |
+| `bun run test:gateway` / `test:payments` / `test:auth` / `test:catalog` / `test:members` / `test:messaging` / `test:funnel` / `test:familia` | testes por serviço |
+| `bun run build:admin` / `build:familia` / `build:funnel` · `typecheck:admin` / `typecheck:familia` | build/typecheck dos frontends |
 | `bun run db:auth:migrate` / `db:funnel:migrate` / `db:catalog:migrate` / `db:members:migrate` / `db:messaging:migrate` / `db:catalog:seed` | migrations + seed do catálogo (atalhos) |
 | `bun run check` / `check:fix` | Biome (lint + format) no monorepo |
 

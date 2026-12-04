@@ -80,6 +80,8 @@ beforeEach(() => {
       kind: 'image',
       originalName: 'Meu desenho',
       sizeBytes: 42,
+      checkedAt: new Date().toISOString(),
+      validUntil: new Date(Date.now() + 2000).toISOString(),
     },
   }
   pendingArgs = null

@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, TooManyRequestsError, UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
+import { guardianSessionFromClaims } from '../../domain/guardian-session/guardian-session-carrier'
 import type { GuardianAuthorizationRepository } from '../../domain/ports/guardian-authorization-repository.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type {
@@ -199,10 +200,9 @@ export class StudyAccessService {
    * autenticado há pouco: com o cookie do aparelho uma criança apagava o acesso dos irmãos.
    */
   async forgetDevice(claims: AccessTokenClaims, deviceToken: string) {
-    const account = requireParent(claims)
-    if (claims.kids?.kind !== 'parent') throw new StudyAccessRequiredError()
+    const parent = requireParent(claims)
     await this.repository.forgetAsParent(
-      { userId: account, sessionId: claims.kids.sessionId },
+      { userId: parent.userId, sessionId: parent.sessionId },
       deviceHash(deviceToken),
     )
   }
@@ -243,10 +243,9 @@ export class StudyAccessService {
   }
 
   private async requireProfile(claims: AccessTokenClaims, profileId: string, recent = true) {
-    const account = requireParent(claims, recent)
-    if (claims.kids?.kind !== 'parent') throw new StudyAccessRequiredError()
+    const parent = requireParent(claims, recent)
     const request = GuardianAuthorizationRequestSchema.parse({
-      actor: { userId: account, sessionId: claims.kids.sessionId },
+      actor: { userId: parent.userId, sessionId: parent.sessionId },
       profileId,
       permission: 'organize_activities',
     })
@@ -280,12 +279,17 @@ function assertCurrent(validUntil: string) {
   if (Date.parse(validUntil) <= Date.now()) throw new StudyAuthorityUnavailableError()
 }
 
-function requireParent(claims: AccessTokenClaims, recent = true): string {
-  if (claims.kids?.kind !== 'parent' || claims.pfl || claims.act)
-    throw new ForbiddenError('Entre como responsável.')
-  if (recent && !isRecentParentAuth(claims.kids.authenticatedAt))
+/**
+ * O responsável do token: a sessão adulta do Kids ou a sessão regular própria (o portador
+ * único de `guardianSessionFromClaims`). Perfil, suporte, aluno e desktop nunca passam. A
+ * hora do token é só o primeiro filtro: o repositório relê a sessão e a recência no banco.
+ */
+function requireParent(claims: AccessTokenClaims, recent = true) {
+  const session = guardianSessionFromClaims(claims)
+  if (!session) throw new ForbiddenError('Entre como responsável.')
+  if (recent && !isRecentParentAuth(session.authenticatedAt))
     throw new ParentReauthenticationRequiredError()
-  return claims.sub
+  return { userId: claims.sub, sessionId: session.sessionId }
 }
 
 function deviceHash(token: string): string {

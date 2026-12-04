@@ -6,11 +6,13 @@ type Owner = { userId: string; accountId: string; audience: 'kids' | 'adult' }
 export async function listCreatorCourseGrants(
   db: Pick<Database, 'select'>,
   owners: readonly Owner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<Map<string, string[]>> {
   if (!owners.length) return new Map()
   const audience = owners[0]!.audience
   if (owners.some((owner) => owner.audience !== audience))
     throw new Error('Read one audience per snapshot.')
+  await beforeSql()
   const rows = await db
     .select()
     .from(creatorJourneyCourseGrants)
@@ -41,8 +43,10 @@ export async function saveCreatorCourseGrants(
   owner: Owner,
   policyVersion: number,
   courseIds: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<void> {
   if (!courseIds.length) return
+  await beforeSql()
   await tx
     .insert(creatorJourneyCourseGrants)
     .values(

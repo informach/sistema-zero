@@ -7,11 +7,15 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import { z } from 'zod'
 import type { ConsentService } from '../../../application/consents/consent.service'
-import { resolveGatewayActor, resolveGatewayKidsContext } from '../auth'
+import {
+  resolveGatewayActor,
+  resolveGatewayGuardianSession,
+  resolveGatewayKidsContext,
+} from '../auth'
 import { requireInternalToken } from '../internal-auth'
 
 type ConsentHttpActor =
@@ -20,6 +24,7 @@ type ConsentHttpActor =
 
 /**
  * Sessão e guarda atuais são verificadas pelo repositório; nenhuma autoria vem do body.
+ * O responsável chega pela sessão adulta do Kids ou pela sessão regular própria.
  * O suporte (impersonação sem contexto Kids) só lê, recusa ou retira: nunca autoriza.
  */
 export function parentConsentsRoutes(deps: {
@@ -41,7 +46,8 @@ export function parentConsentsRoutes(deps: {
         resolveGatewayKidsContext(headers) ||
         headers['x-auth-account-id'] ||
         headers['x-auth-desktop-device-id'] ||
-        headers[KIDS_IDENTITY_HEADERS.sessionId]
+        headers[KIDS_IDENTITY_HEADERS.sessionId] ||
+        headers[REGULAR_SESSION_HEADER]
       )
         throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
       const user = IdentityUuidSchema.safeParse(account.id),
@@ -50,16 +56,11 @@ export function parentConsentsRoutes(deps: {
         throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
       return { kind: 'support', userId: user.data, impersonatorUserId: operator.data }
     }
-    if (
-      resolveGatewayKidsContext(headers)?.kind !== 'parent' ||
-      headers['x-auth-account-id'] ||
-      headers['x-auth-impersonator-id'] ||
-      headers['x-auth-desktop-device-id']
-    )
-      throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
-    const sessionId = headers[KIDS_IDENTITY_HEADERS.sessionId]
+    // Portador único: sessão adulta do Kids ou regular própria; perfil/desktop nunca.
+    const carrier = resolveGatewayGuardianSession(headers)
+    if (!carrier) throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
     const user = IdentityUuidSchema.safeParse(account.id),
-      session = IdentityUuidSchema.safeParse(sessionId)
+      session = IdentityUuidSchema.safeParse(carrier.sessionId)
     if (!user.success || !session.success) throw new UnauthorizedError('Sessão inválida.')
     return { kind: 'parent', userId: user.data, sessionId: session.data }
   }

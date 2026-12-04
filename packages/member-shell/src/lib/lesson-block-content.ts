@@ -215,7 +215,7 @@ function isEbookBlock(value: unknown): value is EbookBlock {
   return isRecord(value) && value.kind === 'ebook' && optionalString(value, 'title')
 }
 
-function isCertificateBlock(value: unknown): value is CertificateBlock {
+export function isCertificateBlock(value: unknown): value is CertificateBlock {
   if (!isRecord(value) || value.kind !== 'certificate') return false
   const stringFields = [
     'baseImageUrl',

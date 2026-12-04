@@ -471,7 +471,7 @@ describe('Instituições no gateway', () => {
     )
   })
 
-  test('lote 14: o responsável do Kids alcança só a inscrição; o aluno, nada', () => {
+  test('sem telas de instituição: a inscrição pelo código (lote 14) fica fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
@@ -479,19 +479,15 @@ describe('Instituições no gateway', () => {
       deviceId: crypto.randomUUID(),
       grantId: crypto.randomUUID(),
     }
-    const liberadas = [
+    for (const [metodo, caminho] of [
+      // O que a inscrição abria ao responsável até 03/12/2026.
       ['GET', `${inscricoes}/options`],
       ['GET', inscricoes],
       ['POST', inscricoes],
       ['GET', `${inscricoes}/${INSCRICAO}`],
       ['POST', `${inscricoes}/${INSCRICAO}/child`],
       ['POST', `${inscricoes}/${INSCRICAO}/end`],
-    ] as const
-    for (const [metodo, caminho] of liberadas) {
-      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(true)
-      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
-    }
-    for (const [metodo, caminho] of [
+      // O que já era fechado.
       ['POST', `${inscricoes}/options`],
       ['GET', `${inscricoes}/${INSCRICAO}/child`],
       ['DELETE', `${inscricoes}/${INSCRICAO}`],
@@ -684,7 +680,7 @@ describe('Instituições no gateway', () => {
     }
   })
 
-  test('lote 16: o responsável aceita a cortesia; o espaço da instituição fica fechado ao Kids', () => {
+  test('sem telas de instituição: a cortesia (lote 16) e o espaço da instituição ficam fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
@@ -693,9 +689,9 @@ describe('Instituições no gateway', () => {
       grantId: crypto.randomUUID(),
     }
     const aceite = `${inscricoes}/${INSCRICAO}/courtesy`
-    expect(kidsMayAccess(responsavel, aceite, 'POST', 'pai')).toBe(true)
-    expect(kidsMayAccess(aluno, aceite, 'POST', 'crianca')).toBe(false)
     for (const [metodo, caminho] of [
+      // O aceite da cortesia era do responsável até 03/12/2026.
+      ['POST', aceite],
       ['GET', aceite],
       ['POST', `${inscricoes}/nao-e-uuid/courtesy`],
       ['GET', `/institutions/space/${ID}/courtesy`],
@@ -828,7 +824,7 @@ describe('Instituições no gateway', () => {
     }
   })
 
-  test('lote 17: o responsável autoriza o mural; a criança não modera nem sincroniza', () => {
+  test('sem telas de instituição: o mural (lote 17) fica fora do Kids; a criança não modera nem sincroniza', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
@@ -837,9 +833,9 @@ describe('Instituições no gateway', () => {
       grantId: crypto.randomUUID(),
     }
     const autorizar = `${inscricoes}/${INSCRICAO}/mural`
-    expect(kidsMayAccess(responsavel, autorizar, 'POST', 'pai')).toBe(true)
-    expect(kidsMayAccess(aluno, autorizar, 'POST', 'crianca')).toBe(false)
     for (const [metodo, caminho] of [
+      // A autorização do mural era do responsável até 03/12/2026.
+      ['POST', autorizar],
       ['GET', autorizar],
       ['POST', `${inscricoes}/nao-e-uuid/mural`],
       ['GET', `/institutions/space/${ID}/mural`],
@@ -989,7 +985,13 @@ describe('Instituições no gateway', () => {
     if (!process.env.INSTITUTIONS_URL) {
       for (const caminho of ['/members/internal/lesson-sets', '/members/internal/lesson-evidence'])
         expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
-      expect(realConfig.routes.some((r) => r.pathPattern.includes('/assignments'))).toBe(false)
+      // Só as tarefas do Escola: o "Passar para" da equipe (`/helpdesk/team/assignments`) é outra coisa.
+      expect(
+        realConfig.routes.some(
+          (r) =>
+            r.pathPattern.startsWith('/institutions/') && r.pathPattern.includes('/assignments'),
+        ),
+      ).toBe(false)
     }
     expect(realConfig.routes.map((r) => r.id)).toEqual(
       expect.arrayContaining(['members-admin-lesson-sets-read', 'members-admin-lesson-sets-write']),
@@ -1192,7 +1194,7 @@ describe('Instituições no gateway', () => {
     }
   })
 
-  test('lote 19: o aluno lê só o cartão do plano; o responsável, só o acompanhamento', () => {
+  test('sem telas de instituição: o acompanhamento e o cartão do plano (lote 19) ficam fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
@@ -1202,9 +1204,9 @@ describe('Instituições no gateway', () => {
     }
     const espaco = `/institutions/space/${ID}`
     const followUp = `${inscricoes}/${INSCRICAO}/follow-up`
-    expect(kidsMayAccess(responsavel, followUp, 'GET', 'pai')).toBe(true)
-    expect(kidsMayAccess(aluno, '/institutions/me/plans', 'GET', 'crianca')).toBe(true)
     for (const [metodo, caminho] of [
+      // O acompanhamento era do responsável até 03/12/2026.
+      ['GET', followUp],
       ['GET', '/institutions/me/plans'],
       ['POST', followUp],
       ['GET', '/institutions/space'],
@@ -1218,6 +1220,8 @@ describe('Instituições no gateway', () => {
         pai: false,
       })
     for (const [metodo, caminho] of [
+      // O cartão do plano era da criança até 03/12/2026.
+      ['GET', '/institutions/me/plans'],
       ['POST', '/institutions/me/plans'],
       ['GET', followUp],
       ['GET', '/institutions/space'],
@@ -1571,8 +1575,8 @@ describe('Instituições na requisição', () => {
     })
     expect(aluno.status).toBe(403)
     expect(encaminhado).toBeUndefined()
-    // O responsável passa pela política: coberto em kidsMayAccess (a conferência da sessão no Auth
-    // não existe neste app de teste).
+    // O responsável do Kids também é recusado pela política desde 03/12/2026: coberto em
+    // kidsMayAccess (a conferência da sessão no Auth não existe neste app de teste).
   })
 
   test('lote 17: só o consumidor institutions sincroniza o mural, com o token do hub', async () => {

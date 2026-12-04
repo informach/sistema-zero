@@ -1,3 +1,52 @@
+import { creationToolEnum } from './creation-tool.schema'
+import { editorialItems } from './editorial.schema'
+
+export { creationToolEnum } from './creation-tool.schema'
+
+import {
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationHistoryItems,
+  creationHistoryPlans,
+  creationSourceControls,
+  creationSourceOperations,
+} from './creation-history.schema'
+
+export {
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationHistoryItems,
+  creationHistoryPlans,
+  creationSourceControls,
+  creationSourceOperations,
+} from './creation-history.schema'
+
+import {
+  creationSourceCutItems,
+  creationSourceCutOperations,
+  creationSourceCuts,
+  creationSourceImportObjects,
+} from './creation-source-cut.schema'
+import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
+
+export {
+  creationSourceCutItems,
+  creationSourceCutOperations,
+  creationSourceCuts,
+  creationSourceImportObjects,
+} from './creation-source-cut.schema'
+
+import { learningMoldaObjects } from './canonical-molda-objects.schema'
+import {
+  learningLessonCreationObjects,
+  lessonCreationIntents,
+} from './lesson-creation-intent.schema'
+import * as pensaSubjectTables from './pensa-subject-schema'
+
+export { creationSubjectGenerations } from './creation-subject-generation.schema'
+export * from './pensa-subject-schema'
+
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
@@ -87,7 +136,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
@@ -1083,6 +1132,39 @@ export const courseRatings = members.table(
   (t) => [uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId)],
 )
 
+/** Opinião nativa por sujeito. As candidatas V1 permanecem intocadas até classificação factual. */
+export const learningCourseRatings = members.table(
+  'learning_course_ratings',
+  {
+    id: uuid('id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    ratingHalf: smallint('rating_half').notNull(),
+    comment: text('comment'),
+    feedbackAnswers: jsonb('feedback_answers').$type<CourseFeedbackAnswers>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
+    uniqueIndex('learning_course_ratings_id_uq').on(t.id),
+    check(
+      'learning_course_ratings_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`,
+    ),
+    check('learning_course_ratings_value_ck', sql`${t.ratingHalf} between 2 and 10`),
+    check('learning_course_ratings_time_ck', sql`${t.updatedAt}>=${t.createdAt}`),
+    check(
+      'learning_course_ratings_comment_ck',
+      sql`${t.comment} is null or length(${t.comment})<=5000`,
+    ),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',
@@ -1513,7 +1595,7 @@ export const certificatesIssued = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
-    // Null is unclassified historical issuance, never an inferred adult/child namespace.
+    // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
     courseRef: text('course_ref').notNull(),
@@ -1529,7 +1611,12 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
-    uniqueIndex('certificates_issued_user_course_uq').on(t.userId, t.courseId),
+    uniqueIndex('certificates_issued_native_subject_course_uq')
+      .on(t.subjectKind, t.userId, t.courseId)
+      .where(isNotNull(t.subjectKind)),
+    uniqueIndex('certificates_issued_legacy_user_course_uq')
+      .on(t.userId, t.courseId)
+      .where(isNull(t.subjectKind)),
     uniqueIndex('certificates_issued_serial_uq').on(t.serial),
     check(
       'certificates_issued_subject_kind_check',
@@ -2165,11 +2252,21 @@ export const learningConversationMessages = members.table(
       jsonb('help_context').$type<
         import('../../../domain/ports/teacher-thread-repository.port').TeacherHelpContext
       >(),
+    /**
+     * O segundo do vídeo da parte quando a pessoa perguntou (Lote 10 da melhoria do admin). Só a
+     * triagem da equipe lê; o contrato da conversa que os apps leem não muda. Sem CHECK no banco
+     * de propósito: validar um CHECK novo varreria a tabela inteira com trava; o comando da
+     * conversa já confere 0 a 86400.
+     */
+    videoSecond: integer('video_second'),
     /** Purpose-specific receipt; imports have NULL. Each writer checks role and the full command. */
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
       | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+      | import('../../../domain/conversations/learning-conversation').StaffConversationStart
+      | import('../../../domain/conversations/learning-conversation').StaffConversationSubmissionStart
       | import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastMessageRequest
+      | import('../../../domain/learning/hub-moderation-delivery').HubModerationMessageRequest
     >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
@@ -2271,7 +2368,7 @@ export const systemTeamBroadcastRecipients = members.table(
     ),
     check(
       'system_team_broadcast_recipients_reason_check',
-      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author')`,
+      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author','license_ended','course_unavailable','learning_locked')`,
     ),
     index('system_team_broadcast_recipients_pending_idx').on(t.broadcastId, t.status, t.profileId),
   ],
@@ -2430,7 +2527,7 @@ export const conversationSourceOperations = members.table(
     mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
     command: jsonb('command')
       .$type<
-        import('../../../domain/conversations/conversation-source-control').FreezeConversationSource
+        import('../../../domain/conversations/conversation-source-control').ConversationSourceCommand
       >()
       .notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
@@ -3005,19 +3102,88 @@ export const adultHelpTutorials = members.table(
 // `ADD VALUE IF NOT EXISTS` (`0065_pinta_block`, `0072_molda_creation_tool`).
 // `lesson-studio`/`lesson-pinta` (10/10/2026, `0100`): o rascunho do Estúdio e do Pinta DENTRO
 // da fase, um item por bloco.
-export const creationToolEnum = members.enum('creation_tool', [
-  'studio',
-  'pinta',
-  'molda',
-  'lesson-studio',
-  'lesson-pinta',
-  // O rascunho do bloco de Molda (29/11/2026), um item por bloco, como os dois de cima.
-  'lesson-molda',
-])
 
-export const creations = members.table(
-  'creations',
+/**
+ * Identidade imutável da chave física, separada da audiência histórica e do catálogo.
+ * Não depende da sobrevivência do item: a compactação de uma lápide não libera seu sujeito.
+ * Nenhuma linha antiga é adotada por leitura ou por uma reserva posterior.
+ */
+export const creationSubjectBindings = members.table(
+  'creation_subject_bindings',
   {
+    userId: uuid('user_id').notNull(),
+    physicalAudience: text('physical_audience').$type<CourseAudience>().notNull(),
+    scope: text('scope').$type<'item' | 'inventory' | 'causal_unit'>().notNull(),
+    tool: creationToolEnum('tool').notNull(),
+    scopeRef: varchar('scope_ref', { length: 64 }).notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    source: text('source').$type<'native_reservation' | 'reviewed_history'>().notNull(),
+    decisionId: uuid('decision_id'),
+    sourceHash: varchar('source_hash', { length: 64 }),
+    boundAt: timestamp('bound_at', { withTimezone: true, precision: 6 }).notNull(),
+    bindingHash: varchar('binding_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef] }),
+    check(
+      'creation_subject_bindings_audience_check',
+      sql`${t.physicalAudience} in ('adult','kids')`,
+    ),
+    check(
+      'creation_subject_bindings_kind_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'creation_subject_bindings_origin_check',
+      sql`${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.userId}`,
+    ),
+    check(
+      'creation_subject_bindings_scope_check',
+      sql`(
+      (${t.scope}='item' and length(${t.scopeRef})>0)
+      or (${t.scope}='inventory' and ${t.scopeRef}='')
+      or (${t.scope}='causal_unit' and ${t.tool}='pinta' and ${t.scopeRef} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+    ) is true`,
+    ),
+    check(
+      'creation_subject_bindings_source_check',
+      sql`(
+      (${t.source}='native_reservation' and ${t.decisionId} is null and ${t.sourceHash} is null)
+      or (${t.source}='reviewed_history' and ${t.decisionId} is not null and ${t.sourceHash} ~ '^[0-9a-f]{64}$')
+    ) is true`,
+    ),
+    check('creation_subject_bindings_hash_check', sql`${t.bindingHash} ~ '^[0-9a-f]{64}$'`),
+    foreignKey({
+      name: 'creation_binding_decision_fk',
+      columns: [
+        t.decisionId,
+        t.userId,
+        t.physicalAudience,
+        t.scope,
+        t.tool,
+        t.scopeRef,
+        t.subjectKind,
+        t.creatorAccountSnapshotId,
+        t.sourceHash,
+      ],
+      foreignColumns: [
+        creationHistoryDecisions.id,
+        creationHistoryDecisions.userId,
+        creationHistoryDecisions.physicalAudience,
+        creationHistoryDecisions.scope,
+        creationHistoryDecisions.tool,
+        creationHistoryDecisions.scopeRef,
+        creationHistoryDecisions.targetKind,
+        creationHistoryDecisions.targetCreatorAccountSnapshotId,
+        creationHistoryDecisions.sourceHash,
+      ],
+    }),
+  ],
+)
+
+function creationFields() {
+  return {
     id: uuid('id').primaryKey(),
     audience: text('audience').$type<CourseAudience>().notNull().default('kids'),
     /** Dono: o perfil da criança no kids; a própria conta no adulto. */
@@ -3096,32 +3262,37 @@ export const creations = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     /** Última sincronia bem-sucedida (commit) ou remoção. */
     syncedAt: timestamp('synced_at', { withTimezone: true }).notNull(),
-  },
-  (t) => [
-    check('creations_audience_check', sql`${t.audience} in ('adult', 'kids')`),
-    uniqueIndex('creations_user_audience_tool_item_uq').on(t.userId, t.audience, t.tool, t.itemId),
-    index('creations_user_tool_idx').on(t.userId, t.audience, t.tool, t.deletedAt),
-    index('creations_tombstone_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
-    // Quota por perfil (`usageWith`: count + sum(bytes) dos vivos já confirmados) a cada
-    // reserva E commit, sob o advisory lock do perfil: índice PARCIAL com `bytes` como
-    // coluna final → index-only scan, sem heap fetch por linha (até 4.000 linhas/perfil).
-    index('creations_usage_idx')
-      .on(t.userId, t.tool, t.bytes)
-      .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
-  ],
-)
+  }
+}
+
+export const creations = members.table('creations', creationFields(), (t) => [
+  check('creations_audience_check', sql`${t.audience} in ('adult', 'kids')`),
+  uniqueIndex('creations_user_audience_tool_item_uq').on(t.userId, t.audience, t.tool, t.itemId),
+  index('creations_user_tool_idx').on(t.userId, t.audience, t.tool, t.deletedAt),
+  index('creations_tombstone_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
+  // Quota por perfil (`usageWith`: count + sum(bytes) dos vivos já confirmados) a cada
+  // reserva E commit, sob o advisory lock do perfil: índice PARCIAL com `bytes` como
+  // coluna final → index-only scan, sem heap fetch por linha (até 4.000 linhas/perfil).
+  index('creations_usage_idx')
+    .on(t.userId, t.tool, t.bytes)
+    .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
+])
 
 /** Survives tombstones and abandoned reservations. Scoped to the inventory where IDs resolve. */
 /** Durable per-item write authority survives physical compaction of a Studio tombstone. */
-export const studioSealedHeads = members.table(
-  'studio_sealed_heads',
-  {
+function studioSealedHeadFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
     itemId: varchar('item_id', { length: 64 }).notNull(),
     generation: uuid('generation').notNull(),
-  },
+  }
+}
+
+export const studioSealedHeads = members.table(
+  'studio_sealed_heads',
+  studioSealedHeadFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.itemId] }),
     index('studio_sealed_heads_account_idx').on(t.accountId),
@@ -3130,9 +3301,8 @@ export const studioSealedHeads = members.table(
 )
 
 /** Exact staged/immutable addresses, registered before a presign may exist. */
-export const studioSealedObjects = members.table(
-  'studio_sealed_objects',
-  {
+function studioSealedObjectFields() {
+  return {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
@@ -3144,7 +3314,12 @@ export const studioSealedObjects = members.table(
     notBefore: timestamp('not_before', { withTimezone: true }).notNull(),
     lockedAt: timestamp('locked_at', { withTimezone: true }),
     attempts: integer('attempts').notNull().default(0),
-  },
+  }
+}
+
+export const studioSealedObjects = members.table(
+  'studio_sealed_objects',
+  studioSealedObjectFields(),
   (t) => [
     uniqueIndex('studio_sealed_objects_key_uq').on(t.objectKey),
     index('studio_sealed_objects_due_idx').on(t.notBefore),
@@ -3153,9 +3328,8 @@ export const studioSealedObjects = members.table(
   ],
 )
 
-export const creationInventoryFloors = members.table(
-  'creation_inventory_floors',
-  {
+function creationInventoryFloorFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
@@ -3165,7 +3339,12 @@ export const creationInventoryFloors = members.table(
     requiresCausalRead: boolean('requires_causal_read').notNull().default(false),
     /** Sticky writer authority for the reserved item, independent of the graph and format floor. */
     paletteGeneration: uuid('palette_generation'),
-  },
+  }
+}
+
+export const creationInventoryFloors = members.table(
+  'creation_inventory_floors',
+  creationInventoryFloorFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.tool] }),
     index('creation_inventory_floors_account_idx').on(t.accountId),
@@ -3173,9 +3352,8 @@ export const creationInventoryFloors = members.table(
 )
 
 /** Idempotency metadata and pending descriptors only. The current document lives in creations. */
-export const pintaCausalUnits = members.table(
-  'pinta_causal_units',
-  {
+function pintaCausalUnitFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
@@ -3193,7 +3371,12 @@ export const pintaCausalUnits = members.table(
       priorAuthored?: Record<string, PintaCausalAuthoredFingerprint>
     }>(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-  },
+  }
+}
+
+export const pintaCausalUnits = members.table(
+  'pinta_causal_units',
+  pintaCausalUnitFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.opId] }),
     index('pinta_causal_units_expiry_idx').on(t.expiresAt),
@@ -3202,9 +3385,8 @@ export const pintaCausalUnits = members.table(
 )
 
 /** Exact immutable keys awaiting retirement; a live pointer is never eligible. */
-export const pintaCausalObjects = members.table(
-  'pinta_causal_objects',
-  {
+function pintaCausalObjectFields() {
+  return {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
@@ -3215,10 +3397,148 @@ export const pintaCausalObjects = members.table(
     notBefore: timestamp('not_before', { withTimezone: true }).notNull(),
     lockedAt: timestamp('locked_at', { withTimezone: true }),
     attempts: integer('attempts').notNull().default(0),
-  },
+  }
+}
+
+export const pintaCausalObjects = members.table(
+  'pinta_causal_objects',
+  pintaCausalObjectFields(),
   (t) => [
     uniqueIndex('pinta_causal_objects_key_uq').on(t.objectKey),
     index('pinta_causal_objects_due_idx').on(t.notBefore),
+  ],
+)
+
+/**
+ * Store canônico por sujeito: os mesmos campos e protocolos, sem ocupar chaves do legado.
+ * subject_id é UUID real; audience é apenas o espaço lógico do protocolo, conferido pelo CHECK.
+ */
+function canonicalCreationOwnerFields() {
+  return {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    userId: uuid('subject_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id').notNull(),
+  }
+}
+
+function creationGenerationForeignKey(
+  name: string,
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+) {
+  return foreignKey({
+    name,
+    columns: [t.subjectKind, t.userId, t.accountId],
+    foreignColumns: [
+      creationSubjectGenerations.subjectKind,
+      creationSubjectGenerations.subjectId,
+      creationSubjectGenerations.creatorAccountSnapshotId,
+    ],
+  })
+}
+
+export const learningCreations = members.table(
+  'learning_creations',
+  {
+    ...creationFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_creations_generation_fk', t),
+    uniqueIndex('learning_creations_subject_item_uq').on(t.subjectKind, t.userId, t.tool, t.itemId),
+    index('learning_creations_subject_tool_idx').on(t.subjectKind, t.userId, t.tool, t.deletedAt),
+    index('learning_creations_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
+    index('learning_creations_usage_idx')
+      .on(t.subjectKind, t.userId, t.tool, t.bytes)
+      .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
+    check(
+      'learning_creations_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningCreationInventoryFloors = members.table(
+  'learning_creation_inventory_floors',
+  {
+    ...creationInventoryFloorFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_creation_floors_generation_fk', t),
+    primaryKey({ name: 'learning_creation_floors_pk', columns: [t.subjectKind, t.userId, t.tool] }),
+    check(
+      'learning_creation_floors_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningStudioSealedHeads = members.table(
+  'learning_studio_sealed_heads',
+  {
+    ...studioSealedHeadFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_studio_heads_generation_fk', t),
+    primaryKey({ name: 'learning_studio_heads_pk', columns: [t.subjectKind, t.userId, t.itemId] }),
+    check(
+      'learning_studio_heads_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningStudioSealedObjects = members.table(
+  'learning_studio_sealed_objects',
+  {
+    ...studioSealedObjectFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_studio_objects_generation_fk', t),
+    uniqueIndex('learning_studio_objects_key_uq').on(t.objectKey),
+    index('learning_studio_objects_due_idx').on(t.notBefore),
+    index('learning_studio_objects_subject_idx').on(t.subjectKind, t.userId),
+    check(
+      'learning_studio_objects_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningPintaCausalUnits = members.table(
+  'learning_pinta_causal_units',
+  {
+    ...pintaCausalUnitFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_pinta_units_generation_fk', t),
+    primaryKey({ name: 'learning_pinta_units_pk', columns: [t.subjectKind, t.userId, t.opId] }),
+    index('learning_pinta_units_expiry_idx').on(t.expiresAt),
+    check(
+      'learning_pinta_units_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningPintaCausalObjects = members.table(
+  'learning_pinta_causal_objects',
+  {
+    ...pintaCausalObjectFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_pinta_objects_generation_fk', t),
+    uniqueIndex('learning_pinta_objects_key_uq').on(t.objectKey),
+    index('learning_pinta_objects_due_idx').on(t.notBefore),
+    index('learning_pinta_objects_subject_idx').on(t.subjectKind, t.userId),
+    check(
+      'learning_pinta_objects_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
   ],
 )
 
@@ -5873,7 +6193,290 @@ export const helpRouteEvents = members.table(
   ],
 )
 
+// ── P1-11: player de atividades e execução contextual da Jornada ─────────────────────────────
+
+/**
+ * P1-11: dupla da família (irmãos no mesmo aparelho). O responsável cria com a autorização
+ * atual do Auth para os dois perfis; cada criança entra pela própria sessão de estudo e ganha a
+ * própria tentativa. Revisão e variante ficam fixadas na criação.
+ */
+export const sharedLearningSessions = members.table(
+  'shared_learning_sessions',
+  {
+    id: uuid('id').primaryKey(),
+    /** Fixada quando a primeira criança entra; a segunda precisa ser da mesma família. */
+    familyId: uuid('family_id'),
+    createdByAccountId: uuid('created_by_account_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    state: text('state').notNull(),
+    operatorProfileId: uuid('operator_profile_id'),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('shared_learning_sessions_operation_uq').on(t.createdByAccountId, t.operationId),
+    check('shared_learning_sessions_state_check', sql`${t.state} in ('open', 'closed')`),
+    check(
+      'shared_learning_sessions_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.version} >= 1`,
+    ),
+    index('shared_learning_sessions_family_idx').on(t.familyId, t.state, t.createdAt),
+  ],
+)
+
+/**
+ * P1-11: tentativa de atividade de biblioteca. Fixa revisão, variante, origem e a política de
+ * conclusão derivada da variante; nunca muda de variante. Biblioteca não gera XP: nenhuma coluna
+ * de prêmio existe aqui.
+ */
+export const activityAttempts = members.table(
+  'activity_attempts',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    /** Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). */
+    creatorAccountId: uuid('creator_account_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<Record<string, unknown>>().notNull(),
+    libraryLicenseId: uuid('library_license_id').notNull(),
+    policy: jsonb('policy').$type<Record<string, unknown>>().notNull(),
+    state: text('state').notNull(),
+    version: integer('version').notNull().default(1),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    completionMode: text('completion_mode'),
+    closedReason: text('closed_reason'),
+    predecessorAttemptId: uuid('predecessor_attempt_id').references(
+      (): AnyPgColumn => activityAttempts.id,
+      { onDelete: 'restrict' },
+    ),
+    sharedSessionId: uuid('shared_session_id').references(() => sharedLearningSessions.id, {
+      onDelete: 'restrict',
+    }),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'activity_attempts_state_check',
+      sql`${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review', 'completed', 'closed_pending_validation', 'abandoned', 'blocked_by_policy')`,
+    ),
+    check(
+      'activity_attempts_completion_check',
+      sql`(${t.state} = 'completed') = (${t.completedAt} is not null) and (${t.state} = 'completed') = (${t.completionMode} is not null) and (${t.completionMode} is null or ${t.completionMode} in ('independent', 'with_support'))`,
+    ),
+    check(
+      'activity_attempts_origin_check',
+      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+    ),
+    check(
+      'activity_attempts_closed_check',
+      sql`(${t.state} in ('abandoned', 'blocked_by_policy', 'closed_pending_validation')) = (${t.closedReason} is not null)`,
+    ),
+    check('activity_attempts_version_check', sql`${t.version} >= 1`),
+    check(
+      'activity_attempts_predecessor_check',
+      sql`${t.predecessorAttemptId} is null or ${t.predecessorAttemptId} <> ${t.id}`,
+    ),
+    // Uma tentativa aberta por perfil e atividade fora da dupla; na dupla, uma por sessão.
+    uniqueIndex('activity_attempts_open_solo_uq')
+      .on(t.profileId, t.activityId)
+      .where(
+        sql`${t.sharedSessionId} is null and ${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review')`,
+      ),
+    uniqueIndex('activity_attempts_shared_uq')
+      .on(t.profileId, t.sharedSessionId)
+      .where(sql`${t.sharedSessionId} is not null`),
+    index('activity_attempts_profile_idx').on(t.profileId, t.state, t.updatedAt),
+  ],
+)
+
+/** P1-11: participantes da dupla, com a tentativa própria de cada criança. */
+export const sharedLearningParticipants = members.table(
+  'shared_learning_participants',
+  {
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => sharedLearningSessions.id, { onDelete: 'restrict' }),
+    profileId: uuid('profile_id').notNull(),
+    position: smallint('position').notNull(),
+    attemptId: uuid('attempt_id').references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    status: text('status').notNull(),
+    /** Versão da autorização do Auth usada pelo responsável ao criar a dupla. */
+    authorizationVersion: integer('authorization_version').notNull(),
+    joinedAt: timestamp('joined_at', { withTimezone: true }),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ name: 'shared_learning_participants_pk', columns: [t.sessionId, t.profileId] }),
+    unique('shared_learning_participants_position_uq').on(t.sessionId, t.position),
+    check('shared_learning_participants_position_check', sql`${t.position} in (0, 1)`),
+    check(
+      'shared_learning_participants_status_check',
+      sql`${t.status} in ('invited', 'active', 'withdrawn') and (${t.status} = 'active') <= (${t.attemptId} is not null) and (${t.status} = 'withdrawn') = (${t.withdrawnAt} is not null)`,
+    ),
+    index('shared_learning_participants_profile_idx').on(t.profileId, t.status),
+  ],
+)
+
+/**
+ * P1-11: revisão salva de um projeto da tentativa (ou da dupla). Os bytes ficam no bucket
+ * privado pela chave derivada do conteúdo; aqui ficam hash, tamanho e quem salvou.
+ */
+export const attemptProjectRevisions = members.table(
+  'attempt_project_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    attemptId: uuid('attempt_id').references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    sharedSessionId: uuid('shared_session_id').references(() => sharedLearningSessions.id, {
+      onDelete: 'restrict',
+    }),
+    stepId: uuid('step_id').notNull(),
+    revision: integer('revision').notNull(),
+    sha256: varchar('sha256', { length: 64 }).notNull(),
+    bytes: integer('bytes').notNull(),
+    storageKey: text('storage_key').notNull(),
+    writerProfileId: uuid('writer_profile_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'attempt_project_revisions_owner_check',
+      sql`(${t.attemptId} is null) <> (${t.sharedSessionId} is null)`,
+    ),
+    check(
+      'attempt_project_revisions_values_check',
+      sql`${t.revision} >= 1 and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.bytes} between 2 and 2097152`,
+    ),
+    uniqueIndex('attempt_project_revisions_attempt_uq')
+      .on(t.attemptId, t.stepId, t.revision)
+      .where(sql`${t.attemptId} is not null`),
+    uniqueIndex('attempt_project_revisions_shared_uq')
+      .on(t.sharedSessionId, t.stepId, t.revision)
+      .where(sql`${t.sharedSessionId} is not null`),
+  ],
+)
+
+/**
+ * P1-11: evidências da tentativa, só acréscimos. Conferência (`project_check`) vem do avaliador
+ * do servidor; declaração (`participation`) é da criança; confirmação, de quem tem o papel.
+ * Declaração e conferência nunca se confundem.
+ */
+export const participationEvidence = members.table(
+  'participation_evidence',
+  {
+    id: uuid('id').primaryKey(),
+    sequence: bigint('sequence', { mode: 'number' }).generatedAlwaysAsIdentity().notNull(),
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    kind: text('kind').notNull(),
+    stepId: uuid('step_id').notNull(),
+    criterionId: uuid('criterion_id'),
+    projectRevision: integer('project_revision'),
+    projectSha256: varchar('project_sha256', { length: 64 }),
+    result: text('result').notNull(),
+    source: text('source').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    withSupport: boolean('with_support').notNull().default(false),
+    statement: text('statement'),
+    evaluatorRelease: text('evaluator_release'),
+    operationId: uuid('operation_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('participation_evidence_operation_uq').on(t.attemptId, t.operationId, t.criterionId),
+    check(
+      'participation_evidence_kind_check',
+      sql`${t.kind} in ('project_check', 'participation', 'confirmation')`,
+    ),
+    check(
+      'participation_evidence_result_check',
+      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null)`,
+    ),
+    check(
+      'participation_evidence_statement_check',
+      sql`${t.statement} is null or char_length(${t.statement}) <= 2000`,
+    ),
+    index('participation_evidence_attempt_idx').on(t.attemptId, t.sequence),
+  ],
+)
+
+/**
+ * P1-11: replay de cada comando da tentativa. Mesmo `operationId` com o mesmo pedido devolve a
+ * mesma resposta; com outro pedido, conflito.
+ */
+export const activityAttemptOperations = members.table(
+  'activity_attempt_operations',
+  {
+    actorId: uuid('actor_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    kind: text('kind').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    response: jsonb('response').$type<Record<string, unknown>>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_attempt_operations_pk',
+      columns: [t.actorId, t.operationId],
+    }),
+    check('activity_attempt_operations_hash_check', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+  ],
+)
+
+/**
+ * P1-11: execução canônica de um curso por perfil e origem. Na F1 só há estudo próprio, que é o
+ * adaptador do contexto antigo (o progresso segue nas tabelas atuais). O manifesto fixa a
+ * revisão de estrutura de cada aula no início; o id de publicação é derivado dele, porque o
+ * Members ainda não tem entidade de revisão de curso.
+ */
+export const journeyExecutions = members.table(
+  'journey_executions',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    courseId: uuid('course_id').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<Record<string, unknown>>().notNull(),
+    coursePublicationRevisionId: uuid('course_publication_revision_id').notNull(),
+    manifest: jsonb('manifest').$type<Record<string, unknown>[]>().notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'journey_executions_origin_check',
+      sql`${t.originKind} in ('self_directed', 'course_assignment') and ${t.origin} ->> 'kind' = ${t.originKind} and ${t.version} >= 1`,
+    ),
+    uniqueIndex('journey_executions_self_uq')
+      .on(t.profileId, t.courseId)
+      .where(sql`${t.originKind} = 'self_directed'`),
+  ],
+)
+
 export const schema = {
+  creationSourceCuts,
+  creationSourceCutItems,
+  creationSourceCutOperations,
+  creationSourceImportObjects,
+  subjectDomainOrigins,
+  subjectDomainReviewReceipts,
+  lessonCreationIntents,
+  learningLessonCreationObjects,
+  learningMoldaObjects,
+  ...pensaSubjectTables,
   learningPreferences,
   learningLessonSubjects,
   learnerMaterializationOperations,
@@ -5900,6 +6503,13 @@ export const schema = {
   helpRequests,
   helpRoutes,
   helpRouteEvents,
+  sharedLearningSessions,
+  activityAttempts,
+  sharedLearningParticipants,
+  attemptProjectRevisions,
+  participationEvidence,
+  activityAttemptOperations,
+  journeyExecutions,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,
@@ -6029,6 +6639,20 @@ export const schema = {
   adultHelpCollections,
   adultHelpTutorials,
   creations,
+  creationSubjectBindings,
+  creationHistoryPlans,
+  creationHistoryItems,
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationSourceOperations,
+  creationSourceControls,
+  creationSubjectGenerations,
+  learningCreations,
+  learningCreationInventoryFloors,
+  learningStudioSealedHeads,
+  learningStudioSealedObjects,
+  learningPintaCausalUnits,
+  learningPintaCausalObjects,
   creationInventoryFloors,
   pintaCausalUnits,
   pintaCausalObjects,
@@ -6067,3 +6691,268 @@ export const schema = {
 // Linha-tipo (importado por testes/seed se útil).
 export type EntitlementRow = typeof entitlements.$inferSelect
 export type CourseRow = typeof courses.$inferSelect
+
+/** A private, transaction-bound purpose; its persisted row never authorizes a later transaction. */
+export const conversationAdultPurgeIntents = members.table(
+  'conversation_adult_purge_intents',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    purposeHash: varchar('purpose_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+    purposeCheckedAt: timestamp('purpose_checked_at', { withTimezone: true }).notNull(),
+    purposeValidUntil: timestamp('purpose_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('conversation_adult_purge_intents_target_uq').on(t.operationId, t.targetAccountId),
+    unique('conversation_adult_purge_intents_artifact_uq').on(
+      t.operationId,
+      t.targetAccountId,
+      t.transactionId,
+      t.purposeHash,
+      t.requestHash,
+    ),
+    check(
+      'conversation_adult_purge_intents_hash_check',
+      sql`${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'conversation_adult_purge_intents_window_check',
+      sql`${t.createdAt}>=${t.purposeCheckedAt} and ${t.createdAt}<${t.purposeValidUntil} and ${t.purposeValidUntil}<=${t.purposeCheckedAt}+interval '2 seconds'`,
+    ),
+    index('conversation_adult_purge_intents_target_idx').on(t.targetAccountId),
+  ],
+)
+
+/** Only IDs, hashes, enums, counts and dates. No message, free text, credential or session. */
+export const conversationAdultPurgeRoots = members.table(
+  'conversation_adult_purge_roots',
+  {
+    conversationId: uuid('conversation_id').primaryKey(),
+    operationId: uuid('operation_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    kind: text('kind').$type<'native' | 'imported'>().notNull(),
+    importId: uuid('import_id'),
+    record: jsonb('record')
+      .$type<
+        import('../../../domain/account-removal/conversation-erasure').ConversationAdultErasureRecord
+      >()
+      .notNull(),
+    recordHash: varchar('record_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_adult_purge_roots_intent_fk',
+      columns: [t.operationId, t.targetAccountId],
+      foreignColumns: [
+        conversationAdultPurgeIntents.operationId,
+        conversationAdultPurgeIntents.targetAccountId,
+      ],
+    }).onDelete('restrict'),
+    unique('conversation_adult_purge_roots_import_uq').on(t.importId),
+    index('conversation_adult_purge_roots_target_idx').on(t.targetAccountId, t.conversationId),
+    check(
+      'conversation_adult_purge_roots_state_check',
+      sql`${t.kind} in ('native','imported') and ((${t.kind}='imported')=(${t.importId} is not null))`,
+    ),
+    check('conversation_adult_purge_roots_hash_check', sql`${t.recordHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_adult_purge_roots_record_check',
+      sql`${t.record}->>'version'='members-conversation-erasure-v1' and ${t.record}->>'namespace'='adult_account' and ${t.record}->>'operationId'=${t.operationId}::text and ${t.record}->>'conversationId'=${t.conversationId}::text and ${t.record}->>'targetAccountId'=${t.targetAccountId}::text and ${t.record}->>'kind'=${t.kind}`,
+    ),
+  ],
+)
+
+/** Scope is the adult account's contact fields, never the recipient profile or child message. */
+export const adultNamespacePurgeArtifacts = members.table(
+  'adult_namespace_purge_artifacts',
+  {
+    operationId: uuid('operation_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+    purposeHash: varchar('purpose_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    kind: text('kind').$type<'legacy_broadcast_account_contact'>().notNull(),
+    artifactId: uuid('artifact_id').notNull(),
+    recipientProfileId: uuid('recipient_profile_id').notNull(),
+    originalHash: varchar('original_hash', { length: 64 }).notNull(),
+    redactedHash: varchar('redacted_hash', { length: 64 }).notNull(),
+    fieldCount: smallint('field_count').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.operationId, t.kind, t.artifactId, t.recipientProfileId] }),
+    foreignKey({
+      name: 'adult_namespace_purge_artifacts_intent_fk',
+      columns: [t.operationId, t.targetAccountId, t.transactionId, t.purposeHash, t.requestHash],
+      foreignColumns: [
+        conversationAdultPurgeIntents.operationId,
+        conversationAdultPurgeIntents.targetAccountId,
+        conversationAdultPurgeIntents.transactionId,
+        conversationAdultPurgeIntents.purposeHash,
+        conversationAdultPurgeIntents.requestHash,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'adult_namespace_purge_artifacts_kind_check',
+      sql`${t.kind}='legacy_broadcast_account_contact' and ${t.fieldCount} between 1 and 2`,
+    ),
+    check(
+      'adult_namespace_purge_artifacts_hash_check',
+      sql`${t.originalHash} ~ '^[a-f0-9]{64}$' and ${t.redactedHash} ~ '^[a-f0-9]{64}$' and ${t.originalHash}<>${t.redactedHash}`,
+    ),
+    index('adult_namespace_purge_artifacts_target_idx').on(t.targetAccountId, t.kind),
+  ],
+)
+
+export { canonicalCreationRetirementReceipts } from './canonical-creation-retirement.schema'
+export { learningMoldaObjects } from './canonical-molda-objects.schema'
+export { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
+export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
+export {
+  learningLessonCreationObjects,
+  lessonCreationIntents,
+} from './lesson-creation-intent.schema'
+export { numberedCreationIntents } from './numbered-creation-intent.schema'
+export { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
+
+/**
+ * Trilhas editoriais (melhoria do admin, Lote 9): uma lista ordenada de cursos por referência.
+ * O curso continua sendo um só; apagar o curso tira ele da trilha. Ficam aqui (e não em
+ * `editorial.schema.ts`) por causa da chave para `courses`, sem ciclo de importação.
+ */
+export const editorialTracks = members.table(
+  'editorial_tracks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull(),
+    objective: text('objective').notNull(),
+    audience: text('audience').$type<'kids' | 'adult'>().notNull(),
+    featured: boolean('featured').notNull().default(false),
+    sortOrder: integer('sort_order').notNull().default(0),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+    createdByUserId: uuid('created_by_user_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
+    check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
+    check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),
+    check('editorial_tracks_order_check', sql`${t.sortOrder} >= 0 and ${t.version} >= 1`),
+    index('editorial_tracks_audience_order_idx').on(t.audience, t.sortOrder),
+  ],
+)
+
+export const editorialTrackCourses = members.table(
+  'editorial_track_courses',
+  {
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.trackId, t.courseId] }),
+    uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
+    index('editorial_track_courses_course_idx').on(t.courseId),
+    check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
+  ],
+)
+
+/**
+ * Dúvidas das aulas (melhoria do admin, Lote 10): a equipe junta perguntas parecidas de uma aula
+ * num grupo, com o assunto escrito por ela e a janela de minutos do vídeo, e decide o que fazer.
+ * Explicação e correção viram item na Publicação (`editorial_item_id`).
+ */
+export const lessonQuestionGroups = members.table(
+  'lesson_question_groups',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    subject: text('subject').notNull(),
+    startSecond: integer('start_second'),
+    endSecond: integer('end_second'),
+    decision: text('decision').$type<'explicacao' | 'correcao' | 'sem_mudanca'>(),
+    decidedByUserId: uuid('decided_by_user_id'),
+    decidedByName: text('decided_by_name'),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    editorialItemId: uuid('editorial_item_id').references(() => editorialItems.id, {
+      onDelete: 'set null',
+    }),
+    createdByUserId: uuid('created_by_user_id').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('lesson_question_groups_subject_check', sql`char_length(${t.subject}) between 3 and 200`),
+    check(
+      'lesson_question_groups_window_check',
+      sql`(${t.startSecond} is null) = (${t.endSecond} is null) and (${t.startSecond} is null or (${t.startSecond} between 0 and 86400 and ${t.endSecond} between ${t.startSecond} and 86400))`,
+    ),
+    check(
+      'lesson_question_groups_decision_check',
+      sql`(${t.decision} is null and ${t.decidedAt} is null and ${t.decidedByUserId} is null and ${t.decidedByName} is null) or (${t.decision} in ('explicacao','correcao','sem_mudanca') and ${t.decidedAt} is not null and ${t.decidedByUserId} is not null and ${t.decidedByName} is not null)`,
+    ),
+    check('lesson_question_groups_version_check', sql`${t.version} >= 1`),
+    index('lesson_question_groups_lesson_idx').on(t.lessonId, t.createdAt),
+  ],
+)
+
+/**
+ * Cada pergunta entra em um grupo só. A pergunta é a mensagem (não a conversa): a conversa de uma
+ * parte guarda todas as perguntas que a pessoa fez nela, cada uma no seu minuto.
+ */
+export const lessonQuestionGroupMessages = members.table(
+  'lesson_question_group_messages',
+  {
+    groupId: uuid('group_id')
+      .notNull()
+      .references(() => lessonQuestionGroups.id, { onDelete: 'cascade' }),
+    messageId: uuid('message_id')
+      .notNull()
+      .references(() => learningConversationMessages.id, { onDelete: 'cascade' }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.groupId, t.messageId] }),
+    uniqueIndex('lesson_question_group_messages_message_uq').on(t.messageId),
+  ],
+)
+
+/**
+ * Quem baixou cada material de uma aula (melhoria do admin, Lote 11, Saúde do curso). Uma linha
+ * por pessoa e material, com o primeiro e o último download e quantas vezes. Gravada no mesmo
+ * registro do download (que já existe para a conclusão da parte), sem bloquear o download.
+ */
+export const lessonMaterialDownloads = members.table(
+  'lesson_material_downloads',
+  {
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    courseId: uuid('course_id').notNull(),
+    attachmentId: uuid('attachment_id').notNull(),
+    userId: uuid('user_id').notNull(),
+    firstAt: timestamp('first_at', { withTimezone: true }).notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+    downloads: integer('downloads').notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.lessonId, t.attachmentId, t.userId] }),
+    index('lesson_material_downloads_course_idx').on(t.courseId, t.lessonId),
+    check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
+  ],
+)

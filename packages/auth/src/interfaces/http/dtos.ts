@@ -1,6 +1,7 @@
 import { INSTITUTION_LINK_ROLES } from '@sistemazero/core/institutions'
 import { t } from 'elysia'
 import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../domain/institution-links/institution-link'
+import { PUBLIC_OTP_PURPOSES } from '../../domain/ports/otp-code-repository.port'
 import { USER_ROLES } from '../../domain/user/user.role'
 import { USER_STATUSES } from '../../domain/user/user.status'
 
@@ -63,7 +64,9 @@ export const ResetPasswordBody = t.Object({
   newPassword: t.String({ minLength: 1, maxLength: 200 }),
 })
 
-const otpPurposeLiteral = t.Union([t.Literal('sign_in'), t.Literal('password_reset')])
+// Só as finalidades PÚBLICAS: o código `step_up` nunca sai para um e-mail informado (a rota
+// autenticada `/auth/session/step-up/request` o envia ao dono da sessão).
+const otpPurposeLiteral = t.Union(PUBLIC_OTP_PURPOSES.map((purpose) => t.Literal(purpose)))
 
 /** Corpo de `POST /auth/otp/request` (pede um código por e-mail). Resposta é SEMPRE 200. */
 export const RequestOtpBody = t.Object({
@@ -71,6 +74,19 @@ export const RequestOtpBody = t.Object({
   email: t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN }),
   purpose: otpPurposeLiteral,
 })
+
+/**
+ * Corpo de `POST /auth/session/step-up`: EXATAMENTE uma prova, a senha da conta ou o código
+ * `step_up` do e-mail (a rota recusa as duas juntas e nenhuma). Sem e-mail: a conta é a do
+ * Bearer, e qualquer outro campo enviado é descartado pela validação, nunca interpretado.
+ */
+export const SessionStepUpBody = t.Object(
+  {
+    password: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
+    code: t.Optional(t.String({ minLength: 4, maxLength: 12 })),
+  },
+  { additionalProperties: false },
+)
 
 /** Corpo de `POST /auth/otp/verify` (login por código → tokens). */
 export const VerifyOtpBody = t.Object({
@@ -127,6 +143,7 @@ export const EnsureBuyerBody = t.Object({
 
 /** Query de `GET /auth/admin/users` (listagem paginada do painel). */
 export const ListUsersQuery = t.Object({
+  email: t.Optional(t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN })),
   q: t.Optional(t.String({ maxLength: 320 })),
   role: t.Optional(roleLiteral),
   status: t.Optional(statusLiteral),

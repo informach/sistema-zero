@@ -7,21 +7,30 @@ import {
   type Ctx,
   channelOf,
   createWall,
+  expectAuthorityUnavailable,
+  expectSpaceNotFound,
   json,
   kid,
   kidHeaders,
   publishFree,
   seedCreatorsMural,
+  seedWallComment,
+  seedWallGame,
   syncWall,
+  wallSnapshot,
 } from '../institution-walls'
 
 /**
- * A prova do "pronto quando" do lote 17 (seção 16.2): a criança de uma instituição não alcança
- * NADA do mural de outra, caminho por caminho (servidor, canais, lista, detalhe, comentários,
- * comentar, reagir, denunciar, marcar como visto, anexo, publicar e trocar para lá), e `my-walls`
- * mostra só o dela.
+ * O mural de cada instituição está CONTIDO: a F1 não tem produtor atual de autoridade institucional
+ * e as claims históricas do token não bastam (`AccessResolutionService.wallAccess`). Caminho por
+ * caminho (servidor, canais, lista, detalhe, comentários, comentar, editar, reagir, denunciar,
+ * marcar como visto, anexo, publicar e trocar para lá), NINGUÉM alcança um espaço de instituição:
+ * nem a criança do vínculo, nem a de outra instituição, nem quem trabalha nela, nem a equipe. Nada
+ * do que já estava lá vaza, e o Mural dos Criadores segue funcionando nos mesmos cenários.
  */
-describe('mural de cada instituição: isolamento entre instituições', () => {
+const SECRETS = ['Jogo guardado', 'Descrição guardada', 'Comentário guardado', 'fase-do-mural']
+
+describe('mural de cada instituição: contido, caminho por caminho', () => {
   let ctx: Ctx
   let schoolA: { institutionId: string; slug: string }
   let clinicB: { institutionId: string; slug: string }
@@ -29,10 +38,14 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
   let kidA: ReturnType<typeof kid>
   let kidB: ReturnType<typeof kid>
   let kidC: ReturnType<typeof kid>
-  let threadB: string
-  let threadC: string
-  let commentB: string
-  let attachmentB: string
+  let walls: {
+    slug: string
+    channelSlug: string
+    owner: ReturnType<typeof kid>
+    thread: Awaited<ReturnType<typeof seedWallGame>>
+    commentId: string
+    attachmentId: string
+  }[]
 
   beforeEach(async () => {
     ctx = buildApp()
@@ -49,78 +62,225 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
     kidA = kid(ctx, () => [{ i: schoolA.institutionId, k: 'escola', r: 'aluno', g: 'ef6' }])
     kidC = kid(ctx, () => [{ i: partnerC.institutionId, k: 'parceira', r: 'aluno' }])
 
-    const pubB = await publishFree(ctx, kidB.headers, clinicB.slug)
-    expect(pubB.status).toBe(200)
-    threadB = (await json<{ thread: { id: string } }>(pubB)).thread.id
-    const pubC = await publishFree(ctx, kidC.headers, partnerC.slug)
-    expect(pubC.status).toBe(200)
-    threadC = (await json<{ thread: { id: string } }>(pubC)).thread.id
-
-    // Um comentário visível com anexo no mural da clínica (o alvo do anexo e da reação).
-    const registered = await ctx.app.handle(
-      jsonRequest('POST', '/hub/attachments', {
-        headers: kidB.headers,
-        body: {
-          kind: 'image',
-          mime: 'image/png',
-          sizeBytes: 1024,
-          originalName: 'fase.png',
-          storageRef: 'r2ugc:kids/fase.png',
-        },
-      }),
-    )
-    expect(registered.status).toBe(201)
-    attachmentB = (await json<{ id: string }>(registered)).id
-    commentB = await approvedComment(ctx, kidB.headers, threadB, 'Que fase!', [attachmentB])
+    // O que já estava em cada mural antes da contenção: um jogo e um comentário com anexo.
+    walls = []
+    for (const [wall, channelSlug, owner] of [
+      [schoolA, 'anos-finais', kidA],
+      [clinicB, 'parede', kidB],
+      [partnerC, 'parede', kidC],
+    ] as const) {
+      const thread = await seedWallGame(ctx, wall.slug, channelSlug, owner, {
+        authorGrade: wall === schoolA ? 'ef6' : null,
+      })
+      const { comment, attachmentId } = await seedWallComment(ctx, thread, owner, {
+        withAttachment: true,
+      })
+      if (!attachmentId) throw new Error('fixture: anexo do mural ausente')
+      walls.push({
+        slug: wall.slug,
+        channelSlug,
+        owner,
+        thread,
+        commentId: comment.id,
+        attachmentId,
+      })
+    }
   })
 
   const get = (path: string, headers: Record<string, string>) =>
     ctx.app.handle(jsonRequest('GET', path, { headers }))
   const post = (path: string, headers: Record<string, string>, body: unknown = {}) =>
     ctx.app.handle(jsonRequest('POST', path, { headers, body }))
+  const patch = (path: string, headers: Record<string, string>, body: unknown) =>
+    ctx.app.handle(jsonRequest('PATCH', path, { headers, body }))
+  const teacher = () =>
+    studentHeaders(randomUUID(), {
+      'x-auth-institutions': `${schoolA.institutionId}:escola:professor`,
+    })
+  const manager = () =>
+    studentHeaders(randomUUID(), {
+      'x-auth-institutions': `${schoolA.institutionId}:escola:gestao`,
+    })
+  const coordinator = () =>
+    studentHeaders(randomUUID(), {
+      'x-auth-institutions': `${clinicB.institutionId}:clinica:coordenacao`,
+    })
 
-  test('caminho por caminho, a criança da escola A não alcança nada da clínica B nem do projeto C', async () => {
-    const h = kidA.headers
-    for (const [other, threadId] of [
-      [clinicB, threadB],
-      [partnerC, threadC],
-    ] as const) {
-      const parede = channelOf(ctx, other.slug, 'parede')
-      // O servidor: 404 SPACE_NOT_FOUND (nem a existência se confirma), também os canais.
-      const space = await get(`/hub/spaces/${other.slug}`, h)
-      expect(space.status).toBe(404)
-      expect((await json<{ error: { code: string } }>(space)).error.code).toBe('SPACE_NOT_FOUND')
-      expect((await get(`/hub/spaces/${other.slug}/channels`, h)).status).toBe(404)
-      // Lista, detalhe e comentários.
-      expect((await get(`/hub/channels/${parede.id}/threads`, h)).status).toBe(403)
-      expect((await get(`/hub/threads/${threadId}`, h)).status).toBe(403)
-      expect((await get(`/hub/threads/${threadId}/comments`, h)).status).toBe(403)
-      // Comentar, reagir, denunciar e marcar como visto.
-      expect((await post(`/hub/threads/${threadId}/comments`, h, { body: 'oi' })).status).toBe(403)
-      expect((await post(`/hub/threads/${threadId}/reactions`, h, { emoji: '👍' })).status).toBe(
-        403,
+  /** Todos os caminhos de leitura e interação de um mural, para um ator: recusa sem vazar. */
+  async function expectWallUnreachable(headers: Record<string, string>) {
+    for (const wall of walls) {
+      // O servidor e os canais: 404 SPACE_NOT_FOUND (nem a existência se confirma).
+      await expectSpaceNotFound(await get(`/hub/spaces/${wall.slug}`, headers))
+      await expectSpaceNotFound(await get(`/hub/spaces/${wall.slug}/channels`, headers))
+      // Todos os canais do servidor (na escola, os três segmentos): lista e "marcar como visto".
+      const space = ctx.repo.spaces.find((s) => s.slug === wall.slug)
+      const channels = ctx.repo.channels.filter((c) => c.spaceId === space?.id)
+      expect(channels.length).toBe(wall.slug === schoolA.slug ? 3 : 1)
+      for (const channel of channels) {
+        for (const query of ['', '?mine=1', '?sort=recent', '?sort=plays'])
+          await expectAuthorityUnavailable(
+            await get(`/hub/channels/${channel.id}/threads${query}`, headers),
+          )
+        await expectAuthorityUnavailable(await post(`/hub/channels/${channel.id}/seen`, headers))
+        await expectAuthorityUnavailable(
+          await post(`/hub/channels/${channel.id}/threads`, headers, {
+            title: 'Entrar pelo fórum',
+            body: 'Tópico comum no mural',
+          }),
+        )
+      }
+      // Detalhe, comentários, comentar, editar e reagir (no post e no comentário).
+      const { thread, commentId } = wall
+      await expectAuthorityUnavailable(await get(`/hub/threads/${thread.id}`, headers))
+      await expectAuthorityUnavailable(await get(`/hub/threads/${thread.id}/comments`, headers))
+      await expectAuthorityUnavailable(
+        await post(`/hub/threads/${thread.id}/comments`, headers, { body: 'oi' }),
       )
-      expect((await post(`/hub/threads/${threadId}/report`, h, { reason: 'não' })).status).toBe(403)
-      expect((await post(`/hub/channels/${parede.id}/seen`, h)).status).toBe(403)
-      // Publicar lá: WALL_CLOSED (o mesmo código para qualquer motivo).
-      const publish = await publishFree(ctx, h, other.slug)
-      expect(publish.status).toBe(403)
-      expect((await json<{ error: { code: string } }>(publish)).error.code).toBe('WALL_CLOSED')
+      await expectAuthorityUnavailable(
+        await patch(`/hub/threads/${thread.id}`, headers, { body: 'outro texto', version: 0 }),
+      )
+      await expectAuthorityUnavailable(
+        await patch(`/hub/comments/${commentId}`, headers, { body: 'outro texto', version: 0 }),
+      )
+      await expectAuthorityUnavailable(
+        await post(`/hub/threads/${thread.id}/reactions`, headers, { emoji: '👍' }),
+      )
+      await expectAuthorityUnavailable(
+        await post(`/hub/comments/${commentId}/reactions`, headers, { emoji: '👍' }),
+      )
+      // O anexo do comentário.
+      await expectAuthorityUnavailable(
+        await get(`/hub/attachments/${wall.attachmentId}/resolve`, headers),
+      )
+      // Denunciar: a denúncia pública do Hub está fora do ar para qualquer espaço (canal protegido).
+      for (const path of [
+        `/hub/threads/${thread.id}/report`,
+        `/hub/comments/${commentId}/report`,
+      ]) {
+        const report = await post(path, headers, { reason: 'não' })
+        expect(report.status).toBe(503)
+        expect((await json<{ error: { code: string } }>(report)).error.code).toBe(
+          'PROTECTED_REPORT_UNAVAILABLE',
+        )
+      }
     }
-    // O comentário e o anexo da clínica.
-    expect((await post(`/hub/comments/${commentB}/reactions`, h, { emoji: '👍' })).status).toBe(403)
-    expect((await post(`/hub/comments/${commentB}/report`, h, { reason: 'não' })).status).toBe(403)
-    expect((await get(`/hub/attachments/${attachmentB}/resolve`, h)).status).toBe(403)
-    // Nenhum pedaço vazou para os números (a criança de B continua vendo o próprio comentário).
+  }
+
+  test('caminho por caminho, ninguém alcança o mural: a criança do vínculo, a de outra instituição, quem trabalha nela e a equipe', async () => {
+    const before = wallSnapshot(ctx)
+    const actors: Record<string, string>[] = [
+      kidA.headers,
+      kidB.headers,
+      kidC.headers,
+      teacher(),
+      manager(),
+      coordinator(),
+      adminHeaders(),
+      adminHeaders({ 'x-auth-user-role': 'staff' }),
+    ]
+    for (const headers of actors) await expectWallUnreachable(headers)
+    // Nada mudou nem foi criado: sem reação, comentário, leitura marcada, denúncia ou marca.
+    expect(wallSnapshot(ctx)).toBe(before)
     expect(ctx.reactionRepo.rows).toHaveLength(0)
     expect(ctx.moderationRepo.reports).toHaveLength(0)
+    expect(ctx.readStateRepo.rows.size).toBe(0)
+    expect(ctx.threadRepo.comments).toHaveLength(walls.length)
   })
 
-  test('trocar o jogo da escola A para outro mural: WALL_CLOSED, o post fica onde está', async () => {
-    const pub = await publishFree(ctx, kidA.headers, schoolA.slug)
+  test('nenhuma lista devolve o que está guardado nos murais: servidores, sino e avisos', async () => {
+    for (const headers of [kidA.headers, kidB.headers, teacher(), adminHeaders()]) {
+      for (const path of ['/hub/spaces?audience=kids', '/hub/spaces?audience=adult']) {
+        const res = await get(path, headers)
+        expect(res.status).toBe(200)
+        const text = await res.text()
+        for (const wall of walls) expect(text).not.toContain(wall.slug)
+        for (const secret of SECRETS) expect(text).not.toContain(secret)
+        expect(text).not.toContain('Colégio Araucária')
+        expect(text).not.toContain('Clínica Girassol')
+      }
+      // Os avisos da moderação nunca trazem o conteúdo de outra pessoa nem o do mural.
+      const notices = await get('/hub/my-moderation', headers)
+      expect(await json(notices)).toEqual({
+        unseen: 0,
+        reportsState: 'protected_hold',
+        reports: [],
+        removed: [],
+      })
+    }
+    // O sino de respostas de quem não escreveu lá não mostra nada dos murais.
+    for (const headers of [kidB.headers, teacher(), adminHeaders()]) {
+      const mine = await json<{ items: { id: string }[] }>(await get('/hub/my-threads', headers))
+      expect(mine.items.map((t) => t.id)).not.toContain(walls[0]?.thread.id)
+    }
+  })
+
+  test('publicar no mural da instituição é recusado para todo vínculo (ou sem ele, ou forjado), e nada nasce', async () => {
+    const before = wallSnapshot(ctx)
+    // Com o vínculo de aluno daquela instituição: a contenção (503, o erro documentado).
+    for (const [child, wall] of [
+      [kidA, schoolA],
+      [kidB, clinicB],
+      [kidC, partnerC],
+    ] as const)
+      await expectAuthorityUnavailable(await publishFree(ctx, child.headers, wall.slug))
+    // Sem o vínculo (outra instituição, cabeçalho ausente, tipo errado no token, mural que não
+    // existe): 403 WALL_CLOSED, o mesmo código para qualquer motivo.
+    const naked = kidHeaders(ctx, kidA.profileId, kidA.accountId, [])
+    const wrongKind = kidHeaders(ctx, kidA.profileId, kidA.accountId, [
+      { i: schoolA.institutionId, k: 'parceira', r: 'aluno' },
+    ])
+    for (const headers of [naked, wrongKind]) {
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}`, headers))
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}/channels`, headers))
+      expect(await json<MyWallsView>(await get('/hub/my-walls', headers))).toEqual({
+        creators: 'locked',
+        walls: [],
+        defaultWall: null,
+      })
+    }
+    for (const [headers, slug] of [
+      [kidA.headers, clinicB.slug],
+      [kidA.headers, partnerC.slug],
+      [kidB.headers, schoolA.slug],
+      [naked, schoolA.slug],
+      [wrongKind, schoolA.slug],
+      [kidA.headers, `mural-${randomUUID()}`],
+    ] as const) {
+      const publish = await publishFree(ctx, headers, slug)
+      expect(publish.status).toBe(403)
+      expect(await json(publish)).toEqual({
+        error: { code: 'WALL_CLOSED', message: 'Este mural não está aberto para publicar agora.' },
+      })
+    }
+    // A escola sem o ano no vínculo cai na mesma contenção (antes era WALL_GRADE_MISSING).
+    const noGrade = kid(ctx, () => [{ i: schoolA.institutionId, k: 'escola', r: 'aluno' }])
+    await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}`, noGrade.headers))
+    await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}/channels`, noGrade.headers))
+    await expectAuthorityUnavailable(await publishFree(ctx, noGrade.headers, schoolA.slug))
+    // Quem trabalha na instituição não é aluno: não publica.
+    expect((await publishFree(ctx, teacher(), schoolA.slug)).status).toBe(403)
+    expect(wallSnapshot(ctx)).toBe(before)
+    expect(ctx.threadRepo.threads).toHaveLength(walls.length)
+    expect(ctx.members.standaloneShowcases).toHaveLength(0)
+  })
+
+  test('trocar um jogo para um mural de instituição é recusado e o post fica onde está', async () => {
+    ctx.members.communitiesByUser.set(
+      kidA.accountId,
+      new Set(['estudio-completo', 'mural-dos-criadores']),
+    )
+    const pub = await publishFree(ctx, kidA.headers, 'mural-dos-criadores')
     expect(pub.status).toBe(200)
     const { thread } = await json<{ thread: { id: string; playId: string; channelId: string } }>(
       pub,
+    )
+    const before = wallSnapshot(ctx)
+    // Para o mural do próprio vínculo: a contenção. Para os outros: WALL_CLOSED.
+    await expectAuthorityUnavailable(
+      await post('/hub/internal/showcase-move', kidA.headers, {
+        playId: thread.playId,
+        spaceSlug: schoolA.slug,
+      }),
     )
     for (const other of [clinicB, partnerC]) {
       const moved = await post('/hub/internal/showcase-move', kidA.headers, {
@@ -130,96 +290,88 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
       expect(moved.status).toBe(403)
       expect((await json<{ error: { code: string } }>(moved)).error.code).toBe('WALL_CLOSED')
     }
+    // O jogo que já estava na escola também não vai para outro mural de instituição.
+    const stored = walls[0]?.thread
+    if (!stored) throw new Error('fixture: jogo da escola ausente')
+    const across = await post('/hub/internal/showcase-move', kidA.headers, {
+      playId: stored.playId,
+      spaceSlug: clinicB.slug,
+    })
+    expect(across.status).toBe(403)
+    expect((await json<{ error: { code: string } }>(across)).error.code).toBe('WALL_CLOSED')
+    expect(wallSnapshot(ctx)).toBe(before)
     expect(ctx.threadRepo.threads.find((t) => t.id === thread.id)?.channelId).toBe(thread.channelId)
+    expect(ctx.threadRepo.threads.find((t) => t.id === stored.id)?.channelId).toBe(stored.channelId)
   })
 
-  test('my-walls só com o mural da escola A (e o Mural dos Criadores fechado)', async () => {
-    const res = await get('/hub/my-walls', kidA.headers)
-    expect(res.status).toBe(200)
-    const view = await json<MyWallsView>(res)
-    expect(view.creators).toBe('locked')
-    expect(view.walls.map((w) => w.slug)).toEqual([schoolA.slug])
-    expect(view.walls[0]).toMatchObject({
-      kind: 'instituicao',
-      institution: { id: schoolA.institutionId, kind: 'escola', name: 'Colégio Araucária' },
-      segment: 'anos-finais',
-      canPublish: true,
-      paused: false,
+  test('my-walls nunca lista mural de instituição: só o Mural dos Criadores, aberto ou fechado', async () => {
+    // Com o vínculo e sem o Mural dos Criadores: nada a mostrar nem onde publicar.
+    const locked = await get('/hub/my-walls', kidA.headers)
+    expect(locked.status).toBe(200)
+    expect(await json<MyWallsView>(locked)).toEqual({
+      creators: 'locked',
+      walls: [],
+      defaultWall: null,
     })
-    expect(view.defaultWall).toBe(schoolA.slug)
-  })
-
-  test('na escola A, o canal dos anos iniciais fica fechado para o 6º ano', async () => {
-    const channels = await get(`/hub/spaces/${schoolA.slug}/channels`, kidA.headers)
-    expect(channels.status).toBe(200)
-    const { items } = await json<{ items: { slug: string }[] }>(channels)
-    expect(items.map((c) => c.slug)).toEqual(['anos-finais'])
-    const iniciais = channelOf(ctx, schoolA.slug, 'anos-iniciais')
-    expect((await get(`/hub/channels/${iniciais.id}/threads`, kidA.headers)).status).toBe(403)
-    const detail = await json<{ wall: { segment: string; grades: string[] } }>(
-      await get(`/hub/spaces/${schoolA.slug}`, kidA.headers),
+    // Com o Mural dos Criadores: só ele, e ele é o padrão do Compartilhar.
+    ctx.members.communitiesByUser.set(
+      kidA.accountId,
+      new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    expect(detail.wall).toMatchObject({ segment: 'anos-finais', grades: [] })
+    const creatorsOnly: MyWallsView = {
+      creators: 'open',
+      walls: [
+        {
+          slug: 'mural-dos-criadores',
+          kind: 'criadores',
+          institution: null,
+          segment: null,
+          canPublish: true,
+          paused: false,
+        },
+      ],
+      defaultWall: 'mural-dos-criadores',
+    }
+    expect(await json<MyWallsView>(await get('/hub/my-walls', kidA.headers))).toEqual(creatorsOnly)
+    // A clínica com a autorização da família e a parceira: igual.
+    for (const child of [kidB, kidC]) {
+      ctx.members.communitiesByUser.set(
+        child.accountId,
+        new Set(['estudio-completo', 'mural-dos-criadores']),
+      )
+      expect(await json<MyWallsView>(await get('/hub/my-walls', child.headers))).toEqual(
+        creatorsOnly,
+      )
+    }
   })
 
-  test('sem o cabeçalho de vínculo, nada (nem com o id na URL)', async () => {
-    const naked = kidHeaders(ctx, kidA.profileId, kidA.accountId, [])
-    expect((await get(`/hub/spaces/${schoolA.slug}`, naked)).status).toBe(404)
-    const view = await json<MyWallsView>(await get('/hub/my-walls', naked))
-    expect(view.walls).toEqual([])
-    const publish = await publishFree(ctx, naked, schoolA.slug)
-    expect(publish.status).toBe(403)
-  })
-
-  test('o vínculo forjado no navegador não vale: só o tipo do token, e o professor não publica', async () => {
-    // Vínculo com o tipo errado (o token diria escola).
-    const wrongKind = kidHeaders(ctx, kidA.profileId, kidA.accountId, [
-      { i: schoolA.institutionId, k: 'parceira', r: 'aluno' },
-    ])
-    expect((await get(`/hub/spaces/${schoolA.slug}`, wrongKind)).status).toBe(404)
-    // O professor lê o mural inteiro, mas não publica nem comenta.
-    const teacher = studentHeaders(randomUUID(), {
-      'x-auth-institutions': `${schoolA.institutionId}:escola:professor`,
-    })
-    expect((await get(`/hub/spaces/${schoolA.slug}`, teacher)).status).toBe(200)
-    const all = await json<{ items: { slug: string }[] }>(
-      await get(`/hub/spaces/${schoolA.slug}/channels`, teacher),
-    )
-    expect(all.items.map((c) => c.slug)).toEqual(['anos-iniciais', 'anos-finais', 'ensino-medio'])
-    // O profissional da clínica não lê o mural (vê só as crianças que atende).
-    const professional = studentHeaders(randomUUID(), {
-      'x-auth-institutions': `${clinicB.institutionId}:clinica:profissional`,
-    })
-    expect((await get(`/hub/spaces/${clinicB.slug}`, professional)).status).toBe(404)
-  })
-
-  test('A encerrada: 404 para a criança (os posts ficam guardados)', async () => {
-    const pub = await publishFree(ctx, kidA.headers, schoolA.slug)
-    expect(pub.status).toBe(200)
-    expect(
-      (await syncWall(ctx, schoolA.institutionId, { kind: 'escola', status: 'encerrada' })).status,
-    ).toBe(200)
-    expect((await get(`/hub/spaces/${schoolA.slug}`, kidA.headers)).status).toBe(404)
-    expect(ctx.threadRepo.threads.some((t) => t.authorId === kidA.profileId)).toBe(true)
-    const view = await json<MyWallsView>(await get('/hub/my-walls', kidA.headers))
-    expect(view.walls).toEqual([])
-  })
-
-  test('A pausada: lê e joga, não publica nem comenta', async () => {
-    const pub = await publishFree(ctx, kidA.headers, schoolA.slug)
-    const { thread } = await json<{ thread: { id: string } }>(pub)
-    await syncWall(ctx, schoolA.institutionId, { kind: 'escola', status: 'pausada' })
-    expect((await get(`/hub/spaces/${schoolA.slug}`, kidA.headers)).status).toBe(200)
-    expect((await get(`/hub/threads/${thread.id}`, kidA.headers)).status).toBe(200)
-    const again = await publishFree(ctx, kidA.headers, schoolA.slug)
-    expect(again.status).toBe(403)
-    expect((await json<{ error: { code: string } }>(again)).error.code).toBe('WALL_CLOSED')
-    expect(
-      (await post(`/hub/threads/${thread.id}/comments`, kidA.headers, { body: 'oi' })).status,
-    ).toBe(403)
-    const view = await json<MyWallsView>(await get('/hub/my-walls', kidA.headers))
-    expect(view.walls[0]).toMatchObject({ paused: true, canPublish: false })
-    expect(view.defaultWall).toBeNull()
+  test('nenhum estado da instituição reabre o mural: pausada, encerrada e de volta em uso', async () => {
+    const stored = walls[0]?.thread
+    if (!stored) throw new Error('fixture: jogo da escola ausente')
+    for (const status of ['pausada', 'em_uso', 'encerrada'] as const) {
+      expect((await syncWall(ctx, schoolA.institutionId, { kind: 'escola', status })).status).toBe(
+        200,
+      )
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}`, kidA.headers))
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}/channels`, kidA.headers))
+      expect((await json<MyWallsView>(await get('/hub/my-walls', kidA.headers))).walls).toEqual([])
+      const publish = await publishFree(ctx, kidA.headers, schoolA.slug)
+      const read = await get(`/hub/threads/${stored.id}`, kidA.headers)
+      if (status === 'encerrada') {
+        // Encerrada: o servidor e os canais saíram do ar; publicar responde como mural fechado e
+        // o post guardado como canal inexistente.
+        expect(publish.status).toBe(403)
+        expect((await json<{ error: { code: string } }>(publish)).error.code).toBe('WALL_CLOSED')
+        expect(read.status).toBe(404)
+        expect((await json<{ error: { code: string } }>(read)).error.code).toBe('CHANNEL_NOT_FOUND')
+      } else {
+        // Em uso ou pausada: a contenção (antes, a pausada ainda lia e jogava).
+        await expectAuthorityUnavailable(publish)
+        await expectAuthorityUnavailable(read)
+      }
+    }
+    // Os posts ficam guardados (a contenção não apaga nada).
+    expect(ctx.threadRepo.threads.find((t) => t.id === stored.id)?.status).toBe('visible')
   })
 
   test('a lista geral de servidores não tem nenhum mural de instituição (nem para a equipe)', async () => {
@@ -227,24 +379,51 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
       const res = await get('/hub/spaces?audience=kids', headers)
       expect(res.status).toBe(200)
       const { items } = await json<{ items: { slug: string }[] }>(res)
-      expect(
-        items.some((s) => s.slug.startsWith('mural-') && s.slug !== 'mural-dos-criadores'),
-      ).toBe(false)
+      expect(items.map((s) => s.slug)).toEqual(['mural-dos-criadores'])
     }
   })
 
-  test('a escola sem o ano no vínculo: o mural abre com o recado e não publica', async () => {
-    const noGrade = kid(ctx, () => [{ i: schoolA.institutionId, k: 'escola', r: 'aluno' }])
-    const detail = await get(`/hub/spaces/${schoolA.slug}`, noGrade.headers)
-    expect(detail.status).toBe(200)
-    expect((await json<{ wall: { segment: null } }>(detail)).wall.segment).toBeNull()
-    const channels = await json<{ items: unknown[] }>(
-      await get(`/hub/spaces/${schoolA.slug}/channels`, noGrade.headers),
+  test('o Mural dos Criadores segue funcionando para a criança com vínculo de instituição', async () => {
+    ctx.members.communitiesByUser.set(
+      kidA.accountId,
+      new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    expect(channels.items).toEqual([])
-    const publish = await publishFree(ctx, noGrade.headers, schoolA.slug)
-    expect(publish.status).toBe(403)
-    expect((await json<{ error: { code: string } }>(publish)).error.code).toBe('WALL_GRADE_MISSING')
+    const friend = kid(ctx, () => [{ i: clinicB.institutionId, k: 'clinica', r: 'aluno' }])
+    ctx.members.communitiesByUser.set(friend.accountId, new Set(['mural-dos-criadores']))
+    const pub = await publishFree(ctx, kidA.headers, 'mural-dos-criadores', {
+      title: 'Meu jogo no Mural',
+    })
+    expect(pub.status).toBe(200)
+    const { thread } = await json<{ thread: { id: string; channelId: string } }>(pub)
+    const parede = channelOf(ctx, 'mural-dos-criadores', 'parede')
+    expect(thread.channelId).toBe(parede.id)
+    // O servidor, os canais, a lista, o detalhe, comentar, reagir e marcar como visto.
+    const detail = await get('/hub/spaces/mural-dos-criadores', friend.headers)
+    expect(detail.status).toBe(200)
+    expect(await json(detail)).toMatchObject({
+      locked: false,
+      canInteract: true,
+      wall: { kind: 'criadores', institution: null, segment: null, grades: [], paused: false },
+    })
+    const channels = await json<{ items: { slug: string }[] }>(
+      await get('/hub/spaces/mural-dos-criadores/channels', friend.headers),
+    )
+    expect(channels.items.map((c) => c.slug)).toEqual(['parede'])
+    const listed = await json<{ items: { id: string; title: string }[] }>(
+      await get(`/hub/channels/${parede.id}/threads`, friend.headers),
+    )
+    expect(listed.items).toMatchObject([{ id: thread.id, title: 'Meu jogo no Mural' }])
+    expect((await get(`/hub/threads/${thread.id}`, friend.headers)).status).toBe(200)
+    const commentId = await approvedComment(ctx, friend.headers, thread.id, 'Que jogo legal!')
+    const comments = await json<{ items: { id: string }[] }>(
+      await get(`/hub/threads/${thread.id}/comments`, kidA.headers),
+    )
+    expect(comments.items.map((c) => c.id)).toEqual([commentId])
+    expect(
+      (await post(`/hub/threads/${thread.id}/reactions`, friend.headers, { emoji: '👍' })).status,
+    ).toBe(200)
+    expect((await post(`/hub/channels/${parede.id}/seen`, friend.headers)).status).toBe(200)
+    expect(ctx.reactionRepo.rows).toHaveLength(1)
   })
 
   test('my-walls é só da sessão de perfil Kids (403 KIDS_ONLY na conta adulta)', async () => {
@@ -280,8 +459,8 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
   })
 })
 
-describe('my-walls no micro-cache do acesso (o Kids lê em toda página)', () => {
-  test('duas leituras seguidas fazem UMA chamada ao members', async () => {
+describe('my-walls sem permissão guardada (o Kids lê em toda página)', () => {
+  test('a leitura seguinte à revogação já fecha o Mural dos Criadores, mesmo com TTL configurado', async () => {
     const ctx = buildApp({ accessCacheTtlMs: 60_000 })
     await seedCreatorsMural(ctx)
     const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
@@ -290,16 +469,24 @@ describe('my-walls no micro-cache do acesso (o Kids lê em toda página)', () =>
       child.accountId,
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    const before = ctx.members.calls
-    for (let i = 0; i < 2; i++) {
-      const res = await ctx.app.handle(
-        jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
+    const read = async () =>
+      json<MyWallsView>(
+        await ctx.app.handle(jsonRequest('GET', '/hub/my-walls', { headers: child.headers })),
       )
-      expect(await json<MyWallsView>(res)).toMatchObject({
+    const before = ctx.members.calls
+    for (let i = 0; i < 2; i++)
+      expect(await read()).toMatchObject({
         creators: 'open',
-        walls: [{ slug: 'mural-dos-criadores', canPublish: true }, { slug: school.slug }],
+        walls: [{ slug: 'mural-dos-criadores', canPublish: true }],
+        defaultWall: 'mural-dos-criadores',
       })
-    }
-    expect(ctx.members.calls - before).toBe(1)
+    // Não há cache de permissão: cada leitura consulta a fonte qualificada de novo.
+    const perRead = (ctx.members.calls - before) / 2
+    expect(perRead).toBeGreaterThanOrEqual(1)
+    expect(Number.isInteger(perRead)).toBe(true)
+    // A licença do Mural acaba: a leitura seguinte já responde fechado, sem esperar o TTL.
+    ctx.members.communitiesByUser.set(child.accountId, new Set(['estudio-completo']))
+    expect(await read()).toEqual({ creators: 'locked', walls: [], defaultWall: null })
+    expect(ctx.members.calls - before).toBe(perRead * 3)
   })
 })

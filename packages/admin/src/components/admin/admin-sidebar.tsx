@@ -8,10 +8,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { PLATFORM_LABELS, type Platform } from '@/lib/platform'
 import { roleLabel, type SessionUser } from '@/lib/types'
-import { activeHref, hrefForPlatform, visibleGroups } from './nav'
+import { useCaixaCount } from './caixa-count-store'
+import { activeHref, hrefFor, visibleGroups } from './nav'
 import { usePlatform } from './platform-provider'
-import { PlatformSwitcher } from './platform-switcher'
 import {
   ensureProfessorCounts,
   type ProfessorCounts,
@@ -19,21 +20,36 @@ import {
 } from './professor-counts-store'
 import { UserMenu } from './user-menu'
 
-/** Chave do chip → número (moderação soma fila de aprovação + denúncias abertas). */
-function badgeCount(counts: ProfessorCounts | undefined, key: string): number | null {
+/** De qual comunidade o número fala: a Caixa conta as duas; a Moderação, o público escolhido. */
+function scopeOf(key: string | undefined, platform: Platform): string {
+  return key === 'caixa' ? 'nas duas comunidades' : `no público ${PLATFORM_LABELS[platform]}`
+}
+
+/** Soma as fontes que responderam; nenhuma resposta não mostra chip. */
+function sumKnown(values: readonly (number | null | undefined)[]): number | null {
+  const known = values.filter((value): value is number => typeof value === 'number')
+  return known.length > 0 ? known.reduce((sum, value) => sum + value, 0) : null
+}
+
+/**
+ * Chave do chip → número. A Caixa mostra o total dela (todas as filas, as duas comunidades);
+ * a Comunidade, o que espera na Moderação (aprovação e denúncias) no público escolhido.
+ */
+function badgeCount(
+  counts: ProfessorCounts | undefined,
+  caixa: number | null,
+  key: string,
+): number | null {
+  if (key === 'caixa') return caixa
   if (!counts) return null
-  if (key === 'entregas') return counts.pendingSubmissions
-  if (key === 'recados') return counts.unreadThreads
-  if (key === 'moderacao') {
-    if (counts.moderationPending === null && counts.openReports === null) return null
-    return (counts.moderationPending ?? 0) + (counts.openReports ?? 0)
-  }
+  if (key === 'moderacao') return sumKnown([counts.moderationPending, counts.openReports])
   return null
 }
 
 /**
- * O menu da sala da equipe (23/10/2026): a coluna na noite da Comunidade dos Criadores, a lente
- * das comunidades no topo e as três áreas (Turma, Conteúdo e Negócio, ver `nav.ts`). Desktop
+ * O menu da sala da equipe: a coluna na noite da Comunidade dos Criadores com as cinco partes da
+ * proposta de melhoria do admin (ver `nav.ts`). O público (Família × Kids) não fica mais aqui:
+ * é filtro de cada tela, ao lado do título (`community-chip.tsx`). Desktop
  * (≥md): coluna fixa à esquerda. Mobile: barra fina (logo + hambúrguer) + gaveta lateral com o
  * mesmo conteúdo, que fecha ao navegar.
  */
@@ -69,7 +85,6 @@ export function AdminSidebar({
         <div className="flex h-16 shrink-0 items-center px-5">
           <Logo />
         </div>
-        <PlatformSwitcher />
         <NavGroups pathname={pathname} role={user.role} counts={overview?.counts} />
         <AccountFooter user={user} apps={apps} />
       </aside>
@@ -123,7 +138,6 @@ export function AdminSidebar({
                 <X className="size-5" />
               </button>
             </div>
-            <PlatformSwitcher />
             <NavGroups pathname={pathname} role={user.role} counts={overview?.counts} />
           </div>
         </div>
@@ -158,7 +172,7 @@ function AccountFooter({ user, apps }: { user: SessionUser; apps?: readonly Cons
 
 function Logo() {
   return (
-    <Link href="/admin/professor" className="flex shrink-0 items-center gap-2">
+    <Link href="/admin/hoje" className="flex shrink-0 items-center gap-2">
       {/* A logo oficial (a MESMA da comunidade), na versão para fundo escuro: o menu é a noite
           da Comunidade dos Criadores. O ZERO lê `--logo-zero-escuro-*` do chassi console. */}
       <BrandLogo
@@ -180,6 +194,7 @@ function NavGroups({
   counts?: ProfessorCounts
 }) {
   const platform = usePlatform()
+  const caixa = useCaixaCount()
   const groups = visibleGroups(role)
   const active = activeHref(pathname)
 
@@ -190,18 +205,24 @@ function NavGroups({
     >
       {groups.map((group) => (
         <div key={group.id} className="mb-4 last:mb-0">
-          <p className="mb-1.5 px-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-menu-icon">
+          <p
+            className={
+              group.hideLabel
+                ? 'sr-only'
+                : 'mb-1.5 px-2.5 pt-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-menu-icon'
+            }
+          >
             {group.label}
           </p>
           <ul className="space-y-0.5">
             {group.items.map((item) => {
               const Icon = item.icon
               const isActive = active === item.href
-              const count = item.badgeKey ? badgeCount(counts, item.badgeKey) : null
+              const count = item.badgeKey ? badgeCount(counts, caixa, item.badgeKey) : null
               return (
                 <li key={item.href}>
                   <Link
-                    href={hrefForPlatform(item, platform)}
+                    href={hrefFor(item, role, platform)}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       'flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[15px] font-semibold transition-colors',
@@ -218,20 +239,18 @@ function NavGroups({
                       aria-hidden
                     />
                     {item.label}
-                    {item.soon ? (
-                      <span className="rounded bg-menu-2 px-1 text-[10px] uppercase text-menu-text">
-                        em breve
-                      </span>
-                    ) : null}
                     {count ? (
                       <>
                         <span
                           aria-hidden="true"
+                          title={scopeOf(item.badgeKey, platform)}
                           className="ml-auto rounded-full bg-sun px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none text-lens-kids-ink"
                         >
                           {count > 99 ? '99+' : count}
                         </span>
-                        <span className="sr-only">, {count} esperando a equipe</span>
+                        <span className="sr-only">
+                          , {count} esperando a equipe, {scopeOf(item.badgeKey, platform)}
+                        </span>
                       </>
                     ) : null}
                   </Link>

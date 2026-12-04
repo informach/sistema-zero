@@ -1,0 +1,587 @@
+import 'server-only'
+import { createHash } from 'node:crypto'
+import {
+  ActivityAttemptCardSchema,
+  ActivityPlayerViewSchema,
+  ATTEMPT_PROJECT_MAX_BYTES,
+  AttemptProjectSourceSchema,
+  LearnerLibraryCardSchema,
+  SharedLearningSessionViewSchema,
+} from '@sistemazero/core/activity-attempts'
+import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { createLogger } from '@sistemazero/core/logging'
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import { readParentSession } from '../lib/parent-session'
+import type { SessionUser } from '../lib/types'
+
+const logger = createLogger({ level: 'error' })
+type Method = 'GET' | 'POST'
+export type ActivityGateway = (
+  path: string,
+  options: {
+    method: Method
+    signal: AbortSignal
+    timeoutMs: number
+    body?: unknown
+    query?: Record<string, string | undefined>
+  },
+) => Promise<{ status: number; body: unknown }>
+export type ActivitySession = { getSession(): Promise<SessionUser | null> }
+/** Bucket privado (servidor): os bytes nunca passam pelo Members. */
+export type ActivityStorage = {
+  read(key: string, maxBytes: number): Promise<{ bytes: Uint8Array; contentType: string | null }>
+  create(key: string, bytes: Uint8Array, contentType: string): Promise<void>
+}
+type Params<T> = { params: Promise<T> }
+
+const MATERIAL_MAX_BYTES = 20 * 1024 * 1024
+const PROJECT_CONTENT_TYPE = 'application/json'
+const sha256 = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex')
+const materialKey = (sha: string) => `activity-materials/${sha}`
+
+function reply(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+}
+const failure = (code: string, message: string, status: number) =>
+  reply({ error: { code, message } }, status)
+const UNAVAILABLE = () =>
+  failure('ACTIVITY_UNAVAILABLE', 'Não deu para abrir a atividade agora. Tente de novo.', 503)
+
+/** Erros do Members que a tela mostra como estão (mensagens em português, sem dado alheio). */
+function upstreamError(result: { status: number; body: unknown }) {
+  const parsed = z
+    .object({ error: z.object({ code: z.string().max(100), message: z.string().max(400) }) })
+    .safeParse(result.body)
+  if (result.status === 401) return failure('UNAUTHORIZED', 'Entre novamente para continuar.', 401)
+  if (parsed.success && [400, 403, 404, 409, 410, 422, 423, 429].includes(result.status))
+    return failure(parsed.data.error.code, parsed.data.error.message, result.status)
+  return UNAVAILABLE()
+}
+
+async function guarded(request: Request, work: () => Promise<Response>, label: string) {
+  try {
+    return await work()
+  } catch (cause) {
+    request.signal.throwIfAborted()
+    logger.error(label, { error: cause instanceof Error ? cause.name : 'unknown' })
+    return UNAVAILABLE()
+  }
+}
+
+async function bodyOf(request: Request, maxBytes = 16 * 1024): Promise<unknown | Response> {
+  const text = await request.text()
+  if (text.length > maxBytes) return failure('PAYLOAD_TOO_LARGE', 'Pedido grande demais.', 413)
+  try {
+    return text ? JSON.parse(text) : {}
+  } catch {
+    return failure('INVALID_BODY', 'Pedido inválido.', 400)
+  }
+}
+
+const uuid = (value: string) => IdentityUuidSchema.safeParse(value).success
+const ATTEMPT_ACTIONS = new Set([
+  'pause',
+  'resume',
+  'restarts',
+  'variant-successors',
+  'verifications',
+  'participation-records',
+  'complete',
+])
+const SaveBodySchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  expectedRevision: z.number().int().min(0).max(100_000),
+  project: z.unknown(),
+})
+const MaterialSchema = z.object({
+  materialId: z.string().min(1).max(200),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  mime: z.string().min(1).max(100),
+  bytes: z.number().int().min(1),
+  title: z.string(),
+})
+const KeySchema = z.object({ storageKey: z.string().min(1).max(300) })
+const CommitSchema = z.object({
+  stepId: IdentityUuidSchema,
+  revision: z.number().int().min(1),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+})
+
+/**
+ * Player de atividades da criança (P1-11), com o JWT da própria sessão de estudo. Os corpos vão
+ * como vieram (o Members valida pelos schemas estritos do Core) e as respostas são remontadas pelo
+ * contrato. Projeto e materiais: o Members autoriza e diz a chave; o BFF lê ou grava no bucket
+ * privado e confere o SHA-256. Resultado de conferência nunca sai do navegador.
+ */
+export function createActivityPlayerRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+  storage: ActivityStorage
+}) {
+  async function child(write: boolean) {
+    const user = await deps.session.getSession()
+    if (!user) return failure('UNAUTHORIZED', 'Entre novamente para continuar.', 401)
+    if (user.status !== 'active' || user.kids?.kind !== 'student' || !user.activeProfile)
+      return failure('STUDENT_SESSION_REQUIRED', 'A atividade é feita pela criança.', 403)
+    if (write && user.act)
+      return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
+    return null
+  }
+  const call = (request: Request, path: string, method: Method, body?: unknown) =>
+    deps.gateway(path, {
+      method,
+      signal: request.signal,
+      timeoutMs: method === 'GET' ? 8_000 : 20_000,
+      ...(body === undefined ? {} : { body }),
+    })
+  /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
+  async function forward<T>(
+    request: Request,
+    path: string,
+    method: Method,
+    schema: z.ZodType<T>,
+    body?: unknown,
+  ) {
+    const result = await call(request, path, method, body)
+    if (result.status >= 400) return upstreamError(result)
+    const parsed = schema.safeParse(result.body)
+    if (!parsed.success) return UNAVAILABLE()
+    return reply(parsed.data)
+  }
+
+  return {
+    /** Bibliotecas da criança, tentativas para continuar e convites de dupla. */
+    home: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        return guarded(
+          request,
+          async () => {
+            const [libraries, attempts, pairs] = await Promise.all([
+              call(request, '/members/activity-libraries', 'GET'),
+              call(request, '/members/activity-attempts', 'GET'),
+              call(request, '/members/shared-learning-sessions/mine', 'GET'),
+            ])
+            for (const result of [libraries, attempts, pairs])
+              if (result.status >= 400) return upstreamError(result)
+            const parsed = z
+              .object({
+                libraries: z.array(LearnerLibraryCardSchema),
+                attempts: z.array(ActivityAttemptCardSchema),
+                pairs: z.array(SharedLearningSessionViewSchema),
+              })
+              .safeParse({ libraries: libraries.body, attempts: attempts.body, pairs: pairs.body })
+            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+          },
+          'activity.home_failed',
+        )
+      },
+    },
+    library: {
+      async GET(request: Request, { params }: Params<{ libraryId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { libraryId } = await params
+        if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-libraries/${libraryId}/activities`,
+              'GET',
+              z.array(
+                z.object({
+                  activityId: IdentityUuidSchema,
+                  revisionId: IdentityUuidSchema,
+                  number: z.number(),
+                  title: z.string(),
+                  publishedAt: z.string(),
+                }),
+              ),
+            ),
+          'activity.library_failed',
+        )
+      },
+    },
+    sheet: {
+      async GET(request: Request, { params }: Params<{ activityId: string; revisionId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { activityId, revisionId } = await params
+        const variantId = new URL(request.url).searchParams.get('variantId')
+        if (!uuid(activityId) || !uuid(revisionId) || (variantId && !uuid(variantId)))
+          return failure('NOT_FOUND', 'Atividade não encontrada.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await deps.gateway(
+              `/members/activities/${activityId}/revisions/${revisionId}`,
+              {
+                method: 'GET',
+                signal: request.signal,
+                timeoutMs: 8_000,
+                ...(variantId ? { query: { variantId } } : {}),
+              },
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const parsed = z
+              .object({
+                activityId: IdentityUuidSchema,
+                libraryId: IdentityUuidSchema,
+                revisionId: IdentityUuidSchema,
+                number: z.number(),
+                current: z.boolean(),
+                withdrawn: z.boolean(),
+                variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
+                content: LearnerActivityContentSchema,
+              })
+              .safeParse(result.body)
+            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+          },
+          'activity.sheet_failed',
+        )
+      },
+    },
+    attempts: {
+      async POST(request: Request) {
+        const denied = await child(true)
+        if (denied) return denied
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(request, '/members/activity-attempts', 'POST', ActivityPlayerViewSchema, body),
+          'activity.start_failed',
+        )
+      },
+    },
+    attempt: {
+      async GET(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Atividade não encontrada.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}`,
+              'GET',
+              ActivityPlayerViewSchema,
+            ),
+          'activity.attempt_failed',
+        )
+      },
+    },
+    action: {
+      async POST(request: Request, { params }: Params<{ attemptId: string; action: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { attemptId, action } = await params
+        if (!uuid(attemptId) || !ATTEMPT_ACTIONS.has(action))
+          return failure('NOT_FOUND', 'Ação não encontrada.', 404)
+        const body = await bodyOf(
+          request,
+          action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
+        )
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}/${action}`,
+              'POST',
+              ActivityPlayerViewSchema,
+              body,
+            ),
+          'activity.action_failed',
+        )
+      },
+    },
+    /**
+     * Projeto da etapa: a revisão salva mais recente ou o ponto de partida publicado. O hash do
+     * que veio do bucket é conferido com o que o Members fixou.
+     */
+    project: {
+      async GET(request: Request, { params }: Params<{ attemptId: string; stepId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId, stepId } = await params
+        if (!uuid(attemptId) || !uuid(stepId))
+          return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
+              'GET',
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const source = AttemptProjectSourceSchema.safeParse(result.body)
+            if (!source.success) return UNAVAILABLE()
+            const key =
+              source.data.kind === 'saved'
+                ? source.data.storageKey
+                : materialKey(source.data.sha256)
+            const object = await deps.storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
+            if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
+            const text = new TextDecoder().decode(object.bytes)
+            return reply({ revision: source.data.revision, project: JSON.parse(text), text })
+          },
+          'activity.project_read_failed',
+        )
+      },
+      /** Salva: o Members autoriza e deriva a chave; o BFF grava os bytes e só então confirma. */
+      async POST(request: Request, { params }: Params<{ attemptId: string; stepId: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { attemptId, stepId } = await params
+        if (!uuid(attemptId) || !uuid(stepId))
+          return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
+        const raw = await bodyOf(request, ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024)
+        if (raw instanceof Response) return raw
+        const body = SaveBodySchema.safeParse(raw)
+        if (!body.success) return failure('INVALID_BODY', 'Projeto inválido.', 400)
+        const text = JSON.stringify(body.data.project)
+        const bytes = new TextEncoder().encode(text)
+        if (bytes.byteLength < 2 || bytes.byteLength > ATTEMPT_PROJECT_MAX_BYTES)
+          return failure(
+            'PAYLOAD_TOO_LARGE',
+            'O projeto passou do tamanho que dá para salvar.',
+            413,
+          )
+        const sha = sha256(bytes)
+        return guarded(
+          request,
+          async () => {
+            const keyResult = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/projects/${stepId}/key/${sha}`,
+              'GET',
+            )
+            if (keyResult.status >= 400) return upstreamError(keyResult)
+            const key = KeySchema.safeParse(keyResult.body)
+            if (!key.success) return UNAVAILABLE()
+            await deps.storage.create(key.data.storageKey, bytes, PROJECT_CONTENT_TYPE)
+            const commit = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
+              'POST',
+              {
+                operationId: body.data.operationId,
+                expectedRevision: body.data.expectedRevision,
+                sha256: sha,
+                bytes: bytes.byteLength,
+              },
+            )
+            if (commit.status >= 400) return upstreamError(commit)
+            const parsed = CommitSchema.safeParse(commit.body)
+            return parsed.success ? reply({ ...parsed.data, text }) : UNAVAILABLE()
+          },
+          'activity.project_save_failed',
+        )
+      },
+    },
+    /** Documento da etapa ou recurso da criança (nunca solução nem guia). */
+    material: {
+      async GET(request: Request, { params }: Params<{ attemptId: string; materialId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId, materialId } = await params
+        if (!uuid(attemptId) || !/^\S{1,200}$/.test(materialId))
+          return failure('NOT_FOUND', 'Material não encontrado.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-attempts/${attemptId}/materials/${encodeURIComponent(materialId)}`,
+              'GET',
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const material = MaterialSchema.safeParse(result.body)
+            if (!material.success || material.data.bytes > MATERIAL_MAX_BYTES) return UNAVAILABLE()
+            const object = await deps.storage.read(
+              materialKey(material.data.sha256),
+              MATERIAL_MAX_BYTES,
+            )
+            if (sha256(object.bytes) !== material.data.sha256) return UNAVAILABLE()
+            return new NextResponse(object.bytes as unknown as BodyInit, {
+              status: 200,
+              headers: {
+                'content-type': material.data.mime,
+                'cache-control': 'private, no-store',
+                'content-disposition': 'inline',
+                'x-content-type-options': 'nosniff',
+                'content-security-policy':
+                  "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+              },
+            })
+          },
+          'activity.material_failed',
+        )
+      },
+    },
+    join: {
+      async POST(request: Request, { params }: Params<{ sessionId: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { sessionId } = await params
+        if (!uuid(sessionId)) return failure('NOT_FOUND', 'Dupla não encontrada.', 404)
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/shared-learning-sessions/${sessionId}/join`,
+              'POST',
+              ActivityPlayerViewSchema,
+              body,
+            ),
+          'activity.join_failed',
+        )
+      },
+    },
+  }
+}
+
+/** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
+export function createGuardianPairRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+}) {
+  async function parent(write: boolean) {
+    const user = await deps.session.getSession()
+    if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+    const verdict = readParentSession(user, { allowSupport: true })
+    if (!verdict.ok)
+      return verdict.reason === 'unauthorized'
+        ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+        : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    if (write && user.act)
+      return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
+    return null
+  }
+  const Options = z.array(
+    z.object({
+      libraryId: IdentityUuidSchema,
+      libraryTitle: z.string(),
+      activities: z.array(
+        z.object({
+          activityId: IdentityUuidSchema,
+          revisionId: IdentityUuidSchema,
+          title: z.string(),
+          variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
+        }),
+      ),
+    }),
+  )
+  async function forward<T>(
+    request: Request,
+    path: string,
+    method: Method,
+    schema: z.ZodType<T>,
+    options: { body?: unknown; query?: Record<string, string> } = {},
+  ) {
+    const result = await deps.gateway(path, {
+      method,
+      signal: request.signal,
+      timeoutMs: method === 'GET' ? 8_000 : 15_000,
+      ...options,
+    })
+    if (result.status >= 400) return upstreamError(result)
+    const parsed = schema.safeParse(result.body)
+    return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+  }
+  return {
+    options: {
+      async GET(request: Request) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const ids = (new URL(request.url).searchParams.get('profileIds') ?? '').split(',')
+        if (ids.length !== 2 || !ids.every(uuid))
+          return failure('INVALID_BODY', 'Escolha duas crianças.', 400)
+        return guarded(
+          request,
+          () =>
+            forward(request, '/members/parents/shared-learning-options', 'GET', Options, {
+              query: { profileIds: ids.join(',') },
+            }),
+          'pair.options_failed',
+        )
+      },
+    },
+    create: {
+      async POST(request: Request) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/parents/shared-learning-sessions',
+              'POST',
+              SharedLearningSessionViewSchema,
+              { body },
+            ),
+          'pair.create_failed',
+        )
+      },
+    },
+    list: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return failure('NOT_FOUND', 'Perfil não encontrado.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/parents/children/${profileId}/shared-learning-sessions`,
+              'GET',
+              z.array(SharedLearningSessionViewSchema),
+            ),
+          'pair.list_failed',
+        )
+      },
+    },
+    withdraw: {
+      async POST(request: Request, { params }: Params<{ sessionId: string; profileId: string }>) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const { sessionId, profileId } = await params
+        if (!uuid(sessionId) || !uuid(profileId))
+          return failure('NOT_FOUND', 'Dupla não encontrada.', 404)
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/parents/shared-learning-sessions/${sessionId}/participants/${profileId}/withdraw`,
+              'POST',
+              SharedLearningSessionViewSchema,
+              { body },
+            ),
+          'pair.withdraw_failed',
+        )
+      },
+    },
+  }
+}

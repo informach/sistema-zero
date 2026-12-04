@@ -66,15 +66,17 @@ export function icone(nome: string, classe = 'icone'): string {
 
 /** O logo do Sistema Zero kids da capa: "SISTEMA" branco, "ZERO" azul e o selo "kids" amarelo. */
 function logoKids(): string {
-  const caminho = resolve(AQUI, '../../../../packages/community-kids/public/logo_kids_vertical.svg')
+  const caminho = resolve(
+    AQUI,
+    '../../../../packages/ui/assets/marca/sistema-zero-kids-vertical-fundo-escuro.svg',
+  )
   const svg = readFileSync(caminho, 'utf8')
-  const corpo = svg.slice(svg.indexOf('</defs>') + '</defs>'.length, svg.lastIndexOf('</svg>'))
-  const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1]
-  if (!corpo.includes('cls-2') || !viewBox) throw new Error('O logo do Sistema Zero kids mudou.')
-  // As cores do logo vertical (fundo claro) trocadas para as da capa (fundo escuro).
-  const estilo =
-    '.cls-1{fill:#012c73;font-family:Nunito,Arial,sans-serif;font-size:181.26px;font-weight:800}.cls-2{fill:#fff}.cls-3{fill:#fdb002}.cls-4,.cls-6{fill:#0074fd}.cls-5{fill:#fdb002}'
-  return `<svg class="capa-logo" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sistema Zero kids"><style>${estilo}</style>${corpo}</svg>`
+  const start = svg.indexOf('<svg')
+  if (start < 0 || !svg.match(/<svg\b[^>]*\bviewBox="[^"]+"/))
+    throw new Error('O logo do Sistema Zero kids mudou.')
+  // A marca já contém cores, curvas e título acessível aprovados para fundo escuro.
+  // Remove só a declaração XML externa ao SVG; a composição da marca permanece intacta.
+  return svg.slice(start).replace('<svg', '<svg class="capa-logo"')
 }
 
 export function arteDoCurso(arquivo: string): string {

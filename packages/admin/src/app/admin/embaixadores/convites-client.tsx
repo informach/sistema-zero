@@ -26,6 +26,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { communityPage, useCommunityRequests } from '@/components/admin/community-page'
 import { useOfferNames } from '@/components/admin/origin-parts'
 import { OverviewCard } from '@/components/admin/overview-card'
+import { OrigemTabs } from '@/components/admin/section-tabs'
 import { campaignLocalDate } from '@/lib/campaign-dates'
 import { cn } from '@/lib/cn'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
@@ -107,6 +108,7 @@ function ConvitesForCommunity({
         title="Campanhas"
         description="Links de presente e de venda para anúncios, eventos e parcerias, os embaixadores e o que cada um trouxe para a plataforma."
       />
+      <OrigemTabs />
       <div
         role="tablist"
         aria-label="Seções de Campanhas"

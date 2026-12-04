@@ -296,6 +296,27 @@ describe('as permissões de visita', () => {
     )
   })
 
+  test('o responsável pela sessão regular própria (app Família) lê e muda; mistura com o Kids não', async () => {
+    const regular = {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': CONTA,
+      'x-auth-regular-session-id': '99999999-9999-4999-8999-999999999999',
+      'x-auth-session-auth-time': '1796300000',
+      'x-auth-user-role': 'member',
+      'x-auth-user-status': 'active',
+    }
+    const escolha = { visitasDeIrmaos: true, visitasDeOutrasCriancas: false, fotosNoClube: false }
+    expect(await chamar('PUT', '/arquipelago/familia/permissoes', regular, escolha)).toEqual({
+      status: 200,
+      json: escolha,
+    })
+    expect((await chamar('GET', '/arquipelago/familia/permissoes', regular)).json).toEqual(escolha)
+    expect(
+      (await chamar('GET', '/arquipelago/familia/permissoes', { ...regular, ...responsavel }))
+        .status,
+    ).toBe(403)
+  })
+
   test('corpo incompleto ou com chave a mais é recusado sem gravar', async () => {
     for (const corpo of [{ visitasDeIrmaos: false }, { ...PERMISSOES_PADRAO, chat: true }]) {
       expect(

@@ -1,53 +1,54 @@
-// `/entrar` (D6, "Escolher a área"; Famílias e Escolas, lote 19; contrato
-// `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 2.1 e 12.1): a página do site que
-// leva cada pessoa à área certa antes de entrar. A área dos pais e a área da instituição são dois
-// aplicativos (o Kids e a comunidade adulta), e quem entra num não fica dentro do outro.
+// `/entrar`: a página do site que leva cada pessoa ao sistema certo antes de entrar. Fonte: a
+// proposta Família de 03/12/2026 (`docs/propostas/sistema-zero-familia-2026-12-03/index.html`,
+// "Três sistemas. Uma identidade por pessoa."): o Família é dos adultos responsáveis (e-mail e
+// senha ou código enviado ao e-mail; cada adulto tem a sua conta) e o Kids é da criança (aparelho
+// autorizado pelo responsável, pelo código de vinculação). O Escola é uma etapa posterior e não
+// aparece aqui: a página não promete o que ainda não existe.
 //
-// ⚠️ No lote 19 o cartão do trabalho fala só das instituições parceiras (clínicas e projetos). O
-// texto da proposta, com escola, turmas, tarefas, recados e formação, volta quando a escola tiver
-// área (lotes 24, 25 e 27; regra adotada 110).
+// ⚠️ Transição: enquanto as funções dos pais moram no app Kids (até a etapa 1.7 do plano), o
+// cartão do Família leva ao login do responsável no Kids. A ajuda é uma só pelo mesmo motivo.
 
 export const ENTRAR_TEXTOS = {
   /** `<title>`: "Página | Sistema Zero" (regra de títulos do funil). */
   tituloDaPagina: 'Entrar | Sistema Zero',
   descricao:
-    'Escolha onde entrar no Sistema Zero: a área dos pais ou a área da instituição parceira.',
+    'Escolha onde entrar no Sistema Zero: o Família, para os adultos, ou o Kids, para a criança.',
   ajudaLink: 'Preciso de ajuda para entrar',
   titulo: 'Onde você quer entrar?',
   texto:
-    'Quem trabalha numa instituição parceira e também tem filhos no Sistema Zero usa a mesma conta nas duas áreas. Uma não mostra o que é da outra.',
+    'Os adultos e as crianças entram por caminhos diferentes. Cada adulto tem a própria conta, e a criança nunca usa o login de um adulto.',
   familia: {
-    selo: 'Sua família',
-    titulo: 'Área dos pais',
-    texto: 'O que os seus filhos praticam, o tempo de uso, os cursos para pais e a sua conta.',
-    botao: 'Entrar na área dos pais',
-  },
-  trabalho: {
-    selo: 'Seu trabalho',
-    titulo: 'Área da instituição',
+    selo: 'Adultos responsáveis',
+    titulo: 'Sistema Zero Família',
     texto:
-      'Para a coordenação e os profissionais das instituições parceiras: as crianças acompanhadas, os planos combinados e a equipe.',
-    botao: 'Entrar na área da instituição',
+      'O que os seus filhos praticam, o acesso deles nos aparelhos e a sua conta. Entre com o seu e-mail e a sua senha ou com o código enviado ao seu e-mail.',
+    botao: 'Entrar no Família',
+  },
+  kids: {
+    selo: 'Crianças e adolescentes',
+    titulo: 'Sistema Zero Kids',
+    texto:
+      'Para a criança, no aparelho que o responsável autorizou. Na primeira vez, ela usa o código de acesso que o responsável preparou.',
+    botao: 'Entrar no Kids',
   },
   rodape:
-    'É a mesma conta, com o mesmo e-mail e a mesma senha. Cada área pede a senha quando você entra nela. Quem trabalha em duas instituições escolhe a instituição depois de entrar.',
+    'O código de acesso da criança não é a senha nem o código de entrada do adulto. Ele vale para um aparelho e é preparado pelo responsável.',
   ajuda: {
     titulo: 'Ajuda para entrar',
-    texto: 'Esqueceu a senha ou o código não chegou? Cada área tem a sua ajuda.',
-    familia: 'Ajuda da área dos pais',
-    trabalho: 'Ajuda da área da instituição',
+    texto:
+      'Esqueceu a senha, o código não chegou ou o aparelho pede um código novo? Veja como resolver.',
+    link: 'Ver a ajuda para entrar',
   },
-  /** O link do rodapé do site (o único lugar que leva à D6 neste lote). */
+  /** O link do rodapé do site. */
   rodapeDoSite: 'Entrar',
 } as const
 
 export interface EntrarLinks {
-  /** O login do responsável no Kids (`/login/responsavel`). */
+  /** O login do responsável (hoje no app Kids, `/login/responsavel`). */
   familia: string
-  /** O login da comunidade adulta, que volta para a área da instituição. */
-  trabalho: string
-  ajudaFamilia: string
-  ajudaTrabalho: string
+  /** A entrada da criança no aparelho (`/login/aluno`). */
+  kids: string
+  ajuda: string
 }
 
 /** A base do app sem a barra final (como `CadeKidsBody.astro`): nunca `//login`. */
@@ -55,18 +56,12 @@ function base(url: string): string {
   return url.trim().replace(/\/+$/, '')
 }
 
-/**
- * Os destinos da D6 pelas URLs que o funil já tem (`KIDS_COMMUNITY_URL` e `COMMUNITY_URL`; nenhuma
- * variável nova). A área da instituição entra pelo login da comunidade com `voltar=/instituicao`
- * (a comunidade só aceita a volta para a área e para o convite).
- */
-export function entrarLinks(input: { kidsUrl: string; communityUrl: string }): EntrarLinks {
+/** Os destinos pelas URLs que o funil já tem (`KIDS_COMMUNITY_URL`; nenhuma variável nova). */
+export function entrarLinks(input: { kidsUrl: string }): EntrarLinks {
   const kids = base(input.kidsUrl)
-  const community = base(input.communityUrl)
   return {
     familia: `${kids}/login/responsavel`,
-    trabalho: `${community}/login?voltar=${encodeURIComponent('/instituicao')}`,
-    ajudaFamilia: `${kids}/ajuda/entrar`,
-    ajudaTrabalho: `${community}/ajuda/entrar`,
+    kids: `${kids}/login/aluno`,
+    ajuda: `${kids}/ajuda/entrar`,
   }
 }

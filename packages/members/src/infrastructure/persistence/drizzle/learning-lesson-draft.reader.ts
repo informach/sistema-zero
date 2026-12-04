@@ -57,6 +57,7 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
       return rows.map((row) => ({
         itemId: row.itemId,
         fingerprint: row.fingerprint,
+        formatVersion: row.formatVersion,
         syncedAt: row.syncedAt,
       }))
     })

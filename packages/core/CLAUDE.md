@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/core
 
+## Pertença adulta à família (04/12/2026)
+
+`family-membership/index.ts` (`@sistemazero/core/family-membership`): capacidade de 2 adultos,
+convite de 7 dias, 30 dias de espera depois de uma saída comum (`familyReplacementAvailableAt`),
+versão dos Termos de participação e os schemas dos comandos/respostas do Auth e da fonte interna
+de apelidos (`AdultPublicIdentitiesResponseSchema`, ≤200). `family-membership/nickname.ts`
+(`/family-membership/nickname`) é a régua do apelido adulto SEM imports (o Família a usa no
+navegador): tamanho, contato, caracteres, nome completo, e-mail e `reserved` (imitar a equipe:
+"equipe…", "admin…", "sistema zero", "suporte", "moderador"). O Hub grava "Equipe Sistema Zero"
+para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult-author-name.ts`.
+
+## Portador da sessão do responsável (04/12/2026)
+
+`security/guardian-session-carrier.ts` (exportado por `@sistemazero/core/security`):
+`resolveGuardianSessionCarrier` é a ÚNICA regra de "esta sessão porta o responsável" (Kids
+`parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
+headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
+Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
+Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
+
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 
 `commercial-directory.ts`: seleção privada por UUID ou slug (até100 referências, não o inventário),
@@ -1101,7 +1121,7 @@ por conveniência, mas prefira o subpath. Os subpaths são declarados no campo `
 
 | Subpath | O que mora | Arquivos |
 |---|---|---|
-| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor…) NÃO entra: mora no vínculo | `index` |
+| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `TEACHING_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`, `isTeachingRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor de escola…) NÃO entra: mora no vínculo. O `professor` de `USER_ROLES` é outro: quem faz o conteúdo do Sistema Zero (melhoria do admin, Lote 16), fora de `TEAM_ROLES`; `TEACHING_ROLES` = equipe + professor, usado só nas rotas de conteúdo que a borda libera, e o Members o restringe aos cursos em que é autor ou revisor | `index` |
 | `/security` | HMAC de borda, hash, comparação constante, IP do request, rate limiter | `hmac` · `hash` · `safe-equal` · `ip` · `rate-limiter` |
 | `/logging` | logger estruturado + serialização segura de erro (redige segredos) | `logger` · `serialize-error` |
 | `/errors` | hierarquia de erros de domínio compartilhada (base do `shared/errors` dos serviços) | `domain-errors` |

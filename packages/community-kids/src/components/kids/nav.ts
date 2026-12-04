@@ -1,6 +1,5 @@
-import { type MyWallsView, wallNavLabel } from '@sistemazero/core/institutions'
+import type { MyWallsView } from '@sistemazero/core/institutions'
 import type { CreativeToolId } from '@sistemazero/core/journey'
-import { institutionWallPath, institutionWallsOf } from '@sistemazero/member-shell/lib/kids-walls'
 import {
   Blocks,
   Box,
@@ -146,10 +145,8 @@ export const HELP_NAV: NavItem = {
 export function navMatch(item: NavItem): string[] {
   return [
     ...(item.children ?? []).map((child) => child.href).filter((href) => href !== item.href),
-    ...(item.href === '/cursos' ? ['/maestrias'] : []),
-    // Os murais das instituições (lote 17) são filhos que dependem da criança: o prefixo acende a
-    // Comunidade (e dá a setinha de volta) em qualquer `/murais/<id>`.
-    ...(item.href === '/comunidade' ? ['/murais'] : []),
+    // Bibliotecas de atividades (P1-11) ficam dentro de Cursos.
+    ...(item.href === '/cursos' ? ['/maestrias', '/bibliotecas'] : []),
   ]
 }
 
@@ -157,45 +154,24 @@ export function navMatch(item: NavItem): string[] {
 export const CREATORS_WALL_HREF = '/mural-dos-criadores'
 
 /**
- * Os murais no menu (Famílias e Escolas, lote 17, regra adotada 70), lidos uma vez por
- * requisição de `GET /hub/my-walls` no layout:
- * - `hideCreators`: a conta tem o degrau da instituição ou do plano pelo código e a criança não
- *   lê o Mural dos Criadores (`not-in-plan`): ele sai da Comunidade. Fora disso, fica como hoje;
- * - `walls`: um filho por mural de instituição (`/murais/<id>`, rótulo `wallNavLabel`).
- * Leitura falha (`null`) = o menu de hoje.
+ * O Mural dos Criadores no menu (Famílias e Escolas, lote 17, regra adotada 70), lido uma vez por
+ * requisição de `GET /hub/my-walls` no layout. `hideCreators`: a conta tem um degrau que não lê o
+ * Mural dos Criadores, como o plano pelo código (`not-in-plan`), e ele sai da Comunidade. Fora
+ * disso, fica como sempre. Leitura falha (`null`) = o menu de sempre.
  */
 export interface NavWalls {
   hideCreators: boolean
-  walls: { href: string; label: string }[]
 }
 
 export function navWallsOf(view: MyWallsView | null): NavWalls | null {
-  if (!view) return null
-  const all = view.walls
-  return {
-    hideCreators: view.creators === 'not-in-plan',
-    walls: institutionWallsOf(view).flatMap((wall) =>
-      wall.institution
-        ? [{ href: institutionWallPath(wall.institution.id), label: wallNavLabel(wall, all) }]
-        : [],
-    ),
-  }
+  return view ? { hideCreators: view.creators === 'not-in-plan' } : null
 }
 
-/** Os filhos da Comunidade com os murais da criança: os das instituições logo depois do Mural. */
+/** Os filhos da Comunidade, sem o Mural dos Criadores para quem não o lê. */
 function withWalls(item: NavItem, walls: NavWalls | null): NavChild[] {
   const children = item.children ?? []
-  if (item.href !== '/comunidade' || !walls) return children
-  const out: NavChild[] = []
-  for (const child of children) {
-    const isCreators = child.href === CREATORS_WALL_HREF
-    if (!(isCreators && walls.hideCreators)) out.push(child)
-    if (isCreators)
-      out.push(
-        ...walls.walls.map((wall) => ({ href: wall.href, label: wall.label, icon: Sparkles })),
-      )
-  }
-  return out
+  if (item.href !== '/comunidade' || !walls?.hideCreators) return children
+  return children.filter((child) => child.href !== CREATORS_WALL_HREF)
 }
 
 /**

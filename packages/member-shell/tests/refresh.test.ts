@@ -90,7 +90,7 @@ describe('refreshTokens (single-flight)', () => {
     installFetch(okResponse)
     await refreshTokens('token-global')
     const store = globalThis as Record<symbol, unknown>
-    const map = store[Symbol.for('@sistemazero/community:refresh-inflight')]
+    const map = store[Symbol.for('@sistemazero/familia:refresh-inflight')]
     expect(map).toBeInstanceOf(Map)
     expect((map as Map<string, unknown>).has('token-global')).toBe(true)
   })

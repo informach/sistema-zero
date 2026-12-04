@@ -1,0 +1,36 @@
+{
+  "unit": "P1-02 janelaSQL compartilhada mínima antes do protocolo causal nativo",
+  "fullFiles": ["packages/members/tests/db/learning-storage-budget.test.ts"],
+  "partialOnly": [
+    {"file":"packages/members/src/infrastructure/persistence/drizzle/learning-storage-context.ts","scope":"LearningStorageSqlBudget explícito (terceiroargumentoread/quartoargumentowrite), timeoutstatement+lockremaining antesprimeiroSQL/lifecycle/adultlocks, finalguard e mapeamento timeoutread semcause. Nenhuma mudança de autoridade/licença/lifecycle."}
+  ],
+  "evidence": [
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-storage-budget-red.log","result":"RED0/1 removendo somente awaitbudget anteslifecycle da leitura: SELECT real sobACCESS EXCLUSIVE ainda não encerrara após2400ms. Guard/restobytesexatosSHAfinally, nenhumDDL."},
+    {"file":"D:/sistema-zero-review-fase1-20261129-evidencias/free-creations-storage-budget-green.log","result":"GREEN2/7: cancelamento PostgreSQL real2015ms semliberarholder, erro tipado semcause; budgetrearmerestante10ms desfazINSERT anterior. GUIDclean."}
+  ],
+  "limits": [
+    "SETinicial não prova orçamento total de callbacks antigos. Cada novo SQL da futura fachada causal deverá chamar budget; helpers de múltiplas instruções também precisam propagá-lo.",
+    "Lacuna histórica deste checkpoint: lockCanonicalLearnerProfile/lockCanonicalLearnerState não recebiam budget porinstrução. Followup Root extraiu lockCanonicalSubject e propagou callback antescadaSQL; esta frente passou budget como4ºarg no learning-storage-context. Qualificação e limites atuais estão em free-native-pinta-graph-manifest.json; demais callbacks antigos continuam exigindo auditoria porinstrução.",
+    "A provaSQL usa contextos de protocolo identificados, não emissão realAuth. Não cria licença nem renova checkedAt/validUntil.",
+    "RootDAOretirement usa lease de job própria10min/SQL5s e não deve ser convertido para autoridadeAuth2s.",
+    "SemDDL/DI/commit/push/tsc/build/global/browser/env/remoto. Graph/units ainda intactos ao entregar estecheckpoint."
+  ],
+  "existingDirectCallbacksRequiringPerStatementAudit": [
+    "packages/members/src/infrastructure/persistence/drizzle/creations.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/gamification.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/help-request-context.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-conversation.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-certificate.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-course-collection.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-appearance.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-course-progress.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-course-rating.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-course-state.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-creation.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-lesson-context.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-lesson-subject.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-preferences.repository.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/learning-section-facts.reader.ts",
+    "packages/members/src/infrastructure/persistence/drizzle/support-routing.repository.ts"
+  ]
+}

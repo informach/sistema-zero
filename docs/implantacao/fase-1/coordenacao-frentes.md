@@ -1,3 +1,181 @@
+## 03/12 — Frente nova: melhoria do admin (direção)
+
+A direção abriu a frente de melhoria do admin, com plano aprovado em 03/12/2026. Documento da frente: [admin-melhoria](../admin-melhoria/README.md). Trabalho na worktree própria `D:/sz-admin-20261203`, destacada da `origin/staging` `22e046e19`. Publicação por lote na staging depois de fetch e rebase, sem force-push e sem tocar worktree de outra frente.
+
+Arquivos comuns que esta frente toca:
+- Core: subpaths novos e aditivos `team-operations` e `editorial`. No último lote, `professor` entra em `USER_ROLES` e nasce a lista `TEACHING_ROLES`; `TEAM_ROLES` não muda.
+- Gateway: só arquivos de rota novos em `src/infrastructure/config/`, importados numa linha.
+- Members: tabelas novas e composição das rotas novas.
+- Auth: rotas novas de leitura da família para a equipe (aditivas, sem alterar os contratos da P1-02).
+
+Ordinais assumidos a partir do journal remoto vigente, sempre conferidos de novo antes de gerar:
+- Helpdesk 0023 em diante;
+- Members 0235 em diante;
+- Auth 0052;
+- Payments 0036.
+
+Se outra frente publicar antes no mesmo número, esta frente gera o seguinte pelo gerador oficial. Nenhuma migration publicada é editada. Esta frente não altera o aceite de nenhuma etapa P1.
+
+## 03/12 — Repasse para outra máquina e mudança da base comercial
+
+A direção autorizou integrar o WIP desta frente na staging e enviar ao remoto para continuidade em outra máquina, sem promoção a produção. Proposta vigente:docs/propostas/sistema-zero-familia-2026-12-03/index.html. Ler repasse-2026-12-03/LEIA-PRIMEIRO.md antes de retomar. Etapas continuam abertas; testes parciais não aprovam o conjunto. Preservados manifestos antes locais em .tmp. Fonte comercial nova substitui preços/composição/retirada do adulto do plano antigo; arquitetura e regras técnicas compatíveis permanecem, conforme decisões técnicas preservadas.
+
+## 03/12 — Root: qualificação17, correções e novas reservas de origem
+
+- Diagnóstico17 `5481bf3d32be26cc399d3df56c12c997435a0e04`: tipos47124059218 passou4/4 grupos; SQL47124064959 passou8/9 serviços. Members teve4 falhas. Root corrigiu um adaptador real (callback de histórico recebe tx; budget recebe validUntil) SEM relaxar parser, e três falhas de preparação/closure de fixtures. Focal13/75 verde, `.tmp/native-sql-seventeenth-four-remediation.log`. Novo SQL remoto da composição posterior ainda necessário. Nunca integrar/deploy essa branch diagnóstica.
+- Fonte factual da coorte: Root montou Auth/HTTP/helper actual; probe1/31 verde com G3 anterior e P/A/C (A/C removidos), adulto de UUID=P absent. Sem ranking calculado. Campo de coorte Members2A aguarda origem real por domínio; sem DI/rota pública ou positivos por classificação fake.
+- Origem por domínio: Root revisou record JSONB reconstruível/hash/correlações, FK4/FK10 e UNIQUE7. **0230** reservada para geração oficial de SOMENTE subject_domain_review_receipts + subject_domain_origins; **0231** para custom oficial INSERT-only UPDATE/DELETE/TRUNCATE. Não há aplicação remota autorizada por esta nota. Fonte guardian_subject_context_v1 passou6/28 em PG/HTTP, admite pending com guarda atual e conserva JWT/janela.
+- A reserva **0230 provisória da P1-11 está revogada**: ela fica SEM ordinal reservado até fechar as dependências P1-02. Não gerar/renomear migration na worktree externa. O próximo ordinal real será dado pela coordenação com o journal vigente.
+- Identidade recebeu produtor/leitor real e integração de controles/adultos E1/E5/E7; contexto privado nominal, sem DTO/browser/Study inventado. Historical review não pode usar só Auth atual, data, role, audiência ou decisão file-only para atribuir wallet. Sem evidência/decisão auditável, requires_resolution. Nenhum dado remoto alterado.
+- C1 fonte/manifesto: quatro tabelas isoladas, extrações V1 literais verificadas,28/144 puros/metadata verdes. Root exigiu retirar retired sem receipt real, ligar header ao recibo da mesma revisão e plano de triggers. Ainda SEM main/DDL/SQL; depende das origens230/231. Importação, bytes, retirement e ativação continuam gates, não itens concluídos.
+- Foto do avatar Root: plano `docs/superpowers/plans/2026-12-03-snapshot-avatar-nativo.md`; Core/Domain5/35 puros verdes, duas tabelas ISOLADAS com FK4/FK7 persona/head confirmado. Sem main/ordinal/DB/DI/BFF/R2/worker. Não declarar a foto corrigida: protocolo ainda em construção. Eliminará PUT antes de autoridade, escolha por aparência e limpeza de prefixo por UUID.
+
+Root mantém P1-02/P1-03/P1-05/P1-09 abertas. Staging observada d7b33ee02, avanços só locais. Venda/adult-removal permanecem desligados. Sem produção, cobrança, bolsa ou mensagem real.
+
+## 03/12 — Root: integração dos relatórios, G3 e reserva de migration
+
+Direção vigente: Root conclui P1-02/P1-03/P1-05/P1-09. Nenhuma aceita. Staging permanece d7b33ee02; código recente só na worktree de integração.
+
+- Snapshot15 diagnóstico 28d58774a710a9658bb1a83fb424c4f95c14af32: tipos47110496129 passou nos quatro grupos. Não cobre os deltas posteriores de G3, budget, store de aula e jogos nos relatórios. Snapshot diagnóstico não pode ser integrado/deployado.
+- Relatório periódico integrado por guarda atual: Auth/Members/Hub/API Gateway/Messaging/PostgreSQL reais passaram1/9 em `.tmp/parent-report-games-full-stack-second.log`. Jogo publicado factual entrou no resumo; ACK perdido após202 foi recuperado com Message/outbox únicos; segundo ciclo não reenviou. Sem worker/provedor SMTP. Primeira tentativa falhou só na fixture, que convertia geração UTC6 textual para timestamptz antes de inseri-la em campo text; corrigida a fixture, sem afrouxar constraints.
+- Focais de relatório21/464 verdes, incluindo indisponibilidade opcional explícita, eco/hash/coorte e menor lease Hub. Parent-controls: fixture apagava SID e o helper o recompunha; agora SID vazio explícito chega ao guard real. Focal conjunto15/69. Não foi alterada regra de autorização.
+- G3 entregue para revisão: `.tmp/g3-native-own-gamification-manifest.json` e handoff de mesmo prefixo. Budget SQL usa mínimo acumulado e finalguard, RED0/4→GREEN17/50; probe Auth/Study/Members/PG1/26. Ranking/coorte/league e classificação do histórico cruzado continuam gates; composição WIP não autoriza corte/deploy.
+- Unidade B de criação contextual de aula: Root revisou tabelas/FK4/FK9/checks e autorizou ligação mínima ao schema e geração oficial da **0229**. A reserva anterior de0229 para P1-11 era provisória e está substituída: **P1-11 passa a0230 provisória**, sujeita ao journal no momento da geração. Não houve alteração na worktree externa P1-11. Sem renomear migration, editar snapshot/journal manualmente ou deixar lacunas.
+- Aprendizagem recebeu janela SQL exclusiva para prova GUID de B e geração oficial. Identidade investiga origem cruzada FREE→âncora→G3 sem SQL até liberação; comércio encerrou Hub jogos e faz levantamento readonly de ranking/coorte. Root integra e corrige todos os blocos.
+
+Sem produção, cobrança, bolsa ou mensagem real. Novas variáveis/migrations de relatórios ainda não aplicadas na staging.
+
+## Coordenação — 03/12/2026 — prova integrada, correções de revisão e snapshot15
+
+- Relatório real: Auth+Members+API Gateway+Messaging+PG passou1/7 (`.tmp/parent-report-acceptance-full-stack-socket.log`). Fixture injeta perda de ACK só depois de receber202 real; cron recupera recibo, há um Message qualificado/QUEUED e um evento, e o segundo ciclo não recria nada. Sem worker/SMTP/provedor. Dois ensaios anteriores usavam Gateway.handle sem listener próprio e eram recusados por IP vazio; Root corrigiu a fixture para subir o servidor Gateway real, preservando a proteção.
+- Revisão do cron encontrou uma lacuna da fonte Auth: pedido antigo podia omitir filho elegível surgido depois da enumeração. Root reproduziu em PG (RED0/1) e agora compara cardinalidade+IDs com TODO conjunto elegível do guardian na mesma RR, limitado101 para recusar grupos acima100. GREEN9/40 em `.tmp/parent-report-complete-cohort-green.log`. O snapshot14 não contém essa correção; o15 contém.
+- V2: revisão independente encontrou adoção sem âncora de creator_journey_course_grants e mastery_submissions/awards. Root reproduziu os dois primeiros isoladamente (RED2/2), incluiu as três fontes na recusa sem geração e manteve namespace adulto separado. GREEN8/26 completo em `.tmp/materialization-v2-pedagogy-green.log`. Gateway Auth seguia307 com token/comando: REDTCP comprovou segundo listener; redirect:error/no-store, GREEN19/27 em `.tmp/materialization-v2-redirect-green.log`. Manifesto congelado original não incorpora esses quatro ajustes Root posteriores.
+- V2 initializing guarda preparação pendente (registry/âncora/operação), sem earned. A atomicidade dos quatro registros é de COMPLETE, não de qualquer retorno not_ready. Sem DDL nessa correção e sem adoção por GET.
+- SQL14 run47106477714: oito serviços passaram, Members teve três falhas. Duas fixtures de learning-storage-context ainda chamavam initializeLearnerV1 como writer; Root converteu a V2 sintética explícita com assert ready, GREEN2/36. A terceira é award/publicação concorrente retornando CATALOG_BUSY; focal1/5 passou, arquivo inteiro45 está em execução para investigar, sem mudar NOWAIT ou presumir flake resolvido.
+- Tipos14: interfaces verdes; financeiro/Members apontaram resíduos de fixture, corrigidos com DTO parse, guards e tipos contextuais. Auth apontou DOM alcançado por import type/Pick do agregado LearningExecutionService. Root extraiu learning-execution-request/porta backend e reexportou o request para preservar consumidores. Revisão independente confirmou a cadeia original até SectionProgression/Studio e que os probes agora não a alcançam. Não adicionou lib DOM, casts ou supressões ao Auth. Conjunto focal22/459 e HTTP Messaging4/39 passaram.
+- Snapshot15 diagnóstico: `28d58774a710a9658bb1a83fb424c4f95c14af32`, branch `codex/fase1-native-types-20261202-adf1bebb`, tipos47110496129. Identidade e financeiro passaram; aprendizagem/interfaces ainda em andamento ao registrar. Inclui DI/lock final do relatório, prova integrada nova e V2 corrigida. NUNCA integrar ou implantar a branch de diagnóstico.
+- Coordenação mantém P1-02/P1-03/P1-05/P1-09 abertas, staging emd7b33ee02 e produção intacta. G3 está com a frente interna, com seis SQL iniciais6/22 e baú/TTL/HTTP/coortes ainda pendentes. Não ativar o me nativo enquanto callers ranking=true não tiverem coorte qualificada.
+
+## Coordenação — 03/12/2026 — materialização V2 e integração dos relatórios
+
+- A prioridade continua sendo fechar P1-02/P1-03/P1-05/P1-09. Nenhuma das quatro está aceita. Staging/HEAD seguem em `d7b33ee02`; os avanços abaixo estão na worktree de integração, sem produção, vendas ou mensagens reais.
+- Materialização V2 recebida/congelada: `.tmp/learner-materialization-v2-manifest.json` e handoff. Geração UTC6 vem da criação original no Auth; Members grava âncora, operação, registry e Jornada numa TX. V1 só consulta recibo histórico aplicado, sem novos efeitos. Provas informadas:127 casos distintos; revisão independente da coordenação em andamento. Sem DDL. Os sete perfis antigos não foram adotados por GET ou por inferência local. A frente retoma G3 nos arquivos reservados, preservando V2.
+- Root fechou a leitura factual periódica: mesma projeção do dashboard, finalidade própria, geração/origem conferidas, opt-out no mesmo RR e orçamento por SQL. SQL4/16 e regressão dashboard9/23 passaram. `observedAt` é fixo para todos os filhos e para a requalificação; nenhuma soma muda de semana durante o percurso.
+- Fonte de aceite Members preparada e composta: requalifica Auth, preferências, nomes, versões, gerações, conteúdo e URL configurada; não recebe SID parental fictício. Unit4/29, HTTP3/24, adapter Messaging3/15 e configuração/autenticação Gateway2/27 passaram. Probe Auth→Members/PG reais1/15 passou com A removido, B atual, adulto C=P, opt-out, conteúdo alterado, guarda revogada e Auth indisponível. Primeiro ensaio503 no opt-out era fixture sem atestado factual de expiração da sessão; a fixture passou a usar o RF real, sem flexibilizar a aplicação.
+- Messaging recebido/congelado em `.tmp/parent-report-acceptance-manifest.json`:0004 adiciona uma coluna privada,0005 custom gerada oficialmente impõe aceite/imutabilidade/prazo no fechamento da TX. SQL final6/27 passou, incluindo remetente imutável e worker legítimo após o lease. Retenção preserva recibo durante a admissão; não há ledger perpétuo. Essas migrations ainda não foram aplicadas em staging/produção.
+- A restrição inicial da coordenação de congelar o candidato após UNKNOWN foi revista: o propósito lógico é responsável+geração+semana. Status aceito encerra; not_found não prova ausência de RPC em voo, mas permite outro candidato válido ao PRIMEIRO aceite. A unique de Message/outbox escolhe um vencedor; o perdedor409 consulta o mesmo locator sem exigir seu próprio hash. Message aceito nunca muda e semana encerrada nunca reabre. Nenhum novo journal/DDL/PII foi criado para impor uma garantia comercial inexistente.
+- Cron novo preparado e revisado pela coordenação, substituindo a composição do cron financeiro antigo: candidatos da guarda, grupos completos paginados, varredura além dos200 primeiros e counters accepted/recovered, sem markSent. Root reaproveitou lock de sessão e aguarda o ciclo no stop, sem HTTP numa TX-portão. Conjunto local builder/ciclo/transporte/fonte27/492 passou. Integração completa com Messaging e catálogo de jogos qualificado continua gate; as provas de unidade usam dublês explícitos. O resumo informa quando jogos não estão disponíveis, sem inventar ausência de publicação.
+- API Gateway: consumer HMAC `messaging` restrito à única fonte Members; accept/status só para HMAC `members`. Nova configuração `MESSAGING_HMAC_SECRET` (Gateway e Messaging) e `GATEWAY_URL` (Messaging) ainda precisam de implantação controlada. Não registrar em `.railway/variables.ts` como existente antes de conferir/aplicar no ambiente. Sem esses valores a nova aceitação recusa, preservando leitura de recibos. O cron e a fonte exigem a URL pública Kids configurada.
+- Snapshot14 de diagnóstico, NUNCA integrar/deploy: `1730cebfff0084a74e5e9b3da375672b86701e13`, branch `codex/fase1-native-types-20261202-e46cb8d1`; tipos47106359877 e SQL47106477714 em andamento no momento desta nota. Agora Messaging participa dos tipos e do SQL antecipado. A troca final da DI/lock do cron é posterior à captura e ainda precisa de tipos remotos. Snapshot13 tinha só seis erros readonly em fixture Members; Root corrigiu sem casts.
+- Probe FREE BFF depois da mudança de composição HTTP para seu package proprietário:1/18 verde17.89s (Auth/TCP/SQL/codecs reais; Gateway dispatch/R2/signing são dublês). Isso não fecha corte de lesson-*, recuperação R2, inventário histórico ou ativação219.
+- P1-11 segue preservada na worktree externa, sem publicação/aceite. Onze achados e F1/F2/F3/F5 permanecem em `revisao-entrega-p1-11-2026-12-03.md`; reserva0229 é provisória, não licença para copiar schema velho ou gerar migration vazia.
+
+## Coordenação — 03/12/2026 — identidade própria, relatórios e arquivos
+
+- G4 recebido/congelado: children-stats usa guarda atual e ParentDashboard; UI/BFF sem zeros fabricados. Members26/140, BFF6/65, Kids49/207, Auth+Members+Hub reais1/11. Root ajustou somente dois asserts unknown em sua prova, sem casts. Manifesto/handoff em `.tmp/p102-children-stats-factual-*`; probe incluído nos dois workflows.
+- G1/G2 persona recebido/congelado: mesmos stores/motores sob identidade/lifecycle/janela atuais. SQL11/50, HTTP23/137 e Auth→Members1/23; RED namespace com restauração SHA. Histórico sem âncora e foto R2 continuam gates, sem aceite de corte. G3 está em plano/extrações; depende também de geração factual na materialização inicial, ainda sem adoção automática de Jornada antiga.
+- Snapshot12 `f686c4eb4adad15ec2bcfb7f3b164da073026794`, tipos47093168762: aprendizagem/financeiro passaram. Identidade apontou três resíduos de fixture (headers union e json unknown), corrigidos. Interfaces apontou captura opcional e duas instâncias Elysia de peers diferentes no probe BFF; Root colocou a composição HTTP na fixture proprietária Members e retirou a dependência Elysia do BFF. Revalidação remota pendente.
+- SQL12 run47093232009: sete serviços passaram; Members teve uma falha na versão antiga da prova de expiração persona. A versão atual usa bloqueio real testemunhado por pg_blocking_pids e avanço de relógio após INSERT, em vez de60ms/pg_sleep; GREEN11/50 informado pela frente. Não enfraqueceu a política.
+- Root integrou cliente FREE ao probe de arquivos: Auth/TCP/SQL+codec reais, Gateway dispatch/R2 explicitamente simulados,1/18 verde13.79s. Corrigiu bug da ponte privateRead que limitava bytes aceitos pela janela2s/JWT; REDs próprios e GREEN24/292. Assinatura/captura continuam2s, bytes seguem ticket600s e confirmação é nova RPC. Revisão independente limpa nesse recorte. Cenários R2 existentes33/178 passaram.
+- Fonte periódica Auth preparada/composta com finalidade própria, sem ParentSID fabricado: Core3/16, AuthSQL8/35, HTTP3/10 e consumidor Members4/21. Retirada da projeção do dashboard conservou9/23 SQL +2/16 HTTP. Cache privado aplica só às duas rotas próprias e desde antes do parse. Cron/aceitação no Messaging ainda não cortados.
+- Root fechou preferências: somente OwnParent atual; store usa janela/lifecycle e locks existentes. Prova real1/13 verde, incluindo Study P distinto de adulto C=P, conta parental sem filhos, revogação e cerca. RED qualificado mostrou o writer antigo retornando200; SHA restaurado exato. Primeiro ensaio401 era fixture sem headers Study e NÃO conta como reprodução (log unqualified-first preservado). Métodos raw get/set retirados da borda/serviço; cron lê preferências por fonte própria separada.
+- Revisão do relatório rejeitou ledger perpétuo desnecessário: admissão finita da semana, retenção até expiry e contexto tipado de Message reutilizam unique/outbox/worker. Desenho atualizado em `.tmp/parent-report-delivery-boundary-review.md`; nenhum DDL de Messaging foi iniciado.
+- Revisão do corte219 confirmou que abrange seis stores e lesson-*; writers/readers de aula ainda estão no legado. Plano de adaptação contextual em `.tmp/lesson-canonical-cut-plan.md`, sem licença FREE emprestada. Não há flag FREE segura nem aceite de armazenamento completo.
+- Staging permanece d7b33ee02. P1-02/P1-03/P1-05/P1-09 e P1-11 continuam sem aceite. Sem produção, cobrança, concessão, mensagem ou exclusão R2 real.
+
+## Coordenação — 03/12/2026 — rodada SQL11 e revisão P1-11 consolidada
+
+- Recebimento P1-11: revisão consolidada em `revisao-entrega-p1-11-2026-12-03.md`, com onze achados. Root fará os ajustes. F1 reserva provisória0229; F2 bucket privado confirmado sob protocolo contextual; F3 regra executável imutável a resolver; F5 publicação após correções/gates. A worktree externa permanece preservada, sem push/aceite.
+- Snapshot diagnóstico11 `d50ded6a7863441f0672c999469e12cf7f612e9c`, branch `codex/fase1-native-types-20261202-0ddaed3e`. SQL run47089283319 passou nos oito serviços. Members:1449 testes/9429 verificações e worker2/24; Auth:554 testes/3044 verificações +34 probes/393 verificações. Nada desse snapshot deve ser integrado ou implantado; não é CI global do SHA final.
+- Tipos11 encontrou limite de inferência no controller FREE e dependência indevida do probe Auth em módulos BFF/UI. Controller foi ajustado sem casts/remoção de rotas; probe movido para `member-shell/tests/proposta/p1-02-native-free-files.test.ts`, com dependências de teste declaradas e passo próprio no job SQL Auth. Prova após a mudança:1/18 verde em12.44s. Revalidação remota pendente.
+- Transporte HMAC: Root reproduziu com dois servidores reais um307 que encaminhava corpo assinado a outro destino. `gatewayFetchHmac` agora recusa redirecionamentos; RED0/1 e GREEN4/18 em `.tmp/native-hmac-redirect-{red,green}.log`.
+- Fechamento paralelo delimitado: identidade corrige persona própria G1/G2 com stores existentes; comércio retira autorização financeira de children-stats e adapta consumidores ativos sem zeros inventados; aprendizagem prepara cliente BFF FREE privado sem ativar rotas públicas. Root mantém revisão, integração e aceite.
+- Root prepara fonte própria de relatório semanal, com guarda/permissão atuais e sem ParentSID fabricado. Core3/16 e Auth SQL/HTTP7/34 passaram; cron e integração continuam pendentes. Primeira falha foi fixture de revogação sem endsAt obrigatório, corrigida sem alterar proteção do banco.
+- P1-02/P1-03/P1-05/P1-09 continuam em andamento, sem aceite. Staging segue d7b33ee02. Vendas/remoção adulta seguem desligadas; nenhuma alteração de produção, cobrança ou mensagem real.
+
+## Recebimento para revisão — 03/12/2026 — P1-11 externa
+
+- Entrega local `D:/sz-p111-20261203`, commits `747bcfae4..c448dad63`, base `d7b33ee02`; não publicada. Foram identificados 67 arquivos e 9.350 linhas, além de sete tabelas propostas sem migration oficial. P1-11 permanece em andamento, sem aceite.
+- Root assume revisão, ajustes e integração. Não há autorização de push/deploy dessa worktree durante a integração; preservar commits para conferência e não gerar migration sobre um prefixo antigo.
+- **F1: 0229 fica reservada à P1-11**, depois da 0228 gerada oficialmente na coordenação. A geração será coordenada sobre o schema conjunto revisado, sem renomear SQL/journal/snapshot ou perder as tabelas preparadas entre 0212 e 0228. A reserva ainda não aprova o desenho das sete tabelas.
+- **F2:** bucket privado é o destino; `activity-materials/<sha256>` coincide com a autoria P1-10 existente. Acesso limitado ao material de audiência `learner` citado pela revisão. Chaves de tentativa e vínculo à identidade/geração ainda estão sob revisão; não liberar R2 por um prefixo arbitrário recebido do browser.
+- **F3:** `ruleRef` precisa apontar uma definição executável publicada e imutável, resolvida pelo servidor e avaliada pelo motor nativo existente. O resolver que sempre responde indisponível é uma pendência, não uma implementação concluída. Root ajustará a fronteira com P1-10 e seus contratos; não usar autodeclaração para substituir um critério automático.
+- **F5:** sem janela de publicação até a revisão/conciliação e os gates correspondentes. Navegador com editor dublê não comprova editor/arquivos/Auth reais. Pinta/Molda/Pensa, exportação e demais limites admitidos no guia permanecem critérios de aceite.
+- Achados preliminares, ainda em consolidação: catálogo truncado em 24 antes da cobertura e registro de continuidade após o commit sem reparo durável em caso de falha. Revisões independentes comercial/funcional e schema/arquivos estão em curso, somente leitura no checkout externo.
+- A entrega não interrompe o fechamento prioritário de P1-02/P1-03/P1-05/P1-09. Arquivos nativos e 0228 seguem com Root; nenhuma etapa recebeu aceite nesta nota.
+
+## Coordenação — 03/12/2026 — revisão integrada e correção de provas
+
+- SQL9 terminou com Auth/Hub/Catalog/Funnel/Institutions/Payments/Atendimento verdes. Members: 1325 passaram, oito falharam; os 295 cenários de `learning-storage-context` passaram remotamente. Remediação dirigida dos oito, sem repetir o conjunto inteiro: três fixtures sem âncora, uma galeria sem discriminator do ator, duas chamadas de ajuda Pinta aposentadas e duas provas de erasure.
+- As duas falhas de erasure revelaram um bug produtivo: o leitor de prova aceitava só policy V3, embora o produtor V4 conserve o protocolo de redação. Root acrescentou somente V4 à lista fechada, preservando V3, hashes, finalidade, tempos e todas as correlações. O arquivo inteiro passou6/83; log `.tmp/conversation-erasure-v4-reader-green.log`. Unknown/V2 continuam recusadas. Revisão independente não apontou novo problema.
+- Tipos9: identidade/comunidade e financeiro passaram. Aprendizagem apontou somente dois asserts novos sobre RowList; Root passou a comparar `Array.from` sem casts. Interfaces apontou a inferência ampla de audience no novo locator e uma fixture opcional; Root declarou `StudioSealedLocator` e conferiu a presença da parte. Revalidação remota ainda necessária.
+- Estúdio: verificador de bytes agora projeta o namespace canônico explicitamente e conserva tickets/codec/hashes existentes. Lookup privado de intenção aceita é conferido na janela curta; trabalho de bytes usa só o ticket e não promove o índice. Confirmação posterior deve consultar fonte atual nova. Provas20/103 com codec/gzip/materiais reais e armazenamento dublê; revisão independente sem achado material. Rotas/DI/R2 ainda não cortadas.
+- Worker de retirada → HTTP Members → SQL passou2/24, cobrindo Estúdio e Molda, resposta perdida e recibo sem dupla exclusão. R2 permanece dublê explícito.
+- Root autorizou à frente identidade uma unidade completa de intenção numerada Pinta/Molda, sem worker novo: aceite idempotente e confirmação/ACK no mesmo commit dos efeitos, leitura exata atual e prazo original600s. **0228 está reservada para a única tabela desse bloco**; gerar só pelo CLI, em janela coordenada. Não duplicar os tickets existentes do Estúdio/paleta/causal, nem incluir lesson-*.
+- Snapshot diagnóstico 9: `a094fcd3549302ca7f82994f380df48e09b5238e`, branch `codex/fase1-native-types-20261202-c38efa41`, tipos run `47075274526`; SQL também solicitado. Inclui 928 arquivos preparados e os cinco resíduos de testes corrigidos após a rodada SQL8. Não equivale a aprovação, integração ou deploy; nunca integrar a branch diagnóstica.
+- Baseline P1-02 voltou a passar com Auth/Members/Hub reais: cinco cenários, 24 verificações, 16 segundos. A preparação usa captura comprovadamente vazia → freeze → activate pela API administrativa e sessão real do superadmin antes da remoção do comprador. Proteção produtiva preservada; log `.tmp/p102-baseline-canonical-conversations-first.log`.
+- Revisão independente dos objetos encontrou dois problemas reais, reproduzidos e corrigidos por Root: (P1) `fail` reabria promoção de objeto cujo DELETE podia ter ocorrido; a primeira tentativa agora é cerca monotônica. SQL11/55 passou, incluindo retry. (P2) matrícula nova entre dois SELECTs podia conceder sem permanecer travada; o SELECT consumido pela decisão agora aplica SHARE, com o mesmo predicado e mapper V1. Reader/política11/30 passaram; inventário adulto/Molda7/41 passou. REDs e GREENs separados em `.tmp/canonical-retirement-promotion-fence-*` e `.tmp/free-tool-license-phantom-*`.
+- Os cinco resíduos da execução completa de conversas/aprendizagem têm confirmação focal posterior: upgrades/purga3/26 e dashboards2/19. Não foi reescrito o ledger para acomodar fixtures. Root removeu import sem uso e formatou o arquivo compartilhado só depois da devolução das duas frentes.
+- Novo signer privado de download preparado: correlaciona sujeito/sessão/janela e item/revisão/partes, reutiliza codec do Estúdio e conserva namespace canônico explícito. Contrato5/24 e regressão BFF77/310 passaram. Ainda sem corte de rotas/DI/R2 ou recuperação histórica; `arquivos-proprios-bff-nativo` registra fronteiras.
+- O CI completo e o deploy de `d7b33ee025dc7004732e1d87f43a9e424829dd4c` terminaram com sucesso (run `47049405456`). Os blocos locais posteriores ainda não estão implantados. P1-02/P1-03/P1-05/P1-09 continuam em andamento, sem aceite.
+- Snapshot diagnóstico 8: `bf88196bc95681e78978f298541b2e4bf314a729`, branch `codex/fase1-native-types-20261202-f87b8398`. Interfaces e financeiro passaram; identidade/aprendizagem apontaram erros em fixtures novas, em correção. SQL passou em Catalog/Payments/Funnel/Atendimento/Institutions. Nunca integrar ou implantar a branch diagnóstica.
+- Root corrigiu os três casos SQL Hub: preservar publicação adulta classificada durante remoção, recusar apelante sem identidade atual e transportar o sujeito persistido até a projeção do autor público. Prova dirigida: 23 testes/134 verificações; caso HTTP adicional da mudança institucional: 7/51. Nenhuma inferência de namespace pelo UUID.
+- A frente aprendizagem corrigiu isolamento dos bancos de teste, ativação explícita das conversas e tradução de conflitos dentro da fronteira privada do importador. Oito cenários focais passaram (47 verificações), incluindo rollback e sigilo de erro inesperado. Não se permite apagar a âncora imutável por TRUNCATE nem escrever legado após o corte.
+- Root integrou em código a política FREE V1 transacional às reservas canônicas: 13 testes/62 verificações. A aplicação nativa preparada pela frente identidade passou também pelo Auth real (1/9), mas DI, rotas, bytes e prova exata de arquivo ainda exigem fechamento.
+- Ordinais Members 0225/0226 são do Pensa U3.1; 0227 é a fila canônica Molda, gerada pelo CLI oficial. Histórico Pensa U3.2 ainda não tem ordinal autorizado. Não reutilizar esses números.
+- Objetos numerados Pinta/Estúdio/Molda agora têm reserva/retirada por chave exata, proteção de promoção e limpeza aceita que independe da existência posterior do perfil operacional. SQL dirigido: 20/100; contratos de chaves/limpeza: 5/34. Sem exclusão real no R2; revisão independente em curso.
+- Inventário somente leitura: staging não tem denúncias antigas; produção tem dois casos resolvidos. Hold protege o caminho comum, mas a destinação protegida desses dois casos ainda precisa desenho e revisão. Nenhuma alteração em produção.
+- O repasse P1-11 abaixo permanece proposto até a confirmação da sessão externa. Root conserva revisão, ajustes, integração e aceite. Vendas e remoção adulta V2 permanecem desligadas.
+
+## Repasse preparado — 03/12/2026 — P1-11 para outra sessão externa
+
+A direção pediu uma tarefa adicional enquanto Root fecha P1-02/P1-03/P1-05/P1-09.
+Reserva proposta: **P1-11, player de atividades e execução contextual da Jornada**.
+Escopo, fronteiras e provas estão em `repasse-p1-11-player-atividades.md`.
+A sessão deve confirmar o início e o SHA de staging; não foi presumido aceite ou
+início de execução. Auth, finanças, direitos, bolsas, ferramentas/R2, Pensa, purga
+ e denúncias continuam com Root. Migrations 0225/0226 reservadas à frente interna
+Pensa; a sessão externa precisa combinar o próximo ordinal antes de gerar DDL.
+Revisão, ajustes e integração final continuam sendo responsabilidade Root.
+
+## Coordenação — 03/12/2026 04:58 BRT — revisão e fechamento dos consumidores
+
+- P1-02, P1-03, P1-05, P1-09 e P1-14 continuam em andamento. Não atribuir aceite de etapa ao resultado de uma unidade preparada.
+- Staging publicada em `d7b33ee02`: testes do CI geral passaram e a implantação automática está em curso. Railway staging tem 23 serviços sem falha ativa; três builds pendentes. Produção não foi alterada.
+- Snapshot diagnóstico 7: `6e7101c68839907cc0e98de4433db40004ea296c`, run `47060148548`. Financeiro passou; identidade/Members apontaram os tipos do filtro Sentry, corrigidos pela frente comércio. Interfaces ainda em execução. Branch diagnóstica nunca deve ser integrada ou implantada.
+- Root corrigiu bloqueio da limpeza por endereço inválido: tentativa/lease persistem antes da validação, sem emitir capacidade de exclusão. RED/GREEN em `.tmp/canonical-retirement-poison-*`; SQL 9 testes/37 verificações.
+- Moderação aceita: nova repetição Auth+Members+Hub reais passou 1/14 após os ajustes de relógio. Nenhum prêmio ou recado real foi enviado. Guia `entregas-moderacao.md` registra fonte, retries e configuração pendente.
+- Root atualizou fachada canônica de criações: contexto nominal, âncora Auth 0222, prefixos por sujeito em paleta/Estúdio e proteção contra promoção de objeto reclamado. SQL 8/47, incluindo partes reutilizadas e ACK. Não equivale a recuperação de bytes no R2 ou corte de DI. Plain uploads, orçamento completo por SQL e integração dos arquivos ainda exigem fechamento.
+- Frente identidade implementa fonte FREE V1 real + sombra, sem alterar guard para direitos positivos. Probe real 2/13; regra de Jornada preservada. Fonte preparada não conclui revalidação da licença na TX dos escritores.
+- Frente aprendizagem recebeu U3.1 do Pensa: contrato/contexto e proposta tipada isolada de tabelas/FKs. Sem DDL/DI; recursos dos participantes exigem propósito durável próprio, sem Study fabricado.
+- Frente comércio fecha exposição de denúncias históricas: hold tipado na fila/resolve e retirada de relatos do feedback infantil, com aba isolada. Inventário/coortes/importação protegida seguem desenho próprio; hold não é destinação final. Prova RED oficial preservada.
+- Vendas e remoção adulta V2 continuam desligadas. Sem cobrança, bolsa, mensagem real ou exclusão real no R2. Root segue responsável pelos ajustes, revisão, integração, CI e aceite final.
+
+## Coordenação — 03/12/2026 — entregas reais e revisão do conjunto
+
+- Root permanece responsável por concluir P1-02/P1-03/P1-05/P1-09. Todas continuam `in_progress`; P1-14 também permanece sem aceite final.
+- Publicado até `d7b33ee02`: ajuste de formatação do teste visual das bibliotecas, corrigindo a única falha do job ci anterior. Os gates específicos passaram; o CI geral desse SHA ainda está em execução. Não houve deploy nesta rodada.
+- Root preparou limpeza canônica por chave exata/recibo (221) e entregas aceitas de moderação (224). Fonte real Auth+Members+Hub da moderação passou1/14: A apagado, B revogado antes da aprovação, prêmio único, replay com Auth indisponível. Não houve R2 real, mensagem real ou ativação geral.
+- Root corrigiu dois P2 de revisão independente: regressão do relógio entre operações (observer compartilhado até SQL) e registro inválido prendendo a fila (retry durável antes da qualificação). Provas RED/GREEN próprias; revisão final segue em curso.
+- Frente comércio: intake protegido da denúncia e telemetria declarativa de rotas protegidas. Probe Auth+Hub+Members+Atendimento passou3/52; SQL Atendimento18/123. Relatos novos não usam a fila comum Hub. Legado de denúncias ainda exige inventário/destinação protegida; não inferir namespace nem liberar staff com base no caminho antigo.
+- Frente identidade: grafo/unidades Pinta e geração factual imutável 222/223 entregues para revisão Root, sem DI. Licença FREE, Studio/paleta/cópia/R2, lote máximo e corte inteiro continuam abertos; manifestos em `.tmp/free-native-{creation-generation,pinta-graph}-manifest.json`.
+- Frente aprendizagem: agregados privados por sujeito/Overview/guarda. Probe real1/18 e SQL de uso6/15 passaram. Mantém gates explícitos de legacy_private, relatório periódico e Pensa sem binding; indisponibilidade não equivale a zero. A frente fecha sua unidade antes de nova atribuição.
+- O bloqueio Windows do executor foi reproduzido: o filho herdava o listener do pai. Root isolou a reserva em processo próprio e aguarda seu encerramento antes do Hub, com prova1/3; os probes3/4DB voltaram a passar sem proxy ou relaxamento de autoridade.
+- Snapshot de tipos6: `21b66bb73f9445bb93c571f71067f75c7d3f6dce`, branch `codex/fase1-native-types-20261202-7549d268`, run47055449302. Diagnóstico de823arquivos e lockfile oficial; NUNCA integrar/deployar essa branch.
+- Gates canônicos agora enumeram os13probes Auth preparados (incluindo o HubAccess já publicado), habilitam SQL Hub por sujeito e incluem o teste worker→Members HTTP. A prova SQL do canal protegido foi acrescentada sem remover verificações anteriores.
+- Vendas e remoção adulta V2 continuam desligadas. Nenhuma alteração de produção, cobrança, bolsa ou envio real. Novas unidades locais ainda precisam integração/revisão/CI do SHA final.
+
+## Coordenação — 03/12/2026 — fechamento em curso, sem aceite de etapa
+
+- Root mantém o fechamento de P1-02, P1-03, P1-05 e P1-09 e a revisão da entrega P1-14. Nenhuma dessas etapas recebe aceite por testes de uma unidade isolada.
+- Publicado até `dd4f0f9b1`: catálogo aberto/bibliotecas e produtor privado aditivo de acesso qualificado Hub. Os gates específicos SQL, interfaces e tipos passaram nesse SHA; o CI geral ainda está em execução. Não equivale a deploy nem corte geral dos consumidores.
+- Root: publicação/reservas, limpeza nativa de objetos, retenção/purga e efeitos finais de moderação. Worker de limpeza tem protocolo próprio de chave exata e recibo durável; não houve exclusão real no R2 nem ativação geral.
+- Frente identidade: grafo/unidades Pinta e âncora de geração Auth, ordinais Members 222/223 reservados e gerados somente pelo CLI oficial. Não modificar 221 nem prefixos publicados. SQL local por janela serial combinada.
+- Frente aprendizagem: desenho dos transportes agregados por sujeito e consumidores Members, para revisão prévia; sem publicação, migrations ou alteração das regiões Root de showcase/R2/limpeza.
+- Frente comércio: levantamento somente leitura do encaminhamento das denúncias Hub ao canal protegido P1-14. A fila comum de denúncias não está aceita como implementação do canal protegido previsto na proposta.
+- As três frentes entregam código/evidências para Root revisar e integrar; não fazem stage, commit, push, deploy ou alterações de variáveis. Propostas comercial/técnica continuam sendo o alvo, com bibliotecas adicionáveis livremente pela administração.
+- Vendas e remoção adulta V2 continuam desligadas. Produção, cobranças, concessões e mensagens reais não foram alteradas.
+
 ## Coordenação — produtor privado de acesso Hub revisado, 03/12/2026
 
 Unidade aditiva Core/Auth-consumer/Members e clientes Hub preparada e revisada.
@@ -281,6 +459,57 @@ A coordenação assume captura de origem/autoridade em HelpRequestService; frent
 conversas fecha writer+status+rota+evento na mesma TX e adapta o aceite SQL.
 
 # Coordenação das frentes — fase 1
+
+**03/12 — P1-11 (frente Claude Code ex-P1-14): entregue para conferência, sem aceite.**
+Commits locais sobre d7b33ee02, publicados só na janela combinada (F5): reserva 747bcfae4;
+Core 165adc8fd; Members e Gateway 1a1c51a5d; telas 6f33e8303; provas e CI 4c2b61914; docs
+a2208c29a; correções da revisão 3f0c2a981; controle no commit desta nota. Guia:
+player-atividades.md.
+Sem migration: as 7 tabelas novas estão só no schema.ts até o ordinal (F1); o SQL da P1-11
+no CI só passa com a migration oficial, por isso não publicar antes dela. Provas locais, um
+arquivo por vez com Postgres descartável e o DDL gerado fora do repo: Core 14; Members SQL
+12 e assertP111 1 (P1-10 e P1-03 reais); Gateway 2; Kids 9; regressão Kids de textos e
+menu verde. Sabotagem: 23 casos, 23 acusados. Revisão independente: 12 achados (2 altos), todos
+os confirmados corrigidos com teste; concluir em pausa fica permitido. Integração não
+concluída: Auth (sessão de estudo, identidade, guarda) por dublê rotulado; editor do Estúdio
+por dublê na prova de navegador; R2 do BFF não exercitado (F2). Regiões editadas em
+compartilhados: core/package.json (export), members schema.ts (tabelas), composition-root
+(1 linha), server.ts (2 ganchos e o teto do corpo da conferência), error-handler (mapa),
+gateway.config.ts (1 linha), Kids nav.ts, proxy.ts, Início e /cursos (entrada), workflows
+ci/SQL/UI. Pendências: F1 ordinal; F2 bucket privado pelo BFF; F3 ruleRef executável
+(native_check responde indisponível); Pinta, Molda e Pensa fora do player; exportação sem rota;
+V05 no tablet físico. Sem venda, produção, envio real ou variável alterada.
+
+**03/12 — P1-11 (frente Claude Code ex-P1-14): início e reserva antes de editar.**
+Base staging d7b33ee02, worktree D:/sz-p111-20261203 (sem branch). Repasse
+repasse-p1-11-player-atividades.md. Decisões da direção: na variante doméstica a
+criança declara os critérios não automáticos (com "tive ajuda"); bibliotecas
+dentro de Cursos (/bibliotecas) com "Continuar atividade" no Início; dupla de
+irmãos completa, criada pelo responsável em /pais. Arquivos próprios, todos
+novos: Core activity-attempts; Members activity-attempts, journey-executions e
+shared-learning (domínio, aplicação, infraestrutura, rotas), composição própria e
+testes; Gateway activity-player-routes.ts; member-shell components/activity-library
+e rotas/servidor próprios do player; Kids app/(app)/bibliotecas, app/pais/duplas,
+BFF próprio e testes. Regiões mínimas em compartilhados: Core package.json
+(export); Members schema.ts (tabelas novas e agregado), composition-root/server
+(1–2 linhas), error-handler (ACTIVITY_*/ATTEMPT_*); Gateway gateway.config.ts
+(1 linha) e kids-access-policy.ts (caminhos do responsável); Kids nav.ts
+(navMatch de Cursos), proxy.ts (/bibliotecas), Início (cartão) e /cursos
+(entrada); workflows ci/SQL/UI. Consome sem editar: P1-10 (ActivityLearnerService,
+pinnedRevision), P1-03 (LearnerAccessService.decide, WorkContinuityService),
+SectionProgressionService.evaluateObjectives (sem alterar o arquivo), Auth
+guardian-authorization organize_activities e a P1-14 (ajuda origem activity).
+Pedidos à coordenação: (F1) próximo ordinal Members e janela serial de SQL; sem
+DDL nem journal até lá. (F2) projeto da tentativa no bucket privado pelo BFF,
+prefixo novo activity-attempts/, com os helpers R2 existentes do member-shell e
+o padrão de reserva com SHA-256 dos materiais; materiais learner lidos pelo BFF
+em activity-materials/<sha256> só depois da autorização do Members; sem tocar em
+criações/recuperação. (F3) ruleRef executável do native_check: proposta de
+material de regras fixado na revisão (activityMaterialBindings hoje não o cobre);
+sem regra resolvível o resultado é technical_unavailable, nunca aprovado. (F4)
+dupla autorizada por guardian-authorization organize_activities nos dois perfis,
+sem D1. (F5) janela para publicar; commits locais até lá. Sem venda, produção,
+envio real ou variável alterada.
 
 **02/12 — P1-14 (frente Claude Code ex-P1-09): entregue para conferência, sem aceite.**
 Staging: reserva 749030406; implementação 827826e86, 20f2b42b2, aa934b35d,
@@ -1802,3 +2031,137 @@ O plano completo permanece em
 em `execucao.json`. A P1-03 continua dependente da P1-02. A P1-10 continua
 dependente da P1-03. Preparação editorial da P1-19 pode ser feita à parte, mas
 não constitui autorização para nova frente de implementação ou publicação.
+
+
+## Apoio comércio — denúncia Hub no canal protegido (03/12/2026)
+
+Unidade local entregue para revisão, sem publicação pelo apoio: plano
+`docs/superpowers/plans/2026-12-03-denuncia-hub-canal-protegido-p1-14.md`.
+Helpdesk0022 foi gerada oficialmente; novo intake com namespace, evidência e afastamento
+inicial atômicos, recibo infantil e nenhum writer produtivo de denúncia comum no Hub.
+Gateway/BFF/UI encaminham o relato protegido e preservam intenção no retry. Telemetria
+explícita elimina identidade/conteúdo dos logs e da auditoria comum; quotas administrativas
+mantêm os buckets anteriores, com validação de grupo no boot. O operador de outras
+mutações administrativas continua no trace anterior.
+
+Provas locais dirigidas: 4DB3/56; Helpdesk18/123; Gateway160/1369; BFF5/22; Kids9/39;
+fonte HTTP3/16. Manifesto `.tmp/protected-hub-intake-manifest.json`. Sem SQL ativo ao
+encerrar. Nenhum commit/push/typecheck/build/global local. Não é aceite da P1-14 ou corte:
+histórico `hub.reports`, gates remotos e review final continuam da coordenação. Os vinte
+fixtures institucionais que falham antes da denúncia permanecem reportados separadamente.
+
+## Coordenação — revisão integral do Admin (04/12/2026)
+
+A direção solicitou revisar e corrigir a entrega dos Lotes 0–16 e integrar na staging local
+e remota. A execução desta revisão usa `C:/Users/tocha/projects/sistema-zero-fase1-20261129`,
+branch `staging`. A worktree da entrega, `D:/sz-admin-20261203`, e os outros checkouts foram
+preservados. Esta revisão não encerra etapas pendentes do Família nem altera main/produção.
+
+A base foi atualizada sucessivamente para `203d3ef07`, `348d7de2b` e `634ee7ea7`, preservando
+as correções locais. O último avanço contém Família 1.6 no BFF e não tinha arquivos em comum
+com o delta da revisão. Detalhes e provas: `../admin-melhoria/revisao-2026-12-04.md`.
+
+Reservas internas desta revisão:
+
+- Coordenação: integração, Caixa sem cache de autorização, filtros exatos de cobranças e
+  chamados da família, remoção da API editorial obsoleta e aceite dos conjuntos revisados.
+- Identidade: fonte factual Auth de operação da equipe, Gateway privado e roteamento de
+  donos protegidos conforme papel atual e afastamentos do caso. Sem nova migration Auth.
+- Comércio: procedência dos sinais semanais, populações e privacidade dos indicadores,
+  capacidade histórica e horas pessoais do professor cadastrado, sem ampliar TEAM_ROLES.
+- Aprendizagem: qualificação e publicação na mesma transação, fatos nativos na Saúde do curso
+  e paginação da triagem de perguntas.
+
+Helpdesk 0027 (`cool_random`, tabela de capacidade semanal) e 0028
+(`team_week_capacity_guards`, custom oficial) estão reservadas para esta revisão, geradas
+pelo CLI após conferir o journal até 0026. Não alterar migrations publicadas nem reconstruir
+semanas antigas a partir da equipe atual. As outras frentes devem pedir o ordinal seguinte
+e preservar esses snapshots/journal. As provas locais SQL são seriais e usam bancos por GUID.
+
+As três unidades de apoio foram entregues e congeladas para a coordenação. A coordenação
+revisou os deltas e fez os ajustes adicionais R13, R16 e R17; o relatório registra 17 grupos
+de achados. Os arquivos foram formatados e os testes focais, inclusive read only real de
+Saúde/Trilhas, passaram. Publicação e aceite remoto ficam a cargo da coordenação; nenhum apoio
+publicou este delta. Provas focais não equivalem a aceite geral: conferir tipos, interfaces,
+SQL e CI do commit composto no GitHub Actions antes de declarar aceite da integração.
+
+### Orientação adicional da direção — Jornada compartilhada (04/12/2026)
+
+Uma única autoria da Jornada do Criador atende Kids, Família (adultos responsáveis) e Escola
+(formação dos professores). Curso, aula, vídeo e demais materiais são os mesmos registros;
+progresso e autorização são individuais. Cursos fora da Jornada são específicos do público
+do aplicativo. O Admin precisa tornar essa distinção explícita e publicar a Jornada uma vez.
+
+A coordenação está levantando configuração, catálogo e autorização atuais antes de alterar
+essa fronteira. Não criar três cópias, sincronizar uploads ou conceder acesso com tag enviada
+pelo navegador. Os 17 grupos de correções Admin podem ser integrados enquanto esse levantamento
+é concluído; sua publicação não declara a Jornada compartilhada implementada. Reservas de
+análise, sem edição adicional: aprendizagem (fonte/leitores), identidade (sujeitos/acesso) e
+comércio (autoria/Admin/distribuição). O desenho deve preservar o trabalho da frente Família.
+
+Levantamento concluído, sem editar o runtime da Jornada:
+`docs/implantacao/admin-melhoria/jornada-compartilhada.md`. Confirmados seed duplicado,
+currículos independentes, autorização/leitores acoplados a audience e chaves sem namespace
+completo. A correção exige uma fonte curricular única, distribuição explícita, licença atual
+e persistência por sujeito qualificado. O papel Professor de autoria não concede licença escolar.
+Coordenar esse corte com a frente Família antes de ativar compartilhamento; nenhuma liberação
+por tag, cópia de curso ou inferência do aluno pelo pagador. Progresso da mesma pessoa deve
+ser preservado entre aplicativos autorizados; identidade infantil permanece separada.
+
+### Qualificação remota da revisão Admin
+
+O primeiro envio da coordenação é `cf19cb6e0`, seguido de correções tipadas de fixtures em
+`fa2ff6644` e `7575b8c80`. Os quatro grupos antecipados de tipos e o browser passaram em 7575;
+o CI geral encontrou ainda a fronteira ORM no probe Auth/Helpdesk, tratada por um helper
+pertencente ao Auth, sem alteração de dependência/produção. Helpdesk passa a integrar também
+o retorno antecipado de tipos.
+
+SQL completo exigiu alinhar dois harnesses Members: observação histórica 190 com projeção
+compatível e setup de readiness com bytes oficiais da 0235. REDs reais foram reproduzidos e
+os focais passaram. A geração do caderno foi alinhada ao SVG canônico compartilhado, corrigindo
+o caminho removido encontrado pelo CI predecessor. O teste Phaser touch que falhou no primeiro
+CI foi preservado. Não declarar aceite global até a nova composição passar integralmente.
+
+### Repasse autorizado — Jornada única (04/12/2026)
+
+A direção decidiu passar a implementação da Jornada compartilhada para outra sessão externa.
+O nome e a worktree dessa sessão ainda não foram informados. A execução fica reservada a ela;
+a coordenação não iniciou essa implementação e continua na revisão e qualificação do Admin.
+
+- Fonte do repasse: `docs/implantacao/admin-melhoria/jornada-compartilhada.md`, disponível na
+  staging remota desde `fa2ff6644`, com o ajuste de autorização vigente em `d981911ff`.
+- Partir da `origin/staging` atualizada, preservando os deltas das frentes Família e Admin.
+  Inventariar os arquivos e registrar a reserva e os próximos ordinais de migrations antes de
+  alterar as fronteiras compartilhadas. Não reutilizar nem editar migrations publicadas.
+- Implementar autoria e fonte curricular únicas, distribuição por aplicativo, persistência
+  qualificada por sujeito e os leitores/gravadores/efeitos associados. Não limitar a entrega
+  ao seletor do Admin, à cópia de cursos ou à sincronização de uploads.
+- Integrar Kids e Família e preparar o contrato do futuro Escola sem inventar licença escolar
+  nem declarar o aplicativo Escola entregue. Cursos exclusivos continuam fora dos outros apps.
+  Preservar a autorização vigente, inclusive V1+sombra até seu corte comercial qualificado.
+- Entregar SHAs, migrations, conversão histórica, provas com serviços reais, limites e guia de
+  operação. Os critérios de aceite do documento são obrigatórios; dublês não provam integração.
+- A coordenação revisará a entrega, fará os ajustes necessários e cuidará da integração final
+  na staging. Nenhum aceite da Jornada decorre da publicação da revisão Admin.
+
+### Complemento do repasse — compradores adultos de avulsos (04/12/2026)
+
+A direção reafirmou a substituição da comunidade adulta pelo app Família e esclareceu que
+**não há assinantes da comunidade adulta em produção: somente cursos avulsos**. A coorte real,
+as ofertas e seus prazos devem ser inventariados; não fixar a estimativa antiga de quatro
+pessoas ou trinta dias. Nenhuma conta, assinatura ou cobrança é criada pela transição.
+
+Requisitos, divisão e aceite estão em
+`docs/implantacao/admin-melhoria/transicao-comunidade-adulta.md`, vinculados também à Jornada
+única e às decisões preservadas da proposta. A sessão da Jornada deve conservar equivalências,
+direitos e fatos individuais; a frente Família cuida da entrada, navegação e endereços.
+A coordenação revisa e integra o conjunto. O corte exige continuidade dos avulsos no Família,
+sem filho nem assinatura obrigatórios, preservando prazos reais e arquivos. Não confundir a
+retirada do aplicativo antigo com os fluxos de exclusão de conta chamados `remocao-adulta`.
+
+Nenhum inventário de cliente, envio de mensagem, alteração de DNS ou migração em produção foi
+feito neste registro. A estrutura antiga só pode ser retirada depois do aceite do novo percurso.
+
+Na atualização desta nota, a staging local incorporou por fast-forward `b32ab9432`, com a
+entrega externa Família 1.7 de passagem do aparelho à criança. O novo fetch solicitado pela
+direção confirmou o mesmo SHA remoto; a qualificação de `57639e785` não cobre esse novo delta.

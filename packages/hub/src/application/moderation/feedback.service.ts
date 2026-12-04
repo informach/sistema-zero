@@ -6,6 +6,7 @@ import {
   CommentNotFoundError,
   ThreadNotFoundError,
 } from '../../domain/hub-errors'
+import { hubSubjectSnapshot } from '../../domain/identity/hub-general-context'
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type {
   AppealStatus,
@@ -18,6 +19,7 @@ import type { ThreadRepository } from '../../domain/ports/thread-repository.port
 import { ValidationError } from '../../domain/shared/errors'
 import type { ContentStatus } from '../../domain/thread/thread'
 import type { Actor } from '../access/access-resolution.service'
+import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
 
 /** Quantos itens de cada lista a pessoa vê (os mais recentes). */
 const MY_MODERATION_LIMIT = 20
@@ -64,7 +66,9 @@ export interface MyModeratedView {
 export interface MyModerationView {
   /** Avisos novos desde a última vez que a pessoa abriu (desfechos, remoções e decisões). */
   unseen: number
-  reports: MyReportView[]
+  /** Estado geral do serviço legado, independente da existência de relatos do sujeito. */
+  reportsState: 'protected_hold'
+  reports: []
   removed: MyModeratedView[]
 }
 
@@ -95,7 +99,7 @@ function excerptOf(title: string | null, body: string): string {
 
 /**
  * Retorno da moderação para quem aprende (Famílias e Escolas, lote 7; ECA Digital): as próprias
- * denúncias com o desfecho, as próprias publicações que a equipe tirou do ar (com o motivo) e o
+ * publicações que a equipe tirou do ar (com o motivo) e o
  * pedido de revisão. Tudo é do PRÓPRIO ator (`actor.userId`): nunca o conteúdo de outra pessoa.
  */
 export class ModerationFeedbackService {
@@ -107,24 +111,13 @@ export class ModerationFeedbackService {
   ) {}
 
   async myModeration(actor: Actor): Promise<MyModerationView> {
-    const [reportRows, moderatedRows, seenAt] = await Promise.all([
-      this.mod.listReportsByReporter(actor.userId, MY_MODERATION_LIMIT),
-      this.mod.listModeratedByAuthor(actor.userId, MY_MODERATION_LIMIT),
-      this.mod.getModerationSeenAt(actor.userId),
+    const context = requireHubGeneralActor(actor)
+    const [moderatedRows, seenAt] = await Promise.all([
+      this.mod.listModeratedByAuthor(actor.userId, MY_MODERATION_LIMIT, context),
+      this.mod.getModerationSeenAt(actor.userId, context),
     ])
     const after = (at: Date | null | undefined) => Boolean(at && (!seenAt || at > seenAt))
     let unseen = 0
-    const reports = reportRows.map((row): MyReportView => {
-      if (row.status !== 'open' && after(row.resolvedAt)) unseen++
-      return {
-        id: row.id,
-        targetType: row.targetType,
-        reason: row.reason,
-        createdAt: row.createdAt.toISOString(),
-        resolvedAt: row.resolvedAt?.toISOString() ?? null,
-        outcome: reportOutcome(row),
-      }
-    })
     const removed = moderatedRows.map((row): MyModeratedView => {
       if (after(row.moderatedAt)) unseen++
       if (row.appeal && row.appeal.status !== 'open' && after(row.appeal.resolvedAt)) unseen++
@@ -147,11 +140,12 @@ export class ModerationFeedbackService {
           : null,
       }
     })
-    return { unseen, reports, removed }
+    context.assertCurrent()
+    return { unseen, reportsState: 'protected_hold', reports: [], removed }
   }
 
   async markSeen(actor: Actor): Promise<{ ok: true }> {
-    await this.mod.markModerationSeen(actor.userId, this.clock())
+    await this.mod.markModerationSeen(actor.userId, this.clock(), requireHubGeneralActor(actor))
     return { ok: true }
   }
 
@@ -162,26 +156,30 @@ export class ModerationFeedbackService {
     id: string,
     message: string,
   ): Promise<{ ok: true }> {
+    const context = requireHubGeneralActor(actor)
     const text = message.trim()
     if (!text) throw new ValidationError('Conte por que a publicação deveria voltar.')
     let channelId: string
     if (target === 'thread') {
-      const thread = await this.threads.findThreadById(id)
+      const thread = await this.threads.findThreadById(id, requireHubGeneralActor(actor))
       // Publicação de outra pessoa responde como inexistente (não confirma o que existe).
-      if (!thread || thread.authorId !== actor.userId) throw new ThreadNotFoundError()
+      if (!thread || !ownsGeneralContent(actor, thread)) throw new ThreadNotFoundError()
       if (
         !canAppealModerated({ status: thread.status, isShowcase: thread.isShowcase, appeal: null })
       )
         throw new AppealNotAllowedError()
       channelId = thread.channelId
     } else {
-      const comment = await this.threads.findCommentById(id)
-      if (!comment || comment.authorId !== actor.userId) throw new CommentNotFoundError()
+      const comment = await this.threads.findCommentById(id, requireHubGeneralActor(actor))
+      if (!comment || !ownsGeneralContent(actor, comment)) throw new CommentNotFoundError()
       // O comentário escondido pela troca de mural (lote 17) não volta: voltar ao ar o poria no
       // mural novo do post, onde quem o escreveu pode não estar.
       if ((comment.status !== 'hidden' && comment.status !== 'rejected') || comment.hiddenByMove)
         throw new AppealNotAllowedError()
-      const thread = await this.threads.findThreadById(comment.threadId)
+      const thread = await this.threads.findThreadById(
+        comment.threadId,
+        requireHubGeneralActor(actor),
+      )
       if (!thread) throw new CommentNotFoundError()
       channelId = thread.channelId
     }
@@ -194,7 +192,8 @@ export class ModerationFeedbackService {
       spaceId: space.id,
       spaceAudience: space.audience,
       authorId: actor.userId,
-      authorAccountId: actor.accountId,
+      authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
+      context,
       authorDisplayName: actor.displayName,
       message: text.slice(0, 1000),
       now: this.clock(),

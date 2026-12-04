@@ -1,11 +1,42 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Revisão do Admin (04/12/2026)
+
+`team-authority-routes.ts` expõe a fonte Auth de operação da equipe somente ao HMAC Helpdesk;
+`/helpdesk/team/owners/resolve` usa JWT de equipe ativa e devolve decisões com ACL por caso.
+Fechamento semanal em `team-operations-routes.ts` exige JWT + HMAC `admin-bff` no modo `all`,
+sem substituir o ator humano pelo consumer. O BFF assina novamente após refresh.
+As folhas `/helpdesk/team/hours/mine` permitem autoria ativa e retornam só horas próprias;
+isso não amplia TEAM_ROLES nem o acesso às outras rotas da equipe.
+
+## Pertença adulta à família (04/12/2026)
+
+`src/infrastructure/config/family-membership-routes.ts` (1 linha no `gateway.config.ts`, depois de
+`familyIdentityGatewayRoutes`): apelido (`auth-public-identity-read|save`), pertença
+(`auth-family-membership-read`), convite do segundo adulto (`auth-family-adult-invitation-
+issue|withdraw|preview|accept`), saída e retirada (`auth-family-membership-leave`,
+`auth-family-adult-remove`): JWT de conta ativa, sem papel, corpo ≤4 KB. Equipe
+(`TEAM_ADMIN_ROLES` + `audit`): `auth-admin-family-exit-review` e
+`auth-admin-adult-nickname-moderation`. A fonte `/auth/internal/adult-public-identities` NÃO entra
+na borda (o Hub chama o Auth direto). Teste: `tests/unit/family-identity-config.test.ts`.
+
+## Player de atividades (P1-11, 03/12/2026)
+
+- `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas
+  da criança com JWT ativo e corpo limitado (só a conferência leva o projeto), e escritas do
+  responsável auditadas. A `kids-access-policy` já cobre: criança em `/members/*`, responsável
+  em `/members/parents/*`.
+
 ## Ajuda, recados e canais próprios (P1-14, 02/12/2026)
 
 `support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`
 (responsável; o cancelamento é auditado), `members-admin-help-routing-summary` (equipe) e, no
 Helpdesk, `helpdesk-learner-protected-report` e `helpdesk-ticket-exclusions` (admin, auditado).
-`kids-access-policy.ts` libera ao estudante só o POST exato `/helpdesk/learner/protected-reports`.
+`kids-access-policy.ts` libera ao estudante os POSTs exatos `/helpdesk/learner/protected-reports`
+e `/helpdesk/protected-hub-reports`; a fila e o portal adulto continuam bloqueados.
+As rotas públicas de denúncia de tópico/comentário encaminham ao Helpdesk. A fonte
+`/hub/internal/protected-report-target` aceita somente HMAC do consumer `helpdesk`, sem JWT;
+o corpo nunca contém o motivo do relato.
 Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 
 ## Bibliotecas de atividades (P1-10, 02/12/2026)
@@ -31,6 +62,29 @@ Kids/desktop/act/pfl, inclusive quando uma claim não regular estiver malformada
 Entra em IDENTITY_HEADERS: strip de entrada e redação de diagnóstico automáticos.
 Ausência nunca deriva ID pelo usuário. Upstream confere sessão/papel atuais no
 Auth por finalidade; sid não é permissão nem substitui a sessão Kids.
+
+### Hora da autenticação da sessão regular (03/12/2026)
+
+`x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core) leva ao upstream a claim
+`auth_time` do access token: segundos da última autenticação REAL do dono naquela sessão regular
+(login, cadastro ou a confirmação `POST /auth/session/step-up` do Auth). O Auth a usa para exigir
+login recente (15 min) do responsável que age pela sessão regular (app Família).
+
+- `claims-user-resolver.ts` só lê `auth_time` quando já derivou `regularSessionId` (mesmas
+  condições: sem `kids`/`desktop`/`act`/`pfl`) e só aceita inteiro positivo de segundos
+  (`parseRegularSessionAuthTime`); fora disso `regularSessionAuthTime` fica ausente.
+- `header-rules.ts`: entra em `IDENTITY_HEADERS` (strip da entrada e redação no log automáticos) e
+  só é injetado ao lado de `x-auth-regular-session-id`. Sessão Kids, suporte, perfil e desktop
+  nunca o recebem.
+- Ausente = hora desconhecida. O Auth trata como login ANTIGO e pede a confirmação; o Gateway
+  nunca inventa, aproxima ou deriva a hora do relógio.
+- Rotas `auth-session-step-up` (POST `/auth/session/step-up`, 5/min) e
+  `auth-session-step-up-request` (POST `/auth/session/step-up/request`, 3/min): JWT de conta
+  ativa, `passthrough` (o Auth revalida o Bearer), corpo pequeno, limite por principal. As duas
+  estão em `NEVER_WRITABLE_ROUTES` (`impersonation-write.stage.ts`), ao lado da troca de senha:
+  sessão de suporte nunca renova a autenticação do dono. Testes em `config.test.ts` e
+  `impersonation-write-stage.test.ts`.
+- Testes: `tests/unit/claims-user-resolver.test.ts` e `tests/unit/edge-auth-headers.test.ts`.
 
 ## Aferição etária — P1-02 (30/11/2026)
 

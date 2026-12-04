@@ -1,36 +1,26 @@
 import {
-  Award,
   BookOpen,
+  CalendarCheck,
   CalendarDays,
+  ChartColumn,
   ClipboardCheck,
   Compass,
-  Contact,
   CreditCard,
-  Crown,
   Gamepad2,
-  Gift,
-  GraduationCap,
-  Headset,
   History,
   Inbox,
-  Layers,
-  LayoutDashboard,
   Library,
   LifeBuoy,
   type LucideIcon,
   MessageSquareText,
-  MessagesSquare,
   Package,
-  Radio,
-  ReceiptText,
   Route,
-  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
   Sun,
-  Trophy,
   Users,
+  UsersRound,
 } from 'lucide-react'
 import type { Platform } from '@/lib/platform'
 
@@ -41,217 +31,370 @@ export interface NavItem {
   /** Prefixo p/ marcar ativo e resolver a seção (default = href). */
   match?: string
   /**
-   * Outros prefixos que também pertencem ao item. A Jornada tem duas telas (Kids e Adultos) e
-   * um item só no menu: as duas acendem a Jornada.
+   * Outros prefixos que também pertencem ao item: as telas que viraram abas dele. A Jornada
+   * tem duas telas (Kids e Família) e o Desafio do mês; as três acendem a Jornada.
    */
   alsoMatch?: readonly string[]
-  /** Destino por comunidade: o item leva à tela da comunidade escolhida na lente. */
+  /** Destino por comunidade: o item leva à tela da comunidade escolhida no filtro. */
   platformHref?: Readonly<Record<Platform, string>>
-  soon?: boolean
   /** Quando definido, limita a visibilidade/acesso a estes papéis. */
   roles?: readonly string[]
   /**
-   * Chip de CONTAGEM na sidebar (o que espera a equipe) — dado puro; quem resolve
+   * Destino de quem não abre o `href`: o item junta abas e a primeira é só da administração
+   * (Origem das vendas → Campanhas; Transição → Direitos).
+   */
+  fallbackHref?: string
+  /**
+   * Chip de CONTAGEM na sidebar (o que espera a equipe): dado puro; quem resolve
    * o número é o `professor-counts-store` (a sidebar só liga chave → count).
    */
-  badgeKey?: 'entregas' | 'recados' | 'moderacao'
+  badgeKey?: 'caixa' | 'moderacao'
+  /**
+   * O item aparece no menu reduzido do professor (melhoria do admin, Lote 16), com outro destino
+   * quando a tela dele é outra (a Caixa dele são as dúvidas das aulas; os cursos são os dele).
+   */
+  teaching?: { href?: string }
 }
 
 export interface NavGroup {
-  id: 'turma' | 'conteudo' | 'instituicoes' | 'negocio'
+  id: 'dia' | 'pessoas' | 'conteudo' | 'negocio' | 'configuracao'
   label: string
-  /**
-   * Quando definido, limita o GRUPO inteiro a estes papéis. Hoje todos os grupos
-   * são abertos; ligar o futuro papel `professor` = incluí-lo em ADMIN_ROLES +
-   * preencher `roles` em conteudo/negocio — a sidebar e o `canAccessSection` já obedecem.
-   */
+  /** O grupo do dia a dia abre o menu sem título visível (o rótulo fica para leitor de tela). */
+  hideLabel?: boolean
+  /** Quando definido, limita o GRUPO inteiro a estes papéis. */
   roles?: readonly string[]
   items: NavItem[]
 }
 
+/** Quem decide e configura: telas e abas que a equipe comum não abre. */
+export const ADMINISTRACAO = ['superadmin', 'admin'] as const
+
 /**
- * Fonte única da navegação do painel ("A sala da equipe", proposta de 23/10/2026), em três
- * áreas nomeadas pelo que a pessoa faz: Turma (cuidar de quem aprende, todo dia), Conteúdo
- * (preparar o que se aprende) e Negócio (manter a casa de pé). Instituições (28/11/2026, Famílias e
- * Escolas) fica entre Conteúdo e Negócio, como na prancha A1. Os nomes são os das
- * comunidades: Projetos, Recados, Clube dos Criadores. As rotas não mudaram de URL; Ranking e
- * Análises viraram abas de Alunos e as duas Jornadas viraram um item que segue a lente. A
- * ambiguidade /admin/membros (Alunos) × /admin/membros/cursos (Cursos) resolve por
- * longest-prefix (`activeHref`/`sectionForPath`).
+ * Fonte única da navegação do painel (proposta de melhoria do admin, 03/12/2026): o menu
+ * responde quatro perguntas (o que precisa de mim hoje, quem é esta família, o conteúdo está
+ * pronto, estamos indo bem) em cinco partes. As telas que saíram do menu continuam no mesmo
+ * endereço e viraram abas de um item (ver as `*_TABS` abaixo); o `alsoMatch` liga cada uma ao
+ * item dono. A ambiguidade /admin/membros (Famílias) × /admin/membros/cursos (Cursos e trilhas)
+ * resolve por longest-prefix (`activeHref`/`sectionForPath`).
  */
 export const NAV_GROUPS: NavGroup[] = [
   {
-    id: 'turma',
-    label: 'Turma',
+    id: 'dia',
+    label: 'Dia a dia',
+    hideLabel: true,
     items: [
       // 1º item do grupo = destino do `homeForRole` e a entrada de todo mundo (Hoje).
-      { label: 'Hoje', href: '/admin/professor', icon: Sun },
-      { label: 'Encontros', href: '/admin/professor/ao-vivo', icon: Radio },
       {
-        label: 'Projetos',
-        href: '/admin/professor/entregas',
+        label: 'Hoje',
+        href: '/admin/hoje',
+        teaching: {},
+        icon: Sun,
+        alsoMatch: ['/admin/professor/ao-vivo'],
+      },
+      {
+        // As filas que esperam a equipe numa caixa só, com dono e prazo. As telas de cada fila
+        // (onde se responde) continuam e acendem a Caixa.
+        label: 'Caixa',
+        href: '/admin/caixa',
+        teaching: { href: '/admin/duvidas' },
         icon: Inbox,
-        badgeKey: 'entregas',
+        alsoMatch: [
+          '/admin/professor/entregas',
+          '/admin/professor/maestrias',
+          '/admin/professor/lenda',
+          '/admin/professor/recados',
+          '/admin/atendimento',
+          '/admin/duvidas',
+        ],
+        badgeKey: 'caixa',
       },
-      { label: 'Maestrias', href: '/admin/professor/maestrias', icon: Award },
-      // A revisão humana do jogo autoral do Farol (lacunas, 01/11/2026).
-      { label: 'Projetos da Lenda', href: '/admin/professor/lenda', icon: Crown },
       {
-        label: 'Recados',
-        href: '/admin/professor/recados',
-        icon: MessagesSquare,
-        badgeKey: 'recados',
+        // Os sinais da semana, o que mudou, os combinados e os aprendizados.
+        label: 'Revisão da semana',
+        href: '/admin/revisao',
+        icon: CalendarCheck,
       },
       {
-        label: 'Moderação',
-        href: '/admin/comunidade/moderacao',
-        icon: ShieldCheck,
-        badgeKey: 'moderacao',
+        // Estamos indo bem? Negócio, Aprendizagem e Operação, cada cartão uma pergunta.
+        label: 'Indicadores',
+        href: '/admin/indicadores',
+        teaching: {},
+        icon: ChartColumn,
       },
-      // Lista, Ranking e Análises são abas da mesma área (o `match` cobre as três).
-      { label: 'Alunos', href: '/admin/membros', icon: Users },
+    ],
+  },
+  {
+    id: 'pessoas',
+    label: 'Pessoas',
+    items: [
+      {
+        // A busca única e a ficha da família; as listas de alunos, pais, contas e bolsas são
+        // abas dela.
+        label: 'Famílias',
+        href: '/admin/familias',
+        icon: Users,
+        alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
+      },
     ],
   },
   {
     id: 'conteudo',
     label: 'Conteúdo',
     items: [
-      { label: 'Cursos', href: '/admin/membros/cursos', icon: BookOpen },
-      { label: 'Oficinas', href: '/admin/oficinas', icon: CalendarDays },
+      // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
+      { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck, teaching: {} },
+      {
+        label: 'Cursos e trilhas',
+        teaching: { href: '/admin/meus-cursos' },
+        href: '/admin/membros/cursos',
+        icon: BookOpen,
+        // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
+        alsoMatch: [
+          '/admin/membros/trilhas',
+          '/admin/membros/analises',
+          '/admin/mapa-de-habilidades',
+          '/admin/conjuntos',
+        ],
+      },
+      // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
+      { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
       {
         label: 'Jornada',
         href: '/admin/professor/jornada-kids',
         icon: Route,
-        alsoMatch: ['/admin/professor/jornada-adulta'],
+        alsoMatch: ['/admin/professor/jornada-adulta', '/admin/professor/desafio'],
         platformHref: {
           kids: '/admin/professor/jornada-kids',
           adult: '/admin/professor/jornada-adulta',
         },
       },
-      { label: 'Desafio do mês', href: '/admin/professor/desafio', icon: Trophy },
-      // Famílias e Escolas, lote 18: os conjuntos de aulas que viram tarefa e plano combinado.
-      { label: 'Conjuntos', href: '/admin/conjuntos', icon: Layers },
-      // Famílias e Escolas, lote 6: as seis habilidades e a marcação de cada curso.
-      { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades', icon: Compass },
-      // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
-      { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
-      { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
+      { label: 'Oficinas', href: '/admin/oficinas', icon: CalendarDays },
       {
-        label: 'Cenários 3D',
-        href: '/molda/cenarios',
-        icon: Route,
-        roles: ['admin', 'superadmin'],
-      },
-      { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
-      {
-        label: 'Clube e Comunidade',
+        label: 'Comunidade',
         href: '/admin/comunidade/servidores',
         icon: MessageSquareText,
         match: '/admin/comunidade',
+        badgeKey: 'moderacao',
       },
+      { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
+      { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
     ],
-  },
-  {
-    // Famílias e Escolas, lote 11 (prancha A1): as escolas, clínicas e projetos parceiros. É da
-    // equipe inteira, como o resto do Admin: a equipe lê; quem cria, convida e muda é Admin (o
-    // gateway confere cada escrita).
-    id: 'instituicoes',
-    label: 'Instituições',
-    items: [{ label: 'Escolas e parceiras', href: '/admin/instituicoes', icon: School }],
   },
   {
     id: 'negocio',
     label: 'Negócio',
     items: [
-      { label: 'Visão geral', href: '/admin', icon: LayoutDashboard },
-      { label: 'Contas', href: '/admin/usuarios', icon: Contact },
       {
         label: 'Vendas',
-        href: '/admin/pagamentos/transacoes',
+        href: '/admin/pagamentos/resumo',
         icon: CreditCard,
         match: '/admin/pagamentos',
+        alsoMatch: ['/admin/notas-fiscais'],
       },
-      { label: 'Notas fiscais', href: '/admin/notas-fiscais', icon: ReceiptText },
       {
-        label: 'Catálogo',
-        href: '/admin/catalogo/produtos',
+        label: 'Ofertas e preços',
+        href: '/admin/catalogo/ofertas',
         icon: Package,
         match: '/admin/catalogo',
       },
-      { label: 'Campanhas', href: '/admin/embaixadores', icon: Gift },
-      // P1-09: bolsas próprias; a equipe lê e indica, a administração decide (Members confere).
-      { label: 'Bolsas', href: '/admin/bolsas', icon: GraduationCap },
       {
+        // Origem tem e-mails e faturamento: a aba é só da administração (25/11/2026); a equipe
+        // abre o item direto em Campanhas.
         label: 'Origem das vendas',
         href: '/admin/origem-das-vendas',
         icon: Compass,
-        roles: ['superadmin', 'admin'],
+        alsoMatch: ['/admin/embaixadores'],
+        fallbackHref: '/admin/embaixadores',
       },
-      { label: 'Zappy e Pensa', href: '/admin/ia', icon: Sparkles },
-      // Somente leitura: o trabalho acontece no app de atendimento (outra aba).
-      { label: 'Atendimento', href: '/admin/atendimento', icon: Headset },
+      { label: 'Custos de uso', href: '/admin/ia', icon: Sparkles },
+    ],
+  },
+  {
+    id: 'configuracao',
+    label: 'Configuração',
+    items: [
+      // Dono, substituto e prazo de cada fila, ausências e horas planejadas. A equipe vê e
+      // registra a própria ausência; o resto é da administração (o Helpdesk confere).
+      { label: 'Equipe e filas', href: '/admin/equipe', icon: UsersRound },
       {
-        label: 'Autorizações',
+        label: 'Políticas',
         href: '/admin/autorizacoes',
         icon: ShieldCheck,
-        roles: ['superadmin', 'admin'],
-      },
-      {
-        label: 'Verificação de idade',
-        href: '/admin/verificacao-de-idade',
-        icon: ClipboardCheck,
-        roles: ['superadmin', 'admin'],
-      },
-      {
-        label: 'Responsabilidade inicial',
-        href: '/admin/responsabilidade-inicial',
-        icon: Contact,
-        roles: ['superadmin', 'admin'],
-      },
-      {
-        // P1-02: classificação dos fatos de aula antigos antes da troca para o registro novo.
-        label: 'Histórico de aprendizagem',
-        href: '/admin/historico-aprendizagem',
-        icon: History,
-        roles: ['superadmin', 'admin'],
+        alsoMatch: ['/admin/verificacao-de-idade', '/admin/responsabilidade-inicial'],
+        roles: ADMINISTRACAO,
       },
       {
         label: 'Auditoria',
         href: '/admin/auditoria',
         icon: ScrollText,
-        roles: ['superadmin', 'admin'],
+        roles: ADMINISTRACAO,
+      },
+      {
+        // A troca para o registro novo: o histórico de aprendizagem antigo (administração) e a
+        // sombra e o inventário dos direitos antigos.
+        label: 'Transição',
+        href: '/admin/historico-aprendizagem',
+        icon: History,
+        alsoMatch: ['/admin/membros/direitos'],
+        fallbackHref: '/admin/membros/direitos',
       },
     ],
   },
 ]
 
-/** Destino do item para a comunidade da lente (a Jornada muda de tela; os outros, não). */
+/**
+ * Endereços que só a administração abre, mesmo quando o item dono é da equipe inteira (a aba
+ * restrita de um item aberto). O gate do proxy e o `canAccessSection` somam esta lista aos
+ * `roles` do grupo e do item.
+ */
+export const RESTRICTED_PATHS: readonly { prefix: string; roles: readonly string[] }[] = [
+  { prefix: '/admin/origem-das-vendas', roles: ADMINISTRACAO },
+  { prefix: '/admin/historico-aprendizagem', roles: ADMINISTRACAO },
+]
+
+/** Destino do item para a comunidade do filtro (a Jornada muda de tela; os outros, não). */
 export function hrefForPlatform(item: NavItem, platform: Platform): string {
   return item.platformHref?.[platform] ?? item.href
 }
 
-/** As abas de Alunos (a lista, o ranking por XP e as análises de conclusão). */
-export const ALUNOS_TABS = [
-  { label: 'Lista', href: '/admin/membros' },
-  { label: 'Ranking', href: '/admin/membros/ranking' },
-  { label: 'Análises', href: '/admin/membros/analises' },
+/**
+ * Destino do item para o papel e a comunidade: quem não abre o `href` (aba só da
+ * administração) vai para o `fallbackHref`.
+ */
+export function hrefFor(item: NavItem, role: string, platform: Platform): string {
+  const href = hrefForPlatform(item, platform)
+  if (item.fallbackHref && !canAccessSection(role, href)) return item.fallbackHref
+  return href
+}
+
+export interface SectionTab {
+  label: string
+  href: string
+  /** Só estes papéis veem a aba. */
+  roles?: readonly string[]
+  /** Só aparece com esta comunidade no filtro. */
+  platform?: Platform
+}
+
+/** A Caixa e as telas de cada fila, onde se responde (abas umas das outras). */
+export const CAIXA_TABS: readonly SectionTab[] = [
+  { label: 'Caixa', href: '/admin/caixa' },
+  { label: 'Projetos', href: '/admin/professor/entregas' },
+  { label: 'Maestrias', href: '/admin/professor/maestrias' },
+  { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
+  { label: 'Recados', href: '/admin/professor/recados' },
+  // Lote 10: a triagem das dúvidas das aulas (grupos por minuto e assunto).
+  { label: 'Dúvidas das aulas', href: '/admin/duvidas' },
+  { label: 'Atendimento', href: '/admin/atendimento' },
 ]
 
-export const CATALOG_TABS = [
-  { label: 'Produtos', href: '/admin/catalogo/produtos' },
-  { label: 'Ofertas', href: '/admin/catalogo/ofertas' },
-  { label: 'Cupons', href: '/admin/catalogo/cupons' },
+/** Pessoas: as listas que formam Famílias. */
+export const FAMILIAS_TABS: readonly SectionTab[] = [
+  { label: 'Famílias', href: '/admin/familias' },
+  { label: 'Alunos', href: '/admin/membros' },
+  { label: 'Pais', href: '/admin/membros/pais', platform: 'kids' },
+  { label: 'Contas', href: '/admin/usuarios' },
+  { label: 'Nível e XP', href: '/admin/membros/ranking' },
+  { label: 'Bolsas', href: '/admin/bolsas' },
 ]
 
-export const PAYMENTS_TABS = [
+export const CURSOS_TABS: readonly SectionTab[] = [
+  { label: 'Cursos', href: '/admin/membros/cursos' },
+  // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
+  { label: 'Trilhas', href: '/admin/membros/trilhas' },
+  { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
+  { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
+]
+
+export const JORNADA_TABS: readonly SectionTab[] = [
+  { label: 'Jornada', href: '/admin/professor/jornada-kids', platform: 'kids' },
+  { label: 'Jornada', href: '/admin/professor/jornada-adulta', platform: 'adult' },
+  { label: 'Desafio do mês', href: '/admin/professor/desafio' },
+]
+
+export const COMUNIDADE_TABS: readonly SectionTab[] = [
+  { label: 'Clube e espaços', href: '/admin/comunidade/servidores' },
+  { label: 'Moderação', href: '/admin/comunidade/moderacao' },
+]
+
+export const VENDAS_TABS: readonly SectionTab[] = [
+  { label: 'Resumo', href: '/admin/pagamentos/resumo' },
   { label: 'Vendas', href: '/admin/pagamentos/transacoes' },
   { label: 'Assinaturas', href: '/admin/pagamentos/assinaturas' },
   { label: 'Regularização', href: '/admin/pagamentos/regularizacao' },
   { label: 'Saúde dos pagamentos', href: '/admin/pagamentos/operacoes' },
+  { label: 'Notas fiscais', href: '/admin/notas-fiscais' },
 ]
+
+export const OFERTAS_TABS: readonly SectionTab[] = [
+  { label: 'Ofertas', href: '/admin/catalogo/ofertas' },
+  { label: 'Produtos', href: '/admin/catalogo/produtos' },
+  { label: 'Cupons', href: '/admin/catalogo/cupons' },
+  // A tela mostra à equipe o próprio aviso de "área da gestão comercial": a aba fica para todos.
+  { label: 'Preços familiares', href: '/admin/catalogo/familias', platform: 'kids' },
+]
+
+export const ORIGEM_TABS: readonly SectionTab[] = [
+  { label: 'Origem', href: '/admin/origem-das-vendas', roles: ADMINISTRACAO },
+  { label: 'Campanhas', href: '/admin/embaixadores' },
+]
+
+export const POLITICAS_TABS: readonly SectionTab[] = [
+  { label: 'Autorizações', href: '/admin/autorizacoes' },
+  { label: 'Verificação de idade', href: '/admin/verificacao-de-idade' },
+  { label: 'Responsabilidade inicial', href: '/admin/responsabilidade-inicial' },
+]
+
+export const TRANSICAO_TABS: readonly SectionTab[] = [
+  {
+    label: 'Histórico de aprendizagem',
+    href: '/admin/historico-aprendizagem',
+    roles: ADMINISTRACAO,
+  },
+  // Os direitos são da Comunidade dos Criadores: a tela não segue o filtro de público.
+  { label: 'Direitos', href: '/admin/membros/direitos' },
+]
+
+/** As abas que o papel e a comunidade do filtro veem, na ordem da lista. */
+export function visibleTabs(
+  tabs: readonly SectionTab[],
+  role: string,
+  platform: Platform,
+): SectionTab[] {
+  return tabs.filter(
+    (tab) =>
+      (!tab.roles || tab.roles.includes(role)) && (!tab.platform || tab.platform === platform),
+  )
+}
+
+/**
+ * As telas que o professor abre (Lote 16). Todo o resto do painel é da equipe: para ele, o gate
+ * é por lista de permitidos, não por lista de proibidos.
+ */
+export const TEACHING_PATHS = [
+  '/admin/hoje',
+  '/admin/duvidas',
+  '/admin/indicadores',
+  '/admin/publicacao',
+  '/admin/meus-cursos',
+] as const
+
+const PROFESSOR = 'professor'
+
+/** O professor pode abrir este endereço? */
+export function teachingMayOpen(pathname: string): boolean {
+  return TEACHING_PATHS.some((prefix) => prefixMatches(pathname, prefix))
+}
 
 /** Grupos visíveis p/ o papel (filtra grupo E itens; grupo sem item visível some). */
 export function visibleGroups(role: string): NavGroup[] {
+  if (role === PROFESSOR)
+    return NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items
+        .filter((item) => item.teaching)
+        .map((item) => ({ ...item, href: item.teaching?.href ?? item.href })),
+    })).filter((group) => group.items.length > 0)
   return NAV_GROUPS.filter((group) => !group.roles || group.roles.includes(role))
     .map((group) => ({
       ...group,
@@ -277,7 +420,7 @@ interface ResolvedNav {
 
 /**
  * Item dono do path por LONGEST-PREFIX: /admin/membros/cursos/x pertence a
- * "Cursos" (conteudo), não a "Alunos" (turma): o prefixo mais longo vence.
+ * "Cursos e trilhas" (conteudo), não a "Famílias" (pessoas): o prefixo mais longo vence.
  */
 function resolveNav(pathname: string): ResolvedNav | null {
   let best: ResolvedNav | null = null
@@ -300,18 +443,27 @@ export function activeHref(pathname: string): string | null {
   return resolveNav(pathname)?.item.href ?? null
 }
 
-/** Seção (grupo) dona do path atual — base do gate por área. */
+/** Seção (grupo) dona do path atual: base do gate por área. */
 export function sectionForPath(pathname: string): NavGroup['id'] | null {
   return resolveNav(pathname)?.group.id ?? null
 }
 
+function restrictionsFor(pathname: string): readonly (readonly string[])[] {
+  return RESTRICTED_PATHS.filter((entry) => prefixMatches(pathname, entry.prefix)).map(
+    (entry) => entry.roles,
+  )
+}
+
 /**
- * O papel pode acessar o path? Combina `roles` do grupo e do item donos do
- * path; path fora da nav é liberado (o gate binário do layout continua valendo).
- * Hoje só Auditoria restringe — o gate por seção liga quando o papel
- * `professor` nascer (preencher `roles` nos grupos conteudo/negocio).
+ * O papel pode acessar o path? Combina `roles` do grupo e do item donos do path com as
+ * restrições por endereço (`RESTRICTED_PATHS`); path fora da nav e sem restrição é liberado
+ * (o gate binário do layout continua valendo).
  */
 export function canAccessSection(role: string, pathname: string): boolean {
+  if (role === PROFESSOR) return teachingMayOpen(pathname)
+  for (const roles of restrictionsFor(pathname)) {
+    if (!roles.includes(role)) return false
+  }
   const resolved = resolveNav(pathname)
   if (!resolved) return true
   if (resolved.group.roles && !resolved.group.roles.includes(role)) return false
@@ -320,10 +472,11 @@ export function canAccessSection(role: string, pathname: string): boolean {
 }
 
 /**
- * O path exige papel específico (grupo ou item com `roles`)? O gate do proxy só
- * paga a verificação de JWT quando true — hoje, só Auditoria.
+ * O path exige papel específico (grupo, item ou endereço com `roles`)? O gate do proxy só
+ * paga a verificação de JWT quando true.
  */
 export function pathIsRoleRestricted(pathname: string): boolean {
+  if (restrictionsFor(pathname).length > 0) return true
   const resolved = resolveNav(pathname)
   return Boolean(resolved && (resolved.group.roles || resolved.item.roles))
 }
@@ -334,44 +487,61 @@ export function homeForRole(role: string): string {
 }
 
 /**
- * Rotas ESCOPADAS pelo seletor global de plataforma (Kids × Adultos): telas de
- * ensino/comunidade filtram pela plataforma ativa. `/admin/membros` cobre
- * alunos, ficha, criança, análises e cursos (autoria). Catálogo, campanhas
- * e vendas também seguem a lente. Infraestrutura compartilhada e auditoria
- * conservam a indicação explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
+ * Rotas ESCOPADAS pelo filtro de público (Família × Kids): telas de ensino, comunidade e
+ * negócio filtram pela comunidade escolhida. `/admin/membros` cobre alunos, ficha, criança,
+ * análises e cursos (autoria). Infraestrutura compartilhada e auditoria conservam a indicação
+ * explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
  */
 const PLATFORM_SCOPED_PREFIXES = [
+  // Fora desta lista de propósito: o Hoje e a Caixa mostram as duas comunidades (a Caixa tem o
+  // próprio filtro de público). As telas de cada fila seguem o filtro (`/admin/professor`).
+  // A cobertura das seis habilidades é lida por comunidade (`audience=`).
+  '/admin/mapa-de-habilidades',
   '/admin/verificacao-de-idade',
   '/admin/responsabilidade-inicial',
   '/admin/autorizacoes',
   '/admin/catalogo',
   '/admin/embaixadores',
-  // Origem das vendas: as aquisições da comunidade da lente (25/11/2026).
+  // Origem das vendas: as aquisições da comunidade do filtro (25/11/2026).
   '/admin/origem-das-vendas',
+  '/admin/pagamentos/resumo',
   '/admin/pagamentos/transacoes',
   '/admin/pagamentos/assinaturas',
   '/admin/professor',
   '/admin/comunidade/moderacao',
   '/admin/membros',
-  // Oficinas ao vivo: as turmas dos cursos ao vivo DA plataforma ativa (14/10/2026).
+  // Oficinas ao vivo: as turmas dos cursos ao vivo DA comunidade ativa (14/10/2026).
   '/admin/oficinas',
-  // Como fazer: cada comunidade tem a sua biblioteca (`audience=` na API); a tela já seguia a
-  // lente, e a legenda dizia o contrário (23/10/2026).
+  // Como fazer: cada comunidade tem a sua biblioteca (`audience=` na API).
   '/admin/como-fazer',
 ] as const
 
 /**
  * Dentro de um prefixo escopado, as telas que mostram as DUAS comunidades: a agenda de
- * Encontros (e as salas) lê os encontros sem filtro de plataforma, então o selo diz
- * "Kids e Adultos juntos" e a lente mostra a legenda das duas comunidades (23/10/2026).
+ * Encontros (e as salas) lê os encontros sem filtro de comunidade, então o selo diz
+ * "Família e Kids juntos" e o filtro some (23/10/2026).
  */
 const BOTH_COMMUNITIES_PREFIXES = ['/admin/professor/ao-vivo'] as const
 
+/**
+ * Telas compartilhadas que mesmo assim têm um pedaço por comunidade: em Custos de uso, o
+ * progresso do Pensa segue a comunidade; uso, custos e cotas são das duas.
+ */
+const MIXED_PREFIXES = ['/admin/ia'] as const
+
+/** Dentro de um prefixo escopado, telas de uma comunidade fixa (o selo diz qual). */
+const FIXED_COMMUNITY_PREFIXES = ['/admin/membros/direitos'] as const
+
 export function pathIsPlatformScoped(pathname: string): boolean {
-  if (pathname === '/admin') return true
-  // O editor aponta para um curso FIXO: trocar o seletor não troca a entidade.
+  // O editor aponta para um curso FIXO: trocar o filtro não troca a entidade.
   // A tela mostra a audiência canônica do próprio curso.
   if (pathname.startsWith('/admin/membros/cursos/')) return false
+  if (FIXED_COMMUNITY_PREFIXES.some((prefix) => prefixMatches(pathname, prefix))) return false
   if (BOTH_COMMUNITIES_PREFIXES.some((prefix) => prefixMatches(pathname, prefix))) return false
   return PLATFORM_SCOPED_PREFIXES.some((prefix) => prefixMatches(pathname, prefix))
+}
+
+/** A tela compartilhada que ainda tem um pedaço por comunidade (o filtro aparece com aviso). */
+export function pathIsPlatformMixed(pathname: string): boolean {
+  return MIXED_PREFIXES.some((prefix) => prefixMatches(pathname, prefix))
 }

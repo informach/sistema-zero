@@ -1,11 +1,9 @@
-import { ParentProfileActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { FamilyProfileSourcesQuerySchema } from '@sistemazero/core/profile-admission'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { FamilyProfileSourcesService } from '../../../application/profile-admission/family-profile-sources.service'
-import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
-import { assertInternalCaller, resolveUserId } from '../auth'
+import { assertInternalCaller } from '../auth'
+import { resolveParentActor } from '../parent-actor'
 
 /** Área dos responsáveis (Kids `/pais`): fontes da família para criar um perfil (P1-02). */
 export function familyProfileSourcesRoutes(deps: {
@@ -22,19 +20,9 @@ export function familyProfileSourcesRoutes(deps: {
         if (!deps.internalToken?.trim())
           throw new UnauthorizedError('Origem interna não configurada.')
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
-        if (
-          headers['x-auth-account-id'] ||
-          headers['x-auth-kids-context'] !== 'parent' ||
-          headers['x-auth-impersonator-id']
-        )
-          throw new AccessDeniedError('Use a sessão do responsável na área dos pais.')
-        const actor = ParentProfileActorSchema.safeParse({
-          userId: resolveUserId(headers),
-          sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
-        })
-        if (!actor.success) throw new AccessDeniedError('Entre novamente na área dos responsáveis.')
+        const actor = resolveParentActor(headers)
         set.headers['cache-control'] = 'private, no-store'
-        return deps.service.list(actor.data, params.familyId, query)
+        return deps.service.list(actor, params.familyId, query)
       },
       {
         params: t.Object({ familyId: t.String({ format: 'uuid' }) }),

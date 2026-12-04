@@ -14,7 +14,7 @@ import { densifyVolume, statsWindows, type TicketStats } from '../../../domain/t
 import { humanTakeoverSet, supersedeJobs } from './automation-transactions'
 import type { Database, DbConnection } from './db'
 import { escapeLike } from './pg-errors'
-import { ticketAccessExclusions, ticketMessages, tickets } from './schema'
+import { protectedHubReports, ticketAccessExclusions, ticketMessages, tickets } from './schema'
 
 /** P1-14: chamado comum para toda a equipe; protegido só para admin não afastado. */
 function visibleTo(viewer: TicketViewer | undefined) {
@@ -23,7 +23,8 @@ function visibleTo(viewer: TicketViewer | undefined) {
     select 1 from ${ticketAccessExclusions}
     where ${ticketAccessExclusions.ticketId} = ${tickets.id}
       and ${ticketAccessExclusions.accountId} = ${viewer.userId}
-  ))`
+  ) and not exists(select 1 from ${protectedHubReports} p where p.ticket_id=${tickets.id}
+    and p.automatic_conflicts @> array[${viewer.userId}::uuid]))`
 }
 
 import { recordAutomationHandoff, recordResolutionReopened } from './ticket-events'
@@ -188,7 +189,7 @@ export class DrizzleTicketRepository implements TicketRepository {
   async list(filter: ListTicketsFilter, now: Date): Promise<{ items: Ticket[]; total: number }> {
     // O cursor congela a admissão de tickets novos e o relógio usado pelo SLA.
     const conditions = [lte(tickets.createdAt, now), visibleTo(filter.viewer)]
-    if (filter.protection === 'protected') conditions.push(eq(tickets.protection, 'protected'))
+    if (filter.protection) conditions.push(eq(tickets.protection, filter.protection))
     // A fila nunca mistura atendimento com ruído: ausente = só `human`.
     conditions.push(
       filter.triage === 'automated' ? ne(tickets.triage, 'human') : eq(tickets.triage, 'human'),
@@ -196,6 +197,10 @@ export class DrizzleTicketRepository implements TicketRepository {
     if (filter.handlingMode) conditions.push(eq(tickets.handlingMode, filter.handlingMode))
     if (filter.status) conditions.push(eq(tickets.status, filter.status))
     if (filter.category) conditions.push(eq(tickets.category, filter.category))
+    if (filter.requesterEmail !== undefined)
+      conditions.push(
+        sql`lower(trim(${tickets.requesterEmail})) = ${filter.requesterEmail.trim().toLowerCase()}`,
+      )
     if (filter.q) {
       const pattern = `%${escapeLike(filter.q)}%`
       const searchText = sql<string>`coalesce(${tickets.subject}, '') || ' ' || coalesce(${tickets.requesterEmail}, '') || ' ' || coalesce(${tickets.requesterName}, '')`
@@ -277,7 +282,8 @@ export class DrizzleTicketRepository implements TicketRepository {
       ? this.connection.sql`and (protection = 'standard' or not exists (
           select 1 from helpdesk.ticket_access_exclusions e
           where e.ticket_id = helpdesk.tickets.id and e.account_id = ${viewer.userId}
-        ))`
+        ) and not exists(select 1 from helpdesk.protected_hub_reports p
+          where p.ticket_id=helpdesk.tickets.id and p.automatic_conflicts @> array[${viewer.userId}::uuid]))`
       : this.connection.sql`and protection = 'standard'`
     // `count(*)` do postgres.js chega como STRING (bigint) → sempre coagir.
     const num = (v: unknown) => Number(v ?? 0)

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { hydrateConversationIdentities } from '@/server/conversation-identities'
 import { listPending, listReports } from '@/server/hub'
 import { listAllStudioSubmissions, resolveSubmissionIdentities } from '@/server/studio-submissions'
 import { getTeacherThreadsUnreadCount, listTeacherThreads } from '@/server/teacher-threads'
@@ -43,14 +44,17 @@ export async function GET(req: Request) {
       : []
   const rawThreads =
     threads.status === 200 && Array.isArray(threads.body?.threads) ? threads.body.threads : []
-  const identityOf = await resolveSubmissionIdentities([...rawSubmissions, ...rawThreads])
+  const [identityOf, hydratedThreads] = await Promise.all([
+    resolveSubmissionIdentities(rawSubmissions),
+    hydrateConversationIdentities(rawThreads),
+  ])
 
   return NextResponse.json(
     {
       counts,
       recent: {
         submissions: rawSubmissions.map((s) => ({ ...s, ...identityOf(s) })),
-        threads: rawThreads.map((t) => ({ ...t, ...identityOf(t) })),
+        threads: hydratedThreads,
       },
     },
     { status: 200 },

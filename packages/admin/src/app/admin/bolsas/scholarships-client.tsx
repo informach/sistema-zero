@@ -21,6 +21,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { useCommunityRequests } from '@/components/admin/community-page'
 import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import {
   BudgetDialog,
@@ -99,6 +100,7 @@ export function ScholarshipsClient({ isAdmin, userId }: { isAdmin: boolean; user
         community={false}
         action={<Button onClick={() => setDialog({ kind: 'nominate' })}>Indicar criança</Button>}
       />
+      <FamiliasTabs />
       {isAdmin ? null : (
         <ReadOnlyNotice>
           A equipe pode indicar crianças e acompanhar; aprovar, recusar e revogar é da

@@ -1,7 +1,5 @@
-import {
-  FamilyLearnerMaterializationCommandSchema,
-  FamilyProfileReservationCommandSchema,
-} from '@sistemazero/core/profile-admission'
+import { FamilyProfileReservationCommandSchema } from '@sistemazero/core/profile-admission'
+import { LearnerMaterializationV2CommandSchema } from '@sistemazero/core/profile-admission/materialization-v2'
 import { z } from 'zod'
 
 export const FamilyAdmissionJobSchema = z
@@ -14,7 +12,7 @@ export const FamilyAdmissionJobSchema = z
     attempts: z.number().int().positive(),
     state: z.enum(['pending', 'cancelling']),
     reservation: FamilyProfileReservationCommandSchema,
-    materialization: FamilyLearnerMaterializationCommandSchema,
+    materialization: LearnerMaterializationV2CommandSchema,
     cancellationOperationId: z.uuid(),
   })
   .readonly()

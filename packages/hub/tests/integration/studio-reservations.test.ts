@@ -57,18 +57,50 @@ async function fixture(kind: 'lesson' | 'free' | 'live' = 'free') {
   }
   ctx.members.grantsByUser.set(accountId, new Set(['estudio-completo']))
   if (kind === 'live') ctx.members.liveEligibility = { eligible: true, title: 'QA live' }
-  const request = (suffix: string, value: unknown = body) =>
+  // Sessão de estudo qualificada (perfil + responsável + SID): a publicação da aula exige a prova
+  // de aprendizagem desta sessão; o Estúdio livre e a oficina seguem pela posse/vaga.
+  const request = (
+    suffix: string,
+    value: unknown = body,
+    extraHeaders: Record<string, string> = { 'x-auth-kids-context': 'student' },
+  ) =>
     ctx.app.handle(
       jsonRequest('POST', path + suffix, {
         headers: studentHeaders(authorId, {
           'x-auth-account-id': accountId,
           'x-auth-profile-name': 'QA',
+          ...extraHeaders,
         }),
         body: value,
       }),
     )
   return { ...ctx, body, path, request, authorId, accountId }
 }
+
+test('lesson prepare and finalize without the qualified study session are refused and reserve nothing', async () => {
+  const f = await fixture('lesson')
+  // Perfil sem o contexto de estudo (ex.: cabeçalhos antigos) e sessão dos pais no Kids.
+  const unqualified: Record<string, string>[] = [{}, { 'x-auth-kids-context': 'parent' }]
+  for (const headers of unqualified) {
+    const refused = await f.request('/prepare', f.body, headers)
+    expect(refused.status).toBe(403)
+    expect(await refused.json()).toEqual({
+      error: {
+        code: 'POSTING_NOT_ALLOWED',
+        message: 'Entre na sessão de estudo para compartilhar esta aula.',
+      },
+    })
+  }
+  expect(f.members.eligibilityCalls).toHaveLength(0)
+  expect(f.threadRepo.studioReservations.size).toBe(0)
+  // Uma reserva legítima também não é finalizável por quem perdeu a sessão de estudo.
+  const reservation = await readStudioReserved(await f.request('/prepare'))
+  const final = { ...f.body, reservationId: reservation.reservationId, playId: reservation.playId }
+  expect((await f.request('', final, {})).status).toBe(403)
+  expect(f.threadRepo.threads).toHaveLength(0)
+  expect(f.threadRepo.showcaseDeliveries.size).toBe(0)
+  expect(f.members.showcaseNotifications).toHaveLength(0)
+})
 
 test('prepare is private, idempotent and creates no thread, play reference, notification or delivery', async () => {
   const f = await fixture('lesson')

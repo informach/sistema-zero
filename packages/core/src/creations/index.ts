@@ -1,5 +1,6 @@
 export * from './community-access'
 export * from './content-fingerprint'
+export * from './limits'
 export * from './object-deletion'
 export * from './pinta-format'
 export * from './pinta-hex-cell'

@@ -68,17 +68,45 @@ describe('Sessão de perfil — acesso pela CONTA, dados pelo PERFIL', () => {
     await post(app, `/members/lessons/${lessonIds[1]}/complete`, prof(PROFILE_A))
     await post(app, `/members/lessons/${lessonIds[0]}/complete`, prof(PROFILE_B))
 
-    const rank = async (p: Record<string, string>) =>
-      readJson(await get(app, '/members/gamification/me?audience=kids&ranking=true', p))
-    expect((await rank(prof(PROFILE_A))).ranking).toEqual({ position: 1, totalStudents: 2 })
-    expect((await rank(prof(PROFILE_B))).ranking).toEqual({ position: 2, totalStudents: 2 })
+    // A posição vem do ranking da vitrine (a rota do placar): os dois perfis da MESMA conta
+    // disputam a mesma lista, cada um vendo a própria colocação.
+    const rank = async (p: Record<string, string>) => {
+      const res = await get(app, '/members/gamification/ranking?audience=kids&limit=20', p)
+      return { status: res.status, body: await readJson(res) }
+    }
+    const a = await rank(prof(PROFILE_A))
+    expect(a.status).toBe(200)
+    expect(a.body.total).toBe(2)
+    expect(a.body.me).toMatchObject({ position: 1, isMe: true })
+    expect(
+      a.body.items.map((i: { position: number; isMe: boolean }) => [i.position, i.isMe]),
+    ).toEqual([
+      [1, true],
+      [2, false],
+    ])
+    const b = await rank(prof(PROFILE_B))
+    expect(b.status).toBe(200)
+    expect(b.body.total).toBe(2)
+    expect(b.body.me).toMatchObject({ position: 2, isMe: true })
 
-    // Perfil de OUTRA conta sem matrícula kids → não está na vitrine → ranking omitido.
+    // Perfil de OUTRA conta sem matrícula kids → não está na vitrine → sem ranking (403).
     const other = {
       'x-auth-user-id': 'e0000000-0000-4000-8000-000000000005',
       'x-auth-account-id': 'd0000000-0000-4000-8000-000000000004',
     }
-    expect((await rank(other)).ranking).toBeUndefined()
+    const denied = await rank(other)
+    expect(denied.status).toBe(403)
+    expect(denied.body.error.code).toBe('ACCESS_DENIED')
+
+    // ⚠️ Corte G3 (03/12/2026): a posição embutida no "Meu perfil" (`me?ranking=true`) aguarda a
+    // conferência da coorte nativa e responde 503 explícito: nunca uma posição zero ou nula.
+    for (const session of [prof(PROFILE_A), prof(PROFILE_B), other]) {
+      const me = await get(app, '/members/gamification/me?audience=kids&ranking=true', session)
+      expect(me.status).toBe(503)
+      const body = await readJson(me)
+      expect(body.error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(body.ranking).toBeUndefined()
+    }
   })
 
   test('admin member-detail: progresso POR PERFIL (A concluiu 1, B zerado)', async () => {

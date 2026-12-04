@@ -153,25 +153,34 @@ describe('Members HTTP — consumo do aluno', () => {
   test('fim do prazo preserva progresso e a chave-mestra kids mantém o curso acessível', async () => {
     const { app, courses, entitlements, clockRef } = buildApp()
     const course = seedSampleCourse(courses, 'desafio-temporario', 'published', 'kids')
+    // Curso Kids é estudado pelo PERFIL da criança (sessão de estudo); a matrícula é da CONTA.
+    const PROFILE = '11111111-1111-4111-8111-1111111111aa'
+    const kidHeaders = { 'x-auth-user-id': PROFILE, 'x-auth-account-id': USER }
     grantLifetime(entitlements, {
       userId: USER,
       courseRef: course.slug,
       expiresAt: new Date('2026-06-03T00:00:00.000Z'),
       key: 'payment:temporary',
     })
-    const completed = await app.handle(
-      new Request(`http://localhost/members/lessons/${course.lessonIds[0]}/complete`, {
-        method: 'POST',
-        headers: authHeaders(),
-      }),
-    )
+    const complete = (headers: Record<string, string>) =>
+      app.handle(
+        new Request(`http://localhost/members/lessons/${course.lessonIds[0]}/complete`, {
+          method: 'POST',
+          headers,
+        }),
+      )
+    // Com a matrícula vigente o perfil abre o curso; a conta adulta sozinha (sem o perfil) não
+    // vira aluna do curso Kids, mesmo sendo a dona da matrícula.
+    expect((await get(app, `/members/courses/${course.slug}`, kidHeaders)).status).toBe(200)
+    expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
+    const completed = await complete(kidHeaders)
     expect(completed.status).toBe(200)
 
     clockRef.now = new Date('2026-06-04T00:00:00.000Z')
-    expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
+    expect((await get(app, `/members/courses/${course.slug}`, kidHeaders)).status).toBe(403)
 
     grantAllKidsCourses(entitlements, { userId: USER, now: clockRef.now })
-    const detail = await get(app, `/members/courses/${course.slug}`, authHeaders())
+    const detail = await get(app, `/members/courses/${course.slug}`, kidHeaders)
     expect(detail.status).toBe(200)
     expect((await readJson(detail)).progress).toMatchObject({
       completedLessons: 1,

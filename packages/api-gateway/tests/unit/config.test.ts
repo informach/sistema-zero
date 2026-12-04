@@ -412,6 +412,29 @@ describe('loadGatewayConfig', () => {
     }
   })
 
+  test('confirmação de login recente (step-up): JWT de conta ativa, Bearer preservado e limite curto', () => {
+    const byId = new Map(realConfig.routes.map((route) => [route.id, route]))
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const expected = [
+      ['auth-session-step-up', '/auth/session/step-up', 5],
+      ['auth-session-step-up-request', '/auth/session/step-up/request', 3],
+    ] as const
+    for (const [id, path, max] of expected) {
+      expect(byId.get(id)).toMatchObject({
+        methods: ['POST'],
+        pathPattern: path,
+        service: 'auth',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        upstreamAuth: 'passthrough',
+        rateLimit: { max, windowMs: 60_000, by: 'principal' },
+      })
+      expect(registry.resolve('POST', path, 'v1')?.route.id).toBe(id)
+    }
+  })
+
   test('config real expõe o batch de perfis somente com JWT staff+', () => {
     const route = realConfig.routes.find((item) => item.id === 'auth-admin-profiles-batch')
     expect(route).toMatchObject({
@@ -1253,7 +1276,7 @@ describe('gateway.config.ts (configuração real)', () => {
       methods: ['POST'],
       pathPattern: '/members/internal/material-downloads',
       auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
-      rateLimit: { by: 'json-field', field: 'actor.userId' },
+      rateLimit: { by: 'json-field', field: 'requesterAccountId' },
     })
   })
 

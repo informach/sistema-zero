@@ -3,8 +3,9 @@ import { randomUUID } from 'node:crypto'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
- * P1-14 no Kids: central de ajuda da criança (dúvida geral, pedido guardado e relato protegido),
- * recados do filho na área dos pais e os BFFs que remontam as respostas pelos contratos do Core.
+ * P1-14 no Kids: central de ajuda da criança (dúvida geral, pedido guardado e relato protegido) e
+ * os BFFs que remontam as respostas pelos contratos do Core. Os recados do filho na área dos pais
+ * mudaram para o Família (`packages/familia/tests/support-routing.test.tsx`).
  */
 mock.module('server-only', () => ({}))
 const nav = await import('next/navigation')
@@ -23,9 +24,8 @@ mock.module('next/navigation', () => ({
   }),
 }))
 const { HelpCenter } = await import('../src/app/(app)/recados/help-center')
-const { ChildrenHelp } = await import('../src/app/pais/ajuda/children-help')
 const { createChildHelpRoutes, createGuardianHelpRoutes } = await import(
-  '../src/server/support-routing-route'
+  '@sistemazero/member-shell/routes/support-routing'
 )
 
 const originalFetch = globalThis.fetch
@@ -150,55 +150,15 @@ describe('central de ajuda da criança', () => {
   })
 })
 
-describe('recados do filho na área dos pais', () => {
-  test('lista recados com origem e quem atende; sem permissão mostra a recusa', async () => {
-    const allowed = { id: randomUUID(), name: 'Lia' }
-    const denied = { id: randomUUID(), name: 'Teo' }
-    fakeFetch((call) => {
-      if (call.url.includes(denied.id))
-        return Response.json(
-          { error: { code: 'CONTENT_NOT_FOUND', message: 'x' } },
-          { status: 404 },
-        )
-      if (call.url.endsWith('/recados'))
-        return Response.json({
-          conversations: [
-            {
-              id: randomUUID(),
-              title: 'Pulo do sapo · Parte 2',
-              contextType: 'lesson_section',
-              owner: { kind: 'platform' },
-              workflowStatus: 'waiting_teacher',
-              lastMessageAt: '2027-02-01T13:00:00.000Z',
-              createdAt: '2027-02-01T13:00:00.000Z',
-            },
-          ],
-          hasMore: false,
-        })
-      return Response.json({ requests: [] })
-    })
-    render(<ChildrenHelp items={[allowed, denied]} />)
-    const [first, second] = screen.getAllByText(/Lia|Teo/)
-    fireEvent.click(first as HTMLElement)
-    const details = (first as HTMLElement).closest('details') as HTMLDetailsElement
-    details.open = true
-    details.dispatchEvent(new Event('toggle'))
-    await screen.findByText('Pulo do sapo · Parte 2')
-    expect(
-      screen.getByText(/Dúvida na aula · Equipe Sistema Zero · Aguardando a equipe/),
-    ).toBeTruthy()
-    const other = (second as HTMLElement).closest('details') as HTMLDetailsElement
-    other.open = true
-    other.dispatchEvent(new Event('toggle'))
-    await screen.findByText(/não tem permissão para acompanhar/)
-  })
-})
-
 describe('BFFs da ajuda', () => {
   const ID = randomUUID()
   const sessionOf = (user: unknown) => ({ getSession: async () => user as never })
   const student = { status: 'active', kids: { kind: 'student' }, activeProfile: { id: ID } }
-  const parent = { status: 'active', kids: { kind: 'parent' } }
+  const parent = {
+    id: '22222222-aaaa-4222-8222-222222222222',
+    status: 'active',
+    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+  }
 
   test('criança: só a sessão de estudo; resposta fora do contrato vira indisponível', async () => {
     const calls: string[] = []

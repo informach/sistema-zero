@@ -7,8 +7,13 @@ const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
 // Ambas as operações reemitem a sessão em readonly no auth.
 const READONLY_CONTROL_ROUTES = new Set(['auth-profile-select', 'auth-profile-session-exit'])
 // Credenciais são tratadas pelos fluxos administrativos auditados, nunca por
-// uma sessão que age como o cliente (evita takeover acidental).
-const NEVER_WRITABLE_ROUTES = new Set(['auth-me-password'])
+// uma sessão que age como o cliente (evita takeover acidental). A confirmação de
+// login recente (step-up) também: ela renova a autoridade do dono da sessão.
+const NEVER_WRITABLE_ROUTES = new Set([
+  'auth-me-password',
+  'auth-session-step-up',
+  'auth-session-step-up-request',
+])
 
 /**
  * Defesa central contra escrita acidental durante suporte. O BFF melhora a UX,

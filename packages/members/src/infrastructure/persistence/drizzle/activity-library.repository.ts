@@ -42,6 +42,10 @@ import { readCommercialActivityLibraries } from './activity-library-commercial-d
 import { searchCommercialActivityLibraries } from './activity-library-commercial-search'
 import type { Database } from './db'
 import {
+  lockEditorialTargets,
+  withEditorialPublicationInTransaction,
+} from './editorial-publication-transaction'
+import {
   activities,
   activityDraftAuthors,
   activityDrafts,
@@ -345,18 +349,25 @@ export class DrizzleActivityLibraryRepository {
               'Publique pelo menos uma atividade antes de publicar a biblioteca.',
             )
         }
-        const [row] = await tx
-          .update(activityLibraries)
-          .set({
-            state: target,
-            publishedAt: target === 'published' ? now : current.publishedAt,
-            version: current.version + 1,
-            updatedBy: actorId,
-            updatedAt: now,
-          })
-          .where(eq(activityLibraries.id, current.id))
-          .returning()
-        return this.libraryView(tx, row as LibraryRow)
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'library', id: current.id },
+          target === 'published' ? { goingLive: true } : null,
+          async () => {
+            const [row] = await tx
+              .update(activityLibraries)
+              .set({
+                state: target,
+                publishedAt: target === 'published' ? now : current.publishedAt,
+                version: current.version + 1,
+                updatedBy: actorId,
+                updatedAt: now,
+              })
+              .where(eq(activityLibraries.id, current.id))
+              .returning()
+            return this.libraryView(tx, row as LibraryRow)
+          },
+        )
       },
     )
   }
@@ -1003,35 +1014,42 @@ export class DrizzleActivityLibraryRepository {
             'Falta a aprovação editorial desta prévia por outra pessoa da equipe.',
           )
         await this.assertNotAuthor(tx, draft.id, review.reviewerId)
-        const [last] = await tx
-          .select({ number: sql<number>`coalesce(max(${activityRevisions.number}), 0)::int` })
-          .from(activityRevisions)
-          .where(eq(activityRevisions.activityId, activity.id))
-        const content = ActivityPublicationContentSchema.parse(preview.content)
-        const [row] = await tx
-          .insert(activityRevisions)
-          .values({
-            id: randomUUID(),
-            activityId: activity.id,
-            libraryId: library.id,
-            number: (last?.number ?? 0) + 1,
-            title: content.title,
-            content: preview.content,
-            contentSha256: preview.contentSha256,
-            materials: preview.materials,
-            previewId: preview.id,
-            reviewId: review.id,
-            publishedBy: actorId,
-            approvedBy: review.reviewerId,
-            publishedAt: now,
-          })
-          .returning()
-        const revision = row as RevisionRow
-        await tx
-          .update(activities)
-          .set({ currentRevisionId: revision.id, updatedAt: now })
-          .where(eq(activities.id, activity.id))
-        return this.revisionView(revision, revision.id, null)
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'activity', id: activity.id },
+          { goingLive: activity.currentRevisionId === null },
+          async () => {
+            const [last] = await tx
+              .select({ number: sql<number>`coalesce(max(${activityRevisions.number}), 0)::int` })
+              .from(activityRevisions)
+              .where(eq(activityRevisions.activityId, activity.id))
+            const content = ActivityPublicationContentSchema.parse(preview.content)
+            const [row] = await tx
+              .insert(activityRevisions)
+              .values({
+                id: randomUUID(),
+                activityId: activity.id,
+                libraryId: library.id,
+                number: (last?.number ?? 0) + 1,
+                title: content.title,
+                content: preview.content,
+                contentSha256: preview.contentSha256,
+                materials: preview.materials,
+                previewId: preview.id,
+                reviewId: review.id,
+                publishedBy: actorId,
+                approvedBy: review.reviewerId,
+                publishedAt: now,
+              })
+              .returning()
+            const revision = row as RevisionRow
+            await tx
+              .update(activities)
+              .set({ currentRevisionId: revision.id, updatedAt: now })
+              .where(eq(activities.id, activity.id))
+            return this.revisionView(revision, revision.id, null)
+          },
+        )
       },
     )
   }
@@ -1050,6 +1068,7 @@ export class DrizzleActivityLibraryRepository {
           .where(eq(activityRevisions.id, command.revisionId))
         if (!peek) throw new ActivityLibraryNotFoundError('Não encontramos esta revisão.')
         const { activity } = await this.lockActivity(tx, peek.activityId)
+        await lockEditorialTargets(tx, [{ kind: 'activity', id: activity.id }])
         if (activity.currentRevisionId !== command.expectedCurrentRevisionId)
           throw versionConflict()
         const [already] = await tx
