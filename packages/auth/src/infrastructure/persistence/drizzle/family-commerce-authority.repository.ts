@@ -26,7 +26,11 @@ export class DrizzleFamilyCommerceAuthorityRepository {
   ): Promise<FamilyCommerceAuthorityResult> {
     const request = FamilyCommerceAuthorityRequestSchema.parse(input)
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio familiar inválido.')
-    if (request.op === 'checkout_scope' || request.op === 'selection_scope')
+    if (
+      request.op === 'checkout_scope' ||
+      request.op === 'selection_scope' ||
+      request.op === 'course_credit_scope'
+    )
       return readFamilyCommerceScope(this.db, request, now, this.clock)
     return this.db.transaction(
       async (tx) => {
