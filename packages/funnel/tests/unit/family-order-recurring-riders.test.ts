@@ -282,6 +282,76 @@ describe('criança extra na mensalidade: listar e retirar', () => {
     ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 
+  test('FAM43: leitura fecha se a autorização vencer durante o store, inclusive na porta da conta', async () => {
+    for (const accountDoor of [false, true]) {
+      let current = true
+      const { store } = fakeStore(
+        {},
+        {
+          async list() {
+            current = false
+            return [view]
+          },
+        },
+      )
+      const riders = createRecurringRiders({
+        store,
+        payments: { change: async () => ok() },
+        family: {
+          buyerFamily: async () => ({
+            familyId,
+            assertCurrent() {
+              if (!current)
+                throw new OrderDependencyUnavailableError('P1-02', 'Conferência vencida.')
+            },
+          }),
+        },
+        clock: () => new Date('2026-12-04T12:00:00.000Z'),
+        log() {},
+      })
+      const result = await (accountDoor
+        ? riders.listForAccount(accountId)
+        : riders.list({ accountId, familyId })
+      ).then(
+        () => null,
+        (error: unknown) => error,
+      )
+      expect(result).toBeInstanceOf(OrderDependencyUnavailableError)
+    }
+  })
+
+  test('FAM43: tempo do RPC não é renovado quando a autoridade chega', async () => {
+    let time = new Date('2026-12-04T12:00:00.000Z')
+    let reads = 0
+    const { store } = fakeStore(
+      {},
+      {
+        async list() {
+          reads++
+          return [view]
+        },
+      },
+    )
+    const riders = createRecurringRiders({
+      store,
+      payments: { change: async () => ok() },
+      family: {
+        buyerFamily: async () => {
+          time = new Date(time.getTime() + 2_001)
+          return { familyId, assertCurrent() {} }
+        },
+      },
+      clock: () => time,
+      log() {},
+    })
+    const result = await riders.listForAccount(accountId).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(result).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(reads).toBe(0)
+  })
+
   test('extra que não é da família, ou pedido malformado, não muda nada', async () => {
     const { store } = fakeStore({})
     const { riders } = service(store, async () => ok(), { familyId })

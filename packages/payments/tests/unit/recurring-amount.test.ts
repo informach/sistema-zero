@@ -25,6 +25,12 @@ function change(overrides: Partial<RecurringAmountChange> = {}): RecurringAmount
     resolvedAt: NOW.toISOString(),
     knownChargeIds: ['c1'],
     note: null,
+    execution: {
+      id: crypto.randomUUID(),
+      startedAt: NOW.toISOString(),
+      outcome: 'ACKNOWLEDGED',
+      settledAt: NOW.toISOString(),
+    },
     ...overrides,
   }
 }
@@ -44,11 +50,62 @@ const plan = (changes: RecurringAmountChange[], overrides: Record<string, unknow
 describe('Histórico do valor recorrente (leitor estrito)', () => {
   test('ausente é vazio; válido volta igual', () => {
     expect(readRecurringAmountChanges(undefined)).toEqual([])
-    expect(readRecurringAmountChanges([change()])).toEqual([change()])
+    const valid = change()
+    expect(readRecurringAmountChanges([valid])).toEqual([valid])
   })
 
   test.each([
     ['não lista', { a: 1 }],
+    ['sem execução', [change({ execution: null })]],
+    ['ABANDONED sem NOT_SENT', [change({ state: 'ABANDONED' })]],
+    [
+      'execução em voo com settledAt',
+      [
+        {
+          ...change(),
+          state: 'REQUESTED',
+          resolvedAt: null,
+          execution: {
+            id: crypto.randomUUID(),
+            startedAt: NOW.toISOString(),
+            outcome: 'EXECUTING',
+            settledAt: NOW.toISOString(),
+          },
+        },
+      ],
+    ],
+    [
+      'ACK sem settledAt',
+      [
+        {
+          ...change(),
+          execution: {
+            id: crypto.randomUUID(),
+            startedAt: NOW.toISOString(),
+            outcome: 'ACKNOWLEDGED',
+            settledAt: null,
+          },
+        },
+      ],
+    ],
+    [
+      'UNKNOWN não é confirmação',
+      [
+        {
+          ...change(),
+          execution: {
+            id: crypto.randomUUID(),
+            startedAt: NOW.toISOString(),
+            outcome: 'UNKNOWN',
+            settledAt: NOW.toISOString(),
+          },
+        },
+      ],
+    ],
+    [
+      'resolução anterior ao ACK',
+      [{ ...change(), resolvedAt: new Date(NOW.getTime() - 1).toISOString() }],
+    ],
     ['campo a mais', [{ ...change(), extra: true }]],
     ['centavos com zero à esquerda', [change({ toCents: '0100' })]],
     ['pedida com data de resolução', [change({ state: 'REQUESTED' })]],
@@ -124,14 +181,77 @@ describe('Agregado: valor recorrente', () => {
     const subscription = active()
     subscription.requestRecurringAmount(input, NOW)
     expect(subscription.amount.amountInCents).toBe(29_700n)
+    const executor = crypto.randomUUID()
+    subscription.claimRecurringAmountExecution('k1', 'funnel', executor, NOW)
+    subscription.settleRecurringAmountExecution('k1', 'funnel', executor, 'ACKNOWLEDGED', null, NOW)
     expect(subscription.resolveRecurringAmount('k1', 'funnel', 'CONFIRMED', null, NOW)).toBe(true)
     expect(subscription.amount.amountInCents).toBe(34_690n)
     expect(subscription.resolveRecurringAmount('k1', 'funnel', 'ABANDONED', null, NOW)).toBe(false)
     subscription.requestRecurringAmount({ ...input, key: 'k2', toCents: 29_700n }, NOW)
-    expect(subscription.resolveRecurringAmount('k2', 'funnel', 'ABANDONED', 'perto', NOW)).toBe(
-      true,
-    )
+    const notSent = crypto.randomUUID()
+    subscription.claimRecurringAmountExecution('k2', 'funnel', notSent, NOW)
+    expect(
+      subscription.settleRecurringAmountExecution(
+        'k2',
+        'funnel',
+        notSent,
+        'NOT_SENT',
+        'Nenhum PUT foi chamado',
+        NOW,
+      ),
+    ).toBe(true)
+    expect(subscription.recurringAmountChanges[1]?.state).toBe('ABANDONED')
     expect(subscription.amount.amountInCents).toBe(34_690n)
+  })
+
+  test('FAM40: resolver não fabrica ACK; executor/resultado são imutáveis e UNKNOWN segura revisão', () => {
+    const subscription = active(),
+      id = crypto.randomUUID()
+    subscription.requestRecurringAmount(input, NOW)
+    expect(() =>
+      subscription.resolveRecurringAmount('k1', 'funnel', 'CONFIRMED', null, NOW),
+    ).toThrow(ValidationError)
+    expect(subscription.claimRecurringAmountExecution('k1', 'funnel', id, NOW)).toBe(true)
+    expect(
+      subscription.claimRecurringAmountExecution(
+        'k1',
+        'funnel',
+        crypto.randomUUID(),
+        new Date(NOW.getTime() + 86400000),
+      ),
+    ).toBe(false)
+    expect(() =>
+      subscription.resolveRecurringAmount('k1', 'funnel', 'CONFIRMED', null, NOW),
+    ).toThrow(ValidationError)
+    expect(
+      subscription.settleRecurringAmountExecution(
+        'k1',
+        'funnel',
+        crypto.randomUUID(),
+        'ACKNOWLEDGED',
+        null,
+        NOW,
+      ),
+    ).toBe(false)
+    expect(
+      subscription.settleRecurringAmountExecution(
+        'k1',
+        'funnel',
+        id,
+        'UNKNOWN',
+        'Rede incerta',
+        NOW,
+      ),
+    ).toBe(true)
+    expect(subscription.resolveRecurringAmount('k1', 'funnel', 'CONFIRMED', null, NOW)).toBe(false)
+    expect(
+      subscription.settleRecurringAmountExecution('k1', 'funnel', id, 'ACKNOWLEDGED', null, NOW),
+    ).toBe(false)
+    expect(subscription.recurringAmountChanges[0]?.execution?.outcome).toBe('UNKNOWN')
+    expect(() => subscription.requestRecurringAmount({ ...input, key: 'k2' }, NOW)).toThrow(
+      RecurringAmountConflictError,
+    )
+    expect(subscription.amount.amountInCents).toBe(29700n)
   })
 
   test('outro consumidor e assinatura não ativa recusam a mudança nova', () => {

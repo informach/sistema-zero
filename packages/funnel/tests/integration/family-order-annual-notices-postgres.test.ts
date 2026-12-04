@@ -9,6 +9,7 @@ import postgres from 'postgres'
 import {
   annualRenewalNoticeAttempts,
   annualRenewalNotices,
+  componentEarlyExits,
   familyOrders,
   fulfillmentOperations,
   purchasedComponents,
@@ -94,6 +95,7 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
       operation?: 'completed' | 'pending'
       funded?: boolean
       reviewReason?: string
+      sourceId?: string
     }> = {},
   ) {
     const orderId = randomUUID(),
@@ -133,13 +135,23 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
       deliveryState: options.operation ?? 'completed',
       reviewReason: options.reviewReason ?? null,
     })
+    const operationId = randomUUID()
     if (options.period !== null)
       await db.insert(fulfillmentOperations).values({
-        id: randomUUID(),
+        id: operationId,
         orderId,
         componentId: component.id,
         generation: 1,
         state: options.operation ?? 'completed',
+        receipt: options.sourceId
+          ? {
+              status: 'completed',
+              operationId,
+              source: { kind: 'purchase', id: options.sourceId, version: 1 },
+              grantIds: [],
+              allocationIds: [],
+            }
+          : null,
         fundedAt: at,
         period: options.period ?? { startsAt: '2026-01-15T15:00:00.000Z', endsAt: END },
         createdAt: at,
@@ -147,6 +159,270 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
       })
     return { orderId, componentId: component.id, accountId }
   }
+
+  /** Fato durável sintético do protocolo Members→Funnel; não simula devolução ou SMTP. */
+  async function exit(
+    item: { orderId: string; componentId: string },
+    familyId: string,
+    input: {
+      state: 'requested' | 'not_active' | 'completed' | 'refunding' | 'needs_review'
+      sourceId?: string
+      role?: 'base' | 'extra'
+      endsAt?: Date
+    },
+  ) {
+    await db.insert(componentEarlyExits).values({
+      operationId: randomUUID(),
+      familyId,
+      orderId: item.orderId,
+      componentId: item.componentId,
+      actorId: randomUUID(),
+      reason: 'Saída sintética conferida',
+      endsAt: input.endsAt ?? NOW,
+      state: input.state,
+      note: null,
+      createdAt: NOW,
+      updatedAt: NOW,
+      lines: input.sourceId
+        ? [
+            {
+              sourceId: input.sourceId,
+              role: input.role ?? 'base',
+              orderId: item.orderId,
+              componentId: item.componentId,
+              paymentId: null,
+              memory: null,
+              refundCents: 0,
+              refundState: 'needs_review',
+              providerStatus: null,
+              note: 'Sem pagamento sintético',
+            },
+          ]
+        : [],
+    })
+  }
+
+  test('FAM-37: 200 bases encerradas saem antes do LIMIT e a vigente201 progride', async () => {
+    await db.delete(fulfillmentOperations)
+    for (let index = 0; index < 200; index++) {
+      const familyId = randomUUID(),
+        sourceId = randomUUID()
+      const item = await order(familyId, annualBase(), {
+        sourceId,
+        period: { startsAt: '2026-01-14T15:00:00.000Z', endsAt: '2027-01-14T15:00:00.000Z' },
+      })
+      await exit(item, familyId, { state: 'completed', sourceId })
+    }
+    const live = await order(randomUUID(), annualBase()),
+      store = createAnnualNoticeStore(db)
+    expect(
+      (await store.candidates({ now: NOW, until: UNTIL, limit: 200 })).map(
+        (row) => row.componentId,
+      ),
+    ).toEqual([live.componentId])
+    expect(
+      (await store.claim({ now: NOW, until: UNTIL, limit: 200, leaseMs: 60000 })).map(
+        (row) => row.componentId,
+      ),
+    ).toEqual([live.componentId])
+  }, 60000)
+
+  test('FAM-37: pedido pendente segura; not_active, extra e fonte divergente não fingem corte da base', async () => {
+    await db.delete(fulfillmentOperations)
+    const allowed: string[] = []
+    for (const kind of [
+      'requested',
+      'not_active',
+      'extra',
+      'other_source',
+      'unproven',
+      'future',
+      'refunding',
+      'needs_review',
+    ] as const) {
+      const familyId = randomUUID(),
+        sourceId = randomUUID(),
+        item = await order(familyId, annualBase(), { sourceId })
+      await exit(item, familyId, {
+        state:
+          kind === 'requested' || kind === 'not_active'
+            ? kind
+            : kind === 'refunding' || kind === 'needs_review'
+              ? kind
+              : 'completed',
+        sourceId:
+          kind === 'requested' || kind === 'not_active' || kind === 'unproven'
+            ? undefined
+            : kind === 'other_source'
+              ? randomUUID()
+              : sourceId,
+        role: kind === 'extra' ? 'extra' : 'base',
+        endsAt: kind === 'future' ? new Date(NOW.getTime() + 60000) : NOW,
+      })
+      if (!['requested', 'refunding', 'needs_review'].includes(kind)) allowed.push(item.componentId)
+    }
+    expect(
+      (await createAnnualNoticeStore(db).candidates({ now: NOW, until: UNTIL, limit: 200 }))
+        .map((row) => row.componentId)
+        .sort(),
+    ).toEqual(allowed.sort())
+  })
+
+  test('FAM-37: base encerrada durante RPC de contatos não chega ao Messaging nem ganha recibo', async () => {
+    await db.delete(fulfillmentOperations)
+    const familyId = randomUUID(),
+      sourceId = randomUUID(),
+      item = await order(familyId, annualBase(), { sourceId }),
+      store = createAnnualNoticeStore(db)
+    let sends = 0
+    const run = createAnnualRenewalNotices({
+      store,
+      async recipients(ids) {
+        await exit(item, familyId, { state: 'refunding', sourceId })
+        return new Map(
+          ids.map((id) => [id, { email: 'sintetica@example.invalid', firstName: 'Sintética' }]),
+        )
+      },
+      async send() {
+        sends++
+        return true
+      },
+      clock: () => NOW,
+      accountUrl: 'https://familia.example.invalid/conta',
+      log: () => {},
+    })
+    expect(await run()).toBe(0)
+    expect(sends).toBe(0)
+    expect(
+      await db
+        .select()
+        .from(annualRenewalNotices)
+        .where(eq(annualRenewalNotices.orderId, item.orderId)),
+    ).toHaveLength(0)
+    const [attempt] = await db
+      .select()
+      .from(annualRenewalNoticeAttempts)
+      .where(eq(annualRenewalNoticeAttempts.orderId, item.orderId))
+    expect(attempt?.lastOutcome).toBe('stale_due')
+    expect(attempt?.attempts).toBe(1)
+  })
+
+  test('FAM-37: extra encerrada de outro componente não silencia o aviso da base', async () => {
+    await db.delete(fulfillmentOperations)
+    const familyId = randomUUID(),
+      base = await order(familyId, annualBase()),
+      sourceId = randomUUID()
+    const extra = await order(
+      familyId,
+      annualBase({
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: {
+            kind: 'existing_family_license',
+            licenseId: randomUUID(),
+            expectedLicenseVersion: 1,
+          },
+          additionalProfiles: 1,
+          allocation: { kind: 'pending_selection' },
+        },
+      }),
+      { sourceId },
+    )
+    await exit(extra, familyId, { state: 'completed', sourceId, role: 'extra' })
+    const store = createAnnualNoticeStore(db),
+      [claim] = await store.claim({ now: NOW, until: UNTIL, limit: 200, leaseMs: 60000 })
+    if (!claim) throw new Error('Claim base ausente.')
+    expect(claim.componentId).toBe(base.componentId)
+    expect(await store.current(claim, NOW)).toBe(true)
+  })
+
+  test('FAM-37: leitura atual prende token, tentativa, conta, período e lease sem renovação', async () => {
+    await db.delete(fulfillmentOperations)
+    await order(randomUUID(), annualBase())
+    const store = createAnnualNoticeStore(db),
+      [claim] = await store.claim({ now: NOW, until: UNTIL, limit: 1, leaseMs: 60000 })
+    if (!claim) throw new Error('Claim ausente.')
+    expect(await store.current(claim, NOW)).toBe(true)
+    for (const changed of [
+      { ...claim, leaseToken: randomUUID() },
+      { ...claim, attempt: claim.attempt + 1 },
+      { ...claim, accountId: randomUUID() },
+      { ...claim, periodEnd: NEXT_END },
+      { ...claim, leaseUntil: new Date(NOW.getTime() + 120000).toISOString() },
+      { ...claim, componentId: randomUUID() },
+    ])
+      expect(await store.current(changed, NOW)).toBe(false)
+    expect(await store.current(claim, new Date(claim.leaseUntil))).toBe(false)
+    const [row] = await db
+      .select()
+      .from(annualRenewalNoticeAttempts)
+      .where(eq(annualRenewalNoticeAttempts.orderId, claim.orderId))
+    expect(row?.leaseUntil?.toISOString()).toBe(claim.leaseUntil)
+    expect(row?.attempts).toBe(1)
+    expect(row?.lastOutcome).toBeNull()
+  })
+
+  test('FAM-37: timeout SQL real da rechecagem não envia nem registra ausência/ACK', async () => {
+    await db.delete(fulfillmentOperations)
+    const item = await order(randomUUID(), annualBase())
+    const endpoint = new URL(url as string)
+    endpoint.pathname = `/${dbName}`
+    const sourceClient = postgres(endpoint.toString(), {
+      max: 1,
+      onnotice: () => {},
+      connection: { statement_timeout: 200 },
+    })
+    const store = createAnnualNoticeStore(drizzle(sourceClient, { schema, casing: 'snake_case' }))
+    const ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let locked: Promise<unknown> | null = null,
+      sends = 0
+    try {
+      const run = createAnnualRenewalNotices({
+        store,
+        async recipients(ids) {
+          locked = client.begin(async (held) => {
+            await held`lock table funil.component_early_exits in access exclusive mode`
+            ready.resolve()
+            await release.promise
+          })
+          await ready.promise
+          return new Map(
+            ids.map((id) => [id, { email: 'sintetica@example.invalid', firstName: 'Sintética' }]),
+          )
+        },
+        async send() {
+          sends++
+          return true
+        },
+        clock: () => NOW,
+        accountUrl: 'https://familia.example.invalid/conta',
+        log: () => {},
+      })
+      const error = await run().then(
+        () => null,
+        (error: unknown) => error,
+      )
+      expect(sqlState(error)).toBe('57014')
+      expect(sends).toBe(0)
+      expect(
+        await db
+          .select()
+          .from(annualRenewalNotices)
+          .where(eq(annualRenewalNotices.orderId, item.orderId)),
+      ).toHaveLength(0)
+      const [attempt] = await db
+        .select()
+        .from(annualRenewalNoticeAttempts)
+        .where(eq(annualRenewalNoticeAttempts.orderId, item.orderId))
+      expect(attempt?.lastOutcome).toBeNull()
+      expect(attempt?.attempts).toBe(1)
+    } finally {
+      release.resolve()
+      await locked
+      await sourceClient.end({ timeout: 2 })
+    }
+  }, 10000)
 
   test('FAM-20: 201º candidato progride após prefixo sem contato/envio recusado e restart', async () => {
     await db.delete(fulfillmentOperations)

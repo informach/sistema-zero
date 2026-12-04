@@ -14,6 +14,7 @@ import {
   type RecurringAmountResult,
   type RecurringAmounts,
 } from './ports'
+import { CurrentRiderFamilyAuthority } from './recurring-rider-authority'
 
 /**
  * Criança extra numa base MENSAL acompanhando a mensalidade (proposta Família: "No mensal, o
@@ -98,10 +99,14 @@ export interface RecurringRiderStore {
     outcome: RiderOutcome,
     now: Date,
   ): Promise<void>
-  list(familyId: string): Promise<readonly FamilyRecurringRiderView[]>
+  list(
+    familyId: string,
+    authority: CurrentRiderFamilyAuthority,
+  ): Promise<readonly FamilyRecurringRiderView[]>
   /** `null` quando a extra não é desta família. */
   requestLeave(
     input: Readonly<{ familyId: string; orderId: string; componentId: string; now: Date }>,
+    authority: CurrentRiderFamilyAuthority,
   ): Promise<FamilyRecurringRiderView | null>
 }
 
@@ -188,26 +193,18 @@ export function createRecurringRiders(
       })
   }
 
-  /** Só quem cuida da cobrança da família; outra família responde como inexistente. */
-  async function authorize(accountId: string, familyId: string) {
-    const authority = await deps.family.buyerFamily(accountId, familyId)
-    authority.assertCurrent()
-    if (authority.familyId !== familyId)
-      throw new FamilyOrderNotFoundError('Família não encontrada.')
-  }
-
-  /** A família em que a conta cuida da cobrança, segundo o Auth (porta da conta). */
-  async function accountFamily(accountId: string): Promise<string> {
-    const authority = await deps.family.buyerFamily(accountId)
-    authority.assertCurrent()
-    return authority.familyId
-  }
+  const authorize = (accountId: string, familyId?: string) =>
+    CurrentRiderFamilyAuthority.capture(deps.family, accountId, clock, familyId)
 
   async function leaveIn(
-    familyId: string,
+    authority: CurrentRiderFamilyAuthority,
     ref: Readonly<{ orderId: string; componentId: string }>,
   ): Promise<FamilyRecurringRiderView> {
-    const view = await store.requestLeave({ familyId, ...ref, now: clock() })
+    const view = await store.requestLeave(
+      { familyId: authority.familyId, ...ref, now: clock() },
+      authority,
+    )
+    authority.assertFor(authority.familyId)
     if (!view) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
     log('family_order.recurring_rider_leave_requested', { ...ref, state: view.state })
     return view
@@ -232,15 +229,17 @@ export function createRecurringRiders(
 
     async list(raw: unknown): Promise<{ riders: readonly FamilyRecurringRiderView[] }> {
       const input = FamilyRecurringRidersRequestSchema.parse(raw)
-      await authorize(input.accountId, input.familyId)
-      return { riders: await store.list(input.familyId) }
+      const authority = await authorize(input.accountId, input.familyId)
+      const riders = await store.list(input.familyId, authority)
+      authority.assertFor(input.familyId)
+      return { riders }
     },
 
     /** Retirar a extra da mensalidade: não renova mais; o período pago continua. */
     async leave(raw: unknown): Promise<FamilyRecurringRiderView> {
       const input = FamilyRecurringRiderLeaveRequestSchema.parse(raw)
-      await authorize(input.accountId, input.familyId)
-      return leaveIn(input.familyId, { orderId: input.orderId, componentId: input.componentId })
+      const authority = await authorize(input.accountId, input.familyId)
+      return leaveIn(authority, { orderId: input.orderId, componentId: input.componentId })
     },
 
     /**
@@ -248,19 +247,21 @@ export function createRecurringRiders(
      * da cobrança de uma família ativa (o segundo adulto, a conta sem família) vê a lista vazia.
      */
     async listForAccount(accountId: string): Promise<FamilyAccountRidersView> {
-      let familyId: string
+      let authority: CurrentRiderFamilyAuthority
       try {
-        familyId = await accountFamily(accountId)
+        authority = await authorize(accountId)
       } catch (error) {
         if (error instanceof FamilyOrderConflictError) return { managesBilling: false, riders: [] }
         throw error
       }
-      return { managesBilling: true, riders: [...(await store.list(familyId))] }
+      const riders = await store.list(authority.familyId, authority)
+      authority.assertFor(authority.familyId)
+      return { managesBilling: true, riders: [...riders] }
     },
 
     async leaveForAccount(accountId: string, raw: unknown): Promise<FamilyRecurringRiderView> {
       const ref = FamilyAccountRiderLeaveRequestSchema.parse(raw)
-      return leaveIn(await accountFamily(accountId), ref)
+      return leaveIn(await authorize(accountId), ref)
     },
   }
 }

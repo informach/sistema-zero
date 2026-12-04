@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { json, jsonError } from '../../lib/http'
 import {
   FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
   FamilyOrderNotFoundError,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
@@ -22,6 +23,8 @@ export function familyOrderErrorResponse(error: unknown): Response | null {
     return jsonError(error.message, 409, 'FAMILY_ORDER_CONFLICT')
   if (error instanceof FamilyOrderNotFoundError)
     return jsonError(error.message, 404, 'FAMILY_ORDER_NOT_FOUND')
+  if (error instanceof FamilyOrderInventoryUnavailableError)
+    return jsonError(error.message, 503, 'FAMILY_ORDER_INVENTORY_UNAVAILABLE')
   if (error instanceof OrderDependencyUnavailableError)
     return json(
       {

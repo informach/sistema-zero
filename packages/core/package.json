@@ -7,6 +7,7 @@
   "module": "src/index.ts",
   "exports": {
     "./community-agreements": "./src/community-agreements/index.ts",
+    "./family-commerce/pause-return": "./src/family-commerce/pause-return.ts",
     "./team-operations/authority": "./src/team-operations/authority.ts",
     "./guardian-subject-context": "./src/guardian-subject-context/index.ts",
     "./subject-domain-origin": "./src/subject-domain-origin/index.ts",

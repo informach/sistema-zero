@@ -7,6 +7,7 @@ import {
   CourseCreditReserveCommandSchema,
   FamilyPricingQuoteSchema,
   familyQuoteLibraryScope,
+  PurchasedOfferSnapshotV2Schema,
 } from '@sistemazero/core/family-commerce'
 import { FAMILY_BONUS_BASIS_KEYS } from '@sistemazero/core/referrals'
 import { and, eq, inArray, sql } from 'drizzle-orm'
@@ -41,6 +42,7 @@ import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
   FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
   type RecurringAmountResult,
@@ -50,6 +52,7 @@ import {
   createRecurringRiders,
   recurringItemName,
 } from '../../src/server/family-order/recurring-riders'
+import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
@@ -315,6 +318,96 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     await db.delete(componentEarlyExits).where(eq(componentEarlyExits.familyId, familyId))
   })
 
+  test('saída: extra coterminal exige o contrato anual factual da fonte, não preço ou fim restante', async () => {
+    for (const term of ['annual', 'monthly', 'zero-month'] as const) {
+      const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
+      const created = await ctx.create()
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const [order] = await db
+        .select()
+        .from(familyOrders)
+        .where(eq(familyOrders.id, created.orderId))
+      const operations = await operationsOf(created.orderId)
+      if (!order) throw new Error('Pedido ausente.')
+      const base = order.snapshot.components.find(
+        (c) => c.delivery.kind !== 'family_profile_extension',
+      )
+      const extra = order.snapshot.components.find(
+        (c) => c.delivery.kind === 'family_profile_extension',
+      )
+      const nativeBase = operations.find((op) => op.componentId === base?.id)
+      if (!base || !extra || nativeBase?.receipt?.status !== 'completed')
+        throw new Error('Fonte ausente.')
+      const endsAt = term === 'annual' ? '2027-12-01T12:05:00.000Z' : '2027-01-01T12:05:00.000Z'
+      // Fixture explícita de contratos já confirmados: não exercita aqui o produtor da cotação.
+      // Mantém inclusive o mesmo preço, para impedir inferência de anual por valor cobrado.
+      const baseSourceId = nativeBase.receipt.source.id
+      const snapshot = {
+        ...order.snapshot,
+        pricingMode: term === 'monthly' ? 'mixed' : 'one_time',
+        components: order.snapshot.components.map((c) => {
+          if (c.id === base.id)
+            return {
+              ...c,
+              duration:
+                term === 'monthly'
+                  ? { kind: 'billing_cycle', intervalMonths: 1 }
+                  : { kind: 'calendar_months', months: term === 'annual' ? 12 : 1 },
+              billingAgreementRef: term === 'monthly' ? randomUUID() : null,
+              autoRenew: term === 'monthly',
+            }
+          return {
+            ...c,
+            delivery: {
+              ...extra.delivery,
+              parent: {
+                kind: 'existing_family_license',
+                licenseId: baseSourceId,
+                expectedLicenseVersion: 1,
+              },
+            },
+            duration: {
+              kind: 'co_termed',
+              parentComponentId: baseSourceId,
+              parentContractVersion: 1,
+              endsAt,
+            },
+            billingAgreementRef: null,
+            autoRenew: false,
+          }
+        }),
+      }
+      await db
+        .update(familyOrders)
+        .set({
+          snapshot: PurchasedOfferSnapshotV2Schema.parse(snapshot),
+          snapshotSha256: snapshotSha256(snapshot),
+        })
+        .where(eq(familyOrders.id, order.id))
+      await db
+        .update(purchasedComponents)
+        .set({ fundingKind: term === 'monthly' ? 'recurring' : 'one_time' })
+        .where(eq(purchasedComponents.componentId, base.id))
+      await db
+        .update(fulfillmentOperations)
+        .set({ period: { startsAt: PAID_AT, endsAt } })
+        .where(eq(fulfillmentOperations.orderId, order.id))
+      const store = createEarlyExitStore(db)
+      const facts = await store.componentFacts(order.id, extra.id)
+      expect(facts).not.toBeNull()
+      expect(facts?.annualParent).toBe(term === 'annual')
+      const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
+      const candidate = candidates.find((c) => c.componentId === extra.id)
+      if (term === 'annual') expect(candidate?.annualParent).toBe(true)
+      else expect(candidate).toBeUndefined()
+      const { earlyExitRole } = await import('../../src/server/family-order/early-exit')
+      if (!facts) throw new Error('Fatos ausentes.')
+      expect(earlyExitRole(facts.component, facts.fundingKind, facts.annualParent)).toBe(
+        term === 'annual' ? 'extra' : null,
+      )
+    }
+  })
+
   test('proposta Família: saída antecipada do anual grava a memória e devolve por componente uma vez', async () => {
     const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
     const created = await ctx.create()
@@ -437,6 +530,51 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         (error: unknown) => error,
       )
     expect(invalid).toBeInstanceOf(Error)
+  })
+
+  test('saída em aceite impede compra concorrente, inclusive se já existia antes de conferir a cotação', async () => {
+    const previous = now
+    try {
+      for (const moment of ['before', 'during'] as const) {
+        now = new Date('2026-12-01T12:03:00Z')
+        const ctx = setup([ANNUAL_PLAN])
+        const base = await ctx.create()
+        await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+        const detail = await ctx.store.detail(base.orderId)
+        if (!detail) throw new Error('Pedido ausente.')
+        const componentId = detail.order.snapshot.components[0]!.id
+        now = new Date('2026-12-01T12:07:00Z')
+        const priorState = await ctx.store.captureFamilyState(detail.order.familyId)
+        const begin = async () => {
+          const result = await createEarlyExitStore(db).begin({
+            operationId: randomUUID(),
+            familyId: detail.order.familyId,
+            orderId: base.orderId,
+            componentId,
+            actorId: 'admin-review',
+            reason: 'Saída aguardando confirmação nativa.',
+            endsAt: now,
+            now,
+          })
+          expect(await ctx.store.captureFamilyState(detail.order.familyId)).not.toBe(priorState)
+          return result
+        }
+        ctx.requote([ANNUAL_LIBRARY])
+        const claim = ctx.catalog.claim
+        if (moment === 'before') await begin()
+        else
+          ctx.catalog.claim = async (id) => {
+            const quote = await claim(id)
+            await begin()
+            return quote
+          }
+        const calls = ctx.payments.calls.length
+        expect(await failure(ctx.create())).toBeInstanceOf(FamilyOrderConflictError)
+        expect(ctx.payments.calls.length).toBe(calls)
+      }
+    } finally {
+      now = previous
+    }
   })
 
   test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
@@ -2451,6 +2589,42 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     })
   })
 
+  test('FAM24 producer: only the factual monthly base offers pause; recurring library does not', async () => {
+    const { SubscriptionAggregate } = await import(
+      '../../../payments/src/domain/subscription/subscription.aggregate'
+    )
+    const { Money } = await import('../../../payments/src/domain/value-objects/money')
+    const { IdempotencyKey } = await import(
+      '../../../payments/src/domain/value-objects/idempotency-key'
+    )
+    const { isPausableSubscription } = await import(
+      '../../../payments/src/domain/subscription-pause/pause-reminder'
+    )
+    for (const [item, expected] of [
+      [MONTHLY_PLAN, true],
+      [{ ...ANNUAL_LIBRARY, monthly: true }, false],
+    ] as const) {
+      const ctx = setup([item])
+      const result = await ctx.create()
+      const detail = await ctx.store.detail(result.orderId)
+      const charge = ctx.payments.calls.find((call) => call.kind === 'subscription')
+      if (!charge || !detail) throw new Error('No recurring source produced')
+      expect(charge.metadata.familyId).toBe(detail.order.familyId)
+      expect(charge.metadata).not.toHaveProperty('offerId')
+      const sub = SubscriptionAggregate.create({
+        consumerId: 'financial-owner-fam24',
+        amount: Money.fromCents(charge.amountCents),
+        card: { brand: 'visa', last4: '4242' },
+        providerPlanId: 'plan-proof',
+        intervalMonths: 1,
+        idempotencyKey: IdempotencyKey.create(charge.idempotencyKey),
+        metadata: charge.metadata,
+      })
+      sub.registerProviderSubscription(randomUUID())
+      sub.activate()
+      expect(isPausableSubscription(sub)).toBe(expected)
+    }
+  })
   /**
    * Base MENSAL entregue e `extras` crianças extras coterminais (cada uma num pedido da mesma
    * família) pagas e entregues. A extra termina onde a mensalidade de janeiro começa.
@@ -2555,6 +2729,103 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       },
     }
   }
+
+  test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    const active = await family.rider(extra)
+    // Native historical projections without any remaining paid fulfillment.
+    await db.insert(recurringRiders).values(
+      Array.from({ length: 50 }, (_, index) => ({
+        ...active,
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        state: 'ended' as const,
+        leftAt: new Date('2026-11-01T00:00:00.000Z'),
+        createdAt: new Date(Date.parse('2026-10-01T00:00:00.000Z') + index),
+      })),
+    )
+    const input = { accountId: family.ctx.accountId, familyId: family.ctx.stages.familyId }
+    expect((await family.riders.list(input)).riders.map((row) => row.componentId)).toEqual([
+      extra.componentId,
+    ])
+    await db
+      .update(recurringRiders)
+      .set({ state: 'ended', leftAt: now })
+      .where(
+        and(
+          eq(recurringRiders.orderId, extra.orderId),
+          eq(recurringRiders.componentId, extra.componentId),
+        ),
+      )
+    const [paid] = (await family.riders.list(input)).riders
+    expect(paid).toMatchObject({
+      componentId: extra.componentId,
+      state: 'ended',
+      coveredUntil: JANUARY.period.startsAt,
+    })
+    // An inconsistent native inventory is unavailable, never a plausible truncated list.
+    await db
+      .update(recurringRiders)
+      .set({ state: 'active', leftAt: null })
+      .where(
+        and(
+          eq(recurringRiders.familyId, family.ctx.stages.familyId),
+          sql`${recurringRiders.componentId} <> ${extra.componentId}`,
+        ),
+      )
+    expect(await failure(family.riders.list(input))).toBeInstanceOf(
+      FamilyOrderInventoryUnavailableError,
+    )
+  })
+
+  test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    let current = true
+    family.ctx.stages.family.buyerFamily = async () => ({
+      familyId: family.ctx.stages.familyId,
+      assertCurrent() {
+        if (!current) throw new OrderDependencyUnavailableError('P1-02', 'Autoridade encerrada.')
+      },
+    })
+    const held = Promise.withResolvers<number>()
+    const release = Promise.withResolvers<void>()
+    const blocker = client.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`family-order:${family.ctx.stages.familyId}`},0))`
+      const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+      if (!row) throw new Error('PID ausente.')
+      held.resolve(row.pid)
+      await release.promise
+    })
+    const pid = await held.promise
+    const leaving = failure(family.leave(extra))
+    try {
+      let blocked = false
+      const deadline = performance.now() + 1_500
+      while (!blocked && performance.now() < deadline) {
+        const [row] = await client<
+          { blocked: boolean }[]
+        >`select exists(select 1 from pg_locks where locktype='advisory' and not granted and ${pid}::integer = any(pg_blocking_pids(pid))) as blocked`
+        blocked = row?.blocked === true
+        if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+      }
+      expect(blocked).toBe(true)
+      current = false
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    const error = await leaving
+    expect(error).toBeInstanceOf(OrderDependencyUnavailableError)
+    const row = await family.rider(extra)
+    expect(row.state).toBe('active')
+    expect(row.leaveRequestedAt).toBeNull()
+  })
 
   test('proposta Família: a extra entra na mensalidade, renova com a base e sai mantendo o pago', async () => {
     const family = await riderFamily(2)

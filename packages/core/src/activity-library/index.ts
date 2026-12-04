@@ -1,3 +1,4 @@
+export * from './authoring-page'
 export * from './commercial-directory'
 export * from './content'
 export * from './criteria'

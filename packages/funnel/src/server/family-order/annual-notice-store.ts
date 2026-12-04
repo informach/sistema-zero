@@ -15,7 +15,12 @@ type Selection = Readonly<{ now: Date; until: Date; limit: number }>
 
 /** A fila só transporta metadados de entregas reais; não há contato nem RPC na TX. */
 export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
-  async function eligible(reader: Reader, { now, until, limit }: Selection, lock = false) {
+  async function eligible(
+    reader: Reader,
+    { now, until, limit }: Selection,
+    lock = false,
+    claim?: AnnualNoticeClaim,
+  ) {
     if (
       !Number.isFinite(now.getTime()) ||
       !Number.isFinite(until.getTime()) ||
@@ -48,6 +53,13 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
     ) due
     left join funil.annual_renewal_notice_attempts a on a.order_id=f.order_id and a.component_id=f.component_id and a.notice_days=due.days
     where f.state='completed' and pc.review_reason is null
+      ${
+        claim
+          ? sql`and f.order_id=${claim.orderId}::uuid and f.component_id=${claim.componentId}::uuid
+        and o.account_id=${claim.accountId}::uuid and (f.period->>'endsAt')::timestamptz=${claim.periodEnd}::timestamptz
+        and due.days=${claim.noticeDays}`
+          : sql``
+      }
       and c.value->>'id'=f.component_id::text
       and c.value->'duration'->>'kind'='calendar_months' and c.value->'duration'->>'months'='12'
       and c.value->'delivery'->>'kind'='resource_access'
@@ -59,11 +71,33 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
       and (f.period->>'endsAt')::timestamptz<=${until.toISOString()}::timestamptz
       and ((f.period->>'endsAt')::timestamptz at time zone 'America/Sao_Paulo')::date>(${now.toISOString()}::timestamptz at time zone 'America/Sao_Paulo')::date
       and due.days is not null
+      -- Pedido pendente segura apenas a própria base; sourceId/role ligam o corte
+      -- confirmado pelo Members à fonte da entrega, independente do estorno.
+      and not exists (
+        select 1 from funil.component_early_exits e
+        where e.family_id=o.family_id and (
+          (e.state='requested' and e.order_id=f.order_id and e.component_id=f.component_id)
+          or (e.state in ('completed','refunding','needs_review') and e.ends_at<=${now.toISOString()}::timestamptz
+            and f.receipt->>'status'='completed' and f.receipt->>'operationId'=f.id::text
+            and f.receipt->'source'->>'kind'='purchase'
+            and exists (select 1 from jsonb_array_elements(e.lines) as line(value)
+              where line.value->>'role'='base' and line.value->>'sourceId'=f.receipt->'source'->>'id'
+                and (line.value->>'orderId' is null or line.value->>'orderId'=f.order_id::text)
+                and (line.value->>'componentId' is null or line.value->>'componentId'=f.component_id::text)))
+        )
+      )
       and not exists(select 1 from funil.annual_renewal_notices n where n.order_id=f.order_id and n.component_id=f.component_id and n.notice_days<=due.days)
       and not exists(select 1 from funil.family_orders r join funil.purchased_components rc on rc.order_id=r.id cross join lateral jsonb_array_elements(r.snapshot->'components') rv(value)
         where r.family_id=o.family_id and rc.funding_state='funded' and rv.value->>'id'=rc.component_id::text and rv.value->'acquisition'->>'kind'='renew_license'
         and (rv.value->'acquisition'->>'acquiredStartsAt')::timestamptz=(f.period->>'endsAt')::timestamptz)
-      and (a.order_id is null or (a.last_outcome is distinct from 'sent' and a.next_attempt_at<=${now.toISOString()}::timestamptz and (a.lease_until is null or a.lease_until<=${now.toISOString()}::timestamptz)))
+      and ${
+        claim
+          ? sql`(a.lease_token=${claim.leaseToken}::uuid and a.attempts=${claim.attempt}
+        and a.period_ends_at=${claim.periodEnd}::timestamptz and a.lease_until=${claim.leaseUntil}::timestamptz
+        and a.lease_until>${now.toISOString()}::timestamptz and a.last_attempt_at<=${now.toISOString()}::timestamptz
+        and a.last_outcome is null)`
+          : sql`(a.order_id is null or (a.last_outcome is distinct from 'sent' and a.next_attempt_at<=${now.toISOString()}::timestamptz and (a.lease_until is null or a.lease_until<=${now.toISOString()}::timestamptz)))`
+      }
     order by a.last_attempt_at asc nulls first,(f.period->>'endsAt')::timestamptz,f.order_id,f.component_id
     limit ${limit} ${lock ? sql`for update of pc skip locked` : sql``}`)
     const seen = new Set<string>()
@@ -90,6 +124,15 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
   }
   return {
     candidates: (input) => eligible(db, input),
+    async current(claim, now) {
+      const rows = await eligible(
+        db,
+        { now, until: new Date(claim.periodEnd), limit: 1 },
+        false,
+        claim,
+      )
+      return rows.length === 1
+    },
     async claim(input) {
       if (!Number.isSafeInteger(input.leaseMs) || input.leaseMs <= 0 || input.leaseMs > 10 * 60_000)
         throw new Error('Lease de aviso inválida.')

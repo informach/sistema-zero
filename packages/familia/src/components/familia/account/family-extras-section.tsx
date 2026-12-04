@@ -57,13 +57,17 @@ export function FamilyExtrasSection({ viewerId }: { viewerId: string }) {
   async function leave(rider: FamilyRecurringRiderView) {
     setSending(true)
     try {
-      await apiSend(
+      const result = await apiSend<FamilyRecurringRiderView>(
         '/api/familia/conta/extras/retirar',
         'POST',
         { orderId: rider.orderId, componentId: rider.componentId },
         { 'x-sz-viewer': viewerId },
       )
-      toast.success('Pronto. Esta criança extra não renova mais; o período já pago continua.')
+      toast.success(
+        result.state === 'ended'
+          ? 'Pronto. Esta criança extra não renova mais; o período já pago continua.'
+          : 'Pedido registrado. Estamos confirmando a retirada da mensalidade; o período já pago continua.',
+      )
     } catch (error) {
       const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : null
       const message =

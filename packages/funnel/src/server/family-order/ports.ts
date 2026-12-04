@@ -35,6 +35,8 @@ export class OrderDependencyUnavailableError extends Error {
     super(message)
   }
 }
+export class FamilyOrderInventoryUnavailableError extends Error {}
+
 export class FamilyOrderConflictError extends Error {
   readonly code = 'FAMILY_ORDER_CONFLICT'
 }

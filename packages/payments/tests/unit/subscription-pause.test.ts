@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { FAMILY_ORDER_BILLING_SOURCE } from '@sistemazero/core/commerce/family-order'
+import { FamilyPauseReturnRequestSchema } from '@sistemazero/core/family-commerce/pause-return'
 import { createLogger } from '@sistemazero/core/logging'
+import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
 import { type AnyElysia, Elysia } from 'elysia'
 import { SubscriptionCancellationPendingError } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { toMySubscriptionView } from '../../src/application/mappers/subscription-view'
@@ -12,6 +14,7 @@ import {
 import { ValidationError } from '../../src/domain/shared/errors'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../src/domain/subscription/subscription.errors'
+import type { FamilyPauseReturnSource } from '../../src/domain/subscription-pause/family-return.port'
 import {
   acceptsPauseReminder,
   canRequestPause,
@@ -28,6 +31,7 @@ import type { RecoveryMessageRequest } from '../../src/domain/subscription-recov
 import { Customer } from '../../src/domain/value-objects/customer'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
+import { createFamilyPauseReturnSource } from '../../src/infrastructure/gateways/family-return.gateway'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { myRoutes } from '../../src/interfaces/http/routes/my.routes'
 
@@ -38,6 +42,13 @@ const logger = createLogger({ level: 'error' })
 const familyMetadata = {
   billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE,
   familyOrderId: '30000000-0000-4000-8000-000000000001',
+  familyId: '30000000-0000-4000-8000-000000000002',
+  ...familyBonusBasisMetadata({
+    offerId: '30000000-0000-4000-8000-000000000003',
+    listPriceCents: 29700,
+    eligiblePaidCents: 29700,
+    cycleMonths: 1,
+  }),
 }
 const EMAIL = 'ana@example.com'
 const ACTOR = '11111111-1111-4111-8111-111111111111'
@@ -46,7 +57,13 @@ const PAID_END = '2026-12-20T03:00:00.000Z'
 
 let sequence = 0
 function subscription(
-  options: { family?: boolean; intervalMonths?: number; email?: string; consumerId?: string } = {},
+  options: {
+    family?: boolean
+    intervalMonths?: number
+    email?: string
+    consumerId?: string
+    metadata?: Record<string, unknown>
+  } = {},
 ) {
   sequence += 1
   const sub = SubscriptionAggregate.create({
@@ -61,14 +78,17 @@ function subscription(
       email: options.email ?? EMAIL,
       document: '52998224725',
     }),
-    metadata: options.family === false ? {} : familyMetadata,
+    metadata: options.metadata ?? (options.family === false ? {} : familyMetadata),
   })
   sub.registerProviderSubscription(`efi-${sequence}`)
   sub.activate()
   return sub
 }
 
-function reminder(sub: SubscriptionAggregate, overrides: Partial<PauseReminder> = {}) {
+function reminder(
+  sub: Pick<SubscriptionAggregate, 'id' | 'consumerId'>,
+  overrides: Partial<PauseReminder> = {},
+) {
   return {
     subscriptionId: sub.id,
     consumerId: sub.consumerId,
@@ -111,22 +131,21 @@ describe('regra da pausa', () => {
   test('no dia: avisa só se terminou e a família não voltou', () => {
     const paused = subscription()
     paused.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
-    const base = { reminder: reminder(paused), subscription: paused, sameFamilySubscriptions: [] }
+    const base = { reminder: reminder(paused), subscription: paused, familyReturned: false }
     expect(pauseReminderDecision(base)).toEqual({ kind: 'wait' })
     paused.cancel(NOW)
     expect(pauseReminderDecision(base)).toEqual({ kind: 'send' })
-    const back = subscription()
-    expect(pauseReminderDecision({ ...base, sameFamilySubscriptions: [paused, back] })).toEqual({
+    expect(pauseReminderDecision({ ...base, familyReturned: true })).toEqual({
       kind: 'skip',
       reason: 'RETURNED',
     })
-    // Outra assinatura que não é da família não conta como volta.
+    // Fonte indisponível não vira ausência de retorno.
     expect(
       pauseReminderDecision({
         ...base,
-        sameFamilySubscriptions: [subscription({ family: false })],
+        familyReturned: null,
       }),
-    ).toEqual({ kind: 'send' })
+    ).toEqual({ kind: 'wait' })
     expect(pauseReminderDecision({ ...base, subscription: null })).toEqual({
       kind: 'skip',
       reason: 'NOT_FOUND',
@@ -139,7 +158,7 @@ describe('regra da pausa', () => {
       pauseReminderDecision({
         reminder: reminder(active),
         subscription: active,
-        sameFamilySubscriptions: [],
+        familyReturned: false,
       }),
     ).toEqual({ kind: 'skip', reason: 'NOT_ENDED' })
   })
@@ -161,7 +180,7 @@ function fakeReminders() {
       const current = rows.get(input.subscriptionId)
       if (current) return current
       const created = reminder(
-        { id: input.subscriptionId, consumerId: input.consumerId } as never,
+        { id: input.subscriptionId, consumerId: input.consumerId },
         {
           actorId: input.actorId,
           days: input.days,
@@ -178,7 +197,10 @@ function fakeReminders() {
       return rows.get(id) ?? null
     },
     async listForSubscriptions(ids) {
-      return ids.flatMap((id) => (rows.get(id) ? [rows.get(id) as PauseReminder] : []))
+      return ids.flatMap((id) => {
+        const row = rows.get(id)
+        return row ? [row] : []
+      })
     },
     async claimDue() {
       return []
@@ -217,8 +239,9 @@ function pauseService(input: {
       executeForEmail: async (email, id, actorId) => {
         cancels.push(`${email}:${id}:${actorId}`)
         if (input.cancel) await input.cancel()
+        if (!input.scoped) throw new Error('Assinatura ausente no fixture.')
         return {
-          ...toMySubscriptionView(input.scoped as SubscriptionAggregate),
+          ...toMySubscriptionView(input.scoped),
           status: 'CANCELED',
         }
       },
@@ -248,6 +271,24 @@ function pauseService(input: {
 }
 
 describe('PauseSubscriptionService', () => {
+  test('FAM24: não-base não exibe pausa nem chega ao cancelamento', async () => {
+    const { billingAudienceSource, familyOrderId, familyId } = familyMetadata
+    for (const metadata of [{ billingAudienceSource, familyOrderId, familyId }]) {
+      const sub = subscription({ metadata }),
+        reminders = fakeReminders(),
+        f = pauseService({ scoped: sub, reminders: reminders.repository })
+      expect(isPausableSubscription(sub)).toBe(false)
+      expect(toMySubscriptionView(sub).pause.available).toBe(false)
+      expect(
+        await f.service.executeForEmail(EMAIL, sub.id, ACTOR, 30).then(
+          () => null,
+          (error: unknown) => error,
+        ),
+      ).toBeInstanceOf(SubscriptionPauseUnavailableError)
+      expect(f.cancels).toEqual([])
+      expect(reminders.rows.size).toBe(0)
+    }
+  })
   test('cancela pela conta e agenda o lembrete contado do fim pago', async () => {
     const sub = subscription()
     const { repository, rows } = fakeReminders()
@@ -323,15 +364,39 @@ describe('PauseSubscriptionService', () => {
 describe('SendPauseReminderService', () => {
   function sender(input: {
     subscription: SubscriptionAggregate | null
-    others?: SubscriptionAggregate[]
+    returned?: boolean
+    source?: FamilyPauseReturnSource | null
     send?: (request: RecoveryMessageRequest) => Promise<{ id: string }>
   }) {
     const reminders = fakeReminders()
     const sent: RecoveryMessageRequest[] = []
+    const fetchImpl: typeof fetch = Object.assign(
+      async (_url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+        const request = FamilyPauseReturnRequestSchema.parse(JSON.parse(String(init?.body)))
+        return Response.json({
+          request,
+          complete: true,
+          hasFundedBase: input.returned ?? false,
+          checkedAt: NOW.toISOString(),
+          validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+        })
+      },
+      { preconnect() {} },
+    )
+    // Dublê explícito só da resposta financeira remota; cliente/contrato/janela são reais.
+    const source =
+      input.source === undefined
+        ? createFamilyPauseReturnSource({
+            gatewayUrl: 'https://gateway.test',
+            hmacSecret: 'pause-unit-source-secret',
+            fetchImpl,
+            clock: () => NOW,
+          })
+        : input.source
     const service = new SendPauseReminderService(
       reminders.repository,
       { findById: async (id) => (input.subscription?.id === id ? input.subscription : null) },
-      { listByEmail: async () => input.others ?? [] },
+      source,
       {
         send: async (request) => {
           sent.push(request)
@@ -382,10 +447,100 @@ describe('SendPauseReminderService', () => {
       `postpone:${new Date(NOW.getTime() + 3_600_000).toISOString()}:false`,
     ])
     sub.cancel(NOW)
-    const back = sender({ subscription: sub, others: [subscription()] })
+    const back = sender({ subscription: sub, returned: true })
     expect(await back.service.process(lease(sub))).toBe('SKIPPED')
     expect(back.sent).toEqual([])
     expect(back.calls).toEqual(['skipped:RETURNED'])
+  })
+
+  test('FAM24: fonte ausente, incompleta ou indisponível adia sem enviar/consumir tentativa', async () => {
+    const sub = subscription()
+    sub.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
+    sub.cancel(NOW)
+    const absent = sender({ subscription: sub, source: null })
+    expect(await absent.service.process(lease(sub))).toBe('WAITING')
+    expect(absent.sent).toEqual([])
+    expect(absent.calls).toEqual([
+      `postpone:${new Date(NOW.getTime() + 3600000).toISOString()}:false`,
+    ])
+    for (const body of [{ complete: false, hasFundedBase: false }, {}, null]) {
+      const fetchImpl: typeof fetch = Object.assign(async () => Response.json(body), {
+        preconnect() {},
+      })
+      const source = createFamilyPauseReturnSource({
+        gatewayUrl: 'https://gateway.test',
+        hmacSecret: 'pause-source-failing-secret',
+        fetchImpl,
+        clock: () => NOW,
+      })
+      const f = sender({ subscription: sub, source })
+      expect(await f.service.process(lease(sub))).toBe('WAITING')
+      expect(f.sent).toEqual([])
+    }
+  })
+
+  test('base mensal legada pode pausar; sem familyId factual o lembrete aguarda sem consultar ou enviar', async () => {
+    const sub = subscription({
+      consumerId: 'actual-financial-owner',
+      metadata: { ...familyMetadata, familyId: undefined },
+    })
+    expect(isPausableSubscription(sub)).toBe(true)
+    const rows = fakeReminders()
+    const paused = pauseService({ scoped: sub, reminders: rows.repository })
+    await paused.service.executeForEmail(EMAIL, sub.id, ACTOR, 30)
+    expect(paused.cancels).toHaveLength(1)
+    expect(rows.rows.size).toBe(1)
+    sub.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
+    sub.cancel(NOW)
+    let consulted = false
+    const f = sender({
+      subscription: sub,
+      source: {
+        async read() {
+          consulted = true
+          throw new Error('Missing family must not become a query')
+        },
+      },
+    })
+    expect(await f.service.process(lease(sub))).toBe('WAITING')
+    expect(consulted).toBe(false)
+    expect(f.sent).toEqual([])
+    expect(f.calls).toEqual([`postpone:${new Date(NOW.getTime() + 3600000).toISOString()}:false`])
+  })
+
+  test('FAM24: expirar o recibo recebido impede o envio, sem liberar a pausa', async () => {
+    const sub = subscription()
+    sub.requestCancellation({ origin: 'CUSTOMER', actorId: ACTOR }, NOW)
+    sub.cancel(NOW)
+    let current = NOW
+    const fetchImpl: typeof fetch = Object.assign(
+      async (_url: Parameters<typeof fetch>[0], init?: RequestInit) =>
+        Response.json({
+          request: FamilyPauseReturnRequestSchema.parse(JSON.parse(String(init?.body))),
+          complete: true,
+          hasFundedBase: false,
+          checkedAt: NOW.toISOString(),
+          validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+        }),
+      { preconnect() {} },
+    )
+    const qualified = createFamilyPauseReturnSource({
+      gatewayUrl: 'https://gateway.test',
+      hmacSecret: 'pause-current-source-secret',
+      fetchImpl,
+      clock: () => current,
+    })
+    const source: FamilyPauseReturnSource = {
+      read: async (input) => {
+        const receipt = await qualified.read(input)
+        current = new Date(NOW.getTime() + 2000)
+        return receipt
+      },
+    }
+    const f = sender({ subscription: sub, source })
+    expect(await f.service.process(lease(sub))).toBe('WAITING')
+    expect(f.sent).toEqual([])
+    expect(f.calls).toEqual([`postpone:${new Date(NOW.getTime() + 3600000).toISOString()}:false`])
   })
 
   test('falha no Messaging tenta de novo e desiste depois da última espera', async () => {
@@ -410,7 +565,7 @@ describe('SendPauseReminderService', () => {
           new SendPauseReminderService(
             fakeReminders().repository,
             { findById: async () => null },
-            { listByEmail: async () => [] },
+            null,
             {
               send: async () => ({ id: 'x', status: 'QUEUED', acceptedAt: NOW, deliveredAt: null }),
             },

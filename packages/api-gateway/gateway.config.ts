@@ -26,6 +26,10 @@ import {
 } from './src/infrastructure/config/family-identity-routes'
 import { familyMembershipGatewayRoutes } from './src/infrastructure/config/family-membership-routes'
 import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
+import {
+  FAMILY_PAUSE_RETURN_ROUTE_ID,
+  familyPauseGatewayRoutes,
+} from './src/infrastructure/config/family-pause-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
@@ -370,6 +374,7 @@ const config: GatewayConfigInput = {
               'messaging-message-get',
               'messaging-message-suppress',
               'messaging-intent-suppress',
+              FAMILY_PAUSE_RETURN_ROUTE_ID,
             ],
           },
         ]
@@ -1830,6 +1835,10 @@ const config: GatewayConfigInput = {
     ...familyOrderGatewayRoutes({
       deliveryToken: process.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
       membersInternalToken: MEMBERS_INTERNAL_TOKEN,
+    }),
+    ...familyPauseGatewayRoutes({
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+      payments: paymentsInternalTransforms,
     }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),

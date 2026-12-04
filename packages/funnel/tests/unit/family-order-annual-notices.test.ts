@@ -22,7 +22,13 @@ const candidate = (overrides: Partial<AnnualNoticeCandidate> = {}): AnnualNotice
   ...overrides,
 })
 
-function harness(rows: AnnualNoticeCandidate[], options: { delivered?: boolean } = {}) {
+function harness(
+  rows: AnnualNoticeCandidate[],
+  options: {
+    delivered?: boolean
+    current?: (claim: AnnualNoticeClaim, at: Date) => Promise<boolean>
+  } = {},
+) {
   let now = new Date('2026-12-16T13:00:00.000Z') // 10 h em São Paulo, D-30
   const sent: Array<{ input: SendMessageInput; key: string }> = []
   const recorded: unknown[] = []
@@ -54,6 +60,9 @@ function harness(rows: AnnualNoticeCandidate[], options: { delivered?: boolean }
                 },
               ]
         })
+      },
+      async current(claim, at) {
+        return options.current ? options.current(claim, at) : true
       },
       async finish(claim: AnnualNoticeClaim, input) {
         if (input.outcome === 'sent')
@@ -124,6 +133,36 @@ describe('avisos do plano de 12 meses', () => {
         sentAt: new Date('2026-12-16T13:00:00.000Z'),
       },
     ])
+  })
+
+  test('FAM-37: fonte atual falha sem enviar, sem ausência fictícia nem ACK', async () => {
+    const h = harness([candidate()], {
+      current: async () => {
+        throw new Error('Fonte SQL indisponível')
+      },
+    })
+    const error = await h.run().then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(error instanceof Error && error.message).toBe('Fonte SQL indisponível')
+    expect(h.sent).toHaveLength(0)
+    expect(h.recorded).toHaveLength(0)
+  })
+
+  test('FAM-37: lease que vence na rechecagem e retrocesso do relógio impedem send', async () => {
+    for (const after of ['2026-12-16T13:05:00.000Z', '2026-12-16T12:59:59.000Z']) {
+      const h: ReturnType<typeof harness> = harness([candidate()], {
+        current: async () => {
+          h.at(after)
+          return true
+        },
+      })
+      expect(await h.run()).toBe(0)
+      expect(h.sent).toHaveLength(0)
+      expect(h.recorded).toHaveLength(0)
+      expect(h.logs).toEqual(['family_order.annual_notice_lease_expired'])
+    }
   })
 
   test('só sai das 8 h às 21 h de São Paulo e no máximo uma volta a cada 10 minutos', async () => {

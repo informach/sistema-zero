@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
+import {
+  COMMUNITY_AGREEMENT,
+  CommunityAgreementStateSchema,
+} from '@sistemazero/core/community-agreements'
 import { DomainError } from '@sistemazero/core/errors'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
@@ -114,8 +117,8 @@ describe.skipIf(!base)('aceite: Auth atual → TCP → Hub SQL', () => {
       const first = await request()
       expect(first.status).toBe(200)
       expect(first.headers.get('cache-control')).toBe('private, no-store')
-      const result = await first.json()
-      expect(result.receipt.operationId).toBe(command.operationId)
+      const result = CommunityAgreementStateSchema.parse(await first.json())
+      expect(result.receipt?.operationId).toBe(command.operationId)
       expect(await (await request()).json()).toEqual(result)
       await auth.connection.sql`update auth.users set role='admin' where id=${current.userId}`
       expect((await source.resolve(actor)).currentRole).toBe('admin')

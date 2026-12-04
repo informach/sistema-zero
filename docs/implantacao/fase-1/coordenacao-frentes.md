@@ -2616,3 +2616,33 @@ FAM27 paginação de autoria (Core/Members/Admin/Gateway, sem DDL prevista). Roo
 da saída anual recebida no remoto0a00874a5, Funnel0036, sem editar os arquivos reservados dessas
 frentes. Payments0040/0041 e Funnel0035 da revisão já estão integradas. CI saudável d6b622c21
 permanece executando; não cancelar para adiantar pushes. Não publicar contratos locais da Jornada.
+
+## 04/12 — revisão: acervo, retorno e saídas anuais
+
+Integrações da coordenação: FAM24(ab590661a+7278229), FAM27(cf82a358e+fe0a06c32),
+FAM37(d3bf6c580). Contratos/BFF/UI e PG repetidos; detalhes no relatório. Remotosf084282a2 e
+b057e4c61 (valor recorrente/extra por ciclo) preservados no merge5e18e8368. FAM39 corrige sua
+corrida de payload; FAM40 é da coordenação (execução única do PUT, sem retry financeiro incerto).
+
+Reservas das frentes na revisão: identidade33–35/36B com Funnel0038(aceite e primeira tentativa;0037 é a extra recorrente remota),
+bônus/refund38 com Payments0042 e Referrals0017/0018, indicadores41 em repositórios de leitura
+Payments sem DDL. Contratos de fontes/GUI privadas sem novas variáveis. A divisão permanece por
+arquivos e manifests; não misturar migrações nem branch local da Jornada. A lista de achados
+não representa aceite da oferta inteira ou de produção. Fiscal, domínio e aceites humanos mantêm
+gates próprios explícitos. Não houve alteração em produção, cobrança/estorno ou mensagem real.
+
+CI d6b622c21 falhou no antigo contador de exemplos do Studio; Hub26972f413 apontou recibo e
+JSON unknown de fixtures. Corrigidos em1dc8e8643 com provas17/235 e20/104, respectivamente;
+Mural V2 e fonte de retorno entraram explicitamente nas listas CI, sem declarar verde por skip.
+
+
+## 04/12 — revisão da mensalidade de extras recebida em683d/b01a
+
+Coordenação integrou a UI/portas de conta remotas. FAM43 mantém a autoridade de cobrança atual
+até o SQL/commit; FAM44 filtra encerradas sem vigência antes do limite e recusa truncamento;
+FAM45 distingue retirada pendente de confirmada. PG completo91/715 e Família12/98 locais verdes.
+Fonte Auth/Payments nessas provas são dublês declarados; não afirmar fatura alterada real.
+FAM41 caixa de devoluções parciais repetido pela coordenação9/70 em PG próprio. Frente40 detém
+executor único recorrente e SDK;33–35/36B mantém0038;38 detém atribuição/ledger do bônus e0042.
+CI683d já registra falha nos tipos Hub antigos corrigidos em1dc8e8643 (dez JSON unknown);
+isso é evidência de falha, não motivo para cancelar uma execução saudável.

@@ -93,6 +93,34 @@ const reserves = []
 let uploadedBytes = null
 let loseReserveReply = true
 let previewReady = false
+let paginationVolume = null
+
+/** HTTP double only: SQL separately proves ordering and actual authoring/rights. */
+function cataloguePage(items, kind, libraryId, url) {
+  const limit = Number(url.searchParams.get('limit') ?? 20)
+  assert.ok(Number.isInteger(limit) && limit > 0 && limit <= 20)
+  const after = url.searchParams.get('after')
+  const cursor = after ? JSON.parse(after) : null
+  if (cursor) {
+    assert.equal(cursor.kind, kind)
+    assert.equal(cursor.libraryId, libraryId)
+  }
+  const key = (item) => item.id ?? item.activityId
+  const previous = cursor ? items.findIndex((item) => key(item) === cursor.id) : -1
+  assert.ok(!cursor || previous >= 0, 'cursor fora do acervo da prova')
+  const start = previous + 1
+  const current = items.slice(start, start + limit)
+  const hasMore = start + limit < items.length
+  const last = current.at(-1)
+  paginationVolume?.requests.push({ kind, after, size: current.length })
+  return {
+    items: current,
+    hasMore,
+    nextCursor: hasMore
+      ? { kind, libraryId, createdAt: at.replace('.000Z', '.000000Z'), id: key(last) }
+      : null,
+  }
+}
 
 let server, browser
 try {
@@ -139,20 +167,24 @@ try {
       const body = raw ? JSON.parse(raw) : null
       const path = url.pathname.replace('/api/activity-library', '')
       const method = req.method
-      if (path === '/libraries') return send([library])
+      if (path === '/libraries')
+        return send(cataloguePage(paginationVolume?.libraries ?? [library], 'libraries', null, url))
+      if (path === `/libraries/${library.id}`) return send(library)
+      const summary = {
+        activityId: draft.activityId,
+        libraryId: library.id,
+        draftId: draft.id,
+        draftVersion: draft.version,
+        title: draft.content.title,
+        currentRevisionId: revisions.find((r) => r.current)?.id ?? null,
+        currentRevisionNumber: revisions.find((r) => r.current)?.number ?? null,
+        updatedAt: at,
+      }
+      if (path === `/libraries/${library.id}/activities/${draft.activityId}`) return send(summary)
       if (path === `/libraries/${library.id}/activities`)
-        return send([
-          {
-            activityId: draft.activityId,
-            libraryId: library.id,
-            draftId: draft.id,
-            draftVersion: draft.version,
-            title: draft.content.title,
-            currentRevisionId: revisions.find((r) => r.current)?.id ?? null,
-            currentRevisionNumber: revisions.find((r) => r.current)?.number ?? null,
-            updatedAt: at,
-          },
-        ])
+        return send(
+          cataloguePage(paginationVolume?.activities ?? [summary], 'activities', library.id, url),
+        )
       if (path === `/libraries/${library.id}/state`) {
         assert.equal(body.expectedVersion, library.version)
         assert.equal(body.action, 'publish')
@@ -171,7 +203,8 @@ try {
         })
         return send(library)
       }
-      if (path === '/materials') return send(materials)
+      if (path === '/materials')
+        return send(cataloguePage(paginationVolume?.materials ?? materials, 'materials', null, url))
       if (path === '/materials/reserve') {
         reserves.push(body)
         if (loseReserveReply) {
@@ -446,9 +479,121 @@ try {
   assert.equal(reserves[1].audience, 'guardian')
   await shoot('bibliotecas-materiais')
 
+  // FAM27: three dynamic catalogues have 201 rows, reached by deliberate bounded clicks.
+  // This mode exists only in the HTTP fixture; no production gate/permission is replaced.
+  library.title = 'Biblioteca de paginação 201'
+  library.activityCount = 201
+  draft.content = { ...draft.content, title: 'Atividade de paginação 201' }
+  draft.version += 1
+  paginationVolume = {
+    libraries: [
+      ...Array.from({ length: 200 }, (_, index) => ({
+        ...library,
+        id: randomUUID(),
+        slug: `pagina-${index + 1}`,
+        title: `Biblioteca de paginação ${index + 1}`,
+        activityCount: 0,
+        publishedActivityCount: 0,
+      })),
+      library,
+    ],
+    activities: [
+      ...Array.from({ length: 200 }, (_, index) => ({
+        activityId: randomUUID(),
+        libraryId: library.id,
+        draftId: randomUUID(),
+        draftVersion: 1,
+        title: `Atividade de paginação ${index + 1}`,
+        currentRevisionId: null,
+        currentRevisionNumber: null,
+        updatedAt: at,
+      })),
+      {
+        activityId: draft.activityId,
+        libraryId: library.id,
+        draftId: draft.id,
+        draftVersion: draft.version,
+        title: draft.content.title,
+        currentRevisionId: revisions.find((revision) => revision.current)?.id ?? null,
+        currentRevisionNumber: revisions.find((revision) => revision.current)?.number ?? null,
+        updatedAt: at,
+      },
+    ],
+    materials: Array.from({ length: 201 }, (_, index) =>
+      material('guardian', `Material de paginação ${index + 1}`),
+    ),
+    requests: [],
+  }
+  await page.goto(`http://127.0.0.1:${server.address().port}/admin/bibliotecas`)
+  await page.getByRole('button', { name: 'Biblioteca de paginação 1', exact: true }).waitFor()
+  assert.equal(
+    paginationVolume.requests.filter((request) => request.kind === 'libraries').length,
+    1,
+  )
+  for (let index = 0; index < 10; index++) {
+    await page.getByRole('button', { name: 'Ver mais bibliotecas', exact: true }).click()
+    const last = Math.min((index + 2) * 20, 201)
+    await page
+      .getByRole('button', { name: `Biblioteca de paginação ${last}`, exact: true })
+      .waitFor()
+  }
+  await page.getByRole('button', { name: library.title, exact: true }).click()
+  await page.getByRole('button', { name: 'Atividade de paginação 1', exact: true }).waitFor()
+  assert.equal(
+    paginationVolume.requests.filter((request) => request.kind === 'activities').length,
+    1,
+  )
+  for (let index = 0; index < 10; index++) {
+    await page.getByRole('button', { name: 'Ver mais atividades', exact: true }).click()
+    const last = Math.min((index + 2) * 20, 201)
+    await page
+      .getByRole('button', { name: `Atividade de paginação ${last}`, exact: true })
+      .waitFor()
+  }
+  assert.equal(await page.locator('tbody tr').count(), 201)
+  await page.getByRole('button', { name: draft.content.title, exact: true }).click()
+  await page.getByLabel('Guia da família', { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Ver mais materiais', exact: true }).waitFor()
+  assert.equal(
+    paginationVolume.requests.filter((request) => request.kind === 'materials').length,
+    1,
+  )
+  for (let index = 0; index < 10; index++) {
+    await page.getByRole('button', { name: 'Ver mais materiais', exact: true }).click()
+    const last = Math.min((index + 2) * 20, 201)
+    await page
+      .locator('#draft-home-guide')
+      .getByRole('option', {
+        name: `Material de paginação ${last} (application/json)`,
+        exact: true,
+      })
+      .waitFor({ state: 'attached' })
+  }
+  const selected = paginationVolume.materials.at(-1)
+  await page.getByLabel('Guia da família', { exact: true }).selectOption(selected.id)
+  const expectedVersion = draft.version
+  await page.getByRole('button', { name: 'Salvar o rascunho', exact: true }).click()
+  await page.getByText('Rascunho salvo.', { exact: true }).waitFor()
+  assert.equal(saves.at(-1).expectedVersion, expectedVersion)
+  assert.deepEqual(saves.at(-1).content.homeGuide, {
+    kind: 'home_guide',
+    materialId: selected.id,
+    sha256: selected.sha256,
+  })
+  await page.getByRole('tab', { name: 'Materiais', exact: true }).click()
+  await page.getByText(selected.title, { exact: true }).waitFor()
+  assert.equal(await page.locator('tbody tr').count(), 201)
+  for (const kind of ['libraries', 'activities', 'materials']) {
+    const requests = paginationVolume.requests.filter((request) => request.kind === kind)
+    assert.equal(requests.length, 11, `${kind}: somente uma chamada inicial e dez continuações`)
+    assert.ok(requests.every((request) => request.size <= 20))
+  }
+  await page.getByText(selected.title, { exact: true }).scrollIntoViewIfNeeded()
+  await page.screenshot({ path: join(artifacts, 'bibliotecas-paginacao-201.png'), fullPage: false })
+
   assert.deepEqual(errors, [])
   console.log(
-    'OK: recusa da biblioteca sem atividade, rascunho completo salvo com a versão, prévia com falta, aprovação de outra pessoa, publicação, biblioteca publicada, material com resposta perdida retomado pelo mesmo pedido, hash conferido e cinco larguras.',
+    'OK: autoria/publicação/upload preservados e cinco larguras; FAM27 alcança biblioteca, atividade e material 201 com onze páginas de até 20, sem fetch-all, e salva a referência escolhida com versão/SHA.',
   )
 } finally {
   await browser?.close()

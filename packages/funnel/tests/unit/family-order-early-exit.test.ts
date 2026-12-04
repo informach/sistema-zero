@@ -65,7 +65,10 @@ const annualExtra = component({
 describe('regras puras da saída antecipada', () => {
   test('só o plano de 12 meses e as extras dele têm saída antecipada', () => {
     expect(earlyExitRole(annualBase, 'one_time')).toBe('base')
-    expect(earlyExitRole(annualExtra, 'one_time')).toBe('extra')
+    expect(earlyExitRole(annualExtra, 'one_time', true)).toBe('extra')
+    // Coterminalidade também existe na base mensal: não comprova plano anual.
+    expect(earlyExitRole(annualExtra, 'one_time', false)).toBeNull()
+    expect(earlyExitRole(annualExtra, 'one_time')).toBeNull()
     expect(earlyExitRole(annualBase, 'recurring')).toBeNull()
     // Mês sem cobrança (crédito do curso) e extra do mesmo carrinho: mensal, sem devolução.
     expect(
@@ -190,6 +193,7 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
       return {
         familyId: FAMILY,
         component: annualBase,
+        annualParent: false,
         fundingKind: 'one_time',
         funded: true,
         reviewReason: null,
@@ -478,6 +482,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
         orderId: ORDER,
         componentId: BASE,
         component: annualBase,
+        annualParent: false,
         fundingKind: 'one_time',
         period: { startsAt: '2026-12-01T15:00:00.000Z', endsAt: '2027-12-01T15:00:00.000Z' },
         paymentIds: [PAYMENT],
@@ -487,6 +492,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
         orderId: ORDER,
         componentId: EXTRA,
         component: annualExtra,
+        annualParent: true,
         fundingKind: 'one_time',
         period: { startsAt: '2026-12-01T15:00:00.000Z', endsAt: '2027-12-01T15:00:00.000Z' },
         paymentIds: [PAYMENT],

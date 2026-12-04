@@ -350,6 +350,14 @@ integral, sem transformar bolsa em compra ou criar PAID fictício. Lista truncad
 prova ausência; versão antiga, estorno incerto ou fonte indisponível devem adiar o lembrete.
 
 
+FAM24 integrada de156f13f3c comoab590661a, sem DDL. A coordenação unificou o export do witness
+com a cerca36, preservando uma única fonte de versões. Novo RED SQL da revisão: saída retornada
+`not_active` era lida como encerramento só pela data. Agora essa resposta sem linhas é ignorada
+como prova de corte, e contradição vai para indisponibilidade. Provas repetidas pela coordenação:
+PG12/33, contratos/HTTP/worker29/163, sem falhas; incluem Gateway/Funnel/Payments TCP e bancos
+reais, dono financeiro distinto do cliente da borda. Auth/Members/Messaging/Efí são limites
+explícitos dessa prova. A nova prova SQL entrou nas duas listas canônicas de CI.
+
 ## FAM-25 — um calendário para base e extras do mesmo pedido
 
 A entrega remota cf6ebea4c (primeiro mês por crédito integral) foi preservada no merge dd91a44f4.
@@ -402,6 +410,11 @@ sem informar continuação. Correção em andamento: páginas limitadas, cursor 
 pontual, preservando os gates de autoria, materiais privados e publicação. Aumentar o limite ou
 carregar tudo não resolve a causa. Design e reserva de arquivos registrados pela coordenação.
 
+FAM27 integrada79340e18c→cf82a358e e browser600e60176→fe0a06c32. Repetição da coordenação:
+PG6/176, UI/BFF14/108 e contratos5/139 verdes. Navegação até201 nas três listas e salvamento
+com versão/SHA estão no roteiro de navegador preparado; execução real depende do CI e não foi
+alegada localmente. Não houve DDL, fetch-all, novo direito, alteração de arquivo privado ou curso.
+
 ## FAM-28 — consumidor financeiro não é o nome do cliente da borda
 
 RED de serviço e da composição Gateway real→Payments por TCP: a reserva e o início do crédito
@@ -444,3 +457,123 @@ estável, antes do RPC. Não marca liquidação, recibo ou conclusão; estado e 
 Outro worker recebe linhas distintas e um processo reiniciado alcança o restante. Provas SQL2/23
 incluem disputa de duas seleções e regressão da saída anual; unitários11/60 verdes. Sem DDL,
 nenhum HTTP dentro da trava, nenhum estorno real.
+
+## FAM-32 — coterminalidade não comprova base anual
+
+O classificador aceitava toda extra de cobrança única coterminal como anual, embora esse formato
+também exista na base mensal. Agora exige a definição anual factual do pai, na mesma família,
+ligada à fonte entregue e ao mesmo término contratado. Compra no mesmo carrinho lê também o
+financiamento do pai. Não infere anual por preço nem por dias restantes; base mensal e o mês
+único financiado integralmente por crédito não entram. Fonte ambígua/ausente não autoriza.
+
+RED puro→GREEN11/62; SQL2/26 inclui leitura real de contratos armazenados nas três modalidades e
+regressão anual. Os contratos coterminais dessa prova são fixtures explicitamente armazenadas,
+com schema/hash conferidos; não foi alegado um checkout/Efí real. Sem DDL ou devolução real.
+
+## FAM-33/34/35 — autorização atual e retomada da saída
+
+A revisão independente da entrega anual confirmou: headers de um JWT ainda vivo substituíam a
+consulta ao papel/SID atual; o prefixo de100 fontes históricas podia esconder uma extra vigente;
+a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção em
+andamento na frente de identidade/Members. A retomada exige intenção durável autorizada, não
+remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0038 reservada para o
+recibo fechado do aceite. Ainda não qualificadas ou aceitas essas três correções.
+
+## FAM-36 — compra e saída da mesma família precisam compartilhar a cerca
+
+RED PG confirmou nova compra aceita enquanto uma saída aguardava confirmação nativa. A aceitação
+agora recusa esse estado antes de criar pedido, reservar crédito ou cobrar; replay conhecido fica
+preservado. O witness familiar inclui também as versões das saídas. Prova inicial1/6 verde cobre
+saída existente antes da leitura e surgindo durante o claim da cotação, sem cobrança extra.
+O sentido inverso (begin da saída sob a mesma trava e witness antes da leitura) será integrado
+com a frente33–35; não declarar a corrida inteira resolvida apenas por esta primeira cerca.
+
+## Regressões encontradas pelo CI — composição do acervo e do aceite
+
+O CI d6b622c21 terminou reprovado só na contagem antiga de exemplos do Estúdio:191 exemplos,
+incluindo os seis novos Jogo de Treino, eram comparados com185. A expectativa foi atualizada;
+a passagem de TODOS os exemplos e a lista exata dos dois acima do limiar continuam obrigatórias.
+Prova focal17/235 verde. Não mudou a implementação do editor nem seu limiar.
+
+O SQL Hub26972f413 apontou a expectativa do recibo de exclusão sem a nova categoria de aceites;
+os tipos apontaram dez acessos a JSON unknown em fixtures. Agora os contratos são parseados e
+a exclusão declara a categoria nova, sem remover testes. Regressão20/104 em seis arquivos,
+sem skips, com bancos GUID próprios; wrappers anteriores com variável ausente foram apenas
+diagnóstico de harness, não aceite SQL. Biome45 arquivos verde. As fontes reais do Mural V2
+entraram explicitamente no CI e receberam a variável de teste que antes as deixava ignoradas.
+O deploy continua sem aceite enquanto o SHA integrado não passar e estiver de fato implantado.
+
+## FAM-39 — disputa da chave da mudança recorrente
+
+O remoto f084282a2/b057e4c61 foi incorporado em5e18e8368: alteração do valor da mensalidade e
+componente da extra por ciclo. O novo serviço também aceitava a chave vencedora com outro valor
+após perder o CAS. RED controlado com os dois snapshots iniciais confirmou dois aceites; o
+catch agora compara valor e descrição da intenção antes de conciliar. Prova17/54 verde no
+arquivo inteiro, sem mudança real na operadora. Um primeiro harness prendia a confirmação em
+vez da reserva: foi corrigido para a versão inicial factual antes de qualificar o RED.
+
+## FAM-40 — executor de alteração recorrente precisa ser único
+
+RED confirmou que uma repetição podia enviar outro PUT e confirmar a alteração enquanto a
+chamada do primeiro executor ainda estava pendente. Uma alteração seguinte podia então disputar
+o valor com essa chamada antiga. Correção integrada43fcbd730: execução durável única por CAS por intenção,
+sem repetir PUT incerto, SDK singleAttempt sem retry5xx/rede/401 nesse caminho, confirmação
+só após ACK persistido e leitura do valor, mantendo revisão quando não há prova. A coordenação
+repetiu48 testes/128 checks de serviço/domínio/SDK e13/53 PG(compostos com funding), sem falhas.
+EXECUTING abandonado por crash e ACK que não commitou continuam bloqueados para conciliação
+operacional explícita: preço e tempo não provam ausência de efeito. Nenhum PUT financeiro real.
+
+## FAM-37 — aviso anual precisa respeitar encerramento efetivo
+
+A entrega de saída anual não atualiza o período histórico de fulfillment. A fila de avisos
+continuava tratando esse período como vigente;200 encerradas ainda podiam esconder a vigente201.
+Também faltava rechecagem depois de obter contatos. RED PG0/3 confirmado pela frente. Integração
+612d70e79→d3bf6c580 filtra antes do LIMIT e consulta o claim original antes de enviar, sem renovar
+lease. Extra encerrada isoladamente e `not_active` não cortam o aviso da base; fonte/corte
+precisam corresponder. Erro SQL não confirma envio. A coordenação repetiu27 testes/129 checks
+nos dois arquivos, sem falhas; contatos/Messaging são dublês, não houve SMTP ou provedor real.
+
+Prova adicional da integração financeira: PostgreSQL Payments8/28 verde para funding e novo
+valor recorrente recebido. Esse resultado não aprova a concorrência40 ainda em correção.
+
+
+## FAM-41 — devoluções parciais liquidadas entram nos indicadores de caixa
+
+As leituras financeiras ignoravam SUCCEEDED parcial porque o pagamento permanece PAID. A projeção
+agora soma os fatos nativos liquidados no PostgreSQL, conserva a coorte/receita bruta e a data de
+cada saída, e limita o estorno integral ao restante (sem somar parcial + integral além do pago).
+PENDING/UNKNOWN não são caixa liquidado; presença malformada falha explicitamente em vez de virar
+zero. Contas de teste e filtros de público/oferta continuam aplicados. A coordenação repetiu os
+9 cenários SQL/70 verificações em banco GUID próprio, sem falhas. Isso não é escrituração fiscal.
+
+## FAM-43 — retirada de extra mantém a autorização original até a transação terminar
+
+O remoto683d308ab/b01a21f5f foi integrado sem substituir a revisão. RED real no PostgreSQL
+confirmou: a retirada esperava a trava da família; depois de a conferência de autoridade vencer,
+a transação ainda mudava a extra para leaving. A fonte Auth agora é mantida em capacidade privada
+obrigatória, incluindo tempo do RPC e orçamento original de dois segundos, conferida em cada
+fronteira SQL e antes do commit. A leitura também fecha após o store, inclusive na porta da conta.
+Nenhum RPC ocorre dentro da trava. O teste usa Auth/Payments dublês declarados e banco real;
+não representa uma alteração de mensalidade na Efí. Provas e aceite integrado serão atualizados
+após as verificações do SHA composto.
+
+
+## FAM-44 — extras vigentes não podem sumir atrás das cinquenta históricas
+
+RED PostgreSQL: cinquenta linhas encerradas ocupavam todo o limite, escondendo a extra ativa
+na Conta. O filtro nativo agora elimina as encerradas sem período pago futuro ANTES do limite;
+a encerrada com fulfillment ainda vigente continua visível. O limite do contrato é conferido
+com sentinela51; inventário inconsistente acima dele responde indisponível, sem lista truncada
+plausível. Não se aumentou o limite para encobrir o problema. A regressão composta dos pedidos
+familiares passou91 cenários/715 checks, incluindo43 e44; a conferência final da sentinela é
+registrada no log focal. Histórico armazenado da prova é fixture nativa, não pagamento real.
+
+## FAM-45 — a Conta não anuncia a retirada antes da confirmação financeira
+
+A nova interface dizia “não renova mais” e o toast anunciava conclusão no retorno leaving, que
+significa pedido durável ainda aguardando Payments/Efí. Agora esse estado informa confirmação
+pendente; joining com leaveRequestedAt também mostra retirada solicitada, sem convidar a repetir
+ou anunciar inclusão. Só ended permite a frase definitiva. O período pago permanece visível.
+BFF+UI:12 testes/98 checks verdes. A prova local usa transporte simulado; não prova mudança de
+fatura na Efí. O tratamento de uma cobrança já emitida/próxima do ciclo continua exigindo aceite
+operacional do fluxo de extras; mensagens honestas não substituem essa prova financeira.

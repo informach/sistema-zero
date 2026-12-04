@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
+import { z } from 'zod'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import type {
   ChannelFields,
@@ -102,7 +103,7 @@ describe('anexos', () => {
     expect(created.status).toBe(201)
     const { id: threadId } = (await created.json()) as { id: string }
     const attempt = await registerAttachment(ctx, headers)
-    const { id: extraAttachmentId } = await attempt.json()
+    const { id: extraAttachmentId } = z.object({ id: z.uuid() }).parse(await attempt.json())
     const edited = await ctx.app.handle(
       jsonRequest('PATCH', `/hub/threads/${threadId}`, {
         headers,
@@ -110,7 +111,9 @@ describe('anexos', () => {
       }),
     )
     expect(edited.status).toBe(200)
-    expect((await edited.json()).attachments).toHaveLength(0)
+    expect(
+      z.object({ attachments: z.array(z.unknown()) }).parse(await edited.json()).attachments,
+    ).toHaveLength(0)
     expect(ctx.attachmentRepo.rows.find((a) => a.id === extraAttachmentId)?.threadId).toBeNull()
     for (const actor of [headers, adminHeaders()]) {
       const registered = await registerAttachment(ctx, actor)

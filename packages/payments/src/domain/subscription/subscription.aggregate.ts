@@ -410,10 +410,72 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     return result
   }
 
+  /** O CAS do agregado elege um executor. Uma execução existente jamais é tomada por tempo. */
+  claimRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED' || change.execution) return false
+    changes[index] = {
+      ...change,
+      execution: {
+        id: executionId,
+        startedAt: now.toISOString(),
+        outcome: 'EXECUTING',
+        settledAt: null,
+      },
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
+  /** ACK vem antes de GET. UNKNOWN bloqueia novas intenções; NOT_SENT prova nenhum PUT. */
+  settleRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    outcome: 'ACKNOWLEDGED' | 'UNKNOWN' | 'NOT_SENT',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (
+      change.state !== 'REQUESTED' ||
+      change.execution?.id !== executionId ||
+      change.execution.outcome !== 'EXECUTING'
+    )
+      return false
+    changes[index] = {
+      ...change,
+      execution: { ...change.execution, outcome, settledAt: now.toISOString() },
+      state: outcome === 'UNKNOWN' ? 'REVIEW' : outcome === 'NOT_SENT' ? 'ABANDONED' : 'REQUESTED',
+      resolvedAt: outcome === 'ACKNOWLEDGED' ? null : now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
   /**
-   * Resolve a mudança aberta: CONFIRMED (a Efí mostra o valor novo) troca o valor do agregado;
-   * ABANDONED (a Efí ainda tem o valor antigo e não dá mais para mudar antes da próxima cobrança)
-   * mantém; REVIEW (cobrança nova no meio, ou valor desconhecido na Efí) segura para a equipe.
+   * Resolve após a execução: CONFIRMED exige ACK e observação do valor; ABANDONED exige
+   * NOT_SENT comprovado. REVIEW conserva incerteza/cobrança nova para conciliação.
    * Devolve `false` quando não há o que mudar (já resolvida).
    */
   resolveRecurringAmount(
@@ -428,6 +490,17 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     const change = changes[index]
     if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
     if (change.state !== 'REQUESTED') return false
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.execution?.settledAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à prova da execução')
+    if (outcome === 'CONFIRMED' && change.execution?.outcome !== 'ACKNOWLEDGED')
+      throw new ValidationError('A confirmação exige ACK da execução única')
+    if (outcome === 'ABANDONED' && change.execution?.outcome !== 'NOT_SENT')
+      throw new ValidationError('Só uma execução comprovadamente não enviada pode ser abandonada')
+    if (outcome === 'REVIEW' && (!change.execution || change.execution.outcome === 'EXECUTING'))
+      throw new ValidationError('Executor em voo ainda não pode ser resolvido')
     if (outcome === 'CONFIRMED') {
       if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
         throw new ValidationError('O valor recorrente mudou por outro caminho')

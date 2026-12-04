@@ -5,6 +5,7 @@ import {
   CreateActivityLibraryCommandSchema,
   type PublishedActivityLibraryAnswer,
   PublishedActivityLibraryQuerySchema,
+  parseActivityAuthoringQuery,
   UpdateActivityLibraryCommandSchema,
 } from '@sistemazero/core/activity-library'
 import type { DrizzleActivityLibraryRepository } from '../../infrastructure/persistence/drizzle/activity-library.repository'
@@ -26,8 +27,8 @@ type Libraries = Pick<
 export class ActivityLibraryAdminService {
   constructor(private readonly repository: Libraries) {}
 
-  list() {
-    return this.repository.listLibraries()
+  list(query: unknown = {}) {
+    return this.repository.listLibraries(parseActivityAuthoringQuery(query))
   }
   get(libraryId: string) {
     return this.repository.getLibrary(libraryId)

@@ -4,6 +4,7 @@ import type {
   ActivityMaterialAudience,
   ActivityMaterialRecord,
 } from '@sistemazero/core/activity-library'
+import { ActivityMaterialRecordSchema } from '@sistemazero/core/activity-library'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
@@ -55,12 +56,14 @@ const STEP_LABELS: Record<Step, string> = {
  */
 export function MaterialsPanel({
   materials,
+  hasMore,
   canWrite,
   onChanged,
 }: {
   materials: readonly ActivityMaterialRecord[]
+  hasMore: boolean
   canWrite: boolean
-  onChanged: () => void
+  onChanged: (material: ActivityMaterialRecord) => void
 }) {
   const [file, setFile] = useState<File | null>(null)
   const [title, setTitle] = useState('')
@@ -115,6 +118,7 @@ export function MaterialsPanel({
       // A reserva respondeu: a próxima tentativa pede outra (o replay devolveria esta, com o
       // prazo dela, e uma reserva vencida nunca mais confirmaria).
       ids.current.settle()
+      let changed = ActivityMaterialRecordSchema.parse(reserved.material)
       if (reserved.upload) {
         setStep('upload')
         const put = await fetch(reserved.upload.url, {
@@ -124,10 +128,12 @@ export function MaterialsPanel({
         })
         if (!put.ok) throw new Error('upload')
         setStep('confirm')
-        await activityRequest('/materials/confirm', 'POST', {
-          materialId: reserved.material.id,
-          sha256: reserved.material.sha256,
-        })
+        changed = ActivityMaterialRecordSchema.parse(
+          await activityRequest('/materials/confirm', 'POST', {
+            materialId: reserved.material.id,
+            sha256: reserved.material.sha256,
+          }),
+        )
       }
       setNotice(
         reserved.upload ? 'Material enviado e confirmado.' : 'Este arquivo já estava confirmado.',
@@ -137,7 +143,7 @@ export function MaterialsPanel({
       setLicenseRef('')
       setLicenseNote('')
       setInputKey((key) => key + 1)
-      onChanged()
+      onChanged(changed)
     } catch (error) {
       setFailure(
         error instanceof Error && error.message === 'upload'
@@ -259,7 +265,11 @@ export function MaterialsPanel({
         </Card>
       ) : null}
 
-      {materials.length === 0 ? (
+      {materials.length === 0 && hasMore ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Ainda há materiais para consultar.
+        </p>
+      ) : materials.length === 0 ? (
         <EmptyState
           title="Nenhum material ainda"
           description="Os materiais enviados aparecem aqui."

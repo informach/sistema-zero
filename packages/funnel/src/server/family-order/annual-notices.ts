@@ -50,6 +50,8 @@ export type AnnualNoticeStore = Readonly<{
   claim(
     input: Readonly<{ now: Date; until: Date; limit: number; leaseMs: number }>,
   ): Promise<readonly AnnualNoticeClaim[]>
+  /** Revalida base e claim originais após RPC; não renova nem aceita envio. Falha não é ausência. */
+  current(claim: AnnualNoticeClaim, now: Date): Promise<boolean>
   finish(claim: AnnualNoticeClaim, result: AnnualNoticeFinish): Promise<boolean>
 }>
 
@@ -121,6 +123,31 @@ export function createAnnualRenewalNotices(deps: AnnualNoticeDeps): () => Promis
       if (!to) {
         await defer(item, 'recipient_missing')
         deps.log('family_order.annual_notice_without_recipient', meta)
+        continue
+      }
+      // A saída pode ter ocorrido durante a consulta de contatos. Leitura pontual, sem
+      // HTTP sob locks nem renovação: token/tentativa/período/lease continuam os capturados.
+      if (!(await deps.store.current(item, at))) {
+        await defer(item, 'stale_due')
+        continue
+      }
+      const beforeSend = deps.clock()
+      if (
+        !Number.isFinite(beforeSend.getTime()) ||
+        beforeSend.getTime() < at.getTime() ||
+        beforeSend.getTime() >= Date.parse(item.leaseUntil)
+      ) {
+        deps.log('family_order.annual_notice_lease_expired', meta)
+        continue
+      }
+      if (
+        familyAnnualNoticeDue({
+          periodEnd: item.periodEnd,
+          now: beforeSend,
+          sent: item.sentDays,
+        }) !== item.noticeDays
+      ) {
+        await defer(item, 'stale_due')
         continue
       }
       let delivered = false

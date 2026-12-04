@@ -172,11 +172,23 @@ describe('extras na mensalidade: o que a Conta mostra', () => {
     expect(familyExtraLine({ ...rider, state: 'joining' }).canLeave).toBe(true)
     const leaving = familyExtraLine({ ...rider, state: 'leaving' })
     expect(leaving).toMatchObject({ status: 'Saindo da mensalidade', canLeave: false })
-    expect(leaving.note).toBe('Não renova mais. O acesso continua até 31/12/2026.')
+    expect(leaving.note).toBe(
+      'Estamos confirmando a retirada da mensalidade. O acesso continua até 31/12/2026.',
+    )
     expect(familyExtraLine({ ...rider, state: 'ended', coveredUntil: null }).note).toBe(
       'Não renova mais. O período já pago continua.',
     )
     expect(familyExtraLine({ ...rider, state: 'review' }).canLeave).toBe(false)
+    const requested = familyExtraLine({
+      ...rider,
+      state: 'joining',
+      leaveRequestedAt: '2026-12-04T12:00:00.000Z',
+    })
+    expect(requested).toMatchObject({ status: 'Retirada solicitada', canLeave: false })
+    expect(requested.note).toContain('confirmando a retirada')
+    expect(requested.note).not.toContain('Não renova mais')
+    expect(familyExtraLine({ ...rider, state: 'joining' }).note).toContain('confirmando a inclusão')
+
     expect(leaveConfirmation(rider)).toContain('31/12/2026')
   })
 

@@ -70,11 +70,12 @@ jobs:
           package: packages/hub
           port: '55432'
           databases: hub_review_ci
-          command: bun test tests/db tests/integration/community-agreements-actual.test.ts
+          command: bun test tests/db tests/integration/community-agreements-actual.test.ts tests/integration/family-showcase-v2-actual.test.ts
           database_env:
             TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
             HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
             HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+            FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
         - service: Messaging
           package: packages/messaging
           port: '55432'
@@ -129,7 +130,7 @@ jobs:
           package: packages/funnel
           port: '55432'
           databases: funnel_extra_review_ci
-          command: bun test tests/integration/extra-profile-slots-postgres.test.ts tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/proposta/p1-05.test.ts
+          command: bun test tests/integration/extra-profile-slots-postgres.test.ts tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-pause-presence.test.ts tests/proposta/p1-05.test.ts
           database_env:
             MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
             FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero

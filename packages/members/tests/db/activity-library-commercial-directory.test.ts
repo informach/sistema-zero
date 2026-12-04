@@ -131,7 +131,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           updatedAt: clock(),
         })),
       )
-      expect((await f.repo.listLibraries()).some((row) => row.id === left.id)).toBe(false)
+      expect((await f.repo.listLibraries()).hasMore).toBe(true)
       const deps = createActivityLibrary({
         db: database.connection.db,
         clock,
@@ -227,7 +227,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           updatedAt: clock(),
         }))
       await db.insert(activityLibraries).values(drafts)
-      expect((await f.repo.listLibraries()).some((row) => row.id === f.library.id)).toBe(false)
+      expect((await f.repo.listLibraries()).hasMore).toBe(true)
       const draft = drafts[200]
       if (!draft) throw new Error('Fixture incompleta.')
       const answer = await f.answer({ by: 'id', values: [absent, f.library.id, draft.id] })

@@ -6,8 +6,8 @@ import { DomainError, ValidationError } from '../shared/errors'
  * mensal paga os dias até o fim do mês numa cobrança única e, daí em diante, entra no valor da
  * mensalidade da base; retirar a extra baixa o valor. Quem pede é o funil, com uma chave por
  * mudança; o Payments guarda cada mudança na própria assinatura (`metadata.recurringAmountChanges`),
- * troca os itens na Efí (estado absoluto, repetir é seguro) e só dá a mudança por feita quando a
- * consulta da assinatura na Efí mostra o valor novo. Uma cobrança que apareça no meio da mudança
+ * reserva uma execução única antes do PUT e só confirma após ACK durável dessa chamada e
+ * consulta da assinatura na Efí mostrando o valor novo. Uma cobrança que apareça no meio da mudança
  * vai para a equipe: não se sabe com qual valor ela foi gerada.
  */
 export const RECURRING_AMOUNT_METADATA_KEY = 'recurringAmountChanges'
@@ -18,6 +18,13 @@ const KNOWN_CHARGES_LIMIT = 400
 
 export type RecurringAmountState = 'REQUESTED' | 'CONFIRMED' | 'ABANDONED' | 'REVIEW'
 const STATES = ['REQUESTED', 'CONFIRMED', 'ABANDONED', 'REVIEW'] as const
+
+export interface RecurringAmountExecution {
+  id: string
+  startedAt: string
+  outcome: 'EXECUTING' | 'ACKNOWLEDGED' | 'UNKNOWN' | 'NOT_SENT'
+  settledAt: string | null
+}
 
 export interface RecurringAmountChange {
   /** Chave de quem pediu: a mesma mudança nunca vira duas. */
@@ -33,6 +40,7 @@ export interface RecurringAmountChange {
   /** Cobranças que a Efí já tinha quando a mudança foi pedida. */
   knownChargeIds: string[]
   note: string | null
+  execution: RecurringAmountExecution | null
 }
 
 export class RecurringAmountConflictError extends DomainError {
@@ -59,10 +67,38 @@ function cents(value: unknown): value is string {
   return typeof value === 'string' && /^[1-9][0-9]{0,11}$/.test(value)
 }
 
+function readExecution(value: unknown): RecurringAmountExecution | null {
+  if (value === null) return null
+  if (
+    !record(value) ||
+    Object.keys(value).length !== 4 ||
+    typeof value.id !== 'string' ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.id) ||
+    !instant(value.startedAt) ||
+    !(value.settledAt === null || instant(value.settledAt)) ||
+    !(
+      value.outcome === 'EXECUTING' ||
+      value.outcome === 'ACKNOWLEDGED' ||
+      value.outcome === 'UNKNOWN' ||
+      value.outcome === 'NOT_SENT'
+    ) ||
+    (value.outcome === 'EXECUTING') !== (value.settledAt === null) ||
+    (typeof value.settledAt === 'string' &&
+      Date.parse(value.settledAt) < Date.parse(value.startedAt))
+  )
+    throw new ValidationError('Execução de valor recorrente persistida inválida')
+  return {
+    id: value.id,
+    startedAt: value.startedAt,
+    outcome: value.outcome,
+    settledAt: value.settledAt,
+  }
+}
+
 function readOne(value: unknown): RecurringAmountChange {
   if (
     !record(value) ||
-    Object.keys(value).length !== 10 ||
+    Object.keys(value).length !== 11 ||
     !text(value.key, 200) ||
     !text(value.consumerId, 200) ||
     !cents(value.fromCents) ||
@@ -79,6 +115,23 @@ function readOne(value: unknown): RecurringAmountChange {
     !(value.note === null || text(value.note, 500))
   )
     throw new ValidationError('Mudança de valor recorrente persistida inválida')
+  const execution = readExecution(value.execution)
+  if (
+    (execution && Date.parse(execution.startedAt) < Date.parse(value.requestedAt)) ||
+    (value.state === 'CONFIRMED' &&
+      (execution ? execution.outcome !== 'ACKNOWLEDGED' : value.fromCents !== value.toCents)) ||
+    (value.state === 'ABANDONED' && execution?.outcome !== 'NOT_SENT') ||
+    (value.state === 'REQUESTED' &&
+      execution &&
+      execution.outcome !== 'EXECUTING' &&
+      execution.outcome !== 'ACKNOWLEDGED') ||
+    (execution?.outcome === 'EXECUTING' && value.state !== 'REQUESTED') ||
+    (value.state === 'REVIEW' && !execution) ||
+    (typeof value.resolvedAt === 'string' &&
+      execution?.settledAt &&
+      Date.parse(value.resolvedAt) < Date.parse(execution.settledAt))
+  )
+    throw new ValidationError('Mudança sem prova da execução correspondente')
   return {
     key: value.key,
     consumerId: value.consumerId,
@@ -90,6 +143,7 @@ function readOne(value: unknown): RecurringAmountChange {
     resolvedAt: value.resolvedAt as string | null,
     knownChargeIds: [...(value.knownChargeIds as string[])],
     note: value.note as string | null,
+    execution,
   }
 }
 
@@ -160,6 +214,7 @@ export function planRecurringAmountChange(
       resolvedAt: unchanged ? now : null,
       knownChargeIds: [...input.knownChargeIds],
       note: null,
+      execution: null,
     },
   }
 }

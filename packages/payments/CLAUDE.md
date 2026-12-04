@@ -45,7 +45,7 @@ aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
 - O histórico interno de compras expõe `hasFamilyBase` factual sem offerId fiscal genérico.
   Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
 - Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
-  retorno factual (FAM-24) ainda está em integração; não assumir que email+assinatura extra é base.
+  retorno factual (FAM-24) consulta a família/pedidos/funding; email+assinatura avulsa não é base.
 
 
 ## Devolução parcial por componente (proposta Família, 04/12/2026)
@@ -148,7 +148,7 @@ automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionS
 - **Rota** `POST /payments/my/subscriptions/:id/pause` `{reminderDays: 30|60}` (estrito; borda
   `payments-my-subscription-pause`, 1 KB). Exige `x-auth-user-id` (o ator do lembrete). Resposta
   `{subscription, reminder: {days, remindAt}}`. 409 `SUBSCRIPTION_PAUSE_UNAVAILABLE` fora do mensal
-  familiar ativo (`isPausableSubscription`: `intervalMonths === 1` e `isFamilyOrderSubscription`);
+  familiar ativo (`isPausableSubscription`: ciclo mensal + origem familiar + base canônica);
   409 `SUBSCRIPTION_CANCELLATION_PENDING` quando a operadora ainda não confirmou (o lembrete JÁ
   ficou guardado). Pausa sem lembrete é o cancelamento comum.
 - **`PauseSubscriptionService`** (`application/subscription-pause`): escopa pelo e-mail, cancela,
@@ -161,8 +161,12 @@ automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionS
   assinatura; pedir de novo só troca os dias enquanto PENDING, sem tentativas e sem posse viva.
   CHECKs de dias, estado, motivo, datas, tentativas e resolução.
 - **Envio** (`SendPauseReminderService` + `PauseReminderWorker`, 300 s, lote 10, posse 120 s,
-  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e sem outra assinatura
-  familiar ACTIVE do mesmo e-mail (`RETURNED`); cancelamento ainda pendente espera 1 h sem contar
+  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e prova privada atual de
+  ausência de outra base financiada da MESMA família. Inclui anual à vista, mês por crédito,
+  entrega pendente e cortes antecipados; assinatura avulsa de biblioteca não é base. Inventário
+  completo, família qualificada e janela original de2s são obrigatórios; legado sem familyId
+  ou fonte incerta fica WAIT. `not_active` de saída não comprova corte de acesso.
+  Cancelamento ainda pendente espera 1 h sem contar
   tentativa; falhas 15 min / 1 h / 6 h / 24 h e então FAILED. Messaging `family-pause-reminder`
   (`nome`, `dias`, `link`), idempotência `pause-reminder:<assinatura>`. O link reusa
   `RECOVERY_ADULT_BILLING_URL` (validado no construtor); sem Messaging ou sem essa URL o worker

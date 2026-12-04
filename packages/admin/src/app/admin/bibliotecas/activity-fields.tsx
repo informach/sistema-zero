@@ -80,7 +80,11 @@ function MaterialOptions({
   return (
     <>
       <option value="">Nenhum</option>
-      {missing ? <option value={selectedId}>Material fora da lista ({selectedId})</option> : null}
+      {missing ? (
+        <option value={selectedId}>
+          Material selecionado fora das opções carregadas ({selectedId})
+        </option>
+      ) : null}
       {options.map((material) => (
         <option key={material.id} value={material.id}>
           {materialLabel(material)}

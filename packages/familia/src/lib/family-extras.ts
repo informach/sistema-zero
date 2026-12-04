@@ -36,11 +36,18 @@ export function familyExtraLine(rider: FamilyRecurringRiderView): FamilyExtraLin
   const price = `${formatCents(rider.monthlyCents)} por mês`
   const until = day(rider.coveredUntil)
   const paid = until ? `O acesso continua até ${until}.` : 'O período já pago continua.'
+  if (rider.state === 'joining' && rider.leaveRequestedAt)
+    return {
+      status: 'Retirada solicitada',
+      note: `Estamos confirmando a retirada da mensalidade. ${paid}`,
+      canLeave: false,
+      tone: 'aviso',
+    }
   switch (rider.state) {
     case 'joining':
       return {
         status: 'Entrando na mensalidade',
-        note: `A partir da próxima cobrança, renova com a assinatura por ${price}.`,
+        note: `Estamos confirmando a inclusão na mensalidade por ${price}.`,
         canLeave: true,
         tone: 'aviso',
       }
@@ -54,7 +61,7 @@ export function familyExtraLine(rider: FamilyRecurringRiderView): FamilyExtraLin
     case 'leaving':
       return {
         status: 'Saindo da mensalidade',
-        note: `Não renova mais. ${paid}`,
+        note: `Estamos confirmando a retirada da mensalidade. ${paid}`,
         canLeave: false,
         tone: 'aviso',
       }
@@ -79,8 +86,8 @@ export function familyExtraLine(rider: FamilyRecurringRiderView): FamilyExtraLin
 export function leaveConfirmation(rider: FamilyRecurringRiderView): string {
   const until = day(rider.coveredUntil)
   return until
-    ? `Ela deixa de renovar com a assinatura. O acesso continua até ${until}, o fim do período já pago.`
-    : 'Ela deixa de renovar com a assinatura. O período já pago continua.'
+    ? `Vamos solicitar a retirada da renovação e confirmar a mudança na cobrança. O acesso continua até ${until}, o fim do período já pago.`
+    : 'Vamos solicitar a retirada da renovação e confirmar a mudança na cobrança. O período já pago continua.'
 }
 
 /** Frase da recusa ao retirar, pelo código do BFF. */
