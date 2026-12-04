@@ -5,8 +5,13 @@ import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-cat
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
 import type { StudioRuntimeSession } from '../types'
 import type { PythonFrameCommand, PythonFrameInitialization } from './frameProtocol'
+import { PGZERO_EXTENSION } from './pgzero/contract'
 import { PYGAME_EXTENSION } from './pygame/contract'
-import { preparePythonFrameSession, pythonTurtlePresentation } from './session'
+import {
+  preparePythonFrameSession,
+  pythonPgzeroPresentation,
+  pythonTurtlePresentation,
+} from './session'
 import { preparePythonExecutionSnapshot } from './snapshot'
 import { TURTLE_EXTENSION } from './turtle/contract'
 import { pythonWebBytesSha256 } from './webFiles'
@@ -35,6 +40,7 @@ async function fixture(
   supportsBackground = false,
   requirePintaScenes = false,
   turtle = false,
+  pgzero = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture('classic')
   const original = environment.catalog.releases[0]
@@ -70,6 +76,7 @@ async function fixture(
   const snapshot = await preparePythonExecutionSnapshot(project)
   if (requirePintaScenes) snapshot.configuration.extensions = [PYGAME_EXTENSION]
   if (turtle) snapshot.configuration.extensions = [TURTLE_EXTENSION]
+  if (pgzero) snapshot.configuration.extensions = [PGZERO_EXTENSION]
   snapshot.configuration.runtime = {
     profileId: release.profileId,
     releaseId: release.releaseId,
@@ -371,8 +378,8 @@ test('a tecla de Meus testes vai pelo canal da execução, e o quadro antigo só
   await session.dispose()
 })
 
-async function turtleChannel(turtle: boolean) {
-  const value = await fixture(false, false, false, false, turtle)
+async function turtleChannel(turtle: boolean, pgzero = false) {
+  const value = await fixture(false, false, false, false, turtle, pgzero)
   value.complete()
   value.hello()
   await value.admitted()
@@ -392,6 +399,7 @@ async function turtleChannel(turtle: boolean) {
     const command = event.data
     if (command.type === 'run') emit({ type: 'event', event: { type: 'state', state: 'running' } })
     if (command.type === 'turtle-presentation') batches.push(command.batch)
+    if (command.type === 'pgzero-presentation') batches.push(command.batch)
     emit({ type: 'ack', commandId: command.commandId, ok: true })
   }
   remote.start()
@@ -437,6 +445,62 @@ test('uma execução sem Turtle não tem porta da partida e recusa uma tecla de 
   const events: string[] = []
   session.subscribe((event) => events.push(event.type))
   emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(events).toContain('failed')
+})
+
+const pgzeroBatch = {
+  version: 1 as const,
+  layer: 1,
+  operations: [{ op: 'hud' as const, lines: ['Pontos da família: 1'] }],
+}
+
+test('a partida Pygame Zero vai pela porta desta execução e nada passa depois de parar', async () => {
+  const { session, emit, batches } = await turtleChannel(false, true)
+  expect(pythonTurtlePresentation(session)).toBeNull()
+  const port = pythonPgzeroPresentation(session)
+  if (!port) throw new Error('Missing Pygame Zero presentation port')
+  expect(port.open).toBe(true)
+  await session.run()
+  await port.apply(pgzeroBatch)
+  expect(batches).toEqual([pgzeroBatch])
+  // Um lote inválido é recusado antes de sair da página.
+  await expect(
+    port.apply({ ...pgzeroBatch, operations: [{ op: 'stroke', id: 1 }] } as never),
+  ).rejects.toThrow('desconhecida')
+  expect(batches).toHaveLength(1)
+  const inputs: unknown[] = []
+  port.subscribeInput((input) => inputs.push(input))
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'ArrowUp', down: true } })
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'pointer', x: 3, y: -4, down: true } })
+  await tick()
+  expect(inputs).toEqual([
+    { kind: 'key', key: 'ArrowUp', down: true },
+    { kind: 'pointer', x: 3, y: -4, down: true },
+  ])
+  await session.stop()
+  expect(port.open).toBe(false)
+  await expect(port.apply(pgzeroBatch)).rejects.toThrow('não recebe mais')
+  // A entrada de uma execução encerrada não chega mais à ponte.
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'ArrowUp', down: false } })
+  await tick()
+  expect(batches).toHaveLength(1)
+  expect(inputs).toHaveLength(2)
+  expect(port.subscribeInput(() => inputs.push('depois'))).toBeFunction()
+})
+
+test('o Turtle não recebe a partida Pygame Zero, e o contrário também não', async () => {
+  const turtle = await turtleChannel(true)
+  expect(pythonPgzeroPresentation(turtle.session)).toBeNull()
+  const turtleEvents: string[] = []
+  turtle.session.subscribe((event) => turtleEvents.push(event.type))
+  turtle.emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'a', down: true } })
+  await tick()
+  expect(turtleEvents).toContain('failed')
+  const pgzero = await turtleChannel(false, true)
+  const events: string[] = []
+  pgzero.session.subscribe((event) => events.push(event.type))
+  pgzero.emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
   await tick()
   expect(events).toContain('failed')
 })
