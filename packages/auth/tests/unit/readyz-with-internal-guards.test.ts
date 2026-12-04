@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { GUARDIAN_SUBJECT_CONTEXT_PATH } from '@sistemazero/core/guardian-subject-context'
+import { TEAM_OPERATION_AUTHORITY_PATH } from '@sistemazero/core/team-operations/authority'
 import { Elysia } from 'elysia'
+import { ReadGuardianSubjectContextService } from '../../src/application/internal/read-guardian-subject-context.service'
+import { ReadTeamOperationAuthorityService } from '../../src/application/internal/read-team-operation-authority.service'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { guardianSubjectContextRoutes } from '../../src/interfaces/http/routes/guardian-subject-context.routes'
 import { healthRoutes } from '../../src/interfaces/http/routes/health.routes'
@@ -14,6 +17,10 @@ import { silentLogger } from '../fakes/in-memory'
  * 401 no healthcheck.
  */
 describe('healthcheck com as rotas internas montadas', () => {
+  let readinessCalls = 0
+  const privateRead = async () => {
+    throw new Error('Uma requisição sem credencial não pode alcançar o repositório privado.')
+  }
   // Como o servidor real: hooks globais na aplicação antes das rotas (o `onError` global dá o 401).
   const app = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -23,31 +30,43 @@ describe('healthcheck com as rotas internas montadas', () => {
     })
     .use(
       teamOperationAuthorityRoutes({
-        service: { execute: async () => ({}) } as never,
+        service: new ReadTeamOperationAuthorityService({ read: privateRead }),
         internalToken: 'token-interno',
       }),
     )
     .use(
       guardianSubjectContextRoutes({
-        service: { execute: async () => ({}) } as never,
+        service: new ReadGuardianSubjectContextService({ read: privateRead }),
         internalToken: 'token-interno',
       }),
     )
-    .use(healthRoutes(async () => ({ ready: true, checks: { db: 'ok' } })))
+    .use(
+      healthRoutes(async () => {
+        readinessCalls++
+        return { ready: true, checks: { db: 'ok' } }
+      }),
+    )
 
   test('o /readyz responde sem credencial', async () => {
-    const response = await app.handle(new Request('http://localhost/readyz'))
-    expect(response.status).toBe(200)
+    for (const path of ['/health', '/readyz']) {
+      const response = await app.handle(new Request(`http://localhost${path}`))
+      expect(response.status).toBe(200)
+    }
+    expect(readinessCalls).toBe(1)
   })
 
   test('a rota interna continua exigindo o token', async () => {
-    const response = await app.handle(
-      new Request(`http://localhost${GUARDIAN_SUBJECT_CONTEXT_PATH}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: '{}',
-      }),
-    )
-    expect(response.status).toBe(401)
+    for (const path of [GUARDIAN_SUBJECT_CONTEXT_PATH, TEAM_OPERATION_AUTHORITY_PATH])
+      for (const suffix of ['', '/']) {
+        const response = await app.handle(
+          new Request(`http://localhost${path}${suffix}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: '{}',
+          }),
+        )
+        expect(response.status).toBe(401)
+        expect(response.headers.get('cache-control')).toBe('private, no-store')
+      }
   })
 })
