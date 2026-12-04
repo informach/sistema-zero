@@ -457,6 +457,23 @@ export const FamilyRecurringRiderLeaveRequestSchema = z.strictObject({
 })
 
 /**
+ * Família (pela borda) → funil: as extras na mensalidade vistas pela CONTA da sessão. A conta e a
+ * família vêm da identidade do Gateway e do Auth, nunca do navegador. `managesBilling: false`: a
+ * conta é da família, mas não cuida da cobrança (o segundo adulto); a lista vem vazia.
+ */
+export const FamilyAccountRidersViewSchema = z.strictObject({
+  managesBilling: z.boolean(),
+  riders: z.array(FamilyRecurringRiderViewSchema).max(50),
+})
+export type FamilyAccountRidersView = z.infer<typeof FamilyAccountRidersViewSchema>
+/** Família (pela borda) → funil: qual extra retirar; a família sai da sessão. */
+export const FamilyAccountRiderLeaveRequestSchema = FamilyRecurringRiderLeaveRequestSchema.pick({
+  orderId: true,
+  componentId: true,
+})
+export type FamilyAccountRiderLeaveRequest = z.infer<typeof FamilyAccountRiderLeaveRequestSchema>
+
+/**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada
  * do anual, encerrar os componentes vinculados e devolver individualmente a parcela cabível"). A
  * saída vale na hora do pedido; o `operationId` é o pedido (repetir retoma, nunca duplica).

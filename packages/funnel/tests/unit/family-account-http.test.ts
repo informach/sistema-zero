@@ -1,0 +1,162 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { handleFamilyAccountAction } from '../../src/server/family-order/account-http'
+import {
+  FamilyOrderConflictError,
+  OrderDependencyUnavailableError,
+} from '../../src/server/family-order/ports'
+
+const TOKEN = 'funnel-internal-token-family-account'
+const NOW = new Date('2026-12-04T12:00:00.000Z')
+const nowSeconds = Math.floor(NOW.getTime() / 1000)
+type Riders = Parameters<typeof handleFamilyAccountAction>[2]['riders']
+
+const accountId = randomUUID()
+const regular = (authTime: number | null = nowSeconds - 60): Record<string, string> => ({
+  'x-internal-token': TOKEN,
+  'x-auth-user-id': accountId,
+  'x-auth-user-status': 'active',
+  'x-auth-regular-session-id': randomUUID(),
+  ...(authTime === null ? {} : { 'x-auth-session-auth-time': String(authTime) }),
+})
+
+function call(
+  action: string,
+  headers: Record<string, string>,
+  riders: Partial<Riders> = {},
+  body: unknown = {},
+) {
+  return handleFamilyAccountAction(
+    new Request(`http://funnel.test/api/internal/family-account/${action}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    }),
+    action,
+    { internalToken: TOKEN, riders: riders as Riders, clock: () => NOW },
+  )
+}
+
+const errorCode = async (response: Response) =>
+  ((await response.json()) as { error: { code: string } }).error.code
+
+describe('porta da conta: extras da mensalidade pelo Família', () => {
+  test('lista pela conta da sessão regular, privada e sem cache', async () => {
+    const seen: string[] = []
+    const response = await call('recurring-riders', regular(1), {
+      async listForAccount(id) {
+        seen.push(id)
+        return { managesBilling: true, riders: [] }
+      },
+    })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({ managesBilling: true, riders: [] })
+    // Ler não pede login recente (auth_time antigo serve).
+    expect(seen).toEqual([accountId])
+  })
+
+  test('sem o token interno, sem identidade ou com conta inativa não chega ao serviço', async () => {
+    let reached = false
+    const riders: Partial<Riders> = {
+      async listForAccount() {
+        reached = true
+        return { managesBilling: true, riders: [] }
+      },
+    }
+    const { 'x-internal-token': _t, ...noToken } = regular()
+    expect((await call('recurring-riders', noToken, riders)).status).toBe(401)
+    expect(
+      (await call('recurring-riders', { ...regular(), 'x-internal-token': 'outro' }, riders))
+        .status,
+    ).toBe(401)
+    const { 'x-auth-user-id': _u, ...noUser } = regular()
+    expect((await call('recurring-riders', noUser, riders)).status).toBe(401)
+    expect(
+      (await call('recurring-riders', { ...regular(), 'x-auth-user-status': 'suspended' }, riders))
+        .status,
+    ).toBe(403)
+    expect(reached).toBe(false)
+  })
+
+  test('perfil, suporte, desktop, Kids ou sessão sem SID regular são recusados', async () => {
+    let reached = false
+    const riders: Partial<Riders> = {
+      async listForAccount() {
+        reached = true
+        return { managesBilling: true, riders: [] }
+      },
+    }
+    const { 'x-auth-regular-session-id': _s, ...noSid } = regular()
+    for (const headers of [
+      noSid,
+      { ...regular(), 'x-auth-account-id': randomUUID() },
+      { ...regular(), 'x-auth-impersonator-id': randomUUID() },
+      { ...regular(), 'x-auth-desktop-device-id': randomUUID() },
+      { ...regular(), 'x-auth-kids-context': 'parent' },
+      {
+        ...noSid,
+        'x-auth-kids-context': 'parent',
+        'x-auth-kids-session-id': randomUUID(),
+        'x-auth-kids-auth-time': String(nowSeconds),
+      },
+    ]) {
+      const response = await call('recurring-riders', headers, riders)
+      expect(response.status).toBe(403)
+      expect(await errorCode(response)).toBe('FORBIDDEN')
+    }
+    expect(reached).toBe(false)
+  })
+
+  test('retirar pede login recente; com ele, só a extra pedida segue ao serviço', async () => {
+    const calls: unknown[] = []
+    const riders: Partial<Riders> = {
+      async leaveForAccount(id, body) {
+        calls.push({ id, body })
+        return {
+          orderId: randomUUID(),
+          componentId: randomUUID(),
+          state: 'leaving',
+          monthlyCents: 4990,
+          coveredUntil: null,
+          joinedAt: null,
+          leftAt: null,
+          leaveRequestedAt: NOW.toISOString(),
+        }
+      },
+    }
+    const ref = { orderId: randomUUID(), componentId: randomUUID() }
+    for (const authTime of [null, nowSeconds - 16 * 60, nowSeconds + 5 * 60]) {
+      const response = await call('recurring-rider-leave', regular(authTime), riders, ref)
+      expect(response.status).toBe(403)
+      expect(await errorCode(response)).toBe('PARENT_REAUTH_REQUIRED')
+    }
+    expect(calls).toEqual([])
+    const response = await call('recurring-rider-leave', regular(nowSeconds - 60), riders, ref)
+    expect(response.status).toBe(200)
+    expect(calls).toEqual([{ id: accountId, body: ref }])
+  })
+
+  test('ação desconhecida, JSON torto, corpo grande e erros do serviço', async () => {
+    expect((await call('outra', regular())).status).toBe(404)
+    expect((await call('recurring-rider-leave', regular(), {}, '{')).status).toBe(400)
+    expect(
+      (await call('recurring-rider-leave', regular(), {}, { pad: 'x'.repeat(3000) })).status,
+    ).toBe(413)
+    const conflict = await call('recurring-rider-leave', regular(), {
+      async leaveForAccount() {
+        throw new FamilyOrderConflictError(
+          'A conta não administra a cobrança de uma família ativa.',
+        )
+      },
+    })
+    expect(conflict.status).toBe(409)
+    const down = await call('recurring-riders', regular(), {
+      async listForAccount() {
+        throw new OrderDependencyUnavailableError('P1-02', 'fora')
+      },
+    })
+    expect(down.status).toBe(503)
+    expect(down.headers.get('retry-after')).toBe('30')
+  })
+})

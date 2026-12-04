@@ -17,6 +17,7 @@ import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/co
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
+import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
 import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
 import { familyEarlyExitGatewayRoutes } from './src/infrastructure/config/family-early-exit-routes'
 import {
@@ -1844,6 +1845,7 @@ const config: GatewayConfigInput = {
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
+    ...familyAccountGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...businessMetricsGatewayRoutes({
       payments: paymentsInternalTransforms,
       funnelInternalToken: FUNNEL_INTERNAL_TOKEN,

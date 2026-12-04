@@ -86,3 +86,34 @@ test('proposta Família: saída antecipada pela equipe no funil, devolver só pe
     registry.resolve('GET', '/funnel/internal/family-early-exits/early-exits', 'v1'),
   ).toBeUndefined()
 })
+
+test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem papel)', () => {
+  const list = registry.resolve('POST', '/funnel/internal/family-account/recurring-riders', 'v1')
+  expect(list?.route).toMatchObject({
+    id: 'funnel-family-account-recurring-riders',
+    service: 'funnel',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    maxBodyBytes: 2048,
+  })
+  expect(list?.route.authorize?.roles).toBeUndefined()
+  const leave = registry.resolve(
+    'POST',
+    '/funnel/internal/family-account/recurring-rider-leave',
+    'v1',
+  )?.route
+  expect(leave).toMatchObject({
+    id: 'funnel-family-account-recurring-rider-leave',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+  })
+  for (const route of [list?.route, leave])
+    expect(route?.transforms?.map((item) => (typeof item === 'string' ? item : item.type))).toEqual(
+      ['header-inject', 'path-rewrite'],
+    )
+  expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
+  expect(
+    registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),
+  ).toBeUndefined()
+})

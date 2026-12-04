@@ -7,6 +7,17 @@
 1 KiB, 120/min, `timeoutMs: 35_000` (o Payments lê, troca e relê a assinatura na Efí). Teste:
 `tests/unit/family-order-config.test.ts`.
 
+## Crianças extras na Conta do Família (proposta Família, 04/12/2026)
+
+`family-account-routes.ts` (`familyAccountGatewayRoutes`, registrada logo depois das rotas da
+saída antecipada): `funnel-family-account-recurring-riders` (120/min) e
+`funnel-family-account-recurring-rider-leave` (20/min, auditada), `POST
+/funnel/internal/family-account/<ação>` com JWT de usuário `active`, 2 KiB, token interno do funil
+injetado e caminho reescrito para `/api/internal/family-account/<ação>`. O funil confere o
+portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
+alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
+`tests/unit/kids-access-policy.test.ts`.
+
 ## Saída antecipada e devolução por componente (proposta Família, 04/12/2026)
 
 `family-order-routes.ts`: `members-commerce-license-early-ends` e `payments-partial-refunds`

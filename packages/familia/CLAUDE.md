@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Crianças extras na mensalidade, em Conta › Compras (proposta Família, 04/12/2026)
+
+"Remover um extra interrompe a renovação daquele componente e mantém o período pago."
+`FamilyExtrasSection` (`components/familia/account/family-extras-section.tsx`), antes das compras
+pendentes, só para a sessão regular própria (sem suporte, perfil ou Kids; `extrasViewer` na
+página). Some enquanto carrega, para quem não cuida da cobrança (`managesBilling: false`) e sem
+extra visível (`visibleExtras`: a encerrada some quando o período pago acabou). Cada linha
+("Criança extra N", `familyExtraLine` em `lib/family-extras.ts`) diz o estado e, entrando ou na
+mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
+- **BFF** (`server/family-extras.ts`, fábrica testável; composta em `family-extras-routes.ts`):
+  `GET /api/familia/conta/extras` e `POST /api/familia/conta/extras/retirar` → Gateway
+  `/funnel/internal/family-account/recurring-riders|recurring-rider-leave`. Recusa sem sessão
+  (401), suporte (403 `IMPERSONATION_FORBIDDEN`), perfil/Kids/sem SID (403 `OWN_ACCOUNT_REQUIRED`);
+  retirar exige `x-sz-viewer` da sessão atual (409 `SESSION_CHANGED`) e corpo estrito; a resposta
+  do funil é conferida pelos contratos do Core (divergente = 503).
+- **Login recente:** o funil responde `PARENT_REAUTH_REQUIRED` depois de 15 min; o aviso leva a
+  `/minha-familia/confirmar?next=/conta/compras` (`safeConfirmNext` agora aceita `/minha-familia`
+  e `/conta`).
+- Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
+
 ## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
 
 `SubscriptionsSection` (`conta/compras/purchases-client.tsx`): com `pause.available`, o botão
@@ -205,7 +225,7 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
   (`api/study/{device,enter,redeem,prepare,profile,session,leave}`) ficaram no Kids.
 - **Confirmar a identidade (step-up):** ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
   `/minha-familia/confirmar?next=` (senha ou código por e-mail; `safeConfirmNext` só aceita caminho de
-  `/minha-familia`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
+  `/minha-familia` ou `/conta`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
   `createSessionStepUpRoutes` do member-shell → `POST /auth/session/step-up[/request]`), que
   regravam os tokens da MESMA sessão.
 - **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta

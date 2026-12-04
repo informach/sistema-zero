@@ -6,7 +6,9 @@
 `review`), `FamilyRecurringRiderViewSchema` (`{orderId, componentId, state, monthlyCents,
 coveredUntil, joinedAt, leftAt, leaveRequestedAt}`), `FamilyRecurringRidersRequestSchema`
 (`{accountId, familyId}`) e `FamilyRecurringRiderLeaveRequestSchema` (`+ orderId, componentId`),
-todos estritos: BFF → funil. Ao lado dos `RecurringAmount*` (funil → Payments) e de
+todos estritos: BFF → funil. Para a porta da conta (família vinda do Auth, nunca do corpo):
+`FamilyAccountRidersViewSchema` (`{managesBilling, riders}`) e `FamilyAccountRiderLeaveRequestSchema`
+(`{orderId, componentId}`). Ao lado dos `RecurringAmount*` (funil → Payments) e de
 `riderCycleComponent` (`family-commerce/rider-cycle.ts`). ⚠️ Na geração do ciclo o comando de
 entrega leva `fundedAt` = início do período: `ComponentFulfillmentCommandSchema` confere a vigência
 coterminal como `[fundedAt, endsAt]`.
@@ -182,7 +184,9 @@ para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult
 `parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
 headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
 Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
-Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
+Auth. Login recente: `GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS` (15 min) e `isRecentGuardianAuth`
+(hora `0` ou no futuro nunca conta), régua do Auth (`PARENT_AUTH_MAX_AGE_SECONDS`) e do funil.
+Teste: `src/security/guardian-session-carrier.test.ts`.
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 

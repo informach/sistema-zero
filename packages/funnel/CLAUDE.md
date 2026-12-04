@@ -53,13 +53,27 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   `recurring-rider-leave`): `active` → `leaving`; `joining` com mudança pendente continua `joining`
   com `leave_requested_at` (entra e sai em seguida); `joining` sem mudança → `ended` na hora;
   `review` → 409. Listar: ação `recurring-riders`. As duas só para quem cuida da cobrança da
-  família (`buyerFamily` + `assertCurrent`; outra família = 404). Ainda sem rota no Gateway nem
-  tela, como as outras ações do pedido familiar.
+  família (`buyerFamily` + `assertCurrent`; outra família = 404).
+- **Porta da conta (a tela da Conta do Família):** `POST /api/internal/family-account/:action`
+  (`family-order/account-http.ts`, página `pages/api/internal/family-account/[action].ts`), ações
+  `recurring-riders` e `recurring-rider-leave`. A conta vem SÓ da borda (`x-auth-user-id`, status
+  `active`) e a família do Auth (`buyerFamily(accountId)` sem família pedida); o corpo nunca diz a
+  família. Exige a sessão regular própria (`guardianSessionFromGatewayHeaders` do Core, portador
+  `regular`): perfil, suporte, desktop e Kids recebem 403. Retirar pede login de até 15 min
+  (`isRecentGuardianAuth`), senão 403 `PARENT_REAUTH_REQUIRED` com `maxAgeSeconds`. Corpo até 2 KiB
+  (413), JSON inválido 400. `listForAccount` devolve `{managesBilling, riders}`: quem não cuida da
+  cobrança de uma família ativa (`FamilyOrderConflictError`) vê `managesBilling: false` e lista
+  vazia. Os erros do pedido familiar viram HTTP num lugar só, `family-order/http-errors.ts`
+  (`familyOrderErrorResponse`: validação 422, conflito 409, ausente 404, dependência 503 com
+  `retry-after: 30`), usado também por `http.ts` e `early-exit-http.ts`. Testes:
+  `tests/unit/family-account-http.test.ts` e "a porta da conta (Família)" em
+  `tests/unit/family-order-recurring-riders.test.ts`.
 - **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
   Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
   cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela
   mesma chave. Ordem de deploy: Payments → Gateway → Funil para o valor recorrente; Members antes do
-  Funil para a entrega da extra renovada.
+  Funil para a entrega da extra renovada; Core/Funil → Gateway → Família para a porta da
+  conta.
 - Testes: `tests/unit/family-order-recurring-riders.test.ts` (regras, fila, ações, adaptador),
   os casos de `planRider` em `family-order-plan.test.ts`, as ações em `family-order-http.test.ts`
   e os dois cenários "proposta Família" da mensalidade em
