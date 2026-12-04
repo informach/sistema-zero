@@ -31,13 +31,14 @@ test('hook V2 escopado não protege healthcheck nem aliases', async () => {
   ).toBe(404)
 })
 test('no-store antes do parse e nega humanos, consumer errado, query ou configuração ausente', async () => {
-  for (const extra of [
+  const cases: Record<string, string>[] = [
     {},
     { 'x-internal-token': 'synthetic', 'x-consumer-id': 'members' },
     { 'x-internal-token': 'synthetic', 'x-consumer-id': 'hub', authorization: 'Bearer teste' },
     { 'x-internal-token': 'synthetic', 'x-consumer-id': 'hub', cookie: 'sessao=teste' },
     { 'x-internal-token': 'synthetic', 'x-consumer-id': 'hub', 'x-auth-user-id': 'teste' },
-  ]) {
+  ]
+  for (const extra of cases) {
     const response = await app().handle(
       new Request(`http://auth.test${FAMILY_SHOWCASE_ROSTER_V2_PATH}`, {
         method: 'POST',
