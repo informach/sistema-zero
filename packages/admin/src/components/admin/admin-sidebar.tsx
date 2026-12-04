@@ -8,8 +8,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { PLATFORM_LABELS } from '@/lib/platform'
+import { PLATFORM_LABELS, type Platform } from '@/lib/platform'
 import { roleLabel, type SessionUser } from '@/lib/types'
+import { useCaixaCount } from './caixa-count-store'
 import { activeHref, hrefFor, visibleGroups } from './nav'
 import { usePlatform } from './platform-provider'
 import {
@@ -19,6 +20,11 @@ import {
 } from './professor-counts-store'
 import { UserMenu } from './user-menu'
 
+/** De qual comunidade o número fala: a Caixa conta as duas; a Moderação, o público escolhido. */
+function scopeOf(key: string | undefined, platform: Platform): string {
+  return key === 'caixa' ? 'nas duas comunidades' : `no público ${PLATFORM_LABELS[platform]}`
+}
+
 /** Soma as fontes que responderam; nenhuma resposta não mostra chip. */
 function sumKnown(values: readonly (number | null | undefined)[]): number | null {
   const known = values.filter((value): value is number => typeof value === 'number')
@@ -26,12 +32,16 @@ function sumKnown(values: readonly (number | null | undefined)[]): number | null
 }
 
 /**
- * Chave do chip → número. A Caixa soma o que espera a equipe nas filas dela (projetos e
- * recados); a Comunidade, o que espera na Moderação (aprovação e denúncias).
+ * Chave do chip → número. A Caixa mostra o total dela (todas as filas, as duas comunidades);
+ * a Comunidade, o que espera na Moderação (aprovação e denúncias) no público escolhido.
  */
-function badgeCount(counts: ProfessorCounts | undefined, key: string): number | null {
+function badgeCount(
+  counts: ProfessorCounts | undefined,
+  caixa: number | null,
+  key: string,
+): number | null {
+  if (key === 'caixa') return caixa
   if (!counts) return null
-  if (key === 'caixa') return sumKnown([counts.pendingSubmissions, counts.unreadThreads])
   if (key === 'moderacao') return sumKnown([counts.moderationPending, counts.openReports])
   return null
 }
@@ -184,6 +194,7 @@ function NavGroups({
   counts?: ProfessorCounts
 }) {
   const platform = usePlatform()
+  const caixa = useCaixaCount()
   const groups = visibleGroups(role)
   const active = activeHref(pathname)
 
@@ -207,7 +218,7 @@ function NavGroups({
             {group.items.map((item) => {
               const Icon = item.icon
               const isActive = active === item.href
-              const count = item.badgeKey ? badgeCount(counts, item.badgeKey) : null
+              const count = item.badgeKey ? badgeCount(counts, caixa, item.badgeKey) : null
               return (
                 <li key={item.href}>
                   <Link
@@ -232,13 +243,13 @@ function NavGroups({
                       <>
                         <span
                           aria-hidden="true"
-                          title={`No público ${PLATFORM_LABELS[platform]}`}
+                          title={scopeOf(item.badgeKey, platform)}
                           className="ml-auto rounded-full bg-sun px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none text-lens-kids-ink"
                         >
                           {count > 99 ? '99+' : count}
                         </span>
                         <span className="sr-only">
-                          , {count} esperando a equipe no público {PLATFORM_LABELS[platform]}
+                          , {count} esperando a equipe, {scopeOf(item.badgeKey, platform)}
                         </span>
                       </>
                     ) : null}

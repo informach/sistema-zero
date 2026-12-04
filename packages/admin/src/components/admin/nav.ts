@@ -83,12 +83,13 @@ export const NAV_GROUPS: NavGroup[] = [
         alsoMatch: ['/admin/professor/ao-vivo'],
       },
       {
-        // As filas de quem aprende numa caixa só. Até a Caixa única existir, o item abre a
-        // primeira fila (Projetos) e as filas são abas umas das outras.
+        // As filas que esperam a equipe numa caixa só, com dono e prazo. As telas de cada fila
+        // (onde se responde) continuam e acendem a Caixa.
         label: 'Caixa',
-        href: '/admin/professor/entregas',
+        href: '/admin/caixa',
         icon: Inbox,
         alsoMatch: [
+          '/admin/professor/entregas',
           '/admin/professor/maestrias',
           '/admin/professor/lenda',
           '/admin/professor/recados',
@@ -241,8 +242,9 @@ export interface SectionTab {
   platform?: Platform
 }
 
-/** As filas da Caixa, abas umas das outras até a Caixa única existir. */
+/** A Caixa e as telas de cada fila, onde se responde (abas umas das outras). */
 export const CAIXA_TABS: readonly SectionTab[] = [
+  { label: 'Caixa', href: '/admin/caixa' },
   { label: 'Projetos', href: '/admin/professor/entregas' },
   { label: 'Maestrias', href: '/admin/professor/maestrias' },
   { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
@@ -427,6 +429,8 @@ export function homeForRole(role: string): string {
  */
 const PLATFORM_SCOPED_PREFIXES = [
   '/admin/hoje',
+  // As telas de cada fila seguem o filtro; a Caixa tem o próprio filtro de público (Família e
+  // Kids juntos por padrão) e não entra nesta lista.
   // A cobertura das seis habilidades é lida por comunidade (`audience=`).
   '/admin/mapa-de-habilidades',
   '/admin/verificacao-de-idade',
