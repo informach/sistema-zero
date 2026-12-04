@@ -347,6 +347,26 @@ describe('camada da partida no renderizador Pygame Zero', () => {
     }
   })
 
+  test('sem partida a execução solo mantém somente o canvas do jogo', async () => {
+    const screen = open()
+    try {
+      await screen.renderer.exchange(header(), [list(PGZERO_OP.FILL, 1, 2, 3, 255)])
+      await screen.renderer.exchange(header({ keep: true }), [])
+      await frames()
+      // Nenhum segundo canvas, nenhum texto de status: os specs solo seguem vendo um canvas só.
+      expect(screen.canvases()).toHaveLength(1)
+      expect(screen.host.querySelector('[role="status"]')).toBeNull()
+      // A partida chega: a camada nasce agora, depois da tela do jogo.
+      screen.renderer.presentation!.apply(batch(1, [actor()]))
+      await frames()
+      expect(screen.canvases()).toHaveLength(2)
+      expect(screen.host.querySelector('canvas')).toBe(screen.game())
+      expect(screen.host.querySelector('[role="status"]')).not.toBeNull()
+    } finally {
+      screen.close()
+    }
+  })
+
   test('o pygame-ce, sem a opção, não tem camada', async () => {
     const screen = open(false)
     try {
