@@ -8,6 +8,9 @@
  * Os personagens ficam na metade de cima da arte, porque a faixa da capa cobre a altura de 590 a
  * 660 px da folha (receita em `../caderno-visual/README.md`).
  *
+ * Gera também `arte-capas-das-aulas.jpg` (1672×941), a mesma composição menor e no alto, usada por
+ * `gerar-capas.ts` nas capas das partes.
+ *
  * Uso: bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-arte-capa.ts
  */
 import { resolve } from 'node:path'
@@ -17,6 +20,8 @@ const saida = resolve(
   import.meta.dir,
   '../caderno-visual/arte/capa-tecnologia-para-aprender-a-vida-toda.jpg',
 )
+/** Versão larga (1672×941) para as capas das partes, com o grupo na faixa de cima. */
+const saidaLarga = resolve(import.meta.dir, 'arte-capas-das-aulas.jpg')
 
 const LARGURA = 1600
 const ALTURA = 1400
@@ -91,15 +96,16 @@ const ligacoes = [
   )
   .join('')
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">
-<defs>
+/** Fundo de céu verde-azulado, do tamanho da imagem de saída. */
+const fundo = (largura: number, altura: number, cx: number, cy: number, raio: number) => `<defs>
   <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd1c7"/><stop offset=".55" stop-color="#3aa6a0"/><stop offset="1" stop-color="#0f5e66"/></linearGradient>
-  <radialGradient id="luz" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="100%" height="100%" fill="url(#ceu)"/>
-<circle cx="${centro.x}" cy="${centro.y}" r="560" fill="url(#luz)"/>
-<circle cx="120" cy="140" r="70" fill="#ffffff" opacity=".12"/><circle cx="1500" cy="1050" r="110" fill="#ffffff" opacity=".1"/><circle cx="1480" cy="160" r="40" fill="#ffffff" opacity=".15"/>
-${ligacoes}
+<rect width="${largura}" height="${altura}" fill="url(#ceu)"/>
+<circle cx="${cx}" cy="${cy}" r="${raio}" fill="url(#luz)"/>
+<circle cx="${largura * 0.075}" cy="${altura * 0.1}" r="${altura * 0.05}" fill="#ffffff" opacity=".12"/><circle cx="${largura * 0.94}" cy="${altura * 0.75}" r="${altura * 0.08}" fill="#ffffff" opacity=".1"/><circle cx="${largura * 0.925}" cy="${altura * 0.115}" r="${altura * 0.03}" fill="#ffffff" opacity=".15"/>`
+
+const grupo = `${ligacoes}
 <g><circle cx="${centro.x}" cy="${centro.y}" r="120" fill="#ffffff"/>
   <path d="M ${centro.x - 62} ${centro.y + 8} L ${centro.x} ${centro.y - 46} L ${centro.x + 62} ${centro.y + 8}" stroke="#0f5e66" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="${centro.x - 46}" y="${centro.y + 2}" width="92" height="62" rx="8" fill="none" stroke="#0f5e66" stroke-width="14"/>
@@ -116,17 +122,27 @@ ${estrela(230, 700, 30)}${coracao(520, 990, 28)}
 ${balao(640, 360, '#8b6fd6', '<rect x="622" y="338" width="36" height="46" rx="6"/><line x1="636" y1="376" x2="644" y2="376"/>')}
 ${balao(990, 380, '#ff7a59', '<circle cx="984" cy="374" r="16"/><line x1="996" y1="386" x2="1010" y2="400"/>')}
 ${balao(1000, 760, '#3bb273', '<rect x="974" y="752" width="52" height="34" rx="6"/><path d="M 988 752 L 988 742 Q 1000 728 1012 742 L 1012 752"/>')}
-${balao(600, 780, '#ffb43a', '<path d="M 580 800 L 612 762 L 622 772 L 590 810 Z"/><line x1="578" y1="806" x2="586" y2="806"/>')}
-</svg>`
+${balao(600, 780, '#ffb43a', '<path d="M 580 800 L 612 762 L 622 772 L 590 810 Z"/><line x1="578" y1="806" x2="586" y2="806"/>')}`
+
+const svgAlto = `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">${fundo(LARGURA, ALTURA, centro.x, centro.y, 560)}${grupo}</svg>`
+// Na versão larga o grupo encolhe e sobe: fica entre 30 e 550 px, acima da faixa das capas.
+const escala = 0.58
+const svgLargo = `<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">${fundo(1672, 941, 836, 290, 420)}<g transform="translate(${836 - centro.x * escala} ${290 - centro.y * escala}) scale(${escala})">${grupo}</g></svg>`
 
 const browser = await chromium.launch()
 try {
-  const page = await browser.newPage({ viewport: { width: LARGURA, height: ALTURA } })
-  await page.setContent(
-    `<!doctype html><html><body style="margin:0;background:#0f5e66">${svg}</body></html>`,
-  )
-  await page.screenshot({ path: saida, type: 'jpeg', quality: 90 })
-  console.log(saida)
+  for (const [svg, largura, altura, arquivo] of [
+    [svgAlto, LARGURA, ALTURA, saida],
+    [svgLargo, 1672, 941, saidaLarga],
+  ] as const) {
+    const page = await browser.newPage({ viewport: { width: largura, height: altura } })
+    await page.setContent(
+      `<!doctype html><html><body style="margin:0;background:#0f5e66">${svg}</body></html>`,
+    )
+    await page.screenshot({ path: arquivo, type: 'jpeg', quality: 90 })
+    await page.close()
+    console.log(arquivo)
+  }
 } finally {
   await browser.close()
 }

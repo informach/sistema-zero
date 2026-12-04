@@ -172,4 +172,4 @@ Leitura de ponta a ponta das falas, do Na tela, das páginas, dos desafios e da 
 
 ## Estado de produção
 
-Texto, manifestos, falas derivadas para o ElevenLabs e apostila são entregas locais. Conferência do Júlio, voz gerada e escutada, vídeos com o avatar, capas das partes, capa definitiva da apostila, importação no Admin e publicação continuam pendentes e precisam de registros próprios.
+Texto, manifestos, falas derivadas para o ElevenLabs e apostila são entregas locais. As 21 capas das partes existem em versão provisória, com a arte vetorial. Conferência do Júlio, voz gerada e escutada, vídeos com o avatar, ilustração definitiva (capa do curso, apostila, capas das partes e fundo do certificado), importação no Admin e publicação continuam pendentes e precisam de registros próprios.

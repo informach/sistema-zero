@@ -11,6 +11,7 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 | Título, descrições e organização | [Módulos](modulos.md) |
 | Fontes, cobertura e pontos para o Júlio conferir | [Fontes](fontes.md) |
 | Consulta opcional | [Apostila](apostila.pdf) |
+| Capas das 21 partes (provisórias) | [Capas das aulas](capas-das-aulas/) |
 
 | Aula | Conteúdo | Roteiro | Texto para o ElevenLabs | Importação no Admin |
 | --- | --- | --- | --- | --- |
@@ -66,10 +67,10 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 1. Antes de gerar a voz, o Júlio confere o texto. Os pontos estão em [Fontes](fontes.md).
 2. No Admin, criar o curso com o slug `tecnologia-para-aprender-a-vida-toda`, audiência Kids e **Para quem: Pais**, fora da Jornada, no formato gravado. Criar as oito aulas com os slugs dos manifestos.
 3. Preencher título e descrições conforme [Módulos](modulos.md) e importar os oito manifestos.
-4. Os vídeos estão como `plannedVideo`. Vincular as gravações.
+4. Os vídeos estão como `plannedVideo`. Vincular as gravações, cada uma com a sua capa de `capas-das-aulas/aula-0N-parte-0M.png`. Para cadastrar antes das gravações, o passo a passo de publicação usa o vídeo provisório de 2 segundos com essas mesmas capas.
 5. O bloco `apostila` fica na Aula 1, Parte 3, logo abaixo do vídeo, como nos outros cursos para pais. Anexar o `apostila.pdf`.
 6. O bloco `certificado` fica na Aula 8, Parte 2, e registra a conclusão, com as assinaturas institucionais de Helena Oliveira e Júlio Felipe (as mesmas referências do curso Como ajudar seu filho autista a lidar com frustrações e evitar crises). Conferir o fundo do certificado antes de publicar.
-7. Oferta de venda, preço e acesso: a definir pela responsável. Nenhuma aula menciona preço ou compra.
+7. Oferta de venda, preço, acesso e carga horária do certificado: a definir pela responsável. Nenhuma aula menciona preço ou compra. Como referência, o curso Transformando o vilão em aliado, com 23 vídeos, usa 2 horas; este tem 21 vídeos (cerca de 65 minutos), atividades para casa e o plano da família.
 
 O fluxo de publicação é staging e depois produção pelo operador canônico de [publicação de cursos](../../../operations/cursos-passo-a-passo.md).
 
@@ -82,4 +83,10 @@ bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda
 bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-caderno.ts
 ```
 
-**Arte da capa provisória:** o curso ainda não tem ilustração própria. A capa usa uma composição vetorial do mapa digital da família (quatro gerações ligadas, com estrelas e corações), gerada por `gerar-arte-capa.ts`. Quando a ilustração do curso existir, ela substitui `arte/capa-tecnologia-para-aprender-a-vida-toda.jpg` e a apostila é gerada de novo. A capa do curso, as capas das partes e o fundo do certificado também dependem dessa ilustração.
+**Capas das partes:** as 21 capas (1672×941) seguem o molde dos cursos Kids: a ilustração em cima, o selo "AULA N DE 8", o título da parte com a última palavra em amarelo e um cartão com o que a parte propõe. O gerador lê os títulos dos manifestos, diminui o título longo até caber e reprova texto fora do lugar:
+
+```bash
+bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-capas.ts
+```
+
+**Arte da capa provisória:** o curso ainda não tem ilustração própria. A capa usa uma composição vetorial do mapa digital da família (quatro gerações ligadas, com estrelas e corações), gerada por `gerar-arte-capa.ts`, que faz a versão alta da apostila (`arte/capa-tecnologia-para-aprender-a-vida-toda.jpg`, que também serve de capa do curso) e a versão larga das capas das partes (`arte-capas-das-aulas.jpg`). Quando a ilustração do curso existir, ela substitui esses dois arquivos e a apostila e as capas são geradas de novo. O fundo do certificado também depende dessa ilustração.
