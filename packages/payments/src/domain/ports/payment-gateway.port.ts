@@ -325,6 +325,8 @@ export interface PaymentGateway {
     providerSubscriptionId: string,
     amount: Money,
     itemName: string,
+    /** Execução financeira identificada: não repetir o PUT automaticamente. */
+    options?: Readonly<{ singleAttempt?: boolean }>,
   ): Promise<void>
 
   /** Re-consulta o estado da assinatura no provedor (reconciliação/cancelamento). */

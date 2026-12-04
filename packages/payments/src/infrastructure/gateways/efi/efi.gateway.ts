@@ -443,10 +443,17 @@ export class EfiPaymentGateway implements PaymentGateway {
     }
   }
 
-  async updateSubscriptionAmount(id: string, amount: Money, itemName: string): Promise<void> {
-    await this.requireCobrancas().updateSubscriptionItems(id, [
-      { name: itemName, value: Number(amount.amountInCents), amount: 1 },
-    ])
+  async updateSubscriptionAmount(
+    id: string,
+    amount: Money,
+    itemName: string,
+    options?: Readonly<{ singleAttempt?: boolean }>,
+  ): Promise<void> {
+    await this.requireCobrancas().updateSubscriptionItems(
+      id,
+      [{ name: itemName, value: Number(amount.amountInCents), amount: 1 }],
+      options,
+    )
   }
 
   async listSubscriptionCharges(

@@ -80,6 +80,42 @@ const errorOf = (promise: Promise<unknown>) =>
   )
 
 describe('Valor recorrente da base mensal (extra entra na mensalidade)', () => {
+  test('FAM40: W1 em voo não é confirmado pelo replay nem libera C2 para ser sobrescrito', async () => {
+    const f = await setup(),
+      update = f.gateway.updateSubscriptionAmount.bind(f.gateway)
+    const entered = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let first = true
+    f.gateway.updateSubscriptionAmount = async (id, amount) => {
+      if (first) {
+        first = false
+        entered.resolve()
+        await release.promise
+      }
+      return update(id, amount)
+    }
+    const old = f.service.request('funnel', f.id, join)
+    try {
+      await entered.promise
+      expect((await f.service.request('funnel', f.id, join)).state).toBe('requested')
+      expect(f.gateway.updates).toBe(0)
+      expect(
+        await errorOf(
+          f.service.request('funnel', f.id, { ...join, key: 'next', amountCents: 39680 }),
+        ),
+      ).toBeInstanceOf(RecurringAmountConflictError)
+    } finally {
+      release.resolve()
+      await old
+    }
+    expect((await old).state).toBe('confirmed')
+    expect(
+      (await f.service.request('funnel', f.id, { ...join, key: 'next', amountCents: 39680 })).state,
+    ).toBe('confirmed')
+    expect(f.gateway.recurringAmounts.get(PROVIDER)).toBe(39680n)
+    expect(f.gateway.updates).toBe(2)
+  })
+
   test('disputa da mesma chave com outro valor devolve conflito em vez de aceite do vencedor', async () => {
     const f = await setup()
     const save = f.subscriptions.save.bind(f.subscriptions)
@@ -227,49 +263,98 @@ describe('Valor recorrente da base mensal (extra entra na mensalidade)', () => {
     expect(gateway.updates).toBe(0)
   })
 
-  test('falha na Efí deixa a mudança pedida; repetir a chave conclui sem duplicar', async () => {
-    const { service, gateway, subscriptions, id } = await setup()
-    gateway.failUpdateSubscriptionAmount = true
-    const pending = await service.request('funnel', id, join)
-    expect(pending).toMatchObject({ state: 'requested', currentCents: 29_700, resolvedAt: null })
-    expect((await subscriptions.findById(id))?.amount.amountInCents).toBe(29_700n)
-    // Outra mudança espera a primeira terminar.
+  test('FAM40: rede incerta não reenvia, não confirma por preço observado e não abandona por tempo', async () => {
+    const f = await setup()
+    f.gateway.failUpdateSubscriptionAmount = true
+    const unknown = await f.service.request('funnel', f.id, join)
+    expect(unknown).toMatchObject({ state: 'review', currentCents: 29700 })
     expect(
-      await errorOf(
-        service.request('funnel', id, {
-          key: 'outra',
-          amountCents: 39_680,
-          itemName: 'Família + 2',
-        }),
-      ),
+      (await f.subscriptions.findById(f.id))?.recurringAmountChanges[0]?.execution?.outcome,
+    ).toBe('UNKNOWN')
+    f.gateway.failUpdateSubscriptionAmount = false
+    f.gateway.recurringAmounts.set(PROVIDER, 34690n)
+    f.setNow(new Date('2026-12-19T15:00:00.000Z'))
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('review')
+    expect(
+      await errorOf(f.service.request('funnel', f.id, { ...join, key: 'next' })),
     ).toBeInstanceOf(RecurringAmountConflictError)
-    gateway.failUpdateSubscriptionAmount = false
-    const done = await service.request('funnel', id, join)
-    expect(done).toMatchObject({ state: 'confirmed', currentCents: 34_690 })
+    expect(f.gateway.updates).toBe(1)
   })
 
-  test('resposta perdida: a Efí aplicou e a repetição só confirma pela consulta', async () => {
-    const { service, gateway, id } = await setup()
-    gateway.failUpdateSubscriptionAmount = true
-    await service.request('funnel', id, join)
-    gateway.recurringAmounts.set(PROVIDER, 34_690n)
-    const done = await service.request('funnel', id, join)
-    expect(done.state).toBe('confirmed')
+  test('FAM40: ACK persistido com resposta local perdida usa só GET no replay', async () => {
+    const f = await setup(),
+      save = f.subscriptions.save.bind(f.subscriptions)
+    let lost = true
+    f.subscriptions.save = async (subscription) => {
+      await save(subscription)
+      if (lost && subscription.recurringAmountChanges[0]?.execution?.outcome === 'ACKNOWLEDGED') {
+        lost = false
+        throw new Error('ACK local perdido depois do commit')
+      }
+    }
+    const error = await errorOf(f.service.request('funnel', f.id, join))
+    expect(error instanceof Error && error.message).toBe('ACK local perdido depois do commit')
+    expect(
+      (await f.subscriptions.findById(f.id))?.recurringAmountChanges[0]?.execution?.outcome,
+    ).toBe('ACKNOWLEDGED')
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('confirmed')
+    expect(f.gateway.updates).toBe(1)
   })
 
-  test('pedida e não aplicada até a véspera da cobrança: abandona e mantém o valor anterior', async () => {
-    const { service, gateway, subscriptions, id, setNow } = await setup()
-    gateway.failUpdateSubscriptionAmount = true
-    await service.request('funnel', id, join)
-    setNow(new Date('2026-12-19T15:00:00.000Z'))
-    const abandoned = await service.request('funnel', id, join)
-    expect(abandoned).toMatchObject({ state: 'abandoned', currentCents: 29_700 })
-    expect((await subscriptions.findById(id))?.amount.amountInCents).toBe(29_700n)
-    // Encerrada, libera uma nova mudança depois da cobrança.
-    setNow(NOW)
-    gateway.failUpdateSubscriptionAmount = false
-    const next = await service.request('funnel', id, { ...join, key: 'extra:pedido-1:entra-2' })
-    expect(next.state).toBe('confirmed')
+  test('FAM40: ACK positivo com GET antigo só observa, sem segundo PUT nem abandono', async () => {
+    const f = await setup(),
+      get = f.gateway.getSubscription.bind(f.gateway)
+    let stale = true
+    f.gateway.getSubscription = async (id) => {
+      const source = await get(id)
+      return stale && f.gateway.updates > 0 && source.configurationSource
+        ? {
+            ...source,
+            configurationSource: { ...source.configurationSource, amountInCents: 29700n },
+          }
+        : source
+    }
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('requested')
+    f.setNow(new Date('2026-12-19T15:00:00.000Z'))
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('requested')
+    expect(f.gateway.updates).toBe(1)
+    stale = false
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('confirmed')
+    expect(f.gateway.updates).toBe(1)
+  })
+
+  test('FAM40: orçamento original expirado na fonte fresh prova NOT_SENT antes PUT', async () => {
+    const f = await setup(),
+      get = f.gateway.getSubscription.bind(f.gateway)
+    let reads = 0
+    f.gateway.getSubscription = async (id) => {
+      const source = await get(id)
+      if (++reads === 2) f.setNow(new Date(NOW.getTime() + 30000))
+      return source
+    }
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('abandoned')
+    expect(f.gateway.updates).toBe(0)
+    expect(
+      (await f.subscriptions.findById(f.id))?.recurringAmountChanges[0]?.execution?.outcome,
+    ).toBe('NOT_SENT')
+  })
+
+  test('FAM40: cancelamento surgido antes do PUT é visto na releitura sem lock durante rede', async () => {
+    const f = await setup(),
+      get = f.gateway.getSubscription.bind(f.gateway)
+    let reads = 0
+    f.gateway.getSubscription = async (id) => {
+      const source = await get(id)
+      if (++reads === 2) {
+        const changed = await f.subscriptions.findById(f.id)
+        if (!changed) throw new Error('Assinatura ausente')
+        changed.requestCancellation({ origin: 'CONSUMER', actorId: 'sintetico' }, NOW)
+        await f.subscriptions.save(changed)
+      }
+      return source
+    }
+    expect((await f.service.request('funnel', f.id, join)).state).toBe('abandoned')
+    expect(f.gateway.updates).toBe(0)
   })
 
   test('cobrança nova no meio da mudança vai para a equipe e segura novas mudanças', async () => {
@@ -290,9 +375,11 @@ describe('Valor recorrente da base mensal (extra entra na mensalidade)', () => {
 
   test('valor recorrente divergente na reconciliação vai para revisão', async () => {
     const { service, gateway, id } = await setup()
-    gateway.failUpdateSubscriptionAmount = true
-    await service.request('funnel', id, join)
-    gateway.recurringAmounts.set(PROVIDER, 50_000n)
+    const update = gateway.updateSubscriptionAmount.bind(gateway)
+    gateway.updateSubscriptionAmount = async (id, amount) => {
+      await update(id, amount)
+      gateway.recurringAmounts.set(PROVIDER, 50000n)
+    }
     expect((await service.request('funnel', id, join)).state).toBe('review')
   })
 })
