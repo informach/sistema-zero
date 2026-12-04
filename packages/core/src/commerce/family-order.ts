@@ -417,6 +417,38 @@ export function applyCreditToQuote(
   })
 }
 
+/**
+ * Crédito do curso avulso (proposta Família, "Regra proposta do crédito"; tabela
+ * `standalone_course_credit.cap = first_base_before_extras`): abate só a linha da base, depois do
+ * cupom, e nunca extras, bibliotecas ou oficinas. Na base mensal o crédito vale só para o PRIMEIRO
+ * ciclo (`newMoneyCents` da linha é a primeira cobrança; os ciclos seguintes cobram o preço
+ * integral); na base de 12 meses é o próprio pagamento único e pode zerá-lo. O valor já vem
+ * decidido por `familyCourseCredit`; aqui só se aloca, sem mudar preço.
+ */
+export function applyCourseCreditToBase(
+  quote: PricingQuoteSnapshot,
+  baseComponentId: string,
+  creditCents: number,
+): PricingQuoteSnapshot {
+  if (!Number.isSafeInteger(creditCents) || creditCents < 0)
+    throw new CreditAllocationError('Crédito inválido.')
+  const base = quote.lines.find((line) => line.componentId === baseComponentId)
+  if (!base) throw new CreditAllocationError('A base da assinatura não está na cotação.')
+  if (creditCents > base.netCents)
+    throw new CreditAllocationError('O crédito do curso passa do valor da base.')
+  const lines = quote.lines.map((line) =>
+    line.componentId === baseComponentId
+      ? { ...line, creditAppliedCents: creditCents, newMoneyCents: line.netCents - creditCents }
+      : { ...line, creditAppliedCents: 0, newMoneyCents: line.netCents },
+  )
+  return PricingQuoteSnapshotSchema.parse({
+    ...quote,
+    lines,
+    appliedCreditCents: creditCents,
+    newMoneyChargedCents: quote.saleTotalCents - creditCents,
+  })
+}
+
 const LEARNING_ACTIONS = ['start', 'continue', 'edit', 'execute', 'read', 'export'] as const
 const FREE_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
 type ResourceAccessDelivery = Extract<

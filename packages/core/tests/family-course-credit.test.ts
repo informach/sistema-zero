@@ -9,6 +9,7 @@ const OTHER = '00000000-0000-4000-8000-0000000000c3'
 const input = (overrides: Partial<FamilyCourseCreditInput> = {}): FamilyCourseCreditInput => ({
   source: {
     paymentId: '00000000-0000-4000-8000-000000000001',
+    standaloneCourse: true,
     ownerAccountId: ANA,
     paidCents: 19700,
     settled: true,
@@ -21,6 +22,8 @@ const input = (overrides: Partial<FamilyCourseCreditInput> = {}): FamilyCourseCr
   ownerAuthorized: false,
   firstSubscription: true,
   baseNetCents: 29700,
+  couponCents: 0,
+  couponStackingAllowed: false,
   now: '2026-12-04T12:00:00.000Z',
   ...overrides,
 })
@@ -56,9 +59,27 @@ describe('crédito do curso avulso', () => {
       return credit.ok ? null : credit.reason
     }
     expect(refused({ firstSubscription: false })).toBe('not_first_subscription')
+    expect(refused({ source: source({ standaloneCourse: false }) })).toBe('not_eligible')
     expect(refused({ source: source({ settled: false }) })).toBe('not_settled')
     expect(refused({ source: source({ refunded: true }) })).toBe('refunded')
     expect(refused({ source: source({ alreadyUsed: true }) })).toBe('already_used')
+  })
+
+  test('cupom só acumula se a oferta autorizar; o crédito incide sobre a base restante', () => {
+    expect(familyCourseCredit(input({ couponCents: 2970, baseNetCents: 26730 }))).toEqual({
+      ok: false,
+      reason: 'coupon_not_stackable',
+    })
+    expect(
+      familyCourseCredit(
+        input({
+          couponCents: 2970,
+          baseNetCents: 26730,
+          couponStackingAllowed: true,
+          source: source({ paidCents: 30000 }),
+        }),
+      ),
+    ).toMatchObject({ ok: true, creditCents: 26730 })
   })
 
   test('dentro do prazo original do curso; curso vitalício não expira', () => {

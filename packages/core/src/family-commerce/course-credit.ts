@@ -3,6 +3,8 @@
  * `standalone_course_credit`: um curso avulso, teto na primeira base antes das extras, uso único).
  *
  * - Um único curso avulso elegível, na PRIMEIRA assinatura da família.
+ * - Cupom só acumula se a oferta autorizar explicitamente; aí o crédito incide sobre a base
+ *   restante depois do cupom.
  * - Pagamento liquidado e não estornado, de titularidade de um dos dois adultos confirmados da
  *   família; se quem contrata é o outro adulto, o titular autoriza o uso.
  * - O valor é o que foi efetivamente pago pelo curso (sem recálculo pelo preço novo), dentro do
@@ -17,6 +19,8 @@
 export type FamilyCourseCreditSource = Readonly<{
   /** Pagamento do curso avulso (a origem do crédito). */
   paymentId: string
+  /** A compra é de um curso avulso (não assinatura, biblioteca, oficina ou outro produto). */
+  standaloneCourse: boolean
   /** Conta titular da compra. */
   ownerAccountId: string
   /** Valor efetivamente pago pelo curso, em centavos. */
@@ -41,10 +45,16 @@ export type FamilyCourseCreditInput = Readonly<{
   firstSubscription: boolean
   /** A base cotada depois do cupom, em centavos (o teto; extras ficam de fora). */
   baseNetCents: number
+  /** Desconto de cupom já aplicado na base (0 sem cupom). */
+  couponCents: number
+  /** A oferta autoriza explicitamente somar cupom e crédito. */
+  couponStackingAllowed: boolean
   now: Date | string
 }>
 
 export type FamilyCourseCreditRefusal =
+  | 'not_eligible'
+  | 'coupon_not_stackable'
   | 'not_first_subscription'
   | 'not_settled'
   | 'refunded'
@@ -66,10 +76,14 @@ function cents(value: number, label: string): number {
 export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourseCredit {
   const paid = cents(input.source.paidCents, 'Valor pago')
   const base = cents(input.baseNetCents, 'Valor da base')
+  const coupon = cents(input.couponCents, 'Cupom')
   const now = Date.parse(typeof input.now === 'string' ? input.now : input.now.toISOString())
   if (!Number.isFinite(now)) throw new RangeError('Instante inválido.')
   const { source } = input
+  if (!source.standaloneCourse) return { ok: false, reason: 'not_eligible' }
   if (!input.firstSubscription) return { ok: false, reason: 'not_first_subscription' }
+  if (coupon > 0 && !input.couponStackingAllowed)
+    return { ok: false, reason: 'coupon_not_stackable' }
   if (source.refunded) return { ok: false, reason: 'refunded' }
   if (!source.settled) return { ok: false, reason: 'not_settled' }
   if (source.alreadyUsed) return { ok: false, reason: 'already_used' }

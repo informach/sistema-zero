@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { z } from 'zod'
 import {
   addCalendarMonths,
+  applyCourseCreditToBase,
   applyCreditToQuote,
   BenefitDeliveryError,
   benefitDelivery,
@@ -252,6 +253,20 @@ describe('P1-05: pedido com componentes independentes', () => {
     const onlyLibrary = quote([annualLibrary])
     const full = applyCreditToQuote(onlyLibrary, new Set([annualLibrary.id]), 19900)
     expect(full.newMoneyChargedCents).toBe(0)
+  })
+
+  test('crédito do curso abate só a base: R$ 197 numa base de R$ 297 deixa R$ 100', () => {
+    const plan = { ...monthlyPlan, grossCents: 29700, netCents: 29700 }
+    const priced = quote([plan, annualLibrary, workshop])
+    const credited = applyCourseCreditToBase(priced, plan.id, 19700)
+    expect(credited.lines.map((line) => line.creditAppliedCents)).toEqual([19700, 0, 0])
+    expect(credited.lines[0]?.newMoneyCents).toBe(10000)
+    expect(credited.saleTotalCents).toBe(priced.saleTotalCents)
+    expect(credited.newMoneyChargedCents).toBe(priced.saleTotalCents - 19700)
+    expect(applyCourseCreditToBase(priced, plan.id, 29700).lines[0]?.newMoneyCents).toBe(0)
+    expect(() => applyCourseCreditToBase(priced, plan.id, 29701)).toThrow('base')
+    expect(() => applyCourseCreditToBase(priced, randomUUID(), 100)).toThrow('base')
+    expect(() => applyCourseCreditToBase(priced, plan.id, -1)).toThrow('inválido')
   })
 
   test('financiamento confirmado exige data; evento confere crédito + dinheiro novo', () => {

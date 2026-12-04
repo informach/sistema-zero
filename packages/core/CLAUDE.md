@@ -7,7 +7,9 @@ primeira assinatura da família ("Regra proposta do crédito"; tabela `standalon
 pagamento liquidado e não estornado, sem uso anterior, dentro do prazo original do curso (vitalício
 não expira), titular e quem contrata entre os adultos confirmados (o outro adulto precisa da
 autorização do titular), valor = o pago pelo curso limitado à base depois do cupom (pode zerar a
-base; extras ficam de fora). Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
+base; extras ficam de fora); só curso avulso (`standaloneCourse`) e cupom só acumula com
+`couponStackingAllowed`. A alocação é `applyCourseCreditToBase` (`commerce/family-order.ts`): só a
+linha da base; na mensal vale para o primeiro ciclo. Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
 incrementos. Teste: `tests/family-course-credit.test.ts`.
 
 ## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
