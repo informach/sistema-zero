@@ -94,3 +94,19 @@ edição, lint dos arquivos próprios e empacotamento/conferência do pequeno as
 
 Em acompanhamento. Não declarar staging publicada até o CI e o fluxo autorizado de integração
 confirmarem o resultado. Nenhuma publicação em produção foi solicitada nesta tarefa.
+
+### Superfície de regressão e recuperação
+
+O código compartilhado do Studio é consumido por Admin, Comunidade e Kids. As áreas, geração e
+metadados podem afetar projetos JavaScript antigos; os testes de codec incluem projeto sem a
+extensão, e a regressão completa cobre editores, compartilhamento, persistência, aulas e motores
+existentes. A revisão não altera troca de perfil, sincronização de contas nem o protocolo entre
+abas, mas as provas existentes desses fluxos continuam exigidas. A prova nova do editor tenta
+substituir o código guiado e reabre o projeto; o controle correspondente edita/reabre um projeto
+comum. O runtime novo também é exercitado separadamente em todos os motores.
+
+Não há alteração de banco nem regravação de projetos de alunos nesta revisão. Se surgir regressão,
+interromper a promoção e reverter os commits desta revisão por histórico normal, preservando as
+entregas concorrentes. Reverter código não recupera um projeto que já tenha sido salvo incorretamente:
+nesse caso preservar seus registros e usar o procedimento canônico de recuperação, sem sobrescrever
+o trabalho com um exemplo. Esta revisão não migra nem elimina os históricos existentes.

@@ -73,6 +73,7 @@ test('um projeto comum continua editável pela Ponte e conserva a edição ao re
     .poll(async () => JSON.stringify(await readProjectStorageRecord(page, projectFilesKey(id))))
     .toContain('Projeto comum editável')
   await page.reload()
+  await page.getByRole('button', { name: 'script.js' }).first().click()
   await expect(page.locator('.monaco-editor .view-lines').first()).toContainText(
     'Projeto comum editável',
   )
