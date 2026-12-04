@@ -1262,3 +1262,27 @@ export function buildGameTwoDRuntimeApiSource(): string {
 
   return `  // MAP_2D_RUNTIME_SLOT\n  /** @satisfies {GameTwoDRuntimeApi} */\n  window.SZGame2D = {\n  // MAP_2D_API_SLOT\n${properties}\n  };`
 }
+
+/** Capacidade privada do executor Multiplayer; não faz parte de SZGame2D nem dos blocos. */
+export interface GameTwoDConfirmedPose {
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly h: number
+  /** Radianos, como o sprite nativo; a ponte converte o quaternion do kernel. */
+  readonly angle: number
+}
+export interface GameTwoDNativeSpriteBinding {
+  apply(pose: GameTwoDConfirmedPose): void
+  release(): void
+}
+export interface GameTwoDNativePresentation {
+  /** Só aceita o sprite original criado pelo motor nesta geração, nunca uma cópia ou proxy. */
+  bind(sprite: GameTwoDSprite): GameTwoDNativeSpriteBinding
+  /** Revoga os vínculos desta entrega sem destruir os sprites do projeto. */
+  dispose(): void
+}
+/** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */
+export interface GameTwoDNativeHostBootstrap {
+  registerGame2d(presentation: GameTwoDNativePresentation): void
+}
