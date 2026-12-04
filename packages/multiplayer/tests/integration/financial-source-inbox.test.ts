@@ -1542,10 +1542,20 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
     fulfillment: { ...first.fulfillment, stackOnActiveSameOffer: true },
   })
   await third.unit.run(third.input, (scope) => third.apply(scope))
+  // The unit deliberately records at observation +100ms. The wall clock can still precede that
+  // receipt on a fast runner; all readers use the same controlled, already-recorded instant.
+  const readAt = new Date(
+    Math.max(first.clock().getTime(), second.clock().getTime(), third.clock().getTime()),
+  )
+  const beforeRecord = await rig.db.sql`select p.reason from members.entitlements e
+    cross join lateral members.inspect_entitlement_access_projection(e.user_id,e.id,${new Date(third.clock().getTime() - 1).toISOString()}::timestamptz) p
+    where e.user_id=${first.accountId} and e.source_id=${third.source.id}`
+  expect(beforeRecord).toHaveLength(2)
+  expect(beforeRecord.every((p) => p.reason === 'access-observation-unavailable')).toBe(true)
   const future = await rig.db.sql`select e.snapshot,w.*,
-    members.projected_entitlement_access_active(e.user_id,e.id,${new Date().toISOString()}::timestamptz) as active
+    members.projected_entitlement_access_active(e.user_id,e.id,${readAt.toISOString()}::timestamptz) as active
     from members.entitlements e cross join lateral members.projected_entitlement_access_window(
-      e.user_id,e.id,${new Date().toISOString()}::timestamptz) w
+      e.user_id,e.id,${readAt.toISOString()}::timestamptz) w
     where e.user_id=${first.accountId} and e.source_id in (${second.source.id},${third.source.id})
     and e.product_id=${first.fulfillment.items[0]!.productId} order by e.snapshot->>'accessStartsAt'`
   expect(future).toHaveLength(2)
@@ -1559,7 +1569,7 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
     ),
   ).toBe(true)
   const reader = new DrizzleEntitlementAccessReader(connection.db, first.accountId),
-    course = await reader.resolveCourse('studio-0', new Date())
+    course = await reader.resolveCourse('studio-0', readAt)
   expect(course.status).toBe('active')
   if (course.status !== 'active') throw new Error('Actual paid course must remain active')
   expect(course.window).toEqual({
@@ -1573,7 +1583,7 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
     window: { endsAt: '2027-05-29T10:00:00.000Z' },
   })
   const courseHttp = buildApp({
-    now: new Date(),
+    now: readAt,
     courseAccessEntitlements: new DrizzleEntitlementRepository(connection.db),
     courseCardEntitlements: new DrizzleEntitlementRepository(connection.db),
   })
@@ -1597,7 +1607,7 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
   const cards = await cardResponse.json()
   expect(cards.courses).toHaveLength(1)
   expect(cards.courses[0].access.expiresAt).toBe('2028-05-29T10:00:00.000Z')
-  const batch = await reader.resolveCourses(['studio-0', 'studio-0', 'absent-course'], new Date())
+  const batch = await reader.resolveCourses(['studio-0', 'studio-0', 'absent-course'], readAt)
   expect(batch.size).toBe(2)
   const batchedCourse = batch.get('studio-0')
   expect(batchedCourse?.status).toBe('active')
@@ -1608,13 +1618,13 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
     status: 'inactive',
     reason: 'no-course-entitlement',
   })
-  await expect(reader.resolveCourses(['invalid\0slug'], new Date())).rejects.toMatchObject({
+  await expect(reader.resolveCourses(['invalid\0slug'], readAt)).rejects.toMatchObject({
     code: 'ENTITLEMENT_ACCESS_UNAVAILABLE',
   })
   await expect(
     reader.resolveCourses(
       Array.from({ length: 4097 }, (_, index) => `course-${index}`),
-      new Date(),
+      readAt,
     ),
   ).rejects.toMatchObject({ code: 'ENTITLEMENT_ACCESS_UNAVAILABLE' })
 
