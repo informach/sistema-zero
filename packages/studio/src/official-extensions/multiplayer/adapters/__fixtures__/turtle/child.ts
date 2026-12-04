@@ -50,7 +50,11 @@ export function runChildProgram(source: string, renderer: TurtleRenderer): Child
   const pump = (async () => {
     const decoder = new TextDecoder()
     let buffer = ''
-    for await (const chunk of child.stdout) {
+    // Leitor explícito: a lib DOM do tsconfig não declara o ReadableStream como iterável.
+    const reader = child.stdout.getReader()
+    for (;;) {
+      const { done, value: chunk } = await reader.read()
+      if (done) break
       buffer += decoder.decode(chunk, { stream: true })
       let newline = buffer.indexOf('\n')
       while (newline >= 0) {
