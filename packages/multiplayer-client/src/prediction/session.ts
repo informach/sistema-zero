@@ -10,10 +10,11 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { createPublicPrediction } from '@sistemazero/multiplayer-sim/prediction'
+import { planConfirmedEffects } from './effects'
 import { PredictionError } from './error'
 import { HISTORY_TICKS, PredictionHistory } from './history'
 import { interpolate } from './interpolate'
-import { confirmedProjection, effectSerial } from './reconcile'
+import { confirmedProjection } from './reconcile'
 
 export { PredictionError } from './error'
 
@@ -102,34 +103,11 @@ export async function createPredictionSession(
     if (disposed) throw new PredictionError('RULES_INVALID')
   }
   const enqueueEffects = (s: ConfirmedSnapshot) => {
-    const next = { ...serials },
-      pending: KernelEffect[] = []
-    const seen = new Map<string, string>()
-    const ordered = s.effects
-      .map((effect) => ({
-        effect,
-        ...effectSerial(effect, identity.playerSlot, identity.seatEpoch),
-      }))
-      .sort(
-        (a, b) =>
-          a.effect.tick - b.effect.tick ||
-          (a.channel === b.channel ? 0 : a.channel === 'public' ? -1 : 1) ||
-          a.serial - b.serial,
-      )
-    for (const { effect: e, ...key } of ordered) {
-      const encoded = JSON.stringify(e),
-        earlier = seen.get(e.effectId)
-      if (earlier !== undefined && earlier !== encoded)
-        throw new PredictionError('PROTOCOL_MISMATCH')
-      seen.set(e.effectId, encoded)
-      if (key.serial > next[key.channel]) {
-        next[key.channel] = key.serial
-        pending.push(e)
-      }
-    }
+    const planned = planConfirmedEffects(s.effects, identity, serials, s.publicState.tick)
+    const pending = planned.pending.map((entry) => entry.effect)
     if (effects.length + pending.length > limits.maxEffectsPerTick)
       throw new PredictionError('RUNTIME_BUDGET_EXCEEDED')
-    return { next, pending }
+    return { next: planned.next, pending }
   }
   let initialEffects: ReturnType<typeof enqueueEffects>
   try {
