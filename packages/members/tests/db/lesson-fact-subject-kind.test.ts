@@ -304,6 +304,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada ú
         saveLessonVideoPosition(db, profile, lessonId, courseId, seconds, now),
       ),
     )
-    expect([10, 20, 30, 40]).toContain(await readLessonVideoPosition(db, profile, lessonId))
+    const position = await readLessonVideoPosition(db, profile, lessonId)
+    expect(position !== null && [10, 20, 30, 40].includes(position)).toBe(true)
   })
 })
