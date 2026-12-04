@@ -2570,4 +2570,41 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(calls)
     })
   })
+
+  test('FAM24 producer: only the factual monthly base offers pause; recurring library does not', async () => {
+    const { SubscriptionAggregate } = await import(
+      '../../../payments/src/domain/subscription/subscription.aggregate'
+    )
+    const { Money } = await import('../../../payments/src/domain/value-objects/money')
+    const { IdempotencyKey } = await import(
+      '../../../payments/src/domain/value-objects/idempotency-key'
+    )
+    const { isPausableSubscription } = await import(
+      '../../../payments/src/domain/subscription-pause/pause-reminder'
+    )
+    for (const [item, expected] of [
+      [MONTHLY_PLAN, true],
+      [{ ...ANNUAL_LIBRARY, monthly: true }, false],
+    ] as const) {
+      const ctx = setup([item])
+      const result = await ctx.create()
+      const detail = await ctx.store.detail(result.orderId)
+      const charge = ctx.payments.calls.find((call) => call.kind === 'subscription')
+      if (!charge || !detail) throw new Error('No recurring source produced')
+      expect(charge.metadata.familyId).toBe(detail.order.familyId)
+      expect(charge.metadata).not.toHaveProperty('offerId')
+      const sub = SubscriptionAggregate.create({
+        consumerId: 'financial-owner-fam24',
+        amount: Money.fromCents(charge.amountCents),
+        card: { brand: 'visa', last4: '4242' },
+        providerPlanId: 'plan-proof',
+        intervalMonths: 1,
+        idempotencyKey: IdempotencyKey.create(charge.idempotencyKey),
+        metadata: charge.metadata,
+      })
+      sub.registerProviderSubscription(randomUUID())
+      sub.activate()
+      expect(isPausableSubscription(sub)).toBe(expected)
+    }
+  })
 })

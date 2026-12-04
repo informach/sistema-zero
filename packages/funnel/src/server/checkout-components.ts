@@ -532,6 +532,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       const read = readOrderSnapshot(detail.order)
       const metadata = {
         familyOrderId: charge.orderId,
+        familyId: detail.order.familyId,
         chargeId: charge.id,
         // Bônus do embaixador proporcional ao dinheiro elegível da base (proposta Família).
         ...(read.ok ? familyReferralBasisMetadata(read.snapshot, charge.componentIds) : {}),

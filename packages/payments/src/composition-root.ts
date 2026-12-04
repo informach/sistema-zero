@@ -149,6 +149,13 @@ export function createApplication(env: Env): Application {
           hmacSecret: env.PAYMENTS_HMAC_SECRET,
         })
       : null
+  const familyPauseReturn =
+    env.GATEWAY_URL && env.PAYMENTS_HMAC_SECRET
+      ? createFamilyPauseReturnSource({
+          gatewayUrl: env.GATEWAY_URL,
+          hmacSecret: env.PAYMENTS_HMAC_SECRET,
+        })
+      : null
   const recoveryPolicy = new RecoveryPolicyService(recoveryPolicies, () =>
     Boolean(
       recoveryMessaging &&
@@ -507,7 +514,7 @@ export function createApplication(env: Env): Application {
           new SendPauseReminderService(
             pauseReminders,
             subscriptions,
-            subscriptionsMyRead,
+            familyPauseReturn,
             recoveryMessaging,
             env.RECOVERY_ADULT_BILLING_URL,
             logger,
@@ -604,6 +611,7 @@ export function createApplication(env: Env): Application {
     listSubscriptions,
     getAdminSubscription,
     paidOffers: paymentsMyRead,
+    familyFundingFacts: new DrizzleFamilyFundingFactsReader(db),
     getPaymentsStats,
     getDailyPaymentsStats,
     getSubscriptionStats,
@@ -748,5 +756,7 @@ export function createApplication(env: Env): Application {
   }
 }
 
+import { createFamilyPauseReturnSource } from './infrastructure/gateways/family-return.gateway'
 import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'
+import { DrizzleFamilyFundingFactsReader } from './infrastructure/persistence/drizzle/family-funding-facts.repository'

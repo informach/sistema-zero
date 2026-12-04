@@ -35,6 +35,7 @@ import type { RecoveryPolicyService } from '../../application/subscription-recov
 import type { ReviewHistoricalAdmissionService } from '../../application/subscription-recovery/review-historical-admission.service'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
+import type { FamilyFundingFactsReader } from '../../domain/subscription-pause/family-funding-facts.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
 import type { DrizzleCreditApplicationRepository } from '../../infrastructure/persistence/drizzle/credit-application.repository'
@@ -48,6 +49,7 @@ import { adminCreditsRoutes } from './routes/admin-credits.routes'
 import { businessMetricsRoutes } from './routes/business-metrics.routes'
 import { courseCreditsRoutes } from './routes/course-credits.routes'
 import { creditApplicationsRoutes } from './routes/credit-applications.routes'
+import { familyFundingFactsRoutes } from './routes/family-funding-facts.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { metricsRoutes } from './routes/metrics.routes'
@@ -58,6 +60,7 @@ import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  familyFundingFacts?: FamilyFundingFactsReader
   /** Melhoria do admin, Lote 12: leituras de negócio e contas de teste. */
   businessMetrics?: BusinessMetricsService
   /** Lote 12: o motivo que a família escolhe ao cancelar pela conta. */
@@ -335,6 +338,20 @@ export function createServer(deps: HttpDeps) {
         getSubscription: deps.getAdminSubscription,
         ...(deps.paidOffers ? { paidOffers: deps.paidOffers } : {}),
         logger: deps.logger,
+      }),
+    )
+    .use(
+      familyFundingFactsRoutes({
+        internalToken: deps.internalToken,
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        ...(deps.familyFundingFacts ? { reader: deps.familyFundingFacts } : {}),
       }),
     )
     .use(

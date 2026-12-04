@@ -142,37 +142,70 @@ export async function captureFamilyOrderState(
   return row.fingerprint
 }
 
-async function load(
+async function loadMany(
   reader: Pick<Database, 'select'>,
-  orderId: string,
-): Promise<OrderDetail | null> {
-  const [order] = await reader.select().from(familyOrders).where(eq(familyOrders.id, orderId))
-  if (!order) return null
+  orderIds: readonly string[],
+  beforeSql?: () => Promise<void>,
+): Promise<OrderDetail[]> {
+  if (!orderIds.length) return []
+  await beforeSql?.()
+  const orders = await reader
+    .select()
+    .from(familyOrders)
+    .where(inArray(familyOrders.id, [...orderIds]))
+  if (!orders.length) return []
+  await beforeSql?.()
   const components = await reader
     .select()
     .from(purchasedComponents)
-    .where(eq(purchasedComponents.orderId, orderId))
+    .where(inArray(purchasedComponents.orderId, [...orderIds]))
     .orderBy(asc(purchasedComponents.position))
+  await beforeSql?.()
   const charges = await reader
     .select()
     .from(orderCharges)
-    .where(eq(orderCharges.orderId, orderId))
+    .where(inArray(orderCharges.orderId, [...orderIds]))
     .orderBy(asc(orderCharges.id))
+  await beforeSql?.()
   const fundings = await reader
     .select()
     .from(orderFundings)
-    .where(eq(orderFundings.orderId, orderId))
+    .where(inArray(orderFundings.orderId, [...orderIds]))
+  await beforeSql?.()
   const cycles = await reader
     .select()
     .from(orderCycles)
-    .where(eq(orderCycles.orderId, orderId))
+    .where(inArray(orderCycles.orderId, [...orderIds]))
     .orderBy(asc(orderCycles.paidAt))
+  await beforeSql?.()
   const operations = await reader
     .select()
     .from(fulfillmentOperations)
-    .where(eq(fulfillmentOperations.orderId, orderId))
+    .where(inArray(fulfillmentOperations.orderId, [...orderIds]))
     .orderBy(asc(fulfillmentOperations.generation), asc(fulfillmentOperations.componentId))
-  return { order, components, charges, fundings, cycles, operations }
+  return orders.map((order) => ({
+    order,
+    components: components.filter((item) => item.orderId === order.id),
+    charges: charges.filter((item) => item.orderId === order.id),
+    fundings: fundings.filter((item) => item.orderId === order.id),
+    cycles: cycles.filter((item) => item.orderId === order.id),
+    operations: operations.filter((item) => item.orderId === order.id),
+  }))
+}
+
+async function load(
+  reader: Pick<Database, 'select'>,
+  orderId: string,
+  beforeSql?: () => Promise<void>,
+): Promise<OrderDetail | null> {
+  return (await loadMany(reader, [orderId], beforeSql))[0] ?? null
+}
+
+/** Mesmas projeções literais, também disponíveis à leitura privada qualificada. */
+export {
+  familyState as familyOrderStateFingerprint,
+  load as readFamilyOrderDetail,
+  loadMany as readFamilyOrderDetails,
 }
 
 /**

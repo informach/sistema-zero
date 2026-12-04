@@ -1,6 +1,10 @@
-import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
+import { randomUUID } from 'node:crypto'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import type {
+  FamilyPauseReturnEvidence,
+  FamilyPauseReturnSource,
+} from '../../domain/subscription-pause/family-return.port'
 import {
   nextPauseReminderAttempt,
   PAUSE_REMINDER_WAIT_MS,
@@ -27,7 +31,7 @@ export class SendPauseReminderService {
   constructor(
     private readonly reminders: PauseReminderRepository,
     private readonly subscriptions: Pick<SubscriptionRepository, 'findById'>,
-    private readonly myRead: Pick<SubscriptionMyReadRepository, 'listByEmail'>,
+    private readonly familyReturn: FamilyPauseReturnSource | null,
     private readonly messaging: Pick<RecoveryMessagingGateway, 'send'>,
     /** Página da conta da família (a mesma da regularização do público adulto). */
     familyBillingUrl: string,
@@ -41,19 +45,39 @@ export class SendPauseReminderService {
   async process(lease: PauseReminderLease): Promise<PauseReminderOutcome> {
     const { reminder } = lease
     const subscription = await this.subscriptions.findById(reminder.subscriptionId)
-    const email = subscription?.customer?.email ?? null
-    const decision = pauseReminderDecision({
+    let decision = pauseReminderDecision({
       reminder,
       subscription,
-      sameFamilySubscriptions: email ? await this.myRead.listByEmail(email) : [],
     })
+    let evidence: FamilyPauseReturnEvidence | null = null
+    if (decision.kind === 'check_return') {
+      try {
+        if (!this.familyReturn) throw new Error('Fonte ausente.')
+        evidence = await this.familyReturn.read({
+          purpose: 'family_pause_return_v1',
+          operationId: randomUUID(),
+          consumerId: reminder.consumerId,
+          familyId: decision.scope.familyId,
+          sourceOrderId: decision.scope.orderId,
+          sourceSubscriptionId: reminder.subscriptionId,
+        })
+        evidence.assertCurrent()
+        decision = pauseReminderDecision({
+          reminder,
+          subscription,
+          familyReturned: evidence.hasFundedBase,
+        })
+      } catch {
+        decision = { kind: 'wait' }
+      }
+    }
     const log = { subscriptionId: reminder.subscriptionId, consumerId: reminder.consumerId }
     if (decision.kind === 'skip') {
       await this.reminders.markSkipped(lease, decision.reason, this.clock())
       this.logger.info('subscription.pause.reminder_skipped', { ...log, reason: decision.reason })
       return 'SKIPPED'
     }
-    if (decision.kind === 'wait') {
+    if (decision.kind === 'wait' || decision.kind === 'check_return') {
       const now = this.clock()
       await this.reminders.postpone(
         lease,
@@ -65,6 +89,19 @@ export class SendPauseReminderService {
     }
     const customer = subscription?.customer
     if (!customer) throw new ValidationError('Contato da assinatura indisponível')
+    try {
+      if (!evidence) throw new Error('Prova ausente.')
+      evidence.assertCurrent()
+    } catch {
+      const now = this.clock()
+      await this.reminders.postpone(
+        lease,
+        new Date(now.getTime() + PAUSE_REMINDER_WAIT_MS),
+        false,
+        now,
+      )
+      return 'WAITING'
+    }
     try {
       const receipt = await this.messaging.send({
         idempotencyKey: `pause-reminder:${reminder.subscriptionId}`,
