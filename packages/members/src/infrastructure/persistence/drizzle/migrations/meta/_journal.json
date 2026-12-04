@@ -1692,127 +1692,162 @@
     {
       "idx": 241,
       "version": "7",
-      "when": 1796387252058,
-      "tag": "0241_multiplayer_familia_integration",
+      "when": 1796385192750,
+      "tag": "0241_lesson_fact_subject_kind_expand",
       "breakpoints": true
     },
     {
       "idx": 242,
       "version": "7",
-      "when": 1796387254788,
-      "tag": "0242_mp_familia_purchase_contract_immutable",
+      "when": 1796385196939,
+      "tag": "0242_subject_kind_backfill_receipts",
       "breakpoints": true
     },
     {
       "idx": 243,
       "version": "7",
-      "when": 1796387257501,
-      "tag": "0243_mp_familia_financial_source_receipt_guards",
+      "when": 1796385200877,
+      "tag": "0243_lesson_fact_subject_kind_backfill",
       "breakpoints": true
     },
     {
       "idx": 244,
       "version": "7",
-      "when": 1796387260084,
-      "tag": "0244_mp_familia_entitlement_admin_action_guards",
+      "when": 1796388158700,
+      "tag": "0244_lesson_fact_subject_kind_checks",
       "breakpoints": true
     },
     {
       "idx": 245,
       "version": "7",
-      "when": 1796387262714,
-      "tag": "0245_mp_familia_financial_entitlement_writer_fences",
+      "when": 1796388162921,
+      "tag": "0245_course_equivalences_immutable",
       "breakpoints": true
     },
     {
       "idx": 246,
       "version": "7",
-      "when": 1796387265368,
-      "tag": "0246_mp_familia_entitlement_admin_intent_guards",
+      "when": 1796393483640,
+      "tag": "0246_multiplayer_familia_integration",
       "breakpoints": true
     },
     {
       "idx": 247,
       "version": "7",
-      "when": 1796387268010,
-      "tag": "0247_mp_familia_hosting_source_guards",
+      "when": 1796393487325,
+      "tag": "0247_mp_familia_purchase_contract_immutable",
       "breakpoints": true
     },
     {
       "idx": 248,
       "version": "7",
-      "when": 1796387270696,
-      "tag": "0248_mp_familia_entitlement_access_definition_guards",
+      "when": 1796393490954,
+      "tag": "0248_mp_familia_financial_source_receipt_guards",
       "breakpoints": true
     },
     {
       "idx": 249,
       "version": "7",
-      "when": 1796387273478,
-      "tag": "0249_mp_familia_entitlement_access_head_guards",
+      "when": 1796393494504,
+      "tag": "0249_mp_familia_entitlement_admin_action_guards",
       "breakpoints": true
     },
     {
       "idx": 250,
       "version": "7",
-      "when": 1796387276312,
-      "tag": "0250_mp_familia_entitlement_access_visitor_derivation",
+      "when": 1796393497981,
+      "tag": "0250_mp_familia_financial_entitlement_writer_fences",
       "breakpoints": true
     },
     {
       "idx": 251,
       "version": "7",
-      "when": 1796387279092,
-      "tag": "0251_mp_familia_entitlement_access_reconciliation_guards",
+      "when": 1796393501623,
+      "tag": "0251_mp_familia_entitlement_admin_intent_guards",
       "breakpoints": true
     },
     {
       "idx": 252,
       "version": "7",
-      "when": 1796387281848,
-      "tag": "0252_mp_familia_entitlement_access_projection_read",
+      "when": 1796393505140,
+      "tag": "0252_mp_familia_hosting_source_guards",
       "breakpoints": true
     },
     {
       "idx": 253,
       "version": "7",
-      "when": 1796387284636,
-      "tag": "0253_mp_familia_entitlement_access_current_window",
+      "when": 1796393508845,
+      "tag": "0253_mp_familia_entitlement_access_definition_guards",
       "breakpoints": true
     },
     {
       "idx": 254,
       "version": "7",
-      "when": 1796387287429,
-      "tag": "0254_mp_familia_entitlement_resource_access_window",
+      "when": 1796393512523,
+      "tag": "0254_mp_familia_entitlement_access_head_guards",
       "breakpoints": true
     },
     {
       "idx": 255,
       "version": "7",
-      "when": 1796387290388,
-      "tag": "0255_mp_familia_independent_entitlement_authority",
+      "when": 1796393516234,
+      "tag": "0255_mp_familia_entitlement_access_visitor_derivation",
       "breakpoints": true
     },
     {
       "idx": 256,
       "version": "7",
-      "when": 1796387293233,
-      "tag": "0256_mp_familia_entitlement_access_point",
+      "when": 1796393520114,
+      "tag": "0256_mp_familia_entitlement_access_reconciliation_guards",
       "breakpoints": true
     },
     {
       "idx": 257,
       "version": "7",
-      "when": 1796387296118,
-      "tag": "0257_mp_familia_financial_notification_identity",
+      "when": 1796393523809,
+      "tag": "0257_mp_familia_entitlement_access_projection_read",
       "breakpoints": true
     },
     {
       "idx": 258,
       "version": "7",
-      "when": 1796387299066,
-      "tag": "0258_mp_entitlement_access_parameter_plans",
+      "when": 1796393527555,
+      "tag": "0258_mp_familia_entitlement_access_current_window",
+      "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1796393531408,
+      "tag": "0259_mp_familia_entitlement_resource_access_window",
+      "breakpoints": true
+    },
+    {
+      "idx": 260,
+      "version": "7",
+      "when": 1796393535268,
+      "tag": "0260_mp_familia_independent_entitlement_authority",
+      "breakpoints": true
+    },
+    {
+      "idx": 261,
+      "version": "7",
+      "when": 1796393539185,
+      "tag": "0261_mp_familia_entitlement_access_point",
+      "breakpoints": true
+    },
+    {
+      "idx": 262,
+      "version": "7",
+      "when": 1796393543037,
+      "tag": "0262_mp_familia_financial_notification_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 263,
+      "version": "7",
+      "when": 1796393546957,
+      "tag": "0263_mp_entitlement_access_parameter_plans",
       "breakpoints": true
     }
   ]

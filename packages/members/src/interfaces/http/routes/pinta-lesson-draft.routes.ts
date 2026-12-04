@@ -8,6 +8,7 @@ import {
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
+  resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
 import type { CreationsRoutesDeps } from './creations.routes'
@@ -38,6 +39,7 @@ export function pintaLessonDraftRoutes(deps: CreationsRoutesDeps) {
           {
             userId: resolveUserId(headers),
             accountId: resolveAccountId(headers),
+            subjectKind: resolveLearnerSubjectKind(headers),
             privileged: isPrivilegedActor(headers),
           },
           params.blockId,
@@ -61,7 +63,12 @@ export function pintaLessonDraftRoutes(deps: CreationsRoutesDeps) {
         const proof = PintaLessonDraftSealProofSchema.safeParse(body.proof)
         if (!proof.success) throw new ValidationError('Confirmação privada inválida.')
         return select(proof.data.ticket.audience).commit(
-          body.actor,
+          {
+            ...body.actor,
+            // Jornada única: o selo é emitido para um público, que é o namespace do sujeito.
+            subjectKind:
+              proof.data.ticket.audience === 'kids' ? 'learner_profile' : 'adult_account',
+          },
           params.blockId,
           proof.data,
           request.signal,

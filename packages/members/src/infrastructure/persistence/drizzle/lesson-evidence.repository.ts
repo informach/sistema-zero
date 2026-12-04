@@ -82,6 +82,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .from(lessonEvidence)
         .where(
           and(
+            eq(lessonEvidence.subjectKind, 'learner_profile'),
             eq(lessonEvidence.userId, input.profileId),
             inArray(lessonEvidence.lessonId, lessonIds),
             eq(lessonEvidence.kind, 'section_project'),
@@ -96,6 +97,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .from(lessonCompletions)
         .where(
           and(
+            eq(lessonCompletions.subjectKind, 'learner_profile'),
             eq(lessonCompletions.userId, input.profileId),
             inArray(lessonCompletions.lessonId, lessonIds),
             gte(lessonCompletions.completedAt, input.since),
@@ -114,6 +116,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
             .from(quizAttempts)
             .where(
               and(
+                eq(quizAttempts.subjectKind, 'learner_profile'),
                 eq(quizAttempts.userId, input.profileId),
                 inArray(quizAttempts.blockId, blockIds),
                 gte(quizAttempts.createdAt, input.since),
@@ -231,6 +234,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .from(lessonCompletions)
         .where(
           and(
+            eq(lessonCompletions.subjectKind, 'learner_profile'),
             inArray(lessonCompletions.userId, profileIds),
             inArray(lessonCompletions.lessonId, lessonIds),
             lte(lessonCompletions.completedAt, until),
@@ -247,6 +251,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .from(lessonEvidence)
         .where(
           and(
+            eq(lessonEvidence.subjectKind, 'learner_profile'),
             inArray(lessonEvidence.userId, profileIds),
             inArray(lessonEvidence.lessonId, lessonIds),
             eq(lessonEvidence.kind, 'section_project'),
@@ -271,6 +276,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
             .from(quizAttempts)
             .where(
               and(
+                eq(quizAttempts.subjectKind, 'learner_profile'),
                 inArray(quizAttempts.userId, profileIds),
                 inArray(quizAttempts.blockId, [...input.quizBlockIds]),
                 lte(quizAttempts.createdAt, until),
@@ -283,6 +289,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .from(lessonNavigation)
         .where(
           and(
+            eq(lessonNavigation.subjectKind, 'learner_profile'),
             inArray(lessonNavigation.userId, profileIds),
             inArray(lessonNavigation.lessonId, lessonIds),
           ),
@@ -316,6 +323,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
                  then e.payload -> 'results' else '[]'::jsonb end as results
           from members.lesson_evidence e
          where e.user_id in (${uuidList(profileIds)})
+           and e.subject_kind = 'learner_profile'
            and e.lesson_id in (${uuidList(lessonIds)})
            and e.kind = 'section_project'
            and e.section_id is not null

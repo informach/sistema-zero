@@ -9,6 +9,7 @@ import type {
   StudioSubmissionWriteResult,
 } from '../../../domain/ports/studio-submission-repository.port'
 import type { Database } from './db'
+import type { LessonFactOwner } from './learning-subject-coordinates'
 import { galleryCopyAttempts, lessonBlocks, lessonEvidence, studioSubmissions } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -51,6 +52,7 @@ export async function writeStudioSubmission(
     .from(studioSubmissions)
     .where(
       and(
+        eq(studioSubmissions.subjectKind, submission.subjectKind),
         eq(studioSubmissions.userId, submission.userId),
         eq(studioSubmissions.blockId, submission.blockId),
       ),
@@ -69,6 +71,7 @@ export async function writeStudioSubmission(
       .from(lessonEvidence)
       .where(
         and(
+          eq(lessonEvidence.subjectKind, submission.subjectKind),
           eq(lessonEvidence.userId, submission.userId),
           eq(lessonEvidence.blockId, submission.blockId),
           sql`${lessonEvidence.payload}->'project'->>'requestId' = ${options.galleryRequestId}`,
@@ -87,6 +90,7 @@ export async function writeStudioSubmission(
       .where(
         and(
           eq(galleryCopyAttempts.generation, submission.project.copyGeneration),
+          eq(galleryCopyAttempts.subjectKind, submission.subjectKind),
           eq(galleryCopyAttempts.userId, submission.userId),
           eq(galleryCopyAttempts.accountId, submission.accountId),
           eq(galleryCopyAttempts.blockId, submission.blockId),
@@ -114,6 +118,7 @@ export async function writeStudioSubmission(
       .values({
         id: evidence.id,
         userId: submission.userId,
+        subjectKind: submission.subjectKind,
         accountId: submission.accountId,
         lessonId: block.lessonId,
         blockId: block.id,
@@ -150,7 +155,8 @@ export async function writeStudioSubmission(
 /** No payload or historical owner IDs are needed by the section gate. */
 export async function readSubmissionStates(
   store: Pick<Database, 'select'>,
-  userId: string,
+  /** Sem `subjectKind`, lê as do UUID inteiro (caminhos antigos e leituras da equipe). */
+  owner: { userId: string; subjectKind?: LessonFactOwner['subjectKind'] },
   scope: { kind: 'lesson'; lessonId: string } | { kind: 'blocks'; blockIds: string[] },
 ): Promise<Map<string, StudioSubmissionState>> {
   if (scope.kind === 'blocks' && scope.blockIds.length === 0) return new Map()
@@ -164,7 +170,8 @@ export async function readSubmissionStates(
     .from(studioSubmissions)
     .where(
       and(
-        eq(studioSubmissions.userId, userId),
+        owner.subjectKind ? eq(studioSubmissions.subjectKind, owner.subjectKind) : undefined,
+        eq(studioSubmissions.userId, owner.userId),
         scope.kind === 'lesson'
           ? eq(studioSubmissions.lessonId, scope.lessonId)
           : inArray(studioSubmissions.blockId, scope.blockIds),
@@ -184,7 +191,8 @@ export async function readSubmissionStates(
 /** Canonical execution supplies lesson scope; legacy reporting keeps its original query. */
 export async function readSubmissionDetail(
   store: Pick<Database, 'select'>,
-  userId: string,
+  /** Sem `subjectKind`, lê as do UUID inteiro (caminhos antigos e leituras da equipe). */
+  owner: { userId: string; subjectKind?: LessonFactOwner['subjectKind'] },
   blockId: string,
   scope: { kind: 'lesson'; lessonId: string } | { kind: 'legacy' },
 ): Promise<StudioSubmissionDetail | null> {
@@ -203,7 +211,8 @@ export async function readSubmissionDetail(
     .from(studioSubmissions)
     .where(
       and(
-        eq(studioSubmissions.userId, userId),
+        owner.subjectKind ? eq(studioSubmissions.subjectKind, owner.subjectKind) : undefined,
+        eq(studioSubmissions.userId, owner.userId),
         eq(studioSubmissions.blockId, blockId),
         scope.kind === 'lesson' ? eq(studioSubmissions.lessonId, scope.lessonId) : undefined,
       ),

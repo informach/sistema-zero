@@ -44,13 +44,13 @@ export async function readLearningReportSubjects(
   ] as const
   const candidates = tables.map(
     (table) =>
-      sql`select ${table.lessonId} as lesson_id from ${table} where ${eq(table.userId, owner.userId)}`,
+      sql`select ${table.lessonId} as lesson_id from ${table} where ${eq(table.userId, owner.userId)} and ${eq(table.subjectKind, owner.subjectKind)}`,
   )
   candidates.push(
-    sql`select ${lessonBlocks.lessonId} as lesson_id from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${eq(galleryCopyAttempts.userId, owner.userId)}`,
+    sql`select ${lessonBlocks.lessonId} as lesson_id from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${eq(galleryCopyAttempts.userId, owner.userId)} and ${eq(galleryCopyAttempts.subjectKind, owner.subjectKind)}`,
   )
   candidates.push(
-    sql`select ${studioLessonBaselines.lessonId} as lesson_id from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)}`,
+    sql`select ${studioLessonBaselines.lessonId} as lesson_id from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${eq(studioLessonBindings.subjectKind, owner.subjectKind)}`,
   )
   await beforeSql()
   const rows = await tx.execute<{

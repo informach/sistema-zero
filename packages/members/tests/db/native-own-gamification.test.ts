@@ -235,6 +235,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         db().insert(lessonCompletions).values({
           id: randomUUID(),
           userId: s.profileId,
+          subjectKind: 'learner_profile',
           courseId,
           lessonId,
           completedAt: clock(),

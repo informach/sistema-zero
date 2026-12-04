@@ -63,6 +63,7 @@ export async function seedStaffLearningSubmission(
   await db.insert(studioSubmissions).values({
     id: submissionId,
     userId: profileId,
+    subjectKind: 'learner_profile',
     accountId: creator,
     courseId,
     lessonId,

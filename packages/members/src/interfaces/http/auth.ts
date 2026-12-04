@@ -192,6 +192,17 @@ export function assertInternalCaller(
   }
 }
 
+/**
+ * Tipo do dono dos fatos de aula (Jornada única). O gateway só injeta `x-auth-account-id` em
+ * sessão de PERFIL (claim `pfl`); sem ele, o `x-auth-user-id` é a própria conta adulta. Não
+ * compara ids: perfil antigo com o mesmo UUID da conta continua sendo perfil.
+ */
+export function resolveLearnerSubjectKind(
+  headers: Record<string, string | undefined>,
+): 'learner_profile' | 'adult_account' {
+  return headers['x-auth-account-id']?.trim() ? 'learner_profile' : 'adult_account'
+}
+
 /** Adult learners are authenticated accounts, never Kids student or parental sessions. */
 export function resolveAdultLearnerId(headers: Record<string, string | undefined>): string {
   const id = resolveUserId(headers)

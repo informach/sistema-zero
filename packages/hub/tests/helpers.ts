@@ -23,10 +23,12 @@ import { ReadCommunityService } from '../src/application/read-community/read-com
 import { ReadStateService } from '../src/application/read-state/read-state.service'
 import { DeliverStudioCleanupsService } from '../src/application/showcase/deliver-studio-cleanups.service'
 import { DeliverStudioReservationCleanupsService } from '../src/application/showcase/deliver-studio-reservation-cleanups.service'
+import { FamilyShowcaseService } from '../src/application/showcase/family-showcase.service'
 import { GetShowcaseDeliveryService } from '../src/application/showcase/get-showcase-delivery.service'
 import { ShowcaseService } from '../src/application/showcase/showcase.service'
 import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
+import type { FamilyShowcaseRosterSource } from '../src/domain/ports/family-showcase-roster-source.port'
 import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
@@ -87,6 +89,8 @@ export function buildApp(
     publicationConsent?: PublicationConsentSource
     /** Dublê do apelido público adulto do Auth (proposta Família). */
     adultNicknames?: FakeAdultPublicIdentities
+    /** Dublê do roster da família do Auth (Mural "Da minha família"); ausente = não composto. */
+    familyRoster?: FamilyShowcaseRosterSource
   } = {},
 ) {
   const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
@@ -258,6 +262,15 @@ export function buildApp(
       ),
       delivery: new GetShowcaseDeliveryService({ findStatus: async () => 'none' }),
       showcase: showcaseService(),
+      internalToken,
+    },
+    familyShowcase: {
+      service: new FamilyShowcaseService({
+        roster: opts.familyRoster,
+        threads: threadRepo,
+        adultNames,
+        members,
+      }),
       internalToken,
     },
     admin: {

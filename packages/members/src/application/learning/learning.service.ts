@@ -26,6 +26,7 @@ import {
   sceneStartOf,
 } from '../../domain/learning/activity-preparation'
 import { LearningConflictError, LearningGateError } from '../../domain/learning/learning.errors'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
@@ -38,6 +39,8 @@ import type { SectionProgressionService } from './section-progression.service'
 export interface LearningActor extends LearningOwner {
   privileged: boolean
 }
+/** Quem chama este serviço: o tipo do sujeito sai do curso da aula (ver `requireLesson`). */
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'>
 export class LearningService {
   constructor(
     private readonly repository: LearningRepository,
@@ -51,7 +54,12 @@ export class LearningService {
     readonly gate: LessonSectionGate,
   ) {}
 
-  private async requireLesson(actor: LearningActor, lessonId: string, signal?: AbortSignal) {
+  /**
+   * A aula autorizada e o dono dos fatos dela. Caminho antigo: o tipo do sujeito sai do curso
+   * (`legacyLessonFactKind`), como nos outros serviços antigos e no preenchimento da 0243; o
+   * cabeçalho da sessão não decide (a prévia da equipe numa aula Kids grava como antes).
+   */
+  private async requireLesson(actor: LearningServiceActor, lessonId: string, signal?: AbortSignal) {
     const owned = <Value>(operation: () => Promise<Value>) =>
       signal ? awaitWithSignal(operation, signal) : operation()
     const lesson = await owned(() => this.courses.findLessonWithContent(lessonId))
@@ -77,7 +85,13 @@ export class LearningService {
       },
       actor.privileged,
     )
-    return lesson
+    const owner: LearningActor = {
+      userId: actor.userId,
+      accountId: actor.accountId,
+      privileged: actor.privileged,
+      subjectKind: legacyLessonFactKind(course),
+    }
+    return { lesson, owner }
   }
 
   async structure(lesson: LessonWithContent) {
@@ -113,20 +127,20 @@ export class LearningService {
     }
   }
   async navigation(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
     opening = false,
   ) {
-    const lesson = await this.requireLesson(actor, lessonId)
+    const { lesson, owner } = await this.requireLesson(actor, lessonId)
     // Avançar é o momento em que as partes "envio em dia" ANTES do destino são gravadas (o player
     // manda o rascunho para a conta logo antes). Ver `SectionSettle`.
     await this.gate.assertSection(subject, lesson, sectionId, { settle: { before: sectionId } })
     const structure = playbackLessonStructure(lesson, await this.structure(lesson))
     if (!structure.sections.some((s) => s.id === sectionId))
       throw new LessonNotFoundError('Seção não encontrada')
-    await this.repository.saveNavigation(actor, lessonId, sectionId, { opening })
+    await this.repository.saveNavigation(owner, lessonId, sectionId, { opening })
     return { ok: true }
   }
   /**
@@ -134,12 +148,12 @@ export class LearningService {
    * contexto que acompanha a dúvida. O roteamento da P1-14 decide o destino a partir daqui.
    */
   async helpOrigin(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
   ) {
-    const lesson = await this.requireLesson(actor, lessonId)
+    const { lesson } = await this.requireLesson(actor, lessonId)
     const progress = await this.gate.assertSection(subject, lesson, sectionId)
     const section = playbackLessonStructure(lesson, await this.structure(lesson)).sections.find(
       (s) => s.id === sectionId,
@@ -169,7 +183,7 @@ export class LearningService {
    * o pedido dela passa pelo roteamento (`/members/help-requests`, P1-14), que decide o destino.
    */
   async help(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -202,20 +216,20 @@ export class LearningService {
     return { threadId }
   }
   async save(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
     input: LearningProgressInput,
   ) {
-    const lesson = await this.requireLesson(actor, lessonId)
+    const { lesson, owner } = await this.requireLesson(actor, lessonId)
     await this.gate.assertBlock(subject, lesson, blockId)
     const block = lesson.blocks.find((item) => item.id === blockId)
     const structure =
       block?.kind === 'ebook' ? playbackLessonStructure(lesson, await this.structure(lesson)) : null
     const saved =
       block?.content.kind === 'interactive' && sceneStartOf(block.content)
-        ? (await this.repository.getProgress(actor, lessonId)).blocks.find(
+        ? (await this.repository.getProgress(owner, lessonId)).blocks.find(
             (item) => item.blockId === blockId && item.revision === input.revision,
           )
         : undefined
@@ -226,7 +240,7 @@ export class LearningService {
     })
     if (prepared.state === 'replayed') return prepared.progress
     return this.repository.saveProgress({
-      ...actor,
+      ...owner,
       lessonId,
       expectedExperienceSequence: prepared.expectedExperienceSequence,
       progress: prepared.progress,
@@ -234,37 +248,37 @@ export class LearningService {
   }
 
   async attempt(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
     input: Omit<LearningProgressInput, 'positionSeconds'> & { id: string },
   ) {
-    const lesson = await this.requireLesson(actor, lessonId)
+    const { lesson, owner } = await this.requireLesson(actor, lessonId)
     await this.gate.assertBlock(subject, lesson, blockId)
     const block = lesson.blocks.find((item) => item.id === blockId)
-    const existing = await this.repository.findAttempt(actor, input.id)
+    const existing = await this.repository.findAttempt(owner, input.id)
     const saved =
       !existing && block?.content.kind === 'interactive' && sceneStartOf(block.content)
-        ? (await this.repository.getProgress(actor, lessonId)).blocks.find(
+        ? (await this.repository.getProgress(owner, lessonId)).blocks.find(
             (item) => item.blockId === blockId && item.revision === input.revision,
           )
         : undefined
     const attempt = prepareLearningAttempt(block, input, { existing, saved, at: this.clock() })
-    const progress = await this.repository.recordAttempt(actor, lessonId, attempt)
-    const recorded = await this.repository.findAttempt(actor, input.id)
+    const progress = await this.repository.recordAttempt(owner, lessonId, attempt)
+    const recorded = await this.repository.findAttempt(owner, input.id)
     if (!recorded) throw new LearningConflictError()
     return { attempt: recorded, progress, sectionProgress: await this.gate.read(subject, lesson) }
   }
   /** Ação da plataforma pelo caminho nativo; o `operationId` do cliente é o nonce (021/001). */
   async checkAction(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
     command: { revision: string; operationId: string },
   ) {
-    const lesson = await this.requireLesson(actor, lessonId)
+    const { lesson } = await this.requireLesson(actor, lessonId)
     return this.gate.checkAction(subject, lesson, {
       id: command.operationId,
       sectionId,
@@ -273,7 +287,7 @@ export class LearningService {
   }
   /** O executor liga o contêiner da criança quando ela abre a parte (23/11/2026). */
   async warmProjectCheck(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -285,12 +299,12 @@ export class LearningService {
       accountId: actor.accountId,
       privileged: actor.privileged,
     }
-    const lesson = await this.requireLesson(capturedActor, lessonId, signal)
+    const { lesson, owner } = await this.requireLesson(capturedActor, lessonId, signal)
     await this.gate.assertSection(subject, lesson, sectionId, { signal })
-    return this.sections.warmProjectCheck(capturedActor, lesson, sectionId, revision)
+    return this.sections.warmProjectCheck(owner, lesson, sectionId, revision)
   }
   async checkProject(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     lessonId: string,
     sectionId: string,
     revision: string,
@@ -315,19 +329,19 @@ export class LearningService {
     const liveContext = options.liveContext
       ? SectionProjectLiveContextSchema.parse(options.liveContext)
       : undefined
-    const lesson = await this.requireLesson(capturedActor, lessonId, signal)
+    const { lesson, owner } = await this.requireLesson(capturedActor, lessonId, signal)
     const course = await awaitWithSignal(() => this.courses.findCourseById(lesson.courseId), signal)
     if (!course) throw new LessonNotFoundError()
     return awaitWithSignal(
       () =>
-        this.sections.checkProject(capturedActor, lesson, sectionId, revision, capturedProject, {
+        this.sections.checkProject(owner, lesson, sectionId, revision, capturedProject, {
           signal,
           audience: course.audience,
           learner: course.learner,
           privileged: capturedActor.privileged,
           liveContext,
-          authorizeLesson: (authorizationSignal) =>
-            this.requireLesson(capturedActor, lessonId, authorizationSignal),
+          authorizeLesson: async (authorizationSignal) =>
+            (await this.requireLesson(capturedActor, lessonId, authorizationSignal)).lesson,
         }),
       signal,
     )

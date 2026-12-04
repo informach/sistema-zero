@@ -137,13 +137,13 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
     await conn.sql`insert into members.lessons (id, module_id, course_id, slug, title, sort_order, created_at, updated_at)
       values (${retiredModuleLesson}, ${retiredModule}, ${courseId}, 'aula-retirada', 'Retirada', 0, now(), now())`
     for (const lesson of [retired, retiredModuleLesson]) {
-      await conn.sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
-        values (${account}, ${account}, ${lesson}, ${randomUUID()}, now())`
-      await conn.sql`insert into members.lesson_progress (id, user_id, lesson_id, course_id, updated_at)
-        values (${randomUUID()}, ${account}, ${lesson}, ${courseId}, now())`
+      await conn.sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at, subject_kind)
+        values (${account}, ${account}, ${lesson}, ${randomUUID()}, now(), 'adult_account')`
+      await conn.sql`insert into members.lesson_progress (id, user_id, lesson_id, course_id, updated_at, subject_kind)
+        values (${randomUUID()}, ${account}, ${lesson}, ${courseId}, now(), 'adult_account')`
     }
-    await conn.sql`insert into members.lesson_completions (id, user_id, course_id, lesson_id, completed_at)
-      values (${randomUUID()}, ${finishedAccount}, ${courseId}, ${active}, now())`
+    await conn.sql`insert into members.lesson_completions (id, user_id, course_id, lesson_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${finishedAccount}, ${courseId}, ${active}, now(), 'adult_account')`
 
     const progress = await loadCourseAccountProgress(conn.db, slug, [account, finishedAccount])
     expect(progress?.lessonCount).toBe(1)
@@ -183,8 +183,8 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
     `
     for (const lessonId of lessonIds) {
       await conn.sql`
-        insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-        values (${randomUUID()}, ${wrongProfileId}, ${lessonId}, ${courseId}, now())
+        insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+        values (${randomUUID()}, ${wrongProfileId}, ${lessonId}, ${courseId}, now(), 'learner_profile')
         on conflict do nothing
       `
     }
@@ -208,13 +208,13 @@ describe.skipIf(!testDatabaseUrl)('DrizzleChallengeLifecycleRepository no Postgr
 
     // `lesson_navigation.account_id` prova a posse do perfil correto.
     await conn.sql`
-      insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
-      values (${correctProfileId}, ${accountId}, ${firstLessonId}, ${randomUUID()}, now())
+      insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at, subject_kind)
+      values (${correctProfileId}, ${accountId}, ${firstLessonId}, ${randomUUID()}, now(), 'learner_profile')
       on conflict do nothing
     `
     await conn.sql`
-      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-      values (${randomUUID()}, ${correctProfileId}, ${firstLessonId}, ${courseId}, now())
+      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${correctProfileId}, ${firstLessonId}, ${courseId}, now(), 'learner_profile')
       on conflict do nothing
     `
     const attributed = await meusCandidatos()

@@ -132,6 +132,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
       {
         id: randomUUID(),
         userId: both,
+        subjectKind: 'learner_profile',
         lessonId: vilao.lessonId,
         courseId: vilao.id,
         updatedAt: now,
@@ -139,6 +140,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
       {
         id: randomUUID(),
         userId: other,
+        subjectKind: 'learner_profile',
         lessonId: vilao.lessonId,
         courseId: vilao.id,
         updatedAt: now,
@@ -147,6 +149,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
     await db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: both,
+      subjectKind: 'learner_profile',
       lessonId: telas.lessonId,
       courseId: telas.id,
       completedAt: now,
@@ -221,6 +224,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
       {
         id: randomUUID(),
         userId: shared,
+        subjectKind: 'learner_profile',
         lessonId: first.lessonId,
         courseId: first.id,
         updatedAt: now,
@@ -228,6 +232,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
       {
         id: randomUUID(),
         userId: shared,
+        subjectKind: 'learner_profile',
         lessonId: second.lessonId,
         courseId: second.id,
         updatedAt: now,
@@ -256,6 +261,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
     await db.insert(lessonProgress).values({
       id: randomUUID(),
       userId: randomUUID(),
+      subjectKind: 'learner_profile',
       lessonId: first.lessonId,
       courseId: first.id,
       updatedAt: now,

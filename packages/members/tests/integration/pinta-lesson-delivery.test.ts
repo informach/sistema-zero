@@ -290,7 +290,12 @@ test('conta, perfil, público, revisão e formato exatos antes de reservar qualq
     }
     Object.assign(row, original)
     await expect(
-      f.service.prepare({ ...f.owner, userId: f.sibling }, f.lessonId, f.blockId, f.input),
+      f.service.prepare(
+        { ...f.owner, userId: f.sibling, subjectKind: 'learner_profile' as const },
+        f.lessonId,
+        f.blockId,
+        f.input,
+      ),
     ).rejects.toThrow()
     await expect(
       f.service.prepare(f.owner, f.lessonId, f.blockId, { ...f.input, sourceRevision: 2 }),

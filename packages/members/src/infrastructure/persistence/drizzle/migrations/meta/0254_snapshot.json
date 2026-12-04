@@ -1,6 +1,6 @@
 {
-  "id": "cbc9a833-c68f-40e7-9a50-be9d7b1a8c79",
-  "prevId": "e13ff653-e120-424e-b79f-b75a4e74d9ac",
+  "id": "0d4dc0f2-1dc3-4d02-98bd-34db9de88b76",
+  "prevId": "7cc2b4e1-045a-4133-95c1-ff110b9a9032",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -8520,6 +8520,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "course_id": {
           "name": "course_id",
           "type": "uuid",
@@ -8599,7 +8605,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "course_ratings_subject_kind_check": {
+          "name": "course_ratings_subject_kind_check",
+          "value": "\"members\".\"course_ratings\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.courses": {
@@ -14002,6 +14013,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "block_id": {
           "name": "block_id",
           "type": "uuid",
@@ -14119,7 +14136,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "gallery_copy_attempts_subject_kind_check": {
+          "name": "gallery_copy_attempts_subject_kind_check",
+          "value": "\"members\".\"gallery_copy_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.gamification_profiles": {
@@ -16633,6 +16655,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -16721,7 +16749,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "learning_attempts_subject_kind_check": {
+          "name": "learning_attempts_subject_kind_check",
+          "value": "\"members\".\"learning_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.learning_conversation_messages": {
@@ -19594,6 +19627,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -19722,7 +19761,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_block_progress_subject_kind_check": {
+          "name": "lesson_block_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_block_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_blocks": {
@@ -19837,6 +19881,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "lesson_id": {
           "name": "lesson_id",
           "type": "uuid",
@@ -19904,7 +19954,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_completions_subject_kind_check": {
+          "name": "lesson_completions_subject_kind_check",
+          "value": "\"members\".\"lesson_completions\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_creation_intents": {
@@ -20311,6 +20366,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -20393,7 +20454,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_evidence_subject_kind_check": {
+          "name": "lesson_evidence_subject_kind_check",
+          "value": "\"members\".\"lesson_evidence\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_material_downloads": {
@@ -20423,6 +20489,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "first_at": {
           "name": "first_at",
@@ -20496,6 +20568,10 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
+        "lesson_material_downloads_subject_kind_check": {
+          "name": "lesson_material_downloads_subject_kind_check",
+          "value": "\"members\".\"lesson_material_downloads\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        },
         "lesson_material_downloads_count_check": {
           "name": "lesson_material_downloads_count_check",
           "value": "\"members\".\"lesson_material_downloads\".\"downloads\" >= 1"
@@ -20512,6 +20588,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -20582,7 +20664,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_navigation_subject_kind_check": {
+          "name": "lesson_navigation_subject_kind_check",
+          "value": "\"members\".\"lesson_navigation\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_progress": {
@@ -20600,6 +20687,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -20710,7 +20803,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_progress_subject_kind_check": {
+          "name": "lesson_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_question_group_messages": {
@@ -20996,6 +21094,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -21085,7 +21189,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_section_progress_subject_kind_check": {
+          "name": "lesson_section_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_section_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_set_items": {
@@ -26698,6 +26807,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "lesson_id": {
           "name": "lesson_id",
           "type": "uuid",
@@ -26817,7 +26932,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "quiz_attempts_subject_kind_check": {
+          "name": "quiz_attempts_subject_kind_check",
+          "value": "\"members\".\"quiz_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.renewal_reminders_sent": {
@@ -30289,6 +30409,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -30408,7 +30534,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "studio_lesson_bindings_subject_kind_check": {
+          "name": "studio_lesson_bindings_subject_kind_check",
+          "value": "\"members\".\"studio_lesson_bindings\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.studio_publication_bindings": {
@@ -30798,6 +30929,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -30993,7 +31130,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "studio_submissions_subject_kind_check": {
+          "name": "studio_submissions_subject_kind_check",
+          "value": "\"members\".\"studio_submissions\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.subject_domain_origins": {
@@ -31384,6 +31526,53 @@
           "value": "\"members\".\"subject_domain_review_receipts\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"review_scope_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_review_receipts\".\"before_snapshot_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"after_snapshot_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"disposition_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_review_receipts\".\"authority_frame_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"record_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"receipt_hash\"=encode(sha256(convert_to(concat_ws(chr(10),'subject-domain-review-v1', \"members\".\"subject_domain_review_receipts\".\"receipt_ref\"::text, \"members\".\"subject_domain_review_receipts\".\"subject_kind\", \"members\".\"subject_domain_review_receipts\".\"subject_id\"::text, \"members\".\"subject_domain_review_receipts\".\"creator_account_snapshot_id\"::text, to_char(\"members\".\"subject_domain_review_receipts\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"'), \"members\".\"subject_domain_review_receipts\".\"domain\", \"members\".\"subject_domain_review_receipts\".\"operation_id\"::text, \"members\".\"subject_domain_review_receipts\".\"request_hash\", \"members\".\"subject_domain_review_receipts\".\"review_scope_hash\", \"members\".\"subject_domain_review_receipts\".\"before_snapshot_hash\", \"members\".\"subject_domain_review_receipts\".\"after_snapshot_hash\", \"members\".\"subject_domain_review_receipts\".\"disposition_hash\", \"members\".\"subject_domain_review_receipts\".\"disposition\", \"members\".\"subject_domain_review_receipts\".\"operator_account_id\"::text, \"members\".\"subject_domain_review_receipts\".\"authority_frame_sha256\", \"members\".\"subject_domain_review_receipts\".\"record_hash\", to_char(\"members\".\"subject_domain_review_receipts\".\"accepted_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex')"
         }
       },
+      "isRLSEnabled": false
+    },
+    "members.subject_kind_backfill_receipts": {
+      "name": "subject_kind_backfill_receipts",
+      "schema": "members",
+      "columns": {
+        "table_name": {
+          "name": "table_name",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "by_binding": {
+          "name": "by_binding",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "by_course": {
+          "name": "by_course",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "by_orphan_default": {
+          "name": "by_orphan_default",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.system_team_broadcast_recipients": {

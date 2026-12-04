@@ -120,7 +120,7 @@ describe('section gates across HTTP and persistence', () => {
     course.audience = 'kids'
     course.learner = 'parents'
     await ctx.learningRepository.saveNavigation(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
       first.id,
     )
@@ -472,7 +472,7 @@ describe('section gates across HTTP and persistence', () => {
       sectionId: ctx.sections[0]?.id,
     })
     const saved = await ctx.learningRepository.getSectionProgress(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
     )
     expect(saved.filter((s) => s.completedAt)).toHaveLength(1)
@@ -491,7 +491,7 @@ describe('section gates across HTTP and persistence', () => {
   test('an old saved position cannot unlock a future section and profiles do not share evidence', async () => {
     const ctx = setup()
     await ctx.learningRepository.saveNavigation(
-      { userId: USER, accountId: USER },
+      { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
       ctx.lessonId,
       ctx.sections[2]!.id,
     )
@@ -506,13 +506,19 @@ describe('section gates across HTTP and persistence', () => {
   })
   test('completed legacy lessons remain reviewable without manufacturing section records', async () => {
     const ctx = setup()
-    await ctx.progress.markComplete(USER, ctx.lessonId, ctx.course.courseId, new Date())
+    await ctx.progress.markComplete(
+      USER,
+      ctx.lessonId,
+      ctx.course.courseId,
+      new Date(),
+      'adult_account',
+    )
     const view = await json(ctx.read())
     expect(view.sectionProgress.percent).toBe(100)
     expect(view.blocks).toHaveLength(3)
     expect(
       await ctx.learningRepository.getSectionProgress(
-        { userId: USER, accountId: USER },
+        { userId: USER, subjectKind: 'adult_account' as const, accountId: USER },
         ctx.lessonId,
       ),
     ).toHaveLength(0)

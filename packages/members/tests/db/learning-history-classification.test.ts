@@ -169,28 +169,33 @@ async function allFacts(
 ) {
   const sql = current().sql,
     { courseId, lessonId, blockId, baselineId } = target
-  await sql`insert into members.lesson_section_progress (user_id, account_id, lesson_id, section_id, revision)
-    values (${userId}, ${account}, ${lessonId}, ${randomUUID()}, 'r1')`
-  await sql`insert into members.lesson_evidence (id, user_id, account_id, lesson_id, kind, revision, payload, created_at)
-    values (${randomUUID()}, ${userId}, ${nullable}, ${lessonId}, 'section_project', 'r1', ${JSON.stringify({ results: [] })}::jsonb, now())`
-  await sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
-    values (${userId}, ${account}, ${lessonId}, ${randomUUID()}, now())`
-  await sql`insert into members.lesson_block_progress (user_id, account_id, lesson_id, block_id, revision, updated_at)
-    values (${userId}, ${account}, ${lessonId}, ${blockId}, 'r1', now())`
-  await sql`insert into members.learning_attempts (id, user_id, account_id, lesson_id, block_id, revision, answers, hints_used, result, created_at)
-    values (${randomUUID()}, ${userId}, ${account}, ${lessonId}, ${blockId}, 'r1', ${JSON.stringify({})}::jsonb, 0, ${JSON.stringify({})}::jsonb, now())`
-  await sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-    values (${randomUUID()}, ${userId}, ${lessonId}, ${courseId}, now())`
-  await sql`insert into members.lesson_progress (id, user_id, lesson_id, course_id, updated_at)
-    values (${randomUUID()}, ${userId}, ${lessonId}, ${courseId}, now())`
-  await sql`insert into members.quiz_attempts (id, user_id, lesson_id, block_id, course_id, score, passed, answers, created_at)
-    values (${randomUUID()}, ${userId}, ${lessonId}, ${blockId}, ${courseId}, 1, true, ${JSON.stringify({})}::jsonb, now())`
-  await sql`insert into members.studio_submissions (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at)
-    values (${randomUUID()}, ${userId}, ${nullable}, ${blockId}, ${lessonId}, ${courseId}, ${JSON.stringify({})}::jsonb, now())`
-  await sql`insert into members.gallery_copy_attempts (generation, account_id, user_id, block_id, snapshot, created_at, expires_at, not_before)
-    values (${randomUUID()}, ${account}, ${userId}, ${blockId}, ${JSON.stringify({})}::jsonb, now(), now() + interval '1 hour', now())`
-  await sql`insert into members.studio_lesson_bindings (user_id, account_id, block_id, baseline_id)
-    values (${userId}, ${account}, ${blockId}, ${baselineId})`
+  // Jornada única: fato antigo leva o tipo que a 0243 daria (público do curso); a classificação
+  // da equipe o reescreve junto com o vínculo.
+  const [{ factKind } = { factKind: 'adult_account' }] = await sql<{ factKind: string }[]>`
+    select case when audience = 'kids' and learner = 'child' then 'learner_profile'
+      else 'adult_account' end as "factKind" from members.courses where id = ${courseId}`
+  await sql`insert into members.lesson_section_progress (user_id, account_id, lesson_id, section_id, revision, subject_kind)
+    values (${userId}, ${account}, ${lessonId}, ${randomUUID()}, 'r1', ${factKind})`
+  await sql`insert into members.lesson_evidence (id, user_id, account_id, lesson_id, kind, revision, payload, created_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${nullable}, ${lessonId}, 'section_project', 'r1', ${JSON.stringify({ results: [] })}::jsonb, now(), ${factKind})`
+  await sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at, subject_kind)
+    values (${userId}, ${account}, ${lessonId}, ${randomUUID()}, now(), ${factKind})`
+  await sql`insert into members.lesson_block_progress (user_id, account_id, lesson_id, block_id, revision, updated_at, subject_kind)
+    values (${userId}, ${account}, ${lessonId}, ${blockId}, 'r1', now(), ${factKind})`
+  await sql`insert into members.learning_attempts (id, user_id, account_id, lesson_id, block_id, revision, answers, hints_used, result, created_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${account}, ${lessonId}, ${blockId}, 'r1', ${JSON.stringify({})}::jsonb, 0, ${JSON.stringify({})}::jsonb, now(), ${factKind})`
+  await sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${lessonId}, ${courseId}, now(), ${factKind})`
+  await sql`insert into members.lesson_progress (id, user_id, lesson_id, course_id, updated_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${lessonId}, ${courseId}, now(), ${factKind})`
+  await sql`insert into members.quiz_attempts (id, user_id, lesson_id, block_id, course_id, score, passed, answers, created_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${lessonId}, ${blockId}, ${courseId}, 1, true, ${JSON.stringify({})}::jsonb, now(), ${factKind})`
+  await sql`insert into members.studio_submissions (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at, subject_kind)
+    values (${randomUUID()}, ${userId}, ${nullable}, ${blockId}, ${lessonId}, ${courseId}, ${JSON.stringify({})}::jsonb, now(), ${factKind})`
+  await sql`insert into members.gallery_copy_attempts (generation, account_id, user_id, block_id, snapshot, created_at, expires_at, not_before, subject_kind)
+    values (${randomUUID()}, ${account}, ${userId}, ${blockId}, ${JSON.stringify({})}::jsonb, now(), now() + interval '1 hour', now(), ${factKind})`
+  await sql`insert into members.studio_lesson_bindings (user_id, account_id, block_id, baseline_id, subject_kind)
+    values (${userId}, ${account}, ${blockId}, ${baselineId}, ${factKind})`
 }
 
 function command(
@@ -738,11 +743,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBeInstanceOf(HistoryClassificationConflictError)
       // Source changed after capture: one more legacy fact for the lesson.
       await current()
-        .sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-        values (${randomUUID()}, ${learner}, ${kids.lessonId}, ${kids.courseId}, now()) on conflict do nothing`
+        .sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+        values (${randomUUID()}, ${learner}, ${kids.lessonId}, ${kids.courseId}, now(), 'learner_profile') on conflict do nothing`
       await current()
-        .sql`insert into members.lesson_evidence (id, user_id, account_id, lesson_id, kind, revision, payload, created_at)
-        values (${randomUUID()}, ${learner}, null, ${kids.lessonId}, 'section_project', 'r2', ${JSON.stringify({ results: [] })}::jsonb, now())`
+        .sql`insert into members.lesson_evidence (id, user_id, account_id, lesson_id, kind, revision, payload, created_at, subject_kind)
+        values (${randomUUID()}, ${learner}, null, ${kids.lessonId}, 'section_project', 'r2', ${JSON.stringify({ results: [] })}::jsonb, now(), 'learner_profile')`
       expect(
         await rejectionOf(
           classifier().classify(inspectionFor(operator, [record]), {
@@ -872,11 +877,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         }
         if (!observed) throw new Error('INSERT não alcançou a barreira SQL')
         const writer = new DrizzleVideoPositionRepository(current().db)
-        await writer.upsert(learner, target.lessonId, target.courseId, 95, clock())
+        await writer.upsert(
+          learner,
+          target.lessonId,
+          target.courseId,
+          95,
+          clock(),
+          'learner_profile',
+        )
         await blocker`select pg_advisory_unlock(hashtextextended(${lock},0))`
         held = false
         expect(await work).toBeInstanceOf(HistoryClassificationConflictError)
-        expect(await writer.findPosition(learner, target.lessonId)).toBe(95)
+        expect(await writer.findPosition(learner, target.lessonId, 'learner_profile')).toBe(95)
         expect(await counts('bindings', learner)).toBe(0)
         expect(await counts('decisions', learner)).toBe(0)
         const [row] = await current()

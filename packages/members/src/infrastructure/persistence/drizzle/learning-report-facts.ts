@@ -1,6 +1,10 @@
 import { and, asc, desc, eq, gte, inArray, lte, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import {
+  type LessonFactKind,
+  lessonFactKindOfAudience,
+} from '../../../domain/learning/legacy-lesson-fact-kind'
+import {
   type SkillFacts,
   verificationResults,
 } from '../../../domain/ports/learning-repository.port'
@@ -31,6 +35,7 @@ export async function readSkillFactsReport(
 ): Promise<{ facts: SkillFacts; limited: boolean }> {
   const qualified =
     qualifiedLessonIds === undefined ? undefined : inArray(lessons.id, [...qualifiedLessonIds])
+  const subjectKind = lessonFactKindOfAudience(audience)
   const published = and(
     eq(courses.audience, audience),
     eq(courses.status, 'published'),
@@ -48,6 +53,7 @@ export async function readSkillFactsReport(
     .innerJoin(courses, eq(courses.id, lessons.courseId))
     .where(
       and(
+        eq(lessonSectionProgress.subjectKind, subjectKind),
         eq(lessonSectionProgress.userId, userId),
         eq(lessonSectionProgress.accountId, accountId),
         gte(lessonSectionProgress.completedAt, since),
@@ -73,6 +79,7 @@ export async function readSkillFactsReport(
     .innerJoin(courses, eq(courses.id, lessons.courseId))
     .where(
       and(
+        eq(lessonEvidence.subjectKind, subjectKind),
         eq(lessonEvidence.userId, userId),
         eq(lessonEvidence.accountId, accountId),
         eq(lessonEvidence.kind, 'section_project'),
@@ -87,7 +94,7 @@ export async function readSkillFactsReport(
   return {
     facts: await readSkillFactsFrom(
       db,
-      { userId, accountId },
+      { userId, accountId, subjectKind },
       completions.slice(0, SKILL_FACTS_LIMIT),
       verifications.slice(0, SKILL_FACTS_LIMIT),
       since,
@@ -140,6 +147,7 @@ export async function readSkillFactsInLessons(
       .from(lessonSectionProgress)
       .where(
         and(
+          eq(lessonSectionProgress.subjectKind, 'learner_profile'),
           eq(lessonSectionProgress.userId, input.profileId),
           inArray(lessonSectionProgress.lessonId, lessonIds),
           gte(lessonSectionProgress.completedAt, input.since),
@@ -158,6 +166,7 @@ export async function readSkillFactsInLessons(
       .from(lessonEvidence)
       .where(
         and(
+          eq(lessonEvidence.subjectKind, 'learner_profile'),
           eq(lessonEvidence.userId, input.profileId),
           inArray(lessonEvidence.lessonId, lessonIds),
           eq(lessonEvidence.kind, 'section_project'),
@@ -170,7 +179,7 @@ export async function readSkillFactsInLessons(
   ])
   return readSkillFactsFrom(
     db,
-    { userId: input.profileId, accountId: null },
+    { userId: input.profileId, accountId: null, subjectKind: 'learner_profile' },
     completions,
     verifications,
     input.since,
@@ -183,7 +192,7 @@ export async function readSkillFactsInLessons(
  */
 async function readSkillFactsFrom(
   db: LearningReportExecutor,
-  owner: { userId: string; accountId: string | null },
+  owner: { userId: string; accountId: string | null; subjectKind: LessonFactKind },
   completions: { lessonId: string; sectionId: string; completedAt: Date | null }[],
   verifications: {
     lessonId: string
@@ -221,6 +230,7 @@ async function readSkillFactsFrom(
                   then e.payload -> 'results' else '[]'::jsonb end
               ) r
              where e.user_id = ${userId}::uuid
+               and e.subject_kind = ${owner.subjectKind}
                ${accountId === null ? sql`` : sql`and e.account_id = ${accountId}::uuid`}
                and e.kind = 'section_project'
                and e.created_at < ${before.toISOString()}::timestamptz
@@ -306,6 +316,7 @@ export async function readWeeklyTopicsReport(
     )
     .where(
       and(
+        eq(lessonBlockProgress.subjectKind, lessonFactKindOfAudience(audience)),
         eq(lessonBlockProgress.userId, userId),
         eq(lessonBlockProgress.accountId, accountId),
         gte(lessonBlockProgress.updatedAt, since),

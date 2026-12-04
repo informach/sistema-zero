@@ -3,6 +3,8 @@ import type { QuizAnswers, QuizAttemptSummary } from '../course/quiz'
 export interface QuizAttemptRecord {
   id: string
   userId: string
+  /** Dono qualificado do fato (Jornada única): perfil e adulto de UUID igual não se misturam. */
+  subjectKind: 'learner_profile' | 'adult_account'
   accountId: string
   lessonId: string
   blockId: string
