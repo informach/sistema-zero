@@ -4,6 +4,11 @@ Diretriz reafirmada pela direção em 04/12/2026. Este documento registra a regr
 o desenho necessário e os bloqueios confirmados no código. A unificação não foi entregue
 pelas 17 correções do Admin no commit `cf19cb6e0`.
 
+Dependência obrigatória de corte: [continuidade dos compradores da comunidade adulta no
+Família](./transicao-comunidade-adulta.md). A direção confirmou apenas cursos avulsos adultos
+em produção, sem assinantes da comunidade. A fonte única precisa preservar os direitos e o
+histórico dessas compras; renomear ou retirar cursos antigos não comprova a migração.
+
 ## Regra de produto
 
 | Conteúdo | Autoria | Disponibilização |
