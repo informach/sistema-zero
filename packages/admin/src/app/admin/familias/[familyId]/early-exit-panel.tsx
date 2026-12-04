@@ -151,6 +151,7 @@ export function EarlyExitPanel({ familyId, canWrite }: { familyId: string; canWr
           {state.data.exits.length > 0 ? (
             <div className="space-y-3">
               <h3 className="font-semibold">Saídas pedidas</h3>
+              <p className="text-sm text-muted-foreground">Até 200 pedidos mais recentes.</p>
               <ul className="space-y-3">
                 {state.data.exits.map((exit) => (
                   <li

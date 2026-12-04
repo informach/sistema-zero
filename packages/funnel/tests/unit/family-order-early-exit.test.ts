@@ -285,7 +285,18 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
       return next
     },
     async candidates() {
-      return candidates
+      // Contrato do store: histórico integral filtrado antes do limite público.
+      return candidates.filter(
+        (fact) =>
+          ![...rows.values()].some(
+            (exit) =>
+              exit.state !== 'not_active' &&
+              ((exit.orderId === fact.orderId && exit.componentId === fact.componentId) ||
+                exit.lines.some(
+                  (line) => line.orderId === fact.orderId && line.componentId === fact.componentId,
+                )),
+          ),
+      )
     },
     async list() {
       return [...rows.values()]

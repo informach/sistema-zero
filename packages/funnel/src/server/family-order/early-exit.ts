@@ -380,19 +380,13 @@ export function createEarlyExits(deps: EarlyExitDeps) {
         store.candidates(familyId, now, authority),
         store.list(familyId, authority),
       ])
-      const exited = new Set(
-        exits
-          .filter((exit) => exit.state !== 'not_active')
-          .flatMap((exit) => [
-            pairKey(exit.orderId, exit.componentId),
-            ...exit.lines.flatMap((line) =>
-              line.orderId && line.componentId ? [pairKey(line.orderId, line.componentId)] : [],
-            ),
-          ]),
-      )
+      if (facts.length > 200 || exits.length > 200)
+        throw new FamilyOrderConflictError(
+          'Inventário da visão excede o limite; confira antes de continuar.',
+        )
       const candidates = facts.flatMap<FamilyEarlyExitCandidate>((fact) => {
         const role = earlyExitRole(fact.component, fact.fundingKind, fact.annualParent)
-        if (!role || exited.has(pairKey(fact.orderId, fact.componentId))) return []
+        if (!role) return []
         let preview: FamilyEarlyExitCandidate['preview'] = null
         if (fact.paymentIds.length <= 1)
           try {
@@ -420,7 +414,8 @@ export function createEarlyExits(deps: EarlyExitDeps) {
           },
         ]
       })
-      return { candidates: candidates.slice(0, 200), exits: exits.slice(0, 200) }
+      authority.assertCurrent()
+      return { candidates, exits }
     },
 
     /** Pede a saída agora (ou retoma a mesma operação). */

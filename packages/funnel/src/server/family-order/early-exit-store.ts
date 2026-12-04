@@ -522,62 +522,106 @@ export function createEarlyExitStore(db: Database): EarlyExitStore {
 
     async candidates(familyId, now, authority) {
       const read = async (reader: Pick<Database, 'select' | 'execute'>, beforeSql = noop) => {
-        await beforeSql()
-        const rows = await reader
-          .select({
-            order: familyOrders,
-            componentId: purchasedComponents.componentId,
-            fundingKind: purchasedComponents.fundingKind,
-            period: fulfillmentOperations.period,
-          })
-          .from(purchasedComponents)
-          .innerJoin(familyOrders, eq(familyOrders.id, purchasedComponents.orderId))
-          .innerJoin(
-            fulfillmentOperations,
-            and(
-              eq(fulfillmentOperations.orderId, purchasedComponents.orderId),
-              eq(fulfillmentOperations.componentId, purchasedComponents.componentId),
-              eq(fulfillmentOperations.generation, 1),
-              eq(fulfillmentOperations.state, 'completed'),
-            ),
-          )
-          .where(
-            and(
-              eq(familyOrders.familyId, familyId),
-              eq(purchasedComponents.fundingKind, 'one_time'),
-              eq(purchasedComponents.fundingState, 'funded'),
-              sql`${purchasedComponents.reviewReason} is null`,
-              sql`(${fulfillmentOperations.period}->>'startsAt')::timestamptz <= ${now.toISOString()}::timestamptz`,
-              sql`(${fulfillmentOperations.period}->>'endsAt')::timestamptz > ${now.toISOString()}::timestamptz`,
-            ),
-          )
-          .orderBy(asc(familyOrders.createdAt), asc(purchasedComponents.position))
-          .limit(200)
-        const money = await moneyOf(
-          reader,
-          rows.map((row) => ({ orderId: row.order.id, componentId: row.componentId })),
-          beforeSql,
-        )
-        const candidates: EarlyExitCandidateFacts[] = []
-        for (const row of rows) {
-          const component = componentOf(row.order, row.componentId)
-          const period = row.period
-          if (!component || !period?.endsAt) continue
-          const annualParent = await annualParentOf(row.order, component, reader, beforeSql)
-          if (!earlyExitRole(component, row.fundingKind, annualParent)) continue
-          const paid = money.get(`${row.order.id}:${row.componentId}`)
-          candidates.push({
-            orderId: row.order.id,
-            componentId: row.componentId,
-            component,
-            annualParent,
-            fundingKind: row.fundingKind,
-            period: { startsAt: period.startsAt, endsAt: period.endsAt },
-            paymentIds: paid?.paymentIds ?? [],
-            paidCents: paid?.paidCents ?? 0,
-          })
+        // O lote é de transporte, não de elegibilidade. A mesma RR/janela cobre toda a varredura.
+        const eligible: Omit<EarlyExitCandidateFacts, 'paymentIds' | 'paidCents'>[] = []
+        let cursor:
+          | { createdAt: string; orderId: string; position: number; componentId: string }
+          | undefined
+        while (true) {
+          await beforeSql()
+          const rows = await reader
+            .select({
+              order: familyOrders,
+              componentId: purchasedComponents.componentId,
+              fundingKind: purchasedComponents.fundingKind,
+              position: purchasedComponents.position,
+              // Cursor SQL mantém microssegundos; Date de JS não é chave suficiente.
+              createdAtKey: sql<string>`to_char(${familyOrders.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+              period: fulfillmentOperations.period,
+            })
+            .from(purchasedComponents)
+            .innerJoin(familyOrders, eq(familyOrders.id, purchasedComponents.orderId))
+            .innerJoin(
+              fulfillmentOperations,
+              and(
+                eq(fulfillmentOperations.orderId, purchasedComponents.orderId),
+                eq(fulfillmentOperations.componentId, purchasedComponents.componentId),
+                eq(fulfillmentOperations.generation, 1),
+                eq(fulfillmentOperations.state, 'completed'),
+              ),
+            )
+            .where(
+              and(
+                eq(familyOrders.familyId, familyId),
+                eq(purchasedComponents.fundingKind, 'one_time'),
+                eq(purchasedComponents.fundingState, 'funded'),
+                sql`${purchasedComponents.reviewReason} is null`,
+                sql`(${fulfillmentOperations.period}->>'startsAt')::timestamptz <= ${now.toISOString()}::timestamptz`,
+                sql`(${fulfillmentOperations.period}->>'endsAt')::timestamptz > ${now.toISOString()}::timestamptz`,
+                // Histórico integral, inclusive tuplas encerradas como linha da saída da base.
+                // A lista Admin de200 é só apresentação e nunca prova ausência de saída anterior.
+                sql`not exists(select 1 from ${componentEarlyExits} e
+                where e.family_id=${familyId}::uuid and e.state<>'not_active' and (
+                  (e.order_id=${purchasedComponents.orderId} and e.component_id=${purchasedComponents.componentId})
+                  or exists(select 1 from jsonb_array_elements(e.lines) line(value)
+                    where lower(line.value->>'orderId')=${purchasedComponents.orderId}::text
+                    and lower(line.value->>'componentId')=${purchasedComponents.componentId}::text)
+                ))`,
+                cursor
+                  ? sql`(${familyOrders.createdAt},${familyOrders.id},${purchasedComponents.position},${purchasedComponents.componentId}) > (${cursor.createdAt}::timestamptz,${cursor.orderId}::uuid,${cursor.position}::integer,${cursor.componentId}::uuid)`
+                  : undefined,
+              ),
+            )
+            .orderBy(
+              asc(familyOrders.createdAt),
+              asc(familyOrders.id),
+              asc(purchasedComponents.position),
+              asc(purchasedComponents.componentId),
+            )
+            .limit(200)
+          // Cache restrito ao lote; validação/hash existentes, sem reler catálogo.
+          const snapshots = new Map<string, ReturnType<typeof readOrderSnapshot>>()
+          for (const row of rows) {
+            let snapshot = snapshots.get(row.order.id)
+            if (!snapshot) {
+              snapshot = readOrderSnapshot(row.order)
+              snapshots.set(row.order.id, snapshot)
+            }
+            if (!snapshot.ok) continue
+            const component = snapshot.snapshot.components.find(
+                (item) => item.id === row.componentId,
+              ),
+              period = row.period
+            if (!component || !period?.endsAt) continue
+            const annualParent = await annualParentOf(row.order, component, reader, beforeSql)
+            if (!earlyExitRole(component, row.fundingKind, annualParent)) continue
+            eligible.push({
+              orderId: row.order.id,
+              componentId: row.componentId,
+              component,
+              annualParent,
+              fundingKind: row.fundingKind,
+              period: { startsAt: period.startsAt, endsAt: period.endsAt },
+            })
+            if (eligible.length > 200)
+              throw new FamilyOrderConflictError(
+                'Mais de 200 componentes anuais disponíveis; o inventário exige conferência antes da saída.',
+              )
+          }
+          const last = rows.at(-1)
+          if (rows.length < 200 || !last) break
+          cursor = {
+            createdAt: last.createdAtKey,
+            orderId: last.order.id,
+            position: last.position,
+            componentId: last.componentId,
+          }
         }
-        return candidates
+        const money = await moneyOf(reader, eligible, beforeSql)
+        return eligible.map((fact) => {
+          const paid = money.get(`${fact.orderId}:${fact.componentId}`)
+          return { ...fact, paymentIds: paid?.paymentIds ?? [], paidCents: paid?.paidCents ?? 0 }
+        })
       }
       return authority ? authority.read(db, read) : read(db)
     },
