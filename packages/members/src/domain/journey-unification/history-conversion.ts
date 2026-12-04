@@ -39,6 +39,13 @@ export interface HistoryConversionTable {
     targets: Readonly<Record<string, ConversionTarget>>
     derived?: readonly string[]
   }
+  /**
+   * Tabela convertida junto com outra, nunca varrida sozinha (a base da aula do Estúdio, que não
+   * tem dono: segue o vínculo do projeto que aponta para ela).
+   */
+  companionOnly?: true
+  /** A linha de outra tabela que acompanha esta (o vínculo do projeto leva a base da aula). */
+  companion?: { table: string; via: string }
 }
 
 /** Como a linha diz que é do adulto: o tipo do sujeito ou o público. */
@@ -182,6 +189,23 @@ export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
     key: ['course_id'],
     owner: 'audience',
     subject: 'user_id',
+  },
+  // O vínculo do projeto do Estúdio (J5c) leva junto a base da aula a que ele aponta.
+  {
+    table: 'studio_lesson_bindings',
+    columns: { block_id: 'blocks' },
+    key: ['block_id'],
+    owner: 'subject_kind',
+    subject: 'user_id',
+    companion: { table: 'studio_lesson_baselines', via: 'baseline_id' },
+  },
+  {
+    table: 'studio_lesson_baselines',
+    columns: { block_id: 'blocks', lesson_id: 'lessons', course_id: 'course' },
+    key: [],
+    owner: 'subject_kind',
+    subject: 'id',
+    companionOnly: true,
   },
   {
     table: 'mastery_submissions',

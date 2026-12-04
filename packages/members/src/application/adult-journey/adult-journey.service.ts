@@ -118,7 +118,10 @@ export class AdultJourneyService {
         courses.set(id, course)
     }
     for (const course of courses.values()) {
-      if (course?.audience !== 'adult' || course.modality !== 'recorded')
+      // Depois da conversão do histórico (J5c), o currículo adulto cita os cursos canônicos da
+      // Jornada compartilhada, que o adulto também estuda.
+      const adultCourse = course?.audience === 'adult' || course?.origin === 'shared_journey'
+      if (!adultCourse || course?.modality !== 'recorded')
         throw new ValidationError('A jornada adulta aceita somente cursos adultos gravados.')
     }
     // The new curriculum grants capabilities at explicit teaching milestones. Legacy

@@ -7238,6 +7238,11 @@ export const journeyHistoryConversionRuns = members.table(
       >()
       .notNull(),
     actor: text('actor').notNull(),
+    // Jornada única (J5c): a conversão troca o currículo da Jornada adulta para os ids canônicos
+    // (deixa de ser traduzido pelas cópias); enquanto houver conversão aplicada, a publicação
+    // também. O currículo adulto de antes fica guardado para a reversão.
+    curriculumSwitched: boolean('curriculum_switched').notNull().default(false),
+    adultCurriculumBefore: jsonb('adult_curriculum_before').$type<CreatorJourneyCurriculum>(),
     appliedAt: timestamp('applied_at', { withTimezone: true }).notNull(),
     revertedAt: timestamp('reverted_at', { withTimezone: true }),
     revertCounts: jsonb('revert_counts').$type<Record<string, Record<string, number>>>(),

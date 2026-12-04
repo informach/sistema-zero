@@ -4,15 +4,20 @@
  *
  *   JORNADA_UNICA_DATABASE_URL=... bun scripts/jornada-unica-historico.ts preview [--course <id>]...
  *   JORNADA_UNICA_DATABASE_URL=... bun scripts/jornada-unica-historico.ts apply \
- *     --expect-database <nome> --actor <quem> [--course <id>]...
+ *     --expect-database <nome> --actor <quem> [--aceitar-pendencias sim]
  *   JORNADA_UNICA_DATABASE_URL=... bun scripts/jornada-unica-historico.ts revert \
  *     --expect-database <nome> --run <id>
  *
  * `preview` só lê: por tabela, quantos fatos seriam convertidos, quantos já estão no canônico e
  * quantos ficariam pendentes (sem mapa, ambíguos ou já existentes no canônico), com a lista. Sem
- * `--course`, considera todas as equivalências gravadas.
- * `apply` converte numa transação só, com as tabelas de fatos travadas para escrita, e deixa o
- * registro da execução. `revert` desfaz uma execução pelo registro e preserva os fatos novos.
+ * `--course`, considera todas as equivalências gravadas, e diz o que acontece com o currículo da
+ * Jornada adulta.
+ * `apply` converte TODAS as equivalências numa transação só, com as tabelas de fatos travadas para
+ * escrita, troca o currículo da Jornada adulta para os cursos canônicos e deixa o registro da
+ * execução. Fato sem mapa ou ambíguo recusa a conversão, salvo com `--aceitar-pendencias sim`
+ * (ele fica na cópia e deixa de contar na Jornada). `revert` desfaz uma execução pelo registro,
+ * da mais recente para a mais antiga, e preserva os fatos novos; sem outra conversão aplicada, a
+ * Jornada adulta volta a citar as cópias.
  *
  * ⚠️ Num ambiente, `apply` só roda junto com os leitores únicos (J7): antes deles o Família ainda
  * lista as cópias, e o adulto veria o progresso sumir. Sem URL explícita não roda; sem
@@ -32,7 +37,10 @@ while (args.length) {
   const value = args.shift()
   if (!value || value.startsWith('--')) throw new Error(`Falta o valor de ${name}`)
   if (name === '--course') courses.push(value)
-  else if (['--expect-database', '--actor', '--run'].includes(name) && !options.has(name))
+  else if (
+    ['--expect-database', '--actor', '--run', '--aceitar-pendencias'].includes(name) &&
+    !options.has(name)
+  )
     options.set(name, value)
   else throw new Error(`Argumento inválido: ${name}`)
 }
@@ -50,6 +58,11 @@ if (command !== 'preview' && options.get('--expect-database') !== databaseName)
 if (command === 'apply' && !options.get('--actor'))
   throw new Error('Informe --actor (quem faz a conversão).')
 if (command === 'revert' && !options.get('--run')) throw new Error('Informe --run (a execução).')
+if (command !== 'preview' && courses.length)
+  throw new Error('--course vale só na prévia: a conversão leva todas as equivalências juntas.')
+const acceptPending = options.get('--aceitar-pendencias')
+if (acceptPending !== undefined && acceptPending !== 'sim')
+  throw new Error('Use --aceitar-pendencias sim.')
 
 const connection = createDbConnection(databaseUrl, { max: 1 })
 try {
@@ -62,7 +75,7 @@ try {
         ? await repository.apply({
             actor: options.get('--actor')!,
             at,
-            canonicalCourseIds: courses.length ? courses : undefined,
+            allowPending: acceptPending === 'sim',
           })
         : await repository.revert({ runId: options.get('--run')!, at })
   console.log(JSON.stringify({ command, database: databaseName, at, result }, null, 2))

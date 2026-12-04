@@ -14,9 +14,68 @@ import {
   courses,
   creatorJourneyAdultSyncs,
   creatorJourneyCurriculumRevisions,
+  journeyHistoryConversionRuns,
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** A trava da fonte curricular: publicação e conversão do histórico (J5c) passam por ela. */
+export async function lockCreatorJourneyCurriculum(tx: Transaction) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended('creator-journey-curriculum', 0))`,
+  )
+}
+
+/** A última revisão do currículo da fonte única, se houver. */
+export async function latestCreatorJourneyCurriculum(
+  tx: Transaction,
+): Promise<{ version: number; curriculum: CreatorJourneyCurriculum } | undefined> {
+  const [row] = await tx
+    .select({
+      version: creatorJourneyCurriculumRevisions.version,
+      curriculum: creatorJourneyCurriculumRevisions.curriculum,
+    })
+    .from(creatorJourneyCurriculumRevisions)
+    .orderBy(desc(creatorJourneyCurriculumRevisions.version))
+    .limit(1)
+  return row
+}
+
+/**
+ * Jornada única (J5c): com uma conversão do histórico aplicada, os fatos dos adultos estão nos
+ * cursos canônicos e a Jornada adulta cita os mesmos ids da fonte única, sem tradução.
+ */
+export async function adultJourneyIsCanonical(tx: Transaction): Promise<boolean> {
+  const [row] = await tx
+    .select({ id: journeyHistoryConversionRuns.id })
+    .from(journeyHistoryConversionRuns)
+    .where(eq(journeyHistoryConversionRuns.state, 'applied'))
+    .limit(1)
+  return row !== undefined
+}
+
+/** O currículo da fonte única traduzido para as cópias `-adulto` (antes da conversão). */
+export async function translateForAdultCopies(
+  tx: Transaction,
+  curriculum: CreatorJourneyCurriculum,
+) {
+  const equivalences = await tx
+    .select({
+      legacyCourseId: courseEquivalences.legacyCourseId,
+      canonicalCourseId: courseEquivalences.canonicalCourseId,
+    })
+    .from(courseEquivalences)
+    // Só cópias que a Jornada adulta aceita: cursos adultos gravados (a regra da validação adulta).
+    .innerJoin(
+      courses,
+      and(
+        eq(courses.id, courseEquivalences.legacyCourseId),
+        eq(courses.audience, 'adult'),
+        eq(courses.modality, 'recorded'),
+      ),
+    )
+  return translateCreatorCurriculum(curriculum, adultCopiesByCanonical(equivalences))
+}
 
 export type CreatorJourneyAdultSyncOutcome =
   | { outcome: 'synced' | 'unchanged'; adultPolicyVersion: number }
@@ -52,9 +111,7 @@ export async function publishCreatorJourneyCurriculum(
   tx: Transaction,
   input: { curriculum: CreatorJourneyCurriculum; kidsPolicyVersion: number; now: Date },
 ): Promise<{ curriculumVersion: number; created: boolean; adult: CreatorJourneyAdultSyncOutcome }> {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended('creator-journey-curriculum', 0))`,
-  )
+  await lockCreatorJourneyCurriculum(tx)
   const json = JSON.stringify(input.curriculum)
   const [hashed] = await tx.execute<{ hash: string }>(
     sql`select encode(sha256(convert_to(${json}::jsonb::text, 'UTF8')), 'hex') as hash`,
@@ -81,25 +138,10 @@ export async function publishCreatorJourneyCurriculum(
   // Curso citado pela primeira vez no currículo passa a ser da Jornada compartilhada.
   await syncCourseDistribution(tx, { nowait: true })
 
-  const equivalences = await tx
-    .select({
-      legacyCourseId: courseEquivalences.legacyCourseId,
-      canonicalCourseId: courseEquivalences.canonicalCourseId,
-    })
-    .from(courseEquivalences)
-    // Só cópias que a Jornada adulta aceita: cursos adultos gravados (a regra da validação adulta).
-    .innerJoin(
-      courses,
-      and(
-        eq(courses.id, courseEquivalences.legacyCourseId),
-        eq(courses.audience, 'adult'),
-        eq(courses.modality, 'recorded'),
-      ),
-    )
-  const translated = translateCreatorCurriculum(
-    input.curriculum,
-    adultCopiesByCanonical(equivalences),
-  )
+  // Depois da conversão do histórico (J5c), a Jornada adulta recebe o currículo como está.
+  const translated = (await adultJourneyIsCanonical(tx))
+    ? ({ ok: true, curriculum: input.curriculum } as const)
+    : await translateForAdultCopies(tx, input.curriculum)
   let adult: CreatorJourneyAdultSyncOutcome
   if (!translated.ok)
     adult = { outcome: 'pending_equivalence', missingCourseIds: translated.missingCourseIds }

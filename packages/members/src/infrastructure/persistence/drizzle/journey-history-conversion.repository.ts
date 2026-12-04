@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
+import { AdultJourneyPolicySchema, type CreatorJourneyCurriculum } from '@sistemazero/core/journey'
+import { and, asc, desc, eq, gt, gte, inArray, type SQL, sql } from 'drizzle-orm'
 import type { CourseEquivalenceProof } from '../../../domain/journey-unification/course-equivalence'
 import {
   HISTORY_CONVERSION_TABLES,
@@ -9,8 +10,16 @@ import {
   ownerValue,
   planHistoryRow,
 } from '../../../domain/journey-unification/history-conversion'
+import { type AdultCurriculumSync, syncAdultJourneyCurriculum } from './adult-journey.repository'
+import {
+  adultJourneyIsCanonical,
+  latestCreatorJourneyCurriculum,
+  lockCreatorJourneyCurriculum,
+  translateForAdultCopies,
+} from './creator-journey-curriculum-store'
 import type { Database } from './db'
 import {
+  adultJourneyPolicy,
   courseEquivalences,
   journeyHistoryConversionRows,
   journeyHistoryConversionRuns,
@@ -27,19 +36,48 @@ export interface HistoryConversionPending {
   reason: string
   column: string
 }
+/**
+ * O que acontece com o currículo da Jornada adulta: passa a citar os cursos canônicos
+ * (`switched`), já citava (`unchanged`), não há revisão na fonte única ou política adulta para
+ * trocar (a publicação seguinte leva o canônico), ou (na prévia) seria trocado.
+ */
+export type HistoryConversionCurriculum =
+  | 'switched'
+  | 'unchanged'
+  | 'no_revision'
+  | 'no_adult_policy'
+  | 'would_switch'
 export interface HistoryConversionSummary {
   runId: string | null
   equivalences: { legacyCourseId: string; canonicalCourseId: string; proofHash: string }[]
   counts: HistoryConversionCounts
   pending: HistoryConversionPending[]
+  /** Fatos sem mapa ou ambíguos: a conversão só roda com eles quando a operação aceita. */
+  blockingPending: number
+  curriculum: HistoryConversionCurriculum
 }
+/**
+ * Na reversão, o currículo adulto: fica canônico enquanto houver outra conversão aplicada; senão
+ * volta à tradução da última revisão pelas cópias ou, sem tradução possível, ao de antes.
+ */
+export type HistoryRevertCurriculum =
+  | 'kept_canonical'
+  | 'translated'
+  | 'restored_before'
+  | 'unchanged'
+  | 'no_adult_policy'
+  | 'pending_equivalence'
+export interface HistoryRevertSummary {
+  counts: HistoryConversionCounts
+  curriculum: HistoryRevertCurriculum
+}
+
+/** Pendências que fazem o adulto perder o fato na Jornada canônica: sem mapa ou ambíguo. */
+const BLOCKING_PENDING = new Set(['unmapped', 'ambiguous'])
 
 /** O conflito da reversão ou da conversão que mudou desde a prévia. → 409 */
 export class HistoryConversionConflictError extends Error {
   readonly code = 'HISTORY_CONVERSION_CONFLICT'
-  constructor(message: string) {
-    super(message)
-  }
 }
 
 const table = (spec: HistoryConversionTable) => sql.raw(`members.${spec.table}`)
@@ -68,22 +106,31 @@ function whereIdentity(key: Readonly<Record<string, string>>): SQL {
 /**
  * Jornada única (J5): a conversão do histórico dos adultos das cópias `-adulto` para os cursos
  * canônicos, pela prova de equivalência (J1).
- * - `preview` só lê e diz o que mudaria e o que ficaria pendente.
- * - `apply` roda numa transação só, com as tabelas de fatos travadas para escrita (os gravadores
- *   esperam até o commit, sem perder um salvamento nem gravar fato depois da conferência). Cada
- *   fato convertido entra no registro da execução com a linha original. Repetir não duplica: o
- *   fato já convertido é "sem mudança".
- * - `revert` desfaz uma execução pelo registro. O fato novo, gravado depois no canônico, fica; o
- *   fato antigo que colidiria com ele fica no canônico e entra nas pendências da reversão.
- * Datas, autoria e ids das linhas não mudam; nada é emitido de novo (certificados e XP ficam
- * fora desta conversão).
+ * - `preview` só lê e diz o que mudaria e o que ficaria pendente (pode olhar só alguns cursos).
+ * - `apply` converte TODAS as equivalências numa transação só, com as tabelas de fatos travadas
+ *   para escrita (os gravadores esperam até o commit, sem perder um salvamento nem gravar fato
+ *   depois da conferência), e troca o currículo da Jornada adulta para os ids canônicos na mesma
+ *   transação (J5c): converter só parte deixaria a Jornada adulta citando cópias cujos fatos já
+ *   foram para o canônico. Fato sem mapa ou ambíguo bloqueia, salvo quando a operação aceita (ele
+ *   fica na cópia e deixa de contar na Jornada). Cada fato convertido entra no registro da
+ *   execução com a linha original. Repetir não duplica: o fato já convertido é "sem mudança".
+ * - `revert` desfaz uma execução pelo registro, da mais recente para a mais antiga. O fato novo,
+ *   gravado depois no canônico, fica; o fato antigo que colidiria com ele fica no canônico e entra
+ *   nas pendências da reversão. Sem outra conversão aplicada, a Jornada adulta volta às cópias.
+ * Datas, autoria e ids das linhas não mudam; nada é emitido de novo.
  */
 export class DrizzleJourneyHistoryConversionRepository {
   constructor(private readonly db: Database) {}
 
   async preview(canonicalCourseIds?: readonly string[]): Promise<HistoryConversionSummary> {
     return this.db.transaction(
-      async (tx) => this.run(tx, canonicalCourseIds, { write: false, actor: '', at: new Date() }),
+      async (tx) =>
+        this.run(tx, canonicalCourseIds, {
+          write: false,
+          actor: '',
+          at: new Date(),
+          allowPending: true,
+        }),
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
   }
@@ -91,21 +138,38 @@ export class DrizzleJourneyHistoryConversionRepository {
   async apply(input: {
     actor: string
     at: Date
-    canonicalCourseIds?: readonly string[]
+    /** Converte mesmo com fatos sem mapa ou ambíguos (eles ficam na cópia). */
+    allowPending?: boolean
   }): Promise<HistoryConversionSummary> {
     return this.db.transaction(async (tx) => {
-      await this.lockFacts(tx)
-      return this.run(tx, input.canonicalCourseIds, {
+      // A mesma ordem da publicação da Jornada: a fonte curricular antes dos fatos.
+      await this.lockForConversion(tx)
+      const [newer] = await tx
+        .select({ id: journeyHistoryConversionRuns.id })
+        .from(journeyHistoryConversionRuns)
+        .where(
+          and(
+            eq(journeyHistoryConversionRuns.state, 'applied'),
+            gte(journeyHistoryConversionRuns.appliedAt, input.at),
+          ),
+        )
+        .limit(1)
+      if (newer)
+        throw new HistoryConversionConflictError(
+          `Já há uma conversão aplicada neste instante ou depois (${newer.id}).`,
+        )
+      return this.run(tx, undefined, {
         write: true,
         actor: input.actor,
         at: input.at,
+        allowPending: input.allowPending ?? false,
       })
     })
   }
 
-  async revert(input: { runId: string; at: Date }): Promise<HistoryConversionCounts> {
+  async revert(input: { runId: string; at: Date }): Promise<HistoryRevertSummary> {
     return this.db.transaction(async (tx) => {
-      await this.lockFacts(tx)
+      await this.lockForConversion(tx)
       const [run] = await tx
         .select()
         .from(journeyHistoryConversionRuns)
@@ -114,6 +178,20 @@ export class DrizzleJourneyHistoryConversionRepository {
       if (!run) throw new HistoryConversionConflictError('Conversão não encontrada.')
       if (run.state !== 'applied')
         throw new HistoryConversionConflictError('Esta conversão já foi desfeita.')
+      const [later] = await tx
+        .select({ id: journeyHistoryConversionRuns.id })
+        .from(journeyHistoryConversionRuns)
+        .where(
+          and(
+            eq(journeyHistoryConversionRuns.state, 'applied'),
+            gt(journeyHistoryConversionRuns.appliedAt, run.appliedAt),
+          ),
+        )
+        .limit(1)
+      if (later)
+        throw new HistoryConversionConflictError(
+          `Desfaça antes a conversão mais recente (${later.id}).`,
+        )
       const rows = await tx
         .select()
         .from(journeyHistoryConversionRows)
@@ -150,13 +228,18 @@ export class DrizzleJourneyHistoryConversionRepository {
         .update(journeyHistoryConversionRuns)
         .set({ state: 'reverted', revertedAt: input.at, revertCounts: counts })
         .where(eq(journeyHistoryConversionRuns.id, input.runId))
-      return counts
+      const curriculum = await this.restoreAdultCurriculum(tx, run.adultCurriculumBefore, input.at)
+      return { counts, curriculum }
     })
   }
 
-  /** Trava de escrita nas tabelas convertidas (os gravadores esperam o commit), 5 s de espera. */
-  private async lockFacts(tx: Transaction) {
+  /**
+   * Trava da fonte curricular (a publicação da Jornada espera) e de escrita nas tabelas
+   * convertidas (os gravadores esperam o commit), 5 s de espera.
+   */
+  private async lockForConversion(tx: Transaction) {
     await tx.execute(sql`select set_config('lock_timeout', '5s', true)`)
+    await lockCreatorJourneyCurriculum(tx)
     await tx.execute(
       sql`lock table ${sql.join(
         HISTORY_CONVERSION_TABLES.map((spec) => table(spec)),
@@ -206,10 +289,49 @@ export class DrizzleJourneyHistoryConversionRepository {
     })
   }
 
+  /** O currículo da política adulta agora (ou nada, sem política). */
+  private async adultCurriculum(tx: Transaction): Promise<CreatorJourneyCurriculum | null> {
+    const [row] = await tx
+      .select({ policy: adultJourneyPolicy.policy })
+      .from(adultJourneyPolicy)
+      .where(eq(adultJourneyPolicy.id, 'adult'))
+    return row ? (AdultJourneyPolicySchema.parse(row.policy).curriculum ?? null) : null
+  }
+
+  /** J5c: a Jornada adulta passa a citar a última revisão da fonte única como está. */
+  private async switchAdultCurriculum(
+    tx: Transaction,
+    at: Date,
+  ): Promise<{ curriculum: HistoryConversionCurriculum; before: CreatorJourneyCurriculum | null }> {
+    const latest = await latestCreatorJourneyCurriculum(tx)
+    if (!latest) return { curriculum: 'no_revision', before: null }
+    const before = await this.adultCurriculum(tx)
+    const synced = await syncAdultJourneyCurriculum(tx, latest.curriculum, at)
+    if (synced.state === 'no_policy') return { curriculum: 'no_adult_policy', before: null }
+    return { curriculum: synced.state === 'changed' ? 'switched' : 'unchanged', before }
+  }
+
+  /** Na reversão da última conversão aplicada, a Jornada adulta volta às cópias. */
+  private async restoreAdultCurriculum(
+    tx: Transaction,
+    before: CreatorJourneyCurriculum | null,
+    at: Date,
+  ): Promise<HistoryRevertCurriculum> {
+    if (await adultJourneyIsCanonical(tx)) return 'kept_canonical'
+    const latest = await latestCreatorJourneyCurriculum(tx)
+    const translated = latest ? await translateForAdultCopies(tx, latest.curriculum) : undefined
+    const target = translated?.ok ? translated.curriculum : before
+    if (!target) return 'pending_equivalence'
+    const synced: AdultCurriculumSync = await syncAdultJourneyCurriculum(tx, target, at)
+    if (synced.state === 'no_policy') return 'no_adult_policy'
+    if (synced.state === 'unchanged') return 'unchanged'
+    return translated?.ok ? 'translated' : 'restored_before'
+  }
+
   private async run(
     tx: Transaction,
     canonicalCourseIds: readonly string[] | undefined,
-    mode: { write: boolean; actor: string; at: Date },
+    mode: { write: boolean; actor: string; at: Date; allowPending: boolean },
   ): Promise<HistoryConversionSummary> {
     const courses = await this.courses(tx, canonicalCourseIds)
     const counts: HistoryConversionCounts = {}
@@ -239,6 +361,7 @@ export class DrizzleJourneyHistoryConversionRepository {
         )
       ).map((row) => row.id)
       for (const spec of HISTORY_CONVERSION_TABLES) {
+        if (spec.companionOnly) continue
         const reach: SQL[] = []
         const targets = Object.entries(spec.columns)
         if (targets.some(([, target]) => target === 'course'))
@@ -323,6 +446,37 @@ export class DrizzleJourneyHistoryConversionRepository {
             keyAfter: after,
             original: row,
           })
+          // A linha que acompanha (a base da aula do Estúdio): vai junto, uma vez só, e entra no
+          // registro com o mesmo sujeito. Já canônica (outro adulto a levou antes) fica.
+          const companion = spec.companion
+            ? HISTORY_CONVERSION_TABLES.find((entry) => entry.table === spec.companion?.table)
+            : undefined
+          const companionId = spec.companion ? row[spec.companion.via] : undefined
+          if (companion && companionId) {
+            const [linked] = await tx.execute<{ row: Record<string, unknown> }>(
+              sql`select to_jsonb(t) as row from ${table(companion)} t where t.id = ${String(companionId)}`,
+            )
+            const linkedPlan = linked ? planHistoryRow(linked.row, companion, course) : undefined
+            if (linked && linkedPlan?.kind === 'convert') {
+              await tx.execute(sql`
+                update ${table(companion)} set ${sql.join(
+                  Object.entries(linkedPlan.changes).map(
+                    ([name, value]) => sql`${column(name)} = ${value}`,
+                  ),
+                  sql`, `,
+                )} where id = ${String(companionId)}`)
+              bump(companion.table, 'converted')
+              logged.push({
+                runId: runId!,
+                seq: seq++,
+                tableName: companion.table,
+                subjectId,
+                keyBefore: { id: String(companionId) },
+                keyAfter: { id: String(companionId) },
+                original: linked.row,
+              })
+            }
+          }
         }
       }
     }
@@ -331,19 +485,47 @@ export class DrizzleJourneyHistoryConversionRepository {
       canonicalCourseId: course.canonicalCourseId,
       proofHash: course.proofHash,
     }))
-    if (mode.write && runId) {
-      await tx.insert(journeyHistoryConversionRuns).values({
-        id: runId,
-        state: 'applied',
+    const blockingPending = pending.filter((row) => BLOCKING_PENDING.has(row.reason)).length
+    if (!mode.write || !runId) {
+      const latest = await latestCreatorJourneyCurriculum(tx)
+      return {
+        runId,
         equivalences,
         counts,
         pending,
-        actor: mode.actor,
-        appliedAt: mode.at,
-      })
-      for (let start = 0; start < logged.length; start += 500)
-        await tx.insert(journeyHistoryConversionRows).values(logged.slice(start, start + 500))
+        blockingPending,
+        curriculum: (await adultJourneyIsCanonical(tx))
+          ? 'unchanged'
+          : latest
+            ? 'would_switch'
+            : 'no_revision',
+      }
     }
-    return { runId, equivalences, counts, pending }
+    if (blockingPending && !mode.allowPending)
+      throw new HistoryConversionConflictError(
+        `${blockingPending} fato(s) sem mapa ou ambíguos ficariam na cópia; confira a prévia e aceite as pendências para converter.`,
+      )
+    const switched = await this.switchAdultCurriculum(tx, mode.at)
+    await tx.insert(journeyHistoryConversionRuns).values({
+      id: runId,
+      state: 'applied',
+      equivalences,
+      counts,
+      pending,
+      actor: mode.actor,
+      curriculumSwitched: switched.curriculum === 'switched',
+      adultCurriculumBefore: switched.curriculum === 'switched' ? switched.before : null,
+      appliedAt: mode.at,
+    })
+    for (let start = 0; start < logged.length; start += 500)
+      await tx.insert(journeyHistoryConversionRows).values(logged.slice(start, start + 500))
+    return {
+      runId,
+      equivalences,
+      counts,
+      pending,
+      blockingPending,
+      curriculum: switched.curriculum,
+    }
   }
 }

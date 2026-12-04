@@ -540,8 +540,35 @@ diferentes e cada um tem o seu vínculo.
 - A reversão restaura também a coluna que segue o tipo da linha.
 - Prova: os testes da J5a, mais a ida e a volta do XP no Postgres real.
 
-**J5c, a seguir:**
+**J5c (feito, commit local): Estúdio e currículo adulto.**
 
-- o vínculo do projeto do Estúdio (com a base da aula);
-- a troca do currículo da Jornada adulta para os ids canônicos, que deixa de ser traduzido pelas
-  cópias, aplicada junto com a conversão.
+- O vínculo do projeto do Estúdio vai para o bloco canônico e leva junto a base da aula a que
+  aponta (bloco, aula e curso). A base é convertida uma vez só, entra no registro com o mesmo
+  sujeito e volta na reversão.
+- A conversão passa a ser sempre completa. Se convertesse só parte, a Jornada adulta citaria
+  cópias cujos fatos já foram para o canônico. `--course` fica só na prévia.
+- Na mesma transação, a Jornada adulta passa a citar a última revisão da fonte única como está,
+  com os ids canônicos. Isso usa a mesma troca de versão e captura da publicação.
+- Migration 0259: a execução guarda se trocou o currículo e o currículo adulto de antes.
+- Enquanto houver conversão aplicada, a publicação da Jornada leva o currículo sem tradução. A
+  validação do Admin adulto aceita os cursos da Jornada compartilhada.
+- Fato sem mapa ou ambíguo recusa a conversão inteira, salvo com `--aceitar-pendencias sim`. Com
+  essa opção, ele fica na cópia e deixa de contar na Jornada; a prévia lista cada um. O fato que
+  já existe no canônico e o XP de origem derivada não bloqueiam.
+- A reversão segue a ordem inversa: a mais recente primeiro. Uma conversão nova precisa ser
+  posterior à última aplicada.
+  - Ao desfazer a última conversão aplicada, a Jornada adulta volta à tradução da última
+    revisão pelas cópias.
+  - Sem tradução possível, ela volta ao currículo de antes, guardado na execução.
+- A conversão e a publicação passam pela mesma trava da fonte curricular, sempre antes das
+  tabelas de fatos.
+- Prova: `tests/db/journey-history-conversion.test.ts` (Postgres real) cobre:
+  - a recusa com pendência sem mapa;
+  - a troca do currículo na conversão e a publicação seguinte sem tradução;
+  - a execução no mesmo instante recusada;
+  - a reversão fora de ordem recusada;
+  - a volta ao currículo de antes;
+  - o Estúdio indo e voltando.
+
+  Também valem `tests/integration/adult-journey.test.ts` (curso da Jornada compartilhada aceito,
+  específico do Kids recusado) e a prova J3 de `tests/db/kids-journey.repository.test.ts`.
