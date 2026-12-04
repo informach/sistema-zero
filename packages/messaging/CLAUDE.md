@@ -9,6 +9,13 @@ sem confirmação; não diz "não amplia o período de acesso já pago" (a famí
 Payments escolhe a chave pela política do caso. Rodar o seed dos modelos no ambiente antes de ligar
 a assinatura familiar. Teste: `tests/unit/subscription-recovery-templates.test.ts`.
 
+O seed restrito `scripts/recovery-template-seed.ts` exige exatamente os doze modelos
+Kids/adult/family × initial/reminder/recovered/canceled. O catálogo inteiro é validado antes
+de escrever: faltas, duplicatas, canal diferente de email e chaves recovery desconhecidas são
+recusados. Campos de modelos alheios e desativações intencionais são preservados. A prova
+PostgreSQL em `tests/db/recovery-template-seed.test.ts` cobre também preview/replay/aposentadoria
+explícita do legado; não substituir a lista fechada por uma contagem derivada do catálogo recebido.
+
 ## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
 
 Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de

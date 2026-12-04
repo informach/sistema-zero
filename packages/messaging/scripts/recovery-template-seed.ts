@@ -1,7 +1,7 @@
 import type { TemplateRepository } from '../src/domain/ports/template-repository.port'
 import { type CreateTemplateInput, Template } from '../src/domain/template/template.aggregate'
 
-const keys = ['kids', 'adult'].flatMap((audience) =>
+const keys = ['kids', 'adult', 'family'].flatMap((audience) =>
   ['initial', 'reminder', 'recovered', 'canceled'].map(
     (purpose) => `recovery-${audience}-${purpose}`,
   ),
@@ -19,7 +19,7 @@ function matches(item: Template, seed: Seed): boolean {
   )
 }
 
-/** Only the eight recovery models; unrelated templates and sender settings remain untouched. */
+/** Somente os modelos de regularização conhecidos; preserva outros modelos e remetentes. */
 export async function seedRecoveryTemplates(
   repository: Repository,
   catalog: Seed[],
@@ -27,9 +27,9 @@ export async function seedRecoveryTemplates(
 ) {
   const selected = catalog.filter((seed) => seed.key.startsWith('recovery-'))
   if (
-    selected.length !== 8 ||
+    selected.length !== keys.length ||
     selected.some((seed) => seed.channel !== 'email' || !keys.includes(seed.key)) ||
-    new Set(selected.map((seed) => seed.key)).size !== 8 ||
+    new Set(selected.map((seed) => seed.key)).size !== keys.length ||
     !Number.isFinite(options.now.getTime())
   )
     throw new Error('RECOVERY_TEMPLATE_CONTRACT')

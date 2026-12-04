@@ -2492,3 +2492,27 @@ RED com a forma real do plano; GREEN 14 testes/53 verificações, incluindo alte
 antes do POST e confirmação divergente depois do ACK; shell 22/144. O plano real inteiro
 passou na validação readonly e gerou somente Dockerfile/watch paths aprovados. Não houve
 PATCH manual nem rollout. A preparação e a implantação continuam dependentes do CI.
+
+A revisão independente do complemento C12 não encontrou regressão material. Publicado em
+`7562e833b`. O CI de `7d25afbe1` foi interrompido pela coordenação porque ainda usa a comparação
+que recusa o plano real; seus resultados parciais não representam aceite. O gate antecipado
+atualizado passou no CI `47375863033` de `7562e833b`.
+
+### Coordenação — C13, seed de avisos e provas de carência (04/12/2026)
+
+O SQL de `853bcde49` (`47373486385`) passou sete serviços e falhou em dois: Messaging
+`145182323180` e Funnel `145182323257`. A coordenação assume os ajustes em
+`messaging/scripts/recovery-template-seed.ts`, sua prova SQL e `funnel/tests/proposta/p1-05.test.ts`.
+Reproduzidas as quatro falhas em PostgreSQL local descartável. Nenhuma mudança na cobrança.
+
+O seed restrito usa a lista fechada dos doze modelos atuais (Kids/adult/family × quatro avisos),
+com cardinalidade e unicidade conferidas antes de qualquer escrita. Preserva modelos alheios,
+desativação intencional e o sinalizador explícito para aposentar o aviso antigo. SQL 3/51 verde,
+com testes de cada chave ausente, duplicata, canal e chave extra, inclusive quantidade correta;
+contrato de copy 1/96 verde. Não executado seed em ambiente remoto nem enviado e-mail.
+
+As duas provas de ciclo do Funil passam a conferir acesso até fim pago + sete dias e, também,
+os registros de período pago do Members, que permanecem iguais ao calendário confirmado pelo
+Payments no início e na renovação. Probe completo com Auth, Members, Payments e PostgreSQL
+reais: 5/83 verdes, sem débito real, com operadora simulada. Tipos e SQL final ficam no CI;
+isso não aceita integralmente o novo bloco de recuperação nem ativa venda.
