@@ -8,8 +8,6 @@ import type { Database } from '../../db/client'
 import { annualRenewalNotices } from '../../db/schema'
 import type { AnnualNoticeStore } from './annual-notices'
 
-const LAST_NOTICE = Math.min(...FAMILY_SUBSCRIPTION_RULES.annualNoticeDays)
-
 /**
  * Bases de 12 meses entregues (a operação concluída guarda o período que o Members gravou) que
  * terminam na janela, sem o último aviso enviado e sem renovação já paga pela mesma família (o
@@ -35,6 +33,17 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
         join funil.purchased_components pc
           on pc.order_id = f.order_id and pc.component_id = f.component_id
         cross join lateral jsonb_array_elements(o.snapshot->'components') as c(value)
+        -- Mesma régua civil do Core, ANTES do LIMIT: o menor prazo já alcançado.
+        cross join lateral (
+          select min(days) as days
+          from (values ${sql.join(
+            FAMILY_SUBSCRIPTION_RULES.annualNoticeDays.map((days) => sql`(${days}::int)`),
+            sql`, `,
+          )}) as notices(days)
+          where days >= (
+            ((f.period->>'endsAt')::timestamptz at time zone 'America/Sao_Paulo')::date
+            - (${now.toISOString()}::timestamptz at time zone 'America/Sao_Paulo')::date)
+        ) due
         where f.state = 'completed' and pc.review_reason is null
           and c.value->>'id' = f.component_id::text
           and c.value->'duration'->>'kind' = 'calendar_months'
@@ -47,10 +56,13 @@ export function createAnnualNoticeStore(db: Database): AnnualNoticeStore {
           and f.period->>'endsAt' is not null
           and (f.period->>'endsAt')::timestamptz > ${now.toISOString()}::timestamptz
           and (f.period->>'endsAt')::timestamptz <= ${until.toISOString()}::timestamptz
+          and ((f.period->>'endsAt')::timestamptz at time zone 'America/Sao_Paulo')::date
+            > (${now.toISOString()}::timestamptz at time zone 'America/Sao_Paulo')::date
+          and due.days is not null
           and not exists (
             select 1 from funil.annual_renewal_notices n
             where n.order_id = f.order_id and n.component_id = f.component_id
-              and n.notice_days = ${LAST_NOTICE})
+              and n.notice_days <= due.days)
           and not exists (
             select 1 from funil.family_orders r
             join funil.purchased_components rc
