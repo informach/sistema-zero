@@ -16,6 +16,8 @@ export interface PaidOffersQuery {
 export interface PaidOffersReader {
   /** Ids distintos das ofertas, no máximo `PAID_OFFERS_LIMIT`. */
   listPaidOfferIds(query: PaidOffersQuery): Promise<string[]>
+  /** Base familiar factual, mesmo sem offerId genérico ou webhook já consumido. */
+  hasPaidFamilyBase(query: PaidOffersQuery): Promise<boolean>
 }
 
 export const PAID_OFFERS_LIMIT = 50

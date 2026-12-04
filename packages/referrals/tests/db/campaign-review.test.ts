@@ -168,7 +168,7 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
         getPayment: async (id) => payments.get(id) ?? null,
         getSubscriptionCreatedAt: async () => null,
         // Nenhuma compra anterior à 0013: o histórico vem das aquisições.
-        listPaidOfferIds: async () => [],
+        readPaidHistory: async () => ({ offerIds: [], hasFamilyBase: false }),
       },
       catalog,
       config,

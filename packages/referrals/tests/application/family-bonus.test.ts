@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
+import { familyBonusBasisMetadata, readFamilyBonusBasis } from '@sistemazero/core/referrals'
 import { AcquisitionMaintenanceService } from '../../src/application/acquisitions/acquisition-maintenance.service'
 import { RecordConversionService } from '../../src/application/conversions/record-conversion.service'
 import { familyBaseBonusCents } from '../../src/domain/family-bonus'
@@ -59,7 +59,22 @@ function setup() {
         )
         return payment?.paidAt ? new Date(payment.paidAt.getTime() - 60_000) : null
       },
-      listPaidOfferIds: async () => [],
+      readPaidHistory: async ({ email, before, excludePaymentId }) => {
+        const earlier = [...payments.values()].filter(
+          (p) =>
+            p.id !== excludePaymentId &&
+            p.status === 'PAID' &&
+            p.paidAt &&
+            p.paidAt < before &&
+            p.customer?.email?.toLowerCase() === email.toLowerCase(),
+        )
+        return {
+          offerIds: earlier.flatMap((p) =>
+            typeof p.metadata.offerId === 'string' ? [p.metadata.offerId] : [],
+          ),
+          hasFamilyBase: earlier.some((p) => readFamilyBonusBasis(p.metadata) !== null),
+        }
+      },
     },
     catalog,
     {
@@ -72,7 +87,7 @@ function setup() {
     silentLogger,
     maintenance,
   )
-  const payFamily = (
+  const seedFamilyPayment = (
     id: string,
     basis: { listPriceCents: number; eligiblePaidCents: number; cycleMonths: 1 | 12 },
     email = 'paula@example.com',
@@ -92,13 +107,21 @@ function setup() {
       },
       subscriptionId: `sub-${id}`,
     })
+  }
+  const payFamily = (
+    id: string,
+    basis: { listPriceCents: number; eligiblePaidCents: number; cycleMonths: 1 | 12 },
+    email = 'paula@example.com',
+    paidAt = PAID_AT,
+  ) => {
+    seedFamilyPayment(id, basis, email, paidAt)
     return service.execute({
       deliveryId: `d-${id}`,
       eventName: 'payment.paid',
       payload: { paymentId: id },
     })
   }
-  return { repo, acquisitions, payFamily, payments, offers, service }
+  return { repo, acquisitions, payFamily, seedFamilyPayment, payments, offers, service }
 }
 
 async function ambassadorGift(repo: InMemoryReferralRepository, email = 'paula@example.com') {
@@ -127,6 +150,25 @@ async function ambassadorGift(repo: InMemoryReferralRepository, email = 'paula@e
 }
 
 describe('proposta Família: bônus do embaixador proporcional ao dinheiro elegível da base', () => {
+  test('FAM-19: evento do retorno entregue antes da primeira compra não recebe bônus', async () => {
+    const ctx = setup()
+    const basis = { listPriceCents: 29700, eligiblePaidCents: 29700, cycleMonths: 1 as const }
+    ctx.seedFamilyPayment(
+      'primeira-paga',
+      basis,
+      'paula@example.com',
+      new Date(PAID_AT.getTime() - 20 * DAY),
+    )
+    await ambassadorGift(ctx.repo)
+    expect((await ctx.payFamily('retorno-pago', basis)).kind).toBe('ok')
+    expect(ctx.repo.conversions).toHaveLength(0)
+    await ctx.service.execute({
+      deliveryId: 'd-primeira-atrasada',
+      eventName: 'payment.paid',
+      payload: { paymentId: 'primeira-paga' },
+    })
+    expect(ctx.repo.conversions).toHaveLength(0)
+  })
   test('FAM-13: primeira base sem indicação impede bônus no retorno por embaixador', async () => {
     const ctx = setup()
     const basis = { listPriceCents: 29700, eligiblePaidCents: 29700, cycleMonths: 1 as const }

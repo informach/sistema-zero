@@ -8,9 +8,9 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
 | FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido; provas HTTP/BFF e SQL verdes; CI pendente |
 | FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Corrigido; autoridade atual, corrida e rollback qualificados em SQL/HTTP |
-| FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Infantil corrigido e qualificado; complemento parental em integração |
-| FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Infantil corrigido; ambas as ordens da corrida em SQL; complemento parental em integração |
-| FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Em reprodução |
+| FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Infantil e parental corrigidos e qualificados em SQL/HTTP |
+| FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Infantil e parental corrigidos; corridas e retirada qualificados em SQL |
+| FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Corrigido; Auth HTTP e Hub SQL reais, prazo e sujeito qualificados |
 | FAM-06 | P2 | Comunidade parental permite anexos livres | Corrigido; servidor e apresentação qualificados localmente |
 | FAM-07 | Gate | Cursos parentais Kids/parents ainda não aparecem no Aprender | Etapa 3 explicitamente pendente; ponte anterior preservada, sem regressão confirmada |
 | FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Corrigido; página SSR real distingue falha, exceção e vazio |
@@ -22,8 +22,10 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Corrigido; seleção devida antes do LIMIT e paridade civil com Core |
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 | FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | RED confirmado; correção em preparação |
-| FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Em reprodução; não declarar 30/90 integralmente aceito |
+| FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | RED real confirmado; atomicidade e cobertura digital em correção |
 | FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Confirmado na fonte; reprodução e paginação em desenho |
+| FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
+| FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | RED confirmado; adiamento e seleção justos duráveis em correção |
 
 ## FAM-00 — readiness do Auth
 
@@ -227,3 +229,46 @@ CI enquanto se define a correção durável; não declarar esse contrato idempot
   estes ajustes. Escola E/G/A/K/F não iniciada permanece fora de uma declaração de entrega.
 - Domínio, migração produtiva dos compradores, aparelhos físicos, acordos de equipe e revisões
   jurídica/contábil exigem suas próprias provas e responsáveis. Nada disso foi presumido pelo CI.
+
+
+## Integração FAM-03/04 e FAM-05
+
+A capacidade parental preserva o propósito `organize_activities`, os filhos exatos, a janela
+original e o estado da revisão até a transação. O timeout real de lock também preserva o código
+`PARENT_AUTHORITY_UNAVAILABLE`, em vez de classificar o responsável como sessão infantil.
+Provas integradas: infantil 26 testes/176 verificações; parental 22/147, sem falhas. São bancos
+GUID próprios, migrations oficiais e limpeza, não dados da staging ou prova de aparelho físico.
+
+O Mural foi incorporado de `a21cc7d0` como `b4d6840f9`: fonte Auth V2 com pedido/janela originais,
+sujeitos qualificados e hash de correlação; leitura Hub usa a tupla inteira antes de LIMIT numa
+RR readonly e conserva a guarda até o DTO. Não infere tipo pelo público da comunidade, não
+adota publicação antiga sem classificação e não faz fallback V1. A coordenação repetiu 32 testes /
+95 verificações em sete arquivos, inclusive Auth HTTP TCP e dois bancos reais. A projeção de
+nomes nessa prova integrada é dublê declarado; não foi teste da rota Gateway implantada.
+
+## FAM-19 — ordem dos eventos não decide se a família já assinou
+
+RED confirmado: o Payments já tinha a primeira base familiar PAID, mas seu webhook não havia
+chegado. Entregar primeiro o pagamento do retorno gerava bônus pendente de R$90; entregar o
+primeiro depois não o removia. O histórico antigo procurava apenas `metadata.offerId`, que o
+pedido familiar corretamente não usa, pois sua emissão fiscal é por componente.
+
+A rota interna de histórico agora devolve também a existência factual de base familiar PAID,
+do mesmo comprador e anterior ao pagamento corrente, usando o leitor canônico `familyBasis`.
+O consumidor exige o campo explícito; fonte antiga/indisponível ou metadado familiar malformado
+retêm a entrega para nova tentativa. Não acrescenta `offerId` genérico, não confunde biblioteca
+recorrente e não inventa aquisição. O histórico antigo acima do orçamento também falha de forma
+explícita, em vez de devolver um prefixo como se fosse completo.
+
+Provas: controle negativo do novo teste produz uma conversão indevida; restauração fica verde.
+Referrals 81 testes/283 verificações, Payments HTTP 95/358; PostgreSQL real descartável 4/11,
+incluindo titular/case, data exclusiva, exclusão da própria compra, PAID/REFUNDED/PENDING,
+metadado inválido e estouro do orçamento. Não houve bônus, cobrança ou estorno real.
+
+## FAM-20 — destinatário ausente não bloqueia o restante da fila
+
+RED da revisão independente: 201 avisos devidos, os 200 primeiros sem destinatário válido;
+três ciclos de execução não tentam o 201º. A correção anterior tratava os já enviados, mas não
+as falhas. A frente está implementando tentativa/lease/adiamento duráveis e seleção justa por
+prazo (30 e 7 dias separados), sem registrar envio quando a fonte ou o envio falham. Migration
+Funnel0035 reservada após integração das novas0033/0034, ainda sem aceite.
