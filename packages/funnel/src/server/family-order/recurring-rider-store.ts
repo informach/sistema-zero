@@ -10,7 +10,8 @@ import {
   recurringRiders,
 } from '../../db/schema'
 import type { RiderPlan } from './plan'
-import { FamilyOrderConflictError } from './ports'
+import { FamilyOrderConflictError, OrderDependencyUnavailableError } from './ports'
+import type { CurrentRiderFamilyAuthority } from './recurring-rider-authority'
 import {
   type PreparedRiderChange,
   type RecurringRiderStore,
@@ -309,6 +310,44 @@ function view(row: RiderRow, covered: number): FamilyRecurringRiderView {
 }
 
 export function createRecurringRiderStore(db: Database): RecurringRiderStore {
+  async function authorized<T>(
+    authority: CurrentRiderFamilyAuthority,
+    familyId: string,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    authority.assertFor(familyId)
+    try {
+      const result = await db.transaction(async (tx) => {
+        const beforeSql = async () => {
+          authority.assertFor(familyId)
+          const timeout = `${authority.remainingMs()}ms`
+          await tx.execute(
+            sql`select set_config('statement_timeout', ${timeout}, true), set_config('lock_timeout', ${timeout}, true)`,
+          )
+          authority.assertFor(familyId)
+        }
+        const result = await work(tx, beforeSql)
+        await beforeSql()
+        return result
+      })
+      authority.assertFor(familyId)
+      return result
+    } catch (error) {
+      authority.assertFor(familyId)
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        (error.code === '57014' || error.code === '55P03')
+      )
+        throw new OrderDependencyUnavailableError(
+          'P1-02',
+          'A conferência familiar excedeu a janela original.',
+        )
+      throw error
+    }
+  }
+
   async function coverage(reader: Pick<Database, 'select'>, rows: readonly RiderRow[]) {
     const orderIds = [...new Set(rows.map((row) => row.orderId))]
     if (!orderIds.length) return []
@@ -575,28 +614,34 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
       })
     },
 
-    async list(familyId) {
-      const rows = await db
-        .select()
-        .from(recurringRiders)
-        .where(eq(recurringRiders.familyId, familyId))
-        .orderBy(asc(recurringRiders.createdAt), asc(recurringRiders.orderId))
-        .limit(50)
-      const operations = await coverage(db, rows)
-      return rows.map((row) =>
-        view(
-          row,
-          coveredUntil(
-            operations.filter((item) => item.orderId === row.orderId),
-            row.componentId,
+    async list(familyId, authority) {
+      return authorized(authority, familyId, async (tx, beforeSql) => {
+        await beforeSql()
+        const rows = await tx
+          .select()
+          .from(recurringRiders)
+          .where(eq(recurringRiders.familyId, familyId))
+          .orderBy(asc(recurringRiders.createdAt), asc(recurringRiders.orderId))
+          .limit(50)
+        await beforeSql()
+        const operations = await coverage(tx, rows)
+        return rows.map((row) =>
+          view(
+            row,
+            coveredUntil(
+              operations.filter((item) => item.orderId === row.orderId),
+              row.componentId,
+            ),
           ),
-        ),
-      )
+        )
+      })
     },
 
-    async requestLeave(input) {
-      return db.transaction(async (tx) => {
+    async requestLeave(input, authority) {
+      return authorized(authority, input.familyId, async (tx, beforeSql) => {
+        await beforeSql()
         await lockKey(tx, `family-order:${input.familyId}`)
+        await beforeSql()
         const [rider] = await tx
           .select()
           .from(recurringRiders)
@@ -608,6 +653,7 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
             ),
           )
           .for('update')
+        await beforeSql()
         if (!rider) return null
         if (rider.state === 'review')
           throw new FamilyOrderConflictError(
@@ -649,6 +695,7 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
             )
             .returning()
         }
+        await beforeSql()
         const operations = await coverage(tx, [next])
         return view(next, coveredUntil(operations, next.componentId))
       })

@@ -2624,7 +2624,7 @@ FAM37(d3bf6c580). Contratos/BFF/UI e PG repetidos; detalhes no relatório. Remot
 b057e4c61 (valor recorrente/extra por ciclo) preservados no merge5e18e8368. FAM39 corrige sua
 corrida de payload; FAM40 é da coordenação (execução única do PUT, sem retry financeiro incerto).
 
-Reservas das frentes na revisão: identidade33–35/36B com Funnel0037(aceite e primeira tentativa),
+Reservas das frentes na revisão: identidade33–35/36B com Funnel0038(aceite e primeira tentativa;0037 é a extra recorrente remota),
 bônus/refund38 com Payments0042 e Referrals0017/0018, indicadores41 em repositórios de leitura
 Payments sem DDL. Contratos de fontes/GUI privadas sem novas variáveis. A divisão permanece por
 arquivos e manifests; não misturar migrações nem branch local da Jornada. A lista de achados

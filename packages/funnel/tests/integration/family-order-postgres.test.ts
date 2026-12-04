@@ -2729,6 +2729,52 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }
   }
 
+  test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    let current = true
+    family.ctx.stages.family.buyerFamily = async () => ({
+      familyId: family.ctx.stages.familyId,
+      assertCurrent() {
+        if (!current) throw new OrderDependencyUnavailableError('P1-02', 'Autoridade encerrada.')
+      },
+    })
+    const held = Promise.withResolvers<number>()
+    const release = Promise.withResolvers<void>()
+    const blocker = client.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`family-order:${family.ctx.stages.familyId}`},0))`
+      const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+      if (!row) throw new Error('PID ausente.')
+      held.resolve(row.pid)
+      await release.promise
+    })
+    const pid = await held.promise
+    const leaving = failure(family.leave(extra))
+    try {
+      let blocked = false
+      const deadline = performance.now() + 1_500
+      while (!blocked && performance.now() < deadline) {
+        const [row] = await client<
+          { blocked: boolean }[]
+        >`select exists(select 1 from pg_locks where locktype='advisory' and not granted and ${pid}::integer = any(pg_blocking_pids(pid))) as blocked`
+        blocked = row?.blocked === true
+        if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+      }
+      expect(blocked).toBe(true)
+      current = false
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    const error = await leaving
+    expect(error).toBeInstanceOf(OrderDependencyUnavailableError)
+    const row = await family.rider(extra)
+    expect(row.state).toBe('active')
+    expect(row.leaveRequestedAt).toBeNull()
+  })
+
   test('proposta Família: a extra entra na mensalidade, renova com a base e sai mantendo o pago', async () => {
     const family = await riderFamily(2)
     const { ctx, base, baseCharge, riders, sent, rider, later } = family

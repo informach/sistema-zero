@@ -476,7 +476,7 @@ A revisão independente da entrega anual confirmou: headers de um JWT ainda vivo
 consulta ao papel/SID atual; o prefixo de100 fontes históricas podia esconder uma extra vigente;
 a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção em
 andamento na frente de identidade/Members. A retomada exige intenção durável autorizada, não
-remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0037 reservada para o
+remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0038 reservada para o
 recibo fechado do aceite. Ainda não qualificadas ou aceitas essas três correções.
 
 ## FAM-36 — compra e saída da mesma família precisam compartilhar a cerca
@@ -532,3 +532,24 @@ nos dois arquivos, sem falhas; contatos/Messaging são dublês, não houve SMTP 
 
 Prova adicional da integração financeira: PostgreSQL Payments8/28 verde para funding e novo
 valor recorrente recebido. Esse resultado não aprova a concorrência40 ainda em correção.
+
+
+## FAM-41 — devoluções parciais liquidadas entram nos indicadores de caixa
+
+As leituras financeiras ignoravam SUCCEEDED parcial porque o pagamento permanece PAID. A projeção
+agora soma os fatos nativos liquidados no PostgreSQL, conserva a coorte/receita bruta e a data de
+cada saída, e limita o estorno integral ao restante (sem somar parcial + integral além do pago).
+PENDING/UNKNOWN não são caixa liquidado; presença malformada falha explicitamente em vez de virar
+zero. Contas de teste e filtros de público/oferta continuam aplicados. A coordenação repetiu os
+9 cenários SQL/70 verificações em banco GUID próprio, sem falhas. Isso não é escrituração fiscal.
+
+## FAM-43 — retirada de extra mantém a autorização original até a transação terminar
+
+O remoto683d308ab/b01a21f5f foi integrado sem substituir a revisão. RED real no PostgreSQL
+confirmou: a retirada esperava a trava da família; depois de a conferência de autoridade vencer,
+a transação ainda mudava a extra para leaving. A fonte Auth agora é mantida em capacidade privada
+obrigatória, incluindo tempo do RPC e orçamento original de dois segundos, conferida em cada
+fronteira SQL e antes do commit. A leitura também fecha após o store, inclusive na porta da conta.
+Nenhum RPC ocorre dentro da trava. O teste usa Auth/Payments dublês declarados e banco real;
+não representa uma alteração de mensalidade na Efí. Provas e aceite integrado serão atualizados
+após as verificações do SHA composto.
