@@ -62,7 +62,7 @@ class Bucket {
 function channel(
   options: Options,
   codec: BridgeCodec,
-  terminalMessage: 'closed' | 'leave',
+  terminalMessage: 'closed' | 'release',
   receive: (packet: BridgePacket) => void,
   terminate: (reason: BridgeCloseReason) => void,
 ) {
@@ -98,7 +98,10 @@ function channel(
       console.error('Multiplayer bridge fault reporter failed', error)
     }
   }
-  function finish(reason: BridgeCloseReason, notify: 'closed' | 'leave' | null = terminalMessage) {
+  function finish(
+    reason: BridgeCloseReason,
+    notify: 'closed' | 'release' | null = terminalMessage,
+  ) {
     if (ended) return
     ended = true
     options.signal?.removeEventListener('abort', abort)
@@ -106,8 +109,14 @@ function channel(
     remove('messageerror', messageError)
     if (notify && outputSequence < limits.maxUint32) {
       try {
+        const releaseReason =
+          reason === 'protocol' || reason === 'transport' || reason === 'runtime-budget'
+            ? reason
+            : 'disposed'
         const payload: BridgePayload =
-          notify === 'closed' ? { type: 'closed', body: { reason } } : { type: 'leave', body: null }
+          notify === 'closed'
+            ? { type: 'closed', body: { reason } }
+            : { type: 'release', body: { reason: releaseReason } }
         post(codec.encode({ ...payload, sequence: ++outputSequence }))
       } catch {
         fault('port')
@@ -241,6 +250,9 @@ export async function createHostBridge(
       case 'leave':
         link.finish('left', 'closed')
         return
+      case 'release':
+        link.finish(packet.body.reason, 'closed')
+        return
       case 'state-ack': {
         if (packet.body.stateSequence !== inflight) throw new BridgeProtocolError()
         if (stateDeadline !== undefined) clearTimeout(stateDeadline)
@@ -360,7 +372,7 @@ export async function createSandboxBridge(options: Options): Promise<SandboxBrid
   let leaveDeadline: ReturnType<typeof setTimeout> | undefined
   let highestTick = -1
   let highestRevision = -1
-  const link = channel(options, codec, 'leave', receive, () => {
+  const link = channel(options, codec, 'release', receive, () => {
     for (const request of pending.values()) {
       clearTimeout(request.timer)
       request.reject(new BridgeProtocolError())
@@ -404,7 +416,7 @@ export async function createSandboxBridge(options: Options): Promise<SandboxBrid
         throw new BridgeProtocolError()
     }
   }
-  if (options.signal?.aborted) link.finish('disposed', 'leave')
+  if (options.signal?.aborted) link.finish('disposed', 'release')
   const initialTime = link.now()
   const movements = new Bucket(limits.inputsPerPlayerPerSecond, limits.inputBurst, initialTime)
   const actions = new Bucket(limits.controlActionsPerSecond, limits.controlActionBurst, initialTime)
@@ -430,7 +442,7 @@ export async function createSandboxBridge(options: Options): Promise<SandboxBrid
       const sequence = link.send({ type: 'action', body: intent })
       if (sequence === null) return Promise.reject(new BridgeProtocolError())
       return new Promise<boolean>((resolve, reject) => {
-        const timer = setTimeout(() => link.finish('transport', 'leave'), BRIDGE_DEADLINE_MS)
+        const timer = setTimeout(() => link.finish('transport', 'release'), BRIDGE_DEADLINE_MS)
         pending.set(sequence, { resolve, reject, timer })
       })
     },
@@ -452,7 +464,8 @@ export async function createSandboxBridge(options: Options): Promise<SandboxBrid
       if (!link.ended && !leaving) {
         leaving = true
         link.send({ type: 'leave', body: null })
-        if (!link.ended) leaveDeadline = setTimeout(() => link.finish('left'), BRIDGE_DEADLINE_MS)
+        if (!link.ended)
+          leaveDeadline = setTimeout(() => link.finish('left', null), BRIDGE_DEADLINE_MS)
       }
       await link.closed
     },
@@ -461,7 +474,7 @@ export async function createSandboxBridge(options: Options): Promise<SandboxBrid
     bridge,
     closed: link.closed,
     dispose() {
-      link.finish('disposed', 'leave')
+      link.finish('disposed', 'release')
     },
   }
 }

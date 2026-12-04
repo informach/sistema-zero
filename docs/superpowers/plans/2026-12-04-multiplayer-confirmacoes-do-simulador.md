@@ -56,3 +56,19 @@ Evidência: [controlador](../../qa/multiplayer/MP-32-confirmacoes-do-controlador
 - [ ] Repassar somente as confirmações completas da própria vaga ao HostBridge. Revogar antes de mudar o projeto, resetar a sala ou substituir o documento.
 - [ ] Conferir em navegador os frames reais, privado próprio, efeito único, pausa/recomeço, limite de fila e 100 trocas de execução. Manter os três navegadores como gate e consolidar as evidências.
 - [ ] Atualizar MP-21/32/33 apenas pelos itens comprovados. A implementação online e o módulo Python continuam dependências reais, sem aceite fictício.
+
+### Contrato da participação local por execução
+
+O próximo componente é `createLocalMultiplayerExecution`, em `bridge/localExecution.ts`. Ele liga o `LocalRoomClient` real à `HostBridge` já qualificada. Sua superfície é só do anfitrião: contexto público capturado, regras capturadas, sinal, sink, vínculo único, fechamento e aviso de revogação. Não é uma sessão online nem um SDK substituto.
+
+- Vaga e geração local são fixadas antes da primeira espera. A confirmação inicial real fornece simulação, processo, época e hashes; o codec confere o hash das regras. O nonce vem de 16 bytes criptográficos novos, sem usar UUID com bits fixos.
+- Até o handshake terminar, manter um único pacote coalescido por execução, com o mesmo teto canônico. Excesso encerra a execução; não truncar efeitos. Após o vínculo, a HostBridge existente controla confirmação e contrapressão.
+- O sink aceita só ação/valores, fixa a vaga e verifica os sinais antes de encaminhar. Uma resposta de ação confirma encaminhamento; aceite ou recusa vem do kernel no estado confirmado.
+- `close` revoga primeiro, depois aguarda limpeza. O encerramento da ponte não aguarda a si mesmo. Reset, saída da participação, erro do Worker, cancelamento ou troca do documento encerram a fonte antiga, inclusive enquanto a abertura está pendente.
+- Saída, controle e ação da execução carregam `{generation,seatEpoch}` e são conferidos novamente dentro do Worker antes de qualquer mutação. Checar a vista da página não basta durante um reset pendente. Os controles globais do painel não são expostos ao sandbox.
+- Só `leave` explícito remove a participação da sala local. Descartar a apresentação preserva a sala e as outras telas, permitindo reconstrução pela próxima execução; não transfere a vaga, época ou código para ela.
+- O vínculo de janela continua exclusivamente no módulo canônico `window.ts`. O componente da prévia deve revogar a fonte anterior antes de mudar o documento e exigir a casca/nonce/seq atuais, sem fallback permissivo para Multiplayer.
+
+Provar primeiro com Worker, kernel e MessageChannel reais: privado próprio, efeitos preservados antes do vínculo, ação encaminhada sem vitória inventada, troca de geração, aborto durante a abertura, vínculo único e limpeza. Depois usar o mesmo componente na prévia e qualificar o handshake nos três navegadores. Os testes da fonte não substituem esse último aceite.
+
+Estado em 04/12: a fonte local e a cerca dentro do Worker foram implementadas e revisadas. O fio v2 separa a liberação do documento da saída voluntária. [Evidência do lote](../../qa/multiplayer/MP-21-fonte-local-execucao-20261204.md). As caixas da seção 3 continuam abertas porque também exigem o uso efetivo na prévia, ainda pendente.

@@ -14,7 +14,8 @@ import { confirmedProjection } from '../prediction/reconcile'
 export const BRIDGE_HEADER_BYTES = 30
 export const BRIDGE_CONTROL_BYTES = limits.maxControlEnvelopeBytes
 export const BRIDGE_STATE_BYTES = limits.maxCheckpointBytes + BRIDGE_HEADER_BYTES
-export const BRIDGE_WIRE_VERSION = 1
+// v2 distinguishes releasing a document from voluntarily leaving its room participation.
+export const BRIDGE_WIRE_VERSION = 2
 const MAGIC = [0x53, 0x5a, 0x4d, 0x50] as const
 const HASH = /^[a-f0-9]{64}$/
 const NONCE = /^[a-f0-9]{32}$/
@@ -54,9 +55,18 @@ export const BRIDGE_CLOSE_REASONS = [
   'runtime-budget',
 ] as const
 export type BridgeCloseReason = (typeof BRIDGE_CLOSE_REASONS)[number]
+export const BRIDGE_RELEASE_REASONS = [
+  'disposed',
+  'protocol',
+  'transport',
+  'runtime-budget',
+] as const
+export type BridgeReleaseReason = (typeof BRIDGE_RELEASE_REASONS)[number]
 export type BridgePacket = { readonly sequence: number } & (
   | { readonly type: 'input' | 'action'; readonly body: BridgeIntent }
   | { readonly type: 'leave'; readonly body: null }
+  // Internal lifecycle control, never a fifth verb on the author's capability.
+  | { readonly type: 'release'; readonly body: { readonly reason: BridgeReleaseReason } }
   | { readonly type: 'state-ack'; readonly body: { readonly stateSequence: number } }
   | { readonly type: 'state'; readonly body: ConfirmedSnapshot }
   | { readonly type: 'closed'; readonly body: { readonly reason: BridgeCloseReason } }
@@ -75,6 +85,7 @@ const TYPES: readonly PacketType[] = [
   'closed',
   'ack',
   'state-ack',
+  'release',
 ]
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -168,7 +179,11 @@ export async function createBridgeCodec(
     Number.parseInt(byte, 16),
   )
   const fromSandbox = (type: PacketType) =>
-    type === 'input' || type === 'action' || type === 'leave' || type === 'state-ack'
+    type === 'input' ||
+    type === 'action' ||
+    type === 'leave' ||
+    type === 'state-ack' ||
+    type === 'release'
   const sends = (type: PacketType) => (side === 'sandbox' ? fromSandbox(type) : !fromSandbox(type))
 
   function stateOf(body: unknown): ConfirmedSnapshot {
@@ -199,6 +214,12 @@ export async function createBridgeCodec(
       case 'leave':
         if (body !== null) throw new BridgeProtocolError()
         return { type, sequence, body: null }
+      case 'release': {
+        if (!object(body) || !exact(body, ['reason'])) throw new BridgeProtocolError()
+        const reason = BRIDGE_RELEASE_REASONS.find((reason) => reason === body.reason)
+        if (!reason) throw new BridgeProtocolError()
+        return { type, sequence, body: { reason } }
+      }
       case 'state-ack':
         if (!object(body) || !exact(body, ['stateSequence']) || !uint(body.stateSequence))
           throw new BridgeProtocolError()

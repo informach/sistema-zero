@@ -10,11 +10,11 @@ import {
 } from '../src/bridge/protocol'
 import { fixture, nonce } from './support/bridge-fixture'
 
-/** Independent wire fixture: fixed v1 header from the written protocol, then JSON bytes. */
+/** Independent wire fixture: fixed v2 header from the written protocol, then JSON bytes. */
 function wire(body: unknown, type = 4, sequence = 1, payload?: Uint8Array) {
   const bytes = payload ?? new TextEncoder().encode(JSON.stringify(body))
   const packet = new Uint8Array(30 + bytes.byteLength)
-  packet.set([0x53, 0x5a, 0x4d, 0x50, 1, type])
+  packet.set([0x53, 0x5a, 0x4d, 0x50, 2, type])
   packet.set(Buffer.from(nonce, 'hex'), 6)
   new DataView(packet.buffer).setUint32(22, sequence, true)
   new DataView(packet.buffer).setUint32(26, bytes.byteLength, true)
@@ -22,7 +22,7 @@ function wire(body: unknown, type = 4, sequence = 1, payload?: Uint8Array) {
   return packet
 }
 
-test('vetor binário v1 e pedidos não carregam identidade, revisão ou credenciais', async () => {
+test('vetor binário v2 e pedidos não carregam identidade, revisão ou credenciais', async () => {
   const { host, sandbox } = await fixture()
   const input = { type: 'input' as const, sequence: 1, body: { action: 'move', values: [1, 0] } }
   const bytes = sandbox.encode(input)
@@ -64,6 +64,28 @@ test('o estado real do kernel contém somente o privado da própria vaga', async
   expect(() => sandbox.decode(wire(two))).toThrow(BridgeProtocolError)
 })
 
+test('liberar o documento é controle interno v2, separado da saída e sem autoridade administrativa', async () => {
+  const { host, sandbox } = await fixture()
+  for (const reason of ['disposed', 'protocol', 'transport', 'runtime-budget'] as const) {
+    const packet = { type: 'release' as const, sequence: 1, body: { reason } }
+    const bytes = sandbox.encode(packet)
+    expect(bytes).toEqual(wire(packet.body, 8))
+    expect(host.decode(bytes)).toEqual(packet)
+    expect(() => sandbox.decode(bytes)).toThrow(BridgeProtocolError)
+    expect(() => host.encode(packet)).toThrow(BridgeProtocolError)
+  }
+  for (const body of [
+    null,
+    {},
+    { reason: 'left' },
+    { reason: 'parent' },
+    { reason: 'access-ended' },
+    { reason: 'moderation' },
+    { reason: 'disposed', playerSlot: 2 },
+  ])
+    expect(() => host.decode(wire(body, 8))).toThrow(BridgeProtocolError)
+})
+
 test('nonce, cabeçalho, versão, tipo, sequência e tamanho adulterados são recusados', async () => {
   const { sandbox, host } = await fixture()
   const original = sandbox.encode({
@@ -76,7 +98,7 @@ test('nonce, cabeçalho, versão, tipo, sequência e tamanho adulterados são re
       bytes[0] = 0
     },
     (bytes) => {
-      bytes[4] = 2
+      bytes[4] = 1
     },
     (bytes) => {
       bytes[5] = 255
