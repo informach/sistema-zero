@@ -69,6 +69,56 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       throw new Error('Operation did not reach PostgreSQL barrier')
     }
 
+    test('real lock timeout remains a guardian-purpose refusal and leaves no session or receipt', async () => {
+      const { parent, command, published } = await fixture()
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const gate = h.database.connection.sql.begin(async (tx) => {
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('Missing guardian timeout barrier')
+        await tx`select id from members.activities where id=${published.activity.revision.activityId} for update`
+        held.resolve(row.pid)
+        await release.promise
+      })
+      const pid = await held.promise
+      const pending = h.call(
+        {
+          ...h.parentHeaders(parent),
+          'x-auth-session-expires-at': new Date(h.now().getTime() + 1000).toISOString(),
+        },
+        'POST',
+        '/members/parents/shared-learning-sessions',
+        command,
+      )
+      try {
+        await untilBlocked(pid)
+        // Não avançar o clock do harness: quem encerra esta espera é o PostgreSQL real.
+        const response = await pending
+        expect(response.status).toBe(503)
+        expect(response.body.error?.code).toBe('PARENT_AUTHORITY_UNAVAILABLE')
+        expect(
+          await h.db
+            .select()
+            .from(sharedLearningSessions)
+            .where(eq(sharedLearningSessions.createdByAccountId, parent.userId)),
+        ).toHaveLength(0)
+        expect(
+          await h.db
+            .select()
+            .from(activityAttemptOperations)
+            .where(
+              and(
+                eq(activityAttemptOperations.actorId, parent.userId),
+                eq(activityAttemptOperations.operationId, command.operationId),
+              ),
+            ),
+        ).toHaveLength(0)
+      } finally {
+        release.resolve()
+        await Promise.allSettled([gate, pending])
+      }
+    }, 15_000)
+
     test('create waiting at INSERT cannot outlive original organize_activities authorization', async () => {
       const { parent, command, create } = await fixture(),
         originalTime = h.now()

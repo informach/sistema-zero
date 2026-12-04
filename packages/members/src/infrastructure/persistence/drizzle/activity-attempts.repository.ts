@@ -12,6 +12,7 @@ import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
 import { lockActivityExecution } from './activity-revision-execution-lock'
 import type { Database } from './db'
@@ -26,6 +27,7 @@ import {
   sharedLearningParticipants,
   sharedLearningSessions,
 } from './schema'
+import { transientSqlFailure } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type AttemptRow = typeof activityAttempts.$inferSelect
@@ -309,32 +311,37 @@ export class DrizzleActivityAttemptRepository {
     guardian.assertProfiles(target.profileIds)
     if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
     return withPrivateLearningStorage(() =>
-      this.db.transaction(async (tx) => {
-        const beforeSql = async () => {
-          const remaining = Math.max(
-            1,
-            Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
-          )
-          await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
+      this.db
+        .transaction(async (tx) => {
+          const beforeSql = async () => {
+            const remaining = Math.max(
+              1,
+              Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
+            )
+            await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
           set_config('lock_timeout', ${`${remaining}ms`}, true)`)
-          guardian.assertCurrent()
-        }
-        this.budgets.set(tx, beforeSql)
-        try {
-          const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
-          if (operation.kind === 'shared.create') {
-            if (pinned.revision.withdrawal?.blocksExecution)
-              throw new ActivityRevisionWithdrawnError()
-            if (!pinned.revision.current || pinned.revision.withdrawal)
-              throw new ActivityAccessDeniedError()
+            guardian.assertCurrent()
           }
-          const result = await this.operationInTransaction(tx, operation, now, work)
-          await beforeSql()
-          return result
-        } finally {
-          this.budgets.delete(tx)
-        }
-      }),
+          this.budgets.set(tx, beforeSql)
+          try {
+            const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
+            if (operation.kind === 'shared.create') {
+              if (pinned.revision.withdrawal?.blocksExecution)
+                throw new ActivityRevisionWithdrawnError()
+              if (!pinned.revision.current || pinned.revision.withdrawal)
+                throw new ActivityAccessDeniedError()
+            }
+            const result = await this.operationInTransaction(tx, operation, now, work)
+            await beforeSql()
+            return result
+          } finally {
+            this.budgets.delete(tx)
+          }
+        })
+        .catch((cause: unknown) => {
+          if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+          throw cause
+        }),
     )
   }
 
