@@ -1,4 +1,5 @@
 import type {
+  ConfirmedSnapshot,
   KernelEffect,
   KernelFrame,
   KernelOutcome,
@@ -144,6 +145,16 @@ export interface PlayerViewState {
 }
 
 export const VIEW_EFFECT_LIMIT = 50
+export const CONFIRMATION_SUBSCRIBER_LIMIT = 16
+export const CONFIRMATION_CLOSE_REASONS = [
+  'left',
+  'replaced',
+  'disposed',
+  'failed',
+  'observer',
+  'runtime-budget',
+] as const
+export type ConfirmationCloseReason = (typeof CONFIRMATION_CLOSE_REASONS)[number]
 export const VIEW_OUTCOME_LIMIT = 50
 export const VIEW_ACTION_LIMIT = 32
 
@@ -164,6 +175,11 @@ export interface PlayerView extends LocalPlayerBridge {
   current(): PlayerViewState
   /** O mesmo que `subscribeState`. */
   subscribe(listener: (state: PlayerViewState) => void): () => void
+  /** Host-only delivery of complete accepted recipient snapshots, independent of the UI summary. */
+  subscribeConfirmations(
+    listener: (snapshot: ConfirmedSnapshot) => void,
+    onClose: (reason: ConfirmationCloseReason) => void,
+  ): () => void
 }
 
 export interface LocalRoomStats {
