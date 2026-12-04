@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/helpdesk
 
+## Revisão do Admin (04/12/2026)
+
+- `TeamOperationContext` consulta a fonte privada atual do Auth. Donos, substitutos, coberturas
+  e passagens usam papéis atuais e cadastro ativo; caso protegido exige administração e ACL
+  individual. A resolução acontece no servidor, com SHARE no chamado e a mesma transação da
+  decisão. Exclusão manual ou automática não empresta acesso a outro membro da fila.
+- Professor pode constar na equipe para registrar suas próprias horas, sem virar destinatário
+  de filas. `team-own-hours.routes.ts` aceita apenas sessão regular ativa de autoria/equipe e
+  retorna dados pessoais; as rotas operacionais continuam restritas a TEAM_ROLES.
+- Fechar a revisão semanal exige JWT humano e origem HMAC `admin-bff`; o navegador não escolhe
+  os indicadores congelados. O Gateway preserva as duas provas.
+- Migrations 0027/0028: capacidade semanal imutável, capturada pelo relógio do banco e cadastro
+  factual na primeira submissão da semana corrente. Sem capacidade histórica comprovada, a
+  semana permanece desconhecida. Zero explícito é submissão; faltantes não confirmam carga baixa.
+- A ficha da família consulta `requesterEmail` exato e `protection=standard` antes de COUNT e
+  paginação. O filtro não amplia a ACL, e protegidos continuam fora dessa ficha.
+
+Relatório e provas: `docs/implantacao/admin-melhoria/revisao-2026-12-04.md` na raiz.
+
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7**
 > (`resolve-library-id` → `query-docs`) para toda lib/framework/API/CLI (Elysia, Drizzle, Zod,
 > Bun, APIs do Google/Gmail, OpenRouter etc.) — não confie só na memória; APIs mudam. Para

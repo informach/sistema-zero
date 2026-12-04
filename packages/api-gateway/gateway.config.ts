@@ -11,6 +11,7 @@ import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activi
 import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activity-player-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
@@ -20,6 +21,7 @@ import {
   adultRemovalAdminGatewayRoutes,
   familyIdentityGatewayRoutes,
 } from './src/infrastructure/config/family-identity-routes'
+import { familyMembershipGatewayRoutes } from './src/infrastructure/config/family-membership-routes'
 import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import {
@@ -46,6 +48,7 @@ import {
   supportChannelsHelpdeskRoutes,
   supportRoutingGatewayRoutes,
 } from './src/infrastructure/config/support-routing-routes'
+import { teamAuthorityGatewayRoutes } from './src/infrastructure/config/team-authority-routes'
 import { teamOperationsGatewayRoutes } from './src/infrastructure/config/team-operations-routes'
 
 /**
@@ -1435,6 +1438,18 @@ const config: GatewayConfigInput = {
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Só os nomes de quem trabalha no conteúdo (equipe e professores), sem dados da conta: o
+    // admin escolhe autor e revisor por aqui (melhoria do admin, Lote 16).
+    {
+      id: 'auth-admin-teaching-people',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/teaching-people',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
     // Criação pelo painel (fluxo CONVITE: senha aleatória + e-mail de definição).
     // Mesmo path literal do list — o matcher distingue pelo MÉTODO. Escrita →
     // superadmin/admin (o auth ainda barra admin criando admin/superadmin).
@@ -1630,6 +1645,7 @@ const config: GatewayConfigInput = {
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
     ...familyIdentityGatewayRoutes(authInternalTransforms),
+    ...familyMembershipGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
@@ -1862,6 +1878,10 @@ const config: GatewayConfigInput = {
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    ...businessMetricsGatewayRoutes({
+      payments: paymentsInternalTransforms,
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+    }),
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
@@ -5605,6 +5625,7 @@ const config: GatewayConfigInput = {
     },
     ...supportChannelsHelpdeskRoutes(helpdeskInternalTransforms),
     ...teamOperationsGatewayRoutes(helpdeskInternalTransforms),
+    ...teamAuthorityGatewayRoutes(authInternalTransforms, helpdeskInternalTransforms),
     {
       id: 'helpdesk-portal-write',
       methods: ['POST'],

@@ -111,6 +111,16 @@ export function toMySubscriptionView(subscription: SubscriptionAggregate): MySub
   }
 }
 
+/** A visão da equipe: a mesma do consumidor, mais o e-mail de quem paga (conta de teste, Lote 12). */
+export function toAdminSubscriptionView(
+  subscription: SubscriptionAggregate,
+): SubscriptionView & { customerEmail: string | null } {
+  return {
+    ...toSubscriptionView(subscription),
+    customerEmail: subscription.customer?.email ?? null,
+  }
+}
+
 export function toSubscriptionView(
   subscription: SubscriptionAggregate,
   firstPayment?: { id: string; status: string; paidAt: string | null } | null,

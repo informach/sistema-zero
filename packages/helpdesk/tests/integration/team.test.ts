@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { buildTestApp, json, request, STAFF_USER_ID, staffHeaders } from '../helpers'
+import { buildTestApp, json, makeTicket, request, STAFF_USER_ID, staffHeaders } from '../helpers'
 
 const ADMIN_ID = '99999999-9999-4999-8999-999999999999'
 const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
 const HELENA = { userId: STAFF_USER_ID, name: 'Helena' }
+const ADMIN_SUBSTITUTE = {
+  userId: '88888888-8888-4888-8888-888888888888',
+  name: 'Admin substituto',
+}
 const FORA = { userId: '77777777-7777-4777-8777-777777777777', name: 'Coordenação' }
 
 const admin = () => staffHeaders({ 'x-auth-user-id': ADMIN_ID, 'x-auth-user-role': 'admin' })
@@ -253,9 +257,18 @@ describe('"Passar para"', () => {
   })
 
   test('caso protegido: só a administração passa, e a equipe nem vê que foi passado', async () => {
-    const { app } = await appComEquipe()
-    const itemKey = 'protegidos:ticket:t-1'
-    const body = { itemKey, queue: 'protegidos', assignee: JULIO }
+    const { app, repos } = await appComEquipe()
+    const ticketId = '55555555-5555-4555-8555-555555555555'
+    repos.tickets.rows.set(
+      ticketId,
+      makeTicket({ id: ticketId, purpose: 'safety', protection: 'protected' }),
+    )
+    await request(app, 'PUT', `/helpdesk/team/members/${ADMIN_SUBSTITUTE.userId}`, {
+      headers: admin(),
+      body: { name: ADMIN_SUBSTITUTE.name, active: true, plannedHours: 20, reserveHours: 0 },
+    })
+    const itemKey = `protegidos:chamado:${ticketId}`
+    const body = { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE }
     expect((await request(app, 'PUT', '/helpdesk/team/assignments', { body })).status).toBe(403)
     expect(
       (await request(app, 'PUT', '/helpdesk/team/assignments', { headers: admin(), body })).status,
@@ -269,6 +282,67 @@ describe('"Passar para"', () => {
     expect(
       (await request(app, 'POST', '/helpdesk/team/assignments/clear', { body: { itemKey } }))
         .status,
+    ).toBe(403)
+  })
+
+  test('caso protegido: quem foi afastado não consulta, não passa, não recebe e não desfaz', async () => {
+    const { app, repos } = await appComEquipe()
+    const ticketId = '88888888-8888-4888-8888-888888888888'
+    const itemKey = `protegidos:chamado:${ticketId}`
+    const afastado = '66666666-6666-4666-8666-666666666666'
+    const adminAfastado = () =>
+      staffHeaders({ 'x-auth-user-id': afastado, 'x-auth-user-role': 'admin' })
+    repos.tickets.rows.set(
+      ticketId,
+      makeTicket({ id: ticketId, purpose: 'safety', protection: 'protected' }),
+    )
+    await request(app, 'PUT', `/helpdesk/team/members/${ADMIN_SUBSTITUTE.userId}`, {
+      headers: admin(),
+      body: { name: ADMIN_SUBSTITUTE.name, active: true, plannedHours: 20, reserveHours: 0 },
+    })
+    repos.team.hiddenProtected.add(`${ticketId}:${afastado}`)
+    // A administração que pode ver passa para outra administradora atual.
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: admin(),
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
+        })
+      ).status,
+    ).toBe(200)
+    // Quem foi afastado nem sabe com quem o caso está.
+    const lookup = await json(
+      await request(app, 'POST', '/helpdesk/team/assignments/lookup', {
+        headers: adminAfastado(),
+        body: { itemKeys: [itemKey] },
+      }),
+    )
+    expect(lookup.assignments).toEqual([])
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: adminAfastado(),
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
+        })
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await request(app, 'POST', '/helpdesk/team/assignments/clear', {
+          headers: adminAfastado(),
+          body: { itemKey },
+        })
+      ).status,
+    ).toBe(404)
+    // Também não dá para passar o caso a quem foi afastado.
+    repos.team.hiddenProtected.add(`${ticketId}:${ADMIN_SUBSTITUTE.userId}`)
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: admin(),
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
+        })
+      ).status,
     ).toBe(403)
   })
 
@@ -303,5 +377,34 @@ describe('"Passar para"', () => {
         })
       ).status,
     ).toBe(400)
+  })
+})
+
+describe('cotação do dólar dos custos', () => {
+  test('nasce vazia; só a administração muda; a equipe lê; fora da faixa é recusada', async () => {
+    const { app } = buildTestApp()
+    expect(await json(await request(app, 'GET', '/helpdesk/team/settings'))).toEqual({
+      usdBrlRateCents: null,
+      updatedBy: null,
+      updatedAt: null,
+    })
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/settings', {
+          body: { usdBrlRateCents: 540 },
+        })
+      ).status,
+    ).toBe(403)
+    const saved = await request(app, 'PUT', '/helpdesk/team/settings', {
+      headers: admin(),
+      body: { usdBrlRateCents: 540 },
+    })
+    expect(saved.status).toBe(200)
+    const read = await json(await request(app, 'GET', '/helpdesk/team/settings'))
+    expect(read).toMatchObject({ usdBrlRateCents: 540, updatedBy: { userId: ADMIN_ID } })
+    for (const body of [{ usdBrlRateCents: 99 }, { usdBrlRateCents: 5.4 }, { rate: 540 }])
+      expect(
+        (await request(app, 'PUT', '/helpdesk/team/settings', { headers: admin(), body })).status,
+      ).toBe(400)
   })
 })

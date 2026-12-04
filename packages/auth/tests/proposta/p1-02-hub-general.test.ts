@@ -33,6 +33,7 @@ import { EntitlementAggregate } from '../../../members/src/domain/entitlement/en
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import * as memberSchema from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import {
+  adultPublicIdentities,
   familyAccounts,
   profileGuardians,
   profiles,
@@ -468,6 +469,14 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
       spaceId,
       slug: channelId,
       name: 'Relato',
+      createdAt: at,
+      updatedAt: at,
+    })
+    // Proposta Família: o adulto publica com o apelido público (fonte única no Auth).
+    await s.db.insert(adultPublicIdentities).values({
+      userId: author.userId,
+      nickname: 'Autoria Real',
+      lastRequestId: randomUUID(),
       createdAt: at,
       updatedAt: at,
     })

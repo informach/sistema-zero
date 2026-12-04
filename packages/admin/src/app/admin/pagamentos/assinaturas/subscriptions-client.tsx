@@ -24,6 +24,7 @@ import { PaymentsTabs } from '@/components/admin/payments-tabs'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { StatusBadge, statusLabel } from '@/components/admin/status-badge'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
+import { TestAccountToggle } from '@/components/admin/test-account-toggle'
 import type { ApiError } from '@/lib/api'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCentsStr, formatDate } from '@/lib/format'
@@ -269,7 +270,7 @@ function SubscriptionsContent({
           ) : null
         }
       >
-        {selected ? <SubscriptionDetail subscription={selected} /> : null}
+        {selected ? <SubscriptionDetail subscription={selected} canWrite={canWrite} /> : null}
       </Dialog>
     </div>
   )
@@ -284,9 +285,24 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   )
 }
 
-function SubscriptionDetail({ subscription: s }: { subscription: SubscriptionView }) {
+function SubscriptionDetail({
+  subscription: s,
+  canWrite,
+}: {
+  subscription: SubscriptionView
+  canWrite: boolean
+}) {
+  const accountUserId =
+    typeof s.metadata.accountUserId === 'string' ? s.metadata.accountUserId : null
+  const email = s.customerEmail ?? null
   return (
     <div className="flex flex-col gap-4 text-sm">
+      {/* Conta de teste (Lote 12): a assinatura de uma conta marcada sai dos números de negócio. */}
+      {accountUserId || email ? (
+        <div className="rounded-lg border border-border p-3">
+          <TestAccountToggle accountUserId={accountUserId} email={email} canWrite={canWrite} />
+        </div>
+      ) : null}
       <div className="rounded-lg border border-border p-3">
         <Row label="Situação" value={<StatusBadge status={s.status} />} />
         <Row label="Valor por cobrança" value={formatCentsStr(s.amountInCents, s.currency)} />

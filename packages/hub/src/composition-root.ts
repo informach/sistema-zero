@@ -3,6 +3,7 @@ import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AccessResolutionService } from './application/access/access-resolution.service'
 import { ResolveHubGeneralActorService } from './application/access/resolve-general-actor.service'
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
+import { AdultAuthorNames } from './application/adult-author-names'
 import { AttachmentService } from './application/attachments/attachment.service'
 import {
   ChannelAdminService,
@@ -35,6 +36,7 @@ import {
   type Env,
   showcaseWallChannelSlug,
 } from './infrastructure/config/env'
+import { createAdultPublicIdentityHttpGateway } from './infrastructure/gateways/adult-public-identity-http.gateway'
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createHubAccessHttpGateway } from './infrastructure/gateways/hub-access-http.gateway'
 import { createHubActorIdentityHttpGateway } from './infrastructure/gateways/hub-actor-identity-http.gateway'
@@ -171,6 +173,20 @@ export async function createApplication(env: Env): Promise<Application> {
     new MicroCache<boolean>(accessCacheTtlMs(env)),
     generalAccess,
   )
+  // Apelido público do adulto (proposta Família): o Auth é a fonte única do nome adulto.
+  const adultNames = new AdultAuthorNames(
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createAdultPublicIdentityHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+        })
+      : undefined,
+  )
+  if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN)
+    logger.warn('hub.adult_nicknames_disabled', {
+      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: adultos não publicam (sem apelido do Auth)',
+    })
   const readCommunity = new ReadCommunityService(
     communityRead,
     accessResolution,
@@ -188,6 +204,7 @@ export async function createApplication(env: Env): Promise<Application> {
     () => new Date(),
     () => randomUUID(),
     members,
+    adultNames,
   )
   const attachmentService = new AttachmentService(
     attachmentRepo,
@@ -241,6 +258,7 @@ export async function createApplication(env: Env): Promise<Application> {
       consent: publicationConsent,
       // A licença da Mostra adulta só se resolve com a identidade atual da sessão.
       qualifyActor: (actor) => actors.resolve(actor),
+      adultNames,
     },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(

@@ -24,6 +24,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
 import { ConsentService } from '../../../src/application/consents/consent.service'
+import { FamilyMembershipService } from '../../../src/application/family/family-membership.service'
 import { GuardianService } from '../../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../../src/application/guardians/guardian-invitation.service'
 import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
@@ -69,6 +70,7 @@ import {
 import { DrizzleFamilyRepository } from '../../../src/infrastructure/persistence/drizzle/family.repository'
 import { DrizzleFamilyAdmissionRepository } from '../../../src/infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/family-authority.repository'
+import { DrizzleFamilyMembershipRepository } from '../../../src/infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
@@ -107,6 +109,7 @@ import {
   familyAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from '../../../src/interfaces/http/routes/family-authority.routes'
+import { familyMembershipRoutes } from '../../../src/interfaces/http/routes/family-membership.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
 import { internalProfileIdentitiesRoutes } from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
 import { learnerCertificateIdentityRoutes } from '../../../src/interfaces/http/routes/learner-certificate-identity.routes'
@@ -547,6 +550,18 @@ export async function startP102Stack(configuredUrl: string) {
           service: new ReadStaffLearningPreviewService(
             new DrizzleStaffLearningPreviewRepository(db, clock),
           ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      // O apelido adulto (proposta Família): o Hub lê o nome público de quem publica aqui.
+      .use(
+        familyMembershipRoutes({
+          membership: new FamilyMembershipService(
+            new DrizzleFamilyMembershipRepository(db, randomUUID),
+            { sendEmail: async () => {} },
+            { familiaUrl: 'http://familia.invalid', newId: randomUUID },
+          ),
+          guardians,
           internalToken: tokens.authInternal,
         }),
       )

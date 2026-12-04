@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { TEACHING_ROLES } from '@sistemazero/core/identity'
 
 // Os ids de identidade vão a colunas `uuid` (gamification_profiles.user_id/account_id,
 // lesson_progress, course_ratings, …). Validar o FORMATO na borda (como os params em
@@ -13,6 +14,24 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
  * em profundidade (o serviço nunca deve ser exposto direto, só atrás do gateway).
  */
 const ADMIN_ROLES = new Set(['superadmin', 'admin', 'staff'])
+
+/**
+ * Quem trabalha no conteúdo: a equipe e o professor (melhoria do admin, Lote 16). Só as rotas
+ * de conteúdo que a borda libera usam esta régua, e elas restringem o professor aos cursos em que
+ * ele é autor ou revisor.
+ */
+const TEACHING = new Set<string>(TEACHING_ROLES)
+
+export function requireTeaching(
+  headers: Record<string, string | undefined>,
+  requireAdminEnabled: boolean,
+): void {
+  if (!requireAdminEnabled) return
+  const role = headers['x-auth-user-role']
+  if (!role) throw new UnauthorizedError('Autenticação necessária')
+  if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa')
+  if (!TEACHING.has(role)) throw new ForbiddenError('Permissão insuficiente')
+}
 
 /**
  * Garante que a requisição vem de um admin/staff ativo. Desligada (`requireAdminEnabled=false`,

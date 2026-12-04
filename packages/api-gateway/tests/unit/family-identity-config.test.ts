@@ -143,3 +143,52 @@ test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas,
     registry.resolve('POST', '/auth/internal/adult-removal-operations/confirm', 'v1'),
   ).toBeUndefined()
 })
+
+test('pertença adulta à família: JWT de adulto ativo, equipe para moderação, nunca o aluno', () => {
+  const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+  const familyId = '33333333-3333-4333-8333-333333333333'
+  const userId = '22222222-2222-4222-8222-222222222222'
+  const child: KidsSessionClaim = {
+    kind: 'student',
+    sessionId: userId,
+    deviceId: userId,
+    grantId: userId,
+  }
+  for (const [method, path, routeId] of [
+    ['GET', '/auth/me/public-identity', 'auth-public-identity-read'],
+    ['PUT', '/auth/me/public-identity', 'auth-public-identity-save'],
+    ['GET', `/auth/families/${familyId}/membership`, 'auth-family-membership-read'],
+    ['POST', `/auth/families/${familyId}/adult-invitations`, 'auth-family-adult-invitation-issue'],
+    [
+      'POST',
+      `/auth/families/${familyId}/adult-invitations/${userId}/withdraw`,
+      'auth-family-adult-invitation-withdraw',
+    ],
+    ['POST', '/auth/family-adult-invitations/preview', 'auth-family-adult-invitation-preview'],
+    ['POST', '/auth/family-adult-invitations/accept', 'auth-family-adult-invitation-accept'],
+    ['POST', `/auth/families/${familyId}/membership/leave`, 'auth-family-membership-leave'],
+    ['DELETE', `/auth/families/${familyId}/adults/${userId}`, 'auth-family-adult-remove'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(routeId)
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize?.statuses).toEqual(['active'])
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(kidsMayAccess(child, path, method, userId)).toBe(false)
+  }
+  for (const [path, routeId] of [
+    [`/auth/admin/families/${familyId}/exits/${userId}/review`, 'auth-admin-family-exit-review'],
+    [
+      `/auth/admin/adult-public-identities/${userId}/nickname-moderation`,
+      'auth-admin-adult-nickname-moderation',
+    ],
+  ] as const) {
+    const route = registry.resolve('POST', path, 'v1')?.route
+    expect(route?.id).toBe(routeId)
+    expect(route?.authorize?.roles).toEqual(['superadmin', 'admin'])
+  }
+  // A consulta de apelidos do Hub é interna: não existe na borda.
+  expect(
+    registry.resolve('POST', '/auth/internal/adult-public-identities', 'v1')?.route.id,
+  ).not.toBe('auth-internal-adult-public-identities')
+})

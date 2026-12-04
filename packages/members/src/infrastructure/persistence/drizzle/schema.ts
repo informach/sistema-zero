@@ -7019,3 +7019,28 @@ export const lessonQuestionGroupMessages = members.table(
     uniqueIndex('lesson_question_group_messages_message_uq').on(t.messageId),
   ],
 )
+
+/**
+ * Quem baixou cada material de uma aula (melhoria do admin, Lote 11, Saúde do curso). Uma linha
+ * por pessoa e material, com o primeiro e o último download e quantas vezes. Gravada no mesmo
+ * registro do download (que já existe para a conclusão da parte), sem bloquear o download.
+ */
+export const lessonMaterialDownloads = members.table(
+  'lesson_material_downloads',
+  {
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    courseId: uuid('course_id').notNull(),
+    attachmentId: uuid('attachment_id').notNull(),
+    userId: uuid('user_id').notNull(),
+    firstAt: timestamp('first_at', { withTimezone: true }).notNull(),
+    lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
+    downloads: integer('downloads').notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.lessonId, t.attachmentId, t.userId] }),
+    index('lesson_material_downloads_course_idx').on(t.courseId, t.lessonId),
+    check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
+  ],
+)

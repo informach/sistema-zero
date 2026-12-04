@@ -106,6 +106,20 @@ describe('BFF do diretório parental explícito', () => {
     expect(calls).toHaveLength(0)
   })
 
+  test('a sessão regular do Família porta o responsável com o próprio sid no documento', async () => {
+    const regularSid = '66666666-aaaa-4666-8666-666666666666'
+    const adult: SessionUser = { ...parent, kids: undefined, regularSessionId: regularSid }
+    const { routes, calls } = fixture(adult)
+    expect((await routes.list.GET(request('', regularSid))).status).toBe(200)
+    expect(calls).toHaveLength(1)
+    const stale = fixture(adult)
+    expect((await stale.routes.list.GET(request('', sessionId))).status).toBe(409)
+    expect(stale.calls).toHaveLength(0)
+    const mixed = fixture({ ...parent, regularSessionId: regularSid })
+    expect((await mixed.routes.list.GET(request())).status).toBe(403)
+    expect(mixed.calls).toHaveLength(0)
+  })
+
   test('conserva página discriminada, paginação e privacidade sem converter para ProfileView', async () => {
     const { routes, calls } = fixture()
     const input = request('?limit=10')

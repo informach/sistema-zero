@@ -1,9 +1,16 @@
+import { ForbiddenError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { TeamService } from '../../../application/team/team.service'
+import type { TeamHoursService } from '../../../application/team/team-hours.service'
+import type { WeeklyReviewService } from '../../../application/team/weekly-review.service'
 import { assertInternalCaller, requireStaff, resolveActor } from '../auth'
 
 export interface TeamRoutesDeps {
   team: TeamService
+  /** Revisão da semana (Lote 14). */
+  weekly: WeeklyReviewService
+  /** Horas da equipe (Lote 15). */
+  hours: TeamHoursService
   internalToken?: string
   requireStaffEnabled: boolean
 }
@@ -48,6 +55,11 @@ export function teamRoutes(deps: TeamRoutesDeps) {
       ({ headers, body }) => deps.team.lookupAssignments(resolveActor(headers), body),
       { body: t.Unknown() },
     )
+    .post(
+      '/helpdesk/team/owners/resolve',
+      ({ headers, body }) => deps.team.resolveOwners(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
     .put(
       '/helpdesk/team/assignments',
       ({ headers, body }) => deps.team.assign(resolveActor(headers), body),
@@ -56,6 +68,57 @@ export function teamRoutes(deps: TeamRoutesDeps) {
     .post(
       '/helpdesk/team/assignments/clear',
       ({ headers, body }) => deps.team.clearAssignment(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
+    .get('/helpdesk/team/settings', ({ headers }) => deps.team.getSettings(resolveActor(headers)))
+    .put(
+      '/helpdesk/team/settings',
+      ({ headers, body }) => deps.team.updateSettings(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
+    .get('/helpdesk/team/weekly-reviews/:week', ({ headers, params }) =>
+      deps.weekly.get(resolveActor(headers), params.week),
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/agreements',
+      ({ headers, params, body, set }) => {
+        set.status = 201
+        return deps.weekly.addAgreement(resolveActor(headers), params.week, body)
+      },
+      { body: t.Unknown() },
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/learnings',
+      ({ headers, params, body, set }) => {
+        set.status = 201
+        return deps.weekly.addLearning(resolveActor(headers), params.week, body)
+      },
+      { body: t.Unknown() },
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/close',
+      ({ headers, params, body }) => {
+        // A borda só injeta este produtor após conferir JWT humano e HMAC do BFF juntos.
+        if (headers['x-consumer-id'] !== 'admin-bff')
+          throw new ForbiddenError('O fechamento exige os sinais lidos pelo painel.')
+        return deps.weekly.close(resolveActor(headers), params.week, body)
+      },
+      { body: t.Unknown() },
+    )
+    .get(
+      '/helpdesk/team/hours',
+      ({ headers, query }) => deps.hours.get(resolveActor(headers), query.week),
+      { query: t.Object({ week: t.Optional(t.String({ maxLength: 10 })) }) },
+    )
+    .put(
+      '/helpdesk/team/hours/:week',
+      ({ headers, params, body }) => deps.hours.saveMine(resolveActor(headers), params.week, body),
+      { body: t.Unknown() },
+    )
+    .patch(
+      '/helpdesk/team/weekly-agreements/:id',
+      ({ headers, params, body }) =>
+        deps.weekly.setAgreementState(resolveActor(headers), params.id, body),
       { body: t.Unknown() },
     )
 }

@@ -107,7 +107,7 @@ Helpers sobem gateway e processo dono em portas diferentes e usam API pública d
 
 ## MP-21 · Host browser e ponte de capacidades
 
-**Estado em 04/12/2026:** ponte limitada por execução e retransmissão pela casca canônica qualificadas nos três navegadores, com 36 casos e isolamento real do Firefox. Foram aceitos os lotes de [construção compartilhada das regras](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md) e [consultas/eventos confirmados](../../../qa/multiplayer/MP-21-vista-autoral-confirmada-20261204.md). Isso não conclui a etapa: a fachada, os vínculos autorais dos motores, `createHostSession`, a prévia efetiva e o transporte com admissão/reconexão reais continuam pendentes. Não há autorização temporária nem ativação de catálogo.
+**Estado em 04/12/2026:** ponte limitada por execução e retransmissão pela casca canônica qualificadas nos três navegadores, com 36 casos e isolamento real do Firefox. Foram aceitos os lotes de [construção compartilhada das regras](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md) e [consultas/eventos confirmados](../../../qa/multiplayer/MP-21-vista-autoral-confirmada-20261204.md). A [fachada autoral sobre a ponte real](../../../qa/multiplayer/MP-21-fachada-autoral-20261204.md) também foi construída e qualificada. Isso não conclui a etapa: os vínculos autorais dos motores, o bootstrap efetivo da prévia, `createHostSession` e o transporte com admissão/reconexão reais continuam pendentes. Não há autorização temporária nem ativação de catálogo.
 
 **Depende de:** MP-07, MP-20. **Produz:** `createHostSession(config):Promise<HostSession>`; `HostSession={bridge:HostBridge,close():Promise<void>}`; HostBridge tem somente `sendInput`, `sendAction`, `subscribeState`, `leave`.
 

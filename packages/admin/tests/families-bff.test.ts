@@ -141,6 +141,11 @@ describe('chamados da ficha', () => {
       },
     })
     const result = await listTicketsOfEmail('mariana@exemplo.com')
+    expect(calls.at(-1)?.query).toEqual({
+      requesterEmail: 'mariana@exemplo.com',
+      protection: 'standard',
+      limit: 10,
+    })
     expect(result.body).toEqual({
       tickets: [
         {

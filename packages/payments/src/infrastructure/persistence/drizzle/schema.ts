@@ -1162,6 +1162,64 @@ export const creditApplications = paymentsSchema.table(
   ],
 )
 
+/**
+ * Contas de teste (melhoria do admin, Lote 12): ficam fora de toda leitura de negócio (receita,
+ * coorte, saídas, conversões). Marcadas pela administração; desmarcar guarda quem e quando.
+ */
+export const metricsExclusions = paymentsSchema.table(
+  'metrics_exclusions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    accountUserId: uuid('account_user_id'),
+    email: text('email'),
+    reason: text('reason').notNull(),
+    markedByUserId: uuid('marked_by_user_id').notNull(),
+    markedByName: text('marked_by_name').notNull(),
+    markedAt: timestamp('marked_at', { withTimezone: true }).notNull().defaultNow(),
+    removedByUserId: uuid('removed_by_user_id'),
+    removedAt: timestamp('removed_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'metrics_exclusions_target_check',
+      sql`(${t.accountUserId} is not null or ${t.email} is not null) and (${t.email} is null or ${t.email} = lower(${t.email}))`,
+    ),
+    check('metrics_exclusions_reason_check', sql`char_length(${t.reason}) between 3 and 200`),
+    check(
+      'metrics_exclusions_removed_check',
+      sql`(${t.removedAt} is null) = (${t.removedByUserId} is null)`,
+    ),
+    uniqueIndex('metrics_exclusions_active_account_uq')
+      .on(t.accountUserId)
+      .where(sql`${t.removedAt} is null and ${t.accountUserId} is not null`),
+    uniqueIndex('metrics_exclusions_active_email_uq')
+      .on(t.email)
+      .where(sql`${t.removedAt} is null and ${t.email} is not null`),
+  ],
+)
+
+/**
+ * O motivo que a família escolhe ao cancelar pela conta (Lote 12). Fica fora do registro do
+ * cancelamento, que tem regras próprias; a origem continua na auditoria do cancelamento.
+ */
+export const subscriptionExitReasons = paymentsSchema.table(
+  'subscription_exit_reasons',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    reason: text('reason').notNull(),
+    actorId: text('actor_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'subscription_exit_reasons_reason_check',
+      sql`${t.reason} in ('preco','pouco_uso','perdeu_interesse','sem_tempo','problema_tecnico','outro')`,
+    ),
+  ],
+)
+
 export const schema = {
   providerNotificationRecheckAudit,
   providerNotificationRequests,
@@ -1189,4 +1247,6 @@ export const schema = {
   outbox,
   webhookEvents,
   webhookDeliveries,
+  metricsExclusions,
+  subscriptionExitReasons,
 }

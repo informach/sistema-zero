@@ -1,0 +1,362 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { contentRoles } from '../../src/infrastructure/persistence/drizzle/editorial.schema'
+import { DrizzleLearningIndicatorsRepository } from '../../src/infrastructure/persistence/drizzle/learning-indicators.repository'
+import {
+  courses,
+  entitlements,
+  kidsJourneyEarned,
+  learningConversationMessages,
+  learningConversations,
+  learningCourseRatings,
+  lessonCompletions,
+  lessonProgress,
+  lessonQuestionGroupMessages,
+  lessonQuestionGroups,
+  lessons,
+  modules,
+  usageTimeDays,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleTeachingCourses } from '../../src/infrastructure/persistence/drizzle/teaching-courses.repository'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+const DAY = 86_400_000
+
+/**
+ * Indicadores de aprendizagem (melhoria do admin, Lote 13) no PostgreSQL real, com as migrations
+ * oficiais e um banco novo por bateria: ativação dos pais pelo primeiro acesso, uso semanal com o
+ * piso, níveis da Jornada, notas, a maior queda por curso, os assuntos das dúvidas e as contas de
+ * teste fora.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no PostgreSQL real', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  let repository: DrizzleLearningIndicatorsRepository
+  const now = new Date()
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now)
+
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    repository = new DrizzleLearningIndicatorsRepository(database.connection.db)
+  }, 120_000)
+  afterAll(async () => {
+    await database?.close()
+  }, 30_000)
+
+  test('lê os números agregados, esconde grupos pequenos e deixa as contas de teste fora', async () => {
+    const db = database.connection.db
+    const courseId = randomUUID()
+    const moduleId = randomUUID()
+    const [first, second, third] = [randomUUID(), randomUUID(), randomUUID()]
+    await db.insert(courses).values({
+      id: courseId,
+      slug: `indicadores-${courseId}`,
+      title: 'Vilão em aliado',
+      status: 'published',
+      audience: 'adult',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Módulo',
+      sortOrder: 0,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(lessons).values(
+      [first, second, third].map((id, index) => ({
+        id,
+        moduleId,
+        courseId,
+        slug: `aula-${index}`,
+        title: ['Primeira', 'Segunda', 'Terceira'][index] ?? '',
+        sortOrder: index,
+        isPublished: true,
+        createdAt: now,
+        updatedAt: now,
+      })),
+    )
+
+    // Doze pais ganharam o primeiro acesso há 20 dias; dez abriram uma aula dois dias depois. Um
+    // pai antigo ganhou acesso de novo agora e não conta como novo.
+    const parents = Array.from({ length: 12 }, () => randomUUID())
+    const oldParent = randomUUID()
+    const grantedAt = new Date(now.getTime() - 20 * DAY)
+    const grant = (userId: string, at: Date) => ({
+      id: randomUUID(),
+      version: 0,
+      userId,
+      productId: randomUUID(),
+      productKind: 'course',
+      accessType: 'all_courses' as const,
+      snapshot: {},
+      status: 'active' as const,
+      sourceKind: 'payment' as const,
+      sourceId: `p:${randomUUID()}`,
+      idempotencyKey: randomUUID(),
+      grantedAt: at,
+      createdAt: at,
+      updatedAt: at,
+    })
+    await db
+      .insert(entitlements)
+      .values([
+        ...parents.map((userId) => grant(userId, grantedAt)),
+        grant(oldParent, new Date(now.getTime() - 200 * DAY)),
+        grant(oldParent, now),
+      ] as never)
+    await db.insert(lessonProgress).values(
+      parents.slice(0, 10).map((userId) => ({
+        id: randomUUID(),
+        userId,
+        lessonId: first,
+        courseId,
+        positionSeconds: 30,
+        updatedAt: new Date(grantedAt.getTime() + 2 * DAY),
+      })),
+    )
+    // Todos concluem a primeira aula ontem (fora dos 7 dias); dez seguem nas outras duas.
+    await db.insert(lessonCompletions).values([
+      ...parents.map((userId) => ({
+        id: randomUUID(),
+        userId,
+        lessonId: first,
+        courseId,
+        completedAt: new Date(now.getTime() - DAY),
+      })),
+      ...parents.slice(0, 10).flatMap((userId) =>
+        [second, third].map((lessonId) => ({
+          id: randomUUID(),
+          userId,
+          lessonId,
+          courseId,
+          completedAt: new Date(now.getTime() - DAY),
+        })),
+      ),
+    ])
+
+    // Uso desta semana: dez crianças com 10 minutos cada, mais uma de uma conta de teste.
+    const testAccount = randomUUID()
+    const kids = Array.from({ length: 10 }, () => ({
+      userId: randomUUID(),
+      accountId: randomUUID(),
+    }))
+    await db.insert(usageTimeDays).values([
+      ...kids.map((kid) => ({ ...kid, day: today, seconds: 600, updatedAt: now })),
+      {
+        userId: randomUUID(),
+        accountId: testAccount,
+        day: today,
+        seconds: 3_000,
+        updatedAt: now,
+      },
+    ])
+    await db.insert(kidsJourneyEarned).values(
+      kids.map((kid) => ({
+        userId: kid.userId,
+        accountId: kid.accountId,
+        level: 'coder' as const,
+        capabilities: [],
+        policyVersion: 1,
+        updatedAt: now,
+      })),
+    )
+    const testKid = randomUUID()
+    await db.insert(usageTimeDays).values({
+      userId: testKid,
+      accountId: testAccount,
+      day: today,
+      seconds: 60,
+      updatedAt: now,
+    })
+    await db.insert(learningCourseRatings).values([
+      ...parents.slice(0, 10).map((userId) => ({
+        id: randomUUID(),
+        subjectKind: 'adult_account' as const,
+        subjectId: userId,
+        creatorAccountSnapshotId: userId,
+        courseId,
+        ratingHalf: 8,
+        createdAt: now,
+        updatedAt: now,
+      })),
+      {
+        id: randomUUID(),
+        subjectKind: 'adult_account' as const,
+        subjectId: testAccount,
+        creatorAccountSnapshotId: testAccount,
+        courseId,
+        ratingHalf: 2,
+        createdAt: now,
+        updatedAt: now,
+      },
+    ])
+
+    const conversationId = randomUUID()
+    await db.insert(learningConversations).values({
+      id: conversationId,
+      subjectKind: 'adult_account',
+      subjectId: parents[0]!,
+      creatorAccountSnapshotId: parents[0]!,
+      audience: 'adult',
+      scopeKey: 'profile',
+      contextType: 'lesson_section',
+      contextRef: `${second}:${randomUUID()}`,
+      workflowStatus: 'waiting_teacher',
+      lastMessageSequence: 2,
+      studentReadSequence: 0,
+      courseId,
+      lessonId: second,
+      title: 'Segunda',
+      lastMessageAt: now,
+      createdAt: now,
+    })
+    const messageIds = [randomUUID(), randomUUID()]
+    await db.insert(learningConversationMessages).values(
+      messageIds.map((id, index) => ({
+        id,
+        sequence: index + 1,
+        conversationId,
+        authorRole: 'student' as const,
+        authorId: parents[0]!,
+        body: 'Não entendi.',
+        spoken: false,
+        helpContext: {
+          courseSlug: `indicadores-${courseId}`,
+          lessonId: second,
+          sectionId: randomUUID(),
+          sectionTitle: 'Parte',
+          revision: null,
+          pending: [],
+        },
+        videoSecond: 60,
+        createdAt: now,
+      })),
+    )
+    const groupId = randomUUID()
+    await db.insert(lessonQuestionGroups).values({
+      id: groupId,
+      courseId,
+      lessonId: second,
+      subject: 'Por que repete',
+      createdByUserId: randomUUID(),
+      createdByName: 'Júlio',
+    })
+    await db
+      .insert(lessonQuestionGroupMessages)
+      .values(messageIds.map((messageId) => ({ groupId, messageId })))
+
+    const indicators = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [testAccount],
+    })
+    expect(indicators.scope).toBe('tudo')
+    expect(indicators.parentActivation).toEqual({
+      newParents: 12,
+      activated: null,
+      rate: null,
+    })
+    expect(indicators.weeklyUsage).toHaveLength(8)
+    expect(indicators.weeklyUsage.at(-1)).toMatchObject({ activeChildren: 10, minutes: 100 })
+    expect(indicators.weeklyUsage[0]).toMatchObject({ activeChildren: null, minutes: null })
+    expect(indicators.journeyLevels).toEqual([{ level: 'coder', children: 10 }])
+    expect(indicators.activitySteps).toEqual([])
+    expect(indicators.courseRatings).toEqual([
+      { courseId, title: 'Vilão em aliado', average: 4, ratings: 10 },
+    ])
+    expect(indicators.biggestDrops).toEqual([
+      {
+        courseId,
+        courseTitle: 'Vilão em aliado',
+        lessonId: second,
+        lessonTitle: 'Segunda',
+        drop: 0.17,
+        atLeast: false,
+      },
+    ])
+    expect(indicators.questionsAsked).toBe(2)
+    expect(indicators.questionTopics).toEqual([
+      {
+        groupId,
+        subject: 'Por que repete',
+        lessonTitle: 'Segunda',
+        courseTitle: 'Vilão em aliado',
+        questions: 2,
+      },
+    ])
+
+    // Com a conta de teste dentro, a semana soma os 50 minutos dela; sem ela, a leitura acima.
+    const withTest = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [],
+    })
+    expect(withTest.weeklyUsage.at(-1)).toMatchObject({ activeChildren: 12, minutes: 151 })
+    expect(withTest.courseRatings[0]?.ratings).toBe(11)
+
+    // O professor (Lote 16): só os cursos dele, e os números da plataforma vêm vazios.
+    const mine = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [testAccount],
+      courseIds: [courseId],
+    })
+    expect(mine.scope).toBe('meus_cursos')
+    expect(mine.courseRatings).toHaveLength(1)
+    expect(mine.biggestDrops).toHaveLength(1)
+    expect(mine.questionsAsked).toBe(2)
+    expect(mine.parentActivation).toEqual({ newParents: null, activated: null, rate: null })
+    expect(mine.weeklyUsage).toEqual([])
+    expect(mine.journeyLevels).toEqual([])
+    const elsewhere = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [],
+      courseIds: [randomUUID()],
+    })
+    expect(elsewhere.courseRatings).toEqual([])
+    expect(elsewhere.questionTopics).toEqual([])
+    expect(elsewhere.questionsAsked).toBe(0)
+
+    // "Meus cursos": os cursos em que a pessoa é autora ou revisora.
+    await db.insert(contentRoles).values([
+      {
+        targetKind: 'course',
+        targetId: courseId,
+        userId: parents[0]!,
+        userName: 'Júlio',
+        role: 'autor',
+        assignedByUserId: randomUUID(),
+      },
+      {
+        targetKind: 'course',
+        targetId: courseId,
+        userId: parents[0]!,
+        userName: 'Júlio',
+        role: 'revisor',
+        assignedByUserId: randomUUID(),
+      },
+    ])
+    expect(await new DrizzleTeachingCourses(db).coursesOf(parents[0]!)).toEqual([
+      {
+        courseId,
+        title: 'Vilão em aliado',
+        audience: 'adult',
+        status: 'published',
+        roles: ['autor', 'revisor'],
+      },
+    ])
+    expect(await new DrizzleTeachingCourses(db).coursesOf(randomUUID())).toEqual([])
+  })
+})

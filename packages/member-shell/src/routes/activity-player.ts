@@ -13,6 +13,8 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { readParentSession } from '../lib/parent-session'
+import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
 type Method = 'GET' | 'POST'
@@ -26,14 +28,7 @@ export type ActivityGateway = (
     query?: Record<string, string | undefined>
   },
 ) => Promise<{ status: number; body: unknown }>
-export type ActivitySession = {
-  getSession(): Promise<{
-    status: string
-    kids?: { kind: string } | null
-    act?: unknown
-    activeProfile?: unknown
-  } | null>
-}
+export type ActivitySession = { getSession(): Promise<SessionUser | null> }
 /** Bucket privado (servidor): os bytes nunca passam pelo Members. */
 export type ActivityStorage = {
   read(key: string, maxBytes: number): Promise<{ bytes: Uint8Array; contentType: string | null }>
@@ -468,8 +463,11 @@ export function createGuardianPairRoutes(deps: {
   async function parent(write: boolean) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.activeProfile)
-      return failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    const verdict = readParentSession(user, { allowSupport: true })
+    if (!verdict.ok)
+      return verdict.reason === 'unauthorized'
+        ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+        : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null

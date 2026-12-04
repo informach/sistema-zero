@@ -1,7 +1,14 @@
 import {
   MAX_TEAM_QUEUE_DEADLINE_HOURS,
+  MAX_USD_BRL_RATE_CENTS,
+  MIN_USD_BRL_RATE_CENTS,
+  TEAM_HOUR_FRONTS,
   TEAM_QUEUE_KEYS,
+  type TeamCapacityMember,
+  type TeamHourFront,
   type TeamQueueKey,
+  type WeeklyAgreementState,
+  type WeeklySignals,
 } from '@sistemazero/core/team-operations'
 import {
   type AiFeedbackKind,
@@ -826,8 +833,137 @@ export const teamItemAssignments = helpdesk.table(
   ],
 )
 
+/** A configuração da equipe (uma linha só): a cotação do dólar dos custos (Lote 13). */
+export const teamSettings = helpdesk.table(
+  'team_settings',
+  {
+    key: text('key').primaryKey(),
+    usdBrlRateCents: integer('usd_brl_rate_cents').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_settings_key_ck', sql`${t.key} = 'equipe'`),
+    check(
+      'team_settings_rate_ck',
+      sql`${t.usdBrlRateCents} between ${sql.raw(String(MIN_USD_BRL_RATE_CENTS))} and ${sql.raw(String(MAX_USD_BRL_RATE_CENTS))}`,
+    ),
+  ],
+)
+
+// ── Revisão da semana (melhoria do admin, Lote 14) ───────────────────────────
+// A semana é a segunda-feira de São Paulo. A linha da semana só nasce quando ela é fechada, com
+// os sinais congelados; combinados e aprendizados são gravados enquanto ela está aberta.
+
+export const weeklyReviews = helpdesk.table(
+  'weekly_reviews',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    signals: jsonb('signals').$type<WeeklySignals>().notNull(),
+    closedBy: uuid('closed_by').notNull(),
+    closedByName: text('closed_by_name').notNull(),
+    closedAt: timestamp('closed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_reviews_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_reviews_signals_ck', sql`jsonb_typeof(${t.signals}) = 'object'`),
+  ],
+)
+
+export const weeklyAgreements = helpdesk.table(
+  'weekly_agreements',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    ownerUserId: uuid('owner_user_id').notNull(),
+    ownerName: text('owner_name').notNull(),
+    dueOn: date('due_on', { mode: 'string' }),
+    state: text('state').$type<WeeklyAgreementState>().notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_agreements_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_agreements_text_ck', sql`char_length(${t.text}) between 3 and 300`),
+    check('weekly_agreements_state_ck', sql`${t.state} in ('aberto', 'feito', 'cancelado')`),
+    index('weekly_agreements_week_idx').on(t.weekStart),
+    index('weekly_agreements_open_idx').on(t.state, t.weekStart),
+  ],
+)
+
+export const weeklyLearnings = helpdesk.table(
+  'weekly_learnings',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_learnings_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_learnings_text_ck', sql`char_length(${t.text}) between 3 and 500`),
+    index('weekly_learnings_week_idx').on(t.weekStart),
+  ],
+)
+
+// ── Horas da equipe (melhoria do admin, Lote 15) ─────────────────────────────
+// Cada pessoa registra as próprias horas por semana e frente, em décimos de hora.
+export const TEAM_HOUR_FRONT_SQL_VALUES = `(${TEAM_HOUR_FRONTS.map((front) => `'${front}'`).join(', ')})`
+
+export const teamHours = helpdesk.table(
+  'team_hours',
+  {
+    userId: uuid('user_id').notNull(),
+    userName: text('user_name').notNull(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    front: text('front').$type<TeamHourFront>().notNull(),
+    hoursTenths: integer('hours_tenths').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.weekStart, t.front] }),
+    check('team_hours_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('team_hours_front_ck', sql`${t.front} in ${sql.raw(TEAM_HOUR_FRONT_SQL_VALUES)}`),
+    check('team_hours_tenths_ck', sql`${t.hoursTenths} between 0 and 600`),
+    index('team_hours_week_idx').on(t.weekStart),
+  ],
+)
+
+/** Base imutável capturada apenas na primeira submissão da semana corrente. */
+export const teamWeekCapacity = helpdesk.table(
+  'team_week_capacity',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    capturedAt: timestamp('captured_at', { withTimezone: true })
+      .notNull()
+      .default(sql`clock_timestamp()`),
+    members: jsonb('members').$type<TeamCapacityMember[]>().notNull(),
+  },
+  (t) => [
+    check('team_week_capacity_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check(
+      'team_week_capacity_members_ck',
+      sql`jsonb_typeof(${t.members}) = 'array' and jsonb_array_length(${t.members}) between 1 and 1000`,
+    ),
+  ],
+)
+
 export const schema = {
   teamMembers,
+  teamSettings,
+  teamHours,
+  teamWeekCapacity,
+  weeklyReviews,
+  weeklyAgreements,
+  weeklyLearnings,
   teamQueues,
   teamAbsences,
   teamItemAssignments,

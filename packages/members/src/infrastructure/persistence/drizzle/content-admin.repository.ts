@@ -55,6 +55,7 @@ import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-pol
 import type { StudioChainCandidate } from '../../../domain/studio/chain-environment'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
+import { withEditorialPublicationInTransaction } from './editorial-publication-transaction'
 import { lessonContentAvailable } from './lesson-availability'
 import { lockLessonStructure, syncLessonStructure } from './lesson-structure'
 import {
@@ -752,58 +753,66 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               )
           }
         }
-        const updated = await tx
-          .update(courses)
-          .set({
-            slug: course.slug,
-            title: course.title,
-            subtitle: course.subtitle,
-            description: course.description,
-            coverImageUrl: course.coverImageUrl,
-            status: course.status,
-            audience: course.audience,
-            sequentialLock: course.sequentialLock,
-            videoBeforeActivity: course.videoBeforeActivity,
-            workloadHours: course.workloadHours,
-            level: course.level,
-            track: course.track,
-            careerSlot: course.careerSlot,
-            journeyRole: course.journeyRole,
-            modality: course.modality,
-            learner: course.learner,
-            metadata: course.metadata,
-            updatedAt: new Date(),
-            version: expectedVersion + 1,
-          })
-          .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
-          .returning({ id: courses.id })
-        if (
-          updated.length &&
-          course.status === 'published' &&
-          course.audience === 'kids' &&
-          course.careerSlot !== null &&
-          (previous?.status !== 'published' ||
-            previous.audience !== 'kids' ||
-            previous.slot === null) &&
-          !(await hasCreatorCurriculum(tx))
-        ) {
-          const repository = new DrizzleContentAdminRepository(tx, this.studioPolicy)
-          if (!(await repository.listCourseIdsWithShowcaseBlock([course.id])).length)
-            throw new NoShowcaseBlockError()
-        }
-        if (updated.length && previous?.slug !== course.slug) {
-          const courseLessons = await tx
-            .select({ id: lessons.id })
-            .from(lessons)
-            .where(eq(lessons.courseId, course.id))
-            .orderBy(asc(lessons.id))
-          for (const lesson of courseLessons) {
-            await lockLessonStructure(tx, lesson.id)
-            await assertPublishedStudioExamples(tx, lesson.id, this.studioPolicy, course.slug)
-            await assertDraftStudioExampleTransport(tx, lesson.id, course.slug)
-          }
-        }
-        return updated.length > 0
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'course', id: course.id },
+          course.status === 'published' ? { goingLive: previous?.status !== 'published' } : null,
+          async () => {
+            const updated = await tx
+              .update(courses)
+              .set({
+                slug: course.slug,
+                title: course.title,
+                subtitle: course.subtitle,
+                description: course.description,
+                coverImageUrl: course.coverImageUrl,
+                status: course.status,
+                audience: course.audience,
+                sequentialLock: course.sequentialLock,
+                videoBeforeActivity: course.videoBeforeActivity,
+                workloadHours: course.workloadHours,
+                level: course.level,
+                track: course.track,
+                careerSlot: course.careerSlot,
+                journeyRole: course.journeyRole,
+                modality: course.modality,
+                learner: course.learner,
+                metadata: course.metadata,
+                updatedAt: new Date(),
+                version: expectedVersion + 1,
+              })
+              .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
+              .returning({ id: courses.id })
+            if (
+              updated.length &&
+              course.status === 'published' &&
+              course.audience === 'kids' &&
+              course.careerSlot !== null &&
+              (previous?.status !== 'published' ||
+                previous.audience !== 'kids' ||
+                previous.slot === null) &&
+              !(await hasCreatorCurriculum(tx))
+            ) {
+              const repository = new DrizzleContentAdminRepository(tx, this.studioPolicy)
+              if (!(await repository.listCourseIdsWithShowcaseBlock([course.id])).length)
+                throw new NoShowcaseBlockError()
+            }
+            if (updated.length && previous?.slug !== course.slug) {
+              const courseLessons = await tx
+                .select({ id: lessons.id })
+                .from(lessons)
+                .where(eq(lessons.courseId, course.id))
+                .orderBy(asc(lessons.id))
+              for (const lesson of courseLessons) {
+                await lockLessonStructure(tx, lesson.id)
+                await assertPublishedStudioExamples(tx, lesson.id, this.studioPolicy, course.slug)
+                await assertDraftStudioExampleTransport(tx, lesson.id, course.slug)
+              }
+            }
+            return updated.length > 0
+          },
+          (result) => result,
+        )
       })
     } catch (error) {
       if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
@@ -985,7 +994,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     try {
       return await this.db.transaction(async (tx) => {
         const [existing] = await tx
-          .select({ courseId: lessons.courseId })
+          .select({ courseId: lessons.courseId, isPublished: lessons.isPublished })
           .from(lessons)
           .where(eq(lessons.id, id))
         if (existing && !fields.isPublished)
@@ -1001,19 +1010,29 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               'Produza e vincule as mídias pendentes antes de publicar a aula.',
             )
         }
-        const [row] = await tx
-          .update(lessons)
-          .set({
-            slug: fields.slug,
-            title: fields.title,
-            estimatedMinutes: fields.estimatedMinutes,
-            isPublished: fields.isPublished,
-            updatedAt: new Date(),
-          })
-          .where(eq(lessons.id, id))
-          .returning()
-        if (row) await assertPublishedStudioExamples(tx, id, this.studioPolicy)
-        return row ? toLesson(row) : null
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'lesson', id },
+          (fields.isPublished ?? existing?.isPublished)
+            ? { goingLive: !existing?.isPublished }
+            : null,
+          async () => {
+            const [row] = await tx
+              .update(lessons)
+              .set({
+                slug: fields.slug,
+                title: fields.title,
+                estimatedMinutes: fields.estimatedMinutes,
+                isPublished: fields.isPublished,
+                updatedAt: new Date(),
+              })
+              .where(eq(lessons.id, id))
+              .returning()
+            if (row) await assertPublishedStudioExamples(tx, id, this.studioPolicy)
+            return row ? toLesson(row) : null
+          },
+          (result) => result !== null,
+        )
       })
     } catch (error) {
       if (isSlugUniqueViolation(error)) {

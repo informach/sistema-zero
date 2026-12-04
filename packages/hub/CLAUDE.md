@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Nome público adulto = apelido do Auth (04/12/2026, proposta Família)
+
+- Porta `AdultPublicIdentitySource` + `createAdultPublicIdentityHttpGateway`
+  (`POST ${AUTH_BASE_URL}/auth/internal/adult-public-identities`, `x-internal-token`, lotes de 200,
+  resposta validada pelo core e filtrada pelos ids pedidos). `AdultAuthorNames`
+  (`application/adult-author-names.ts`) é o único uso: composto no `composition-root.ts` e injetado
+  em `ThreadService` e `ShowcaseService`.
+- **Publicar** (tópico, comentário, Mostra adulta e equipe sem perfil no Mural): a sessão adulta
+  (`isAdultAccountActor`: sem perfil e sem Kids) grava o apelido atual; sem apelido → 409
+  `ADULT_NICKNAME_REQUIRED` ("Escolha seu apelido em Minha família antes de publicar."); a equipe
+  sem apelido assina `TEAM_AUTHOR_LABEL`; Auth fora do ar ou não configurado → 503 (ninguém
+  publica sem a prova). O perfil infantil continua com o nome do cabeçalho, projetado pelo Members.
+- **Ler** (`PublicAuthorIdentities`): linha `adult_account` mostra o apelido ATUAL; sem apelido,
+  moderado ou fonte fora do ar → `Criador(a)` (o snapshot antigo com o primeiro nome nunca volta;
+  só o rótulo da equipe é mantido quando não houve moderação). Sem fonte composta, mantém o snapshot.
+- `resolveDisplayName` não cai mais no `x-auth-user-name`: fora da sessão de perfil é `Criador(a)`.
+  O recado da moderação usa `resolveStaffFirstName` (nome da equipe, não do autor). A jornada adulta
+  do Members (`getAdultCreatorState`) passou a dar só `publicEnabled` e as capacidades.
+- Testes: `tests/integration/adult-nickname.test.ts`, `tests/unit/adult-public-identity-gateway.test.ts`,
+  o último caso de `adult-showcase.test.ts`; dublê `tests/fakes/adult-public-identities.ts`
+  (apelido padrão "Apelido Teste" em toda conta, `buildApp({ adultNicknames })`).
+
 ## Suíte reconciliada com o corte por sujeito e o mural contido (03/12/2026)
 
 - **Mural de instituição CONTIDO** (código do lote 17 dormente; a seção dele abaixo descreve o que

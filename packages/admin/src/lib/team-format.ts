@@ -63,3 +63,19 @@ export function hoursError(
 export function suggestedQueueName(accountName: string): string {
   return accountName.includes('@') ? '' : accountName.trim()
 }
+
+/** "R$ 5,40" a partir dos centavos por US$ 1. */
+export function rateLabel(cents: number): string {
+  return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+/**
+ * O que a pessoa digitou ("5,40", "5.4", "R$ 5,40") em centavos; `null` se não for um valor entre
+ * R$ 1,00 e R$ 50,00 com até dois decimais.
+ */
+export function parseRateCents(text: string): number | null {
+  const clean = text.replace(/R\$|\s/g, '').replace(',', '.')
+  if (!/^\d{1,2}(\.\d{1,2})?$/.test(clean)) return null
+  const cents = Math.round(Number(clean) * 100)
+  return cents >= 100 && cents <= 5_000 ? cents : null
+}

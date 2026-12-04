@@ -5,7 +5,7 @@ import { z } from 'zod'
 import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import type { GeneralModerationService } from '../../../application/moderation/general-moderation.service'
 import { ValidationError } from '../../../domain/shared/errors'
-import { assertInternalCaller, requireAdmin, resolveActor, resolveDisplayName } from '../auth'
+import { assertInternalCaller, requireAdmin, resolveActor, resolveStaffFirstName } from '../auth'
 import { AppealsQuery, IdParams, PendingQuery, ReportsQuery, SpaceIdQuery } from '../dtos'
 
 const clampLimit = (value: number | undefined) =>
@@ -99,7 +99,7 @@ export function moderationRoutes(deps: ModerationRoutesDeps) {
           await actor(headers),
           params.id,
           reasonFromBody(body),
-          resolveDisplayName(headers),
+          resolveStaffFirstName(headers),
           operationIdFromBody(body),
         ),
       { params: IdParams },
@@ -128,7 +128,7 @@ export function moderationRoutes(deps: ModerationRoutesDeps) {
           await actor(headers),
           params.id,
           reasonFromBody(body),
-          resolveDisplayName(headers),
+          resolveStaffFirstName(headers),
           operationIdFromBody(body),
         ),
       { params: IdParams },

@@ -1923,11 +1923,12 @@ export class FakeMembersGateway implements MembersGateway {
     )
   }
   adultCapabilities = new Map<string, string[]>()
-  adultIdentities = new Map<string, { displayName: string; publicEnabled: boolean }>()
+  /** Só a escolha de aparecer: o nome público do adulto é o apelido do Auth. */
+  adultIdentities = new Map<string, { publicEnabled: boolean }>()
   async getAdultCreatorState(userId: string) {
     return {
       capabilities: this.adultCapabilities.get(userId) ?? [],
-      ...(this.adultIdentities.get(userId) ?? { displayName: 'Criador', publicEnabled: false }),
+      ...(this.adultIdentities.get(userId) ?? { publicEnabled: false }),
     }
   }
   liveMuralLearners = new Set<string>()

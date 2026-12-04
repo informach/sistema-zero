@@ -5,7 +5,6 @@ import {
   ActivityLibraryAdminService,
   ActivityLibraryDirectoryService,
 } from './application/activity-library/activity-library-admin.service'
-import type { EditorialPublicationGate } from './domain/ports/editorial-repository.port'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type {
@@ -24,7 +23,6 @@ export function createActivityLibrary(input: {
   clock: () => Date
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   /** Trava da Publicação (melhoria do admin, Lote 8); ausente = nada muda. */
-  editorial?: EditorialPublicationGate
 }): {
   learner: ActivityLearnerService
   httpDeps: {
@@ -33,13 +31,13 @@ export function createActivityLibrary(input: {
   }
 } {
   const repository = new DrizzleActivityLibraryRepository(input.db, input.clock)
-  const authoring = new ActivityAuthoringService(repository, input.editorial)
+  const authoring = new ActivityAuthoringService(repository)
   const internalToken = input.env.INTERNAL_API_TOKEN
   return {
     learner: new ActivityLearnerService({ access: input.access, repository }),
     httpDeps: {
       activityLibraryAdmin: {
-        libraries: new ActivityLibraryAdminService(repository, input.editorial),
+        libraries: new ActivityLibraryAdminService(repository),
         authoring,
         internalToken,
       },
