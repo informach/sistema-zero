@@ -10,8 +10,10 @@ function runtime(optIn = true) {
     `
     window=globalThis;
     addEventListener=function(){};
-    requestAnimationFrame=function(){return 0};
-    cancelAnimationFrame=function(){};
+    const frames=new Map();let nextFrame=0;
+    requestAnimationFrame=function(fn){const id=++nextFrame;frames.set(id,fn);return id};
+    cancelAnimationFrame=function(id){frames.delete(id)};
+    function advanceFrame(time){const jobs=[...frames.values()];frames.clear();for(const job of jobs)job(time)};
     const canvas={width:320,height:480,style:{},setAttribute(){},hasAttribute(){return false},getContext(){return drawing}};
     const drawing={canvas,setTransform(){},clearRect(){}};
     document={addEventListener(){},hidden:false,querySelector(){return canvas},getElementById(){return {}}};
@@ -37,6 +39,80 @@ function runtime(optIn = true) {
 }
 
 describe('private native presentation of game-2d', () => {
+  test('stage metrics never create a detached canvas during head preparation', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.stageSize')).toBe('function')
+    expect(run('nativeHost.stageSize()')).toBeNull()
+    expect(run(`SZGame2D.setupStage(480,360);JSON.stringify(nativeHost.stageSize())`)).toBe(
+      '{"width":480,"height":360}',
+    )
+    expect(
+      run(
+        'Object.isFrozen(nativeHost.stageSize()) && Object.getPrototypeOf(nativeHost.stageSize())===null',
+      ),
+    ).toBe(true)
+    expect(run('nativeHost.dispose();nativeHost.stageSize()')).toBeNull()
+  })
+
+  test('the first presentation frame waits for the body and then adopts its existing canvas', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.present')).toBe('function')
+    expect(
+      run(`(() => {
+      let queries=0;document.querySelector=()=>{queries++;return canvas};
+      nativeHost.present(()=>{},()=>{},()=>{});advanceFrame(0);
+      const before=[queries,nativeHost.stageSize()];
+      document.body={style:{},appendChild(){}};advanceFrame(20);advanceFrame(40);
+      return JSON.stringify([before,queries,nativeHost.stageSize()]);
+    })()`),
+    ).toBe('[[0,null],1,{"width":320,"height":480}]')
+  })
+
+  test('a private presentation phase surrounds authored drawing once per physical frame', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.present')).toBe('function')
+    expect(
+      run(`(() => {
+      SZGame2D.setupStage(480,360);const order=[];
+      nativeHost.present(()=>order.push('prepare'),()=>order.push('paint'),()=>order.push('error'));
+      SZGame2D.gameLoop(()=>order.push('author'),'author');
+      advanceFrame(0);order.length=0;advanceFrame(100);
+      return JSON.stringify(order);
+    })()`),
+    ).toBe('["prepare","author","author","author","author","author","paint"]')
+  })
+
+  test('presentation alone does not advance the child simulation and survives its pause', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.present')).toBe('function')
+    expect(
+      run(`(() => {
+      SZGame2D.setupStage(480,360);let painted=0;
+      const read=__SZSTUDIO_RUNTIME_INSPECTORS['game-2d:observation']();
+      nativeHost.present(()=>{},()=>painted++,()=>{});
+      advanceFrame(0);advanceFrame(40);SZGame2D.pauseGame();advanceFrame(60);
+      const result=[painted,read.lifecycle().frame,read.lifecycle().paused];
+      nativeHost.dispose();advanceFrame(80);result.push(painted,frames.size);
+      return JSON.stringify(result);
+    })()`),
+    ).toBe('[3,0,true,3,0]')
+  })
+
+  test('stale phase cleanup cannot erase its replacement and renderer errors belong to the owner', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.present')).toBe('function')
+    expect(
+      run(`(() => {
+      SZGame2D.setupStage(480,360);let old=0,current=0,reported=0;
+      const stop=nativeHost.present(()=>{},()=>old++,()=>{});
+      nativeHost.present(()=>{},()=>{current++;throw Error('presentation')},()=>reported++);
+      stop();advanceFrame(0);advanceFrame(30);
+      const read=__SZSTUDIO_RUNTIME_INSPECTORS['game-2d:observation']();
+      return JSON.stringify([old,current,reported,read.lifecycle().errors,frames.size]);
+    })()`),
+    ).toBe('[0,1,1,0,0]')
+  })
+
   test('closing a native binding notifies its owner once, after releasing pose and camera', () => {
     const { run } = runtime()
     expect(

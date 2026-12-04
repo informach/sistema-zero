@@ -56,6 +56,100 @@ function fixture() {
   }
 }
 
+it('a fábrica Multiplayer prepara somente o snapshot gravado depois de descarregar as edições', async () => {
+  const f = fixture()
+  await waitFor(async () => {
+    const result = await f.stores.previewDocument.get()?.({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+    })
+    expect(result && 'document' in result).toBe(true)
+  })
+  const code = 'window.MULTIPLAYER_SAVED_SOURCE = true;'
+  const unregister = f.stores.pendingEditorEdits.register(() => {
+    unregister()
+    f.stores.project.getState().setFile('script.js', code)
+  })
+  const factory = f.stores.previewDocument.get()
+  if (!factory) throw new Error('A prévia real não registrou sua fábrica')
+  let snapshot: unknown = null
+  const task: { promise?: ReturnType<NonNullable<typeof factory>> } = {}
+  act(() => {
+    task.promise = factory({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+      multiplayer: {
+        signal: new AbortController().signal,
+        async prepare(saved) {
+          snapshot = saved
+          // Negative preparation deliberately stops before opening any room or transport.
+          throw new Error('snapshot recebido pela preparação')
+        },
+      },
+    })
+  })
+  const pending = task.promise
+  if (!pending) throw new Error('A fábrica não iniciou a preparação')
+  void pending.catch(() => {})
+  expect(snapshot).toBeNull()
+  await waitFor(() => expect(f.writes).toEqual([code]))
+  await act(async () => {
+    f.confirm()
+  })
+  await expect(pending).rejects.toThrow('snapshot recebido pela preparação')
+  expect(JSON.stringify(snapshot)).toContain('MULTIPLAYER_SAVED_SOURCE')
+})
+
+it('trocar a geração de escrita revoga a preparação Multiplayer antes de ela terminar', async () => {
+  const f = fixture()
+  await waitFor(async () => {
+    const result = await f.stores.previewDocument.get()?.({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+    })
+    expect(result && 'document' in result).toBe(true)
+  })
+  const factory = f.stores.previewDocument.get()
+  if (!factory) throw new Error('A prévia real não registrou sua fábrica')
+  const admitted: { signal?: AbortSignal } = {}
+  let entered: () => void = () => {}
+  const preparing = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const task: { promise?: ReturnType<NonNullable<typeof factory>> } = {}
+  act(() => {
+    task.promise = factory({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+      multiplayer: {
+        signal: new AbortController().signal,
+        prepare(_saved, signal) {
+          admitted.signal = signal
+          entered()
+          return new Promise<never>((_resolve, reject) => {
+            signal.addEventListener('abort', () => reject(new Error('preparação revogada')), {
+              once: true,
+            })
+          })
+        },
+      },
+    })
+  })
+  const pending = task.promise
+  if (!pending) throw new Error('A fábrica não iniciou a preparação')
+  void pending.catch(() => {})
+  await preparing
+  act(() => f.changeAuthority({ writerEpoch: 2 }))
+  await expect(pending).rejects.toThrow('preparação revogada')
+  // The captured signal belongs to the actual mounted factory, not a replacement fake.
+  expect(admitted.signal === undefined).toBe(false)
+  expect(admitted.signal?.aborted).toBe(true)
+})
+
 it('Rodar waits for the host save and executes the latest buffered code without debounce delay', async () => {
   const f = fixture()
   const code = 'window.SAVED_REVISION = "latest buffered edit";'

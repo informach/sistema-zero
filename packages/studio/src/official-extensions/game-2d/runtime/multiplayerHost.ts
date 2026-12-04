@@ -31,6 +31,7 @@ export const gameTwoDMultiplayerHostRuntime = `
     var generation = 1, count = 0, disposed = false;
     var following = null, localCameraX = camera.x, localCameraY = camera.y;
     var warn = typeof console.warn === 'function' ? console.warn.bind(console) : null;
+    var reportError = typeof console.error === 'function' ? console.error.bind(console) : null;
     function unavailable(message) {
       var error = new Error(message || 'Este personagem não tem mais um vínculo válido com a partida.');
       error.name = 'MultiplayerPresentationUnavailable';
@@ -160,10 +161,44 @@ export const gameTwoDMultiplayerHostRuntime = `
         following = selection;
         return function () { if (following === selection) following = null; };
       },
+      stageSize: function () {
+        if (disposed || !_stageCanvas || !_stageCtx) return null;
+        return record({ width: stageW(_stageCtx), height: stageH(_stageCtx) });
+      },
+      present: function (prepare, paint, onError) {
+        if (disposed || typeof prepare !== 'function' || typeof paint !== 'function' || typeof onError !== 'function')
+          unavailable('A apresentação precisa de um executor válido.');
+        function stop() {
+          if (_multiplayerPresentationFrame !== phase) return;
+          _multiplayerPresentationFrame = null;
+          if (!_driverHasWork()) _suspendDriver();
+        }
+        function invoke(callback) {
+          if (disposed || _multiplayerPresentationFrame !== phase) return;
+          try { callback(); }
+          catch (error) {
+            stop();
+            try { onError(error); }
+            catch (reportingError) { if (reportError) reportError('[multiplayer] falha ao informar erro da apresentação', reportingError); }
+          }
+        }
+        function prepareStage() {
+          // A native frame may precede parsing the body. The head must never cache a detached
+          // canvas; once the body exists, use the engine's ordinary implicit-stage path.
+          if (!_stageCtx && typeof document !== 'undefined' && document.body) ensureStage();
+          prepare();
+        }
+        var phase = record({ prepare: function () { invoke(prepareStage); }, paint: function () { invoke(paint); } });
+        _multiplayerPresentationFrame = phase;
+        _ensureDriver();
+        return stop;
+      },
       reset: resetGeneration,
       dispose: function () {
         if (disposed) return;
         disposed = true;
+        _multiplayerPresentationFrame = null;
+        if (!_driverHasWork()) _suspendDriver();
         following = null;
         each(function (binding) { binding.release(); });
         _multiplayerSpriteCreated = undefined;
@@ -210,7 +245,8 @@ export const gameTwoDMultiplayerHostRuntime = `
       if (state.binding) state.binding.release();
     };
     _registerRuntimeDomain('multiplayer-native-host', {
-      reset: resetGeneration
+      reset: function () { resetGeneration(); _ensureDriver(); },
+      pause: function () { _ensureDriver(); }
     });
     register(port);
   })();
