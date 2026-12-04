@@ -1131,6 +1131,10 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         )
         await emit(refunded.reference)
         await worker.tick()
+        const [refundDelivery] = await money.sql`
+          select status,attempts from payments.webhook_deliveries
+          where dedup_key=${refunded.reference.eventId}`
+        expect(refundDelivery).toMatchObject({ status: 'SUCCEEDED', attempts: 1 })
         expect(await consumer.runOnce()).toBe(1)
         expect(
           (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
