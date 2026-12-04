@@ -1,4 +1,9 @@
-export const gameTwoDLifecycleRuntime = `  // ---- Ciclo de vida da partida ----
+export const gameTwoDLifecycleRuntime = composeGameTwoDLifecycleRuntime(false)
+
+/** Native presentation surrounds authored frames without becoming a child callback. */
+export function composeGameTwoDLifecycleRuntime(nativeHost: boolean): string {
+  return (
+    `  // ---- Ciclo de vida da partida ----
   // Há UM scheduler físico, mas ele compõe todos os blocos "A cada quadro".
   // Cada bloco gerado fornece o próprio id estável: executar de novo o MESMO
   // bloco substitui seu callback; blocos diferentes continuam coexistindo.
@@ -114,12 +119,18 @@ export const gameTwoDLifecycleRuntime = `  // ---- Ciclo de vida da partida ----
   }
 
   function _driverHasWork() {
-    return _loopOrder.length > 0 || (typeof _overlapOrder !== 'undefined' && _overlapOrder.length > 0) || (_spriteScene && _spriteScene.active());
+    return _loopOrder.length > 0 || (typeof _overlapOrder !== 'undefined' && _overlapOrder.length > 0) || (_spriteScene && _spriteScene.active())` +
+    (nativeHost ? ' || !!_multiplayerPresentationFrame' : '') +
+    `;
   }
 
   function _runSimulationFrame() {
     if (_paused) return;
-    var generation = _driverGeneration;
+` +
+    (nativeHost
+      ? "    if (!(_loopOrder.length > 0 || (typeof _overlapOrder !== 'undefined' && _overlapOrder.length > 0) || (_spriteScene && _spriteScene.active()))) return;\n"
+      : '') +
+    `    var generation = _driverGeneration;
     _frameStamp++;
     _particlesDrawnThisFrame = false;
     if (_spriteScene && _spriteScene.active()) {
@@ -164,7 +175,14 @@ export const gameTwoDLifecycleRuntime = `  // ---- Ciclo de vida da partida ----
         _resetDriverClock();
         return;
       }
-      if (typeof timestamp !== 'number') {
+` +
+    (nativeHost
+      ? `      var presentation = _multiplayerPresentationFrame;
+      if (presentation) presentation.prepare();
+      if (_runGenerationChanged(generation)) return;
+`
+      : '') +
+    `      if (typeof timestamp !== 'number') {
         _runSimulationFrame();
       } else {
         if (_lastDriverTime === null) {
@@ -195,14 +213,21 @@ export const gameTwoDLifecycleRuntime = `  // ---- Ciclo de vida da partida ----
           _consecutiveDroppedTicks = 0;
         }
       }
-    } finally {
+` +
+    (nativeHost
+      ? `      if (presentation && presentation === _multiplayerPresentationFrame) presentation.paint();
+`
+      : '') +
+    `    } finally {
       _driverTickActive = false;
       _ensureDriver();
     }
   }
 
   function _ensureDriver() {
-    if (!_paused && !_driverTickActive && !_driverFrame && _driverHasWork()) {
+    if (` +
+    (nativeHost ? '(!_paused || !!_multiplayerPresentationFrame)' : '!_paused') +
+    ` && !_driverTickActive && !_driverFrame && _driverHasWork()) {
       _driverFrame = requestAnimationFrame(_driverTick);
     }
   }
@@ -253,3 +278,5 @@ export const gameTwoDLifecycleRuntime = `  // ---- Ciclo de vida da partida ----
   });
 
 `
+  )
+}
