@@ -7211,6 +7211,73 @@ export const courseEquivalences = members.table(
 )
 
 /**
+ * Jornada única (J5): cada conversão do histórico dos adultos das cópias `-adulto` para os cursos
+ * canônicos. Guarda as equivalências usadas (com o hash da prova), as contagens por tabela e os
+ * fatos que ficaram pendentes (sem mapa, ambíguos ou já existentes no canônico). A reversão marca
+ * `reverted` e guarda as próprias contagens; os fatos novos, gravados depois da conversão,
+ * continuam onde estão.
+ */
+export const journeyHistoryConversionRuns = members.table(
+  'journey_history_conversion_runs',
+  {
+    id: uuid('id').primaryKey(),
+    state: text('state').$type<'applied' | 'reverted'>().notNull(),
+    equivalences: jsonb('equivalences')
+      .$type<{ legacyCourseId: string; canonicalCourseId: string; proofHash: string }[]>()
+      .notNull(),
+    counts: jsonb('counts').$type<Record<string, Record<string, number>>>().notNull(),
+    pending: jsonb('pending')
+      .$type<
+        {
+          table: string
+          subjectId: string
+          key: Record<string, string>
+          reason: string
+          column: string
+        }[]
+      >()
+      .notNull(),
+    actor: text('actor').notNull(),
+    appliedAt: timestamp('applied_at', { withTimezone: true }).notNull(),
+    revertedAt: timestamp('reverted_at', { withTimezone: true }),
+    revertCounts: jsonb('revert_counts').$type<Record<string, Record<string, number>>>(),
+  },
+  (t) => [
+    check(
+      'journey_history_conversion_runs_state_check',
+      sql`${t.state} in ('applied', 'reverted')`,
+    ),
+    check(
+      'journey_history_conversion_runs_revert_check',
+      sql`(${t.state} = 'reverted') = (${t.revertedAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * Jornada única (J5): cada fato convertido, com a chave de antes, a de depois e a linha original
+ * (rastreabilidade e reversão). O fato continua com o mesmo autor, as mesmas datas e o mesmo id.
+ */
+export const journeyHistoryConversionRows = members.table(
+  'journey_history_conversion_rows',
+  {
+    runId: uuid('run_id')
+      .notNull()
+      .references(() => journeyHistoryConversionRuns.id),
+    seq: integer('seq').notNull(),
+    tableName: text('table_name').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    keyBefore: jsonb('key_before').$type<Record<string, string>>().notNull(),
+    keyAfter: jsonb('key_after').$type<Record<string, string>>().notNull(),
+    original: jsonb('original').$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'journey_history_conversion_rows_pk', columns: [t.runId, t.seq] }),
+    index('journey_history_conversion_rows_subject_idx').on(t.subjectId),
+  ],
+)
+
+/**
  * Jornada única (J2): recibo do preenchimento de `subject_kind` nos fatos de aula. Uma linha por
  * tabela, com quantas linhas foram classificadas pelo vínculo da aula (`learning_lesson_subjects`),
  * pelo público do curso em que o fato foi gravado e pelo padrão de fato órfão (aula apagada).

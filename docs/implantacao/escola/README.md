@@ -494,3 +494,46 @@ Limite até a J2b-3: numa família antiga, o perfil-padrão tem o mesmo UUID da 
 esse perfil não estudam a mesma aula da Jornada pelo caminho novo: o segundo recebe a recusa
 clara do vínculo, sem misturar os fatos. Nas outras famílias, adulto e criança têm UUIDs
 diferentes e cada um tem o seu vínculo.
+
+### J5. Conversão do histórico das cópias (em partes)
+
+**J5a (feito, commit local): o motor da conversão.**
+
+- Planejamento puro (`domain/journey-unification/history-conversion.ts`): para cada fato adulto
+  gravado numa cópia, só a prova de equivalência (J1) decide o novo endereço de curso, aula,
+  bloco, seção e anexo. Ficam pendentes, listados e sem chute:
+  - o id sem mapa;
+  - o id com duas origens;
+  - o fato que o adulto já tem no canônico (não junta nem duplica).
+- Tabelas convertidas: navegação, partes, blocos, tentativas, conclusões, posição do vídeo,
+  quiz, entregas, evidências, downloads de material, opinião antiga e nova, e o vínculo de
+  sujeito da aula. A colisão do vínculo é conferida sem o tipo, como a chave dele até a J2b-3.
+- Migration 0258: o registro das execuções (equivalências com o hash da prova, contagens,
+  pendências) e de cada fato convertido (chave de antes, de depois e a linha original).
+- Repositório (`journey-history-conversion.repository.ts`):
+  - `preview` só lê;
+  - `apply` roda numa transação só, com as tabelas de fatos travadas para escrita. Os
+    gravadores esperam até o commit, sem perder um salvamento nem gravar fato depois da
+    conferência;
+  - repetir não duplica;
+  - `revert` desfaz pelo registro e preserva o fato novo: o fato antigo que colidiria com ele
+    fica no canônico e entra nas contagens da reversão;
+  - datas, autoria e ids das linhas não mudam, e nada é emitido de novo.
+- Operação: `members/scripts/jornada-unica-historico.ts` (`preview`, `apply` e `revert`). Ele
+  exige URL explícita, e para escrever exige `--expect-database` com o nome exato do banco e
+  `--actor`.
+- ⚠️ Num ambiente, `apply` só roda junto com os leitores únicos (J7). Antes deles o Família ainda
+  lista as cópias, e o adulto veria o progresso sumir.
+- Prova: `tests/unit/history-conversion-plan.test.ts` e
+  `tests/db/journey-history-conversion.test.ts` (Postgres real). O teste cobre a conversão com
+  datas e posição do vídeo preservadas, a criança intocada, as pendências, a repetição sem
+  duplicar e a reversão.
+
+**J5b, a seguir:**
+
+- recompensas e artefatos da Jornada adulta pelos ids canônicos: XP, certificados, liberações
+  da Jornada, maestrias e alcance de nível;
+- o vínculo do projeto do Estúdio (com a base da aula);
+- a troca do currículo da Jornada adulta para os ids canônicos, que deixa de ser traduzido pelas
+  cópias.
+
