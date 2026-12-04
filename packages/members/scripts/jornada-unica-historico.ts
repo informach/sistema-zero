@@ -14,10 +14,12 @@
  * Jornada adulta.
  * `apply` converte TODAS as equivalências numa transação só, com as tabelas de fatos travadas para
  * escrita, troca o currículo da Jornada adulta para os cursos canônicos e deixa o registro da
- * execução. Fato sem mapa ou ambíguo recusa a conversão, salvo com `--aceitar-pendencias sim`
- * (ele fica na cópia e deixa de contar na Jornada). `revert` desfaz uma execução pelo registro,
- * da mais recente para a mais antiga, e preserva os fatos novos; sem outra conversão aplicada, a
- * Jornada adulta volta a citar as cópias.
+ * execução. Fato sem mapa ou ambíguo, ou cópia citada pela Jornada adulta sem prova, recusa a
+ * conversão, salvo com `--aceitar-pendencias sim` (fica na cópia e deixa de contar na Jornada).
+ * Sem revisão na fonte única ou sem política adulta, recusa.
+ * `revert` desfaz uma execução pelo registro, da mais recente para a mais antiga, e preserva os
+ * fatos novos; se ela trocou o currículo e não há outra aplicada, a Jornada adulta volta a citar
+ * as cópias.
  *
  * ⚠️ Num ambiente, `apply` só roda junto com os leitores únicos (J7): antes deles o Família ainda
  * lista as cópias, e o adulto veria o progresso sumir. Sem URL explícita não roda; sem

@@ -542,23 +542,37 @@ diferentes e cada um tem o seu vínculo.
 
 **J5c (feito, commit local): Estúdio e currículo adulto.**
 
-- O vínculo do projeto do Estúdio vai para o bloco canônico e leva junto a base da aula a que
-  aponta (bloco, aula e curso). A base é convertida uma vez só, entra no registro com o mesmo
-  sujeito e volta na reversão.
+- O vínculo do projeto do Estúdio vai para o bloco canônico e passa a apontar para a base
+  canônica da aula. Essa base é gravada com os ids canônicos e um id novo, pelo mesmo hash. A
+  base original não muda, porque é compartilhada por quem estuda o mesmo bloco. A reversão
+  devolve o vínculo à base original.
 - A conversão passa a ser sempre completa. Se convertesse só parte, a Jornada adulta citaria
   cópias cujos fatos já foram para o canônico. `--course` fica só na prévia.
 - Na mesma transação, a Jornada adulta passa a citar a última revisão da fonte única como está,
-  com os ids canônicos. Isso usa a mesma troca de versão e captura da publicação.
+  com os ids canônicos. A troca usa a mesma captura da publicação e roda ANTES de mover os fatos,
+  enquanto a política velha ainda os vê. A captura também passa a enxergar os cursos da Jornada
+  compartilhada.
+- Sem revisão na fonte única ou sem política adulta, a conversão é recusada.
+- Também entram na conversão:
+  - o certificado antigo sem tipo numa cópia adulta, que ganha o tipo do adulto;
+  - a "Minha lista";
+  - os fatos de aulas e blocos da cópia já apagados do catálogo, alcançados pelos mapas da
+    prova.
+- As conversas com a equipe só são contadas, porque conservam o contexto em que nasceram.
 - Migration 0259: a execução guarda se trocou o currículo e o currículo adulto de antes.
 - Enquanto houver conversão aplicada, a publicação da Jornada leva o currículo sem tradução. A
-  validação do Admin adulto aceita os cursos da Jornada compartilhada.
-- Fato sem mapa ou ambíguo recusa a conversão inteira, salvo com `--aceitar-pendencias sim`. Com
-  essa opção, ele fica na cópia e deixa de contar na Jornada; a prévia lista cada um. O fato que
-  já existe no canônico e o XP de origem derivada não bloqueiam.
+  validação do Admin adulto só aceita os cursos da Jornada compartilhada depois da conversão.
+- Recusam a conversão inteira, salvo com `--aceitar-pendencias sim`:
+  - o fato sem mapa ou ambíguo;
+  - a cópia citada pela Jornada adulta sem prova de equivalência.
+
+  Com essa opção, eles ficam na cópia e deixam de contar na Jornada; a prévia lista cada um. O
+  fato que já existe no canônico e o XP de origem derivada não bloqueiam.
 - A reversão segue a ordem inversa: a mais recente primeiro. Uma conversão nova precisa ser
   posterior à última aplicada.
-  - Ao desfazer a última conversão aplicada, a Jornada adulta volta à tradução da última
-    revisão pelas cópias.
+  - Só a execução que trocou o currículo o devolve, antes de devolver os fatos. Isso vale ao
+    desfazer a última conversão aplicada: a Jornada adulta volta à tradução da última revisão
+    pelas cópias.
   - Sem tradução possível, ela volta ao currículo de antes, guardado na execução.
 - A conversão e a publicação passam pela mesma trava da fonte curricular, sempre antes das
   tabelas de fatos.

@@ -88,7 +88,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     const buyer = randomUUID()
     const other = randomUUID()
     const child = randomUUID()
-    // A prova só mapeia a primeira aula e o bloco; a segunda aula da cópia não tem par.
+    const deletedLesson = randomUUID()
+    // Outra cópia citada pela Jornada adulta, sem prova de equivalência.
+    const unproven = await course('adult')
+    // A prova só mapeia a primeira aula e o bloco; a segunda aula da cópia não tem par. Uma aula
+    // da cópia já apagada do catálogo continua no mapa.
     await database.connection.db.insert(courseEquivalences).values({
       legacyCourseId: copy.courseId,
       canonicalCourseId: canonical.courseId,
@@ -101,7 +105,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
         mirrorHash: 'f'.repeat(64),
         maps: {
           modules: {},
-          lessons: { [copy.lessonId]: canonical.lessonId },
+          lessons: { [copy.lessonId]: canonical.lessonId, [deletedLesson]: canonical.extraLesson },
           blocks: { [copy.blockId]: canonical.blockId },
           sections: {},
           attachments: {},
@@ -131,13 +135,28 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
         values (${randomUUID()}, ${buyer}, 'adult', ${type}, ${source}, 10, ${studied.toISOString()}::timestamptz)`
     await xp('lesson_complete', copy.lessonId)
     await xp('objective_extra', randomUUID())
+    // XP de uma aula da cópia que já saiu do catálogo (a tabela não tem chave estrangeira).
+    await xp('lesson_complete', deletedLesson)
+    // Certificado antigo, sem o tipo do sujeito, e "Minha lista" na cópia.
+    await sql`insert into members.certificates_issued (id, user_id, account_id, course_id, course_ref, serial, student_name, course_title, completed_at, issued_at)
+      values (${randomUUID()}, ${buyer}, ${buyer}, ${copy.courseId}, ${copy.courseId}, ${`SZ-${randomUUID()}`}, 'Comprador', 'Curso', ${studied.toISOString()}::timestamptz, ${studied.toISOString()}::timestamptz)`
+    await sql`insert into members.learning_saved_courses (subject_kind, subject_id, creator_account_snapshot_id, course_id, saved_at)
+      values ('adult_account', ${buyer}, ${buyer}, ${copy.courseId}, ${studied.toISOString()}::timestamptz)`
 
     // O projeto do Estúdio do adulto na cópia: o vínculo e a base da aula vão juntos.
     const baselineId = randomUUID()
     await sql`insert into members.studio_lesson_baselines (id, block_id, lesson_id, course_id, configuration, created_at)
       values (${baselineId}, ${copy.blockId}, ${copy.lessonId}, ${copy.courseId}, '{}'::jsonb, ${studied.toISOString()}::timestamptz)`
+    const bind = (user: string) =>
+      sql`insert into members.studio_lesson_bindings (user_id, subject_kind, account_id, block_id, baseline_id, created_at)
+        values (${user}, 'adult_account', ${user}, ${copy.blockId}, ${baselineId}, ${studied.toISOString()}::timestamptz)`
+    await bind(buyer)
+    await bind(other)
+    // O outro adulto já tem projeto no bloco canônico: o da cópia fica pendente e na base original.
+    await sql`insert into members.studio_lesson_baselines (id, block_id, lesson_id, course_id, configuration, created_at)
+      values (${'c'.repeat(64)}, ${canonical.blockId}, ${canonical.lessonId}, ${canonical.courseId}, '{}'::jsonb, ${studied.toISOString()}::timestamptz)`
     await sql`insert into members.studio_lesson_bindings (user_id, subject_kind, account_id, block_id, baseline_id, created_at)
-      values (${buyer}, 'adult_account', ${buyer}, ${copy.blockId}, ${baselineId}, ${studied.toISOString()}::timestamptz)`
+      values (${other}, 'adult_account', ${other}, ${canonical.blockId}, ${'c'.repeat(64)}, ${studied.toISOString()}::timestamptz)`
 
     // A fonte única já tem uma revisão (cursos canônicos) e a Jornada adulta cita as cópias.
     const fixture = creatorCurriculumFixture()
@@ -154,7 +173,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
       Array.from({ length: size }, (_, index) => (index === 0 ? canonical.courseId : randomUUID())),
     )
     const copiesCurriculum = translate(
-      Array.from({ length: size }, (_, index) => (index === 0 ? copy.courseId : randomUUID())),
+      Array.from({ length: size }, (_, index) =>
+        index === 0 ? copy.courseId : index === 1 ? unproven.courseId : randomUUID(),
+      ),
     )
     await sql`insert into members.adult_journey_policy (id, version, policy, updated_at)
       values ('adult', 1, ${JSON.stringify({ ...EMPTY_ADULT_JOURNEY_POLICY, curriculum: copiesCurriculum })}::jsonb, now())`
@@ -180,13 +201,19 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
       pending_target_exists: 1,
     })
     expect(preview).toMatchObject({ blockingPending: 1, curriculum: 'would_switch' })
+    // A prévia completa mostra também a cópia citada pela Jornada adulta sem prova.
+    const full = await repository.preview()
+    expect(full.blockingPending).toBe(2)
+    expect(full.pending.find((row) => row.reason === 'no_equivalence')?.key).toEqual({
+      course_id: unproven.courseId,
+    })
 
     // Fato sem mapa recusa a conversão inteira, sem escrever nada.
     const refused = await repository.apply({ actor: 'prova J5', at: now }).then(
       () => null,
       (error: unknown) => error,
     )
-    expect(refused instanceof Error && refused.message.includes('sem mapa')).toBe(true)
+    expect(refused instanceof Error && refused.message.includes('cópia sem prova')).toBe(true)
     expect(plain(await adultCurriculum())).toEqual(plain(copiesCurriculum))
 
     const applied = await repository.apply({ actor: 'prova J5', at: now, allowPending: true })
@@ -209,26 +236,59 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     const xpSources = await sql<{ source_type: string; source_id: string }[]>`
       select source_type, source_id from members.xp_events where user_id = ${buyer}
       order by source_type`
-    expect(xpSources.find((row) => row.source_type === 'lesson_complete')?.source_id).toBe(
-      canonical.lessonId,
-    )
-    // O objetivo extra tem origem derivada (aula, parte e objetivo): não é alcançado e fica como está.
-    expect(applied.counts.xp_events).toMatchObject({ converted: 1 })
-    const [baseline] = await sql<{ block_id: string; lesson_id: string; course_id: string }[]>`
-      select block_id, lesson_id, course_id from members.studio_lesson_baselines where id = ${baselineId}`
-    expect(baseline).toEqual({
+    expect(
+      xpSources
+        .filter((row) => row.source_type === 'lesson_complete')
+        .map((row) => row.source_id)
+        .sort(),
+    ).toEqual([canonical.lessonId, canonical.extraLesson].sort())
+    // A aula apagada da cópia também é alcançada pela prova. O objetivo extra tem origem
+    // derivada (aula, parte e objetivo): não é alcançado e fica como está.
+    expect(applied.counts.xp_events).toMatchObject({ converted: 2 })
+    // A base original da aula não muda (o outro adulto ainda a usa); o comprador aponta para a base
+    // canônica, com os ids canônicos e o projeto inicial do bloco novo.
+    const [original] = await sql<{ block_id: string }[]>`
+      select block_id from members.studio_lesson_baselines where id = ${baselineId}`
+    expect(original?.block_id).toBe(copy.blockId)
+    const [binding] = await sql<
+      {
+        block_id: string
+        baseline_id: string
+        b_block: string
+        b_lesson: string
+        b_course: string
+      }[]
+    >`select s.block_id, s.baseline_id, b.block_id as b_block, b.lesson_id as b_lesson, b.course_id as b_course
+      from members.studio_lesson_bindings s join members.studio_lesson_baselines b on b.id = s.baseline_id
+      where s.user_id = ${buyer}`
+    expect(binding).toMatchObject({
       block_id: canonical.blockId,
-      lesson_id: canonical.lessonId,
-      course_id: canonical.courseId,
+      b_block: canonical.blockId,
+      b_lesson: canonical.lessonId,
+      b_course: canonical.courseId,
     })
-    const [binding] = await sql<{ block_id: string }[]>`
-      select block_id from members.studio_lesson_bindings where user_id = ${buyer}`
-    expect(binding?.block_id).toBe(canonical.blockId)
+    expect(binding?.baseline_id).not.toBe(baselineId)
+    const otherCopy = await sql<{ baseline_id: string }[]>`
+      select baseline_id from members.studio_lesson_bindings
+      where user_id = ${other} and block_id = ${copy.blockId}`
+    expect(otherCopy.map((row) => row.baseline_id)).toEqual([baselineId])
+    // O certificado antigo vai para o canônico com o tipo do adulto; "Minha lista" também.
+    const [certificate] = await sql<{ course_id: string; subject_kind: string | null }[]>`
+      select course_id, subject_kind from members.certificates_issued where user_id = ${buyer}`
+    expect(certificate).toEqual({ course_id: canonical.courseId, subject_kind: 'adult_account' })
+    const [saved] = await sql<{ course_id: string }[]>`
+      select course_id from members.learning_saved_courses where subject_id = ${buyer}`
+    expect(saved?.course_id).toBe(canonical.courseId)
     const [childRow] = await sql<{ lesson_id: string }[]>`
       select lesson_id from members.lesson_completions where user_id = ${child}`
     expect(childRow?.lesson_id).toBe(copy.lessonId)
-    expect(applied.pending.map((row) => `${row.subjectId}:${row.reason}`).sort()).toEqual(
-      [`${buyer}:unmapped`, `${other}:target_exists`].sort(),
+    expect(applied.pending.map((row) => `${row.table}:${row.reason}`).sort()).toEqual(
+      [
+        'adult_journey_policy:no_equivalence',
+        'lesson_completions:target_exists',
+        'lesson_completions:unmapped',
+        'studio_lesson_bindings:target_exists',
+      ].sort(),
     )
 
     // A publicação seguinte leva o currículo à Jornada adulta como está, sem tradução.
@@ -253,15 +313,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     expect(again.counts.lesson_completions?.converted ?? 0).toBe(0)
     expect(again.curriculum).toBe('unchanged')
 
-    // Desfazer segue a ordem inversa: primeiro a mais recente (a Jornada segue canônica).
+    // Desfazer segue a ordem inversa: primeiro a mais recente.
     const outOfOrder = await repository.revert({ runId: applied.runId!, at: later }).then(
       () => null,
       (error: unknown) => error,
     )
     expect(outOfOrder instanceof Error && outOfOrder.message.includes(again.runId!)).toBe(true)
+    // A execução que não trocou o currículo não mexe nele (a primeira continua aplicada).
     expect((await repository.revert({ runId: again.runId!, at: later })).curriculum).toBe(
-      'kept_canonical',
+      'unchanged',
     )
+    expect(plain(await adultCurriculum())).toEqual(plain(renamed))
     const reverted = await repository.revert({ runId: applied.runId!, at: later })
     expect(reverted.counts.lesson_completions).toMatchObject({ reverted: 1 })
     // Sem tradução possível para todas as cópias, a Jornada adulta volta ao currículo de antes.
@@ -271,8 +333,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
       select lesson_id from members.lesson_completions
       where user_id = ${buyer} and lesson_id <> ${copy.extraLesson}`
     expect(back?.lesson_id).toBe(copy.lessonId)
-    const [baselineBack] = await sql<{ lesson_id: string }[]>`
-      select lesson_id from members.studio_lesson_baselines where id = ${baselineId}`
-    expect(baselineBack?.lesson_id).toBe(copy.lessonId)
+    const [bindingBack] = await sql<{ block_id: string; baseline_id: string }[]>`
+      select block_id, baseline_id from members.studio_lesson_bindings where user_id = ${buyer}`
+    expect(bindingBack).toEqual({ block_id: copy.blockId, baseline_id: baselineId })
+    const [certificateBack] = await sql<{ course_id: string; subject_kind: string | null }[]>`
+      select course_id, subject_kind from members.certificates_issued where user_id = ${buyer}`
+    expect(certificateBack).toEqual({ course_id: copy.courseId, subject_kind: null })
   })
 })

@@ -16,7 +16,13 @@ import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
 import { lockUnavailable } from './kids-journey-catalog-fence'
-import { adultJourneyGrants, adultJourneyPolicy, adultJourneyReached, xpEvents } from './schema'
+import {
+  adultJourneyGrants,
+  adultJourneyPolicy,
+  adultJourneyReached,
+  journeyHistoryConversionRuns,
+  xpEvents,
+} from './schema'
 
 /** Junta as linhas do ledger em marcos por pessoa e curso (os dois marcos sem cruzar). */
 export function groupMilestones(
@@ -55,7 +61,8 @@ export type AdultCurriculumSync =
  */
 export async function syncAdultJourneyCurriculum(
   tx: Transaction,
-  curriculum: NonNullable<AdultJourneyPolicy['curriculum']>,
+  /** `null` tira o currículo (a reversão de uma política que só tinha etapas, J5c). */
+  curriculum: NonNullable<AdultJourneyPolicy['curriculum']> | null,
   now: Date,
 ): Promise<AdultCurriculumSync> {
   const [seed] = await tx.execute<{ locked: boolean }>(
@@ -63,8 +70,10 @@ export async function syncAdultJourneyCurriculum(
   )
   if (!seed?.locked) throw new KidsJourneyCatalogBusyError()
   const same = (policy: AdultJourneyPolicy) =>
-    policy.curriculum !== undefined &&
-    canonicalJson(policy.curriculum) === canonicalJson(curriculum)
+    curriculum === null
+      ? policy.curriculum === undefined
+      : policy.curriculum !== undefined &&
+        canonicalJson(policy.curriculum) === canonicalJson(curriculum)
   // Sem mudança, nada de travar as fontes da captura.
   const [seen] = await tx
     .select()
@@ -89,7 +98,10 @@ export async function syncAdultJourneyCurriculum(
   const current = AdultJourneyPolicySchema.parse(source.policy)
   if (same(current)) return { state: 'unchanged', version: source.version }
   await captureAdultJourneyBeforeChange(tx, { version: source.version, policy: current }, now)
-  const policy = AdultJourneyPolicySchema.parse({ ...current, curriculum })
+  const { curriculum: _previous, ...rules } = current
+  const policy = AdultJourneyPolicySchema.parse(
+    curriculum === null ? rules : { ...rules, curriculum },
+  )
   const [row] = await tx
     .update(adultJourneyPolicy)
     .set({ version: source.version + 1, policy, updatedAt: now })
@@ -104,6 +116,15 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
     private readonly db: Database,
     private readonly beforeSql: () => Promise<void> = async () => {},
   ) {}
+  async isCurriculumCanonical() {
+    await this.beforeSql()
+    const [row] = await this.db
+      .select({ id: journeyHistoryConversionRuns.id })
+      .from(journeyHistoryConversionRuns)
+      .where(eq(journeyHistoryConversionRuns.state, 'applied'))
+      .limit(1)
+    return row !== undefined
+  }
   async getPolicy() {
     await this.beforeSql()
     const [row] = await this.db

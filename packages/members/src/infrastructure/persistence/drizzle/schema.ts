@@ -7231,7 +7231,7 @@ export const journeyHistoryConversionRuns = members.table(
         {
           table: string
           subjectId: string
-          key: Record<string, string>
+          key: Record<string, string | null>
           reason: string
           column: string
         }[]
@@ -7272,8 +7272,8 @@ export const journeyHistoryConversionRows = members.table(
     seq: integer('seq').notNull(),
     tableName: text('table_name').notNull(),
     subjectId: uuid('subject_id').notNull(),
-    keyBefore: jsonb('key_before').$type<Record<string, string>>().notNull(),
-    keyAfter: jsonb('key_after').$type<Record<string, string>>().notNull(),
+    keyBefore: jsonb('key_before').$type<Record<string, string | null>>().notNull(),
+    keyAfter: jsonb('key_after').$type<Record<string, string | null>>().notNull(),
     original: jsonb('original').$type<Record<string, unknown>>().notNull(),
   },
   (t) => [

@@ -19,6 +19,11 @@ export class InMemoryAdultJourneyRepository implements AdultJourneyRepository {
   async getPolicy() {
     return this.record ? structuredClone(this.record) : null
   }
+  /** Uma conversão do histórico aplicada (J5c). */
+  canonical = false
+  async isCurriculumCanonical() {
+    return this.canonical
+  }
   async savePolicy(policy: AdultJourneyPolicy, expectedVersion: number) {
     if ((this.record?.version ?? 0) !== expectedVersion) return null
     this.record = { version: expectedVersion + 1, policy: structuredClone(policy) }

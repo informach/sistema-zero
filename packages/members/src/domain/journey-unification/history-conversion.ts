@@ -40,12 +40,26 @@ export interface HistoryConversionTable {
     derived?: readonly string[]
   }
   /**
-   * Tabela convertida junto com outra, nunca varrida sozinha (a base da aula do Estúdio, que não
-   * tem dono: segue o vínculo do projeto que aponta para ela).
+   * Tabela que nunca é varrida sozinha (a base da aula do Estúdio, que não tem dono e é
+   * compartilhada por quem estuda o mesmo bloco): só planeja a base nova do vínculo.
    */
   companionOnly?: true
-  /** A linha de outra tabela que acompanha esta (o vínculo do projeto leva a base da aula). */
+  /**
+   * A linha de outra tabela a que esta aponta (o vínculo do projeto aponta para a base da aula).
+   * A base original não muda, porque outros alunos podem usá-la: a conversão grava a base com os
+   * ids canônicos (id novo, pelo mesmo hash) e o vínculo passa a apontar para ela.
+   */
   companion?: { table: string; via: string }
+  /**
+   * O tipo do sujeito pode ser nulo em linhas antigas (o certificado emitido antes do tipo). Numa
+   * cópia adulta, a linha sem tipo é do adulto: entra na conversão e ganha o tipo.
+   */
+  nullOwnerIsAdult?: true
+  /**
+   * Só contada, nunca convertida: a conversa com a equipe conserva o contexto em que nasceu (a
+   * aula da cópia), como pede o aceite da Jornada compartilhada.
+   */
+  reportOnly?: true
 }
 
 /** Como a linha diz que é do adulto: o tipo do sujeito ou o público. */
@@ -182,6 +196,23 @@ export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
     key: ['course_id'],
     owner: 'subject_kind',
     subject: 'user_id',
+    nullOwnerIsAdult: true,
+  },
+  // "Minha lista" do adulto e as conversas com a equipe (estas só contadas).
+  {
+    table: 'learning_saved_courses',
+    columns: { course_id: 'course' },
+    key: ['course_id'],
+    owner: 'subject_kind',
+    subject: 'subject_id',
+  },
+  {
+    table: 'learning_conversations',
+    columns: { course_id: 'course', lesson_id: 'lessons' },
+    key: [],
+    owner: 'subject_kind',
+    subject: 'subject_id',
+    reportOnly: true,
   },
   {
     table: 'creator_journey_course_grants',
@@ -190,7 +221,7 @@ export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
     owner: 'audience',
     subject: 'user_id',
   },
-  // O vínculo do projeto do Estúdio (J5c) leva junto a base da aula a que ele aponta.
+  // O vínculo do projeto do Estúdio (J5c) passa a apontar para a base canônica da aula.
   {
     table: 'studio_lesson_bindings',
     columns: { block_id: 'blocks' },
@@ -216,7 +247,12 @@ export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
   },
 ]
 
-export type HistoryPendingReason = 'unmapped' | 'ambiguous' | 'target_exists' | 'derived'
+export type HistoryPendingReason =
+  | 'unmapped'
+  | 'ambiguous'
+  | 'target_exists'
+  | 'derived'
+  | 'no_equivalence'
 
 export type HistoryRowPlan =
   | { kind: 'unchanged' }
@@ -270,5 +306,10 @@ export function planHistoryRow(
     )
     if (!alreadyCanonical) return { kind: 'pending', reason: 'unmapped', column }
   }
-  return Object.keys(changes).length ? { kind: 'convert', changes } : { kind: 'unchanged' }
+  if (!Object.keys(changes).length) return { kind: 'unchanged' }
+  // A linha antiga sem tipo, numa cópia adulta, é do adulto.
+  const owner = ownerColumn(spec)
+  if (spec.nullOwnerIsAdult && (row[owner] === null || row[owner] === undefined))
+    changes[owner] = ownerValue(spec)
+  return { kind: 'convert', changes }
 }

@@ -117,10 +117,15 @@ export class AdultJourneyService {
       ))
         courses.set(id, course)
     }
+    // Depois da conversão do histórico (J5c), o currículo adulto cita os cursos canônicos da
+    // Jornada compartilhada, que o adulto também estuda. Antes dela, só as cópias adultas: os
+    // fatos dos adultos ainda estão nelas.
+    const canonical = [...courses.values()].some((course) => course?.origin === 'shared_journey')
+      ? await this.repository.isCurriculumCanonical()
+      : false
     for (const course of courses.values()) {
-      // Depois da conversão do histórico (J5c), o currículo adulto cita os cursos canônicos da
-      // Jornada compartilhada, que o adulto também estuda.
-      const adultCourse = course?.audience === 'adult' || course?.origin === 'shared_journey'
+      const adultCourse =
+        course?.audience === 'adult' || (canonical && course?.origin === 'shared_journey')
       if (!adultCourse || course?.modality !== 'recorded')
         throw new ValidationError('A jornada adulta aceita somente cursos adultos gravados.')
     }

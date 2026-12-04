@@ -64,3 +64,25 @@ export function studioLessonBaseline(input: {
   }
   return { ...body, id: createHash('sha256').update(stableJson(body)).digest('hex') }
 }
+
+/**
+ * Jornada única (J5c): a mesma base da aula, com os ids canônicos (bloco, aula e curso). O
+ * projeto inicial leva o id do bloco novo, e o id da base sai do mesmo hash: o aluno que abrir o
+ * bloco canônico com a mesma configuração cai nesta mesma base.
+ */
+export function rebaseStudioLessonBaseline(
+  baseline: Omit<StudioLessonBaseline, 'id'>,
+  target: { blockId: string; lessonId: string; courseId: string },
+): StudioLessonBaseline {
+  const configuration = {
+    ...baseline.configuration,
+    initialProject: { ...baseline.configuration.initialProject, id: target.blockId },
+  } as StudioLessonBaseline['configuration']
+  const body = {
+    blockId: target.blockId,
+    lessonId: target.lessonId,
+    courseId: target.courseId,
+    configuration,
+  }
+  return { ...body, id: createHash('sha256').update(stableJson(body)).digest('hex') }
+}

@@ -110,4 +110,21 @@ describe('plano da conversão do histórico (J5)', () => {
       column: 'source_id',
     })
   })
+
+  test('o certificado antigo sem tipo, numa cópia adulta, ganha o tipo do adulto', () => {
+    const certificates = spec('certificates_issued')
+    expect(
+      planHistoryRow({ course_id: 'c-legado', subject_kind: null }, certificates, course),
+    ).toEqual({
+      kind: 'convert',
+      changes: { course_id: 'c-canonico', subject_kind: 'adult_account' },
+    })
+    expect(
+      planHistoryRow(
+        { course_id: 'c-legado', subject_kind: 'adult_account' },
+        certificates,
+        course,
+      ),
+    ).toEqual({ kind: 'convert', changes: { course_id: 'c-canonico' } })
+  })
 })

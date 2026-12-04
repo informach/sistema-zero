@@ -6,7 +6,7 @@ import {
   creatorJourneyOpenCourseIds,
   projectAdultJourney,
 } from '@sistemazero/core/journey'
-import { and, eq, inArray, type SQL, sql } from 'drizzle-orm'
+import { and, eq, inArray, or, type SQL, sql } from 'drizzle-orm'
 import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import { listCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
@@ -63,9 +63,11 @@ export async function captureAdultJourneyBeforeChange(
       audience: courses.audience,
       modality: courses.modality,
       status: courses.status,
+      origin: courses.origin,
     })
     .from(courses)
-    .where(eq(courses.audience, 'adult'))
+    // Depois da conversão do histórico (J5c), a Jornada adulta cita os cursos canônicos.
+    .where(or(eq(courses.audience, 'adult'), eq(courses.origin, 'shared_journey')))
   const legacyOpenIds = catalog
     .filter((course) => course.modality === 'recorded' && course.status !== 'draft')
     .map((course) => course.id)

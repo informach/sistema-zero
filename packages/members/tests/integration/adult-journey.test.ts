@@ -126,7 +126,12 @@ test('depois da conversão do histórico (J5c), a política aceita o curso da Jo
   await expect(ctx.adultJourney.configure(policy(kids.courseId), 0)).rejects.toThrow(
     'adultos gravados',
   )
+  // Antes da conversão, os fatos dos adultos estão nas cópias: o canônico ainda não entra.
   row.origin = 'shared_journey'
+  await expect(ctx.adultJourney.configure(policy(kids.courseId), 0)).rejects.toThrow(
+    'adultos gravados',
+  )
+  ctx.adultJourneyRepository.canonical = true
   expect((await ctx.adultJourney.configure(policy(kids.courseId), 0)).version).toBe(1)
 })
 
