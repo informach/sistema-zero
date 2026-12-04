@@ -985,7 +985,13 @@ describe('Instituições no gateway', () => {
     if (!process.env.INSTITUTIONS_URL) {
       for (const caminho of ['/members/internal/lesson-sets', '/members/internal/lesson-evidence'])
         expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
-      expect(realConfig.routes.some((r) => r.pathPattern.includes('/assignments'))).toBe(false)
+      // A distribuição de tarefas da equipe também se chama "assignments", no Helpdesk.
+      // O gate desta integração pertence às tarefas pedagógicas do serviço Institutions.
+      expect(
+        realConfig.routes.some(
+          (r) => r.service === 'institutions' && r.pathPattern.includes('/assignments'),
+        ),
+      ).toBe(false)
     }
     expect(realConfig.routes.map((r) => r.id)).toEqual(
       expect.arrayContaining(['members-admin-lesson-sets-read', 'members-admin-lesson-sets-write']),
