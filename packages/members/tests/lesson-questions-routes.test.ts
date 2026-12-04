@@ -21,6 +21,7 @@ const health = (courseId: string) => ({
   eligibleForReturn: null,
   returned: null,
   returnRate: null,
+  downloadsSince: null,
   lessons: [],
 })
 const team = (role: string, extra: Record<string, string> = {}): Record<string, string> => ({

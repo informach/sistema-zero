@@ -66,7 +66,7 @@ const health = {
 }
 
 function stub(body: unknown, status = 200) {
-  globalThis.fetch = (() =>
+  globalThis.fetch = ((_input: string | URL | Request) =>
     Promise.resolve(
       new Response(JSON.stringify(body), {
         status,
