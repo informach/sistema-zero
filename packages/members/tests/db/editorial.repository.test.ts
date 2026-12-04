@@ -1,0 +1,238 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { QUALIFICATION_CHECKS } from '@sistemazero/core/editorial'
+import { EditorialService } from '../../src/application/editorial/editorial.service'
+import {
+  DrizzleEditorialRepository,
+  DrizzleEditorialTargetStatus,
+} from '../../src/infrastructure/persistence/drizzle/editorial.repository'
+import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
+import { courses, lessons, modules } from '../../src/infrastructure/persistence/drizzle/schema'
+import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Esteira de publicação (melhoria do admin, Lote 8) no PostgreSQL real, com a migration oficial:
+ * versão, item publicado travado, conferências por item e quem faz cada conteúdo.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  let repository: DrizzleEditorialRepository
+  const helena = { userId: randomUUID(), name: 'Helena' }
+  const julio = { userId: randomUUID(), name: 'Júlio' }
+  const now = new Date('2026-12-03T12:00:00.000Z')
+
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    repository = new DrizzleEditorialRepository(database.connection.db)
+  }, 120_000)
+  afterAll(async () => {
+    await database?.close()
+  }, 30_000)
+
+  test('cria, muda com versão, marca conferências e trava depois de publicado', async () => {
+    const courseId = randomUUID()
+    const item = await repository.create(
+      {
+        kind: 'curso',
+        title: 'Vilão em aliado',
+        audience: 'adult',
+        target: { kind: 'course', id: courseId, parentId: null },
+        author: helena,
+        reviewer: julio,
+        dueOn: '2026-12-20',
+        origin: 'Pauta da semana',
+        notes: null,
+      },
+      helena,
+      now,
+    )
+    expect(item.stage).toBe('pauta')
+    expect(item.dueOn).toBe('2026-12-20')
+    const moved = await repository.update(
+      item.id,
+      { version: item.version, stage: 'qualificacao' },
+      { now },
+    )
+    expect(moved?.version).toBe(2)
+    expect(
+      await repository.update(item.id, { version: item.version, title: 'Versão velha' }, { now }),
+    ).toBeNull()
+    const checked = await repository.setCheck(
+      item.id,
+      'revisao_final',
+      { done: true, by: julio, note: 'Conferido' },
+      now,
+    )
+    expect(checked?.checks.map((check) => check.key)).toEqual(['revisao_final'])
+    const again = await repository.setCheck(
+      item.id,
+      'revisao_final',
+      { done: true, by: julio, note: 'De novo' },
+      now,
+    )
+    expect(again?.checks).toHaveLength(1)
+    expect(again?.checks[0]?.note).toBe('De novo')
+    expect(await repository.openByTarget('course', courseId)).toHaveLength(1)
+    // Com a lista incompleta, fechar não muda nada.
+    expect(await repository.markPublishedIfQualified([item.id], now)).toBe(0)
+    await expect(
+      repository.update(item.id, { version: 2, stage: 'publicado' }, { now }),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
+    for (const check of QUALIFICATION_CHECKS.curso)
+      if (check.key !== 'revisao_final')
+        await repository.setCheck(item.id, check.key, { done: true, by: helena, note: null }, now)
+    expect(await repository.markPublishedIfQualified([item.id], now)).toBe(1)
+    expect(await repository.openByTarget('course', courseId)).toHaveLength(0)
+    expect(
+      await repository.setCheck(item.id, 'materiais', { done: true, by: julio, note: null }, now),
+    ).toBeNull()
+    const published = await repository.get(item.id)
+    expect(published?.stage).toBe('publicado')
+    expect(published?.publishedAt).toBe(now.toISOString())
+    const { items } = await repository.list({
+      publishedSince: new Date(now.getTime() - 86_400_000),
+      limit: 50,
+    })
+    expect(items.some((candidate) => candidate.id === item.id)).toBe(true)
+  })
+
+  test('o banco recusa alvo sem pai, autor sem nome e publicado sem data', async () => {
+    const sql = database.connection.sql
+    await expect(
+      sql`insert into members.editorial_items (kind, title, target_kind, target_id, created_by_user_id, created_by_name)
+          values ('aula', 'Aula sem curso', 'lesson', ${randomUUID()}, ${helena.userId}, 'Helena')`,
+    ).rejects.toThrow()
+    await expect(
+      sql`insert into members.editorial_items (kind, title, author_user_id, created_by_user_id, created_by_name)
+          values ('aula', 'Aula sem nome', ${helena.userId}, ${helena.userId}, 'Helena')`,
+    ).rejects.toThrow()
+    await expect(
+      sql`insert into members.editorial_items (kind, title, stage, created_by_user_id, created_by_name)
+          values ('aula', 'Aula publicada', 'publicado', ${helena.userId}, 'Helena')`,
+    ).rejects.toThrow()
+  })
+
+  test('quem faz e quem revisa troca o conjunto inteiro', async () => {
+    const targetId = randomUUID()
+    await repository.replaceContentRoles(
+      {
+        targetKind: 'course',
+        targetId,
+        roles: [
+          { person: helena, role: 'autor' },
+          { person: julio, role: 'revisor' },
+        ],
+      },
+      helena.userId,
+      now,
+    )
+    const replaced = await repository.replaceContentRoles(
+      { targetKind: 'course', targetId, roles: [{ person: julio, role: 'autor' }] },
+      helena.userId,
+      now,
+    )
+    expect(replaced.roles).toEqual([{ person: julio, role: 'autor' }])
+    expect((await repository.contentRoles('course', targetId)).roles).toHaveLength(1)
+  })
+
+  test('trocar quem fez para quem revisou apaga a revisão final, sob a trava do item', async () => {
+    const item = await repository.create(
+      {
+        kind: 'aula',
+        title: 'Aula do farol',
+        audience: null,
+        target: null,
+        author: helena,
+        reviewer: null,
+        dueOn: null,
+        origin: null,
+        notes: null,
+      },
+      helena,
+      now,
+    )
+    await expect(
+      repository.setCheck(item.id, 'revisao_final', { done: true, by: helena, note: null }, now),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_SAME_REVIEWER' })
+    await repository.setCheck(item.id, 'revisao_final', { done: true, by: julio, note: null }, now)
+    const swapped = await repository.update(
+      item.id,
+      { version: item.version, author: julio },
+      { now },
+    )
+    expect(swapped?.checks).toEqual([])
+  })
+
+  test('o rascunho da aula publica só qualificado, fecha o item e a repetição não confere de novo', async () => {
+    const db = database.connection.db
+    const courseId = randomUUID(),
+      moduleId = randomUUID(),
+      lessonId = randomUUID()
+    await db.insert(courses).values({
+      id: courseId,
+      slug: `publicacao-${courseId}`,
+      title: 'Curso da Publicação',
+      audience: 'kids',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Módulo',
+      sortOrder: 0,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(lessons).values({
+      id: lessonId,
+      moduleId,
+      courseId,
+      slug: 'aula',
+      title: 'Aula nova',
+      sortOrder: 0,
+      isPublished: false,
+      createdAt: now,
+      updatedAt: now,
+    })
+    const targets = new DrizzleEditorialTargetStatus(db)
+    const service = new EditorialService(repository, { targets })
+    const drafts = new DrizzleLessonDraftRepository(
+      db,
+      parsePublishedLessonBlock,
+      undefined,
+      service,
+    )
+    const actor = { userId: helena.userId, name: helena.name, role: 'admin' }
+    const item = await service.create(actor, {
+      kind: 'aula',
+      title: 'Aula nova',
+      target: { kind: 'lesson', id: lessonId, parentId: courseId },
+      author: helena,
+    })
+    expect(await targets.isLive('lesson', lessonId)).toBe(false)
+    const draft = await drafts.read(lessonId)
+    await expect(
+      drafts.publish(lessonId, helena.userId, draft.revision, randomUUID(), []),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
+    for (const check of QUALIFICATION_CHECKS.aula)
+      await service.setCheck(
+        check.key === 'revisao_final' ? { ...julio, role: 'staff' } : actor,
+        item.id,
+        check.key,
+        { done: true },
+      )
+    const operationId = randomUUID()
+    await drafts.publish(lessonId, helena.userId, draft.revision, operationId, [])
+    expect(await targets.isLive('lesson', lessonId)).toBe(true)
+    expect((await service.get(item.id)).stage).toBe('publicado')
+    // A repetição do mesmo pedido devolve o guardado, mesmo com um item novo e aberto na aula.
+    await service.create(actor, {
+      kind: 'correcao',
+      title: 'Correção que chegou depois',
+      target: { kind: 'lesson', id: lessonId, parentId: courseId },
+    })
+    await drafts.publish(lessonId, helena.userId, draft.revision, operationId, [])
+  })
+})

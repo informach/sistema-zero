@@ -208,4 +208,46 @@ describe('loadCaixa', () => {
     expect(caixa.teamConfigPartial).toBe(true)
     expect(caixa.items.length).toBeGreaterThan(0)
   })
+
+  test('Dúvidas das aulas: uma linha por aula com perguntas sem grupo, que leva à triagem', async () => {
+    const LESSON = '55555555-5555-4555-8555-555555555555'
+    routes['/members/admin/lesson-questions/lessons'] = (query) => ({
+      status: 200,
+      body: {
+        lessons: [
+          {
+            lessonId: LESSON,
+            lessonTitle: 'O laço de repetição',
+            courseId: '66666666-6666-4666-8666-666666666666',
+            courseTitle: 'Vilão em aliado',
+            audience: 'adult',
+            total: 5,
+            open: 3,
+            oldestOpenAt: AT,
+          },
+          {
+            lessonId: '77777777-7777-4777-8777-777777777777',
+            lessonTitle: 'Tudo agrupado',
+            courseId: '66666666-6666-4666-8666-666666666666',
+            courseTitle: 'Vilão em aliado',
+            audience: query.audience === 'kids' ? 'kids' : 'adult',
+            total: 2,
+            open: 0,
+            oldestOpenAt: null,
+          },
+        ],
+      },
+    })
+    const caixa = await loadCaixa(request(false))
+    const duvidas = caixa.items.filter((item) => item.queue === 'duvidas')
+    expect(duvidas).toHaveLength(1)
+    expect(duvidas[0]).toMatchObject({
+      key: `duvidas:aula:${LESSON}`,
+      title: 'O laço de repetição: 3 dúvidas sem grupo',
+      who: 'Vilão em aliado',
+      href: `/admin/duvidas?aula=${LESSON}`,
+      origin: 'duvida',
+    })
+    expect(caixa.sources.find((source) => source.id === 'duvidas')?.state).toBe('ok')
+  })
 })

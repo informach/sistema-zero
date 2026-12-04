@@ -1,5 +1,6 @@
 import 'server-only'
 import { FilaDeRevisaoSchema } from '@sistemazero/arquipelago-contracts'
+import type { LessonQuestionLesson } from '@sistemazero/core/lesson-questions'
 import { HelpQueueSummarySchema } from '@sistemazero/core/support-routing'
 import {
   MAX_TEAM_ASSIGNMENT_LOOKUP,
@@ -23,6 +24,7 @@ import {
 import { hydrateConversationIdentities } from './conversation-identities'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 import { listAppeals, listPending } from './hub'
+import { listLessonQuestionLessons } from './lesson-questions'
 import { getMasteryQueue } from './masteries'
 import { listAllStudioSubmissions, resolveSubmissionIdentities } from './studio-submissions'
 import { listTeacherThreads } from './teacher-threads'
@@ -192,6 +194,34 @@ async function messages(request: CaixaRequest) {
   }
 }
 
+/**
+ * Dúvidas das aulas (Lote 10): uma linha por aula com perguntas ainda sem grupo, que leva à
+ * triagem. A resposta a cada pergunta continua em Recados.
+ */
+async function lessonQuestions(request: CaixaRequest) {
+  const response = await listLessonQuestionLessons(request.audience)
+  if (!ok(response)) return null
+  const lessons = (response.body as { lessons: LessonQuestionLesson[] }).lessons.filter(
+    (lesson) => lesson.open > 0,
+  )
+  return {
+    total: lessons.length,
+    capped: lessons.length > CAIXA_SOURCE_LIMIT,
+    items: lessons.slice(0, CAIXA_SOURCE_LIMIT).map(
+      (lesson): CaixaSourceItem => ({
+        key: `duvidas:aula:${lesson.lessonId}`,
+        queue: 'duvidas',
+        origin: 'duvida',
+        title: `${lesson.lessonTitle}: ${lesson.open} ${lesson.open === 1 ? 'dúvida sem grupo' : 'dúvidas sem grupo'}`,
+        who: lesson.courseTitle,
+        audience: lesson.audience,
+        openedAt: lesson.oldestOpenAt ?? request.now.toISOString(),
+        href: `/admin/duvidas?aula=${enc(lesson.lessonId)}`,
+      }),
+    ),
+  }
+}
+
 type TicketPage = CursorPage<TicketView>
 
 async function tickets(
@@ -237,6 +267,7 @@ async function tickets(
         audience: null,
         openedAt: ticket.lastInboundAt ?? ticket.firstMessageAt,
         sourceDeadline: ticket.sla?.deadlineAt ?? null,
+        email: protection === 'protected' ? null : ticket.requesterEmail,
         href: request.helpdeskAppUrl
           ? `${request.helpdeskAppUrl}/tickets/${enc(ticket.id)}`
           : '/admin/atendimento',
@@ -365,6 +396,7 @@ export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
     source('maestrias', 'Maestrias', 'projetos', () => masteries(request)),
     source('lenda', 'Projetos da Lenda', 'projetos', () => legendReviews(request)),
     source('recados', 'Recados', 'recados', () => messages(request)),
+    source('duvidas', 'Dúvidas das aulas', 'duvidas', () => lessonQuestions(request)),
     source('atendimento', 'Atendimento', 'ajuda', () => tickets(request, 'standard')),
     source('aprovacoes', 'Para aprovar', 'comunidade', () => approvals(request)),
     source('recursos', 'Pedidos de revisão', 'comunidade', () => appeals(request)),

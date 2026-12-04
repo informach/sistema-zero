@@ -28,10 +28,10 @@ feito na worktree `D:/sz-admin-20261203`.
 | 4 | Caixa única | admin, gateway | publicado |
 | 5 | Hoje | admin | publicado |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
-| 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | pendente |
-| 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
+| 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
+| 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
-| 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | pendente |
+| 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
 | 11 | Aba Saúde do curso | members, admin | pendente |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | pendente |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
@@ -55,7 +55,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | próximos livres a partir de 0235 (Lotes 8, 9, 10, 11) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10); próximos livres a partir de 0238 (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
@@ -303,3 +303,239 @@ Provas na máquina:
 
 O SQL real (Auth `tests/db/family-directory.test.ts`, Payments
 `tests/db/admin-credit-summary.test.ts`) e os tipos do Members ficam com o CI.
+
+### Lote 7: Famílias no admin
+
+O que entrou:
+- `/admin/familias`: a busca única por nome ou e-mail de responsável ou titular, nome ou apelido
+  de criança, ou código exato de uma cobrança (a família de quem pagou, pelo e-mail exato). É a
+  primeira aba de Pessoas › Famílias, e as listas antigas (alunos, pais, contas, nível e XP,
+  bolsas) viraram as outras abas.
+- `/admin/familias/[id]`, a ficha da família, com:
+  - pessoas (responsáveis com permissões e titular; crianças com apelido e idade);
+  - aparelhos de estudo e as crianças em cada um;
+  - "O que aconteceu";
+  - de onde vem cada acesso (fontes da família e, por criança, `ProfileRights`);
+  - cobranças e crédito disponível por origem;
+  - indicação;
+  - atendimento;
+  - linha do tempo.
+- Conceder e revogar acesso existem só na ficha:
+  - os direitos por fonte da P1-03, por criança;
+  - "Conceder curso" para a conta de um responsável, com a matrícula antiga, que ainda é o que
+    vale para adultos.
+  - O botão saiu de Contas (inclusive o em lote) e da ficha da conta. Transição › Direitos ficou
+    só consulta.
+- `/admin/familias/conta/[userId]` leva da conta à família. Com mais de uma família, mostra um
+  seletor pelos nomes.
+- Caixa: o painel do item ganha "O que aconteceu" (`/api/admin/caixa/fatos`, regras sobre fatos
+  registrados, sem IA). "Abrir a família" vai direto à ficha, ou ao seletor quando a conta tem
+  mais de uma família.
+
+Revisão (`code-review` high): 4 achados importantes e 6 menores, todos corrigidos.
+- Cobranças e chamados filtram pelo e-mail exato, porque a busca do Payments casa pedaço e trazia
+  cobrança de outra família.
+- `/api/familias` tem limite e deslocamento padrão.
+- A busca por pedido exige o código exato.
+- A conta em duas famílias não escolhe uma sozinha.
+- Falha de cobrança vira aviso.
+- O nome do aparelho fica opcional por uma versão, por causa da ordem de subida dos serviços.
+- A ficha recarrega depois de conceder.
+- O seletor mostra nomes.
+- A busca de chamados usa o máximo.
+- Consultar de novo recarrega.
+- Os direitos por criança só carregam ao abrir.
+
+Provas na máquina:
+- `families-bff` 5/5, `family-facts` 5/5, `familias-ui` 3/3;
+- `caixa-client` 4/4, `caixa-server` 7/7;
+- `nav` 18/18, `account-id-details` 1/1.
+
+A prova de navegador de Direitos foi ajustada: a concessão agora é testada no componente da ficha.
+Ela fica com o CI.
+
+### Lote 8: Publicação (esteira, qualificação e autoria)
+
+O que entrou:
+- Core `@sistemazero/core/editorial`:
+  - tipos (curso, aula, biblioteca, atividade de biblioteca, explicação coletiva, correção);
+  - as cinco etapas com o que cada uma registra;
+  - a lista de qualificação por tipo. A da atividade é a do canvas, com oito itens; a revisão
+    final é sempre de outra pessoa;
+  - contratos estritos do item, das conferências e de quem faz e quem revisa cada conteúdo.
+- Members, migration `0235_editorial_pipeline` com três tabelas:
+  - `editorial_items`: o item, que aponta para o conteúdo real sem copiar nada;
+  - `editorial_checks`: cada conferência, com quem marcou, quando e a nota;
+  - `content_roles`: quem faz e quem revisa cada curso, trilha ou biblioteca, base do papel
+    Professor do Lote 16.
+- Rotas `/members/admin/editorial/items*` e `/members/admin/content-roles`:
+  - pedem a sessão própria da equipe, sem atendimento em nome de outra pessoa;
+  - o nome de quem marcou vem da sessão;
+  - versão contra edição velha;
+  - item publicado não muda mais.
+- A trava da publicação: curso, aula, atividade e biblioteca com item aberto na esteira só
+  publicam com a lista completa, e o item passa a Publicado sozinho. Sem item na esteira, nada
+  muda, e os cursos gravados seguem publicando como sempre.
+- Gateway (`editorial-routes.ts`): a equipe lê e trabalha a esteira; quem faz e quem revisa é da
+  administração.
+- Admin, `/admin/publicacao` (primeiro item de Conteúdo):
+  - quadro em cinco colunas, com filtros de tipo e público, prazo em texto e qualificação em
+    cada cartão;
+  - o item abre com os campos, o conteúdo ligado (curso, aula, biblioteca ou atividade), a lista
+    de qualificação e quem faz e quem revisa;
+  - Publicar fica apagado até a lista completar;
+  - item com conteúdo ligado publica pelo editor do conteúdo;
+  - item com conteúdo ligado avisa que publicar já entra na assinatura; sem conteúdo ligado, o
+    aviso diz que Publicar só fecha o item no quadro.
+
+Revisão (`code-review` high): 6 achados importantes e 3 menores, todos corrigidos.
+- A aula publicada pelo editor de rascunho passava por fora da trava; agora a trava roda lá, dentro da operação nova.
+- A trava devolve os itens que conferiu, e só eles fecham, numa transação que confere a lista de novo. Item criado ou conferência desmarcada no meio do caminho não fecha sozinho.
+- Na primeira ida ao ar, todo item aberto conta. Num conteúdo que já está no ar, só o item em Qualificação conta: uma pauta nova não congela uma aula publicada.
+- O item cujo conteúdo já está no ar (uma correção numa aula publicada, por exemplo) fecha pelo quadro com a lista completa; o Members confere se o conteúdo está mesmo no ar.
+- Na biblioteca e na atividade, a trava roda dentro da operação nova, então a repetição de um pedido devolve o resultado guardado.
+- A revisão final e a troca de quem fez são conferidas sob a trava do item no banco.
+- Na tela: marcar uma conferência não apaga o que foi digitado, o seletor carrega todos os cursos, a falha da lista da equipe aparece e o texto sobre publicar diz a verdade nos dois casos.
+
+Correção de fora do lote: o teste do Escola no gateway afirmava que nenhuma rota real tinha
+`/assignments` sem o Escola ligado, e o "Passar para" do Lote 2 (`/helpdesk/team/assignments`)
+derrubava a suíte do gateway no CI desde então. O teste agora olha só as tarefas do Escola
+(`/institutions/...`).
+
+Provas na máquina:
+- Members:
+  - `tests/unit/editorial-service.test.ts` 11/11, com a trava no curso e o fechamento só do
+    conferido;
+  - `tests/editorial-routes.test.ts` 4/4;
+  - `activity-library-routes` 5/5;
+  - `creator-journey-access` 6/6.
+- Gateway: `editorial-routes-config` 3/3, `institutions-config` 31/31, `role-lists` 2/2.
+- Admin: `editorial-logic` 4/4, `editorial-bff` 2/2, `publicacao-ui` 6/6, `nav` 18/18.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/editorial.repository.test.ts`, inclusive a trava no rascunho
+da aula) e os tipos do Members, do gateway e do admin.
+
+### Lote 9: Trilhas editoriais
+
+O que entrou:
+- Core (`@sistemazero/core/editorial`): contratos estritos da trilha, da mudança com versão, dos
+  números com piso de privacidade (10) e da leitura publicada da vitrine.
+- Members, migration `0236_editorial_tracks` com duas tabelas:
+  - `editorial_tracks`: nome, objetivo, público, destaque, ordem e arquivada;
+  - `editorial_track_courses`: trilha, curso pela referência (chave para `courses`, que tira o
+    curso apagado da trilha) e posição.
+- Rotas da equipe em `/members/admin/editorial/tracks*` e `track-order`: lista, criar, mudar
+  (nome, objetivo, destaque, arquivar e a lista de cursos, com versão), a ordem inteira e os
+  números.
+  - Só a administração monta.
+  - A trilha só leva cursos do mesmo público dela.
+- Os números contam cada aluno (uma conta adulta ou uma criança), não a família agrupada:
+  - quem começou algum curso da trilha (aula aberta ou concluída);
+  - quem seguiu para outro curso dela;
+  - quem começou cada curso.
+  Abaixo de 10, o número não aparece.
+- A vitrine: `GET /members/tracks?audience=` para qualquer conta ativa. Mostra só trilhas ativas,
+  só cursos publicados do público, e esconde a trilha sem curso publicado.
+- Gateway: as rotas novas no `editorial-routes.ts`. A equipe lê e a administração monta; a
+  vitrine aceita qualquer conta ativa.
+- Admin: aba Trilhas em Cursos e trilhas (`/admin/membros/trilhas`), seguindo o filtro de
+  público:
+  - lista na ordem da vitrine, com cursos e números;
+  - subir e descer, arquivar e trazer de volta;
+  - editor com a lista de cursos em ordem e a prévia "Como a família vê", que esconde os cursos
+    em rascunho e diz quantos ficaram de fora.
+
+Fica com a frente Família: a vitrine de trilhas no app da família consome `GET /members/tracks`.
+
+Revisão (`code-review` high): 2 achados importantes e 4 menores, todos corrigidos.
+- Oficina ao vivo e curso para pais ficam fora da trilha em todas as pontas: na vitrine, ao salvar e no seletor do admin.
+- A ordem das trilhas muda numa operação só (`PUT /members/admin/editorial/track-order`, com a lista inteira, conferida e gravada numa transação), em vez de duas trocas que podiam ficar pela metade.
+- Quem só lê abre a trilha sem poder salvar nem mexer.
+- O admin ordena como a vitrine, com as trilhas em destaque primeiro, e Subir e Descer trocam dentro de cada grupo.
+- Quando o número de algum curso fica abaixo de 10, o total e "seguiram" somem junto, para ninguém deduzir o grupo pequeno pela diferença.
+- A sessão da criança lê só as trilhas do Kids.
+
+Provas na máquina:
+- Members:
+  - `tests/unit/editorial-track-service.test.ts` 6/6;
+  - `tests/editorial-routes.test.ts` 5/5.
+- Gateway: `editorial-routes-config` 4/4.
+- Admin: `trilhas-ui` 7/7, `editorial-bff` 3/3, `nav` 18/18, `publicacao-ui` 6/6.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/editorial-tracks.test.ts`) e os tipos do Members, do gateway e
+do admin.
+
+### Lote 10: Dúvidas das aulas
+
+O que entrou:
+- O minuto da pergunta:
+  - o player guarda onde cada vídeo da parte está;
+  - a pergunta do adulto na aula (Família) leva o segundo do vídeo da parte que a pessoa viu por
+    último (`videoSecond`), pelo member-shell e pelo Members;
+  - o segundo fica numa coluna nova da mensagem (`learning_conversation_messages.video_second`),
+    fora do `helpContext`, então o contrato da conversa que os apps leem não muda;
+  - a coluna nova não tem CHECK no banco de propósito: validar um CHECK novo varreria a tabela
+    inteira com trava, e o comando da conversa já confere de 0 a 86400.
+- Core `@sistemazero/core/lesson-questions`: contratos da aula com perguntas, da pergunta (sem o
+  nome de quem perguntou), do grupo com a janela de minutos e a contagem semanal, das decisões e
+  das entradas.
+- Members, migration `0237_lesson_questions`:
+  - `lesson_question_groups`: aula, assunto escrito pela equipe, janela de minutos, decisão única
+    e o item da Publicação;
+  - `lesson_question_group_messages`: cada pergunta (a mensagem, não a conversa, porque a
+    conversa de uma parte guarda todas as perguntas da pessoa) entra em um grupo só.
+- Rotas da equipe:
+  - aulas com perguntas (180 dias, as que têm mais perguntas sem grupo primeiro);
+  - a aula com as perguntas pela ordem do vídeo e os grupos;
+  - criar e mudar grupo;
+  - decidir;
+  - criar o item de novo.
+- A decisão:
+  - "Explicação coletiva" e "Corrigir a aula" criam o item na Publicação (tipo explicação ou
+    correção, ligado à aula, com a origem "Dúvidas da aula ..., de 3:05 a 3:21 (N perguntas)");
+  - "Sem mudança" só registra;
+  - se o item não sair na hora, a decisão fica e a tela oferece criar de novo.
+- A contagem semanal (12 semanas) das perguntas na mesma aula e janela de minutos, com a média
+  antes e depois da publicação.
+- Caixa: a fila Dúvidas, com uma linha por aula que tem perguntas sem grupo, levando à triagem. A
+  resposta a cada pessoa continua em Recados.
+- Admin: `/admin/duvidas`, aba "Dúvidas das aulas" da Caixa:
+  - filtro de público;
+  - lista de aulas;
+  - perguntas com minuto, parte, data e se já foi respondida, com o link "Responder em Recados";
+  - agrupar ou pôr num grupo aberto;
+  - grupos com as três decisões, o link para a Publicação e a tabela semanal.
+
+O app da família já manda o minuto pelo componente compartilhado da aula. O caminho do Kids
+("Preciso de ajuda", P1-14) continua sem o minuto: as perguntas da criança aparecem como "sem
+minuto" e a contagem dos grupos do Kids vale para a aula inteira.
+
+Correção de fora do lote: os testes do Lote 9 tinham dois erros de tipo que o CI apontou (o
+fixture da prévia das trilhas e a leitura de `auth.required` no teste do gateway).
+
+Revisão (`code-review` high): 5 achados importantes e 4 menores, todos corrigidos.
+- O minuto entra no pedido junto com o id: tentar de novo manda o mesmo minuto, e o servidor só grava o campo quando ele vem (um pedido de antes da mudança continua igual na repetição).
+- No Kids, a pergunta da criança segue pelo caminho próprio (P1-14), sem o minuto. A tela diz isso nas aulas do Kids, e o documento também.
+- Conta como pergunta só a mensagem que abriu uma pergunta na aula (veio com o contexto da aula). A resposta da pessoa numa conversa ("valeu!") não conta.
+- Grupo com decisão fica como estava, e nenhum grupo fica sem perguntas.
+- O item da Publicação de um grupo tem o id derivado do grupo (criação idempotente na esteira): duas tentativas ao mesmo tempo, ou uma nova tentativa depois de falha no meio, chegam ao mesmo item.
+- A contagem semanal começa na primeira segunda-feira mostrada e sai numa consulta só, com teto de 100 grupos por aula.
+- A leitura filtra antes pelas conversas do período (índice que já existe) e só depois olha as mensagens.
+- O aviso de sucesso diz se o item saiu ou não.
+- O comentário do campo `request` voltou para o lugar certo.
+
+Provas na máquina:
+- Members:
+  - `tests/unit/lesson-question-service.test.ts` 7/7;
+  - `tests/lesson-questions-routes.test.ts` 2/2;
+  - `tests/integration/learning.test.ts` ("repeating a help request", com o minuto) 1/1.
+- member-shell: `learning-routes` 14/14.
+- Gateway: `editorial-routes-config` 5/5.
+- Admin: `duvidas-ui` 4/4, `caixa-server` 8/8, `caixa-logic` 6/6, `caixa-client` 4/4,
+  `nav` 18/18.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/lesson-questions.test.ts`) e os tipos do Members, do
+member-shell, do gateway e do admin.

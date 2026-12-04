@@ -65,6 +65,11 @@ export const familyDirectoryDeviceSchema = z
         .object({
           profileId: uuid,
           name: z.string(),
+          /**
+           * O nome que o responsável deu à liberação ("Tablet da sala"). Opcional enquanto houver
+           * Auth anterior no ar (cada serviço sobe na sua hora).
+           */
+          label: z.string().optional(),
           lastUsedAt: instant.nullable(),
           revokedAt: instant.nullable(),
         })

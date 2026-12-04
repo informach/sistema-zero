@@ -90,6 +90,11 @@ export const LearningConversationPostSchema = z.strictObject({
       pending: z.array(z.string()),
     })
     .nullable(),
+  /**
+   * O segundo do vídeo da parte quando a pessoa perguntou (Lote 10 da melhoria do admin). Fica
+   * numa coluna própria da mensagem, fora do `helpContext` que os apps leem.
+   */
+  videoSecond: z.number().int().min(0).max(86_400).nullable().optional(),
 })
 export type LearningConversationPost = z.infer<typeof LearningConversationPostSchema>
 

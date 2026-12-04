@@ -27,6 +27,7 @@ export type CaixaOrigin =
   | 'maestria'
   | 'lenda'
   | 'recado'
+  | 'duvida'
   | 'atendimento'
   | 'aprovacao'
   | 'recurso'
@@ -37,6 +38,7 @@ export const CAIXA_ORIGIN_LABELS: Record<CaixaOrigin, string> = {
   maestria: 'Maestria',
   lenda: 'Projeto da Lenda',
   recado: 'Recado',
+  duvida: 'Dúvidas da aula',
   atendimento: 'Atendimento',
   aprovacao: 'Para aprovar',
   recurso: 'Pedido de revisão',
@@ -61,6 +63,8 @@ export interface CaixaSourceItem {
   external?: boolean
   /** A conta responsável, para "Abrir a família". */
   accountId?: string | null
+  /** O e-mail de quem pediu (chamado do Atendimento), para achar a família. */
+  email?: string | null
 }
 
 export type CaixaSourceState = 'ok' | 'error'

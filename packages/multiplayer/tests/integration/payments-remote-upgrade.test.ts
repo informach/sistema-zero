@@ -1,46 +1,27 @@
 import { expect, test } from 'bun:test'
-import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, mkdtemp, rm } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { randomUUID } from 'node:crypto'
 import { join, resolve } from 'node:path'
 import manifest from '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/manifest.json'
 import { DrizzleCreditApplicationRepository } from '../../../payments/src/infrastructure/persistence/drizzle/credit-application.repository'
 import { createDbConnection } from '../../../payments/src/infrastructure/persistence/drizzle/db'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
+import { publishedOwnerPrefix, migrationSha as sha } from '../helpers/published-owner-prefix'
 import { createMultiplayerRig } from '../helpers/rig'
 
 const folder = resolve(
   import.meta.dir,
   '../../../payments/src/infrastructure/persistence/drizzle/migrations',
 )
-const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
-async function removeOwnedPrefix(prefix: string) {
-  if (!prefix.startsWith(join(tmpdir(), 'sz-mp-payments-')))
-    throw new Error('Diretório temporário fora do prefixo próprio.')
-  await rm(prefix, { recursive: true })
-}
-
 test('um banco com o journal remoto já aplicado recebe todos os deltas financeiros sem perder crédito', async () => {
   const rig = await createMultiplayerRig({ isolatedDatabase: true })
   let close: (() => Promise<void>) | undefined
-  let ownedPrefix: string | undefined
+  let ownedPrefix: Awaited<ReturnType<typeof publishedOwnerPrefix>> | undefined
   try {
     const connection = createDbConnection(rig.db.databaseUrl, { max: 1 })
     close = connection.close
-    const prefix = await mkdtemp(join(tmpdir(), 'sz-mp-payments-'))
-    ownedPrefix = prefix
+    ownedPrefix = await publishedOwnerPrefix('payments', folder, manifest.packages.payments)
+    const prefix = ownedPrefix.directory
     const remote = manifest.packages.payments.preservedRemoteJournal
-    await mkdir(join(prefix, 'meta'))
-    await Bun.write(join(prefix, 'meta/_journal.json'), JSON.stringify(remote))
-    for (const entry of remote.entries) {
-      const bytes = await Bun.file(join(folder, `${entry.tag}.sql`)).bytes()
-      expect(sha(bytes)).toBe(
-        manifest.packages.payments.preservedRemoteSqlSha256[
-          entry.tag as keyof typeof manifest.packages.payments.preservedRemoteSqlSha256
-        ],
-      )
-      await Bun.write(join(prefix, `${entry.tag}.sql`), bytes)
-    }
     const options = { migrationsTable: 'payments_migrations', migrationsSchema: 'drizzle' }
     await migrate(connection.db, { ...options, migrationsFolder: prefix })
     const journal = () => connection.sql<{ hash: string; created_at: string }[]>`
@@ -87,7 +68,7 @@ test('um banco com o journal remoto já aplicado recebe todos os deltas financei
       try {
         await rig.dispose()
       } finally {
-        if (ownedPrefix) await removeOwnedPrefix(ownedPrefix)
+        await ownedPrefix?.close()
       }
     }
   }

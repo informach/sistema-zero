@@ -83,6 +83,7 @@ export class DrizzleFamilyDirectoryReader implements FamilyDirectoryReader {
             deviceId: studyGrants.deviceId,
             profileId: studyGrants.profileId,
             name: profiles.name,
+            label: studyGrants.label,
             lastUsedAt: studyGrants.lastUsedAt,
             revokedAt: studyGrants.revokedAt,
           })
@@ -107,6 +108,7 @@ export class DrizzleFamilyDirectoryReader implements FamilyDirectoryReader {
           .map((grant) => ({
             profileId: grant.profileId,
             name: grant.name,
+            label: grant.label,
             lastUsedAt: grant.lastUsedAt?.toISOString() ?? null,
             revokedAt: grant.revokedAt?.toISOString() ?? null,
           })),

@@ -987,6 +987,7 @@ describe('Instituições no gateway', () => {
         expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
       // A distribuição de tarefas da equipe também se chama "assignments", no Helpdesk.
       // O gate desta integração pertence às tarefas pedagógicas do serviço Institutions.
+      // A atribuição da equipe do Atendimento pertence a outro serviço.
       expect(
         realConfig.routes.some(
           (r) => r.service === 'institutions' && r.pathPattern.includes('/assignments'),

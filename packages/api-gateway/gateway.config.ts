@@ -14,6 +14,7 @@ import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-ro
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
 import {
   adultRemovalAdminGatewayRoutes,
@@ -1860,6 +1861,7 @@ const config: GatewayConfigInput = {
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
+    ...editorialGatewayRoutes(membersInternalTransforms),
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),

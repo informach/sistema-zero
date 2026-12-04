@@ -68,6 +68,7 @@ import {
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
+import { editorialRoutes } from './routes/editorial.routes'
 import { familyAccessRoutes } from './routes/family-access.routes'
 import { familyProfileSourcesRoutes } from './routes/family-profile-sources.routes'
 import { guardianProgressRoutes } from './routes/guardian-progress.routes'
@@ -84,6 +85,7 @@ import {
   LEARNING_HISTORY_DECISIONS_PATH,
   learningHistoryAdminRoutes,
 } from './routes/learning-history-admin.routes'
+import { lessonQuestionRoutes } from './routes/lesson-questions.routes'
 import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
 import { type LiveRoutesDeps, liveRoutes } from './routes/live.routes'
 import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-course.routes'
@@ -123,6 +125,10 @@ export interface HttpDeps {
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
+  /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
+  editorial?: Parameters<typeof editorialRoutes>[0]
+  /** Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe. */
+  lessonQuestions?: Parameters<typeof lessonQuestionRoutes>[0]
   activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
   adminLearningHistory?: Parameters<typeof adminLearningHistoryRoutes>[0]
@@ -516,6 +522,8 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
+  app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
+  app.use(deps.lessonQuestions ? lessonQuestionRoutes(deps.lessonQuestions) : new Elysia())
   app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
   app.use(

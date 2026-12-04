@@ -173,38 +173,90 @@ function message(error: unknown, fallback: string) {
  * Direitos de acesso (P1-03): o que cobre cada perfil, por fonte positiva. A equipe consulta; só a
  * administração concede acesso manual (homologação e suporte, sempre com prazo e motivo) e revoga.
  */
-export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
+/**
+ * Direitos de um perfil, com a leitura, a concessão e a revogação (P1-03). A ficha da família
+ * (melhoria do admin) é o único lugar que concede e revoga: ela usa este componente com
+ * `canWrite`. A tela de Direitos, em Transição, mostra o mesmo estado só para consulta.
+ */
+export function ProfileRights({ profileId, canWrite }: { profileId: string; canWrite: boolean }) {
   const { get, send } = useCommunityRequests('kids')
-  const formId = useId()
-  const [profileId, setProfileId] = useState('')
   const [state, setState] = useState<ProfileState | null>(null)
   const [loading, setLoading] = useState(false)
   const [failed, setFailed] = useState<string | null>(null)
   const [dialog, setDialog] = useState<
     { kind: 'grant' } | { kind: 'revoke'; sourceId: string } | null
   >(null)
-
-  // Só a resposta do último pedido entra na tela (troca de perfil durante a leitura).
+  // Só a resposta do último pedido entra na tela.
   const latest = useRef(0)
   // As operações sobrevivem ao fechar o diálogo: reabrir e repetir não cria segunda concessão.
   const operations = useRef(new Map<string, string>())
-  const load = useCallback(
-    async (id: string) => {
-      const request = ++latest.current
-      setLoading(true)
-      setFailed(null)
-      try {
-        const next = await get<ProfileState>(`/api/access-rights/profiles/${id}`)
-        if (request === latest.current) setState(next)
-      } catch (error) {
-        if (request === latest.current && !isCanceledCommunityRequest(error))
-          setFailed(message(error, 'Não foi possível ler os direitos deste perfil.'))
-      } finally {
-        if (request === latest.current) setLoading(false)
-      }
-    },
-    [get],
+  const load = useCallback(async () => {
+    const request = ++latest.current
+    setLoading(true)
+    setFailed(null)
+    try {
+      const next = await get<ProfileState>(`/api/access-rights/profiles/${profileId}`)
+      if (request === latest.current) setState(next)
+    } catch (error) {
+      if (request === latest.current && !isCanceledCommunityRequest(error))
+        setFailed(message(error, 'Não foi possível ler os direitos deste perfil.'))
+    } finally {
+      if (request === latest.current) setLoading(false)
+    }
+  }, [get, profileId])
+  useEffect(() => {
+    void load()
+  }, [load])
+  return (
+    <div className="space-y-4">
+      {failed ? (
+        <p
+          role="alert"
+          className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"
+        >
+          {failed}
+        </p>
+      ) : null}
+      {state ? (
+        <ProfileView
+          key={state.profileId}
+          state={state}
+          loading={loading}
+          canWrite={canWrite}
+          onGrant={() => setDialog({ kind: 'grant' })}
+          onRevoke={(sourceId) => setDialog({ kind: 'revoke', sourceId })}
+          onReload={() => void load()}
+          send={send}
+        />
+      ) : loading ? (
+        <Spinner />
+      ) : null}
+      {dialog && state ? (
+        <ManualDialog
+          dialog={dialog}
+          profileId={state.profileId}
+          operations={operations.current}
+          send={send}
+          onClose={() => setDialog(null)}
+          onDone={() => {
+            setDialog(null)
+            void load()
+          }}
+        />
+      ) : null}
+    </div>
   )
+}
+
+/**
+ * Transição › Direitos: consulta do estado de um perfil, a sombra e o inventário dos direitos
+ * antigos. Conceder e revogar acesso mudaram para a ficha da família (melhoria do admin).
+ */
+export function AccessRightsClient(_props: { canWrite: boolean }) {
+  const formId = useId()
+  const [profileId, setProfileId] = useState('')
+  const [selected, setSelected] = useState<{ id: string; round: number } | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
   const submit = (event: FormEvent) => {
     event.preventDefault()
     const id = profileId.trim().toLowerCase()
@@ -212,7 +264,9 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
       setFailed('Informe o identificador do perfil (UUID).')
       return
     }
-    void load(id)
+    setFailed(null)
+    // Consultar de novo o mesmo perfil recarrega (a rodada muda a chave do componente).
+    setSelected((current) => ({ id, round: (current?.round ?? 0) + 1 }))
   }
 
   return (
@@ -223,6 +277,13 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
         community={COMMUNITY_NAMES.kids}
       />
       <TransicaoTabs />
+      <p className="rounded-2xl bg-muted/60 px-4 py-3 text-[15px]">
+        Para conceder ou revogar acesso, abra a ficha da família em{' '}
+        <a href="/admin/familias" className="font-bold text-primary">
+          Famílias
+        </a>
+        . Aqui fica a consulta, a sombra e o inventário dos direitos antigos.
+      </p>
       <Card className="space-y-4 p-5 md:p-6">
         <form id={formId} onSubmit={submit} className="flex flex-wrap items-end gap-3">
           <label
@@ -239,10 +300,7 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
               className="font-mono"
             />
           </label>
-          <Button type="submit" disabled={loading}>
-            {loading ? <Spinner /> : null}
-            Consultar perfil
-          </Button>
+          <Button type="submit">Consultar perfil</Button>
         </form>
         <p className="text-sm text-muted-foreground">
           Avatar e quarto são do perfil admitido e não aparecem aqui: não dependem de compra.
@@ -255,34 +313,16 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
             {failed}
           </p>
         ) : null}
-        {state ? (
-          <ProfileView
-            key={state.profileId}
-            state={state}
-            loading={loading}
-            canWrite={canWrite}
-            onGrant={() => setDialog({ kind: 'grant' })}
-            onRevoke={(sourceId) => setDialog({ kind: 'revoke', sourceId })}
-            onReload={() => void load(state.profileId)}
-            send={send}
+        {selected ? (
+          <ProfileRights
+            key={`${selected.id}:${selected.round}`}
+            profileId={selected.id}
+            canWrite={false}
           />
         ) : null}
       </Card>
       <ShadowCard />
       <InventoryCard />
-      {dialog && state ? (
-        <ManualDialog
-          dialog={dialog}
-          profileId={state.profileId}
-          operations={operations.current}
-          send={send}
-          onClose={() => setDialog(null)}
-          onDone={() => {
-            setDialog(null)
-            void load(state.profileId)
-          }}
-        />
-      ) : null}
     </div>
   )
 }

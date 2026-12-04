@@ -112,20 +112,28 @@ function stub(body: unknown) {
       method: init?.method ?? 'GET',
       body: init?.body ? JSON.parse(String(init.body)) : null,
     })
-    const payload = url.startsWith('/api/team/members')
-      ? {
-          members: [HELENA, JULIO].map((person) => ({
-            ...person,
-            active: true,
-            plannedHours: 24,
-            reserveHours: 6,
-            updatedBy: HELENA,
-            updatedAt: NOW.toISOString(),
-          })),
-        }
-      : url.startsWith('/api/team/assignments')
-        ? { itemKey: 'x', queue: 'projetos', assignee: HELENA, assignedBy: HELENA, assignedAt: '' }
-        : body
+    const payload = url.startsWith('/api/admin/caixa/fatos')
+      ? { familyId: null, facts: [] }
+      : url.startsWith('/api/team/members')
+        ? {
+            members: [HELENA, JULIO].map((person) => ({
+              ...person,
+              active: true,
+              plannedHours: 24,
+              reserveHours: 6,
+              updatedBy: HELENA,
+              updatedAt: NOW.toISOString(),
+            })),
+          }
+        : url.startsWith('/api/team/assignments')
+          ? {
+              itemKey: 'x',
+              queue: 'projetos',
+              assignee: HELENA,
+              assignedBy: HELENA,
+              assignedAt: '',
+            }
+          : body
     return Promise.resolve(
       new Response(JSON.stringify(payload), {
         status: 200,
@@ -219,12 +227,12 @@ describe('Caixa', () => {
       queue: 'projetos',
       assignee: HELENA,
     })
-    // "Abrir a família" leva à ficha da conta responsável.
+    // "Abrir a família" leva à família da conta responsável.
     const familia = [...container.querySelectorAll('a')].find(
       (a) => a.textContent?.trim() === 'Abrir a família',
     )
     expect(familia?.getAttribute('href')).toBe(
-      '/admin/membros/44444444-4444-4444-8444-444444444444',
+      '/admin/familias/conta/44444444-4444-4444-8444-444444444444',
     )
     await act(async () => root.unmount())
   })

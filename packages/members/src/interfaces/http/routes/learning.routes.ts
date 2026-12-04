@@ -134,6 +134,7 @@ export function learningRoutes(deps: LearningRoutesDeps) {
         deps.execution.help(executionRequest(headers), params.lessonId, body.sectionId, body.body, {
           requestId: body.requestId,
           spoken: body.spoken,
+          videoSecond: body.videoSecond,
         }),
       { params: LearningLessonParams, body: LearningHelpBody },
     )

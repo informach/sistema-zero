@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  ClipboardCheck,
   Compass,
   CreditCard,
   Gamepad2,
@@ -94,6 +95,7 @@ export const NAV_GROUPS: NavGroup[] = [
           '/admin/professor/lenda',
           '/admin/professor/recados',
           '/admin/atendimento',
+          '/admin/duvidas',
         ],
         badgeKey: 'caixa',
       },
@@ -104,10 +106,12 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Pessoas',
     items: [
       {
+        // A busca única e a ficha da família; as listas de alunos, pais, contas e bolsas são
+        // abas dela.
         label: 'Famílias',
-        href: '/admin/membros',
+        href: '/admin/familias',
         icon: Users,
-        alsoMatch: ['/admin/usuarios', '/admin/bolsas'],
+        alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
       },
     ],
   },
@@ -115,12 +119,19 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'conteudo',
     label: 'Conteúdo',
     items: [
+      // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
+      { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck },
       {
         label: 'Cursos e trilhas',
         href: '/admin/membros/cursos',
         icon: BookOpen,
         // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
-        alsoMatch: ['/admin/membros/analises', '/admin/mapa-de-habilidades', '/admin/conjuntos'],
+        alsoMatch: [
+          '/admin/membros/trilhas',
+          '/admin/membros/analises',
+          '/admin/mapa-de-habilidades',
+          '/admin/conjuntos',
+        ],
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
@@ -249,11 +260,14 @@ export const CAIXA_TABS: readonly SectionTab[] = [
   { label: 'Maestrias', href: '/admin/professor/maestrias' },
   { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
   { label: 'Recados', href: '/admin/professor/recados' },
+  // Lote 10: a triagem das dúvidas das aulas (grupos por minuto e assunto).
+  { label: 'Dúvidas das aulas', href: '/admin/duvidas' },
   { label: 'Atendimento', href: '/admin/atendimento' },
 ]
 
 /** Pessoas: as listas que formam Famílias. */
 export const FAMILIAS_TABS: readonly SectionTab[] = [
+  { label: 'Famílias', href: '/admin/familias' },
   { label: 'Alunos', href: '/admin/membros' },
   { label: 'Pais', href: '/admin/membros/pais', platform: 'kids' },
   { label: 'Contas', href: '/admin/usuarios' },
@@ -263,6 +277,8 @@ export const FAMILIAS_TABS: readonly SectionTab[] = [
 
 export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
+  // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
+  { label: 'Trilhas', href: '/admin/membros/trilhas' },
   { label: 'Análises', href: '/admin/membros/analises' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },

@@ -51,6 +51,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['Hoje', 'Caixa'],
       ['Famílias'],
       [
+        'Publicação',
         'Cursos e trilhas',
         'Bibliotecas',
         'Jornada',
@@ -75,13 +76,16 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/professor/lenda', '/admin/caixa'],
       ['/admin/professor/recados', '/admin/caixa'],
       ['/admin/atendimento', '/admin/caixa'],
-      ['/admin/membros', '/admin/membros'],
-      ['/admin/membros/u-123', '/admin/membros'],
-      ['/admin/membros/pais', '/admin/membros'],
-      ['/admin/membros/ranking', '/admin/membros'],
-      ['/admin/usuarios', '/admin/membros'],
-      ['/admin/usuarios/remocao/u-1', '/admin/membros'],
-      ['/admin/bolsas', '/admin/membros'],
+      ['/admin/familias', '/admin/familias'],
+      ['/admin/familias/f-1', '/admin/familias'],
+      ['/admin/familias/conta/u-1', '/admin/familias'],
+      ['/admin/membros', '/admin/familias'],
+      ['/admin/membros/u-123', '/admin/familias'],
+      ['/admin/membros/pais', '/admin/familias'],
+      ['/admin/membros/ranking', '/admin/familias'],
+      ['/admin/usuarios', '/admin/familias'],
+      ['/admin/usuarios/remocao/u-1', '/admin/familias'],
+      ['/admin/bolsas', '/admin/familias'],
       ['/admin/membros/cursos', '/admin/membros/cursos'],
       ['/admin/membros/cursos/c-1/aulas/a-1', '/admin/membros/cursos'],
       ['/admin/membros/analises', '/admin/membros/cursos'],
@@ -103,6 +107,9 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/responsabilidade-inicial', '/admin/autorizacoes'],
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
+      ['/admin/publicacao', '/admin/publicacao'],
+      ['/admin/membros/trilhas', '/admin/membros/cursos'],
+      ['/admin/duvidas', '/admin/caixa'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
     // Prefixo por SEGMENTO: /admin/membrosxyz não casa /admin/membros.
@@ -219,7 +226,7 @@ describe('nav — abas', () => {
 
   test('toda aba aponta para uma tela que acende o mesmo item do menu', () => {
     const grupos: Array<[readonly { href: string }[], string]> = [
-      [FAMILIAS_TABS, '/admin/membros'],
+      [FAMILIAS_TABS, '/admin/familias'],
       [ORIGEM_TABS, '/admin/origem-das-vendas'],
       [OFERTAS_TABS, '/admin/catalogo/ofertas'],
       [TRANSICAO_TABS, '/admin/historico-aprendizagem'],

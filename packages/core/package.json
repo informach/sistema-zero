@@ -122,7 +122,9 @@
     "./creations/pinta-lesson-storage": "./src/creations/pinta-lesson-storage.ts",
     "./learning/pinta-lesson-model": "./src/learning/pinta-lesson-model.ts",
     "./http/gzip-file": "./src/http/gzip-file.ts",
-    "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts"
+    "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
+    "./editorial": "./src/editorial/index.ts",
+    "./lesson-questions": "./src/lesson-questions/index.ts"
   },
   "scripts": {
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",
