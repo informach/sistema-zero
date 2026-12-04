@@ -285,6 +285,43 @@ test('partida ao vivo no Pyodide real: teclado, desenho compartilhado nas quatro
   await expect(page.locator('[data-sz-mp-frame]')).toHaveCount(0)
 })
 
+test('teclas brasileiras no quadro não encerram a sessão nem impedem a próxima ação confirmada', async ({
+  page,
+}, info) => {
+  test.setTimeout(300_000)
+  await open(page)
+  await live(page)
+  const frame = await frameOf(page, 1)
+  const canvas = frame.locator('canvas')
+  // DOM keyboard input in the actual isolated frame, followed by a native Space press.
+  // The real renderer, typed frame channel, runtime session and Pyodide remain in the path.
+  for (const [key, code] of [
+    ['ç', 'Semicolon'],
+    ['é', 'Quote'],
+    ['🎮', 'KeyG'],
+  ] as const) {
+    await canvas.dispatchEvent('keydown', { key, code })
+    await canvas.dispatchEvent('keyup', { key, code })
+  }
+  // A confirmed action is the causal barrier: merely checking "running" immediately after
+  // dispatch could pass before a bad message reaches and terminates the old session.
+  await press(page, 1, 'Space')
+  await points(page, 1)
+  const current = await proof(page)
+  expect(current.error).toBeNull()
+  expect(current.live?.errors).toEqual([])
+  expect(Object.values(current.live?.sessions ?? {})).toEqual([
+    'running',
+    'running',
+    'running',
+    'running',
+  ])
+  await info.attach('teclas-portugues-na-sessao-real', {
+    body: JSON.stringify({ keys: ['ç', 'é', '🎮'], proof: current }),
+    contentType: 'application/json',
+  })
+})
+
 test('parar e rodar de novo reconstrói sem duplicar; o erro do Python solta só aquela tela', async ({
   page,
 }) => {

@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, test } from 'bun:test'
+import { readPythonFrameMessage } from '../frameMessages'
 import { installRecordingCanvas, sharedMarks } from './__fixtures__/recordingCanvas'
 import {
   readTurtlePresentationBatch,
@@ -60,6 +61,64 @@ async function screen() {
 }
 
 describe('camada da partida no renderizador Turtle', () => {
+  test('teclas com acento ficam no programa sem emitir mensagem inválida da partida', async () => {
+    const { renderer, canvas } = await screen()
+    const keys: [string, boolean][] = [],
+      invalid: unknown[] = []
+    let sequence = 0
+    const stop = renderer.presentation.subscribeKeys((key, down) => {
+      const message = {
+        protocol: 1,
+        challenge: 'c'.repeat(64),
+        sequence: ++sequence,
+        identity: {
+          projectId: 'project',
+          revision: 'a'.repeat(64),
+          instanceId: 'editor-1',
+          runId: 'run-1',
+          writerEpoch: null,
+          runtimeManifestSha256: 'b'.repeat(64),
+        },
+        type: 'turtle-presentation-key',
+        key,
+        down,
+      }
+      if (!readPythonFrameMessage(message)) invalid.push(message)
+      keys.push([key, down])
+    })
+    try {
+      renderer.presentation.apply(batch(1, [turtle(1, 0)]))
+      const fire = (type: 'keydown' | 'keyup', key: string, code: string) =>
+        canvas()!.dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true }))
+      for (const [key, code] of [
+        ['ç', 'Semicolon'],
+        ['é', 'Quote'],
+        ['🎮', 'KeyG'],
+      ] as const) {
+        fire('keydown', key, code)
+        fire('keyup', key, code)
+      }
+      // Even an unsupported release name must release the physical key pressed earlier.
+      fire('keydown', 'a', 'KeyA')
+      fire('keyup', 'á', 'KeyA')
+      expect(invalid).toEqual([])
+      expect(keys).toEqual([
+        ['a', true],
+        ['a', false],
+      ])
+      const reply = JSON.parse(await renderer.exchange(request([]), [])) as {
+        events: { type: string; key?: string }[]
+      }
+      for (const key of ['ç', 'é', '🎮'])
+        expect(reply.events.some((event) => event.type === 'keypress' && event.key === key)).toBe(
+          true,
+        )
+    } finally {
+      stop()
+      renderer.dispose()
+    }
+  })
+
   test('pinta sozinha com o Python parado e fica por cima do desenho da criança', async () => {
     const { renderer, canvas } = await screen()
     try {
