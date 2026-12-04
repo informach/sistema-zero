@@ -2107,3 +2107,17 @@ e persistência por sujeito qualificado. O papel Professor de autoria não conce
 Coordenar esse corte com a frente Família antes de ativar compartilhamento; nenhuma liberação
 por tag, cópia de curso ou inferência do aluno pelo pagador. Progresso da mesma pessoa deve
 ser preservado entre aplicativos autorizados; identidade infantil permanece separada.
+
+### Qualificação remota da revisão Admin
+
+O primeiro envio da coordenação é `cf19cb6e0`, seguido de correções tipadas de fixtures em
+`fa2ff6644` e `7575b8c80`. Os quatro grupos antecipados de tipos e o browser passaram em 7575;
+o CI geral encontrou ainda a fronteira ORM no probe Auth/Helpdesk, tratada por um helper
+pertencente ao Auth, sem alteração de dependência/produção. Helpdesk passa a integrar também
+o retorno antecipado de tipos.
+
+SQL completo exigiu alinhar dois harnesses Members: observação histórica 190 com projeção
+compatível e setup de readiness com bytes oficiais da 0235. REDs reais foram reproduzidos e
+os focais passaram. A geração do caderno foi alinhada ao SVG canônico compartilhado, corrigindo
+o caminho removido encontrado pelo CI predecessor. O teste Phaser touch que falhou no primeiro
+CI foi preservado. Não declarar aceite global até a nova composição passar integralmente.
