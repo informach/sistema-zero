@@ -27,6 +27,9 @@ describe('curso pela sessão (J4c)', () => {
     expect(courseServesSession(course, teacher)).toBe(true)
     expect(courseServesSession(course, kidsParent)).toBe(false)
     expect(courseServesSession(course, { ...child, app: 'familia' })).toBe(false)
+    // Sem o app, a régua do público: só a criança.
+    expect(courseServesSession(course, oldToken)).toBe(false)
+    expect(courseServesSession(course, { ...child, app: null })).toBe(true)
   })
 
   test('a cópia da Jornada só serve o adulto no Família', () => {
@@ -60,8 +63,9 @@ describe('curso pela sessão (J4c)', () => {
     expect(courseServesSession(parents, kidsParent)).toBe(true)
     expect(courseServesSession(parents, familyAdult)).toBe(true)
     expect(courseServesSession(parents, child)).toBe(false)
+    // O curso do Escola não tem régua de público: sem o app e o vínculo, fecha.
     const escola = { ...adult, origin: 'app_specific' as const, destination: 'escola' as const }
-    expect(courseServesSession(escola, oldToken)).toBe(true)
+    expect(courseServesSession(escola, oldToken)).toBe(false)
     expect(courseServesSession(kids, familyAdult)).toBe(true)
   })
 })

@@ -103,7 +103,10 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
-      subjectKind: actor.subjectKind ?? legacyLessonFactKind(course),
+      // A prévia da equipe mantém o tipo do curso até a J2b-3: a equipe pode ter vínculos antigos
+      // do tipo do curso, e o vínculo ainda é de um tipo só por UUID e aula.
+      subjectKind:
+        actor.privileged || !actor.subjectKind ? legacyLessonFactKind(course) : actor.subjectKind,
     }
     return { lesson, owner }
   }
@@ -177,6 +180,7 @@ export class LearningService {
     if (!course) throw new LessonNotFoundError()
     return {
       audience: course.audience,
+      sharedJourney: course.origin === 'shared_journey',
       courseId: lesson.courseId,
       lessonId,
       title: `${lesson.title} · ${section.title}`.slice(0, 300),
@@ -216,8 +220,12 @@ export class LearningService {
           )
         : undefined,
       helpContext: origin.helpContext,
-      ...actor,
-      audience: origin.audience,
+      userId: actor.userId,
+      accountId: actor.accountId,
+      privileged: actor.privileged,
+      // Jornada única (J4c): no canônico da Jornada (Kids com criança), quem pede ajuda por aqui é
+      // o adulto; o curso para pais segue no público Kids, como antes.
+      audience: origin.sharedJourney ? 'adult' : origin.audience,
       contextType: 'lesson_section',
       contextRef: `${lessonId}:${sectionId}`,
       lessonId,
@@ -312,6 +320,9 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
+      // Jornada única (J4c): a mesma sessão do resto da aula (tipo do sujeito e destino).
+      subjectKind: actor.subjectKind,
+      session: actor.session,
     }
     const { lesson, owner } = await this.requireLesson(capturedActor, lessonId, signal)
     await this.gate.assertSection(subject, lesson, sectionId, { signal })
@@ -339,6 +350,9 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
+      // Jornada única (J4c): a mesma sessão do resto da aula (tipo do sujeito e destino).
+      subjectKind: actor.subjectKind,
+      session: actor.session,
     }
     const liveContext = options.liveContext
       ? SectionProjectLiveContextSchema.parse(options.liveContext)

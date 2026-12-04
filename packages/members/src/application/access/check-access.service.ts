@@ -127,6 +127,8 @@ export class CheckAccessService {
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe). O
     // canônico da Jornada, pedido pelo adulto, segue a régua do adulto.
     if (session && !courseServesSession(course, session)) throw new AccessDeniedError()
+    if (!session && course.origin === 'app_specific' && course.destination === 'escola')
+      throw new AccessDeniedError()
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
       return this.assertSharedJourneyAdult(userId, course)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
@@ -185,33 +187,32 @@ export class CheckAccessService {
 
   /**
    * Jornada única (J4c): o adulto no curso canônico da Jornada. Vale a chave-mestra do adulto
-   * (`all_courses`), a compra do próprio curso ou a compra antiga da cópia `-adulto` (pela
-   * equivalência provada). A trava é a da Jornada adulta, lida pela cópia: o currículo adulto cita
-   * as cópias até a conversão da J5.
+   * (`all_courses`) ou a compra antiga da cópia `-adulto` (pela equivalência provada). A compra
+   * pelo slug do canônico é a do Kids (para a criança) e não abre o curso para o adulto: os
+   * produtos são vendidos à parte. A trava é a da Jornada adulta, lida pela cópia que deu o
+   * acesso: o currículo adulto cita as cópias até a conversão da J5. Sem cópia provada, o curso
+   * ainda não está na Jornada adulta, e o adulto não o abre.
    */
   private async assertSharedJourneyAdult(userId: string, course: Course): Promise<CourseAccess> {
     const now = this.clock()
     const copies = (await this.adultCopies?.adultCopiesOf(course.id)) ?? []
-    let entitlement = await this.entitlements.findActiveForCourse(userId, course.slug, now, {
-      masterType: 'all_courses',
-    })
+    let entitlement: Awaited<ReturnType<EntitlementRepository['findActiveForCourse']>> = null
+    let via: { id: string; slug: string } | undefined
     for (const copy of copies) {
-      if (entitlement) break
       entitlement = await this.entitlements.findActiveForCourse(userId, copy.slug, now, {
         masterType: 'all_courses',
       })
+      if (entitlement) {
+        via = copy
+        break
+      }
     }
-    if (!entitlement) throw new AccessDeniedError()
+    if (!entitlement || !via) throw new AccessDeniedError()
     const active = await this.entitlements.listActiveByUser(userId, now)
-    const directAccess =
-      independentCourseAccessReason(course.slug, active, now) ??
-      copies
-        .map((copy) => independentCourseAccessReason(copy.slug, active, now))
-        .find((reason) => reason !== undefined)
-    const copyId = copies[0]?.id
-    const state = copyId ? await this.adultJourney?.courseState(userId, [copyId]) : undefined
-    const lock = copyId ? state?.locks.get(copyId) : undefined
-    const curriculum = copyId ? state?.courseContexts.get(copyId) : undefined
+    const directAccess = independentCourseAccessReason(via.slug, active, now)
+    const state = await this.adultJourney?.courseState(userId, [via.id])
+    const lock = state?.locks.get(via.id)
+    const curriculum = state?.courseContexts.get(via.id)
     if (!directAccess && lock?.locked && lock.reason)
       throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
     return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }

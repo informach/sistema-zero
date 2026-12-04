@@ -69,7 +69,8 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
       familyAdult,
     )
     expect(result.course.id).toBe(canonical.id)
-    expect(calls).toEqual([canonical.slug, copy.slug])
+    // O slug do canônico (a compra do Kids) nem é consultado no caminho do adulto.
+    expect(calls).toEqual([copy.slug])
   })
 
   test('sem compra, sem acesso; e o adulto no Kids não estuda o canônico', async () => {
@@ -90,5 +91,15 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
         (reason: unknown) => reason,
       )
     expect(kidsParent).toBeInstanceOf(AccessDeniedError)
+  })
+
+  test('a compra Kids do canônico não abre o curso para o adulto (produtos vendidos à parte)', async () => {
+    const kidsPurchase = await service([canonical.slug])
+      .access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+      .then(
+        () => null,
+        (reason: unknown) => reason,
+      )
+    expect(kidsPurchase).toBeInstanceOf(AccessDeniedError)
   })
 })

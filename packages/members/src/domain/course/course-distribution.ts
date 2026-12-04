@@ -55,7 +55,8 @@ export interface CourseSession {
  * - Específico: só no app de destino. O curso para pais (destino Família) segue aberto ao
  *   responsável no Kids (Aprender dos pais) até a frente Família assumir essa área. O curso do
  *   Escola exige também o vínculo de equipe.
- * Sem o app (token anterior à J4b), vale o público do curso, como antes.
+ * Sem o app (token anterior à J4b ou sessão sem app, como o desktop de marketing), vale o
+ * público do curso, como antes: o canônico só para a criança; o curso do Escola fecha.
  */
 export function courseServesSession(
   course: {
@@ -69,11 +70,12 @@ export function courseServesSession(
   if (!course.origin) return true
   const adult = session.subjectKind === 'adult_account'
   if (course.origin === 'shared_journey')
-    return session.app === null || (adult ? session.app !== 'kids' : session.app === 'kids')
+    return session.app === null ? !adult : adult ? session.app !== 'kids' : session.app === 'kids'
   if (course.origin === 'journey_copy') return adult && (session.app ?? 'familia') === 'familia'
   const destination = course.destination ?? legacyCourseDestination(course)
-  if (session.app === null) return true
+  // O curso do Escola não tem régua de público para cair: sem o app e o vínculo, fecha.
   if (destination === 'escola') return adult && session.app === 'escola' && session.schoolStaff
+  if (session.app === null) return true
   if (destination === 'familia')
     return (
       adult &&

@@ -445,9 +445,25 @@ precisa de quatro mudanças, nesta ordem:
   `tests/unit/shared-journey-adult-access.test.ts` e a consulta das cópias em
   `tests/db/course-distribution.test.ts`. Acesso, Jornada e pais seguem verdes nas provas
   integradas.
+- Achados da revisão, corrigidos:
+  - a conferência do projeto do Estúdio leva a mesma sessão do resto da aula;
+  - a compra Kids pelo slug do canônico não abre o curso para o adulto (produtos vendidos à
+    parte). Valem só a chave-mestra adulta e a compra da cópia, e a trava é a da cópia que deu
+    o acesso. Sem cópia provada, o adulto não abre o canônico;
+  - sem o app, o canônico segue a régua do público (só a criança), e o curso do Escola fecha,
+    inclusive nos caminhos que ainda não passam a sessão;
+  - a prévia da equipe mantém o tipo do curso até a J2b-3, para não quebrar os vínculos antigos
+    da equipe;
+  - o pedido de ajuda do adulto no canônico vai para o público adulto;
+  - o cache do rascunho separa o tipo do sujeito.
 - Falta na J4c:
   - o `courseState` do Core (passo 4);
-  - a sombra com o recurso canônico.
+  - a sombra com o recurso canônico;
+  - a sessão nos caminhos que ainda usam a régua antiga: entrega da galeria e do Pinta, Jornada
+    em execução, recados em massa e a abertura do certificado. Neles o adulto não abre o
+    canônico, e o curso do Escola fecha;
+  - o rascunho do Pinta e do Estúdio do adulto no canônico, que depende do público das criações
+    (J7).
 
 Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
 J7, e a conversão do histórico para os IDs canônicos é a J5.
