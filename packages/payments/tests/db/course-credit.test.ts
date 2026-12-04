@@ -96,6 +96,7 @@ describe.skipIf(!databaseUrl)('crédito do curso avulso no PostgreSQL real', () 
     const scoped = new CourseCreditService(
       payments,
       new DrizzleCourseCreditLookup(connection.db),
+      new DrizzleSubscriptionRepository(connection.db),
       () => now,
     )
     const { claim } = await scoped.reserve(consumer, input)

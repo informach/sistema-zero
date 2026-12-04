@@ -275,17 +275,20 @@ describe('crédito do curso na primeira cobrança do plano mensal (proposta Fam�
     expect(f.gateway.preparationCount).toBe(0)
   })
 
-  test('primeira cobrança recusada devolve o crédito; pendente ainda não', async () => {
+  test('primeira cobrança recusada ou pendente mantém o crédito reservado', async () => {
+    // Recusa de ciclo de cartão pode ser recuperada na mesma assinatura: não devolve.
     const recusada = await fixture()
     recusada.gateway.firstChargeStatus = 'FAILED'
     recusada.gateway.cardStatus = 'FAILED'
     await recusada.start()
     const view = await recusada.create.execute(recusada.command)
     expect(view.firstPayment?.status).toBe('FAILED')
-    expect(await recusada.credits.release(consumer, recusada.claim.id)).toMatchObject({
-      state: 'RELEASED',
-      releaseReason: 'TARGETS_UNPAID',
-    })
+    expect(await failure(recusada.credits.release(consumer, recusada.claim.id))).toBeInstanceOf(
+      CourseCreditReleasePendingError,
+    )
+    expect(
+      await failure(recusada.credits.apply(consumer, recusada.claim.id, false)),
+    ).toBeInstanceOf(CourseCreditConflictError)
 
     const pendente = await fixture()
     pendente.gateway.firstChargeStatus = 'PENDING'

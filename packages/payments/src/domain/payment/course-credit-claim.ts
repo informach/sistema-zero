@@ -19,10 +19,11 @@ export const COURSE_CREDIT_TARGET_LIMIT = 10
 
 /**
  * Até quando, depois de iniciar, a primeira cobrança reduzida de uma assinatura financiada pelo
- * crédito ainda pode ser preparada: metade da janela. Preparar na Efí (orçamento total de 30 s)
- * termina e grava a cobrança PENDING antes de a ausência dela poder provar "não enviada".
+ * crédito ainda pode ser preparada e ativada. O pedido do funil despacha logo depois de iniciar;
+ * uma criação atrasada além disso é recusada antes de qualquer efeito, e a reserva segue a régua
+ * de devolução (ausência nunca libera pelo tempo).
  */
-export const COURSE_CREDIT_CHARGE_AUTHORITY_MS = COURSE_CREDIT_EXECUTION_WINDOW_MS / 2
+export const COURSE_CREDIT_CHARGE_AUTHORITY_MS = 60_000
 
 export type CourseCreditReleaseReason =
   | 'BEFORE_TARGET_EXECUTION'

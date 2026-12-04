@@ -32,7 +32,7 @@ estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggr
   `funnel`, com `orderId`/`chargeId` na metadata e `firstChargeAmountInCents`. A reserva precisa
   estar EXECUTING, do mesmo consumidor e pedido, com `{idempotencyKey, chargeId}` desta assinatura
   entre os alvos, crédito exato (`amountInCents − firstChargeAmountInCents`) e dentro de
-  `COURSE_CREDIT_CHARGE_AUTHORITY_MS` (60 s, metade da janela de 120 s da prova de ausência) desde
+  `COURSE_CREDIT_CHARGE_AUTHORITY_MS` (60 s; o funil despacha logo depois de iniciar) desde
   o início (`courseCreditAuthorizesCharge`, domínio). Fora disso → 409 `COURSE_CREDIT_CONFLICT`,
   "Nenhuma cobrança foi feita". A mesma conferência é o `assertAuthority` do
   `FirstChargeSetupService` (antes de preparar e antes de ativar na Efí). As seguintes cobram o
