@@ -2,6 +2,10 @@ import type { BlockDefinition } from '../../blockly/blocks/types'
 import type { ExtensionToolboxCategory } from '../../extensions/toolboxTypes'
 import { buildExtensionPalette } from '../extensionPalette'
 import {
+  MULTIPLAYER_SCOPE_OPTIONS as SCOPE_OPTIONS,
+  MULTIPLAYER_TRIGGER_OPTIONS as TRIGGER_OPTIONS,
+} from './authoringChoices'
+import {
   MULTIPLAYER_BRIDGE_PLACEMENT,
   MULTIPLAYER_FOR_EACH_BODY_CHECK,
   MULTIPLAYER_LOCAL_COMMAND_PLACEMENT,
@@ -23,23 +27,6 @@ import { MULTIPLAYER_PALETTE } from './toolbox'
 const C = '#4d7c0f'
 
 const JS_STMT = 'JSStmt'
-
-const TRIGGER_OPTIONS = [
-  ['alguém pedir', 'input'],
-  ['a partida começar', 'started'],
-  ['um jogador entrar', 'player-joined'],
-  ['um jogador sair', 'player-left'],
-  ['a fase começar', 'phase-entered'],
-  ['a rodada começar', 'round-started'],
-  ['a rodada acabar', 'round-ended'],
-  ['cada passo do jogo', 'tick'],
-] as const
-
-const SCOPE_OPTIONS = [
-  ['todos', 'public'],
-  ['o dono', 'owner'],
-  ['só o servidor', 'server'],
-] as const
 
 const VALUE_TYPE_OPTIONS = [
   ['número', 'number'],

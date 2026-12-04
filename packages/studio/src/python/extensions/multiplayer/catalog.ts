@@ -24,6 +24,7 @@ import {
 } from '../../blocks/nodes'
 import type { PythonProvidedBuiltin, PythonResolverOptions } from '../../blocks/scope'
 import type { PythonNode } from '../../language/types'
+import { withMultiplayerChoiceFields } from './choiceFields'
 
 /**
  * Blocos Python do complemento Multiplayer (MP-30). A superfície é EXATAMENTE a que o
@@ -155,7 +156,7 @@ function api(spec: Spec): PythonBlockCodec {
     params: spec.params,
     ...(spec.hidden ? { hidden: true } : {}),
   }
-  return pythonApiCallCodec(full)
+  return withMultiplayerChoiceFields(pythonApiCallCodec(full), full.params)
 }
 
 // ------------------------------------------------------------------ na sua tela (sz.<op>)
