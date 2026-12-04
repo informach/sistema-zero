@@ -312,6 +312,11 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
     )
   }
 
+  /** A chave das artes prontas deste campo (o montador por cartões mostra as miniaturas dela). */
+  getBuiltinsKey(): string | undefined {
+    return this.assetKind === 'image' ? this.builtinsKey : undefined
+  }
+
   protected override getText_(): string | null {
     if (this.assetKind === 'image' && this.builtinsKey) {
       const label = assetPickerBuiltinLabel(`${this.getValue() ?? ''}`)

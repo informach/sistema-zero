@@ -62,6 +62,7 @@ import {
   FRAME_STRUCTURE,
 } from './blockContracts'
 import { getSuperName } from './blocks/extendsMutator'
+import { GAP_BLOCK_TYPE } from './blocks/gap'
 import { getParamNames } from './blocks/paramsMutator'
 import { EXTENSION_AREA_SETS } from './extensionAreas'
 
@@ -342,6 +343,8 @@ function blockToExpr(block: Blockly.Block | null): JSExpr | null {
 }
 
 function blockToExprInner(block: Blockly.Block): JSExpr | null {
+  // A lacuna "?" (blocks/gap.ts) é o "nada": roda, mas nunca é resposta certa.
+  if (block.type === GAP_BLOCK_TYPE) return { type: 'null' }
   const actionExpression = gameTwoDActionBlockExpression(block, f)
   if (actionExpression) return actionExpression
   const textExpression = textSpriteBlockExpression(block, f, exprInput)

@@ -28,6 +28,7 @@ import { extensionMinLevel } from '#extensions'
 import { generateProjectFilesWithMap } from '#generators'
 import { deepEqualIR } from '#ir'
 import { findExtension } from '#official-extensions'
+import { onBlockMetadataChange, setWorkspaceAuthoring } from '../../blockly/authoring'
 import { SERVER_BLOCK_CATALOG } from '../../blockly/blockCatalog'
 import { isBlockInView } from '../../blockly/blockInView'
 import { isProgramStructureChange, isPureWorkspaceLayoutMove } from '../../blockly/changeSemantics'
@@ -45,6 +46,7 @@ import {
 } from '../../blockly/fields/FieldSpritePicker'
 import { jsonStringify } from '../../blockly/jsonPlainCopy'
 import { loadWorkspaceState } from '../../blockly/loadWorkspaceState'
+import { attachLockIcons } from '../../blockly/lockIcon'
 import { MORE_BLOCKS_KIND, type MoreBlocksWorkspace } from '../../blockly/moreBlocksItem'
 import type { OffscreenBodies } from '../../blockly/offscreenBodies'
 import {
@@ -83,13 +85,16 @@ import { useSettingsStore } from '../../state/settingsStore'
 import { useSourcemapStore } from '../../state/sourcemapStore'
 import { useEditorHistory, usePendingEditorEdits } from '../../state/studioStores'
 import { useUIStore } from '../../state/uiStore'
+import { useStudioGuided } from '../../studio/authoring'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
+import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
 import { openTutorCategory } from './tutorCategory'
 
@@ -507,6 +512,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Perfil de aprendizado: o professor fixa o nível (config); o aluno pode
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
+  // Atividade guiada (menu de autoria e montador por cartões), latchada por instância.
+  const guided = useStudioGuided()
+  const { isNarrow } = useStudioLayout()
   const learning = studioConfig.learning
   // "Mais blocos" no pé da paleta só onde o host oferece extensões (a aula pode não oferecer).
   const offersMoreBlocks = studioConfig.extensions
@@ -861,6 +869,18 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     if (!workspace) return
     scheduleBlocklyResize(workspace as Blockly.WorkspaceSvg)
   }, [workspace])
+
+  // Atividade guiada: o menu de autoria vale SÓ neste espaço de blocos (por instância). Trava e
+  // marca do montador mudam o bloco sem evento do Blockly: o aviso agenda a gravação.
+  useEffect(() => {
+    if (!workspace) return
+    setWorkspaceAuthoring(workspace, guided.authoring)
+    const stop = onBlockMetadataChange(workspace, () => scheduleRegenerateFromBlocks(workspace))
+    return () => {
+      stop()
+      setWorkspaceAuthoring(workspace, null)
+    }
+  }, [workspace, guided.authoring, scheduleRegenerateFromBlocks])
 
   // Categorias dinâmicas "Funções" e "Classes": registra os flyouts assim que o
   // workspace existe.
@@ -1505,6 +1525,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // carga/reconstrução (senão a seleção "some" ao reabrir ou voltar da Ponte).
     const detachAnimNames = attachAnimationNameWatcher(injected)
     const detachProjectAreaGuard = attachProjectAreaGuard(injected)
+    // Cadeado nos blocos travados (atividade guiada): posto ao carregar e a cada bloco novo.
+    const detachLockIcons = attachLockIcons(injected)
     let prevAssets = javaScriptProject(projectStoreApi.getState().project)?.assets
     const unsubscribeAssetsWatch = projectStoreApi.subscribe((state) => {
       const assets = javaScriptProject(state.project)?.assets
@@ -1584,6 +1606,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       }
       unsubscribeAssetsWatch()
       detachProjectAreaGuard()
+      detachLockIcons()
       detachAnimNames()
       detachSpriteThumbs()
       unregisterPasteTarget(injected)
@@ -1635,7 +1658,17 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         }
       }}
     >
-      <div ref={blocklyRef} className="h-full w-full" />
+      {guided.assembler ? (
+        // Montador por cartões: ao lado da paleta (que fica à esquerda) ou, estreito, acima dela.
+        <div className={['flex h-full w-full', isNarrow ? 'flex-col' : 'flex-row'].join(' ')}>
+          {workspace && !restoreFailed ? (
+            <AssemblerPanel workspace={workspace} strip={isNarrow} />
+          ) : null}
+          <div ref={blocklyRef} className="relative min-h-0 min-w-0 flex-1" />
+        </div>
+      ) : (
+        <div ref={blocklyRef} className="h-full w-full" />
+      )}
       {searchAvailable && !restoreFailed && workspace && (
         <div
           className={[

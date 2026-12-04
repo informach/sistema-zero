@@ -4,7 +4,8 @@ A direção aprovou em 04/12/2026 a extensão **Jogo de Treino** do Estúdio (jo
 
 Arquivos comuns que esta frente toca:
 - Studio: pasta nova `official-extensions/training-game/`, registro `blockly/extensionAreas.ts` (áreas de extensão, aditivo) e ganchos de poucas linhas nas fachadas (`ir/schema.ts`, `generators`, `parsers/js.ts`, `blockly/buildIR.ts`, `blockly/workspaceState.ts`), catálogos de blocos, paleta e `preview/inputBridge.ts` (aviso `sz:round-played`).
-- Sem migration, sem Core, sem Gateway, sem Members.
+- Core: uma condição aditiva em `learning/project-structure.ts` para o objetivo "usou o bloco" contar blocos dentro das áreas de extensão (`sz_frame_<extensão>_<área>`); as áreas do núcleo não mudam.
+- Sem migration, sem Gateway, sem Members.
 
 O player de atividades (P1-11), o `ruleRef` (F3) e o `WorkshopBinding` NÃO são tocados por esta frente: o que a biblioteca precisa sai como repasse para a coordenação no fim da frente.
 

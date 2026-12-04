@@ -405,6 +405,17 @@ test('requires the configured area, connected enabled block and literal paramete
   ).toBe(false)
 })
 
+test('blocks inside an extension-owned area count only when the rule names no core area', () => {
+  const answer = { type: 'sz_jt_answer', fields: { MECHANIC: 'tocar' } }
+  const anyArea: SectionStructureRule = { type: 'usesBlock', blockType: answer.type }
+  expect(evaluateProjectStructure(anyArea, project(answer, 'jt_rounds'))).toBe(true)
+  expect(
+    evaluateProjectStructure({ ...anyArea, area: 'start' }, project(answer, 'jt_rounds')),
+  ).toBe(false)
+  expect(evaluateProjectStructure(anyArea, project(answer, 'future'))).toBe(false)
+  expect(evaluateProjectStructure(anyArea, project(answer, 'JT_Rule'))).toBe(false)
+})
+
 test('disabled containers and orphan shadows do not satisfy checks; nesting is explicit', () => {
   const nested = { type: 'sz_js_repeat', inputs: { BODY: { block: sprite } } }
   expect(evaluateProjectStructure({ ...rule, withinBlock: nested.type }, project(nested))).toBe(

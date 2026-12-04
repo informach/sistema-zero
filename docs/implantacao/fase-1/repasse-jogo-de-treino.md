@@ -47,19 +47,33 @@ Arquivo: `packages/member-shell/src/components/activity-library/activity-studio-
 Arquivo de contrato: `packages/core/src/activity-library/criteria.ts` (`ruleRef`).
 
 - Resolver `ruleRef` no formato `studio-objective:<id>` como um objetivo do Estúdio, avaliado com
-  `initialProject` da variante. O avaliador de objetivos do Estúdio já conhece os blocos `sz_jt_*`
-  (`usesBlock` casa pelo tipo do bloco dentro das áreas `sz_frame_jt_*`).
+  `initialProject` da variante. O objetivo `usesBlock` já conta os blocos `sz_jt_*` dentro das
+  áreas `sz_frame_jt_*` quando a regra não declara uma área do núcleo
+  (`packages/core/src/learning/project-structure.ts`).
 
 ### 3. Vínculo de oficina (P1-10)
 
 - Guardar por variante: `level`, `allowBlocks`, `allowExtensions` e `initialProject` (o projeto com as
   três áreas montadas, do jeito que a autora deixou). O admin monta esse projeto no próprio Estúdio.
 
-## Recursos gerais que entram depois nesta frente
+## Recursos gerais da atividade guiada (já no Estúdio)
 
 Travas de bloco com cadeado, lacuna (`sz_gap`), menu de autoria e montador por cartões são recursos
-gerais do Estúdio (valem para aula e biblioteca). Quando entrarem na staging, o player só precisa
-repassar as props `authoring` (desligada para a criança) e `assembler` (quando a variante pedir).
+gerais do Estúdio (valem para aula e biblioteca), ligados por duas props de `StudioEditor` e
+`StudioLesson`:
+
+- `authoring?: boolean | { onOfferInPalette?, onCreateObjective? }`: menu do bloco com Travar,
+  Virar lacuna, Mostrar no montador e, com os callbacks, Oferecer na paleta e Criar objetivo. Só
+  para a equipe (editor de aula e de variante no admin), nunca para a criança.
+- `assembler?: boolean`: painel de cartões ao lado da paleta, que muda os campos marcados dos
+  blocos travados. O player liga quando a variante pedir.
+
+O editor de aula do admin ainda não passa `authoring`: fica para a frente de melhoria do admin (worktree
+próprio), que liga a prop no Estúdio do editor de aula e de variante.
+
+Limites conhecidos: a trava, a marca do montador e a lacuna não viajam pela Ponte (editar o código
+apaga a atividade guiada) e não entram no desfazer; o menu de autoria vale só no editor de blocos
+JavaScript.
 
 ## Como conferir
 
