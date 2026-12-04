@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./bridge": "./src/bridge/index.ts",
+    "./effects": "./src/prediction/effects.ts",
     "./transport": "./src/transport.ts",
     "./prediction": "./src/prediction/session.ts"
   },

@@ -111,6 +111,63 @@ async function tick(room: LocalRoomController, seats: Seat[], count = 1) {
 
 const entitiesOf = (view: PlayerView) => view.current().confirmed!.publicState.entities
 
+test('uma partida longa não reapresenta um efeito confirmado antigo após 1.024 efeitos', async () => {
+  const base = structuredClone(fixture)
+  const rules = {
+    ...base,
+    actions: [
+      ...base.actions,
+      {
+        id: 'continuous-score',
+        trigger: 'tick',
+        allowedRoles: [],
+        phaseIds: [],
+        arguments: [],
+        condition: { kind: 'literal', value: true },
+        effects: [{ kind: 'score', teamId: 'family', value: { kind: 'literal', value: 1 } }],
+      },
+    ],
+  }
+  const room = await createLocalRoom(await roomConfig(rules))
+  let current: Seat | undefined
+  try {
+    await room.join(1)
+    await room.join(2)
+    await room.start()
+    current = seat(room, 1)
+    await current.adapter.attach({ playerSlot: 1, rules })
+    await tick(room, [current], 1_050)
+    const scores = current.presented.filter((effect) => effect.kind === 'score')
+    expect(scores.length).toBeGreaterThan(1_024)
+    const first = scores[0]
+    if (!first) throw new Error('O kernel não emitiu o efeito da prova')
+    const before = current.presented.length
+    const state = current.view.current().confirmed
+    if (!state) throw new Error('Sem estado confirmado')
+    current.adapter.applyConfirmed(encodeParticipantState(state), [first])
+    expect(current.presented).toHaveLength(before)
+    const epoch = state.privateState.seatEpoch + 1
+    const adapter = current.adapter
+    expect(() =>
+      adapter.applyConfirmed(encodeParticipantState(state), [
+        {
+          ...first,
+          recipient: 1,
+          seatEpoch: epoch,
+          effectId: `${first.tick}:p1.${epoch}:1`,
+        },
+      ]),
+    ).toThrow('Os efeitos desta partida são inválidos.')
+    expect(current.presented).toHaveLength(before)
+    await tick(room, [current])
+    expect(current.presented.length).toBeGreaterThan(before)
+  } finally {
+    current?.adapter.detach()
+    current?.host.dispose()
+    await room.dispose()
+  }
+}, 60_000)
+
 describe('adaptador do Jogo 2D com o kernel real', () => {
   test('mostra o que o kernel decidiu, uma vez, e sai limpo', async () => {
     const room = await createLocalRoom(await roomConfig(fixture))

@@ -129,6 +129,8 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
       [
         'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
         'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
+        '../multiplayer-client/src/prediction/effects.ts',
+        '../multiplayer-client/src/prediction/error.ts',
         ...ADAPTER_MODULES[engine].map(
           (module) => `src/official-extensions/multiplayer/adapters/${module}.ts`,
         ),

@@ -1,10 +1,11 @@
 import {
   type ConfirmedSnapshot,
-  type KernelEffect,
   parseConfirmedSnapshotShape,
   type RulesArtifact,
 } from '@sistemazero/core/multiplayer'
 import { PredictionError } from './error'
+
+export { effectSerial } from './effects'
 
 export function confirmedProjection(input: unknown, rules: RulesArtifact): ConfirmedSnapshot {
   const parsed = parseConfirmedSnapshotShape(input)
@@ -104,25 +105,4 @@ export function confirmedProjection(input: unknown, rules: RulesArtifact): Confi
   )
     throw new PredictionError('PROTOCOL_MISMATCH')
   return value
-}
-export function effectSerial(
-  effect: KernelEffect,
-  slot: number,
-  epoch: number,
-): { channel: 'public' | 'own'; serial: number } {
-  const expression =
-    effect.recipient === null
-      ? /^(\d+):public:(\d+)$/
-      : new RegExp(`^(\\d+):p${slot}\\.${epoch}:(\\d+)$`)
-  const match = expression.exec(effect.effectId)
-  const serial = Number(match?.[2])
-  if (
-    !match ||
-    Number(match[1]) !== effect.tick ||
-    !Number.isSafeInteger(serial) ||
-    serial < 1 ||
-    serial > 0xffff_ffff
-  )
-    throw new PredictionError('PROTOCOL_MISMATCH')
-  return { channel: effect.recipient === null ? 'public' : 'own', serial }
 }
