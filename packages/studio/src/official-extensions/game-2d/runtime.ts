@@ -10,6 +10,7 @@ import { gameTwoDClassicPlatformerRuntime } from './runtime/classicPlatformer'
 import { gameTwoDInputAndMotionRuntime } from './runtime/inputAndMotion'
 import { gameTwoDInspectionRuntime } from './runtime/inspection'
 import { gameTwoDLifecycleRuntime } from './runtime/lifecycle'
+import { gameTwoDMultiplayerHostRuntime } from './runtime/multiplayerHost'
 import { gameTwoDPhysicsRuntime } from './runtime/physics'
 import { gameTwoDSpritesRuntime } from './runtime/sprites'
 import { gameTwoDStageRuntime } from './runtime/stage'
@@ -119,6 +120,7 @@ const gameTwoDEngineSource =
   basicSpriteSceneAdapter +
   buildGameTwoDRuntimeApiSource() +
   gameTwoDInspectionRuntime +
+  gameTwoDMultiplayerHostRuntime +
   `
 })();`
 
