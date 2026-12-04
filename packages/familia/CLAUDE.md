@@ -20,6 +20,24 @@ mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
   e `/conta`).
 - Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
 
+## Crédito do curso para o outro adulto, em Conta › Compras (proposta Família, 04/12/2026)
+
+Passo 7: "Se quem contrata for o outro adulto, o titular autoriza o uso do benefício."
+`CourseCreditsSection` (`components/familia/account/course-credits-section.tsx`), logo depois das
+extras e com a mesma régua de quem vê (`extrasViewer`). Some enquanto carrega e sem curso avulso.
+Cada curso ("Só você usa o crédito" | "Autorizado para o outro adulto", `courseCreditLine` em
+`lib/family-course-credits.ts`) oferece "Autorizar" (com diálogo) ou "Deixar de autorizar"; sem o
+outro adulto confirmado (`otherAdult: false`) não há botão e a seção diz quando poderá.
+- **BFF** (`server/family-course-credits.ts`, composta em `family-course-credits-routes.ts`):
+  `GET /api/familia/conta/creditos-de-curso`, `POST .../autorizar` e `.../deixar-de-autorizar` →
+  Gateway `/funnel/internal/family-account/course-credits|course-credit-authorize|
+  course-credit-authorization-revoke`. Mesmas recusas das extras (401, 403 suporte/perfil/Kids,
+  409 `SESSION_CHANGED`, corpo estrito `{sourcePaymentId}`); as respostas são conferidas por
+  `FamilyAccountCourseCreditsViewSchema`. As recusas da regra (422/409 do funil) chegam com a
+  frase do funil, que já é para a família, se for curta e sem cara de erro técnico.
+- Login recente: `PARENT_REAUTH_REQUIRED` leva a `/minha-familia/confirmar?next=/conta/compras`.
+- Testes: `tests/family-course-credits.test.ts` e `tests/course-credits-section.test.tsx`.
+
 ## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
 
 `SubscriptionsSection` (`conta/compras/purchases-client.tsx`): com `pause.available`, o botão

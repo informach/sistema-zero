@@ -484,8 +484,14 @@ test('Minha lista (Família 1.8): criança e responsável do Kids alcançam como
   }
 })
 
-test('extras da mensalidade: token Kids (responsável ou aluno) nunca chega à porta da conta do funil', () => {
-  for (const action of ['recurring-riders', 'recurring-rider-leave'])
+test('extras da mensalidade e crédito do curso: token Kids (responsável ou aluno) nunca chega à porta da conta do funil', () => {
+  for (const action of [
+    'recurring-riders',
+    'recurring-rider-leave',
+    'course-credits',
+    'course-credit-authorize',
+    'course-credit-authorization-revoke',
+  ])
     for (const claim of [parent, student])
       expect(
         kidsMayAccess(claim, `/funnel/internal/family-account/${action}`, 'POST', 'responsavel'),

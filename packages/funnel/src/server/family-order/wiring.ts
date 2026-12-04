@@ -1,6 +1,7 @@
 import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
+import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
   createAnnualRenewalNotices,
@@ -31,6 +32,7 @@ const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
 let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
+let accountCourseCredit: AccountCourseCredit | undefined
 let started = false
 
 /**
@@ -93,6 +95,19 @@ export function familyRecurringRiders(
     log,
   })
   return recurringRiders
+}
+
+/** Crédito do curso avulso pela conta do Família: o titular autoriza o outro adulto. */
+export function familyAccountCourseCredit(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+): AccountCourseCredit {
+  accountCourseCredit ??= createAccountCourseCredit({
+    family: gatewayFamilyAuthority(gateway),
+    orders: familyOrderService(db, gateway, log),
+  })
+  return accountCourseCredit
 }
 
 /**

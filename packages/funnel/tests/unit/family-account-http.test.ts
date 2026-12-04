@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { handleFamilyAccountAction } from '../../src/server/family-order/account-http'
+import {
+  familyAccountActions,
+  handleFamilyAccountAction,
+} from '../../src/server/family-order/account-http'
 import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
@@ -9,7 +12,8 @@ import {
 const TOKEN = 'funnel-internal-token-family-account'
 const NOW = new Date('2026-12-04T12:00:00.000Z')
 const nowSeconds = Math.floor(NOW.getTime() / 1000)
-type Riders = Parameters<typeof handleFamilyAccountAction>[2]['riders']
+type Riders = Parameters<typeof familyAccountActions>[0]['riders']
+type CourseCredit = Parameters<typeof familyAccountActions>[0]['courseCredit']
 
 const accountId = randomUUID()
 const regular = (authTime: number | null = nowSeconds - 60): Record<string, string> => ({
@@ -25,6 +29,7 @@ function call(
   headers: Record<string, string>,
   riders: Partial<Riders> = {},
   body: unknown = {},
+  courseCredit: Partial<CourseCredit> = {},
 ) {
   return handleFamilyAccountAction(
     new Request(`http://funnel.test/api/internal/family-account/${action}`, {
@@ -33,7 +38,14 @@ function call(
       body: typeof body === 'string' ? body : JSON.stringify(body),
     }),
     action,
-    { internalToken: TOKEN, riders: riders as Riders, clock: () => NOW },
+    {
+      internalToken: TOKEN,
+      actions: familyAccountActions({
+        riders: riders as Riders,
+        courseCredit: courseCredit as CourseCredit,
+      }),
+      clock: () => NOW,
+    },
   )
 }
 
@@ -158,5 +170,55 @@ describe('porta da conta: extras da mensalidade pelo Família', () => {
     })
     expect(down.status).toBe(503)
     expect(down.headers.get('retry-after')).toBe('30')
+  })
+})
+
+describe('porta da conta: autorização do crédito do curso (passo 7)', () => {
+  const view = { otherAdult: true, courses: [] }
+
+  test('listar não pede login recente; autorizar e retirar pedem', async () => {
+    const calls: string[] = []
+    const courseCredit: Partial<CourseCredit> = {
+      async listForAccount(id) {
+        calls.push(`list:${id}`)
+        return view
+      },
+      async authorizeForAccount(id, body) {
+        calls.push(`authorize:${id}:${JSON.stringify(body)}`)
+        return view
+      },
+      async revokeForAccount(id, body) {
+        calls.push(`revoke:${id}:${JSON.stringify(body)}`)
+        return view
+      },
+    }
+    const sourcePaymentId = randomUUID()
+    expect((await call('course-credits', regular(1), {}, {}, courseCredit)).status).toBe(200)
+    for (const action of ['course-credit-authorize', 'course-credit-authorization-revoke']) {
+      const stale = await call(
+        action,
+        regular(nowSeconds - 16 * 60),
+        {},
+        { sourcePaymentId },
+        courseCredit,
+      )
+      expect(stale.status).toBe(403)
+      const payload = (await stale.json()) as { error: { code: string; message: string } }
+      expect(payload.error.code).toBe('PARENT_REAUTH_REQUIRED')
+      expect(payload.error.message).toContain('crédito do curso')
+      const fresh = await call(action, regular(), {}, { sourcePaymentId }, courseCredit)
+      expect(fresh.status).toBe(200)
+      expect(await fresh.json()).toEqual(view)
+    }
+    expect(calls).toEqual([
+      `list:${accountId}`,
+      `authorize:${accountId}:${JSON.stringify({ sourcePaymentId })}`,
+      `revoke:${accountId}:${JSON.stringify({ sourcePaymentId })}`,
+    ])
+  })
+
+  test('nome de ação herdado do objeto não vira ação', async () => {
+    for (const action of ['toString', 'constructor', '__proto__', 'hasOwnProperty'])
+      expect((await call(action, regular())).status).toBe(404)
   })
 })
