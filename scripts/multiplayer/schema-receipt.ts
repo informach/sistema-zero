@@ -1,11 +1,13 @@
+import { isDeepStrictEqual } from 'node:util'
 import { readMultiplayerSchemaReport } from '../../packages/multiplayer/src/infrastructure/persistence/drizzle/schema-report'
 import { applyMembersHistory } from '../../packages/multiplayer/tests/helpers/members-history'
 import { createMultiplayerRig } from '../../packages/multiplayer/tests/helpers/rig'
 import { createDisposableServices } from './disposable-services'
+import { currentFamilySchemaReceipt } from './schema-receipt-file'
 import { buildVerifiedChildEnvironment } from './test-env'
 
 /** Metadata only. The parent always provisions and retires its own database. */
-async function writeReceipt() {
+async function verifyReceipt(write: boolean) {
   const rig = await createMultiplayerRig()
   try {
     await applyMembersHistory(rig.db.sql)
@@ -14,18 +16,33 @@ async function writeReceipt() {
     select hash,created_at from drizzle.multiplayer_migrations order by created_at`
     const members = await rig.db.sql`
     select hash,created_at from drizzle.members_migrations order by created_at`
-    await Bun.write(
-      new URL('../../docs/qa/multiplayer/MP-09-banco-familia-20261203.json', import.meta.url),
-      `${JSON.stringify({ ...report, journals: { multiplayer: [...multiplayer], members: [...members] } }, null, 2)}\n`,
-    )
+    const collected = {
+      ...report,
+      journals: { multiplayer: [...multiplayer], members: [...members] },
+    }
+    const serialized = `${JSON.stringify(collected, null, 2)}\n`
+    if (write) {
+      await Bun.write(currentFamilySchemaReceipt, serialized)
+    } else if (
+      !isDeepStrictEqual(await Bun.file(currentFamilySchemaReceipt).json(), JSON.parse(serialized))
+    ) {
+      throw new Error(
+        'O recibo atual diverge do banco. Gere com schema-receipt.ts --write no banco descartável e confira o diff.',
+      )
+    }
   } finally {
     await rig.dispose()
   }
 }
 
-if (process.argv.length === 3 && process.argv[2] === '--verified-child') {
-  await writeReceipt()
-} else if (process.argv.length === 2) {
+const flags = process.argv.slice(2)
+const write = flags.includes('--write')
+if (
+  flags[0] === '--verified-child' &&
+  (flags.length === 1 || (flags.length === 2 && flags[1] === '--write'))
+) {
+  await verifyReceipt(write)
+} else if (flags.length === 0 || (flags.length === 1 && flags[0] === '--write')) {
   const services = await createDisposableServices()
   try {
     const env = buildVerifiedChildEnvironment({
@@ -35,7 +52,13 @@ if (process.argv.length === 3 && process.argv[2] === '--verified-child') {
       MP_TEST_NAMESPACE: services.namespace,
     })
     const child = Bun.spawn(
-      [process.execPath, '--no-env-file', import.meta.path, '--verified-child'],
+      [
+        process.execPath,
+        '--no-env-file',
+        import.meta.path,
+        '--verified-child',
+        ...(write ? ['--write'] : []),
+      ],
       { env, stdout: 'inherit', stderr: 'inherit' },
     )
     process.exitCode = await child.exited
@@ -43,5 +66,5 @@ if (process.argv.length === 3 && process.argv[2] === '--verified-child') {
     await services.dispose()
   }
 } else {
-  throw new Error('Use bun --no-env-file scripts/multiplayer/schema-receipt.ts')
+  throw new Error('Use bun --no-env-file scripts/multiplayer/schema-receipt.ts [--write]')
 }
