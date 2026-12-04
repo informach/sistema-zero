@@ -104,8 +104,14 @@ export const gameTwoDMultiplayerHostRuntime = `
       if (result.w <= 0 || result.h <= 0) unavailable('O tamanho confirmado do personagem é inválido.');
       return result;
     }
+    function resetGeneration() {
+      if (disposed) return;
+      generation++;
+      each(function (binding) { binding.retire(); });
+    }
     var port = record({
-      bind: function (sprite) {
+      bind: function (sprite, onClosed) {
+        if (onClosed !== undefined && typeof onClosed !== 'function') unavailable('O aviso do vínculo é inválido.');
         if (disposed || count >= 128) unavailable('A apresentação desta partida não aceita mais personagens.');
         var state = nativeState(sprite), epoch = generation, token = create(null), released = false;
         function close(retire) {
@@ -117,6 +123,10 @@ export const gameTwoDMultiplayerHostRuntime = `
           }
           remove(binding);
           count--;
+          if (onClosed) {
+            try { onClosed(); }
+            catch (error) { if (warn) warn('Não foi possível avisar o encerramento do vínculo da partida.'); }
+          }
         }
         function live() {
           if (disposed || released || epoch !== generation || state.owner !== token || isDestroyed(sprite))
@@ -150,6 +160,7 @@ export const gameTwoDMultiplayerHostRuntime = `
         following = selection;
         return function () { if (following === selection) following = null; };
       },
+      reset: resetGeneration,
       dispose: function () {
         if (disposed) return;
         disposed = true;
@@ -199,11 +210,7 @@ export const gameTwoDMultiplayerHostRuntime = `
       if (state.binding) state.binding.release();
     };
     _registerRuntimeDomain('multiplayer-native-host', {
-      reset: function () {
-        if (disposed) return;
-        generation++;
-        each(function (binding) { binding.retire(); });
-      }
+      reset: resetGeneration
     });
     register(port);
   })();

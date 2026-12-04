@@ -7,7 +7,7 @@ import {
   type SharedValue,
   validateRules,
 } from '@sistemazero/core/multiplayer'
-import { sealBridgeRecord } from '../bridge/intrinsics'
+import { captureMethod, sealBridgeRecord } from '../bridge/intrinsics'
 import { captureBridgeCodec, captureBridgeContext } from '../bridge/protocol'
 import { type EffectWatermarks, planConfirmedEffects } from '../prediction/effects'
 import { PredictionError } from '../prediction/error'
@@ -75,7 +75,11 @@ export interface ConfirmedAuthoringViewOptions {
   readonly initial: unknown
   readonly onError: (error: unknown) => void
   readonly signal?: AbortSignal
+  /** Trusted execution owner only. Receives a separate validated projection before author events. */
+  readonly onConfirmed?: (state: ConfirmedSnapshot) => void
 }
+
+const copyConfirmed = structuredClone
 
 /** Captured state, digest and API are ready before any author script can run. */
 export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOptions) {
@@ -86,6 +90,7 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
   let current = confirmedProjection(options.initial, checked.value)
   const onError = options.onError
   const signal = options.signal
+  const onConfirmed = options.onConfirmed ? captureMethod(options.onConfirmed, undefined) : null
   if (typeof onError !== 'function') throw new AuthoringStateError()
   const identityMatches = (state: ConfirmedSnapshot) =>
     state.simulationId === context.simulationId &&
@@ -267,6 +272,12 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
     },
   })
   signal?.addEventListener('abort', dispose, { once: true })
+  try {
+    onConfirmed?.(copyConfirmed(current))
+  } catch (error) {
+    dispose()
+    throw error
+  }
   return sealBridgeRecord({
     api,
     start() {
@@ -309,6 +320,14 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
       processGeneration = next.processGeneration
       current = next
       cursor = planned.next
+      // Retire obsolete native references before an author callback can use the new state.
+      // The presentation never receives the object retained by queries and effect admission.
+      try {
+        onConfirmed?.(copyConfirmed(current))
+      } catch (error) {
+        dispose()
+        throw error
+      }
       const effects = planned.pending.map((entry) => entry.effect)
       if (started) deliver(effects)
       else pending.push(...effects)

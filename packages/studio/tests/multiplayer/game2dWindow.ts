@@ -9,9 +9,12 @@
  * O projeto roda só a parte de jogo individual: o `mp.*` do runtime fecha de propósito até a
  * ponte e o SDK das MP-21/22.
  */
+
+import { gameTwoDMultiplayerRuntime } from '../../src/official-extensions/game-2d/multiplayerRuntime'
 import { gameTwoDRuntime } from '../../src/official-extensions/game-2d/runtime'
 import type {
   GameTwoDContext,
+  GameTwoDNativePresentation,
   GameTwoDRuntimeApi,
   GameTwoDSprite,
 } from '../../src/official-extensions/game-2d/runtimeContract'
@@ -21,6 +24,7 @@ type Listener = (event: Record<string, unknown>) => void
 
 export interface Game2dWindow {
   readonly api: GameTwoDRuntimeApi
+  readonly native: GameTwoDNativePresentation | null
   /** A janela deste jogador, no formato que a ponte escuta. */
   readonly events: Game2dEventTarget
   readonly context: GameTwoDContext
@@ -37,7 +41,7 @@ export interface Game2dWindow {
   takeDrawCalls(): number
 }
 
-export function createGame2dWindow(gameScript: string): Game2dWindow {
+export function createGame2dWindow(gameScript: string, multiplayer = false): Game2dWindow {
   const listeners = new Map<string, Listener[]>()
   const frames = new Map<number, (timestamp?: number) => void>()
   const errors: string[] = []
@@ -199,6 +203,16 @@ export function createGame2dWindow(gameScript: string): Game2dWindow {
   const cancelAnimationFrame = (id: number) => frames.delete(id)
   const setTimeoutFake = () => 0
   const clearTimeoutFake = () => {}
+  let native: GameTwoDNativePresentation | null = null
+  if (multiplayer)
+    Object.defineProperty(windowObject, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP', {
+      configurable: true,
+      value: Object.freeze({
+        registerGame2d(presentation: GameTwoDNativePresentation) {
+          native = presentation
+        },
+      }),
+    })
 
   new Function(
     'window',
@@ -207,7 +221,7 @@ export function createGame2dWindow(gameScript: string): Game2dWindow {
     'cancelAnimationFrame',
     'setTimeout',
     'clearTimeout',
-    `with (window) { ${gameTwoDRuntime}\n${gameScript}\n }`,
+    `with (window) { ${multiplayer ? gameTwoDMultiplayerRuntime : gameTwoDRuntime}\n${gameScript}\n }`,
   )(
     windowObject,
     documentObject,
@@ -219,6 +233,7 @@ export function createGame2dWindow(gameScript: string): Game2dWindow {
 
   return {
     api: windowObject.SZGame2D as GameTwoDRuntimeApi,
+    native,
     // O runtime e a ponte guardam o mesmo mapa de listeners da janela.
     events: { addEventListener: add, removeEventListener: remove },
     context: context as unknown as GameTwoDContext,
