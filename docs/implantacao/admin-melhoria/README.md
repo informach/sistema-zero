@@ -28,7 +28,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 4 | Caixa única | admin, gateway | publicado |
 | 5 | Hoje | admin | publicado |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
-| 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | pendente |
+| 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | pendente |
@@ -303,3 +303,53 @@ Provas na máquina:
 
 O SQL real (Auth `tests/db/family-directory.test.ts`, Payments
 `tests/db/admin-credit-summary.test.ts`) e os tipos do Members ficam com o CI.
+
+### Lote 7: Famílias no admin
+
+O que entrou:
+- `/admin/familias`: a busca única por nome ou e-mail de responsável ou titular, nome ou apelido
+  de criança, ou código exato de uma cobrança (a família de quem pagou, pelo e-mail exato). É a
+  primeira aba de Pessoas › Famílias, e as listas antigas (alunos, pais, contas, nível e XP,
+  bolsas) viraram as outras abas.
+- `/admin/familias/[id]`, a ficha da família, com:
+  - pessoas (responsáveis com permissões e titular; crianças com apelido e idade);
+  - aparelhos de estudo e as crianças em cada um;
+  - "O que aconteceu";
+  - de onde vem cada acesso (fontes da família e, por criança, `ProfileRights`);
+  - cobranças e crédito disponível por origem;
+  - indicação;
+  - atendimento;
+  - linha do tempo.
+- Conceder e revogar acesso existem só na ficha:
+  - os direitos por fonte da P1-03, por criança;
+  - "Conceder curso" para a conta de um responsável, com a matrícula antiga, que ainda é o que
+    vale para adultos.
+  - O botão saiu de Contas (inclusive o em lote) e da ficha da conta. Transição › Direitos ficou
+    só consulta.
+- `/admin/familias/conta/[userId]` leva da conta à família. Com mais de uma família, mostra um
+  seletor pelos nomes.
+- Caixa: o painel do item ganha "O que aconteceu" (`/api/admin/caixa/fatos`, regras sobre fatos
+  registrados, sem IA). "Abrir a família" vai direto à ficha, ou ao seletor quando a conta tem
+  mais de uma família.
+
+Revisão (`code-review` high): 4 achados importantes e 6 menores, todos corrigidos.
+- Cobranças e chamados filtram pelo e-mail exato, porque a busca do Payments casa pedaço e trazia
+  cobrança de outra família.
+- `/api/familias` tem limite e deslocamento padrão.
+- A busca por pedido exige o código exato.
+- A conta em duas famílias não escolhe uma sozinha.
+- Falha de cobrança vira aviso.
+- O nome do aparelho fica opcional por uma versão, por causa da ordem de subida dos serviços.
+- A ficha recarrega depois de conceder.
+- O seletor mostra nomes.
+- A busca de chamados usa o máximo.
+- Consultar de novo recarrega.
+- Os direitos por criança só carregam ao abrir.
+
+Provas na máquina:
+- `families-bff` 5/5, `family-facts` 5/5, `familias-ui` 3/3;
+- `caixa-client` 4/4, `caixa-server` 7/7;
+- `nav` 18/18, `account-id-details` 1/1.
+
+A prova de navegador de Direitos foi ajustada: a concessão agora é testada no componente da ficha.
+Ela fica com o CI.

@@ -61,6 +61,8 @@ export interface CaixaSourceItem {
   external?: boolean
   /** A conta responsável, para "Abrir a família". */
   accountId?: string | null
+  /** O e-mail de quem pediu (chamado do Atendimento), para achar a família. */
+  email?: string | null
 }
 
 export type CaixaSourceState = 'ok' | 'error'

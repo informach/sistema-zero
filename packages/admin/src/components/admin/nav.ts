@@ -104,10 +104,12 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Pessoas',
     items: [
       {
+        // A busca única e a ficha da família; as listas de alunos, pais, contas e bolsas são
+        // abas dela.
         label: 'Famílias',
-        href: '/admin/membros',
+        href: '/admin/familias',
         icon: Users,
-        alsoMatch: ['/admin/usuarios', '/admin/bolsas'],
+        alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
       },
     ],
   },
@@ -254,6 +256,7 @@ export const CAIXA_TABS: readonly SectionTab[] = [
 
 /** Pessoas: as listas que formam Famílias. */
 export const FAMILIAS_TABS: readonly SectionTab[] = [
+  { label: 'Famílias', href: '/admin/familias' },
   { label: 'Alunos', href: '/admin/membros' },
   { label: 'Pais', href: '/admin/membros/pais', platform: 'kids' },
   { label: 'Contas', href: '/admin/usuarios' },

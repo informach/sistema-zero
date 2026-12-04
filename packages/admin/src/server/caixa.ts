@@ -237,6 +237,7 @@ async function tickets(
         audience: null,
         openedAt: ticket.lastInboundAt ?? ticket.firstMessageAt,
         sourceDeadline: ticket.sla?.deadlineAt ?? null,
+        email: protection === 'protected' ? null : ticket.requesterEmail,
         href: request.helpdeskAppUrl
           ? `${request.helpdeskAppUrl}/tickets/${enc(ticket.id)}`
           : '/admin/atendimento',

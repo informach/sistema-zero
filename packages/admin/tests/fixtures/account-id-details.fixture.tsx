@@ -213,7 +213,7 @@ test('Ficha da conta: ID nos detalhes técnicos, sem selo de comunidade e com re
   expect(technical.textContent).toContain(ACCOUNT_ID)
   expect(buttonNamed(technical, 'Copiar o ID')).toBeDefined()
 
-  // O "Mais": recado em grupo para a criança escolhida e "Conceder acesso" apagado.
+  // O "Mais": recado em grupo para a criança escolhida e o caminho até a ficha da família.
   const summary = [...container.querySelectorAll('summary')].find(
     (node) => node.textContent?.trim() === 'Mais',
   ) as HTMLElement
@@ -222,9 +222,12 @@ test('Ficha da conta: ID nos detalhes técnicos, sem selo de comunidade e com re
     (link) => link.textContent?.trim() === 'Mandar recado em grupo',
   ) as HTMLAnchorElement
   expect(group.getAttribute('href')).toBe(`/admin/professor/recados?userId=${PROFILE_ID}&compose=1`)
-  const grant = buttonNamed(container, 'Conceder acesso') as HTMLButtonElement
-  expect(grant.disabled).toBe(true)
-  expect(grant.title).toBe('Só Admin concede acesso.')
+  // Conceder acesso mudou para a ficha da família: aqui só o caminho até ela.
+  expect(buttonNamed(container, 'Conceder acesso')).toBeUndefined()
+  const familia = [...container.querySelectorAll('a')].find(
+    (link) => link.textContent?.trim() === 'Abrir a família',
+  ) as HTMLAnchorElement
+  expect(familia.getAttribute('href')).toBe(`/admin/familias/conta/${ACCOUNT_ID}`)
 })
 
 test('Moderação: repetir após ACK perdido conserva nonce e namespace escolhido, sem userId implícito', async () => {

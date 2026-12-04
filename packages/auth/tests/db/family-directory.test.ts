@@ -152,6 +152,7 @@ describe.skipIf(!url)('família para a equipe (SQL)', () => {
       {
         profileId: theo,
         name: `Theo${tag}`,
+        label: 'Tablet da sala',
         lastUsedAt: null,
         revokedAt: '2026-03-02T00:04:00.000Z',
       },
