@@ -207,7 +207,12 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       )
       .post(
         '/members/parents/shared-learning-sessions',
-        ({ headers, body }) => deps.shared.create(resolveParentActor(headers), body),
+        ({ headers, body }) =>
+          deps.shared.create(
+            resolveParentActor(headers),
+            body,
+            headers['x-auth-session-expires-at'],
+          ),
         { body: Body },
       )
       .post(
@@ -218,6 +223,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             params.sessionId,
             params.profileId,
             body,
+            headers['x-auth-session-expires-at'],
           ),
         { params: t.Object({ sessionId: Uuid, profileId: Uuid }), body: Body },
       )

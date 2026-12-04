@@ -5,6 +5,7 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import {
@@ -289,6 +290,52 @@ export class DrizzleActivityAttemptRepository {
           )
       }
     })
+  }
+
+  /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
+  async inGuardianOperation<T extends Record<string, unknown>>(
+    guardian: CurrentActivityGuardian,
+    library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+    target: Readonly<{ revisionId: string; profileIds: readonly string[] }>,
+    operation: Readonly<{
+      actorId: string
+      operationId: string
+      kind: 'shared.create' | 'shared.withdraw'
+      requestHash: string
+    }>,
+    now: Date,
+    work: (tx: Tx) => Promise<T>,
+  ) {
+    guardian.assertProfiles(target.profileIds)
+    if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        const beforeSql = async () => {
+          const remaining = Math.max(
+            1,
+            Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
+          )
+          await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
+          set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+          guardian.assertCurrent()
+        }
+        this.budgets.set(tx, beforeSql)
+        try {
+          const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
+          if (operation.kind === 'shared.create') {
+            if (pinned.revision.withdrawal?.blocksExecution)
+              throw new ActivityRevisionWithdrawnError()
+            if (!pinned.revision.current || pinned.revision.withdrawal)
+              throw new ActivityAccessDeniedError()
+          }
+          const result = await this.operationInTransaction(tx, operation, now, work)
+          await beforeSql()
+          return result
+        } finally {
+          this.budgets.delete(tx)
+        }
+      }),
+    )
   }
 
   async inOperation<T extends Record<string, unknown>>(

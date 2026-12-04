@@ -72,7 +72,11 @@ export type Parent = Readonly<{ userId: string; sessionId: string }>
  * guarda, validados pelos schemas do Core), a regra do `ruleRef` (F3) e a queda do executor.
  */
 export async function openActivityPlayerHarness(
-  options: { logger?: Logger; evaluator?: ActivityObjectiveEvaluator } = {},
+  options: {
+    logger?: Logger
+    evaluator?: ActivityObjectiveEvaluator
+    beforeCoverageReturn?: () => Promise<void>
+  } = {},
 ) {
   const database = await openAccessRightsDatabase()
   const db = database.connection.db
@@ -204,7 +208,13 @@ export async function openActivityPlayerHarness(
     logger,
     access: accessRights.learner,
     continuity: accessRights.continuity,
-    coverage: accessRights.guardianCoverage,
+    coverage: {
+      async coverage(input) {
+        const response = await accessRights.guardianCoverage.coverage(input)
+        await options.beforeCoverageReturn?.()
+        return response
+      },
+    },
     reader: new ActivityLearnerService({
       access: accessRights.learner,
       repository: libraryRepo,
