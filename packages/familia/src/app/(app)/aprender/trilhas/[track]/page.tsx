@@ -169,7 +169,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
                         course={course}
                         highlighted={course === highlighted}
                         next={course === highlighted ? highlightedNext : null}
-                        locked={lockedCourseLink(course.salesPageUrl)}
+                        locked={lockedCourseLink(course)}
                       />
                     </li>
                   ))}
@@ -245,10 +245,10 @@ function TrackCourseRow({
     meta = { text: 'Ainda não faz parte do seu acesso' }
     detail = locked.note
     action = (
-      <a href={locked.href} target="_blank" rel="noopener noreferrer" className="sz-btn-outline">
+      <Link href={locked.href} prefetch={false} className="sz-btn-outline">
         {locked.label}
         <ArrowRight aria-hidden />
-      </a>
+      </Link>
     )
   } else if (done) {
     detail = progress

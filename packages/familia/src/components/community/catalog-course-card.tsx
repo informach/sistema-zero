@@ -11,7 +11,7 @@ interface CatalogCourseCardProps {
   course: CatalogCourseView
   /** Progresso de Meus cursos (aulas feitas); `null` quando o curso não é da pessoa. */
   progress: CourseProgress | null
-  /** O botão de curso bloqueado (`lockedCourseLink`: a página do curso ou a oferta da Comunidade). */
+  /** O botão de curso bloqueado (`lockedCourseLink`: o cadeado que mostra valor). */
   locked: LockedCourseLink
 }
 
@@ -62,16 +62,15 @@ export function CatalogCourseCard({ course, progress, locked }: CatalogCourseCar
             <span className="text-[0.85rem] text-muted-foreground">
               Ainda não faz parte do seu acesso.
             </span>
-            {/* Página de vendas é EXTERNA (funil): nova aba, e o aviso fica à vista. */}
-            <a
+            {/* O cadeado que mostra valor (`/pacote`), na mesma aba. */}
+            <Link
               href={locked.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              prefetch={false}
               className="sz-btn-outline sz-btn-sm mt-auto self-start"
             >
               {locked.label}
               <ArrowRight aria-hidden />
-            </a>
+            </Link>
             <span className="text-[0.85rem] text-muted-foreground">{locked.note}</span>
           </>
         ) : done ? (

@@ -8,7 +8,6 @@ import {
 } from '@sistemazero/member-shell/components/attachment-uploader'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
-import { comunidadeAdultoContinuarUrl } from '@sistemazero/member-shell/lib/adult-links'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import type { StudioRemixCapability } from '@sistemazero/member-shell/lib/studio-tier'
 import { Input } from '@sistemazero/ui/input'
@@ -23,6 +22,7 @@ import { ShowcaseCard } from '@/components/community/showcase-card'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { stageTinyLabel } from '@/lib/journey-stage'
+import { packageLockHref } from '@/lib/package-lock'
 import type {
   HubChannelView,
   HubCommentView,
@@ -44,23 +44,21 @@ const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
  * controles (como o Kids) e diz o que segue aberto, com a oferta de continuidade.
  */
 export const MURAL_VISITOR_NOTE =
-  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, a Comunidade dos Criadores abre tudo de novo.'
+  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, o pacote da família abre tudo de novo.'
 
-export function ReadOnlyNote({ origem }: { origem: string }) {
+export function ReadOnlyNote({ origem }: { origem: 'mural' | 'community' }) {
   return (
     <p role="note" className="sz-soft flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
       <span className="min-w-0 flex-1 basis-[16rem] text-muted-foreground">
         {MURAL_VISITOR_NOTE}
       </span>
-      <a
-        href={comunidadeAdultoContinuarUrl(origem)}
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        href={packageLockHref({ kind: origem })}
+        prefetch={false}
         className="sz-link inline-flex min-h-[2.4rem] items-center"
       >
-        Ver como continuar
-        <span className="sr-only"> (abre em outra aba)</span>
-      </a>
+        Ver o pacote da família
+      </Link>
     </p>
   )
 }
@@ -524,7 +522,7 @@ export function SpaceViewClient({
     if (detail) return <div className="mx-auto w-full max-w-[46rem]">{detail}</div>
     return (
       <>
-        {space.canInteract ? null : <ReadOnlyNote origem="mural-visitante" />}
+        {space.canInteract ? null : <ReadOnlyNote origem="mural" />}
         {threads.length === 0 ? (
           <p className="sz-card p-6 text-center text-muted-foreground">
             {showcaseFilter?.challengeKey
@@ -612,8 +610,12 @@ export function SpaceViewClient({
               A conversa entre as famílias faz parte da assinatura do Sistema Zero Família. A compra
               de um curso avulso não inclui a Comunidade.
             </p>
-            <Link href="/conta" prefetch={false} className="sz-btn-outline mt-1">
-              Ver a minha conta
+            <Link
+              href={packageLockHref({ kind: 'community' })}
+              prefetch={false}
+              className="sz-btn mt-1"
+            >
+              Ver o pacote da família
             </Link>
           </section>
           {helpLine}
@@ -1281,7 +1283,7 @@ export function ThreadDetail({
       </section>
 
       {!canInteract ? (
-        <ReadOnlyNote origem={thread.isShowcase ? 'mural-visitante' : 'comunidade-visitante'} />
+        <ReadOnlyNote origem={thread.isShowcase ? 'mural' : 'community'} />
       ) : !participationAllowed ? (
         <p role="status" className="sz-soft p-4">
           Para publicar, comentar ou reagir, aceite os combinados da Comunidade. Leitura e denúncia

@@ -5,26 +5,18 @@ import { comebackSubscriptionId, lockedCourseLink } from '../src/lib/continuity'
 import type { CatalogCourseView } from '../src/lib/types'
 
 /**
- * Entradas para a continuidade adulta: curso bloqueado sem página própria e retorno em Compras.
+ * Entradas para o pacote da família: curso bloqueado e retorno em Compras.
  */
 
-const OFERTA = 'https://sistemazero.com.br/pro/comunidade-dos-criadores/oferta/continuar'
-
-describe('curso bloqueado sem página de vendas', () => {
-  test('usa a página do curso quando existe e a oferta da Comunidade quando não', () => {
-    expect(lockedCourseLink('https://exemplo.com/curso')).toEqual({
-      href: 'https://exemplo.com/curso',
-      label: 'Conhecer o curso',
-      note: 'Abre a página do curso em outra aba.',
+describe('curso bloqueado: o cadeado que mostra valor', () => {
+  test('leva ao /pacote do curso, na mesma aba; sem o curso, ao cadeado geral', () => {
+    expect(lockedCourseLink({ courseSlug: 'curso-x' })).toEqual({
+      href: '/pacote?curso=curso-x',
+      label: 'Ver como abrir',
+      note: 'Faz parte do pacote da família.',
     })
-    const fallback = {
-      href: `${OFERTA}?utm_source=plataforma&utm_medium=app&utm_content=curso-bloqueado`,
-      label: 'Conhecer a Comunidade',
-      note: 'Abre a página da Comunidade em outra aba.',
-    }
-    expect(lockedCourseLink(null)).toEqual(fallback)
-    expect(lockedCourseLink(undefined)).toEqual(fallback)
-    expect(lockedCourseLink('')).toEqual(fallback)
+    expect(lockedCourseLink(null).href).toBe('/pacote')
+    expect(lockedCourseLink(undefined).href).toBe('/pacote')
   })
 
   const course = (salesPageUrl: string | null) =>
@@ -38,27 +30,24 @@ describe('curso bloqueado sem página de vendas', () => {
       milestones: null,
     }) as unknown as CatalogCourseView
 
-  test('o cartão do catálogo sem página própria diz que abre a Comunidade', () => {
-    const html = renderToStaticMarkup(
-      <CatalogCourseCard course={course(null)} progress={null} locked={lockedCourseLink(null)} />,
-    )
-    expect(html).toContain('Conhecer a Comunidade')
-    expect(html).toContain('Abre a página da Comunidade em outra aba.')
-    expect(html).not.toContain('Conhecer o curso')
-    expect(html).toContain('utm_content=curso-bloqueado')
-  })
-
-  test('o cartão do catálogo com página própria leva ao curso', () => {
-    const url = 'https://exemplo.com/curso'
-    const html = renderToStaticMarkup(
-      <CatalogCourseCard course={course(url)} progress={null} locked={lockedCourseLink(url)} />,
-    )
-    expect(html).toContain('Conhecer o curso')
-    expect(html).toContain(`href="${url}"`)
+  test('o cartão do catálogo abre o cadeado, nunca a oferta antiga da Comunidade', () => {
+    for (const url of [null, 'https://exemplo.com/curso']) {
+      const html = renderToStaticMarkup(
+        <CatalogCourseCard
+          course={course(url)}
+          progress={null}
+          locked={lockedCourseLink(course(url))}
+        />,
+      )
+      expect(html).toContain('Ver como abrir')
+      expect(html).toContain('href="/pacote?curso=curso-x"')
+      expect(html).not.toContain('target="_blank"')
+      expect(html).not.toContain('comunidade-dos-criadores')
+    }
   })
 })
 
-describe('Voltar para a Comunidade em Compras', () => {
+describe('o pacote da família em Compras, depois da assinatura encerrada', () => {
   const sub = (id: string, status: string, description: string | null, createdAt: string) => ({
     id,
     status,

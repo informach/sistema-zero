@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/familia
 
+## O cadeado que mostra valor: `/pacote` e "Mural do meu curso" (proposta Família, 04/12/2026)
+
+"Cadeado só aparece para recurso realmente não adquirido"; "Para o comprador avulso, o cadeado
+apresenta o pacote e o crédito elegível"; "Um botão para a assinatura e outro para voltar ao
+curso. Cancelamento pela conta, dito ali mesmo."
+- **Todo cadeado leva a `/pacote`** (mesma aba; `lib/package-lock.ts`): curso fechado
+  (`lockedCourseLink(course)` → `?curso=<slug>`, nos cartões de Aprender, trilha e etapa da
+  Jornada), ferramenta fechada pelo plano (`ToolNotice` → `?ferramenta=<chave>`), Mural de
+  visitante (`ReadOnlyNote` → `?de=mural`), Comunidade fechada (`?de=comunidade`) e Compras com a
+  antiga Comunidade adulta encerrada (`/pacote`). Saiu do Família toda a oferta antiga da
+  Comunidade dos Criadores (`comunidadeAdultoContinuarUrl`; o Kids ainda usa até o corte do ramo
+  dos pais). A origem é lida com lista fechada (`readPackageLockOrigin`); o resto vira o geral.
+- **Página** (`app/(app)/pacote/page.tsx`): curso que a conta já tem → `/cursos/<slug>`;
+  ferramenta que já abre → Ferramentas; Mural aberto → Mural (o acesso é do Members e do hub,
+  nunca da URL). Mostra o MESMO quadro das portas do funil (`FAMILY_PACKAGE_BOARD_TEXT`, que subiu
+  do funil para o Core), "Assinar o pacote" (`/conta/assinar`), a volta (`courseBackLink`: o curso
+  avulso, a lista ou Aprender), o cancelamento pela conta, a oferta só do curso quando ele tem
+  página de venda (externa) e, se for o caso, o atalho "Mural do meu curso".
+- **Crédito:** a linha aparece quando a conta tem curso avulso com acesso valendo
+  (`readOwnCourseCredits` → `course-credits` do funil, leitura de Server Component). Diz "pode
+  virar desconto" e nunca um valor: o valor e a elegibilidade são da cotação em `/conta/assinar`.
+- **"Mural do meu curso":** criação livre fechada pelo plano + curso `direct-purchase` + Mural com
+  `canInteract` no hub (`muralOpen`). Aparece no `/pacote` e no atalho de Criar jogos ›
+  Ferramentas, sem liberar o resto de Criar e sem mandar à assinatura.
+- **Compra redundante:** assinante tem o catálogo inteiro (os cursos não chegam fechados) e o
+  Catalog recusa cotar o que já está incluído (`FAMILY_INCLUDED_IN_SUBSCRIPTION`).
+- Testes: `tests/package-lock.test.tsx`, `continuity`, `tool-lock`, `mural-visitor`.
+
 ## Das portas à conta: login com retorno e "Criar a conta" (proposta Família, 04/12/2026)
 
 As portas do funil levam a `/conta/assinar?plano=&porta=`. Família: "e-mail e senha, ou e-mail e
