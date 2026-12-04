@@ -1765,6 +1765,20 @@
       "when": 1796395753893,
       "tag": "0251_course_distribution_check",
       "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1796397992400,
+      "tag": "0252_lesson_fact_subject_keys_timeouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1796397996647,
+      "tag": "0253_lesson_fact_subject_keys",
+      "breakpoints": true
     }
   ]
 }

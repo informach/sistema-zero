@@ -8,6 +8,7 @@ import type {
 } from '../../../domain/ports/course-rating-repository.port'
 import type { CourseRating } from '../../../domain/rating/course-rating'
 import type { Database } from './db'
+import { upsertLessonFact } from './lesson-fact-key-transition'
 import { courseRatings, courses } from './schema'
 
 export class DrizzleCourseRatingRepository implements CourseRatingRepository {
@@ -30,22 +31,24 @@ export class DrizzleCourseRatingRepository implements CourseRatingRepository {
     subjectKind: LessonFactKind,
   ): Promise<CourseRating> {
     // Overwrite puro (ver port): `createdAt` fica FORA do `set` (preserva o 1º registro).
-    const [row] = await this.db
-      .insert(courseRatings)
-      .values({
-        id: randomUUID(),
-        userId,
-        subjectKind,
-        courseId,
-        ...fields,
-        createdAt: now,
-        updatedAt: now,
-      })
-      .onConflictDoUpdate({
-        target: [courseRatings.userId, courseRatings.courseId],
-        set: { ...fields, updatedAt: now },
-      })
-      .returning()
+    const [row] = await upsertLessonFact(this.db, (fact) =>
+      fact
+        .insert(courseRatings)
+        .values({
+          id: randomUUID(),
+          userId,
+          subjectKind,
+          courseId,
+          ...fields,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: [courseRatings.subjectKind, courseRatings.userId, courseRatings.courseId],
+          set: { ...fields, updatedAt: now },
+        })
+        .returning(),
+    )
     if (!row) throw new Error('course_ratings upsert não retornou a linha')
     return row
   }

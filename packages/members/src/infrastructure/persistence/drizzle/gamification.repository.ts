@@ -337,9 +337,9 @@ export class DrizzleGamificationRepository implements GamificationRepository {
                   createdAt: input.now,
                 })),
               )
-              .onConflictDoNothing({
-                target: [xpEvents.userId, xpEvents.sourceType, xpEvents.sourceId],
-              })
+              // Sem alvo (Jornada única, J2b-1): vale com a chave antiga e com a que inclui o
+              // público no J2b-2. A recusa de outro público continua antes do insert.
+              .onConflictDoNothing()
               .returning({
                 sourceType: xpEvents.sourceType,
                 sourceId: xpEvents.sourceId,

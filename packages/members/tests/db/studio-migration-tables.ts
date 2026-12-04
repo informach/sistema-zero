@@ -1,13 +1,14 @@
 /** Sparse adapter fixtures use the actual generated DDL for these independent tables.
  * Full migration/upgrade tests still replay the entire journal, including all foreign keys. */
 export async function studioMigrationTableStatements(tables: readonly string[]) {
-  // A tabela nasce na 0135; a Jornada única (0241 e 0244) acrescenta o dono qualificado e o
-  // CHECK dos dois tipos. As três em ordem, filtradas pelas tabelas pedidas.
+  // A tabela nasce na 0135; a Jornada única acrescenta o dono qualificado e o CHECK dos dois tipos
+  // (0241 e 0244) e a chave com o tipo (0253, J2b-1). Em ordem, filtradas pelas tabelas pedidas.
   const sources = await Promise.all(
     [
       '0135_freezing_madripoor.sql',
       '0241_lesson_fact_subject_kind_expand.sql',
       '0244_lesson_fact_subject_kind_checks.sql',
+      '0253_lesson_fact_subject_keys.sql',
     ].map((file) =>
       Bun.file(
         new URL(`../../src/infrastructure/persistence/drizzle/migrations/${file}`, import.meta.url),

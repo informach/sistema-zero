@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { and, eq } from 'drizzle-orm'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import {
   readLessonCompletion,
   readLessonVideoPosition,
@@ -28,8 +29,8 @@ import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-righ
  *   0243 pela mesma regra do preenchimento.
  * - O preenchimento histórico (0243) classifica fatos antigos pelo vínculo da aula, pelo público
  *   do curso e, no fato órfão, pela conta registrada; e deixa recibo.
- * A prova de adulto e perfil com o MESMO UUID na mesma aula é do contrato (J2b), que troca as
- * chaves; até lá a chave antiga, sem o tipo, continua valendo.
+ * A prova de adulto e perfil com o MESMO UUID na mesma aula é do contrato (J2b-2), que tira as
+ * chaves antigas; com as duas valendo (J2b-1), o outro tipo vira conflito sem misturar.
  */
 describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada única)', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -260,5 +261,49 @@ describe.skipIf(!accessRightsDatabaseUrl)('Fatos de aula por sujeito (Jornada ú
         .from(lessonProgress)
         .where(eq(lessonProgress.lessonId, lessonId)),
     ).toHaveLength(0)
+  })
+
+  test('J2b-1: com as duas chaves, o outro tipo no mesmo UUID e aula é conflito, sem misturar', async () => {
+    const { courseId, lessonId } = await lesson()
+    const uuid = randomUUID()
+    const adult = { userId: uuid, subjectKind: 'adult_account' as const }
+    const profile = { userId: uuid, subjectKind: 'learner_profile' as const }
+    const db = database.connection.db
+    // O erro é capturado pelo `then` (o `expect(...).rejects` do Bun trava com a transação).
+    const caught = (operation: Promise<unknown>) =>
+      operation.then(
+        () => null,
+        (reason: unknown) => reason,
+      )
+
+    await saveLessonVideoPosition(db, profile, lessonId, courseId, 30, now)
+    // A conclusão sem alvo devolve "já existe" em vez de erro, nas duas chaves.
+    expect(await recordLessonCompletion(db, profile, lessonId, courseId, now)).toBe(true)
+    expect(await recordLessonCompletion(db, adult, lessonId, courseId, now)).toBe(false)
+    // O upsert do outro tipo esbarra na chave antiga duas vezes e vira conflito (409).
+    expect(
+      await caught(saveLessonVideoPosition(db, adult, lessonId, courseId, 90, now)),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(await readLessonVideoPosition(db, profile, lessonId)).toBe(30)
+    // Dentro de uma transação, o conflito não aborta a transação de quem chama.
+    await db.transaction(async (tx) => {
+      expect(
+        await caught(saveLessonVideoPosition(tx, adult, lessonId, courseId, 90, now)),
+      ).toBeInstanceOf(LearningConflictError)
+      await saveLessonVideoPosition(tx, profile, lessonId, courseId, 60, now)
+    })
+    expect(await readLessonVideoPosition(db, profile, lessonId)).toBe(60)
+  })
+
+  test('J2b-1: duas primeiras gravações simultâneas do mesmo fato não dão erro', async () => {
+    const { courseId, lessonId } = await lesson()
+    const profile = { userId: randomUUID(), subjectKind: 'learner_profile' as const }
+    const db = database.connection.db
+    await Promise.all(
+      [10, 20, 30, 40].map((seconds) =>
+        saveLessonVideoPosition(db, profile, lessonId, courseId, seconds, now),
+      ),
+    )
+    expect([10, 20, 30, 40]).toContain(await readLessonVideoPosition(db, profile, lessonId))
   })
 })

@@ -11,8 +11,8 @@ import { prepareTestDatabase } from './test-database'
 
 /**
  * A restauração de entregas apagadas (incidente 08/2026), contra Postgres real: o que
- * importa provar é o SQL — `ON CONFLICT (user_id, block_id) DO NOTHING` (nunca
- * sobrescreve a entrega viva), `lesson_id`/`course_id` lidos do BLOCO, o `account_id`
+ * importa provar é o SQL — `ON CONFLICT DO NOTHING` sem alvo, que cobre a
+ * chave antiga e a com o tipo do sujeito (nunca sobrescreve a entrega viva), `lesson_id`/`course_id` lidos do BLOCO, o `account_id`
  * herdado de outra entrega da criança e o dry-run que não escreve.
  */
 
@@ -155,6 +155,10 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     }
     await conn.sql.unsafe(
       'create unique index if not exists studio_submissions_user_block_uq on members.studio_submissions (user_id, block_id)',
+    )
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, que o `ON CONFLICT` usa.
+    await conn.sql.unsafe(
+      'create unique index if not exists studio_submissions_subject_key_uq on members.studio_submissions (subject_kind, user_id, block_id)',
     )
   })
 
