@@ -10,6 +10,7 @@ import {
   type TeamPerson,
   type TeamQueueKey,
   type TeamQueueView,
+  type TeamSettingsView,
   teamAbsenceInputSchema,
   teamAssignmentInputSchema,
   teamAssignmentLookupSchema,
@@ -17,6 +18,7 @@ import {
   teamMemberUpsertSchema,
   teamQueueKeySchema,
   teamQueueUpdateSchema,
+  teamSettingsUpdateSchema,
   withDefaultQueues,
 } from '@sistemazero/core/team-operations'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -226,5 +228,24 @@ export class TeamService {
     if (!previous) return { cleared: false }
     if (itemIsAdminOnly(previous.itemKey, previous.queue)) requireAdmin(actor, PROTECTED_MESSAGE)
     return { cleared: await this.repo.clearAssignment(itemKey) }
+  }
+
+  /** A configuração da equipe: qualquer pessoa da equipe lê (os Indicadores usam a cotação). */
+  async getSettings(_actor: Actor): Promise<TeamSettingsView> {
+    return (
+      (await this.repo.getSettings()) ?? { usdBrlRateCents: null, updatedBy: null, updatedAt: null }
+    )
+  }
+
+  async updateSettings(actor: Actor, input: unknown): Promise<TeamSettingsView> {
+    requireAdmin(actor, 'Só a administração muda a cotação do dólar.')
+    const data = parse(teamSettingsUpdateSchema, input)
+    const settings: TeamSettingsView = {
+      usdBrlRateCents: data.usdBrlRateCents,
+      updatedBy: personOf(actor),
+      updatedAt: this.now().toISOString(),
+    }
+    await this.repo.saveSettings(settings)
+    return settings
   }
 }

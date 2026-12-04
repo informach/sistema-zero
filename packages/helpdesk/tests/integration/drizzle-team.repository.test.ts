@@ -28,7 +28,7 @@ integration('DrizzleTeamRepository', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments`
+    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments, helpdesk.team_settings`
   })
 
   afterAll(async () => {
@@ -148,5 +148,23 @@ integration('DrizzleTeamRepository', () => {
     expect(found.map((a) => a.assignee)).toEqual([HELENA])
     expect(await repository.clearAssignment(itemKey)).toBe(true)
     expect(await repository.getAssignment(itemKey)).toBeNull()
+  })
+
+  it('cotação do dólar: uma linha só, troca no lugar e o banco recusa fora da faixa', async () => {
+    expect(await repository.getSettings()).toBeNull()
+    await repository.saveSettings({ usdBrlRateCents: 540, updatedBy: HELENA, updatedAt: AT })
+    await repository.saveSettings({ usdBrlRateCents: 565, updatedBy: JULIO, updatedAt: AT })
+    expect(await repository.getSettings()).toEqual({
+      usdBrlRateCents: 565,
+      updatedBy: JULIO,
+      updatedAt: AT,
+    })
+    await expect(
+      connection.sql`insert into helpdesk.team_settings (key, usd_brl_rate_cents, updated_by, updated_by_name, updated_at)
+        values ('outra', 540, ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+    await expect(
+      connection.sql`update helpdesk.team_settings set usd_brl_rate_cents = 99`,
+    ).rejects.toThrow()
   })
 })

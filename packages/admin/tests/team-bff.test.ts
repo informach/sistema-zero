@@ -26,6 +26,7 @@ const queue = await import('../src/app/api/team/queues/[key]/route')
 const absence = await import('../src/app/api/team/absences/[id]/route')
 const candidates = await import('../src/app/api/team/candidates/route')
 const lookup = await import('../src/app/api/team/assignments/lookup/route')
+const settings = await import('../src/app/api/team/settings/route')
 
 const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
 const AT = '2026-03-03T13:00:00.000Z'
@@ -85,6 +86,28 @@ describe('filas', () => {
     expect(res.status).toBe(403)
     expect(calls[0]).toMatchObject({ path: '/helpdesk/team/queues/ajuda', method: 'PUT' })
     expect((await res.json()).error.message).toBe('Só a administração configura as filas.')
+  })
+})
+
+describe('cotação do dólar', () => {
+  test('lê e salva pelo contrato; campo a mais vira 502', async () => {
+    calls.length = 0
+    replies = [
+      { status: 200, body: { usdBrlRateCents: 540, updatedBy: JULIO, updatedAt: AT } },
+      { status: 200, body: { usdBrlRateCents: 540, updatedBy: JULIO, updatedAt: AT, extra: 1 } },
+    ]
+    expect((await settings.GET()).status).toBe(200)
+    const saved = await settings.PUT(
+      new Request('http://admin.test/api/team/settings', {
+        method: 'PUT',
+        body: JSON.stringify({ usdBrlRateCents: 540 }),
+      }),
+    )
+    expect(saved.status).toBe(502)
+    expect(calls.map((call) => [call.path, call.method, call.body])).toEqual([
+      ['/helpdesk/team/settings', 'GET', undefined],
+      ['/helpdesk/team/settings', 'PUT', { usdBrlRateCents: 540 }],
+    ])
   })
 })
 

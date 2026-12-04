@@ -58,4 +58,10 @@ export function teamRoutes(deps: TeamRoutesDeps) {
       ({ headers, body }) => deps.team.clearAssignment(resolveActor(headers), body),
       { body: t.Unknown() },
     )
+    .get('/helpdesk/team/settings', ({ headers }) => deps.team.getSettings(resolveActor(headers)))
+    .put(
+      '/helpdesk/team/settings',
+      ({ headers, body }) => deps.team.updateSettings(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
 }

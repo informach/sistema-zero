@@ -3,6 +3,7 @@ import type {
   TeamAssignmentView,
   TeamMemberView,
   TeamQueueView,
+  TeamSettingsView,
 } from '@sistemazero/core/team-operations'
 import type { TeamRepository } from '../../src/domain/ports/team-repository.port'
 
@@ -12,6 +13,7 @@ export class InMemoryTeamRepository implements TeamRepository {
   readonly queues = new Map<string, TeamQueueView>()
   readonly absences = new Map<string, TeamAbsenceView>()
   readonly assignments = new Map<string, TeamAssignmentView>()
+  settings: TeamSettingsView | null = null
 
   async listMembers(): Promise<TeamMemberView[]> {
     return [...this.members.values()]
@@ -68,5 +70,13 @@ export class InMemoryTeamRepository implements TeamRepository {
 
   async clearAssignment(itemKey: string): Promise<boolean> {
     return this.assignments.delete(itemKey)
+  }
+
+  async getSettings(): Promise<TeamSettingsView | null> {
+    return this.settings ? structuredClone(this.settings) : null
+  }
+
+  async saveSettings(settings: TeamSettingsView): Promise<void> {
+    this.settings = structuredClone(settings)
   }
 }

@@ -34,7 +34,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
 | 11 | Aba Saúde do curso | members, admin | publicado |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
-| 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
+| 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | publicado |
 | 14 | Revisão da semana | helpdesk, admin | pendente |
 | 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | pendente |
 | 16 | Papel Professor | core, auth, gateway, members, admin | pendente |
@@ -54,7 +54,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
-| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
+| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13); próximos livres nos Lotes 14 e 15 |
 | Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
@@ -670,3 +670,95 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`payments/tests/db/business-metrics.test.ts`) e os tipos do funil, do
 gateway, do member-shell, do Família e do admin.
+
+### Lote 13: Indicadores
+
+O que entrou:
+- Core:
+  - `@sistemazero/core/learning-indicators`: o contrato estrito das leituras de aprendizagem, o
+    piso de 10 pessoas e os rótulos das etapas das atividades;
+  - em `team-operations`, a cotação do dólar da equipe (centavos de real por US$ 1, de R$ 1 a
+    R$ 50) e a conversão de micro-US$ em reais.
+- Members, `GET /members/admin/indicators/learning` (sessão própria da equipe, como a
+  Publicação), com período de até 366 dias:
+  - ativação dos pais em 7 dias. Pai novo é o adulto cujo primeiro acesso a curso da Família
+    (`granted_at`, sem os revogados) começou no período e já passou dos 7 dias. Ele começou se
+    abriu ou concluiu uma aula de curso da Família nesses 7 dias. A taxa é do grupo e aparece com
+    10 pais novos;
+  - minutos de uso da área da criança nas 8 semanas mais recentes. A semana com menos de 10
+    crianças ativas não mostra nem as crianças nem os minutos;
+  - crianças por nível da Jornada e tentativas das atividades por etapa;
+  - nota média dos cursos com 10 avaliações ou mais;
+  - em cada curso com 10 alunos ou mais, a aula com a maior queda. Aula com menos de 10
+    conclusões entra pelo teto e a queda vem como mínimo garantido ("pelo menos");
+  - os assuntos da triagem das dúvidas com mais perguntas no período.
+- Contas de teste fora de todas as leituras:
+  - a lista vai pelo BFF em `excludeAccountIds`;
+  - as marcadas só pelo e-mail são procuradas no Auth;
+  - nas tabelas por pessoa (aula, nota, dúvida), os perfis de criança da conta de teste também
+    saem, pelos elos perfil → conta que o Members já guarda;
+  - sem conferir a lista inteira (ou com mais de 200 contas), a leitura não sai.
+- Helpdesk, migration `0024_team_settings`: a configuração da equipe (uma linha) com a cotação
+  do dólar. `GET /helpdesk/team/settings` para a equipe e `PUT` para a administração. O Gateway
+  ganhou as duas rotas em `team-operations-routes.ts` e a leitura do Members em
+  `editorial-routes.ts`.
+- Admin:
+  - Equipe e filas ganhou o bloco "Cotação do dólar";
+  - BFF `/api/admin/indicators/learning` e `/api/team/settings`;
+  - menu "Indicadores" no grupo do dia a dia;
+  - tela `/admin/indicadores` em três abas, cada cartão uma pergunta com a resposta, a
+    referência, o estado escrito, a lista que forma o número e "Como ler".
+- As abas da tela:
+  - Negócio: famílias ativas e receita mensal equivalente por plano, coorte (gráfico com tabela),
+    saídas por motivo e por quem cancelou, cobranças, avulso que vira assinatura e compras por
+    origem. Avisa quando o catálogo não respondeu e quantas contas de teste ficaram fora;
+  - Aprendizagem: ativação contra 60%, uso semanal (gráfico com tabela), níveis da Jornada
+    (gráfico com tabela), etapas das atividades, notas, maior queda (com link para a aba Saúde do
+    curso) e assuntos das dúvidas;
+  - Operação: itens esperando e vencidos por fila da Caixa, contra zero vencidos, e o custo de IA
+    por família no mês até hoje contra R$ 6 e contra a receita por família (zero prejuízo).
+- O custo de IA por família:
+  - conta só o que a chave do Sistema Zero pagou no Estúdio, sem o uso da equipe;
+  - converte pela cotação de Equipe e filas e divide pelas famílias ativas;
+  - sem cotação, mostra só o valor em dólar e manda configurar;
+  - sem a leitura de custos do Estúdio, diz que não há dado em vez de mostrar zero.
+- Gráficos em Recharts no padrão do dataviz: uma série, um eixo, ponta arredondada, dica ao
+  passar o mouse e a tabela com os mesmos números logo abaixo.
+
+Limites:
+- Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora do custo por
+  família.
+- O cartão das horas da equipe entra no Lote 15.
+- A ativação dos pais lê os direitos antigos (`entitlements`). Os acessos novos por fonte (P1-03)
+  entram quando os adultos migrarem.
+
+Revisão (`code-review` high): 6 achados importantes e 3 menores, todos corrigidos.
+- A taxa de ativação não some quando menos de 10 pais começaram: ela é do grupo e aparece com
+  10 pais novos.
+- Quem entrou há menos de 7 dias fica fora da conta até completar os 7 dias.
+- As contas de teste saem também das conclusões por aula, de quem começou cada curso, das notas
+  e dos assuntos das dúvidas, com os perfis de criança delas.
+- As contas de teste marcadas só pelo e-mail são procuradas no Auth.
+- O primeiro acesso usa `granted_at` e deixa de fora o acesso revogado.
+- A maior queda aparece mesmo quando a aula seguinte tem menos de 10 conclusões ("pelo menos",
+  arredondado para baixo).
+- Mais de 200 contas de teste recusa a leitura em vez de cortar a lista calada.
+- Sem a leitura de custos do Estúdio, o cartão diz que não há dado.
+- A linha dos assuntos usa o id do grupo.
+
+Provas na máquina:
+- Members:
+  - `lesson-questions-routes` 4/4;
+  - `learning-indicators` 2/2.
+- Helpdesk: `integration/team.test.ts` 16/16.
+- Gateway: `editorial-routes-config` 7/7, `team-operations-routes-config` 2/2.
+- Admin:
+  - `indicators-logic` 9/9, `indicators-bff` 6/6, `indicadores-ui` 6/6;
+  - `equipe-client` 10/10, `team-bff` 9/9, `nav` 18/18.
+- Core:
+  - `learning-indicators` 2/2, `team-operations` 18/18;
+  - typecheck limpo.
+
+Ficam com o CI: SQL real (`members/tests/db/learning-indicators.test.ts`,
+`helpdesk/tests/integration/drizzle-team.repository.test.ts`) e os tipos do Members, do Helpdesk,
+do Gateway e do admin.

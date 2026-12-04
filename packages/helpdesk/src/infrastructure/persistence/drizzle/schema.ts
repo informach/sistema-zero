@@ -1,5 +1,7 @@
 import {
   MAX_TEAM_QUEUE_DEADLINE_HOURS,
+  MAX_USD_BRL_RATE_CENTS,
+  MIN_USD_BRL_RATE_CENTS,
   TEAM_QUEUE_KEYS,
   type TeamQueueKey,
 } from '@sistemazero/core/team-operations'
@@ -826,8 +828,28 @@ export const teamItemAssignments = helpdesk.table(
   ],
 )
 
+/** A configuração da equipe (uma linha só): a cotação do dólar dos custos (Lote 13). */
+export const teamSettings = helpdesk.table(
+  'team_settings',
+  {
+    key: text('key').primaryKey(),
+    usdBrlRateCents: integer('usd_brl_rate_cents').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_settings_key_ck', sql`${t.key} = 'equipe'`),
+    check(
+      'team_settings_rate_ck',
+      sql`${t.usdBrlRateCents} between ${sql.raw(String(MIN_USD_BRL_RATE_CENTS))} and ${sql.raw(String(MAX_USD_BRL_RATE_CENTS))}`,
+    ),
+  ],
+)
+
 export const schema = {
   teamMembers,
+  teamSettings,
   teamQueues,
   teamAbsences,
   teamItemAssignments,

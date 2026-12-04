@@ -3,6 +3,7 @@ import type {
   TeamAssignmentView,
   TeamMemberView,
   TeamQueueView,
+  TeamSettingsView,
 } from '@sistemazero/core/team-operations'
 
 /**
@@ -26,4 +27,7 @@ export interface TeamRepository {
   /** Um item tem no máximo uma pessoa: gravar de novo troca quem recebeu. */
   saveAssignment(assignment: TeamAssignmentView): Promise<void>
   clearAssignment(itemKey: string): Promise<boolean>
+  /** A configuração da equipe (`null` enquanto ninguém configurou). */
+  getSettings(): Promise<TeamSettingsView | null>
+  saveSettings(settings: TeamSettingsView): Promise<void>
 }

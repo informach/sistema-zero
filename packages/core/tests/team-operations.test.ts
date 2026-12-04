@@ -255,3 +255,14 @@ describe('contratos', () => {
     expect(teamAssignmentInputSchema.safeParse({ ...ok, queue: 'outra' }).success).toBe(false)
   })
 })
+
+describe('cotação do dólar da equipe', () => {
+  test('centavos inteiros entre R$ 1 e R$ 50; micro-US$ viram reais', async () => {
+    const { microUsdToBrl, teamSettingsUpdateSchema } = await import('../src/team-operations')
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 540 }).success).toBe(true)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 99 }).success).toBe(false)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 5.4 }).success).toBe(false)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 540, x: 1 }).success).toBe(false)
+    expect(microUsdToBrl(2_000_000, 540)).toBeCloseTo(10.8)
+  })
+})

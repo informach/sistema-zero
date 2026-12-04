@@ -305,3 +305,32 @@ describe('"Passar para"', () => {
     ).toBe(400)
   })
 })
+
+describe('cotação do dólar dos custos', () => {
+  test('nasce vazia; só a administração muda; a equipe lê; fora da faixa é recusada', async () => {
+    const { app } = buildTestApp()
+    expect(await json(await request(app, 'GET', '/helpdesk/team/settings'))).toEqual({
+      usdBrlRateCents: null,
+      updatedBy: null,
+      updatedAt: null,
+    })
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/settings', {
+          body: { usdBrlRateCents: 540 },
+        })
+      ).status,
+    ).toBe(403)
+    const saved = await request(app, 'PUT', '/helpdesk/team/settings', {
+      headers: admin(),
+      body: { usdBrlRateCents: 540 },
+    })
+    expect(saved.status).toBe(200)
+    const read = await json(await request(app, 'GET', '/helpdesk/team/settings'))
+    expect(read).toMatchObject({ usdBrlRateCents: 540, updatedBy: { userId: ADMIN_ID } })
+    for (const body of [{ usdBrlRateCents: 99 }, { usdBrlRateCents: 5.4 }, { rate: 540 }])
+      expect(
+        (await request(app, 'PUT', '/helpdesk/team/settings', { headers: admin(), body })).status,
+      ).toBe(400)
+  })
+})

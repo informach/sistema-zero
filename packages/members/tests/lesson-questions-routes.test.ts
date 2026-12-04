@@ -4,6 +4,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { CourseHealthService } from '../src/application/editorial/course-health.service'
 import { EditorialService } from '../src/application/editorial/editorial.service'
+import { LearningIndicatorsService } from '../src/application/editorial/learning-indicators.service'
 import { LessonQuestionService } from '../src/application/editorial/lesson-question.service'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { lessonQuestionRoutes } from '../src/interfaces/http/routes/lesson-questions.routes'
@@ -34,8 +35,22 @@ const team = (role: string, extra: Record<string, string> = {}): Record<string, 
   ...extra,
 })
 
+function indicators(from: Date, to: Date) {
+  return {
+    window: { from: from.toISOString(), to: to.toISOString() },
+    parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
+    weeklyUsage: [],
+    journeyLevels: [],
+    activitySteps: [],
+    courseRatings: [],
+    biggestDrops: [],
+    questionTopics: [],
+  }
+}
+
 function app() {
   const repository = new InMemoryLessonQuestionRepository()
+  const windows: { from: string; to: string; excludeAccountIds: readonly string[] }[] = []
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
@@ -51,6 +66,15 @@ function app() {
           repository,
           new EditorialService(new InMemoryEditorialRepository()),
         ),
+        indicators: new LearningIndicatorsService(
+          {
+            read: async ({ from, to, excludeAccountIds }) => {
+              windows.push({ from: from.toISOString(), to: to.toISOString(), excludeAccountIds })
+              return indicators(from, to)
+            },
+          },
+          () => new Date('2026-12-04T12:00:00.000Z'),
+        ),
         internalToken: token,
         requireAdminEnabled: true,
       }),
@@ -63,7 +87,7 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { call, repository }
+  return { call, repository, windows }
 }
 
 describe('rotas da triagem das dúvidas', () => {
@@ -137,5 +161,56 @@ describe('rotas da triagem das dúvidas', () => {
     expect(
       (await call('GET', `/members/admin/course-health/${KNOWN_COURSE}`, team('user'))).status,
     ).toBe(403)
+  })
+
+  test('os indicadores de aprendizagem: a equipe lê com período; período errado é 400', async () => {
+    const { call, windows } = app()
+    const ok = await call('GET', '/members/admin/indicators/learning', team('staff'))
+    expect(ok.status).toBe(200)
+    expect(
+      ((await ok.json()) as { parentActivation: { rate: number } }).parentActivation.rate,
+    ).toBe(0.6)
+    expect(windows[0]).toEqual({
+      from: '2026-11-04T12:00:00.000Z',
+      to: '2026-12-04T12:00:00.000Z',
+      excludeAccountIds: [],
+    })
+    const chosen = await call(
+      'GET',
+      '/members/admin/indicators/learning?from=2026-10-01T03:00:00.000Z&to=2026-11-01T03:00:00.000Z',
+      team('staff'),
+    )
+    expect(chosen.status).toBe(200)
+    expect(windows[1]?.from).toBe('2026-10-01T03:00:00.000Z')
+    const backwards = await call(
+      'GET',
+      '/members/admin/indicators/learning?from=2026-11-01T03:00:00.000Z&to=2026-10-01T03:00:00.000Z',
+      team('staff'),
+    )
+    expect(backwards.status).toBe(400)
+    const tooLong = await call(
+      'GET',
+      '/members/admin/indicators/learning?from=2024-01-01T03:00:00.000Z&to=2026-01-01T03:00:00.000Z',
+      team('staff'),
+    )
+    expect(tooLong.status).toBe(400)
+    const testAccount = randomUUID()
+    const excluded = await call(
+      'GET',
+      `/members/admin/indicators/learning?excludeAccountIds=${testAccount},${testAccount.toUpperCase()}`,
+      team('staff'),
+    )
+    expect(excluded.status).toBe(200)
+    expect(windows.at(-1)?.excludeAccountIds).toEqual([testAccount])
+    expect(
+      (
+        await call(
+          'GET',
+          '/members/admin/indicators/learning?excludeAccountIds=nao-e-conta',
+          team('staff'),
+        )
+      ).status,
+    ).toBe(400)
+    expect((await call('GET', '/members/admin/indicators/learning', team('user'))).status).toBe(403)
   })
 })

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  ChartColumn,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -98,6 +99,12 @@ export const NAV_GROUPS: NavGroup[] = [
           '/admin/duvidas',
         ],
         badgeKey: 'caixa',
+      },
+      {
+        // Estamos indo bem? Negócio, Aprendizagem e Operação, cada cartão uma pergunta.
+        label: 'Indicadores',
+        href: '/admin/indicadores',
+        icon: ChartColumn,
       },
     ],
   },

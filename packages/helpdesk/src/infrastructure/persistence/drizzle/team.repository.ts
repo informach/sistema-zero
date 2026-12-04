@@ -4,12 +4,15 @@ import type {
   TeamMemberView,
   TeamPerson,
   TeamQueueView,
+  TeamSettingsView,
 } from '@sistemazero/core/team-operations'
 import { TEAM_QUEUE_LABELS } from '@sistemazero/core/team-operations'
 import { eq, gte, inArray } from 'drizzle-orm'
 import type { TeamRepository } from '../../../domain/ports/team-repository.port'
 import type { Database } from './db'
-import { teamAbsences, teamItemAssignments, teamMembers, teamQueues } from './schema'
+import { teamAbsences, teamItemAssignments, teamMembers, teamQueues, teamSettings } from './schema'
+
+const SETTINGS_KEY = 'equipe'
 
 function person(userId: string | null, name: string | null): TeamPerson | null {
   return userId && name ? { userId, name } : null
@@ -186,5 +189,34 @@ export class DrizzleTeamRepository implements TeamRepository {
       .where(eq(teamItemAssignments.itemKey, itemKey))
       .returning({ itemKey: teamItemAssignments.itemKey })
     return removed.length > 0
+  }
+
+  async getSettings(): Promise<TeamSettingsView | null> {
+    const [row] = await this.db
+      .select()
+      .from(teamSettings)
+      .where(eq(teamSettings.key, SETTINGS_KEY))
+      .limit(1)
+    if (!row) return null
+    return {
+      usdBrlRateCents: row.usdBrlRateCents,
+      updatedBy: { userId: row.updatedBy, name: row.updatedByName },
+      updatedAt: row.updatedAt.toISOString(),
+    }
+  }
+
+  async saveSettings(settings: TeamSettingsView): Promise<void> {
+    if (settings.usdBrlRateCents === null || !settings.updatedBy || !settings.updatedAt)
+      throw new Error('Configuração sem cotação ou sem autoria')
+    const set = {
+      usdBrlRateCents: settings.usdBrlRateCents,
+      updatedBy: settings.updatedBy.userId,
+      updatedByName: settings.updatedBy.name,
+      updatedAt: new Date(settings.updatedAt),
+    }
+    await this.db
+      .insert(teamSettings)
+      .values({ key: SETTINGS_KEY, ...set })
+      .onConflictDoUpdate({ target: teamSettings.key, set })
   }
 }

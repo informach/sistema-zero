@@ -21,6 +21,8 @@ test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar
     ['POST', 'assignments/lookup', TEAM, false],
     ['PUT', 'assignments', TEAM, true],
     ['POST', 'assignments/clear', TEAM, true],
+    ['GET', 'settings', TEAM, false],
+    ['PUT', 'settings', ADMIN, true],
   ] as const) {
     const route = registry.resolve(method, `/helpdesk/team/${path}`, 'v1')?.route
     expect([path, route?.id.startsWith('helpdesk-team-')]).toEqual([path, true])
@@ -38,7 +40,11 @@ test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar
 
 test('a criança nunca alcança a operação da equipe', () => {
   const sessionId = crypto.randomUUID()
-  for (const path of ['/helpdesk/team/queues', '/helpdesk/team/absences']) {
+  for (const path of [
+    '/helpdesk/team/queues',
+    '/helpdesk/team/absences',
+    '/helpdesk/team/settings',
+  ]) {
     expect(
       kidsMayAccess(
         { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },

@@ -104,3 +104,10 @@ test('Saúde do curso: só leitura, da equipe', () => {
   expect(route?.authorize?.roles).toEqual(TEAM)
   expect(registry.resolve('POST', `/members/admin/course-health/${ID}`, 'v1')).toBeUndefined()
 })
+
+test('Indicadores de aprendizagem: só leitura, da equipe', () => {
+  const route = registry.resolve('GET', '/members/admin/indicators/learning', 'v1')?.route
+  expect(route?.id).toBe('members-editorial-learning-indicators')
+  expect(route?.authorize?.roles).toEqual(TEAM)
+  expect(registry.resolve('POST', '/members/admin/indicators/learning', 'v1')).toBeUndefined()
+})

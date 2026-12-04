@@ -48,7 +48,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
 
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
-      ['Hoje', 'Caixa'],
+      ['Hoje', 'Caixa', 'Indicadores'],
       ['Famílias'],
       [
         'Publicação',

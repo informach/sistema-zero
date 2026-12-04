@@ -26,6 +26,9 @@ export function teamOperationsGatewayRoutes(transforms: Route['transforms']): Ro
     ['assignments-lookup', 'POST', 'assignments/lookup', team, 240, 100_000],
     ['assignment-save', 'PUT', 'assignments', team, 60, 4_096],
     ['assignment-clear', 'POST', 'assignments/clear', team, 60, 4_096],
+    // A cotação do dólar dos custos (Lote 13): a equipe lê, a administração muda.
+    ['settings-read', 'GET', 'settings', team, 120, 0],
+    ['settings-update', 'PUT', 'settings', admin, 30, 1_024],
   ]
   return routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => {
     const write = method !== 'GET' && id !== 'assignments-lookup'

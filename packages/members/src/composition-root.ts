@@ -1617,6 +1617,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     lessonQuestions: {
       health: new CourseHealthService(courseHealth, clock),
+      indicators: new LearningIndicatorsService(new DrizzleLearningIndicatorsRepository(db), clock),
       questions: new LessonQuestionService(
         new DrizzleLessonQuestionRepository(db, clock),
         editorial,
@@ -2219,6 +2220,7 @@ import { createAdminLearningHistory } from './admin-learning-history.composition
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
+import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
@@ -2245,6 +2247,7 @@ import {
 } from './infrastructure/persistence/drizzle/editorial.repository'
 import { DrizzleEditorialTrackRepository } from './infrastructure/persistence/drizzle/editorial-track.repository'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/drizzle/learning-section-facts.reader'

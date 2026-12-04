@@ -6,6 +6,7 @@ import {
   teamAssignmentViewSchema,
   teamMemberViewSchema,
   teamQueueViewSchema,
+  teamSettingsViewSchema,
 } from '@sistemazero/core/team-operations'
 import { z } from 'zod'
 import type { Paginated, UserView } from '@/lib/types'
@@ -68,6 +69,18 @@ export function saveTeamQueue(key: string, body: unknown) {
   return project(
     gatewayFetch(`/helpdesk/team/queues/${key}`, { method: 'PUT', body }),
     teamQueueViewSchema,
+  )
+}
+
+/** A cotação do dólar dos custos (Lote 13): a equipe lê, a administração muda. */
+export function getTeamSettings() {
+  return project(gatewayFetch('/helpdesk/team/settings'), teamSettingsViewSchema)
+}
+
+export function saveTeamSettings(body: unknown) {
+  return project(
+    gatewayFetch('/helpdesk/team/settings', { method: 'PUT', body }),
+    teamSettingsViewSchema,
   )
 }
 

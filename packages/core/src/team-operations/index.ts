@@ -347,3 +347,35 @@ export function withDefaultQueues(saved: readonly TeamQueueView[]): TeamQueueVie
       },
   )
 }
+
+// ── Configuração da equipe (melhoria do admin, Lote 13) ──────────────────────
+
+/**
+ * A cotação do dólar (centavos de real por US$ 1) que converte o custo de uso, guardado em
+ * micro-US$, em reais nos Indicadores. Quem muda é a administração, em Equipe e filas.
+ */
+export const MIN_USD_BRL_RATE_CENTS = 100
+export const MAX_USD_BRL_RATE_CENTS = 5_000
+const usdBrlRateCents = z
+  .number()
+  .int('Use centavos inteiros.')
+  .min(MIN_USD_BRL_RATE_CENTS, 'A cotação vai de R$ 1,00 a R$ 50,00.')
+  .max(MAX_USD_BRL_RATE_CENTS, 'A cotação vai de R$ 1,00 a R$ 50,00.')
+
+export const teamSettingsViewSchema = z
+  .object({
+    /** `null` enquanto ninguém configurou: o custo em reais não aparece. */
+    usdBrlRateCents: usdBrlRateCents.nullable(),
+    updatedBy: teamPersonSchema.nullable(),
+    updatedAt: z.string().datetime().nullable(),
+  })
+  .strict()
+export type TeamSettingsView = z.infer<typeof teamSettingsViewSchema>
+
+export const teamSettingsUpdateSchema = z.object({ usdBrlRateCents }).strict()
+export type TeamSettingsUpdate = z.infer<typeof teamSettingsUpdateSchema>
+
+/** Micro-US$ em reais pela cotação (centavos por US$ 1). */
+export function microUsdToBrl(microUsd: number, rateCents: number): number {
+  return (microUsd / 1_000_000) * (rateCents / 100)
+}
