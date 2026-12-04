@@ -38,9 +38,15 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
  * Adult receipt and deletion-fence tables are locked first instead. Purge takes its receipt-table
  * barrier before account/data locks; neither direction can cross capture or resurrect an adult.
  */
-export async function lockAdultJourneyCaptureSources(tx: Transaction): Promise<void> {
+export async function lockAdultJourneyCaptureSources(
+  tx: Transaction,
+  options: { nowait?: boolean } = {},
+): Promise<void> {
+  // `nowait`: dentro da cerca da publicação da Jornada (J3), que nunca espera segurando travas.
   await tx.execute(
-    sql`lock table ${adultRemovalPeerReceipts}, ${accountDeletionFences}, ${xpEvents}, ${courses}, ${entitlements}, ${adultProfiles}, ${masteryAwards}, ${masterySubmissions}, ${masteryReviews} in share mode`,
+    options.nowait
+      ? sql`lock table ${adultRemovalPeerReceipts}, ${accountDeletionFences}, ${xpEvents}, ${courses}, ${entitlements}, ${adultProfiles}, ${masteryAwards}, ${masterySubmissions}, ${masteryReviews} in share mode nowait`
+      : sql`lock table ${adultRemovalPeerReceipts}, ${accountDeletionFences}, ${xpEvents}, ${courses}, ${entitlements}, ${adultProfiles}, ${masteryAwards}, ${masterySubmissions}, ${masteryReviews} in share mode`,
   )
 }
 

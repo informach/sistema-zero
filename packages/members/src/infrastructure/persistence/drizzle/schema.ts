@@ -81,6 +81,7 @@ import type {
   AdultCreatorCapability,
   AdultJourneyPolicy,
   CreatorCapability,
+  CreatorJourneyCurriculum,
   CreatorMasteryId,
   CreatorMasteryLevel,
   JourneyCourseTier,
@@ -7125,3 +7126,75 @@ export const subjectKindBackfillReceipts = members.table('subject_kind_backfill_
   byOrphanDefault: bigint('by_orphan_default', { mode: 'number' }).notNull().default(0),
   recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+/**
+ * Jornada única (J3): a fonte única do currículo da Jornada do Criador, com os cursos canônicos.
+ * Cada currículo novo publicado vira uma revisão; revisão publicada não muda. A publicação vem da
+ * Jornada Kids (preparação e captura da coorte), e a política de cada público guarda só uma cópia
+ * derivada, não editável, do currículo da revisão.
+ */
+export const creatorJourneyCurriculumRevisions = members.table(
+  'creator_journey_curriculum_revisions',
+  {
+    version: integer('version').primaryKey(),
+    previousVersion: integer('previous_version'),
+    curriculum: jsonb('curriculum').$type<CreatorJourneyCurriculum>().notNull(),
+    /** sha256 do `curriculum::text` normalizado pelo PostgreSQL (calculado sempre no banco). */
+    curriculumHash: text('curriculum_hash').notNull(),
+    /**
+     * Versão da política Kids que publicou o currículo (a revisão Kids guarda autor e motivo). Sem
+     * chave estrangeira: a revisão Kids tem o próprio ciclo (limpezas de teste, reprocessamento).
+     */
+    kidsPolicyVersion: integer('kids_policy_version').notNull(),
+    source: text('source').$type<'backfill' | 'kids_publication'>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'creator_journey_curriculum_revisions_version_check',
+      sql`(${t.version} = 1 and ${t.previousVersion} is null) or (${t.version} > 1 and ${t.previousVersion} = ${t.version} - 1)`,
+    ),
+    check(
+      'creator_journey_curriculum_revisions_hash_check',
+      sql`${t.curriculumHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'creator_journey_curriculum_revisions_source_check',
+      sql`${t.source} in ('backfill', 'kids_publication')`,
+    ),
+  ],
+)
+
+/**
+ * Jornada única (J3): recibo de cada tentativa de levar a revisão do currículo à Jornada adulta,
+ * na mesma transação da publicação. Até a conversão do histórico (J5) o adulto estuda as cópias
+ * `-adulto`: o currículo adulto é a revisão traduzida pelas equivalências provadas. Faltando prova
+ * para algum curso, a Jornada adulta fica como está e o recibo lista o que falta. Sem política
+ * adulta ainda, também fica pendente: as regras vêm do seed. Recibo gravado não muda (0247).
+ */
+export const creatorJourneyAdultSyncs = members.table(
+  'creator_journey_adult_syncs',
+  {
+    id: uuid('id').primaryKey(),
+    curriculumVersion: integer('curriculum_version')
+      .notNull()
+      .references(() => creatorJourneyCurriculumRevisions.version, { onDelete: 'restrict' }),
+    outcome: text('outcome')
+      .$type<'synced' | 'unchanged' | 'pending_equivalence' | 'pending_adult_policy'>()
+      .notNull(),
+    adultPolicyVersion: integer('adult_policy_version'),
+    missingCourseIds: jsonb('missing_course_ids').$type<string[]>().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('creator_journey_adult_syncs_curriculum_idx').on(t.curriculumVersion, t.createdAt),
+    check(
+      'creator_journey_adult_syncs_outcome_check',
+      sql`${t.outcome} in ('synced', 'unchanged', 'pending_equivalence', 'pending_adult_policy')`,
+    ),
+    check(
+      'creator_journey_adult_syncs_version_check',
+      sql`(${t.outcome} in ('synced', 'unchanged')) = (${t.adultPolicyVersion} is not null)`,
+    ),
+  ],
+)

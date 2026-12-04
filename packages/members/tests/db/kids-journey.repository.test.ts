@@ -2,12 +2,17 @@ import { afterAll, beforeAll, beforeEach, test as bunTest, describe, expect } fr
 import { randomUUID } from 'node:crypto'
 import {
   creatorJourneyCourseIds,
+  EMPTY_ADULT_JOURNEY_POLICY,
   initialKidsJourneyPolicy,
   type KidsJourneyPolicy,
   pauseKidsJourneyPolicy,
   resolveKidsJourneyCourseLock,
 } from '@sistemazero/core/journey'
 import { creatorCurriculumFixture } from '../../../core/tests/fixtures/creator-curriculum'
+import {
+  curriculumCourseIds,
+  translateCreatorCurriculum,
+} from '../../src/domain/journey-unification/curriculum-translation'
 import {
   KidsJourneyCatalogBusyError,
   KidsJourneyUnavailableError,
@@ -626,6 +631,132 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     const [receipt] =
       await conn.sql`select policy_version from members.creator_journey_course_grants where user_id=${subject.userId} and course_id=${extraId} and audience='kids'`
     expect(receipt?.policy_version).toBe(1)
+  })
+
+  test('J3: a publicação grava a fonte única e leva a revisão traduzida à Jornada adulta', async () => {
+    // Cursos novos a cada execução: as equivalências são imutáveis e não podem vazar para outras
+    // provas que publicam a fixture com os IDs fixos. Tudo é conferido por diferença, e no fim só
+    // o que esta prova gravou sai (a política adulta volta como estava).
+    const fixture = creatorCurriculumFixture()
+    const fresh = translateCreatorCurriculum(
+      fixture,
+      new Map(curriculumCourseIds(fixture).map((id) => [id, randomUUID()])),
+    )
+    if (!fresh.ok) throw new Error('Fixture sem tradução')
+    const curriculum = fresh.curriculum
+    const canonical = curriculumCourseIds(curriculum)
+    const course = (id: string, audience: 'kids' | 'adult') => ({
+      id,
+      slug: `j3-${id}`,
+      title: 'Curso da Jornada',
+      status: 'draft' as const,
+      audience,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+    await conn.db.insert(courses).values(canonical.map((id) => course(id, 'kids')))
+    const [{ max: before } = { max: 0 }] = await conn.sql<{ max: number }[]>`
+      select coalesce(max(version), 0)::int as max from members.creator_journey_curriculum_revisions`
+    const [originalAdult] = await conn.sql<{ version: number; policy: unknown }[]>`
+      select version, policy from members.adult_journey_policy where id = 'adult'`
+    if (!originalAdult)
+      await conn.sql`insert into members.adult_journey_policy (id, version, policy, updated_at)
+        values ('adult', 1, ${JSON.stringify(EMPTY_ADULT_JOURNEY_POLICY)}::jsonb, now())`
+    const adultBefore = originalAdult?.version ?? 1
+    const latestSync = async () => {
+      const [row] = await conn.sql<
+        {
+          outcome: string
+          missing: string[]
+          adult_policy_version: number | null
+          version: number
+        }[]
+      >`select s.outcome, s.missing_course_ids as missing, s.adult_policy_version, s.curriculum_version as version
+        from members.creator_journey_adult_syncs s where s.curriculum_version > ${before}
+        order by s.created_at desc, s.id limit 1`
+      return row
+    }
+    const latestRevision = async () => {
+      const [row] = await conn.sql<{ version: number; curriculum: unknown; source: string }[]>`
+        select version, curriculum, source from members.creator_journey_curriculum_revisions
+        order by version desc limit 1`
+      return row
+    }
+    const copies = new Map(canonical.map((id) => [id, randomUUID()]))
+    try {
+      // Sem equivalências: a fonte única recebe a revisão; a Jornada adulta fica como está.
+      const first = await publish(
+        await baseline(await prepare(1, { ...initialKidsJourneyPolicy(), curriculum })),
+      )
+      expect(first?.version).toBe(2)
+      const revision = await latestRevision()
+      expect(revision?.version).toBe(before + 1)
+      expect(revision?.source).toBe('kids_publication')
+      expect(revision?.curriculum).toEqual(JSON.parse(JSON.stringify(curriculum)))
+      const pending = await latestSync()
+      expect(pending?.outcome).toBe('pending_equivalence')
+      expect([...(pending?.missing ?? [])].sort()).toEqual(canonical)
+      const [unchangedAdult] = await conn.sql<{ version: number }[]>`
+        select version from members.adult_journey_policy where id = 'adult'`
+      expect(unchangedAdult?.version).toBe(adultBefore)
+      // A revisão gravada não muda (0247).
+      expect(
+        await conn.sql`update members.creator_journey_curriculum_revisions set source = 'backfill'`.then(
+          () => 'mudou',
+          () => 'recusou',
+        ),
+      ).toBe('recusou')
+
+      // Com a prova de cada curso (cópias adultas gravadas): nova revisão e o currículo traduzido
+      // na Jornada adulta, com a versão seguinte.
+      await conn.db.insert(courses).values([...copies.values()].map((id) => course(id, 'adult')))
+      for (const [canonicalId, copyId] of copies)
+        await conn.sql`insert into members.course_equivalences
+          (legacy_course_id, canonical_course_id, source, proof, proof_hash, recorded_by)
+          values (${copyId}, ${canonicalId}, 'content_mirror', '{}'::jsonb, ${'a'.repeat(64)}, 'prova J3')`
+      const renamed = {
+        ...curriculum,
+        stages: curriculum.stages.map((stage, index) =>
+          index === 0 ? { ...stage, title: 'Primeira fase' } : stage,
+        ),
+      }
+      const second = await publish(
+        await baseline(await prepare(2, { ...initialKidsJourneyPolicy(), curriculum: renamed })),
+      )
+      expect(second?.version).toBe(3)
+      expect((await latestRevision())?.version).toBe(before + 2)
+      const synced = await latestSync()
+      expect(synced?.outcome).toBe('synced')
+      expect(synced?.adult_policy_version).toBe(adultBefore + 1)
+      const [adult] = await conn.sql<{ version: number; policy: { curriculum: unknown } }[]>`
+        select version, policy from members.adult_journey_policy where id = 'adult'`
+      const expected = translateCreatorCurriculum(renamed, copies)
+      if (!expected.ok) throw new Error('Tradução esperada falhou')
+      expect(adult?.version).toBe(adultBefore + 1)
+      expect(adult?.policy.curriculum).toEqual(JSON.parse(JSON.stringify(expected.curriculum)))
+    } finally {
+      await conn.sql.begin(async (tx) => {
+        const guards = [
+          ['creator_journey_adult_syncs', 'creator_journey_adult_syncs_immutable'],
+          [
+            'creator_journey_curriculum_revisions',
+            'creator_journey_curriculum_revisions_immutable',
+          ],
+          ['course_equivalences', 'course_equivalences_immutable'],
+        ] as const
+        for (const [table, trigger] of guards)
+          await tx.unsafe(`alter table members.${table} disable trigger ${trigger}`)
+        await tx`delete from members.creator_journey_adult_syncs where curriculum_version > ${before}`
+        await tx`delete from members.creator_journey_curriculum_revisions where version > ${before}`
+        await tx`delete from members.course_equivalences where canonical_course_id = any(${canonical}::uuid[])`
+        for (const [table, trigger] of guards)
+          await tx.unsafe(`alter table members.${table} enable always trigger ${trigger}`)
+      })
+      if (originalAdult)
+        await conn.sql`update members.adult_journey_policy set version = ${originalAdult.version},
+          policy = ${JSON.stringify(originalAdult.policy)}::jsonb where id = 'adult'`
+      else await conn.sql`delete from members.adult_journey_policy where id = 'adult'`
+    }
   })
 
   test('unowned historical milestones stop bootstrap capture instead of silently skipping a veteran', async () => {

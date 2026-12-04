@@ -46,7 +46,10 @@ export async function publishCreatorAdultSeed(
   const current = await service.policy()
   if (JSON.stringify(current.policy.curriculum) === JSON.stringify(curriculum))
     return { status: 'unchanged' as const, version: current.version }
-  const saved = await service.configure(
+  // Jornada única (J3): com currículo já gravado, ele vem da publicação da Jornada do Criador
+  // (fonte única); o seed só grava o primeiro currículo de um ambiente novo.
+  if (current.policy.curriculum) return { status: 'managed' as const, version: current.version }
+  const saved = await service.seedCurriculum(
     creatorAdultSeedPolicy(current.policy, curriculum),
     current.version,
   )
