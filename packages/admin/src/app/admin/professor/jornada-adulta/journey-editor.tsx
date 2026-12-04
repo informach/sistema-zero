@@ -203,12 +203,29 @@ export function AdultJourneyEditor() {
                 </Card>
               ) : null}
               {draft.curriculum ? (
-                <CreatorCurriculumEditor
-                  value={draft.curriculum}
-                  courses={courses}
-                  disabled={saving}
-                  onChange={(curriculum) => setDraft({ ...draft, curriculum })}
-                />
+                <>
+                  <Card className="space-y-3 p-5">
+                    <p>
+                      O currículo da Jornada do Criador é publicado uma vez só, na Jornada do
+                      Criador, e chega aqui com os cursos adultos de cada curso. Esta página mostra
+                      como ele está para os adultos.
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        router.push(journeyLensHref(KIDS_JOURNEY_PATH, window.location.search))
+                      }
+                    >
+                      Abrir a Jornada do Criador
+                    </Button>
+                  </Card>
+                  <CreatorCurriculumEditor
+                    value={draft.curriculum}
+                    courses={courses}
+                    disabled
+                    onChange={() => undefined}
+                  />
+                </>
               ) : null}
               {!draft.curriculum
                 ? draft.stages.map((stage, index) => (
@@ -431,7 +448,10 @@ export function AdultJourneyEditor() {
                 >
                   Adicionar etapa
                 </Button>
-                <Button disabled={saving || !dirty} onClick={() => void save()}>
+                <Button
+                  disabled={saving || !dirty || Boolean(draft.curriculum)}
+                  onClick={() => void save()}
+                >
                   {saving ? 'Salvando…' : 'Salvar a jornada'}
                 </Button>
               </div>

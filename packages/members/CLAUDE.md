@@ -16,7 +16,7 @@ O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
 
 ## Período da base familiar e das crianças extras (proposta Família, 04/12/2026)
 
-Migration gerada `0246_amusing_penance` (só CREATE TABLE, FK e índice): `purchase_source_periods`,
+Migration gerada `0248_uneven_revanche` (só CREATE TABLE, FK e índice): `purchase_source_periods`,
 PK `(source_kind='purchase', source_id, period_starts_at)`, FK para `access_grant_sources`,
 `pricing_mode` (`one_time`|`subscription`), `base_source_id` + `additional_profiles` só na linha da
 criança extra (CHECK), índice `(base_source_id, period_ends_at)`.

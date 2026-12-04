@@ -4,7 +4,7 @@ import type { Database } from './db'
 import { courses, lessonBlocks, lessons } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-function lockUnavailable(error: unknown): boolean {
+export function lockUnavailable(error: unknown): boolean {
   let current = error
   for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
     if ((current as { code?: unknown }).code === '55P03') return true

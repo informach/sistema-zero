@@ -1,5 +1,5 @@
 {
-  "id": "0462f0a6-7bcd-4def-8d87-34040573acae",
+  "id": "355e9d02-2dd1-44c5-a310-ae373d734e7e",
   "prevId": "c44ab499-ab46-447e-96b1-1e1206264c11",
   "version": "7",
   "dialect": "postgresql",
@@ -11401,6 +11401,103 @@
       },
       "isRLSEnabled": false
     },
+    "members.creator_journey_adult_syncs": {
+      "name": "creator_journey_adult_syncs",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "curriculum_version": {
+          "name": "curriculum_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outcome": {
+          "name": "outcome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adult_policy_version": {
+          "name": "adult_policy_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "missing_course_ids": {
+          "name": "missing_course_ids",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "creator_journey_adult_syncs_curriculum_idx": {
+          "name": "creator_journey_adult_syncs_curriculum_idx",
+          "columns": [
+            {
+              "expression": "curriculum_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "creator_journey_adult_syncs_curriculum_version_creator_journey_curriculum_revisions_version_fk": {
+          "name": "creator_journey_adult_syncs_curriculum_version_creator_journey_curriculum_revisions_version_fk",
+          "tableFrom": "creator_journey_adult_syncs",
+          "tableTo": "creator_journey_curriculum_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "curriculum_version"
+          ],
+          "columnsTo": [
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "creator_journey_adult_syncs_outcome_check": {
+          "name": "creator_journey_adult_syncs_outcome_check",
+          "value": "\"members\".\"creator_journey_adult_syncs\".\"outcome\" in ('synced', 'unchanged', 'pending_equivalence', 'pending_adult_policy')"
+        },
+        "creator_journey_adult_syncs_version_check": {
+          "name": "creator_journey_adult_syncs_version_check",
+          "value": "(\"members\".\"creator_journey_adult_syncs\".\"outcome\" in ('synced', 'unchanged')) = (\"members\".\"creator_journey_adult_syncs\".\"adult_policy_version\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.creator_journey_course_grants": {
       "name": "creator_journey_course_grants",
       "schema": "members",
@@ -11484,6 +11581,75 @@
         "creator_journey_course_grants_adult_owner_check": {
           "name": "creator_journey_course_grants_adult_owner_check",
           "value": "\"members\".\"creator_journey_course_grants\".\"audience\" <> 'adult' or \"members\".\"creator_journey_course_grants\".\"user_id\" = \"members\".\"creator_journey_course_grants\".\"account_id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.creator_journey_curriculum_revisions": {
+      "name": "creator_journey_curriculum_revisions",
+      "schema": "members",
+      "columns": {
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "previous_version": {
+          "name": "previous_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "curriculum": {
+          "name": "curriculum",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "curriculum_hash": {
+          "name": "curriculum_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kids_policy_version": {
+          "name": "kids_policy_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "creator_journey_curriculum_revisions_version_check": {
+          "name": "creator_journey_curriculum_revisions_version_check",
+          "value": "(\"members\".\"creator_journey_curriculum_revisions\".\"version\" = 1 and \"members\".\"creator_journey_curriculum_revisions\".\"previous_version\" is null) or (\"members\".\"creator_journey_curriculum_revisions\".\"version\" > 1 and \"members\".\"creator_journey_curriculum_revisions\".\"previous_version\" = \"members\".\"creator_journey_curriculum_revisions\".\"version\" - 1)"
+        },
+        "creator_journey_curriculum_revisions_hash_check": {
+          "name": "creator_journey_curriculum_revisions_hash_check",
+          "value": "\"members\".\"creator_journey_curriculum_revisions\".\"curriculum_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "creator_journey_curriculum_revisions_source_check": {
+          "name": "creator_journey_curriculum_revisions_source_check",
+          "value": "\"members\".\"creator_journey_curriculum_revisions\".\"source\" in ('backfill', 'kids_publication')"
         }
       },
       "isRLSEnabled": false
@@ -24304,138 +24470,6 @@
         "profile_reservation_cancellations_distinct_ck": {
           "name": "profile_reservation_cancellations_distinct_ck",
           "value": "\"members\".\"profile_reservation_cancellations\".\"reservation_operation_id\" <> \"members\".\"profile_reservation_cancellations\".\"cancellation_operation_id\""
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.purchase_source_periods": {
-      "name": "purchase_source_periods",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "period_starts_at": {
-          "name": "period_starts_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "period_ends_at": {
-          "name": "period_ends_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "pricing_mode": {
-          "name": "pricing_mode",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "base_source_id": {
-          "name": "base_source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "additional_profiles": {
-          "name": "additional_profiles",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "operation_id": {
-          "name": "operation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "purchase_source_periods_base_idx": {
-          "name": "purchase_source_periods_base_idx",
-          "columns": [
-            {
-              "expression": "base_source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "period_ends_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "purchase_source_periods_source_fk": {
-          "name": "purchase_source_periods_source_fk",
-          "tableFrom": "purchase_source_periods",
-          "tableTo": "access_grant_sources",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "source_kind",
-            "source_id"
-          ],
-          "columnsTo": [
-            "kind",
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "purchase_source_periods_pk": {
-          "name": "purchase_source_periods_pk",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "period_starts_at"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "purchase_source_periods_kind_check": {
-          "name": "purchase_source_periods_kind_check",
-          "value": "\"members\".\"purchase_source_periods\".\"source_kind\" = 'purchase'"
-        },
-        "purchase_source_periods_interval_check": {
-          "name": "purchase_source_periods_interval_check",
-          "value": "\"members\".\"purchase_source_periods\".\"period_ends_at\" > \"members\".\"purchase_source_periods\".\"period_starts_at\""
-        },
-        "purchase_source_periods_mode_check": {
-          "name": "purchase_source_periods_mode_check",
-          "value": "\"members\".\"purchase_source_periods\".\"pricing_mode\" in ('one_time', 'subscription')"
-        },
-        "purchase_source_periods_extra_check": {
-          "name": "purchase_source_periods_extra_check",
-          "value": "(\"members\".\"purchase_source_periods\".\"base_source_id\" is null and \"members\".\"purchase_source_periods\".\"additional_profiles\" is null) or (\"members\".\"purchase_source_periods\".\"base_source_id\" is not null and \"members\".\"purchase_source_periods\".\"base_source_id\" <> \"members\".\"purchase_source_periods\".\"source_id\" and \"members\".\"purchase_source_periods\".\"additional_profiles\" between 1 and 100)"
         }
       },
       "isRLSEnabled": false
