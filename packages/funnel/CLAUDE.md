@@ -12,6 +12,20 @@ acordo da base: isso é do Payments e ainda não existe. A entrega manda `parent
 (o Members lê a base no banco). Teste: o caso "proposta Família" em
 `tests/unit/family-order-plan.test.ts`.
 
+## Pedido familiar: uma base por família (proposta Família, 04/12/2026)
+
+`createFamilyOrderStore().create` (`family-order/store.ts`), sob o mesmo advisory lock
+`family-order:<familyId>` da recusa de pedido aberto, recusa um pedido com plano principal
+(`isFamilyBaseDelivery` do Core, a mesma régua do `purchaseSourceTerm` do Members) quando outro
+pedido da família tem a base FINANCIADA e ainda não entregue (`paid_pending_fulfillment` ou
+`needs_review`, `funding_state = funded`, entrega diferente de `completed`):
+`FamilyOrderConflictError` "O plano da família já foi pago e está sendo liberado; aguarde antes de
+comprar outro." Biblioteca, extra e avulso passam. Snapshot ilegível conta como base (fecha); mais
+de 200 componentes pendentes também. Depois de entregue, a base vigente é coberta pela cotação
+(`activeFamilyPlan`), não por aqui. Teste: "proposta Família: base paga e ainda não entregue…" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num
+Postgres 16 local descartável em 04/12/2026).
+
 ## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
 
 `gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta

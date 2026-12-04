@@ -1234,6 +1234,26 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
     }, 60_000)
 
+    test('proposta Família: base paga e ainda não entregue segura um segundo plano, não uma biblioteca', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      ctx.members.setMode('down')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('paid_pending_fulfillment')
+      // A cobertura do Members ainda não mostra o plano: quem segura a segunda base é o pedido.
+      ctx.requote([MONTHLY_PLAN])
+      expect(await failureMessage(ctx.create())).toContain('já foi pago e está sendo liberado')
+      expect(ctx.payments.calls).toHaveLength(1)
+      // Compra que não é base segue normal.
+      ctx.requote([ANNUAL_LIBRARY])
+      const library = await ctx.create()
+      expect((await ctx.status(library.orderId)).state).toBe('awaiting_payment')
+      ctx.members.setMode('up')
+      now = new Date('2026-12-01T12:20:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+
     test('duas compras simultâneas da mesma família: só uma cobra', async () => {
       const ctx = setup([ANNUAL_LIBRARY])
       const results = await Promise.allSettled([ctx.create(), ctx.create()])

@@ -3,7 +3,7 @@ import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
 } from '@sistemazero/core/commerce/family-order'
-import { FAMILY_EXTRA_PROFILES_MAX } from '@sistemazero/core/family-commerce'
+import { FAMILY_EXTRA_PROFILES_MAX, isFamilyBaseDelivery } from '@sistemazero/core/family-commerce'
 import { stableAccessId } from '../access-rights/stable-id'
 import { EntitlementConflictError } from '../entitlement/entitlement.errors'
 
@@ -244,13 +244,9 @@ export function purchaseSourceTerm(
           : delivery.parent.licenseId,
       additionalProfiles: delivery.additionalProfiles,
     }
-  const familyBase =
-    delivery.profileCapacity !== null &&
-    delivery.resources.some(
-      (resource) => resource.kind === 'journey' && resource.audience === 'kids',
-    ) &&
-    !delivery.resources.some((resource) => resource.kind === 'activity_library')
-  return familyBase ? { ...common, baseSourceId: null, additionalProfiles: null } : null
+  return isFamilyBaseDelivery(delivery)
+    ? { ...common, baseSourceId: null, additionalProfiles: null }
+    : null
 }
 
 /** Paid intervals only merge for equal resources/actions/policy; unpaid gaps stay intact. */

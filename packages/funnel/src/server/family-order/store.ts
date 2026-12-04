@@ -3,7 +3,11 @@ import type {
   ComponentFulfillmentReceipt,
   FulfillmentOperationState,
 } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferSnapshotV2,
+  PurchasedOfferSnapshotV2Schema,
+} from '@sistemazero/core/family-commerce'
 import {
   and,
   asc,
@@ -87,6 +91,14 @@ export type OrderDetail = Readonly<{
 
 export const LATE_PAYMENT_REASON =
   'Pagamento confirmado depois que o pedido foi encerrado; conferir antes de entregar ou devolver.'
+
+/** Snapshot ilegível conta como base: na dúvida, não abre uma segunda cobrança de plano. */
+function paidBaseAwaitingDelivery(row: Readonly<{ snapshot: unknown; componentId: string }>) {
+  const parsed = PurchasedOfferSnapshotV2Schema.safeParse(row.snapshot)
+  if (!parsed.success) return true
+  const component = parsed.data.components.find((item) => item.id === row.componentId)
+  return component ? isFamilyBaseDelivery(component.delivery) : false
+}
 
 async function lockKey(tx: Tx, key: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
@@ -335,6 +347,30 @@ export function createFamilyOrderStore(db: Database) {
           throw new FamilyOrderConflictError(
             'A família já tem um pedido aguardando pagamento; conclua ou cancele antes.',
           )
+        // Uma base por família (proposta Família): a base paga e ainda não entregue não aparece na
+        // cobertura do Members, então a cotação não a vê; quem segura a segunda é esta trava.
+        if (input.order.snapshot.components.some((item) => isFamilyBaseDelivery(item.delivery))) {
+          const undelivered = await tx
+            .select({
+              snapshot: familyOrders.snapshot,
+              componentId: purchasedComponents.componentId,
+            })
+            .from(purchasedComponents)
+            .innerJoin(familyOrders, eq(familyOrders.id, purchasedComponents.orderId))
+            .where(
+              and(
+                eq(familyOrders.familyId, input.order.familyId),
+                inArray(familyOrders.state, ['paid_pending_fulfillment', 'needs_review']),
+                eq(purchasedComponents.fundingState, 'funded'),
+                ne(purchasedComponents.deliveryState, 'completed'),
+              ),
+            )
+            .limit(200)
+          if (undelivered.length >= 200 || undelivered.some(paidBaseAwaitingDelivery))
+            throw new FamilyOrderConflictError(
+              'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
+            )
+        }
         const snapshot = input.order.snapshot
         const [row] = await tx
           .insert(familyOrders)

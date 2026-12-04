@@ -30,6 +30,9 @@
   termina junto com ela."). `fundingGroups` a põe em `oneTime` (cobrança única, sem acordo). O
   teto `FAMILY_EXTRA_PROFILES_MAX` (3, `family-quote.ts`) é o que o Members confere na entrega; o
   Catalog prova que é igual ao `max_per_family` da tabela. Teste: `tests/family-order.test.ts`.
+- `isFamilyBaseDelivery(delivery)` (`purchased-offer.ts`): a entrega é o plano principal da
+  família (`resource_access` com capacidade de perfis, jornada Kids e sem biblioteca). Régua única
+  do período da base no Members (`purchaseSourceTerm`) e da recusa de segunda base no funil.
 
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
