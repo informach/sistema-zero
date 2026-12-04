@@ -211,6 +211,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
       impersonationWritable: boolean
       kidsContext: KidsSessionClaim | null
       authenticatedAt: Date | null
+      app: 'familia' | 'escola' | null
     }
   >()
 
@@ -229,6 +230,10 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
           input.kidsContext || input.impersonatorUserId || input.activeProfileId
             ? null
             : (input.authenticatedAt ?? null),
+        app:
+          input.kidsContext || input.impersonatorUserId || input.activeProfileId
+            ? null
+            : (input.app ?? null),
       }
       this.families.set(input.familyId, family)
     } else if (!family.impersonatorUserId && !family.kidsContext) {
@@ -244,6 +249,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
       familyExpiresAt: family.expiresAt,
       familyRevokedAt: family.revokedAt,
       familyAuthenticatedAt: family.authenticatedAt,
+      familyApp: family.app,
       kidsContext: family.kidsContext,
       tokenHash: input.tokenHash,
       expiresAt: input.expiresAt,
@@ -266,6 +272,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
           familyExpiresAt: family.expiresAt,
           familyRevokedAt: family.revokedAt,
           familyAuthenticatedAt: family.authenticatedAt,
+          familyApp: family.app,
           impersonatorUserId: family.impersonatorUserId,
           impersonationWritable: family.impersonationWritable,
         }

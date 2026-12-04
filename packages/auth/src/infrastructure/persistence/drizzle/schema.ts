@@ -31,7 +31,11 @@ import {
   INSTITUTION_LINK_ROLES,
   INSTITUTION_LINK_STATUSES,
 } from '@sistemazero/core/institutions'
-import type { DesktopSessionClaim, KidsSessionClaim } from '@sistemazero/core/security'
+import type {
+  DesktopSessionClaim,
+  KidsSessionClaim,
+  RegularSessionApp,
+} from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import {
   boolean,
@@ -345,6 +349,10 @@ export const refreshTokenFamilies = auth.table(
     // `POST /auth/session/step-up`). NULL = desconhecida: nunca vale como login recente.
     // Sessões Kids/suporte/desktop/perfil não a usam (o Kids guarda a hora na própria claim).
     authenticatedAt: timestamp('authenticated_at', { withTimezone: true }),
+    // Jornada única (J4b): o app em que a sessão REGULAR foi aberta (Família ou Escola), gravado
+    // só quando a família nasce. NULL = sessão Kids, de suporte ou de perfil, ou família aberta
+    // antes da J4b (vale como Família). O Escola só abre com vínculo de equipe ativo.
+    app: text('app').$type<RegularSessionApp>(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -353,6 +361,10 @@ export const refreshTokenFamilies = auth.table(
   (t) => [
     index('refresh_token_families_user_idx').on(t.userId),
     index('refresh_token_families_expires_idx').on(t.expiresAt),
+    check(
+      'refresh_token_families_app_check',
+      sql`${t.app} is null or ${t.app} in ('familia', 'escola')`,
+    ),
   ],
 )
 

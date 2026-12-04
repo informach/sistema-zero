@@ -2410,3 +2410,29 @@ O happy-dom recebeu origem HTTP válida para que history e cookie representem o 
 Novo avanço `885da5f84` (uma base por família no pedido) foi incorporado por fast-forward,
 sem interseção com este delta Admin. Tipos 5/5, interfaces e SQL 9/9 de `0260fbbdf` passaram;
 isso não qualifica automaticamente o delta financeiro posterior ou a nova correção de UI.
+
+### Jornada única — lotes entregues na staging até a J4b (04/12/2026, sessão externa)
+
+Entregues para revisão, sem aceite, cada um com Biome, testes focados e a revisão de código do
+lote; as suítes, o typecheck e o SQL ficam com o CI. Detalhes, provas e limites:
+[escola](../escola/README.md).
+
+| Lote | Commits | Migrations |
+| --- | --- | --- |
+| J1, equivalências provadas | `799e920ad` | Members 0239, 0245 |
+| J2, tipo do sujeito nos fatos (expansão) | `b9dc17c63`, `622df1791`, `7993937af`, `feb791297`, `d53658e92` | Members 0241–0244 |
+| J3, fonte única do currículo | `89201ddc8` | Members 0246, 0247 |
+| J4a, distribuição de cada curso | `049aef55d` | Members 0249–0251 |
+| J4b, app da sessão atestado pelo Auth | (este registro) | Auth 0054 |
+
+Ordem obrigatória na produção, cada passo num deploy próprio, com o anterior já rodando:
+
+1. J2 (expansão), J3, J4a e J4b. As migrations destes lotes valem para a versão anterior.
+2. J2b-1: chaves novas com o tipo do sujeito, ao lado das antigas, com os gravadores mirando nas
+   novas.
+3. J2b-2: saem as chaves antigas.
+4. J4c: o curso canônico passa a servir adulto e criança. Antes do J2b-2, adulto e perfil com o
+   mesmo UUID colidiriam na mesma aula.
+
+Ordinais usados por outras frentes no meio do caminho: Members 0240 e 0248 (Família). As
+migrations desta frente foram geradas de novo depois delas, com `when` posterior.

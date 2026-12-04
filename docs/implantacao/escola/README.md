@@ -259,3 +259,43 @@ rodando na produção.
   - o curso promovido da staging chega específico na produção e vira da Jornada na primeira
     publicação da Jornada lá, ou pelo seed.
 - Prova: `members/tests/db/course-distribution.test.ts`.
+
+**J4b (feito): o app atestado pelo Auth.**
+- Core: `@sistemazero/core/security`, arquivo `session-app.ts`. Os apps são `kids`, `familia` e
+  `escola`, e o cabeçalho é `x-auth-app`. O `resolveSessionApp` aplica a regra única:
+  - sessão Kids e sessão de perfil são do Kids;
+  - só a sessão regular é do Família ou do Escola;
+  - token antigo sem a claim vale como Família;
+  - o desktop de marketing não tem app.
+- Auth:
+  - migration `0054_refresh_family_app` (coluna `app` na família de sessão, com CHECK);
+  - claim `app` no token;
+  - o app é gravado quando a família nasce e se mantém na renovação e no login reforçado;
+  - o login por senha e por código aceita `app`, que o BFF manda e o navegador não;
+  - o Escola exige vínculo de equipe ativo com uma escola, por consulta direta (sem o teto de 10
+    vínculos da claim `inst`). Sem ele, o login devolve 403 `SCHOOL_STAFF_REQUIRED` com "Esta
+    conta não faz parte da equipe de uma escola. Peça o convite para a gestão da sua escola.", e
+    o member-shell repassa o código (não vira "conta inativa");
+  - no login por código, o vínculo é conferido antes de gastar o código;
+  - a renovação de uma sessão do Escola confere o vínculo de novo antes de consumir o token. Sem
+    o vínculo, a sessão acaba;
+  - a sessão do Escola não entra no perfil de uma criança (403 `SCHOOL_SESSION_PROFILE`), então
+    sair do perfil nunca troca a sessão do Escola por uma do Família. O cadastro abre sessão do
+    Família;
+  - a sessão de suporte é sempre do Família, e a do navegador de marketing também;
+  - o CHECK da coluna entra `NOT VALID`: a coluna nasce vazia e a tabela, que toda renovação
+    usa, não é varrida no deploy.
+- Gateway: tira o `x-auth-app` que vier do navegador e injeta o do token.
+- member-shell: `ShellConfig.app` (o Escola vai passar `escola` na A1). O Família não manda nada
+  e o Kids continua pelo `platform`.
+- Limites:
+  - o BFF do Escola ainda vai conferir que a sessão é do Escola (A1);
+  - o Members passa a ler o cabeçalho na J4c;
+  - curso específico do Escola vai exigir o app `escola` e o vínculo de equipe na claim `inst`,
+    que o Auth relê em cada emissão.
+- Provas:
+  - `auth/tests/unit/session-app.test.ts` e `auth/tests/db/repositories.test.ts`;
+  - `api-gateway/tests/unit/session-app-header.test.ts`;
+  - `member-shell/tests/login-session-app.test.ts`;
+  - `core/src/security/session-app.test.ts`.
+

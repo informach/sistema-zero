@@ -4,6 +4,7 @@ import {
   parseKidsSessionClaim,
   parseRegularSessionAuthTime,
   parseRegularSessionId,
+  resolveSessionApp,
 } from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
 
@@ -74,6 +75,15 @@ export function createClaimsUserResolver(): UserResolver {
       // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).
       const institutions = parseInstitutionLinkClaims(claims.inst)
 
+      // Jornada única (J4b): o app atestado pelo Auth. O contexto verificado manda sobre a claim
+      // (Kids e perfil são do Kids); token antigo sem a claim vale como Família.
+      const app = resolveSessionApp({
+        claim: claims.app,
+        kids: Boolean(kids),
+        profile: Boolean(pflObj),
+        desktop: Boolean(desktop),
+      })
+
       // Only verified JWT claims supply this transport bound. No clock-derived extension.
       const exp = claims.exp,
         sessionExpiresAt =
@@ -106,6 +116,7 @@ export function createClaimsUserResolver(): UserResolver {
         ...(impersonatorId ? { impersonatorId } : {}),
         ...(impersonatorId ? { impersonationMode } : {}),
         ...(institutions.length > 0 ? { institutions } : {}),
+        ...(app ? { app } : {}),
       }
       return user
     },

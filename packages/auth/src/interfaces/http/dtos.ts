@@ -14,6 +14,8 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 const roleLiteral = t.Union(USER_ROLES.map((r) => t.Literal(r)))
 const statusLiteral = t.Union(USER_STATUSES.map((s) => t.Literal(s)))
 const platformLiteral = t.Union([t.Literal('main'), t.Literal('kids')])
+/** App da sessão regular (J4b): o BFF do Família ou do Escola diz qual. */
+const regularSessionAppLiteral = t.Union([t.Literal('familia'), t.Literal('escola')])
 
 /** Corpo de `POST /auth/register`. `phone`/`source` são opcionais. */
 export const RegisterBody = t.Object({
@@ -30,6 +32,7 @@ export const RegisterBody = t.Object({
 /** Corpo de `POST /auth/login`. */
 export const LoginBody = t.Object({
   platform: t.Optional(platformLiteral),
+  app: t.Optional(regularSessionAppLiteral),
   email: t.String({ minLength: 3, maxLength: 320 }),
   password: t.String({ minLength: 1, maxLength: 200 }),
 })
@@ -91,6 +94,7 @@ export const SessionStepUpBody = t.Object(
 /** Corpo de `POST /auth/otp/verify` (login por código → tokens). */
 export const VerifyOtpBody = t.Object({
   platform: t.Optional(platformLiteral),
+  app: t.Optional(regularSessionAppLiteral),
   email: t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN }),
   code: t.String({ minLength: 4, maxLength: 12 }),
 })

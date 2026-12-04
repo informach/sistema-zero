@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import type { RegularSessionApp } from '@sistemazero/core/security'
 import type { PasswordHasher } from '../../domain/ports/password-hasher.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
 import { newParentKidsSession } from '../../domain/study-access/policy'
@@ -9,6 +10,11 @@ import type { AuthTokenService, AuthTokens } from '../tokens/auth-token.service'
 
 export interface LoginCommand {
   platform?: 'main' | 'kids'
+  /**
+   * Jornada única (J4b): o app da sessão regular, informado pelo BFF do app (nunca pelo
+   * navegador). `escola` exige vínculo de equipe ativo. Ignorado quando `platform` é `kids`.
+   */
+  app?: RegularSessionApp
   email: string
   password: string
   userAgent?: string | null
@@ -55,7 +61,9 @@ export class LoginService {
     const tokens = await this.tokens.issueForUser(user, {
       // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
       // produtos a senha conferida agora é a autenticação da sessão regular (`auth_time`).
-      ...(command.platform === 'kids' ? newParentKidsSession() : { authenticatedAt: new Date() }),
+      ...(command.platform === 'kids'
+        ? newParentKidsSession()
+        : { authenticatedAt: new Date(), app: command.app }),
       userAgent: command.userAgent,
       ip: command.ip,
     })
