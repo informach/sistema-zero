@@ -12716,7 +12716,7 @@ function toExpr(node: Node | null | undefined, ctx?: ParseCtx): JSExpr | null {
       const rulesExpr = gameRulesExpressionCallToIR(node, platformTools('', ctx))
       if (rulesExpr) return rulesExpr
       const mpExpr = multiplayer.multiplayerExpressionToIR(node, multiplayerTools('', ctx))
-      if (mpExpr) return mpExpr
+      if (mpExpr !== undefined) return mpExpr
       const g3dExpr = matchGame3DExpr(node, ctx)
       if (g3dExpr) return g3dExpr
       // SZGameKit.keyDown / touching / width / state… → valores do kit profissional.
