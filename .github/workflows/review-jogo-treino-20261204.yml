@@ -2,6 +2,9 @@ name: Revisão Jogo de Treino
 on:
   push:
     branches: [review/jogo-treino-20261204]
+    paths:
+      - 'packages/studio/src/**'
+      - '.github/workflows/review-jogo-treino-20261204.yml'
 permissions:
   contents: read
 jobs:
