@@ -56,6 +56,11 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
 
     async grant(input) {
       return db.transaction(async (tx) => {
+        // Mesma ordem de trava da aceitação do pedido: nenhuma leitura velha de consentimento
+        // pode atravessar uma revogação/troca já confirmada e virar pedido autorizado.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${input.familyId}`}, 0))`,
+        )
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`course-credit-authorization:${input.familyId}:${input.sourcePaymentId}`}, 0))`,
         )
@@ -96,19 +101,24 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
     },
 
     async revoke(input) {
-      const rows = await db
-        .update(courseCreditAuthorizations)
-        .set({ revokedAt: input.now })
-        .where(
-          and(
-            live,
-            eq(courseCreditAuthorizations.familyId, input.familyId),
-            eq(courseCreditAuthorizations.sourcePaymentId, input.sourcePaymentId),
-            eq(courseCreditAuthorizations.ownerAccountId, input.ownerAccountId),
-          ),
+      return db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${input.familyId}`}, 0))`,
         )
-        .returning({ id: courseCreditAuthorizations.id })
-      return rows.length > 0
+        const rows = await tx
+          .update(courseCreditAuthorizations)
+          .set({ revokedAt: input.now })
+          .where(
+            and(
+              live,
+              eq(courseCreditAuthorizations.familyId, input.familyId),
+              eq(courseCreditAuthorizations.sourcePaymentId, input.sourcePaymentId),
+              eq(courseCreditAuthorizations.ownerAccountId, input.ownerAccountId),
+            ),
+          )
+          .returning({ id: courseCreditAuthorizations.id })
+        return rows.length > 0
+      })
     },
   }
 }

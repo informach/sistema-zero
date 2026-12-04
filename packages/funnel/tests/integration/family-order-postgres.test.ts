@@ -1931,6 +1931,44 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('autorização do titular do curso (proposta Família)', () => {
+    test('FAM-21: autorização revogada depois da leitura não aceita pedido nem reserva crédito', async () => {
+      const ctx = setup([ANNUAL_PLAN], 19_700)
+      const owner = randomUUID()
+      ctx.stages.family.courseCreditAdults = async (accountId) => [accountId, owner]
+      const purchases = ctx.facts.port.purchases,
+        sources = ctx.facts.port.sources
+      ctx.facts.port.purchases = async () => purchases([owner])
+      ctx.facts.port.sources = async (_ids, paymentIds) => sources([owner], paymentIds)
+      const credit = ctx.credit(19_700)
+      const { familyId } = await ctx.stages.family.buyerFamily(ctx.accountId)
+      await ctx.service.authorizeCourseCredit({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+        granteeAccountId: ctx.accountId,
+      })
+      const live = ctx.authorizations.live
+      let revoked = false
+      ctx.authorizations.live = async (...args) => {
+        const observed = await live(...args)
+        revoked = await ctx.authorizations.revoke({
+          familyId,
+          sourcePaymentId: COURSE_PAYMENT_ID,
+          ownerAccountId: owner,
+          now,
+        })
+        return observed
+      }
+      expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
+        FamilyOrderConflictError,
+      )
+      expect(revoked).toBe(true)
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(
+        await db.select().from(familyOrders).where(eq(familyOrders.accountId, ctx.accountId)),
+      ).toHaveLength(0)
+    })
+
     test('uma viva por família e curso: repetir devolve a mesma, trocar o adulto revoga a anterior', async () => {
       const ctx = setup([ANNUAL_PLAN])
       const family = randomUUID()

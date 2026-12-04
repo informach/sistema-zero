@@ -27,6 +27,7 @@ import { alias } from 'drizzle-orm/pg-core'
 import type { Database } from '../../db/client'
 import {
   componentAcceptances,
+  courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
   orderCharges,
@@ -114,7 +115,7 @@ async function lockKey(tx: Tx, key: string) {
  */
 async function familyState(reader: Pick<Database, 'execute'>, familyId: string): Promise<string> {
   const [row] = await reader.execute<{ fingerprint: string }>(sql`
-    select encode(sha256(convert_to(coalesce(jsonb_agg(jsonb_build_array(
+    select encode(sha256(convert_to(jsonb_build_array(coalesce(jsonb_agg(jsonb_build_array(
       o.id, o.xmin::text,
       (select jsonb_agg(jsonb_build_array(p.component_id, p.xmin::text) order by p.component_id)
         from ${purchasedComponents} p where p.order_id = o.id),
@@ -126,7 +127,10 @@ async function familyState(reader: Pick<Database, 'execute'>, familyId: string):
         from ${orderCycles} c where c.order_id = o.id),
       (select jsonb_agg(jsonb_build_array(f.id, f.xmin::text) order by f.id)
         from ${fulfillmentOperations} f where f.order_id = o.id)
-    ) order by o.id), '[]'::jsonb)::text, 'UTF8')), 'hex') as fingerprint
+    ) order by o.id), '[]'::jsonb),
+      (select coalesce(jsonb_agg(jsonb_build_array(a.id, a.xmin::text) order by a.id), '[]'::jsonb)
+        from ${courseCreditAuthorizations} a where a.family_id = ${familyId}::uuid)
+    )::text, 'UTF8')), 'hex') as fingerprint
     from ${familyOrders} o where o.family_id = ${familyId}::uuid`)
   if (!row) throw new FamilyOrderConflictError('Estado da família indisponível; confira de novo.')
   return row.fingerprint
