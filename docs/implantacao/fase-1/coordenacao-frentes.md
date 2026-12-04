@@ -2562,3 +2562,27 @@ A staging local foi atualizada por fast-forward até `46c0f613e`. A composição
 `145236338331` passou inclusive a aplicação da configuração e chegou ao rollout; ainda não
 é confirmação de SHA em execução. Preservar esta rodada até a conclusão. Nenhuma integração
 dos contratos seguintes nem operação em produção foi feita por este recebimento.
+## 04/12 — Revisão da proposta Família pela coordenação
+
+Fonte: `Sistema_Zero_Familia_Proposta_Completa.pdf`, SHA-256 e matriz D01–D26 em
+`docs/implantacao/revisao-familia-2026-12-04/README.md`. Revisão **em andamento**, sem
+aceite integral, venda nova ou produção. Worktree exclusiva
+`D:/sz-familia-proposta-review-20261204`; não editar worktree das frentes.
+
+Correções locais qualificadas: FAM-00 health do Auth (publicado isoladamente); FAM-01
+apelidos públicos canônicos; FAM-06 anexos da comunidade parental; FAM-08/09/10 estados
+de catálogo, retomada e acompanhamento. FAM-07 é migração explícita da Etapa 3: a ponte
+dos cursos parentais continua preservada, não converter audiência ou duplicar cursos.
+
+O crédito recebido em `b489e19f1` gerou FAM-15: **ausência de pagamento, mesmo após
+120 segundos, e cartão FAILED de assinatura recuperável não liberam crédito**. A
+coordenação assume o ajuste no `course-credit.service.ts`, a remoção da janela no
+domínio, testes do serviço/SQL e a instrução do Payments. Provas verdes, sem provedor.
+As próximas integrações do crédito devem manter essa regra e a reserva em caso incerto.
+
+Subtarefas isoladas da revisão (sem push autônomo nem docs compartilhados): FAM-02
+autoridade administrativa atual no Auth; FAM-03/04 transação/prazo/retirada no player;
+FAM-11/12/13/14 aceitação comercial e bônus/avisos Funnel/Referrals. A coordenação
+revisa e incorpora os commits. Não publicar os contratos locais J2b/J4c/J5 em conjunto
+nem antecipar a ordem de deployment da Jornada para concluir esta revisão.
+

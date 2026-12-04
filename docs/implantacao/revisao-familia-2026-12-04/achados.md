@@ -20,6 +20,7 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Em reprodução |
 | FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Em reprodução |
 | FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Em reprodução |
+| FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 
 ## FAM-00 — readiness do Auth
 
@@ -98,6 +99,24 @@ Indisponibilidade do catálogo tem aviso e nova tentativa; vazio confirmado mant
 Provas locais: Família 22 testes/81 verificações em seis arquivos; o cenário isolado executa
 mais quatro casos internos da página SSR real sobre transporte simulado. O navegador de
 Início foi atualizado para a leitura parcial; sua execução completa permanece para o CI.
+
+## FAM-15 — crédito não é liberado enquanto uma cobrança ainda pode aparecer
+
+O avanço remoto `b489e19f1` incluiu a reserva do crédito no Payments. A revisão adicional
+reproduziu duas liberações incorretas: cobrança ausente após 120 segundos e cartão FAILED
+de assinatura (o domínio permite recuperação desse mesmo ciclo). O crédito voltava a estar
+disponível para outro pedido, embora a base original ainda pudesse ser paga.
+
+`release` agora mantém `COURSE_CREDIT_RELEASE_PENDING` para ausência, PENDING e FAILED de
+assinatura recuperável, independentemente da idade. Preserva o uso da reserva pelo pagamento
+tardio e só libera após todos os pagamentos comprovadamente terminarem sem pagamento. Sem
+execução iniciada, devolução/estorno continuam idempotentes. Nenhuma cobrança é cancelada
+para forçar liberação, e nenhuma ausência é convertida em prova de não execução.
+
+GREEN: serviço 13 testes/43 verificações; PostgreSQL real 4/13 (migrations oficiais, banco
+GUID próprio criado e apagado), incluindo cobrança tardia após 24 horas, exclusividade por
+curso/família e repetição. A operadora não foi acionada. Reversão de crédito já aplicado e
+orquestração pública continuam incrementos próprios e não recebem aceite por essas provas.
 
 ## Funcionalidades parciais e gates, separados dos defeitos
 

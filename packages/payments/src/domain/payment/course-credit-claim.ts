@@ -16,8 +16,6 @@ import { DomainError, ValidationError } from '../shared/errors'
  *   `SOURCE_REFUNDED`). Uma reserva liberada vai para `courseCreditHistory` quando outra nasce.
  */
 export const COURSE_CREDIT_TARGET_LIMIT = 10
-/** Depois de iniciar, quanto esperar até tratar uma cobrança AUSENTE como nunca enviada. */
-export const COURSE_CREDIT_EXECUTION_WINDOW_MS = 120_000
 
 export type CourseCreditReleaseReason =
   | 'BEFORE_TARGET_EXECUTION'
