@@ -14,6 +14,11 @@
  *   uma tela nova redesenha o mesmo conjunto, uma vez só. O orçamento é o `maxInstances` do ponto;
  *   cheio, a tela avisa e o kernel recusa o ponto seguinte;
  * - câmera, escolha e interface são desta tela e nunca viram comando;
+ * - só sai o que mudou: cada objeto tem uma chave (`sprite:id`, `stroke:id`, `hud`, `view`,
+ *   `notice`) e a última versão entregue; um estado igual não manda nada. Um lote por vez: o que
+ *   muda enquanto um lote viaja se junta por chave e sai no próximo, então a fila tem no máximo um
+ *   item por objeto. Se mesmo assim passar do limite, ou se um lote falhar, a ponte recomeça numa
+ *   camada nova com o estado inteiro na próxima mudança;
  * - depois do descarte nada mais é enviado, pintado ou avisado.
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
@@ -92,9 +97,13 @@ export interface PythonTurtleRuntimeHost extends PythonTurtleBridge {
   /** Pausa da prévia: solta as teclas e avisa `stop`. */
   stop(): void
   resume(): void
-  /** Nova execução do programa (camada nova): os handles morrem e o adaptador recria tudo. */
+  /**
+   * Nova execução do programa no MESMO alvo (camada nova): os handles morrem e o adaptador recria
+   * tudo; o placar da partida continua. Só vale enquanto o alvo vive (o renderizador direto, no
+   * Bun). No navegador, uma nova execução é uma sessão nova com outra porta: precisa de outra ponte.
+   */
   restart(): void
-  /** Remove as réplicas e invalida os handles (troca de sala ou de adaptador). */
+  /** Remove as réplicas, o placar e a vaga e invalida os handles (troca de sala ou de adaptador). */
   clear(): void
   /** Descarte final. Idempotente. */
   dispose(): void
@@ -114,6 +123,8 @@ interface Replica {
   heading: number
   /** Ponto: a linha em que está (para redesenhar só as linhas que mudaram). */
   line?: number
+  /** Ponto: o que a linha mostra dele (posição, cor e ordem); igual não redesenha a linha. */
+  shown?: string
 }
 
 const MOVE_KEYS: Readonly<Record<string, readonly [number, number]>> = {
@@ -141,9 +152,34 @@ const FULL_NOTICE = 'O desenho da partida chegou ao limite: limpem o quadro para
 
 /** Camadas crescem por página: uma ponte nova ou reiniciada nunca reaproveita a de outra. */
 let layers = 0
+/** Um item por objeto na tela, com folga para as remoções; passou disso, recomeça a camada. */
+const OUTBOX_LIMIT =
+  2 * (TURTLE_PRESENTATION_LIMITS.sprites + TURTLE_PRESENTATION_LIMITS.strokes) + 8
+const COLOR = /^#[0-9a-f]{6}$/i
 
 const numberOf = (value: unknown, fallback: number) =>
   typeof value === 'number' && Number.isFinite(value) ? value : fallback
+/** Coordenada dentro do que o protocolo aceita (um lote inválido seria recusado inteiro). */
+const clampCoordinate = (value: number) =>
+  Number.isFinite(value)
+    ? Math.max(
+        -TURTLE_PRESENTATION_LIMITS.coordinate,
+        Math.min(TURTLE_PRESENTATION_LIMITS.coordinate, value),
+      ) + 0
+    : 0
+
+function operationKey(operation: TurtlePresentationOperation) {
+  switch (operation.op) {
+    case 'sprite':
+    case 'sprite-remove':
+      return `sprite:${operation.id}`
+    case 'stroke':
+    case 'stroke-remove':
+      return `stroke:${operation.id}`
+    default:
+      return operation.op
+  }
+}
 
 export function createPythonTurtleRuntimeBridge(
   options: PythonTurtleBridgeOptions,
@@ -151,7 +187,17 @@ export function createPythonTurtleRuntimeBridge(
   const { target, descriptor, controls, palette } = options
   if (descriptor.engineId !== 'python-turtle' || descriptor.dimension !== '2d')
     throw new PresentationError('ENGINE_MISMATCH', 'A ponte do Turtle só apresenta regras 2D.')
-  if (!palette.length) throw new PresentationError('PRESENTATION_INVALID', 'Paleta vazia.')
+  if (!palette.length || !palette.every((color) => COLOR.test(color)))
+    throw new PresentationError('PRESENTATION_INVALID', 'A paleta precisa de cores #rrggbb.')
+  if (
+    !Number.isSafeInteger(options.drawingBudget) ||
+    options.drawingBudget < 1 ||
+    options.drawingBudget > TURTLE_PRESENTATION_LIMITS.strokePoints
+  )
+    throw new PresentationError(
+      'PRESENTATION_INVALID',
+      `O orçamento do desenho vai de 1 a ${TURTLE_PRESENTATION_LIMITS.strokePoints} pontos.`,
+    )
   const buttons = options.buttons ?? DEFAULT_BUTTONS
   const pointKinds = new Set(
     options.appearance.flatMap((appearance, kind) => (appearance.role === 'point' ? [kind] : [])),
@@ -171,7 +217,10 @@ export function createPythonTurtleRuntimeBridge(
   const lines = new Map<number, Set<number>>()
   const strokeIds = new Map<number, number>()
   const dirtyLines = new Set<number>()
-  const pending: TurtlePresentationOperation[] = []
+  /** O que ainda vai sair, uma operação por chave (a mais nova vence). */
+  const outbox = new Map<string, TurtlePresentationOperation>()
+  /** A última versão de cada chave entregue ao alvo (ou a caminho). */
+  const known = new Map<string, string>()
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
   const held = new Set<string>()
@@ -185,11 +234,11 @@ export function createPythonTurtleRuntimeBridge(
     turn: null as string | null,
     result: null as string | null,
   }
-  let lastNotice: string | null | undefined
-  let lastView = ''
-  let lastHud = ''
   let scheduled = false
-  let chain: Promise<void> = Promise.resolve()
+  /** O lote a caminho do alvo (um por vez). */
+  let inFlight: Promise<void> | null = null
+  /** Um lote falhou ou a fila passou do limite: a próxima mudança manda o estado inteiro. */
+  let resyncNeeded = false
 
   const alive = () => {
     if (disposed) throw new PresentationError('DETACHED', 'A ponte do Turtle já foi descartada.')
@@ -298,7 +347,34 @@ export function createPythonTurtleRuntimeBridge(
     const scale = descriptor.unitsPerKernelUnit
     const vertical = descriptor.verticalAxis === 'y-up' ? -1 : 1
     // `+ 0` tira o zero negativo (y = 0 invertido), que a comparação estrita distingue.
-    return { x: view.position[0] * scale + 0, y: vertical * view.position[1] * scale + 0 }
+    return {
+      x: clampCoordinate(view.position[0] * scale),
+      y: clampCoordinate(vertical * view.position[1] * scale),
+    }
+  }
+
+  /** Põe na fila só o que muda o que a tela já tem (ou vai ter). */
+  function enqueue(operation: TurtlePresentationOperation) {
+    const key = operationKey(operation)
+    if (operation.op === 'sprite-remove' || operation.op === 'stroke-remove') {
+      known.delete(key)
+      outbox.set(key, operation)
+    } else {
+      const signature = JSON.stringify(operation)
+      if (known.get(key) === signature) return
+      known.set(key, signature)
+      outbox.set(key, operation)
+    }
+    // Remoções de entidades que nascem e somem enquanto um lote viaja: recomeça a camada.
+    if (outbox.size > OUTBOX_LIMIT) {
+      outbox.clear()
+      resyncNeeded = true
+    }
+  }
+
+  function enqueueSprite(replica: Replica) {
+    const sprite = spriteOf(replica)
+    if (sprite) enqueue(sprite)
   }
 
   function appearanceOf(kind: number) {
@@ -379,6 +455,14 @@ export function createPythonTurtleRuntimeBridge(
 
   function placePoint(replica: Replica) {
     const line = lineOf(replica.view, replica.kind)!
+    const appearance = appearanceOf(replica.kind)
+    const { x, y } = canvasPoint(replica.view)
+    const shown =
+      appearance.role === 'point'
+        ? `${x},${y},${colorOf(replica.view, appearance.colorField)},${numberOf(replica.view.presentation[appearance.orderField], 0)}`
+        : ''
+    if (replica.line === line && replica.shown === shown) return
+    replica.shown = shown
     if (replica.line !== undefined && replica.line !== line) {
       lines.get(replica.line)?.delete(replica.handle.localId)
       dirtyLines.add(replica.line)
@@ -393,8 +477,7 @@ export function createPythonTurtleRuntimeBridge(
     dirtyLines.add(line)
   }
 
-  function strokeOperations(): TurtlePresentationOperation[] {
-    const operations: TurtlePresentationOperation[] = []
+  function enqueueStrokes() {
     for (const line of dirtyLines) {
       const members = [...(lines.get(line) ?? [])]
         .map((localId) => replicas.get(localId))
@@ -402,7 +485,7 @@ export function createPythonTurtleRuntimeBridge(
       if (!members.length) {
         lines.delete(line)
         const id = strokeIds.get(line)
-        if (id !== undefined) operations.push({ op: 'stroke-remove', id })
+        if (id !== undefined) enqueue({ op: 'stroke-remove', id })
         strokeIds.delete(line)
         continue
       }
@@ -411,7 +494,7 @@ export function createPythonTurtleRuntimeBridge(
       const order = (replica: Replica) =>
         numberOf(replica.view.presentation[appearance.orderField], 0)
       members.sort((a, b) => order(a) - order(b) || a.entityId - b.entityId)
-      operations.push({
+      enqueue({
         op: 'stroke',
         id: strokeIdOf(line),
         color: colorOf(members[0]!.view, appearance.colorField),
@@ -423,7 +506,6 @@ export function createPythonTurtleRuntimeBridge(
       })
     }
     dirtyLines.clear()
-    return operations
   }
 
   function pointCount() {
@@ -451,32 +533,63 @@ export function createPythonTurtleRuntimeBridge(
       typeof clue === 'number' ? `Sua pista: ${clue + 1}` : null,
       `Câmera: ${camera}`,
     ].filter((line): line is string => line !== null)
-    const signature = JSON.stringify(lines)
-    if (signature === lastHud) return
-    lastHud = signature
-    pending.push({ op: 'hud', lines: lines.slice(0, TURTLE_PRESENTATION_LIMITS.hudLines) })
+    enqueue({
+      op: 'hud',
+      lines: lines
+        .slice(0, TURTLE_PRESENTATION_LIMITS.hudLines)
+        .map((line) => line.slice(0, TURTLE_PRESENTATION_LIMITS.hudChars)),
+    })
   }
 
-  function viewOperation(): TurtlePresentationOperation | null {
+  function enqueueView() {
     const own = ownTurtle()
     const center = camera === 'seguir' && own ? canvasPoint(own.view) : { x: 0, y: 0 }
-    const operation = {
-      op: 'view' as const,
-      zoom: (camera === 'seguir' && own ? 2 : 1) as 1 | 2,
-      x: center.x,
-      y: center.y,
-    }
-    const signature = `${operation.zoom}:${operation.x}:${operation.y}`
-    if (signature === lastView) return null
-    lastView = signature
-    return operation
+    enqueue({ op: 'view', zoom: camera === 'seguir' && own ? 2 : 1, x: center.x, y: center.y })
   }
 
-  function noticeOperation(): TurtlePresentationOperation | null {
-    const text = pointCount() >= options.drawingBudget ? FULL_NOTICE : null
-    if (text === lastNotice) return null
-    lastNotice = text
-    return { op: 'notice', text }
+  function enqueueNotice() {
+    enqueue({ op: 'notice', text: pointCount() >= options.drawingBudget ? FULL_NOTICE : null })
+  }
+
+  /** Camada nova com tudo o que a ponte mostra agora (depois de uma falha ou da fila cheia). */
+  function resync() {
+    resyncNeeded = false
+    layer = ++layers
+    known.clear()
+    outbox.clear()
+    for (const [line, members] of lines) if (members.size) dirtyLines.add(line)
+    for (const replica of replicas.values()) if (replica.line === undefined) enqueueSprite(replica)
+  }
+
+  /** Manda o próximo lote, se nenhum estiver a caminho. */
+  function pump() {
+    if (disposed || inFlight || !outbox.size) return
+    const operations: TurtlePresentationOperation[] = []
+    for (const [key, operation] of outbox) {
+      if (operations.length >= TURTLE_PRESENTATION_LIMITS.operations) break
+      operations.push(operation)
+      outbox.delete(key)
+    }
+    const batch: TurtlePresentationBatch = {
+      version: TURTLE_PRESENTATION_VERSION,
+      layer,
+      operations,
+    }
+    const delivery = (async () => {
+      try {
+        await target.apply(batch)
+      } catch (error) {
+        if (disposed) return
+        report(error)
+        // A tela pode ter ficado com qualquer parte: o próximo envio leva tudo numa camada nova.
+        outbox.clear()
+        resyncNeeded = true
+      }
+    })()
+    inFlight = delivery.finally(() => {
+      inFlight = null
+      pump()
+    })
   }
 
   function schedule() {
@@ -485,33 +598,20 @@ export function createPythonTurtleRuntimeBridge(
     queueMicrotask(() => {
       scheduled = false
       if (disposed) return
+      if (resyncNeeded) resync()
+      enqueueStrokes()
       refreshHud()
-      const operations = [...pending.splice(0), ...strokeOperations()]
-      const view = viewOperation()
-      if (view) operations.push(view)
-      const notice = noticeOperation()
-      if (notice) operations.push(notice)
-      if (!operations.length) return
-      const batchLayer = layer
-      for (
-        let start = 0;
-        start < operations.length;
-        start += TURTLE_PRESENTATION_LIMITS.operations
-      ) {
-        const batch: TurtlePresentationBatch = {
-          version: TURTLE_PRESENTATION_VERSION,
-          layer: batchLayer,
-          operations: operations.slice(start, start + TURTLE_PRESENTATION_LIMITS.operations),
-        }
-        chain = chain.then(async () => {
-          if (disposed) return
-          try {
-            await target.apply(batch)
-          } catch (error) {
-            report(error)
-          }
-        })
+      enqueueView()
+      enqueueNotice()
+      // A fila pode ter passado do limite agora mesmo: o estado inteiro sai numa camada nova.
+      if (resyncNeeded) {
+        resync()
+        enqueueStrokes()
+        refreshHud()
+        enqueueView()
+        enqueueNotice()
       }
+      pump()
     })
   }
 
@@ -525,10 +625,7 @@ export function createPythonTurtleRuntimeBridge(
       const index = selected === null ? -1 : ids.indexOf(selected)
       selected = index + 1 < ids.length ? ids[index + 1]! : null
     }
-    for (const replica of replicas.values()) {
-      const sprite = spriteOf(replica)
-      if (sprite) pending.push(sprite)
-    }
+    for (const replica of replicas.values()) if (replica.line === undefined) enqueueSprite(replica)
     schedule()
   }
 
@@ -544,18 +641,25 @@ export function createPythonTurtleRuntimeBridge(
     return replica
   }
 
-  /** Esquece as réplicas e começa uma camada nova (o renderizador descarta a anterior). */
-  function renew() {
+  /**
+   * Esquece as réplicas e começa uma camada nova (o renderizador descarta a anterior). Numa sala
+   * nova (`clear`) o placar e a vaga também recomeçam; numa nova execução (`restart`) continuam.
+   */
+  function renew(room: 'same' | 'new') {
     replicas.clear()
     byEntity.clear()
     lines.clear()
     strokeIds.clear()
     dirtyLines.clear()
-    pending.length = 0
+    outbox.clear()
+    known.clear()
+    resyncNeeded = false
     selected = null
-    lastNotice = undefined
-    lastView = ''
-    lastHud = ''
+    if (room === 'new') {
+      ownSlot = null
+      hud.score = hud.targets = null
+      hud.turn = hud.result = null
+    }
     generation++
     layer = ++layers
   }
@@ -565,10 +669,7 @@ export function createPythonTurtleRuntimeBridge(
     replica.view = view
     if (view.presentation.owned === true && turtleKinds.has(replica.kind)) ownSlot = view.ownerSlot
     if (pointKinds.has(replica.kind)) placePoint(replica)
-    else {
-      const sprite = spriteOf(replica)
-      if (sprite) pending.push(sprite)
-    }
+    else enqueueSprite(replica)
     schedule()
   }
 
@@ -615,7 +716,7 @@ export function createPythonTurtleRuntimeBridge(
       if (replica.line !== undefined) {
         lines.get(replica.line)?.delete(handle.localId)
         dirtyLines.add(replica.line)
-      } else pending.push({ op: 'sprite-remove', id: handle.localId })
+      } else enqueue({ op: 'sprite-remove', id: handle.localId })
       schedule()
     },
     presentEffect(effect: ConfirmedEffect) {
@@ -711,13 +812,13 @@ export function createPythonTurtleRuntimeBridge(
     },
     restart() {
       alive()
-      renew()
+      renew('same')
       schedule()
       emitLifecycle('restart')
     },
     clear() {
       alive()
-      renew()
+      renew('new')
       schedule()
     },
     dispose() {
@@ -730,13 +831,15 @@ export function createPythonTurtleRuntimeBridge(
       lines.clear()
       strokeIds.clear()
       dirtyLines.clear()
-      pending.length = 0
+      outbox.clear()
+      known.clear()
       inputListeners.clear()
       lifecycleListeners.clear()
       held.clear()
     },
-    flush() {
-      return new Promise<void>((done) => queueMicrotask(done)).then(() => chain)
+    async flush() {
+      await new Promise<void>((done) => queueMicrotask(done))
+      while (inFlight) await inFlight
     },
     counts() {
       let turtles = 0

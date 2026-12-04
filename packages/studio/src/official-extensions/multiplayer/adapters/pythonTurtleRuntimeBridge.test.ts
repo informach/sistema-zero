@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { type PlayerInput, validateRules } from '@sistemazero/core/multiplayer'
-import type { TurtlePresentationBatch } from '../../../runtime/python/turtle/presentationProtocol'
+import {
+  readTurtlePresentationBatch,
+  TURTLE_PRESENTATION_LIMITS,
+  type TurtlePresentationBatch,
+} from '../../../runtime/python/turtle/presentationProtocol'
 import type {
   AuthorizedEntityView,
   ParticipantState,
@@ -304,6 +308,219 @@ describe('ponte do Turtle', () => {
     )
     bridge.dispose()
     expect(lifecycle).toEqual(['dispose'])
+  })
+
+  test('estado parado não manda nada: só sai o que mudou', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    try {
+      const own = bridge.createReplica(turtleView(1, 1, [0, 0], true))
+      const other = bridge.createReplica(turtleView(2, 2, [1, 0]))
+      const a = bridge.createReplica(pointView(50, [1, 0], 7, 1))
+      const b = bridge.createReplica(pointView(51, [2, 1], 7, 2))
+      await bridge.flush()
+      port.batches.length = 0
+      // Cinco ticks com o mesmo estado confirmado: nenhuma tartaruga, linha ou placar sai de novo.
+      for (let tick = 0; tick < 5; tick++) {
+        bridge.applyReplica(own, turtleView(1, 1, [0, 0], true))
+        bridge.applyReplica(other, turtleView(2, 2, [1, 0]))
+        bridge.applyReplica(a, pointView(50, [1, 0], 7, 1))
+        bridge.applyReplica(b, pointView(51, [2, 1], 7, 2))
+        await bridge.flush()
+      }
+      expect(port.batches).toEqual([])
+      // Uma tartaruga anda: sai só ela.
+      bridge.applyReplica(other, turtleView(2, 2, [2, 0]))
+      await bridge.flush()
+      expect(port.batches.flatMap((batch) => batch.operations)).toEqual([
+        expect.objectContaining({ op: 'sprite', id: other.localId, x: 40 }),
+      ])
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('alvo lento: um lote por vez, e o que muda no caminho se junta no próximo', async () => {
+    const batches: TurtlePresentationBatch[] = []
+    const waiting: (() => void)[] = []
+    const bridge = createPythonTurtleRuntimeBridge({
+      target: {
+        apply(batch) {
+          batches.push(structuredClone(batch))
+          return new Promise<void>((done) => waiting.push(done))
+        },
+        subscribeKeys: () => () => {},
+      },
+      definitions: TURTLE_DEFINITIONS,
+      appearance: TURTLE_APPEARANCE,
+      palette: TURTLE_PALETTE,
+      descriptor: PYTHON_TURTLE_PRESENTATION,
+      controls,
+      drawingBudget: TURTLE_DRAWING_BUDGET,
+    })
+    const settle = () => new Promise((done) => setTimeout(done, 0))
+    try {
+      const own = bridge.createReplica(turtleView(1, 1, [0, 0], true))
+      await settle()
+      expect(batches).toHaveLength(1)
+      // Cinquenta ticks enquanto o primeiro lote não chegou: nada mais sai por enquanto.
+      for (let tick = 1; tick <= 50; tick++) {
+        bridge.applyReplica(own, turtleView(1, 1, [tick, 0], true))
+        await settle()
+      }
+      expect(batches).toHaveLength(1)
+      // O primeiro chegou: sai um lote só, com a última pose.
+      waiting.shift()!()
+      await settle()
+      expect(batches).toHaveLength(2)
+      const sprites = batches[1]!.operations.filter((operation) => operation.op === 'sprite')
+      expect(sprites).toEqual([expect.objectContaining({ id: own.localId, x: 1000 })])
+      waiting.shift()!()
+      await bridge.flush()
+      expect(batches).toHaveLength(2)
+    } finally {
+      for (const done of waiting.splice(0)) done()
+      bridge.dispose()
+    }
+  })
+
+  test('depois de um lote recusado, o próximo envio leva o estado inteiro numa camada nova', async () => {
+    const errors: unknown[] = []
+    const batches: TurtlePresentationBatch[] = []
+    let refuse = true
+    const bridge = createPythonTurtleRuntimeBridge({
+      target: {
+        apply(batch) {
+          batches.push(structuredClone(batch))
+          if (refuse) {
+            refuse = false
+            throw new Error('lote recusado')
+          }
+        },
+        subscribeKeys: () => () => {},
+      },
+      definitions: TURTLE_DEFINITIONS,
+      appearance: TURTLE_APPEARANCE,
+      palette: TURTLE_PALETTE,
+      descriptor: PYTHON_TURTLE_PRESENTATION,
+      controls,
+      drawingBudget: TURTLE_DRAWING_BUDGET,
+      onError: (error) => errors.push(error),
+    })
+    try {
+      const own = bridge.createReplica(turtleView(1, 1, [0, 0], true))
+      bridge.createReplica(pointView(50, [1, 0], 7, 1))
+      bridge.createReplica(pointView(51, [2, 1], 7, 2))
+      await bridge.flush()
+      expect(errors).toHaveLength(1)
+      const refused = batches[0]!.layer
+      batches.length = 0
+      // O próximo tick não muda nada, mas a tela ficou sem o lote: tudo sai de novo.
+      bridge.applyReplica(own, turtleView(1, 1, [0, 0], true))
+      await bridge.flush()
+      expect(batches).toHaveLength(1)
+      expect(batches[0]!.layer).toBeGreaterThan(refused)
+      expect(batches[0]!.operations.map((operation) => operation.op).sort()).toEqual([
+        'hud',
+        'notice',
+        'sprite',
+        'stroke',
+        'view',
+      ])
+      expect(strokes(batches)).toEqual([
+        [
+          [20, 0],
+          [40, -20],
+        ],
+      ])
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('sala nova zera o placar e a vaga; nova execução mantém', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    const hud = () => {
+      const last = port.batches
+        .flatMap((batch) => batch.operations)
+        .filter((operation) => operation.op === 'hud')
+        .at(-1)
+      return last?.op === 'hud' ? last.lines : []
+    }
+    const effect = (kind: 'score' | 'turn', value: number | { kind: 'player-ref'; slot: number }) =>
+      ({
+        effectId: `3:public:${kind}`,
+        tick: 3,
+        seatEpoch: null,
+        recipient: null,
+        kind,
+        subjectId: 'family',
+        entityId: null,
+        entityGeneration: null,
+        value,
+      }) as Parameters<typeof bridge.presentEffect>[0]
+    try {
+      bridge.createReplica(turtleView(1, 1, [0, 0], true))
+      bridge.presentEffect(effect('score', 3))
+      bridge.presentEffect(effect('turn', { kind: 'player-ref', slot: 1 }))
+      await bridge.flush()
+      expect(hud()).toEqual([
+        'Sua vez de desenhar',
+        'Pontos da família: 3',
+        'Sua pista: 3',
+        'Câmera: quadro',
+      ])
+      bridge.restart()
+      await bridge.flush()
+      expect(hud()).toContain('Pontos da família: 3')
+      bridge.clear()
+      await bridge.flush()
+      expect(hud()).toEqual(['Câmera: quadro'])
+      // Na sala nova a vaga 1 não é mais desta tela até a tartaruga dela chegar.
+      bridge.presentEffect(effect('turn', { kind: 'player-ref', slot: 1 }))
+      await bridge.flush()
+      expect(hud()[0]).toBe('Vez do Jogador 1')
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('recusa opções fora do protocolo e mantém o que sai dentro dos limites', async () => {
+    const port = fakeTarget()
+    const options = {
+      target: port.target,
+      definitions: TURTLE_DEFINITIONS,
+      appearance: TURTLE_APPEARANCE,
+      palette: TURTLE_PALETTE,
+      descriptor: PYTHON_TURTLE_PRESENTATION,
+      controls,
+      drawingBudget: TURTLE_DRAWING_BUDGET,
+    }
+    for (const drawingBudget of [0, 1.5, TURTLE_PRESENTATION_LIMITS.strokePoints + 1])
+      expect(() => createPythonTurtleRuntimeBridge({ ...options, drawingBudget })).toThrow(
+        expect.objectContaining({ code: 'PRESENTATION_INVALID' }),
+      )
+    expect(() => createPythonTurtleRuntimeBridge({ ...options, palette: ['red'] })).toThrow(
+      expect.objectContaining({ code: 'PRESENTATION_INVALID' }),
+    )
+    const bridge = createPythonTurtleRuntimeBridge(options)
+    try {
+      // Uma posição enorme (o kernel aceita mundos grandes) não derruba o lote inteiro.
+      bridge.createReplica(turtleView(1, 1, [10_000_000, -10_000_000], true))
+      await bridge.flush()
+      for (const batch of port.batches)
+        expect(() => readTurtlePresentationBatch(batch)).not.toThrow()
+      const sprite = port.batches
+        .flatMap((batch) => batch.operations)
+        .find((operation) => operation.op === 'sprite')
+      expect(sprite).toMatchObject({
+        x: TURTLE_PRESENTATION_LIMITS.coordinate,
+        y: TURTLE_PRESENTATION_LIMITS.coordinate,
+      })
+    } finally {
+      bridge.dispose()
+    }
   })
 
   test('reiniciar abre uma camada maior; o handle de antes fica velho', async () => {
