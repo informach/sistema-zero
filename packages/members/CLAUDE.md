@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## Responsável pelos dois portadores de sessão (04/12/2026)
+
+A área dos responsáveis está saindo do Kids para o app Família, onde o adulto age com a sessão
+REGULAR própria. `resolveParentActor` (`interfaces/http/parent-actor.ts`) lê o ator pela regra
+única do core (`guardianSessionFromGatewayHeaders`, `@sistemazero/core/security`, a mesma do
+Auth): a sessão adulta do Kids (`x-auth-kids-*`) OU a regular (`x-auth-regular-session-id`),
+nunca as duas, nunca perfil, aluno, suporte (`x-auth-impersonator-id` ou
+`x-auth-impersonation-mode`) ou desktop. O `sessionId` do `ParentProfileActor` é o id da família
+de refresh nos dois casos, e o Auth (`guardian-authorization`) confere guarda, permissão e sessão
+atuais: sessão regular sem guarda recebe 404, sem dado da criança.
+- As três cópias inline (`family-access`, `family-profile-sources`, `scholarship` da família)
+  passaram a chamar `resolveParentActor`. ⚠️ Rota nova da área dos pais chama `resolveParentActor`;
+  não volte a comparar `x-auth-kids-context === 'parent'`.
+- `ParentReportPrefsService` aceita `sessionKind` `parent` ou `regular` (sempre `adult_account`);
+  a rota já exigiu o portador. A sessão de estudo nunca configura o relatório.
+- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) NÃO mudou: o adulto que aprende
+  continua `own_regular_session`, e o `parentSessionId` só vem do contexto Kids.
+- Testes: `tests/parent-actor-carriers.test.ts` (matriz do ator, as três rotas e o 404 sem guarda).
+
 ## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
 
 - Módulo próprio: `activity-player.composition.ts` (1 linha no `composition-root`), serviços em

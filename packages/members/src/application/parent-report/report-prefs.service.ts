@@ -22,7 +22,10 @@ export class ParentReportPrefsService {
 
   private async currentParent(request: LearningCourseRequest) {
     const identity = await this.own.identity.resolve(request)
-    if (identity.sessionKind !== 'parent' || identity.context.kind !== 'adult_account')
+    // O responsável age com a sessão adulta do Kids (`parent`) ou com a regular própria do app
+    // Família (`regular`); a rota já exigiu o portador do responsável (`resolveParentActor`). A
+    // sessão de estudo (a criança) nunca configura o relatório.
+    if (identity.sessionKind === 'study' || identity.context.kind !== 'adult_account')
       throw new AccessDeniedError('Use a sessão do responsável para configurar os relatórios.')
     identity.assertCurrent()
     return identity

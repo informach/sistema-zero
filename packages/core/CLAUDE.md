@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## Portador da sessão do responsável (04/12/2026)
+
+`security/guardian-session-carrier.ts` (exportado por `@sistemazero/core/security`):
+`resolveGuardianSessionCarrier` é a ÚNICA regra de "esta sessão porta o responsável" (Kids
+`parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
+headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
+Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
+Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
+
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 
 `commercial-directory.ts`: seleção privada por UUID ou slug (até100 referências, não o inventário),

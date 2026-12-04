@@ -1,4 +1,3 @@
-import { ParentProfileActorSchema } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import {
@@ -13,12 +12,12 @@ import {
   TransitionScholarshipProgramCommandSchema,
   UpdateScholarshipProgramCommandSchema,
 } from '@sistemazero/core/scholarships'
-import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
+import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { ScholarshipService } from '../../../application/scholarships/scholarship.service'
 import { StaffAccessRightsUnavailableError } from '../../../domain/access-rights/admin-authorization'
-import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
-import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
+import { assertInternalCaller, requireAdmin } from '../auth'
+import { resolveParentActor } from '../parent-actor'
 
 type Headers = Record<string, string | undefined>
 const uuid = t.String({ format: 'uuid' })
@@ -188,18 +187,8 @@ export function scholarshipRoutes(deps: {
         if (!deps.internalToken?.trim())
           throw new UnauthorizedError('Origem interna não configurada.')
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
-        if (
-          headers['x-auth-account-id'] ||
-          headers['x-auth-kids-context'] !== 'parent' ||
-          headers['x-auth-impersonator-id']
-        )
-          throw new AccessDeniedError('Use a sessão do responsável na área dos pais.')
-        const actor = ParentProfileActorSchema.safeParse({
-          userId: resolveUserId(headers),
-          sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
-        })
-        if (!actor.success) throw new AccessDeniedError('Entre novamente na área dos responsáveis.')
-        return deps.service.familyScholarships(actor.data, params.familyId)
+        const actor = resolveParentActor(headers)
+        return deps.service.familyScholarships(actor, params.familyId)
       },
       { params: t.Object({ familyId: uuid }) },
     )
