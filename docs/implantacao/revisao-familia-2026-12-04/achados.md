@@ -435,3 +435,12 @@ sem devolução dupla alegada. A conciliação agora verifica valor e motivo, in
 o CAS. Mesmo comando conserva idempotência; comando divergente recebe conflito. Provas conjuntas
 FAM29/30:57 testes/313 verificações em quatro arquivos, sem falhas; dois REDs antes dos ajustes.
 O banco/provedor dessa prova são dublês declarados; nenhum pagamento ou estorno real.
+
+## FAM-31 — retomada de saídas não prende o mesmo prefixo em falha
+
+RED PostgreSQL com21 saídas: sem ACK do Members, toda volta selecionava as mesmas20; o item21
+não era tentado. A seleção agora grava a tentativa na mesma transação, com SKIP LOCKED e ordem
+estável, antes do RPC. Não marca liquidação, recibo ou conclusão; estado e endsAt permanecem.
+Outro worker recebe linhas distintas e um processo reiniciado alcança o restante. Provas SQL2/23
+incluem disputa de duas seleções e regressão da saída anual; unitários11/60 verdes. Sem DDL,
+nenhum HTTP dentro da trava, nenhum estorno real.

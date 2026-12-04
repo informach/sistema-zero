@@ -355,19 +355,30 @@ export function createEarlyExitStore(db: Database): EarlyExitStore {
       return rows.map(view)
     },
 
-    async due(cutoff, limit) {
-      const rows = await db
-        .select({ operationId: componentEarlyExits.operationId })
-        .from(componentEarlyExits)
-        .where(
-          and(
-            inArray(componentEarlyExits.state, ['requested', 'refunding']),
-            lt(componentEarlyExits.updatedAt, cutoff),
-          ),
-        )
-        .orderBy(asc(componentEarlyExits.updatedAt))
-        .limit(limit)
-      return rows.map((row) => row.operationId)
+    async due(cutoff, limit, attemptedAt) {
+      // Tentativa durável, não ACK: uma dependência caída não prende sempre o mesmo prefixo.
+      // A transação acaba ANTES de qualquer RPC; workers disputam só a seleção, não o provedor.
+      return db.transaction(async (tx) => {
+        const rows = await tx
+          .select({ operationId: componentEarlyExits.operationId })
+          .from(componentEarlyExits)
+          .where(
+            and(
+              inArray(componentEarlyExits.state, ['requested', 'refunding']),
+              lt(componentEarlyExits.updatedAt, cutoff),
+            ),
+          )
+          .orderBy(asc(componentEarlyExits.updatedAt), asc(componentEarlyExits.operationId))
+          .limit(limit)
+          .for('update', { skipLocked: true })
+        const ids = rows.map((row) => row.operationId)
+        if (ids.length)
+          await tx
+            .update(componentEarlyExits)
+            .set({ updatedAt: attemptedAt })
+            .where(inArray(componentEarlyExits.operationId, ids))
+        return ids
+      })
     },
   }
 }

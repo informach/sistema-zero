@@ -17,6 +17,7 @@ import { z } from 'zod'
 import { createFunnelRepo } from '../../src/db/repo'
 import {
   componentAcceptances,
+  componentEarlyExits,
   courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
@@ -255,6 +256,48 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     })
   }
 
+  test('saída anual: fila guarda tentativa antes do RPC e alcança o item21 mesmo após reiniciar', async () => {
+    const exits = createEarlyExitStore(db)
+    const familyId = randomUUID()
+    const ids: string[] = []
+    for (let i = 0; i < 21; i++) {
+      const operationId = randomUUID()
+      ids.push(operationId)
+      await exits.begin({
+        operationId,
+        familyId,
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        actorId: 'review-queue',
+        reason: 'Tentativa sem resposta.',
+        endsAt: new Date('2000-01-01T00:00:00Z'),
+        now: new Date(Date.UTC(2000, 0, 1, 0, i)),
+      })
+    }
+    const cutoff = new Date('2001-01-01T00:00:00Z')
+    const attempt = new Date('2002-01-01T00:00:00Z')
+    const first = await exits.due(cutoff, 20, attempt)
+    expect(first).toEqual(ids.slice(0, 20))
+    // Nenhum RPC/settle/ACK: simula queda logo após obter a fila.
+    const restarted = createEarlyExitStore(db)
+    expect(await restarted.due(cutoff, 20, attempt)).toEqual(ids.slice(20))
+    expect(await restarted.due(cutoff, 20, attempt)).toEqual([])
+    const persisted = await restarted.get(ids[0]!)
+    expect(persisted?.state).toBe('requested')
+    expect(persisted?.lines).toEqual([])
+    expect(persisted?.updatedAt).toBe(attempt.toISOString())
+    expect(persisted?.endsAt).toBe('2000-01-01T00:00:00.000Z')
+    const waves = await Promise.all(
+      [exits, restarted].map((store) =>
+        store.due(new Date('2003-01-01T00:00:00Z'), 10, new Date('2004-01-01T00:00:00Z')),
+      ),
+    )
+    expect(waves.map((wave) => wave.length)).toEqual([10, 10])
+    expect(new Set(waves.flat()).size).toBe(20)
+    // Limpeza só das linhas desta prova no banco GUID descartável.
+    await db.delete(componentEarlyExits).where(eq(componentEarlyExits.familyId, familyId))
+  })
+
   test('proposta Família: saída antecipada do anual grava a memória e devolve por componente uma vez', async () => {
     const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
     const created = await ctx.create()
@@ -357,7 +400,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const after = await exits.overview({ familyId: order.familyId })
     expect(after.candidates).toEqual([])
     expect(after.exits.map((item) => item.operationId)).toEqual([operationId])
-    expect(await createEarlyExitStore(db).due(new Date('2030-01-01T00:00:00.000Z'), 10)).toEqual([])
+    expect(
+      await createEarlyExitStore(db).due(
+        new Date('2030-01-01T00:00:00.000Z'),
+        10,
+        new Date('2030-01-01T00:02:00.000Z'),
+      ),
+    ).toEqual([])
     // O banco recusa linhas de devolução antes da resposta do Members.
     const invalid = await db
       .execute(sql`
