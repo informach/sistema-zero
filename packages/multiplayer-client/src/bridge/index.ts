@@ -1,3 +1,4 @@
+export { coalesceConfirmedSnapshots } from './confirmed'
 export {
   BRIDGE_DEADLINE_MS,
   type BridgeHostSink,

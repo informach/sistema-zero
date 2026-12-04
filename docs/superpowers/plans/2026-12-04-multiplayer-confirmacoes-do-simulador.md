@@ -30,10 +30,10 @@
 **Criar:** `packages/multiplayer-client/src/bridge/confirmed.ts` e `tests/confirmed-coalescing.test.ts`.
 **Modificar:** `bridge/endpoint.ts`, `protocol.ts` e `index.ts` para compartilhar a regra existente.
 
-- [ ] Escrever testes com confirmações reais, perda de poses, efeito antigo, conflito, destinatário diferente, geração diferente e estouro do orçamento. Demonstrar que os inputs não mudam.
-- [ ] Extrair a união por identidade de efeito/outcome para `coalesceConfirmedSnapshots(previous,next)`. Preservar a ordem anterior, o snapshot mais novo e o limite final de bytes/itens, usando os parsers canônicos.
-- [ ] Substituir o coalescimento duplicado do endpoint. Manter validação semântica/identidade pelo codec antes e depois da união.
-- [ ] Rodar o cliente completo, tipos e revisão. Nenhum verbo novo aparece no objeto autoral.
+- [x] Escrever testes com confirmações reais, perda de poses, efeito antigo, conflito, destinatário diferente, geração diferente e estouro do orçamento. Demonstrar que os inputs não mudam.
+- [x] Extrair a união por identidade de efeito/outcome para `coalesceConfirmedSnapshots(previous,next)`. Preservar a ordem anterior, o snapshot mais novo e o limite final de bytes/itens, usando os parsers canônicos.
+- [x] Substituir o coalescimento duplicado do endpoint. Manter validação semântica/identidade pelo codec antes e depois da união.
+- [x] Rodar o cliente completo, tipos e revisão. Nenhum verbo novo aparece no objeto autoral.
 
 ## 2. Confirmações do controlador e do Worker
 
