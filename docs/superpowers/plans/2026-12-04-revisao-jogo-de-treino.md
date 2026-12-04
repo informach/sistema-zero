@@ -1,6 +1,7 @@
 # Revisão e integração do Jogo de Treino
 
-Estado: revisão corrigida; qualificação da composição com staging em andamento. Sem produção.
+Estado: código revisado e integrado em staging local e remota; CI/deploy geral em acompanhamento.
+Sem produção.
 
 Objetivo: revisar a extensão e os recursos gerais introduzidos por ela, corrigir falhas
 reproduzidas e integrar em staging sem perder projetos ou trabalho das outras frentes.
@@ -38,8 +39,8 @@ Base inicial: staging `46c0f613e0b9af243675ee8f96f80c326a5d12cc`.
   conferir salvar/reabrir e código → blocos → código com Blockly real.
 - [ ] Executar tipos, lint, testes focados e regressão dos consumidores remotamente.
 - [x] Atualizar relatório de achados, limites de cobertura e repasse para as bibliotecas.
-- [ ] Integrar em staging remota com histórico normal e atualizar staging local com segurança.
-- [ ] Registrar SHAs e resultado do CI; distinguir integração de código de implantação efetiva.
+- [x] Integrar em staging remota com histórico normal e atualizar staging local com segurança.
+- [x] Registrar SHAs e resultado do CI; distinguir integração de código de implantação efetiva.
 
 Arquivos centrais: `training-game/{runtime,runtimeMechanics,runtimePieces,codec,catalog}.ts`,
 `blockly/workspaceState.ts`, recursos gerais `blockly/{authoring,assembler,lockIcon}.ts`,
@@ -59,3 +60,9 @@ Commit `395d1d480`: composição sem conflitos com as frentes recentes de stagin
 autorizados passaram na reprodução focada. O CI completo revelou um import JSON sem atributo
 exigido pelo Node; corrigido em `c0386b00a`, com nova qualificação remota 47396847225.
 Não relaxar CI nem promover a candidata que falhou. Atualizar resultados após término.
+
+Integração remota: PR 327, `9c3983c41`. Local: `4aecf5b99`, preservando os 11 commits locais
+inéditos da Jornada sem publicá-los. Suíte específica no SHA integrado: 47398764409 passou os
+25 cenários por navegador (Chromium/Firefox/WebKit) e os dois cenários de preservar/editar/reabrir
+no editor real. CI geral 47398764281 aguardava a rodada anterior de staging; não se declara
+implantação do aplicativo concluída. O item de regressão ampla permanece aberto até essa prova.

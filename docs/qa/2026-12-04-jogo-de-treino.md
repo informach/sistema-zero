@@ -99,10 +99,27 @@ edição, lint dos arquivos próprios e empacotamento/conferência do pequeno as
 
 ## Integração
 
-Integração preparada no [PR 327](https://github.com/informach/sistema-zero/pull/327), exclusivamente
-para staging, com merges normais das entregas concorrentes. Não declarar staging publicada até
-o CI e o fluxo autorizado de integração confirmarem o resultado. Nenhuma publicação em produção
-foi solicitada nesta tarefa.
+Código integrado à staging remota pelo [PR 327](https://github.com/informach/sistema-zero/pull/327),
+merge **`9c3983c41b2ac6524db5c64701bde563481379ee`**. A integração preservou as entregas que chegaram
+durante a revisão, inclusive Auth e crédito de curso. Nenhum commit foi substituído ou forçado.
+
+Nesse SHA exato, [47398764409](https://github.com/informach/sistema-zero/actions/runs/47398764409)
+passou os quatro jobs: Chromium, Firefox e WebKit com 25 cenários cada, e os dois cenários do editor
+guiado/comum. O CI geral [47398764281](https://github.com/informach/sistema-zero/actions/runs/47398764281)
+ficou na fila atrás da rodada anterior de staging. **Integração de código confirmada; implantação
+do aplicativo ainda não confirmada.** Não confundir a prova do runtime com deploy concluído.
+
+Staging local: `C:/Users/tocha/projects/sistema-zero-fase1-20261129`, merge
+**`4aecf5b992514c5378514c2c379020910ceb37d4`**, árvore limpa na conferência. Havia 11 commits locais
+da Jornada ainda não publicados, com ponta `5365dff03`; foram preservados. Backup de referência:
+`preservado/staging-antes-jogo-treino-20261204-5365dff`. O único conflito foi o teste de readiness
+criado nas duas frentes: a versão remota já cobria todos os casos locais e ampliava a conferência
+das duas rotas privadas; foi mantida integralmente. Nenhum desses commits locais adicionais foi
+enviado ao remoto. O conteúdo funcional do Studio e dos workflows foi comparado com `9c3983c41`,
+sem diferenças.
+
+Produção não foi alterada. A composição local mais ampla da Jornada continua dependendo da
+qualificação e da autorização da sua própria frente; não foi declarada pronta por este merge.
 
 ### Superfície de regressão e recuperação
 
