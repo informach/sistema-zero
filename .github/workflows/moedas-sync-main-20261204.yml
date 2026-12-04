@@ -33,7 +33,17 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B integrar-historico "$before"
-          git merge --no-ff "$actual_main" -m 'Merge main into staging mantendo a árvore validada'
+          test "$(git rev-parse "$before:packages/studio/CLAUDE.md")" = "62d0435cf6aae34724a70e002d0f8a41fcc48eac"
+          test "$(git rev-parse "$actual_main:packages/studio/CLAUDE.md")" = "4e82a638706c13ee9841c0ca3d9b0e98bf1cb267"
+          # A seção nova é idêntica nos dois guias. Staging também contém o guia do mural.
+          # Resolver somente esse arquivo já revisado, preservando integralmente staging.
+          if ! git merge --no-ff "$actual_main" -m 'Merge main into staging mantendo a árvore validada'; then
+            conflicts=$(git diff --name-only --diff-filter=U)
+            test "$conflicts" = "packages/studio/CLAUDE.md"
+            git checkout --ours -- packages/studio/CLAUDE.md
+            git add packages/studio/CLAUDE.md
+            git commit --no-edit
+          fi
           test "$(git rev-parse "$before^{tree}")" = "$(git rev-parse 'HEAD^{tree}')"
           after=$(git rev-parse HEAD)
           git push origin HEAD:refs/heads/staging
