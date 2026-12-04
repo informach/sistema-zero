@@ -21,10 +21,11 @@ Blockly.WorkspaceSvg.prototype.dispose = function () { disposed.add(this); event
 const save = Blockly.serialization.workspaces.save
 Blockly.serialization.workspaces.save = function (workspace) { events.push({ kind: 'workspace-save', disposed: disposed.has(workspace), blocks: workspace.getAllBlocks(false).length, time: performance.now() }); return save(workspace) }
 const load = Blockly.serialization.workspaces.load
-let switchOnLoad = new URLSearchParams(location.search).get('race') === '1'
+const raceKind = new URLSearchParams(location.search).get('race')
+let switchOnLoad = raceKind === '1' || raceKind === 'layout'
 Blockly.serialization.workspaces.load = function (state, workspace, options) {
   const result = load(state, workspace, options)
-  if (switchOnLoad && handle.current) { switchOnLoad = false; events.push({ kind: 'switch-during-load' }); flushSync(() => handle.current!.setMode('bridge')) }
+  if (switchOnLoad && handle.current) { switchOnLoad = false; events.push({ kind: 'switch-during-load', raceKind }); flushSync(() => raceKind === 'layout' ? (window as any).incident.setWidth(600) : handle.current!.setMode('bridge')) }
   return result
 }
 function App() {
