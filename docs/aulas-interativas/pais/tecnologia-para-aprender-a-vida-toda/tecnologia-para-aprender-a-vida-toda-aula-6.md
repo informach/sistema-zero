@@ -10,7 +10,7 @@
 | 2. Avós conectados e protegidos | Apresentar a tecnologia como ponte e porta para os avós, os golpes do falso parente e da falsa central, os três sinais de golpe, a palavra secreta da família e o combinado "me liga antes". |
 | 3. Ensinar sem tomar o celular da mão | Ensinar cinco dicas para ensinar adultos e idosos, a troca nos dois sentidos, a atividade da troca de saberes e a ideia de que ensinando a gente aprende. |
 
-**Na página:** 2 bloco(s) de texto com atividade, tabela ou guia para casa; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
+**Na página:** Para colar perto do telefone; Para fazer em casa: a troca de saberes; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

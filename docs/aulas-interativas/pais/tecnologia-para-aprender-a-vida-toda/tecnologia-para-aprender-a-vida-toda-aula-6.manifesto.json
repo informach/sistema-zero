@@ -16,7 +16,7 @@
       "key": "protecao-a6",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para colar perto do telefone\n\n**Se pedirem senha ou dinheiro por mensagem, me liga antes.**\n\n### Três sinais de golpe\n\n1. **Pressa:** \"tem que ser agora!\"\n2. **Segredo:** \"não conta para ninguém\".\n3. **Pedido de dinheiro ou de senha.**\n\n### Regras de ouro\n\n- O banco não liga pedindo senha, código ou transferência. Se pediu, é golpe.\n- Mensagem de número novo dizendo que é parente e pedindo Pix: ligue para o número antigo da pessoa antes de qualquer coisa.\n- Combine uma **palavra secreta da família**, que não está em nenhuma rede social, para confirmar pedidos de emergência.\n- Se o golpe acontecer, ninguém é culpado. Ligue para o banco pelo número oficial e registre a ocorrência."
+        "markdown": "## Para colar perto do telefone\n\n**Se pedirem senha ou dinheiro por mensagem, me liga antes.**\n\n### Três sinais de golpe\n\n1. **Pressa:** \"tem que ser agora!\"\n2. **Segredo:** \"não conta para ninguém\".\n3. **Pedido de dinheiro ou de senha.**\n\n### Regras de ouro\n\n- O banco não liga pedindo senha, código ou transferência. Se pediu, é golpe. Desligue e ligue você para o número que está atrás do cartão.\n- Mensagem de número novo dizendo que é parente e pedindo Pix: ligue para o número antigo da pessoa antes de qualquer coisa.\n- Combine uma **palavra secreta da família**, que não está em nenhuma rede social, para confirmar pedidos de emergência. Ela vale também contra áudios com a voz de um parente imitada por inteligência artificial.\n- Se o golpe acontecer, ninguém é culpado. Ligue para o banco pelo número oficial e registre a ocorrência."
       }
     },
     {
@@ -59,6 +59,22 @@
           },
           {
             "id": "q3",
+            "prompt": "Chega um áudio com a voz do neto, chorando: \"Vó, me ajuda, preciso de dinheiro agora, não conta para ninguém.\" O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Mandar o dinheiro, porque a voz é dele."
+              },
+              {
+                "id": "b",
+                "label": "Pedir a palavra secreta da família ou ligar para o neto no número de sempre antes de qualquer coisa."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Tem pressa, segredo e pedido de dinheiro. E a voz pode ser imitada por inteligência artificial: a palavra secreta não."
+          },
+          {
+            "id": "q4",
             "prompt": "O neto manda, do número de sempre, um áudio perguntando a que horas é o almoço de domingo. Isso é golpe?",
             "choices": [
               {

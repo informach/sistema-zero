@@ -10,7 +10,7 @@
 | 2. As ruas que mudam toda semana | Explicar com a analogia da cidade que muda por que a tecnologia precisa ser aprendida a vida toda, com os dados de uso por idade e o direito à educação e à conectividade defendido pela UNESCO. |
 | 3. Saber usar não é só apertar botão | Apresentar os cinco verbos de aprender tecnologia (usar, entender, proteger, criar e decidir quando não usar), a ideia de agir sobre a tecnologia e a atividade do mapa digital da família. |
 
-**Na página:** apostila do curso (Materiais da aula); 1 bloco(s) de texto com atividade, tabela ou guia para casa; resumo Para consultar.
+**Na página:** apostila do curso (Materiais da aula); Para fazer em casa: o mapa digital da família; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

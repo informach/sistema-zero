@@ -9,7 +9,7 @@
 | 1. Quem só come e quem aprende a cozinhar | Explicar com a analogia da cozinha a passagem de consumidor a criador, mostrar formas de criar, projetos para o bem comum e o valor do erro no projeto. |
 | 2. Um projeto de família, do papel à tela | Acompanhar o projeto O Caminho do Bolo da Vó em cinco passos, com o planejamento em equipe, o desenho em papel levado para a tela, os testes e o papel do adulto. |
 
-**Na página:** 1 bloco(s) de texto com atividade, tabela ou guia para casa; resumo Para consultar.
+**Na página:** Para fazer em casa: um projeto de família; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

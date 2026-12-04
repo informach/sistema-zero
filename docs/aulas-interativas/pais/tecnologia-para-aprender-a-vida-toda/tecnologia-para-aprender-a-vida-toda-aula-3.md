@@ -10,7 +10,7 @@
 | 2. Detetives da notícia | Desenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, quatro perguntas, leitura lateral e a atividade semanal com os papéis invertidos. |
 | 3. O vendedor invisível | Explicar o algoritmo com a analogia do vendedor, a lógica da atenção, a experiência da mesma pesquisa em dois celulares, a pergunta para o dia a dia e o ECA Digital. |
 
-**Na página:** 1 bloco(s) de texto com atividade, tabela ou guia para casa; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
+**Na página:** Para fazer em casa: detetives da notícia; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

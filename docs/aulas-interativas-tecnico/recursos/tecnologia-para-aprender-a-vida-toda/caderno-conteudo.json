@@ -128,7 +128,7 @@
       {
         "kind": "box",
         "title": "O gato do parque",
-        "text": "A Ana viu um gato diferente no parque. Em casa, pesquisou com a mãe que raça era, desenhou o gato no Pinta e mostrou o desenho para a avó numa videochamada. A tela entrou depois da experiência, para criar e aproximar.",
+        "text": "A Ana viu um gato diferente no parque. Em casa, pesquisou com o pai que raça era, desenhou o gato no Pinta e mostrou o desenho para a avó numa videochamada. A tela entrou depois da experiência, para criar e aproximar.",
         "tone": "verde",
         "icon": "brilho"
       }
@@ -151,7 +151,7 @@
       {
         "kind": "delivery",
         "title": "Para fazer em casa: o robô da cozinha",
-        "text": "Um adulto faz o papel de robô, que só obedece a ordens exatas. A criança dá as instruções para preparar um sanduíche. Se a ordem for \"passe a manteiga\", o robô encosta o pote inteiro no pão. Corrijam juntos até dar certo: é assim que computadores e aplicativos funcionam."
+        "text": "Um adulto faz o papel de robô, que só obedece a ordens exatas. A criança dá as instruções para preparar um sanduíche. Se a ordem for \"passe a manteiga\", o robô encosta o pote inteiro no pão. Corrijam juntos até dar certo: é assim que computadores e aplicativos funcionam. Essa lista de instruções exatas, numa ordem, tem nome: <b>algoritmo</b>."
       },
       {
         "kind": "box",
@@ -197,7 +197,7 @@
       {
         "kind": "box",
         "title": "O vendedor invisível",
-        "text": "Algoritmo é uma sequência de regras que escolhe o que aparece na tela. Como um vendedor que observa tudo o que você olha, ele mostra mais do que prende a atenção. Pergunte ao seu filho: \"Por que você acha que esse vídeo apareceu para você?\"",
+        "text": "Nos aplicativos, o algoritmo é uma sequência de regras que escolhe o que aparece na tela. Como um vendedor que observa tudo o que você olha, ele mostra mais do que prende a atenção. Pergunte ao seu filho: \"Por que você acha que esse vídeo apareceu para você?\"",
         "tone": "lilas",
         "icon": "olho"
       },
@@ -277,6 +277,11 @@
           "<b>Conferir</b> as respostas em outras fontes.",
           "<b>Ser honesto</b> no trabalho escolar, seguindo o que a escola combinou."
         ]
+      },
+      {
+        "kind": "delivery",
+        "title": "Para fazer em casa: a inteligência artificial na mesa",
+        "text": "Escolham um assunto que alguém da casa conhece muito bem, como a receita da avó ou o time do coração. Façam três perguntas para a ferramenta e deixem quem entende do assunto conferir: onde ela acertou, onde errou e onde inventou?"
       },
       {
         "kind": "note",
@@ -391,11 +396,11 @@
           ],
           [
             "\"Aqui é da central do banco, me passa o código.\"",
-            "O banco não liga pedindo senha, código ou transferência. Desligue e ligue para o número oficial."
+            "O banco não liga pedindo senha, código ou transferência. Desligue e ligue você para o número atrás do cartão."
           ],
           [
-            "Um pedido de emergência de um parente.",
-            "Pergunte a palavra secreta da família, que não aparece em nenhuma rede social."
+            "Um áudio com a voz do neto pedindo dinheiro.",
+            "A voz pode ser imitada por inteligência artificial. Pergunte a palavra secreta da família, que não aparece em nenhuma rede social."
           ]
         ]
       },
@@ -491,7 +496,7 @@
         "pairs": [
           [
             "Ana, 9 anos",
-            "Aprende a fazer um desenho animado simples. Ensina a avó a desenhar no Pinta. Com o pai, até o fim do mês."
+            "Aprende a fazer um desenho animado simples. Ensina o pai a desenhar no Pinta. Com o pai, até o fim do mês."
           ],
           [
             "João, 42 anos",
@@ -499,11 +504,11 @@
           ],
           [
             "Dona Maria, 71 anos",
-            "Aprende a marcar consulta pelo celular. Ensina a receita de família, gravada em vídeo. Com a Ana, em 3 meses."
+            "Aprende a marcar consulta pelo celular. Conta as histórias da família num podcast gravado pelo Lucas. Com a Ana, em 3 meses."
           ],
           [
             "Lucas, 14 anos",
-            "Termina a versão dois do jogo do bolo. Ensina a verificar de onde veio uma imagem. Com a mãe, em 2 meses."
+            "Termina a versão dois do jogo do bolo. Ensina a verificar de onde veio uma imagem. Com a avó testando, em 2 meses."
           ]
         ]
       },

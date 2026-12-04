@@ -10,7 +10,7 @@
 | 2. Do outro lado da tela tem gente | Desenvolver a convivência online, o teste de dizer olhando nos olhos, cyberbullying, o plano para quando algo ruim acontece, o exemplo dos adultos e o equilíbrio com tempo sem tela. |
 | 3. O acordo digital da família | Construir o acordo digital da família com a analogia do jogo de tabuleiro, um modelo de combinados, quatro passos para escrever e o que fazer quando alguém descumprir. |
 
-**Na página:** 2 bloco(s) de texto com atividade, tabela ou guia para casa; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
+**Na página:** Se acontecer alguma coisa ruim na internet; Para fazer em casa: o acordo digital da família; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

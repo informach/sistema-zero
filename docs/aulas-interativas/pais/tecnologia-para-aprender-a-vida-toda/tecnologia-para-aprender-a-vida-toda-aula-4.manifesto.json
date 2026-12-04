@@ -10,7 +10,7 @@
     },
     {
       "key": "video-a4-honesto",
-      "plannedVideo": "Título: Usar junto, conferir e ser honesto\n\nDesenvolver as três atitudes para casa e escola, a analogia do personal, as boas perguntas, os cuidados com dados pessoais e sentimentos e o exemplo do Zappy. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-4.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Usar junto, conferir e ser honesto\n\nDesenvolver as três atitudes para casa e escola, a atividade da inteligência artificial na mesa, a analogia do personal, as boas perguntas, os cuidados com dados pessoais e sentimentos e o exemplo do Zappy como assistente virtual que a família pode ligar ou desligar. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-4.roteiro.md, Parte 2."
     },
     {
       "key": "atividade-a4",
@@ -114,7 +114,7 @@
     {
       "key": "honesto",
       "title": "Usar junto, conferir e ser honesto",
-      "objective": "Desenvolver as três atitudes para casa e escola, a analogia do personal, as boas perguntas, os cuidados com dados pessoais e sentimentos e o exemplo do Zappy.",
+      "objective": "Desenvolver as três atitudes para casa e escola, a atividade da inteligência artificial na mesa, a analogia do personal, as boas perguntas, os cuidados com dados pessoais e sentimentos e o exemplo do Zappy como assistente virtual que a família pode ligar ou desligar.",
       "intent": "explanation",
       "blockKeys": ["video-a4-honesto", "atividade-a4", "quiz-a4", "resumo-a4"],
       "workspaceKey": null,

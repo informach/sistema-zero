@@ -20,7 +20,7 @@
 
 [thoughtful] Na primeira tarde, ela coloca um vídeo. Acaba, começa outro sozinho. Acaba, começa outro. Duas horas depois, ela nem lembra direito o que viu. [engaging, energetic, conversational voice] Sabe uma esteira rolante de aeroporto? Você sobe e ela te leva, sem você precisar dar um passo. Para sair, você precisa decidir sair. O vídeo em sequência automática funciona parecido: ele foi feito para você continuar ali.
 
-[engaging, energetic, conversational voice] Na segunda tarde, a Ana viu um gato diferente no parque. Chegou em casa, pesquisou com a mãe que raça era, desenhou o gato no Pinta, aquela ferramenta de desenho aqui da nossa plataforma, e mostrou o desenho para a avó numa videochamada. [pleased, lively voice] Mesmo tablet, mesma menina, mesma quantidade de tempo, talvez. Mas que diferença, né?
+[engaging, energetic, conversational voice] Na segunda tarde, a Ana viu um gato diferente no parque. Chegou em casa, pesquisou com o pai que raça era, desenhou o gato no Pinta, aquela ferramenta de desenho aqui da nossa plataforma, e mostrou o desenho para a avó numa videochamada. [pleased, lively voice] Mesmo tablet, mesma menina, mesma quantidade de tempo, talvez. Mas que diferença, né?
 
 [confident, clear, unhurried voice] Para separar uma tarde da outra, eu uso quatro perguntas. [engaging, energetic, conversational voice] Primeira pergunta: ela está criando ou só recebendo? Desenhar, gravar uma história, montar uma música é criar. Assistir sem parar é só receber.
 
@@ -28,7 +28,7 @@
 
 [engaging, energetic, conversational voice] Terceira: isso aproxima ou afasta das pessoas? Ver a vovó por vídeo e mandar um áudio para um amigo aproxima. Trocar a conversa do jantar pela tela afasta.
 
-[thoughtful] E a quarta, que é a mais esquecida: tomou o lugar de quê? [engaging, energetic, conversational voice] Uma hora de tela no lugar de uma hora de televisão ligada à toa é uma coisa. Uma hora de tela no lugar do sono, da brincadeira na rua ou do almoço em família é outra.
+[thoughtful] E a quarta, que é a mais esquecida: tomou o lugar de quê? [engaging, energetic, conversational voice] Meia hora de tela na sala de espera do médico é uma coisa. Meia hora de tela no lugar do sono, da brincadeira na rua ou do almoço em família é outra.
 
 [warmly] Você não precisa acertar as quatro todas as vezes. É uma bússola, não uma prova. Quando várias respostas caem do lado do receber, do sozinho e do afastar, é sinal para ajustar. [engaging, energetic, conversational voice] E repara que nenhuma dessas perguntas proíbe a tecnologia. Elas ajudam a escolher o uso que vale a pena.
 
@@ -42,7 +42,7 @@
 
 [engaging, energetic, conversational voice] E aí começa a diversão. A criança fala: "passe a manteiga no pão". [pleased, lively voice] E o robô pega o pote inteiro de manteiga e encosta no pão, com tampa e tudo! [engaging, energetic, conversational voice] A criança ri, corrige: "Não! Abre o pote primeiro. Depois pega a faca." E o robô pega a faca pela lâmina. Corrige de novo. [warmly] Até que, depois de algumas tentativas, sai um sanduíche.
 
-[confident, clear, unhurried voice] Quando terminar, conversem: é assim que os computadores funcionam. [engaging, energetic, conversational voice] Eles não adivinham o que a gente quer. Eles seguem instruções exatas, numa ordem. Se a ordem está errada ou falta um passo, o resultado sai errado. Essa é a base da programação. [thoughtful] E repara no que a criança treinou ali: planejar, colocar em ordem, testar, errar e corrigir, sem desanimar.
+[confident, clear, unhurried voice] Quando terminar, conversem: é assim que os computadores funcionam. [engaging, energetic, conversational voice] Eles não adivinham o que a gente quer. Eles seguem instruções exatas, numa ordem. Se a ordem está errada ou falta um passo, o resultado sai errado. [pleased, lively voice] E essa lista de instruções exatas, numa ordem, tem até nome: algoritmo. Guarda essa palavra, que ela volta na próxima aula. [engaging, energetic, conversational voice] Essa é a base da programação. [thoughtful] E repara no que a criança treinou ali: planejar, colocar em ordem, testar, errar e corrigir, sem desanimar.
 
 [engaging, energetic, conversational voice] Depois, essa mesma ideia pode ir para a tela. Quando a criança faz um personagem andar até a porta montando blocos, como no Estúdio aqui da plataforma, ela está fazendo exatamente o que fez com o robô: dando instruções na ordem certa e testando para ver se deu certo. [warmly] Só que agora o robô é o computador.
 

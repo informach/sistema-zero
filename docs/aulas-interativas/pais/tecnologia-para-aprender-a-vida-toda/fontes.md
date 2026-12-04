@@ -105,7 +105,7 @@ Cada acréscimo ilustra ou torna prático um ponto que já estava no documento b
 | ECA Digital (Lei 15.211/2025) e a conferência da data de nascimento nos aplicativos | Aula 3, Parte 3 | Mostra que a responsabilidade é compartilhada com as plataformas. |
 | Uso de IA por crianças e adolescentes (TIC Kids Online Brasil 2025) e guia da UNESCO sobre IA generativa na educação (2023) | Aula 4 | Atualiza a conversa sobre IA, com a idade de referência e o cuidado com dados e sentimentos. |
 | Projeto de família em cinco passos e o papel do adulto | Aula 5, Parte 2 | Torna possível começar o "de consumidor a criador" em casa. |
-| Golpe do falso parente, falsa central do banco, três sinais, palavra secreta da família | Aula 6, Parte 2 | Detalha a "porta para golpes" e amplia o sinal de alerta do documento. |
+| Golpe do falso parente, falsa central do banco, três sinais, palavra secreta da família e voz de parente imitada por inteligência artificial | Aula 6, Parte 2 | Detalha a "porta para golpes" e amplia o sinal de alerta do documento. |
 | "Ensinando, a gente aprende" (docendo discimus) | Aula 6, Parte 3 | Explica por que a troca de saberes funciona para quem ensina. |
 | Frase-senha e verificação em duas etapas | Aula 7, Parte 1 | Detalha "senhas fortes e diferentes". |
 | Plano para quando algo ruim acontece; SaferNet Brasil | Aula 7, Parte 2 | Responde à pergunta do documento "o que fazemos se alguém passar por uma situação ruim na internet?". |
@@ -118,11 +118,12 @@ A responsável pediu que os exemplos de desenho e de jogos usem o que existe na 
 | --- | --- | --- |
 | Aula 2, Parte 2 | Ana desenha o gato no Pinta | Pinta, em Criar (`pinta-criar-um-desenho`) |
 | Aula 2, Parte 3 | Personagem que anda até a porta montando blocos, no Estúdio | Estúdio, jogos com blocos |
-| Aula 4, Parte 2 | O Zappy tira dúvidas sobre as aulas | `estudio-perguntar-ao-zappy`, `pensa-pedir-ajuda-ao-zappy` |
+| Aula 4, Parte 2 | O Zappy é um assistente virtual feito com inteligência artificial, que ajuda quando a criança trava num projeto, avisa que não é uma pessoa e pode ser ligado ou desligado pela família na área dos pais | `estudio-perguntar-ao-zappy`, `pensa-pedir-ajuda-ao-zappy`; aviso "O Zappy é um assistente virtual, não uma pessoa da equipe." e chave **Conversa com o Zappy** na aba Limites da página do filho (`packages/community-kids/CLAUDE.md`) |
 | Aula 5, Parte 2 | Pensa organiza o jogo em missões; equipe com Quem programa e Quem faz as artes | `pensa-criar-um-plano`, `pensa-jogar-em-equipe` (janela da equipe com esses rótulos) |
 | Aula 5, Parte 2 | Desenho em papel levado ao Pinta com Trazer foto | `pinta-trazer-uma-foto` (rótulo **Trazer foto**) |
 | Aula 5, Parte 2 | Lucas monta os blocos no Estúdio | Estúdio, jogos com blocos |
-| Aula 6, Parte 3 e Aula 8 | Ana ensina a avó a desenhar no Pinta | Pinta |
+| Aula 6, Parte 3 | Ana ensina a avó a desenhar no Pinta | Pinta |
+| Aula 8, Parte 1 | Ana ensina o pai a desenhar no Pinta | Pinta |
 | Aula 7, Parte 1 | A criança entra pelo próprio perfil, num aparelho autorizado, sem a senha dos pais | Entrada da criança e Acesso nos aparelhos (REFERENCIA-PLATAFORMA, "A entrada") |
 
 Não há preço, plano, convite de compra nem comparação com outras ferramentas. A Aula 8 não traz oferta. O jogo do bolo é um exemplo ilustrativo, não um projeto pronto da plataforma.
@@ -139,6 +140,8 @@ Consultadas em 04/12/2026:
 - UNESCO. *Guidance for generative AI in education and research*, 2023 ([ONU News](https://news.un.org/pt/story/2023/09/1820107)): propõe considerar 13 anos como idade mínima para o uso em sala de aula. A fala diz "sugeriu discutir", que é a leitura fiel.
 - Wineburg, S.; McGrew, S. *Lateral Reading: Reading Less and Learning More When Evaluating Digital Information*, Stanford History Education Group, 2017. Método SIFT, de Mike Caulfield, como referência de apoio para a checagem.
 - [IDEC, 10 principais golpes contra pessoas idosas](https://idec.org.br/dicas-e-direitos/10-principais-golpes-contra-pessoas-idosas): falso parente com número novo e pedido de Pix; falsa central. A orientação de que o banco não pede senha, código ou transferência por telefone ou mensagem é a das campanhas dos bancos.
+- Cetic.br. [TIC Kids Online Brasil: 65% das crianças e dos adolescentes usam IA generativa para estudar, criar conteúdo e lidar com emoções](https://cetic.br/en/noticia/tic-kids-online-brasil-65-das-criancas-e-dos-adolescentes-usam-ia-generativa-para-estudar-criar-conteudo-e-lidar-com-emocoes/): base da frase da Aula 4 sobre o uso da IA para lidar com as emoções e conversar sobre problemas pessoais.
+- Golpes com voz clonada por inteligência artificial e palavra secreta da família ([ESET/WeLiveSecurity](https://www.welivesecurity.com/pt/seguranca-digital/palavra-de-seguranca-como-se-proteger-de-golpes-com-ia/), [Canaltech](https://canaltech.com.br/seguranca/brasileiros-ja-sao-alvo-de-golpe-com-clonagem-de-voz-por-ia-proteja-se-249694/)): base do alerta da Aula 6 e da pergunta nova do desafio rápido.
 - SaferNet Brasil: canal de ajuda e orientação sobre segurança na internet para crianças, adolescentes e famílias.
 
 ## Para o Júlio conferir antes da voz
@@ -147,11 +150,25 @@ Consultadas em 04/12/2026:
 2. **Jeito de falar.** Não houve gravação de referência do Júlio. A fala usa "a gente", "né?" e "tá?" com medida, primeira pessoa nos exemplos e perguntas que ele mesmo responde. Ajustar expressões próprias dele antes de gerar a voz.
 3. **Aula 2, Parte 1.** Referências de tempo de tela da SBP e a frase "a tecnologia deve apoiar a família, e não substituir a família".
 4. **Aula 3, Parte 1.** A afirmação de que proibição sem conversa costuma levar ao uso escondido, apresentada como observação educacional, com a ressalva de que limites continuam existindo.
-5. **Aula 4.** A explicação simplificada da IA generativa ("calcula a resposta mais provável") e a menção ao Zappy.
+5. **Aula 4.** A explicação simplificada da IA generativa ("calcula a resposta mais provável") e a menção ao Zappy. Antes de publicar, confirmar que a chave **Conversa com o Zappy** da aba Limites já está em produção; se não estiver, tirar a frase "na área dos pais, dá para deixar a conversa com o Zappy ligada ou desligada" da fala e do Na tela.
 6. **Aula 6, Parte 1.** "A ciência mostra que o cérebro adulto continua aprendendo, criando caminhos novos, em qualquer idade" (plasticidade cerebral, dita de forma geral).
 7. **Aula 6, Parte 2.** Orientações sobre golpes e o que fazer depois (banco pelo número oficial, registrar ocorrência).
 8. **Aula 7, Parte 2.** Plano para situações ruins, SaferNet, escola, conselho tutelar e polícia.
 9. **Dados.** Os números são de 2025 (pesquisas publicadas em 2025 e 2026). Se uma edição nova sair antes da gravação, atualizar fala, Na tela, resumos e apostila juntos.
+
+## Revisão completa (04/12/2026)
+
+Leitura de ponta a ponta das falas, do Na tela, das páginas, dos desafios e da apostila, com estes ajustes:
+
+- **Continuidade da família:** a família tem quatro pessoas à mesa e nenhuma personagem fora dela decide nada. Na Aula 1, quem manda o vídeo para a Dona Maria é a irmã (a neta é a Ana, que está na mesa); na Aula 2, a Ana pesquisa o gato com o pai; na Aula 8, quem ajuda o Lucas é a avó, que testa o jogo.
+- **Nada repetido no plano da Aula 8:** a Ana já tinha ensinado a avó no Pinta e a avó já tinha ensinado o bolo na Aula 6. No plano, a Ana ensina o pai e a Dona Maria conta as histórias da família num podcast gravado pelo Lucas. O fechamento mostra a Dona Maria com a consulta marcada, que era a meta dela.
+- **Algoritmo como fio entre as aulas:** a Aula 2 dá nome às instruções do robô da cozinha (algoritmo) e a Aula 3 parte delas para explicar o algoritmo dos aplicativos.
+- **Exemplo mais claro na Aula 2:** a comparação "tela no lugar da televisão" foi trocada pela sala de espera do médico.
+- **A atividade da Aula 4 entrou na fala** (a inteligência artificial na mesa, com a cena da receita de bolo inventada), na apostila e no objetivo da parte.
+- **Zappy descrito como ele é:** assistente virtual feito com inteligência artificial, que avisa que não é uma pessoa e que a família pode desligar. Saiu a frase sem base de que a plataforma incentiva a criança a tentar primeiro.
+- **Fonte para as emoções:** a frase sobre crianças que usam IA para lidar com emoções passou a citar a pesquisa TIC Kids Online, em vez de "notícias".
+- **Golpes atualizados na Aula 6:** "desligue e ligue para o número atrás do cartão" e o alerta da voz imitada por inteligência artificial, com uma pergunta nova no desafio rápido.
+- **Páginas das aulas:** o campo "Na página" lista os blocos pelo nome, e a Aula 5 avisa na fala que os cinco passos estão abaixo do vídeo.
 
 ## Estado de produção
 

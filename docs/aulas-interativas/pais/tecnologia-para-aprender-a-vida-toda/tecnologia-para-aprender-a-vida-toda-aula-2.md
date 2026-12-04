@@ -10,7 +10,7 @@
 | 2. Apoia ou substitui? O teste das quatro perguntas | Comparar duas tardes da Ana com o mesmo tablet e apresentar as quatro perguntas que separam o uso que apoia do uso que substitui. |
 | 3. O robô da cozinha: abrindo a caixa preta | Mostrar com a brincadeira do robô da cozinha como a tecnologia segue instruções exatas, ligar a ideia aos blocos de programação e propor três combinados de segurança para a faixa de 6 a 11 anos. |
 
-**Na página:** 2 bloco(s) de texto com atividade, tabela ou guia para casa; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
+**Na página:** Apoia ou substitui?; Para fazer em casa: o robô da cozinha; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 
