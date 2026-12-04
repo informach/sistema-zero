@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Revisão do Admin (04/12/2026)
+
+`team-authority-routes.ts` expõe a fonte Auth de operação da equipe somente ao HMAC Helpdesk;
+`/helpdesk/team/owners/resolve` usa JWT de equipe ativa e devolve decisões com ACL por caso.
+Fechamento semanal em `team-operations-routes.ts` exige JWT + HMAC `admin-bff` no modo `all`,
+sem substituir o ator humano pelo consumer. O BFF assina novamente após refresh.
+As folhas `/helpdesk/team/hours/mine` permitem autoria ativa e retornam só horas próprias;
+isso não amplia TEAM_ROLES nem o acesso às outras rotas da equipe.
+
 ## Pertença adulta à família (04/12/2026)
 
 `src/infrastructure/config/family-membership-routes.ts` (1 linha no `gateway.config.ts`, depois de

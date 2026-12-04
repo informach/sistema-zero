@@ -5,13 +5,29 @@ import type {
   TeamQueueView,
   TeamSettingsView,
 } from '@sistemazero/core/team-operations'
+import type { TeamOperationContext } from '../team/team-operation-context'
+export type TeamTicketAccess = Readonly<{
+  ticketId: string
+  protection: 'standard' | 'protected'
+  excludedUserIds: readonly string[]
+}>
 
 /**
  * Operação da equipe: a configuração de cada fila da Caixa, as ausências e o "Passar para" de
  * um item. Guardado no Helpdesk, que já é dono das filas, prazos e responsáveis do atendimento.
  */
 export interface TeamRepository {
+  /** Toda escrita/decisão de responsável mantém autoridade, ACL e efeito na mesma TX. */
+  withAuthority<T>(
+    context: TeamOperationContext,
+    work: (repository: TeamRepository) => Promise<T>,
+  ): Promise<T>
+  ticketAccess(
+    ticketIds: readonly string[],
+    userIds: readonly string[],
+  ): Promise<readonly TeamTicketAccess[]>
   /** O cadastro da equipe que trabalha nas filas (ativos e inativos). */
+  hasMember(userId: string): Promise<boolean>
   listMembers(): Promise<TeamMemberView[]>
   saveMember(member: TeamMemberView): Promise<void>
   /** Só as filas já configuradas (as outras usam o padrão do core). */

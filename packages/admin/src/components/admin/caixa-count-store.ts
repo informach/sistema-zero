@@ -6,8 +6,8 @@ import { apiGet } from '@/lib/api'
 /**
  * O número da Caixa no menu: o total das filas nas duas comunidades (como a Caixa abre). Store
  * de módulo com TTL e uma leitura por vez, como o `professor-counts-store`: a coluna e a
- * gaveta do celular mostram o mesmo número sem buscar duas vezes. O BFF guarda o resumo por
- * 30 segundos por pessoa.
+ * gaveta do celular mostram o mesmo número sem buscar duas vezes. Cada busca no BFF revalida
+ * as fontes e o alcance atual da sessão.
  */
 interface CaixaSummary {
   total: number

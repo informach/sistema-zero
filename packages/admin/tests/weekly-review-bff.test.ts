@@ -95,6 +95,7 @@ mock.module('../src/server/team', () => ({
                 weekStart: WEEK,
                 hours: hoursRecorded ? 41.5 : 0,
                 recorded: hoursRecorded,
+                complete: hoursRecorded,
                 planned: 56,
               },
             ],

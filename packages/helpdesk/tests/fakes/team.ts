@@ -5,10 +5,13 @@ import type {
   TeamQueueView,
   TeamSettingsView,
 } from '@sistemazero/core/team-operations'
-import type { TeamRepository } from '../../src/domain/ports/team-repository.port'
+import type { TeamRepository, TeamTicketAccess } from '../../src/domain/ports/team-repository.port'
+import type { TeamOperationContext } from '../../src/domain/team/team-operation-context'
+import type { InMemoryTicketRepository } from './in-memory'
 
 /** Filas, ausências e "Passar para" em memória (mesmo contrato do Drizzle). */
 export class InMemoryTeamRepository implements TeamRepository {
+  constructor(private readonly tickets?: Pick<InMemoryTicketRepository, 'rows' | 'exclusions'>) {}
   readonly members = new Map<string, TeamMemberView>()
   readonly queues = new Map<string, TeamQueueView>()
   readonly absences = new Map<string, TeamAbsenceView>()
@@ -16,6 +19,55 @@ export class InMemoryTeamRepository implements TeamRepository {
   settings: TeamSettingsView | null = null
   /** Pares `chamado:pessoa` afastados de um caso protegido. */
   readonly hiddenProtected = new Set<string>()
+  async withAuthority<T>(
+    context: TeamOperationContext,
+    work: (repo: TeamRepository) => Promise<T>,
+  ): Promise<T> {
+    context.assertCurrent()
+    const members = new Map(this.members),
+      queues = new Map(this.queues),
+      assignments = new Map(this.assignments),
+      absences = new Map(this.absences)
+    try {
+      const value = await work(this)
+      context.assertCurrent()
+      return value
+    } catch (error) {
+      const restore = <T>(target: Map<string, T>, copy: ReadonlyMap<string, T>) => {
+        target.clear()
+        for (const [key, value] of copy) target.set(key, value)
+      }
+      restore(this.members, members)
+      restore(this.queues, queues)
+      restore(this.assignments, assignments)
+      restore(this.absences, absences)
+      throw error
+    }
+  }
+  async ticketAccess(
+    ticketIds: readonly string[],
+    userIds: readonly string[],
+  ): Promise<readonly TeamTicketAccess[]> {
+    return ticketIds.flatMap((ticketId) => {
+      const ticket = this.tickets?.rows.get(ticketId)
+      if (!ticket) return []
+      return [
+        {
+          ticketId,
+          protection: ticket.protection,
+          excludedUserIds: userIds.filter(
+            (id) =>
+              this.hiddenProtected.has(`${ticketId}:${id}`) ||
+              this.tickets?.exclusions.has(`${ticketId}:${id}`),
+          ),
+        },
+      ]
+    })
+  }
+
+  async hasMember(userId: string): Promise<boolean> {
+    return this.members.has(userId)
+  }
 
   async listMembers(): Promise<TeamMemberView[]> {
     return [...this.members.values()]

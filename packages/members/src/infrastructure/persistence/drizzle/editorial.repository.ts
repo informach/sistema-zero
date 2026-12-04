@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/editorial'
 import { and, asc, desc, eq, gte, inArray, ne, or, sql } from 'drizzle-orm'
 import {
+  EditorialError,
   finalReviewNeedsAuthor,
   finalReviewSamePerson,
   notQualified,
@@ -22,6 +23,7 @@ import type {
 } from '../../../domain/ports/editorial-repository.port'
 import type { Database } from './db'
 import { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
+import { lockEditorialTargets } from './editorial-publication-transaction'
 import { activities, activityLibraries, courses, lessons } from './schema'
 
 type ItemRow = typeof editorialItems.$inferSelect
@@ -163,11 +165,29 @@ export class DrizzleEditorialRepository implements EditorialRepository {
     now: Date,
     id?: string,
   ): Promise<EditorialItemView> {
-    if (id) {
-      await this.db
+    return this.db.transaction(async (tx) => {
+      await lockEditorialTargets(tx, [input.target])
+      if (id) {
+        await tx
+          .insert(editorialItems)
+          .values({
+            id,
+            kind: input.kind,
+            title: input.title,
+            ...columnsOf(input),
+            createdByUserId: createdBy.userId,
+            createdByName: createdBy.name,
+            createdAt: now,
+            updatedAt: now,
+          })
+          .onConflictDoNothing({ target: editorialItems.id })
+        const existing = await this.one(tx, id)
+        if (!existing) throw new Error('editorial item idempotent insert lost')
+        return existing
+      }
+      const [row] = await tx
         .insert(editorialItems)
         .values({
-          id,
           kind: input.kind,
           title: input.title,
           ...columnsOf(input),
@@ -176,25 +196,10 @@ export class DrizzleEditorialRepository implements EditorialRepository {
           createdAt: now,
           updatedAt: now,
         })
-        .onConflictDoNothing({ target: editorialItems.id })
-      const existing = await this.one(this.db, id)
-      if (!existing) throw new Error('editorial item idempotent insert lost')
-      return existing
-    }
-    const [row] = await this.db
-      .insert(editorialItems)
-      .values({
-        kind: input.kind,
-        title: input.title,
-        ...columnsOf(input),
-        createdByUserId: createdBy.userId,
-        createdByName: createdBy.name,
-        createdAt: now,
-        updatedAt: now,
-      })
-      .returning()
-    if (!row) throw new Error('editorial item insert returned no row')
-    return toView(row, [])
+        .returning()
+      if (!row) throw new Error('editorial item insert returned no row')
+      return toView(row, [])
+    })
   }
 
   update(
@@ -204,6 +209,12 @@ export class DrizzleEditorialRepository implements EditorialRepository {
   ): Promise<EditorialItemView | null> {
     const { version, stage, ...fields } = patch
     return this.db.transaction(async (tx) => {
+      const [peek] = await tx.select().from(editorialItems).where(eq(editorialItems.id, id))
+      if (!peek) return null
+      const oldTarget =
+        peek.targetKind && peek.targetId ? { kind: peek.targetKind, id: peek.targetId } : null
+      await lockEditorialTargets(tx, [oldTarget, fields.target])
+
       const [row] = await tx
         .select()
         .from(editorialItems)
@@ -216,17 +227,23 @@ export class DrizzleEditorialRepository implements EditorialRepository {
         )
         .for('update')
       if (!row) return null
-      // Quem revisou não pode virar quem fez: a revisão final dessa pessoa deixa de valer.
-      if (fields.author)
+      const retargeted =
+        fields.target !== undefined &&
+        ((fields.target?.kind ?? null) !== row.targetKind ||
+          (fields.target?.id ?? null) !== row.targetId ||
+          (fields.target?.parentId ?? null) !== row.targetParentId)
+      if (retargeted) await tx.delete(editorialChecks).where(eq(editorialChecks.itemId, id))
+      else if (fields.author !== undefined) {
         await tx
           .delete(editorialChecks)
           .where(
             and(
               eq(editorialChecks.itemId, id),
               eq(editorialChecks.checkKey, FINAL_REVIEW_CHECK),
-              eq(editorialChecks.doneByUserId, fields.author.userId),
+              fields.author ? eq(editorialChecks.doneByUserId, fields.author.userId) : undefined,
             ),
           )
+      }
       const publishing = stage === 'publicado'
       if (publishing) {
         const checks = await tx
@@ -235,6 +252,17 @@ export class DrizzleEditorialRepository implements EditorialRepository {
           .where(eq(editorialChecks.itemId, id))
         const state = qualificationState(row.kind, checks)
         if (!state.complete) throw notQualified(state.missing.map((check) => check.label))
+        const target =
+          fields.target === undefined
+            ? row.targetKind && row.targetId
+              ? { kind: row.targetKind, id: row.targetId }
+              : null
+            : fields.target
+        if (target && !(await new DrizzleEditorialTargetStatus(tx).isLive(target.kind, target.id)))
+          throw new EditorialError(
+            'EDITORIAL_INPUT_INVALID',
+            'Este conteúdo ainda não está no ar: publique pelo editor dele, e a Publicação fecha o item sozinha.',
+          )
       }
       await tx
         .update(editorialItems)
@@ -257,13 +285,20 @@ export class DrizzleEditorialRepository implements EditorialRepository {
     now: Date,
   ): Promise<EditorialItemView | null> {
     return this.db.transaction(async (tx) => {
+      const [peek] = await tx.select().from(editorialItems).where(eq(editorialItems.id, id))
+      if (!peek) return null
+      await lockEditorialTargets(tx, [
+        peek.targetKind && peek.targetId ? { kind: peek.targetKind, id: peek.targetId } : null,
+      ])
+
       // Trava o item: troca de quem fez e marcação da revisão final não se cruzam.
       const [open] = await tx
-        .select({ authorUserId: editorialItems.authorUserId })
+        .select()
         .from(editorialItems)
         .where(and(eq(editorialItems.id, id), ne(editorialItems.stage, 'publicado')))
         .for('update')
-      if (!open) return null
+      if (!open || open.targetKind !== peek.targetKind || open.targetId !== peek.targetId)
+        return null
       if (value.done && key === FINAL_REVIEW_CHECK) {
         if (!open.authorUserId) throw finalReviewNeedsAuthor()
         if (open.authorUserId === value.by.userId) throw finalReviewSamePerson()
@@ -310,48 +345,6 @@ export class DrizzleEditorialRepository implements EditorialRepository {
       )
       .orderBy(asc(editorialItems.createdAt))
     return this.withChecks(this.db, rows)
-  }
-
-  markPublishedIfQualified(ids: readonly string[], now: Date): Promise<number> {
-    if (ids.length === 0) return Promise.resolve(0)
-    return this.db.transaction(async (tx) => {
-      const rows = await tx
-        .select({ id: editorialItems.id, kind: editorialItems.kind })
-        .from(editorialItems)
-        .where(and(inArray(editorialItems.id, [...ids]), ne(editorialItems.stage, 'publicado')))
-        .orderBy(asc(editorialItems.id))
-        .for('update')
-      if (rows.length === 0) return 0
-      const checks = await tx
-        .select({ itemId: editorialChecks.itemId, key: editorialChecks.checkKey })
-        .from(editorialChecks)
-        .where(
-          inArray(
-            editorialChecks.itemId,
-            rows.map((row) => row.id),
-          ),
-        )
-      const qualified = rows
-        .filter(
-          (row) =>
-            qualificationState(
-              row.kind,
-              checks.filter((check) => check.itemId === row.id),
-            ).complete,
-        )
-        .map((row) => row.id)
-      if (qualified.length === 0) return 0
-      await tx
-        .update(editorialItems)
-        .set({
-          stage: 'publicado',
-          publishedAt: now,
-          updatedAt: now,
-          version: sql`${editorialItems.version} + 1`,
-        })
-        .where(inArray(editorialItems.id, qualified))
-      return qualified.length
-    })
   }
 
   async contentRoles(kind: ContentRoleTarget, id: string): Promise<ContentRolesView> {
@@ -411,7 +404,7 @@ export class DrizzleEditorialRepository implements EditorialRepository {
 
 /** O conteúdo real está no ar? Lê só o estado de publicação de cada tabela dona. */
 export class DrizzleEditorialTargetStatus implements EditorialTargetStatus {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Pick<Database, 'select'>) {}
 
   async isLive(kind: EditorialTargetKind, id: string): Promise<boolean> {
     switch (kind) {

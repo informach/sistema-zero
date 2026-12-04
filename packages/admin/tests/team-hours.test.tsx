@@ -15,7 +15,7 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
 const React = await import('react')
 const { act } = React
 const { createRoot } = await import('react-dom/client')
-const { WeekHours } = await import('../src/components/admin/week-hours')
+const { WeekHours, OwnWeekHours } = await import('../src/components/admin/week-hours')
 const { hoursLabel, parseHours } = await import('../src/lib/team-hours')
 
 /** Semana em horas e "Minhas horas" (melhoria do admin, Lote 15). */
@@ -45,6 +45,34 @@ async function settle() {
 }
 
 describe('horas da equipe', () => {
+  test('a autoria lê somente a projeção pessoal e não recebe a carga dos colegas', async () => {
+    const requested: string[] = []
+    globalThis.fetch = Object.assign(
+      async (input: Parameters<typeof fetch>[0]) => {
+        requested.push(String(input instanceof Request ? input.url : input))
+        return Response.json({
+          weekStart: '2026-11-30',
+          mine: [{ front: 'conteudo', hours: 10 }],
+          canLog: true,
+          submitted: true,
+          plannedHours: 8,
+          reserveHours: 2,
+        })
+      },
+      { preconnect: originalFetch.preconnect },
+    )
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    await act(async () => root.render(<OwnWeekHours />))
+    await settle()
+    expect(requested).toEqual(['/api/team/hours/mine'])
+    expect(container.textContent).toContain('8 h planejadas e 2 h de reserva')
+    expect(container.textContent).not.toContain('Duas semanas')
+    expect((container.querySelector('#horas-conteudo') as HTMLInputElement).value).toBe('10')
+    await act(async () => root.unmount())
+  })
+
   test('o que a pessoa digita vira horas com uma casa decimal', () => {
     expect(parseHours('2,5')).toBe(2.5)
     expect(parseHours('12')).toBe(12)

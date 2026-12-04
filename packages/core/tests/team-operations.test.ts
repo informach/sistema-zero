@@ -314,12 +314,13 @@ describe('horas da equipe', () => {
       }).success,
     ).toBe(true)
     expect(teamHoursLimit(56)).toBeCloseTo(44.8)
-    expect(teamHoursLimit(0)).toBeCloseTo(44.8)
+    expect(teamHoursLimit(0)).toBe(0)
     const week = (weekStart: string, hours: number) => ({
       weekStart,
       hours,
       recorded: true,
       planned: 56,
+      complete: true,
     })
     const current = '2026-11-30'
     // Duas semanas encerradas acima: reforço.

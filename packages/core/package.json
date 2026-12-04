@@ -6,6 +6,7 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./team-operations/authority": "./src/team-operations/authority.ts",
     "./guardian-subject-context": "./src/guardian-subject-context/index.ts",
     "./subject-domain-origin": "./src/subject-domain-origin/index.ts",
     "./parent-report-delivery/acceptance": "./src/parent-report-delivery/acceptance.ts",

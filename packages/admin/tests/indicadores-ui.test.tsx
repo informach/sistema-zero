@@ -242,6 +242,19 @@ describe('Indicadores', () => {
     await act(async () => root.unmount())
   })
 
+  test('uma leitura parcial da Caixa não confirma que todas as filas estão no prazo', async () => {
+    stubFetch({ '/api/admin/caixa': { status: 200, body: { ...caixa, items: [] } } })
+    const { container, root } = await montar('operacao')
+    const title = [...container.querySelectorAll('h2')].find(
+      (heading) => heading.textContent === 'As filas estão dentro do prazo?',
+    )
+    const summary = title?.parentElement?.parentElement?.textContent ?? ''
+    expect(summary).toContain('Leitura incompleta')
+    expect(summary).not.toContain('Nenhum item passou do prazo')
+    expect(summary).not.toContain('Na referência')
+    await act(async () => root.unmount())
+  })
+
   test('Operação sem cotação pede a configuração em Equipe e filas', async () => {
     stubFetch({
       '/api/team/settings': {

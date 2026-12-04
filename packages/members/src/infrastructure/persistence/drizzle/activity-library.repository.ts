@@ -42,6 +42,10 @@ import { readCommercialActivityLibraries } from './activity-library-commercial-d
 import { searchCommercialActivityLibraries } from './activity-library-commercial-search'
 import type { Database } from './db'
 import {
+  lockEditorialTargets,
+  withEditorialPublicationInTransaction,
+} from './editorial-publication-transaction'
+import {
   activities,
   activityDraftAuthors,
   activityDrafts,
@@ -319,15 +323,7 @@ export class DrizzleActivityLibraryRepository {
    * Publicar exige pelo menos uma atividade com revisão vigente: só então a venda recebe o id.
    * Arquivar tira da venda nova; quem já tem direito continua lendo as revisões vigentes.
    */
-  /**
-   * `beforePublish` (a trava da Publicação) roda só numa operação nova de publicar, depois das
-   * conferências do estado e antes de gravar.
-   */
-  changeLibraryState(
-    actorId: string,
-    command: ChangeActivityLibraryStateCommand,
-    beforePublish?: () => Promise<void>,
-  ) {
+  changeLibraryState(actorId: string, command: ChangeActivityLibraryStateCommand) {
     return this.operation(
       { requestId: command.requestId, kind: 'library.state', actorId, command },
       async (tx, now) => {
@@ -352,20 +348,26 @@ export class DrizzleActivityLibraryRepository {
               'LIBRARY_NOT_PUBLISHABLE',
               'Publique pelo menos uma atividade antes de publicar a biblioteca.',
             )
-          await beforePublish?.()
         }
-        const [row] = await tx
-          .update(activityLibraries)
-          .set({
-            state: target,
-            publishedAt: target === 'published' ? now : current.publishedAt,
-            version: current.version + 1,
-            updatedBy: actorId,
-            updatedAt: now,
-          })
-          .where(eq(activityLibraries.id, current.id))
-          .returning()
-        return this.libraryView(tx, row as LibraryRow)
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'library', id: current.id },
+          target === 'published' ? { goingLive: true } : null,
+          async () => {
+            const [row] = await tx
+              .update(activityLibraries)
+              .set({
+                state: target,
+                publishedAt: target === 'published' ? now : current.publishedAt,
+                version: current.version + 1,
+                updatedBy: actorId,
+                updatedAt: now,
+              })
+              .where(eq(activityLibraries.id, current.id))
+              .returning()
+            return this.libraryView(tx, row as LibraryRow)
+          },
+        )
       },
     )
   }
@@ -958,12 +960,7 @@ export class DrizzleActivityLibraryRepository {
    * Publica a prévia aprovada como nova revisão imutável. CAS na versão do rascunho e no ponteiro
    * vigente: de duas publicações concorrentes, uma grava e a outra recebe `VERSION_CONFLICT`.
    */
-  /** `beforePublish` (a trava da Publicação) roda só numa operação nova, antes de gravar. */
-  publish(
-    actorId: string,
-    command: PublishActivityDraftCommand,
-    beforePublish?: (input: { activityId: string; goingLive: boolean }) => Promise<void>,
-  ) {
+  publish(actorId: string, command: PublishActivityDraftCommand) {
     return this.operation(
       { requestId: command.requestId, kind: 'draft.publish', actorId, command },
       async (tx, now) => {
@@ -1017,39 +1014,42 @@ export class DrizzleActivityLibraryRepository {
             'Falta a aprovação editorial desta prévia por outra pessoa da equipe.',
           )
         await this.assertNotAuthor(tx, draft.id, review.reviewerId)
-        await beforePublish?.({
-          activityId: activity.id,
-          goingLive: activity.currentRevisionId === null,
-        })
-        const [last] = await tx
-          .select({ number: sql<number>`coalesce(max(${activityRevisions.number}), 0)::int` })
-          .from(activityRevisions)
-          .where(eq(activityRevisions.activityId, activity.id))
-        const content = ActivityPublicationContentSchema.parse(preview.content)
-        const [row] = await tx
-          .insert(activityRevisions)
-          .values({
-            id: randomUUID(),
-            activityId: activity.id,
-            libraryId: library.id,
-            number: (last?.number ?? 0) + 1,
-            title: content.title,
-            content: preview.content,
-            contentSha256: preview.contentSha256,
-            materials: preview.materials,
-            previewId: preview.id,
-            reviewId: review.id,
-            publishedBy: actorId,
-            approvedBy: review.reviewerId,
-            publishedAt: now,
-          })
-          .returning()
-        const revision = row as RevisionRow
-        await tx
-          .update(activities)
-          .set({ currentRevisionId: revision.id, updatedAt: now })
-          .where(eq(activities.id, activity.id))
-        return this.revisionView(revision, revision.id, null)
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'activity', id: activity.id },
+          { goingLive: activity.currentRevisionId === null },
+          async () => {
+            const [last] = await tx
+              .select({ number: sql<number>`coalesce(max(${activityRevisions.number}), 0)::int` })
+              .from(activityRevisions)
+              .where(eq(activityRevisions.activityId, activity.id))
+            const content = ActivityPublicationContentSchema.parse(preview.content)
+            const [row] = await tx
+              .insert(activityRevisions)
+              .values({
+                id: randomUUID(),
+                activityId: activity.id,
+                libraryId: library.id,
+                number: (last?.number ?? 0) + 1,
+                title: content.title,
+                content: preview.content,
+                contentSha256: preview.contentSha256,
+                materials: preview.materials,
+                previewId: preview.id,
+                reviewId: review.id,
+                publishedBy: actorId,
+                approvedBy: review.reviewerId,
+                publishedAt: now,
+              })
+              .returning()
+            const revision = row as RevisionRow
+            await tx
+              .update(activities)
+              .set({ currentRevisionId: revision.id, updatedAt: now })
+              .where(eq(activities.id, activity.id))
+            return this.revisionView(revision, revision.id, null)
+          },
+        )
       },
     )
   }
@@ -1068,6 +1068,7 @@ export class DrizzleActivityLibraryRepository {
           .where(eq(activityRevisions.id, command.revisionId))
         if (!peek) throw new ActivityLibraryNotFoundError('Não encontramos esta revisão.')
         const { activity } = await this.lockActivity(tx, peek.activityId)
+        await lockEditorialTargets(tx, [{ kind: 'activity', id: activity.id }])
         if (activity.currentRevisionId !== command.expectedCurrentRevisionId)
           throw versionConflict()
         const [already] = await tx

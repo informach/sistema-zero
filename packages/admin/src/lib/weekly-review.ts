@@ -32,7 +32,7 @@ export const SIGNAL_ROWS: readonly SignalRow[] = [
   },
   {
     key: 'parentActivationRate',
-    label: 'Pais que começaram em 7 dias (30 dias)',
+    label: 'Pais com acesso legado que começaram em 7 dias (30 dias)',
     kind: 'rate',
     better: 'up',
   },

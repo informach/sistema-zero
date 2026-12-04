@@ -55,6 +55,7 @@ import type { ReadStaffAccessRightsAuthorityService } from '../../application/in
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
+import type { ReadTeamOperationAuthorityService } from '../../application/internal/read-team-operation-authority.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
 import type { LogoutService } from '../../application/logout/logout.service'
@@ -139,6 +140,7 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
   familyManagement?: {
@@ -164,6 +166,7 @@ export interface HttpDeps {
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  teamOperationAuthority?: ReadTeamOperationAuthorityService
   /** Leitura da família para a equipe (busca e ficha no admin). */
   familyDirectory?: FamilyDirectoryReader
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
@@ -538,6 +541,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       staffRecipientDirectoryRoutes({
         service: deps.staffRecipientDirectory,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.teamOperationAuthority)
+    app.use(
+      teamOperationAuthorityRoutes({
+        service: deps.teamOperationAuthority,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

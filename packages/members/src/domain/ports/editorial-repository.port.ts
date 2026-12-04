@@ -59,11 +59,6 @@ export interface EditorialRepository {
   ): Promise<EditorialItemView | null>
   /** Itens ainda abertos (não publicados) que apontam para o conteúdo. */
   openByTarget(kind: EditorialTargetKind, id: string): Promise<EditorialItemView[]>
-  /**
-   * Fecha como publicados só estes itens, e só os que continuam abertos e qualificados quando a
-   * transação os trava; devolve quantos mudaram.
-   */
-  markPublishedIfQualified(ids: readonly string[], now: Date): Promise<number>
   contentRoles(kind: ContentRoleTarget, id: string): Promise<ContentRolesView>
   replaceContentRoles(
     input: ContentRolesView,
@@ -77,33 +72,20 @@ export interface EditorialTargetStatus {
   isLive(kind: EditorialTargetKind, id: string): Promise<boolean>
 }
 
-/** Os itens que a trava conferiu para uma publicação; só eles fecham depois. */
-export interface EditorialClearance {
-  kind: EditorialTargetKind
-  id: string
-  itemIds: readonly string[]
-}
-
 /**
- * A trava da publicação vista pelos editores do conteúdo (curso, aula, biblioteca, atividade).
- * Sem item na esteira, nada muda: os cursos gravados seguem publicando como sempre.
+ * Aviso antecipado para os editores. A qualificação que autoriza a publicação e o fechamento
+ * dos itens são obrigatoriamente revalidados na transação do conteúdo.
  */
 export interface EditorialPublicationGate {
   /**
    * Lança `EDITORIAL_NOT_QUALIFIED` quando um item que conta não está qualificado. Quando o
-   * conteúdo entra no ar agora (`goingLive`), conta todo item aberto; num conteúdo que já está no
-   * ar, só o item em Qualificação (uma pauta nova não congela uma aula publicada).
+   * conteúdo entra no ar agora (`goingLive`), conta o item do próprio conteúdo e os itens em
+   * Qualificação; no conteúdo já no ar, só os itens em Qualificação. Uma explicação ainda em
+   * pauta não congela uma aula publicada.
    */
-  assertReady(
-    kind: EditorialTargetKind,
-    id: string,
-    options: { goingLive: boolean },
-  ): Promise<EditorialClearance>
-  /** Depois de publicar de fato: os itens conferidos que seguem qualificados passam a publicado. */
-  markPublished(clearance: EditorialClearance): Promise<void>
+  assertReady(kind: EditorialTargetKind, id: string, options: { goingLive: boolean }): Promise<void>
 }
 
 export const NO_EDITORIAL_GATE: EditorialPublicationGate = {
-  assertReady: async (kind, id) => ({ kind, id, itemIds: [] }),
-  markPublished: async () => {},
+  assertReady: async () => {},
 }

@@ -59,6 +59,7 @@ import { ReadStaffAccessRightsAuthorityService } from './application/internal/re
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
+import { ReadTeamOperationAuthorityService } from './application/internal/read-team-operation-authority.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
@@ -173,6 +174,7 @@ import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/pe
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
 import { createJoseTokenIssuer } from './infrastructure/security/jose-token-issuer'
@@ -709,6 +711,9 @@ export async function createApplication(env: Env): Promise<Application> {
     familyDirectory: new DrizzleFamilyDirectoryReader(db),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    teamOperationAuthority: new ReadTeamOperationAuthorityService(
+      new DrizzleTeamOperationAuthorityRepository(db, () => new Date()),
     ),
     learningEventDeliveryLifecycle: new ReadLearningEventDeliveryLifecycleService(
       new DrizzleLearningEventDeliveryLifecycleRepository(db, () => new Date()),

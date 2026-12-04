@@ -18,7 +18,6 @@ import {
 } from '@sistemazero/core/editorial'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
-import { type Logger, serializeError } from '@sistemazero/core/logging'
 import {
   EditorialError,
   editorialConflict,
@@ -28,8 +27,8 @@ import {
   finalReviewSamePerson,
   notQualified,
 } from '../../domain/editorial/editorial.errors'
+import { assertPublicationItems, publicationItems } from '../../domain/editorial/publication'
 import type {
-  EditorialClearance,
   EditorialPerson,
   EditorialPublicationGate,
   EditorialRepository,
@@ -71,25 +70,12 @@ function assertDifferentPeople(
     throw invalid('Quem revisa não pode ser quem fez.')
 }
 
-function missingLabels(item: EditorialItemView): string[] {
-  return qualificationState(item.kind, item.checks).missing.map((check) => check.label)
-}
-
-/** O tipo de item que é o próprio conteúdo de cada alvo. */
-const OWN_KIND_OF_TARGET: Record<EditorialTargetKind, EditorialItemView['kind']> = {
-  course: 'curso',
-  lesson: 'aula',
-  library: 'biblioteca',
-  activity: 'atividade',
-}
-
 /**
  * A esteira de publicação: pauta, autoria e revisão, produção, qualificação e publicado. Também é
  * a trava que os editores do conteúdo consultam antes de publicar.
  */
 export class EditorialService implements EditorialPublicationGate {
   private readonly clock: () => Date
-  private readonly logger?: Pick<Logger, 'warn'>
   /** Sem leitor, nenhum conteúdo conta como no ar: o item ligado só fecha pelo editor dele. */
   private readonly targets: EditorialTargetStatus
 
@@ -97,12 +83,10 @@ export class EditorialService implements EditorialPublicationGate {
     private readonly repository: EditorialRepository,
     options: {
       clock?: () => Date
-      logger?: Pick<Logger, 'warn'>
       targets?: EditorialTargetStatus
     } = {},
   ) {
     this.clock = options.clock ?? (() => new Date())
-    this.logger = options.logger
     this.targets = options.targets ?? { isLive: async () => false }
   }
 
@@ -212,43 +196,13 @@ export class EditorialService implements EditorialPublicationGate {
     kind: EditorialTargetKind,
     id: string,
     options: { goingLive: boolean },
-  ): Promise<EditorialClearance> {
+  ): Promise<void> {
     const open = await this.repository.openByTarget(kind, id)
     // Pôr no ar exige o item do próprio conteúdo (a aula, o curso...) e o que já está em
     // qualificação. Uma explicação ou correção que nasceu das dúvidas e ainda está no começo não
     // trava a volta de uma aula que já estava pronta.
-    const counted = open.filter(
-      (item) =>
-        item.stage === 'qualificacao' ||
-        (options.goingLive && item.kind === OWN_KIND_OF_TARGET[kind]),
-    )
-    for (const item of counted) {
-      const missing = missingLabels(item)
-      if (missing.length > 0)
-        throw new EditorialError(
-          'EDITORIAL_NOT_QUALIFIED',
-          `A Publicação ainda não qualificou "${item.title}". Falta: ${missing.join('; ')}.`,
-        )
-    }
-    return { kind, id, itemIds: counted.map((item) => item.id) }
-  }
-
-  /**
-   * O conteúdo já foi publicado quando isto roda: uma falha aqui não desfaz a publicação nem vira
-   * erro para quem publicou. Fica registrada, e o item continua aberto no quadro (e fecha por lá,
-   * porque o conteúdo já está no ar).
-   */
-  async markPublished(clearance: EditorialClearance): Promise<void> {
-    if (clearance.itemIds.length === 0) return
-    try {
-      await this.repository.markPublishedIfQualified(clearance.itemIds, this.clock())
-    } catch (error) {
-      this.logger?.warn('editorial.mark_published_failed', {
-        targetKind: clearance.kind,
-        targetId: clearance.id,
-        error: serializeError(error),
-      })
-    }
+    const counted = publicationItems(open, kind, options.goingLive)
+    assertPublicationItems(counted)
   }
 
   contentRoles(kind: ContentRoleTarget, id: string): Promise<ContentRolesView> {

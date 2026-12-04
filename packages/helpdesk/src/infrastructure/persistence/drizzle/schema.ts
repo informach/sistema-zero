@@ -4,6 +4,7 @@ import {
   MIN_USD_BRL_RATE_CENTS,
   TEAM_HOUR_FRONTS,
   TEAM_QUEUE_KEYS,
+  type TeamCapacityMember,
   type TeamHourFront,
   type TeamQueueKey,
   type WeeklyAgreementState,
@@ -936,10 +937,30 @@ export const teamHours = helpdesk.table(
   ],
 )
 
+/** Base imutável capturada apenas na primeira submissão da semana corrente. */
+export const teamWeekCapacity = helpdesk.table(
+  'team_week_capacity',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    capturedAt: timestamp('captured_at', { withTimezone: true })
+      .notNull()
+      .default(sql`clock_timestamp()`),
+    members: jsonb('members').$type<TeamCapacityMember[]>().notNull(),
+  },
+  (t) => [
+    check('team_week_capacity_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check(
+      'team_week_capacity_members_ck',
+      sql`jsonb_typeof(${t.members}) = 'array' and jsonb_array_length(${t.members}) between 1 and 1000`,
+    ),
+  ],
+)
+
 export const schema = {
   teamMembers,
   teamSettings,
   teamHours,
+  teamWeekCapacity,
   weeklyReviews,
   weeklyAgreements,
   weeklyLearnings,

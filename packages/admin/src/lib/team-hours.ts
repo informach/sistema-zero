@@ -21,6 +21,7 @@ export const REINFORCEMENT_TEXT: Record<
   { label: string; variant: 'success' | 'warning' | 'destructive' }
 > = {
   ok: { label: 'Dentro das horas', variant: 'success' },
+  indisponivel: { label: 'Registros ou capacidade incompletos', variant: 'warning' },
   atencao: { label: 'Uma semana acima de 80%', variant: 'warning' },
   reforco: { label: 'Duas semanas acima de 80%: hora de reforço', variant: 'destructive' },
 }

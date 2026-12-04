@@ -3,7 +3,7 @@ import { z } from 'zod'
 /**
  * A Saúde do curso (proposta de melhoria do admin, Lote 11): por aula, quem chegou, quem
  * terminou, as dúvidas (e o minuto mais citado) e quem baixou o material; no curso, quem voltou
- * depois de 30 dias. Grupos com menos de 10 pessoas não aparecem (o número vem `null`).
+ * depois de 30 dias. Valores ou complementos com menos de 10 pessoas não aparecem (o subconjunto vem `null`).
  */
 
 export const COURSE_HEALTH_PRIVACY_FLOOR = 10
@@ -28,16 +28,16 @@ export const courseHealthLessonSchema = z
     /** Concluíram ÷ começaram o curso. */
     completedRate: rate,
     /** Perguntas feitas na aula no período (cada mensagem que abriu uma pergunta). */
-    questions: z.number().int().min(0),
+    questions: count,
     busiestMinute: z
       .object({ minute: z.number().int().min(0), questions: z.number().int().min(1) })
       .strict()
       .nullable(),
     hasMaterials: z.boolean(),
-    /** Quem baixou algum material da aula (desde que a contagem começou). */
+    /** Concluintes que baixaram algum material obrigatório da revisão atual. */
     downloaded: count,
-    /** Quem concluiu a aula desde que a contagem de downloads começou (a base do material). */
-    completedSinceDownloads: count,
+    /** Os mesmos concluintes qualificados que formam a população do material. */
+    completedForMaterials: count,
   })
   .strict()
 export type CourseHealthLesson = z.infer<typeof courseHealthLessonSchema>
@@ -52,8 +52,10 @@ export const courseHealthViewSchema = z
     eligibleForReturn: count,
     returned: count,
     returnRate: rate,
-    /** Desde quando a contagem de quem baixou o material existe neste curso. */
+    /** Marco global de início da coleta; null quando não existe um marco comprovado. */
     downloadsSince: z.string().datetime().nullable(),
+    /** The conversations source must be canonical; a hold does not hide independent learning facts. */
+    questionsState: z.enum(['available', 'unavailable']),
     lessons: z.array(courseHealthLessonSchema),
   })
   .strict()
@@ -64,9 +66,25 @@ export function healthCount(value: number): number | null {
   return value >= COURSE_HEALTH_PRIVACY_FLOOR ? value : null
 }
 
-/** A razão só quando os dois números aparecem. */
+/** A visible subset must not disclose a positive complementary group below the floor. */
+export function healthSubsetCount(part: number, whole: number): number | null {
+  if (
+    !Number.isInteger(part) ||
+    !Number.isInteger(whole) ||
+    part < 0 ||
+    part > whole ||
+    healthCount(whole) === null
+  )
+    return null
+  const complement = whole - part
+  return complement > 0 && complement < COURSE_HEALTH_PRIVACY_FLOOR ? null : healthCount(part)
+}
+
+/** Ratios follow the same disclosure rule and never clamp an invalid population. */
 export function healthRate(part: number | null, whole: number | null): number | null {
-  return part === null || whole === null || whole === 0 ? null : Math.min(1, part / whole)
+  if (part === null || whole === null || whole === 0 || healthSubsetCount(part, whole) === null)
+    return null
+  return part / whole
 }
 
 export interface CourseHealthHighlight {
@@ -88,9 +106,6 @@ function clock(seconds: number): string {
 export function minuteRangeLabel(minute: number): string {
   return `entre ${clock(minute * 60)} e ${clock(minute * 60 + 59)}`
 }
-
-/** Base mínima para dizer que "pouca gente baixa" mesmo com o número de quem baixou escondido. */
-const MATERIAL_BASE = Math.ceil(COURSE_HEALTH_PRIVACY_FLOOR / 0.3)
 
 /**
  * "O que olhar primeiro": regras simples sobre os números que aparecem (nunca sobre os que o
@@ -114,7 +129,11 @@ export function courseHealthHighlights(view: CourseHealthView): CourseHealthHigh
       text: `Na aula "${drop.lesson.title}", ${percent(drop.points)} a menos de quem começou o curso chega ao fim do que na aula anterior.`,
     })
   // A aula com mais dúvidas (5 ou mais), com o minuto mais citado.
-  const asked = [...view.lessons].sort((a, b) => b.questions - a.questions)[0]
+  const asked = view.lessons
+    .filter(
+      (lesson): lesson is CourseHealthLesson & { questions: number } => lesson.questions !== null,
+    )
+    .sort((a, b) => b.questions - a.questions)[0]
   if (asked && asked.questions >= 5)
     highlights.push({
       kind: 'duvidas',
@@ -123,13 +142,11 @@ export function courseHealthHighlights(view: CourseHealthView): CourseHealthHigh
         ? `A aula "${asked.title}" tem ${asked.questions} dúvidas; ${asked.busiestMinute.questions} delas ${minuteRangeLabel(asked.busiestMinute.minute)} do vídeo.`
         : `A aula "${asked.title}" tem ${asked.questions} dúvidas.`,
     })
-  // Material que pouca gente baixa: menos de 30% de quem concluiu a aula DESDE que a contagem
-  // começou. Com o número de quem baixou escondido (menos de 10), a regra ainda vale quando a base
-  // é grande o bastante para "menos de 10" ser menos de 30%.
+  // A hidden count can mean a small numerator OR small complement: infer no behavior from null.
   const shareOf = (lesson: CourseHealthLesson): number | null => {
-    const base = lesson.completedSinceDownloads
-    if (!lesson.hasMaterials || base === null) return null
-    if (lesson.downloaded === null) return base >= MATERIAL_BASE ? 0 : null
+    const base = lesson.completedForMaterials
+    if (view.downloadsSince === null || !lesson.hasMaterials || base === null) return null
+    if (lesson.downloaded === null) return null
     return lesson.downloaded / base
   }
   const material = view.lessons

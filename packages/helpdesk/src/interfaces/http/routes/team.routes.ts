@@ -1,3 +1,4 @@
+import { ForbiddenError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { TeamService } from '../../../application/team/team.service'
 import type { TeamHoursService } from '../../../application/team/team-hours.service'
@@ -54,6 +55,11 @@ export function teamRoutes(deps: TeamRoutesDeps) {
       ({ headers, body }) => deps.team.lookupAssignments(resolveActor(headers), body),
       { body: t.Unknown() },
     )
+    .post(
+      '/helpdesk/team/owners/resolve',
+      ({ headers, body }) => deps.team.resolveOwners(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
     .put(
       '/helpdesk/team/assignments',
       ({ headers, body }) => deps.team.assign(resolveActor(headers), body),
@@ -91,7 +97,12 @@ export function teamRoutes(deps: TeamRoutesDeps) {
     )
     .post(
       '/helpdesk/team/weekly-reviews/:week/close',
-      ({ headers, params, body }) => deps.weekly.close(resolveActor(headers), params.week, body),
+      ({ headers, params, body }) => {
+        // A borda só injeta este produtor após conferir JWT humano e HMAC do BFF juntos.
+        if (headers['x-consumer-id'] !== 'admin-bff')
+          throw new ForbiddenError('O fechamento exige os sinais lidos pelo painel.')
+        return deps.weekly.close(resolveActor(headers), params.week, body)
+      },
       { body: t.Unknown() },
     )
     .get(

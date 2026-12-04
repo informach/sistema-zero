@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { indicatorActivation } from '@sistemazero/core/learning-indicators'
 import { biggestDrops } from '../src/infrastructure/persistence/drizzle/learning-indicators.repository'
 
 /** A maior queda por curso (Indicadores, Lote 13): o piso de 10 e o "pelo menos". */
@@ -9,6 +10,15 @@ const lesson = (index: number, completed: number) => ({
   lessonId: `22222222-2222-4222-8222-22222222222${index}`,
   lessonTitle: `Aula ${index}`,
   completed,
+})
+
+test('a taxa não recompõe grupos pequenos por subtração e conserva extremos factuais', () => {
+  expect(indicatorActivation(10, 1)).toEqual({ newParents: 10, activated: null, rate: null })
+  expect(indicatorActivation(11, 10)).toEqual({ newParents: 11, activated: null, rate: null })
+  expect(indicatorActivation(10, 10)).toEqual({ newParents: 10, activated: 10, rate: 1 })
+  expect(indicatorActivation(10, 0)).toEqual({ newParents: 10, activated: 0, rate: 0 })
+  expect(indicatorActivation(20, 10)).toEqual({ newParents: 20, activated: 10, rate: 0.5 })
+  expect(indicatorActivation(9, 9)).toEqual({ newParents: null, activated: null, rate: null })
 })
 
 describe('a maior queda por curso', () => {

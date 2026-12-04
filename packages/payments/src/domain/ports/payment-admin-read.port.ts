@@ -17,6 +17,8 @@ export interface AdminPaymentListFilters {
   consumerId?: string
   /** Busca livre: id, txid, providerPaymentId ou e-mail do cliente (ILIKE). */
   q?: string
+  /** E-mail exato do responsável, sem distinguir maiúsculas, filtrado antes da paginação. */
+  customerEmail?: string
   /** Janela em `created_at` (inclusive). */
   from?: Date
   to?: Date

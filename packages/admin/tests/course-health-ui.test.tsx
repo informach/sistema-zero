@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import type { CourseHealthView } from '@sistemazero/core/course-health'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 if (window.location.href === 'about:blank') {
@@ -26,7 +27,7 @@ const FIRST = '22222222-2222-4222-8222-222222222222'
 const SECOND = '33333333-3333-4333-8333-333333333333'
 const originalFetch = globalThis.fetch
 
-const health = {
+const health: CourseHealthView = {
   courseId: COURSE,
   title: 'Vilão em aliado',
   starters: 40,
@@ -35,32 +36,33 @@ const health = {
   returned: null,
   returnRate: null,
   downloadsSince: '2026-12-01T12:00:00.000Z',
+  questionsState: 'available',
   lessons: [
     {
       lessonId: FIRST,
       title: 'Primeira',
       moduleTitle: 'Começo',
       reached: 40,
-      completed: 36,
-      completedRate: 0.9,
+      completed: 30,
+      completedRate: 0.75,
       questions: 0,
       busiestMinute: null,
       hasMaterials: false,
       downloaded: null,
-      completedSinceDownloads: null,
+      completedForMaterials: null,
     },
     {
       lessonId: SECOND,
       title: 'Segunda',
       moduleTitle: 'Começo',
-      reached: 30,
-      completed: 24,
-      completedRate: 0.6,
-      questions: 7,
-      busiestMinute: { minute: 3, questions: 4 },
+      reached: 28,
+      completed: 18,
+      completedRate: 0.45,
+      questions: 20,
+      busiestMinute: { minute: 3, questions: 10 },
       hasMaterials: true,
       downloaded: null,
-      completedSinceDownloads: 12,
+      completedForMaterials: 18,
     },
   ],
 }
@@ -98,12 +100,12 @@ describe('Saúde do curso', () => {
     const { container, root } = await montar()
     const text = container.textContent ?? ''
     expect(text).toContain('30% a menos de quem começou o curso chega ao fim')
-    expect(text).toContain('A aula "Segunda" tem 7 dúvidas; 4 delas entre 3:00 e 3:59 do vídeo.')
-    expect(text).toContain('7, 4 entre 3:00 e 3:59')
+    expect(text).toContain('A aula "Segunda" tem 20 dúvidas; 10 delas entre 3:00 e 3:59 do vídeo.')
+    expect(text).toContain('20, 10 entre 3:00 e 3:59')
     expect(text).toContain('A contagem de quem baixou o material começou em')
     expect(text).toContain('Terminaram todas as aulas')
-    expect(text).toContain('menos de 10')
-    expect(text).toContain('36 (90% de quem começou)')
+    expect(text).toContain('O traço indica contagem protegida')
+    expect(text).toContain('30 (75% de quem começou)')
     expect(text).toContain('Sem material')
     const duvidas = [...container.querySelectorAll('a')].filter((anchor) =>
       anchor.getAttribute('href')?.startsWith('/admin/duvidas?aula='),
@@ -111,6 +113,44 @@ describe('Saúde do curso', () => {
     expect(duvidas.map((anchor) => anchor.getAttribute('href'))).toContain(
       `/admin/duvidas?aula=${SECOND}`,
     )
+    await act(async () => root.unmount())
+  })
+
+  test('marco desconhecido e perguntas ocultas não viram zero nem geram destaque', async () => {
+    stub({
+      ...health,
+      downloadsSince: null,
+      questionsState: 'available',
+      lessons: health.lessons.map((lesson) => ({
+        ...lesson,
+        questions: null,
+        busiestMinute: null,
+      })),
+    })
+    const { container, root } = await montar()
+    expect(container.textContent).toContain('O início da coleta de downloads não foi registrado')
+    expect(container.textContent).not.toContain('Ninguém baixou')
+    expect(container.textContent).not.toContain('Nenhuma')
+    expect(container.querySelector('a[href^="/admin/duvidas?aula="]')).toBeNull()
+    await act(async () => root.unmount())
+  })
+
+  test('fonte de recados em espera mantém os outros indicadores e informa a indisponibilidade', async () => {
+    stub({
+      ...health,
+      questionsState: 'unavailable',
+      lessons: health.lessons.map((lesson) => ({
+        ...lesson,
+        questions: null,
+        busiestMinute: null,
+      })),
+    })
+    const { container, root } = await montar()
+    expect(container.textContent).toContain(
+      'As dúvidas estão indisponíveis enquanto a fonte de recados aguarda liberação',
+    )
+    expect(container.textContent).toContain('30 (75% de quem começou)')
+    expect(container.querySelector('a[href^="/admin/duvidas?aula="]')).toBeNull()
     await act(async () => root.unmount())
   })
 

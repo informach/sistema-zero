@@ -12,6 +12,7 @@ import { WeeklyReviewService } from '../src/application/team/weekly-review.servi
 import { CustomerTicketService } from '../src/application/tickets/customer-ticket.service'
 import { ReplyService } from '../src/application/tickets/reply.service'
 import { TicketService } from '../src/application/tickets/ticket.service'
+import type { TeamAuthorityPort } from '../src/domain/ports/team-authority.port'
 import { initialHandling } from '../src/domain/ticket/automation'
 import { STANDARD_TICKET_SCOPE, type Ticket } from '../src/domain/ticket/ticket'
 import type { TicketMessage } from '../src/domain/ticket/ticket-message'
@@ -35,6 +36,7 @@ import {
 } from './fakes/in-memory'
 import { FakeMessagingGateway } from './fakes/messaging'
 import { InMemoryTeamRepository } from './fakes/team'
+import { FakeTeamAuthority } from './fakes/team-authority'
 import { InMemoryTeamHoursRepository } from './fakes/team-hours'
 import { InMemoryWeeklyReviewRepository } from './fakes/weekly-review'
 
@@ -77,7 +79,11 @@ export interface TestApp {
 
 /** Monta a app HTTP inteira sobre fakes in-memory (sem banco, sem Gmail real). */
 export function buildTestApp(
-  overrides: { gmailEnabled?: boolean; messagingEnabled?: boolean } = {},
+  overrides: {
+    gmailEnabled?: boolean
+    messagingEnabled?: boolean
+    teamAuthority?: TeamAuthorityPort
+  } = {},
 ): TestApp {
   const env = loadEnv({
     NODE_ENV: 'test',
@@ -181,9 +187,9 @@ export function buildTestApp(
       })
     : null
 
-  const team = new InMemoryTeamRepository()
+  const team = new InMemoryTeamRepository(tickets)
   const weekly = new InMemoryWeeklyReviewRepository()
-  const hours = new InMemoryTeamHoursRepository()
+  const hours = new InMemoryTeamHoursRepository(team)
   const app = createServer({
     env,
     logger: silentLogger,
@@ -224,7 +230,7 @@ export function buildTestApp(
       requireStaffEnabled: true,
     },
     team: {
-      team: new TeamService(team, now, idGen),
+      team: new TeamService(team, now, idGen, overrides.teamAuthority ?? new FakeTeamAuthority()),
       weekly: new WeeklyReviewService(weekly, team, now, idGen),
       hours: new TeamHoursService(hours, team, now),
       internalToken: INTERNAL_TOKEN,
@@ -266,6 +272,8 @@ export function staffHeaders(extra: Record<string, string> = {}): Record<string,
     'x-auth-user-name': 'Helena Oliveira',
     'x-auth-user-role': 'staff',
     'x-auth-user-status': 'active',
+    'x-auth-regular-session-id': 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    'x-auth-session-expires-at': new Date(Date.now() + 3600000).toISOString(),
     ...extra,
   }
 }

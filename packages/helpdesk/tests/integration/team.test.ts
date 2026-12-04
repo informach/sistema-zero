@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { saoPauloDayKey } from '@sistemazero/core/time'
-import { buildTestApp, json, request, STAFF_USER_ID, staffHeaders } from '../helpers'
+import { buildTestApp, json, makeTicket, request, STAFF_USER_ID, staffHeaders } from '../helpers'
 
 const ADMIN_ID = '99999999-9999-4999-8999-999999999999'
 const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
 const HELENA = { userId: STAFF_USER_ID, name: 'Helena' }
+const ADMIN_SUBSTITUTE = {
+  userId: '88888888-8888-4888-8888-888888888888',
+  name: 'Admin substituto',
+}
 const FORA = { userId: '77777777-7777-4777-8777-777777777777', name: 'Coordenação' }
 
 const admin = () => staffHeaders({ 'x-auth-user-id': ADMIN_ID, 'x-auth-user-role': 'admin' })
@@ -253,9 +257,18 @@ describe('"Passar para"', () => {
   })
 
   test('caso protegido: só a administração passa, e a equipe nem vê que foi passado', async () => {
-    const { app } = await appComEquipe()
-    const itemKey = 'protegidos:ticket:t-1'
-    const body = { itemKey, queue: 'protegidos', assignee: JULIO }
+    const { app, repos } = await appComEquipe()
+    const ticketId = '55555555-5555-4555-8555-555555555555'
+    repos.tickets.rows.set(
+      ticketId,
+      makeTicket({ id: ticketId, purpose: 'safety', protection: 'protected' }),
+    )
+    await request(app, 'PUT', `/helpdesk/team/members/${ADMIN_SUBSTITUTE.userId}`, {
+      headers: admin(),
+      body: { name: ADMIN_SUBSTITUTE.name, active: true, plannedHours: 20, reserveHours: 0 },
+    })
+    const itemKey = `protegidos:chamado:${ticketId}`
+    const body = { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE }
     expect((await request(app, 'PUT', '/helpdesk/team/assignments', { body })).status).toBe(403)
     expect(
       (await request(app, 'PUT', '/helpdesk/team/assignments', { headers: admin(), body })).status,
@@ -279,13 +292,21 @@ describe('"Passar para"', () => {
     const afastado = '66666666-6666-4666-8666-666666666666'
     const adminAfastado = () =>
       staffHeaders({ 'x-auth-user-id': afastado, 'x-auth-user-role': 'admin' })
+    repos.tickets.rows.set(
+      ticketId,
+      makeTicket({ id: ticketId, purpose: 'safety', protection: 'protected' }),
+    )
+    await request(app, 'PUT', `/helpdesk/team/members/${ADMIN_SUBSTITUTE.userId}`, {
+      headers: admin(),
+      body: { name: ADMIN_SUBSTITUTE.name, active: true, plannedHours: 20, reserveHours: 0 },
+    })
     repos.team.hiddenProtected.add(`${ticketId}:${afastado}`)
-    // A administração que pode ver passa para a Helena.
+    // A administração que pode ver passa para outra administradora atual.
     expect(
       (
         await request(app, 'PUT', '/helpdesk/team/assignments', {
           headers: admin(),
-          body: { itemKey, queue: 'protegidos', assignee: HELENA },
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
         })
       ).status,
     ).toBe(200)
@@ -301,10 +322,10 @@ describe('"Passar para"', () => {
       (
         await request(app, 'PUT', '/helpdesk/team/assignments', {
           headers: adminAfastado(),
-          body: { itemKey, queue: 'protegidos', assignee: JULIO },
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
         })
       ).status,
-    ).toBe(403)
+    ).toBe(404)
     expect(
       (
         await request(app, 'POST', '/helpdesk/team/assignments/clear', {
@@ -312,14 +333,14 @@ describe('"Passar para"', () => {
           body: { itemKey },
         })
       ).status,
-    ).toBe(403)
+    ).toBe(404)
     // Também não dá para passar o caso a quem foi afastado.
-    repos.team.hiddenProtected.add(`${ticketId}:${JULIO.userId}`)
+    repos.team.hiddenProtected.add(`${ticketId}:${ADMIN_SUBSTITUTE.userId}`)
     expect(
       (
         await request(app, 'PUT', '/helpdesk/team/assignments', {
           headers: admin(),
-          body: { itemKey, queue: 'protegidos', assignee: JULIO },
+          body: { itemKey, queue: 'protegidos', assignee: ADMIN_SUBSTITUTE },
         })
       ).status,
     ).toBe(403)

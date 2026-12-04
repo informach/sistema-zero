@@ -4,20 +4,31 @@ import {
   type CourseHealthView,
   healthCount,
   healthRate,
+  healthSubsetCount,
 } from '@sistemazero/core/course-health'
-import { and, asc, countDistinct, eq, gte, inArray, isNull, min, sql } from 'drizzle-orm'
+import { playbackLessonStructure } from '@sistemazero/core/learning'
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { ConversationSourceUnavailableError } from '../../../domain/conversations/conversation-source-control'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
+import { isRequiredMaterialItem } from '../../../domain/learning/required-material-item'
 import type {
   CourseHealthReader,
   MaterialDownloadLog,
 } from '../../../domain/ports/course-health.port'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { publishedLessonPredicate } from './published-lesson-predicate'
 import {
   learningConversations as conversations,
   courses,
+  learningLessonSubjects,
+  lessonBlockProgress,
   lessonBlocks,
   lessonCompletions,
   lessonMaterialDownloads,
   lessonProgress,
+  lessonStructures,
   lessons,
   learningConversationMessages as messages,
   modules,
@@ -64,186 +75,249 @@ export class DrizzleCourseHealthRepository implements CourseHealthReader, Materi
   }
 
   async read(courseId: string, now: Date): Promise<CourseHealthView | null> {
-    const [course] = await this.db
-      .select({ id: courses.id, title: courses.title })
-      .from(courses)
-      .where(eq(courses.id, courseId))
-    if (!course) return null
-    const lessonRows = await this.db
-      .select({ lessonId: lessons.id, title: lessons.title, moduleTitle: modules.title })
-      .from(lessons)
-      .innerJoin(modules, eq(modules.id, lessons.moduleId))
-      .where(and(eq(lessons.courseId, courseId), eq(lessons.isPublished, true)))
-      .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder))
-    const ids = lessonRows.map((row) => row.lessonId)
-    const since = new Date(now.getTime() - COURSE_HEALTH_QUESTION_DAYS * DAY)
-    const returnCut = new Date(now.getTime() - COURSE_HEALTH_RETURN_DAYS * DAY)
-
-    const [reachedRows, completedRows, people, finishers, questionRows, minuteRows] =
-      await Promise.all([
-        this.db.execute<{ lessonId: string; people: number }>(sql`
-          select lesson_id as "lessonId", count(distinct user_id)::int as people from (
-            select user_id, lesson_id from ${lessonProgress} where course_id = ${courseId}
-            union
-            select user_id, lesson_id from ${lessonCompletions} where course_id = ${courseId}
-          ) as reached group by lesson_id`),
-        this.db
-          .select({
-            lessonId: lessonCompletions.lessonId,
-            people: countDistinct(lessonCompletions.userId),
-          })
-          .from(lessonCompletions)
-          .where(eq(lessonCompletions.courseId, courseId))
-          .groupBy(lessonCompletions.lessonId),
-        // A volta conta a partir da PRIMEIRA conclusão (que nunca é sobrescrita; a posição de cada
-        // aula guarda só a última abertura). Quem nunca concluiu uma aula fica fora da base.
-        this.db.execute<{ starters: number; eligible: number; returned: number }>(sql`
-          select count(*)::int as starters,
-            count(*) filter (where first_done <= ${returnCut.toISOString()}::timestamptz)::int as eligible,
-            count(*) filter (
-              where first_done <= ${returnCut.toISOString()}::timestamptz
-                and last_at >= first_done + interval '${sql.raw(String(COURSE_HEALTH_RETURN_DAYS))} days'
-            )::int as returned
-          from (
-            select user_id, min(at) filter (where done) as first_done, max(at) as last_at from (
-              select user_id, updated_at as at, false as done
-                from ${lessonProgress} where course_id = ${courseId}
-              union all
-              select user_id, completed_at as at, true as done
-                from ${lessonCompletions} where course_id = ${courseId}
-            ) as activity group by user_id
-          ) as people`),
-        ids.length === 0
-          ? Promise.resolve([{ finishers: 0 }])
-          : this.db.execute<{ finishers: number }>(sql`
-          select count(*)::int as finishers from (
-            select c.user_id from ${lessonCompletions} c
-            join ${lessons} l on l.id = c.lesson_id and l.is_published
-            where c.course_id = ${courseId}
-            group by c.user_id
-            having count(distinct c.lesson_id) >= ${ids.length}
-          ) as done`),
-        this.db.execute<{ lessonId: string; questions: number }>(sql`
-          select c.lesson_id as "lessonId", count(*)::int as questions
-          from ${messages} m join ${conversations} c on c.id = m.conversation_id
-          where c.course_id = ${courseId} and c.context_type = 'lesson_section'
-            and c.last_message_at >= ${since.toISOString()}::timestamptz
-            and m.author_role = 'student' and m.help_context is not null
-            and m.created_at >= ${since.toISOString()}::timestamptz
-          group by c.lesson_id`),
-        this.db.execute<{ lessonId: string; minute: number; questions: number }>(sql`
-          select c.lesson_id as "lessonId", (m.video_second / 60)::int as minute,
-            count(*)::int as questions
-          from ${messages} m join ${conversations} c on c.id = m.conversation_id
-          where c.course_id = ${courseId} and c.context_type = 'lesson_section'
-            and c.last_message_at >= ${since.toISOString()}::timestamptz
-            and m.author_role = 'student' and m.help_context is not null
-            and m.video_second is not null
-            and m.created_at >= ${since.toISOString()}::timestamptz
-          group by c.lesson_id, 2`),
-      ])
-    // A contagem de downloads começou com a Saúde do curso: o material compara com as conclusões
-    // do MESMO período, nunca com todas as conclusões de antes.
-    const [countingStart] = await this.db
-      .select({ at: min(lessonMaterialDownloads.firstAt) })
-      .from(lessonMaterialDownloads)
-      .where(eq(lessonMaterialDownloads.courseId, courseId))
-    const downloadsSince = countingStart?.at ? new Date(countingStart.at) : null
-    const [materials, downloads, completedSince] = await Promise.all([
-      ids.length === 0
-        ? Promise.resolve([] as { lessonId: string }[])
-        : this.db
-            .selectDistinct({ lessonId: lessonBlocks.lessonId })
-            .from(lessonBlocks)
-            .where(
-              and(
-                inArray(lessonBlocks.lessonId, ids),
-                eq(lessonBlocks.kind, 'materials'),
-                // Bloco apagado fica arquivado: a aula deixa de ter material.
-                isNull(lessonBlocks.archivedAt),
-              ),
-            ),
-      this.db
-        .select({
-          lessonId: lessonMaterialDownloads.lessonId,
-          people: countDistinct(lessonMaterialDownloads.userId),
-        })
-        .from(lessonMaterialDownloads)
-        .where(eq(lessonMaterialDownloads.courseId, courseId))
-        .groupBy(lessonMaterialDownloads.lessonId),
-      downloadsSince
-        ? this.db
-            .select({
-              lessonId: lessonCompletions.lessonId,
-              people: countDistinct(lessonCompletions.userId),
-            })
-            .from(lessonCompletions)
-            .where(
-              and(
-                eq(lessonCompletions.courseId, courseId),
-                gte(lessonCompletions.completedAt, downloadsSince),
-              ),
-            )
-            .groupBy(lessonCompletions.lessonId)
-        : Promise.resolve([] as { lessonId: string; people: number }[]),
-    ])
-
-    const totals = [...people][0]
-    const starters = healthCount(Number(totals?.starters ?? 0))
-    const eligible = healthCount(Number(totals?.eligible ?? 0))
-    const returned = healthCount(Number(totals?.returned ?? 0))
-    const reached = new Map(
-      [...reachedRows].map((row) => [String(row.lessonId), Number(row.people)]),
-    )
-    const completed = new Map(completedRows.map((row) => [row.lessonId, Number(row.people)]))
-    const questions = new Map(
-      [...questionRows].map((row) => [String(row.lessonId), Number(row.questions)]),
-    )
-    const busiest = new Map<string, { minute: number; questions: number }>()
-    for (const row of minuteRows) {
-      const key = String(row.lessonId)
-      const current = busiest.get(key)
-      const value = { minute: Number(row.minute), questions: Number(row.questions) }
-      if (
-        !current ||
-        value.questions > current.questions ||
-        (value.questions === current.questions && value.minute < current.minute)
-      )
-        busiest.set(key, value)
-    }
-    const withMaterials = new Set(materials.map((row) => row.lessonId))
-    const downloaded = new Map(downloads.map((row) => [row.lessonId, Number(row.people)]))
-    const doneSince = new Map(completedSince.map((row) => [row.lessonId, Number(row.people)]))
-
-    return {
-      courseId: course.id,
-      title: course.title,
-      starters,
-      finishers: healthCount(Number([...finishers][0]?.finishers ?? 0)),
-      eligibleForReturn: eligible,
-      returned,
-      returnRate: healthRate(returned, eligible),
-      downloadsSince: downloadsSince?.toISOString() ?? null,
-      lessons: lessonRows.map((lesson) => {
-        const done = healthCount(completed.get(lesson.lessonId) ?? 0)
-        return {
-          lessonId: lesson.lessonId,
-          title: lesson.title,
-          moduleTitle: lesson.moduleTitle,
-          reached: healthCount(reached.get(lesson.lessonId) ?? 0),
-          completed: done,
-          completedRate: healthRate(done, starters),
-          questions: questions.get(lesson.lessonId) ?? 0,
-          busiestMinute: busiest.get(lesson.lessonId) ?? null,
-          hasMaterials: withMaterials.has(lesson.lessonId),
-          downloaded: withMaterials.has(lesson.lessonId)
-            ? healthCount(downloaded.get(lesson.lessonId) ?? 0)
-            : null,
-          completedSinceDownloads: withMaterials.has(lesson.lessonId)
-            ? healthCount(doneSince.get(lesson.lessonId) ?? 0)
-            : null,
+    return this.db.transaction(
+      async (tx) => {
+        let questionsState: 'available' | 'unavailable' = 'available'
+        try {
+          await assertCanonicalConversationSource(tx)
+        } catch (error) {
+          if (!(error instanceof ConversationSourceUnavailableError)) throw error
+          questionsState = 'unavailable'
         }
-      }),
-    }
+        const [course] = await tx
+          .select({ id: courses.id, title: courses.title })
+          .from(courses)
+          .where(eq(courses.id, courseId))
+        if (!course) return null
+        const lessonRows = await tx
+          .select({ lessonId: lessons.id, title: lessons.title, moduleTitle: modules.title })
+          .from(lessons)
+          .innerJoin(modules, eq(modules.id, lessons.moduleId))
+          .where(and(eq(lessons.courseId, courseId), publishedLessonPredicate()))
+          .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessons.id))
+        const ids = lessonRows.map((row) => row.lessonId),
+          onlyLessons = ids.length
+            ? sql`in (${sql.join(
+                ids.map((id) => sql`${id}::uuid`),
+                sql`,`,
+              )})`
+            : sql`in (null::uuid)`
+        const rawActivity = sql`
+        select p.user_id,p.lesson_id,p.updated_at as at,false as done from ${lessonProgress} p
+          where p.course_id=${courseId} and p.lesson_id ${onlyLessons}
+        union all
+        select c.user_id,c.lesson_id,c.completed_at as at,true as done from ${lessonCompletions} c
+          where c.course_id=${courseId} and c.lesson_id ${onlyLessons}`
+        const [unclassified] = await tx.execute<{ missing: boolean }>(sql`
+        select exists(select 1 from (${rawActivity}) r left join ${learningLessonSubjects} b
+          on b.subject_id=r.user_id and b.lesson_id=r.lesson_id where b.subject_id is null) as missing`)
+        if (unclassified?.missing) throw new LearningSubjectClassificationRequiredError()
+        const activity = sql`select r.*,b.subject_kind from (${rawActivity}) r join ${learningLessonSubjects} b
+        on b.subject_id=r.user_id and b.lesson_id=r.lesson_id`
+        const since = new Date(now.getTime() - COURSE_HEALTH_QUESTION_DAYS * DAY),
+          returnCut = new Date(now.getTime() - COURSE_HEALTH_RETURN_DAYS * DAY)
+        const [reachedRows, completedRows, people, finishers, questionRows, minuteRows] =
+          await Promise.all([
+            tx.execute<{ lessonId: string; people: number }>(
+              sql`with activity as (${activity}) select lesson_id as "lessonId",count(distinct(subject_kind,user_id))::int as people from activity group by lesson_id`,
+            ),
+            tx.execute<{ lessonId: string; people: number }>(
+              sql`with activity as (${activity}) select lesson_id as "lessonId",count(distinct(subject_kind,user_id))::int as people from activity where done group by lesson_id`,
+            ),
+            tx.execute<{
+              starters: number
+              eligible: number
+              returned: number
+            }>(sql`with activity as (${activity})
+          select count(*)::int as starters,count(*) filter(where first_done<=${returnCut.toISOString()}::timestamptz)::int as eligible,
+            count(*) filter(where first_done<=${returnCut.toISOString()}::timestamptz and last_at>=first_done+interval '${sql.raw(String(COURSE_HEALTH_RETURN_DAYS))} days')::int as returned
+          from(select subject_kind,user_id,min(at) filter(where done) as first_done,max(at) as last_at from activity group by subject_kind,user_id) people`),
+            tx.execute<{
+              finishers: number
+            }>(sql`with activity as (${activity}) select count(*)::int as finishers from(
+          select subject_kind,user_id from activity where done group by subject_kind,user_id having count(distinct lesson_id)>=${ids.length} and ${ids.length}>0) done`),
+            questionsState === 'available'
+              ? tx.execute<{
+                  lessonId: string
+                  questions: number
+                  people: number
+                }>(sql`select c.lesson_id as "lessonId",count(*)::int as questions,count(distinct(c.subject_kind,c.subject_id))::int as people
+          from ${messages} m join ${conversations} c on c.id=m.conversation_id where c.course_id=${courseId} and c.lesson_id ${onlyLessons}
+          and c.context_type='lesson_section' and c.last_message_at>=${since.toISOString()}::timestamptz
+          and m.author_role='student' and m.help_context is not null and m.created_at>=${since.toISOString()}::timestamptz group by c.lesson_id`)
+              : Promise.resolve([]),
+            questionsState === 'available'
+              ? tx.execute<{
+                  lessonId: string
+                  minute: number
+                  questions: number
+                  people: number
+                }>(sql`select c.lesson_id as "lessonId",(m.video_second/60)::int as minute,count(*)::int as questions,count(distinct(c.subject_kind,c.subject_id))::int as people
+          from ${messages} m join ${conversations} c on c.id=m.conversation_id where c.course_id=${courseId} and c.lesson_id ${onlyLessons}
+          and c.context_type='lesson_section' and c.last_message_at>=${since.toISOString()}::timestamptz
+          and m.author_role='student' and m.help_context is not null and m.video_second is not null and m.created_at>=${since.toISOString()}::timestamptz group by c.lesson_id,2`)
+              : Promise.resolve([]),
+          ])
+        const [blocks, structures] = ids.length
+          ? await Promise.all([
+              tx
+                .select({
+                  id: lessonBlocks.id,
+                  lessonId: lessonBlocks.lessonId,
+                  kind: lessonBlocks.kind,
+                  revision: lessonBlocks.contentRevision,
+                  content: lessonBlocks.content,
+                })
+                .from(lessonBlocks)
+                .where(and(inArray(lessonBlocks.lessonId, ids), isNull(lessonBlocks.archivedAt))),
+              tx.select().from(lessonStructures).where(inArray(lessonStructures.lessonId, ids)),
+            ])
+          : [[], []]
+        const required = lessonRows.flatMap((lesson) => {
+          const local = blocks.filter((block) => block.lessonId === lesson.lessonId),
+            stored = structures.find((row) => row.lessonId === lesson.lessonId)
+          const structure = playbackLessonStructure(
+            { id: lesson.lessonId, title: lesson.title, blocks: local },
+            stored ?? null,
+          )
+          return local.flatMap((block) => {
+            if (block.content.kind !== 'materials') return []
+            const itemIds = block.content.items
+              .filter(
+                (item) =>
+                  item.kind === 'file' &&
+                  isRequiredMaterialItem(structure.sections, block.id, item.id),
+              )
+              .map((item) => item.id)
+            return itemIds.length
+              ? [
+                  {
+                    lessonId: lesson.lessonId,
+                    blockId: block.id,
+                    revision: block.revision,
+                    itemIds,
+                  },
+                ]
+              : []
+          })
+        })
+        let downloads: readonly { lessonId: string; people: number }[] = []
+        if (required.length) {
+          const blockKeys = sql.join(
+            required.map((entry) => sql`${entry.blockId}::uuid`),
+            sql`,`,
+          )
+          const misplaced = sql.join(
+            required.map(
+              (entry) =>
+                sql`(p.block_id=${entry.blockId}::uuid and p.lesson_id<>${entry.lessonId}::uuid)`,
+            ),
+            sql` or `,
+          )
+          const [provenance] = await tx.execute<{ missing: boolean; invalid: boolean }>(sql`
+          select coalesce(bool_or(b.subject_id is null),false) as missing,
+            coalesce(bool_or(p.account_id is distinct from b.creator_account_snapshot_id or (${misplaced})),false) as invalid
+          from ${lessonBlockProgress} p left join ${learningLessonSubjects} b on b.subject_id=p.user_id and b.lesson_id=p.lesson_id where p.block_id in(${blockKeys})`)
+          if (provenance?.missing) throw new LearningSubjectClassificationRequiredError()
+          if (provenance?.invalid) throw new LearningConflictError()
+          const downloaded = sql.join(
+            required.map(
+              (
+                entry,
+              ) => sql`(p.block_id=${entry.blockId}::uuid and p.lesson_id=${entry.lessonId}::uuid and p.revision=${entry.revision} and
+          jsonb_typeof(p.answers->'downloadedMaterialItemIds')='array' and p.answers->'downloadedMaterialItemIds' ?| array[${sql.join(
+            entry.itemIds.map((id) => sql`${id}`),
+            sql`,`,
+          )}]::text[])`,
+            ),
+            sql` or `,
+          )
+          const rows = await tx.execute<{ lessonId: string; people: number }>(sql`
+          select p.lesson_id as "lessonId",count(distinct(b.subject_kind,p.user_id))::int as people from ${lessonBlockProgress} p
+          join ${learningLessonSubjects} b on b.subject_id=p.user_id and b.lesson_id=p.lesson_id and b.creator_account_snapshot_id=p.account_id
+          join ${lessonCompletions} c on c.user_id=p.user_id and c.lesson_id=p.lesson_id and c.course_id=${courseId}
+          where ${downloaded} group by p.lesson_id`)
+          downloads = [...rows]
+        }
+        const total = people[0],
+          starters = healthCount(Number(total?.starters ?? 0)),
+          eligible = healthSubsetCount(Number(total?.eligible ?? 0), Number(total?.starters ?? 0)),
+          returned =
+            eligible === null
+              ? null
+              : healthSubsetCount(Number(total?.returned ?? 0), Number(total?.eligible ?? 0))
+        const reached = new Map([...reachedRows].map((row) => [row.lessonId, Number(row.people)])),
+          completed = new Map([...completedRows].map((row) => [row.lessonId, Number(row.people)])),
+          downloaded = new Map(downloads.map((row) => [row.lessonId, Number(row.people)]))
+        const questions = new Map(
+          [...questionRows].map((row) => [
+            row.lessonId,
+            healthCount(Number(row.people)) === null ? null : Number(row.questions),
+          ]),
+        )
+        const busiest = new Map<string, { minute: number; questions: number }>()
+        for (const row of minuteRows) {
+          const questionTotal = questions.get(row.lessonId)
+          if (
+            healthCount(Number(row.people)) === null ||
+            questionTotal == null ||
+            healthSubsetCount(Number(row.questions), questionTotal) === null
+          )
+            continue
+          const current = busiest.get(row.lessonId),
+            value = { minute: Number(row.minute), questions: Number(row.questions) }
+          if (
+            !current ||
+            value.questions > current.questions ||
+            (value.questions === current.questions && value.minute < current.minute)
+          )
+            busiest.set(row.lessonId, value)
+        }
+        const withMaterials = new Set(required.map((entry) => entry.lessonId))
+        return {
+          courseId: course.id,
+          title: course.title,
+          starters,
+          finishers: [...completedRows].some(
+            (row) =>
+              healthSubsetCount(Number(finishers[0]?.finishers ?? 0), Number(row.people)) === null,
+          )
+            ? null
+            : healthSubsetCount(Number(finishers[0]?.finishers ?? 0), Number(total?.starters ?? 0)),
+          eligibleForReturn: eligible,
+          returned,
+          returnRate: healthRate(returned, eligible),
+          // Native progress stores no global collection-start timestamp. Never invent one from updated_at.
+          downloadsSince: null,
+          questionsState,
+          lessons: lessonRows.map((lesson) => {
+            const reachedRaw = reached.get(lesson.lessonId) ?? 0,
+              doneRaw = completed.get(lesson.lessonId) ?? 0
+            const done =
+              healthSubsetCount(doneRaw, reachedRaw) === null
+                ? null
+                : healthSubsetCount(doneRaw, Number(total?.starters ?? 0))
+            return {
+              lessonId: lesson.lessonId,
+              title: lesson.title,
+              moduleTitle: lesson.moduleTitle,
+              reached: healthSubsetCount(reachedRaw, Number(total?.starters ?? 0)),
+              completed: done,
+              completedRate: healthRate(done, starters),
+              questions: questions.get(lesson.lessonId) ?? null,
+              busiestMinute: busiest.get(lesson.lessonId) ?? null,
+              hasMaterials: withMaterials.has(lesson.lessonId),
+              downloaded: withMaterials.has(lesson.lessonId)
+                ? done === null
+                  ? null
+                  : healthSubsetCount(downloaded.get(lesson.lessonId) ?? 0, doneRaw)
+                : null,
+              completedForMaterials: withMaterials.has(lesson.lessonId) ? done : null,
+            }
+          }),
+        }
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
   }
 }

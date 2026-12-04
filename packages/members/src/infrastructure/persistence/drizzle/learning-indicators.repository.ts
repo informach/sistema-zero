@@ -1,4 +1,5 @@
 import {
+  indicatorActivation,
   indicatorCount,
   LEARNING_INDICATORS_WEEKS,
   type LearningIndicators,
@@ -8,13 +9,13 @@ import type { Database } from './db'
 import {
   activityAttempts,
   canonicalLearnerProfiles,
-  courseRatings,
   courses,
   entitlements,
   gamificationProfiles,
   kidsJourneyEarned,
   learningConversationMessages,
   learningConversations,
+  learningCourseRatings,
   lessonCompletions,
   lessonProgress,
   lessonQuestionGroupMessages,
@@ -218,16 +219,16 @@ export class DrizzleLearningIndicatorsRepository {
           group by level`),
         !platformWide
           ? none
-          : this.db.execute<{ state: string; attempts: number }>(sql`
-          select a.state, count(*)::int as attempts from ${activityAttempts} a
+          : this.db.execute<{ state: string; attempts: number; people: number }>(sql`
+          select a.state, count(*)::int as attempts, count(distinct a.profile_id)::int as people from ${activityAttempts} a
           where a.started_at between ${from} and ${to}
             ${withoutTestAccounts(sql`a.creator_account_id`, ids)}
           group by a.state`),
         this.db.execute<{ courseId: string; title: string; average: string; ratings: number }>(sql`
           select r.course_id as "courseId", c.title, (avg(r.rating_half) / 2.0)::numeric(4, 2) as average,
             count(*)::int as ratings
-          from ${courseRatings} r join ${courses} c on c.id = r.course_id
-          where true ${withoutTestPeople(sql`r.user_id`, ids)} ${onlyCourses(sql`r.course_id`)}
+          from ${learningCourseRatings} r join ${courses} c on c.id = r.course_id
+          where true ${withoutTestAccounts(sql`r.creator_account_snapshot_id`, ids)} ${onlyCourses(sql`r.course_id`)}
           group by r.course_id, c.title having count(*) >= 10
           order by average asc limit 50`),
         this.db.execute<{
@@ -290,8 +291,6 @@ export class DrizzleLearningIndicatorsRepository {
     const activationRow = [...activation][0]
     const rawNewParents = Number(activationRow?.newParents ?? 0)
     const rawActivated = Number(activationRow?.activated ?? 0)
-    const newParents = indicatorCount(rawNewParents)
-    const activated = indicatorCount(rawActivated)
     const byWeek = new Map([...usage].map((row) => [String(row.week), row]))
     const starterMap = new Map(
       [...starters].map((row) => [String(row.courseId), Number(row.people)]),
@@ -300,29 +299,26 @@ export class DrizzleLearningIndicatorsRepository {
     return {
       window,
       scope: platformWide ? 'tudo' : 'meus_cursos',
-      parentActivation: {
-        newParents,
-        activated,
-        // A taxa é do grupo inteiro: aparece com 10 pais novos, mesmo que menos de 10 começaram.
-        rate: newParents ? Math.min(1, rawActivated / rawNewParents) : null,
-      },
-      weeklyUsage: weeks.map((weekStart) => {
-        const row = byWeek.get(weekStart)
-        const activeChildren = indicatorCount(Number(row?.active ?? 0))
-        return {
-          weekStart,
-          activeChildren,
-          // Os minutos de menos de 10 crianças também não aparecem.
-          minutes: activeChildren === null ? null : Number(row?.minutes ?? 0),
-        }
-      }),
+      parentActivation: indicatorActivation(rawNewParents, rawActivated),
+      weeklyUsage: platformWide
+        ? weeks.map((weekStart) => {
+            const row = byWeek.get(weekStart)
+            const activeChildren = indicatorCount(Number(row?.active ?? 0))
+            return {
+              weekStart,
+              activeChildren,
+              // Os minutos de menos de 10 crianças também não aparecem.
+              minutes: activeChildren === null ? null : Number(row?.minutes ?? 0),
+            }
+          })
+        : [],
       journeyLevels: [...levels].map((row) => ({
         level: String(row.level),
         children: indicatorCount(Number(row.children)),
       })),
       activitySteps: [...steps].map((row) => ({
         state: String(row.state),
-        attempts: indicatorCount(Number(row.attempts)),
+        attempts: indicatorCount(Number(row.people)) === null ? null : Number(row.attempts),
       })),
       courseRatings: [...ratings].map((row) => ({
         courseId: String(row.courseId),

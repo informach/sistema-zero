@@ -189,7 +189,7 @@ export class DrizzleTicketRepository implements TicketRepository {
   async list(filter: ListTicketsFilter, now: Date): Promise<{ items: Ticket[]; total: number }> {
     // O cursor congela a admissão de tickets novos e o relógio usado pelo SLA.
     const conditions = [lte(tickets.createdAt, now), visibleTo(filter.viewer)]
-    if (filter.protection === 'protected') conditions.push(eq(tickets.protection, 'protected'))
+    if (filter.protection) conditions.push(eq(tickets.protection, filter.protection))
     // A fila nunca mistura atendimento com ruído: ausente = só `human`.
     conditions.push(
       filter.triage === 'automated' ? ne(tickets.triage, 'human') : eq(tickets.triage, 'human'),
@@ -197,6 +197,10 @@ export class DrizzleTicketRepository implements TicketRepository {
     if (filter.handlingMode) conditions.push(eq(tickets.handlingMode, filter.handlingMode))
     if (filter.status) conditions.push(eq(tickets.status, filter.status))
     if (filter.category) conditions.push(eq(tickets.category, filter.category))
+    if (filter.requesterEmail !== undefined)
+      conditions.push(
+        sql`lower(trim(${tickets.requesterEmail})) = ${filter.requesterEmail.trim().toLowerCase()}`,
+      )
     if (filter.q) {
       const pattern = `%${escapeLike(filter.q)}%`
       const searchText = sql<string>`coalesce(${tickets.subject}, '') || ' ' || coalesce(${tickets.requesterEmail}, '') || ' ' || coalesce(${tickets.requesterName}, '')`

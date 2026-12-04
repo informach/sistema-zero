@@ -1,10 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { readPlanChangeCredit } from '../../src/domain/payment/plan-change-credit'
 import { DrizzleBusinessMetricsRepository } from '../../src/infrastructure/persistence/drizzle/business-metrics.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import {
+  creditApplications,
   payments,
   subscriptionCancellationAudit,
   subscriptionPaidCycles,
@@ -57,11 +60,13 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
     createdAt: Date
     canceledAt?: Date
     offerId?: string
+    metadata?: Record<string, unknown>
+    consumerId?: string
   }) {
     const id = randomUUID()
     await connection.db.insert(subscriptions).values({
       id,
-      consumerId: 'funnel',
+      consumerId: input.consumerId ?? 'funnel',
       status: input.status,
       provider: 'efi',
       providerSubscriptionId: `prov-${id}`,
@@ -72,7 +77,7 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
       card: { brand: 'visa', last4: '4242' },
       customer: { email: input.email, name: 'Família' } as never,
       idempotencyKey: `idem-${id}`,
-      metadata: { offerId: input.offerId ?? 'familia-mensal' },
+      metadata: { offerId: input.offerId ?? 'familia-mensal', ...input.metadata },
       createdAt: input.createdAt,
       updatedAt: input.createdAt,
       ...(input.canceledAt ? { canceledAt: input.canceledAt } : {}),
@@ -89,6 +94,7 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
     amount: number
     offerId: string
     at: Date
+    metadata?: Record<string, unknown>
   }) {
     const id = randomUUID()
     await connection.db.insert(payments).values({
@@ -101,11 +107,12 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
       provider: 'efi',
       idempotencyKey: `idem-${id}`,
       customer: { email: input.email, name: 'Família' } as never,
-      metadata: { offerId: input.offerId },
+      metadata: { offerId: input.offerId, ...input.metadata },
       createdAt: input.at,
       updatedAt: input.at,
       ...(input.status === 'PAID' ? { paidAt: input.at } : {}),
     })
+    return id
   }
 
   test('planos, conta de teste, saídas, cobranças e o avulso que virou assinatura', async () => {
@@ -214,7 +221,7 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
     })
     expect(stats.charges).toMatchObject({ failed: 1, openRecoveryCases: 0 })
     expect(stats.oneTimeToSubscription).toEqual([
-      { offerId: 'curso-vilao', buyers: 2, subscribedWithin180: 1, usedCredit: 0 },
+      { offerId: 'curso-vilao', buyers: 2, subscribedWithin180: 1, usedCredit: null },
     ])
     expect(stats.cohorts).toHaveLength(12)
     // Quatro assinaturas reais com o primeiro ciclo pago nos últimos 12 meses (a de teste fica fora).
@@ -224,5 +231,154 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
     const [mark] = await repository.listExclusions()
     expect(await repository.removeExclusion(mark?.id ?? '', randomUUID(), now)).toBe(true)
     expect(await repository.removeExclusion(mark?.id ?? '', randomUUID(), now)).toBe(false)
+  })
+  test('conta de teste de destino não vira conversão do avulso legado real', async () => {
+    const email = `target-test-${randomUUID()}@example.test`
+    const accountId = randomUUID()
+    await payment({
+      email,
+      status: 'PAID',
+      amount: 19700,
+      offerId: 'curso-test-target',
+      at: new Date(now.getTime() - 10 * DAY),
+    })
+    await subscription({
+      email,
+      status: 'ACTIVE',
+      intervalMonths: 1,
+      amount: 29700,
+      createdAt: new Date(now.getTime() - DAY),
+      metadata: { accountUserId: accountId, familyOrderId: randomUUID() },
+    })
+    const row = async () =>
+      (
+        await repository.businessStats({
+          from: new Date(now.getTime() - 30 * DAY),
+          to: now,
+          now,
+          prepaidOfferIds: [],
+        })
+      ).oneTimeToSubscription.find((entry) => entry.offerId === 'curso-test-target')
+    expect(await row()).toMatchObject({ buyers: 1, subscribedWithin180: 1 })
+    await repository.addExclusion(
+      { accountUserId: accountId, email: null, reason: 'Conta sintética atual' },
+      { userId: randomUUID(), name: 'Equipe' },
+      now,
+    )
+    expect(await row()).toMatchObject({ buyers: 1, subscribedWithin180: 0, usedCredit: 0 })
+  })
+
+  test('crédito de outro pedido não atribui a conversão antiga e bridges divergentes permanecem desconhecidas', async () => {
+    const email = `credit-${randomUUID()}@example.test`,
+      accountId = randomUUID(),
+      orderId = randomUUID()
+    const sourceId = await payment({
+      email,
+      status: 'PAID',
+      amount: 19700,
+      offerId: 'curso-credit-proof',
+      at: new Date(now.getTime() - 10 * DAY),
+    })
+    const targetId = await subscription({
+      email,
+      status: 'ACTIVE',
+      intervalMonths: 1,
+      amount: 29700,
+      createdAt: new Date(now.getTime() - DAY),
+      metadata: { accountUserId: accountId, familyOrderId: orderId },
+    })
+    const application = {
+      id: randomUUID(),
+      consumerId: 'funnel',
+      accountId,
+      orderId: randomUUID(),
+      amountCents: 100,
+      state: 'applied' as const,
+      operationId: randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+    }
+    await connection.db.insert(creditApplications).values(application)
+    const row = async () =>
+      (
+        await repository.businessStats({
+          from: new Date(now.getTime() - 30 * DAY),
+          to: now,
+          now,
+          prepaidOfferIds: [],
+        })
+      ).oneTimeToSubscription.find((entry) => entry.offerId === 'curso-credit-proof')
+    expect(await row()).toMatchObject({ subscribedWithin180: 1, usedCredit: 0 })
+    await connection.db
+      .update(creditApplications)
+      .set({ orderId, consumerId: 'other-consumer' })
+      .where(eq(creditApplications.id, application.id))
+    expect((await row())?.usedCredit).toBe(0)
+    await connection.db
+      .update(creditApplications)
+      .set({ consumerId: 'funnel', accountId: randomUUID() })
+      .where(eq(creditApplications.id, application.id))
+    expect((await row())?.usedCredit).toBe(0)
+    await connection.db
+      .update(creditApplications)
+      .set({ accountId })
+      .where(eq(creditApplications.id, application.id))
+    expect((await row())?.usedCredit).toBeNull()
+    const leadId = randomUUID(),
+      changeId = randomUUID()
+    const claim = readPlanChangeCredit({
+      changeId,
+      sourcePaymentId: sourceId,
+      consumerId: 'funnel',
+      accountId,
+      targetLeadId: leadId,
+      targetSubscriptionId: targetId,
+      targetIdempotencyKey: `idem-${targetId}`,
+      targetRequestHash: 'synthetic-request-hash',
+      amountInCents: '100',
+      sourceAmountInCents: '19700',
+      sourcePeriod: {
+        startsAt: new Date(now.getTime() - 10 * DAY).toISOString(),
+        endsAt: new Date(now.getTime() + 170 * DAY).toISOString(),
+      },
+      state: 'APPLIED',
+      executionId: randomUUID(),
+      createdAt: new Date(now.getTime() - DAY).toISOString(),
+      startedAt: new Date(now.getTime() - DAY).toISOString(),
+      observedAt: now.toISOString(),
+      targetPaymentId: randomUUID(),
+      releaseReason: null,
+    })
+    if (!claim) throw new Error('Recibo sintético inválido')
+    await connection.db
+      .update(payments)
+      .set({ metadata: { offerId: 'curso-credit-proof', planChangeCredit: claim } })
+      .where(eq(payments.id, sourceId))
+    await connection.db
+      .update(subscriptions)
+      .set({
+        metadata: {
+          accountUserId: accountId,
+          familyOrderId: orderId,
+          leadId,
+          planChangeId: changeId,
+          planChangeCreditSource: sourceId,
+        },
+      })
+      .where(eq(subscriptions.id, targetId))
+    expect((await row())?.usedCredit).toBe(1)
+    await connection.db
+      .update(subscriptions)
+      .set({
+        metadata: {
+          accountUserId: randomUUID(),
+          familyOrderId: orderId,
+          leadId,
+          planChangeId: changeId,
+          planChangeCreditSource: sourceId,
+        },
+      })
+      .where(eq(subscriptions.id, targetId))
+    expect((await row())?.usedCredit).toBeNull()
   })
 })

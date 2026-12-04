@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { TeamOwnerResolutionRequestSchema } from '@sistemazero/core/team-operations/authority'
 
 /**
  * A Caixa no servidor (melhoria do admin, Lote 4): as fontes vêm em paralelo, a que falha vira
@@ -8,15 +9,18 @@ import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
 mock.module('server-only', () => ({}))
 const originalGateway = { ...(await import('../src/server/gateway')) }
 type Reply = { status: number; body: unknown }
-let routes: Record<string, Reply | ((query: Record<string, unknown>) => Reply)> = {}
+let routes: Record<string, Reply | ((query: Record<string, unknown>, body?: unknown) => Reply)> = {}
 const calls: { path: string; query: Record<string, unknown> }[] = []
 mock.module('../src/server/gateway', () => ({
   ...originalGateway,
-  gatewayFetch: async (path: string, opts: { query?: Record<string, unknown> } = {}) => {
+  gatewayFetch: async (
+    path: string,
+    opts: { query?: Record<string, unknown>; body?: unknown } = {},
+  ) => {
     calls.push({ path, query: opts.query ?? {} })
     const route = routes[path]
     if (!route) return { status: 404, body: { error: { code: 'NOT_FOUND', message: path } } }
-    return typeof route === 'function' ? route(opts.query ?? {}) : route
+    return typeof route === 'function' ? route(opts.query ?? {}, opts.body) : route
   },
 }))
 afterAll(() => mock.module('../src/server/gateway', () => originalGateway))
@@ -126,6 +130,18 @@ function baseRoutes(): typeof routes {
         generatedAt: NOW.toISOString(),
       },
     },
+    '/helpdesk/team/owners/resolve': (_query, body) => ({
+      status: 200,
+      body: {
+        owners: TeamOwnerResolutionRequestSchema.parse(body).items.map((item) => ({
+          state: 'resolved',
+          itemKey: item.itemKey,
+          owner: { person: null, absent: null, reason: 'sem_dono' },
+        })),
+        checkedAt: NOW.toISOString(),
+        validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+      },
+    }),
     '/auth/admin/profiles/batch': { status: 200, body: { profiles: [] } },
     '/auth/admin/users/batch': { status: 200, body: { users: [] } },
   }
@@ -234,10 +250,61 @@ describe('loadCaixa', () => {
       status: 200,
       body: { members: [member(julio, false), member(helena, true)] },
     }
+    // O BFF consome a decisão por caso do Helpdesk; não recalcula com o cadastro cru.
+    routes['/helpdesk/team/owners/resolve'] = (_query, body) => ({
+      status: 200,
+      body: {
+        owners: TeamOwnerResolutionRequestSchema.parse(body).items.map((item) => ({
+          state: 'resolved',
+          itemKey: item.itemKey,
+          owner: { person: helena, absent: null, reason: 'substituto' },
+        })),
+        checkedAt: NOW.toISOString(),
+        validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+      },
+    })
     const caixa = await loadCaixa(request(false))
     const projeto = caixa.items.find((item) => item.queue === 'projetos')
     expect(projeto?.owner).toMatchObject({ person: helena, reason: 'substituto' })
     expect(caixa.teamConfigPartial).toBe(false)
+  })
+
+  test('fonte de donos indisponível não restaura padrão cru nem expõe fila protegida como carregada', async () => {
+    routes['/helpdesk/team/owners/resolve'] = {
+      status: 503,
+      body: { error: { code: 'TEAM_AUTHORITY_UNAVAILABLE' } },
+    }
+    const caixa = await loadCaixa(request(true))
+    expect(caixa.teamConfigPartial).toBe(true)
+    expect(caixa.sources.find((source) => source.id === 'protegidos')?.state).toBe('error')
+    expect(caixa.items.some((item) => item.queue === 'protegidos')).toBe(false)
+    expect(caixa.items.find((item) => item.queue === 'projetos')?.owner).toEqual({
+      person: null,
+      absent: null,
+      reason: 'unavailable',
+    })
+  })
+
+  test('ACL individual oculta o caso mesmo com sinal admin no BFF', async () => {
+    routes['/helpdesk/team/owners/resolve'] = (_query, body) => ({
+      status: 200,
+      body: {
+        owners: TeamOwnerResolutionRequestSchema.parse(body).items.map((item) =>
+          item.itemKey.startsWith('protegidos:')
+            ? { state: 'hidden', itemKey: item.itemKey }
+            : {
+                state: 'resolved',
+                itemKey: item.itemKey,
+                owner: { person: null, absent: null, reason: 'sem_dono' },
+              },
+        ),
+        checkedAt: NOW.toISOString(),
+        validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+      },
+    })
+    const caixa = await loadCaixa(request(true))
+    expect(caixa.items.some((item) => item.queue === 'protegidos')).toBe(false)
+    expect(caixa.items.some((item) => item.queue === 'projetos')).toBe(true)
   })
 
   test('sem a configuração das filas, dono e prazo seguem o padrão e a tela avisa', async () => {

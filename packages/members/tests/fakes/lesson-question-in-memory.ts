@@ -3,7 +3,9 @@ import {
   type LessonQuestionDecision,
   type LessonQuestionGroupView,
   type LessonQuestionLesson,
+  type LessonQuestionPageInput,
   type LessonQuestionView,
+  lessonQuestionCursorFor,
   secondsWindow,
 } from '@sistemazero/core/lesson-questions'
 import type {
@@ -69,10 +71,27 @@ export class InMemoryLessonQuestionRepository implements LessonQuestionRepositor
     return lesson ? this.counted(lesson) : null
   }
 
-  async questions(lessonId: string) {
-    return this.questionList
+  async questions(lessonId: string, _since: Date, page: LessonQuestionPageInput) {
+    const compare = (
+      left: ReturnType<typeof lessonQuestionCursorFor>,
+      right: ReturnType<typeof lessonQuestionCursorFor>,
+    ) =>
+      (left.videoSecond ?? Infinity) - (right.videoSecond ?? Infinity) ||
+      left.createdAt.localeCompare(right.createdAt) ||
+      left.messageId.localeCompare(right.messageId)
+    const rows = this.questionList
       .filter((q) => q.lessonId === lessonId)
       .map(({ lessonId: _lessonId, ...q }) => ({ ...q, groupId: this.groupOf(q.messageId) }))
+      .sort((a, b) =>
+        compare(lessonQuestionCursorFor(lessonId, a), lessonQuestionCursorFor(lessonId, b)),
+      )
+      .filter((q) => !page.after || compare(lessonQuestionCursorFor(lessonId, q), page.after) > 0)
+    const items = rows.slice(0, page.limit),
+      last = items.at(-1)
+    return {
+      items,
+      nextCursor: rows.length > page.limit && last ? lessonQuestionCursorFor(lessonId, last) : null,
+    }
   }
 
   private view(group: FakeGroup): LessonQuestionGroupView {

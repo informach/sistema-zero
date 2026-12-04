@@ -190,6 +190,20 @@
       "when": 1796361877358,
       "tag": "0026_team_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796373266225,
+      "tag": "0027_cool_random",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796373273422,
+      "tag": "0028_team_week_capacity_guards",
+      "breakpoints": true
     }
   ]
 }

@@ -32,7 +32,7 @@ const window = {
 const indicators = {
   window: { from: '2026-11-04T03:00:00.000Z', to: '2026-12-04T03:00:00.000Z' },
   scope: 'tudo',
-  parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
+  parentActivation: { newParents: 20, activated: 10, rate: 0.5 },
   weeklyUsage: [{ weekStart: '2026-11-30', activeChildren: 10, minutes: 100 }],
   journeyLevels: [],
   activitySteps: [],
@@ -68,7 +68,7 @@ beforeEach(() => {
       status: 200,
       body: {
         items:
-          query.q === 'so-email@exemplo.com'
+          query.email === 'so-email@exemplo.com'
             ? [
                 { id: 'outra', email: 'so-email@exemplo.com.br' },
                 { id: EMAIL_ACCOUNT, email: 'So-Email@exemplo.com' },
@@ -81,6 +81,34 @@ beforeEach(() => {
 })
 
 describe('indicadores de aprendizagem no BFF', () => {
+  test('a conta marcada por e-mail é resolvida por igualdade antes da paginação', async () => {
+    routes['/payments/admin/metrics-exclusions'] = () => ({
+      status: 200,
+      body: { exclusions: [exclusion(null, 'ana@exemplo.com')] },
+    })
+    routes['/auth/admin/users'] = (query) => ({
+      status: 200,
+      body:
+        query.email === 'ana@exemplo.com'
+          ? { items: [{ id: EMAIL_ACCOUNT, email: 'ana@exemplo.com' }], total: 1 }
+          : {
+              items: Array.from({ length: 10 }, (_, index) => ({
+                id: crypto.randomUUID(),
+                email: `outra${index}-ana@exemplo.com`,
+              })),
+              total: 11,
+            },
+    })
+    expect((await getLearningIndicators(window)).status).toBe(200)
+    expect(
+      calls.find((call) => call.path === '/members/admin/indicators/learning')?.query
+        .excludeAccountIds,
+    ).toBe(EMAIL_ACCOUNT)
+    expect(calls.find((call) => call.path === '/auth/admin/users')?.query).toMatchObject({
+      email: 'ana@exemplo.com',
+    })
+  })
+
   test('manda o período e as contas de teste, sem repetir; a marcada só pelo e-mail é procurada no Auth', async () => {
     const result = await getLearningIndicators(window)
     expect(result.status).toBe(200)

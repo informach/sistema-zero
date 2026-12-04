@@ -3,6 +3,8 @@
 import {
   LESSON_QUESTION_DECISION_LABELS,
   LESSON_QUESTION_DECISIONS,
+  LESSON_QUESTION_PAGE_DEFAULT,
+  type LessonQuestionCursor,
   type LessonQuestionDecision,
   type LessonQuestionDetail,
   type LessonQuestionGroupView,
@@ -155,6 +157,8 @@ function LessonPanel({
 }) {
   const [load, setLoad] = useState<Load<LessonQuestionDetail>>({ state: 'loading' })
   const [tick, setTick] = useState(0)
+  const [after, setAfter] = useState<LessonQuestionCursor | null>(null)
+  const [previous, setPrevious] = useState<(LessonQuestionCursor | null)[]>([])
   const [selected, setSelected] = useState<string[]>([])
   const [subject, setSubject] = useState('')
   const [target, setTarget] = useState('')
@@ -165,15 +169,21 @@ function LessonPanel({
   useEffect(() => {
     const controller = new AbortController()
     setLoad({ state: 'loading' })
-    apiGet<LessonQuestionDetail>(`/api/lesson-questions/lessons/${lessonId}`, {
+    const query = new URLSearchParams({
+      limit: String(LESSON_QUESTION_PAGE_DEFAULT),
+      ...(after ? { after: JSON.stringify(after) } : {}),
+    })
+    apiGet<LessonQuestionDetail>(`/api/lesson-questions/lessons/${lessonId}?${query}`, {
       signal: controller.signal,
     })
-      .then((data) => setLoad({ state: 'ready', data }))
+      .then((data) => {
+        if (!controller.signal.aborted) setLoad({ state: 'ready', data })
+      })
       .catch(() => {
         if (!controller.signal.aborted) setLoad({ state: 'error' })
       })
     return () => controller.abort()
-  }, [lessonId, tick])
+  }, [lessonId, tick, after])
 
   const reload = useCallback(() => {
     setSelected([])
@@ -204,7 +214,7 @@ function LessonPanel({
   if (load.state === 'error')
     return <LoadError what="as perguntas desta aula" onRetry={() => setTick((v) => v + 1)} />
 
-  const { lesson, questions, groups } = load.data
+  const { lesson, questions, groups, nextCursor } = load.data
   const subjectOf = new Map(groups.map((group) => [group.id, group.subject]))
   const openGroups = groups.filter((group) => group.decision === null)
   const toggle = (id: string, on: boolean) =>
@@ -230,7 +240,7 @@ function LessonPanel({
           Perguntas, pela ordem do vídeo
         </h3>
         {questions.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nenhuma pergunta nesta aula no período.</p>
+          <p className="text-sm text-muted-foreground">Nenhuma pergunta nesta página no período.</p>
         ) : (
           <ul className="space-y-2">
             {questions.map((question) => {
@@ -280,6 +290,34 @@ function LessonPanel({
             })}
           </ul>
         )}
+        <nav aria-label="Páginas de perguntas" className="flex items-center gap-3">
+          <Button
+            variant="outline"
+            disabled={busy || previous.length === 0}
+            onClick={() => {
+              const prior = previous.at(-1)
+              if (prior === undefined) return
+              setAfter(prior)
+              setPrevious((pages) => pages.slice(0, -1))
+              setSelected([])
+            }}
+          >
+            Perguntas anteriores
+          </Button>
+          <span className="text-xs text-muted-foreground">Página {previous.length + 1}</span>
+          <Button
+            variant="outline"
+            disabled={busy || nextCursor === null}
+            onClick={() => {
+              if (!nextCursor) return
+              setPrevious((pages) => [...pages, after])
+              setAfter(nextCursor)
+              setSelected([])
+            }}
+          >
+            Próximas perguntas
+          </Button>
+        </nav>
         <Card className="space-y-3 p-4">
           <p className="text-sm">
             {selected.length === 0

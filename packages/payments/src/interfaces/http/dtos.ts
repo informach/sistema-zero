@@ -163,6 +163,9 @@ const BUSINESS_AUDIENCE = t.Optional(
 export const ListPaymentsQuery = t.Object({
   audience: BUSINESS_AUDIENCE,
   q: ADMIN_Q,
+  customerEmail: t.Optional(
+    t.String({ minLength: 3, maxLength: 320, pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' }),
+  ),
   status: t.Optional(PAYMENT_STATUS),
   method: t.Optional(PAYMENT_METHOD),
   consumerId: ADMIN_CONSUMER,

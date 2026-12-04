@@ -94,10 +94,66 @@ export const lessonQuestionGroupViewSchema = z
   .strict()
 export type LessonQuestionGroupView = z.infer<typeof lessonQuestionGroupViewSchema>
 
+/** Stable keyset order: video second (null last), original PG microseconds, message ID. */
+export const LESSON_QUESTION_PAGE_DEFAULT = 100
+export const LESSON_QUESTION_PAGE_MAX = 500
+export const lessonQuestionCursorSchema = z.strictObject({
+  lessonId: uuid,
+  videoSecond: second.nullable(),
+  createdAt: z.string().datetime({ precision: 6 }),
+  messageId: uuid,
+})
+export type LessonQuestionCursor = z.infer<typeof lessonQuestionCursorSchema>
+const encodedCursor = z
+  .string()
+  .min(1)
+  .max(400)
+  .transform((value, context): unknown => {
+    try {
+      return JSON.parse(value)
+    } catch {
+      context.addIssue({ code: 'custom', message: 'Cursor de perguntas inválido.' })
+      return z.NEVER
+    }
+  })
+  .pipe(lessonQuestionCursorSchema)
+export const lessonQuestionPageQuerySchema = z.strictObject({
+  after: encodedCursor.nullable().default(null),
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(LESSON_QUESTION_PAGE_MAX)
+    .default(LESSON_QUESTION_PAGE_DEFAULT),
+})
+export type LessonQuestionPageInput = z.infer<typeof lessonQuestionPageQuerySchema>
+export const lessonQuestionPageSchema = z.strictObject({
+  items: z.array(lessonQuestionViewSchema),
+  nextCursor: lessonQuestionCursorSchema.nullable(),
+})
+export type LessonQuestionPage = z.infer<typeof lessonQuestionPageSchema>
+export function lessonQuestionCursorFor(
+  lessonId: string,
+  question: Pick<LessonQuestionView, 'videoSecond' | 'createdAt' | 'messageId'>,
+): LessonQuestionCursor {
+  // Older application fixtures use ISO milliseconds. Never round an existing PG microsecond.
+  const createdAt = question.createdAt.replace(
+    /\.(\d{3})Z$/,
+    (_match, millis: string) => `.${millis}000Z`,
+  )
+  return lessonQuestionCursorSchema.parse({
+    lessonId,
+    videoSecond: question.videoSecond,
+    createdAt,
+    messageId: question.messageId,
+  })
+}
+
 export const lessonQuestionDetailSchema = z
   .object({
     lesson: lessonQuestionLessonSchema,
     questions: z.array(lessonQuestionViewSchema),
+    nextCursor: lessonQuestionCursorSchema.nullable(),
     groups: z.array(lessonQuestionGroupViewSchema),
   })
   .strict()

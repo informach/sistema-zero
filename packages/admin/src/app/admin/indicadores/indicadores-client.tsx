@@ -389,7 +389,7 @@ function BusinessTab({ query }: { query: string }) {
       <IndicatorCard
         question="Quem compra um curso avulso vira assinante?"
         answer="Compras avulsas que viraram assinatura em até 180 dias, por oferta."
-        howToRead="Conta quem comprou um curso avulso no período e, em até 180 dias, assinou. A última coluna diz quantos usaram o crédito da compra avulsa para assinar."
+        howToRead="Conta quem comprou um curso avulso no período e, em até 180 dias, assinou. A última coluna só atribui crédito quando o recibo liga esta compra à assinatura. Crédito de carteira sem origem comprovada, legado sem ponte ou prova divergente aparece como origem não qualificada, nunca zero presumido."
       >
         {stats.oneTimeToSubscription.length === 0 ? (
           <EmptyState title="Nenhuma compra avulsa no período." />
@@ -411,7 +411,9 @@ function BusinessTab({ query }: { query: string }) {
                   <TableCell className="text-right tabular-nums">
                     {row.subscribedWithin180}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{row.usedCredit}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {row.usedCredit === null ? 'Origem não qualificada' : row.usedCredit}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -530,7 +532,7 @@ function PlatformLearning({
         question="Os pais começam em até 7 dias?"
         answer={
           data.parentActivation.rate === null ? (
-            'Menos de 10 pais novos que já tiveram os 7 dias: o número ainda não aparece.'
+            'A ativação não é exibida por privacidade.'
           ) : (
             <>
               <span className="font-mono text-3xl font-bold">
@@ -548,7 +550,7 @@ function PlatformLearning({
               ? 'ok'
               : 'atencao'
         }
-        howToRead="Pai novo é o adulto cujo primeiro acesso a um curso da Família começou no período e já passou dos 7 dias (quem entrou nesta semana espera a próxima leitura). Ele começou se abriu ou concluiu uma aula de curso da Família em até 7 dias. O uso só da criança não conta. A porcentagem é do grupo inteiro e aparece com 10 pais novos ou mais."
+        howToRead="Esta é uma medição parcial dos acessos legados por entitlement, não de toda a ativação nativa. Pai novo é o adulto cujo primeiro acesso legado a um curso da Família começou no período e já passou dos 7 dias (quem entrou nesta semana espera a próxima leitura). Ele começou se abriu ou concluiu uma aula de curso da Família em até 7 dias. O uso só da criança não conta. O total precisa alcançar 10 pais. Numerador e porcentagem ficam ocultos quando revelariam um grupo positivo menor que 10, inclusive por subtração."
       >
         <Table>
           <TableBody>
@@ -607,7 +609,7 @@ function PlatformLearning({
       <IndicatorCard
         question="As atividades chegam ao fim?"
         answer="As atividades das bibliotecas começadas no período, pela etapa em que estão."
-        howToRead="Conta as tentativas, não as pessoas: a mesma criança pode começar mais de uma. Etapa com menos de 10 tentativas fica sem número."
+        howToRead="Conta as tentativas, não as pessoas: a mesma criança pode começar mais de uma. O número de tentativas só aparece quando pelo menos 10 pessoas distintas sustentam a etapa."
       >
         {data.activitySteps.length === 0 ? (
           <EmptyState title="Nenhuma atividade começada no período." />
@@ -641,11 +643,11 @@ function CourseLearning({ data }: { data: LearningIndicators }) {
     <>
       <IndicatorCard
         question="Que nota as famílias dão aos cursos?"
-        answer="A nota média de cada curso com pelo menos 10 avaliações, das menores para as maiores."
-        howToRead="A nota vai de 0,5 a 5. Curso com menos de 10 avaliações não aparece."
+        answer="A nota média de cada curso com pelo menos 10 avaliações nativas, das menores para as maiores."
+        howToRead="A nota vai de 0,5 a 5. São consideradas opiniões nativas por pessoa e curso; candidatas legadas sem classificação não entram. Curso com menos de 10 avaliações qualificadas não aparece."
       >
         {data.courseRatings.length === 0 ? (
-          <EmptyState title="Nenhum curso com 10 avaliações ainda." />
+          <EmptyState title="Nenhum curso com 10 avaliações nativas qualificadas." />
         ) : (
           <Table>
             <TableHeader>
@@ -745,7 +747,7 @@ function CourseLearning({ data }: { data: LearningIndicators }) {
 function OperationTab() {
   const [caixa, reloadCaixa] = useLoad<CaixaResponse>('/api/admin/caixa')
   const [usage, reloadUsage] = useLoad<{ studioCosts?: StudioCostRow[] }>(
-    `/api/members/ai-usage?month=${currentMonthSaoPaulo()}`,
+    `/api/members/ai-usage?month=${currentMonthSaoPaulo()}&excludeTests=true`,
   )
   const [settings, reloadSettings] = useLoad<TeamSettingsView>('/api/team/settings')
   const [hours, reloadHours] = useLoad<TeamHoursView>('/api/team/hours')
@@ -754,23 +756,40 @@ function OperationTab() {
   )
   const rows = caixa.state === 'ready' ? queueHealth(caixa.data.queues, caixa.data.items) : []
   const overdue = rows.reduce((sum, row) => sum + row.overdue, 0)
+  const configurationUnknown = caixa.state === 'ready' && caixa.data.teamConfigPartial
+  const partial =
+    caixa.state === 'ready' &&
+    (caixa.data.totalPartial || configurationUnknown || rows.some((row) => row.partial))
+  const queueAnswer = () => {
+    if (caixa.state !== 'ready')
+      return <Loading state={caixa.state} what="as filas da Caixa" onRetry={reloadCaixa} />
+    if (configurationUnknown)
+      return 'Leitura incompleta: não foi possível conferir os prazos configurados das filas.'
+    if (partial && overdue === 0)
+      return 'Leitura incompleta: não é possível confirmar que todas as filas estão no prazo.'
+    const observed =
+      overdue === 0
+        ? 'Nenhum item passou do prazo.'
+        : `${overdue} ${overdue === 1 ? 'item passou' : 'itens passaram'} do prazo da fila.`
+    return partial
+      ? `Leitura incompleta: pelo menos ${observed} Pode haver outros itens vencidos.`
+      : observed
+  }
   return (
     <div className="space-y-4">
       <IndicatorCard
         question="As filas estão dentro do prazo?"
-        answer={
-          caixa.state === 'ready' ? (
-            overdue === 0 ? (
-              'Nenhum item passou do prazo.'
-            ) : (
-              `${overdue} ${overdue === 1 ? 'item passou' : 'itens passaram'} do prazo da fila.`
-            )
-          ) : (
-            <Loading state={caixa.state} what="as filas da Caixa" onRetry={reloadCaixa} />
-          )
-        }
+        answer={queueAnswer()}
         reference="zero itens vencidos"
-        status={caixa.state === 'ready' ? (overdue === 0 ? 'ok' : 'atencao') : undefined}
+        status={
+          caixa.state === 'ready'
+            ? configurationUnknown || (partial && overdue === 0)
+              ? 'sem_dados'
+              : overdue === 0
+                ? 'ok'
+                : 'atencao'
+            : undefined
+        }
         howToRead="Cada fila da Caixa tem um prazo em horas (Equipe e filas). Vencido é o item que esperou mais que o prazo. Fila marcada como incompleta teve alguma fonte fora do ar."
       >
         {caixa.state === 'ready' ? (
@@ -794,7 +813,9 @@ function OperationTab() {
                     ) : null}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{row.count}</TableCell>
-                  <TableCell className="text-right tabular-nums">{row.overdue}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {configurationUnknown ? 'Não conferido' : row.overdue}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -819,7 +840,7 @@ function OperationTab() {
 function HoursCard({ hours, onRetry }: { hours: Load<TeamHoursView>; onRetry: () => void }) {
   const question = 'A equipe está dentro das horas?'
   const howToRead =
-    'Cada pessoa registra as próprias horas da semana em Hoje, em "Minhas horas". A capacidade é a soma das horas planejadas de quem está ativo hoje em Equipe e filas (o cadastro não guarda histórico, então ela vale para todas as semanas do gráfico). Uma semana acima de 80% pede atenção; duas seguidas pedem reforço. A semana em curso ainda vai crescer, e semana sem registro aparece como "Sem registro".'
+    'A primeira submissão da semana corrente congela a capacidade da equipe; alterações posteriores no cadastro passam à base da próxima semana. O histórico sem captura permanece sem capacidade conhecida. Zero também precisa ser submetido. A carga abaixo de 80% só é confirmada quando toda a coorte submeteu; carga já acima do limite pode alertar mesmo incompleta. Duas semanas consecutivas acima pedem reforço.'
   if (hours.state !== 'ready')
     return (
       <IndicatorCard
@@ -830,19 +851,25 @@ function HoursCard({ hours, onRetry }: { hours: Load<TeamHoursView>; onRetry: ()
     )
   const view = hours.data
   const current = view.weeks.at(-1)
-  const planned = current?.planned ?? 0
+  const planned = current?.planned ?? null
   const text = REINFORCEMENT_TEXT[view.reinforcement]
   return (
     <IndicatorCard
       question={question}
-      answer={`${text.label}. Nesta semana, ${hoursLabel(current?.hours ?? 0)} até agora.`}
-      reference={`até ${hoursLabel(teamHoursLimit(planned))} por semana (80% de ${hoursLabel(teamCapacity(planned))}${planned > 0 ? ' planejadas' : ', a capacidade da proposta'})`}
+      answer={`${text.label}. Nesta semana, ${current?.recorded ? `${hoursLabel(current.hours)} registradas até agora` : 'ainda não há submissões'}.`}
+      reference={
+        planned === null
+          ? 'Sem capacidade histórica qualificada para esta semana'
+          : `até ${hoursLabel(teamHoursLimit(planned))} por semana (80% de ${hoursLabel(teamCapacity(planned))} planejadas)`
+      }
       status={
-        view.reinforcement === 'ok'
-          ? 'ok'
-          : view.reinforcement === 'reforco'
-            ? 'critico'
-            : 'atencao'
+        view.reinforcement === 'indisponivel'
+          ? 'sem_dados'
+          : view.reinforcement === 'ok'
+            ? 'ok'
+            : view.reinforcement === 'reforco'
+              ? 'critico'
+              : 'atencao'
       }
       howToRead={howToRead}
     >
@@ -853,7 +880,7 @@ function HoursCard({ hours, onRetry }: { hours: Load<TeamHoursView>; onRetry: ()
           label: shortDayLabel(week.weekStart),
           value: week.recorded ? week.hours : null,
           display: week.recorded
-            ? `${hoursLabel(week.hours)} de ${hoursLabel(teamHoursLimit(week.planned))}`
+            ? `${hoursLabel(week.hours)}${week.planned === null ? ' — capacidade desconhecida' : ` de ${hoursLabel(teamHoursLimit(week.planned))}`}${week.complete ? '' : ' — submissões incompletas'}`
             : 'Sem registro',
         }))}
       />
@@ -872,10 +899,10 @@ function CostCard({
   report: Load<BusinessReportView>
   onRetry: () => void
 }) {
-  const question = 'Quanto custa a IA por família?'
+  const question = 'Quanto custa o Studio por família?'
   const reference = `até ${brl(FAMILY_COST_REFERENCE_BRL)} por família no mês, e nunca prejuízo`
   const howToRead =
-    'Soma o que a chave do Sistema Zero pagou no Estúdio no mês até hoje (ajuda do Zappy e construção), sem o uso da equipe e sem o que o responsável paga com a própria chave. Converte pela cotação de Equipe e filas e divide pelas famílias ativas. Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora.'
+    'Soma o que a chave do Sistema Zero pagou no Estúdio no mês até hoje (ajuda do Zappy e construção), sem o uso da equipe, das contas marcadas como teste e sem o que o responsável paga com a própria chave. Converte pela cotação de Equipe e filas e divide pelas famílias ativas. Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora.'
   const failed = [usage, settings, report].some((load) => load.state === 'error')
   if (failed || [usage, settings, report].some((load) => load.state === 'loading'))
     return (
@@ -893,6 +920,16 @@ function CostCard({
       />
     )
   if (usage.state !== 'ready' || settings.state !== 'ready' || report.state !== 'ready') return null
+  if (report.data.catalogPartial)
+    return (
+      <IndicatorCard
+        question={question}
+        reference={reference}
+        status="sem_dados"
+        answer="O catálogo não respondeu por inteiro; a população de famílias ainda não pode ser conferida."
+        howToRead={howToRead}
+      />
+    )
   // Sem a leitura de custos do Estúdio neste ambiente, o custo não é zero: é desconhecido.
   if (!usage.data.studioCosts)
     return (
@@ -914,6 +951,16 @@ function CostCard({
     style: 'currency',
     currency: 'USD',
   })
+  if (cost.state === 'incompleto')
+    return (
+      <IndicatorCard
+        question={question}
+        reference={reference}
+        status="sem_dados"
+        answer={`${dollars} confirmados no Studio; ainda há chamadas com custo incerto. O custo por família não está confirmado.`}
+        howToRead={howToRead}
+      />
+    )
   if (cost.state === 'sem_cotacao')
     return (
       <IndicatorCard

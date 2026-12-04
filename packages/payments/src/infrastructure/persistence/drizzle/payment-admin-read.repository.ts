@@ -281,6 +281,10 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
     if (filters.status) conds.push(eq(payments.status, filters.status))
     if (filters.method) conds.push(eq(payments.method, filters.method))
     if (filters.consumerId) conds.push(eq(payments.consumerId, filters.consumerId))
+    if (filters.customerEmail !== undefined)
+      conds.push(
+        sql`lower(trim(${payments.customer} ->> 'email')) = ${filters.customerEmail.trim().toLowerCase()}`,
+      )
     if (filters.from) conds.push(gte(payments.createdAt, filters.from))
     if (filters.to) conds.push(lte(payments.createdAt, filters.to))
     if (filters.q) {

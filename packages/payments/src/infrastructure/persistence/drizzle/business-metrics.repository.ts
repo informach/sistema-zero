@@ -6,6 +6,7 @@ import type {
   MetricsExclusionView,
 } from '@sistemazero/core/business-metrics'
 import { and, desc, eq, isNull, type SQL, sql } from 'drizzle-orm'
+import { attributedCourseCreditCount } from '../../../domain/business-metrics/credit-attribution'
 import type {
   BusinessMetricsPerson,
   BusinessMetricsRepository,
@@ -267,11 +268,11 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
         offerId: string | null
         buyers: number
         subscribed: number
-        usedCredit: number
+        evidence: unknown
       }>(sql`
           with buyers as (
             select p.metadata->>'offerId' as offer_id, lower(p.customer->>'email') as email,
-              min(p.paid_at) as paid_at
+              min(p.paid_at) as paid_at, array_agg(p.id) as payment_ids, array_agg(distinct p.consumer_id) as consumer_ids
             from ${payments} p
             where p.subscription_id is null and p.status = 'PAID'
               and p.paid_at between ${from} and ${to}
@@ -280,17 +281,33 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
           )
           select b.offer_id as "offerId", count(*)::int as buyers,
             count(*) filter (where sub.id is not null)::int as subscribed,
-            count(*) filter (
-              where sub.id is not null and exists (
-                select 1 from ${creditApplications} ca
-                where ca.state = 'applied' and ca.account_id::text = sub.account
-                  and ca.created_at >= b.paid_at
-              )
-            )::int as "usedCredit"
+            coalesce(jsonb_agg(jsonb_build_object(
+              'subscriptionId', sub.id, 'consumerId', sub.consumer_id,
+              'accountId', sub.account, 'orderId', sub.order_id, 'leadId', sub.lead_id,
+              'changeId', sub.change_id, 'idempotencyKey', sub.idempotency_key,
+              'creditSourceId', sub.credit_source_id,
+              'hasFirstChargePricing', sub.first_charge_pricing is not null,
+              'walletCredit', exists (
+                select 1 from ${creditApplications} ca where ca.consumer_id = sub.consumer_id
+                  and ca.account_id::text = sub.account and ca.order_id::text = sub.order_id
+                  and ca.state in ('reserved', 'applied', 'reversed')
+              ),
+              'sources', (select coalesce(jsonb_agg(jsonb_build_object(
+                'id', source.id, 'consumerId', source.consumer_id,
+                'claim', source.metadata->'planChangeCredit',
+                'history', source.metadata->'planChangeCreditHistory'
+              )), '[]'::jsonb) from ${payments} source
+                where source.id = any(b.payment_ids) and source.id::text = sub.credit_source_id)
+            )) filter (where sub.id is not null), '[]'::jsonb) as evidence
           from buyers b
           left join lateral (
-            select s.id, s.metadata->>'accountUserId' as account from ${subscriptions} s
-            where lower(s.customer->>'email') = b.email
+            select s.id, s.consumer_id, s.idempotency_key, s.first_charge_pricing,
+              s.metadata->>'accountUserId' as account, s.metadata->>'familyOrderId' as order_id,
+              s.metadata->>'leadId' as lead_id, s.metadata->>'planChangeId' as change_id,
+              s.metadata->>'planChangeCreditSource' as credit_source_id
+            from ${subscriptions} s
+            where lower(s.customer->>'email') = b.email and s.consumer_id = any(b.consumer_ids)
+              and ${subscriptionIsReal}
               and s.created_at between b.paid_at and b.paid_at + interval '180 days'
               and exists (select 1 from ${subscriptionPaidCycles} c where c.subscription_id = s.id)
             order by s.created_at limit 1
@@ -355,7 +372,7 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
         offerId: row.offerId === null ? null : String(row.offerId),
         buyers: Number(row.buyers),
         subscribedWithin180: Number(row.subscribed),
-        usedCredit: Number(row.usedCredit),
+        usedCredit: attributedCourseCreditCount(row.evidence),
       })),
     }
   }

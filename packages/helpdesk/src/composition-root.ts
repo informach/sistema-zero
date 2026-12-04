@@ -28,6 +28,7 @@ import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth
 import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
 import { OpenRouterClient } from './infrastructure/gateways/openrouter/openrouter-client'
+import { createTeamAuthorityClient } from './infrastructure/gateways/team-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { pruneAiData } from './infrastructure/persistence/drizzle/ai-retention'
 import { DrizzleAiRunRepository } from './infrastructure/persistence/drizzle/ai-run.repository'
@@ -311,7 +312,12 @@ export function createApplication(env: Env): Application {
   }
 
   const teamRepo = new DrizzleTeamRepository(db)
-  const teamService = new TeamService(teamRepo, now, idGen)
+  const teamService = new TeamService(
+    teamRepo,
+    now,
+    idGen,
+    createTeamAuthorityClient({ gatewayUrl: env.GATEWAY_URL, secret: env.HELPDESK_HMAC_SECRET }),
+  )
   const weeklyReviewService = new WeeklyReviewService(
     new DrizzleWeeklyReviewRepository(db),
     teamRepo,

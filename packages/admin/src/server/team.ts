@@ -7,9 +7,14 @@ import {
   teamAssignmentViewSchema,
   teamHoursViewSchema,
   teamMemberViewSchema,
+  teamOwnHoursViewSchema,
   teamQueueViewSchema,
   teamSettingsViewSchema,
 } from '@sistemazero/core/team-operations'
+import {
+  type TeamOwnerResolutions,
+  TeamOwnerResolutionsSchema,
+} from '@sistemazero/core/team-operations/authority'
 import { z } from 'zod'
 import type { Paginated, UserView } from '@/lib/types'
 import { type GatewayResponse, gatewayFetch } from './gateway'
@@ -53,6 +58,15 @@ async function project(
 export function listTeamMembers() {
   return project(gatewayFetch('/helpdesk/team/members'), Members)
 }
+/** Resolução atual por item no Helpdesk; BFF não substitui ACL por papel salvo ou ausência global. */
+export async function resolveTeamOwners(
+  items: readonly { itemKey: string; openedAt: string | null }[],
+): Promise<GatewayResponse<TeamOwnerResolutions | unknown>> {
+  return project(
+    gatewayFetch('/helpdesk/team/owners/resolve', { method: 'POST', body: { items } }),
+    TeamOwnerResolutionsSchema,
+  )
+}
 
 export function saveTeamMember(userId: string, body: unknown) {
   if (!UUID.test(userId)) return Promise.resolve(NOT_FOUND)
@@ -92,6 +106,23 @@ export function getTeamHours(week?: string) {
   return project(
     gatewayFetch('/helpdesk/team/hours', { query: week ? { week } : {} }),
     teamHoursViewSchema,
+  )
+}
+
+/** Somente o próprio ator autenticado; sem lista operacional da equipe. */
+export function getOwnTeamHours(week?: string) {
+  if (week !== undefined && !isWeekStart(week)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch('/helpdesk/team/hours/mine', { query: week ? { week } : {} }),
+    teamOwnHoursViewSchema,
+  )
+}
+
+export function saveOwnTeamHours(week: string, body: unknown) {
+  if (!isWeekStart(week)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch(`/helpdesk/team/hours/mine/${week}`, { method: 'PUT', body }),
+    teamOwnHoursViewSchema,
   )
 }
 
@@ -150,7 +181,7 @@ export interface TeamCandidate {
   role: string
 }
 
-const TEAM_ACCOUNT_ROLES = ['superadmin', 'admin', 'staff'] as const
+const TEAM_ACCOUNT_ROLES = ['superadmin', 'admin', 'staff', 'professor'] as const
 const PAGE = 100
 /** Teto de segurança: 10 páginas por papel (1.000 contas) bastam para a equipe de hoje. */
 const MAX_PAGES = 10
@@ -187,7 +218,7 @@ async function allActiveOfRole(
 
 /**
  * Quem pode entrar no cadastro da equipe: as contas ativas com papel da equipe no Auth. Lê as
- * três listas (uma por papel, página por página) e junta; qualquer uma que falhe derruba a
+ * quatro listas (uma por papel, página por página) e junta; qualquer uma que falhe derruba a
  * resposta inteira, para a tela não oferecer uma lista pela metade como se fosse completa.
  */
 export async function listTeamCandidates(): Promise<

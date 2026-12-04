@@ -1,3 +1,5 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LEARNING_INDICATORS_MAX_EXCLUSIONS } from '@sistemazero/core/learning-indicators'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import type {
   AiUsageMonthStats,
@@ -24,7 +26,13 @@ export class GetAiUsageStatsService {
     >,
   ) {}
 
-  async execute(month?: string): Promise<AiUsageMonthStats> {
+  async execute(month?: string, rawExclusions?: string): Promise<AiUsageMonthStats> {
+    const excludeAccountIds = rawExclusions ? [...new Set(rawExclusions.split(','))] : []
+    if (
+      excludeAccountIds.length > LEARNING_INDICATORS_MAX_EXCLUSIONS ||
+      excludeAccountIds.some((id) => !IdentityUuidSchema.safeParse(id).success)
+    )
+      throw new ValidationError('Contas de teste inválidas ou acima do limite.')
     const today = localDateSaoPaulo(this.clock())
     const target = month ?? today.slice(0, 7)
     if (!MONTH_RE.test(target)) {
@@ -32,7 +40,7 @@ export class GetAiUsageStatsService {
     }
     const [usage, studioCosts] = await Promise.all([
       this.aiUsage.statsForMonth(target, today, TOP_ACCOUNTS_LIMIT),
-      this.studio?.stats(target, this.clock()),
+      this.studio?.stats(target, this.clock(), excludeAccountIds),
     ])
     return { ...usage, ...(studioCosts ? { studioCosts } : {}) }
   }

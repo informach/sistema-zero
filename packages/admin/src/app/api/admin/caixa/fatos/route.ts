@@ -53,7 +53,7 @@ export async function GET(request: Request) {
       : null
   const payer = email ?? family?.guardians.find((guardian) => guardian.principal)?.email ?? null
   const payments = payer
-    ? await listPayments({ q: payer, limit: 50, offset: 0 }).then((result) =>
+    ? await listPayments({ customerEmail: payer, limit: 50, offset: 0 }).then((result) =>
         result.status === 200
           ? paymentsOfEmails((result.body as Paginated<PaymentView>).items ?? [], [payer])
           : [],

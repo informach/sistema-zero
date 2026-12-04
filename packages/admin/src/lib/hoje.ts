@@ -36,10 +36,11 @@ export function absenceNotice(absence: TeamAbsenceView, today: string): string {
 
 /** Quem responde pela fila hoje, já com ausência e cobertura ("Júlio, fora · Helena cobre"). */
 export function queueOwnerToday(
-  queue: Pick<CaixaQueueSummary, 'owner' | 'substitute'>,
+  queue: Pick<CaixaQueueSummary, 'owner' | 'substitute'> & { key?: CaixaQueueSummary['key'] },
   absences: readonly TeamAbsenceView[],
   day: string,
 ): string {
+  if (queue.key === 'protegidos') return 'Responsável definido por caso, conforme o acesso atual.'
   if (!queue.owner)
     return queue.substitute ? `Sem dono (${queue.substitute.name} substitui)` : 'Sem dono'
   const resolved = resolveTeamOwner({

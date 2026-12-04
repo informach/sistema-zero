@@ -147,6 +147,12 @@ describe('regras do Hoje', () => {
     expect(queueOwnerToday({ owner: null, substitute: null }, [], '2026-03-04')).toBe('Sem dono')
   })
 
+  test('fila protegida tem responsável por caso, sem alegar que o padrão lê todos', () => {
+    expect(
+      queueOwnerToday({ key: 'protegidos', owner: JULIO, substitute: HELENA }, [], new Date()),
+    ).toBe('Responsável definido por caso, conforme o acesso atual.')
+  })
+
   test('cobranças com problema: recusadas e expiradas', () => {
     expect(
       chargeProblems({

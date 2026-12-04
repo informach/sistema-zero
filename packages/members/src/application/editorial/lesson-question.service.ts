@@ -7,6 +7,7 @@ import {
   lessonQuestionDecisionInputSchema,
   lessonQuestionGroupInputSchema,
   lessonQuestionGroupPatchSchema,
+  lessonQuestionPageQuerySchema,
   videoTimeLabel,
 } from '@sistemazero/core/lesson-questions'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
@@ -90,14 +91,20 @@ export class LessonQuestionService {
     return (await this.repository.group(id))?.courseId ?? null
   }
 
-  async detail(lessonId: string): Promise<LessonQuestionDetail> {
+  async detail(lessonId: string, query: unknown = {}): Promise<LessonQuestionDetail> {
+    const page = parse(lessonQuestionPageQuerySchema, query)
+    if (page.after && page.after.lessonId !== lessonId)
+      throw new LessonQuestionError(
+        'LESSON_QUESTION_INPUT_INVALID',
+        'O cursor não corresponde a esta aula.',
+      )
     const lesson = await this.repository.lesson(lessonId, this.since())
     if (!lesson) throw lessonNotFound()
     const [questions, groups] = await Promise.all([
-      this.repository.questions(lessonId, this.since()),
+      this.repository.questions(lessonId, this.since(), page),
       this.repository.groups(lessonId),
     ])
-    return { lesson, questions, groups }
+    return { lesson, questions: questions.items, nextCursor: questions.nextCursor, groups }
   }
 
   private async view(id: string): Promise<LessonQuestionGroupView> {

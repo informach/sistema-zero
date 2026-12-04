@@ -29,6 +29,8 @@ const lookup = await import('../src/app/api/team/assignments/lookup/route')
 const settings = await import('../src/app/api/team/settings/route')
 const hours = await import('../src/app/api/team/hours/route')
 const hoursWeek = await import('../src/app/api/team/hours/[week]/route')
+const ownHours = await import('../src/app/api/team/hours/mine/route')
+const ownHoursWeek = await import('../src/app/api/team/hours/mine/[week]/route')
 
 const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
 const AT = '2026-03-03T13:00:00.000Z'
@@ -114,6 +116,28 @@ describe('cotação do dólar', () => {
 })
 
 describe('horas da equipe', () => {
+  test('a projeção pessoal não transporta a equipe e não aceita dados coletivos do upstream', async () => {
+    const own = {
+      weekStart: '2026-11-30',
+      mine: [{ front: 'conteudo', hours: 10 }],
+      canLog: true,
+      submitted: true,
+      plannedHours: 8,
+      reserveHours: 2,
+    }
+    replies = [{ status: 200, body: own }]
+    const response = await ownHours.GET(new Request('http://admin.test/api/team/hours/mine'))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(own)
+    expect(calls.at(-1)?.path).toBe('/helpdesk/team/hours/mine')
+    replies = [
+      { status: 200, body: { ...own, entries: [{ person: JULIO, front: 'caixa', hours: 30 }] } },
+    ]
+    const invalid = await ownHoursWeek.PUT(put({ entries: [] }), {
+      params: Promise.resolve({ week: '2026-11-30' }),
+    })
+    expect(invalid.status).toBe(502)
+  })
   test('lê pela semana pedida, salva só numa segunda-feira e confere o contrato', async () => {
     calls.length = 0
     const view = {
@@ -201,23 +225,26 @@ describe('contas da equipe para o cadastro', () => {
     status: 'active',
   })
 
-  test('junta os três papéis da equipe, em ordem de nome', async () => {
+  test('junta equipe e professor para cadastro, em ordem de nome', async () => {
     replies = [
       { status: 200, body: { items: [user('a1', 'Vivianne', 'superadmin')], total: 1 } },
       { status: 200, body: { items: [user('a2', 'Helena', 'admin')], total: 1 } },
       { status: 200, body: { items: [user('a3', 'Júlio', 'staff')], total: 1 } },
+      { status: 200, body: { items: [user('a4', 'Vivi', 'professor')], total: 1 } },
     ]
     const res = await candidates.GET()
     expect(res.status).toBe(200)
     expect((await res.json()).candidates.map((c: { name: string }) => c.name)).toEqual([
       'Helena',
       'Júlio',
+      'Vivi',
       'Vivianne',
     ])
     expect(calls.map((call) => (call.query as { role: string }).role)).toEqual([
       'superadmin',
       'admin',
       'staff',
+      'professor',
     ])
     expect(calls.every((call) => (call.query as { status: string }).status === 'active')).toBe(true)
   })
@@ -228,6 +255,7 @@ describe('contas da equipe para o cadastro', () => {
       { status: 200, body: { items: [], total: 0 } },
       { status: 200, body: { items: [], total: 0 } },
       { status: 200, body: { items: many, total: 101 } },
+      { status: 200, body: { items: [], total: 0 } },
       { status: 200, body: { items: [user('s100', 'Última', 'staff')], total: 101 } },
     ]
     const res = await candidates.GET()
@@ -241,6 +269,7 @@ describe('contas da equipe para o cadastro', () => {
     replies = [
       { status: 200, body: { items: [user('a1', 'Vivianne', 'superadmin')], total: 1 } },
       { status: 503, body: { error: { code: 'UNAVAILABLE', message: 'Auth fora.' } } },
+      { status: 200, body: { items: [], total: 0 } },
       { status: 200, body: { items: [], total: 0 } },
     ]
     const res = await candidates.GET()

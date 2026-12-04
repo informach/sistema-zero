@@ -2049,3 +2049,52 @@ fonte HTTP3/16. Manifesto `.tmp/protected-hub-intake-manifest.json`. Sem SQL ati
 encerrar. Nenhum commit/push/typecheck/build/global local. Não é aceite da P1-14 ou corte:
 histórico `hub.reports`, gates remotos e review final continuam da coordenação. Os vinte
 fixtures institucionais que falham antes da denúncia permanecem reportados separadamente.
+
+## Coordenação — revisão integral do Admin (04/12/2026)
+
+A direção solicitou revisar e corrigir a entrega dos Lotes 0–16 e integrar na staging local
+e remota. A execução desta revisão usa `C:/Users/tocha/projects/sistema-zero-fase1-20261129`,
+branch `staging`. A worktree da entrega, `D:/sz-admin-20261203`, e os outros checkouts foram
+preservados. Esta revisão não encerra etapas pendentes do Família nem altera main/produção.
+
+A base foi atualizada sucessivamente para `203d3ef07`, `348d7de2b` e `634ee7ea7`, preservando
+as correções locais. O último avanço contém Família 1.6 no BFF e não tinha arquivos em comum
+com o delta da revisão. Detalhes e provas: `../admin-melhoria/revisao-2026-12-04.md`.
+
+Reservas internas desta revisão:
+
+- Coordenação: integração, Caixa sem cache de autorização, filtros exatos de cobranças e
+  chamados da família, remoção da API editorial obsoleta e aceite dos conjuntos revisados.
+- Identidade: fonte factual Auth de operação da equipe, Gateway privado e roteamento de
+  donos protegidos conforme papel atual e afastamentos do caso. Sem nova migration Auth.
+- Comércio: procedência dos sinais semanais, populações e privacidade dos indicadores,
+  capacidade histórica e horas pessoais do professor cadastrado, sem ampliar TEAM_ROLES.
+- Aprendizagem: qualificação e publicação na mesma transação, fatos nativos na Saúde do curso
+  e paginação da triagem de perguntas.
+
+Helpdesk 0027 (`cool_random`, tabela de capacidade semanal) e 0028
+(`team_week_capacity_guards`, custom oficial) estão reservadas para esta revisão, geradas
+pelo CLI após conferir o journal até 0026. Não alterar migrations publicadas nem reconstruir
+semanas antigas a partir da equipe atual. As outras frentes devem pedir o ordinal seguinte
+e preservar esses snapshots/journal. As provas locais SQL são seriais e usam bancos por GUID.
+
+As três unidades de apoio foram entregues e congeladas para a coordenação. A coordenação
+revisou os deltas e fez os ajustes adicionais R13, R16 e R17; o relatório registra 17 grupos
+de achados. Os arquivos foram formatados e os testes focais, inclusive read only real de
+Saúde/Trilhas, passaram. Publicação e aceite remoto ficam a cargo da coordenação; nenhum apoio
+publicou este delta. Provas focais não equivalem a aceite geral: conferir tipos, interfaces,
+SQL e CI do commit composto no GitHub Actions antes de declarar aceite da integração.
+
+### Orientação adicional da direção — Jornada compartilhada (04/12/2026)
+
+Uma única autoria da Jornada do Criador atende Kids, Família (adultos responsáveis) e Escola
+(formação dos professores). Curso, aula, vídeo e demais materiais são os mesmos registros;
+progresso e autorização são individuais. Cursos fora da Jornada são específicos do público
+do aplicativo. O Admin precisa tornar essa distinção explícita e publicar a Jornada uma vez.
+
+A coordenação está levantando configuração, catálogo e autorização atuais antes de alterar
+essa fronteira. Não criar três cópias, sincronizar uploads ou conceder acesso com tag enviada
+pelo navegador. Os 17 grupos de correções Admin podem ser integrados enquanto esse levantamento
+é concluído; sua publicação não declara a Jornada compartilhada implementada. Reservas de
+análise, sem edição adicional: aprendizagem (fonte/leitores), identidade (sujeitos/acesso) e
+comércio (autoria/Admin/distribuição). O desenho deve preservar o trabalho da frente Família.

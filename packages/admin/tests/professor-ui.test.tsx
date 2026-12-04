@@ -25,6 +25,14 @@ const COURSE = '33333333-3333-4333-8333-333333333333'
 const LESSON = '44444444-4444-4444-8444-444444444444'
 
 const ROUTES: Record<string, unknown> = {
+  '/api/team/hours/mine': {
+    weekStart: '2026-11-30',
+    mine: [],
+    canLog: false,
+    submitted: false,
+    plannedHours: null,
+    reserveHours: null,
+  },
   '/api/lesson-questions/lessons': {
     lessons: [
       {

@@ -42,6 +42,7 @@ import {
   supportChannelsHelpdeskRoutes,
   supportRoutingGatewayRoutes,
 } from './src/infrastructure/config/support-routing-routes'
+import { teamAuthorityGatewayRoutes } from './src/infrastructure/config/team-authority-routes'
 import { teamOperationsGatewayRoutes } from './src/infrastructure/config/team-operations-routes'
 
 /**
@@ -5552,6 +5553,7 @@ const config: GatewayConfigInput = {
     },
     ...supportChannelsHelpdeskRoutes(helpdeskInternalTransforms),
     ...teamOperationsGatewayRoutes(helpdeskInternalTransforms),
+    ...teamAuthorityGatewayRoutes(authInternalTransforms, helpdeskInternalTransforms),
     {
       id: 'helpdesk-portal-write',
       methods: ['POST'],

@@ -23,6 +23,54 @@ async function appComEquipe() {
 }
 
 describe('horas da equipe', () => {
+  test('uma submissão parcial não confirma que a equipe inteira está dentro das horas', async () => {
+    const { app } = await appComEquipe()
+    const result = await request(app, 'PUT', `/helpdesk/team/hours/${THIS_WEEK}`, {
+      body: { entries: [{ front: 'caixa', hours: 10 }] },
+    })
+    const view = await json(result)
+    expect(view.reinforcement).toBe('indisponivel')
+    expect(view.weeks.at(-1).complete).toBe(false)
+  })
+
+  test('a primeira submissão congela a capacidade e zero explícito completa a coorte', async () => {
+    const { app } = await appComEquipe()
+    await request(app, 'PUT', `/helpdesk/team/hours/${THIS_WEEK}`, {
+      body: { entries: [{ front: 'caixa', hours: 10 }] },
+    })
+    const changed = await request(app, 'PUT', `/helpdesk/team/members/${ADMIN_ID}`, {
+      headers: admin(),
+      body: { name: 'Júlio', active: true, plannedHours: 60, reserveHours: 6 },
+    })
+    expect(changed.status).toBe(200)
+    const submitted = await request(app, 'PUT', `/helpdesk/team/hours/${THIS_WEEK}`, {
+      headers: admin(),
+      body: { entries: [] },
+    })
+    const view = await json(submitted)
+    expect(view.weeks.at(-1)).toMatchObject({
+      hours: 10,
+      planned: 56,
+      complete: true,
+      recorded: true,
+    })
+    expect(view.mine).toEqual([{ front: 'outros', hours: 0 }])
+  })
+
+  test('registrar horas passadas não fabrica capacidade histórica com o cadastro de hoje', async () => {
+    const { app } = await appComEquipe()
+    const week = shiftWeek(THIS_WEEK, -1)
+    const result = await request(app, 'PUT', `/helpdesk/team/hours/${week}`, {
+      body: { entries: [{ front: 'caixa', hours: 10 }] },
+    })
+    expect((await json(result)).weeks.at(-1)).toMatchObject({
+      hours: 10,
+      recorded: true,
+      planned: null,
+      complete: false,
+    })
+  })
+
   test('cada pessoa registra as próprias horas; a leitura soma por semana contra o planejado', async () => {
     const { app } = await appComEquipe()
     const saved = await request(app, 'PUT', `/helpdesk/team/hours/${THIS_WEEK}`, {
@@ -39,6 +87,7 @@ describe('horas da equipe', () => {
     expect(view.mine).toEqual([
       { front: 'caixa', hours: 10.5 },
       { front: 'conteudo', hours: 8 },
+      { front: 'outros', hours: 0 },
     ])
     expect(view.weeks).toHaveLength(8)
     expect(view.weeks.at(-1)).toEqual({
@@ -46,10 +95,11 @@ describe('horas da equipe', () => {
       hours: 18.5,
       recorded: true,
       planned: 56,
+      complete: false,
     })
     expect(view.weeks[0]).toMatchObject({ hours: 0, recorded: false })
     expect(view.canLog).toBe(true)
-    expect(view.reinforcement).toBe('ok')
+    expect(view.reinforcement).toBe('indisponivel')
     // Registrar de novo troca as horas da pessoa na semana.
     await request(app, 'PUT', `/helpdesk/team/hours/${THIS_WEEK}`, {
       body: { entries: [{ front: 'gestao', hours: 2 }] },
@@ -60,7 +110,7 @@ describe('horas da equipe', () => {
     ])
   })
 
-  test('duas semanas seguidas acima de 80% das horas planejadas pedem reforço', async () => {
+  test('semanas antigas sem capacidade capturada não recebem reforço inferido pelo cadastro atual', async () => {
     const { app } = await appComEquipe()
     for (const week of [shiftWeek(THIS_WEEK, -2), shiftWeek(THIS_WEEK, -1)]) {
       for (const headers of [staffHeaders(), admin()])
@@ -71,7 +121,7 @@ describe('horas da equipe', () => {
     }
     const view = await json(await request(app, 'GET', '/helpdesk/team/hours'))
     // 50 horas contra 80% de 56 (44,8): duas semanas acima.
-    expect(view.reinforcement).toBe('reforco')
+    expect(view.reinforcement).toBe('indisponivel')
   })
 
   test('semana futura, longe demais, horas erradas e quem não está no cadastro são recusados', async () => {
