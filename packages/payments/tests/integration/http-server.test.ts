@@ -14,6 +14,7 @@ import { ListMyPaymentsService } from '../../src/application/list-my-payments/li
 import { ListMySubscriptionsService } from '../../src/application/list-my-subscriptions/list-my-subscriptions.service'
 import { ListPaymentsService } from '../../src/application/list-payments/list-payments.service'
 import { ListSubscriptionsService } from '../../src/application/list-subscriptions/list-subscriptions.service'
+import { PartialRefundService } from '../../src/application/partial-refund/partial-refund.service'
 import { GetPaymentsOpsService } from '../../src/application/payments-ops/get-payments-ops.service'
 import { GetDailyPaymentsStatsService } from '../../src/application/payments-stats/get-daily-payments-stats.service'
 import { GetPaymentsStatsService } from '../../src/application/payments-stats/get-payments-stats.service'
@@ -367,6 +368,7 @@ function buildApp(opts: BuildOpts = {}) {
     getSubscriptionStats: new GetSubscriptionStatsService(subscriptionsAdminRead),
     getPaymentsOps: new GetPaymentsOpsService(paymentsAdminRead),
     refundPayment: new RefundPaymentService(repo, gateway, silentLogger),
+    partialRefunds: new PartialRefundService(repo, gateway, silentLogger),
     listMyPayments: new ListMyPaymentsService(paymentsMyRead),
     getMyPayment: new GetMyPaymentService(paymentsMyRead),
     listMySubscriptions: new ListMySubscriptionsService(
@@ -951,6 +953,58 @@ describe('HTTP server', () => {
     )
     // O importante: 4xx limpo (validação) em vez de 500 da coluna `uuid` do Postgres.
     expect(res.status).toBe(400)
+  })
+
+  test('devolução parcial por componente: escopo do consumidor, corpo estrito e repetição sem novo PUT', async () => {
+    const { app, repo, gateway } = buildApp()
+    const created = await app.handle(
+      new Request('http://localhost/payments', {
+        method: 'POST',
+        headers: postHeaders(PIX_BODY, { key: 'partial-refund-001' }),
+        body: PIX_BODY,
+      }),
+    )
+    expect(created.status).toBe(201)
+    const payment = [...repo.byId.values()][0]
+    if (!payment) throw new Error('Pagamento do teste ausente.')
+    payment.markPaid(new Date())
+    await repo.save(payment)
+    const path = '/payments/partial-refunds'
+    const send = (value: unknown, who: { consumerId?: string; secret?: string } = {}) => {
+      const body = JSON.stringify(value)
+      return app.handle(
+        new Request(`http://localhost${path}`, {
+          method: 'POST',
+          headers: postHeaders(body, { ...who, path, key: '' }),
+          body,
+        }),
+      )
+    }
+    const command = {
+      paymentId: payment.id,
+      key: 'saida:componente-1',
+      amountCents: 400,
+      reason: 'Extra anual: dias não usados.',
+    }
+    const other = await send(command, { consumerId: 'sys-b', secret: 'secret-b' })
+    expect(other.status).toBe(404)
+    expect((await send({ ...command, extra: true })).status).toBe(400)
+    expect((await send({ ...command, amountCents: 0 })).status).toBe(400)
+    expect(gateway.refundedPix).toHaveLength(0)
+    const response = await send(command)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      refund: { paymentId: payment.id, amountCents: 400, state: 'succeeded' },
+      refundedCents: 400,
+    })
+    expect((await send(command)).status).toBe(200)
+    expect(gateway.refundedPix).toHaveLength(1)
+    const over = await send({ ...command, key: 'saida:componente-2', amountCents: 601 })
+    expect(over.status).toBe(409)
+    expect(((await over.json()) as { error: { code: string } }).error.code).toBe(
+      'PARTIAL_REFUND_CONFLICT',
+    )
   })
 
   test('lookup canônico pela chave original lê o estado atual sem nova cobrança e sem IDOR', async () => {

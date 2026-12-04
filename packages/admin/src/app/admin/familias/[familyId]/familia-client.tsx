@@ -35,6 +35,7 @@ import {
 import { formatCents, formatDate } from '@/lib/format'
 import type { Paginated, PaymentView } from '@/lib/types'
 import { ProfileRights } from '../../membros/direitos/access-rights-client'
+import { EarlyExitPanel } from './early-exit-panel'
 
 type Load<T> = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: T }
 
@@ -399,6 +400,8 @@ export function FamiliaClient({
           </Table>
         )}
       </Card>
+
+      <EarlyExitPanel familyId={familyId} canWrite={canWrite} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="space-y-3 p-5 md:p-6">

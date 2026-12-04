@@ -7,7 +7,10 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  * Pedido familiar (P1-05): só o consumer `funnel` (HMAC) chega à entrega de componentes no Members
  * (credencial exclusiva injetada) e à aplicação de crédito no Payments (HMAC re-assinado, escopo do
  * próprio consumidor). Nada disso é exposto ao navegador. `subscription-ends`: assinatura da base
- * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família). `standalone-courses`:
+ * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família). `license-early-ends`:
+ * saída antecipada do plano de 12 meses ou de uma extra anual (devolução por componente), cuja parte
+ * não usada volta por `payments-partial-refunds` (Pix, uma devolução por componente).
+ * `standalone-courses`:
  * cursos avulsos dos adultos da família, origem do crédito do curso.
  */
 export function familyOrderGatewayRoutes(
@@ -39,6 +42,7 @@ export function familyOrderGatewayRoutes(
         'profile-selections',
         'coverage',
         'subscription-ends',
+        'license-early-ends',
         'standalone-courses',
       ] as const
     ).map<Route>((path) => ({
@@ -95,5 +99,15 @@ export function familyOrderGatewayRoutes(
       maxBodyBytes: 8192,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     })),
+    {
+      id: 'payments-partial-refunds',
+      methods: ['POST'],
+      pathPattern: '/payments/partial-refunds',
+      service: 'payments',
+      auth: funnelOnly,
+      upstreamAuth: 'resign',
+      maxBodyBytes: 4096,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
   ]
 }

@@ -1072,6 +1072,166 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .where(eq(purchaseSourcePeriods.operationId, single.operationId)),
       ).toHaveLength(0)
     }, 30_000)
+    test('proposta Família: saída antecipada do anual encerra base e extras na data; extra sozinha não arrasta a base', async () => {
+      const annualEnd = '2027-12-01T12:05:00.000Z'
+      const plan = component({
+        description: 'Assinatura familiar por 12 meses',
+        duration: { kind: 'calendar_months', months: 12 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const base = command(plan, { period: { startsAt: fundedAt, endsAt: annualEnd } })
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const extraStart = '2026-12-01T12:05:30.000Z'
+      const extra = (n: number) =>
+        component({
+          description: `Criança extra anual ${n}`,
+          grossCents: 53900,
+          discountCents: 0,
+          netCents: 53900,
+          delivery: {
+            kind: 'family_profile_extension',
+            parent: {
+              kind: 'existing_family_license',
+              licenseId: baseId,
+              expectedLicenseVersion: 1,
+            },
+            additionalProfiles: 1,
+            allocation: { kind: 'pending_selection' },
+          },
+          duration: {
+            kind: 'co_termed',
+            parentComponentId: baseId,
+            parentContractVersion: 1,
+            endsAt: annualEnd,
+          },
+          billingAgreementRef: null,
+          autoRenew: false,
+        })
+      const deliverExtra = async (n: number) => {
+        const item = extra(n)
+        const delivered = command(item, {
+          beneficiary: base.beneficiary,
+          fundedAt: extraStart,
+          period: { startsAt: extraStart, endsAt: annualEnd },
+        })
+        expect(await service.fulfill(delivered)).toMatchObject({ status: 'completed' })
+        return { orderId: delivered.orderId, componentId: item.id }
+      }
+      const first = await deliverExtra(1)
+      const second = await deliverExtra(2)
+      const firstId = purchaseSourceId(first.orderId, first.componentId)
+      const secondId = purchaseSourceId(second.orderId, second.componentId)
+      const exitAt = '2026-12-01T12:06:00.000Z'
+      const ends = async (orderId: string, componentId: string) =>
+        (await grantsOf(orderId, componentId))
+          .filter((grant) => grant.status === 'active')
+          .map((grant) => grant.endsAt?.toISOString())
+
+      // Retirar só a primeira extra: a base e a outra extra continuam.
+      const onlyExtra = { operationId: randomUUID(), ...first, endsAt: exitAt }
+      const extraReceipt = await service.endLicenseEarly(onlyExtra)
+      expect(extraReceipt).toEqual({
+        status: 'completed',
+        operationId: onlyExtra.operationId,
+        endsAt: exitAt,
+        sources: [
+          {
+            id: firstId,
+            version: 2,
+            role: 'extra',
+            purchasedStart: extraStart,
+            purchasedEnd: annualEnd,
+          },
+        ],
+      })
+      expect(new Set(await ends(first.orderId, first.componentId))).toEqual(new Set([exitAt]))
+      expect(new Set(await ends(base.orderId, plan.id))).toEqual(new Set([annualEnd]))
+      expect(new Set(await ends(second.orderId, second.componentId))).toEqual(new Set([annualEnd]))
+      // A mesma operação repete o recibo; a mesma operação com outro comando é recusada.
+      expect(await service.endLicenseEarly(onlyExtra)).toEqual(extraReceipt)
+      expect(await failure(service.endLicenseEarly({ ...onlyExtra, endsAt: annualEnd }))).toBe(
+        'Esta operação já foi usada com outro comando.',
+      )
+      // Saída da base: encerra a base e a extra que ainda vale, com o período comprado de cada uma.
+      const exit = {
+        operationId: randomUUID(),
+        orderId: base.orderId,
+        componentId: plan.id,
+        endsAt: exitAt,
+      }
+      expect(await service.endLicenseEarly(exit)).toEqual({
+        status: 'completed',
+        operationId: exit.operationId,
+        endsAt: exitAt,
+        sources: [
+          {
+            id: baseId,
+            version: 2,
+            role: 'base',
+            purchasedStart: fundedAt,
+            purchasedEnd: annualEnd,
+          },
+          {
+            id: secondId,
+            version: 2,
+            role: 'extra',
+            purchasedStart: extraStart,
+            purchasedEnd: annualEnd,
+          },
+        ],
+      })
+      expect(new Set(await ends(base.orderId, plan.id))).toEqual(new Set([exitAt]))
+      expect(new Set(await ends(second.orderId, second.componentId))).toEqual(new Set([exitAt]))
+      const [period] = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.sourceId, baseId))
+      expect(period?.periodEndsAt.toISOString()).toBe(exitAt)
+      // A base já encerrada não sai de novo; a cobertura não a mostra como vigente.
+      expect(await service.endLicenseEarly({ ...exit, operationId: randomUUID() })).toMatchObject({
+        status: 'not_active',
+      })
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const after = await coverage.read(
+        {
+          familyId: base.beneficiary.familyId,
+          familyVersion: 1,
+          legacyAccountIds: [],
+          profileIds: [],
+        },
+        new Date('2026-12-02T12:00:00.000Z'),
+        () => {},
+      )
+      expect(after.activeFamilyPlan).toBeNull()
+      // Retroativa é recusada; mensal não sai assim (cancela a renovação).
+      expect(
+        await failure(
+          service.endLicenseEarly({
+            ...exit,
+            operationId: randomUUID(),
+            endsAt: '2026-12-01T11:00:00.000Z',
+          }),
+        ),
+      ).toBe('A saída antecipada não pode ser retroativa.')
+      const monthly = component({})
+      const monthlyBase = command(monthly)
+      await service.fulfill(monthlyBase)
+      expect(
+        await service.endLicenseEarly({
+          operationId: randomUUID(),
+          orderId: monthlyBase.orderId,
+          componentId: monthly.id,
+          endsAt: exitAt,
+        }),
+      ).toMatchObject({
+        status: 'not_active',
+        reason: 'Assinatura mensal não tem saída antecipada: cancele a renovação.',
+      })
+    }, 30_000)
+
     test('proposta Família: renovação do plano de 12 meses começa no fim do atual, uma vez só', async () => {
       const annual = (patch: Partial<ComponentInput> = {}) =>
         component({

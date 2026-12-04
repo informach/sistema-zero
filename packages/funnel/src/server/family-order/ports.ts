@@ -2,6 +2,10 @@ import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
+  LicenseEarlyEndCommand,
+  LicenseEarlyEndReceipt,
+  PartialRefundCommand,
+  PartialRefundReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
   SubscriptionEndCommand,
@@ -39,6 +43,14 @@ export class FamilyOrderNotFoundError extends Error {
   readonly code = 'FAMILY_ORDER_NOT_FOUND'
 }
 /** O Members recusou a entrega de forma definitiva (409/422): repetir não muda o resultado. */
+/** O Payments recusou a devolução parcial (cartão, saldo, outro estorno): a equipe decide. */
+export class PartialRefundRefusedError extends Error {
+  readonly code = 'PARTIAL_REFUND_REFUSED'
+}
+/** Devolução parcial de um pagamento do pedido (Payments, só o funil). Repetir a chave consulta. */
+export interface PartialRefunds {
+  request(command: PartialRefundCommand): Promise<PartialRefundReceipt>
+}
 export class DeliveryRefusedError extends Error {
   readonly code = 'DELIVERY_REFUSED'
 }
@@ -235,6 +247,8 @@ export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
   /** Assinatura da base encerrada a pedido: o acesso volta a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand): Promise<SubscriptionEndReceipt>
+  /** Saída antecipada do anual: a base leva as extras vinculadas; a extra sozinha, só ela. */
+  endLicenseEarly(command: LicenseEarlyEndCommand): Promise<LicenseEarlyEndReceipt>
   selectProfiles(
     command: ProfileSelectionCommand,
     accountId: string,

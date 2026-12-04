@@ -31,6 +31,15 @@ import {
   readCourseCreditTargets,
 } from './course-credit-claim'
 import {
+  PARTIAL_REFUND_LIMIT,
+  type PartialRefund,
+  PartialRefundConflictError,
+  PartialRefundNotSupportedError,
+  partialRefundCommittedCents,
+  partialRefundTerminal,
+  readPartialRefunds,
+} from './partial-refund'
+import {
   PaymentCreatedEvent,
   PaymentExpiredEvent,
   PaymentFailedEvent,
@@ -293,6 +302,19 @@ export class PaymentAggregate extends AggregateRoot<string> {
         operation.currency !== snapshot.currency
       )
         throw new ValidationError('Fonte financeira da operação de estorno foi alterada')
+    const partials = readPartialRefunds(snapshot.metadata.partialRefunds)
+    if (
+      partials.some(
+        (item) =>
+          item.paymentId !== snapshot.id ||
+          item.consumerId !== snapshot.consumerId ||
+          item.txid !== snapshot.txid ||
+          snapshot.methodType !== 'PIX',
+      ) ||
+      partialRefundCommittedCents(partials) > snapshot.amountInCents ||
+      (partialRefundCommittedCents(partials) > 0n && refund !== null && refund.state !== 'REJECTED')
+    )
+      throw new ValidationError('Fonte financeira da devolução parcial foi alterada')
     const amount = Money.fromCents(snapshot.amountInCents, snapshot.currency)
     let method: PaymentMethod
     if (snapshot.methodType === 'CREDIT_CARD') {
@@ -536,6 +558,12 @@ export class PaymentAggregate extends AggregateRoot<string> {
   ): RefundOperation | null {
     const prior = this.refundOperation
     if (prior && prior.state !== 'REJECTED') return null
+    // Depois de uma devolução por componente, o resto também sai por componente: o estorno
+    // integral devolveria de novo o que já saiu.
+    if (partialRefundCommittedCents(this.partialRefunds) > 0n)
+      throw new PartialRefundConflictError(
+        'Este pagamento já teve devolução por componente; continue pela devolução por componente.',
+      )
     const credit = this.planChangeCredit
     if (credit && credit.state !== 'RELEASED') {
       if (credit.state !== 'RESERVED') throw new CreditInUseError()
@@ -648,6 +676,111 @@ export class PaymentAggregate extends AggregateRoot<string> {
     this.state.updatedAt = new Date(now)
     if (state === 'SUCCEEDED')
       this.refund({ providerRefundId: operation.providerRefundId, refundedAt: now })
+    return true
+  }
+
+  get partialRefunds(): PartialRefund[] {
+    return readPartialRefunds(this.state.metadata.partialRefunds)
+  }
+
+  /**
+   * Pede uma devolução parcial (só Pix) pela chave de quem pede: a mesma chave devolve a operação
+   * já registrada, e outro valor com ela é conflito. Uma por vez, a soma nunca passa do pago, e
+   * nunca junto do estorno integral nem de um crédito vivo financiado por este pagamento. A
+   * execução identificada fica durável antes do efeito externo, como no estorno integral.
+   */
+  requestPartialRefund(
+    input: Readonly<{ consumerId: string; key: string; amountInCents: bigint; reason: string }>,
+    now: Date,
+  ): { refund: PartialRefund; created: boolean } {
+    const refunds = this.partialRefunds
+    const same = refunds.find(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    if (same) {
+      if (same.amountInCents !== input.amountInCents.toString() || same.reason !== input.reason)
+        throw new PartialRefundConflictError('Esta devolução já foi pedida com outro valor.')
+      return { refund: same, created: false }
+    }
+    if (input.consumerId !== this.state.consumerId)
+      throw new PartialRefundConflictError('O pagamento é de outro consumidor.')
+    if (this.state.status !== 'PAID')
+      throw new PartialRefundConflictError('Só um pagamento pago recebe devolução parcial.')
+    const txid = this.state.txid
+    if (this.state.method.type !== 'PIX' || !txid)
+      throw new PartialRefundNotSupportedError(
+        'A devolução parcial no cartão ainda não tem prova do valor devolvido pela operadora; trate com a equipe financeira.',
+      )
+    const integral = this.refundOperation
+    if (integral && integral.state !== 'REJECTED')
+      throw new PartialRefundConflictError('O pagamento tem um estorno integral em andamento.')
+    const plan = this.planChangeCredit
+    const course = this.courseCredit
+    if ((plan && plan.state !== 'RELEASED') || (course && course.state !== 'RELEASED'))
+      throw new PartialRefundConflictError(
+        'O pagamento financia um crédito; confira o crédito antes de devolver.',
+      )
+    if (refunds.some((item) => !partialRefundTerminal(item)))
+      throw new PartialRefundConflictError(
+        'Outra devolução deste pagamento ainda não terminou. Tente de novo em instantes.',
+      )
+    if (refunds.length >= PARTIAL_REFUND_LIMIT)
+      throw new PartialRefundConflictError('Devoluções demais neste pagamento; fale com a equipe.')
+    if (
+      input.amountInCents <= 0n ||
+      partialRefundCommittedCents(refunds) + input.amountInCents > this.state.amount.amountInCents
+    )
+      throw new PartialRefundConflictError('A devolução passa do que resta deste pagamento.')
+    const id = crypto.randomUUID()
+    const refund = readPartialRefunds([
+      {
+        id,
+        key: input.key,
+        consumerId: input.consumerId,
+        paymentId: this.id,
+        txid,
+        amountInCents: input.amountInCents.toString(),
+        reason: input.reason,
+        state: 'EXECUTING',
+        requestedAt: now.toISOString(),
+        executionId: crypto.randomUUID(),
+        startedAt: now.toISOString(),
+        observedAt: null,
+        completedAt: null,
+        providerRefundId: id.replaceAll('-', ''),
+        providerStatus: null,
+      },
+    ])[0] as PartialRefund
+    this.state.metadata = { ...this.state.metadata, partialRefunds: [...refunds, refund] }
+    this.state.updatedAt = new Date(now)
+    return { refund, created: true }
+  }
+
+  /** Observação do provedor sobre a devolução parcial da execução dada; terminal não muda. */
+  observePartialRefund(
+    executionId: string,
+    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    providerStatus: string,
+    now: Date,
+  ): boolean {
+    const refunds = this.partialRefunds
+    const index = refunds.findIndex((item) => item.executionId === executionId)
+    const current = refunds[index]
+    if (!current || partialRefundTerminal(current)) return false
+    const terminal = state === 'SUCCEEDED' || state === 'REJECTED'
+    const next = refunds.map((item, position) =>
+      position === index
+        ? {
+            ...item,
+            state,
+            observedAt: now.toISOString(),
+            providerStatus,
+            completedAt: terminal ? now.toISOString() : null,
+          }
+        : item,
+    )
+    this.state.metadata = { ...this.state.metadata, partialRefunds: readPartialRefunds(next) }
+    this.state.updatedAt = new Date(now)
     return true
   }
 

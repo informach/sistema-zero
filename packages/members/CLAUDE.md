@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Saída antecipada do anual: encerrar por componente (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/license-early-ends` (só o funil, `LicenseEarlyEndCommandSchema`)
+→ `endLicenseEarly` no repositório de entrega. Encerra NA DATA a fonte comprada do componente
+(`purchase_source_periods.period_ends_at` = saída e grants limitados pelo mesmo corte de
+`capSourceAtPaidEnd`, rótulo `purchase-early-end-source`) e devolve, por fonte, o período
+ORIGINAL comprado (`purchasedStart`/`purchasedEnd`), que é a base da memória de cálculo no
+funil. A base também encerra as extras vigentes ligadas a ela (`baseSourceId`); a extra sozinha
+não toca a base. Saída retroativa (mais de 5 min no passado) é recusada; assinatura mensal e
+nada vigente na data respondem `not_active` (o mensal só não renova). Recibo idempotente pela
+operação (`purchase-license-early-end-v1`). Limite conhecido: uma renovação já paga que começa
+depois não é encerrada aqui (o funil recusa a saída nesse caso).
+
 ## Cursos avulsos dos adultos: a origem do crédito do curso (proposta Família, 04/12/2026)
 
 `POST /members/internal/commerce/standalone-courses` (`commerce-fulfillment.routes.ts`, a mesma

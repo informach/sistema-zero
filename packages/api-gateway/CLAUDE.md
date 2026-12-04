@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Saída antecipada e devolução por componente (proposta Família, 04/12/2026)
+
+`family-order-routes.ts`: `members-commerce-license-early-ends` e `payments-partial-refunds`
+(`POST /payments/partial-refunds`, só o consumer `funnel` por HMAC, re-assinado, 4 KiB).
+`family-early-exit-routes.ts`: Admin → funil em `/funnel/internal/family-early-exits/:action`
+com JWT da equipe; `early-exits` para `TEAM_ROLES`, `early-exit` e `early-exit-resume` só para
+`TEAM_ADMIN_ROLES`, auditadas e com 45 s (Members + Payments na mesma chamada). Token interno
+do funil injetado e caminho reescrito para `/api/internal/family-early-exits/:action`.
+
 ## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
 
 `payments-course-credit-{sources,reserve,start,apply,release}` (`/payments/course-credits*`, só

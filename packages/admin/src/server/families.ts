@@ -113,6 +113,34 @@ export function getFamilyAccess(familyId: string) {
   return gatewayFetch(`/members/admin/access-rights/families/${familyId}`)
 }
 
+/** Saída antecipada do anual (funil): o que a família pode encerrar hoje e as saídas já pedidas. */
+export function getFamilyEarlyExits(familyId: string) {
+  if (!UUID.test(familyId)) return Promise.resolve(NOT_FOUND)
+  return gatewayFetch('/funnel/internal/family-early-exits/early-exits', {
+    method: 'POST',
+    body: { familyId },
+  })
+}
+
+/** Pede (ou retoma pela mesma operação) a saída antecipada com devolução por componente. */
+export function requestFamilyEarlyExit(body: unknown) {
+  return gatewayFetch('/funnel/internal/family-early-exits/early-exit', {
+    method: 'POST',
+    body,
+    timeoutMs: 50_000,
+  })
+}
+
+/** Retoma uma saída parada (Members sem resposta, devolução ainda sem liquidação). */
+export function resumeFamilyEarlyExit(operationId: string) {
+  if (!UUID.test(operationId)) return Promise.resolve(NOT_FOUND)
+  return gatewayFetch('/funnel/internal/family-early-exits/early-exit-resume', {
+    method: 'POST',
+    body: { operationId },
+    timeoutMs: 50_000,
+  })
+}
+
 /** Crédito disponível por origem, movimentos e aplicações de uma conta (Payments). */
 export function getAccountCredits(accountId: string) {
   if (!UUID.test(accountId)) return Promise.resolve(NOT_FOUND)

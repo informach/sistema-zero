@@ -9,6 +9,8 @@ import {
 } from './annual-notices'
 import { createCourseCreditAuthorizationStore } from './course-credit-authorization-store'
 import { familyOrderCycleTick } from './cycle-runner'
+import { createEarlyExits, type EarlyExits } from './early-exit'
+import { createEarlyExitStore } from './early-exit-store'
 import {
   gatewayCatalogQuotes,
   gatewayCourseCreditFacts,
@@ -16,6 +18,7 @@ import {
   gatewayFamilyAuthority,
   gatewayLibraryDirectory,
   gatewayMembersDelivery,
+  gatewayPartialRefunds,
   gatewayPayments,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
@@ -23,6 +26,7 @@ import { createFamilyOrderStore } from './store'
 
 const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
+let earlyExits: EarlyExits | undefined
 let started = false
 
 /**
@@ -52,9 +56,25 @@ export function familyOrderService(
   return service
 }
 
+/** Saída antecipada do anual com devolução por componente (pedida pela equipe no Admin). */
+export function familyEarlyExits(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+): EarlyExits {
+  earlyExits ??= createEarlyExits({
+    store: createEarlyExitStore(db),
+    members: gatewayMembersDelivery(gateway),
+    refunds: gatewayPartialRefunds(gateway),
+    clock: () => new Date(),
+    log,
+  })
+  return earlyExits
+}
+
 /**
  * Filas por processo: entregas, retomada financeira e recuperação (com reivindicação no banco) e
- * os avisos do plano de 12 meses (`accountUrl`: a conta no Família, onde a família renova).
+ * os avisos do plano de 12 meses e as saídas antecipadas paradas (`accountUrl`: a conta no Família, onde a família renova).
  */
 export function startFamilyOrderCycle(
   db: Database,
@@ -65,6 +85,7 @@ export function startFamilyOrderCycle(
   if (started) return
   started = true
   const orders = familyOrderService(db, gateway, log)
+  const exits = familyEarlyExits(db, gateway, log)
   const annualNotices = createAnnualRenewalNotices({
     store: createAnnualNoticeStore(db),
     recipients: gatewayAnnualNoticeRecipients(gateway),
@@ -76,6 +97,7 @@ export function startFamilyOrderCycle(
   const timer = setInterval(
     familyOrderCycleTick(orders, log, [
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
+      { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
     ]),
     CYCLE_MS,
   )

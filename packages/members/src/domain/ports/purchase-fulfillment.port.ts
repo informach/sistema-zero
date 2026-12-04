@@ -1,6 +1,8 @@
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
+  LicenseEarlyEndCommand,
+  LicenseEarlyEndReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
   SubscriptionEndCommand,
@@ -17,4 +19,6 @@ export interface PurchaseFulfillment {
   ): Promise<ProfileSelectionReceipt>
   /** Assinatura da base encerrada a pedido: base e extras ligadas voltam a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand, now: Date): Promise<SubscriptionEndReceipt>
+  /** Saída antecipada de um componente de prazo fixo: a base arrasta as extras ligadas. */
+  endLicenseEarly(command: LicenseEarlyEndCommand, now: Date): Promise<LicenseEarlyEndReceipt>
 }
