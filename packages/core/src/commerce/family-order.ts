@@ -637,7 +637,7 @@ export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
       }),
     )
     .min(1)
-    .max(2),
+    .max(1 + FAMILY_EXTRA_PROFILES_MAX),
   courseCredit: z
     .strictObject({
       sourcePaymentId: id,

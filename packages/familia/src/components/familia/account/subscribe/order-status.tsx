@@ -23,12 +23,14 @@ export function OrderStatus({
   order,
   phase,
   checking,
+  error,
   onCheck,
   onRestart,
 }: {
   order: FamilyAccountSubscribeOrderView
   phase: OrderPhase
   checking: boolean
+  error: string
   onCheck: () => void
   onRestart: () => void
 }) {
@@ -51,6 +53,12 @@ export function OrderStatus({
         </h2>
         <p className="text-muted-foreground">{copy.text}</p>
       </div>
+
+      {error ? (
+        <p role="alert" className="text-destructive">
+          {error} Os dados abaixo são da última confirmação. Vamos conferir novamente.
+        </p>
+      ) : null}
 
       {pix ? (
         <div className="flex flex-col items-center gap-3.5 text-center">

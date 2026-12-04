@@ -109,17 +109,24 @@ function readExpiry(value: string): { month: string; year: string } {
  * o funil retoma o pedido, nunca cobra duas vezes. O corpo fica só na memória da página (o token
  * do cartão nunca é guardado). O pedido feito vai para a URL (`?pedido=`) para a tela voltar a ele.
  */
-export function SubscribeClient({
-  viewerId,
-  initialPlan,
-  initialOrderId,
-  initialPayer,
-}: {
+type SubscribeClientProps = {
   viewerId: string
   initialPlan: FamilyPackagePlan
   initialOrderId: string | null
   initialPayer: PayerForm
-}) {
+}
+
+/** A troca de adulto descarta inclusive cartão, pagador, cotação e pedido pendente. */
+export function SubscribeClient(props: SubscribeClientProps) {
+  return <AccountSubscribeClient key={props.viewerId} {...props} />
+}
+
+function AccountSubscribeClient({
+  viewerId,
+  initialPlan,
+  initialOrderId,
+  initialPayer,
+}: SubscribeClientProps) {
   const id = useId()
   const headers = { 'x-sz-viewer': viewerId }
   const [plan, setPlan] = useState(initialPlan)
@@ -144,6 +151,14 @@ export function SubscribeClient({
   const [checking, setChecking] = useState(false)
   const quoteSeq = useRef(0)
   const submitting = useRef(false)
+  const active = useRef(true)
+  const [pollRevision, setPollRevision] = useState(0)
+  useEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
 
   const quote = quoteState.kind === 'ready' ? quoteState.quote : null
   const accepted = quote !== null && acceptedQuoteId === quote.quoteId
@@ -164,7 +179,7 @@ export function SubscribeClient({
           { plano: nextPlan, extras: nextExtras },
           { 'x-sz-viewer': viewerId },
         )
-        if (seq !== quoteSeq.current) return
+        if (!active.current || seq !== quoteSeq.current) return
         setQuoteState({ kind: 'ready', quote: view })
         setCreditId((current) =>
           view.courseCredits.some(
@@ -174,7 +189,7 @@ export function SubscribeClient({
             : null,
         )
       } catch (error) {
-        if (seq === quoteSeq.current)
+        if (active.current && seq === quoteSeq.current)
           setQuoteState({ kind: 'error', message: subscribeErrorMessage(error) })
       }
     },
@@ -205,12 +220,16 @@ export function SubscribeClient({
           { orderId: target },
           { 'x-sz-viewer': viewerId },
         )
+        if (!active.current) return
         setOrder(view)
         setOrderError('')
       } catch (error) {
-        setOrderError(subscribeErrorMessage(error))
+        if (active.current) setOrderError(subscribeErrorMessage(error))
       } finally {
-        setChecking(false)
+        if (active.current) {
+          setChecking(false)
+          setPollRevision((current) => current + 1)
+        }
       }
     },
     [viewerId],
@@ -220,16 +239,17 @@ export function SubscribeClient({
 
   useEffect(() => {
     if (!orderId) return
-    if (!order) {
-      void checkOrder(orderId)
-      return
-    }
-    if (!phase || !keepsPolling(phase)) return
-    const timer = window.setTimeout(() => void checkOrder(orderId), POLL_MS)
+    if (phase && !keepsPolling(phase)) return
+    // Também agenda depois de falhas repetidas; a mesma mensagem de erro não é um relógio.
+    const timer = window.setTimeout(
+      () => void checkOrder(orderId),
+      pollRevision === 0 && !order ? 0 : POLL_MS,
+    )
     return () => window.clearTimeout(timer)
-  }, [orderId, order, phase, checkOrder])
+  }, [orderId, order, phase, checkOrder, pollRevision])
 
   function showOrder(view: FamilyAccountSubscribeOrderView) {
+    if (!active.current) return
     setOrder(view)
     setOrderId(view.orderId)
     const url = new URL(window.location.href)
@@ -250,6 +270,7 @@ export function SubscribeClient({
   }
 
   async function send(body: FamilyAccountSubscribeOrderRequest) {
+    if (!active.current) return
     try {
       const view = await apiSend<FamilyAccountSubscribeOrderView>(
         `${BASE}/pedido`,
@@ -257,9 +278,11 @@ export function SubscribeClient({
         body,
         headers,
       )
+      if (!active.current) return
       setPending(null)
       showOrder(view)
     } catch (error) {
+      if (!active.current) return
       if (isUncertainFailure(error)) {
         setPending({ body })
         setMessage(
@@ -335,6 +358,7 @@ export function SubscribeClient({
       if (chosenMethod === 'card') {
         const recurring = quote.components.some((component) => component.recurring)
         const tokenized = await tokenize(recurring)
+        if (!active.current) return
         setCard({ number: '', name: '', expiry: '', cvv: '' })
         payment = { kind: 'card', ...tokenized }
       }
@@ -369,6 +393,7 @@ export function SubscribeClient({
         order={order}
         phase={phase}
         checking={checking}
+        error={orderError}
         onCheck={() => void checkOrder(orderId)}
         onRestart={restart}
       />
@@ -384,9 +409,6 @@ export function SubscribeClient({
                 onClick={() => void checkOrder(orderId)}
               >
                 Tentar de novo
-              </Button>
-              <Button variant="outline" onClick={restart}>
-                Começar um pedido novo
               </Button>
             </div>
           </>

@@ -691,3 +691,38 @@ RED2/2 reproduziu a associação indevida do aceite anterior aos novos termos/pr
 agora se liga ao quoteId mostrado e é retirada ao começar nova cotação. Sem nova confirmação,
 nenhum pedido é enviado. BFF/UI18 testes/131 verificações verdes; transporte de teste simulado,
 sem cartão, Pix ou cobrança reais.
+
+
+## FAM-53 — checkout aceita o aceite de cada criança extra
+
+A composição da cotação individual51 com a tela nova deixou o request limitado a dois aceites.
+RED2/2 no BFF confirmou400 para base+2/3 extras, sem chegar ao pedido. O limite agora acompanha
+1+FAMILY_EXTRA_PROFILES_MAX, mantendo uma aceitação por componente e a conferência nativa da
+cotação, sem agrupar extras. A resposta do pedido já admitia esses componentes; não foi alterada.
+
+## FAM-54 — acompanhamento recupera falhas temporárias
+
+Depois de uma consulta bem-sucedida, um503 deixava o estado antigo visível e interrompia o
+polling, sem mostrar o erro. RED reproduzido. Cada consulta concluída agora agenda a próxima
+quando o pedido ainda pode mudar, inclusive depois de falhas repetidas. A tela informa a falha
+e identifica os dados da última confirmação. Falha da primeira consulta não oferece novo pedido
+como solução para resultado desconhecido. Não se inventa pagamento confirmado por timeout.
+
+## FAM-55 — pagador/cartão e ACK tardio ficam presos ao adulto que iniciou
+
+RED confirmou que trocar viewerId conservava o pagador anterior e que um ACK recebido após
+unmount alterava a URL para o pedido da conta antiga. O estado da tela é recriado pela identidade
+da conta; operações assíncronas não apresentam resultados nem mudam URL depois de desmontar.
+O servidor mantém x-sz-viewer e a fonte atual49. Isso não tenta cancelar um pagamento já aceito.
+
+Composição53–55:23 testes/304 verificações BFF/UI verdes. Transporte simulado; não é prova da Efí.
+Revisão51 independente não encontrou novo defeito no recorte financeiro (somente leitura). Root
+repetiu Catalog4/27 e Funnel3/37 em bancos locais GUID, inclusive extras iniciais+coterminais.
+
+## FAM-56 — cadastro novo precisa preparar a família antes de cotar
+
+Revisão da nova entrada429a51ee5: register/login e boas-vindas não criam família, enquanto a
+cotação exige família ativa com manage_billing. Sem o passo explícito, a nova conta fica presa
+no409. Correção em andamento: ausência comprovada permite preparar a família pelo writer Auth
+já existente; GET/SSR não cria família e indisponibilidade/ambiguidade não significam ausência.
+Nenhuma flexibilização da autoridade de compra foi aprovada.

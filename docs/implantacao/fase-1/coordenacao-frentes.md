@@ -2684,3 +2684,17 @@ mais testes. A coordenação detém account-http.ts, a interface e integração 
 atual precisa alcançar o commit do aceite durável; execução posterior é do pedido exato aceito.
 Não publicar novos lotes de checkout nesses arquivos enquanto essa reserva estiver ativa.
 Nenhum pagamento, estorno, e-mail real, produção ou variável foi alterado nesta revisão.
+
+
+## 04/12 — revisão da entrada pública429a51ee5
+
+Remoto429a51ee5 preservado no merge2bc7a. Coordenação corrigiu FAM53 (request dos aceites),
+FAM54 (retomada do polling e falha visível) e FAM55 (isolamento do estado/ACK entre adultos),
+com23/304 BFF/UI verdes e REDs registrados. A frente de aprendizagem reserva FAM56: novo setup
+explícito de família e hunk da página /conta/assinar, sem editar SubscribeClient ou serviço
+financeiro reservado à identidade. O writer continua POST /auth/families, com sessão atual,
+requestId estável e nenhum efeito em GET. Família existente/pendente/ambígua não vira ausência.
+
+CI remoto eb66/47446892860 teve typecheck-1, typecheck-3 e ci obrigatório já reprovados. Só então
+foi cancelado o restante, para liberar a fila; defeitos de tipos são os dois já corrigidos pela
+coordenação. O CI saudável/pending429a não foi cancelado. Ainda falta requalificar o SHA composto.

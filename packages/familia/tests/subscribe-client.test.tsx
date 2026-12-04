@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SubscribeClient } from '../src/components/familia/account/subscribe/subscribe-client'
 import { EMPTY_PAYER } from '../src/lib/family-subscribe'
 import {
@@ -20,7 +20,7 @@ const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; viewer: string | null; body: unknown }
 let calls: Call[] = []
 
-function install(routes: Record<string, (body: unknown) => Response>) {
+function install(routes: Record<string, (body: unknown) => Response | Promise<Response>>) {
   calls = []
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -267,6 +267,61 @@ describe('a tela de assinar o pacote', () => {
       expect((posts('/pedido')[0]?.body as { quoteId: string }).quoteId).toBe(
         'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
       )
+    })
+  }
+
+  test('FAM54: uma falha temporária no acompanhamento fica visível e a consulta se recupera', async () => {
+    let reads = 0
+    install({
+      '/assinatura/estado': () => {
+        reads++
+        return reads === 2
+          ? Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+          : Response.json(orderView())
+      },
+    })
+    renderClient({ initialOrderId: orderId })
+    await screen.findByText('Falta pagar o Pix')
+    await waitFor(() => expect(reads).toBe(2), { timeout: 7000 })
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    await waitFor(() => expect(reads).toBeGreaterThanOrEqual(3), { timeout: 7000 })
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
+  }, 18000)
+
+  for (const kind of ['viewer', 'unmount'] as const) {
+    test(`FAM55: dados e resposta do adulto anterior não atravessam ${kind}`, async () => {
+      let finishOrder: ((response: Response) => void) | undefined
+      install({
+        '/assinatura/cotacao': () => Response.json(quoteView()),
+        '/assinatura/pedido': () =>
+          new Promise<Response>((resolve) => {
+            finishOrder = resolve
+          }),
+      })
+      const view = renderClient()
+      await screen.findByText('Pacote da família por 12 meses')
+      fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+      fillPayer()
+      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+      await waitFor(() => expect(posts('/pedido')).toHaveLength(1))
+      if (kind === 'viewer') {
+        view.rerender(
+          <SubscribeClient
+            viewerId="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+            initialPlan="anual"
+            initialOrderId={null}
+            initialPayer={EMPTY_PAYER}
+          />,
+        )
+        await screen.findByText('Pacote da família por 12 meses')
+        expect((screen.getByLabelText('Nome completo') as HTMLInputElement).value).toBe('')
+      } else view.unmount()
+      await act(async () => {
+        finishOrder?.(Response.json(orderView()))
+      })
+      expect(window.location.search).toBe('')
+      expect(screen.queryByText('Falta pagar o Pix')).toBeNull()
     })
   }
 
