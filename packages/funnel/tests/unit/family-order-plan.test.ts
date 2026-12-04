@@ -56,6 +56,66 @@ function edited(
 const empty = { fundings: [], charges: [], cycles: [], operations: [] }
 
 describe('P1-05: regras do pedido familiar', () => {
+  test('FAM-25: base e extras têm calendário único; biblioteca conserva seu financiamento', () => {
+    const { snapshot } = build([ANNUAL_PLAN, ANNUAL_EXTRA, ANNUAL_LIBRARY])
+    const [base, extra, library] = snapshot.components
+    if (!base || !extra || !library) throw new Error('Grupo familiar de teste incompleto')
+    const later = new Date(PAID.getTime() + 2 * 86400000)
+    const components = [
+      funded(base.id),
+      { ...funded(extra.id), fundedAt: later },
+      funded(library.id),
+    ]
+    const planned = planOperations({ snapshot, ...empty, components })
+    expect(planned.reviews).toEqual([])
+    const baseOp = planned.operations.find((item) => item.componentId === base.id)
+    const extraOp = planned.operations.find((item) => item.componentId === extra.id)
+    expect(baseOp?.fundedAt).toEqual(later)
+    expect(baseOp?.period?.startsAt).toBe(later.toISOString())
+    expect(extraOp?.period).toEqual(baseOp?.period)
+    expect(
+      planned.operations.find((item) => item.componentId === library.id)?.period?.startsAt,
+    ).toBe(PAID.toISOString())
+    const pending = planOperations({
+      snapshot,
+      ...empty,
+      components: [
+        funded(base.id),
+        { ...funded(extra.id), fundingState: 'pending', fundedAt: null },
+        funded(library.id),
+      ],
+    })
+    expect(pending.operations.map((item) => item.componentId)).toEqual([library.id])
+  })
+
+  test('FAM-25: operação já aceita, até sem ACK, não muda por conciliação posterior', () => {
+    const { snapshot } = build([ANNUAL_PLAN, ANNUAL_EXTRA])
+    const [base, extra] = snapshot.components
+    if (!base || !extra) throw new Error('Grupo familiar de teste incompleto')
+    const original = planOperations({
+      snapshot,
+      ...empty,
+      components: [funded(base.id), funded(extra.id)],
+    }).operations.find((item) => item.componentId === base.id)
+    if (!original) throw new Error('Operação-base de teste ausente')
+    for (const state of ['pending', 'running', 'completed', 'needs_review'] as const) {
+      const operation = { ...original, state },
+        before = JSON.stringify(operation)
+      const plan = planOperations({
+        snapshot,
+        ...empty,
+        components: [
+          funded(base.id),
+          { ...funded(extra.id), fundedAt: new Date(PAID.getTime() + 86400000) },
+        ],
+        operations: [operation],
+      })
+      expect(plan.operations).toEqual([])
+      expect(plan.reviews.map((item) => item.componentId)).toEqual([extra.id])
+      expect(JSON.stringify(operation)).toBe(before)
+    }
+  })
+
   test('proposta Família: criança extra numa base vigente é cobrança única que termina com a base', () => {
     const original = familyQuote([MONTHLY_EXTRA])
     const component = original.components[0],

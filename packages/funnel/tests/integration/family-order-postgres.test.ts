@@ -1782,6 +1782,16 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const after = await ctx.store.detail(order.orderId)
       expect(after?.order.creditState).toBe('applied')
       expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const base = after?.order.snapshot.components.find(
+        (item) => item.delivery.kind === 'resource_access',
+      )
+      const extra = after?.order.snapshot.components.find(
+        (item) => item.delivery.kind === 'family_profile_extension',
+      )
+      if (!base || !extra || !after) throw new Error('Base ou extra ausentes na prova')
+      expect(after.operations.find((item) => item.componentId === extra.id)?.period).toEqual(
+        after.operations.find((item) => item.componentId === base.id)?.period,
+      )
     }, 60_000)
 
     test('crédito do curso fora da base de 12 meses é recusado (biblioteca avulsa)', async () => {

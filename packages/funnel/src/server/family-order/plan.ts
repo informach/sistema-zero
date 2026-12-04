@@ -3,9 +3,10 @@ import {
   type FamilyOrderState,
   type FulfillmentOperationState,
 } from '@sistemazero/core/commerce/family-order'
-import type {
-  PurchasedOfferComponent,
-  PurchasedOfferSnapshotV2,
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferComponent,
+  type PurchasedOfferSnapshotV2,
 } from '@sistemazero/core/family-commerce'
 
 /**
@@ -66,6 +67,54 @@ function periodOf(
   }
 }
 
+type GroupFunding = Readonly<{ kind: 'ready'; at: Date }> | Readonly<{ kind: 'waiting' | 'review' }>
+
+/** Uma base e as extras da mesma compra têm um calendário, não um por aviso financeiro. */
+function calendarFamilyFunding(
+  components: readonly PurchasedOfferComponent[],
+  rows: ReadonlyMap<string, Component>,
+  operations: readonly Operation[],
+): ReadonlyMap<string, GroupFunding> {
+  const result = new Map<string, GroupFunding>()
+  for (const base of components) {
+    if (
+      !isFamilyBaseDelivery(base.delivery) ||
+      base.duration.kind !== 'calendar_months' ||
+      base.acquisition.kind !== 'new_license'
+    )
+      continue
+    const months = base.duration.months
+    const extras = components.filter(
+      (item) =>
+        item.delivery.kind === 'family_profile_extension' &&
+        item.delivery.parent.kind === 'purchase_component' &&
+        item.delivery.parent.componentId === base.id &&
+        item.duration.kind === 'calendar_months' &&
+        item.duration.months === months &&
+        item.acquisition.kind === 'new_license',
+    )
+    if (!extras.length) continue
+    const group = [base, ...extras]
+    const facts = group.map((item) => rows.get(item.id))
+    let state: GroupFunding = { kind: 'waiting' }
+    if (facts.every((row) => row?.fundingState === 'funded' && row.fundedAt && !row.reviewReason)) {
+      const at = new Date(Math.max(...facts.map((row) => row?.fundedAt?.getTime() ?? NaN)))
+      const expected = periodOf(base, at, null)
+      const existing = operations.filter((op) => group.some((item) => item.id === op.componentId))
+      // Um ACK pode ter se perdido: nem operação pendente autoriza mover vigência já aceita.
+      state =
+        expected &&
+        existing.every(
+          (op) => op.period?.startsAt === expected.startsAt && op.period.endsAt === expected.endsAt,
+        )
+          ? { kind: 'ready', at }
+          : { kind: 'review' }
+    }
+    for (const item of group) result.set(item.id, state)
+  }
+  return result
+}
+
 /** Operações que faltam para o que já foi pago. Geração só é consumida com vigência conhecida. */
 export function planOperations(
   input: Readonly<{
@@ -78,6 +127,7 @@ export function planOperations(
   }>,
 ): OperationPlan {
   const rows = new Map(input.components.map((row) => [row.componentId, row]))
+  const familyFunding = calendarFamilyFunding(input.snapshot.components, rows, input.operations)
   const operations: PlannedOperation[] = []
   const reviews: { componentId: string; reason: string }[] = []
   for (const component of input.snapshot.components) {
@@ -104,7 +154,18 @@ export function planOperations(
     const own = input.operations.filter((item) => item.componentId === component.id)
     if (component.duration.kind !== 'billing_cycle') {
       if (own.length) continue
-      const period = periodOf(component, row.fundedAt, null)
+      const group = familyFunding.get(component.id)
+      if (group?.kind === 'waiting') continue
+      if (group?.kind === 'review') {
+        reviews.push({
+          componentId: component.id,
+          reason:
+            'O calendário da base e das crianças extras precisa de conferência; o período já aceito foi preservado.',
+        })
+        continue
+      }
+      const fundedAt = group?.kind === 'ready' ? group.at : row.fundedAt
+      const period = periodOf(component, fundedAt, null)
       // Oficina não abre licença por período (P1-16). Para o resto, sem vigência não há entrega.
       if (!period && component.duration.kind !== 'workshop_occurrences') {
         reviews.push({
@@ -116,7 +177,7 @@ export function planOperations(
       operations.push({
         componentId: component.id,
         generation: 1,
-        fundedAt: row.fundedAt,
+        fundedAt,
         period,
         cyclePaymentId: null,
       })
