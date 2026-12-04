@@ -1,8 +1,15 @@
-import type { StudioPublicationProvenanceReply } from '@sistemazero/core/multiplayer'
+import type {
+  NativeStudioPublicationProvenanceReply,
+  StudioPublicationProvenanceReply,
+} from '@sistemazero/core/multiplayer'
 import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Thread } from '../thread/thread'
 
 export interface StudioPublicationProofRepository {
+  readNativeProvenance(
+    publicationId: string,
+    audience: 'kids' | 'adult',
+  ): Promise<NativeStudioPublicationProvenanceReply>
   readProvenance(
     publicationId: string,
     audience: 'kids' | 'adult',

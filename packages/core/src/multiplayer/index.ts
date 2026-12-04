@@ -48,6 +48,16 @@ export {
 } from './hosting-source-change'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
 export type {
+  NativeStudioPublicationProvenance,
+  NativeStudioPublicationProvenanceReply,
+  PublicationAuthorOrigin,
+} from './publication-author-origin'
+export {
+  NativeStudioPublicationProvenanceReplySchema,
+  NativeStudioPublicationProvenanceSchema,
+  PublicationAuthorOriginSchema,
+} from './publication-author-origin'
+export type {
   PublicationBinding,
   PublicationBindingCandidate,
   PublicationSpace,
@@ -59,6 +69,7 @@ export {
   studioPublicationOwnerMaterial,
 } from './publication-binding'
 export type {
+  NativePublicationBindingEvidenceV2,
   PublicationBindingEvidenceV2,
   PublicationBindingRead,
   PublicationBindingV2,
@@ -66,6 +77,7 @@ export type {
   StoredPublicationBindingV2,
 } from './publication-binding-v2'
 export {
+  NativePublicationBindingEvidenceV2Schema,
   PublicationBindingEvidenceV2Schema,
   PublicationBindingReadSchema,
   PublicationBindingV2Schema,

@@ -3,14 +3,17 @@ import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { migrateAuthDatabase } from '../../scripts/migrate'
+import { ReadLearningEventDeliveryLifecycleService } from '../../src/application/internal/read-learning-event-delivery-lifecycle.service'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleLearningEventDeliveryLifecycleRepository } from '../../src/infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { profiles } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { learningEventDeliveryLifecycleRoutes } from '../../src/interfaces/http/routes/learning-event-delivery-lifecycle.routes'
 import { profileOwnershipRoutes } from '../../src/interfaces/http/routes/profile-ownership.routes'
 
 /** Auth's actual ownership route and SQL repositories. No token/profile authorization is mocked. */
@@ -56,13 +59,25 @@ export async function createStudioOwnershipRig() {
       if (stopServer) throw new Error('O nó de identidade já está rodando.')
       const token = randomUUID() + randomUUID(),
         logger = createLogger({ level: 'error' })
-      const app = new Elysia({ prefix: '/auth/internal' })
+      const app = new Elysia()
         .onError({ as: 'global' }, ({ code, error, set }) => {
           const failure = buildErrorResponse({ code, error, logger })
           set.status = failure.status
           return failure.body
         })
-        .use(profileOwnershipRoutes({ users, profiles: profileRepository, internalToken: token }))
+        .use(
+          new Elysia({ prefix: '/auth/internal' }).use(
+            profileOwnershipRoutes({ users, profiles: profileRepository, internalToken: token }),
+          ),
+        )
+        .use(
+          learningEventDeliveryLifecycleRoutes({
+            service: new ReadLearningEventDeliveryLifecycleService(
+              new DrizzleLearningEventDeliveryLifecycleRepository(connection.db, () => new Date()),
+            ),
+            internalToken: token,
+          }),
+        )
       app.listen({ port: 0, hostname: '127.0.0.1' })
       if (!app.server) throw new Error('O nó Auth não iniciou.')
       stopServer = async () => {

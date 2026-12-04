@@ -44,6 +44,18 @@ export function internalRoutes(deps: InternalRoutesDeps) {
   return new Elysia({ prefix: '/hub/internal' })
     .onTransform(verify)
     .post(
+      '/studio-publication-native-provenance',
+      async ({ body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.publicationProofs) {
+          set.status = 503
+          return { error: { code: 'SERVICE_UNAVAILABLE' } }
+        }
+        return deps.publicationProofs.readNativeProvenance(body.publicationId, body.audience)
+      },
+      { body: StudioPublicationProvenanceBody },
+    )
+    .post(
       '/studio-publication-provenance',
       async ({ body, set }) => {
         set.headers['cache-control'] = 'private, no-store'

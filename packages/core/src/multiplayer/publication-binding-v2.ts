@@ -2,6 +2,10 @@ import { z } from 'zod'
 import { canonicalJson, sha256Hex } from '../creations/content-fingerprint'
 import { IdentityUuidSchema } from '../identity'
 import { LearningSubjectSchema } from '../learning-identity/learning-subject'
+import {
+  NativeStudioPublicationProvenanceSchema,
+  PublicationAuthorOriginSchema,
+} from './publication-author-origin'
 import { PublicationBindingSchema } from './publication-binding'
 import { StudioPublicationProvenanceSchema } from './publication-provenance'
 
@@ -43,6 +47,8 @@ export const PublicationBindingEvidenceV2Schema = z
     version: z.literal(2),
     author: LearningSubjectSchema,
     proof: StudioPublicationProvenanceSchema,
+    origin: PublicationAuthorOriginSchema.optional(),
+    subjectGenerationCreatedAt: z.iso.datetime({ precision: 6 }).optional(),
     artifact: z.strictObject({
       publicationId: IdentityUuidSchema,
       revision: sha256,
@@ -52,6 +58,31 @@ export const PublicationBindingEvidenceV2Schema = z
     }),
   })
   .superRefine((value, ctx) => {
+    if (
+      value.subjectGenerationCreatedAt &&
+      (!value.origin ||
+        value.subjectGenerationCreatedAt > value.origin.acceptedAt ||
+        (value.author.kind === 'learner_profile' &&
+          value.subjectGenerationCreatedAt !== value.origin.learnerProfileCreatedAt))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['subjectGenerationCreatedAt'],
+        message: 'Geração divergente da origem aceita.',
+      })
+    if (
+      value.origin &&
+      !NativeStudioPublicationProvenanceSchema.safeParse({
+        version: 2,
+        publication: value.proof,
+        origin: value.origin,
+      }).success
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['origin'],
+        message: 'Origem divergente da publicação.',
+      })
     const expectedIdentity = value.author.kind === 'adult_account' ? 'account' : 'profile'
     const expectedId =
       value.author.kind === 'adult_account' ? value.author.accountId : value.author.profileId
@@ -71,6 +102,15 @@ export const PublicationBindingEvidenceV2Schema = z
       })
   })
 export type PublicationBindingEvidenceV2 = z.infer<typeof PublicationBindingEvidenceV2Schema>
+/** New writers require a recorded native origin; structural legacy evidence cannot supply it. */
+export const NativePublicationBindingEvidenceV2Schema =
+  PublicationBindingEvidenceV2Schema.safeExtend({
+    origin: PublicationAuthorOriginSchema,
+    subjectGenerationCreatedAt: z.iso.datetime({ precision: 6 }),
+  })
+export type NativePublicationBindingEvidenceV2 = z.infer<
+  typeof NativePublicationBindingEvidenceV2Schema
+>
 
 /** A correlated receipt still needs its digest checked and current authorization resolved. */
 export const StoredPublicationBindingV2Schema = z

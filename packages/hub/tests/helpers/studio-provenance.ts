@@ -2,10 +2,12 @@ import { createHash, randomUUID } from 'node:crypto'
 import { createServer } from 'node:net'
 import { resolve } from 'node:path'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { LearningShowcaseSourceSchema } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { createApplication } from '../../src/composition-root'
+import type { LearningPublicationAuthority } from '../../src/domain/showcase/learning-publication-authority'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { channels, spaces } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -51,7 +53,15 @@ export async function createHubProvenanceRig() {
     ...connection,
     proofs,
     async publishFixture(
-      options: { identityKind?: 'profile' | 'account' | null; audience?: 'kids' | 'adult' } = {},
+      options: {
+        identityKind?: 'profile' | 'account' | null
+        audience?: 'kids' | 'adult'
+        native?: boolean
+        profileCreatedAt?: string
+        actingAccountId?: string
+        authorId?: string
+        accountId?: string
+      } = {},
     ) {
       const audience = options.audience ?? 'kids',
         now = new Date(),
@@ -72,8 +82,11 @@ export async function createHubProvenanceRig() {
       if (!space || space.audience !== audience || space.status !== 'active' || space.institutionId)
         throw new Error('A parede sintética possui outro escopo.')
       const channelId = randomUUID(),
-        authorId = randomUUID(),
-        accountId = options.identityKind === 'account' ? authorId : randomUUID()
+        authorId = options.authorId ?? randomUUID(),
+        accountId =
+          options.identityKind === 'account' ? authorId : (options.accountId ?? randomUUID())
+      if (options.identityKind === 'account' && options.accountId && options.accountId !== authorId)
+        throw new Error('A conta autora da fixture precisa ser explícita e consistente.')
       await connection.db.insert(channels).values({
         id: channelId,
         spaceId: space.id,
@@ -82,7 +95,62 @@ export async function createHubProvenanceRig() {
         createdAt: now,
         updatedAt: now,
       })
+      // Members' authority is a declared fixture here; this proves Hub persistence, not consent.
+      const observed = new Date().toISOString()
+      const adult = options.identityKind === 'account'
+      const authority: LearningPublicationAuthority | undefined = options.native
+        ? {
+            transportStartedAt: observed,
+            receivedAt: observed,
+            observedAt: observed,
+            closed: false,
+            source: LearningShowcaseSourceSchema.parse({
+              request: {
+                actor: adult
+                  ? {
+                      kind: 'adult_account',
+                      accountId,
+                      sessionId: randomUUID(),
+                      sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
+                    }
+                  : {
+                      kind: 'learner_profile',
+                      actor: {
+                        userId: options.actingAccountId ?? accountId,
+                        profileId: authorId,
+                        sessionId: randomUUID(),
+                      },
+                      sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
+                    },
+                lessonId: randomUUID(),
+                blockId: randomUUID(),
+              },
+              identity: adult
+                ? { kind: 'adult_account', accountId }
+                : {
+                    kind: 'learner_profile',
+                    profileId: authorId,
+                    creatorAccountSnapshotId: accountId,
+                  },
+              learnerProfileCreatedAt: adult
+                ? null
+                : (options.profileCreatedAt ?? '2026-01-01T00:00:00.000001Z'),
+              checkedAt: observed,
+              validUntil: new Date(Date.parse(observed) + 2000).toISOString(),
+              payload: {
+                eligible: true,
+                title: 'Projeto sintético',
+                summary: 'Descrição sintética',
+                defaultCoverUrl: null,
+                chain: null,
+                courseId: randomUUID(),
+                audience,
+              },
+            }),
+          }
+        : undefined
       const input = {
+        learningAuthority: authority,
         id: randomUUID(),
         scopeKey: createHash('sha256').update(randomUUID()).digest('hex'),
         idempotencyKey: randomUUID(),
@@ -91,7 +159,13 @@ export async function createHubProvenanceRig() {
         authorIdentity:
           options.identityKind === null ? undefined : (options.identityKind ?? 'profile'),
         audience,
-        context: JSON.stringify({ kind: 'free', audience }),
+        context: authority
+          ? JSON.stringify({
+              kind: 'lesson',
+              lessonId: authority.source.request.lessonId,
+              blockId: authority.source.request.blockId,
+            })
+          : JSON.stringify({ kind: 'free', audience }),
         semanticHash: 'a'.repeat(64),
         snapshotHash: 'b'.repeat(64),
         now,
@@ -99,6 +173,7 @@ export async function createHubProvenanceRig() {
       const reserved = await repository.prepareStudioPublication(input)
       if (reserved.state !== 'reserved') throw new Error('A fixture precisa de uma reserva nova.')
       const { thread } = await repository.finalizeStudioPublication(reserved.reservationId, input, {
+        learningAuthority: authority,
         id: randomUUID(),
         channelId,
         authorId,
@@ -112,6 +187,9 @@ export async function createHubProvenanceRig() {
         playId: reserved.playId,
         idempotencyKey: input.idempotencyKey,
         now,
+        coursePublication: authority
+          ? { userId: authorId, accountId, courseId: authority.source.payload.courseId, audience }
+          : undefined,
       })
       return {
         publicationId: reserved.playId,

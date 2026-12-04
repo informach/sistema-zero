@@ -5,6 +5,7 @@ export type OwnershipFailure =
   | 'source-unresolved'
   | 'account-identity'
   | 'profile-unverified'
+  | 'subject-unverified'
   | 'revision-unverified'
   | 'binding-conflict'
 export class PublicationOwnershipUnresolvedError extends DomainError {
