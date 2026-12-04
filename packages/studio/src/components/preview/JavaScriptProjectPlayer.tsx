@@ -3,9 +3,9 @@ import { studioProPublicationUrl } from '@sistemazero/core/studio/pro-publicatio
 import type { CSSProperties, JSX, Ref } from 'react'
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react'
 import type { Project } from '#core'
-import { renderProjectToPreviewDocAsync } from '#preview'
 import { useProGameStorage } from '../../modes/pro/useProGameStorage'
 import type { PreviewSecurityProfile } from '../../preview/csp'
+import { renderProjectToPreviewDocAsync } from '../../preview/renderProject'
 import { type StudioPlayerOriginAdapter, validateIsolatedPreviewUrl } from './playerOriginAdapter'
 
 export type { StudioPlayerOriginAdapter, StudioPlayerOriginRequest } from './playerOriginAdapter'
