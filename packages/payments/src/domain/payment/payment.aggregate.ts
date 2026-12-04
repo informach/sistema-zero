@@ -815,6 +815,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (
       this.state.status !== 'PAID' ||
       (refund && refund.state !== 'REJECTED') ||
+      partialRefundCommittedCents(this.partialRefunds) > 0n ||
       (course && course.state !== 'RELEASED') ||
       input.sourcePaymentId !== this.id ||
       input.consumerId !== this.consumerId
@@ -1051,7 +1052,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (
       input.consumerId !== this.consumerId ||
       this.state.status !== 'PAID' ||
-      (refund && refund.state !== 'REJECTED')
+      (refund && refund.state !== 'REJECTED') ||
+      partialRefundCommittedCents(this.partialRefunds) > 0n
     )
       throw new CourseCreditNotEligibleError(
         'O pagamento do curso não está liquidado, está em estorno ou é de outra origem.',

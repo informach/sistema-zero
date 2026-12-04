@@ -413,3 +413,21 @@ a autenticação HTTP e o transporte TCP do Payments são reais. Nenhuma cobran�
 
 Remoto0a00874a5 incorporado emc6f682457: saída antecipada e devolução parcial por componente,
 Funnel0036. Está sob revisão; o merge não é aceite da função nem da implantação.
+
+## FAM-29 — devolução parcial também invalida a oferta de crédito do curso
+
+A nova devolução parcial mantém o pagamento PAID. RED mostrou que o leitor ainda oferecia o
+valor integral desse curso como crédito e o agregado permitia reservá-lo. Fatos e reserva agora
+consideram devoluções parciais executando, pendentes, incertas ou liquidadas; só REJECTED é
+recusa comprovada. A primeira cobrança repete essa conferência. A reserva antiga de troca de
+plano também não pode reutilizar dinheiro comprometido numa devolução parcial. Nenhum PAID ou
+valor histórico foi reescrito. Testes exercitam os cinco estados pelo domínio real persistido.
+
+## FAM-30 — disputa da chave de devolução não aceita outro comando
+
+Dois pedidos concorrentes com a mesma chave e valores diferentes recebiam sucesso depois de
+um perder o CAS: a retomada consultava a chave vencedora sem comparar o comando. RED confirmado,
+sem devolução dupla alegada. A conciliação agora verifica valor e motivo, inclusive após perder
+o CAS. Mesmo comando conserva idempotência; comando divergente recebe conflito. Provas conjuntas
+FAM29/30:57 testes/313 verificações em quatro arquivos, sem falhas; dois REDs antes dos ajustes.
+O banco/provedor dessa prova são dublês declarados; nenhum pagamento ou estorno real.

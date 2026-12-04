@@ -12,6 +12,10 @@
 - A primeira cobrança com crédito usa o consumidor FINANCEIRO autenticado (inclusive Gateway
   re-assinante), não o nome lógico `funnel`. Ownership/exato pedido/charge/key/valor/prazo vêm
   da reserva iniciada. O Gateway continua limitando as rotas do crédito ao Funnel na borda.
+- Devoluções parciais não recusadas impedem oferecer/reservar crédito integral do curso ou
+  troca de plano. PAID sozinho não comprova dinheiro disponível. Rechecagens mantêm a cerca.
+- Retomada da devolução parcial compara valor E motivo mesmo após perder CAS; chave do
+  vencedor não autoriza outro comando. Repetição exata consulta, nunca reenvia o PUT.
 - O histórico interno de compras expõe `hasFamilyBase` factual sem offerId fiscal genérico.
   Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
 - Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
