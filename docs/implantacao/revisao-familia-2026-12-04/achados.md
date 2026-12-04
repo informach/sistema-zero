@@ -474,10 +474,13 @@ com schema/hash conferidos; não foi alegado um checkout/Efí real. Sem DDL ou d
 
 A revisão independente da entrega anual confirmou: headers de um JWT ainda vivo substituíam a
 consulta ao papel/SID atual; o prefixo de100 fontes históricas podia esconder uma extra vigente;
-a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção em
-andamento na frente de identidade/Members. A retomada exige intenção durável autorizada, não
+a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção integrada bc4cecd17 e71f8ae5c6 na frente de identidade/Members. A retomada exige intenção durável autorizada, não
 remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0038 reservada para o
-recibo fechado do aceite. Ainda não qualificadas ou aceitas essas três correções.
+recibo fechado do aceite. A coordenação repetiu a prova real Auth/Gateway/Funnel/Members
+em3bancos GUID:1/48 verde; também9/77 PG do Funnel e23/97 contratos/relógio. O encerramento
+Members passou5/26, incluindo rollback dos grants e do ledger. Catálogo/Payments são dublês
+declarados, nenhum estorno ou mensagem real. A primeira chamada retorna intenção requested
+durável; o worker executa depois, sem manter sessão humana/RPC financeiro dentro da trava.
 
 ## FAM-36 — compra e saída da mesma família precisam compartilhar a cerca
 
@@ -485,8 +488,9 @@ RED PG confirmou nova compra aceita enquanto uma saída aguardava confirmação 
 agora recusa esse estado antes de criar pedido, reservar crédito ou cobrar; replay conhecido fica
 preservado. O witness familiar inclui também as versões das saídas. Prova inicial1/6 verde cobre
 saída existente antes da leitura e surgindo durante o claim da cotação, sem cobrança extra.
-O sentido inverso (begin da saída sob a mesma trava e witness antes da leitura) será integrado
-com a frente33–35; não declarar a corrida inteira resolvida apenas por esta primeira cerca.
+O sentido inverso foi integrado com33–35: begin usa a mesma trava familiar e compara o witness
+capturado antes dos fatos/aceite. A prova9/77 do Funnel inclui as duas direções; pendências e
+renovações concorrentes não atravessam a cerca, e replays conhecidos continuam idempotentes.
 
 ## Regressões encontradas pelo CI — composição do acervo e do aceite
 
@@ -588,3 +592,47 @@ RED reproduzido com estado leaving já persistido; GREEN3/22 PG e27/127 contrato
 só existe no trigger temporário do banco GUID de teste, retirado no finally; não foi introduzido
 atraso ou timer de permissão na plataforma. Copy REVIEW também deixou de pressupor “nenhuma
 mudança”: a equipe confere o resultado, que pode estar incerto no provedor.
+
+
+## FAM-38 — atribuição de estorno e ajuste do bônus da primeira base
+
+Bloco1 integrado2e6de0973: a cobrança PIX única guarda a alocação imutável do caixa por componente;
+o Payments resolve papel/valor/hash da fonte, sem confiar no motivo ou num papel enviado pela tela.
+Recibos novos são V2 qualificados; V1 não recebe atribuição inventada. Guard0042 protege o mapa e
+o histórico contra escritores antigos. Eventos próprios de parciais usam o ID do outbox, sem
+simular estorno integral e sem perder a segunda parcial/transição. Fonte privada factual é mínima,
+completa, com orçamento original e consumidor financeiro distinto do chamador. Revisão independente
+somente leitura não confirmou novo defeito. Root repetiu14/98 SQL(composto com41) e12/55 contratos.
+O novo guard impede gravar fixtures corrompidas; o teste41 agora semeia APENAS legado inválido no
+GUID com trigger temporariamente suspenso e restaurado ANTES das leituras reais. Produção mantém
+sempre o guard. Bloco2 Referrals/ledger/visão de conciliação ainda em implementação: NÃO aceitar38
+integral nem abrir venda/pagamento do bônus só com este primeiro bloco.
+
+## FAM-47 — janela temporal não se reabre com ajuste do relógio civil
+
+Revisão independente: os três contextos novos da saída anual mediam apenas Date e podiam reabrir
+após uma falha temporal. RED0/7 confirmou extensão/reabertura. Integração71f8ae5c6 mede tempo
+monotônico desde antes do RPC, combina com o prazo civil original e fecha permanentemente após
+expiração/retrocesso. Não há relógio público novo, lease rearmável ou takeover. Prova23/97 de
+contratos e9/77 PG do Funnel verdes. Na integração também se reproduziu a expiração durante
+constraint diferido: resposta503 após COMMIT não revertia fontes/aceite. As verificações diferidas
+agora rodam antes da guarda final, sob orçamento e rollback; Members5/26 inclui before+deferred,
+com grants/períodos/recibos intactos na recusa. O trigger de falha só existe no banco descartável.
+
+## FAM-48 — falha nos inscritos não pode confirmar publicação do pagamento
+
+O handler antigo enfileirava o dono e engolia erro da busca dos demais inscritos; o outbox era
+confirmado sem chegar a Referrals/Fiscal. Isso também atinge as aquisições e devoluções integrais
+da proposta. RED0/2 reproduzido. Agora o erro mantém a mensagem publicável; a entrega já criada
+ao dono é deduplicada quando a busca volta, e cada inscrito recebe uma única entrega. O handler
+novo das parciais foi preservado. Prova4/11 verde, serviço/publisher reais sobre repositórios
+simulados, sem fornecedor financeiro ou mensagem real.
+
+## Limite de ativação — conciliação fiscal das devoluções parciais
+
+O Fiscal atual consome paid/refunded; estorno parcial permanece PAID e não deve ser enviado como
+refunded integral para cancelar toda a nota. A devolução financeira não representa cancelamento
+ou correção da NFS-e. O roteiro de abertura precisa definir a conciliação fiscal por pagamento,
+com orientação contábil e responsável, antes de habilitar a saída comercial. Esta revisão não
+inventou norma fiscal, transferência, nota substituta ou emissão real. Domínio, oferta vendável,
+conciliação de provedor e aceites humanos mantêm os gates próprios da proposta.

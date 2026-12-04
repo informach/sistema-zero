@@ -103,16 +103,19 @@ describe.skipIf(!base)('FAM33/35/36B: autoridade atual e intenção durável', (
         gatewayUrl: 'http://placeholder.invalid',
         hmacSecret: SECRET,
         clock: () => new Date(),
-        fetchImpl: async (input, init) => {
-          const target = new URL(String(input))
-          return fetch(new URL(target.pathname, gatewayUrl), {
-            ...init,
-            headers: {
-              ...Object.fromEntries(new Headers(init?.headers)),
-              'x-forwarded-for': '203.0.113.7',
-            },
-          })
-        },
+        fetchImpl: Object.assign(
+          async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+            const target = new URL(String(input))
+            return fetch(new URL(target.pathname, gatewayUrl), {
+              ...init,
+              headers: {
+                ...Object.fromEntries(new Headers(init?.headers)),
+                'x-forwarded-for': '203.0.113.7',
+              },
+            })
+          },
+          { preconnect: fetch.preconnect },
+        ),
       })
     const fulfillment = new FulfillPurchasedComponentsService({
       purchases,
@@ -193,14 +196,17 @@ describe.skipIf(!base)('FAM33/35/36B: autoridade atual e intenção durável', (
       baseUrl: gatewayUrl,
       consumerId: 'funnel',
       hmacSecret: SECRET,
-      fetchImpl: (input, init) =>
-        fetch(input, {
-          ...init,
-          headers: {
-            ...Object.fromEntries(new Headers(init?.headers)),
-            'x-forwarded-for': '203.0.113.7',
-          },
-        }),
+      fetchImpl: Object.assign(
+        (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) =>
+          fetch(input, {
+            ...init,
+            headers: {
+              ...Object.fromEntries(new Headers(init?.headers)),
+              'x-forwarded-for': '203.0.113.7',
+            },
+          }),
+        { preconnect: fetch.preconnect },
+      ),
     })
     authority = gatewayEarlyExitHumanAuthority(clientGateway)
     const delivery = gatewayMembersDelivery(clientGateway),

@@ -2652,3 +2652,16 @@ Push composto fd284e302 publicado na staging; CI47439812645 e gates específicos
 CI anterior683d/47433861341 foi cancelado pela coordenação SOMENTE após typecheck-3 e jobci
 já reprovados (dez erros Hub antigos, corrigidos localmente/publicados em1dc8e8643). Não era
 uma execução saudável; as provas parciais dela não viram aceite do SHA composto.
+
+
+## 04/12 — composição das correções da saída anual
+
+Rootintegrou33–35/36B(bc4cecd17), preservando0037 remota e0038oficial; conciliou http-errors B01,
+atribuição38 e remainingMs43. Actual3DB1/48 repetido, Funnel9/77, Members5/26(before+deferred) e
+contratos23/97 verdes. Clock47 em71f8ae5c6 é monotônico/fechado; Membersforçaconstraintsdiferidas
+antesdaúltimaguarda. Novoprobereal foi incluído explicitamente nosdoisgatesSQL comvariávelAuth.
+FAM48corrigeooutboxantigopaid/refundedquesilenciavafalhadeinscritos;4/11unitgreen. FAM38bloco1
+local2e6de0973+fixture41compatível0042(bcc091feb);ledger/UI38aindareservadosàfrentefinanceira.
+Frenteidentidadefinaliza46(candidatosantesdolimite);frenteaprendizageminvestiga49(SIDnaConta).
+CI fd284: SQL eInterfacesverdes; tiposapontaramfetch.preconnect40 eimportEarlyExitCandidateFacts.
+Amboscorrigidosnacomposição; tiposaindanãorequalificados. NãodeclararCIglobalverdeoudeploy.

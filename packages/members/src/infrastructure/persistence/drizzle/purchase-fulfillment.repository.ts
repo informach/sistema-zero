@@ -682,6 +682,11 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
           version: number,
         ) => {
           await recordReceipt(tx, command.operationId, hash, version, receipt, now, beforeSql)
+          if (accepted) {
+            await beforeSql()
+            await tx.execute(sql`set constraints all immediate`)
+            await beforeSql()
+          }
           accepted?.assertCurrent()
           return receipt
         }

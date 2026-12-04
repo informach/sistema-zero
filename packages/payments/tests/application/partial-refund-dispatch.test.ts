@@ -75,3 +75,65 @@ test('FAM38: indisponibilidade dos inscritos não confirma publicação nem vira
   expect(outcome).toBeInstanceOf(Error)
   expect(deliveries.enqueued).toEqual([])
 })
+
+test.each([
+  'payment.paid',
+  'payment.refunded',
+])('FAM48: %s não é confirmado quando os inscritos falham; replay preserva o dono', async (eventName) => {
+  let down = true
+  const subscribers = new InMemoryConsumerRepository()
+    .add({
+      id: 'referrals',
+      name: 'Referrals',
+      hmacSecret: 'synthetic-referrals-secret',
+      allowedCidrs: [],
+      isActive: true,
+      webhookUrl: 'https://referrals.invalid',
+      subscribedEvents: [eventName],
+    })
+    .add({
+      id: 'fiscal',
+      name: 'Fiscal',
+      hmacSecret: 'synthetic-fiscal-secret',
+      allowedCidrs: [],
+      isActive: true,
+      webhookUrl: 'https://fiscal.invalid',
+      subscribedEvents: [eventName],
+    })
+  const deliveries = new InMemoryWebhookDeliveryRepository()
+  const publisher = new InProcessEventPublisher(silentLogger)
+  registerPaymentEventHandlers(
+    publisher,
+    deliveries,
+    {
+      findById: (id) => subscribers.findById(id),
+      async findSubscribers(name) {
+        if (down) throw new Error('Inscritos indisponíveis')
+        return subscribers.findSubscribers(name)
+      },
+    },
+    silentLogger,
+  )
+  const message: OutboxMessage = {
+    id: 'original-outbox',
+    aggregateId: 'actual-payment',
+    eventName,
+    payload: { consumerId: 'financial-owner', paymentId: 'actual-payment' },
+    attemptCount: 0,
+    createdAt: new Date(),
+  }
+  const error = await publisher.publish(message).then(
+    () => null,
+    (error: unknown) => error,
+  )
+  expect(error).toBeInstanceOf(Error)
+  expect(deliveries.enqueued.map((item) => item.consumerId)).toEqual(['financial-owner'])
+  down = false
+  await publisher.publish(message)
+  await publisher.publish(message)
+  expect(deliveries.enqueued.map((item) => item.consumerId).sort()).toEqual([
+    'financial-owner',
+    'fiscal',
+    'referrals',
+  ])
+})

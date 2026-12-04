@@ -679,7 +679,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const detail = await ctx.store.detail(base.orderId),
       componentId = detail?.order.snapshot.components[0]?.id
     if (!detail || !componentId) throw new Error('Pedido entregue ausente')
-    for (const point of ['family_lock', 'after_insert'] as const) {
+    for (const point of ['family_lock', 'after_insert', 'deferred_insert'] as const) {
       let observed = new Date('2026-12-01T12:07:00Z')
       const command = {
           operationId: randomUUID(),
@@ -703,9 +703,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         arrived = new Promise<void>((resolve) => {
           ready = resolve
         })
-      if (point === 'after_insert')
+      const triggerDefinition =
+        point === 'deferred_insert'
+          ? 'create constraint trigger fam33_wait_insert after insert on funil.component_early_exits deferrable initially deferred'
+          : 'create trigger fam33_wait_insert before insert on funil.component_early_exits'
+      if (point !== 'family_lock')
         await client.unsafe(
-          `create function funil.fam33_wait_insert() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; create trigger fam33_wait_insert before insert on funil.component_early_exits for each row when (NEW.operation_id='${command.operationId}'::uuid) execute function funil.fam33_wait_insert()`,
+          `create function funil.fam33_wait_insert() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; ${triggerDefinition} for each row when (NEW.operation_id='${command.operationId}'::uuid) execute function funil.fam33_wait_insert()`,
         )
       const blocker = client.begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
@@ -748,7 +752,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         release()
         await blocker
         await pending
-        if (point === 'after_insert')
+        if (point !== 'family_lock')
           await client.unsafe(
             'drop trigger fam33_wait_insert on funil.component_early_exits; drop function funil.fam33_wait_insert()',
           )

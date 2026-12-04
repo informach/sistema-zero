@@ -267,7 +267,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).toMatchObject({ code: 'ENTITLEMENT_CONFLICT' })
     })
-    test('expiração após INSERT do recibo reverte fontes, períodos, grants e ledger', async () => {
+    test.each([
+      'before',
+      'deferred',
+    ] as const)('expiração no recibo (%s) reverte fontes, períodos, grants e ledger', async (triggerMode) => {
       const repo = new DrizzlePurchaseFulfillmentRepository(database.connection.db),
         base = command(),
         db = database.connection.db,
@@ -287,8 +290,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .where(eq(accessGrants.sourceId, delivered.source.id))
       const accepted = await acceptedFor(exit, base, delivered.source.version, () => at),
         key = `fam35-receipt:${exit.operationId}`
+      const triggerDefinition =
+        triggerMode === 'before'
+          ? 'create trigger fam35_wait_receipt before insert'
+          : 'create constraint trigger fam35_wait_receipt after insert'
+      const deferred = triggerMode === 'deferred' ? 'deferrable initially deferred' : ''
       await connection.unsafe(
-        `create function members.fam35_wait_receipt() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; create trigger fam35_wait_receipt before insert on members.access_rights_operations for each row when (NEW.id='${exit.operationId}'::uuid) execute function members.fam35_wait_receipt()`,
+        `create function members.fam35_wait_receipt() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; ${triggerDefinition} on members.access_rights_operations ${deferred} for each row when (NEW.id='${exit.operationId}'::uuid) execute function members.fam35_wait_receipt()`,
       )
       let release = () => {},
         ready = () => {}
