@@ -79,7 +79,11 @@ const legacyEbookLessonId = randomUUID(),
   legacyEbookAttachmentId = randomUUID(),
   legacyZappySourceId = randomUUID(),
   legacyZappyChunkId = randomUUID()
-const owner = { userId: randomUUID(), accountId: randomUUID() }
+const owner = {
+  userId: randomUUID(),
+  accountId: randomUUID(),
+  subjectKind: 'learner_profile' as const,
+}
 const now = new Date('2026-09-08T12:00:00Z')
 const project = { id: 'student-work', code: 'my original game' }
 const activity: InteractiveBlock = {
@@ -124,7 +128,11 @@ describe.skipIf(!url)(
       const c = randomUUID(),
         m = randomUUID(),
         l = randomUUID()
-      const person = { userId: randomUUID(), accountId: randomUUID() }
+      const person = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       await db.insert(courses).values({
         id: c,
         slug: `retomada-${c}`,
@@ -582,7 +590,11 @@ describe.skipIf(!url)(
     test('concurrent watched intervals merge without replacing the earlier half', async () => {
       const { db } = get(),
         repo = new DrizzleLearningRepository(db)
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const [video] = await db.select().from(lessonBlocks).where(eq(lessonBlocks.id, videoId))
       if (!video) throw new Error('Missing video fixture')
       const progress = {
@@ -625,7 +637,11 @@ describe.skipIf(!url)(
         items: [],
       })
       if (!block.contentRevision) throw new Error('Missing material revision')
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const record = (itemId: string, revision = block.contentRevision!) =>
         repo.recordMaterialDownload({
           ...learner,
@@ -660,7 +676,11 @@ describe.skipIf(!url)(
         initialAsset: null,
         gallery: { minItems: 1, maxItems: 2 },
       })
-      const learner = { userId: randomUUID(), accountId: randomUUID() },
+      const learner = {
+          userId: randomUUID(),
+          accountId: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+        },
         requestId = randomUUID()
       const snapshot: GallerySubmission = {
         kind: 'gallery-delivery',
@@ -750,7 +770,11 @@ describe.skipIf(!url)(
       const content = new DrizzleContentAdminRepository(db)
       const repo = new DrizzleLearningRepository(db)
       const positions = new DrizzleVideoPositionRepository(db)
-      const learner = { userId: randomUUID(), accountId: randomUUID() }
+      const learner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const first = await content.createLesson(moduleId, courseId, {
         slug: 'resume-first',
         title: 'Primeira',
@@ -770,7 +794,7 @@ describe.skipIf(!url)(
       })
       const oldTime = new Date('2026-09-01T12:00:00Z')
       const recentTime = new Date('2026-09-08T13:00:00Z')
-      await positions.upsert(learner.userId, first.id, courseId, 87, oldTime)
+      await positions.upsert(learner.userId, first.id, courseId, 87, oldTime, learner.subjectKind)
       await repo.saveProgress({
         ...learner,
         lessonId: second.id,
@@ -797,7 +821,7 @@ describe.skipIf(!url)(
         (await positions.listRecentAccessed(learner.userId, 5)).map((r) => r.lessonId),
       ).toEqual([second.id, first.id])
       expect(await positions.lastAccessedLessonId(randomUUID(), courseId)).toBeNull()
-      expect(await positions.findPosition(learner.userId, first.id)).toBe(87)
+      expect(await positions.findPosition(learner.userId, first.id, learner.subjectKind)).toBe(87)
       await repo.saveNavigation(learner, first.id, first.id)
       expect(await positions.lastAccessedLessonId(learner.userId, courseId)).toBe(first.id)
       expect(
@@ -1064,7 +1088,11 @@ describe.skipIf(!url)(
         await repo.getSectionProgress({ ...owner, userId: randomUUID() }, lessonId),
       ).toHaveLength(0)
       // Objetivos da parte (18/10/2026): a memória do último resultado de cada objetivo.
-      const outra = { userId: randomUUID(), accountId: randomUUID() }
+      const outra = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const base = { ...record, completedAt: null, projectPassed: false }
       const falhou = [
         { id: 'laco', passed: false },
@@ -1114,7 +1142,11 @@ describe.skipIf(!url)(
       )
       expect((await repo.getSectionProgress(outra, lessonId))[0]?.objectiveResults).toEqual(extra)
       // Uma parte ainda aberta que muda de revisão esquece o resultado antigo.
-      const terceira = { userId: randomUUID(), accountId: randomUUID() }
+      const terceira = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       await repo.saveSectionProgress(
         terceira,
         lessonId,
@@ -1195,7 +1227,11 @@ describe.skipIf(!url)(
     test('weekly topics use only visited current content owned by the profile, in the right week and audience', async () => {
       const { db } = get()
       const repo = new DrizzleLearningRepository(db)
-      const reportOwner = { userId: randomUUID(), accountId: randomUUID() }
+      const reportOwner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const reportCourse = randomUUID(),
         reportModule = randomUUID(),
         reportLesson = randomUUID()
@@ -1336,7 +1372,11 @@ describe.skipIf(!url)(
     test('skill facts read completions, verification results and the published structure of the profile', async () => {
       const { db } = get()
       const repo = new DrizzleLearningRepository(db)
-      const owner = { userId: randomUUID(), accountId: randomUUID() }
+      const owner = {
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+      }
       const course = randomUUID(),
         module = randomUUID(),
         lesson = randomUUID(),

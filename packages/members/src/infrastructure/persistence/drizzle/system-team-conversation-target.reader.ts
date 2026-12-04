@@ -27,7 +27,9 @@ export async function readQualifiedConversationSubmissionTarget(
   userId: string,
   blockId: string,
 ) {
-  const [row] = await tx
+  // Jornada única (0244): o vínculo é o do mesmo tipo de sujeito da entrega. Duas entregas do
+  // mesmo UUID no bloco (conta e perfil) não se resolvem só pelo UUID: recusa, sem escolher.
+  const rows = await tx
     .select({
       submission: studioSubmissions,
       binding: learningLessonSubjects,
@@ -38,6 +40,7 @@ export async function readQualifiedConversationSubmissionTarget(
     .leftJoin(
       learningLessonSubjects,
       and(
+        eq(learningLessonSubjects.subjectKind, studioSubmissions.subjectKind),
         eq(learningLessonSubjects.subjectId, studioSubmissions.userId),
         eq(learningLessonSubjects.lessonId, studioSubmissions.lessonId),
       ),
@@ -45,6 +48,9 @@ export async function readQualifiedConversationSubmissionTarget(
     .innerJoin(lessons, eq(lessons.id, studioSubmissions.lessonId))
     .innerJoin(courses, eq(courses.id, studioSubmissions.courseId))
     .where(and(eq(studioSubmissions.userId, userId), eq(studioSubmissions.blockId, blockId)))
+    .limit(2)
+  if (rows.length > 1) throw new LearningConflictError()
+  const [row] = rows
   if (!row) throw new ContentNotFoundError('Entrega não encontrada.')
   const { binding, submission, lesson, course } = row
   if (!binding || submission.accountId === null)

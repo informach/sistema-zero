@@ -1688,6 +1688,41 @@
       "when": 1796383934363,
       "tag": "0240_material_legion",
       "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1796385192750,
+      "tag": "0241_lesson_fact_subject_kind_expand",
+      "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1796385196939,
+      "tag": "0242_subject_kind_backfill_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1796385200877,
+      "tag": "0243_lesson_fact_subject_kind_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 244,
+      "version": "7",
+      "when": 1796388158700,
+      "tag": "0244_lesson_fact_subject_kind_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1796388162921,
+      "tag": "0245_course_equivalences_immutable",
+      "breakpoints": true
     }
   ]
 }

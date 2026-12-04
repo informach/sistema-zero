@@ -3,6 +3,7 @@ import type { CourseAudience } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock, isSubmissionBlockKind } from '../../domain/course/lesson-block'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repository.port'
@@ -65,7 +66,7 @@ export class GetLessonService {
     const needsLock = usesSequentialLock(course) && !privileged
     const [completedIds, positionSeconds, summaries, studioSummaries, outline] = await Promise.all([
       this.progress.listCompletedLessonIds(userId, course.id),
-      this.positions.findPosition(userId, lessonId),
+      this.positions.findPosition(userId, lessonId, legacyLessonFactKind(course)),
       this.quizAttempts.summarizeByBlockIds(userId, quizBlockIds),
       this.studioSubmissions.summarizeByBlockIds(userId, studioBlockIds),
       needsLock
@@ -110,7 +111,10 @@ export class GetLessonService {
     }
     if (hasComingSoonBlock(lesson.blocks) && !privileged)
       return { ...view, requirements: lessonCompletionRequirements(view) }
-    const structure = await this.learning.read({ userId, accountId: accountId ?? userId }, lesson)
+    const structure = await this.learning.read(
+      { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
+      lesson,
+    )
     const { sectionProgress, accessible } = privileged
       ? { sectionProgress: undefined, accessible: null }
       : await this.learning.gate.readAccessible(subject, lesson)

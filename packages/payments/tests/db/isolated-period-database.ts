@@ -28,9 +28,17 @@ export async function openIsolatedPeriodDatabase(baseUrl: string) {
     async close() {
       try {
         await connection.close()
-        const [row] =
-          await admin`select count(*)::int as n from pg_stat_activity where datname=${name}`
-        if (row?.n !== 0) throw new Error('Banco próprio ainda conectado; sem drop forçado')
+        // O Postgres tira a sessão encerrada do pg_stat_activity alguns milissegundos depois do
+        // fim da conexão: espera até 5 s antes de concluir que ainda há alguém conectado.
+        let connected = -1
+        for (let attempt = 0; attempt < 50; attempt++) {
+          const [row] =
+            await admin`select count(*)::int as n from pg_stat_activity where datname=${name}`
+          connected = row?.n ?? -1
+          if (connected === 0) break
+          await new Promise((resolve) => setTimeout(resolve, 100))
+        }
+        if (connected !== 0) throw new Error('Banco próprio ainda conectado; sem drop forçado')
         await admin.unsafe(`drop database "${name}"`)
       } finally {
         await admin.end({ timeout: 2 })

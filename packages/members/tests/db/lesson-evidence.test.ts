@@ -24,14 +24,11 @@ import {
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
   kidsJourneyEarned,
-  lessonCompletions,
   lessonEvidence,
-  lessonNavigation,
   lessonSectionProgress,
   lessonStructures,
   lessons,
   modules,
-  quizAttempts,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { silentLogger } from '../fakes/in-memory'
 
@@ -191,82 +188,59 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
              (${quizB}, ${l2}, 'quiz', 1, ${quizContent}::jsonb, null),
              (${randomUUID()}, ${l2}, 'quiz', 2, ${quizContent}::jsonb, ${day(1).toISOString()})`
 
-    // Evidências de verdade de Ana (e de um perfil que ninguém pergunta).
-    await db.insert(lessonCompletions).values([
-      { id: randomUUID(), userId: ana, lessonId: l1, courseId: naveId, completedAt: day(3) },
-      { id: randomUUID(), userId: other, lessonId: l1, courseId: naveId, completedAt: day(3) },
-      { id: randomUUID(), userId: ana, lessonId: l3, courseId: naveId, completedAt: day(9) },
-    ])
-    await db.insert(lessonNavigation).values({
-      userId: ana,
-      accountId: account,
-      lessonId: l2,
-      sectionId: s1,
-      updatedAt: day(4),
-    })
+    // Evidências de verdade de Ana (e de um perfil que ninguém pergunta). SQL cru no contrato da
+    // 0179: o modelo atual nomeia colunas posteriores (`subject_kind`, 0241), que o preenchimento
+    // da 0243 classifica depois pelo público do curso (Kids com criança = perfil).
+    for (const [userId, lessonId, completedAt] of [
+      [ana, l1, day(3)],
+      [other, l1, day(3)],
+      [ana, l3, day(9)],
+    ] as const)
+      await conn.sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
+        values (${randomUUID()}, ${userId}, ${lessonId}, ${naveId}, ${completedAt.toISOString()}::timestamptz)`
+    await conn.sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
+      values (${ana}, ${account}, ${l2}, ${s1}, ${day(4).toISOString()}::timestamptz)`
     const verification = (
       createdAt: Date,
-      sectionId: string,
+      sectionId: string | null,
       results: unknown,
       revision = 'r1',
-    ) => ({
-      id: randomUUID(),
-      userId: ana,
-      accountId: account,
-      lessonId: l2,
-      blockId: null,
-      sectionId,
-      kind: 'section_project' as const,
-      revision,
-      payload: {
-        project: { code: 'PROJETO-SECRETO' },
-        checks: [{ rule: 'REGRA-SECRETA' }],
-        results,
-      },
-      createdAt,
-    })
-    await db.insert(lessonEvidence).values([
-      verification(day(4, 9), s1, [
-        { checkId: 'atira', passed: false },
-        { checkId: 'pontos', passed: false },
-      ]),
-      // `results` que não é lista vale como vazio (e a verificação ainda conta como tentativa).
-      verification(day(4, 10), s1, { atira: true }),
-      // A parte mudou de revisão: o cumprido vale do mesmo jeito (por parte e objetivo).
-      verification(
-        day(5),
-        s1,
-        [{ checkId: 'atira', passed: true }, 7, 'x', { checkId: 3, passed: true }],
-        'r2',
-      ),
-      verification(day(6), s1, [{ checkId: 'atira', passed: true }], 'r2'),
-      verification(day(8), s1, [{ checkId: 'pontos', passed: 'true' }], 'r2'),
-      verification(day(4), s2, [{ checkId: 'extra', passed: false }]),
-      {
-        ...verification(day(5), s1, [{ checkId: 'atira', passed: true }]),
-        kind: 'studio' as const,
-        sectionId: null,
-      },
+      kind: 'section_project' | 'studio' = 'section_project',
+    ) => conn.sql`insert into members.lesson_evidence
+        (id, user_id, account_id, lesson_id, block_id, section_id, kind, revision, payload, created_at)
+      values (${randomUUID()}, ${ana}, ${account}, ${l2}, null, ${sectionId}, ${kind}, ${revision},
+        ${JSON.stringify({
+          project: { code: 'PROJETO-SECRETO' },
+          checks: [{ rule: 'REGRA-SECRETA' }],
+          results,
+        })}::jsonb, ${createdAt.toISOString()}::timestamptz)`
+    await verification(day(4, 9), s1, [
+      { checkId: 'atira', passed: false },
+      { checkId: 'pontos', passed: false },
     ])
-    const attempt = (blockId: string, score: number, passed: boolean, createdAt: Date) => ({
-      id: randomUUID(),
-      userId: ana,
-      lessonId: l2,
-      blockId,
-      courseId: naveId,
-      score,
-      passed,
-      answers: { q: ['RESPOSTA-SECRETA'] },
-      createdAt,
-    })
-    await db
-      .insert(quizAttempts)
-      .values([
-        attempt(quizA, 40, false, day(2)),
-        attempt(quizA, 90, true, day(3)),
-        attempt(quizB, 60, true, day(6)),
-        attempt(quizB, 100, true, day(9)),
-      ])
+    // `results` que não é lista vale como vazio (e a verificação ainda conta como tentativa).
+    await verification(day(4, 10), s1, { atira: true })
+    // A parte mudou de revisão: o cumprido vale do mesmo jeito (por parte e objetivo).
+    await verification(
+      day(5),
+      s1,
+      [{ checkId: 'atira', passed: true }, 7, 'x', { checkId: 3, passed: true }],
+      'r2',
+    )
+    await verification(day(6), s1, [{ checkId: 'atira', passed: true }], 'r2')
+    await verification(day(8), s1, [{ checkId: 'pontos', passed: 'true' }], 'r2')
+    await verification(day(4), s2, [{ checkId: 'extra', passed: false }])
+    await verification(day(5), null, [{ checkId: 'atira', passed: true }], 'r1', 'studio')
+    for (const [blockId, score, passed, createdAt] of [
+      [quizA, 40, false, day(2)],
+      [quizA, 90, true, day(3)],
+      [quizB, 60, true, day(6)],
+      [quizB, 100, true, day(9)],
+    ] as const)
+      await conn.sql`insert into members.quiz_attempts
+          (id, user_id, lesson_id, block_id, course_id, score, passed, answers, created_at)
+        values (${randomUUID()}, ${ana}, ${l2}, ${blockId}, ${naveId}, ${score}, ${passed},
+          ${JSON.stringify({ q: ['RESPOSTA-SECRETA'] })}::jsonb, ${createdAt.toISOString()}::timestamptz)`
 
     // A 0180 pelo migrador de produção, a partir da marca d'água da 0179.
     const baseline = migrations[index0180 - 1]
@@ -478,6 +452,7 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     await db.insert(lessonSectionProgress).values([
       {
         userId: ana,
+        subjectKind: 'learner_profile',
         accountId: randomUUID(),
         lessonId: l2,
         sectionId: s1,
@@ -486,6 +461,7 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
       },
       {
         userId: other,
+        subjectKind: 'learner_profile',
         accountId: account,
         lessonId: l2,
         sectionId: s1,
@@ -615,6 +591,7 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
       tails.map((tail, index) => ({
         id: randomUUID(),
         userId: profileId,
+        subjectKind: 'learner_profile',
         accountId: account,
         lessonId: l2,
         blockId: null,

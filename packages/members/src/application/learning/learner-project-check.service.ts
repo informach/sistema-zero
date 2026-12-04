@@ -71,10 +71,15 @@ export class LearnerProjectCheckService {
       key = identityKey(current.context),
       owner =
         current.context.kind === 'adult_account'
-          ? { userId: current.context.accountId, accountId: current.context.accountId }
+          ? {
+              userId: current.context.accountId,
+              accountId: current.context.accountId,
+              subjectKind: 'adult_account' as const,
+            }
           : {
               userId: current.context.scope.identity.profileId,
               accountId: current.context.scope.identity.creatorAccountSnapshotId,
+              subjectKind: 'learner_profile' as const,
             }
     const assertOwner = (selected: { userId: string; accountId?: string }) => {
       if (

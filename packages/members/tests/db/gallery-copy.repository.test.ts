@@ -111,7 +111,14 @@ function attempt(userId = randomUUID()) {
       },
     ],
   }
-  return { userId, accountId: userId, generation, blockId, snapshot }
+  return {
+    userId,
+    accountId: userId,
+    subjectKind: 'adult_account' as const,
+    generation,
+    blockId,
+    snapshot,
+  }
 }
 
 test.skipIf(!url)(
@@ -161,6 +168,7 @@ function persist(
       id: randomUUID(),
       userId: value.userId,
       accountId: value.accountId,
+      subjectKind: value.subjectKind,
       blockId: value.blockId,
       lessonId,
       courseId,
@@ -301,7 +309,7 @@ test.skipIf(!url)(
     const rows = Array.from({ length: GALLERY_COPY_PENDING_LIMIT }, () => attempt(value.userId))
     // Seed the exact admission boundary; exercising 128 equivalent inserts adds no coverage.
     for (const row of rows)
-      await sql`insert into members.gallery_copy_attempts (generation,account_id,user_id,block_id,snapshot,created_at,expires_at,not_before) values (${row.generation},${row.accountId},${row.userId},${blockId},${JSON.stringify(row.snapshot)}::jsonb,${now.toISOString()},${new Date(now.getTime() + 3_600_000).toISOString()},${new Date(now.getTime() + GALLERY_COPY_CLEANUP_DELAY_MS).toISOString()})`
+      await sql`insert into members.gallery_copy_attempts (generation,account_id,user_id,block_id,snapshot,created_at,expires_at,not_before, subject_kind) values (${row.generation},${row.accountId},${row.userId},${blockId},${JSON.stringify(row.snapshot)}::jsonb,${now.toISOString()},${new Date(now.getTime() + 3_600_000).toISOString()},${new Date(now.getTime() + GALLERY_COPY_CLEANUP_DELAY_MS).toISOString()}, 'adult_account')`
     await expectRejected(repo.reserve(value, now), 'VALIDATION_ERROR')
     await repo.reserve(attempt(), now)
     await sql`delete from members.gallery_copy_attempts where user_id=${value.userId}`
@@ -410,7 +418,14 @@ function pintaAttempt(userId = randomUUID()) {
       storageKey: pintaLessonDeliveryKey(userId, pintaBlockId, requestId, generation),
     },
   }
-  return { userId, accountId: userId, generation, blockId: pintaBlockId, snapshot }
+  return {
+    userId,
+    accountId: userId,
+    subjectKind: 'adult_account' as const,
+    generation,
+    blockId: pintaBlockId,
+    snapshot,
+  }
 }
 
 test.skipIf(!url)(
@@ -468,6 +483,7 @@ test.skipIf(!url)('envio legado concorrente não substitui o documento Pinta ace
         id: randomUUID(),
         userId: value.userId,
         accountId: value.accountId,
+        subjectKind: value.subjectKind,
         blockId: value.blockId,
         lessonId,
         courseId,
