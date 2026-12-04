@@ -55,6 +55,7 @@ import {
 import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
+import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 import {
   ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
@@ -283,7 +284,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     for (let i = 0; i < 21; i++) {
       const operationId = randomUUID()
       ids.push(operationId)
-      await exits.begin({
+      await db.insert(componentEarlyExits).values({
         operationId,
         familyId,
         orderId: randomUUID(),
@@ -291,7 +292,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         actorId: 'review-queue',
         reason: 'Tentativa sem resposta.',
         endsAt: new Date('2000-01-01T00:00:00Z'),
-        now: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        createdAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        updatedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        state: 'requested',
+        lines: [],
+        note: null,
+        attemptedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        acceptanceRecord: null,
       })
     }
     const cutoff = new Date('2001-01-01T00:00:00Z')
@@ -393,7 +400,20 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         .set({ period: { startsAt: PAID_AT, endsAt } })
         .where(eq(fulfillmentOperations.orderId, order.id))
       const store = createEarlyExitStore(db)
-      const facts = await store.componentFacts(order.id, extra.id)
+      const facts = await store.componentFacts(
+        order.id,
+        extra.id,
+        await syntheticEarlyExitAuthority(
+          'early-exit',
+          {
+            operationId: randomUUID(),
+            orderId: order.id,
+            componentId: extra.id,
+            reason: 'Prova do contrato anual.',
+          },
+          () => now,
+        ),
+      )
       expect(facts).not.toBeNull()
       expect(facts?.annualParent).toBe(term === 'annual')
       const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
@@ -473,7 +493,10 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       clock: () => exitNow,
       log: () => {},
     })
-    const before = await exits.overview({ familyId: order.familyId })
+    const before = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
     expect(before.candidates.map((item) => [item.role, item.paidCents]).sort()).toEqual([
       ['base', 319_000],
       ['extra', 53_900],
@@ -485,7 +508,16 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       componentId: baseOperation.componentId,
       reason: 'A família pediu para sair do plano.',
     }
-    const exit = await exits.request(request, 'admin-1')
+    const accepted = await exits.request(
+      request,
+      EARLY_EXIT_ADMIN,
+      await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+    )
+    expect(accepted.state).toBe('requested')
+    expect(ends).toHaveLength(0)
+    await exits.cycle()
+    const exit = await createEarlyExitStore(db).get(operationId)
+    if (!exit) throw new Error('Saída ausente')
     expect(exit.state).toBe('completed')
     expect(exit.endsAt).toBe(exitNow.toISOString())
     // Um pagamento financia os dois componentes: duas devoluções parciais dele, cada uma com a sua parte.
@@ -504,10 +536,19 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       ),
     ).toBe(true)
     // Repetir retoma a mesma operação: nada é encerrado ou devolvido de novo.
-    expect(await exits.request(request, 'admin-1')).toEqual(exit)
+    expect(
+      await exits.request(
+        request,
+        EARLY_EXIT_ADMIN,
+        await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+      ),
+    ).toEqual(exit)
     expect(ends).toHaveLength(1)
     expect(refunds).toHaveLength(2)
-    const after = await exits.overview({ familyId: order.familyId })
+    const after = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
     expect(after.candidates).toEqual([])
     expect(after.exits.map((item) => item.operationId)).toEqual([operationId])
     expect(
@@ -546,16 +587,28 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         now = new Date('2026-12-01T12:07:00Z')
         const priorState = await ctx.store.captureFamilyState(detail.order.familyId)
         const begin = async () => {
-          const result = await createEarlyExitStore(db).begin({
+          const command = {
             operationId: randomUUID(),
-            familyId: detail.order.familyId,
             orderId: base.orderId,
             componentId,
-            actorId: 'admin-review',
             reason: 'Saída aguardando confirmação nativa.',
-            endsAt: now,
-            now,
-          })
+          }
+          const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now)
+          const exitStore = createEarlyExitStore(db),
+            facts = await exitStore.componentFacts(base.orderId, componentId, authority)
+          if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+          const result = await exitStore.begin(
+            {
+              ...command,
+              familyId: facts.familyId,
+              actorId: EARLY_EXIT_ADMIN,
+              endsAt: now,
+              now,
+              expectedState: facts.expectedState,
+              basis: facts.basis,
+            },
+            authority,
+          )
           expect(await ctx.store.captureFamilyState(detail.order.familyId)).not.toBe(priorState)
           return result
         }
@@ -576,6 +629,132 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       now = previous
     }
   })
+
+  test('FAM36B: pedido aceito entre snapshot e begin recusa saída; pendência anterior também recusa', async () => {
+    const ctx = setup([ANNUAL_PLAN]),
+      base = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const detail = await ctx.store.detail(base.orderId),
+      componentId = detail?.order.snapshot.components[0]?.id
+    if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+    now = new Date('2026-12-01T12:07:00Z')
+    const command = {
+        operationId: randomUUID(),
+        orderId: base.orderId,
+        componentId,
+        reason: 'Conferência concorrente da saída.',
+      },
+      store = createEarlyExitStore(db)
+    const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now),
+      facts = await store.componentFacts(base.orderId, componentId, authority)
+    if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+    ctx.requote([ANNUAL_LIBRARY])
+    await ctx.create()
+    const begin = (f: NonNullable<typeof facts>) => {
+      if (!f.basis) throw new Error('Período ausente')
+      return store.begin(
+        {
+          ...command,
+          familyId: f.familyId,
+          actorId: EARLY_EXIT_ADMIN,
+          endsAt: now,
+          now,
+          expectedState: f.expectedState,
+          basis: f.basis,
+        },
+        authority,
+      )
+    }
+    expect(await failure(begin(facts))).toBeInstanceOf(FamilyOrderConflictError)
+    const fresh = await store.componentFacts(base.orderId, componentId, authority)
+    if (!fresh) throw new Error('Fatos ausentes')
+    expect(await failure(begin(fresh))).toBeInstanceOf(FamilyOrderConflictError)
+    expect(await store.get(command.operationId)).toBeNull()
+  })
+
+  test('FAM33 budget: expiração depois de INSERT reverte aceite; trava anterior não renova janela', async () => {
+    const ctx = setup([ANNUAL_PLAN]),
+      base = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const detail = await ctx.store.detail(base.orderId),
+      componentId = detail?.order.snapshot.components[0]?.id
+    if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+    for (const point of ['family_lock', 'after_insert'] as const) {
+      let observed = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Teste da janela original.',
+        },
+        store = createEarlyExitStore(db),
+        authority = await syntheticEarlyExitAuthority('early-exit', command, () => observed),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos ausentes')
+      const key =
+        point === 'family_lock'
+          ? `family-order:${facts.familyId}`
+          : `fam33-insert:${command.operationId}`
+      let release = () => {},
+        ready = () => {}
+      const gate = new Promise<void>((resolve) => {
+          release = resolve
+        }),
+        arrived = new Promise<void>((resolve) => {
+          ready = resolve
+        })
+      if (point === 'after_insert')
+        await client.unsafe(
+          `create function funil.fam33_wait_insert() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; create trigger fam33_wait_insert before insert on funil.component_early_exits for each row when (NEW.operation_id='${command.operationId}'::uuid) execute function funil.fam33_wait_insert()`,
+        )
+      const blocker = client.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+        ready()
+        await gate
+      })
+      await arrived
+      const pending = failure(
+        store.begin(
+          {
+            ...command,
+            familyId: facts.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: observed,
+            now: observed,
+            expectedState: facts.expectedState,
+            basis: facts.basis,
+          },
+          authority,
+        ),
+      )
+      try {
+        let witnessed = false
+        for (let i = 0; i < 200; i++) {
+          const [row] =
+            await client`select exists(select 1 from pg_locks where locktype='advisory' and not granted and database=(select oid from pg_database where datname=current_database())) as blocked`
+          if (row?.blocked) {
+            witnessed = true
+            break
+          }
+          await Bun.sleep(5)
+        }
+        expect(witnessed).toBe(true)
+        observed = new Date(observed.getTime() + 2001)
+        release()
+        await blocker
+        expect(await pending).toMatchObject({ code: 'EARLY_EXIT_AUTHORITY_UNAVAILABLE' })
+        expect(await store.get(command.operationId)).toBeNull()
+      } finally {
+        release()
+        await blocker
+        await pending
+        if (point === 'after_insert')
+          await client.unsafe(
+            'drop trigger fam33_wait_insert on funil.component_early_exits; drop function funil.fam33_wait_insert()',
+          )
+      }
+    }
+  }, 15000)
 
   test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
     const ctx = setup([MONTHLY_PLAN])

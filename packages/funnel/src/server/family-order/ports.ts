@@ -2,6 +2,7 @@ import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
+  EarlyExitAcceptanceRecord,
   LicenseEarlyEndCommand,
   LicenseEarlyEndReceipt,
   PartialRefundCommand,
@@ -265,7 +266,10 @@ export interface MembersDelivery {
   /** Assinatura da base encerrada a pedido: o acesso volta a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand): Promise<SubscriptionEndReceipt>
   /** Saída antecipada do anual: a base leva as extras vinculadas; a extra sozinha, só ela. */
-  endLicenseEarly(command: LicenseEarlyEndCommand): Promise<LicenseEarlyEndReceipt>
+  endLicenseEarly(
+    command: LicenseEarlyEndCommand,
+    acceptance: EarlyExitAcceptanceRecord,
+  ): Promise<LicenseEarlyEndReceipt>
   selectProfiles(
     command: ProfileSelectionCommand,
     accountId: string,

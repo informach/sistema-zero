@@ -1,9 +1,18 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
-import { json, jsonError } from '../../lib/http'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
+import { json } from '../../lib/http'
 import { safeEqual } from '../../lib/safe-equal'
 import type { EarlyExits } from './early-exit'
+import {
+  EarlyExitAuthorityDeniedError,
+  EarlyExitAuthorityUnavailableError,
+  type EarlyExitHumanAuthority,
+} from './early-exit-authority'
 import { familyOrderErrorResponse } from './http-errors'
 
+function jsonError(message: string, status: number, code = 'ERROR') {
+  return json({ error: { code, message } }, status, { 'cache-control': 'private, no-store' })
+}
 const READ_ROLES: ReadonlySet<string> = new Set(TEAM_ROLES)
 const WRITE_ROLES: ReadonlySet<string> = new Set(TEAM_ADMIN_ROLES)
 
@@ -18,6 +27,7 @@ export async function handleEarlyExitAction(
   request: Request,
   action: string,
   deps: Readonly<{
+    authority: EarlyExitHumanAuthority
     internalToken: string
     exits: Pick<EarlyExits, 'overview' | 'request' | 'resume'>
   }>,
@@ -33,7 +43,10 @@ export async function handleEarlyExitAction(
   if (
     status !== 'active' ||
     request.headers.has('x-auth-impersonator-id') ||
-    request.headers.has('x-auth-account-id')
+    request.headers.has('x-auth-account-id') ||
+    request.headers.has('x-auth-impersonation-mode') ||
+    request.headers.has('x-auth-kids-session-id') ||
+    request.headers.has('x-auth-parent-session-id')
   )
     return jsonError('Permissão insuficiente.', 403, 'FORBIDDEN')
   const write = action !== 'early-exits'
@@ -47,19 +60,41 @@ export async function handleEarlyExitAction(
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
   try {
+    if (!['early-exits', 'early-exit', 'early-exit-resume'].includes(action))
+      return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
+    const sessionId = request.headers.get(REGULAR_SESSION_HEADER),
+      sessionExpiresAt = request.headers.get(SESSION_EXPIRATION_HEADER)
+    if (!sessionId || !sessionExpiresAt) throw new EarlyExitAuthorityDeniedError()
+    const authority = await deps.authority.capture(
+      { userId: actorId, sessionId, sessionExpiresAt },
+      action === 'early-exits'
+        ? 'early-exits'
+        : action === 'early-exit'
+          ? 'early-exit'
+          : 'early-exit-resume',
+      body,
+    )
     const result =
       action === 'early-exits'
-        ? await deps.exits.overview(body)
+        ? await deps.exits.overview(body, authority)
         : action === 'early-exit'
-          ? await deps.exits.request(body, actorId)
+          ? await deps.exits.request(body, actorId, authority)
           : action === 'early-exit-resume'
-            ? await deps.exits.resume(body)
+            ? await deps.exits.resume(body, authority)
             : null
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
+    authority.assertCurrent()
     return json(result, 200, { 'cache-control': 'private, no-store' })
   } catch (error) {
+    if (error instanceof EarlyExitAuthorityDeniedError)
+      return jsonError(error.message, 403, error.code)
+    if (error instanceof EarlyExitAuthorityUnavailableError)
+      return jsonError(error.message, 503, error.code)
     const response = familyOrderErrorResponse(error)
-    if (response) return response
+    if (response) {
+      response.headers.set('cache-control', 'private, no-store')
+      return response
+    }
     throw error
   }
 }

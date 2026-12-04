@@ -267,6 +267,13 @@
       "when": 1796420523858,
       "tag": "0037_keen_imperial_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796422495712,
+      "tag": "0038_abnormal_nebula",
+      "breakpoints": true
     }
   ]
 }

@@ -231,7 +231,10 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       ms,
     )
     try {
-      const res = await doFetch(url, { ...init, signal: controller.signal })
+      const res = await doFetch(url, {
+        ...init,
+        signal: init.signal ? AbortSignal.any([controller.signal, init.signal]) : controller.signal,
+      })
       return { status: res.status, body: await readBody(res) }
     } catch (err) {
       const timedOut = err instanceof DOMException && err.name === 'TimeoutError'
@@ -467,16 +470,20 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       path: string,
       input: unknown,
       idempotencyKey?: string,
+      controls?: { signal?: AbortSignal; timeoutMs?: number; redirect?: 'error' },
     ): Promise<GatewayResult> {
       const rawBody = JSON.stringify(input)
       return requestJson(
         `${opts.baseUrl}${path}`,
         {
           method: 'POST',
+          ...(controls?.signal ? { signal: controls.signal } : {}),
+          ...(controls?.redirect ? { redirect: controls.redirect } : {}),
+          cache: 'no-store',
           headers: buildHeaders('POST', path, rawBody, idempotencyKey),
           body: rawBody,
         },
-        timeoutMs,
+        controls?.timeoutMs ?? timeoutMs,
       )
     },
 

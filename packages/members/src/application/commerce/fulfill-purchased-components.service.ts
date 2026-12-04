@@ -1,10 +1,10 @@
 import {
+  type AuthorizedLicenseEarlyEndV2,
+  AuthorizedLicenseEarlyEndV2Schema,
   type AuthorizedProfileSelection,
   AuthorizedProfileSelectionSchema,
   type ComponentFulfillmentCommand,
   ComponentFulfillmentCommandSchema,
-  type LicenseEarlyEndCommand,
-  LicenseEarlyEndCommandSchema,
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
   type SubscriptionEndCommand,
@@ -12,6 +12,11 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import { ForbiddenError } from '@sistemazero/core/http'
+import {
+  AcceptedEarlyExit,
+  type EarlyExitIntentReader,
+  EarlyExitIntentUnavailableError,
+} from '../../domain/commerce/accepted-early-exit'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
 import type { PurchaseFulfillment } from '../../domain/ports/purchase-fulfillment.port'
@@ -22,6 +27,7 @@ export class FulfillPurchasedComponentsService {
     private readonly deps: {
       purchases: PurchaseFulfillment
       clock: () => Date
+      earlyExitIntents?: EarlyExitIntentReader
       authority?: FamilyCommerceAuthorityReader
     },
   ) {}
@@ -47,11 +53,21 @@ export class FulfillPurchasedComponentsService {
     )
   }
 
-  async endLicenseEarly(input: LicenseEarlyEndCommand) {
-    return this.deps.purchases.endLicenseEarly(
-      LicenseEarlyEndCommandSchema.parse(input),
-      this.deps.clock(),
+  async endLicenseEarly(input: AuthorizedLicenseEarlyEndV2) {
+    const delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input)
+    if (!this.deps.earlyExitIntents) throw new EarlyExitIntentUnavailableError()
+    const accepted = await AcceptedEarlyExit.capture(
+      delivery,
+      this.deps.earlyExitIntents,
+      this.deps.clock,
     )
+    const result = await this.deps.purchases.endLicenseEarly(
+      delivery.command,
+      this.deps.clock(),
+      accepted,
+    )
+    accepted.assertCurrent()
+    return result
   }
 
   /** O ator é transporte S2S: o comando/recibo e seu hash histórico não recebem o atestado. */

@@ -114,13 +114,15 @@ export async function applyAccessSourceInTransaction(
   tx: AccessSourceTransaction,
   input: AccessSourceCommand,
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const command = AccessSourceCommandSchema.parse(input)
   clock(now)
   const hash = sha256Hex(JSON.stringify({ kind: 'source', command }))
-  const prior = await replay(tx, command.operationId, hash)
+  const prior = await replay(tx, command.operationId, hash, undefined, beforeSql)
   if (prior) return prior
-  await lockSource(tx, command.source)
+  await lockSource(tx, command.source, beforeSql)
+  await beforeSql()
   const [current] = await tx.select().from(accessGrantSources).where(sourceKey(command.source))
   if ((current?.version ?? 0) !== command.expectedVersion)
     throw new EntitlementConflictError(
@@ -143,6 +145,7 @@ export async function applyAccessSourceInTransaction(
       'A revisão não pode transferir a fonte ou reabrir uma fonte revogada.',
     )
   if (command.grants.length) {
+    await beforeSql()
     const used = await tx
       .select({ id: accessGrants.id })
       .from(accessGrants)
@@ -158,6 +161,7 @@ export async function applyAccessSourceInTransaction(
         'Identidade de concessão já utilizada; concessões anteriores são terminais.',
       )
   }
+  await beforeSql()
   const active = await tx
     .select({ id: profileAllocations.id })
     .from(profileAllocations)
@@ -184,6 +188,7 @@ export async function applyAccessSourceInTransaction(
     profileCapacity: command.profileCapacity,
     updatedAt: now,
   }
+  await beforeSql()
   await tx
     .insert(accessGrantSources)
     .values(value)
@@ -191,6 +196,7 @@ export async function applyAccessSourceInTransaction(
       target: [accessGrantSources.kind, accessGrantSources.id],
       set: value,
     })
+  await beforeSql()
   await tx
     .update(accessGrants)
     .set({ status: 'revoked', revokedAt: now })
@@ -201,7 +207,8 @@ export async function applyAccessSourceInTransaction(
         eq(accessGrants.status, 'active'),
       ),
     )
-  if (command.state === 'revoked')
+  if (command.state === 'revoked') {
+    await beforeSql()
     await tx
       .update(profileAllocations)
       .set({
@@ -216,7 +223,9 @@ export async function applyAccessSourceInTransaction(
           eq(profileAllocations.state, 'active'),
         ),
       )
-  if (command.grants.length)
+  }
+  if (command.grants.length) {
+    await beforeSql()
     await tx.insert(accessGrants).values(
       command.grants.map((grant) => ({
         id: grant.id,
@@ -233,7 +242,9 @@ export async function applyAccessSourceInTransaction(
         status: grant.status,
       })),
     )
-  if (command.state === 'revoked')
+  }
+  if (command.state === 'revoked') {
+    await beforeSql()
     await tx
       .insert(accessSourceEndings)
       .values({
@@ -255,9 +266,10 @@ export async function applyAccessSourceInTransaction(
           sql`${command.endCause === 'security_revoked'}`,
         ),
       })
+  }
   if (command.state === 'revoked' && command.endCause === 'security_revoked')
-    await revokeDerivedContinuity(tx, command.source, now)
-  return finish(tx, command.operationId, hash, command.source.version, now)
+    await revokeDerivedContinuity(tx, command.source, now, beforeSql)
+  return finish(tx, command.operationId, hash, command.source.version, now, beforeSql)
 }
 
 /** Literal evidence projection for callers already owning their transaction and original budget. */

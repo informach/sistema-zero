@@ -1,6 +1,7 @@
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
 import {
   type ComponentFulfillmentReceipt,
+  type EarlyExitAcceptanceRecord,
   FAMILY_EARLY_EXIT_STATES,
   FAMILY_ORDER_STATES,
   type FamilyEarlyExitLine,
@@ -855,6 +856,8 @@ export const componentEarlyExits = funil.table(
     orderId: uuid('order_id').notNull(),
     componentId: uuid('component_id').notNull(),
     actorId: text('actor_id').notNull(),
+    acceptanceRecord: jsonb('acceptance_record').$type<EarlyExitAcceptanceRecord>(),
+    attemptedAt: timestamp('attempted_at', { withTimezone: true }),
     reason: text('reason').notNull(),
     endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
     state: text('state').$type<FamilyEarlyExitState>().notNull(),

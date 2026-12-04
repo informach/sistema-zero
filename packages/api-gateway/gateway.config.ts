@@ -16,6 +16,7 @@ import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
 import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
@@ -1844,6 +1845,7 @@ const config: GatewayConfigInput = {
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...familyAccountGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...businessMetricsGatewayRoutes({

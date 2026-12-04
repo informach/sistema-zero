@@ -1131,9 +1131,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .filter((grant) => grant.status === 'active')
           .map((grant) => grant.endsAt?.toISOString())
 
+      // Prova do motor legado V1 diretamente no repositório; a rota atual exige intenção V2.
+      const endLegacy = (
+        command: Parameters<DrizzlePurchaseFulfillmentRepository['endLicenseEarly']>[0],
+      ) =>
+        new DrizzlePurchaseFulfillmentRepository(database.connection.db).endLicenseEarly(
+          command,
+          new Date('2026-12-01T12:06:00.000Z'),
+        )
       // Retirar só a primeira extra: a base e a outra extra continuam.
       const onlyExtra = { operationId: randomUUID(), ...first, endsAt: exitAt }
-      const extraReceipt = await service.endLicenseEarly(onlyExtra)
+      const extraReceipt = await endLegacy(onlyExtra)
       expect(extraReceipt).toEqual({
         status: 'completed',
         operationId: onlyExtra.operationId,
@@ -1152,8 +1160,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(new Set(await ends(base.orderId, plan.id))).toEqual(new Set([annualEnd]))
       expect(new Set(await ends(second.orderId, second.componentId))).toEqual(new Set([annualEnd]))
       // A mesma operação repete o recibo; a mesma operação com outro comando é recusada.
-      expect(await service.endLicenseEarly(onlyExtra)).toEqual(extraReceipt)
-      expect(await failure(service.endLicenseEarly({ ...onlyExtra, endsAt: annualEnd }))).toBe(
+      expect(await endLegacy(onlyExtra)).toEqual(extraReceipt)
+      expect(await failure(endLegacy({ ...onlyExtra, endsAt: annualEnd }))).toBe(
         'Esta operação já foi usada com outro comando.',
       )
       // Saída da base: encerra a base e a extra que ainda vale, com o período comprado de cada uma.
@@ -1163,7 +1171,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         componentId: plan.id,
         endsAt: exitAt,
       }
-      expect(await service.endLicenseEarly(exit)).toEqual({
+      expect(await endLegacy(exit)).toEqual({
         status: 'completed',
         operationId: exit.operationId,
         endsAt: exitAt,
@@ -1192,7 +1200,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .where(eq(purchaseSourcePeriods.sourceId, baseId))
       expect(period?.periodEndsAt.toISOString()).toBe(exitAt)
       // A base já encerrada não sai de novo; a cobertura não a mostra como vigente.
-      expect(await service.endLicenseEarly({ ...exit, operationId: randomUUID() })).toMatchObject({
+      expect(await endLegacy({ ...exit, operationId: randomUUID() })).toMatchObject({
         status: 'not_active',
       })
       const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
@@ -1210,7 +1218,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // Retroativa é recusada; mensal não sai assim (cancela a renovação).
       expect(
         await failure(
-          service.endLicenseEarly({
+          endLegacy({
             ...exit,
             operationId: randomUUID(),
             endsAt: '2026-12-01T11:00:00.000Z',
@@ -1221,7 +1229,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const monthlyBase = command(monthly)
       await service.fulfill(monthlyBase)
       expect(
-        await service.endLicenseEarly({
+        await endLegacy({
           operationId: randomUUID(),
           orderId: monthlyBase.orderId,
           componentId: monthly.id,
