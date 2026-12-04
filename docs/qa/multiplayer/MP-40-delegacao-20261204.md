@@ -1,6 +1,6 @@
 # Tarefa da outra sessão: MP-40 local, Pygame Zero
 
-Continue pela parte local da **MP-40**, em worktree e branch próprias, a partir do commit local aprovado `5e1073435b06584b5d10d82424ff4a4e085a7ed8`. Não parta automaticamente do remoto. A frente principal está revisando a MP-39 e mantém a conclusão das MP-30 à MP-38.
+Continue pela parte local da **MP-40**, em worktree e branch próprias, a partir do commit local aprovado `46fb84d3f6753fb3de34defd87c128fde00f860f`. Não parta automaticamente do remoto. Esta base já incorpora a MP-39 local com a revisão da frente principal. A frente principal mantém a conclusão das MP-30 à MP-38.
 
 Leia o plano principal, o subplano `06-adaptadores-python.md` e a adequação `11-adequacao-familia-kids-escola.md`. A entrega é a ponte/APIs oficiais do Pygame Zero e o adaptador fino sobre a base comum existente, com provas locais reais. Ela não equivale ao aceite integral da MP-40.
 
@@ -12,7 +12,7 @@ Leia o plano principal, o subplano `06-adaptadores-python.md` e a adequação `1
 - Tratar handle/geração, ownership, animação, recursos atrasados, respawn, efeito único, privado próprio, pausa, restart e descarte. Não interceptar indiscriminadamente todos os objetos Python.
 - Preservar jogos individuais e seus hooks. Camada compartilhada não conta como quadro do programa da criança nem entra na capa/miniatura com dados privados de participantes.
 - Nos testes, dirigir a ponte em passos explícitos com compilador real, kernel qualificado e sala local. A base agora oferece `PlayerView.subscribeConfirmations(listener,onClose)` com o pacote completo: a lista de 50 efeitos da vista do painel é apenas resumo, não transporte.
-- Se o canal/registro definitivo depender das mudanças compartilhadas da MP-39/22 ainda em revisão, preparar e verificar as APIs diretas do motor. Não inventar um `sz`, SDK, handshake, endpoint ou fallback provisório para fazê-lo parecer integrado. Registrar precisamente o trecho que depende da frente principal.
+- A MP-39 local já foi incorporada e pode servir de referência. Se o canal/registro definitivo do Pgzero depender da MP-22 ou de outra mudança compartilhada ainda não aceita, preparar e verificar as APIs diretas do motor. Não inventar um `sz`, SDK, handshake, endpoint ou fallback provisório para fazê-lo parecer integrado. Registrar precisamente o trecho que depende da frente principal.
 
 ## Fronteiras
 
