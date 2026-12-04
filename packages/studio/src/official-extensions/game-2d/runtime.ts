@@ -31,7 +31,7 @@ export function composeGameTwoDEngineSource(nativeHost: string): string {
     `(function () {
 ` +
     (nativeHost
-      ? '  var _multiplayerSpriteCreated;\n  var _multiplayerSpriteDestroyed;\n  var _multiplayerReadOwnData;\n'
+      ? '  var _multiplayerSpriteCreated;\n  var _multiplayerSpriteDestroyed;\n  var _multiplayerReadOwnData;\n  var _multiplayerSpriteVisible;\n'
       : '') +
     `  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou

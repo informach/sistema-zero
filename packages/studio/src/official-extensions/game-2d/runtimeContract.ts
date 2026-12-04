@@ -1275,10 +1275,14 @@ export interface GameTwoDConfirmedPose {
 export interface GameTwoDNativeSpriteBinding {
   apply(pose: GameTwoDConfirmedPose): void
   release(): void
+  /** Libera a pose e retira o desenho da partida; um novo vínculo explícito pode reutilizá-lo. */
+  retire(): void
 }
 export interface GameTwoDNativePresentation {
   /** Só aceita o sprite original criado pelo motor nesta geração, nunca uma cópia ou proxy. */
   bind(sprite: GameTwoDSprite): GameTwoDNativeSpriteBinding
+  /** Câmera da participação, sem sobrescrever a intenção de câmera do projeto. */
+  follow(binding: GameTwoDNativeSpriteBinding): () => void
   /** Revoga os vínculos desta entrega sem destruir os sprites do projeto. */
   dispose(): void
 }
