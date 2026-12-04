@@ -71,7 +71,7 @@ export interface PgzeroRenderer {
   missionPose(objectId: number): ExecutionMotionSample | null
   /**
    * A camada da partida compartilhada (MP-40), só quando o renderizador foi criado com
-   * `presentation: true` (o Pygame Zero; o pygame-ce não tem).
+   * `presentation: true` (o Pygame Zero; o pygame-ce ainda não usa esta porta).
    */
   readonly presentation?: PgzeroRendererPresentation
   dispose(): void
@@ -233,8 +233,45 @@ export function createPgzeroRenderer(
       paintHost(now)
     })
   }
+  /**
+   * A superfície da camada, criada só quando a partida chega: uma execução solo (sem partida)
+   * continua com um canvas só, sem texto de status nem observadores a mais.
+   */
+  function ensureLayer() {
+    if (hostCanvas && hostContext) return
+    if (!canvas) return
+    // Depois da tela do jogo: `querySelector('canvas')`, a captura e o get_at continuam nela.
+    const layer = document.createElement('canvas')
+    layer.setAttribute('aria-hidden', 'true')
+    layer.dataset.szLayer = 'partida'
+    layer.style.cssText =
+      'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;object-fit:contain'
+    const layerContext = layer.getContext('2d')
+    if (!layerContext) throw new Error('Canvas 2D não está disponível neste navegador.')
+    layer.width = canvas.width
+    layer.height = canvas.height
+    if (width) layer.style.aspectRatio = `${width} / ${height}`
+    hostCanvas = layer
+    hostContext = layerContext
+    canvas.after(layer)
+    // A tela do jogo pode mudar de tamanho ou lugar sem a janela mudar: a camada vai junto.
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(() => scheduleHostPaint())
+      observer.observe(canvas)
+      listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    }
+    // O placar e o aviso da partida também em texto, para leitores de tela.
+    const status = document.createElement('div')
+    status.setAttribute('role', 'status')
+    status.style.cssText =
+      'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0'
+    hostStatus = status
+    layer.after(status)
+  }
   function paintHost(now: number) {
-    if (!host || disposed || !hostCanvas || !hostContext || !canvas || !width) return
+    if (!host || disposed || !canvas || !width || !host.live()) return
+    ensureLayer()
+    if (!hostCanvas || !hostContext) return
     // A superfície acompanha a tela do jogo onde ela estiver (o quadro a centraliza e ajusta).
     const bounds = canvas.getBoundingClientRect()
     const style = hostCanvas.style
@@ -280,32 +317,6 @@ export function createPgzeroRenderer(
     if (!ctx) throw new Error('Canvas 2D não está disponível neste navegador.')
     context = ctx
     container.append(canvas)
-    if (host) {
-      // Depois da tela do jogo: `querySelector('canvas')`, a captura e o get_at continuam nela.
-      const layer = document.createElement('canvas')
-      layer.setAttribute('aria-hidden', 'true')
-      layer.dataset.szLayer = 'partida'
-      layer.style.cssText =
-        'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;object-fit:contain'
-      const layerContext = layer.getContext('2d')
-      if (!layerContext) throw new Error('Canvas 2D não está disponível neste navegador.')
-      hostCanvas = layer
-      hostContext = layerContext
-      container.append(layer)
-      // A tela do jogo pode mudar de tamanho ou lugar sem a janela mudar: a camada vai junto.
-      if (typeof ResizeObserver !== 'undefined') {
-        const observer = new ResizeObserver(() => scheduleHostPaint())
-        observer.observe(canvas)
-        listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
-      }
-      // O placar e o aviso da partida também em texto, para leitores de tela.
-      const status = document.createElement('div')
-      status.setAttribute('role', 'status')
-      status.style.cssText =
-        'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0'
-      hostStatus = status
-      container.append(status)
-    }
     installInput(canvas)
     focusCanvas(canvas)
     return ctx
@@ -332,8 +343,9 @@ export function createPgzeroRenderer(
       hostCanvas.width = canvas!.width
       hostCanvas.height = canvas!.height
       hostCanvas.style.aspectRatio = `${w} / ${h}`
-      scheduleHostPaint()
     }
+    // Uma partida que chegou antes da primeira tela do jogo pinta agora.
+    scheduleHostPaint()
     return ctx
   }
 

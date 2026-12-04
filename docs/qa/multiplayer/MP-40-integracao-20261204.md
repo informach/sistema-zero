@@ -39,3 +39,11 @@ As evidências são [pixels](MP-40-integracao-20261204-pixels.json), [ciclos](MP
 - Na UI definitiva, usar a mesma identidade por vaga na borda da janela e no personagem. A bancada reutiliza `PlayerBadge` com tokens Kids e fornece outra paleta às réplicas; nomes e padrões distinguem as vagas, mas as cores não estão alinhadas entre essas duas superfícies. A bancada não representa aceite da UI de produto.
 
 O achado da tecla “ç” no Turtle foi corrigido e qualificado separadamente em `7e0bdc3d6`; ver [prova nativa](MP-39-teclas-portugues-20261204.md). Nenhuma dependência foi contornada com implementação provisória.
+
+## Regressão posterior: execução individual sem partida
+
+O CI principal no `1cd50f637` (execução 47339784024, job 145070287257) reprovou a prova real de objetivos Python: o foco estrito encontrava dois canvases no jogo Pygame Zero individual. A camada vazia da partida era criada antes de haver estado de partida. Os testes focados anteriores não cobriam esse fluxo do produto.
+
+Foi antecipada somente a correção de criação tardia do renderizador entregue na MP-41, conservando a ponte, o valor privado corrigido e o escopo atual da MP-40. A camada, o status e o ResizeObserver surgem quando há estado da partida; não se enfraqueceu o seletor do teste para esconder o segundo canvas.
+
+Prova local nova: o caso individual falhou antes (dois canvases) e passou depois. Os nove casos completos do renderizador passam, com 35 asserções. A execução isolada no CI 47344445617, candidato `f4f53642627bf5b3a82a7a569c6529af9ca6250b`, terminou com sucesso nos dois jobs: missões e playtest Python na imagem real sem rede, além dos quatro casos de navegador Multiplayer da MP-40, incluindo os cem ciclos. Foram preservados 33 recibos de missão e quatro de playtest, com casos positivos e negativos conferidos pelos próprios scripts. Os nove testes do renderizador passaram novamente no CI. O gerador oficial do perfil não produziu diferença; o patch vazio foi verificado por SHA-256. As duas fontes foram comparadas, byte a byte, com o candidato qualificado. Essa prova não substitui o CI principal completo, que também registrou uma falha distinta na inicialização do player Pro e está em diagnóstico separado. Esse ajuste não aceita nem integra a MP-41 completa.
