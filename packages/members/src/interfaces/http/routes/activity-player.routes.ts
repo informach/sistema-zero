@@ -65,12 +65,18 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       })
       // ── Bibliotecas e fichas ──────────────────────────────────────────────────────────
-      .get('/members/activity-libraries', ({ headers }) =>
-        deps.attempts.libraries(learner(headers)),
+      .get('/members/activity-libraries', ({ headers, query }) =>
+        deps.attempts.libraries(learner(headers), query),
       )
       .get(
         '/members/activity-libraries/:libraryId/activities',
-        ({ headers, params }) => deps.attempts.activities(learner(headers), params.libraryId),
+        ({ headers, params, query }) =>
+          deps.attempts.activities(learner(headers), params.libraryId, query),
+        { params: t.Object({ libraryId: Uuid }) },
+      )
+      .get(
+        '/members/activity-libraries/:libraryId/access',
+        ({ headers, params }) => deps.attempts.libraryAccess(learner(headers), params.libraryId),
         { params: t.Object({ libraryId: Uuid }) },
       )
       .get(
@@ -94,7 +100,11 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         },
       )
       // ── Tentativas ────────────────────────────────────────────────────────────────────
-      .get('/members/activity-attempts', ({ headers }) => deps.attempts.list(learner(headers)))
+      .get(
+        '/members/activity-attempts',
+        ({ headers, query }) => deps.attempts.list(learner(headers), query.activityId),
+        { query: t.Object({ activityId: t.Optional(Uuid) }, { additionalProperties: false }) },
+      )
       .post(
         '/members/activity-attempts',
         ({ headers, body }) => deps.attempts.start(learner(headers), body),
@@ -202,8 +212,27 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       .get(
         '/members/parents/shared-learning-options',
         ({ headers, query }) =>
-          deps.shared.options(resolveParentActor(headers), pairOf(query.profileIds)),
-        { query: t.Object({ profileIds: t.String() }, { additionalProperties: false }) },
+          deps.shared.options(
+            resolveParentActor(headers),
+            pairOf(query.profileIds),
+            {
+              ...(query.after === undefined ? {} : { after: query.after }),
+              ...(query.limit === undefined ? {} : { limit: query.limit }),
+              ...(query.libraryId === undefined ? {} : { libraryId: query.libraryId }),
+            },
+            headers['x-auth-session-expires-at'],
+          ),
+        {
+          query: t.Object(
+            {
+              profileIds: t.String(),
+              after: t.Optional(t.String({ maxLength: 600 })),
+              limit: t.Optional(t.String()),
+              libraryId: t.Optional(Uuid),
+            },
+            { additionalProperties: false },
+          ),
+        },
       )
       .post(
         '/members/parents/shared-learning-sessions',

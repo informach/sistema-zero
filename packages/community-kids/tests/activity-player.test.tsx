@@ -311,19 +311,30 @@ describe('BFFs do player', () => {
     const routes = createActivityPlayerRoutes({
       session: sessionOf(student),
       storage,
-      gateway: async () => ({
-        status: 200,
-        body: {
-          activityId: PLAYER_IDS.activity,
-          libraryId: PLAYER_IDS.library,
-          revisionId: PLAYER_IDS.revision,
-          number: 1,
-          current: true,
-          withdrawn: false,
-          variants: [{ id: PLAYER_IDS.variant, title: 'Construção em casa' }],
-          content,
-        },
-      }),
+      gateway: async (path) =>
+        path.endsWith('/access')
+          ? {
+              status: 200,
+              body: {
+                libraryId: PLAYER_IDS.library,
+                title: 'Biblioteca',
+                description: '',
+                libraryLicenseId: ID,
+              },
+            }
+          : {
+              status: 200,
+              body: {
+                activityId: PLAYER_IDS.activity,
+                libraryId: PLAYER_IDS.library,
+                revisionId: PLAYER_IDS.revision,
+                number: 1,
+                current: true,
+                withdrawn: false,
+                variants: [{ id: PLAYER_IDS.variant, title: 'Construção em casa' }],
+                content,
+              },
+            },
     })
     const sheet = await routes.sheet.GET(
       new Request(
@@ -372,7 +383,10 @@ describe('BFFs do player', () => {
       session: sessionOf(parent),
       gateway: async (path, options) => {
         calls.push(`${options.method} ${path} ${JSON.stringify(options.query ?? {})}`)
-        return { status: 200, body: [] }
+        return {
+          status: 200,
+          body: { kind: 'libraries', page: { items: [], nextCursor: null, hasMore: false } },
+        }
       },
     })
     const a = randomUUID(),

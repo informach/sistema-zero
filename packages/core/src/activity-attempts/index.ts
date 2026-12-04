@@ -670,3 +670,5 @@ export const ACTIVITY_ATTEMPT_ERROR_STATUS = {
   JOURNEY_NOT_FOUND: 404,
 } as const
 export type ActivityAttemptErrorCode = keyof typeof ACTIVITY_ATTEMPT_ERROR_STATUS
+
+export * from './catalogue-page'

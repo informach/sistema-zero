@@ -18,7 +18,10 @@ import {
   decideAttemptCompletion,
   deriveCompletionPolicy,
   isOpenAttemptState,
+  LearnerLibraryAccessSchema,
   type LearnerLibraryCard,
+  type LearnerLibraryPage,
+  LearnerLibraryPageSchema,
   OPEN_ATTEMPT_STATES,
   RecordParticipationCommandSchema,
   RestartAttemptCommandSchema,
@@ -44,6 +47,7 @@ import {
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type {
   AttemptRecord,
   DrizzleActivityAttemptRepository,
@@ -58,11 +62,9 @@ import type {
 } from '../../infrastructure/persistence/drizzle/activity-library.repository'
 import type { WorkContinuityService } from '../access-rights/work-continuity.service'
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
+import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
 
-type Library = Pick<
-  DrizzleActivityLibraryRepository,
-  'pinnedRevision' | 'listLibraries' | 'listPublishedActivities'
->
+type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inLearnerOperation'
@@ -71,6 +73,7 @@ type Repository = Pick<
   | 'findAttempt'
   | 'findOpenSolo'
   | 'listAttempts'
+  | 'openForLearner'
   | 'insertAttempt'
   | 'casAttempt'
   | 'touchWorking'
@@ -124,7 +127,6 @@ export type ActivityLearnerInput = Readonly<{
 }>
 export type ActivityLearner = CurrentActivityLearner
 
-const MAX_LIBRARIES = 24
 export const ACTIVITY_EVALUATOR_RELEASE = 'members-section-objectives-v1'
 
 const iso = (value: Date | null) => (value ? value.toISOString() : null)
@@ -170,6 +172,7 @@ export class ActivityAttemptService {
     private readonly deps: {
       repository: Repository
       library: Library
+      catalogue: ActivityCatalogueReader
       access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
       continuity?: Pick<WorkContinuityService, 'prepareStart'>
       rules: ActivityRuleSource
@@ -258,52 +261,74 @@ export class ActivityAttemptService {
   // ── Leituras ───────────────────────────────────────────────────────────────────────────
 
   /** Bibliotecas publicadas que a licença atual da família cobre para esta criança. */
-  async libraries(input: ActivityLearnerInput): Promise<readonly LearnerLibraryCard[]> {
+  async libraries(
+    input: ActivityLearnerInput,
+    rawQuery: unknown = {},
+  ): Promise<LearnerLibraryPage> {
     const learner = await this.learner(input)
-    const published = (await this.deps.library.listLibraries())
-      .filter((library) => library.state === 'published' && library.publishedActivityCount > 0)
-      .slice(0, MAX_LIBRARIES)
-    const decisions = await Promise.all(
-      published.map((library) =>
-        this.deps.access.decide({
+    const page = await this.deps.catalogue.libraries(learner, activityCatalogueQuery(rawQuery))
+    const cards = await qualifyCataloguePage(
+      page.items,
+      async (library): Promise<LearnerLibraryCard | null> => {
+        learner.assertCurrent()
+        const decision = await this.deps.access.decide({
           actor: learner.actor,
-          resource: { kind: 'activity_library', libraryId: library.id, catalogAudience: 'family' },
+          resource: {
+            kind: 'activity_library',
+            libraryId: library.libraryId,
+            catalogAudience: 'family',
+          },
           action: 'read',
-        }),
-      ),
-    )
-    if (decisions.some((decision) => decision.status === 'temporarily_unavailable'))
-      throw new ActivityAccessUnavailableError()
-    const cards: LearnerLibraryCard[] = []
-    for (const [index, library] of published.entries()) {
-      const decision = decisions[index]
-      const licenseId = decision?.status === 'allowed' ? decision.sourceGrantIds[0] : undefined
-      if (licenseId && decision?.status === 'allowed') {
+        })
+        if (decision.status === 'temporarily_unavailable')
+          throw new ActivityAccessUnavailableError()
+        if (decision.status !== 'allowed') return null
         if (!decision.actions.includes('read')) throw new ActivityAccessUnavailableError()
         learner.admit(decision)
-        cards.push({
-          libraryId: library.id,
-          title: library.title,
-          description: library.description,
-          libraryLicenseId: licenseId,
-        })
-      }
-    }
+        const license = decision.sourceGrantIds[0]
+        if (!license) throw new ActivityAccessUnavailableError()
+        return { ...library, libraryLicenseId: license }
+      },
+    )
     learner.assertCurrent()
-    return cards
+    return LearnerLibraryPageSchema.parse({ ...page, items: cards.filter((card) => card !== null) })
   }
 
-  async activities(input: ActivityLearnerInput, libraryId: string) {
+  /** Point admission: sheet/invitation never depends on the first catalogue page. */
+  async libraryAccess(input: ActivityLearnerInput, libraryId: string) {
+    const learner = await this.learner(input)
+    const library = await this.deps.catalogue.library(learner, libraryId)
+    if (!library) throw attemptErrors.notFound()
+    const decision = await this.allowed(learner, libraryId, 'start', null)
+    const license = decision.sourceGrantIds[0]
+    if (!license) throw new ActivityAccessUnavailableError()
+    learner.assertCurrent()
+    return LearnerLibraryAccessSchema.parse({ ...library, libraryLicenseId: license })
+  }
+
+  async activities(input: ActivityLearnerInput, libraryId: string, rawQuery: unknown = {}) {
     const learner = await this.learner(input)
     await this.allowed(learner, libraryId, 'read', null)
-    const activities = await this.deps.library.listPublishedActivities(libraryId)
+    const page = await this.deps.catalogue.activities(
+      learner,
+      libraryId,
+      activityCatalogueQuery(rawQuery),
+    )
     learner.assertCurrent()
-    return activities
+    return page
   }
 
-  async list(input: ActivityLearnerInput): Promise<readonly ActivityAttemptCard[]> {
+  async list(
+    input: ActivityLearnerInput,
+    activityId?: string,
+  ): Promise<readonly ActivityAttemptCard[]> {
     const learner = await this.learner(input)
-    const attempts = await this.deps.repository.listAttempts(learner.profileId)
+    const open = activityId ? await this.deps.repository.openForLearner(learner, activityId) : null
+    const attempts = activityId
+      ? open
+        ? [open]
+        : []
+      : await this.deps.repository.listAttempts(learner.profileId)
     const titles = new Map<string, string>()
     const cards: ActivityAttemptCard[] = []
     for (const attempt of attempts) {
@@ -435,7 +460,7 @@ export class ActivityAttemptService {
     const current = await this.deps.library.pinnedRevision(previous.revisionId)
     const currentId = current?.revision.current
       ? current.revision.id
-      : await this.currentRevisionId(previous)
+      : await this.currentRevisionId(learner, previous)
     const nextVariant = variantId ?? previous.variantId
     const pinned = await this.startable(currentId, nextVariant)
     const decision = await this.allowed(learner, pinned.revision.libraryId, 'start', null)
@@ -509,11 +534,15 @@ export class ActivityAttemptService {
     return this.view(learner, await this.own(learner, nextId))
   }
 
-  private async currentRevisionId(previous: AttemptRecord) {
-    const listed = await this.deps.library.listPublishedActivities(previous.libraryId)
-    const current = listed.find((item) => item.activityId === previous.activityId)
+  private async currentRevisionId(learner: ActivityLearner, previous: AttemptRecord) {
+    const current = await this.deps.catalogue.currentRevision(
+      learner,
+      previous.libraryId,
+      previous.activityId,
+    )
+    learner.assertCurrent()
     if (!current) throw attemptErrors.notCurrent()
-    return current.revisionId
+    return current
   }
 
   /** Só a revisão vigente, não retirada, e variante doméstica começam. */

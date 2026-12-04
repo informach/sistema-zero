@@ -1,3 +1,3 @@
 import { activityPlayer } from '@/server/activity-player'
 
-export const { POST } = activityPlayer.attempts
+export const { GET, POST } = activityPlayer.attempts

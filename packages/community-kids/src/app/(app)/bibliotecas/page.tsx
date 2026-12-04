@@ -24,7 +24,7 @@ export default async function BibliotecasPage() {
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        <LibrariesHome />
+        <LibrariesHome key={session.id} subjectKey={session.id} />
       </KidsBand>
     </>
   )

@@ -47,20 +47,35 @@ await runFamiliaComponentBrowser(
     async api(request, url, send) {
       if (request.method === 'POST') posts.push({ path: url.pathname, body: await bodyOf(request) })
       if (url.pathname === '/api/familia/duplas/opcoes')
-        return send([
-          {
-            libraryId: id.library,
-            libraryTitle: 'Biblioteca de jogos',
-            activities: [
-              {
-                activityId: id.activity,
-                revisionId: id.revision,
-                title: 'Regra que muda o jogo',
-                variants: [{ id: id.variant, title: 'Construção em casa' }],
+        return send(
+          url.searchParams.has('libraryId')
+            ? {
+                kind: 'activities',
+                libraryId: id.library,
+                page: {
+                  items: [
+                    {
+                      activityId: id.activity,
+                      revisionId: id.revision,
+                      number: 1,
+                      title: 'Regra que muda o jogo',
+                      publishedAt: '2027-02-01T13:00:00.000Z',
+                      variants: [{ id: id.variant, title: 'Construção em casa' }],
+                    },
+                  ],
+                  hasMore: false,
+                  nextCursor: null,
+                },
+              }
+            : {
+                kind: 'libraries',
+                page: {
+                  items: [{ libraryId: id.library, title: 'Biblioteca de jogos', description: '' }],
+                  hasMore: false,
+                  nextCursor: null,
+                },
               },
-            ],
-          },
-        ])
+        )
       if (url.pathname === '/api/familia/duplas') return send(pair())
       if (url.pathname.endsWith('/duplas') && url.pathname.startsWith('/api/familia/children/'))
         return send(posts.some((post) => post.path === '/api/familia/duplas') ? [pair()] : [])
@@ -90,6 +105,7 @@ await runFamiliaComponentBrowser(
     }
     await page.goto(`${base}/minha-familia/duplas`)
     await page.getByRole('button', { name: 'Ver atividades das duas', exact: true }).click()
+    await page.getByRole('button', { name: 'Biblioteca de jogos', exact: true }).click()
     await page.getByRole('radio', { name: /Regra que muda o jogo/ }).check()
     await capture('pais-nova-dupla')
     await page.getByRole('button', { name: 'Criar a dupla', exact: true }).click()

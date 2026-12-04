@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import {
   ActivityPlayerViewSchema,
-  LearnerLibraryCardSchema,
+  LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
 import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
 import { and, eq } from 'drizzle-orm'
@@ -56,7 +56,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const [project, play] = variant.steps
       if (!project || !play) throw new Error('Missing activity steps')
       const list = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
-      const cards = LearnerLibraryCardSchema.array().parse(list.body)
+      const cards = LearnerLibraryPageSchema.parse(list.body).items
       const library = cards.find((item) => item.libraryId === published.library.id)
       if (!library) throw new Error('Published library not covered')
       const started = await h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', {

@@ -38,7 +38,13 @@ export default async function AtividadePage({
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        <ActivitySheet activityId={activityId} revisionId={revisao} libraryId={biblioteca} />
+        <ActivitySheet
+          key={`${session.id}:${activityId}:${revisao}`}
+          subjectKey={session.id}
+          activityId={activityId}
+          revisionId={revisao}
+          libraryId={biblioteca}
+        />
       </KidsBand>
     </>
   )

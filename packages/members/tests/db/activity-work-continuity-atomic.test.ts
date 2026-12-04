@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { grantResourceCovers, ResourceRefSchema } from '@sistemazero/core/access-rights'
 import {
   ActivityPlayerViewSchema,
-  LearnerLibraryCardSchema,
+  LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
 import { and, eq, sql } from 'drizzle-orm'
 import { AccessSourceCommandSchema } from '../../src/domain/access-rights/source-command'
@@ -83,9 +83,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('FAM-17: original start receipt is ato
       )
     } else await h.grantLibrary(published.library.id, kid.profileId, 2)
     const listed = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
-    const card = LearnerLibraryCardSchema.array()
-      .parse(listed.body)
-      .find((item) => item.libraryId === published.library.id)
+    const card = LearnerLibraryPageSchema.parse(listed.body).items.find(
+      (item) => item.libraryId === published.library.id,
+    )
     const variant = published.activity.publication.variants.find((item) => item.audience === 'home')
     if (!card || !variant) throw new Error('Missing licensed fixture')
     const command = {

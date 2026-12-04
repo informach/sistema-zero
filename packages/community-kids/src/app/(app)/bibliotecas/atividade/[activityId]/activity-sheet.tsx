@@ -1,21 +1,25 @@
 'use client'
 
+import {
+  ActivityAttemptCardSchema,
+  type LearnerLibraryAccessSchema,
+} from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 
 type Sheet = {
   activityId: string
   libraryId: string
+  libraryAccess: ReturnType<typeof LearnerLibraryAccessSchema.parse> | null
   revisionId: string
   withdrawn: boolean
   variants: { id: string; title: string }[]
   content: LearnerActivityContent
 }
 type HomeData = {
-  libraries: { libraryId: string; libraryLicenseId: string }[]
   attempts: {
     attemptId: string
     activityId: string
@@ -28,11 +32,15 @@ const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet'
 
 /** Ficha da atividade: o que vai construir, em quanto tempo e em qual aparelho; começar ou continuar. */
 export function ActivitySheet(props: {
+  subjectKey: string
   activityId: string
   revisionId: string
   libraryId: string
 }) {
   const router = useRouter()
+  const sequence = useRef(0)
+  const currentSubject = useRef(props.subjectKey)
+  currentSubject.current = props.subjectKey
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const [home, setHome] = useState<HomeData | null>(null)
   const [variantId, setVariantId] = useState<string | null>(null)
@@ -41,29 +49,37 @@ export function ActivitySheet(props: {
   const [message, setMessage] = useState<string | null>(null)
 
   const load = useCallback(async () => {
+    const requestedSubject = props.subjectKey
+    const ticket = ++sequence.current
     setFailure(null)
     try {
       const query = variantId ? `?variantId=${variantId}` : ''
-      const [sheetResponse, homeResponse] = await Promise.all([
+      const [sheetResponse, attemptsResponse] = await Promise.all([
         fetch(`/api/bibliotecas/fichas/${props.activityId}/${props.revisionId}${query}`, {
           cache: 'no-store',
         }),
-        fetch('/api/bibliotecas', { cache: 'no-store' }),
+        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}`, { cache: 'no-store' }),
       ])
       const sheetBody = (await sheetResponse.json().catch(() => null)) as
         | (Sheet & { error?: { message?: string } })
         | null
       if (!sheetResponse.ok || !sheetBody?.content)
         throw new Error(sheetBody?.error?.message ?? 'Não deu para abrir a atividade agora.')
-      if (!homeResponse.ok) throw new Error('Não deu para abrir a atividade agora.')
+      if (!attemptsResponse.ok) throw new Error('Não deu para conferir a atividade iniciada agora.')
+      const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
+      if (ticket !== sequence.current || currentSubject.current !== requestedSubject) return
       setSheet(sheetBody)
-      setHome((await homeResponse.json()) as HomeData)
+      setHome({ attempts })
     } catch (error) {
+      if (ticket !== sequence.current || currentSubject.current !== requestedSubject) return
       setFailure(error instanceof Error ? error.message : 'Não deu para abrir a atividade agora.')
     }
-  }, [props.activityId, props.revisionId, variantId])
+  }, [props.subjectKey, props.activityId, props.revisionId, variantId])
   useEffect(() => {
     void load()
+    return () => {
+      sequence.current++
+    }
   }, [load])
 
   if (failure) return <KidsAccessUnavailable title={failure} onRetry={load} />
@@ -79,7 +95,7 @@ export function ActivitySheet(props: {
       !attempt.sharedSessionId &&
       OPEN.has(attempt.state),
   )
-  const license = home.libraries.find((library) => library.libraryId === sheet.libraryId)
+  const license = sheet.libraryAccess
   const content = sheet.content
 
   async function start() {

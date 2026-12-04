@@ -21,6 +21,7 @@ const parent = () =>
 test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora da área dos pais', () => {
   for (const [method, path, id] of [
     ['GET', '/members/activity-libraries', 'members-activity-libraries'],
+    ['GET', `/members/activity-libraries/${ID}/access`, 'members-activity-library-access'],
     ['GET', `/members/activity-libraries/${ID}/activities`, 'members-activity-library-activities'],
     ['GET', `/members/activities/${ID}/revisions/${OTHER}`, 'members-activity-revision'],
     ['GET', '/members/activity-attempts', 'members-activity-attempts-list'],

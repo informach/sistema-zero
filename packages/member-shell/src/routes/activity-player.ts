@@ -2,10 +2,15 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import {
   ActivityAttemptCardSchema,
+  ActivityCataloguePageSchema,
+  ActivityCatalogueQuerySchema,
   ActivityPlayerViewSchema,
   ATTEMPT_PROJECT_MAX_BYTES,
   AttemptProjectSourceSchema,
-  LearnerLibraryCardSchema,
+  GuardianCataloguePageSchema,
+  GuardianCatalogueQuerySchema,
+  LearnerLibraryAccessSchema,
+  LearnerLibraryPageSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
@@ -109,6 +114,30 @@ const CommitSchema = z.object({
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
 })
 
+function pageQuery(request: Request): Record<string, string> | Response {
+  const parsed = ActivityCatalogueQuerySchema.safeParse(
+    Object.fromEntries(new URL(request.url).searchParams),
+  )
+  if (!parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const data = parsed.data
+  return {
+    limit: String(data.limit),
+    ...(data.after === undefined ? {} : { after: data.after }),
+  }
+}
+function parentPageQuery(request: Request): Record<string, string> | Response {
+  const values = Object.fromEntries(new URL(request.url).searchParams)
+  delete values.profileIds
+  const parsed = GuardianCatalogueQuerySchema.safeParse(values)
+  if (!parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const data = parsed.data
+  return {
+    limit: String(data.limit),
+    ...(data.after === undefined ? {} : { after: data.after }),
+    ...(data.libraryId === undefined ? {} : { libraryId: data.libraryId }),
+  }
+}
+
 /**
  * Player de atividades da criança (P1-11), com o JWT da própria sessão de estudo. Os corpos vão
  * como vieram (o Members valida pelos schemas estritos do Core) e as respostas são remontadas pelo
@@ -129,12 +158,19 @@ export function createActivityPlayerRoutes(deps: {
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
   }
-  const call = (request: Request, path: string, method: Method, body?: unknown) =>
+  const call = (
+    request: Request,
+    path: string,
+    method: Method,
+    body?: unknown,
+    query?: Record<string, string>,
+  ) =>
     deps.gateway(path, {
       method,
       signal: request.signal,
       timeoutMs: method === 'GET' ? 8_000 : 20_000,
       ...(body === undefined ? {} : { body }),
+      ...(query === undefined ? {} : { query }),
     })
   /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
   async function forward<T>(
@@ -143,8 +179,9 @@ export function createActivityPlayerRoutes(deps: {
     method: Method,
     schema: z.ZodType<T>,
     body?: unknown,
+    query?: Record<string, string>,
   ) {
-    const result = await call(request, path, method, body)
+    const result = await call(request, path, method, body, query)
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     if (!parsed.success) return UNAVAILABLE()
@@ -157,11 +194,13 @@ export function createActivityPlayerRoutes(deps: {
       async GET(request: Request) {
         const denied = await child(false)
         if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           async () => {
             const [libraries, attempts, pairs] = await Promise.all([
-              call(request, '/members/activity-libraries', 'GET'),
+              call(request, '/members/activity-libraries', 'GET', undefined, query),
               call(request, '/members/activity-attempts', 'GET'),
               call(request, '/members/shared-learning-sessions/mine', 'GET'),
             ])
@@ -169,7 +208,7 @@ export function createActivityPlayerRoutes(deps: {
               if (result.status >= 400) return upstreamError(result)
             const parsed = z
               .object({
-                libraries: z.array(LearnerLibraryCardSchema),
+                libraries: LearnerLibraryPageSchema,
                 attempts: z.array(ActivityAttemptCardSchema),
                 pairs: z.array(SharedLearningSessionViewSchema),
               })
@@ -186,6 +225,8 @@ export function createActivityPlayerRoutes(deps: {
         if (denied) return denied
         const { libraryId } = await params
         if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -193,17 +234,34 @@ export function createActivityPlayerRoutes(deps: {
               request,
               `/members/activity-libraries/${libraryId}/activities`,
               'GET',
-              z.array(
-                z.object({
-                  activityId: IdentityUuidSchema,
-                  revisionId: IdentityUuidSchema,
-                  number: z.number(),
-                  title: z.string(),
-                  publishedAt: z.string(),
-                }),
-              ),
+              ActivityCataloguePageSchema,
+              undefined,
+              query,
             ),
           'activity.library_failed',
+        )
+      },
+    },
+    access: {
+      async GET(request: Request, { params }: Params<{ libraryId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { libraryId } = await params
+        if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-libraries/${libraryId}/access`,
+              'GET',
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const parsed = LearnerLibraryAccessSchema.safeParse(result.body)
+            if (!parsed.success || parsed.data.libraryId !== libraryId) return UNAVAILABLE()
+            return reply(parsed.data)
+          },
+          'activity.access_failed',
         )
       },
     },
@@ -240,13 +298,46 @@ export function createActivityPlayerRoutes(deps: {
                 content: LearnerActivityContentSchema,
               })
               .safeParse(result.body)
-            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+            if (!parsed.success) return UNAVAILABLE()
+            const access = await call(
+              request,
+              `/members/activity-libraries/${parsed.data.libraryId}/access`,
+              'GET',
+            )
+            if (access.status !== 200 && ![403, 404].includes(access.status))
+              return upstreamError(access)
+            const license =
+              access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
+            if (license && (!license.success || license.data.libraryId !== parsed.data.libraryId))
+              return UNAVAILABLE()
+            return reply({ ...parsed.data, libraryAccess: license?.success ? license.data : null })
           },
           'activity.sheet_failed',
         )
       },
     },
     attempts: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = z
+          .strictObject({ activityId: IdentityUuidSchema.optional() })
+          .safeParse(Object.fromEntries(new URL(request.url).searchParams))
+        if (!query.success) return failure('INVALID_PAGE', 'Atividade inválida.', 400)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/activity-attempts',
+              'GET',
+              z.array(ActivityAttemptCardSchema),
+              undefined,
+              query.data,
+            ),
+          'activity.attempts_failed',
+        )
+      },
       async POST(request: Request) {
         const denied = await child(true)
         if (denied) return denied
@@ -472,20 +563,7 @@ export function createGuardianPairRoutes(deps: {
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
   }
-  const Options = z.array(
-    z.object({
-      libraryId: IdentityUuidSchema,
-      libraryTitle: z.string(),
-      activities: z.array(
-        z.object({
-          activityId: IdentityUuidSchema,
-          revisionId: IdentityUuidSchema,
-          title: z.string(),
-          variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
-        }),
-      ),
-    }),
-  )
+
   async function forward<T>(
     request: Request,
     path: string,
@@ -511,12 +589,20 @@ export function createGuardianPairRoutes(deps: {
         const ids = (new URL(request.url).searchParams.get('profileIds') ?? '').split(',')
         if (ids.length !== 2 || !ids.every(uuid))
           return failure('INVALID_BODY', 'Escolha duas crianças.', 400)
+        const query = parentPageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
-            forward(request, '/members/parents/shared-learning-options', 'GET', Options, {
-              query: { profileIds: ids.join(',') },
-            }),
+            forward(
+              request,
+              '/members/parents/shared-learning-options',
+              'GET',
+              GuardianCataloguePageSchema,
+              {
+                query: { profileIds: ids.join(','), ...query },
+              },
+            ),
           'pair.options_failed',
         )
       },

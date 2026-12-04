@@ -1,0 +1,197 @@
+import { describe, expect, mock, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { SessionUser } from '../src/lib/types'
+
+mock.module('server-only', () => ({}))
+const { createActivityPlayerRoutes, createGuardianPairRoutes } = await import(
+  '../src/routes/activity-player'
+)
+
+const profile = randomUUID(),
+  library = randomUUID(),
+  activity = randomUUID(),
+  revision = randomUUID(),
+  variant = randomUUID()
+const student: SessionUser = {
+  id: profile,
+  email: 'fixture@example.invalid',
+  firstName: 'Fixture',
+  lastName: '',
+  role: 'customer',
+  status: 'active',
+  kids: { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
+  activeProfile: { accountId: randomUUID() },
+}
+const session = { getSession: async () => student }
+const storage = {
+  read: async (): Promise<never> => {
+    throw new Error('No storage reads in catalogue transport')
+  },
+  create: async (): Promise<never> => {
+    throw new Error('No storage writes in catalogue transport')
+  },
+}
+const cursor = {
+  kind: 'libraries' as const,
+  libraryId: null,
+  id: randomUUID(),
+  createdAt: '2026-12-04T12:00:00.123456Z',
+}
+const empty = { items: [], nextCursor: null, hasMore: false }
+const license = {
+  libraryId: library,
+  title: 'Biblioteca',
+  description: '',
+  libraryLicenseId: randomUUID(),
+}
+
+describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
+  test('empty authorized page retains cursor and forwards only bounded navigation parameters', async () => {
+    const calls: { path: string; query: unknown; body: unknown }[] = []
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async (path, options) => {
+        calls.push({ path, query: options.query, body: options.body })
+        return {
+          status: 200,
+          body:
+            path === '/members/activity-libraries'
+              ? { items: [], nextCursor: cursor, hasMore: true }
+              : [],
+        }
+      },
+    })
+    const response = await routes.home.GET(
+      new Request(
+        `http://fixture/api/bibliotecas?limit=5&after=${encodeURIComponent(JSON.stringify(cursor))}`,
+      ),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      libraries: { items: [], nextCursor: cursor, hasMore: true },
+    })
+    expect(calls.find((item) => item.path === '/members/activity-libraries')?.query).toEqual({
+      limit: '5',
+      after: JSON.stringify(cursor),
+    })
+    expect(calls.every((item) => item.body === undefined)).toBe(true)
+  })
+
+  test('actor fields and unbounded page input are rejected before any gateway call', async () => {
+    let calls = 0
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async () => {
+        calls++
+        return { status: 200, body: empty }
+      },
+    })
+    for (const query of ['limit=21', `accountId=${randomUUID()}`, 'role=admin'])
+      expect(
+        (await routes.home.GET(new Request(`http://fixture/api/bibliotecas?${query}`))).status,
+      ).toBe(400)
+    expect(calls).toBe(0)
+  })
+
+  test('legacy array and source unavailable never become an empty successful page', async () => {
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async () => ({ status: 200, body: [] }),
+    })
+    expect((await routes.home.GET(new Request('http://fixture/api/bibliotecas'))).status).toBe(503)
+    const down = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async () => ({ status: 503, body: {} }),
+    })
+    expect((await down.home.GET(new Request('http://fixture/api/bibliotecas'))).status).toBe(503)
+  })
+
+  test('sheet uses factual library from Members for point admission, never a browser alternate ID', async () => {
+    const paths: string[] = []
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async (path) => {
+        paths.push(path)
+        if (path.endsWith('/access')) return { status: 200, body: license }
+        // Content is validated by the actual schema; this scenario only needs a valid source view.
+        const { playerView } = await import(
+          '../../community-kids/tests/fixtures/activity-player-view'
+        )
+        return {
+          status: 200,
+          body: {
+            activityId: activity,
+            libraryId: library,
+            revisionId: revision,
+            number: 1,
+            current: true,
+            withdrawn: false,
+            variants: [{ id: variant, title: 'Casa' }],
+            content: playerView().content,
+          },
+        }
+      },
+    })
+    const response = await routes.sheet.GET(
+      new Request(`http://fixture/sheet?libraryId=${randomUUID()}`),
+      { params: Promise.resolve({ activityId: activity, revisionId: revision }) },
+    )
+    expect(response.status).toBe(200)
+    expect(paths).toEqual([
+      `/members/activities/${activity}/revisions/${revision}`,
+      `/members/activity-libraries/${library}/access`,
+    ])
+    expect(await response.json()).toMatchObject({ libraryAccess: license })
+  })
+
+  test('point access refuses a valid-shaped response for another library', async () => {
+    const routes = createActivityPlayerRoutes({
+      session,
+      storage,
+      gateway: async () => ({ status: 200, body: { ...license, libraryId: randomUUID() } }),
+    })
+    const response = await routes.access.GET(new Request('http://fixture/access'), {
+      params: Promise.resolve({ libraryId: library }),
+    })
+    expect(response.status).toBe(503)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+  })
+
+  test('parent options transport preserves separate library/activity pages and current session gate', async () => {
+    const a = randomUUID(),
+      b = randomUUID()
+    const parent: SessionUser = {
+      ...student,
+      kids: undefined,
+      activeProfile: undefined,
+      regularSessionId: randomUUID(),
+    }
+    const calls: unknown[] = []
+    const routes = createGuardianPairRoutes({
+      session: { getSession: async () => parent },
+      gateway: async (_path, options) => {
+        calls.push(options.query)
+        return { status: 200, body: { kind: 'activities', libraryId: library, page: empty } }
+      },
+    })
+    const response = await routes.options.GET(
+      new Request(`http://fixture/options?profileIds=${a},${b}&libraryId=${library}&limit=3`),
+    )
+    expect(response.status).toBe(200)
+    expect(calls).toEqual([{ profileIds: `${a},${b}`, libraryId: library, limit: '3' }])
+    const child = createGuardianPairRoutes({
+      session,
+      gateway: async () => {
+        throw new Error('Child must not reach parent catalogue')
+      },
+    })
+    expect(
+      (await child.options.GET(new Request(`http://fixture/options?profileIds=${a},${b}`))).status,
+    ).toBe(403)
+  })
+})

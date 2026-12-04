@@ -4,8 +4,11 @@ import type {
 } from '@sistemazero/core/access-rights'
 import { GuardianCoverageResponseSchema } from '@sistemazero/core/access-rights'
 import {
+  ActivityCatalogueLibraryPageSchema,
   AttemptVersionCommandSchema,
   CreateSharedSessionCommandSchema,
+  type GuardianCataloguePage,
+  GuardianCatalogueQuerySchema,
   JoinSharedSessionCommandSchema,
   type SharedLearningSessionView,
   SharedLearningSessionViewSchema,
@@ -25,6 +28,7 @@ import {
   ActivityAccessUnavailableError,
 } from '../../domain/activity-library/errors'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
+import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type {
   DrizzleActivityAttemptRepository,
@@ -35,6 +39,7 @@ import type {
   ActivityAttemptService,
   ActivityLearnerInput,
 } from '../activity-attempts/activity-attempt.service'
+import { qualifyCataloguePage } from '../activity-attempts/catalogue-page'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 
 type Repository = Pick<
@@ -53,27 +58,11 @@ type Repository = Pick<
   | 'abandonForWithdrawal'
   | 'findAttempt'
 >
-type Library = Pick<
-  DrizzleActivityLibraryRepository,
-  'pinnedRevision' | 'listLibraries' | 'listPublishedActivities'
->
+type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
 type Attempts = Pick<
   ActivityAttemptService,
   'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'prepareStart' | 'view'
 >
-
-const MAX_OPTION_LIBRARIES = 24
-
-export type SharedActivityOption = Readonly<{
-  libraryId: string
-  libraryTitle: string
-  activities: readonly Readonly<{
-    activityId: string
-    revisionId: string
-    title: string
-    variants: readonly Readonly<{ id: string; title: string }>[]
-  }>[]
-}>
 
 /**
  * Dupla da família (P1-11, decisão da direção de 03/12/2026). O responsável cria com a
@@ -86,6 +75,7 @@ export class SharedLearningService {
     private readonly deps: {
       repository: Repository
       library: Library
+      catalogue: ActivityCatalogueReader
       attempts: Attempts
       guardian: GuardianAuthorizationAuthority | undefined
       coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
@@ -149,40 +139,43 @@ export class SharedLearningService {
     )
   }
 
-  /** Atividades que os dois filhos podem fazer juntos: bibliotecas cobertas para ambos. */
+  /** Current guardian + both coverages for each bounded metadata page. */
   async options(
     actor: ParentProfileActor,
     profileIds: readonly string[],
-  ): Promise<readonly SharedActivityOption[]> {
+    rawQuery: unknown = {},
+    sessionExpiresAt?: string,
+  ): Promise<GuardianCataloguePage> {
     if (profileIds.length !== 2 || profileIds[0] === profileIds[1])
       throw new ValidationError('Escolha duas crianças diferentes.')
-    await this.organize(actor, profileIds)
-    const libraries = (await this.deps.library.listLibraries())
-      .filter((library) => library.state === 'published' && library.publishedActivityCount > 0)
-      .slice(0, MAX_OPTION_LIBRARIES)
-    const options: SharedActivityOption[] = []
-    for (const library of libraries) {
-      if (!(await this.coveredForBoth(actor, profileIds, library.id))) continue
-      const published = await this.deps.library.listPublishedActivities(library.id)
-      const activities = []
-      for (const item of published) {
-        const pinned = await this.deps.library.pinnedRevision(item.revisionId)
-        if (!pinned || pinned.revision.withdrawal) continue
-        const variants = pinned.content.variants
-          .filter((variant) => variant.audience === 'home')
-          .map(({ id, title }) => ({ id, title }))
-        if (variants.length)
-          activities.push({
-            activityId: item.activityId,
-            revisionId: item.revisionId,
-            title: item.title,
-            variants,
-          })
-      }
-      if (activities.length)
-        options.push({ libraryId: library.id, libraryTitle: library.title, activities })
+    const parsed = GuardianCatalogueQuerySchema.safeParse(rawQuery)
+    if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
+    const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
+    await this.organize(current.actor, profileIds, current)
+    const { libraryId, ...query } = parsed.data
+    if (libraryId) {
+      if (!(await this.coveredForBoth(current.actor, profileIds, libraryId, current)))
+        throw new ActivityAccessDeniedError()
+      const library = await this.deps.catalogue.library(current, libraryId)
+      if (!library) throw attemptErrors.notFound()
+      const page = await this.deps.catalogue.activities(current, libraryId, query)
+      current.assertCurrent()
+      return { kind: 'activities', libraryId, page }
     }
-    return options
+    const page = await this.deps.catalogue.libraries(current, query)
+    const allowed = await qualifyCataloguePage(page.items, async (library) =>
+      (await this.coveredForBoth(current.actor, profileIds, library.libraryId, current))
+        ? library
+        : null,
+    )
+    current.assertCurrent()
+    return {
+      kind: 'libraries',
+      page: ActivityCatalogueLibraryPageSchema.parse({
+        ...page,
+        items: allowed.filter((item) => item !== null),
+      }),
+    }
   }
 
   async create(

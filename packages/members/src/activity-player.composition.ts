@@ -20,6 +20,7 @@ import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
+import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
@@ -58,7 +59,9 @@ export function createActivityPlayer(input: {
   const repository = new DrizzleActivityAttemptRepository(input.db, input.clock)
   // A leitura publicada da P1-10 (sem estado): uma instância própria evita editar a composição dela.
   const library = new DrizzleActivityLibraryRepository(input.db, input.clock)
+  const catalogue = new DrizzleActivityCatalogueReader(input.db, input.clock)
   const attempts = new ActivityAttemptService({
+    catalogue,
     repository,
     library,
     access: input.access,
@@ -78,6 +81,7 @@ export function createActivityPlayer(input: {
     clock: input.clock,
   })
   const shared = new SharedLearningService({
+    catalogue,
     repository,
     library,
     attempts,

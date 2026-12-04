@@ -298,6 +298,23 @@ export class DrizzleActivityAttemptRepository {
     })
   }
 
+  async openForLearner(learner: CurrentActivityLearner, activityId: string) {
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          learner.assertCurrent()
+          await budget(learner.validUntil)
+          const attempt = await this.findOpenSolo(learner.profileId, activityId, tx)
+          learner.assertCurrent()
+          return attempt
+        },
+      ),
+    )
+  }
+
   async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
     learner.assertCurrent()
     if (

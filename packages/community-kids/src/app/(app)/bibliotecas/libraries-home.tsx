@@ -5,51 +5,77 @@ import type {
   LearnerLibraryCard,
   SharedLearningSessionView,
 } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityAttemptCardSchema,
+  type ActivityCatalogueCursor,
+  LearnerLibraryAccessSchema,
+  LearnerLibraryPageSchema,
+  SharedLearningSessionViewSchema,
+} from '@sistemazero/core/activity-attempts'
+import {
+  cataloguePageQuery,
+  useCataloguePage,
+} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { Button } from '@sistemazero/ui/button'
 import { BookOpen, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
+import { z } from 'zod'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 
 type Home = {
-  libraries: LearnerLibraryCard[]
   attempts: ActivityAttemptCard[]
   pairs: SharedLearningSessionView[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
 /** Bibliotecas que a família tem, atividades para continuar e convites de dupla. */
-export function LibrariesHome() {
+const libraryKey = (item: LearnerLibraryCard) => item.libraryId
+export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
-  const [home, setHome] = useState<Home | null>(null)
-  const [failed, setFailed] = useState(false)
   const [joining, setJoining] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
-  const load = useCallback(async () => {
-    setFailed(false)
-    try {
-      const response = await fetch('/api/bibliotecas', { cache: 'no-store' })
-      if (!response.ok) throw new Error(String(response.status))
-      setHome((await response.json()) as Home)
-    } catch {
-      setFailed(true)
-    }
-  }, [])
-  useEffect(() => {
-    void load()
-  }, [load])
+  const loadPage = useCallback(
+    async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
+      const response = await fetch(`/api/bibliotecas?${cataloguePageQuery(cursor)}`, {
+        cache: 'no-store',
+        signal,
+      })
+      if (!response.ok) throw new Error('Não deu para abrir as bibliotecas agora.')
+      const body: unknown = await response.json()
+      const parsed = z
+        .object({
+          libraries: LearnerLibraryPageSchema,
+          attempts: ActivityAttemptCardSchema.array(),
+          pairs: SharedLearningSessionViewSchema.array(),
+        })
+        .parse(body)
+      return { ...parsed.libraries, metadata: { attempts: parsed.attempts, pairs: parsed.pairs } }
+    },
+    [],
+  )
+  const catalog = useCataloguePage<LearnerLibraryCard, Pick<Home, 'attempts' | 'pairs'>>(
+    subjectKey,
+    loadPage,
+    libraryKey,
+  )
+  const home = catalog.page?.metadata
+  const load = catalog.reload
 
   async function join(pair: SharedLearningSessionView) {
-    const license = home?.libraries.find((library) => library.libraryId === pair.libraryId)
-    if (!license) {
-      setMessage('A biblioteca desta dupla não está liberada para você.')
-      return
-    }
     setJoining(pair.id)
     setMessage(null)
     try {
+      const access = await fetch(`/api/bibliotecas/acesso/${pair.libraryId}`, { cache: 'no-store' })
+      if (!access.ok)
+        throw new Error(
+          access.status === 403
+            ? 'A biblioteca desta dupla não está liberada para você.'
+            : 'Não deu para conferir o acesso agora.',
+        )
+      const license = LearnerLibraryAccessSchema.parse(await access.json())
       const response = await fetch(`/api/bibliotecas/duplas/${pair.id}/entrar`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -72,9 +98,9 @@ export function LibrariesHome() {
     }
   }
 
-  if (failed)
+  if (catalog.error && !catalog.page)
     return <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
-  if (!home)
+  if (!home || !catalog.page)
     return (
       <p role="status" aria-busy="true">
         Carregando as bibliotecas...
@@ -134,9 +160,9 @@ export function LibrariesHome() {
         <h2 id="acervo-titulo" className="text-xl font-semibold">
           Bibliotecas da família
         </h2>
-        {home.libraries.length ? (
+        {catalog.page.items.length ? (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {home.libraries.map((library) => (
+            {catalog.page.items.map((library) => (
               <li key={library.libraryId}>
                 <Link
                   href={`/bibliotecas/${library.libraryId}`}
@@ -150,6 +176,8 @@ export function LibrariesHome() {
               </li>
             ))}
           </ul>
+        ) : catalog.page.hasMore ? (
+          <p role="status">Ainda há bibliotecas para conferir.</p>
         ) : (
           <KidsEmptyState
             icon={BookOpen}
@@ -158,6 +186,12 @@ export function LibrariesHome() {
             tone="pausa"
           />
         )}
+        {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+        {catalog.page.hasMore ? (
+          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+            Ver mais bibliotecas
+          </Button>
+        ) : null}
       </section>
     </div>
   )
