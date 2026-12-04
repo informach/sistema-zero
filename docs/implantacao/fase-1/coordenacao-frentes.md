@@ -2290,3 +2290,20 @@ o script antigo saiu, sem cópia ou wrapper permanente. Não há alteração de 
 licença, migração ou código reservado da Jornada. Integrações externas foram preservadas até
 `fc4ef816b`, cujo merge de main manteve a árvore anterior de staging. Produção não foi alterada
 por esta frente.
+
+### Qualificação da coordenação — carregadores 3D e perfil da imagem (04/12/2026)
+
+O CI `47336031583` de `55825710e` aprovou os 16 auxiliares, tipos e interfaces e falhou
+no `check:scene3d-runtime`. O RED local confirmou os dois SDKs gerados desatualizados.
+A coordenação regenerou apenas os artefatos pelos scripts oficiais com Bun 1.3.11:
+`studio/src/three/scene3d{,Pro}Runtime.generated.ts`, o contrato
+`studio-runtime/runtime/scene3d-pro.generated.mjs` que incorpora o SDK Pro e seu
+`validation-profile.json`. Fontes e geradores preservados, assim como projetos e inventários.
+
+Passaram os `--check` de Molda, SDKs, perfil, Phaser, adaptadores regionais, declarações,
+inventário dos motores e factory portátil. Exportação, materialização Pro e contrato do
+verificador: 9 testes/49 verificações. O CI antecipa Molda/SDK/perfil no grupo 0 de tipos,
+antes de compilar, sem remover as provas globais. O fingerprint alterado aciona a qualificação
+Linux da imagem; ainda é necessário acompanhar esse workflow. Não houve build Docker local,
+implantação manual, alteração de produção nem aceite da frente Jornada. Avanços externos
+incorporados até `622df1791`, incluindo a expansão J2, ainda sujeitos à revisão integrada.
