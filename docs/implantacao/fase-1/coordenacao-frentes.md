@@ -2243,3 +2243,18 @@ se a conta atual for outra ou a prova faltar. Regra alinhada à edição de perf
 O arquivo BFF passou completo (8 testes/39 verificações). A prova de navegador verifica o
 cabeçalho da tela real no GitHub, com transporte controlado; não declarar integração Auth real
 por esses testes. Não altera Auth, identidade escolar, currículo nem as reservas da Jornada.
+
+### Qualificação da coordenação — relógio das fixtures de conversa (04/12/2026)
+
+O SQL Members de `5839b972d` (job `144988259420`) reprovou em Saúde por uma janela de autoridade
+de 2001 ms. A fixture chamava o relógio duas vezes. A coordenação reproduziu o RED no PostgreSQL
+com avanço de 1 ms por leitura; passou a derivar ambas as datas de um instante, preservando o
+limite de dois segundos e a validação de expiração. Ajuste limitado a
+`members/tests/support/conversation-{cutover,erasure}-fixture.ts` e ao setup de
+`members/tests/db/course-health.test.ts`. Não altera código de produção nem migrations.
+
+Saúde anterior 1/4, Saúde nativa 1/15, ativação de fonte 6/20 e exclusão de conversas 6/83:
+14 testes SQL/122 verificações, seriais, com bancos por GUID removidos. Guard de produção e
+provas de expiração/concorrência mantidos. Atualização externa `8523145fa` incorporada por FF,
+sem interseção com o ajuste; J1 e as novas capas dos cursos continuam sendo entregas externas.
+Esse resultado não é aceite da Jornada/Escola nem substitui o CI global do commit composto.
