@@ -26,6 +26,15 @@ de 200 componentes pendentes também. Depois de entregue, a base vigente é cobe
 `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num
 Postgres 16 local descartável em 04/12/2026).
 
+## Pedido familiar: base do bônus do embaixador (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) acrescenta ao `metadata` da cobrança que leva o plano
+principal a base do bônus (`familyReferralBasisMetadata`, `family-order/referral-basis.ts`): oferta
+do componente, lista (`grossCents`), dinheiro novo da linha cotada e ciclo (1 ou 12). As outras
+cobranças não levam nada. O serviço de indicações paga o bônus proporcional a partir disso.
+Testes: `tests/unit/family-order-referral-basis.test.ts` e a conferência da cobrança no caso
+"base paga e ainda não entregue" de `tests/integration/family-order-postgres.test.ts`.
+
 ## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
 
 `gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta

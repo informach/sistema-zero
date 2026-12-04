@@ -6,6 +6,7 @@ import {
   FamilyPricingQuoteSchema,
   type FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
+import { FAMILY_REFERRAL_BONUS } from '@sistemazero/core/referrals'
 import {
   buildFamilyQuote,
   type FamilyPriceRevision,
@@ -497,4 +498,11 @@ test('biblioteca sem cobertura medida explicitamente não é tratada como zero p
 
 test('proposta Família: o teto de crianças extras da tabela oficial é o mesmo que o Members confere', () => {
   expect(familyPricingSource().prices.extra_profile.max_per_family).toBe(FAMILY_EXTRA_PROFILES_MAX)
+})
+
+test('proposta Família: o bônus de embaixador da tabela oficial é o mesmo do serviço de indicações', () => {
+  const bonus = familyPricingSource().prices.referral_bonus
+  expect({ monthly: bonus.monthly_cents, annual: bonus.annual_cents }).toEqual(
+    FAMILY_REFERRAL_BONUS,
+  )
 })

@@ -34,6 +34,15 @@
   família (`resource_access` com capacidade de perfis, jornada Kids e sem biblioteca). Régua única
   do período da base no Members (`purchaseSourceTerm`) e da recusa de segunda base no funil.
 
+## Bônus do embaixador no pacote familiar (proposta Família, 04/12/2026)
+
+`referrals/family-bonus.ts` (`@sistemazero/core/referrals`): `FAMILY_REFERRAL_BONUS` (9000/26000,
+igual à `referral_bonus` da tabela; o Catalog confere), `FAMILY_BONUS_BASIS_KEYS` e
+`familyBonusBasisMetadata`/`readFamilyBonusBasis` (oferta, lista, pago elegível, ciclo 1 ou 12;
+parcial, pago acima da lista ou malformado = `null`) e `proportionalReferralBonusCents` (`floor(bônus
+× pago ÷ lista)`, teto 1). O funil grava; o serviço de indicações lê. Teste:
+`tests/referrals-family-bonus.test.ts`.
+
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 `family-membership/family-showcase.ts` (exportado por `@sistemazero/core/family-membership`):

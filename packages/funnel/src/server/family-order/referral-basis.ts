@@ -1,0 +1,31 @@
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferSnapshotV2,
+} from '@sistemazero/core/family-commerce'
+import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
+
+/**
+ * Proposta Família: a base do bônus do embaixador vai no `metadata` da cobrança que leva o plano
+ * principal (lista do componente, dinheiro novo da linha cotada e ciclo). As outras cobranças, e a
+ * base fora de 1 ou 12 meses, não levam nada: o serviço de indicações só paga bônus familiar com a
+ * base inteira gravada aqui. Renovação não passa por esta função (a renovação é o Payments).
+ */
+export function familyReferralBasisMetadata(
+  snapshot: PurchasedOfferSnapshotV2,
+  componentIds: readonly string[],
+): Record<string, string> {
+  const base = snapshot.components.find(
+    (item) => componentIds.includes(item.id) && isFamilyBaseDelivery(item.delivery),
+  )
+  if (!base || base.duration.kind !== 'billing_cycle') return {}
+  const cycleMonths = base.duration.intervalMonths
+  if (cycleMonths !== 1 && cycleMonths !== 12) return {}
+  const line = snapshot.pricingQuoteSnapshot.lines.find((item) => item.componentId === base.id)
+  if (!line || line.newMoneyCents > base.grossCents) return {}
+  return familyBonusBasisMetadata({
+    offerId: base.sourceOffer.offerId,
+    listPriceCents: base.grossCents,
+    eligiblePaidCents: line.newMoneyCents,
+    cycleMonths,
+  })
+}

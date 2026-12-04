@@ -393,7 +393,12 @@ type PaymentBehavior =
 export function recordingPayments() {
   const paidByKey = new Map<string, PaymentOrigin & { paymentId: string; paidAt: Date }>()
   const paidLookups: string[] = []
-  const calls: { kind: ChargeKind; idempotencyKey: string; amountCents: number }[] = []
+  const calls: {
+    kind: ChargeKind
+    idempotencyKey: string
+    amountCents: number
+    metadata: Readonly<Record<string, string>>
+  }[] = []
   /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
   const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
   const byKey = new Map<string, (typeof created)[number]>()
@@ -407,7 +412,12 @@ export function recordingPayments() {
       metadata: Readonly<Record<string, string>>
     }>,
   ): ChargeResult {
-    calls.push({ kind, idempotencyKey: input.idempotencyKey, amountCents: input.amountCents })
+    calls.push({
+      kind,
+      idempotencyKey: input.idempotencyKey,
+      amountCents: input.amountCents,
+      metadata: input.metadata,
+    })
     const mode = behavior[kind]
     if (mode === 'rejected') return { state: 'rejected', reason: 'Dados recusados.' }
     let payment = byKey.get(input.idempotencyKey)

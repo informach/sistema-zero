@@ -1244,6 +1244,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       ctx.requote([MONTHLY_PLAN])
       expect(await failureMessage(ctx.create())).toContain('já foi pago e está sendo liberado')
       expect(ctx.payments.calls).toHaveLength(1)
+      // A cobrança da base leva a base do bônus do embaixador (dinheiro elegível da base).
+      expect(ctx.payments.calls[0]?.metadata.familiaBaseCicloMeses).toBe('1')
       // Compra que não é base segue normal.
       ctx.requote([ANNUAL_LIBRARY])
       const library = await ctx.create()
