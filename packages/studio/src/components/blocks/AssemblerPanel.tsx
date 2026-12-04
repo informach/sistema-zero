@@ -53,10 +53,11 @@ function ListenButton({ text, label }: { text: string; label: string }): JSX.Ele
 interface CardProps {
   entry: AssemblerEntry
   strip: boolean
+  readOnly: boolean
   onChoose: (entry: AssemblerEntry, value: string | number) => void
 }
 
-function ChoiceCards({ entry, strip, onChoose }: CardProps): JSX.Element {
+function ChoiceCards({ entry, strip, readOnly, onChoose }: CardProps): JSX.Element {
   return (
     <div className={strip ? 'flex gap-2 overflow-x-auto pb-1' : 'grid grid-cols-2 gap-2'}>
       {(entry.options ?? []).map((option) => {
@@ -74,6 +75,7 @@ function ChoiceCards({ entry, strip, onChoose }: CardProps): JSX.Element {
               type="button"
               aria-pressed={selected}
               aria-label={`${entry.title}: ${option.label}`}
+              disabled={readOnly}
               onClick={() => onChoose(entry, option.value)}
               className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center font-bold text-sm text-sz-fg focus-visible:outline-2 focus-visible:outline-sz-focus"
             >
@@ -90,7 +92,7 @@ function ChoiceCards({ entry, strip, onChoose }: CardProps): JSX.Element {
   )
 }
 
-function NumberCard({ entry, onChoose }: CardProps): JSX.Element {
+function NumberCard({ entry, readOnly, onChoose }: CardProps): JSX.Element {
   const value = Number(entry.value)
   const step = entry.step ?? 1
   const clamp = (n: number) =>
@@ -109,7 +111,7 @@ function NumberCard({ entry, onChoose }: CardProps): JSX.Element {
       <button
         type="button"
         aria-label={`Diminuir ${entry.title}`}
-        disabled={entry.min !== undefined && value <= entry.min}
+        disabled={readOnly || (entry.min !== undefined && value <= entry.min)}
         onClick={() => go(-step)}
         className={buttonClass}
       >
@@ -121,7 +123,7 @@ function NumberCard({ entry, onChoose }: CardProps): JSX.Element {
       <button
         type="button"
         aria-label={`Aumentar ${entry.title}`}
-        disabled={entry.max !== undefined && value >= entry.max}
+        disabled={readOnly || (entry.max !== undefined && value >= entry.max)}
         onClick={() => go(step)}
         className={buttonClass}
       >
@@ -132,7 +134,7 @@ function NumberCard({ entry, onChoose }: CardProps): JSX.Element {
   )
 }
 
-function TextCard({ entry, onChoose }: CardProps): JSX.Element {
+function TextCard({ entry, readOnly, onChoose }: CardProps): JSX.Element {
   const [draft, setDraft] = useState(entry.value)
   useEffect(() => setDraft(entry.value), [entry.value])
   const commit = () => {
@@ -142,6 +144,7 @@ function TextCard({ entry, onChoose }: CardProps): JSX.Element {
     <div className="flex items-center gap-2 rounded-2xl border-2 border-sz-border bg-sz-bg p-2">
       <input
         type="text"
+        readOnly={readOnly}
         aria-label={entry.title}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
@@ -227,7 +230,13 @@ export function AssemblerPanel({
     >
       <h2 className="font-bold text-lg text-sz-fg">Escolha nos cartões</h2>
       {entries.map((entry) => (
-        <AssemblerGroup key={entry.key} entry={entry} strip={strip} onChoose={onChoose} />
+        <AssemblerGroup
+          key={entry.key}
+          entry={entry}
+          strip={strip}
+          readOnly={workspace.isReadOnly()}
+          onChoose={onChoose}
+        />
       ))}
     </aside>
   )
