@@ -81,20 +81,28 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
     GAME_3D_MODEL_NAMES.map((name) => [name, { kind: 'model3d', dataUrl: makeAnimatedGlb(name) }]),
   )
   // O runtime como a prévia o carrega: um módulo com o texto composto, sem nada a mais.
-  const script = doc.createElement('script')
-  script.type = 'module'
-  script.textContent = gameThreeDRuntime
-  doc.body.appendChild(script)
-  for (let index = 0; index < 400 && !raw.SZGame3D; index++)
-    await new Promise((done) => setTimeout(done, 25))
+  const executeModule = (source: string) =>
+    new Promise<void>((resolve, reject) => {
+      const script = doc.createElement('script')
+      script.type = 'module'
+      script.textContent = source
+      script.onload = () => {
+        script.remove()
+        resolve()
+      }
+      script.onerror = () => {
+        script.remove()
+        reject(new Error('O módulo do Jogo 3D não carregou.'))
+      }
+      doc.body.appendChild(script)
+    })
+  await executeModule(gameThreeDRuntime)
   const api = raw.SZGame3D as Game3dTestApi | undefined
   if (!api) throw new Error('O runtime do Jogo 3D não iniciou no iframe.')
   /** O projeto da criança, como ela o escreve: outro módulo, que roda depois do runtime. */
-  const run = () => {
-    const project = doc.createElement('script')
-    project.type = 'module'
-    project.textContent = GAME_3D_SOLO_SCRIPT
-    doc.body.appendChild(project)
+  const run = async () => {
+    await executeModule(GAME_3D_SOLO_SCRIPT)
+    if (!api.currentScene()) throw new Error('O módulo do projeto terminou sem uma cena viva.')
   }
 
   // Só observa: quem treme a câmera continua sendo o runtime.
@@ -477,10 +485,25 @@ function Fixture() {
         } else await match.reset()
         // Um restart pela prévia por volta: espera a cena nova do ciclo de vida oficial.
         const seat = match.seat(((cycle % 4) + 1) as PlayerSlot)
-        const before = seat.window.scene()
-        seat.window.api.restart()
-        for (let index = 0; index < 100 && seat.window.scene() === before; index++)
-          await new Promise((done) => setTimeout(done, 10))
+        await new Promise<void>((resolve, reject) => {
+          const unsubscribe = seat.window.api.onLifecycle((event) => {
+            if (event.type !== 'restart' && event.type !== 'dispose') return
+            unsubscribe()
+            if (
+              event.type === 'restart' &&
+              event.scene === seat.window.api.currentScene() &&
+              event.scene
+            )
+              resolve()
+            else reject(new Error('O recomeço não produziu uma cena viva.'))
+          })
+          try {
+            seat.window.api.restart()
+          } catch (error) {
+            unsubscribe()
+            reject(error)
+          }
+        })
         await match.step(2)
         showInitial(match)
         await match.step()

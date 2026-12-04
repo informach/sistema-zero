@@ -77,7 +77,7 @@ export interface Game3dWindow {
   readonly warnings: readonly string[]
   readonly soloFactory: () => void
   /** Roda o projeto como o anfitrião do Estúdio: `runProject(fábrica)`. */
-  run(): void
+  run(): void | Promise<void>
   /** A cena vigente do runtime (`currentScene`). */
   scene(): RuntimeScene | null
   /** Um quadro do navegador em todas as cenas vivas desta janela. */
