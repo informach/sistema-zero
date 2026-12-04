@@ -733,3 +733,61 @@ A conversão do histórico (J5) é a chave única. Antes dela, o Família contin
   endereços e o DNS, a comunicação e a retirada do app antigo.
 - A Jornada fica **entregue para revisão**, sem aceite; o aceite é da coordenação. O Escola segue
   em cima dela.
+
+### E1. Retirada de clínica, parceira, cortesia e código (commit local)
+
+O `packages/institutions` passa a ser só das escolas. O nome técnico continua `institutions`.
+
+- **Saiu do serviço `institutions`:**
+  - a área de clínica e parceira (rotas, serviço, repositório e o `area.ts` do core);
+  - a cortesia (rotas, serviço, ciclo, lock de sessão e as envs `KIDS_COMMUNITY_URL` e
+    `COURTESY_CYCLE_INTERVAL_MS`);
+  - o código de inscrição: consulta, criar a inscrição pelo código, opções, acompanhamento e as
+    rotas internas do funil (`check`, `confirm` e `code-plan-eligibility`);
+  - o plano da inscrição e o plano combinado (a tarefa do tipo `plano`);
+  - o papel `profissional` nos convites novos;
+  - criar clínica ou parceira e os modos `codigo`, `vagas` e `programa`. A escola nova contrata
+    pela grade.
+- **Saiu dos outros pacotes:**
+  - core: o `area.ts` e as réguas da cortesia e do código que ninguém mais usa. Entram as listas
+    do que se cria (`INSTITUTION_CREATABLE_KINDS`, `INSTITUTION_CREATABLE_CONTRACT_MODES`,
+    `SCHOOL_STAFF_ROLES`). O `ageOnDay` mudou para o `index.ts`;
+  - gateway: as rotas removidas, o consumidor `institutions` do `grant-manual` e as rotas que o
+    `institutions` chamava;
+  - members: o `journey-levels` e os pagantes do plano pelo código (`code-plan-payers`);
+  - auth: a rota interna `/auth/internal/profiles/ages`;
+  - funil: a inscrição pela instituição (`enroll-existing-plan`, conferência e confirmação), a
+    elegibilidade ao plano pelo código lida no `institutions` e o termo
+    `/termos/plano-pelo-codigo`.
+- **Migrations do Institutions** (gerador oficial, em dois passos):
+  - `0014_e1_sem_codigo_cortesia_e_plano`: apaga `courtesies`, `courtesy_counts`,
+    `courtesy_grants` e `enrollment_plans`. Tira a chave estrangeira de `enrollments.code_id` e
+    deixa a coluna aceitar nulo;
+  - `0015_e1_sem_tabela_de_codigos`: apaga `institution_codes`.
+  - Num passo só, o `DROP TABLE ... CASCADE` levava a chave junto e o `DROP CONSTRAINT` gerado
+    depois falhava. Por isso são duas.
+- **Histórico que fica de propósito:**
+  - as listas completas do core (tipos, modos, papéis e tipos de tarefa) e as vistas que leem
+    linhas antigas;
+  - a coluna `enrollments.code_id`, os CHECKs do plano em `assignments` e o
+    `invitations_role_check` com `profissional`;
+  - a lógica do mural para clínica e o texto da autorização da clínica;
+  - a origem `institution-enrollment` no `CommerceOriginSchema` e a chave dela no funil. O funil
+    recusa essa origem com 403;
+  - o `listCodePlanPayerAccounts` do members, as constantes da cortesia que a tela Planos do Kids
+    usa e os modelos de e-mail no seed do messaging.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - todos os arquivos de teste do `institutions`, um a um;
+  - `tests/db/isolation.test.ts` num banco novo do Postgres local: 33 de 33;
+  - os testes tocados do core, gateway, members, auth, funil e Kids, também com o Postgres local
+    nos de banco do funil e do members.
+- **Limites:**
+  - o serviço `institutions` só existe na staging. As migrations rodam no preDeploy enquanto a
+    versão anterior ainda serve: até o container novo subir, as rotas antigas de código e cortesia
+    falham e o ciclo da cortesia registra erro;
+  - os dados de códigos, cortesias e planos da inscrição da staging se perdem. Não há volta;
+  - ninguém compra mais o plano pelo código pela tela Planos: sem fonte da elegibilidade, a
+    resposta é "não". Quem já tem o plano continua com ele. A oferta e a tela Planos do Kids
+    ficam como estão até a etapa F;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI;
+  - o `packages/core/CLAUDE.md` ainda descreve o `area.ts` como histórico do lote 19.
