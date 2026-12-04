@@ -6,8 +6,8 @@ import { createEmptyProject } from '../src/core/project'
 import { buildWorkspaceStateFromIR } from '../src/blockly/workspaceState'
 import { generateProjectFiles } from '../src/generators'
 import type { StudioHandle } from '../src/studio/types'
-import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
-import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
+import { LessonSections } from '../../member-shell/src/components/lesson-sections'
+import { StudioBlockView } from '../../member-shell/src/components/studio/studio-block'
 
 const ir = { version: 2 as const, html: [], css: [], behavior: { start: [{ type: 'var' as const, name: 'pontos', value: { type: 'num' as const, value: 17 } }], events: [], loops: [] }, extensions: [] }
 const seed = { ...createEmptyProject('incident-synthetic', 'Projeto preservado'), ir, blocksState: buildWorkspaceStateFromIR(ir), files: generateProjectFiles({ ir, projectName: 'Projeto preservado' }) }
@@ -37,4 +37,5 @@ function NavigationApp() {
   return <main className="kids-aula" style={{width:1200,height:850}}><LessonSections lesson={lesson} kids renderBlocks={blocks=>blocks.map(block=>block.kind==='studio'?<StudioBlockView key={block.id} blockId={block.id} content={studio} studioState={null} />:<p key={block.id}>{block.content.markdown}</p>)} /></main>
 }
 createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('navigation')?<NavigationApp/>:<App />)
+
 
