@@ -62,15 +62,26 @@ describe('Revisão da semana', () => {
       body: { text: 'O vídeo novo reduziu as dúvidas da aula 3' },
     })
     expect(learning.status).toBe(201)
-    const closed = await request(app, 'POST', `${base}/close`, { body: { signals } })
+    const closed = await request(app, 'POST', `${base}/close`, {
+      headers: staffHeaders({ 'x-consumer-id': 'admin-bff' }),
+      body: { signals },
+    })
     expect(closed.status).toBe(200)
     const view = await json(closed)
     expect(view).toMatchObject({ state: 'fechada', signals, closedBy: { userId: STAFF_USER_ID } })
     expect(view.agreements).toHaveLength(1)
     expect(view.learnings).toHaveLength(1)
-    expect((await request(app, 'POST', `${base}/close`, { body: { signals } })).status).toBe(409)
+    expect(
+      (
+        await request(app, 'POST', `${base}/close`, {
+          headers: staffHeaders({ 'x-consumer-id': 'admin-bff' }),
+          body: { signals },
+        })
+      ).status,
+    ).toBe(409)
     // A semana em curso só fecha depois que termina.
     const current = await request(app, 'POST', `/helpdesk/team/weekly-reviews/${THIS_WEEK}/close`, {
+      headers: staffHeaders({ 'x-consumer-id': 'admin-bff' }),
       body: { signals },
     })
     expect(current.status).toBe(400)
@@ -121,6 +132,7 @@ describe('Revisão da semana', () => {
     )
     expect(outsider.status).toBe(400)
     const extra = await request(app, 'POST', `/helpdesk/team/weekly-reviews/${LAST_WEEK}/close`, {
+      headers: staffHeaders({ 'x-consumer-id': 'admin-bff' }),
       body: { signals: { ...signals, porPessoa: [] } },
     })
     expect(extra.status).toBe(400)

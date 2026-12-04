@@ -2,17 +2,17 @@ import 'server-only'
 import { FilaDeRevisaoSchema } from '@sistemazero/arquipelago-contracts'
 import type { LessonQuestionLesson } from '@sistemazero/core/lesson-questions'
 import { HelpQueueSummarySchema } from '@sistemazero/core/support-routing'
+import type { ResolvedTeamOwner } from '@sistemazero/core/team-operations'
 import {
   MAX_TEAM_ASSIGNMENT_LOOKUP,
   type TeamAbsenceView,
-  type TeamAssignmentView,
   type TeamQueueView,
   teamAbsenceViewSchema,
-  teamAssignmentViewSchema,
   teamMemberViewSchema,
   teamQueueViewSchema,
   withDefaultQueues,
 } from '@sistemazero/core/team-operations'
+import { TeamOwnerResolutionsSchema } from '@sistemazero/core/team-operations/authority'
 import type { CursorPage, TicketView } from '@sistemazero/helpdesk-contracts'
 import { z } from 'zod'
 import {
@@ -29,6 +29,7 @@ import { listLessonQuestionLessons } from './lesson-questions'
 import { getMasteryQueue } from './masteries'
 import { listAllStudioSubmissions, resolveSubmissionIdentities } from './studio-submissions'
 import { listTeacherThreads } from './teacher-threads'
+import { resolveTeamOwners } from './team'
 
 /** Quantos itens cada fonte traz para a lista (o total da fonte entra na contagem mesmo assim). */
 export const CAIXA_SOURCE_LIMIT = 50
@@ -335,7 +336,6 @@ async function appeals(request: CaixaRequest) {
 const Queues = z.object({ queues: z.array(teamQueueViewSchema) })
 const Absences = z.object({ absences: z.array(teamAbsenceViewSchema) })
 const Members = z.object({ members: z.array(teamMemberViewSchema) })
-const Assignments = z.object({ assignments: z.array(teamAssignmentViewSchema) })
 
 async function teamConfig(): Promise<{
   queues: TeamQueueView[]
@@ -364,29 +364,37 @@ async function teamConfig(): Promise<{
   }
 }
 
-/** As passagens de todos os itens, em lotes do tamanho que o Helpdesk aceita. */
-async function assignmentsFor(
-  itemKeys: string[],
-): Promise<{ assignments: TeamAssignmentView[]; partial: boolean }> {
-  const keys = [...new Set(itemKeys)]
-  const chunks: string[][] = []
-  for (let start = 0; start < keys.length; start += MAX_TEAM_ASSIGNMENT_LOOKUP)
-    chunks.push(keys.slice(start, start + MAX_TEAM_ASSIGNMENT_LOOKUP))
-  const results = await Promise.all(
+/** O Helpdesk resolve a autorização atual POR CASO; uma falha não volta ao dono cru da fila. */
+async function ownersFor(items: readonly CaixaSourceItem[]) {
+  const unique = [...new Map(items.map((item) => [item.key, item])).values()],
+    owners = new Map<string, ResolvedTeamOwner>(),
+    hidden = new Set<string>()
+  let partial = false
+  const chunks: CaixaSourceItem[][] = []
+  for (let start = 0; start < unique.length; start += MAX_TEAM_ASSIGNMENT_LOOKUP)
+    chunks.push(unique.slice(start, start + MAX_TEAM_ASSIGNMENT_LOOKUP))
+  await Promise.all(
     chunks.map(async (chunk) => {
-      const response = await gatewayFetch('/helpdesk/team/assignments/lookup', {
-        method: 'POST',
-        body: { itemKeys: chunk },
-      }).catch(() => null)
-      if (!response || !ok(response)) return null
-      const parsed = Assignments.safeParse(response.body)
-      return parsed.success ? parsed.data.assignments : null
+      const response = await resolveTeamOwners(
+        chunk.map((item) => ({ itemKey: item.key, openedAt: item.openedAt })),
+      ).catch(() => null)
+      const parsed =
+        response && ok(response) ? TeamOwnerResolutionsSchema.safeParse(response.body) : null
+      if (
+        !parsed?.success ||
+        parsed.data.owners.length !== chunk.length ||
+        new Set(parsed.data.owners.map((entry) => entry.itemKey)).size !== chunk.length ||
+        parsed.data.owners.some((entry) => !chunk.some((item) => item.key === entry.itemKey))
+      ) {
+        partial = true
+        return
+      }
+      for (const entry of parsed.data.owners)
+        if (entry.state === 'hidden') hidden.add(entry.itemKey)
+        else owners.set(entry.itemKey, entry.owner)
     }),
   )
-  return {
-    assignments: results.flatMap((entry) => entry ?? []),
-    partial: results.some((entry) => entry === null),
-  }
+  return { owners, hidden, partial }
 }
 
 async function helpSummary(): Promise<CaixaResponse['help']> {
@@ -418,6 +426,7 @@ export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
       absences: [],
       assignments: [],
       now: request.now,
+      requireQualifiedOwners: true,
     })
     return {
       ...view,
@@ -445,15 +454,25 @@ export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
     teamConfig(),
     helpSummary(),
   ])
-  const keys = sources.flatMap((entry) => entry.items.map((item) => item.key))
   const lookup = request.countOnly
-    ? { assignments: [], partial: false }
-    : await assignmentsFor(keys)
+    ? { owners: new Map<string, ResolvedTeamOwner>(), hidden: new Set<string>(), partial: false }
+    : await ownersFor(sources.flatMap((entry) => entry.items))
+  const qualifiedSources = sources.map((source) => {
+    if (source.queue === 'protegidos' && lookup.partial)
+      return { ...source, state: 'error' as const, items: [], total: null }
+    return {
+      ...source,
+      items: source.items.filter((item) => !lookup.hidden.has(item.key)),
+      ...(lookup.hidden.size && source.queue === 'protegidos' ? { total: null } : {}),
+    }
+  })
   const view = buildCaixa({
-    sources,
+    sources: qualifiedSources,
     queues: config.queues,
     absences: config.absences,
-    assignments: lookup.assignments,
+    assignments: [],
+    qualifiedOwners: lookup.owners,
+    requireQualifiedOwners: true,
     now: request.now,
     inactive: config.inactive,
   })

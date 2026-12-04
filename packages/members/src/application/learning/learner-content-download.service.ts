@@ -15,6 +15,7 @@ import {
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { isRequiredMaterialItem } from '../../domain/learning/required-material-item'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningActivityRepository } from '../../domain/ports/learning-activity-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
@@ -180,14 +181,7 @@ export class LearnerContentDownloadService {
     )
       throw new LearningConflictError()
     const { facts } = await this.deps.sections.assertBlock(scope.context, lesson, block.id),
-      required = facts.structure.sections.some(
-        (section) =>
-          section.blockIds.includes(block.id) &&
-          section.completion?.blockIds.includes(block.id) &&
-          section.completion.materialItems?.some(
-            (entry) => entry.blockId === block.id && entry.itemIds.includes(item.id),
-          ),
-      )
+      required = isRequiredMaterialItem(facts.structure.sections, block.id, item.id)
     if (!required) {
       scope.assertCurrent()
       return { required: false }

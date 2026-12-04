@@ -460,6 +460,14 @@ const trackCourseIds = z
     message: 'O mesmo curso aparece duas vezes na trilha.',
   })
 
+/** Cursos parentais legados estão no cadastro Kids, mas a trilha deles pertence aos adultos. */
+export function editorialTrackAudience(course: {
+  audience: 'kids' | 'adult'
+  learner?: 'child' | 'parents'
+}): 'kids' | 'adult' {
+  return course.learner === 'parents' ? 'adult' : course.audience
+}
+
 export const editorialTrackCourseViewSchema = z
   .object({
     courseId: uuid,

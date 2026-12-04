@@ -24,7 +24,7 @@ import { apiGet } from '@/lib/api'
 type Load = { state: 'loading' } | { state: 'error' } | { state: 'ready'; data: CourseHealthView }
 
 function amount(value: number | null): string {
-  return value === null ? `menos de ${COURSE_HEALTH_PRIVACY_FLOOR}` : String(value)
+  return value === null ? '—' : String(value)
 }
 
 function share(value: number | null): string {
@@ -133,7 +133,7 @@ export function CourseHealthPanel({ courseId }: { courseId: string }) {
                 <TableHead>Chegaram</TableHead>
                 <TableHead>Terminaram</TableHead>
                 <TableHead>Dúvidas (180 dias)</TableHead>
-                <TableHead>Baixaram o material</TableHead>
+                <TableHead>Baixaram material obrigatório</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -153,7 +153,9 @@ export function CourseHealthPanel({ courseId }: { courseId: string }) {
                       : ''}
                   </TableCell>
                   <TableCell>
-                    {lesson.questions === 0 ? (
+                    {lesson.questions === null ? (
+                      '—'
+                    ) : lesson.questions === 0 ? (
                       'Nenhuma'
                     ) : (
                       <Link
@@ -168,19 +170,26 @@ export function CourseHealthPanel({ courseId }: { courseId: string }) {
                     )}
                   </TableCell>
                   <TableCell>
-                    {lesson.hasMaterials ? amount(lesson.downloaded) : 'Sem material'}
+                    {lesson.hasMaterials ? amount(lesson.downloaded) : 'Sem material obrigatório'}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         )}
+        {view.questionsState === 'unavailable' ? (
+          <p className="text-sm text-muted-foreground" role="status">
+            As dúvidas estão indisponíveis enquanto a fonte de recados aguarda liberação. Os demais
+            dados da aula continuam disponíveis.
+          </p>
+        ) : null}
         <p className="text-xs text-muted-foreground">
           Chegar é abrir ou concluir a aula; os números contam cada aluno (uma conta adulta ou uma
-          criança). Grupos com menos de {COURSE_HEALTH_PRIVACY_FLOOR} pessoas não aparecem.{' '}
+          criança). Grupos com menos de {COURSE_HEALTH_PRIVACY_FLOOR} pessoas não aparecem. O traço
+          indica contagem protegida, inclusive quando o complemento é pequeno; não indica zero.{' '}
           {view.downloadsSince
             ? `A contagem de quem baixou o material começou em ${new Date(view.downloadsSince).toLocaleDateString('pt-BR')}.`
-            : 'Ninguém baixou material deste curso desde que a contagem começou.'}
+            : 'O início da coleta de downloads não foi registrado. A contagem considera materiais obrigatórios e os mesmos alunos que concluíram a aula.'}
         </p>
       </section>
     </div>

@@ -44,15 +44,15 @@ export function periodQuery(days: number, now: Date = new Date()): string {
   return `de=${day(new Date(now.getTime() - days * 86_400_000))}&ate=${day(now)}`
 }
 
-/** "60%"; `null` (grupo com menos de 10 pessoas) vira o aviso escrito. */
+/** "60%"; `null` não declara uma quantidade oculta. */
 export function percentLabel(rate: number | null): string {
-  if (rate === null) return 'Menos de 10 pessoas'
+  if (rate === null) return 'Não exibido'
   return `${Math.round(rate * 100)}%`
 }
 
 /** Um número com o piso: `null` diz que o grupo é pequeno demais para mostrar. */
 export function countLabel(value: number | null): string {
-  return value === null ? 'Menos de 10' : value.toLocaleString('pt-BR')
+  return value === null ? 'Não exibido por privacidade' : value.toLocaleString('pt-BR')
 }
 
 export function brl(value: number): string {
@@ -173,6 +173,7 @@ export interface StudioCostRow {
 }
 
 export type FamilyCost =
+  | { state: 'incompleto'; microUsd: number; uncertainMicroUsd: number }
   | { state: 'sem_cotacao'; microUsd: number }
   | { state: 'sem_familias'; microUsd: number; rateCents: number }
   | {
@@ -197,6 +198,10 @@ export function familyCost(input: {
   const microUsd = input.studioCosts
     .filter((row) => row.source === 'platform' && !row.privileged)
     .reduce((sum, row) => sum + row.confirmedMicroUsd, 0)
+  const uncertainMicroUsd = input.studioCosts
+    .filter((row) => row.source === 'platform' && !row.privileged)
+    .reduce((sum, row) => sum + row.uncertainMicroUsd, 0)
+  if (uncertainMicroUsd > 0) return { state: 'incompleto', microUsd, uncertainMicroUsd }
   if (input.rateCents === null) return { state: 'sem_cotacao', microUsd }
   if (input.families <= 0) return { state: 'sem_familias', microUsd, rateCents: input.rateCents }
   const totalBrl = microUsdToBrl(microUsd, input.rateCents)

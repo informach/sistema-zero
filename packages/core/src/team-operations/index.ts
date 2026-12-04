@@ -232,7 +232,13 @@ export function absenceOf(
   return found[0] ?? null
 }
 
-export type TeamOwnerReason = 'passado' | 'dono' | 'cobertura' | 'substituto' | 'sem_dono'
+export type TeamOwnerReason =
+  | 'passado'
+  | 'dono'
+  | 'cobertura'
+  | 'substituto'
+  | 'sem_dono'
+  | 'unavailable'
 
 export interface ResolvedTeamOwner {
   person: TeamPerson | null
@@ -605,22 +611,43 @@ export const teamHoursEntrySchema = z
   .strict()
 export type TeamHoursEntry = z.infer<typeof teamHoursEntrySchema>
 
+export const teamCapacityMemberSchema = z
+  .object({
+    userId: uuid,
+    name: personName,
+    plannedHours: weeklyHours,
+    reserveHours: weeklyHours,
+  })
+  .strict()
+export const teamCapacityMembersSchema = z
+  .array(teamCapacityMemberSchema)
+  .max(1000)
+  .refine(
+    (members) => new Set(members.map((member) => member.userId)).size === members.length,
+    'Uma pessoa aparece uma vez na capacidade semanal.',
+  )
+export type TeamCapacityMember = z.infer<typeof teamCapacityMemberSchema>
+export interface TeamWeekCapacity {
+  weekStart: string
+  capturedAt: string
+  members: TeamCapacityMember[]
+}
+
 export const teamHoursWeekSchema = z
   .object({
     weekStart: weekStartSchema,
     hours: z.number().min(0),
     /** Alguém registrou horas nesta semana (sem registro, `hours` é 0 e não é um número lido). */
     recorded: z.boolean(),
-    /**
-     * A capacidade planejada: as horas planejadas de quem está ativo no cadastro HOJE (o cadastro
-     * não guarda histórico, então a mesma capacidade vale para todas as semanas mostradas).
-     */
-    planned: z.number().min(0),
+    /** Capacidade congelada na primeira submissão corrente; sem prova histórica, null. */
+    planned: z.number().min(0).nullable(),
+    /** Todas as pessoas da capacidade congelada submeteram horas, inclusive zero explícito. */
+    complete: z.boolean().default(false),
   })
   .strict()
 export type TeamHoursWeek = z.infer<typeof teamHoursWeekSchema>
 
-export const TEAM_REINFORCEMENT_STATES = ['ok', 'atencao', 'reforco'] as const
+export const TEAM_REINFORCEMENT_STATES = ['ok', 'atencao', 'reforco', 'indisponivel'] as const
 export type TeamReinforcementState = (typeof TEAM_REINFORCEMENT_STATES)[number]
 
 export const teamHoursViewSchema = z
@@ -639,9 +666,22 @@ export const teamHoursViewSchema = z
   .strict()
 export type TeamHoursView = z.infer<typeof teamHoursViewSchema>
 
-/** A capacidade usada na conta: a do cadastro, ou as 56 h da proposta se ele estiver vazio. */
+/** Visão pessoal da equipe/autoria: não contém a coorte, as filas ou as horas de outra pessoa. */
+export const teamOwnHoursViewSchema = z
+  .object({
+    weekStart: weekStartSchema,
+    mine: teamHoursViewSchema.shape.mine,
+    canLog: z.boolean(),
+    submitted: z.boolean(),
+    plannedHours: weeklyHours.nullable(),
+    reserveHours: weeklyHours.nullable(),
+  })
+  .strict()
+export type TeamOwnHoursView = z.infer<typeof teamOwnHoursViewSchema>
+
+/** Capacidade factual; zero não é substituído pela referência comercial. */
 export function teamCapacity(planned: number): number {
-  return planned > 0 ? planned : TEAM_CAPACITY_REFERENCE_HOURS
+  return planned
 }
 
 /** O limite da semana: 80% da capacidade (56 h na proposta, se o cadastro estiver vazio). */
@@ -658,12 +698,18 @@ export function reinforcementState(
   weeks: readonly TeamHoursWeek[],
   currentWeek: string,
 ): TeamReinforcementState {
-  const above = (week: TeamHoursWeek) => week.hours > teamHoursLimit(week.planned)
+  const above = (week: TeamHoursWeek) =>
+    week.planned !== null && week.hours > teamHoursLimit(week.planned)
+  const state = (week: TeamHoursWeek): boolean | null =>
+    above(week) ? true : week.planned !== null && week.complete ? false : null
   const ordered = [...weeks].sort((a, b) => a.weekStart.localeCompare(b.weekStart))
   const ended = ordered.filter((week) => week.weekStart < currentWeek)
   const current = ordered.find((week) => week.weekStart === currentWeek)
-  const flags = [...ended.slice(-2).map(above), ...(current && above(current) ? [true] : [])]
+  const flags = [...ended.slice(-2).map(state), ...(current && above(current) ? [true] : [])]
   const lastTwo = flags.slice(-2)
   if (lastTwo.length === 2 && lastTwo.every(Boolean)) return 'reforco'
-  return lastTwo.at(-1) ? 'atencao' : 'ok'
+  if (lastTwo.at(-1) === true) return 'atencao'
+  if (lastTwo.at(-1) !== false || (current && (current.planned === null || !current.complete)))
+    return 'indisponivel'
+  return 'ok'
 }

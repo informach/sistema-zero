@@ -6,6 +6,11 @@ import { z } from 'zod'
  */
 export const LEARNING_INDICATORS_FLOOR = 10
 export const LEARNING_INDICATORS_WEEKS = 8
+export interface ParentActivationIndicator {
+  newParents: number | null
+  activated: number | null
+  rate: number | null
+}
 
 const count = z.number().int().min(0).nullable()
 const rate = z.number().min(0).max(1).nullable()
@@ -23,10 +28,19 @@ export const learningIndicatorsSchema = z
     /**
      * Adultos cujo primeiro acesso a um curso da Família começou no período (e já teve os 7 dias
      * para começar) e que abriram ou concluíram uma aula de curso da Família em até 7 dias. O uso
-     * só da criança não conta. A taxa aparece com 10 pais novos ou mais, mesmo que menos de 10
-     * tenham começado (ela é do grupo inteiro).
+     * só da criança não conta. Numerador e taxa só aparecem quando não recompõem um grupo
+     * positivo de menos de dez pessoas, inclusive pelo complemento.
      */
-    parentActivation: z.object({ newParents: count, activated: count, rate }).strict(),
+    parentActivation: z
+      .object({ newParents: count, activated: count, rate })
+      .strict()
+      .refine((value) => {
+        if (value.newParents === null) return value.activated === null && value.rate === null
+        if (value.newParents < LEARNING_INDICATORS_FLOOR) return false
+        if (value.activated === null) return value.rate === null
+        const safe = indicatorActivation(value.newParents, value.activated)
+        return safe.activated === value.activated && safe.rate === value.rate
+      }, 'A taxa não pode reconstruir um grupo pequeno.'),
     /**
      * Tempo de uso da área da criança, por semana (as 8 mais recentes). Semana com menos de 10
      * crianças ativas não mostra nem as crianças nem os minutos.
@@ -97,6 +111,24 @@ export const LEARNING_INDICATORS_MAX_EXCLUSIONS = 200
 /** O número com o piso de 10 pessoas. */
 export function indicatorCount(value: number): number | null {
   return value >= LEARNING_INDICATORS_FLOOR ? value : null
+}
+
+/** O total divulgado não pode recompor um numerador ou complemento pequeno pela taxa. */
+export function indicatorActivation(
+  newParents: number,
+  activated: number,
+): ParentActivationIndicator {
+  const total = indicatorCount(newParents)
+  const safe = (value: number) => value === 0 || value >= LEARNING_INDICATORS_FLOOR
+  if (
+    total === null ||
+    activated < 0 ||
+    activated > newParents ||
+    !safe(activated) ||
+    !safe(newParents - activated)
+  )
+    return { newParents: total, activated: null, rate: null }
+  return { newParents: total, activated, rate: activated / newParents }
 }
 
 export const ACTIVITY_STEP_LABELS: Record<string, string> = {

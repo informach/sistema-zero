@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## Publicação e leituras do Admin (revisão, 04/12/2026)
+
+- `withEditorialPublicationInTransaction` mantém qualificação, efeito de conteúdo e fechamento
+  do cartão na mesma transação. Publishers e metadados compartilham travas ordenadas por alvo;
+  os avisos do serviço não autorizam a escrita. Não recriar fechamento tolerante após o commit.
+  Remover autor invalida revisão final; trocar alvo invalida conferências anteriores.
+- Saúde usa fatos nativos de download obrigatório da revisão atual, entre os mesmos concluintes,
+  com binding imutável e namespace por sujeito. Sem marco de coleta comprovado, `downloadsSince`
+  é nulo. Fonte de conversas em hold afeta somente dúvidas, com estado explícito.
+- Trilhas também qualificam bindings e distinguem adulto/perfil de UUID igual. Dado sem
+  classificação não vira contagem zero. Piso de privacidade protege grupos e complementos;
+  número oculto pode ser maior que dez, portanto não rotulá-lo automaticamente como 'menos de dez'.
+- `editorialTrackAudience` no Core define o destinatário: curso parental já cadastrado no Kids
+  pode ser referenciado na trilha adulta. Nenhum curso, progresso ou direito é duplicado ou
+  movido; cursos parentais continuam fora da vitrine infantil e oficinas ao vivo ficam separadas.
+- Dúvidas das aulas usam paginação por segundo de vídeo, timestamp PostgreSQL com seis casas e
+  ID, com nulos no fim. Preservar os microssegundos; não converter cursor via Date. A leitura
+  exige a fonte canônica de conversas, e a UI oferece páginas anteriores/próximas.
+
 ## `adult_profiles.display_name` deixou de ser nome público (04/12/2026)
 
 O nome público do adulto é o apelido do Auth (`adult_public_identities`, proposta Família). O Hub

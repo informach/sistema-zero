@@ -30,9 +30,9 @@ describe('as contas dos Indicadores', () => {
   })
 
   test('grupo pequeno vira texto, nunca zero', () => {
-    expect(percentLabel(null)).toBe('Menos de 10 pessoas')
+    expect(percentLabel(null)).toBe('Não exibido')
     expect(percentLabel(0.604)).toBe('60%')
-    expect(countLabel(null)).toBe('Menos de 10')
+    expect(countLabel(null)).toBe('Não exibido por privacidade')
     expect(countLabel(1200)).toBe('1.200')
   })
 
@@ -121,5 +121,22 @@ describe('as contas dos Indicadores', () => {
       perFamilyBrl: 5,
       withinReference: true,
     })
+  })
+
+  test('custo ainda incerto não é um mês confirmado dentro da referência', () => {
+    expect(
+      familyCost({
+        studioCosts: [
+          {
+            source: 'platform',
+            privileged: false,
+            confirmedMicroUsd: 0,
+            uncertainMicroUsd: 2_000_000,
+          },
+        ],
+        families: 10,
+        rateCents: 500,
+      }).state,
+    ).toBe('incompleto')
   })
 })

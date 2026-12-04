@@ -106,6 +106,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           requireActor(headers, READ_ROLES)
           return deps.listUsers.execute({
             q: query.q,
+            email: query.email,
             role: query.role,
             status: query.status,
             source: query.source,

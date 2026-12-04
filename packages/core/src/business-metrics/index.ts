@@ -146,7 +146,8 @@ export const businessStatsSchema = z
           offerId: z.string().nullable(),
           buyers: amount,
           subscribedWithin180: amount,
-          usedCredit: amount,
+          /** null: não há atribuição factual completa do crédito desta compra à assinatura. */
+          usedCredit: amount.nullable(),
         })
         .strict(),
     ),

@@ -123,7 +123,8 @@ export function FamiliaClient({
   const accounts = detail?.guardians.map((guardian) => guardian.userId) ?? []
   const payments = useMany<Paginated<PaymentView>>(
     emails.map(
-      (email) => `/api/payments/transactions?${new URLSearchParams({ q: email, limit: '10' })}`,
+      (email) =>
+        `/api/payments/transactions?${new URLSearchParams({ customerEmail: email, limit: '10' })}`,
     ),
   )
   const credits = useMany<CreditSummary>(accounts.map((id) => `/api/familias/creditos/${id}`))

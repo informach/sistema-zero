@@ -3,12 +3,12 @@ import { randomUUID } from 'node:crypto'
 import { contentRoles } from '../../src/infrastructure/persistence/drizzle/editorial.schema'
 import { DrizzleLearningIndicatorsRepository } from '../../src/infrastructure/persistence/drizzle/learning-indicators.repository'
 import {
-  courseRatings,
   courses,
   entitlements,
   kidsJourneyEarned,
   learningConversationMessages,
   learningConversations,
+  learningCourseRatings,
   lessonCompletions,
   lessonProgress,
   lessonQuestionGroupMessages,
@@ -175,10 +175,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       seconds: 60,
       updatedAt: now,
     })
-    await db.insert(courseRatings).values([
+    await db.insert(learningCourseRatings).values([
       ...parents.slice(0, 10).map((userId) => ({
         id: randomUUID(),
-        userId,
+        subjectKind: 'adult_account' as const,
+        subjectId: userId,
+        creatorAccountSnapshotId: userId,
         courseId,
         ratingHalf: 8,
         createdAt: now,
@@ -186,7 +188,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       })),
       {
         id: randomUUID(),
-        userId: testKid,
+        subjectKind: 'adult_account' as const,
+        subjectId: testAccount,
+        creatorAccountSnapshotId: testAccount,
         courseId,
         ratingHalf: 2,
         createdAt: now,
@@ -257,8 +261,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     expect(indicators.scope).toBe('tudo')
     expect(indicators.parentActivation).toEqual({
       newParents: 12,
-      activated: 10,
-      rate: 10 / 12,
+      activated: null,
+      rate: null,
     })
     expect(indicators.weeklyUsage).toHaveLength(8)
     expect(indicators.weeklyUsage.at(-1)).toMatchObject({ activeChildren: 10, minutes: 100 })

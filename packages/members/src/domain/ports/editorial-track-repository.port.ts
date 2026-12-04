@@ -34,8 +34,8 @@ export interface EditorialTrackRepository {
   reorder(audience: 'kids' | 'adult', trackIds: readonly string[], now: Date): Promise<boolean>
   startCounts(courseIds: readonly string[]): Promise<EditorialTrackStartCounts>
   /**
-   * Trilhas ativas do público, só com os cursos publicados, gravados e para quem estuda (sem curso
-   * ao vivo nem curso para pais), e sem trilha vazia.
+   * Trilhas ativas com cursos gravados e publicados, sem trilha vazia. Curso parental pertence
+   * à vitrine adulta, preservando seu cadastro original; oficina ao vivo fica de fora.
    */
   published(audience: 'kids' | 'adult'): Promise<PublishedTrack[]>
 }

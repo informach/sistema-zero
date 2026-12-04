@@ -5,6 +5,7 @@ import {
   courseHealthHighlights,
   healthCount,
   healthRate,
+  healthSubsetCount,
   minuteRangeLabel,
 } from './index'
 
@@ -20,7 +21,7 @@ const lesson = (overrides: Partial<CourseHealthLesson>): CourseHealthLesson => (
   busiestMinute: null,
   hasMaterials: false,
   downloaded: null,
-  completedSinceDownloads: null,
+  completedForMaterials: null,
   ...overrides,
 })
 
@@ -36,6 +37,7 @@ const view = (
   returned: 15,
   returnRate,
   downloadsSince: '2026-11-01T00:00:00.000Z',
+  questionsState: 'available',
   lessons,
 })
 
@@ -55,8 +57,8 @@ describe('Saúde do curso', () => {
           lesson({
             title: 'Segunda',
             completedRate: 0.6,
-            questions: 8,
-            busiestMinute: { minute: 3, questions: 5 },
+            questions: 12,
+            busiestMinute: { minute: 3, questions: 10 },
           }),
           lesson({
             title: 'Terceira',
@@ -72,7 +74,7 @@ describe('Saúde do curso', () => {
     expect(highlights.map((item) => item.kind)).toEqual(['queda', 'duvidas', 'volta'])
     expect(highlights[0]?.text).toContain('"Segunda", 30% a menos')
     expect(highlights[1]?.text).toBe(
-      'A aula "Segunda" tem 8 dúvidas; 5 delas entre 3:00 e 3:59 do vídeo.',
+      'A aula "Segunda" tem 12 dúvidas; 10 delas entre 3:00 e 3:59 do vídeo.',
     )
     expect(highlights[2]?.text).toBe(
       'Só 10% voltaram ao curso 30 dias depois da primeira aula concluída.',
@@ -85,23 +87,23 @@ describe('Saúde do curso', () => {
         view([lesson({ completedRate: null }), lesson({ completedRate: 0.7 })], null),
       ),
     ).toEqual([])
-    // Base pequena desde que a contagem começou: o "menos de 10" não diz nada.
+    // Base pequena de concluintes: o "menos de 10" não diz nada.
     expect(
       courseHealthHighlights(
-        view([lesson({ hasMaterials: true, completedSinceDownloads: 20, downloaded: null })]),
+        view([lesson({ hasMaterials: true, completedForMaterials: 20, downloaded: null })]),
       ),
     ).toEqual([])
   })
 
-  test('o material compara com quem concluiu desde que a contagem começou', () => {
-    // 400 concluíram desde sempre, mas só 40 desde a contagem; 30 baixaram: está bem.
+  test('o material compara com o mesmo grupo de concluintes', () => {
+    // Dos mesmos 40 concluintes, 30 baixaram o material: está bem.
     expect(
       courseHealthHighlights(
         view([
           lesson({
             hasMaterials: true,
-            completed: 400,
-            completedSinceDownloads: 40,
+            completed: 40,
+            completedForMaterials: 40,
             downloaded: 30,
           }),
         ]),
@@ -113,13 +115,33 @@ describe('Saúde do curso', () => {
         lesson({
           title: 'Com material',
           hasMaterials: true,
-          completedSinceDownloads: 100,
-          downloaded: null,
+          completedForMaterials: 100,
+          downloaded: 10,
         }),
       ]),
     )
     expect(poucos.map((item) => item.kind)).toEqual(['material'])
     expect(minuteRangeLabel(0)).toBe('entre 0:00 e 0:59')
     expect(minuteRangeLabel(61)).toBe('entre 1:01:00 e 1:01:59')
+  })
+  test('sem marco de coleta, poucos registros não afirmam que as pessoas não baixam', () => {
+    const measured = view([
+      lesson({ hasMaterials: true, completedForMaterials: 100, downloaded: null }),
+    ])
+    expect(courseHealthHighlights({ ...measured, downloadsSince: null })).toEqual([])
+  })
+  test('subconjunto não revela complemento pequeno e proporção inválida não é truncada', () => {
+    expect(healthSubsetCount(11, 12)).toBeNull()
+    expect(healthSubsetCount(10, 12)).toBeNull()
+    expect(healthSubsetCount(10, 20)).toBe(10)
+    expect(healthSubsetCount(12, 12)).toBe(12)
+    expect(healthRate(11, 12)).toBeNull()
+    expect(healthRate(13, 12)).toBeNull()
+    expect(healthRate(10, 20)).toBe(0.5)
+    expect(
+      courseHealthHighlights(
+        view([lesson({ hasMaterials: true, completedForMaterials: 100, downloaded: null })]),
+      ),
+    ).toEqual([])
   })
 })

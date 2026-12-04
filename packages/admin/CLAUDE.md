@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
+
+Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,
+Família (adulto aprendiz) e Escola (formação dos docentes). Outros cursos são exclusivos
+do seu destino. O editor deverá ser único, com prévias dos aplicativos. Não gerar três
+cópias nem usar `learner=parents` para representar o adulto aprendendo criação.
+Fonte, leitores, persistência e direitos precisam ser cortados em conjunto; a estrutura atual
+ainda tem duas políticas e seed duplicado. Ler
+`docs/implantacao/admin-melhoria/jornada-compartilhada.md` antes de alterar essas fronteiras.
+Escola não ganha licença pela existência do papel Professor de autoria no Admin.
+
 ## Melhoria do admin (03 e 04/12/2026)
 
 Lotes, provas e limites ficam em `docs/implantacao/admin-melhoria/README.md`. Leia esse
@@ -23,7 +34,8 @@ liga cada uma ao item dono. O público (Família, Kids) é um filtro no `AdminHe
 - o dono, o substituto e o prazo de cada fila vêm de Equipe e filas, no Helpdesk.
 
 Cada fonte falha sozinha e aparece como "Não carregou", nunca como lista vazia. O chip do menu lê
-`?resumo=1`, com cache de 30 segundos por pessoa.
+`?resumo=1`. O navegador deduplica e limita as leituras; o BFF sempre revalida as fontes,
+sem reutilizar contagens após mudanças de papel ou afastamento de um caso protegido.
 
 **Leituras novas:**
 - Indicadores (`/admin/indicadores`), em três abas, com contas de teste fora;
@@ -42,6 +54,14 @@ dúvidas das aulas dele), Indicadores (só Aprendizagem), Publicação e Meus cu
 - Toda rota nova do BFF que não seja do professor confere `isTeamRole`, ou deixa a borda
   recusar.
 - Nunca use `isAdminRole` como régua de rota da equipe.
+
+Na revisão de 04/12, Professor cadastrado ganha somente `Minhas horas` no Hoje, pelas folhas
+`/api/team/hours/mine`. Equipe e filas, capacidade agregada e horas de outras pessoas continuam
+fechadas. A capacidade semanal é histórica e imutável; ausência de prova ou de submissões não
+significa carga baixa. Sinais da revisão semanal são calculados e assinados no BFF, preservando
+o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem custo registrado
+não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
+sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
 
 ## Sem console de instituições (proposta Família, 03/12/2026)
 

@@ -5,11 +5,13 @@ import {
   courses,
   learningConversationMessages,
   learningConversations,
+  learningLessonSubjects,
   lessonCompletions,
   lessonProgress,
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -26,6 +28,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Saúde do curso no PostgreSQL real', 
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     repository = new DrizzleCourseHealthRepository(database.connection.db)
+    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date())
   }, 120_000)
   afterAll(async () => {
     await database?.close()
@@ -79,6 +82,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('Saúde do curso no PostgreSQL real', 
       },
     ])
     const people = Array.from({ length: 12 }, () => randomUUID())
+    await db.insert(learningLessonSubjects).values([
+      ...people.map((subjectId) => ({
+        subjectId,
+        lessonId: first,
+        subjectKind: 'adult_account' as const,
+        creatorAccountSnapshotId: subjectId,
+        createdAt: longAgo,
+      })),
+      ...people.slice(0, 11).map((subjectId) => ({
+        subjectId,
+        lessonId: second,
+        subjectKind: 'adult_account' as const,
+        creatorAccountSnapshotId: subjectId,
+        createdAt: longAgo,
+      })),
+    ])
     await db.insert(lessonProgress).values(
       people.map((userId) => ({
         id: randomUUID(),
@@ -147,28 +166,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('Saúde do curso no PostgreSQL real', 
         createdAt: now,
       })),
     )
-    await repository.record({
-      lessonId: second,
-      courseId,
-      attachmentId: randomUUID(),
-      userId: people[0]!,
-      at: now,
-    })
 
     const health = await repository.read(courseId, now)
     expect(health).toMatchObject({
       starters: 12,
-      finishers: 11,
+      finishers: null,
       eligibleForReturn: 12,
-      returned: 11,
+      returned: null,
     })
     expect(health?.lessons.map((item) => [item.title, item.reached, item.completed])).toEqual([
       ['Primeira', 12, 12],
-      ['Segunda', 11, 11],
+      ['Segunda', null, null],
     ])
     expect(health?.lessons[1]).toMatchObject({
-      questions: 2,
-      busiestMinute: { minute: 3, questions: 2 },
+      // Two questions from one person remain under the ten-person privacy floor.
+      questions: null,
+      busiestMinute: null,
       hasMaterials: false,
       downloaded: null,
     })

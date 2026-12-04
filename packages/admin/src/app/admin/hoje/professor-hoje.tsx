@@ -13,6 +13,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
+import { OwnWeekHours } from '@/components/admin/week-hours'
 import { apiGet } from '@/lib/api'
 import { myTeachingItems } from '@/lib/teaching'
 
@@ -56,6 +57,7 @@ export function ProfessorHoje({ firstName, userId }: { firstName: string; userId
         description="As dúvidas das suas aulas, o que espera por você na Publicação e os seus cursos."
         community={false}
       />
+      <OwnWeekHours />
       <section aria-labelledby="prof-duvidas" className="space-y-3">
         <h2 id="prof-duvidas" className="font-display text-xl font-bold">
           Dúvidas das suas aulas

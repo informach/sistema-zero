@@ -5,6 +5,7 @@ import {
   TEAM_HOUR_FRONTS,
   type TeamHourFront,
   type TeamHoursView,
+  type TeamOwnHoursView,
   teamCapacity,
   teamHoursLimit,
   weekStartOf,
@@ -50,8 +51,9 @@ export function WeekHours() {
           Semana em horas
         </h2>
         <p className="text-sm text-muted-foreground">
-          As horas da equipe nesta semana contra 80% da capacidade planejada no cadastro de hoje
-          (Equipe e filas). Duas semanas seguidas acima pedem reforço.
+          As horas registradas contra a capacidade capturada na primeira submissão da semana. Duas
+          semanas seguidas acima de 80% pedem reforço; registros incompletos não confirmam carga
+          baixa.
         </p>
       </div>
       {load.state === 'loading' ? (
@@ -67,16 +69,20 @@ export function WeekHours() {
 
 function HoursBody({ view, onSaved }: { view: TeamHoursView; onSaved: () => void }) {
   const current = view.weeks.at(-1)
-  const limit = current ? teamHoursLimit(current.planned) : 0
+  const planned = current?.planned ?? null
+  const limit = planned === null ? null : teamHoursLimit(planned)
   const reinforcement = REINFORCEMENT_TEXT[view.reinforcement]
   return (
     <div className="grid gap-3 lg:grid-cols-[1fr_2fr]">
       <Card className="space-y-2 p-4">
         <p className="text-sm text-muted-foreground">Nesta semana</p>
-        <p className="font-mono text-2xl font-bold">{hoursLabel(current?.hours ?? 0)}</p>
+        <p className="font-mono text-2xl font-bold">
+          {current?.recorded ? hoursLabel(current.hours) : 'Sem registro'}
+        </p>
         <p className="text-sm text-muted-foreground">
-          Limite de {hoursLabel(limit)} (80% de {hoursLabel(teamCapacity(current?.planned ?? 0))}
-          {current && current.planned > 0 ? ' planejadas' : ', a capacidade da proposta'}).
+          {limit === null || planned === null
+            ? 'Capacidade ainda não qualificada para esta semana.'
+            : `Limite de ${hoursLabel(limit)} (80% de ${hoursLabel(teamCapacity(planned))} planejadas).`}
         </p>
         <Badge variant={reinforcement.variant}>{reinforcement.label}</Badge>
       </Card>
@@ -85,7 +91,44 @@ function HoursBody({ view, onSaved }: { view: TeamHoursView; onSaved: () => void
   )
 }
 
-function MyHours({ view, onSaved }: { view: TeamHoursView; onSaved: () => void }) {
+export function OwnWeekHours() {
+  const [load, setLoad] = useState<Load<TeamOwnHoursView>>({ state: 'loading' })
+  const [tick, setTick] = useState(0)
+  const reload = useCallback(() => setTick((value) => value + 1), [])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tick recarrega a leitura pessoal
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoad({ state: 'loading' })
+    apiGet<TeamOwnHoursView>('/api/team/hours/mine', { signal: controller.signal })
+      .then((data) => setLoad({ state: 'ready', data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setLoad({ state: 'error' })
+      })
+    return () => controller.abort()
+  }, [tick])
+  if (load.state === 'loading') return <Spinner />
+  if (load.state === 'error') return <LoadError what="as suas horas" onRetry={reload} />
+  return (
+    <section aria-label="Minhas horas">
+      <p className="text-sm text-muted-foreground">
+        {load.data.plannedHours === null
+          ? 'Sua capacidade semanal ainda não foi capturada.'
+          : `${hoursLabel(load.data.plannedHours)} planejadas e ${hoursLabel(load.data.reserveHours ?? 0)} de reserva nesta semana.`}
+      </p>
+      <MyHours key={load.data.weekStart} view={load.data} onSaved={reload} personal />
+    </section>
+  )
+}
+
+function MyHours({
+  view,
+  onSaved,
+  personal = false,
+}: {
+  view: Pick<TeamHoursView, 'weekStart' | 'mine' | 'canLog'>
+  onSaved: () => void
+  personal?: boolean
+}) {
   const initial = Object.fromEntries(
     TEAM_HOUR_FRONTS.map((front) => {
       const found = view.mine.find((entry) => entry.front === front)
@@ -118,7 +161,9 @@ function MyHours({ view, onSaved }: { view: TeamHoursView; onSaved: () => void }
     setBusy(true)
     setError(null)
     try {
-      await apiSend(`/api/team/hours/${view.weekStart}`, 'PUT', { entries })
+      await apiSend(`/api/team/hours/${personal ? 'mine/' : ''}${view.weekStart}`, 'PUT', {
+        entries,
+      })
       toast.success('Horas salvas.')
       onSaved()
     } catch (err) {

@@ -19,7 +19,7 @@ const unavailable = (message: string) => ({
 
 /** A conta do Auth com exatamente este e-mail; `undefined` se a busca falhou. */
 async function accountByEmail(email: string): Promise<string | null | undefined> {
-  const result: GatewayResponse<Paginated<UserView>> = await listUsers({ q: email, limit: 10 })
+  const result: GatewayResponse<Paginated<UserView>> = await listUsers({ email, limit: 1 })
   if (result.status >= 400 || !Array.isArray(result.body?.items)) return undefined
   const found = result.body.items.find((user) => user.email.toLowerCase() === email.toLowerCase())
   return found ? found.id : null

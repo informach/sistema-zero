@@ -141,6 +141,7 @@ export const AiUsageConsumeBody = t.Object({
 /** `?month=YYYY-MM` (ausente → mês civil SP corrente). Validação semântica no service. */
 export const AiUsageStatsQuery = t.Object({
   month: t.Optional(t.String({ minLength: 7, maxLength: 7 })),
+  excludeAccountIds: t.Optional(t.String({ maxLength: 7400 })),
 })
 
 /** `?days=` do funil do Pensa (ausente → 30). */

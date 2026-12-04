@@ -34,7 +34,10 @@ test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar
     const route = registry.resolve(method, `/helpdesk/team/${path}`, 'v1')?.route
     expect([path, route?.id.startsWith('helpdesk-team-')]).toEqual([path, true])
     expect(route?.service).toBe('helpdesk')
-    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.auth).toMatchObject({
+      required: true,
+      strategies: path.endsWith('/close') ? ['jwt', 'hmac'] : ['jwt'],
+    })
     expect(route?.authorize?.roles).toEqual([...roles])
     expect(route?.authorize?.statuses).toEqual(['active'])
     if (audited) expect(route?.audit).toBeDefined()
@@ -43,6 +46,24 @@ test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar
   // A consulta aceita as 300 chaves de 300 caracteres que o contrato do core permite.
   const lookup = registry.resolve('POST', '/helpdesk/team/assignments/lookup', 'v1')?.route
   expect(lookup?.maxBodyBytes ?? 0).toBeGreaterThanOrEqual(300 * 303 + 32)
+})
+
+test('o fechamento exige simultaneamente o humano e o produtor admin-bff autenticados', () => {
+  const route = registry.resolve(
+    'POST',
+    '/helpdesk/team/weekly-reviews/2026-11-30/close',
+    'v1',
+  )?.route
+  expect(route?.auth).toEqual({
+    required: true,
+    mode: 'all',
+    strategies: ['jwt', 'hmac'],
+    allowedConsumers: ['admin-bff'],
+  })
+  expect(route?.transforms?.at(-1)).toEqual({
+    type: 'header-inject',
+    options: { headers: { 'x-consumer-id': 'admin-bff' } },
+  })
 })
 
 test('a criança nunca alcança a operação da equipe', () => {
@@ -64,4 +85,23 @@ test('a criança nunca alcança a operação da equipe', () => {
       false,
     )
   }
+})
+
+test('Professor alcança somente horas pessoais, sem identidade livre na URL', () => {
+  for (const [method, path] of [
+    ['GET', 'hours/mine'],
+    ['PUT', 'hours/mine/2026-11-30'],
+  ] as const) {
+    const route = registry.resolve(method, `/helpdesk/team/${path}`, 'v1')?.route
+    expect(route?.id.startsWith('helpdesk-team-own-hours')).toBe(true)
+    expect(route?.authorize?.roles).toContain('professor')
+    expect(route?.auth).toMatchObject({ strategies: ['jwt'] })
+  }
+  for (const path of ['hours', 'members', 'queues', 'settings', 'absences'])
+    expect(
+      registry.resolve('GET', `/helpdesk/team/${path}`, 'v1')?.route.authorize?.roles,
+    ).not.toContain('professor')
+  expect(
+    registry.resolve('PUT', '/helpdesk/team/assignments', 'v1')?.route.authorize?.roles,
+  ).not.toContain('professor')
 })

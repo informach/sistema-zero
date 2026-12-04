@@ -1,5 +1,6 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { LESSON_QUESTION_PAGE_MAX } from '@sistemazero/core/lesson-questions'
 import { Elysia, t } from 'elysia'
 import type { CourseHealthService } from '../../../application/editorial/course-health.service'
 import type { LearningIndicatorsService } from '../../../application/editorial/learning-indicators.service'
@@ -99,11 +100,20 @@ export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
       )
       .get(
         '/members/admin/lesson-questions/lessons/:id',
-        async ({ headers, params }) => {
+        async ({ headers, params, query }) => {
           await lessonInScope(headers, params.id)
-          return deps.questions.detail(params.id)
+          return deps.questions.detail(params.id, query)
         },
-        { params: t.Object({ id: Uuid }) },
+        {
+          params: t.Object({ id: Uuid }),
+          query: t.Object(
+            {
+              after: t.Optional(t.String({ minLength: 1, maxLength: 400 })),
+              limit: t.Optional(t.Numeric({ minimum: 1, maximum: LESSON_QUESTION_PAGE_MAX })),
+            },
+            { additionalProperties: false },
+          ),
+        },
       )
       .post(
         '/members/admin/lesson-question-groups',

@@ -11,6 +11,12 @@ import { courses, lessons, modules } from '../../src/infrastructure/persistence/
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
+const rejection = (operation: PromiseLike<unknown>) =>
+  operation.then(
+    () => null,
+    (error: unknown) => error,
+  )
+
 /**
  * Esteira de publicação (melhoria do admin, Lote 8) no PostgreSQL real, com a migration oficial:
  * versão, item publicado travado, conferências por item e quem faz cada conteúdo.
@@ -32,6 +38,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
 
   test('cria, muda com versão, marca conferências e trava depois de publicado', async () => {
     const courseId = randomUUID()
+    await database.connection.db.insert(courses).values({
+      id: courseId,
+      slug: `editorial-board-${courseId}`,
+      title: 'Curso publicado para fechamento no quadro',
+      audience: 'adult',
+      status: 'published',
+      createdAt: now,
+      updatedAt: now,
+    })
     const item = await repository.create(
       {
         kind: 'curso',
@@ -74,15 +89,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
     expect(again?.checks).toHaveLength(1)
     expect(again?.checks[0]?.note).toBe('De novo')
     expect(await repository.openByTarget('course', courseId)).toHaveLength(1)
-    // Com a lista incompleta, fechar não muda nada.
-    expect(await repository.markPublishedIfQualified([item.id], now)).toBe(0)
-    await expect(
-      repository.update(item.id, { version: 2, stage: 'publicado' }, { now }),
-    ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
+    // O fechamento real pelo quadro recusa a lista incompleta.
+    expect(
+      await rejection(repository.update(item.id, { version: 2, stage: 'publicado' }, { now })),
+    ).toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
     for (const check of QUALIFICATION_CHECKS.curso)
       if (check.key !== 'revisao_final')
         await repository.setCheck(item.id, check.key, { done: true, by: helena, note: null }, now)
-    expect(await repository.markPublishedIfQualified([item.id], now)).toBe(1)
+    expect(
+      (await repository.update(item.id, { version: 2, stage: 'publicado' }, { now }))?.stage,
+    ).toBe('publicado')
     expect(await repository.openByTarget('course', courseId)).toHaveLength(0)
     expect(
       await repository.setCheck(item.id, 'materiais', { done: true, by: julio, note: null }, now),
@@ -99,18 +115,18 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
 
   test('o banco recusa alvo sem pai, autor sem nome e publicado sem data', async () => {
     const sql = database.connection.sql
-    await expect(
-      sql`insert into members.editorial_items (kind, title, target_kind, target_id, created_by_user_id, created_by_name)
-          values ('aula', 'Aula sem curso', 'lesson', ${randomUUID()}, ${helena.userId}, 'Helena')`,
-    ).rejects.toThrow()
-    await expect(
-      sql`insert into members.editorial_items (kind, title, author_user_id, created_by_user_id, created_by_name)
-          values ('aula', 'Aula sem nome', ${helena.userId}, ${helena.userId}, 'Helena')`,
-    ).rejects.toThrow()
-    await expect(
-      sql`insert into members.editorial_items (kind, title, stage, created_by_user_id, created_by_name)
-          values ('aula', 'Aula publicada', 'publicado', ${helena.userId}, 'Helena')`,
-    ).rejects.toThrow()
+    expect(
+      await rejection(sql`insert into members.editorial_items (kind, title, target_kind, target_id, created_by_user_id, created_by_name)
+          values ('aula', 'Aula sem curso', 'lesson', ${randomUUID()}, ${helena.userId}, 'Helena')`),
+    ).toBeInstanceOf(Error)
+    expect(
+      await rejection(sql`insert into members.editorial_items (kind, title, author_user_id, created_by_user_id, created_by_name)
+          values ('aula', 'Aula sem nome', ${helena.userId}, ${helena.userId}, 'Helena')`),
+    ).toBeInstanceOf(Error)
+    expect(
+      await rejection(sql`insert into members.editorial_items (kind, title, stage, created_by_user_id, created_by_name)
+          values ('aula', 'Aula publicada', 'publicado', ${helena.userId}, 'Helena')`),
+    ).toBeInstanceOf(Error)
   })
 
   test('quem faz e quem revisa troca o conjunto inteiro', async () => {
@@ -152,9 +168,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
       helena,
       now,
     )
-    await expect(
-      repository.setCheck(item.id, 'revisao_final', { done: true, by: helena, note: null }, now),
-    ).rejects.toMatchObject({ code: 'EDITORIAL_SAME_REVIEWER' })
+    expect(
+      await rejection(
+        repository.setCheck(item.id, 'revisao_final', { done: true, by: helena, note: null }, now),
+      ),
+    ).toMatchObject({ code: 'EDITORIAL_SAME_REVIEWER' })
     await repository.setCheck(item.id, 'revisao_final', { done: true, by: julio, note: null }, now)
     const swapped = await repository.update(
       item.id,
@@ -198,12 +216,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
     })
     const targets = new DrizzleEditorialTargetStatus(db)
     const service = new EditorialService(repository, { targets })
-    const drafts = new DrizzleLessonDraftRepository(
-      db,
-      parsePublishedLessonBlock,
-      undefined,
-      service,
-    )
+    const drafts = new DrizzleLessonDraftRepository(db, parsePublishedLessonBlock)
     const actor = { userId: helena.userId, name: helena.name, role: 'admin' }
     const item = await service.create(actor, {
       kind: 'aula',
@@ -213,9 +226,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
     })
     expect(await targets.isLive('lesson', lessonId)).toBe(false)
     const draft = await drafts.read(lessonId)
-    await expect(
-      drafts.publish(lessonId, helena.userId, draft.revision, randomUUID(), []),
-    ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
+    expect(
+      await rejection(drafts.publish(lessonId, helena.userId, draft.revision, randomUUID(), [])),
+    ).toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
     for (const check of QUALIFICATION_CHECKS.aula)
       await service.setCheck(
         check.key === 'revisao_final' ? { ...julio, role: 'staff' } : actor,

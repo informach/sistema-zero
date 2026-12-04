@@ -281,7 +281,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         '/ai-usage',
         async ({ query, headers }) => {
           requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.aiUsageStats.execute(query.month)
+          return deps.aiUsageStats.execute(query.month, query.excludeAccountIds)
         },
         { query: AiUsageStatsQuery },
       )

@@ -253,6 +253,7 @@ function buildListWhere(filter: ListUsersFilter): SQL | undefined {
     )
     if (match) clauses.push(match)
   }
+  if (filter.email) clauses.push(eq(users.email, filter.email.trim().toLowerCase()))
   if (filter.role) clauses.push(eq(users.role, filter.role))
   if (filter.status) clauses.push(eq(users.status, filter.status))
   if (filter.source) clauses.push(eq(users.signupSource, filter.source))

@@ -8,6 +8,23 @@ O plano foi aprovado em 03/12/2026: execução em lotes seguidos, com revisão e
 e revisão completa no fim. A base é a `origin/staging` (início em `22e046e19`) e o trabalho é
 feito na worktree `D:/sz-admin-20261203`.
 
+A coordenação iniciou uma revisão adicional em 04/12/2026, na worktree
+`C:/Users/tocha/projects/sistema-zero-fase1-20261129`, sobre a staging remota atualizada.
+O relatório [revisao-2026-12-04.md](./revisao-2026-12-04.md) registra 17 grupos de achados,
+correções, provas e condições de integração. Ele prevalece sobre os comportamentos anteriores
+descritos nos lotes abaixo, preservados como histórico da entrega original.
+
+Na revisão, publicação e qualificação tornaram-se atômicas; filas protegidas passaram a usar
+autoridade atual por caso; indicadores usam fatos e populações qualificados; capacidade semanal
+é histórica; Professor registra só as próprias horas; perguntas têm paginação; e cursos
+parentais existentes entram nas trilhas da Família por referência. Helpdesk usa também as
+migrations oficiais 0027/0028. A aceitação do commit composto depende dos gates remotos.
+
+Diretriz adicional reafirmada pela direção: a Jornada tem autoria única para Kids, Família e
+Escola. O desenho e os bloqueios estruturais estão em
+[jornada-compartilhada.md](./jornada-compartilhada.md). Essa unificação ainda não é uma entrega
+dos Lotes 0–16; as configurações atuais separadas não devem virar três cópias de cursos/vídeos.
+
 ## O que o admin passa a responder
 
 | Pergunta | Onde |
@@ -30,7 +47,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
-| 9 | Trilhas editoriais por referência | members, admin | pendente |
+| 9 | Trilhas editoriais por referência | members, admin | publicado |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
 | 11 | Aba Saúde do curso | members, admin | publicado |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
@@ -38,7 +55,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 14 | Revisão da semana | helpdesk, admin | publicado |
 | 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | publicado |
 | 16 | Papel Professor | core, auth, gateway, members, payments, admin | publicado |
-| final | Revisão completa, CI, documentação e entrega | todos | pendente |
+| final | Revisão completa, CI, documentação e entrega | todos | revisões realizadas; aceite remoto em GitHub Actions |
 
 ## Arquivos comuns e migrations
 
@@ -1044,25 +1061,26 @@ O que mudou:
   a rota só de ids das contas de teste saiu.
 - Tipos: a rota só de nomes do Auth devolve o papel da página filtrada.
 
-Limites que ficam (entrega):
+Limites registrados na entrega original (`203d3ef07`):
 - Esta frente entrega a API e o admin. O consumo no app da família fica com a frente Família:
   - a vitrine de trilhas;
   - a pergunta com o minuto no caminho do Kids.
 - A parceria familiar não está publicada; as visitas do funil e os planos de 12 meses aparecem
   conforme os dados existirem.
 - As origens do Referrals (Origem das vendas) seguem sem tirar as contas de teste.
-- A contagem de quem baixou o material começou no Lote 11 e conta só os materiais obrigatórios.
+- Resolvido em R04: a Saúde lê os fatos nativos de material obrigatório, no mesmo grupo de
+  concluintes. O início global da coleta é desconhecido, não a data do Lote 11.
 - A ativação dos pais lê os direitos antigos (`entitlements`); os acessos por fonte (P1-03) entram
   quando os adultos migrarem.
 - Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora do custo por
   família.
-- A capacidade das horas é a do cadastro de hoje (sem histórico).
+- Resolvido em R09: capacidade semanal imutável e completude; passado sem prova fica desconhecido.
 - O professor:
   - ainda não abre Bibliotecas, Jornada e Como fazer;
   - não edita rascunho nem sobe mídia;
   - na leitura dele, as contas de teste da equipe podem entrar.
-- A administração ainda pode pôr alguém da equipe sem acesso a casos protegidos como dono da fila
-  protegida (o cadastro da equipe não guarda o papel). Essa pessoa continua sem ver o caso.
+- Resolvido em R02: dono/substituto protegido exige administração atual. A decisão por caso
+  também verifica afastamentos; configuração global não concede acesso individual.
 
 Provas desta etapa, na máquina:
 - Members:

@@ -1293,7 +1293,6 @@ export async function createApplication(env: Env): Promise<Application> {
   // Publicação (melhoria do admin, Lote 8): a esteira também é a trava que os editores consultam.
   const editorial = new EditorialService(new DrizzleEditorialRepository(db), {
     clock,
-    logger,
     targets: new DrizzleEditorialTargetStatus(db),
   })
   // Autoria de conteúdo (painel)
@@ -1358,7 +1357,6 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     parsePublishedLessonBlock,
     studioAuthoringPolicy,
-    editorial,
   )
   const authorizeAuthoringRuntime = new AuthorizeAuthoringRuntimeService(
     studioDrafts,
@@ -1531,7 +1529,6 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     clock,
     access: accessRights.learner,
-    editorial,
   })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
   const supportRouting = createSupportRouting({

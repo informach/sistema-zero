@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Autoridade das operações da equipe (revisão Admin, 04/12/2026)
+
+`POST /auth/internal/team-operation-authority` usa o propósito privado
+`team_operation_authority_v1`: consumer Helpdesk autenticado pelo Gateway e token interno,
+sem Bearer, cookie ou query. Confere sessão regular própria atual, refresh vivo, papel e
+estado da conta; candidatos são fatos, nunca concessões. Eco/hash e janela original de até
+dois segundos são conferidos pelo consumidor. Sem fonte válida, o Helpdesk recusa a operação.
+Não reutilizar esse propósito para dar ao Professor acesso às filas.
+
+`GET /auth/admin/users` aceita `email` exato, normalizado antes da paginação. Busca textual
+`q` continua independente; não procurar uma conta exata filtrando a primeira página de `q`.
+
 ## Pertença adulta à família, apelido público e saídas (04/12/2026, proposta Família)
 
 Contrato em `@sistemazero/core/family-membership` (+ `/nickname`, sem zod, lido no navegador).

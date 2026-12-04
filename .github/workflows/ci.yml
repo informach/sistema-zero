@@ -557,10 +557,15 @@ jobs:
           bun run db:migrate
           bun test tests/integration/drizzle-*.test.ts
           bun test tests/proposta/p1-14.test.ts
+          bun test tests/integration/family-requester-email-review.test.ts
+          bun test tests/integration/team-hours-capacity-db.test.ts
+          bun test tests/integration/team-protected-authority-db.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
           HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
           HELPDESK_TEST_REQUIRED: '1'
+          TEAM_AUTHORITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+          TEAM_AUTHORITY_TEST_REQUIRED: '1'
 
       - name: Testes DB marketing (Postgres real)
         run: |

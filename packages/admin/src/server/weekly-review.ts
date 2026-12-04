@@ -118,7 +118,9 @@ export async function readWeekSignals(
         now,
         countOnly: true,
       }).then((body) => ({ status: 200, body }) as GatewayResponse<unknown>),
-      getAiUsageStats(currentMonthSaoPaulo(now)),
+      'error' in accounts
+        ? Promise.resolve({ status: 503, body: null })
+        : getAiUsageStats(currentMonthSaoPaulo(now), accounts.ids),
       getTeamSettings(),
       getTeamHours(week),
     ])
@@ -150,7 +152,7 @@ export async function readWeekSignals(
   if (cost?.state !== 'ok') missing.push('custo')
   // Semana sem nenhum registro não é "0 h": fica sem número.
   const hoursWeek = ok<TeamHoursView>(hours)?.weeks.find((row) => row.weekStart === week)
-  const teamHours = hoursWeek?.recorded ? hoursWeek.hours : null
+  const teamHours = hoursWeek?.complete ? hoursWeek.hours : null
   if (teamHours === null) missing.push('horas')
   const health = queues ? queueHealth(queues.queues, queues.items) : null
   const topics = (learningWeek?.questionTopics ?? []).slice(0, 5)
@@ -217,6 +219,7 @@ export async function closeWeeklyReview(week: string) {
     gatewayFetch(`/helpdesk/team/weekly-reviews/${week}/close`, {
       method: 'POST',
       body: { signals },
+      signAsAdminBff: true,
     }),
     weeklyReviewViewSchema,
   )
