@@ -30,7 +30,6 @@ import {
   familyPlanGroupOf,
   isFamilyPlanProductSku,
 } from '@sistemazero/core/family-tier'
-import { INSTITUTION_KINDS } from '@sistemazero/core/institutions'
 import { addUtcCalendarMonths, saoPauloDayKey } from '@sistemazero/core/time'
 import { z } from 'zod'
 import {
@@ -61,7 +60,8 @@ import { primaryOfferSlug } from './page-offer'
  * `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 3, 4, 6 e 8.3).
  *
  * O funil é QUEM DECIDE e QUEM COBRA: lê o estado do plano da família da conta (members, catálogo,
- * payments e `institutions`), cota cada oferta do grupo com a régua do core (`planTargetQuote`) e:
+ * payments; desde o E1, sem o `institutions`), cota cada oferta do grupo com a régua do core
+ * (`planTargetQuote`) e:
  * - na troca na hora (só para subir), cobra a assinatura nova com o crédito do período pago e só
  *   DEPOIS de ela ser paga cancela a antiga (`makeCompletePlanChanges`, o `afterGrant`);
  * - no pedido guardado, cancela a renovação da antiga na hora do pedido e libera a compra nova no
@@ -229,28 +229,20 @@ export function subscriptionFacts(view: SubscriptionView): FamilyPlanSubscriptio
   }
 }
 
-const eligibilitySchema = z.object({
-  eligible: z.boolean(),
-  institutions: z.array(
-    z.object({ id: z.string(), name: z.string(), kind: z.enum(INSTITUTION_KINDS) }),
-  ),
-})
-
 type Eligibility = FamilyPlanOptionsView['eligibility']
 
-/** A elegibilidade ao preço do código (`institutions`). Sem resposta válida: `unknown`. */
-async function readEligibility(
-  gateway: Pick<GatewayClient, 'getCodePlanEligibility'>,
-  accountId: string,
-): Promise<Eligibility> {
-  const result = await gateway.getCodePlanEligibility(accountId)
-  const parsed = eligibilitySchema.safeParse(result.body)
-  if (result.status !== 200 || !parsed.success) return { codePlan: 'unknown', institutions: [] }
-  return {
-    codePlan: parsed.data.eligible ? 'yes' : 'no',
-    institutions: parsed.data.institutions.map((i) => ({ id: i.id, name: i.name, kind: i.kind })),
-  }
-}
+/**
+ * De onde vem a elegibilidade ao preço do código de uma conta. E1 do Sistema Zero Escola
+ * (04/12/2026): o código das instituições, a inscrição pelo código e a rota interna que lia a
+ * elegibilidade no `institutions` saíram, e a produção não tem fonte nenhuma: nenhuma conta é
+ * elegível e o plano pelo código não é vendido nem renovado pela tela Planos (a régua do core
+ * responde `not-eligible`). A régua do plano pelo código continua no core; os testes da troca de
+ * plano a exercitam com uma fonte própria.
+ */
+export type CodePlanEligibilitySource = (accountId: string) => Promise<Eligibility>
+
+/** A elegibilidade sem fonte (a produção desde o E1): ninguém é elegível. */
+export const NO_CODE_PLAN_ELIGIBILITY: Eligibility = { codePlan: 'no', institutions: [] }
 
 /** A oferta do catálogo como a régua e a tela a leem. */
 export function offerSummary(offer: CommerceCatalogOffer): FamilyPlanOfferSummary {
@@ -421,21 +413,19 @@ async function withDeadline<T>(task: Promise<T>, ms: number): Promise<T | null> 
  * O estado do plano da família da conta (seção 3.2), lido ANTES de qualquer trava, com prazo total
  * curto: os acessos ativos no members, o SKU da oferta de cada um (e o resumo das ofertas do grupo)
  * no catálogo, cada assinatura do grupo e do perfil extra no payments, e a elegibilidade ao preço
- * do código no `institutions` (em paralelo). Decide pela função pura do core
+ * do código pela fonte dada (sem fonte, desde o E1, "não"). Decide pela função pura do core
  * (`resolveFamilyPlanCurrent`). Leitura incompleta = `unknown`: quem decide nunca libera no escuro.
  */
 export async function readFamilyPlanFacts(
-  gateway: Pick<
-    GatewayClient,
-    'getCommerceAccess' | 'getOffer' | 'getSubscription' | 'getCodePlanEligibility'
-  >,
+  gateway: Pick<GatewayClient, 'getCommerceAccess' | 'getOffer' | 'getSubscription'>,
   accountId: string,
-  opts: { now: Date; deadlineMs?: number },
+  opts: { now: Date; deadlineMs?: number; eligibility?: CodePlanEligibilitySource },
 ): Promise<FamilyPlanFacts> {
   const ms = opts.deadlineMs ?? FAMILY_PLAN_FACTS_DEADLINE_MS
+  const source = opts.eligibility
   const [plan, eligibility] = await Promise.all([
     withDeadline(readPlan(gateway, accountId, opts.now), ms),
-    withDeadline(readEligibility(gateway, accountId), ms),
+    source ? withDeadline(source(accountId), ms) : Promise.resolve(NO_CODE_PLAN_ELIGIBILITY),
   ])
   const elig: Eligibility = eligibility ?? { codePlan: 'unknown', institutions: [] }
   const noExtras: ExtraProfileFacts = { active: 0, known: false, subscriptions: [] }
@@ -612,6 +602,8 @@ export interface FamilyPlanDeps {
   alert?: Log
   now?: () => Date
   deadlineMs?: number
+  /** A fonte da elegibilidade ao preço do código (sem ela, desde o E1, ninguém é elegível). */
+  codePlanEligibility?: CodePlanEligibilitySource
 }
 
 /** O lead da compra de uma assinatura do plano atual, só se for desta conta. */
@@ -625,7 +617,7 @@ async function subscriptionLead(
 }
 
 /**
- * As guardas do lote 15 no mini checkout, ANTES da trava (ao lado do `institutionOriginGuard`, nas
+ * As guardas do lote 15 no mini checkout, ANTES da trava (ao lado do `codePlanOriginGuard`, nas
  * mesmas ações: `inspect`, `pay` sem `resume`, `restart` e `quote`):
  * 1. o perfil extra por outra origem → 403 `EXTRA_PROFILE_REQUIRES_PLANOS`;
  * 2. a origem `extra-profile` (`extraProfileOriginGuard`);
@@ -679,6 +671,7 @@ export async function extraProfileOriginGuard(
   const facts = await readFamilyPlanFacts(deps.gateway, input.account.userId, {
     now,
     deadlineMs: deps.deadlineMs,
+    eligibility: deps.codePlanEligibility,
   })
   if (facts.current.state === 'unknown')
     return { refused: unavailable(facts.unavailable ?? 'CATALOG_UNAVAILABLE') }
@@ -780,6 +773,7 @@ export async function familyPlanOriginGuard(
   const facts = await readFamilyPlanFacts(deps.gateway, account.userId, {
     now,
     deadlineMs: deps.deadlineMs,
+    eligibility: deps.codePlanEligibility,
   })
   const target = offerSummary(offer)
   if (origin.changeId)
@@ -1143,7 +1137,11 @@ export async function planOptions(
 ): Promise<FamilyPlanOptionsView> {
   const now = deps.now?.() ?? new Date()
   const [facts, offers, open] = await Promise.all([
-    readFamilyPlanFacts(deps.gateway, account.userId, { now, deadlineMs: deps.deadlineMs }),
+    readFamilyPlanFacts(deps.gateway, account.userId, {
+      now,
+      deadlineMs: deps.deadlineMs,
+      eligibility: deps.codePlanEligibility,
+    }),
     readGroupOffers(deps.gateway, deps.log),
     deps.store.planChanges.open(account.userId),
   ])
@@ -1391,6 +1389,7 @@ export async function schedulePlanChange(
   const facts = await readFamilyPlanFacts(deps.gateway, account.userId, {
     now,
     deadlineMs: deps.deadlineMs,
+    eligibility: deps.codePlanEligibility,
   })
   const target = offerSummary(offer)
   const quotes = familyPlanQuotes({
@@ -1510,6 +1509,7 @@ export async function retargetPlanChange(
   const facts = await readFamilyPlanFacts(deps.gateway, account.userId, {
     now,
     deadlineMs: deps.deadlineMs,
+    eligibility: deps.codePlanEligibility,
   })
   if (target.productSku === CODE_PLAN_PRODUCT_SKU && facts.eligibility.codePlan !== 'yes')
     return facts.eligibility.codePlan === 'no'

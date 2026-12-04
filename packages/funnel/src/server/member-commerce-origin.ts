@@ -1,6 +1,10 @@
 import type { CommerceOrigin } from '@sistemazero/core/commerce'
 
-/** O prefixo da chave da inscrição pelo código (lote 14): `institution-enrollment:<uuid>`. */
+/**
+ * O prefixo da chave da inscrição pelo código (lote 14): `institution-enrollment:<uuid>`. E1
+ * (04/12/2026): a inscrição pelo código saiu e a origem é recusada pela guarda; a chave fica para as
+ * linhas antigas (o `recover` não confunde com a da Comunidade).
+ */
 export const INSTITUTION_ENROLLMENT_KEY_PREFIX = 'institution-enrollment:'
 
 export function commerceOriginKey(origin: CommerceOrigin): string {
@@ -19,17 +23,4 @@ export function commerceOriginKey(origin: CommerceOrigin): string {
       : `family-plan:${origin.offerRef}`
   if (origin.kind === 'extra-profile') return `extra-profile:${origin.slot}`
   return 'community'
-}
-
-const ENROLLMENT_KEY =
-  /^institution-enrollment:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i
-
-/** Os ids das inscrições nas chaves de origem de um checkout, sem repetir (minúsculos). */
-export function institutionEnrollmentIdsFromKeys(keys: readonly string[]): string[] {
-  const ids: string[] = []
-  for (const key of keys) {
-    const id = ENROLLMENT_KEY.exec(key)?.[1]?.toLowerCase()
-    if (id && !ids.includes(id)) ids.push(id)
-  }
-  return ids
 }

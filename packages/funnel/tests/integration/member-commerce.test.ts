@@ -1072,20 +1072,22 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     },
     content: { maxProfiles: 2 },
   }
-  // Lote 14: o plano pelo código só é vendido pela origem da inscrição pagável de instituição (o
-  // gateway falso confere a inscrição como pagável e a conta sem plano ativo).
+  // O plano pelo código só é vendido pela tela Planos (origem `family-plan`). E1 do Sistema Zero
+  // Escola (04/12/2026): a inscrição pelo código saiu e a produção não tem fonte da elegibilidade;
+  // aqui a fonte dos testes diz "sim", para exercitar a trava do grupo com os dois planos.
   const ENROLLMENT_A = '40000000-0000-4000-8000-0000000000a1'
   const ENROLLMENT_B = '40000000-0000-4000-8000-0000000000b2'
-  const asInput = (target: CommerceCatalogOffer, enrollmentId = ENROLLMENT_A) => ({
+  const asInput = (target: CommerceCatalogOffer, _enrollmentId = ENROLLMENT_A) => ({
     ...input,
     offerRef: target.slug,
     origin:
       target.product.sku === 'plano-familia-codigo'
-        ? { kind: 'institution-enrollment', enrollmentId }
+        ? { kind: 'family-plan', offerRef: target.slug }
         : { kind: 'promotion', offerRef: target.slug },
   })
   function plansSetup() {
     const ctx = setup()
+    ctx.deps.codePlanEligibility = async () => ({ codePlan: 'yes', institutions: [] })
     const byRef = new Map<string, CommerceCatalogOffer>()
     for (const target of [codePlan, community]) {
       byRef.set(target.slug, target)
@@ -1191,13 +1193,12 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     const back = await pay(deps, monthly, b.checkoutId, cardSubscriptionData, ENROLLMENT_B)
     expect(await back.json()).toMatchObject({ checkoutId: a.checkoutId })
     expect(gw.calls.createSubscription).toHaveLength(0)
-    // As origens das ofertas do mesmo produto se juntam na compra que tem a vez (como antes): desde
-    // o lote 14, as duas inscrições esperam o mesmo Pix.
+    // As origens das ofertas do mesmo produto se juntam na compra que tem a vez (como antes).
     const keys = (await deps.store.owned(a.checkoutId, accountId))?.originKeys ?? []
-    expect(keys).toContain(`institution-enrollment:${ENROLLMENT_B}`)
+    expect(keys).toContain(`family-plan:${monthly.slug}`)
   })
 
-  test('o plano pelo código pago e entregue: ainda ativo, a inscrição recusa antes da trava; vencido, a reivindicação entregue não segura', async () => {
+  test('o plano pelo código pago e entregue: ainda ativo, a tela Planos recusa antes da trava; vencido, a reivindicação entregue não segura', async () => {
     const { deps, gw, state } = plansSetup()
     const monthly: CommerceCatalogOffer = {
       ...codePlan,
@@ -1233,19 +1234,28 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     lead.paidAt = new Date()
     lead.membersGrantedAt = new Date()
     // A matrícula do plano de 6 meses (produto do componente, oferta do MESMO plano): um plano só
-    // cobre os dois lugares, e o funil recusa antes da trava (lote 14).
+    // cobre os dois lugares, e o funil recusa antes da trava (a guarda da tela Planos desde o E1).
     gw.gateway.getCommerceAccess = async () => ({
       status: 200,
       body: {
         items: [
-          { productId: '30000000-0000-4000-8000-0000000000aa', offerId: codePlan.id, kind: 'paid' },
+          {
+            productId: '30000000-0000-4000-8000-0000000000aa',
+            offerId: codePlan.id,
+            subscriptionId: null,
+            expiresAt: new Date(Date.now() + 120 * 86_400_000).toISOString(),
+            grantedAt: new Date(Date.now() - 60 * 86_400_000).toISOString(),
+            accessType: 'all_kids_courses',
+            kind: 'paid',
+          },
         ],
       },
     })
     const active = await pay(deps, monthly, b.checkoutId, cardSubscriptionData)
     expect(active.status).toBe(409)
+    // Na tela Planos, trocar o plano de 6 meses ainda ativo pelo mensal é pedido guardado.
     expect(((await active.json()) as { error: { code: string } }).error.code).toBe(
-      'FAMILY_PLAN_ACTIVE',
+      'PLAN_CHANGE_SCHEDULE_REQUIRED',
     )
     expect(gw.calls.createSubscription).toHaveLength(0)
     // Vencido o plano, a reivindicação da compra paga e entregue não segura o período seguinte.

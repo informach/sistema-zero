@@ -19,9 +19,9 @@ export interface GrantMembersDeps {
   log?: (msg: string, meta?: Record<string, unknown>) => void
   /**
    * O passo depois da concessão (29/11/2026, Famílias e Escolas, lote 14): chamado depois do
-   * 200/201 do members e ANTES de `setMembersGranted`. Hoje é a confirmação das inscrições pelo
-   * código (`makeConfirmInstitutionEnrollments`) composta com a conclusão da troca de plano (lote
-   * 15, `makeCompletePlanChanges`), por `composeAfterGrant`. Erro dentro dele vira `GrantRetryError(502)`: o
+   * 200/201 do members e ANTES de `setMembersGranted`. Hoje é a conclusão da troca de plano (lote
+   * 15, `makeCompletePlanChanges`), por `composeAfterGrant` (E1: a confirmação das inscrições pelo
+   * código de instituição saiu). Erro dentro dele vira `GrantRetryError(502)`: o
    * `membersGrantedAt` não é gravado e o webhook (502 → reentrega) ou a consulta da tela repetem
    * o grant (idempotente no members) e o passo. Só na 1ª concessão, nunca no ciclo de renovação.
    */
@@ -29,10 +29,9 @@ export interface GrantMembersDeps {
 }
 
 /**
- * Os passos depois da concessão, em ordem (lote 15: a confirmação das inscrições pelo código e a
- * conclusão da troca de plano). Todos rodam, mesmo que um falhe antes: a troca de plano cancela a
- * assinatura antiga assim que a nova é paga, sem esperar a inscrição. O primeiro erro é relançado
- * depois (o grant repete; os passos são idempotentes).
+ * Os passos depois da concessão, em ordem (lote 15: a conclusão da troca de plano; a confirmação
+ * das inscrições pelo código saiu no E1). Todos rodam, mesmo que um falhe antes. O primeiro erro é
+ * relançado depois (o grant repete; os passos são idempotentes).
  */
 export function composeAfterGrant(
   ...steps: ReadonlyArray<((lead: Lead) => Promise<void>) | undefined>

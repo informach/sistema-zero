@@ -5,7 +5,6 @@ import { getDeps } from '../../../server/deps'
 import { familyOrderService } from '../../../server/family-order/wiring'
 import { makeCompletePlanChanges } from '../../../server/family-plan'
 import { makeFulfill } from '../../../server/fulfillment'
-import { makeConfirmInstitutionEnrollments } from '../../../server/institution-enrollment'
 import { createMemberCommerceStore } from '../../../server/member-commerce-store'
 import {
   composeAfterGrant,
@@ -21,15 +20,11 @@ export const prerender = false
 export const POST: APIRoute = ({ request }) => {
   const { repo, gateway, env, log, alert } = getDeps()
   const grantDeps = { gateway, resolveOffer: makeResolveOffer(gateway, log), repo, log }
-  // Lote 14: a 1ª concessão confirma as inscrições pelo código que esperavam a compra (a compra
-  // da conta passa por aqui e pelo mini checkout). Compra sem checkout da conta: uma consulta a
-  // mais e nada muda. O ciclo de renovação não confirma nada. Lote 15: a 1ª concessão também
-  // conclui a troca de plano desta compra (a nova paga, a antiga cancelada).
+  // Lote 15: a 1ª concessão conclui a troca de plano desta compra (a nova paga, a antiga
+  // cancelada). O ciclo de renovação não conclui nada. E1 (04/12/2026): a confirmação das
+  // inscrições pelo código de instituição (lote 14) saiu.
   const store = createMemberCommerceStore(getDb())
-  const afterGrant = composeAfterGrant(
-    makeConfirmInstitutionEnrollments({ gateway, store, repo, log }),
-    makeCompletePlanChanges({ gateway, store, log, alert }),
-  )
+  const afterGrant = composeAfterGrant(makeCompletePlanChanges({ gateway, store, log, alert }))
   return handlePaymentWebhook(request, {
     repo,
     familyOrders: familyOrderService(getDb(), gateway, log),

@@ -2,8 +2,10 @@ import {
   type CheckoutTerms,
   type CommerceCatalogOffer,
   CommerceCatalogOfferSchema,
+  type CommerceOrigin,
   CommerceOriginSchema,
 } from '@sistemazero/core/commerce'
+import { isCodePlanOffer } from '@sistemazero/core/family-tier'
 import { sanitizeOriginPlace } from '@sistemazero/core/referrals'
 import { z } from 'zod'
 import type { FunnelRepo } from '../db/repo'
@@ -15,6 +17,7 @@ import { safeEqual } from '../lib/safe-equal'
 import { resolveCharge } from './catalog'
 import type { CheckoutDeps } from './checkout'
 import {
+  type CodePlanEligibilitySource,
   checkoutPlanChange,
   type FamilyPlanDeps,
   type FamilyPlanGuard,
@@ -23,11 +26,49 @@ import {
   PlanChangeDataSchema,
   planOptions,
 } from './family-plan'
-import { enrollExistingPlan, institutionOriginGuard } from './institution-enrollment'
 import { chargeMemberCheckout } from './member-commerce-charge'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCommerceStore } from './member-commerce-store'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
+
+/**
+ * As frases das guardas do plano pelo código (o painel do member-shell mostra como vêm). E1 do
+ * Sistema Zero Escola (04/12/2026): a inscrição pelo código de instituição saiu; a origem
+ * `institution-enrollment` fica no vocabulário do core só como histórico (as chaves antigas dos
+ * checkouts) e é recusada.
+ */
+export const CODE_PLAN_COMMERCE_MESSAGES = {
+  CODE_PLAN_REQUIRES_INSTITUTION: 'Este plano não está à venda.',
+  INSTITUTION_ENROLLMENT_CLOSED: 'A inscrição pelo código de instituição não existe mais.',
+} as const
+
+/**
+ * A guarda do plano pelo código, ANTES da cotação, dos termos, do `prepare` e da trava. `null` =
+ * pode seguir.
+ * 1. a origem da inscrição pelo código (`institution-enrollment`, que saiu no E1) → 403;
+ * 2. o plano pelo código por origem que não é a tela Planos (`family-plan`) → 403 (fecha
+ *    `community`, `promotion`, `offer`, `lesson` e `extra-profile`, mesmo que alguém marque a
+ *    oferta no Admin). Na tela Planos, quem decide é a guarda dela, com a elegibilidade ao preço do
+ *    código, que no E1 é sempre "não" (não há mais instituição que venda pelo código).
+ */
+export function codePlanOriginGuard(input: {
+  origin: CommerceOrigin
+  offer: { slug: string; product: { sku: string } }
+}): Response | null {
+  if (input.origin.kind === 'institution-enrollment')
+    return jsonError(
+      CODE_PLAN_COMMERCE_MESSAGES.INSTITUTION_ENROLLMENT_CLOSED,
+      403,
+      'INSTITUTION_ENROLLMENT_CLOSED',
+    )
+  if (isCodePlanOffer(input.offer) && input.origin.kind !== 'family-plan')
+    return jsonError(
+      CODE_PLAN_COMMERCE_MESSAGES.CODE_PLAN_REQUIRES_INSTITUTION,
+      403,
+      'CODE_PLAN_REQUIRES_INSTITUTION',
+    )
+  return null
+}
 
 const accountSchema = z.strictObject({
   userId: z.uuid(),
@@ -66,6 +107,11 @@ export interface MemberCommerceDeps {
   now?: () => Date
   /** Lote 15: o prazo total da leitura do plano da família (testes). */
   familyPlanDeadlineMs?: number
+  /**
+   * A fonte da elegibilidade ao preço do código. E1: a produção não tem (o `institutions` não
+   * responde mais) e ninguém é elegível; os testes da troca de plano passam uma.
+   */
+  codePlanEligibility?: CodePlanEligibilitySource
 }
 
 function familyPlanDeps(deps: MemberCommerceDeps): FamilyPlanDeps {
@@ -77,6 +123,7 @@ function familyPlanDeps(deps: MemberCommerceDeps): FamilyPlanDeps {
     alert: deps.alert,
     now: deps.now,
     deadlineMs: deps.familyPlanDeadlineMs,
+    codePlanEligibility: deps.codePlanEligibility,
   }
 }
 
@@ -122,9 +169,7 @@ export async function handleMemberCommerce(
       'restart',
       'default-offer',
       'quote',
-      // Lote 14: a família com o plano da família ativo inscreve pelo código sem pagar.
-      'enroll-existing-plan',
-      // Lote 15: a tela Planos.
+      // Lote 15: a tela Planos. (E1: o `enroll-existing-plan` do lote 14 saiu.)
       'plan-options',
       'plan-change',
     ].includes(action)
@@ -157,16 +202,6 @@ export async function handleMemberCommerce(
       parsedOffer.data.product.audience === input.account.audience
       ? json({ offer: parsedOffer.data })
       : jsonError('Oferta indisponível.', 503, 'OFFER_UNAVAILABLE')
-  }
-  if (action === 'enroll-existing-plan') {
-    // O plano pelo código é da área Kids: a inscrição não existe na conta adulta.
-    if (input.account.audience !== 'kids')
-      return jsonError('Inscrição não encontrada.', 404, 'NOT_FOUND')
-    return enrollExistingPlan(
-      deps.gateway,
-      { origin: input.origin, accountId: input.account.userId },
-      { log: deps.checkout.log },
-    )
   }
   const owned =
     action === 'recover'
@@ -253,20 +288,15 @@ export async function handleMemberCommerce(
   const offer = offerParsed.data
   if (offer.product.audience !== input.account.audience || offer.product.status !== 'active')
     return jsonError('Oferta não disponível.', 404, 'OFFER_UNAVAILABLE')
-  // Lote 14 (seção 3.2): o plano pelo código só é vendido com uma inscrição pagável de
-  // instituição, e a inscrição só aceita esse plano. Tudo ANTES da cotação, dos termos, do
-  // `prepare` e da trava (`chargeMemberCheckout`): nenhuma chamada HTTP acontece lá dentro. O
-  // `pay` com `resume` (cobrança já despachada) e o `status` não passam aqui: o dinheiro já está
-  // em curso.
+  // O plano pelo código só pela tela Planos, e a origem da inscrição pelo código (E1) é recusada.
+  // Tudo ANTES da cotação, dos termos, do `prepare` e da trava (`chargeMemberCheckout`): nenhuma
+  // chamada HTTP acontece lá dentro. O `pay` com `resume` (cobrança já despachada) e o `status` não
+  // passam aqui: o dinheiro já está em curso.
   // Lote 15: as guardas da tela Planos e do perfil extra, também ANTES de tudo (leem o estado do
   // plano da família, a elegibilidade e a cotação); a trava só grava o que elas decidiram.
   let guard: FamilyPlanGuard | null = null
   if (action !== 'status' && !(action === 'pay' && input.data?.resume === true)) {
-    const refused = await institutionOriginGuard(deps.gateway, {
-      origin: input.origin,
-      offer,
-      accountId: input.account.userId,
-    })
+    const refused = codePlanOriginGuard({ origin: input.origin, offer })
     if (refused) return refused
     const outcome = await familyPlanGuards(familyPlanDeps(deps), {
       action,
