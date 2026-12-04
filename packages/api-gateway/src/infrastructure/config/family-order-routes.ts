@@ -76,5 +76,24 @@ export function familyOrderGatewayRoutes(
       maxBodyBytes: 4096,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     })),
+    // Proposta Família: crédito do curso avulso, reservado no próprio pagamento do curso.
+    ...(
+      [
+        ['sources', '/payments/course-credits/sources'],
+        ['reserve', '/payments/course-credits'],
+        ['start', '/payments/course-credits/:id/start'],
+        ['apply', '/payments/course-credits/:id/apply'],
+        ['release', '/payments/course-credits/:id/release'],
+      ] as const
+    ).map<Route>(([id, pathPattern]) => ({
+      id: `payments-course-credit-${id}`,
+      methods: ['POST'],
+      pathPattern,
+      service: 'payments',
+      auth: funnelOnly,
+      upstreamAuth: 'resign',
+      maxBodyBytes: 8192,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    })),
   ]
 }

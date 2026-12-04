@@ -1,0 +1,208 @@
+import { DomainError, ValidationError } from '../shared/errors'
+
+/**
+ * Crédito do curso avulso na primeira assinatura da família (proposta Família, "Regra proposta do
+ * crédito"). A reserva mora no PRÓPRIO pagamento do curso (`metadata.courseCredit`), como a da
+ * troca de plano: reservar, executar, aplicar, liberar e estornar disputam o mesmo CAS da linha do
+ * pagamento, então uma compra gera no máximo um crédito e duas abas nunca gastam o mesmo valor.
+ *
+ * - RESERVED: o funil reservou para um pedido; nenhuma cobrança saiu ainda. Estorno do curso
+ *   libera (`SOURCE_REFUNDED`) no mesmo CAS.
+ * - EXECUTING: o funil vai mandar (ou mandou) as cobranças do pedido, identificadas pelas chaves
+ *   de idempotência dele. Estorno do curso espera.
+ * - APPLIED: a base foi financiada; o crédito está usado. Estorno do curso espera a conferência
+ *   da equipe (incremento próprio).
+ * - RELEASED: devolvido, com prova (`BEFORE_TARGET_EXECUTION`, `TARGETS_UNPAID` ou
+ *   `SOURCE_REFUNDED`). Uma reserva liberada vai para `courseCreditHistory` quando outra nasce.
+ */
+export const COURSE_CREDIT_TARGET_LIMIT = 10
+/** Depois de iniciar, quanto esperar até tratar uma cobrança AUSENTE como nunca enviada. */
+export const COURSE_CREDIT_EXECUTION_WINDOW_MS = 120_000
+
+export type CourseCreditReleaseReason =
+  | 'BEFORE_TARGET_EXECUTION'
+  | 'TARGETS_UNPAID'
+  | 'SOURCE_REFUNDED'
+
+export interface CourseCreditTarget {
+  idempotencyKey: string
+  chargeId: string
+}
+
+export interface CourseCreditClaim {
+  id: string
+  operationId: string
+  consumerId: string
+  sourcePaymentId: string
+  orderId: string
+  familyId: string
+  ownerAccountId: string
+  buyerAccountId: string
+  amountInCents: string
+  sourcePaidInCents: string
+  targets: CourseCreditTarget[]
+  targetPaymentIds: string[]
+  state: 'RESERVED' | 'EXECUTING' | 'APPLIED' | 'RELEASED'
+  createdAt: string
+  startedAt: string | null
+  observedAt: string | null
+  releaseReason: CourseCreditReleaseReason | null
+}
+
+export class CourseCreditNotEligibleError extends DomainError {
+  readonly code = 'COURSE_CREDIT_NOT_ELIGIBLE'
+}
+export class CourseCreditSourceBusyError extends DomainError {
+  readonly code = 'COURSE_CREDIT_SOURCE_BUSY'
+  constructor() {
+    super('O crédito deste curso já está reservado ou foi usado em outro pedido.')
+  }
+}
+export class CourseCreditFamilyTakenError extends DomainError {
+  readonly code = 'COURSE_CREDIT_FAMILY_TAKEN'
+  constructor() {
+    super('A família já usou o crédito de um curso avulso.')
+  }
+}
+export class CourseCreditConflictError extends DomainError {
+  readonly code = 'COURSE_CREDIT_CONFLICT'
+}
+export class CourseCreditNotFoundError extends DomainError {
+  readonly code = 'COURSE_CREDIT_NOT_FOUND'
+  constructor() {
+    super('Crédito do curso não encontrado.')
+  }
+}
+export class CourseCreditReleasePendingError extends DomainError {
+  readonly code = 'COURSE_CREDIT_RELEASE_PENDING'
+  constructor() {
+    super('Ainda não dá para provar que as cobranças do pedido não foram pagas. Tente de novo.')
+  }
+}
+export class CourseCreditInUseError extends DomainError {
+  readonly code = 'COURSE_CREDIT_IN_USE'
+  constructor() {
+    super(
+      'O crédito deste curso está financiando a assinatura de uma família. Confira o pedido antes de estornar o curso.',
+    )
+  }
+}
+
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const STATES = ['RESERVED', 'EXECUTING', 'APPLIED', 'RELEASED'] as const
+const REASONS = ['BEFORE_TARGET_EXECUTION', 'TARGETS_UNPAID', 'SOURCE_REFUNDED'] as const
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+function id(value: unknown): value is string {
+  return typeof value === 'string' && uuid.test(value)
+}
+function text(value: unknown, max = 200): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= max
+}
+function cents(value: unknown): value is string {
+  return typeof value === 'string' && /^[1-9]\d{0,15}$/.test(value)
+}
+function instant(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString() === value
+  )
+}
+function nullableInstant(value: unknown): value is string | null {
+  return value === null || instant(value)
+}
+
+export function readCourseCreditTargets(value: unknown): CourseCreditTarget[] {
+  if (!Array.isArray(value) || value.length > COURSE_CREDIT_TARGET_LIMIT)
+    throw new ValidationError('Cobranças do crédito do curso inválidas')
+  const targets = value.map((item) => {
+    if (!record(item) || !text(item.idempotencyKey) || !id(item.chargeId))
+      throw new ValidationError('Cobrança do crédito do curso inválida')
+    return { idempotencyKey: item.idempotencyKey, chargeId: item.chargeId }
+  })
+  if (
+    new Set(targets.map((item) => item.idempotencyKey)).size !== targets.length ||
+    new Set(targets.map((item) => item.chargeId)).size !== targets.length
+  )
+    throw new ValidationError('Cobrança repetida no crédito do curso')
+  return targets
+}
+
+export function readCourseCreditClaim(value: unknown): CourseCreditClaim | null {
+  if (value === undefined) return null
+  if (
+    !record(value) ||
+    !id(value.id) ||
+    !id(value.operationId) ||
+    !text(value.consumerId) ||
+    !id(value.sourcePaymentId) ||
+    !id(value.orderId) ||
+    !id(value.familyId) ||
+    !id(value.ownerAccountId) ||
+    !id(value.buyerAccountId) ||
+    !cents(value.amountInCents) ||
+    !cents(value.sourcePaidInCents) ||
+    !Array.isArray(value.targetPaymentIds) ||
+    !value.targetPaymentIds.every(id) ||
+    !STATES.includes(value.state as CourseCreditClaim['state']) ||
+    !instant(value.createdAt) ||
+    !nullableInstant(value.startedAt) ||
+    !nullableInstant(value.observedAt) ||
+    !(value.releaseReason === null || REASONS.includes(value.releaseReason as never))
+  )
+    throw new ValidationError('Reserva do crédito do curso persistida inválida')
+  const targets = readCourseCreditTargets(value.targets)
+  const state = value.state as CourseCreditClaim['state']
+  const reason = value.releaseReason as CourseCreditReleaseReason | null
+  const started = value.startedAt !== null
+  if (
+    BigInt(value.amountInCents) > BigInt(value.sourcePaidInCents) ||
+    (state === 'RESERVED' && (started || targets.length > 0 || value.observedAt !== null)) ||
+    (state === 'EXECUTING' && (!started || targets.length === 0 || value.observedAt !== null)) ||
+    (state === 'APPLIED' &&
+      (value.observedAt === null ||
+        value.targetPaymentIds.length !== targets.length ||
+        started !== targets.length > 0)) ||
+    (state === 'RELEASED' &&
+      (reason === null ||
+        value.observedAt === null ||
+        (reason !== 'TARGETS_UNPAID' && started) ||
+        (reason === 'TARGETS_UNPAID' && !started))) ||
+    (state !== 'RELEASED' && reason !== null) ||
+    (state !== 'APPLIED' && value.targetPaymentIds.length > 0)
+  )
+    throw new ValidationError('Estado da reserva do crédito do curso é incoerente')
+  return {
+    id: value.id,
+    operationId: value.operationId,
+    consumerId: value.consumerId,
+    sourcePaymentId: value.sourcePaymentId,
+    orderId: value.orderId,
+    familyId: value.familyId,
+    ownerAccountId: value.ownerAccountId,
+    buyerAccountId: value.buyerAccountId,
+    amountInCents: value.amountInCents,
+    sourcePaidInCents: value.sourcePaidInCents,
+    targets,
+    targetPaymentIds: [...value.targetPaymentIds],
+    state,
+    createdAt: value.createdAt,
+    startedAt: value.startedAt as string | null,
+    observedAt: value.observedAt as string | null,
+    releaseReason: reason,
+  }
+}
+
+export function readCourseCreditHistory(value: unknown): CourseCreditClaim[] {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) throw new ValidationError('Histórico do crédito do curso inválido')
+  return value.map((item) => {
+    const claim = readCourseCreditClaim(item)
+    if (claim?.state !== 'RELEASED')
+      throw new ValidationError('Histórico do crédito do curso incoerente')
+    return claim
+  })
+}

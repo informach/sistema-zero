@@ -20,6 +20,12 @@ principalAccountId, adultAccountIds}` ou `null`; `adultAccountIds` são os adult
 "titular e quem contrata entre os adultos confirmados". Os leitores antigos (`checkout_scope`,
 `selection_scope`) conferem o `op` e recusam o novo. Teste: `tests/family-commerce-authority.test.ts`.
 
+Contrato funil ↔ Payments (mesmo arquivo): `CourseCreditSourcesRequestSchema` (contas e até 50
+pagamentos), `CourseCreditSourceFactSchema`, `CourseCreditReserveCommandSchema`,
+`CourseCreditStartCommandSchema` (1 a 10 cobranças, chave e `chargeId` sem repetir),
+`CourseCreditApplyCommandSchema` (`zeroCharge`) e `CourseCreditReceiptSchema` (estado em minúsculas;
+motivo da devolução só quando devolvido). Teste: `tests/family-course-credit.test.ts`.
+
 ## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
 
 `family-commerce/family-quote.ts`: `familyAnnualNoticeDue({periodEnd, now, sent})` devolve o

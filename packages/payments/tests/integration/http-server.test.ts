@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
+import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import { GetAdminPaymentService } from '../../src/application/get-admin-payment/get-admin-payment.service'
 import { GetAdminSubscriptionService } from '../../src/application/get-admin-subscription/get-admin-subscription.service'
@@ -28,6 +29,7 @@ import { RecoveryPolicyService } from '../../src/application/subscription-recove
 import { RecoverySourceService } from '../../src/application/subscription-recovery/recovery-source.service'
 import { ResolveSupersededRecoveryService } from '../../src/application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from '../../src/application/subscription-recovery/review-historical-admission.service'
+import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import type {
   PaidOffersQuery,
   PaidOffersReader,
@@ -40,6 +42,7 @@ import { SubscriptionAggregate } from '../../src/domain/subscription/subscriptio
 import { Customer } from '../../src/domain/value-objects/customer'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
+import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
 import type { Env } from '../../src/infrastructure/config/env'
 import { signHmac } from '../../src/infrastructure/security/hmac'
 import { InMemoryRateLimiter } from '../../src/infrastructure/security/rate-limiter'
@@ -47,6 +50,7 @@ import { createServer } from '../../src/interfaces/http/server'
 import {
   FakePixGateway,
   InMemoryConsumerRepository,
+  InMemoryCourseCreditLookup,
   InMemoryIdempotencyStore,
   InMemoryPaymentRepository,
   InMemorySubscriptionPlanRegistry,
@@ -201,6 +205,7 @@ function buildApp(opts: BuildOpts = {}) {
   }
 
   const app = createServer({
+    courseCredits: new CourseCreditService(repo, new InMemoryCourseCreditLookup(repo)),
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       { findById: async () => null },
       {
@@ -2378,5 +2383,95 @@ describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fis
       new Request('http://localhost/payments/internal/payments/nao-uuid', { headers }),
     )
     expect(bad.status).toBe(400)
+  })
+})
+
+describe('crédito do curso avulso: rotas do consumidor (proposta Família)', () => {
+  const owner = '22222222-2222-4222-8222-222222222222'
+
+  async function paidCourse(repo: InMemoryPaymentRepository) {
+    const created = PaymentAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(19700),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(`curso-${crypto.randomUUID()}`),
+      metadata: { accountUserId: owner },
+    })
+    created.markPaid(new Date())
+    await repo.save(created)
+    return created.id
+  }
+
+  function post(path: string, payload: unknown, consumerId = 'sys-a') {
+    const body = JSON.stringify(payload)
+    return new Request(`http://localhost${path}`, {
+      method: 'POST',
+      body,
+      headers: postHeaders(body, {
+        path,
+        key: '',
+        consumerId,
+        secret: consumerId === 'sys-a' ? 'secret-a' : 'secret-b',
+      }),
+    })
+  }
+
+  test('reserva, repetição, recusa de corpo e de outro consumidor, aplicação sem cobrança', async () => {
+    const { app, repo } = buildApp()
+    const sourcePaymentId = await paidCourse(repo)
+    const command = {
+      operationId: crypto.randomUUID(),
+      orderId: crypto.randomUUID(),
+      familyId: crypto.randomUUID(),
+      sourcePaymentId,
+      buyerAccountId: owner,
+      amountCents: 19700,
+    }
+    const unsigned = await app.handle(
+      new Request('http://localhost/payments/course-credits', {
+        method: 'POST',
+        body: JSON.stringify(command),
+        headers: { 'content-type': 'application/json' },
+      }),
+    )
+    expect(unsigned.status).toBe(401)
+
+    const created = await app.handle(post('/payments/course-credits', command))
+    expect(created.status).toBe(201)
+    expect(created.headers.get('cache-control')).toBe('private, no-store')
+    const { claim } = (await created.json()) as { claim: { id: string; state: string } }
+    expect(claim).toMatchObject({ state: 'reserved', ownerAccountId: owner, amountCents: 19700 })
+    const again = await app.handle(post('/payments/course-credits', command))
+    expect(again.status).toBe(200)
+
+    const invalid = await app.handle(
+      post('/payments/course-credits', { ...command, amountCents: 0 }),
+    )
+    expect(invalid.status).toBe(400)
+
+    const foreign = await app.handle(
+      post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }, 'sys-b'),
+    )
+    expect(foreign.status).toBe(404)
+
+    const applied = await app.handle(
+      post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }),
+    )
+    expect(applied.status).toBe(200)
+    expect(await applied.json()).toMatchObject({ claim: { id: claim.id, state: 'applied' } })
+
+    const released = await app.handle(post(`/payments/course-credits/${claim.id}/release`, {}))
+    expect(released.status).toBe(409)
+    expect(await released.json()).toMatchObject({ error: { code: 'COURSE_CREDIT_CONFLICT' } })
+
+    const sources = await app.handle(
+      post('/payments/course-credits/sources', {
+        accountIds: [owner],
+        paymentIds: [sourcePaymentId],
+      }),
+    )
+    expect(await sources.json()).toMatchObject({
+      sources: [{ paymentId: sourcePaymentId, paidCents: 19700, claim: { state: 'applied' } }],
+    })
   })
 })

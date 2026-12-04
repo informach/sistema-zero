@@ -1,0 +1,131 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
+import {
+  CourseCreditFamilyTakenError,
+  CourseCreditSourceBusyError,
+} from '../../src/domain/payment/course-credit-claim'
+import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
+import { Money } from '../../src/domain/value-objects/money'
+import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
+import { DrizzleCourseCreditLookup } from '../../src/infrastructure/persistence/drizzle/course-credit-lookup.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { prepareTestDatabase } from './test-database'
+
+const databaseUrl = await prepareTestDatabase('sistemazero_course_credit_test')
+const consumer = 'funnel-course-credit'
+
+/** No Bun 1.3.11, `expect(promessa).rejects` sobre transação do Drizzle deixa o BEGIN parado. */
+async function failure(promise: Promise<unknown>) {
+  return promise.then(
+    () => null,
+    (error: unknown) => error,
+  )
+}
+
+describe.skipIf(!databaseUrl)('crédito do curso avulso no PostgreSQL real', () => {
+  let connection: DbConnection
+  let payments: DrizzlePaymentRepository
+  let service: CourseCreditService
+
+  beforeAll(async () => {
+    if (!databaseUrl) throw new Error('Banco do crédito do curso não configurado.')
+    connection = createDbConnection(databaseUrl, { max: 6 })
+    await migrate(connection.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'payments_migrations',
+      migrationsSchema: 'drizzle',
+    })
+    payments = new DrizzlePaymentRepository(connection.db)
+    service = new CourseCreditService(payments, new DrizzleCourseCreditLookup(connection.db))
+  }, 60_000)
+
+  afterAll(async () => {
+    await connection?.close()
+  }, 30_000)
+
+  /** Curso avulso pago por um adulto (o pagamento é a origem do crédito). */
+  async function paidCourse(owner: string, cents = 19700) {
+    const created = PaymentAggregate.create({
+      consumerId: consumer,
+      amount: Money.fromCents(cents),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(`curso-${randomUUID()}`),
+      metadata: { accountUserId: owner },
+    })
+    await payments.save(created)
+    const loaded = await payments.findById(created.id)
+    if (!loaded) throw new Error('Pagamento do curso não gravado.')
+    loaded.markPaid(new Date())
+    await payments.save(loaded)
+    return created.id
+  }
+
+  function command(sourcePaymentId: string, familyId: string, buyer: string) {
+    return {
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      familyId,
+      sourcePaymentId,
+      buyerAccountId: buyer,
+      amountCents: 19700,
+    }
+  }
+
+  test('duas abas no mesmo curso: uma reserva vence, a outra recebe ocupado', async () => {
+    const owner = randomUUID()
+    const source = await paidCourse(owner)
+    const familyId = randomUUID()
+    const results = await Promise.all([
+      failure(service.reserve(consumer, command(source, familyId, owner))),
+      failure(service.reserve(consumer, command(source, familyId, owner))),
+    ])
+    // Nenhuma das duas chamadas falhou de outro jeito, e só uma reserva existe no pagamento.
+    expect(results.filter((item) => item === null)).toHaveLength(1)
+    expect(results.find((item) => item !== null)).toBeInstanceOf(CourseCreditSourceBusyError)
+    // O mesmo curso também não serve a outra família enquanto a reserva vive.
+    expect(
+      await failure(service.reserve(consumer, command(source, randomUUID(), owner))),
+    ).toBeInstanceOf(CourseCreditSourceBusyError)
+    const stored = await payments.findById(source)
+    expect(stored?.courseCredit?.state).toBe('RESERVED')
+  })
+
+  test('uma família, um crédito: o segundo curso é recusado pelo índice parcial', async () => {
+    const [a, b] = [randomUUID(), randomUUID()]
+    const familyId = randomUUID()
+    const first = await service.reserve(consumer, command(await paidCourse(a), familyId, a))
+    const second = command(await paidCourse(b), familyId, b)
+    expect(await failure(service.reserve(consumer, second))).toBeInstanceOf(
+      CourseCreditFamilyTakenError,
+    )
+    // Devolvida a primeira reserva, a família pode usar o outro curso.
+    await service.release(consumer, first.claim.id)
+    expect((await service.reserve(consumer, second)).created).toBe(true)
+  })
+
+  test('repetição pela mesma operação acha a reserva pelo índice, também depois de aplicada', async () => {
+    const owner = randomUUID()
+    const input = command(await paidCourse(owner), randomUUID(), owner)
+    const reserved = await service.reserve(consumer, input)
+    const applied = await service.apply(consumer, reserved.claim.id, true)
+    expect(applied.state).toBe('APPLIED')
+    expect(await service.reserve(consumer, input)).toEqual({ claim: applied, created: false })
+    // Outro consumidor não enxerga a reserva.
+    expect(await failure(service.apply('outro-consumidor', reserved.claim.id, true))).toMatchObject(
+      {
+        code: 'COURSE_CREDIT_NOT_FOUND',
+      },
+    )
+  })
+})
