@@ -497,3 +497,20 @@ sem skips, com bancos GUID próprios; wrappers anteriores com variável ausente 
 diagnóstico de harness, não aceite SQL. Biome45 arquivos verde. As fontes reais do Mural V2
 entraram explicitamente no CI e receberam a variável de teste que antes as deixava ignoradas.
 O deploy continua sem aceite enquanto o SHA integrado não passar e estiver de fato implantado.
+
+## FAM-39 — disputa da chave da mudança recorrente
+
+O remoto f084282a2/b057e4c61 foi incorporado em5e18e8368: alteração do valor da mensalidade e
+componente da extra por ciclo. O novo serviço também aceitava a chave vencedora com outro valor
+após perder o CAS. RED controlado com os dois snapshots iniciais confirmou dois aceites; o
+catch agora compara valor e descrição da intenção antes de conciliar. Prova17/54 verde no
+arquivo inteiro, sem mudança real na operadora. Um primeiro harness prendia a confirmação em
+vez da reserva: foi corrigido para a versão inicial factual antes de qualificar o RED.
+
+## FAM-40 — executor de alteração recorrente precisa ser único
+
+RED confirmou que uma repetição podia enviar outro PUT e confirmar a alteração enquanto a
+chamada do primeiro executor ainda estava pendente. Uma alteração seguinte podia então disputar
+o valor com essa chamada antiga. Correção em desenho: execução durável única por intenção,
+sem repetir PUT incerto, SDK sem retry automático nesse caminho, confirmação só após retorno
+positivo e leitura do valor, mantendo revisão quando não há prova. Não declarar40 concluída.

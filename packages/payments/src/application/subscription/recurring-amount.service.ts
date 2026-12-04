@@ -78,8 +78,14 @@ export class RecurringAmountService {
     } catch (error) {
       if (!(error instanceof ConcurrencyConflictError)) throw error
       subscription = await this.load(consumerId, subscriptionId)
-      if (!this.find(subscription, consumerId, command.key))
+      const accepted = this.find(subscription, consumerId, command.key)
+      if (!accepted)
         throw new RecurringAmountConflictError('A assinatura mudou ao mesmo tempo. Tente de novo.')
+      if (
+        accepted.toCents !== String(command.amountCents) ||
+        accepted.itemName !== command.itemName
+      )
+        throw new RecurringAmountConflictError('Esta mudança já foi pedida com outro valor.')
     }
     this.logger.info('subscription.recurring_amount.requested', {
       subscriptionId,

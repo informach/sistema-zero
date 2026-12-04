@@ -80,6 +80,38 @@ const errorOf = (promise: Promise<unknown>) =>
   )
 
 describe('Valor recorrente da base mensal (extra entra na mensalidade)', () => {
+  test('disputa da mesma chave com outro valor devolve conflito em vez de aceite do vencedor', async () => {
+    const f = await setup()
+    const save = f.subscriptions.save.bind(f.subscriptions)
+    const initialVersion = (await f.subscriptions.findById(f.id))!.version
+    let count = 0,
+      release!: () => void
+    const ready = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    f.subscriptions.save = async (subscription) => {
+      if (
+        subscription.version === initialVersion &&
+        subscription.recurringAmountChanges.length === 1
+      ) {
+        if (++count === 2) release()
+        await ready
+      }
+      await save(subscription)
+    }
+    const results = await Promise.allSettled(
+      [join, { ...join, amountCents: 39_680 }].map((command) =>
+        f.service.request('funnel', f.id, command),
+      ),
+    )
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const refused = results.find((r) => r.status === 'rejected')
+    expect(refused?.status === 'rejected' ? refused.reason : null).toBeInstanceOf(
+      RecurringAmountConflictError,
+    )
+    expect(f.gateway.updates).toBe(1)
+  })
+
   test('troca os itens na Efí, confirma pela consulta e muda o valor esperado das renovações', async () => {
     const { service, gateway, subscriptions, id } = await setup()
     const receipt = await service.request('funnel', id, join)
