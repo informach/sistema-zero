@@ -22,6 +22,9 @@ Cada tarefa abaixo depende de MP-08, MP-18, MP-21, MP-31 e MP-33. A tarefa produ
 
 **Estado:** ponte e adaptador locais incorporados com a MP-33 em 02/12/2026 e corrigidos na [revisão da integração](../../../qa/multiplayer/MP-33-integracao-20261202.md). A ponte usa a API pública do runtime, sem alterar `game-2d/runtime*`. Três modalidades e híbrido conferidos localmente no Bun e nos três navegadores, com paridade de hashes. O pulso de input entre ticks foi corrigido. Não concluída: registro no produto, prévia/SDK (MP-21/22), servidor (MP-18), fase/respawn, diagnóstico de movimento local em sprite compartilhado, controles completos e homologação assinada.
 
+Complemento de 04/12/2026: a [capacidade nativa privada](../../../qa/multiplayer/MP-34-vinculo-nativo-20261204.md), integrada em `94b41e1b9`, protege a pose de sprites reais e oferece escrita somente à porta do executor. Quinze provas focadas, 2.082 regressões do Jogo 2D, tipos completos e seis casos nos três navegadores passaram. A variante individual conserva os bytes históricos. Essa capacidade ainda não está ligada à fachada, ao registro de entidade nem à PreviewIframe; os itens de aceite da MP-34 continuam abertos.
+
+
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/adapters/game2d.ts`, `game2d.test.ts`; modificar `official-extensions/game-2d/{runtime,runtimeContract,classicContracts,classicIR,actionIR}.ts` e registro do adapter.
 
 **Interface:** `createGame2dAdapter(runtime:Game2dRuntimeBridge):Adapter`; bridge expõe IDs opacos, lifecycle e transformações em unidades canônicas. Extrair uma interface tipada do runtime existente, sem dependência do texto concatenado de runtime no servidor.
