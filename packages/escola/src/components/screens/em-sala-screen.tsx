@@ -100,11 +100,8 @@ export function EmSalaView({ data }: { data: EmSalaData }) {
       {summary ? (
         <div className="escola-g4">
           <Kpi cap="Concluíram" value={summary.done} note="até agora." />
-          <Kpi
-            cap="Fazendo"
-            value={summary.started - summary.done}
-            note="começaram e não concluíram."
-          />
+          {/* Fazendo: em andamento ou parou no meio; o "para olhar" tem o número dele (revisão da A3). */}
+          <Kpi cap="Fazendo" value={summary.doing} note="começaram e não concluíram." />
           <Kpi
             cap="Não começaram"
             value={results?.counts.nao_comecou ?? 0}

@@ -28,11 +28,16 @@ export interface MinhasTurmasData {
   schoolName: string | null
   /** `null` quando as turmas não carregaram. */
   cards: TeacherClassCard[] | null
-  /** O que pede atenção: os trabalhos para olhar e os recados dos alunos, por atividade. */
+  /**
+   * O que pede atenção: os trabalhos para olhar e os recados dos alunos, por atividade, contados no
+   * serviço das escolas. `null` quando a leitura não carregou.
+   */
   attention: {
     toLook: { count: number; activityId: string; label: string }[]
     unread: { count: number; activityId: string; label: string }[]
-  }
+  } | null
+  /** Os trabalhos para olhar de alguma atividade não carregaram (o Members não respondeu). */
+  attentionPartial: boolean
   /** A aula da Jornada em andamento numa turma que a pessoa ainda não fez. */
   before: { lessonId: string; number: number; courseTitle: string; minutes: number | null } | null
   /** A trilha da formação em andamento (ou a primeira). */
@@ -48,7 +53,7 @@ const FAMILY_ONLY = [
 export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
   const subtitle = `${data.today} · suas turmas${data.schoolName ? ` na ${data.schoolName}` : ''}`
   const attention = [
-    ...data.attention.toLook.map((item) => ({
+    ...(data.attention?.toLook ?? []).map((item) => ({
       key: `olhar-${item.activityId}`,
       tone: 'check' as const,
       title: `${plural(item.count, 'trabalho pronto', 'trabalhos prontos')} para você olhar`,
@@ -56,7 +61,7 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
       href: `/atividades/${item.activityId}?filtro=olhar`,
       action: 'Ver trabalhos',
     })),
-    ...data.attention.unread.map((item) => ({
+    ...(data.attention?.unread ?? []).map((item) => ({
       key: `recados-${item.activityId}`,
       tone: 'recado' as const,
       title: `${plural(item.count, 'recado de aluno', 'recados de alunos')} para ler`,
@@ -97,7 +102,9 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
           {data.cards && data.cards.length > 0 ? (
             <section className="escola-card" aria-labelledby="p1-atencao">
               <h2 id="p1-atencao">Pede sua atenção</h2>
-              {attention.length === 0 ? (
+              {data.attention === null ? (
+                <p className="escola-sub">O que pede a sua atenção não carregou agora.</p>
+              ) : attention.length === 0 && !data.attentionPartial ? (
                 <p className="escola-sub">Nada pede a sua atenção agora.</p>
               ) : (
                 attention.map((item) => (
@@ -115,6 +122,11 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
                   </div>
                 ))
               )}
+              {data.attention !== null && data.attentionPartial ? (
+                <p className="escola-sm escola-sub">
+                  Os trabalhos para olhar da biblioteca não carregaram agora.
+                </p>
+              ) : null}
             </section>
           ) : null}
         </div>

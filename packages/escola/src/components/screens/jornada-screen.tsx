@@ -14,6 +14,8 @@ export interface JornadaData {
   lesson: SchoolLessonCardView | null
   /** O que as turmas de quem lê fazem com cada aula (pela id da aula). */
   use: Record<string, { assigned: string[]; running: string[] }>
+  /** A turma de onde a pessoa veio (`?turma=`): segue nos links até o P5 (revisão da A3). */
+  classId: string | null
 }
 
 const SUBTITLE =
@@ -41,8 +43,9 @@ export function JornadaView({ data }: { data: JornadaData }) {
   const stage = journey.stage
   const position = journey.stages.findIndex((s) => s.level === stage.level) + 1
   const mine = stageProgress(stage)
+  const turma = data.classId ? `&turma=${data.classId}` : ''
   const href = (lessonId?: string) =>
-    `/jornada?posto=${stage.level}${lessonId ? `&aula=${lessonId}` : ''}`
+    `/jornada?posto=${stage.level}${lessonId ? `&aula=${lessonId}` : ''}${turma}`
   return (
     <>
       <PageHead title="Jornada" subtitle={SUBTITLE} />
@@ -51,7 +54,7 @@ export function JornadaView({ data }: { data: JornadaData }) {
           <a
             key={s.level}
             className="escola-tab"
-            href={`/jornada?posto=${s.level}`}
+            href={`/jornada?posto=${s.level}${turma}`}
             aria-current={s.level === stage.level ? 'page' : undefined}
           >
             {s.title}
@@ -126,7 +129,7 @@ export function JornadaView({ data }: { data: JornadaData }) {
                         <a
                           className="escola-btn"
                           data-size="sm"
-                          href={`/atividades/atribuir?aula=${lesson.lessonId}`}
+                          href={`/atividades/atribuir?aula=${lesson.lessonId}${turma}`}
                         >
                           Atribuir
                         </a>
@@ -139,7 +142,7 @@ export function JornadaView({ data }: { data: JornadaData }) {
           )}
         </div>
         <div className="escola-narrow">
-          {data.lesson ? <LessonCard lesson={data.lesson} /> : null}
+          {data.lesson ? <LessonCard lesson={data.lesson} turma={turma} /> : null}
           <section className="escola-card" aria-labelledby="p4-minha">
             <h3 id="p4-minha">Sua Jornada do professor</h3>
             <p className="escola-sm escola-sub">
@@ -159,7 +162,7 @@ export function JornadaView({ data }: { data: JornadaData }) {
   )
 }
 
-function LessonCard({ lesson }: { lesson: SchoolLessonCardView }) {
+function LessonCard({ lesson, turma }: { lesson: SchoolLessonCardView; turma: string }) {
   return (
     <section className="escola-card" aria-labelledby="p4-aula">
       <h2 id="p4-aula">{lesson.title}</h2>
@@ -189,7 +192,7 @@ function LessonCard({ lesson }: { lesson: SchoolLessonCardView }) {
       <a
         className="escola-btn"
         data-size="sm"
-        href={`/atividades/atribuir?aula=${lesson.lessonId}`}
+        href={`/atividades/atribuir?aula=${lesson.lessonId}${turma}`}
       >
         Atribuir esta aula
       </a>

@@ -1,4 +1,5 @@
 import {
+  formatSchoolCsv,
   SCHOOL_ACTIVITY_CONTENT_KIND_LABELS,
   SCHOOL_CLASS_SHIFT_LABELS,
   type SchoolActivityContentView,
@@ -11,6 +12,7 @@ import {
   type SchoolJourneyStageView,
   type SchoolLibraryActivityView,
   type SchoolMessageView,
+  type SchoolTeacherAttentionView,
   type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
 import type { ChipTone } from '@/components/escola-ui'
@@ -70,6 +72,8 @@ export interface ProgressSummary {
   total: number
   started: number
   done: number
+  /** Quem está fazendo agora (em andamento ou parou no meio; o "para olhar" fica de fora). */
+  doing: number
   toLook: number
   /** Quantos ficaram sem a situação lida (o Members não respondeu). */
   unknown: number
@@ -85,6 +89,7 @@ export function progressSummary(
     total: results.total,
     started: sum(STARTED),
     done: sum(DONE),
+    doing: sum(['em_andamento', 'parou']),
     toLook: results.counts.para_olhar ?? 0,
     unknown: results.rows.filter((row) => row.progress === 'sem_leitura').length,
   }
@@ -144,25 +149,24 @@ export function resultKpis(
   ]
 }
 
-/** A planilha do resultado (CSV com `;`, como a do relatório): o que cada aluno fez, não é nota. */
+/**
+ * A planilha do resultado (CSV com `;`, a mesma régua do relatório, `formatSchoolCsv`): o que cada
+ * aluno fez, não é nota. O nome digitado que começa com `=`, `+`, `-` ou `@` não vira fórmula.
+ */
 export function resultsCsv(title: string, rows: readonly SchoolActivityResultRowView[]): string {
-  const cell = (value: string) => `"${value.replaceAll('"', '""')}"`
-  const lines = [
-    [cell('Atividade'), cell(title)].join(';'),
-    ['Aluno', 'Onde está', 'Objetivos da aula', 'Concluiu em', 'Recados sem ler']
-      .map(cell)
-      .join(';'),
-    ...rows.map((row) =>
-      [
-        cell(row.name),
-        cell(row.label),
-        cell(row.objectives ? `${row.objectives.passed} de ${row.objectives.total}` : ''),
-        cell(row.completedAt ? formatDay(row.completedAt) : ''),
-        cell(String(row.unreadMessages)),
-      ].join(';'),
-    ),
-  ]
-  return `﻿${lines.join('\r\n')}\r\n`
+  return formatSchoolCsv(
+    ['Atividade', title],
+    [
+      ['Aluno', 'Onde está', 'Objetivos da aula', 'Concluiu em', 'Recados sem ler'],
+      ...rows.map((row) => [
+        row.name,
+        row.label,
+        row.objectives ? `${row.objectives.passed} de ${row.objectives.total}` : '',
+        row.completedAt ? formatDay(row.completedAt) : '',
+        row.unreadMessages,
+      ]),
+    ],
+  )
 }
 
 // ── A turma (P1, P2 e P6) ───────────────────────────────────────────────────────────────────
@@ -314,27 +318,39 @@ export function libraryUse(
 
 // ── O início do professor (P1) e a formação (P9) ─────────────────────────────────────────────
 
-/** O que pede a atenção: os trabalhos para olhar e os recados dos alunos sem ler, por atividade. */
-export function teacherAttention(
-  items: readonly {
-    activity: SchoolActivityView | null
-    results: Pick<SchoolActivityResultsView, 'counts' | 'rows'> | null
-  }[],
-): {
+/**
+ * O que pede a atenção (P1), pela conta do serviço das escolas (revisão da A3): os trabalhos para
+ * olhar e os recados dos alunos sem ler, por atividade das turmas da pessoa (as abertas e as
+ * encerradas com recado sem ler).
+ */
+export function teacherAttention(view: Pick<SchoolTeacherAttentionView, 'items'>): {
   toLook: { count: number; activityId: string; label: string }[]
   unread: { count: number; activityId: string; label: string }[]
 } {
   const toLook: { count: number; activityId: string; label: string }[] = []
   const unread: { count: number; activityId: string; label: string }[] = []
-  for (const { activity, results } of items) {
-    if (!activity || !results) continue
-    const label = `${activity.content.title}, ${activity.className}.`
-    const look = results.counts.para_olhar ?? 0
-    if (look > 0) toLook.push({ count: look, activityId: activity.id, label })
-    const messages = results.rows.reduce((sum, row) => sum + row.unreadMessages, 0)
-    if (messages > 0) unread.push({ count: messages, activityId: activity.id, label })
+  for (const { activity, toLook: look, unreadMessages } of view.items) {
+    const ended = activity.status === 'encerrada' ? ', encerrada' : ''
+    const label = `${activity.content.title}, ${activity.className}${ended}.`
+    if (look !== null && look > 0) toLook.push({ count: look, activityId: activity.id, label })
+    if (unreadMessages > 0) unread.push({ count: unreadMessages, activityId: activity.id, label })
   }
   return { toLook, unread }
+}
+
+/**
+ * Os certificados das trilhas da formação (P9), pelo curso (`courseId`): o slug guardado na emissão
+ * pode não ser mais o da trilha. O Members anterior ao campo manda só o slug, e aí vale o slug.
+ */
+export function formationCertificates<T extends { courseId?: string; courseRef: string }>(
+  certificates: readonly T[],
+  courses: readonly { courseId: string; slug: string }[],
+): T[] {
+  const ids = new Set(courses.map((course) => course.courseId))
+  const slugs = new Set(courses.map((course) => course.slug))
+  return certificates.filter((certificate) =>
+    certificate.courseId ? ids.has(certificate.courseId) : slugs.has(certificate.courseRef),
+  )
 }
 
 /** A trilha que a pessoa está fazendo (a começada e não concluída; senão, a primeira com aulas). */

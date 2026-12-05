@@ -15,8 +15,11 @@ await runEscolaScreenBrowser(
     await page.getByRole('heading', { name: 'Olá, Paula' }).waitFor()
     await page.getByText('Biblioteca Escolar · Grupos que multiplicam').waitFor()
     await page.getByText('Pede sua atenção').waitFor()
-    assert.equal(await page.getByText('1 trabalho pronto para você olhar').count(), 2)
+    // Revisão da A3: a conta vem do serviço das escolas, também a encerrada com recado sem ler.
+    assert.equal(await page.getByText('1 trabalho pronto para você olhar').count(), 1)
     await page.getByText('1 recado de aluno para ler').waitFor()
+    await page.getByText('2 recados de alunos para ler').waitFor()
+    await page.getByText('A chave muda o curso, 5º B, encerrada.').waitFor()
     assert.equal(
       await page.getByRole('link', { name: 'Ver a aula 3 (40 min)' }).getAttribute('href'),
       '/jornada?aula=bbbbbbbb-bbbb-4bbb-8bbb-000000000003',

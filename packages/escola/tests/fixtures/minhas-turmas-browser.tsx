@@ -25,12 +25,8 @@ mountEscolaScreen(
               summary: progressSummary(data.results5B),
             },
           ],
-      attention: vazio
-        ? { toLook: [], unread: [] }
-        : teacherAttention([
-            { activity: data.open5A, results: data.results5A },
-            { activity: data.open5B, results: data.results5B },
-          ]),
+      attention: teacherAttention(vazio ? { items: [] } : data.attention),
+      attentionPartial: false,
       before: vazio
         ? null
         : { lessonId: data.AULA_3, number: 3, courseTitle: 'A Chave do Farol', minutes: 40 },

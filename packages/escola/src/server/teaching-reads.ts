@@ -79,9 +79,37 @@ export const readFormation = cache(() =>
   ),
 )
 
-/** Os certificados da própria conta (a primeira página), para os da formação (P9). */
-export const readOwnCertificates = cache(() =>
-  readMembers<{ certificates: CertificateView[] }>('/members/certificates', (body) =>
-    Array.isArray(body.certificates),
-  ),
+/** Quantas páginas de certificados a P9 lê no máximo (o Members manda 100 por página). */
+export const CERTIFICATE_PAGES = 5
+
+type CertificateCursor = { issuedAt: string; id: string }
+
+const isCursor = (value: unknown): value is CertificateCursor =>
+  isObject(value) && typeof value.issuedAt === 'string' && typeof value.id === 'string'
+
+/**
+ * Os certificados da própria conta, para os da formação (P9). Revisão da A3: segue o `nextCursor` do
+ * Members até `CERTIFICATE_PAGES` páginas (a trilha certificada pode estar depois da primeira). Uma
+ * página que falha faz a leitura inteira falhar: a lista pela metade esconderia um certificado.
+ */
+export const readOwnCertificates = cache(
+  async (): Promise<SchoolRead<{ certificates: CertificateView[] }>> => {
+    const certificates: CertificateView[] = []
+    let after: CertificateCursor | null = null
+    for (let page = 0; page < CERTIFICATE_PAGES; page++) {
+      const query: Record<string, string> | undefined = after
+        ? { afterIssuedAt: after.issuedAt, afterId: after.id }
+        : undefined
+      const read = await readMembers<{ certificates: CertificateView[]; nextCursor?: unknown }>(
+        '/members/certificates',
+        (body) => Array.isArray(body.certificates),
+        query ? { query } : {},
+      )
+      if (!read.ok) return read
+      certificates.push(...read.data.certificates)
+      if (!isCursor(read.data.nextCursor)) break
+      after = read.data.nextCursor
+    }
+    return { ok: true, data: { certificates } }
+  },
 )

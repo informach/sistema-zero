@@ -16,6 +16,7 @@ import {
   readMyClasses,
   readPeople,
   readResults,
+  readTeacherAttention,
   readYears,
 } from '@/server/school-reads'
 import { readFormation, readLessonCards } from '@/server/teaching-reads'
@@ -26,18 +27,20 @@ export const metadata = { title: 'Turmas' }
 /**
  * G7 Turmas para a gestão e a coordenação. O professor vê "Minhas turmas" (P1, A3): as turmas dele
  * (`class_teachers`), a atividade aberta de cada uma com o andamento, o que pede a atenção, a aula
- * da Jornada que vale fazer antes e a formação.
+ * da Jornada que vale fazer antes e a formação. "Pede sua atenção" vem contado no serviço das escolas
+ * (revisão da A3): todas as abertas das turmas da pessoa e as encerradas com recado sem ler.
  */
 export default async function TurmasPage() {
   const access = await requireEscolaSection('turmas')
   if (!access) return null
   const id = access.link.institutionId
   if (access.link.role === 'professor') {
-    const [mine, opens, formation, unit] = await Promise.all([
+    const [mine, opens, formation, unit, attention] = await Promise.all([
       readMyClasses(id),
       readActivities(id, 'abertas'),
       readFormation(),
       readSchoolUnit(id),
+      readTeacherAttention(id),
     ])
     const byClass = openActivityByClass(opens.ok ? opens.data.items : [])
     const items = mine.ok
@@ -67,7 +70,8 @@ export default async function TurmasPage() {
               activity: item.activity,
               summary: item.results ? progressSummary(item.results) : null,
             })) ?? null,
-          attention: teacherAttention(items ?? []),
+          attention: attention.ok ? teacherAttention(attention.data) : null,
+          attentionPartial: attention.ok && attention.data.progressUnavailable,
           before: pending
             ? {
                 lessonId: pending.lessonId,

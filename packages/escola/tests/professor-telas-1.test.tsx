@@ -40,7 +40,8 @@ describe('A3: P1 Minhas turmas', () => {
             },
             { klass: data.myClasses[1] as never, activity: data.open5B, summary: null },
           ],
-          attention: teacherAttention([{ activity: data.open5B, results: data.results5B }]),
+          attention: teacherAttention(data.attention),
+          attentionPartial: false,
           before: {
             lessonId: data.AULA_3,
             number: 3,
@@ -62,9 +63,15 @@ describe('A3: P1 Minhas turmas', () => {
     expect(has('4 de 21 começaram · 2 concluíram · prazo 12/03')).toBe(true)
     // O andamento que não carregou aparece em texto, não como zero.
     expect(has('O andamento não carregou agora.')).toBe(true)
+    // Revisão da A3: a conta do serviço, com a encerrada que tem recado sem ler.
     expect(has('1 trabalho pronto para você olhar')).toBe(true)
     expect(has('1 recado de aluno para ler')).toBe(true)
-    expect(link('Ver trabalhos')).toBe(`/atividades/${data.ATIVIDADE_5B}?filtro=olhar`)
+    expect(has('2 recados de alunos para ler')).toBe(true)
+    expect(has('A chave muda o curso, 5º B, encerrada.')).toBe(true)
+    expect(link('Ver trabalhos')).toBe(`/atividades/${data.ATIVIDADE_5A}?filtro=olhar`)
+    expect(
+      screen.getAllByRole('link', { name: 'Ler recados' }).map((a) => a.getAttribute('href')),
+    ).toEqual([`/atividades/${data.ATIVIDADE_5B}`, `/atividades/${data.ENCERRADA_5B}`])
     expect(link('Ver a aula 3 (40 min)')).toBe(`/jornada?aula=${data.AULA_3}`)
     expect(has('1 de 4 aulas · próxima: "Testar com a turma"')).toBe(true)
     expect(
@@ -78,6 +85,7 @@ describe('A3: P1 Minhas turmas', () => {
       personName: 'Paula',
       schoolName: null,
       attention: { toLook: [], unread: [] },
+      attentionPartial: false,
       before: null,
       formation: null,
     }
@@ -87,6 +95,31 @@ describe('A3: P1 Minhas turmas', () => {
     unmount()
     render(<MinhasTurmasView data={{ ...base, cards: null }} />)
     expect(has('As suas turmas não carregaram agora.')).toBe(true)
+  })
+
+  test('revisão da A3: a conta que não carregou não vira "nada pede atenção"', () => {
+    const cards = [{ klass: data.myClasses[0] as never, activity: null, summary: null }]
+    const base = {
+      today: 'Terça, 9 de março',
+      personName: 'Paula',
+      schoolName: null,
+      cards,
+      before: null,
+      formation: null,
+    }
+    const { unmount } = render(
+      <MinhasTurmasView data={{ ...base, attention: null, attentionPartial: false }} />,
+    )
+    expect(has('O que pede a sua atenção não carregou agora.')).toBe(true)
+    expect(has('Nada pede a sua atenção agora.')).toBe(false)
+    unmount()
+    render(
+      <MinhasTurmasView
+        data={{ ...base, attention: { toLook: [], unread: [] }, attentionPartial: true }}
+      />,
+    )
+    expect(has('Nada pede a sua atenção agora.')).toBe(false)
+    expect(has('Os trabalhos para olhar da biblioteca não carregaram agora.')).toBe(true)
   })
 })
 
@@ -120,6 +153,8 @@ describe('A3: P2 A turma', () => {
     expect(has('Yasmin Rocha')).toBe(false)
     expect(has('Mostrando 6 de 22.')).toBe(true)
     expect(link('Ver o resultado completo')).toBe(`/atividades/${data.ATIVIDADE_5B}`)
+    // Revisão da A3: atribuir a partir da turma não perde a turma.
+    expect(link('Atribuir nova')).toBe(`/jornada?turma=${data.T5B}`)
     expect(has('Rascunhos')).toBe(true)
     expect(has('Encerrada em 27/02 · 22 alunos receberam')).toBe(true)
     expect(has('5 de 22')).toBe(true)
@@ -142,6 +177,7 @@ describe('A3: P2 A turma', () => {
     )
     expect(has('Nenhuma atividade aberta nesta turma')).toBe(true)
     expect(link('Escolher na biblioteca')).toBe(`/atividades?turma=${data.T5B}`)
+    expect(link('Escolher na Jornada')).toBe(`/jornada?turma=${data.T5B}`)
     unmount()
     render(
       <TurmaView
@@ -220,6 +256,7 @@ describe('A3: P4 Jornada', () => {
           journey: data.journey,
           lesson: data.lessonCard,
           use: { [data.AULA_3]: { assigned: ['5º B'], running: ['5º B'] } },
+          classId: null,
         }}
       />,
     )
@@ -240,11 +277,31 @@ describe('A3: P4 Jornada', () => {
 
   test('sem currículo publicado e sem leitura: os estados em texto', () => {
     const { unmount } = render(
-      <JornadaView data={{ journey: { stages: [], stage: null }, lesson: null, use: {} }} />,
+      <JornadaView
+        data={{ journey: { stages: [], stage: null }, lesson: null, use: {}, classId: null }}
+      />,
     )
     expect(has('A Jornada ainda não foi publicada')).toBe(true)
     unmount()
-    render(<JornadaView data={{ journey: null, lesson: null, use: {} }} />)
+    render(<JornadaView data={{ journey: null, lesson: null, use: {}, classId: null }} />)
     expect(has('A Jornada não carregou agora.')).toBe(true)
+  })
+
+  test('revisão da A3: vindo de uma turma, a turma segue nos postos, no ver aula e no atribuir', () => {
+    render(
+      <JornadaView
+        data={{ journey: data.journey, lesson: data.lessonCard, use: {}, classId: data.T5B }}
+      />,
+    )
+    expect(link('Construtor')).toBe(`/jornada?posto=coder&turma=${data.T5B}`)
+    expect(screen.getAllByRole('link', { name: 'Ver aula' })[0]?.getAttribute('href')).toBe(
+      `/jornada?posto=noob&aula=${data.AULA_1}&turma=${data.T5B}`,
+    )
+    expect(screen.getAllByRole('link', { name: 'Atribuir' })[0]?.getAttribute('href')).toBe(
+      `/atividades/atribuir?aula=${data.AULA_1}&turma=${data.T5B}`,
+    )
+    expect(link('Atribuir esta aula')).toBe(
+      `/atividades/atribuir?aula=${data.lessonCard.lessonId}&turma=${data.T5B}`,
+    )
   })
 })

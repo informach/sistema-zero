@@ -10,14 +10,17 @@ const TURMA = '44444444-4444-4444-8444-000000000003'
 const ATIVIDADE = 'aaaaaaaa-aaaa-4aaa-8aaa-000000000012'
 const AULA = 'bbbbbbbb-bbbb-4bbb-8bbb-000000000003'
 const calls: Array<{ path: string; opts: Record<string, unknown> }> = []
-let replies: Record<string, { status: number; body: unknown }> = {}
+type Reply = { status: number; body: unknown }
+/** A resposta de cada caminho: fixa, ou pela chamada (a página seguinte de uma lista). */
+let replies: Record<string, Reply | ((opts: Record<string, unknown>) => Reply)> = {}
 const shellMock = {
   shell: {
     gateway: {
       gatewayFetchReadonly: async (path: string, opts: Record<string, unknown>) => {
         calls.push({ path, opts })
         const key = Object.keys(replies).find((k) => path.endsWith(k))
-        return key ? replies[key] : { status: 404, body: null }
+        const reply = key ? replies[key] : undefined
+        return typeof reply === 'function' ? reply(opts) : (reply ?? { status: 404, body: null })
       },
     },
   },
@@ -81,6 +84,16 @@ describe('A3: as leituras do espaço da escola para o professor', () => {
     expect(await reads.readClassSession(ESCOLA, TURMA)).toEqual({ ok: false, status: 502 })
     expect(await reads.readClassStudents(ESCOLA, TURMA)).toEqual({ ok: false, status: 404 })
   })
+
+  test('revisão da A3: o que pede a atenção vem contado do serviço; o corpo torto é 502', async () => {
+    replies = { '/attention': { status: 200, body: data.attention } }
+    expect(await reads.readTeacherAttention(ESCOLA)).toEqual({ ok: true, data: data.attention })
+    expect(calls.map((c) => [c.path, c.opts.query])).toEqual([[espaco('/attention'), undefined]])
+    replies = { '/attention': { status: 200, body: { items: [] } } }
+    expect(await reads.readTeacherAttention(ESCOLA)).toEqual({ ok: false, status: 502 })
+    replies = {}
+    expect(await reads.readTeacherAttention(ESCOLA)).toEqual({ ok: false, status: 404 })
+  })
 })
 
 describe('A3: o que o professor lê do Members', () => {
@@ -107,6 +120,52 @@ describe('A3: o que o professor lê do Members', () => {
     expect((await teaching.readLibrary()).ok).toBe(true)
     expect(await teaching.readFormation()).toEqual({ ok: false, status: 502 })
     expect(await teaching.readOwnCertificates()).toEqual({ ok: false, status: 403 })
+  })
+
+  test('revisão da A3: os certificados seguem o cursor do Members até o teto de páginas', async () => {
+    const certificado = (n: number) => ({ id: `cert-${n}`, courseRef: `curso-${n}` })
+    const cursor = (n: number) => ({ issuedAt: `2027-01-0${n}T12:00:00.000000Z`, id: `cert-${n}` })
+    // Três páginas: a trilha certificada está na terceira.
+    replies = {
+      '/members/certificates': (opts) => {
+        const after = (opts.query as { afterId?: string } | undefined)?.afterId
+        if (!after)
+          return { status: 200, body: { certificates: [certificado(1)], nextCursor: cursor(1) } }
+        if (after === 'cert-1')
+          return { status: 200, body: { certificates: [certificado(2)], nextCursor: cursor(2) } }
+        return { status: 200, body: { certificates: [certificado(3)], nextCursor: null } }
+      },
+    }
+    const lidos = await teaching.readOwnCertificates()
+    expect(lidos.ok ? lidos.data.certificates.map((c) => c.id) : null).toEqual([
+      'cert-1',
+      'cert-2',
+      'cert-3',
+    ])
+    expect(calls.map((c) => c.opts.query ?? null)).toEqual([
+      null,
+      { afterIssuedAt: cursor(1).issuedAt, afterId: 'cert-1' },
+      { afterIssuedAt: cursor(2).issuedAt, afterId: 'cert-2' },
+    ])
+    // Sempre há página seguinte: para no teto.
+    calls.length = 0
+    replies = {
+      '/members/certificates': () => ({
+        status: 200,
+        body: { certificates: [certificado(9)], nextCursor: cursor(9) },
+      }),
+    }
+    const teto = await teaching.readOwnCertificates()
+    expect(teto.ok ? teto.data.certificates.length : null).toBe(teaching.CERTIFICATE_PAGES)
+    expect(calls.length).toBe(teaching.CERTIFICATE_PAGES)
+    // Uma página do meio que falha faz a leitura falhar (a lista pela metade esconderia um).
+    replies = {
+      '/members/certificates': (opts) =>
+        opts.query
+          ? { status: 503, body: null }
+          : { status: 200, body: { certificates: [certificado(1)], nextCursor: cursor(1) } },
+    }
+    expect(await teaching.readOwnCertificates()).toEqual({ ok: false, status: 503 })
   })
 })
 

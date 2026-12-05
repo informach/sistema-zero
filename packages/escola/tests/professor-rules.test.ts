@@ -33,7 +33,8 @@ describe('A3: a atividade e o andamento', () => {
 
   test('as contas: começaram, concluíram (com o "Feita antes"), para olhar, sem leitura fora', () => {
     const summary = t.progressSummary(data.results5B)
-    expect(summary).toEqual({ total: 22, started: 5, done: 2, toLook: 1, unknown: 0 })
+    // Fazendo = em andamento + parou; o "para olhar" conta à parte (revisão da A3).
+    expect(summary).toEqual({ total: 22, started: 5, done: 2, doing: 2, toLook: 1, unknown: 0 })
     expect(t.progressLine(summary)).toBe('5 de 22 começaram · 2 concluíram')
     const semLeitura = {
       ...data.results5B,
@@ -65,10 +66,24 @@ describe('A3: a atividade e o andamento', () => {
   test('a planilha do resultado: o título, as colunas e cada aluno (com aspas)', () => {
     const csv = t.resultsCsv('A luz "do" farol', data.results5B.rows.slice(0, 2))
     const lines = csv.replace('﻿', '').trim().split('\r\n')
-    expect(lines[0]).toBe('"Atividade";"A luz ""do"" farol"')
-    expect(lines[1]).toBe('"Aluno";"Onde está";"Objetivos da aula";"Concluiu em";"Recados sem ler"')
-    expect(lines[2]).toBe('"Ana Clara Ferreira";"Concluiu";"3 de 3";"09/03/2027";"0"')
+    expect(csv.startsWith('﻿')).toBe(true)
+    expect(lines[0]).toBe('Atividade;"A luz ""do"" farol"')
+    expect(lines[1]).toBe('Aluno;Onde está;Objetivos da aula;Concluiu em;Recados sem ler')
+    expect(lines[2]).toBe('Ana Clara Ferreira;Concluiu;3 de 3;09/03/2027;0')
     expect(lines).toHaveLength(4)
+  })
+
+  test('revisão da A3: a planilha não roda fórmula vinda do nome nem do título', () => {
+    const [ana] = data.results5B.rows
+    if (!ana) throw new Error('fixture')
+    const csv = t.resultsCsv('+SOMA(A1:A9)', [
+      { ...ana, name: '=HYPERLINK("http://x";"clique")' },
+      { ...ana, name: '@Theo', label: '-1' },
+    ])
+    const lines = csv.replace('﻿', '').trim().split('\r\n')
+    expect(lines[0]).toBe("Atividade;'+SOMA(A1:A9)")
+    expect(lines[2]).toBe(`"'=HYPERLINK(""http://x"";""clique"")";Concluiu;3 de 3;09/03/2027;0`)
+    expect(lines[3]).toBe("'@Theo;'-1;3 de 3;09/03/2027;0")
   })
 })
 
@@ -127,19 +142,33 @@ describe('A3: a turma, a aula em sala, a Jornada e a biblioteca', () => {
 })
 
 describe('A3: o início, a formação, os recados e as datas', () => {
-  test('o que pede atenção: os trabalhos para olhar e os recados sem ler, por atividade', () => {
-    const attention = t.teacherAttention([
-      { activity: data.open5B, results: data.results5B },
-      { activity: data.open5A, results: data.results5A },
-      { activity: null, results: null },
-    ])
+  test('o que pede atenção: a conta do serviço, por atividade (também a encerrada)', () => {
+    const attention = t.teacherAttention(data.attention)
     expect(attention.toLook).toEqual([
-      { count: 1, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },
       { count: 1, activityId: data.ATIVIDADE_5A, label: 'Grupos que multiplicam, 5º A.' },
     ])
     expect(attention.unread).toEqual([
       { count: 1, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },
+      { count: 2, activityId: data.ENCERRADA_5B, label: 'A chave muda o curso, 5º B, encerrada.' },
     ])
+    // Sem a leitura do Members (`toLook: null`), nenhum trabalho inventado.
+    expect(
+      t.teacherAttention({ items: [{ activity: data.open5A, unreadMessages: 0, toLook: null }] }),
+    ).toEqual({ toLook: [], unread: [] })
+  })
+
+  test('revisão da A3: os certificados da formação pelo curso; sem o id, pelo slug da emissão', () => {
+    const courses = [{ courseId: 'curso-mediador', slug: 'mediador-de-criacao' }]
+    const lista = [
+      // O slug do curso mudou depois da emissão: o id do curso acha a trilha.
+      { id: '1', courseId: 'curso-mediador', courseRef: 'mediador-antigo' },
+      // Outro curso com o slug de hoje da trilha não entra.
+      { id: '2', courseId: 'outro-curso', courseRef: 'mediador-de-criacao' },
+      // O Members anterior ao campo: vale o slug.
+      { id: '3', courseRef: 'mediador-de-criacao' },
+      { id: '4', courseRef: 'curso-dos-pais' },
+    ]
+    expect(t.formationCertificates(lista, courses).map((c) => c.id)).toEqual(['1', '3'])
   })
 
   test('a trilha em andamento vem primeiro; sem nenhuma começada, a primeira com aulas', () => {

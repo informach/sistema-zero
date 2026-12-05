@@ -12,6 +12,7 @@ import {
   type SchoolJourneyView,
   type SchoolLessonCardView,
   type SchoolLibraryView,
+  type SchoolTeacherAttentionView,
   type SchoolThreadView,
   schoolActivityProgressLabel,
 } from '@sistemazero/core/institutions'
@@ -184,6 +185,19 @@ export const results5A: SchoolActivityResultsView = {
   counts: counts(gruposRows),
   total: 21,
   nextCursor: null,
+  progressUnavailable: false,
+}
+
+/**
+ * O que pede a atenção da Paula, como o serviço das escolas conta (revisão da A3): o trabalho para
+ * olhar da biblioteca no 5º A, o recado sem ler da aula aberta do 5º B e os dois de uma encerrada.
+ */
+export const attention: SchoolTeacherAttentionView = {
+  items: [
+    { activity: open5A, unreadMessages: 0, toLook: 1 },
+    { activity: open5B, unreadMessages: 1, toLook: 0 },
+    { activity: ended5B, unreadMessages: 2, toLook: 0 },
+  ],
   progressUnavailable: false,
 }
 
@@ -453,6 +467,7 @@ export const certificates = [
     serial: 'SZ-2027-0001',
     studentName: 'Paula Ribeiro',
     courseTitle: 'Tablets na sala',
+    courseId: id('6', 2),
     courseRef: 'tablets-na-sala',
     completedAt: '2027-02-12T12:00:00.000Z',
     issuedAt: '2027-02-12T12:05:00.000Z',

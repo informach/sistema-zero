@@ -22,6 +22,11 @@ export interface TrabalhoData {
   row: SchoolActivityResultRowView | null
   /** A conversa (`null` quando não carregou). */
   thread: SchoolThreadView | null
+  /**
+   * Abrir a conversa marca os recados do aluno como lidos só para quem dá aula (o vínculo
+   * `professor`). A gestão e a coordenação leem sem marcar (revisão da A3).
+   */
+  markRead: boolean
 }
 
 export function TrabalhoView({ data }: { data: TrabalhoData }) {
@@ -98,11 +103,14 @@ export function TrabalhoView({ data }: { data: TrabalhoData }) {
         <div className="escola-narrow">
           <section className="escola-card" aria-labelledby="p8-recados">
             <h2 id="p8-recados">{`Recados com ${student}`}</h2>
-            <MarkThreadRead
-              activityId={activity.id}
-              enrollmentId={recipient.enrollmentId}
-              unread={recipient.unreadMessages}
-            />
+            {/* Só marca o que apareceu na tela: a conversa que não carregou não vira lida. */}
+            {messages !== null && data.markRead ? (
+              <MarkThreadRead
+                activityId={activity.id}
+                enrollmentId={recipient.enrollmentId}
+                unread={recipient.unreadMessages}
+              />
+            ) : null}
             {messages === null ? (
               <p className="escola-sub">Os recados não carregaram agora.</p>
             ) : messages.length === 0 ? (

@@ -53,6 +53,8 @@ export default async function TrabalhoPage({
           ? (results.data.rows.find((row) => row.enrollmentId === enrollmentId) ?? null)
           : null,
         thread: thread.ok ? thread.data : null,
+        // A gestão e a coordenação leem a conversa sem marcar como lida para quem dá aula.
+        markRead: access.link.role === 'professor',
       }}
     />
   )

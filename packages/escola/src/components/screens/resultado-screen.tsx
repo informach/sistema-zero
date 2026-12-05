@@ -28,6 +28,11 @@ export interface ResultadoData {
   /** O cartão da aula da Jornada (para "conclui no tablet"); `null` na biblioteca ou sem leitura. */
   lesson: SchoolLessonCardView | null
   filter: 'todos' | 'olhar'
+  /**
+   * A página da turma abre para quem lê (revisão da A3). A turma de um ano encerrado sai das turmas
+   * do professor, mas a atividade continua lida: aí a volta é para as Turmas, não um 404.
+   */
+  classReachable: boolean
 }
 
 export function ResultadoView({ data }: { data: ResultadoData }) {
@@ -52,7 +57,11 @@ export function ResultadoView({ data }: { data: ResultadoData }) {
   return (
     <>
       <PageHead
-        crumb={{ href: `/turmas/${activity.classId}`, label: activity.className }}
+        crumb={
+          data.classReachable
+            ? { href: `/turmas/${activity.classId}`, label: activity.className }
+            : { href: '/turmas', label: 'Turmas' }
+        }
         title={activity.content.title}
         subtitle={subtitle}
         actions={

@@ -40,6 +40,10 @@ const { FormacaoView } = await import('../src/components/screens/formacao-screen
 const data = await import('./fixtures/professor-data')
 
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
+/** O número de um cartão de contagem pelo rótulo dele (o texto, nunca o elemento no `expect`). */
+const kpi = (cap: string) =>
+  screen.getByText(cap, { selector: '.escola-cap' }).parentElement?.querySelector('.escola-kpi')
+    ?.textContent ?? null
 async function flush() {
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0))
@@ -154,6 +158,60 @@ describe('A3: P5 Atribuir atividade', () => {
     render(<AtribuirView data={{ state: 'sem-turma', library: true }} />)
     expect(has('Nenhuma das suas turmas tem a Biblioteca Escolar')).toBe(true)
   })
+
+  test('revisão da A3: o requestId é do pedido; repetir mantém, trocar o botão ou a turma muda', async () => {
+    const pronto = {
+      state: 'pronto' as const,
+      content: conteudo,
+      classes: data.myClasses.map((c) => ({ id: c.id, name: c.name, students: c.students })),
+      classId: data.T5B,
+      students: data.roster,
+      baseHref: `/atividades/atribuir?aula=${data.AULA_3}`,
+    }
+    const { rerender } = render(<AtribuirView data={pronto} />)
+    const falhou = { status: 503, body: { error: { code: 'UPSTREAM', message: 'Fora do ar.' } } }
+    replies = [falhou, falhou, falhou, falhou]
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar rascunho' }))
+    await flush()
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar rascunho' }))
+    await flush()
+    fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 3 alunos' }))
+    await flush()
+    // A turma troca no endereço e o formulário continua montado (o mesmo componente).
+    rerender(<AtribuirView data={{ ...pronto, classId: data.T5A }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 3 alunos' }))
+    await flush()
+    const sent = posts.map((p) => p.body as { requestId: string; classId: string; open: boolean })
+    expect(sent.map((b) => [b.classId, b.open])).toEqual([
+      [data.T5B, false],
+      [data.T5B, false],
+      [data.T5B, true],
+      [data.T5A, true],
+    ])
+    const [rascunho, deNovo, atribuir, outraTurma] = sent.map((b) => b.requestId)
+    expect(deNovo === rascunho).toBe(true)
+    expect(atribuir === rascunho).toBe(false)
+    expect(outraTurma === atribuir).toBe(false)
+    expect(new Set([rascunho, atribuir, outraTurma]).size).toBe(3)
+  })
+
+  test('revisão da A3: trocar o conteúdo leva a turma escolhida junto', () => {
+    render(
+      <AtribuirView
+        data={{
+          state: 'pronto',
+          content: conteudo,
+          classes: data.myClasses.map((c) => ({ id: c.id, name: c.name, students: c.students })),
+          classId: data.T5A,
+          students: data.roster,
+          baseHref: `/atividades/atribuir?aula=${data.AULA_3}`,
+        }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'Trocar' }).getAttribute('href')).toBe(
+      `/jornada?turma=${data.T5A}`,
+    )
+  })
 })
 
 describe('A3: P6 Em sala', () => {
@@ -201,6 +259,10 @@ describe('A3: P6 Em sala', () => {
         }}
       />,
     )
+    // Revisão da A3: "Fazendo" não conta de novo quem está "Para você olhar" (2 + 1, não 3 + 1).
+    expect(kpi('Concluíram')).toBe('2')
+    expect(kpi('Fazendo')).toBe('2')
+    expect(kpi('Para você olhar')).toBe('1')
     expect(
       has('Terça, 9 de março · 15h às 15h50 · Jornada · A Chave do Farol · aula 3: A luz do farol'),
     ).toBe(true)
@@ -233,10 +295,14 @@ describe('A3: P7 Resultado da atividade', () => {
           results: data.results5B,
           lesson: data.lessonCard,
           filter: 'todos',
+          classReachable: true,
         }}
       />,
     )
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('A luz do farol')
+    expect(screen.getByRole('link', { name: '5º B' }).getAttribute('href')).toBe(
+      `/turmas/${data.T5B}`,
+    )
     expect(has('Jornada · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
     expect(has('fizeram antes, em casa')).toBe(true)
     expect(has(/não é concluída lá/)).toBe(true)
@@ -266,7 +332,13 @@ describe('A3: P7 Resultado da atividade', () => {
   test('para você olhar; o resultado que não carregou; o rascunho com atribuir e descartar', async () => {
     const { unmount } = render(
       <ResultadoView
-        data={{ activity: data.detail5B, results: data.results5B, lesson: null, filter: 'olhar' }}
+        data={{
+          activity: data.detail5B,
+          results: data.results5B,
+          lesson: null,
+          filter: 'olhar',
+          classReachable: true,
+        }}
       />,
     )
     expect(has('Theo Almeida Costa')).toBe(true)
@@ -274,20 +346,48 @@ describe('A3: P7 Resultado da atividade', () => {
     unmount()
     const second = render(
       <ResultadoView
-        data={{ activity: data.detail5B, results: null, lesson: null, filter: 'todos' }}
+        data={{
+          activity: data.detail5B,
+          results: null,
+          lesson: null,
+          filter: 'todos',
+          classReachable: true,
+        }}
       />,
     )
     expect(has('O resultado da atividade não carregou agora.')).toBe(true)
     second.unmount()
     render(
       <ResultadoView
-        data={{ activity: data.draftDetail, results: null, lesson: null, filter: 'todos' }}
+        data={{
+          activity: data.draftDetail,
+          results: null,
+          lesson: null,
+          filter: 'todos',
+          classReachable: true,
+        }}
       />,
     )
     expect(has('Rascunho guardado')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Atribuir agora' }))
     await flush()
     expect(posts[0]?.url).toBe(`/api/escola/atividades/${data.RASCUNHO_5B}/atribuir`)
+  })
+
+  test('revisão da A3: a turma que não abre mais (ano encerrado) não vira um link para o 404', () => {
+    render(
+      <ResultadoView
+        data={{
+          activity: { ...data.detail5B, status: 'encerrada', endedAt: '2026-12-10T12:00:00.000Z' },
+          results: data.results5B,
+          lesson: null,
+          filter: 'todos',
+          classReachable: false,
+        }}
+      />,
+    )
+    expect(screen.queryAllByRole('link', { name: '5º B' }).length).toBe(0)
+    expect(screen.getByRole('link', { name: 'Turmas' }).getAttribute('href')).toBe('/turmas')
   })
 })
 
@@ -303,11 +403,16 @@ describe('A3: P8 Trabalho do aluno', () => {
           recipient,
           row: data.results5B.rows[5] ?? null,
           thread: data.thread,
+          markRead: true,
         }}
       />,
     )
     await flush()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Theo Almeida Costa')
+    // A volta é o resultado da atividade (P7), que abre sempre que esta página abre.
+    expect(screen.getByRole('link', { name: '5º B › A luz do farol' }).getAttribute('href')).toBe(
+      `/atividades/${data.ATIVIDADE_5B}`,
+    )
     expect(has('1 de 3 objetivos obrigatórios da aula cumpridos.')).toBe(true)
     expect(has('O aluno viu a versão 1. A de agora é a 2.')).toBe(true)
     const bodies = screen
@@ -331,6 +436,43 @@ describe('A3: P8 Trabalho do aluno', () => {
     })
     expect(has('Recado enviado. Ele aparece para o aluno na atividade.')).toBe(true)
     expect(has(/A família de Theo lê estes recados no Família/)).toBe(true)
+  })
+
+  test('revisão da A3: a conversa que não carregou não marca nada como lido', async () => {
+    render(
+      <TrabalhoView
+        data={{
+          now: '2027-03-10T15:00:00.000Z',
+          activity: data.detail5B,
+          recipient,
+          row: null,
+          thread: null,
+          markRead: true,
+        }}
+      />,
+    )
+    await flush()
+    expect(has('Os recados não carregaram agora.')).toBe(true)
+    expect(recipient.unreadMessages > 0).toBe(true)
+    expect(posts.map((p) => p.url)).toEqual([])
+  })
+
+  test('revisão da A3: a gestão e a coordenação leem a conversa sem marcar como lida', async () => {
+    render(
+      <TrabalhoView
+        data={{
+          now: '2027-03-10T15:00:00.000Z',
+          activity: data.detail5B,
+          recipient,
+          row: data.results5B.rows[5] ?? null,
+          thread: data.thread,
+          markRead: false,
+        }}
+      />,
+    )
+    await flush()
+    expect(has(/Professora, o farol acende/)).toBe(true)
+    expect(posts.map((p) => p.url)).toEqual([])
   })
 })
 

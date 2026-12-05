@@ -13,6 +13,7 @@ import type {
   SchoolImplantationView,
   SchoolImportBatchView,
   SchoolStudentsView,
+  SchoolTeacherAttentionView,
   SchoolTeacherClassView,
   SchoolThreadView,
   SchoolUnitView,
@@ -196,6 +197,19 @@ export const readThread = cache((institutionId: string, activityId: string, enro
     `/activities/${seg(activityId)}/threads/${seg(enrollmentId)}`,
     listOf('messages'),
     { limit: 100 },
+  ),
+)
+
+/**
+ * Revisão da A3: o que pede a atenção de quem dá aula (P1), contado no serviço das escolas nas turmas
+ * da pessoa: os recados de alunos sem ler e os trabalhos para olhar, por atividade (as abertas e as
+ * encerradas com recado sem ler).
+ */
+export const readTeacherAttention = cache((institutionId: string) =>
+  readSpace<SchoolTeacherAttentionView>(
+    institutionId,
+    '/attention',
+    (body) => Array.isArray(body.items) && typeof body.progressUnavailable === 'boolean',
   ),
 )
 

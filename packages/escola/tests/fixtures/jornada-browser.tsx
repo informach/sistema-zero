@@ -12,6 +12,7 @@ mountEscolaScreen(
         [data.AULA_1]: { assigned: ['5º A', '5º B'], running: [] },
         [data.AULA_3]: { assigned: ['5º B'], running: ['5º B'] },
       },
+      classId: null,
     }}
   />,
   { pathname: '/jornada', role: 'professor', personName: 'Paula' },

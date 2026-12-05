@@ -12,6 +12,7 @@ mountEscolaScreen(
       results: rascunho ? null : data.results5B,
       lesson: data.lessonCard,
       filter: query.get('filtro') === 'olhar' ? 'olhar' : 'todos',
+      classReachable: true,
     }}
   />,
   { pathname: `/atividades/${data.ATIVIDADE_5B}`, role: 'professor', personName: 'Paula' },

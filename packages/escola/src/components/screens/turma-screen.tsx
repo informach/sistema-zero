@@ -76,8 +76,9 @@ export function TurmaView({ data }: { data: TurmaData }) {
   )
 }
 
+/** Escolher o que atribuir sem perder a turma: a Jornada e a biblioteca levam `turma` até o P5. */
 function assignHref(klass: SchoolClassView, where: 'jornada' | 'atividades') {
-  return where === 'jornada' ? '/jornada' : `/atividades?turma=${klass.id}`
+  return `/${where}?turma=${klass.id}`
 }
 
 function ActivitiesTab({ data }: { data: TurmaData }) {

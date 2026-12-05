@@ -5,7 +5,7 @@ import {
   type SchoolClassStudentView,
 } from '@sistemazero/core/institutions'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo, useRef, useState } from 'react'
 import { escolaFetch, resultMessage } from '@/lib/escola-api'
 import { plural } from '@/lib/escola-format'
 import { EscolaIcon } from '../escola-icon'
@@ -14,7 +14,9 @@ import { EscolaIcon } from '../escola-icon'
  * P5 Atribuir atividade: para quem (a turma toda ou alguns alunos), a instrução, o prazo e "pode
  * continuar em casa"; "Salvar rascunho" ou "Atribuir". Cria a atividade da escola (E4) presa à
  * revisão publicada da aula da Jornada ou à revisão da atividade da biblioteca. O mesmo pedido
- * (`requestId`, um por formulário) devolve a mesma atividade: o clique repetido não cria duas.
+ * (`requestId`) devolve a mesma atividade: o clique repetido não cria duas. Revisão da A3: o id é de
+ * cada pedido, não do formulário; trocar a turma, o público, o conteúdo ou o botão (rascunho ou
+ * atribuir) faz um pedido novo.
  */
 export interface AssignContent {
   kind: 'jornada_aula' | 'biblioteca_atividade'
@@ -48,7 +50,9 @@ export interface AtribuirFormProps {
 
 export function AtribuirForm(props: AtribuirFormProps) {
   const router = useRouter()
-  const [requestId] = useState(() => crypto.randomUUID())
+  // O mesmo id só para repetir o mesmo pedido (a turma, quem recebe, o conteúdo e o botão); o
+  // formulário continua montado quando a turma troca no endereço, então o id não pode ser dele.
+  const request = useRef<{ key: string; id: string } | null>(null)
   const [audience, setAudience] = useState<'turma' | 'alunos'>('turma')
   const [picked, setPicked] = useState<string[]>([])
   const [instruction, setInstruction] = useState('')
@@ -85,6 +89,16 @@ export function AtribuirForm(props: AtribuirFormProps) {
       return setError('Escolha pelo menos um aluno da lista.')
     setLoading(open ? 'atribuir' : 'rascunho')
     setError(null)
+    const key = JSON.stringify([
+      props.classId,
+      audience,
+      audience === 'alunos' ? [...picked].sort() : [],
+      props.content.kind,
+      props.content.id,
+      open,
+    ])
+    if (request.current?.key !== key) request.current = { key, id: crypto.randomUUID() }
+    const requestId = request.current.id
     const content =
       props.content.kind === 'jornada_aula'
         ? { kind: 'jornada_aula', lessonId: props.content.id }
@@ -125,9 +139,10 @@ export function AtribuirForm(props: AtribuirFormProps) {
               <p className="escola-b">{props.content.label}</p>
               <p className="escola-sm escola-sub">{props.content.meta}</p>
             </div>
+            {/* Trocar o conteúdo mantém a turma escolhida (a Jornada e a biblioteca levam `turma`). */}
             <a
               className="escola-link"
-              href={props.content.kind === 'jornada_aula' ? '/jornada' : '/atividades'}
+              href={`${props.content.kind === 'jornada_aula' ? '/jornada' : '/atividades'}?turma=${props.classId}`}
             >
               Trocar
             </a>

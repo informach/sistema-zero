@@ -13,6 +13,7 @@ mountEscolaScreen(
       recipient,
       row: data.results5B.rows[5] ?? null,
       thread: data.thread,
+      markRead: true,
     }}
   />,
   {

@@ -41,13 +41,26 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
 - **A aula que não conclui no tablet** (`tabletCompletion: false`, a régua `SCHOOL_LESSON_GATED` do E6)
   aparece em texto no P4, no P5 e no P7: abre para ler, a conclusão fica para casa. Não é falha.
 - **Certificado** (P9): `api/certificates/[id]/download` reexporta `certificateOwnExport` do
-  member-shell; o botão usa `downloadCertificateFile`. A lista filtra os certificados pelos slugs das
-  trilhas.
+  member-shell; o botão usa `downloadCertificateFile`. A lista (`readOwnCertificates`, todas as páginas
+  até `CERTIFICATE_PAGES`) acha os certificados das trilhas pelo `courseId` (`formationCertificates`;
+  sem o id, pelo slug da emissão).
 - **Sem player de aula.** O app não abre aula, vídeo nem Estúdio: "Ver aula" mostra o cartão da aula no
   P4, e as trilhas da formação mostram o progresso. Abrir as aulas no Escola é um lote próprio (CSP do
   Família, os componentes de aula do member-shell).
 - **Provas de navegador**: `tests/<tela>-browser.mjs` das nove telas, no passo "Telas do professor do
   app Escola (A3, P1 a P9)" do CI. O `escola-frame.tsx` aceita `personName`.
+- **Revisão da A3** (detalhes no README, A3, "Revisão"):
+  - "Pede sua atenção" (P1) vem contado do serviço das escolas (`readTeacherAttention`,
+    `GET …/school/attention`): todas as abertas das turmas da pessoa e as encerradas com recado sem
+    ler. Não conte isso na página a partir dos resultados.
+  - O P8 só marca os recados como lidos com a conversa na tela e o vínculo `professor` (`markRead`).
+  - O `requestId` do P5 é de cada pedido (turma, quem recebe, conteúdo e botão), não do formulário: o
+    formulário continua montado quando a turma troca no endereço.
+  - `?turma=` segue do P2 pela Jornada (postos, "Ver aula", "Atribuir") e pelo "Trocar" do P5.
+  - A planilha do P7 usa o `formatSchoolCsv` do core (nada de CSV montado à mão no app).
+  - A volta do P7 para a turma só quando a página da turma abre (`classReachable`).
+  - `tests/professor-paginas.test.ts` chama as páginas do servidor como função (borda e portão dublês)
+    e confere o `data` que cada uma entrega à vista.
 
 ## As telas da gestão (A2, 05/12/2026)
 

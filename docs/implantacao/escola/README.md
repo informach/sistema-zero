@@ -2244,8 +2244,55 @@ existe, a tela não inventa: o item fica de fora e está listado nos limites.
   - **P8.** "Jogar o projeto" e "Ver os blocos" não aparecem (a escola não lê o projeto do aluno).
     "O que a aula pede" mostra quantos objetivos foram cumpridos, sem o nome de cada um. "Marcar como
     concluída" não existe (limite do E4).
-  - **P9.** Os certificados são os da própria conta cujo curso tem o slug de uma trilha.
+  - **P9.** Os certificados são os da própria conta cujo curso é uma trilha (pelo `courseId`; o
+    Members anterior ao campo, pelo slug da emissão).
   - **Funções.** A gestão e a coordenação também abrem Atividades, Jornada, Formação, a turma, a aula em
     sala, o resultado e o trabalho do aluno (o serviço deixa). O P1 é só do professor.
-  - **SQL local.** A leitura das credenciais do Postgres local foi recusada pelo classificador de
-    permissões (`docker inspect sz-p103-pg`). Os testes de banco deste lote ficaram para o CI.
+  - **SQL local.** No lote, a leitura das credenciais do Postgres local foi recusada pelo classificador
+    de permissões (`docker inspect sz-p103-pg`). Na revisão, a bateria das instituições rodou no
+    Postgres local (abaixo); a do Members segue para o CI.
+- **Revisão** (05/12/2026, os achados da revisão de código da A3, um por linha):
+  1. **Planilha do P7.** `resultsCsv` usa o `formatSchoolCsv` do core, a mesma régua do G12. O nome ou
+     o título que começa com `=`, `+`, `-` ou `@` sai com `'` na frente e não vira fórmula. O app não
+     monta outro CSV (a planilha do G7 vem pronta do serviço).
+  2. **P8 sem a conversa.** A marca de lido só existe quando os recados apareceram na tela. A conversa
+     que não carregou não marca nada.
+  3. **P8 da gestão e da coordenação.** Só o vínculo `professor` marca os recados do aluno como lidos
+     ao abrir (`markRead`, dito pela página). A gestão e a coordenação leem sem marcar.
+  4. **`requestId` do P5.** O id é de cada pedido, não do formulário. Repetir o mesmo pedido mantém o
+     id. Trocar a turma, quem recebe, o conteúdo ou o botão (rascunho ou atribuir) faz um id novo.
+  5. **A turma até o P5.** "Atribuir nova" e "Escolher na Jornada" do P2 levam `?turma=`. A Jornada
+     guarda a turma (só um uuid) nos postos, em "Ver aula" e nos "Atribuir", e o "Trocar" do P5 também.
+     O P5 escolhe a turma quando ela é de quem atribui; senão, a primeira.
+  6. **"Pede sua atenção" contado no serviço.** Rota nova `GET …/school/attention`
+     (`activities.attention`; na borda, `institutions-space-school-attention`, 15 s). Só nas turmas da
+     própria pessoa (`class_teachers`): as atividades abertas e as encerradas com recado de aluno sem
+     ler (até 20 de cada), com os recados sem ler e os trabalhos para olhar da biblioteca (uma leitura
+     das tentativas no Members por atividade, depois da transação). A porta nova `unreadActivities`
+     lê no espaço da escola, sob a política. O P1 usa essa conta; sem ela, diz que não carregou.
+  7. **Jornada não publicada.** O `journey()` do Members devolve a vista vazia quando a política da
+     Jornada está sendo preparada ou não está publicada. O P4 e o P9 dizem "A Jornada ainda não foi
+     publicada". Outra falha continua falha.
+  8. **"Fazendo" do P6.** Conta só em andamento e parou no meio (`doing`). Quem está "Para você olhar"
+     fica só no número dele.
+  9. **Certificados do P9.** A lista do Members manda o `courseId` (o `courseRef` é o slug da emissão).
+     O P9 acha o certificado pelo curso da trilha; sem o id, pelo slug. A leitura segue o `nextCursor`
+     até 5 páginas, e uma página que falha faz a leitura falhar.
+  10. **Volta do P7.** A volta para a turma só aparece quando a página da turma abre para quem lê
+      (`readTeachingClass`); a turma de um ano encerrado volta para Turmas. A volta do P8 é o P7, que
+      sempre abre quando o P8 abre.
+  - **Provas** (um arquivo por vez; cada teste novo reprovou sem o conserto e passou com ele):
+    - escola: `professor-rules` (15), `professor-telas-1` (10), `professor-telas-2` (15),
+      `professor-leituras` (8), `escola-leituras` (3) e o novo `professor-paginas` (5, as páginas do
+      servidor chamadas como função);
+    - institutions: `institution-school-activities.service` (21), `activities-routes` (5) e
+      `school-student-routes` (4);
+    - members: `tests/integration/school-teaching` (6), `tests/unit/learner-certificate` (5) e
+      `tests/integration/certificate` (31);
+    - gateway: `institutions-config` (42) e `route-registry` (41);
+    - banco local: `institutions/tests/db/isolation.test.ts` (63) num banco novo, com o caso novo da
+      atenção (quem dá aula só no 6º não vê a conta do 5º; a escola D não vê a de C nem pedindo pelos
+      ids). Tirar da consulta o filtro da turma derruba o caso.
+  - **Não rodou aqui:** `members/tests/db/school-teaching.test.ts` (o comando foi recusado pelo
+    classificador), o `typecheck`, as suítes inteiras, o `next build` e as provas de navegador (os
+    fixtures do P1, P4, P7 e P8 foram atualizados).
