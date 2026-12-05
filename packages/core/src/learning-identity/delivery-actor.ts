@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { SchoolLearningDeliveryActorSchema } from './school-scope'
 
 /** Claims do documento autenticado no BFF; o consumidor S2S ainda precisa revalidar a sessão no Auth. */
 export const LearningDeliveryActorSchema = z
@@ -25,3 +26,9 @@ export const LearningDeliveryActorSchema = z
   ])
   .readonly()
 export type LearningDeliveryActor = z.infer<typeof LearningDeliveryActorSchema>
+
+/** Lesson-specific union; account/parental/general actor consumers stay account authenticated. */
+export const NativeLearningDeliveryActorSchema = z
+  .union([LearningDeliveryActorSchema, SchoolLearningDeliveryActorSchema])
+  .readonly()
+export type NativeLearningDeliveryActor = z.infer<typeof NativeLearningDeliveryActorSchema>

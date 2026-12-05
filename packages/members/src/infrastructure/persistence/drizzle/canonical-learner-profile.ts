@@ -91,8 +91,9 @@ export async function lockExistingCanonicalLearnerProfile(
   tx: Transaction,
   input: LearnerProvenance,
   options: { allowDeleted?: boolean } = {},
+  beforeSql: () => Promise<void> = async () => {},
 ) {
-  const existing = await lockCanonicalLearnerState(tx, input, undefined, options)
+  const existing = await lockCanonicalLearnerState(tx, input, beforeSql, options)
   if (!existing) throw new LearnerProfileConflictError()
   return existing
 }

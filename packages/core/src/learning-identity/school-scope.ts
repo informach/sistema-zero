@@ -49,3 +49,13 @@ export const SchoolLearningScopeSchema = z
   ])
   .readonly()
 export type SchoolLearningScope = z.infer<typeof SchoolLearningScopeSchema>
+
+/** Current school JWT claims forwarded only by the trusted lesson BFF. No account identity. */
+export const SchoolLearningDeliveryActorSchema = z
+  .strictObject({
+    kind: z.literal('school_student'),
+    school: SchoolLearningScopeRequestSchema,
+    sessionExpiresAt: InstantSchema,
+  })
+  .readonly()
+export type SchoolLearningDeliveryActor = z.infer<typeof SchoolLearningDeliveryActorSchema>

@@ -135,6 +135,7 @@ jobs:
           bun test tests/unit/school-learning-context.test.ts
           bun test tests/unit/school-learning-execution-request.test.ts
           bun test tests/unit/school-learning-admission.test.ts
+          bun test tests/unit/lesson-creation-access.test.ts
           bun test tests/unit/profile-hub-access.test.ts
       - name: Permissões e publicação do Hub
         working-directory: packages/hub

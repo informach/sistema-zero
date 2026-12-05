@@ -53,16 +53,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           ),
         )
       expect(rows.length).toBe(1)
-      expect(rows[0]?.subjectKind).toBe('learner_profile')
-      expect(rows[0]?.accountId).toBeNull()
-      expect(
-        (
-          await db()
-            .select()
-            .from(showcasePublicationReceipts)
-            .where(eq(showcasePublicationReceipts.threadId, f.fact.threadId))
-        ).length,
-      ).toBe(1)
+      expect(rows[0]?.audience).toBe('kids')
+      const receipts = await db()
+        .select()
+        .from(showcasePublicationReceipts)
+        .where(eq(showcasePublicationReceipts.threadId, f.fact.threadId))
+      expect(receipts.length).toBe(1)
+      expect(receipts[0]?.creatorAccountSnapshotId).toBeNull()
+      expect(receipts[0]?.institutionOriginSha256).toBe(
+        institutionalProfileProvenance(f.identity, f.birth).institutionOriginSha256,
+      )
     })
     test('reusar o id publicado com outro curso não muda nem repete o fato', async () => {
       const f = await prepared()

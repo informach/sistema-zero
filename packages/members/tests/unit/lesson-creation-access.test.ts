@@ -5,6 +5,8 @@ import { defaultLessonSection, playbackLessonStructure } from '@sistemazero/core
 import { CurrentLearningActorUnavailableError } from '@sistemazero/core/learning-identity/current-actor'
 import { LessonCreationAccessService } from '../../src/application/creations/lesson-creation-access.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
+import { isSchoolLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
+import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
 import type { Course, LessonWithContent } from '../../src/domain/course/course'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
@@ -14,6 +16,7 @@ import { LearningIdentityUnavailableError } from '../../src/domain/learning/lear
 import type { LearningSectionFacts } from '../../src/domain/ports/learning-section-facts-reader.port'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import { requiredFixtureItem } from '../support/required-fixture-item'
+import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 
 const base = Date.parse('2027-04-01T12:00:00.000Z')
 const failure = (work: Promise<unknown>) =>
@@ -25,12 +28,13 @@ const unexpected = async (): Promise<never> => {
   throw new Error('Porta fora do escopo desta operação.')
 }
 
-function fixture() {
+function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
   let now = base,
     writes = 0,
     lessons = 0,
-    resolutions = 0
-  const clock = () => new Date(now),
+    resolutions = 0,
+    schoolSeat = true
+  const clock = school?.options.clock ?? (() => new Date(now)),
     source = freeToolActorFixture({ clock }),
     course: Course = {
       id: randomUUID(),
@@ -50,6 +54,7 @@ function fixture() {
       videoBeforeActivity: false,
       workloadHours: 1,
       modality: 'recorded',
+      origin: 'shared_journey',
       learner: 'child',
       metadata: null,
       createdAt: clock(),
@@ -137,8 +142,10 @@ function fixture() {
       clock,
     }),
     service = new LessonCreationAccessService({
+      school: school?.options.authority,
       actors: {
         resolve: async () => {
+          if (school) throw new Error('A sessão escolar não pode consultar uma conta adulta.')
           resolutions++
           return source
         },
@@ -149,6 +156,19 @@ function fixture() {
       lessons: {
         authorizeLesson: async (request) => {
           lessons++
+          if (isSchoolLearningExecutionRequest(request)) {
+            return new SchoolLessonAuthorization({
+              seats: {
+                covers: async () =>
+                  schoolSeat ? { grantIds: [randomUUID()], validUntil: null } : null,
+              },
+              courses: {
+                findLessonWithContent: async () => lesson,
+                findCourseById: async () => course,
+              },
+              clock,
+            }).lesson(request, lesson.id)
+          }
           const context = await request.storage.resolve()
           return {
             context,
@@ -165,7 +185,18 @@ function fixture() {
     })
   const request = (operation = 'reserve', tool = 'lesson-pinta', blockId = ids[1]) => ({
     purpose: 'lesson_creation_access_v1',
-    actor: source.actor,
+    actor: school
+      ? {
+          kind: 'school_student',
+          school: {
+            purpose: 'school_learning_scope_v1',
+            profileId: school.profileId,
+            institutionId: school.options.headers['x-auth-kids-institution-id'],
+            sessionId: school.options.headers['x-auth-kids-session-id'],
+          },
+          sessionExpiresAt: new Date(school.base + 60000).toISOString(),
+        }
+      : source.actor,
     selection: { operation, tool, blockId, lessonId: lesson.id },
   })
   return {
@@ -180,6 +211,9 @@ function fixture() {
     request,
     time: (at: number) => {
       now = at
+    },
+    setSchoolSeat: (value: boolean) => {
+      schoolSeat = value
     },
     calls: () => ({ writes, lessons, resolutions }),
   }
@@ -349,4 +383,48 @@ test('restrictBy não renova data mutada e não revive ao recuar relógio após 
   expect(() => context.assertCurrent()).toThrow(LearningIdentityUnavailableError)
   f.time(base)
   expect(() => context.assertCurrent()).toThrow(CurrentLearningActorUnavailableError)
+})
+
+test('crachá usa a fonte escolar e a vaga da Jornada em toda operação do arquivo, sem autoria de responsável', async () => {
+  const school = schoolExecutionRequestFixture(),
+    f = fixture(school)
+  for (const operation of [
+    'reserve',
+    'read_own',
+    'export_own',
+    'inspect_accepted',
+    'confirm_accepted',
+    'remove_own',
+  ]) {
+    const result = await f.service.authorize(f.request(operation, 'lesson-studio', f.ids[0]))
+    expect(result.identity.kind).toBe('learner_profile')
+    if (result.identity.kind !== 'learner_profile') throw new Error('Perfil escolar esperado.')
+    expect(result.identity.creatorAccountSnapshotId).toBeNull()
+    expect(result.identity.profileId).toBe(school.profileId)
+    expect(result.financialOrigin.accountId).toBeNull()
+    expect(() => result.creationContext(operation === 'reserve' ? 'read_own' : 'reserve')).toThrow()
+  }
+  expect(f.calls().resolutions).toBe(0)
+  expect(f.calls().lessons).toBe(6)
+  f.setSchoolSeat(false)
+  await expect(
+    f.service.authorize(f.request('read_own', 'lesson-studio', f.ids[0])),
+  ).rejects.toBeInstanceOf(Error)
+  expect(f.calls().writes).toBe(0)
+})
+
+test('arquivo escolar exige a aula, preserva a trava e recusa expiração', async () => {
+  const school = schoolExecutionRequestFixture(),
+    f = fixture(school)
+  const request = f.request('read_own', 'lesson-studio', f.ids[0])
+  const { lessonId: _lesson, ...selection } = request.selection
+  await expect(f.service.authorize({ ...request, selection })).rejects.toBeInstanceOf(Error)
+  f.facts.freeOrder = false
+  await expect(
+    f.service.authorize(f.request('reserve', 'lesson-molda', f.ids[2])),
+  ).rejects.toBeInstanceOf(SectionLockedError)
+  f.facts.freeOrder = true
+  const context = await f.service.authorize(request)
+  school.advance(2000)
+  expect(() => context.assertCurrent()).toThrow()
 })

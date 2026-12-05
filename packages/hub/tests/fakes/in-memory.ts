@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
+import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import {
   INSTITUTION_GRADES,
   type InstitutionGrade,
@@ -22,7 +24,6 @@ import {
 } from '../../src/domain/hub-errors'
 import {
   type HubSubjectSnapshot,
-  HubSubjectSnapshotSchema,
   hubSubjectSnapshot,
 } from '../../src/domain/identity/hub-general-context'
 import type { MuteBan, MuteBanKind } from '../../src/domain/moderation/mute-ban'
@@ -98,6 +99,7 @@ import type {
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
+import { learningPublicationNotification } from '../../src/domain/showcase/learning-publication-authority'
 import type { Audience, Channel, Space } from '../../src/domain/space/space'
 import type { Comment, Thread } from '../../src/domain/thread/thread'
 
@@ -506,15 +508,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (!input.learningAuthority) return null
     const source = LearningShowcaseSourceSchema.parse(input.learningAuthority.source),
       identity = source.identity
-    return HubSubjectSnapshotSchema.parse({
-      subjectKind: identity.kind,
-      subjectId: identity.kind === 'learner_profile' ? identity.profileId : identity.accountId,
-      creatorAccountSnapshotId:
-        identity.kind === 'learner_profile'
-          ? identity.creatorAccountSnapshotId
-          : identity.accountId,
-      subjectCreatedAt: source.learnerProfileCreatedAt,
-    })
+    return hubSubjectSnapshotForIdentity(identity, source.learnerProfileCreatedAt)
   }
 
   /** Dedupe da vitrine: chave de idempotência → id do tópico (a chave não é do domínio). */
@@ -720,7 +714,12 @@ export class InMemoryThreadRepository implements ThreadRepository {
       const existing = this.threads.find((t) => t.id === existingId)
       if (existing) {
         if (input.coursePublication)
-          this.showcaseDeliveries.set(existing.id, input.coursePublication)
+          this.showcaseDeliveries.set(
+            existing.id,
+            input.learningAuthority
+              ? learningPublicationNotification(input.learningAuthority, existing)
+              : ShowcasePublicationNotificationSchema.parse(input.coursePublication),
+          )
         return { thread: this.publicationRow(existing), deduped: true }
       }
     }
@@ -762,7 +761,13 @@ export class InMemoryThreadRepository implements ThreadRepository {
     }
     this.threads.push(thread)
     this.showcaseKeys.set(input.idempotencyKey, thread.id)
-    if (input.coursePublication) this.showcaseDeliveries.set(thread.id, input.coursePublication)
+    if (input.coursePublication)
+      this.showcaseDeliveries.set(
+        thread.id,
+        input.learningAuthority
+          ? learningPublicationNotification(input.learningAuthority, thread)
+          : ShowcasePublicationNotificationSchema.parse(input.coursePublication),
+      )
     return { thread: this.publicationRow(thread), deduped: false }
   }
 

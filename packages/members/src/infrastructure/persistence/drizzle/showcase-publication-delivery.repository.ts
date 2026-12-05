@@ -53,6 +53,7 @@ export class DrizzleShowcasePublicationRepository implements ShowcasePublication
             identity.creatorAccountSnapshotId === null
               ? { ...identity, authCreatedAtUTC6: birth }
               : identity,
+            {},
             budget,
           )
           if (!admitted) throw new ShowcasePublicationDeliveryConflictError()
@@ -65,7 +66,9 @@ export class DrizzleShowcasePublicationRepository implements ShowcasePublication
           budget,
         )
       }
-      const state = scope.ended ? 'ignored_subject_ended' : 'applied'
+      const state: 'applied' | 'ignored_subject_ended' = scope.ended
+        ? 'ignored_subject_ended'
+        : 'applied'
       await budget()
       await tx.insert(showcasePublicationReceipts).values({
         threadId: fact.threadId,

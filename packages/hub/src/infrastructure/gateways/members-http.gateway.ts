@@ -384,7 +384,7 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
   async function postSignedWebhook(
     path: string,
     kind: string,
-    payload: Record<string, string | number>,
+    payload: Record<string, unknown>,
     persistentDeliveryId?: string,
   ): Promise<boolean> {
     if (!opts.hmacSecret) return false
