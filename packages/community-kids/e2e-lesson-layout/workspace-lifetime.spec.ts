@@ -56,8 +56,9 @@ test('salvar durante a revisão preserva os blocos ao voltar para compartilhar',
   expect(result.status?.savesAfterDisposal).toBe(0)
 })
 
-for (const sample of [0, 1, 2])
+for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
   test(`Livro 3D: primeira página, leitura e tela cheia ${sample}`, async ({ browser }, info) => {
+    test.skip(!process.env.BOOK_PERFORMANCE, 'Timings require the dedicated remote instrumentation')
     test.setTimeout(90000)
     const context = await browser.newContext({
       viewport: { width: Number(process.env.BOOK_VIEWPORT ?? 1280), height: 800 },
@@ -70,7 +71,7 @@ for (const sample of [0, 1, 2])
         if (m.text().startsWith('BOOK_TEXTURE:')) textures.push(JSON.parse(m.text().slice(13)))
       })
       const started = Date.now()
-      await page.goto(info.project.use.baseURL + '/?workspace-lifetime=book')
+      await page.goto(`${info.project.use.baseURL}/?workspace-lifetime=book`)
       await expect.poll(() => textures.some((t) => t.num === 1), { timeout: 60000 }).toBe(true)
       const firstTextureMs = Date.now() - started
       await expect.poll(() => textures.length, { timeout: 30000 }).toBeGreaterThanOrEqual(4)
@@ -91,6 +92,7 @@ for (const sample of [0, 1, 2])
       )
       const result = {
         sample,
+        policy: process.env.BOOK_POLICY,
         firstTextureMs,
         textures,
         dpr: process.env.BOOK_DPR,

@@ -8,10 +8,10 @@ Testes, builds, navegação automatizada e processamento pesado somente no GitHu
 
 ## Prioridade e estado
 
-1. **P0 — preservar últimas edições:** a saída pelo menu perdeu animação/mensagem da flor e
-   renomeação de variável. A família já refez. Projeto atual e evidências preservados privadamente.
-   Reproduzir no editor real, esperar o canvas editável e observar a gravação nativa; corrigir
-   somente depois de identificar a fronteira que deixa de guardar a edição.
+1. **Salvamento adiado até concluir objetivos e desempenho, por decisão da dona em 05/12:**
+   a saída pelo menu perdeu animação/mensagem e renomeação; a família já refez. Projeto atual e
+   evidências preservados privadamente. Retomar a reprodução depois desta entrega. Lentidão
+   contribuir para sair antes de salvar continua sendo hipótese, não causa confirmada.
 2. **P0 — objetivo de memória:** causa identificada em `core/learning/collection-memory.ts`.
    Guarda independente dentro da decisão era ignorada. Candidata com 34 testes específicos
    aprovados, integrada em staging local/remoto; PR 329 integrada em main e implantada; ensaio oficial não persistente em produção: 6/6.
