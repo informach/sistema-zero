@@ -580,17 +580,17 @@ export function createActivityPlayerRoutes(deps: {
  * lê) e a resposta do Members remontada pelo contrato. Comum à dupla e às bibliotecas.
  */
 function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGateway }) {
-  async function parent(write: boolean, request?: Request) {
+  async function parent(write: boolean, request: Request) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (request && request.headers.get('x-sz-viewer') !== user.id)
+    if (request.headers.get('x-sz-viewer') !== user.id)
       return failure('VIEWER_CHANGED', 'A conta mudou. Atualize a página antes de continuar.', 403)
     const verdict = readParentSession(user, { allowSupport: true })
     if (!verdict.ok)
       return verdict.reason === 'unauthorized'
         ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
         : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
-    if (request && !documentMatchesParentSession(request, verdict.parent))
+    if (!documentMatchesParentSession(request, verdict.parent))
       return failure('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.', 409)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
@@ -626,7 +626,7 @@ export function createGuardianPairRoutes(deps: {
   return {
     options: {
       async GET(request: Request) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const ids = (new URL(request.url).searchParams.get('profileIds') ?? '').split(',')
         if (ids.length !== 2 || !ids.every(uuid))
@@ -651,7 +651,7 @@ export function createGuardianPairRoutes(deps: {
     },
     create: {
       async POST(request: Request) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const body = await bodyOf(request)
         if (body instanceof Response) return body
@@ -671,7 +671,7 @@ export function createGuardianPairRoutes(deps: {
     },
     list: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return failure('NOT_FOUND', 'Perfil não encontrado.', 404)
@@ -690,7 +690,7 @@ export function createGuardianPairRoutes(deps: {
     },
     withdraw: {
       async POST(request: Request, { params }: Params<{ sessionId: string; profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { sessionId, profileId } = await params
         if (!uuid(sessionId) || !uuid(profileId))

@@ -45,6 +45,8 @@ await runFamiliaComponentBrowser(
     artifacts: 'duplas-pais',
     sessionId,
     async api(request, url, send) {
+      assert.equal(request.headers['x-sz-session'], sessionId)
+      assert.equal(request.headers['x-sz-viewer'], '87000000-0000-4000-8000-000000000001')
       if (request.method === 'POST') posts.push({ path: url.pathname, body: await bodyOf(request) })
       if (url.pathname === '/api/familia/duplas/opcoes')
         return send(

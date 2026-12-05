@@ -17,6 +17,7 @@ function Fixture() {
     <AppRouterContext.Provider value={router as never}>
       <main className="mx-auto max-w-5xl space-y-6 p-4 sm:p-8">
         <PairsClient
+          viewerId="87000000-0000-4000-8000-000000000001"
           kids={[
             { id: '11111111-1111-4111-8111-111111111111', name: 'Lua' },
             { id: '22222222-2222-4222-8222-222222222222', name: 'Teo' },

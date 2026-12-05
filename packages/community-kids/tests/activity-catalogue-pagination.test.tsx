@@ -218,7 +218,7 @@ test('guardian navigates library then activity pages and changing the pair clear
       ]),
     })
   })
-  render(<PairsClient kids={kids} />)
+  render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   fireEvent.click(screen.getByRole('button', { name: 'Ver atividades das duas' }))
   fireEvent.click(await screen.findByRole('button', { name: library.title }))
   fireEvent.click(await screen.findByRole('radio', { name: 'Atividade 201 (Em casa)' }))
