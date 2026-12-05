@@ -194,3 +194,74 @@ describe('revisão da A3: as páginas das telas do professor', () => {
     expect(lida.certificates?.map((c) => c.id)).toEqual(['cert-trilha'])
   })
 })
+
+// Revisão da A4: "Fazer a aula" (P1 e P4) só leva à aula que abre para a conta. A página lê o curso
+// de cada aula (a mesma leitura da página do curso, com a trava de cada aula) e passa à vista as
+// aulas que abrem. O curso que não abre (403) ou não carregou não entra.
+describe('revisão da A4: o P1 e o P4 só levam à aula que abre', () => {
+  const lessonOutline = (id: string, completed: boolean, locked: boolean) => ({
+    id,
+    slug: id.slice(-4),
+    title: 'Aula',
+    sortOrder: 0,
+    estimatedMinutes: 40,
+    completed,
+    locked,
+  })
+  const chave = (aula3Locked: boolean) =>
+    ok({
+      viewMode: 'study',
+      slug: 'a-chave-do-farol',
+      modules: [
+        {
+          id: 'modulo',
+          lessons: [
+            lessonOutline(data.AULA_1, true, false),
+            lessonOutline(data.AULA_2, true, false),
+            lessonOutline(data.AULA_3, false, aula3Locked),
+          ],
+        },
+      ],
+    })
+
+  test('P4: as aulas que abrem saem das leituras dos cursos do posto', async () => {
+    replies = {
+      '/members/school/journey': ok(data.journey),
+      '/activities': ok({ items: [], nextCursor: null }),
+      '/members/school/lessons': ok({ lessons: [data.lessonCard] }),
+      '/members/courses/a-chave-do-farol': chave(true),
+      '/members/courses/a-ilha-do-farol': { status: 403, body: null },
+    }
+    const jornada = viewData<{ open: string[] }>(await JornadaPage({ searchParams: query({}) }))
+    expect(jornada.open).toEqual([data.AULA_1, data.AULA_2])
+    expect(
+      calls
+        .filter((c) => c.path.startsWith('/members/courses/'))
+        .map((c) => [c.path, c.opts])
+        .sort(),
+    ).toEqual([
+      ['/members/courses/a-chave-do-farol', { query: { audience: 'adult' } }],
+      ['/members/courses/a-ilha-do-farol', { query: { audience: 'adult' } }],
+    ])
+  })
+
+  test('P1: a aula de antes abre só quando o curso lido diz que ela não está travada', async () => {
+    replies = {
+      '/my-classes': ok({ classes: data.myClasses }),
+      '/activities': ok({ items: [data.open5B], nextCursor: null }),
+      '/members/school/formation': ok({ courses: data.formation }),
+      '/attention': ok(data.attention),
+      '/members/school/lessons': ok({ lessons: [data.lessonCard] }),
+      '/members/courses/a-chave-do-farol': chave(true),
+    }
+    const travada = viewData<{ before: { lessonId: string; open: boolean } | null }>(
+      await TurmasPage(),
+    )
+    expect(travada.before).toMatchObject({ lessonId: data.AULA_3, open: false })
+    replies['/members/courses/a-chave-do-farol'] = chave(false)
+    expect(viewData<{ before: { open: boolean } }>(await TurmasPage()).before.open).toBe(true)
+    // O curso que não carregou não leva à aula.
+    replies['/members/courses/a-chave-do-farol'] = { status: 503, body: null }
+    expect(viewData<{ before: { open: boolean } }>(await TurmasPage()).before.open).toBe(false)
+  })
+})

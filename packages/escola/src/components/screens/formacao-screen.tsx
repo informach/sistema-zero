@@ -3,6 +3,7 @@ import type {
   SchoolImplantationStepView,
 } from '@sistemazero/core/institutions'
 import type { CertificateView } from '@sistemazero/member-shell/lib/types'
+import { escolaCourseHref, escolaLessonHref } from '@/lib/escola-course'
 import { formatMeeting, formatShortDay } from '@/lib/escola-format'
 import { formationFocus } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, PageHead, ProgressBar } from '../escola-ui'
@@ -11,7 +12,8 @@ import { CertificateDownload } from './certificate-download'
 /**
  * P9 Formação: as trilhas da formação (cursos específicos do Escola, publicados pela equipe do
  * Sistema Zero) com o progresso da própria conta, os encontros da implantação, a Jornada do
- * professor e os certificados das trilhas concluídas.
+ * professor e os certificados das trilhas concluídas. A4: "Continuar" e "Começar" abrem a próxima
+ * aula da trilha no Escola (`/formacao/cursos/<trilha>/aulas/<aula>`), pela licença do professor.
  */
 export interface FormacaoData {
   /** `null` quando as trilhas não carregaram. */
@@ -27,6 +29,20 @@ export interface FormacaoData {
 const SUBTITLE =
   'Para mediar a criação dos alunos: perguntar em vez de resolver, testar junto e olhar o processo, não só o jogo pronto.'
 const SHOWN_STEPS = 6
+
+/**
+ * O botão de cada trilha (A4): "Começar" (nenhuma feita) e "Continuar" (em andamento) abrem a próxima
+ * aula; a trilha concluída abre a página do curso ("Ver a trilha").
+ */
+export function trackAction(course: SchoolFormationCourseView): { label: string; href: string } {
+  const next = course.lessons.find((lesson) => lesson.completedAt === null)
+  if (!next) return { label: 'Ver a trilha', href: escolaCourseHref('formacao', course.slug) }
+  const started = course.lessons.some((lesson) => lesson.completedAt !== null)
+  return {
+    label: started ? 'Continuar' : 'Começar',
+    href: escolaLessonHref('formacao', course.slug, next.lessonId),
+  }
+}
 
 function courseChip(course: SchoolFormationCourseView): {
   tone: 'ok' | 'run' | 'mute'
@@ -59,6 +75,15 @@ export function FormacaoView({ data }: { data: FormacaoData }) {
             </h2>
             <p>{`${focus.done} de ${focus.total} aulas feitas nesta trilha.`}</p>
           </div>
+          {focus.nextLessonId ? (
+            <a
+              className="escola-btn"
+              data-tone="brand"
+              href={escolaLessonHref('formacao', focus.slug, focus.nextLessonId)}
+            >
+              {focus.done > 0 ? 'Continuar' : 'Começar'}
+            </a>
+          ) : null}
         </section>
       ) : null}
       <div className="escola-cols">
@@ -123,6 +148,16 @@ export function FormacaoView({ data }: { data: FormacaoData }) {
                       <p className="escola-xs escola-sub">
                         {`E mais ${course.lessons.length - SHOWN_STEPS} aulas.`}
                       </p>
+                    ) : null}
+                    {course.lessons.length > 0 ? (
+                      <a
+                        className="escola-btn2"
+                        data-size="sm"
+                        href={trackAction(course).href}
+                        style={{ alignSelf: 'flex-start' }}
+                      >
+                        {trackAction(course).label}
+                      </a>
                     ) : null}
                   </section>
                 )

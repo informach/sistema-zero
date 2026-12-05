@@ -86,6 +86,7 @@ import {
   resolveAccountId,
   resolveAdultLearnerId,
   resolveCourseSession,
+  resolveDeliveryCourseSession,
   resolveKidsStaffPreviewActor,
   resolveStudentName,
   resolveStudioFreeActor,
@@ -1242,14 +1243,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         '/internal/material-downloads',
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
-          const { actor, requesterAccountId, ...command } = body,
+          const { actor, requesterAccountId, session, ...command } = body,
             captured = LearningCourseDeliveryActorSchema.parse(actor)
           if (
             (captured.kind === 'learner_profile' ? captured.actor.userId : captured.accountId) !==
             requesterAccountId
           )
             throw new AccessDeniedError()
-          const request = await deps.courseExecution.materialActors.resolve(captured)
+          // Revisão da A4: a sessão verificada pelo BFF decide onde o curso vale, como nos caminhos
+          // com os cabeçalhos da sessão (a trilha do Escola e o canônico da Jornada no Família).
+          const request = await deps.courseExecution.materialActors.resolve(
+            captured,
+            resolveDeliveryCourseSession(captured.kind, session),
+          )
           return deps.courseExecution.downloads.material(request, {
             ...command,
             readReceipt: LearningOwnReadReceiptSchema.parse(command.readReceipt),

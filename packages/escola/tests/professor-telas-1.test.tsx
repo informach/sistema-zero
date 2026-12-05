@@ -23,6 +23,8 @@ const data = await import('./fixtures/professor-data')
 
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
 const link = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
+/** Revisão da A4: as aulas do posto que abrem para a conta (as feitas e as próximas de cada curso). */
+const OPEN = [data.AULA_1, data.AULA_2, data.AULA_3, data.AULA_ILHA]
 
 describe('A3: P1 Minhas turmas', () => {
   test('as turmas com a atividade e o andamento, o que pede atenção, a aula de antes e a formação', () => {
@@ -44,15 +46,19 @@ describe('A3: P1 Minhas turmas', () => {
           attentionPartial: false,
           before: {
             lessonId: data.AULA_3,
+            courseSlug: 'a-chave-do-farol',
             number: 3,
             courseTitle: 'A Chave do Farol',
             minutes: 40,
+            open: true,
           },
           formation: {
             title: 'Mediador de criação',
+            slug: 'mediador-de-criacao',
             done: 1,
             total: 4,
             next: 'Testar com a turma',
+            nextLessonId: data.AULA_3,
           },
         }}
       />,
@@ -72,11 +78,45 @@ describe('A3: P1 Minhas turmas', () => {
     expect(
       screen.getAllByRole('link', { name: 'Ler recados' }).map((a) => a.getAttribute('href')),
     ).toEqual([`/atividades/${data.ATIVIDADE_5B}`, `/atividades/${data.ENCERRADA_5B}`])
-    expect(link('Ver a aula 3 (40 min)')).toBe(`/jornada?aula=${data.AULA_3}`)
+    // A4: a aula de antes e a formação abrem a aula no Escola, com a conta da professora.
+    expect(link('Fazer a aula 3 (40 min)')).toBe(
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+    )
     expect(has('1 de 4 aulas · próxima: "Testar com a turma"')).toBe(true)
+    expect(link('Continuar')).toBe(`/formacao/cursos/mediador-de-criacao/aulas/${data.AULA_3}`)
+    expect(link('Ver a formação')).toBe('/formacao')
     expect(
       screen.getAllByRole('link', { name: 'Começar a aula' }).map((a) => a.getAttribute('href')),
     ).toEqual([`/turmas/${data.T5A}/aula`, `/turmas/${data.T5B}/aula`])
+  })
+
+  // Revisão da A4: a aula travada pela anterior (o 423 do Members) não abre direto; o botão leva ao
+  // curso, que mostra a ordem e a aula que abre agora.
+  test('revisão da A4: a aula de antes que ainda não abre leva ao curso, não à aula', () => {
+    render(
+      <MinhasTurmasView
+        data={{
+          today: 'Terça, 9 de março',
+          personName: 'Paula',
+          schoolName: null,
+          cards: [],
+          attention: { toLook: [], unread: [] },
+          attentionPartial: false,
+          before: {
+            lessonId: data.AULA_3,
+            courseSlug: 'a-chave-do-farol',
+            number: 3,
+            courseTitle: 'A Chave do Farol',
+            minutes: 40,
+            open: false,
+          },
+          formation: null,
+        }}
+      />,
+    )
+    expect(has(/Você ainda não fez a aula 3 de A Chave do Farol/)).toBe(true)
+    expect(screen.queryAllByRole('link', { name: /Fazer a aula/ }).length).toBe(0)
+    expect(link('Ver o curso')).toBe('/jornada/cursos/a-chave-do-farol')
   })
 
   test('sem turma: o próximo passo; turmas que não carregaram: o cartão de erro', () => {
@@ -257,6 +297,7 @@ describe('A3: P4 Jornada', () => {
           lesson: data.lessonCard,
           use: { [data.AULA_3]: { assigned: ['5º B'], running: ['5º B'] } },
           classId: null,
+          open: OPEN,
         }}
       />,
     )
@@ -275,28 +316,104 @@ describe('A3: P4 Jornada', () => {
     expect(has('2 de 4 aulas de Faísca')).toBe(true)
   })
 
+  test('A4: a aula feita é "Ver aula", a não feita é "Fazer a aula", e as duas abrem no Escola', () => {
+    render(
+      <JornadaView
+        data={{
+          journey: data.journey,
+          lesson: data.lessonCard,
+          use: {},
+          classId: null,
+          open: OPEN,
+        }}
+      />,
+    )
+    // Na linha da aula: as duas feitas (1 e 2) e as duas que faltam (3 e a da Ilha).
+    expect(
+      screen.getAllByRole('link', { name: 'Ver aula' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_1}`,
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_2}`,
+    ])
+    expect(
+      screen.getAllByRole('link', { name: 'Fazer a aula' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+      `/jornada/cursos/a-ilha-do-farol/aulas/${data.AULA_ILHA}`,
+      // O cartão da aula escolhida (a 3, ainda não feita).
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+    ])
+    // O título da aula escolhe o cartão ao lado, marcado como o atual.
+    const title = screen.getByRole('link', { name: 'A luz do farol' })
+    expect(title.getAttribute('href')).toBe(`/jornada?posto=noob&aula=${data.AULA_3}`)
+    expect(title.getAttribute('aria-current')).toBe('true')
+  })
+
+  // Revisão da A4: só a aula que abre para a conta (a anterior feita ou o curso sem trava) leva à
+  // aula. A travada, ou de curso que não carregou, leva ao curso (sem o 423 da aula).
+  test('revisão da A4: a aula que ainda não abre leva ao curso, na linha e no cartão', () => {
+    render(
+      <JornadaView
+        data={{
+          journey: data.journey,
+          lesson: data.lessonCard,
+          use: {},
+          classId: null,
+          open: [data.AULA_1, data.AULA_2],
+        }}
+      />,
+    )
+    expect(
+      screen.getAllByRole('link', { name: 'Ver aula' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_1}`,
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_2}`,
+    ])
+    expect(screen.queryAllByRole('link', { name: 'Fazer a aula' }).length).toBe(0)
+    expect(
+      screen.getAllByRole('link', { name: 'Ver o curso' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      '/jornada/cursos/a-chave-do-farol',
+      '/jornada/cursos/a-ilha-do-farol',
+      // O cartão da aula escolhida (a 3, travada).
+      '/jornada/cursos/a-chave-do-farol',
+    ])
+  })
+
   test('sem currículo publicado e sem leitura: os estados em texto', () => {
     const { unmount } = render(
       <JornadaView
-        data={{ journey: { stages: [], stage: null }, lesson: null, use: {}, classId: null }}
+        data={{
+          journey: { stages: [], stage: null },
+          lesson: null,
+          use: {},
+          classId: null,
+          open: [],
+        }}
       />,
     )
     expect(has('A Jornada ainda não foi publicada')).toBe(true)
     unmount()
-    render(<JornadaView data={{ journey: null, lesson: null, use: {}, classId: null }} />)
+    render(<JornadaView data={{ journey: null, lesson: null, use: {}, classId: null, open: [] }} />)
     expect(has('A Jornada não carregou agora.')).toBe(true)
   })
 
-  test('revisão da A3: vindo de uma turma, a turma segue nos postos, no ver aula e no atribuir', () => {
+  test('revisão da A3: vindo de uma turma, a turma segue nos postos, no cartão da aula e no atribuir', () => {
     render(
       <JornadaView
-        data={{ journey: data.journey, lesson: data.lessonCard, use: {}, classId: data.T5B }}
+        data={{
+          journey: data.journey,
+          lesson: data.lessonCard,
+          use: {},
+          classId: data.T5B,
+          open: OPEN,
+        }}
       />,
     )
     expect(link('Construtor')).toBe(`/jornada?posto=coder&turma=${data.T5B}`)
-    expect(screen.getAllByRole('link', { name: 'Ver aula' })[0]?.getAttribute('href')).toBe(
-      `/jornada?posto=noob&aula=${data.AULA_1}&turma=${data.T5B}`,
-    )
+    expect(
+      screen.getByRole('link', { name: 'O personagem ganha movimento' }).getAttribute('href'),
+    ).toBe(`/jornada?posto=noob&aula=${data.AULA_1}&turma=${data.T5B}`)
     expect(screen.getAllByRole('link', { name: 'Atribuir' })[0]?.getAttribute('href')).toBe(
       `/atividades/atribuir?aula=${data.AULA_1}&turma=${data.T5B}`,
     )

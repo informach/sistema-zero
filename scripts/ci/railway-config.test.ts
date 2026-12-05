@@ -642,7 +642,21 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
     expect(declaration?.[1]).not.toContain(`'FAMILIA_URL'`)
     const production = source.slice(source.indexOf('  production: {'))
     expect(production).not.toMatch(/\bescola:/)
+    // A4: a aula da professora usa as rotas de aula do member-shell (R2 e runtimes do Estúdio) e,
+    // só no staging, a casca da prévia do Clássico, como o `community`. Revisão da A4: a
+    // `APP_PUBLIC_URL` (a base do QR do certificado, a do Família que serve `/validar`); a voz do
+    // Zappy e os exemplos grandes saíram com as rotas do Estúdio livre.
+    for (const key of [
+      'R2_PRIVATE_BUCKET',
+      'R2_UGC_BUCKET',
+      'STUDIO_PRO_RUNTIME_URL',
+      'STUDIO_PYTHON_RUNTIME_URL',
+      'APP_PUBLIC_URL',
+    ])
+      expect(declaration?.[1]).toContain(`'${key}'`)
+    for (const key of ['ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID', 'STUDIO_EXAMPLES_ORIGIN'])
+      expect(declaration?.[1]).not.toContain(`'${key}'`)
     const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
-    expect(staging).toContain('    escola: [],')
+    expect(staging).toContain("    escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],")
   })
 })

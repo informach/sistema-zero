@@ -49,7 +49,7 @@ aceite da Jornada é dela.
 | J1–J8 | Jornada única: inventário e equivalências; chaves por sujeito; uma fonte curricular; distribuição e autorização (V1 + sombra preservadas); conversão do histórico das cópias e da comunidade adulta; Admin com um editor; Kids e Família nos mesmos leitores; entrega à coordenação |
 | E1–E6 | Serviço das escolas: retirada de clínica/parceira/código; unidade, turma e contrato; matrícula e importação; tarefas, recados e aula em sala; Auth (perfil provisório, bilhete, tablet, crachá); vagas, licenças, Zappy por ano, BNCC |
 | G | Admin: escolas, contrato, convite da gestão, cobranças |
-| A1–A3 | App Escola (`packages/escola`, porta 3018): gestão G1–G12 e professor P1–P9 |
+| A1–A4 | App Escola (`packages/escola`, porta 3018): gestão G1–G12, professor P1–P9 e a aula da professora (Jornada do professor e formação) |
 | K | Kids com escola: tablet e crachá, menu reduzido, atividade, recados, mural, saída segura, Para fazer |
 | F | Família com escola: bilhete, perfil que segue, aba Escola, De onde vem o acesso, família só com a escola |
 | Final | Revisão completa (código e segurança), CI verde, entrega |
@@ -1654,7 +1654,8 @@ telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC
     da família ou a da escola, sem cair no acesso pago da conta. A troca da V1 continua com a
     coordenação.
   - A Jornada do professor vale para toda a equipe da escola (gestão, coordenação e professor). A
-    listagem dos cursos no app Escola (A3) ainda não lê a licença: o acesso já abre pela aula.
+    listagem dos cursos no app Escola (A3) ainda não lê a licença: o acesso já abre pela aula (desde a
+    A4, o curso e a aula abrem no próprio Escola).
   - O pedido das vagas manda até 200 vagas e 200 solturas por chamada; a escola com mais vai em
     várias chamadas.
   - O `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
@@ -1858,7 +1859,13 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
   2. Desligar o autodeploy nativo do serviço logo em seguida. A guarda do CI exige `enabled=false`.
   3. Criar as variáveis do serviço com os valores do `community` do staging: `GATEWAY_URL`,
      `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET` e `NODE_ENV`. `PORT`
-     fica 3018.
+     fica 3018. Desde a A4, também as da aula, com os valores do `community`: as `R2_*`, as
+     `STUDIO_PRO_RUNTIME_*`, as `STUDIO_PYTHON_*` e `STUDIO_CLASSIC_SHELL_ENABLED`. As
+     `STUDIO_PYTHON_FRAME_ORIGINS` e `STUDIO_PRO_RUNTIME_URL` entram na CSP no `next build`: precisam
+     existir antes do primeiro deploy (passo 9). Revisão da A4: `APP_PUBLIC_URL` com a URL pública do
+     Família (a do `community`, que serve `/validar`), a base do QR do certificado. Não criar
+     `ELEVENLABS_*` nem `STUDIO_EXAMPLES_ORIGIN` (saíram na revisão da A4; criadas no painel e fora da
+     declaração, o plano as mostraria como exclusão).
   4. Deixar build e deploy iguais a `.railway/staging-services/escola.json`: construtor
      Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
      `/api/healthz` e até 3 reinícios.
@@ -2214,13 +2221,11 @@ existe, a tela não inventa: o item fica de fora e está listado nos limites.
   `members/tests/db/school-teaching.test.ts` (as conclusões só da conta adulta, com um perfil de mesmo
   UUID ao lado, e a biblioteca sem a revisão retirada por segurança).
 - **Limites:**
-  - **Sem player de aula no Escola.** O app não abre aula, vídeo nem Estúdio. "Fazer a aula" (P4),
-    "Continuar" (P9) e "Testar como aluno" (P3) não aparecem; "Ver aula" mostra o cartão da aula. A
-    Jornada do professor e a formação mostram o progresso que a conta já tem. Abrir as aulas no Escola
-    é um lote próprio (a CSP do Família, os componentes de aula do member-shell e o Estúdio).
-  - **As trilhas da formação não abrem pela licença.** A licença do professor (`institution_link`)
-    cobre só a Jornada. O curso com destino `escola` ainda pede uma concessão pelo slug, mesmo com um
-    player. A lista mostra as trilhas e o progresso.
+  - ~~**Sem player de aula no Escola.**~~ Fechado na A4: o Escola abre o curso e a aula, e "Fazer a
+    aula" (P4, P1) e "Continuar" (P9, P1) levam a eles. "Testar como aluno" (P3) segue fora (ver A4,
+    Limites).
+  - ~~**As trilhas da formação não abrem pela licença.**~~ Fechado na A4: o curso com destino
+    `escola` abre só pela licença do professor, com o contrato em vigor.
   - **Antes da conversão da J5**, a Jornada do professor lê as conclusões nas aulas canônicas. O que a
     conta concluiu nas cópias `-adulto` não aparece até a conversão.
   - **Pedidos de ajuda e mural.** P1, P2 e P6 não têm os pedidos de ajuda, a fila nem o mural da turma
@@ -2296,3 +2301,185 @@ existe, a tela não inventa: o item fica de fora e está listado nos limites.
   - **Não rodou aqui:** `members/tests/db/school-teaching.test.ts` (o comando foi recusado pelo
     classificador), o `typecheck`, as suítes inteiras, o `next build` e as provas de navegador (os
     fixtures do P1, P4, P7 e P8 foram atualizados).
+
+### A4. App Escola: a aula da professora (commit local)
+
+A professora estuda com a própria conta no Escola: a Jornada do professor (os cursos da Jornada
+compartilhada) e as trilhas da formação (os cursos com destino `escola`). O curso e a aula moram
+dentro das duas áreas do menu. O player é o do Família, com as mesmas peças do member-shell e as
+mesmas rotas de aula.
+
+- **Onde mora.** `/jornada/cursos/[slug]` e `/jornada/cursos/[slug]/aulas/[lessonId]`, e o mesmo em
+  `/formacao/cursos/...`. Os `page.tsx` só chamam `escolaCoursePage` e `escolaLessonPage`
+  (`server/course-pages.tsx`), com a área. O portão é o de toda página (sessão estrita do Escola,
+  vínculo de equipe, área da função), e o `next` do login leva o endereço do curso ou da aula.
+- **Leitura.** `server/course-reads.ts` lê `/members/courses/:slug` e `/members/courses/:slug/lessons/:id`
+  com `audience=adult` (as rotas que o Família lê), sem renovar o token. A página trata cada resposta:
+  - 200: o curso (`CursoView`) ou o player;
+  - 403: "Este curso não abre para a sua conta agora" (sem a licença ou sem o contrato em vigor);
+  - 423: a trava da Jornada adulta ou, na aula, "Aula bloqueada" (a anterior);
+  - 409 `COURSE_MOVED`: a cópia `-adulto` vai para o curso canônico na mesma área (J7);
+  - 404 e slug ou id tortos: `notFound`.
+- **O curso** (`components/screens/curso-screen.tsx`, no visual do Escola). As aulas na ordem, com o
+  estado em texto ("Você fez", "Continue aqui", "Abre quando a anterior for concluída"), a aula
+  travada sem link, o progresso da conta e o botão "Começar", "Continuar" ou "Ver de novo".
+- **A aula** (`components/course/escola-lesson-player.tsx`). As mesmas peças do Família:
+  `LessonResume`, `LessonSections`, `CreatorLessonBlocks` (vídeo com a posição, partes, blocos, quiz,
+  Estúdio, Pinta, Molda, materiais, certificado), a lista de aulas e a celebração. Fica de fora o que
+  o Escola não tem:
+  - as recompensas da gamificação na tela (o servidor grava o mesmo que no Família);
+  - o "Preciso de ajuda" (o Escola não tem Recados). Chave nova no member-shell, `helpRequests: false`;
+  - o Compartilhar no Mural (`enableStudioShare={false}`): os projetos ficam com a professora;
+  - os links do "Como fazer" (`helpLinks: false`, viram texto).
+  O Pinta guarda na conta adulta (`PintaAccountSession`), e a prévia do Clássico vem do servidor
+  (`classicShellUrlForHost`).
+- **A moldura** (`components/escola-frame.tsx`). Nas telas da escola, o menu e a área clara, como
+  antes. Na aula, a barra escura com "Voltar para a Jornada" ou "Voltar para a Formação" no lugar do
+  menu, e a aula na largura inteira. O curso, sozinho, segue com o menu.
+- **CSS.** O mesmo gerador do Família (`ui/scripts/lesson-theme.mjs`): `globals.generated.css` junta
+  o `globals.css` do Escola (as regras dele só valem fora da aula ou dentro de `sz-community-chrome`,
+  onde moram o menu e a barra) e o tema das aulas (`creator-theme.css`, só sob `sz-lesson-ui`). O
+  layout importa a folha gerada. O `globals.css` ganhou os pares de `@import` e `@source` do Estúdio,
+  do Pinta, do Molda, do Molda Cenários, do Pensa, da ajuda e das cenas, e troca o
+  `community-kids-theme.css` pelo `theme-kids.css` (que o importa e soma os apelidos `--sz-kids-*`).
+  Depois de mexer no `globals.css`, `bun run lesson-theme:gen` na raiz (gera os dois apps).
+- **CSP.** A régua da aula do Família, para o app inteiro (a navegação do Next conserva a CSP do
+  primeiro documento): YouTube nocookie e Vimeo em `frame-src`, `https:` e `data:` onde o bloco
+  interativo e o Estúdio pedem, `'wasm-unsafe-eval'` para o Molda, as origens do Python e do Pro
+  publicado (o `Dockerfile` as passa ao `next build`). O microfone fica fechado (revisão da A4). A
+  casca da prévia do Clássico tem a regra dela, na última posição, e a rota `v1/classic-shell/1.html`.
+- **Rotas.** 47 atalhos de aula iguais aos do Família, byte a byte (`shell.routes.*`): aula,
+  partes, blocos, quiz, entregas do Estúdio, do Pinta e do Molda, certificado, anexos e e-book,
+  criações (o rascunho na conta), Estúdio da aula (runtime, contexto, carryover, Python), Pinta da
+  conta e imagens da aula. O Pro da aula usa o mesmo construtor (`createLessonProRuntimeBuild`) com o
+  `shell` do Escola. Revisão da A4: só as rotas que o player chama do navegador no Escola. Ficam de
+  fora o Compartilhar no Mural e o jogo publicado (`publication`, `publish`, `publish-standalone`,
+  `remix`, `describe`, `play/[id]`, `public-runtime`), as limpezas S2S (`cleanup`,
+  `reservation-cleanup`), o Estúdio livre (`dependencies`, `free-build`, `free-options`,
+  `free-runtime`, `student-tests`, `activity`, `example-files`, o tutor `zappy/*` e `ai-credits`), a
+  medida dos mundos, o pedido de ajuda do Pinta (`recovery-help`), a voz (`narrate`, `transcribe`) e o
+  `section-help`.
+- **Botões das telas do professor.**
+  - P4: "Fazer a aula" (ainda não feita) e "Ver aula" (feita) abrem a aula. O título da aula escolhe
+    o cartão ao lado, que também ganhou o botão da aula. Revisão da A4: só a aula que abre para a
+    conta; a travada leva ao curso ("Ver o curso").
+  - P9: "Continuar" ou "Começar" no cartão da trilha em andamento e em cada trilha; a trilha
+    concluída abre o curso ("Ver a trilha").
+  - P1: "Fazer a aula N" na aula de antes (revisão da A4: só quando ela abre; senão "Ver o curso") e
+    "Continuar" na formação.
+- **Members: a trilha da formação pela licença.** `CheckAccessService.assertSchoolCourse`: o curso com
+  destino `escola` abre só com a sessão do app Escola, o vínculo de equipe atestado e a fonte
+  `institution_link` vigente com o contrato da escola em vigor (`staffJourneyLicensed`, a mesma da
+  Jornada do professor). A compra pelo slug e a chave-mestra do adulto não abrem nem são consultadas.
+  No Kids e no Família o curso é recusado antes (`courseServesSession`), também pelo id direto. Sem
+  trava de posto e sem currículo. A Jornada compartilhada segue a regra da revisão da E6 (antes da
+  conversão da J5, só o curso com cópia provada). A V1 e a sombra dos cursos gravados da criança não
+  mudam.
+- **Progresso.** É o da conta adulta (`adult_account`), pelos mesmos gravadores do Família. A mesma
+  aula feita no Família aparece feita no Escola, e o contrário. Antes da conversão da J5, o Família
+  ainda lista as cópias `-adulto`: aí o que a conta fez na cópia aparece no Escola só depois da
+  conversão (limite da A3).
+- **Registros.**
+  - `packages/escola/package.json`: o dev e o build sincronizam os recursos da aula, conferem a folha
+    gerada e copiam a arte do Zappy, como o Família. O `Dockerfile` roda esse build.
+  - Raiz: `lesson-theme:gen` e `lesson-theme:check` cobrem o Escola; `biome.json` ignora a folha
+    gerada; `.gitignore` ignora `packages/escola/public/edisvg/`, e o do pacote ignora o som e a moeda
+    copiados.
+  - `public/studio-blockly` (pelo `studio/scripts/sync-blockly-media.ts`, que ganhou o host do
+    Escola) e `public/studio-sounds`.
+  - `.railway/variables.ts`: o `escola` declara as variáveis da aula (`R2_*`, `STUDIO_PRO_RUNTIME_*`,
+    `STUDIO_PYTHON_*`), a `APP_PUBLIC_URL` (revisão da A4) e, só no staging,
+    `STUDIO_CLASSIC_SHELL_ENABLED`. Na ativação do serviço, criar também essas, com os valores do
+    `community` do staging (`docs/ambientes-e-fluxo.md`, "App Escola"). Declarada e ausente do painel,
+    a variável é pulada pelo plano. Revisão da A4: `ELEVENLABS_*` e `STUDIO_EXAMPLES_ORIGIN` saíram
+    com as rotas do Estúdio livre e da voz.
+  - `ci.yml`: passo "Aula da professora no app Escola (A4, curso e aula)". O executor das provas de
+    navegador usa a folha gerada e ganhou `splitting` (a aula traz o Estúdio, o Pinta e o Three.js).
+- **Provas locais** (um arquivo por vez; os testes novos falharam sem a mudança):
+  - members: `tests/unit/school-formation-access.test.ts` (6, falhou sem a mudança),
+    `school-e6` (17), `course-serves-session` (4) e `shared-journey-adult-access` (5);
+  - member-shell: `tests/lesson-help-requests.test.tsx` (2, falhou sem a mudança);
+  - escola: `aula-telas` (8), `aula-paginas` (6), `aula-rotas` (4), `aula-csp` (3),
+    `professor-telas-1` (11), `professor-telas-2` (16), `professor-rules` (15), `professor-paginas`
+    (5), `professor-leituras` (8), `escola-next` (6), `escola-session` (10), `escola-sidebar` (4) e
+    `escola-menu` (7);
+  - ui: `lesson-theme` (9, com o caso do Escola), `system-escola` (4) e `tool-chrome` (45);
+  - studio: `src/blockly/media.test.ts` (1, confere o host novo);
+  - CI: `railway-config` (52), `kids-journey-railway` (47), `staging-deploy-workflow` (22) e
+    `staging-build-paths` (14);
+  - os fixtures `curso`, `aula` (com `splitting`), `minhas-turmas`, `jornada` e `formacao` empacotados
+    com o `bun build` (só o pacote, sem navegador);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck`, as suítes inteiras e as provas de navegador
+  (`curso-browser.mjs`, `aula-browser.mjs` e as da A3 que mudaram: P1 e P4). Nenhum SQL novo: a
+  licença com o contrato em vigor já tem a prova de banco da E6 (`members/tests/db/school-access`).
+- **Limites:**
+  - **"Testar como aluno" (P3) fica de fora.** O botão é da atividade da Biblioteca Escolar, e o
+    player de atividades (P1-11) só existe com tentativa gravada. A prévia que não grava nada
+    (`LessonPreviewProvider`) é o ensaio de autoria do Admin, para blocos de aula, e mora no Admin.
+    Abrir uma prévia segura da atividade pede um modo de ensaio no player de atividades.
+  - **Sem "Preciso de ajuda" na aula.** O Escola não tem Recados para a resposta da equipe. A Ajuda do
+    Escola segue provisória.
+  - **Sem fala na aula (revisão da A4).** O microfone fica fechado (`microphone=()`). Ligar a fala
+    (voz para texto) na aula do Escola pede `VOICE_INPUT_ENABLED` e `OPENROUTER_API_KEY` no serviço, a
+    rota `voice/transcribe`, o `voiceInput` no player e `microphone=(self)`.
+  - **Ferramenta à parte.** A parte da aula com `externalTool` aponta para `/pinta` ou `/estudio`,
+    que o Escola não tem. O Pensa também não abre no Escola.
+  - **Gamificação.** A conta ganha no servidor o que o Família daria, mas a tela não mostra XP,
+    conquistas nem o troféu do quarto. O baú da unidade recusa a licença do professor (pede a compra
+    do curso).
+  - **Prévia da equipe** (`content_preview`). Usa as peças do member-shell com o visual do Família. A
+    leitura da prévia não diz a distribuição, então a área do endereço vale; e o P1 e o P4 levam ao
+    curso, não à aula.
+  - **A `APP_PUBLIC_URL` do Escola é a base do Família (revisão da A4).** O QR do certificado leva ao
+    `/validar` do Família. As rotas do member-shell que leem a variável como a própria origem
+    (publicar no Mural, OpenRouter, Estúdio livre do Pro, arquivos do avatar e da morada) não existem
+    no Escola, e o `aula-rotas.test.ts` recusa que entrem. Se uma delas for preciso, a base do QR
+    pede uma variável própria.
+  - **O P1 e o P4 leem o curso de cada aula** para saber se ela abre (uma leitura por curso do posto,
+    a mesma da página do curso). Curso que não carregou leva ao curso, não à aula.
+  - O push, o deploy e a criação das variáveis no painel ficam com quem coordena.
+- **Revisão** (correções da revisão de código da A4):
+  1. O `Dockerfile` do Escola declara os `ARG` que o `next.config.ts` lê no build
+     (`STUDIO_PYTHON_FRAME_ORIGINS` e `STUDIO_PRO_RUNTIME_URL`), como o do Família. Sem eles a CSP
+     publicada saía sem as origens do Python e do Pro. Teste: `scripts/ci/next-csp-build.test.ts`
+     (confere cada `process.env` do `next.config.ts` nos quatro apps).
+  2. O registro do download do bloco de material leva a sessão que o BFF verificou (o app e os
+     vínculos da claim `inst`). O Members monta a mesma `CourseSession` dos outros caminhos, com o
+     sujeito do ator, e recusa o app que não casa com o ator. A professora grava o download da trilha
+     no Escola; o canônico da Jornada no Família também (fecha o limite da J7). Kids e Família seguem
+     recusados no curso do Escola. Testes: `members/tests/integration/school-material-download.test.ts`
+     e `member-shell/tests/material-download-protection.test.ts`.
+  3. O certificado do Escola sai com o QR: a `APP_PUBLIC_URL` entra na lista do `escola` (no staging,
+     a URL pública do Família, que serve `/validar`). A chave do PDF no R2 leva a base da verificação:
+     o PDF sem QR nunca serve o pedido com QR. Testes: `member-shell/tests/certificate-pdf.test.ts` e
+     `scripts/ci/railway-config.test.ts`.
+  4. O curso ao vivo com destino `escola` passa pela licença do professor antes da régua da vaga. Os
+     outros cursos ao vivo seguem como sempre. Testes: `members/tests/unit/school-formation-access.test.ts`
+     e `tests/integration/live-course.test.ts` (sem mudança).
+  5. "Fazer a aula N" (P1) e "Fazer a aula" (P4) só levam à aula que abre para a conta. A página lê o
+     curso (a trava de cada aula); a travada leva ao curso ("Ver o curso"). Testes:
+     `escola/tests/professor-telas-1.test.tsx` e `professor-paginas.test.ts`.
+  6. A área segue o curso lido. O Members passou a mandar `origin` e `destination` no detalhe do
+     curso: o curso da Jornada vai para a Jornada, a trilha para a Formação e o resto é 404. A trava
+     do curso inteiro é da Jornada, e o recado diz a área. Testes: `escola/tests/aula-paginas.test.ts`
+     e `members/tests/unit/course-detail-distribution.test.ts`.
+  7. O microfone fica fechado no Escola (`microphone=()`). A CSP não tinha relaxação só da voz.
+     Teste: `escola/tests/aula-csp.test.ts`.
+  8. Só ficam as rotas de aula que o player chama no Escola (47 atalhos e o Pro da aula). Saíram 20
+     rotas: o jogo publicado, as limpezas S2S, o Estúdio livre, a medida dos mundos, o pedido de ajuda
+     do Pinta, a voz e o `section-help`. Teste: `escola/tests/aula-rotas.test.ts` (as de fora existem
+     no Família e não existem no Escola).
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `next-csp-build.test.ts` (8) e `railway-config.test.ts` (52);
+  - members: `school-material-download.test.ts` (5), `school-formation-access.test.ts` (11),
+    `course-detail-distribution.test.ts` (1), `live-course.test.ts` (30), `school-e6.test.ts` (17),
+    `shared-journey-adult-access.test.ts` (5), `native-material-download-review.test.ts` (1) e
+    `material-video-sections.test.ts` (4);
+  - member-shell: `material-download-protection.test.ts` (5) e `certificate-pdf.test.ts` (20);
+  - escola: `aula-rotas` (5), `aula-csp` (4), `aula-paginas` (9), `professor-telas-1` (13),
+    `professor-paginas` (7), `aula-telas` (8), `professor-telas-2` (16), `professor-leituras` (8),
+    `professor-rules` (15), `escola-next` (6), `escola-session` (10), `escola-menu` (7) e
+    `escola-sidebar` (4);
+  - Biome nos arquivos mexidos. `typecheck`, `next build`, suítes inteiras e as provas de navegador
+    (P1 e P4 mudaram os dados dos fixtures) ficam com o CI. Nenhum SQL novo.

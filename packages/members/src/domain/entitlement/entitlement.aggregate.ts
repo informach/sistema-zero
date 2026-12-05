@@ -171,7 +171,8 @@ export class EntitlementAggregate {
   /**
    * E6 (Sistema Zero Escola): a Jornada do professor vista pelos fluxos de leitura. Nunca é
    * persistida: quem decide é a fonte `institution_link` vigente da escola (a licença do professor),
-   * relida a cada pedido. Cobre só o curso da Jornada compartilhada que pediu a checagem.
+   * relida a cada pedido. Cobre só o curso que pediu a checagem: o da Jornada compartilhada ou,
+   * desde a A4, a trilha da formação (curso específico do Escola).
    */
   static virtualSchoolStaff(userId: string, now: Date): EntitlementAggregate {
     return new EntitlementAggregate({

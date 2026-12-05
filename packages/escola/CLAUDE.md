@@ -3,7 +3,68 @@
 App do **Sistema Zero Escola** para a equipe de cada escola: gestão, coordenação e professores.
 Next.js 16, porta 3018, só no staging por enquanto. Nasceu no lote A1 da frente "Jornada única +
 Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão (G1 a G12) chegam
-na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026).
+na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
+A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
+
+## A aula da professora (A4, 05/12/2026)
+
+Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A4.
+
+- **Onde mora.** `/jornada/cursos/[slug]` e `.../aulas/[lessonId]`, e o mesmo em `/formacao/cursos/`.
+  Os `page.tsx` só chamam `escolaCoursePage` e `escolaLessonPage` (`server/course-pages.tsx`), com a
+  área. Os endereços saem de `lib/escola-course.ts` (`escolaCourseHref`, `escolaLessonHref`,
+  `isEscolaLessonPath`, `sectionBack`); nunca monte `/cursos/...` à mão. `requireEscolaSection` aceita
+  o `next` da página (o curso e a aula voltam para si depois do login).
+- **Leitura.** `server/course-reads.ts` (`readCourse`, `readLesson`): as rotas do Members que o Família
+  lê, com `audience=adult`, por `gatewayFetchReadonly`. A página trata 403 (sem a licença), 423 (trava
+  da Jornada ou da aula anterior), 409 `COURSE_MOVED` (vai para o canônico na mesma área) e 404.
+- **A área segue o curso** (revisão da A4). O detalhe do Members traz `origin` e `destination`:
+  `courseSectionOf` (`lib/escola-course.ts`) leva o curso da Jornada compartilhada à Jornada, a trilha
+  (destino `escola`) à Formação e dá 404 no resto. A trava do curso inteiro (423) é sempre da Jornada:
+  pela Formação, a página vai para a Jornada. O recado da aula usa `sectionKicker(área)`. Sem a
+  distribuição na leitura (a prévia da equipe), vale a área do endereço.
+- **O player** (`components/course/escola-lesson-player.tsx`) é a composição do Família com as peças do
+  member-shell. Não crie peças de aula aqui: se faltar algo, a mudança é no member-shell, para os três
+  apps. O Escola liga `helpRequests: false` (sem Recados), `helpLinks: false` (sem "Como fazer") e
+  `enableStudioShare={false}`, e não mostra as recompensas da gamificação.
+- **Ícones.** O Escola não depende de `lucide-react` nem de `sonner`: use o `EscolaIcon` (ganhou o
+  `cadeado`) e o recado em texto na própria tela.
+- **A moldura** (`components/escola-frame.tsx`, cliente, pelo endereço): na aula, a barra escura com a
+  volta para a área no lugar do menu, `sz-lesson-ui` e `kids-shell-row` no contêiner e o `<main>`
+  `kids-aula` com `--sz-lesson-tabs-height: 0px`. O menu e a barra moram em `sz-community-chrome`.
+- **CSS da aula.** A folha que o app usa é a GERADA (`src/app/globals.generated.css`, pelo
+  `ui/scripts/lesson-theme.mjs`): as regras do `globals.css` só valem fora da aula ou dentro de
+  `sz-community-chrome`, e o tema das aulas só sob `sz-lesson-ui`. Depois de mexer no `globals.css`,
+  `bun run lesson-theme:gen` na raiz; o dev, o build e `ui/tests/lesson-theme.test.ts` recusam a folha
+  velha. Na página da aula, as classes `escola-*` NÃO valem fora da barra: o recado da aula
+  (`components/course/lesson-notice.tsx`) usa utilitárias e o `sz-btn` do tema das aulas.
+- **CSP.** A régua da aula do Família para o app inteiro (`next.config.ts`), com a regra própria da
+  casca da prévia do Clássico (`v1/classic-shell/1.html`) por último. As origens do Python e do Pro
+  entram no `next build`: o `Dockerfile` declara os `ARG` de cada `process.env` que o
+  `next.config.ts` lê (`scripts/ci/next-csp-build.test.ts` confere). O microfone fica fechado
+  (`microphone=()`, revisão da A4): a fala não funciona no Escola.
+- **Rotas de aula.** 47 atalhos iguais aos do Família (`tests/aula-rotas.test.ts` confere byte a byte)
+  e o Pro da aula (`api/studio/pro-runtime/build`) com o `shell` deste app. Revisão da A4: só as rotas
+  que o player chama do navegador no Escola. Fora, de propósito (lista `LEFT_OUT` do teste): publicar
+  no Mural e o jogo publicado (público, sem login), as limpezas S2S, o Estúdio livre (tutor Zappy e
+  créditos incluídos), a medida dos mundos, o pedido de ajuda do Pinta, a voz e o `section-help`. Rota
+  de aula nova no Família só entra aqui se a aula do Escola a chamar; o teste reprova a diferença.
+  Nenhuma rota que lê a `APP_PUBLIC_URL` como a própria origem pode entrar (aqui ela é a base do
+  Família, para o QR do certificado).
+- **Botões.** P4 "Fazer a aula"/"Ver aula" (o título escolhe o cartão), P9 "Continuar"/"Começar"/"Ver a
+  trilha" (`trackAction`), P1 "Fazer a aula N" e "Continuar" (`formationFocus` leva `slug` e
+  `nextLessonId`). Revisão da A4: o P1 e o P4 só levam à aula que abre para a conta
+  (`readOpenLessons` em `server/course-reads.ts`, pela leitura do curso; `openLessonIds` puro); a
+  travada, ou de curso que não carregou, leva ao curso ("Ver o curso").
+- **Acesso.** Quem decide é o Members: a Jornada pela licença do professor (E6) e a trilha da formação
+  (destino `escola`) só pela licença, com o contrato em vigor (`CheckAccessService.assertSchoolCourse`).
+- **Variáveis da aula** (R2, runtimes do Estúdio, casca do Clássico): `.railway/variables.ts` e
+  `.env.example`; os valores são os do `community`. A `APP_PUBLIC_URL` (revisão da A4) é a URL
+  pública do Família, que serve `/validar`: é a base do QR do certificado.
+- **O download do material** grava no Escola desde a revisão da A4: o member-shell leva a sessão
+  verificada ao registro S2S, e o Members decide pela licença como nos outros caminhos.
+- **Provas de navegador:** `tests/curso-browser.mjs` e `tests/aula-browser.mjs` (com `splitting` no
+  executor), no passo "Aula da professora no app Escola (A4, curso e aula)". Só no CI.
 
 ## As telas do professor (A3, 05/12/2026)
 
@@ -44,9 +105,8 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
   member-shell; o botão usa `downloadCertificateFile`. A lista (`readOwnCertificates`, todas as páginas
   até `CERTIFICATE_PAGES`) acha os certificados das trilhas pelo `courseId` (`formationCertificates`;
   sem o id, pelo slug da emissão).
-- **Sem player de aula.** O app não abre aula, vídeo nem Estúdio: "Ver aula" mostra o cartão da aula no
-  P4, e as trilhas da formação mostram o progresso. Abrir as aulas no Escola é um lote próprio (CSP do
-  Família, os componentes de aula do member-shell).
+- **A aula abre no Escola desde a A4** (seção acima): "Ver aula" e "Fazer a aula" do P4 abrem o
+  player; o título da aula escolhe o cartão ao lado.
 - **Provas de navegador**: `tests/<tela>-browser.mjs` das nove telas, no passo "Telas do professor do
   app Escola (A3, P1 a P9)" do CI. O `escola-frame.tsx` aceita `personName`.
 - **Revisão da A3** (detalhes no README, A3, "Revisão"):
@@ -191,8 +251,8 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   Molda Cenários, Pensa, avatar e Three.js. Por isso o `transpilePackages` repete a lista do
   Família, o build usa 8 GB de heap e o `tsc` deste pacote passa pelo grafo inteiro (tempo parecido
   com o do Família). Não tire pacote da lista sem conferir o build no CI.
-- **Sem aula, vídeo ou Estúdio aqui.** A CSP é curta (tudo da própria origem). Se uma tela embutir
-  aula, siga a CSP do Família.
+- **A CSP é a da aula do Família desde a A4** (vídeo, `srcdoc`, Estúdio, Pinta, Molda). Origem
+  externa nova entra no `next.config.ts` com o motivo, como no Família.
 - **Sem cookie da cor.** O Escola fixa a paleta azul; o `createMemberProxy` roda sem
   `paletteCookie`.
 - O e-mail do código de entrar sai com o contexto adulto do member-shell (`main`); um modelo
@@ -247,6 +307,10 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   `tests/professor-leituras.test.ts` (as leituras do espaço, do Members e as turmas de cada função) e
   `tests/professor-telas-1/2.test.tsx` (P1 a P9 no happy-dom). Os dados de exemplo ficam em
   `tests/fixtures/professor-data.ts`.
+- A4: `tests/aula-telas.test.tsx` (os endereços, o curso, a moldura e o player no happy-dom),
+  `tests/aula-paginas.test.ts` (as páginas do curso e da aula chamadas como função, com a borda dublê),
+  `tests/aula-rotas.test.ts` (as rotas de aula iguais às do Família) e `tests/aula-csp.test.ts` (a CSP
+  e a folha gerada). Os dados de exemplo da aula ficam em `tests/fixtures/aula-data.ts`.
 
 Contratos fora do pacote: `ui/tests/system-escola.test.ts` (a folha e o atributo),
 `ui/tests/system-brand.test.ts` (marca e favicons do app), `member-shell/tests/session-app-claim.test.ts`

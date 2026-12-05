@@ -541,6 +541,15 @@ const common: Record<string, string[]> = {
   escola: [
     // Revisão da A2: a `FAMILIA_URL` (o QR do bilhete da família) entra aqui com o `/bilhete` do
     // Família (lote F). Até lá o bilhete sai sem QR, com o caminho da Conta em texto.
+    // A4: a aula da professora usa as rotas de aula do member-shell, como o Família: o R2 (anexos e
+    // envios) e os runtimes do Estúdio (Pro e Python), com os valores do `community`. Revisão da A4:
+    // a voz do Zappy (ElevenLabs) saiu com as rotas do Estúdio livre, que a aula não chama.
+    // Revisão da A4: a base do QR e do link do certificado (`<APP_PUBLIC_URL>/validar/<id>`). O
+    // Escola não tem a página `/validar`: o valor do staging é a URL pública do Família (a do
+    // `community`), que a serve. Sem ela o certificado sai sem QR. As outras rotas do member-shell
+    // que leem a variável como a própria origem (publicar no Mural, OpenRouter, Estúdio livre,
+    // arquivos do avatar e da morada) não existem no Escola (`escola/tests/aula-rotas.test.ts`).
+    'APP_PUBLIC_URL',
     'GATEWAY_URL',
     'JWT_AUDIENCE',
     'JWT_ISSUER',
@@ -548,6 +557,20 @@ const common: Record<string, string[]> = {
     'MEMBER_SHELL_HMAC_SECRET',
     'NODE_ENV',
     'PORT',
+    'R2_ACCESS_KEY_ID',
+    'R2_ACCOUNT_ID',
+    'R2_BUCKET',
+    'R2_PRIVATE_BUCKET',
+    'R2_PUBLIC_URL',
+    'R2_SECRET_ACCESS_KEY',
+    'R2_UGC_BUCKET',
+    'STUDIO_PRO_RUNTIME_TOKEN',
+    'STUDIO_PRO_RUNTIME_URL',
+    'STUDIO_PYTHON_FRAME_ORIGINS',
+    'STUDIO_PYTHON_LANGUAGE_TOKEN',
+    'STUDIO_PYTHON_LANGUAGE_URL',
+    'STUDIO_PYTHON_RUNTIME_TOKEN',
+    'STUDIO_PYTHON_RUNTIME_URL',
   ],
 }
 
@@ -597,7 +620,9 @@ const extra: Record<string, Record<string, string[]>> = {
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],
-    escola: [],
+    // A4: a casca da prévia do Clássico na aula, como no Família. Revisão da A4: os exemplos grandes
+    // (`STUDIO_EXAMPLES_ORIGIN`) são da galeria do Estúdio livre, que o Escola não tem.
+    escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
   },
   production: {
     'arquipelago-api': [],

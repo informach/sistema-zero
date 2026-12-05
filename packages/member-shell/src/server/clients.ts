@@ -719,7 +719,10 @@ export function createMembersClient(
       )
     },
 
-    /** Evidência S2S: somente após a rota preparar uma entrega válida do arquivo. */
+    /**
+     * Evidência S2S: somente após a rota preparar uma entrega válida do arquivo. Revisão da A4: a
+     * `session` (o app e os vínculos do token verificado) deixa o Members decidir onde o curso vale.
+     */
     recordMaterialDownload(input: {
       actor: LearningCourseDeliveryActor
       readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
@@ -730,6 +733,7 @@ export function createMembersClient(
       itemId: string
       expectedRevision: string
       expectedStorageRefHash: string
+      session?: import('./learning-course-delivery-session').LearningCourseDeliveryContext
     }): Promise<GatewayResponse<{ required: boolean }>> {
       return gw.gatewayFetchHmac('/members/internal/material-downloads', {
         method: 'POST',

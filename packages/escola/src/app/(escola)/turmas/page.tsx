@@ -8,6 +8,7 @@ import {
   progressSummary,
   teacherAttention,
 } from '@/lib/teaching'
+import { readOpenLessons } from '@/server/course-reads'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
   currentYear,
@@ -58,6 +59,9 @@ export default async function TurmasPage() {
     )
     const cards = await readLessonCards(lessonIds)
     const pending = cards.ok ? cards.data.lessons.find((card) => card.completedAt === null) : null
+    // Revisão da A4: "Fazer a aula N" só leva à aula que abre para a conta (a anterior feita ou o
+    // curso sem trava); senão, o botão leva ao curso.
+    const open = pending ? await readOpenLessons([pending.courseSlug]) : []
     return (
       <MinhasTurmasView
         data={{
@@ -75,9 +79,11 @@ export default async function TurmasPage() {
           before: pending
             ? {
                 lessonId: pending.lessonId,
+                courseSlug: pending.courseSlug,
                 number: pending.number,
                 courseTitle: pending.courseTitle,
                 minutes: pending.minutes,
+                open: open.includes(pending.lessonId),
               }
             : null,
           formation: formation.ok ? formationFocus(formation.data.courses) : null,

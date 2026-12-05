@@ -763,6 +763,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           itemId,
           expectedRevision: blockRevision,
           expectedStorageRefHash: createHash('sha256').update(storageRef).digest('hex'),
+          // Revisão da A4: o app e os vínculos verificados (o Members decide onde o curso vale).
+          ...(current.context ? { session: current.context } : {}),
         })
         if (recorded.status !== 200) {
           await response.body?.cancel().catch(() => undefined)

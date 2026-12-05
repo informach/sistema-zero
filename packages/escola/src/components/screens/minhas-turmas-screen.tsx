@@ -1,8 +1,10 @@
 import type { SchoolActivityView, SchoolClassView } from '@sistemazero/core/institutions'
+import { escolaCourseHref, escolaLessonHref } from '@/lib/escola-course'
 import { plural } from '@/lib/escola-format'
 import {
   classChip,
   dueText,
+  type FormationFocus,
   type ProgressSummary,
   progressLine,
   teacherActivityLabel,
@@ -38,10 +40,21 @@ export interface MinhasTurmasData {
   } | null
   /** Os trabalhos para olhar de alguma atividade não carregaram (o Members não respondeu). */
   attentionPartial: boolean
-  /** A aula da Jornada em andamento numa turma que a pessoa ainda não fez. */
-  before: { lessonId: string; number: number; courseTitle: string; minutes: number | null } | null
-  /** A trilha da formação em andamento (ou a primeira). */
-  formation: { title: string; done: number; total: number; next: string | null } | null
+  /** A aula da Jornada em andamento numa turma que a pessoa ainda não fez (A4: abre no Escola). */
+  before: {
+    lessonId: string
+    courseSlug: string
+    number: number
+    courseTitle: string
+    minutes: number | null
+    /**
+     * Revisão da A4: a aula abre para a conta agora (o curso lido diz que ela não está travada).
+     * Sem isso, o botão leva ao curso, e não à aula travada (o 423 do Members).
+     */
+    open: boolean
+  } | null
+  /** A trilha da formação em andamento (ou a primeira), com a próxima aula (A4). */
+  formation: FormationFocus | null
 }
 
 const FAMILY_ONLY = [
@@ -138,9 +151,21 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
                 Você ainda não fez a aula {data.before.number} de {data.before.courseTitle} na sua
                 Jornada do professor. Fazer antes ajuda a prever onde a turma vai travar.
               </p>
-              <a className="escola-btn2" href={`/jornada?aula=${data.before.lessonId}`}>
-                {`Ver a aula ${data.before.number}${data.before.minutes ? ` (${data.before.minutes} min)` : ''}`}
-              </a>
+              {data.before.open ? (
+                <a
+                  className="escola-btn2"
+                  href={escolaLessonHref('jornada', data.before.courseSlug, data.before.lessonId)}
+                >
+                  {`Fazer a aula ${data.before.number}${data.before.minutes ? ` (${data.before.minutes} min)` : ''}`}
+                </a>
+              ) : (
+                <a
+                  className="escola-btn2"
+                  href={escolaCourseHref('jornada', data.before.courseSlug)}
+                >
+                  Ver o curso
+                </a>
+              )}
             </section>
           ) : null}
           {data.formation ? (
@@ -156,6 +181,18 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
                 {`${data.formation.done} de ${data.formation.total} aulas`}
                 {data.formation.next ? ` · próxima: "${data.formation.next}"` : ' · concluída'}
               </p>
+              {data.formation.nextLessonId ? (
+                <a
+                  className="escola-btn2"
+                  href={escolaLessonHref(
+                    'formacao',
+                    data.formation.slug,
+                    data.formation.nextLessonId,
+                  )}
+                >
+                  {data.formation.done > 0 ? 'Continuar' : 'Começar'}
+                </a>
+              ) : null}
               <a className="escola-link" href="/formacao">
                 Ver a formação
               </a>

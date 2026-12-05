@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { runEscolaScreenBrowser } from './fixtures/escola-component-browser.mjs'
 
 // P4 Jornada (A3): os postos, o posto aberto com a trilha 2D e 3D, a Jornada do professor e o
-// cartão da aula (BNCC e o que o tablet da escola faz com ela).
+// cartão da aula (BNCC e o que o tablet da escola faz com ela). A4: "Fazer a aula" e "Ver aula"
+// abrem a aula no Escola.
 await runEscolaScreenBrowser(
   {
     entry: 'tests/fixtures/jornada-browser.tsx',
@@ -22,6 +23,12 @@ await runEscolaScreenBrowser(
       await page.getByRole('link', { name: 'Faísca' }).getAttribute('aria-current'),
       'page',
     )
+    // A4: a aula que a professora ainda não fez abre no Escola; a feita, "Ver aula".
+    assert.equal(
+      await page.getByRole('link', { name: 'Fazer a aula' }).first().getAttribute('href'),
+      '/jornada/cursos/a-chave-do-farol/aulas/bbbbbbbb-bbbb-4bbb-8bbb-000000000003',
+    )
+    assert.equal(await page.getByRole('link', { name: 'Ver aula' }).count(), 2)
     await capture('jornada')
   },
 )

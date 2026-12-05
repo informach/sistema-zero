@@ -4,6 +4,8 @@ import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { TEACHING_ROLES } from '@sistemazero/core/identity'
 import {
   INSTITUTION_LINKS_HEADER,
+  type InstitutionLinkClaim,
+  parseInstitutionLinkClaims,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
 import { parseSessionApp, SESSION_APP_HEADER } from '@sistemazero/core/security'
@@ -215,18 +217,51 @@ export function resolveLearnerSubjectKind(
  * relido pelo Auth a cada emissão).
  */
 export function resolveCourseSession(headers: Record<string, string | undefined>): CourseSession {
-  const staff = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).filter(
-    (link) => link.k === 'escola' && link.r !== 'aluno',
-  )
-  return {
-    app: parseSessionApp(headers[SESSION_APP_HEADER]),
+  return courseSessionOf({
+    app: headers[SESSION_APP_HEADER],
+    institutions: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]),
     subjectKind: resolveLearnerSubjectKind(headers),
+  })
+}
+
+/** A sessão do curso pelo que a sessão atesta: o app, os vínculos (claim `inst`) e o sujeito. */
+function courseSessionOf(input: {
+  app: unknown
+  institutions: readonly InstitutionLinkClaim[]
+  subjectKind: CourseSession['subjectKind']
+}): CourseSession {
+  const staff = input.institutions.filter((link) => link.k === 'escola' && link.r !== 'aluno')
+  return {
+    app: parseSessionApp(input.app),
+    subjectKind: input.subjectKind,
     schoolStaff: staff.length > 0,
     // E6: as escolas do vínculo de equipe (a Jornada do professor é a licença de cada uma).
     ...(staff.length > 0
       ? { schoolStaffInstitutionIds: [...new Set(staff.map((link) => link.i))] }
       : {}),
   }
+}
+
+/**
+ * Revisão da A4: a sessão do registro do download de material (S2S, sem os cabeçalhos da sessão).
+ * O member-shell, consumidor HMAC confiável, manda o app e os vínculos do token que ele verificou;
+ * o sujeito vem do ator (que o Members revalida no Auth). O app precisa casar com o ator: o perfil e
+ * o responsável são do Kids, a conta regular é do Família ou do Escola. Sem a sessão (BFF anterior),
+ * vale a régua de antes.
+ */
+export function resolveDeliveryCourseSession(
+  actorKind: 'learner_profile' | 'adult_account' | 'parent_account',
+  session: { app: unknown; institutions: unknown } | undefined,
+): CourseSession | undefined {
+  if (!session) return undefined
+  const app = parseSessionApp(session.app)
+  if (!app || (actorKind === 'adult_account') === (app === 'kids'))
+    throw new ForbiddenError('A sessão não confere com quem baixa o material.')
+  return courseSessionOf({
+    app,
+    institutions: parseInstitutionLinkClaims(session.institutions),
+    subjectKind: actorKind === 'learner_profile' ? 'learner_profile' : 'adult_account',
+  })
 }
 
 /** Adult learners are authenticated accounts, never Kids student or parental sessions. */

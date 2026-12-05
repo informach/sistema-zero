@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Baloo_2, Nunito } from 'next/font/google'
-import './globals.css'
+// A4: a folha que o app usa é a GERADA (`bun run lesson-theme:gen` na raiz): o `globals.css` do
+// Escola nas telas da escola e o tema das aulas do Kids e do Família na página da aula
+// (`sz-lesson-ui`), com seletores que nunca se cruzam. O dev e o build conferem que ela está em dia.
+import './globals.generated.css'
 
 /** As letras das telas do canvas: a Baloo 2 nos títulos e a Nunito no texto (as do Família). */
 const displayFont = Baloo_2({ subsets: ['latin'], variable: '--font-baloo' })

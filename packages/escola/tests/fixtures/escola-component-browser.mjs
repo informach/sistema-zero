@@ -35,7 +35,8 @@ export async function runEscolaScreenBrowser(options, verify) {
     requireStudio = createRequire(join(root, 'packages/studio/package.json')),
     { chromium } = requireStudio('playwright-core'),
     postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
-    cssPath = join(appRoot, 'src/app/globals.css'),
+    // A folha que o app usa (A4): a gerada, com o tema das aulas atrás de `sz-lesson-ui`.
+    cssPath = join(appRoot, 'src/app/globals.generated.css'),
     css = (
       await postcss([requireApp('@tailwindcss/postcss')({ base: appRoot })]).process(
         readFileSync(cssPath, 'utf8'),
@@ -65,8 +66,17 @@ export async function runEscolaScreenBrowser(options, verify) {
         temp,
         '--entry-naming',
         'fixture.[ext]',
-        '--asset-naming',
-        'fixture-asset.[ext]',
+        // A4: a aula traz o Estúdio, o Pinta, o Molda e o Three.js. Com `splitting`, o que só abre
+        // por `import()` vira pedaços servidos daqui, em vez de um arquivo único de quase 100 MB.
+        ...(options.splitting
+          ? [
+              '--splitting',
+              '--chunk-naming',
+              'fixture-chunk-[hash].[ext]',
+              '--asset-naming',
+              'fixture-asset-[hash].[ext]',
+            ]
+          : ['--asset-naming', 'fixture-asset.[ext]']),
       ],
       { cwd: appRoot, stdio: 'pipe' },
     )
@@ -90,6 +100,20 @@ export async function runEscolaScreenBrowser(options, verify) {
         if (url.pathname === '/fixture.js') {
           response.writeHead(200, { 'content-type': 'text/javascript' })
           return response.end(js)
+        }
+        const piece = /^\/(fixture-(?:chunk|asset)-[\w-]+\.[a-z0-9]+)$/.exec(url.pathname)?.[1]
+        if (options.splitting && piece && existsSync(join(temp, piece))) {
+          const type =
+            {
+              '.js': 'text/javascript',
+              '.css': 'text/css',
+              '.wasm': 'application/wasm',
+              '.json': 'application/json',
+              '.svg': 'image/svg+xml',
+              '.png': 'image/png',
+            }[extname(piece)] ?? 'application/octet-stream'
+          response.writeHead(200, { 'content-type': type })
+          return response.end(readFileSync(join(temp, piece)))
         }
         if (url.pathname === '/style.css') {
           response.writeHead(200, { 'content-type': 'text/css' })

@@ -21,6 +21,11 @@ import type { AdultJourneyService } from '../adult-journey/adult-journey.service
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { CourseAccessReason, CourseCurriculumView } from '../mappers/views'
 
+/** O curso específico do Escola (as trilhas da formação, destino `escola`). */
+function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
+  return course.origin === 'app_specific' && course.destination === 'escola'
+}
+
 export interface CourseAccess {
   curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
@@ -50,7 +55,8 @@ export interface AdultJourneyCopies {
 
 /**
  * E6 (Sistema Zero Escola): a Jornada do professor. A pessoa da equipe com o vínculo aceito numa
- * escola tem a fonte `institution_link` dessa escola, com a Jornada no público adulto.
+ * escola tem a fonte `institution_link` dessa escola, com a Jornada no público adulto. Desde a A4
+ * a mesma licença abre as trilhas da formação (os cursos específicos do Escola).
  */
 export interface SchoolStaffJourneyLicenses {
   staffJourneyLicensed(
@@ -129,6 +135,10 @@ export class CheckAccessService {
     if (course?.audience === 'adult' && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
     if (course?.modality === 'live') {
+      // Revisão da A4: o curso ao vivo do Escola passa pela licença do professor ANTES da régua da
+      // vaga (fora dela, a trilha ao vivo pularia o portão do destino). Os outros cursos ao vivo
+      // seguem como sempre; a equipe segue pela régua do ao vivo, como no curso gravado.
+      if (!privileged && isSchoolCourse(course)) await this.assertSchoolLicense(userId, session)
       return this.assertLive(userId, course, privileged, learnerId ?? userId, scope)
     }
     // `published` ou `archived` concedem acesso a quem já tem matrícula; `draft`
@@ -144,8 +154,7 @@ export class CheckAccessService {
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe). O
     // canônico da Jornada, pedido pelo adulto, segue a régua do adulto.
     if (session && !courseServesSession(course, session)) throw new AccessDeniedError()
-    if (!session && course.origin === 'app_specific' && course.destination === 'escola')
-      throw new AccessDeniedError()
+    if (isSchoolCourse(course)) return this.assertSchoolCourse(userId, course, session)
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
       return this.assertSharedJourneyAdult(userId, course, session)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
@@ -280,6 +289,43 @@ export class CheckAccessService {
     if (!directAccess && lock?.locked && lock.reason)
       throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
     return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }
+  }
+
+  /**
+   * A4 (Sistema Zero Escola): o curso específico do Escola (as trilhas da formação, destino
+   * `escola`) abre só pela licença do professor, a mesma fonte `institution_link` da Jornada do
+   * professor, vigente e com o contrato da escola em vigor agora. A compra pelo slug e a
+   * chave-mestra do adulto não abrem: a formação não é vendida, é da escola. O app atestado
+   * (`escola`), o sujeito adulto e o vínculo de equipe já passaram por `courseServesSession`; no
+   * Kids e no Família o curso nem chega aqui. A trilha fica fora da Jornada: sem trava de posto e
+   * sem currículo. O progresso é o da conta adulta.
+   */
+  private async assertSchoolCourse(
+    userId: string,
+    course: Course,
+    session: CourseSession | undefined,
+  ): Promise<CourseAccess> {
+    const now = await this.assertSchoolLicense(userId, session)
+    return { course, entitlement: EntitlementAggregate.virtualSchoolStaff(userId, now) }
+  }
+
+  /**
+   * A licença do professor para o curso do Escola: a sessão do app Escola, da conta adulta, com o
+   * vínculo de equipe atestado e a fonte `institution_link` vigente com o contrato em vigor agora.
+   * Sem a sessão (pedido sem o app atestado), recusa. Devolve o instante da conferência.
+   */
+  private async assertSchoolLicense(userId: string, session?: CourseSession): Promise<Date> {
+    const now = this.clock()
+    const institutionIds = session?.schoolStaffInstitutionIds ?? []
+    if (
+      session?.app !== 'escola' ||
+      session.subjectKind !== 'adult_account' ||
+      !session.schoolStaff ||
+      institutionIds.length === 0 ||
+      !(await this.schoolStaff?.staffJourneyLicensed(userId, institutionIds, now))
+    )
+      throw new AccessDeniedError()
+    return now
   }
   /**
    * Curso AO VIVO. A equipe passa (o rascunho incluído: é ela que prepara a turma); quem não é

@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A aula no app Escola (05/12/2026, Sistema Zero Escola A4)
+
+O Escola monta a aula com as mesmas peças que o Família (`LessonResume`, `LessonSections`,
+`CreatorLessonBlocks`, `LessonOutlineContent`, `LessonCelebration`) e reexporta as mesmas rotas de
+aula (`shell.routes.*`, o teste `escola/tests/aula-rotas.test.ts` confere byte a byte com o Família).
+Chave nova no `LessonPlayerContextValue`: `helpRequests: false` tira o "Preciso de ajuda" (o app não
+tem onde mostrar a resposta; ausente, segue como sempre). O Escola também liga `helpLinks: false` e
+`enableStudioShare={false}`. Teste: `tests/lesson-help-requests.test.tsx`.
+
+Revisão da A4 (05/12/2026):
+
+- O Escola só reexporta as rotas que o player da aula chama do navegador lá (47 atalhos mais o Pro
+  da aula). Fora: publicar no Mural, o jogo publicado, as limpezas S2S, o Estúdio livre (tutor Zappy
+  e créditos incluídos), a medida dos mundos, o pedido de ajuda do Pinta, a voz e o `section-help`.
+  Rota nova do member-shell que a aula passe a chamar entra no Escola e no `aula-rotas.test.ts`.
+- O registro do download do bloco de material (`recordMaterialDownload`, S2S) leva `session`: o app e
+  os vínculos (claim `inst`) do token que o BFF verificou (`learningCourseDeliveryContext`, em
+  `server/learning-course-delivery-session.ts`). O Members decide onde o curso vale como nos caminhos
+  com a sessão: a trilha do Escola e o canônico da Jornada no Família passam a gravar o download. A
+  sessão sem app (o desktop de marketing) não manda nada. Teste:
+  `tests/material-download-protection.test.ts`.
+- `certificatePdfKey(id, {workloadHours, config, verifyBase})`: a base da verificação (o QR) entra na
+  impressão da chave. O PDF montado sem QR nunca serve o pedido com QR (o bucket é o mesmo para o
+  Família e o Escola). `createCertificateRoutes({ verifyBase })` é injetável só para o teste. No
+  Escola a `APP_PUBLIC_URL` é a base do Família (que serve `/validar`). Teste:
+  `tests/certificate-pdf.test.ts`.
+
 ## O app da sessão no `SessionUser` (05/12/2026, Sistema Zero Escola A1)
 
 `claimsToUser` (`server/session.ts`) preenche `user.app` pela régua `resolveSessionApp` do core: a
@@ -254,7 +281,8 @@ Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5).
   "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
 - `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
   = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
-  guardado (os antigos seguem a carga do curso).
+  guardado (os antigos seguem a carga do curso). Desde a revisão da A4 a impressão leva também a base
+  da verificação (`verifyBase`, o QR): o PDF sem QR nunca serve o pedido com QR.
 - Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
   (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
 - As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e

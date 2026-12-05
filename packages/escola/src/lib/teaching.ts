@@ -353,21 +353,38 @@ export function formationCertificates<T extends { courseId?: string; courseRef: 
   )
 }
 
-/** A trilha que a pessoa está fazendo (a começada e não concluída; senão, a primeira com aulas). */
+/**
+ * A trilha que a pessoa está fazendo (a começada e não concluída; senão, a primeira com aulas). A4:
+ * leva o slug e a próxima aula (`nextLessonId`), para o "Continuar" abrir a aula no Escola.
+ */
+export interface FormationFocus {
+  title: string
+  slug: string
+  done: number
+  total: number
+  /** O título da próxima aula não feita; `null` com a trilha concluída. */
+  next: string | null
+  nextLessonId: string | null
+}
+
 export function formationFocus(
   courses: readonly {
     title: string
-    lessons: readonly { title: string; completedAt: string | null }[]
+    slug: string
+    lessons: readonly { lessonId: string; title: string; completedAt: string | null }[]
   }[],
-): { title: string; done: number; total: number; next: string | null } | null {
+): FormationFocus | null {
   const withLessons = courses.filter((course) => course.lessons.length > 0)
-  const view = (course: (typeof withLessons)[number]) => {
+  const view = (course: (typeof withLessons)[number]): FormationFocus => {
     const done = course.lessons.filter((lesson) => lesson.completedAt !== null).length
+    const next = course.lessons.find((lesson) => lesson.completedAt === null)
     return {
       title: course.title,
+      slug: course.slug,
       done,
       total: course.lessons.length,
-      next: course.lessons.find((lesson) => lesson.completedAt === null)?.title ?? null,
+      next: next?.title ?? null,
+      nextLessonId: next?.lessonId ?? null,
     }
   }
   const started = withLessons.map(view).find((c) => c.done > 0 && c.done < c.total)

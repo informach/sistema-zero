@@ -1,5 +1,5 @@
 import { MinhasTurmasView } from '../../src/components/screens/minhas-turmas-screen'
-import { progressSummary, teacherAttention } from '../../src/lib/teaching'
+import { formationFocus, progressSummary, teacherAttention } from '../../src/lib/teaching'
 import { mountEscolaScreen } from './escola-frame'
 import * as data from './professor-data'
 
@@ -29,13 +29,15 @@ mountEscolaScreen(
       attentionPartial: false,
       before: vazio
         ? null
-        : { lessonId: data.AULA_3, number: 3, courseTitle: 'A Chave do Farol', minutes: 40 },
-      formation: {
-        title: 'Mediador de criação',
-        done: 1,
-        total: 4,
-        next: 'Perguntar em vez de resolver',
-      },
+        : {
+            lessonId: data.AULA_3,
+            courseSlug: 'a-chave-do-farol',
+            number: 3,
+            courseTitle: 'A Chave do Farol',
+            minutes: 40,
+            open: true,
+          },
+      formation: formationFocus(data.formation),
     }}
   />,
   { pathname: '/turmas', role: 'professor', personName: 'Paula' },
