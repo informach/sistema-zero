@@ -42,12 +42,11 @@ export function measurementLabels(
 const percent = (part: number, whole: number) =>
   whole === 0 ? '—' : `${Math.round((part / whole) * 100)}%`
 
-/** Tempo médio de uma passagem pela etapa, em "m min s s". */
-export function averageVisit(row: Pick<ActivityMeasurementRow, 'seconds' | 'timeReports'>) {
+/** Total visible slices, not visits or time per child. */
+export function recordedVisibleTime(row: Pick<ActivityMeasurementRow, 'seconds' | 'timeReports'>) {
   if (row.timeReports === 0) return '—'
-  const average = Math.round(row.seconds / row.timeReports)
-  const minutes = Math.floor(average / 60)
-  const seconds = average % 60
+  const minutes = Math.floor(row.seconds / 60)
+  const seconds = row.seconds % 60
   return minutes === 0 ? `${seconds} s` : `${minutes} min ${seconds} s`
 }
 
@@ -92,8 +91,9 @@ export function MeasurementsPanel({
       <CardHeader>
         <CardTitle>Medição do Jogo de Treino</CardTitle>
         <CardDescription>
-          Números somados de todas as crianças nos últimos 90 dias, sem identificar ninguém. Servem
-          para ajustar a atividade, nunca para dar nota.
+          Contadores dos últimos 90 dias por etapa, sem nomes ou perfis neste relatório. O tempo
+          soma períodos visíveis; não representa tempo por criança. Serve para ajustar a atividade,
+          nunca para dar nota.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
@@ -118,7 +118,7 @@ export function MeasurementsPanel({
                 <TableHead>Rodadas</TableHead>
                 <TableHead>Acertos</TableHead>
                 <TableHead>De primeira</TableHead>
-                <TableHead>Tempo médio na etapa</TableHead>
+                <TableHead>Tempo visível registrado</TableHead>
                 <TableHead>Dias com registro</TableHead>
               </TableRow>
             </TableHeader>
@@ -134,7 +134,7 @@ export function MeasurementsPanel({
                   <TableCell>{row.rounds}</TableCell>
                   <TableCell>{percent(row.correctRounds, row.rounds)}</TableCell>
                   <TableCell>{percent(row.firstTryRounds, row.rounds)}</TableCell>
-                  <TableCell>{averageVisit(row)}</TableCell>
+                  <TableCell>{recordedVisibleTime(row)}</TableCell>
                   <TableCell>{row.days}</TableCell>
                 </TableRow>
               ))}

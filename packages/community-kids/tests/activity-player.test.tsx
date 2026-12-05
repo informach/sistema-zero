@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { ActivityMeasurement } from '@sistemazero/core/activity-attempts'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 /**
@@ -183,10 +184,100 @@ describe('player da atividade', () => {
     expect(measured[0]?.url).toBe(`/api/bibliotecas/tentativas/${PLAYER_IDS.attempt}/measurements`)
     const items = (measured[0]?.body as { items: unknown[] }).items
     expect(items).toEqual([
-      { kind: 'round', stepId: PLAYER_IDS.play, correct: true, firstTry: true },
-      { kind: 'round', stepId: PLAYER_IDS.play, correct: false, firstTry: false },
+      {
+        kind: 'round',
+        afterCompletion: false,
+        stepId: PLAYER_IDS.play,
+        correct: true,
+        firstTry: true,
+      },
+      {
+        kind: 'round',
+        afterCompletion: false,
+        stepId: PLAYER_IDS.play,
+        correct: false,
+        firstTry: false,
+      },
     ])
     expect(JSON.stringify(measured[0]?.body).includes('profile')).toBe(false)
+  })
+
+  test('tempo visível sai durante a visita e a conclusão separa as fases já coletadas', async () => {
+    const initial = playerView({ missing: [] })
+    const completed = playerView({
+      missing: [],
+      attempt: {
+        ...initial.attempt,
+        state: 'completed',
+        completedAt: '2027-02-01T13:01:00Z',
+        completionMode: 'independent',
+      },
+    })
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : url.endsWith('/measurements')
+          ? Response.json({ recorded: 1 })
+          : Response.json(completed),
+    )
+    const monotonic = { at: performance.now() }
+    const clock = spyOn(performance, 'now').mockImplementation(() => monotonic.at)
+    const intervals = spyOn(globalThis, 'setInterval')
+    const visibility = Object.getOwnPropertyDescriptor(document, 'visibilityState')
+    const items = () =>
+      calls
+        .filter((call) => call.url.endsWith('/measurements'))
+        .flatMap((call) => (call.body as { items: ActivityMeasurement[] }).items)
+    const tick = () => {
+      const callback = intervals.mock.calls.filter((call) => call[1] === 10_000).at(-1)?.[0]
+      if (typeof callback !== 'function') throw new Error('Intervalo de medição ausente')
+      act(() => callback())
+    }
+    const view = render(
+      <ActivityPlayer
+        initial={initial}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    try {
+      await waitFor(() => expect(screen.queryByText(/jogo Regra/) !== null).toBe(true))
+      monotonic.at += 10_500
+      tick()
+      expect(items()).toEqual([
+        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: false },
+      ])
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+      fireEvent(document, new Event('visibilitychange'))
+      const hiddenCount = items().length
+      monotonic.at += 30_000
+      tick()
+      expect(items().length).toBe(hiddenCount)
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' })
+      fireEvent(document, new Event('visibilitychange'))
+      monotonic.at += 2000
+      fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
+      await waitFor(() =>
+        expect(screen.queryByText(/Você concluiu esta atividade/) !== null).toBe(true),
+      )
+      expect(
+        items()
+          .filter((item) => !item.afterCompletion)
+          .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
+      ).toBe(12)
+      monotonic.at += 10_000
+      tick()
+      expect(items().filter((item) => item.afterCompletion)).toEqual([
+        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: true },
+      ])
+    } finally {
+      view.unmount()
+      if (visibility) Object.defineProperty(document, 'visibilityState', visibility)
+      else Reflect.deleteProperty(document, 'visibilityState')
+      intervals.mockRestore()
+      clock.mockRestore()
+    }
   })
 
   test('conferir manda o texto salvo e mostra o resultado do servidor; sem XP na tela', async () => {

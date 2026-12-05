@@ -1655,3 +1655,40 @@ cast nem alteração de contrato. A prova de navegador identificou nome acessív
 variável do modelo quando aparece o aviso de preço. O campo ganhou rótulo explícito
 por fornecedor/uso, preservando o aviso. A nova rodada de navegador e o CI global
 continuam obrigatórios; não declarar aceite com base na correção de fixtures.
+
+
+## FAM-111 — autorização e significado dos contadores agregados
+
+O loteb82114892 de medição entrou durante o review. A gravação soltava a
+autorização antes do INSERT: o PostgreSQL confirmou que uma espera podia gravar
+fora da janela. A leitura nominal e o write precisam compartilhar cap original,
+guardas de tentativa/revisão/retirada, prazo e guarda final na própria transação.
+O lote também classificava rodadas antigas como posteriores à conclusão pelo
+horário do envio. A fase deve ser capturada em cada item no player, sem virar
+prova independente de aprendizagem. Somar90dias com castint32 derrubou o relatório
+com duas linhas diárias válidas; valores devem conservar soma segura sem truncar.
+Tempo em fatias não é média por visita: a tela passa a mostrar tempo visível
+registrado, sem inferir visitas, pessoas ou eficácia. Correção concluída no código:
+Core/BFF/timer/service18/62, Kids15/70 e Admin3/6GREEN. A coordenação repetiu PG6/27
+em GUID descartável: rollback por expiração antes do INSERT e no trigger diferido,
+e soma2,4bilhões. Auth do harness é sintético; não é uma sessão Auth remota.
+Reutilizado o lock canônico de retirada, sem nova prova concorrente de retirada.
+0259/schema/journal publicados permaneceram intactos; não houve nova migration.
+
+## FAM-112 — custo factual de transcrição era descartado
+
+O adaptador de áudio ignorava usage.seconds/usage.cost, documentados na
+[resposta STT oficial do OpenRouter](https://openrouter.ai/docs/guides/overview/multimodal/stt).
+Um custo factual zero ou positivo virava desconhecido; uma resposta com duração
+podia ganhar estimativa diferente da cobrança informada. Agora custo factual
+válido prevalece, confirmado e sem rótulo de estimativa. Na sua ausência, duração
+válida×preço continua estimada. Sem ambos, a transcrição é entregue com custo
+incerto. Duração inválida ou overflow não lança erro depois de receber o texto.
+Valores negativos/não finitos/fora do inteiro seguro não viram custos factuais.
+Sem mudança de preços, teto de admissão ou contrato HTTP; nenhum fornecedor chamado.
+
+O teste de adaptador reproduziu o descarte e a duração inválida;27/69GREEN com
+fetch simulado no SDK instalado. Motor/review36/190GREEN em portas declaradas.
+A composição final e os gates remotos continuam separados dessas provas locais.
+O painel também distingue fila salva de disponibilidade no instante do pedido:
+pausas, preço e teto são decisões do despacho, sem falsa promessa de fila atual.

@@ -188,6 +188,15 @@ function nonNegativeInt(value: unknown): number | null {
     : null
 }
 
+function safeReportedDuration(value: unknown): number | null {
+  return typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= Number.MAX_SAFE_INTEGER
+    ? value
+    : null
+}
+
 function safeReportedUsd(value: unknown): number | null {
   return typeof value === 'number' &&
     Number.isFinite(value) &&
@@ -310,8 +319,7 @@ export class AiSdkProviderGateway implements ProviderGateway {
       return {
         kind: 'ok',
         text: result.text,
-        durationSeconds:
-          typeof result.durationInSeconds === 'number' ? result.durationInSeconds : null,
+        durationSeconds: safeReportedDuration(result.durationInSeconds),
       }
     } catch (error) {
       return classifyProviderError(error, call.signal)
@@ -387,7 +395,16 @@ export class AiSdkProviderGateway implements ProviderGateway {
     const text = (body as { text?: unknown } | null)?.text
     if (typeof text !== 'string')
       return { kind: 'error', reason: 'unavailable', certainty: 'uncertain', status: res.status }
-    return { kind: 'ok', text, durationSeconds: null }
+    // OpenRouter STT's JSON response reports billing usage even without verbose_json.
+    const usage = (body as { usage?: { seconds?: unknown; cost?: unknown } }).usage
+    const rawDuration = usage?.seconds ?? (body as { duration?: unknown }).duration
+    const durationSeconds = safeReportedDuration(rawDuration)
+    return {
+      kind: 'ok',
+      text,
+      durationSeconds,
+      reportedCostUsd: safeReportedUsd(usage?.cost),
+    }
   }
 
   async lookupGeneration(generationId: string, apiKey: string): Promise<GenerationLookup> {

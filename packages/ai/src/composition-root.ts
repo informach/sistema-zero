@@ -105,7 +105,6 @@ export function createApplication(
   const app = createServer({
     logger,
     internalToken: env.INTERNAL_API_TOKEN,
-    requireStaff: env.REQUIRE_STAFF,
     maxBodyBytes: env.MAX_REQUEST_BODY_BYTES,
     engine,
     admin,

@@ -368,10 +368,17 @@ export class ActivityAttemptService {
   }
 
   async get(input: ActivityLearnerInput, attemptId: string): Promise<ActivityPlayerView> {
+    return (await this.readAuthorized(input, attemptId)).view
+  }
+
+  /** Same original Study/access window for consumers that must persist after the read. */
+  async readAuthorized(input: ActivityLearnerInput, attemptId: string) {
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
-    return this.view(learner, attempt)
+    const view = await this.view(learner, attempt)
+    learner.assertCurrent()
+    return { learner, view }
   }
 
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────

@@ -3,11 +3,12 @@
 ## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
 
 `activity-attempts/measurements.ts` (exportado em `@sistemazero/core/activity-attempts`):
-`ActivityMeasurementsCommandSchema` (`{items}`, 1 a 60; rodada `{stepId, correct, firstTry}`, com
-`firstTry` só junto de `correct`; tempo `{stepId, seconds}` de 1 a 1800), o recibo `{recorded}` e o
+`ActivityMeasurementsCommandSchema` (`{items}`, 1 a 60; rodada `{stepId, afterCompletion, correct, firstTry}`, com
+`firstTry` só junto de `correct`; tempo `{stepId, afterCompletion, seconds}` de 1 a 1800), o recibo `{recorded}` e o
 relatório da equipe (`ActivityMeasurementReportSchema`: `since` + linhas por revisão, variante,
 etapa e "depois de concluir", com `days` = dias com registro, nunca crianças). Sem perfil em
-nenhum dos contratos. Perguntas fora do jogo e comparação justa ainda não têm contrato (dependem
+nenhum dos contratos. `afterCompletion` é obrigatório e declara a fase observada na coleta,
+não o estado na entrega atrasada nem prova de aprendizagem. Perguntas fora do jogo e comparação justa ainda não têm contrato (dependem
 do conteúdo piloto). Teste: `tests/activity-measurements-contract.test.ts`.
 
 ## `activity-library`: frases do Contar (Jogo de Treino, Etapa 3, 05/12/2026)

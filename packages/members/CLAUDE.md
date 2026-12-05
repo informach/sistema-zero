@@ -18,6 +18,24 @@ measurements.ts` (`measurementCounters`) e `DrizzleActivityMeasurementRepository
 - Testes: `tests/unit/activity-measurements.test.ts` e `tests/db/activity-measurements.test.ts`
   (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodado num Postgres 16 local em 05/12/2026).
 
+### Correção coordenada da medição (05/12)
+
+`ActivityAttemptService.readAuthorized` reutiliza a leitura literal do player e entrega
+cap nominal + view apenas a consumidores internos. `get` continua devolvendo só view.
+`record` leva a mesma cap ao INSERT: `withLearningStorageWrite`, locks de publicação,
+sessão compartilhada/tentativa, ownership, prazo original, restrições imediatas e guarda
+DB antes do commit. Nenhum HTTP sob lock. Falha na gravação não expõe query privada.
+A fase vem de cada item; true exige tentativa concluída e false admite lote anterior
+atrasado. O contador anônimo não decide acesso, conclusão, XP ou certificado.
+
+SUM dos90dias é texto PostgreSQL decodificado em inteiro seguro não negativo, validado
+pelo contrato; não usar castint32, clamp ou zero em erro. `timeReports` conta fatias,
+não visitas. A tela usa o tempo total visível. Não existe dedupe por criança/batch novo,
+nem retentativa automática; a telemetria é declarada/best effort.0259 permanece intacta.
+PG6/27 qualifica rollback antes do INSERT e em trigger diferido e soma2,4bilhões;
+a fonte Auth do harness é sintética. Reutilizado lock canônico de retirada, sem nova
+prova concorrente de retirada nesta rodada. Nenhum banco/cliente de produção usado.
+
 ## Ficha da atividade no catálogo (Etapa 3, 05/12/2026)
 
 Sem migration: a ficha mora no `content` jsonb da revisão (regra no Core, `activity-library/record.ts`).

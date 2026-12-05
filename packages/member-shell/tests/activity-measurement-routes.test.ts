@@ -55,8 +55,8 @@ function routesWith(user: SessionUser | null, reply: { status: number; body: unk
 }
 
 const items = [
-  { kind: 'round', stepId, correct: true, firstTry: true },
-  { kind: 'time', stepId, seconds: 30 },
+  { kind: 'round', afterCompletion: false, stepId, correct: true, firstTry: true },
+  { kind: 'time', afterCompletion: false, stepId, seconds: 30 },
 ]
 
 describe('medição agregada do Jogo de Treino no BFF', () => {
@@ -77,9 +77,11 @@ describe('medição agregada do Jogo de Treino no BFF', () => {
   test('corpo fora do contrato não chega ao Members', async () => {
     for (const body of [
       { items: [] },
-      { items: [{ kind: 'time', stepId, seconds: 4000 }] },
+      { items: [{ kind: 'time', afterCompletion: false, stepId, seconds: 4000 }] },
       { items, profileId: randomUUID() },
-      { items: [{ kind: 'round', stepId, correct: false, firstTry: true }] },
+      {
+        items: [{ kind: 'round', afterCompletion: false, stepId, correct: false, firstTry: true }],
+      },
     ]) {
       const { calls, post } = routesWith(student(), { status: 200, body: { recorded: 1 } })
       const response = await post(body)

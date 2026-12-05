@@ -226,6 +226,125 @@ test('missing audio duration never turns compressed-byte estimation into a confi
   expect(ledger.calls[0]?.estimateMicroUsd).toBeGreaterThan(0)
 })
 
+test('reported audio cost confirms exact safe micros without duration or a local price', async () => {
+  for (const reportedCostUsd of [0, 0.0123451, 1001.000001]) {
+    const env = baseEnv({ defaultOrder: ['openrouter'] })
+    env.slugs.voice = ['vendor/qa-transcribe-no-price']
+    const gateway = new FakeGateway(
+      {},
+      {
+        'openrouter:vendor/qa-transcribe-no-price': () => ({
+          kind: 'ok',
+          text: 'QA',
+          durationSeconds: null,
+          reportedCostUsd,
+        }),
+      },
+    )
+    const { engine, ledger } = makeEngine({ gateway, env })
+    const result = await engine.transcribe(
+      aiTranscribeRequestSchema.parse({
+        audioBase64: Buffer.from('qa audio').toString('base64'),
+        format: 'webm',
+      }),
+      'member-shell',
+    )
+    const micros = Math.ceil(reportedCostUsd * 1_000_000)
+    expect(result.ok).toBe(true)
+    expect(result.ok && result.costUsd).toBe(micros / 1_000_000)
+    expect(result.attempts.at(-1)).toMatchObject({ certainty: 'confirmed', estimated: false })
+    expect(ledger.calls[0]?.settle).toMatchObject({
+      status: 'confirmed',
+      actualMicroUsd: micros,
+      estimated: false,
+    })
+  }
+})
+
+test('reported audio cost takes priority over the duration estimate without treating invalid cost as factual', async () => {
+  for (const reportedCostUsd of [
+    0.02,
+    null,
+    undefined,
+    -1,
+    NaN,
+    Infinity,
+    Number.MAX_SAFE_INTEGER,
+  ]) {
+    const env = baseEnv({ defaultOrder: ['openai'] })
+    env.slugs.voice = ['openai/gpt-4o-mini-transcribe']
+    const gateway = new FakeGateway(
+      {},
+      {
+        'openai:gpt-4o-mini-transcribe': () => ({
+          kind: 'ok',
+          text: 'QA',
+          durationSeconds: 60,
+          ...(reportedCostUsd === undefined ? {} : { reportedCostUsd }),
+        }),
+      },
+    )
+    const { engine, ledger } = makeEngine({ gateway, env })
+    const result = await engine.transcribe(
+      aiTranscribeRequestSchema.parse({
+        audioBase64: Buffer.from('qa audio').toString('base64'),
+        format: 'webm',
+      }),
+      'member-shell',
+    )
+    const factual = reportedCostUsd === 0.02
+    expect(result.ok).toBe(true)
+    expect(result.ok && result.costUsd).toBe(factual ? 0.02 : 0.003)
+    expect(ledger.calls[0]?.settle).toMatchObject({
+      status: 'confirmed',
+      actualMicroUsd: factual ? 20000 : 3000,
+      estimated: !factual,
+    })
+  }
+})
+
+test('invalid audio duration or overflowing estimates preserve transcription and the uncertain reservation', async () => {
+  for (const durationSeconds of [-1, NaN, Infinity, Number.MAX_SAFE_INTEGER, 1e308]) {
+    for (const reportedCostUsd of [null, 0.02]) {
+      const env = baseEnv({ defaultOrder: ['openai'] })
+      env.slugs.voice = ['openai/gpt-4o-mini-transcribe']
+      const gateway = new FakeGateway(
+        {},
+        {
+          'openai:gpt-4o-mini-transcribe': () => ({
+            kind: 'ok',
+            text: 'QA transcription',
+            durationSeconds,
+            reportedCostUsd,
+          }),
+        },
+      )
+      const { engine, ledger } = makeEngine({ gateway, env })
+      const result = await engine.transcribe(
+        aiTranscribeRequestSchema.parse({
+          audioBase64: Buffer.from('qa audio').toString('base64'),
+          format: 'webm',
+        }),
+        'member-shell',
+      )
+      const factual = reportedCostUsd !== null
+      expect(result.ok && result.text).toBe('QA transcription')
+      expect(result.ok && result.costUsd).toBe(factual ? 0.02 : null)
+      expect(result.attempts.at(-1)).toMatchObject({
+        certainty: factual ? 'confirmed' : 'uncertain',
+        estimated: false,
+      })
+      expect(ledger.calls[0]?.settle).toMatchObject({
+        status: factual ? 'confirmed' : 'uncertain',
+        actualMicroUsd: factual ? 20000 : null,
+        estimated: false,
+      })
+      expect(ledger.calls[0]?.estimateMicroUsd).toBeGreaterThan(0)
+      expect(gateway.audioCalls).toHaveLength(1)
+    }
+  }
+})
+
 test('JSON output schema bytes participate in the same platform reservation before dispatch', async () => {
   const env = baseEnv({
     defaultOrder: ['openai'],

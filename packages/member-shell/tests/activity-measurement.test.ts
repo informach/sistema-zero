@@ -6,6 +6,7 @@ import { createMeasurementQueue, createStepTimer } from '../src/lib/activity-mea
 const step = randomUUID()
 const round = (): ActivityMeasurement => ({
   kind: 'round',
+  afterCompletion: false,
   stepId: step,
   correct: true,
   firstTry: false,
@@ -39,15 +40,56 @@ test('falha ao mandar não lança nem volta para a fila', async () => {
 test('o relógio da etapa corta em 30 minutos e ignora menos de 1 segundo', () => {
   let now = 0
   const timer = createStepTimer(() => now)
-  timer.start(step)
+  timer.start(step, false)
   now = 999
   expect(timer.stop()).toBeNull()
-  timer.start(step)
+  timer.start(step, false)
   now += 45_400
-  expect(timer.stop()).toEqual({ kind: 'time', stepId: step, seconds: 45 })
-  timer.start(step)
+  expect(timer.stop()).toEqual({ kind: 'time', afterCompletion: false, stepId: step, seconds: 45 })
+  timer.start(step, false)
   now += 3 * 3_600_000
-  expect(timer.stop()).toEqual({ kind: 'time', stepId: step, seconds: 1800 })
+  expect(timer.stop()).toEqual({
+    kind: 'time',
+    afterCompletion: false,
+    stepId: step,
+    seconds: 1800,
+  })
   expect(timer.stop()).toBeNull()
   expect(timer.stepId).toBeNull()
+})
+
+test('fatias visíveis saem sem encerrar a etapa, preservando frações e a fase da coleta', () => {
+  let now = 0
+  const timer = createStepTimer(() => now)
+  timer.start(step, false)
+  now = 10_450
+  expect(timer.sample()).toEqual({
+    kind: 'time',
+    stepId: step,
+    afterCompletion: false,
+    seconds: 10,
+  })
+  expect(timer.stepId).toBe(step)
+  now = 20_999
+  expect(timer.sample()).toEqual({
+    kind: 'time',
+    stepId: step,
+    afterCompletion: false,
+    seconds: 10,
+  })
+  now = 21_001
+  expect(timer.stop()).toEqual({ kind: 'time', stepId: step, afterCompletion: false, seconds: 1 })
+  timer.start(step, true)
+  now += 1000
+  expect(timer.stop()).toEqual({ kind: 'time', stepId: step, afterCompletion: true, seconds: 1 })
+})
+
+test('retrocesso do relógio fecha o período em vez de recuperar tempo fictício', () => {
+  let now = 10
+  const timer = createStepTimer(() => now)
+  timer.start(step, false)
+  now = 9
+  expect(timer.sample()).toBeNull()
+  now = 10000
+  expect(timer.stop()).toBeNull()
 })

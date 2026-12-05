@@ -113,3 +113,10 @@ para essa fonte nominal; consumidor ai só alcança own-regular-session. Não
 substituir por permissões antigas das claims. A implantação do serviço e a
 migração dos consumidores continuam fases separadas, sem fornecedor real
 qualificado nesta revisão.
+
+
+STT: OpenRouter pode retornar usage.seconds e usage.cost no JSON normal. Adaptador
+valida ambos sem inventar duração dos bytes; custo factual válido (inclusive0)
+prevalece no motor com estimated=false. Fallback duração×preço é estimated=true;
+duração inválida/overflow mantém texto e custo incerto. Dados de fornecedor sempre
+simulados nos testes; sem afirmar qualificação por uma chamada real de API.

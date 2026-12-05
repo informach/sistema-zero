@@ -19,7 +19,6 @@ function server(failure: 'deny' | 'unavailable') {
   return createServer({
     logger: silentLogger,
     internalToken: headers['x-internal-token'],
-    requireStaff: true,
     maxBodyBytes: 1024 * 1024,
     readiness: async () => ({ ready: true, checks: {} }),
     engine,

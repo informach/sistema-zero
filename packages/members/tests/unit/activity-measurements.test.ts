@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { ActivityMeasurementService } from '../../src/application/activity-attempts/activity-measurement.service'
+import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
 import {
   type ActivityMeasurementCounter,
   measurementCounters,
@@ -11,7 +13,7 @@ import type { ActivityMeasurementRepository } from '../../src/domain/ports/activ
 const build = randomUUID()
 const play = randomUUID()
 
-function view(state: 'active' | 'completed' = 'active'): ActivityPlayerView {
+function view(state: 'in_progress' | 'completed' = 'in_progress'): ActivityPlayerView {
   return {
     attempt: {
       id: randomUUID(),
@@ -41,11 +43,11 @@ describe('measurementCounters', () => {
       view(),
       {
         items: [
-          { kind: 'round', stepId: play, correct: true, firstTry: true },
-          { kind: 'round', stepId: play, correct: true, firstTry: false },
-          { kind: 'round', stepId: play, correct: false, firstTry: false },
-          { kind: 'time', stepId: play, seconds: 40 },
-          { kind: 'time', stepId: build, seconds: 120 },
+          { kind: 'round', afterCompletion: false, stepId: play, correct: true, firstTry: true },
+          { kind: 'round', afterCompletion: false, stepId: play, correct: true, firstTry: false },
+          { kind: 'round', afterCompletion: false, stepId: play, correct: false, firstTry: false },
+          { kind: 'time', afterCompletion: false, stepId: play, seconds: 40 },
+          { kind: 'time', afterCompletion: false, stepId: build, seconds: 120 },
         ],
       },
       NOW,
@@ -70,24 +72,75 @@ describe('measurementCounters', () => {
   test('depois de concluir marca a linha', () => {
     const [row] = measurementCounters(
       view('completed'),
-      { items: [{ kind: 'round', stepId: play, correct: true, firstTry: true }] },
+      {
+        items: [
+          { kind: 'round', afterCompletion: true, stepId: play, correct: true, firstTry: true },
+        ],
+      },
       NOW,
     )
     expect(row?.afterCompletion).toBe(true)
+  })
+
+  test('lote coletado antes de concluir não vira retorno ao jogo por chegar atrasado', () => {
+    const command = {
+      items: [
+        {
+          kind: 'round' as const,
+          stepId: play,
+          correct: true,
+          firstTry: false,
+          afterCompletion: false,
+        },
+      ],
+    }
+    const [row] = measurementCounters(view('completed'), command, NOW)
+    expect(row?.afterCompletion).toBe(false)
+  })
+
+  test('fases distintas não se misturam e conclusão inexistente não é aceita', () => {
+    const round = { kind: 'round' as const, stepId: play, correct: true, firstTry: false }
+    const counters = measurementCounters(
+      view('completed'),
+      {
+        items: [
+          { ...round, afterCompletion: false },
+          { ...round, afterCompletion: true },
+        ],
+      },
+      NOW,
+    )
+    expect(counters.map((row) => [row.afterCompletion, row.rounds])).toEqual([
+      [false, 1],
+      [true, 1],
+    ])
+    expect(() =>
+      measurementCounters(view(), { items: [{ ...round, afterCompletion: true }] }, NOW),
+    ).toThrow('Esta atividade ainda não foi concluída.')
   })
 
   test('recusa rodada fora da etapa de jogar e etapa de outra atividade', () => {
     expect(() =>
       measurementCounters(
         view(),
-        { items: [{ kind: 'round', stepId: build, correct: true, firstTry: false }] },
+        {
+          items: [
+            {
+              kind: 'round',
+              afterCompletion: false,
+              stepId: build,
+              correct: true,
+              firstTry: false,
+            },
+          ],
+        },
         NOW,
       ),
     ).toThrow('Rodada só se conta na etapa de jogar.')
     expect(() =>
       measurementCounters(
         view(),
-        { items: [{ kind: 'time', stepId: randomUUID(), seconds: 3 }] },
+        { items: [{ kind: 'time', afterCompletion: false, stepId: randomUUID(), seconds: 3 }] },
         NOW,
       ),
     ).toThrow('Esta etapa não é desta atividade.')
@@ -95,17 +148,49 @@ describe('measurementCounters', () => {
 })
 
 describe('ActivityMeasurementService', () => {
-  function service(current = view()) {
+  async function service(current = view()) {
+    // Synthetic Auth frame + real nominal capture. This unit does not qualify real Auth/SQL.
+    const profileId = randomUUID(),
+      accountId = randomUUID(),
+      sessionId = randomUUID()
+    const learner = await CurrentActivityLearner.capture(
+      {
+        resolve: async () =>
+          LearningStorageContextSchema.parse({
+            kind: 'learner_profile',
+            scope: {
+              state: 'resolved',
+              actor: { userId: accountId, profileId, sessionId },
+              verifiedActor: {
+                kind: 'learner',
+                actorId: accountId,
+                sessionId,
+                familyId: randomUUID(),
+                effectiveProfileId: profileId,
+                supportCaseId: null,
+                authorizationVersion: 1,
+              },
+              identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: accountId },
+              authorizationVersion: 1,
+              checkedAt: NOW.toISOString(),
+              validUntil: new Date(NOW.getTime() + 2000).toISOString(),
+            },
+          }),
+      },
+      profileId,
+      new Date(NOW.getTime() + 60000).toISOString(),
+      () => NOW,
+    )
     const added: ActivityMeasurementCounter[][] = []
     const repository: ActivityMeasurementRepository = {
-      add: async (counters) => {
+      add: async (_current, counters) => {
         added.push([...counters])
       },
       report: async () => [],
     }
     const input = { subject: {}, actor: { userId: randomUUID() } } as never
     const svc = new ActivityMeasurementService({
-      attempts: { get: async () => current },
+      attempts: { readAuthorized: async () => ({ learner, view: current }) },
       repository,
       clock: () => NOW,
     })
@@ -113,21 +198,35 @@ describe('ActivityMeasurementService', () => {
   }
 
   test('grava pela tentativa autorizada e devolve quantos itens entraram', async () => {
-    const { svc, added, input } = service()
+    const { svc, added, input } = await service()
     const receipt = await svc.record(input, randomUUID(), {
-      items: [{ kind: 'time', stepId: build, seconds: 10 }],
+      items: [{ kind: 'time', afterCompletion: false, stepId: build, seconds: 10 }],
     })
     expect(receipt).toEqual({ recorded: 1 })
     expect(added.length).toBe(1)
   })
 
   test('pedido fora do contrato não chega à tentativa', async () => {
-    const { svc, added, input } = service()
+    const { svc, added, input } = await service()
     for (const body of [
       { items: [] },
-      { items: [{ kind: 'round', stepId: play, correct: false, firstTry: true }] },
-      { items: [{ kind: 'time', stepId: build, seconds: 0 }] },
-      { items: [{ kind: 'time', stepId: build, seconds: 10, profileId: randomUUID() }] },
+      {
+        items: [
+          { kind: 'round', afterCompletion: false, stepId: play, correct: false, firstTry: true },
+        ],
+      },
+      { items: [{ kind: 'time', afterCompletion: false, stepId: build, seconds: 0 }] },
+      {
+        items: [
+          {
+            kind: 'time',
+            afterCompletion: false,
+            stepId: build,
+            seconds: 10,
+            profileId: randomUUID(),
+          },
+        ],
+      },
     ]) {
       const error = await svc.record(input, randomUUID(), body).then(
         () => null,
@@ -139,7 +238,7 @@ describe('ActivityMeasurementService', () => {
   })
 
   test('o relatório olha os últimos 90 dias de São Paulo', async () => {
-    const { svc } = service()
+    const { svc } = await service()
     const report = await svc.report('a0000000-0000-4000-8000-000000000001')
     expect(report.since).toBe('2026-09-06')
     expect(report.rows).toEqual([])

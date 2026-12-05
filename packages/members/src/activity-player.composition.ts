@@ -163,7 +163,7 @@ export function createActivityPlayer(input: {
         attempts,
         measurements: new ActivityMeasurementService({
           attempts,
-          repository: new DrizzleActivityMeasurementRepository(input.db),
+          repository: new DrizzleActivityMeasurementRepository(input.db, library, input.clock),
           clock: input.clock,
         }),
         reader: input.reader,

@@ -37,7 +37,6 @@ export function measurementCounters(
   const workspaces = new Map(view.content.steps.map((step) => [step.id, step.workspace.kind]))
   const stages = new Map(view.steps.map((step) => [step.stepId, step.stage]))
   const day = localDateSaoPaulo(now)
-  const afterCompletion = view.attempt.state === 'completed'
   const byStep = new Map<string, ActivityMeasurementCounter>()
   for (const item of command.items) {
     const stage = stages.get(item.stepId)
@@ -45,14 +44,17 @@ export function measurementCounters(
     if (!stage || !workspace) throw new ValidationError('Esta etapa não é desta atividade.')
     if (item.kind === 'round' && workspace !== 'playtest')
       throw new ValidationError('Rodada só se conta na etapa de jogar.')
-    const current = byStep.get(item.stepId) ?? {
+    if (item.afterCompletion && view.attempt.state !== 'completed')
+      throw new ValidationError('Esta atividade ainda não foi concluída.')
+    const key = `${item.stepId}:${item.afterCompletion}`
+    const current = byStep.get(key) ?? {
       activityId: view.attempt.activityId,
       revisionId: view.attempt.revisionId,
       variantId: view.attempt.variantId,
       stepId: item.stepId,
       stage,
       day,
-      afterCompletion,
+      afterCompletion: item.afterCompletion,
       rounds: 0,
       correctRounds: 0,
       firstTryRounds: 0,
@@ -60,7 +62,7 @@ export function measurementCounters(
       timeReports: 0,
     }
     byStep.set(
-      item.stepId,
+      key,
       item.kind === 'round'
         ? {
             ...current,

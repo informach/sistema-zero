@@ -50,7 +50,7 @@ entra nos usos em que você colocar um modelo dela.
   - um traço (`-`) = não usar aquele fornecedor naquele uso;
   - dois modelos separados por vírgula = o segundo é a reserva dentro do mesmo fornecedor.
 
-  A linha mostra a fila que está valendo.
+  A linha mostra a fila salva, filtrada por fornecedor ligado e com chave. Pausas, preços e teto são conferidos no pedido; a fila salva não é promessa de disponibilidade imediata.
 - **Preços:** a OpenAI e a Claude não informam quanto custou cada chamada. O gasto, o teto e os
   créditos das famílias saem dessa tabela, em dólares por milhão de tokens. Quando o fornecedor
   mudar o preço, corrija aqui. Um modelo direto sem preço não é usado no Zappy nem no montador,
@@ -97,3 +97,9 @@ estimável bloqueia novas reservas com teto finito até a resolução factual. U
 própria da família não contorna a conferência do serviço. Áudio sem duração pode ser
 entregue com custo ainda incerto; o sistema não transforma tamanho do arquivo em custo
 confirmado. Uma nova requisição é uma nova chamada; não há deduplicação por prompt.
+
+
+Na transcrição pelo OpenRouter, o custo factual válido retornado pelo fornecedor
+prevalece sobre a estimativa. Se vier só duração válida e houver preço/minuto, o
+valor é estimado. Sem informação suficiente, permanece incerto; o texto entregue
+não é perdido porque o custo ainda não pôde ser determinado.

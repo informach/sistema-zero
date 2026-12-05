@@ -521,14 +521,35 @@ export class AiEngine {
       const ms = this.now().getTime() - linkStart
 
       if (outcome.kind === 'ok') {
-        const computed =
-          price?.perMinute !== undefined && outcome.durationSeconds !== null
-            ? usdToMicro((outcome.durationSeconds / 60) * price.perMinute)
+        const reported = outcome.reportedCostUsd
+        const reportedMicro =
+          typeof reported === 'number' &&
+          Number.isFinite(reported) &&
+          reported >= 0 &&
+          Number.isSafeInteger(Math.ceil(reported * 1_000_000))
+            ? usdToMicro(reported)
             : null
+        const duration = outcome.durationSeconds
+        const estimatedUsd =
+          typeof duration === 'number' &&
+          Number.isFinite(duration) &&
+          duration >= 0 &&
+          price?.perMinute !== undefined
+            ? (duration / 60) * price.perMinute
+            : null
+        const computed =
+          reportedMicro ??
+          (estimatedUsd !== null &&
+          Number.isFinite(estimatedUsd) &&
+          estimatedUsd >= 0 &&
+          Number.isSafeInteger(Math.ceil(estimatedUsd * 1_000_000))
+            ? usdToMicro(estimatedUsd)
+            : null)
+        const estimated = reportedMicro === null && computed !== null
         await this.settle(reservation.callId, {
           status: computed === null ? 'uncertain' : 'confirmed',
           actualMicroUsd: computed,
-          estimated: computed !== null,
+          estimated,
           inputTokens: null,
           outputTokens: null,
           generationId: null,
@@ -542,7 +563,7 @@ export class AiEngine {
           reason: null,
           certainty: computed === null ? 'uncertain' : 'confirmed',
           costUsd: computed === null ? null : microToUsd(computed),
-          estimated: computed !== null,
+          estimated,
           inputTokens: null,
           outputTokens: null,
           generationId: null,

@@ -3155,3 +3155,23 @@ AI nem preservava a nova fonte no IaC. Liberou a composição corrigida, sem pul
 gates. CI b92 iniciou; SQL AI passou. Ajustes de tipo do teste, rótulo acessível e
 rodadas da biblioteca seguem na próxima publicação. O serviço AI ainda estava
 sem deployment na última conferência; etapa2 não integrada/ativada.
+
+
+### Coordenação — fechamento das correções111–112
+
+e01e6c0c9 incorporou b82114892. Gates47531884175 (5 grupos tipos),47531884225
+(12 SQL) e47531884274 (2 interfaces) verdes; capturas AI1024 e player768 inspecionadas.
+CI global47531884326 ainda em curso. Não declarar implantado pelo push.
+A revisão corrigiu prazo nominal até o INSERT de medição, fase por item, soma90dias
+sem int32 e rótulo honesto de tempo visível;0259/schema/journal intocados. Root repetiu
+PG6/27 no GUID descartável. Retirada usa lock canônico; sem novo teste concorrente.
+Também corrigidos custo factual STT ignorado e estimativa inválida que perdia o texto:
+Root76/306 em seis arquivos com fornecedores simulados. Removidos helpers JWT-only
+sem uso da IA, mantendo a fonte atual nominal. Sem novos preços/chaves de fornecedor.
+
+Foi observado bootstrap AI externo b89899ea… iniciado15:04UTC no SHAe01e6c0c9,
+com fonte repo sem branch e sem domínio público. Fonte/configuração lidas, banco alvo
+comparado em memória ao Members staging. A coordenação não o iniciou nem dá aceite
+antes do CI; etapa2 dos consumidores continua ausente. Não repetir bootstrap de AI
+nem o corte privado de demos por inferência. Próxima publicação reúne111–112 e deve
+passar seus próprios gates. Produção e cobrança real continuam fora do escopo.

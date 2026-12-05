@@ -10,6 +10,9 @@
   tempo À VISTA na etapa atual e cada rodada nova que o palco entrega em `onRoundPlayed` (também
   depois de concluir). Manda a cada 10 s, ao trocar de etapa, ao esconder a aba, no `pagehide` e
   ao desmontar (`api.measure(..., {keepalive: true})`); erro some calado e não volta para a fila.
+  Cada item prende `afterCompletion` na coleta. O relógio é `performance.now`, preserva frações
+  entre fatias e não conta aba oculta. Troca da fase de conclusão assenta a fatia anterior.
+  É tempo visível registrado, não média por visita nem prova de atenção/aprendizagem.
   A demonstração do adulto não mede.
 - Testes: `tests/activity-measurement.test.ts`, `tests/activity-measurement-routes.test.ts` e, no
   Kids, o caso "as rodadas do jogo entram na medição agregada" de `activity-player.test.tsx`.

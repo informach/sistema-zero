@@ -23,7 +23,6 @@ function app() {
   const server = createServer({
     logger: silentLogger,
     internalToken: TOKEN,
-    requireStaff: true,
     maxBodyBytes: 1024 * 1024,
     readiness: async () => ({ ready: true, checks: {} }),
     engine,

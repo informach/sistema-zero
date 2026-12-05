@@ -57,7 +57,13 @@ export interface ProviderTranscribeCall {
 }
 
 export type ProviderTranscribeOutcome =
-  | { kind: 'ok'; text: string; durationSeconds: number | null }
+  | {
+      kind: 'ok'
+      text: string
+      durationSeconds: number | null
+      /** Custo factual informado pelo fornecedor; ausente não significa zero. */
+      reportedCostUsd?: number | null
+    }
   | ProviderFailure
 
 export type GenerationLookup =

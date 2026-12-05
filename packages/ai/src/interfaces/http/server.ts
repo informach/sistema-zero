@@ -30,7 +30,6 @@ export type ReadinessProbe = () => Promise<{ ready: boolean; checks: Record<stri
 export interface HttpDeps {
   logger: Logger
   internalToken: string
-  requireStaff: boolean
   maxBodyBytes: number
   readiness: ReadinessProbe
   engine: AiEngine

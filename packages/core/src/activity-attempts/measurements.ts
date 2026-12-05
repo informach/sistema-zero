@@ -16,12 +16,15 @@ export const ACTIVITY_MEASUREMENT_REPORT_DAYS = 90
 const RoundMeasurementSchema = z.strictObject({
   kind: z.literal('round'),
   stepId: IdentityUuidSchema,
+  /** Fase observada na coleta; telemetria declarada, não prova de conclusão. */
+  afterCompletion: z.boolean(),
   correct: z.boolean(),
   firstTry: z.boolean(),
 })
 const TimeMeasurementSchema = z.strictObject({
   kind: z.literal('time'),
   stepId: IdentityUuidSchema,
+  afterCompletion: z.boolean(),
   seconds: z.number().int().min(1).max(ACTIVITY_MEASUREMENT_SECONDS_MAX),
 })
 export const ActivityMeasurementSchema = z.discriminatedUnion('kind', [
@@ -57,7 +60,7 @@ export const ActivityMeasurementRowSchema = z
     variantId: IdentityUuidSchema,
     stepId: IdentityUuidSchema,
     stage: z.enum(['explore', 'create', 'test', 'play', 'close']),
-    /** Jogou depois de concluir a atividade ("voltou para jogar?"). */
+    /** Fase declarada na coleta; não comprova retorno nem participação individual. */
     afterCompletion: z.boolean(),
     rounds: Count,
     correctRounds: Count,

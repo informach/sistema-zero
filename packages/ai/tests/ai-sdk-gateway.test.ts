@@ -435,7 +435,12 @@ describe('OpenRouter', () => {
       keywords: ['Zappy'],
       signal: new AbortController().signal,
     })
-    expect(out).toEqual({ kind: 'ok', text: 'olá zappy', durationSeconds: null })
+    expect(out).toEqual({
+      kind: 'ok',
+      text: 'olá zappy',
+      durationSeconds: null,
+      reportedCostUsd: null,
+    })
     const body = seen[0]?.body as Record<string, unknown>
     expect(body).toEqual({
       model: 'openai/gpt-transcribe',
@@ -594,4 +599,57 @@ test('deep uninspected JSON schema never claims strict compatibility', async () 
     (seen[0]?.body as { response_format: { json_schema: { strict: boolean } } }).response_format
       .json_schema.strict,
   ).toBe(false)
+})
+
+test('OpenRouter audio preserves documented usage.seconds and factual usage.cost', async () => {
+  for (const cost of [0, 0.000508, 1000.000001]) {
+    const { impl } = fakeFetch(() => json({ text: 'QA', usage: { seconds: 9.2, cost } }))
+    const result = await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe({
+      provider: 'openrouter',
+      model: 'openai/gpt-transcribe',
+      apiKey: 'synthetic',
+      audio: new Uint8Array([1, 2, 3]),
+      format: 'webm',
+      language: 'pt',
+      signal: new AbortController().signal,
+    })
+    expect(result).toMatchObject({
+      kind: 'ok',
+      text: 'QA',
+      durationSeconds: 9.2,
+      reportedCostUsd: cost,
+    })
+  }
+})
+
+test('OpenRouter audio never invents usage from invalid values or compressed bytes', async () => {
+  for (const value of [null, -1, '9.2', 1e30]) {
+    const { impl } = fakeFetch(() => json({ text: 'QA', usage: { seconds: value, cost: value } }))
+    const result = await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe({
+      provider: 'openrouter',
+      model: 'openai/gpt-transcribe',
+      apiKey: 'synthetic',
+      audio: new Uint8Array(16000),
+      format: 'webm',
+      language: 'pt',
+      signal: new AbortController().signal,
+    })
+    expect(result).toMatchObject({ kind: 'ok', durationSeconds: null, reportedCostUsd: null })
+  }
+})
+
+test('direct audio discards invalid provider duration while retaining the transcript', async () => {
+  for (const duration of [-1, 1e30]) {
+    const { impl } = fakeFetch(() => json({ text: 'QA', duration }))
+    const result = await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe({
+      provider: 'openai',
+      model: 'gpt-4o-mini-transcribe',
+      apiKey: 'synthetic',
+      audio: new Uint8Array([1, 2, 3]),
+      format: 'webm',
+      language: 'pt',
+      signal: new AbortController().signal,
+    })
+    expect(result).toMatchObject({ kind: 'ok', text: 'QA', durationSeconds: null })
+  }
 })

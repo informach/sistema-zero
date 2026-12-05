@@ -293,7 +293,7 @@ try {
     .getByRole('button', { name: 'Subir Claude (Anthropic)' })
     .click()
   await page.getByLabel('Como Pensa escolhe o fornecedor').selectOption('custom')
-  const pensa = page.locator('div.rounded-lg.border.p-3', { hasText: 'Fila em uso' }).nth(3)
+  const pensa = page.locator('div.rounded-lg.border.p-3', { hasText: 'Fila salva' }).nth(3)
   await pensa
     .getByLabel('Modelo Claude (Anthropic) para Pensa', { exact: true })
     .fill('claude-haiku-4-5')

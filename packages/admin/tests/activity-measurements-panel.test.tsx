@@ -5,7 +5,7 @@ if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
-const { MeasurementsPanel, measurementLabels, averageVisit } = await import(
+const { MeasurementsPanel, measurementLabels, recordedVisibleTime } = await import(
   '../src/app/admin/bibliotecas/measurements-panel'
 )
 
@@ -18,10 +18,10 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-test('o tempo médio da etapa sai em minutos e segundos', () => {
-  expect(averageVisit({ seconds: 0, timeReports: 0 })).toBe('—')
-  expect(averageVisit({ seconds: 90, timeReports: 2 })).toBe('45 s')
-  expect(averageVisit({ seconds: 250, timeReports: 2 })).toBe('2 min 5 s')
+test('o tempo visível somado sai em minutos e segundos', () => {
+  expect(recordedVisibleTime({ seconds: 0, timeReports: 0 })).toBe('—')
+  expect(recordedVisibleTime({ seconds: 90, timeReports: 2 })).toBe('1 min 30 s')
+  expect(recordedVisibleTime({ seconds: 250, timeReports: 2 })).toBe('4 min 10 s')
 })
 
 test('o painel mostra a soma por etapa com os nomes do rascunho, sem perfil', async () => {
@@ -76,7 +76,7 @@ test('o painel mostra a soma por etapa com os nomes do rascunho, sem perfil', as
       '8',
       '75%',
       '25%',
-      '1 min 0 s',
+      '4 min 0 s',
       '3',
     ])
   } finally {

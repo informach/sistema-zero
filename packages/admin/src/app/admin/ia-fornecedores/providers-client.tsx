@@ -258,7 +258,7 @@ function UseRow({
         <div>
           <p className="font-medium">{AI_USE_LABELS[use]}</p>
           <p className="text-muted-foreground text-xs">
-            Fila em uso: {chain.length ? chain.join(' → ') : 'nenhum fornecedor disponível'}
+            Fila salva: {chain.length ? chain.join(' → ') : 'nenhum fornecedor habilitado'}
           </p>
         </div>
         <Select
@@ -708,7 +708,9 @@ export function AiProvidersClient() {
             <CardHeader>
               <CardTitle>Por uso</CardTitle>
               <p className="text-muted-foreground text-sm">
-                Cada uso segue a ordem padrão, ou tem a sua ordem e os seus modelos.
+                Cada uso segue a ordem padrão, ou tem a sua ordem e os seus modelos. A fila salva
+                mostra fornecedores habilitados com chave; pausas, preços e teto são conferidos a
+                cada pedido.
               </p>
             </CardHeader>
             <CardContent className="space-y-3">

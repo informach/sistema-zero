@@ -5,9 +5,11 @@
 `MeasurementsPanel` (`app/admin/bibliotecas/measurements-panel.tsx`), embaixo das revisões no
 `draft-workspace.tsx` quando há revisão publicada: lê `GET /api/activity-library/activities/
 :activityId/measurements` (`getActivityMeasurements` em `server/activity-library.ts`) e mostra por
-revisão, variante, etapa e "Fazendo/Depois de concluir": rodadas, acertos, de primeira, tempo médio
-na etapa e dias com registro. Nomes de variante e etapa vêm do rascunho (`measurementLabels`); etapa
+revisão, variante, etapa e "Fazendo/Depois de concluir": rodadas, acertos, de primeira, tempo visível
+registrado e dias com registro. Nomes de variante e etapa vêm do rascunho (`measurementLabels`); etapa
 que mudou de id numa revisão antiga aparece como "Etapa de outra versão". Sem perfil na tela.
+Fatias de tempo não são visitas; não calcular média por passagem ou criança. A fase é
+observada na coleta do player, sem inferir eficácia.
 Teste: `tests/activity-measurements-panel.test.tsx`.
 
 ## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)

@@ -37,24 +37,35 @@ export function createMeasurementQueue(send: MeasurementSend) {
 }
 
 /**
- * Tempo à vista numa etapa. `stop` devolve a fatia (segundos inteiros, de 1 até 30 minutos; o
- * resto é cortado: aba esquecida aberta não vira hora de estudo) ou `null`.
+ * Tempo visível numa etapa, pelo relógio monotônico do chamador. Cada fatia tem de 1 a 1800
+ * segundos; várias fatias podem somar mais tempo. Não mede atenção nem comprova estudo.
  */
 export function createStepTimer(now: () => number) {
-  let running: { stepId: string; since: number } | null = null
-  return {
-    start(stepId: string) {
-      running = { stepId, since: now() }
-    },
-    stop(): ActivityMeasurement | null {
-      const slice = running
+  let running: { stepId: string; afterCompletion: boolean; since: number } | null = null
+  const take = (stop: boolean): ActivityMeasurement | null => {
+    const slice = running
+    if (!slice) return null
+    const at = now()
+    if (!Number.isFinite(at) || at < slice.since) {
       running = null
-      if (!slice) return null
-      const seconds = Math.min(
-        ACTIVITY_MEASUREMENT_SECONDS_MAX,
-        Math.floor((now() - slice.since) / 1000),
-      )
-      return seconds >= 1 ? { kind: 'time', stepId: slice.stepId, seconds } : null
+      return null
+    }
+    const elapsed = at - slice.since
+    const seconds = Math.min(ACTIVITY_MEASUREMENT_SECONDS_MAX, Math.floor(elapsed / 1000))
+    if (stop) running = null
+    else if (seconds > 0) running = { ...slice, since: at - (elapsed % 1000) }
+    return seconds >= 1
+      ? { kind: 'time', stepId: slice.stepId, afterCompletion: slice.afterCompletion, seconds }
+      : null
+  }
+  return {
+    start(stepId: string, afterCompletion: boolean) {
+      running = { stepId, afterCompletion, since: now() }
+    },
+    /** A bounded visible slice, preserving fractional seconds for the next sample. */
+    sample: () => take(false),
+    stop(): ActivityMeasurement | null {
+      return take(true)
     },
     get stepId() {
       return running?.stepId ?? null
