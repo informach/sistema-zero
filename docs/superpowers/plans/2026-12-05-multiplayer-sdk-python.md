@@ -75,3 +75,14 @@ A fundação do dono do interpretador, a pausa limitada, o despachante ocioso e 
 A validação canônica da fonte `f17af97df` foi iniciada em `47488215995` com o deploy desabilitado pelo próprio guard da branch. Os dois commits posteriores de referências Turtle ainda exigem cobertura na validação canônica final.
 
 - [x] Trava didática de movimento local para referências Turtle com vínculo confirmado: geração oficial, 67 casos CPython diretos e 78 testes Bun em `47490087557`, tipos Core/Estúdio e checks oficiais aprovados. Ver `docs/qa/multiplayer/MP-30-turtle-movimento-20261205.md`. A trava não substitui a adoção real nem a autoridade do servidor; o controlador continua sem instalação.
+
+### Composição nativa Turtle: ordem de implementação
+
+1. O controlador recolhe a identidade e os itens reais, descarrega as operações pendentes pelo transporte gráfico existente e só depois pede a adoção. O renderizador recusa uma cena ainda pendente. O SDK escolhe a entidade pela regra aprovada e pela participação atual, nunca pelo nome do objeto.
+2. A adoção é atômica: retirar os itens da pintura/captura/cliques do programa e mostrá-los na camada privada na pose confirmada. A confirmação deve chegar antes de marcar a referência Python como vinculada. Geometria continua sendo apresentação; não muda o collider do kernel.
+3. A figura adotada é uma cópia limitada dos itens efetivos, não uma figura genérica. Formas compostas e imagens mantêm seus recursos. Uma imagem recebe uma referência privada contada: fechar a tela da criança não fecha um bitmap ainda usado pela partida, e liberar o último dono o fecha uma vez. O orçamento conta recursos retidos e ativos juntos.
+4. A origem, os eixos e a escala real da tela fazem parte da transformação. O vínculo não usa o quadro de câmera de outro jogador. Atualizações de posição são aplicadas antes dos callbacks e nunca pela física local do Turtle.
+5. Itens adotados não voltam a uma camada local executável ao perder a entidade; o vínculo antigo é recusado e sua apresentação descartada. Uma execução nova recebe objetos e identidade novos. Stop, troca de documento, descarte e respostas antigas seguem o dono físico da sessão.
+6. Conectar o transporte tipado e limitado, as confirmações de vínculo, o registro por geração e o controlador real ao interpretador. Só depois ligar a instalação e qualificar Pyodide, os quatro participantes, captura, pausa/erro, rede ruim e ciclos nos três navegadores.
+
+Não adicionar um `ready()` vazio, abrir a trava da segunda extensão por um metadado ou substituir a tartaruga por um desenho sem vínculo real. A implementação do item 3 prepara a propriedade dos bitmaps, mas só será aceita como parte da adoção e de sua revisão.
