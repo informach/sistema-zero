@@ -1,5 +1,14 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  studioPythonCspOrigins,
+  withStudioPublishedProCsp,
+  withStudioPythonCsp,
+} from '@sistemazero/core/studio/runtime-csp'
+import {
+  CLASSIC_SHELL_HOST_PATH,
+  classicShellHostHeaders,
+} from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { NextConfig } from 'next'
 
 // Raiz do MONOREPO: o file tracing do standalone precisa enxergar o workspace (o member-shell e os
@@ -7,36 +16,55 @@ import type { NextConfig } from 'next'
 const monorepoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
 const isDev = process.env.NODE_ENV !== 'production'
+const pythonFrameOrigins = studioPythonCspOrigins(process.env.STUDIO_PYTHON_FRAME_ORIGINS, isDev)
 
 /**
- * CSP do app Escola (A1). O app só tem as telas da gestão e do professor: nada de aula, vídeo,
- * Estúdio ou conteúdo de autoria embutido. Por isso a régua é mais curta que a do Família: tudo da
- * própria origem, e `'unsafe-inline'` só porque o Next 16 injeta o bootstrap e os estilos inline
- * (em dev o Turbopack usa `eval`). Quando uma tela das etapas A2/A3 precisar de outra origem, ela
- * entra aqui com o motivo.
+ * CSP do app Escola. Na A1 era curta (tudo da própria origem). Desde a A4 a professora faz a aula
+ * no Escola (a Jornada do professor e as trilhas da formação), com as MESMAS peças de aula do
+ * Família: vídeo do YouTube (nocookie) e do Vimeo, áudio e imagens da autoria, o bloco interativo
+ * em `iframe srcdoc` (que herda esta CSP) e o Estúdio, o Pinta e o Molda embutidos. Por isso a régua
+ * é a da aula do Família (`familia/next.config.ts`, a `csp`), com os mesmos motivos:
+ * - `frame-src` em lista fechada (o preview do Estúdio em `blob:`, YouTube nocookie e Vimeo, mais as
+ *   origens do Python e do runtime publicado do Pro);
+ * - `https:` em imagem, fonte, mídia, estilo, script e conexão porque o documento `srcdoc` do bloco
+ *   interativo herda a CSP (a fronteira real dele é o sandbox sem `allow-same-origin`);
+ * - `data:` no script e na mídia para o preview do Estúdio e o som que o aluno envia;
+ * - `'wasm-unsafe-eval'` para o Molda (Manifold em WASM).
+ * Vale para o app inteiro: a navegação do Next conserva a CSP do primeiro documento, então a
+ * política base já precisa ter o que a aula usa. Ficam os ganhos duros: `object-src 'none'`,
+ * `base-uri` e `form-action 'self'` e `frame-ancestors 'none'`.
  */
-const csp = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-  "frame-src 'none'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "style-src 'self' 'unsafe-inline'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "connect-src 'self'",
-  "worker-src 'self' blob:",
-  ...(isDev ? [] : ['upgrade-insecure-requests']),
-].join('; ')
+const csp = withStudioPublishedProCsp(
+  withStudioPythonCsp(
+    [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data: https:",
+      "media-src 'self' blob: data: https:",
+      "style-src 'self' 'unsafe-inline' https:",
+      `script-src 'self' 'unsafe-inline' data: https: 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}`,
+      "connect-src 'self' https:",
+      "worker-src 'self' blob:",
+      ...(isDev ? [] : ['upgrade-insecure-requests']),
+    ].join('; '),
+    pythonFrameOrigins,
+  ),
+  process.env.STUDIO_PRO_RUNTIME_URL,
+  isDev,
+)
 
 const securityHeaders = [
   { key: 'Content-Security-Policy', value: csp },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  // A entrada por voz do Zappy no Estúdio da aula usa o microfone desta origem (como no Família).
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
   { key: 'Cross-Origin-Resource-Policy', value: 'same-site' },
   // A área da escola é privada: nunca indexável.
@@ -74,7 +102,20 @@ const nextConfig: NextConfig = {
     'three',
   ],
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      {
+        // Os nomes das artes do Zappy (ediSVG) incluem o hash dos próprios bytes.
+        source: '/edisvg/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      // Última regra (a chave repetida vence): só a página fixa da casca da prévia do Clássico
+      // aceita a própria origem, com a política dela, como no Família.
+      {
+        source: CLASSIC_SHELL_HOST_PATH,
+        headers: Object.entries(classicShellHostHeaders()).map(([key, value]) => ({ key, value })),
+      },
+    ]
   },
 }
 

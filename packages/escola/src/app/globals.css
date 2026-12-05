@@ -1,11 +1,31 @@
 @import "tailwindcss";
-/* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*`. A cor NÃO se repete aqui: ela nasce
-   no registro de `packages/ui/src/tokens`, e o <html> fixa `data-sz-palette="blue"`. */
-@import "@sistemazero/ui/community-kids-theme.css";
+/* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
+   member-shell, com os blocos do Estúdio, do Pinta, do Molda e as cenas. Os mesmos pares de
+   @import e @source do Família (`familia/src/app/globals.css`): sem o @import os tokens de cada
+   editor não existem, e sem o @source as utilitárias deles somem. ⚠️ Os @import ficam juntos,
+   ANTES de qualquer @source (depois de outra regra o CSS os descarta em silêncio). */
+@import "../../../studio/src/styles/studio.css";
+@import "../../../pinta/src/styles/pinta.css";
+@import "../../../molda/src/styles/molda.css";
+@import "../../../molda-cenarios/src/oficina/oficina-regras.css";
+@import "@sistemazero/ui/tool-chrome.css";
+@import "../../../member-shell/src/styles/help.css";
+@import "../../../pensa/src/styles/pensa.css";
+@import "../../../member-shell/src/styles/scene.css";
+/* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca
+   `--sz-kids-*` que o tema das aulas lê (`theme-kids.css` importa o `community-kids-theme.css`).
+   A cor NÃO se repete aqui: ela nasce no registro de `packages/ui/src/tokens`, e o <html> fixa
+   `data-sz-palette="blue"`. */
+@import "@sistemazero/ui/theme-kids.css";
 /* Os papéis de cada token da paleta no Escola (sob `data-sz-system="escola"` no <html>). */
 @import "@sistemazero/ui/system-escola.css";
 /* Componentes compartilhados (@sistemazero/ui): o scanner precisa ver as classes deles. */
 @source "../../../ui/src";
+@source "../../../member-shell/src";
+@source "../../../studio/src";
+@source "../../../pinta/src";
+@source "../../../molda/src";
+@source "../../../pensa/src";
 
 /* Sem tema escuro: os `dark:` do `@sistemazero/ui` não seguem o sistema operacional. */
 @custom-variant dark (&:is(.dark *));
@@ -225,6 +245,44 @@
     font-size: 13px;
     color: var(--sz-escola-cta);
     padding: 0 14px;
+  }
+
+  /* A barra da aula (A4): no lugar do menu, o caminho de volta para a área. Mora dentro de
+     `sz-community-chrome`, onde as regras do Escola valem também na página da aula. */
+  .escola-lessonbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 24px;
+    background: var(--sz-escola-menu);
+    color: var(--sz-escola-menu-text);
+  }
+  .escola-lessonbar-logo {
+    width: 150px;
+  }
+  .escola-lessonbar-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    color: var(--sz-escola-menu-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .escola-lessonbar-back:hover {
+    background: var(--sz-escola-menu-2);
+  }
+  .escola-lessonbar-back:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-lessonbar-me {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 14px;
   }
 
   /* Área do conteúdo */
@@ -976,6 +1034,20 @@
   }
   .escola-les .escola-grow {
     flex: 1 1 260px;
+  }
+  /* A4: o título da aula no P4 escolhe o cartão ao lado ("Fazer a aula" abre a aula). */
+  .escola-les-title {
+    display: block;
+    color: var(--sz-escola-ink);
+    text-decoration: none;
+  }
+  .escola-les-title:hover,
+  .escola-les-title[aria-current="true"] {
+    text-decoration: underline;
+  }
+  .escola-les-title:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
   }
   .escola-kid {
     background: var(--sz-escola-page);

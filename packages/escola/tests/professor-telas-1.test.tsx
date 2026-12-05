@@ -44,15 +44,18 @@ describe('A3: P1 Minhas turmas', () => {
           attentionPartial: false,
           before: {
             lessonId: data.AULA_3,
+            courseSlug: 'a-chave-do-farol',
             number: 3,
             courseTitle: 'A Chave do Farol',
             minutes: 40,
           },
           formation: {
             title: 'Mediador de criação',
+            slug: 'mediador-de-criacao',
             done: 1,
             total: 4,
             next: 'Testar com a turma',
+            nextLessonId: data.AULA_3,
           },
         }}
       />,
@@ -72,8 +75,13 @@ describe('A3: P1 Minhas turmas', () => {
     expect(
       screen.getAllByRole('link', { name: 'Ler recados' }).map((a) => a.getAttribute('href')),
     ).toEqual([`/atividades/${data.ATIVIDADE_5B}`, `/atividades/${data.ENCERRADA_5B}`])
-    expect(link('Ver a aula 3 (40 min)')).toBe(`/jornada?aula=${data.AULA_3}`)
+    // A4: a aula de antes e a formação abrem a aula no Escola, com a conta da professora.
+    expect(link('Fazer a aula 3 (40 min)')).toBe(
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+    )
     expect(has('1 de 4 aulas · próxima: "Testar com a turma"')).toBe(true)
+    expect(link('Continuar')).toBe(`/formacao/cursos/mediador-de-criacao/aulas/${data.AULA_3}`)
+    expect(link('Ver a formação')).toBe('/formacao')
     expect(
       screen.getAllByRole('link', { name: 'Começar a aula' }).map((a) => a.getAttribute('href')),
     ).toEqual([`/turmas/${data.T5A}/aula`, `/turmas/${data.T5B}/aula`])
@@ -275,6 +283,33 @@ describe('A3: P4 Jornada', () => {
     expect(has('2 de 4 aulas de Faísca')).toBe(true)
   })
 
+  test('A4: a aula feita é "Ver aula", a não feita é "Fazer a aula", e as duas abrem no Escola', () => {
+    render(
+      <JornadaView
+        data={{ journey: data.journey, lesson: data.lessonCard, use: {}, classId: null }}
+      />,
+    )
+    // Na linha da aula: as duas feitas (1 e 2) e as duas que faltam (3 e a da Ilha).
+    expect(
+      screen.getAllByRole('link', { name: 'Ver aula' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_1}`,
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_2}`,
+    ])
+    expect(
+      screen.getAllByRole('link', { name: 'Fazer a aula' }).map((a) => a.getAttribute('href')),
+    ).toEqual([
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+      `/jornada/cursos/a-ilha-do-farol/aulas/${data.AULA_ILHA}`,
+      // O cartão da aula escolhida (a 3, ainda não feita).
+      `/jornada/cursos/a-chave-do-farol/aulas/${data.AULA_3}`,
+    ])
+    // O título da aula escolhe o cartão ao lado, marcado como o atual.
+    const title = screen.getByRole('link', { name: 'A luz do farol' })
+    expect(title.getAttribute('href')).toBe(`/jornada?posto=noob&aula=${data.AULA_3}`)
+    expect(title.getAttribute('aria-current')).toBe('true')
+  })
+
   test('sem currículo publicado e sem leitura: os estados em texto', () => {
     const { unmount } = render(
       <JornadaView
@@ -287,16 +322,16 @@ describe('A3: P4 Jornada', () => {
     expect(has('A Jornada não carregou agora.')).toBe(true)
   })
 
-  test('revisão da A3: vindo de uma turma, a turma segue nos postos, no ver aula e no atribuir', () => {
+  test('revisão da A3: vindo de uma turma, a turma segue nos postos, no cartão da aula e no atribuir', () => {
     render(
       <JornadaView
         data={{ journey: data.journey, lesson: data.lessonCard, use: {}, classId: data.T5B }}
       />,
     )
     expect(link('Construtor')).toBe(`/jornada?posto=coder&turma=${data.T5B}`)
-    expect(screen.getAllByRole('link', { name: 'Ver aula' })[0]?.getAttribute('href')).toBe(
-      `/jornada?posto=noob&aula=${data.AULA_1}&turma=${data.T5B}`,
-    )
+    expect(
+      screen.getByRole('link', { name: 'O personagem ganha movimento' }).getAttribute('href'),
+    ).toBe(`/jornada?posto=noob&aula=${data.AULA_1}&turma=${data.T5B}`)
     expect(screen.getAllByRole('link', { name: 'Atribuir' })[0]?.getAttribute('href')).toBe(
       `/atividades/atribuir?aula=${data.AULA_1}&turma=${data.T5B}`,
     )

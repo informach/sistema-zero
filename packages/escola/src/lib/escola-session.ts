@@ -91,11 +91,15 @@ export type EscolaSectionGate =
 /**
  * A régua de cada página: sem sessão, o login com a área em `next` (volta para cá depois de
  * entrar); sessão recusada ou não confirmada fica na tela do layout; área de outra função volta
- * para a primeira tela do papel.
+ * para a primeira tela do papel. A4: a página dentro da área (o curso e a aula) manda o próprio
+ * endereço em `next`; o login confere de novo (`safeEscolaNext`).
  */
-export function sectionGate(access: EscolaAccess, section: EscolaSection): EscolaSectionGate {
-  if (access.state === 'anonymous')
-    return { kind: 'redirect', to: escolaLoginHref(sectionHref(section)) }
+export function sectionGate(
+  access: EscolaAccess,
+  section: EscolaSection,
+  next: string = sectionHref(section),
+): EscolaSectionGate {
+  if (access.state === 'anonymous') return { kind: 'redirect', to: escolaLoginHref(next) }
   if (access.state !== 'ok') return { kind: 'blocked' }
   if (!sectionAllowed(access.link.role, section))
     return { kind: 'redirect', to: escolaHome(access.link.role) }

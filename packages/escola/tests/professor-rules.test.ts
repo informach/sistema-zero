@@ -172,11 +172,14 @@ describe('A3: o início, a formação, os recados e as datas', () => {
   })
 
   test('a trilha em andamento vem primeiro; sem nenhuma começada, a primeira com aulas', () => {
+    // A4: com o slug e a próxima aula, para o "Continuar" abrir a aula no Escola.
     expect(t.formationFocus(data.formation)).toEqual({
       title: 'Mediador de criação',
+      slug: 'mediador-de-criacao',
       done: 1,
       total: 4,
       next: 'Perguntar em vez de resolver',
+      nextLessonId: data.formation[0]?.lessons[1]?.lessonId ?? 'fixture',
     })
     expect(t.formationFocus([])).toBeNull()
     const nada = data.formation.map((c) => ({

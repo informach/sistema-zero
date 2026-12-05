@@ -642,7 +642,19 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
     expect(declaration?.[1]).not.toContain(`'FAMILIA_URL'`)
     const production = source.slice(source.indexOf('  production: {'))
     expect(production).not.toMatch(/\bescola:/)
+    // A4: a aula da professora usa as rotas de aula do member-shell (R2, runtimes do Estúdio e voz)
+    // e, só no staging, a casca da prévia do Clássico e os exemplos grandes, como o `community`.
+    for (const key of [
+      'R2_PRIVATE_BUCKET',
+      'R2_UGC_BUCKET',
+      'STUDIO_PRO_RUNTIME_URL',
+      'STUDIO_PYTHON_RUNTIME_URL',
+      'ELEVENLABS_API_KEY',
+    ])
+      expect(declaration?.[1]).toContain(`'${key}'`)
     const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
-    expect(staging).toContain('    escola: [],')
+    expect(staging).toContain(
+      "    escola: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],",
+    )
   })
 })

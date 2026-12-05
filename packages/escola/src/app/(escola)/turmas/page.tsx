@@ -75,6 +75,7 @@ export default async function TurmasPage() {
           before: pending
             ? {
                 lessonId: pending.lessonId,
+                courseSlug: pending.courseSlug,
                 number: pending.number,
                 courseTitle: pending.courseTitle,
                 minutes: pending.minutes,

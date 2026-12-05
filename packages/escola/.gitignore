@@ -20,3 +20,7 @@ next-env.d.ts
 # misc
 .DS_Store
 *.pem
+
+# Recursos da aula (A4): copiados do member-shell no dev e no build (sync-lesson-assets).
+/public/sounds/celebracao.mp3
+/public/zappy/coin.webp

@@ -40,6 +40,7 @@ const { FormacaoView } = await import('../src/components/screens/formacao-screen
 const data = await import('./fixtures/professor-data')
 
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
+const link = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
 /** O número de um cartão de contagem pelo rótulo dele (o texto, nunca o elemento no `expect`). */
 const kpi = (cap: string) =>
   screen.getByText(cap, { selector: '.escola-cap' }).parentElement?.querySelector('.escola-kpi')
@@ -496,6 +497,36 @@ describe('A3: P9 Formação', () => {
     expect(has(/Faísca · 2 de 8 aulas/)).toBe(true)
     expect(has('Tablets na sala')).toBe(true)
     expect(screen.getByRole('button', { name: 'Baixar o certificado' })).toBeTruthy()
+  })
+
+  test('A4: "Continuar" abre a próxima aula da trilha no Escola; a trilha concluída, o curso', () => {
+    render(
+      <FormacaoView
+        data={{
+          courses: [
+            ...data.formation,
+            {
+              courseId: 'curso-novo',
+              slug: 'ensinar-a-pensar',
+              title: 'Ensinar a pensar',
+              subtitle: null,
+              description: null,
+              lessons: [{ lessonId: data.AULA_1, title: 'Planejar', completedAt: null }],
+            },
+          ],
+          meetings: [],
+          journey: null,
+          certificates: [],
+        }}
+      />,
+    )
+    const next = `/formacao/cursos/mediador-de-criacao/aulas/${data.formation[0]?.lessons[1]?.lessonId}`
+    // O cartão "Continue de onde parou" e o botão da trilha em andamento levam à mesma aula.
+    expect(
+      screen.getAllByRole('link', { name: 'Continuar' }).map((a) => a.getAttribute('href')),
+    ).toEqual([next, next])
+    expect(link('Ver a trilha')).toBe('/formacao/cursos/tablets-na-sala')
+    expect(link('Começar')).toBe(`/formacao/cursos/ensinar-a-pensar/aulas/${data.AULA_1}`)
   })
 
   test('sem trilhas publicadas e sem certificado: os textos do canvas', () => {

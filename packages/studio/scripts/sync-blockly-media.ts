@@ -31,6 +31,7 @@ const hosts = [
   'packages/studio/playground/public',
   'packages/admin/public',
   'packages/familia/public',
+  'packages/escola/public',
   'packages/community-kids/public',
 ]
 const check = process.argv.includes('--check')

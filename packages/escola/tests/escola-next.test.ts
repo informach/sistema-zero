@@ -59,4 +59,20 @@ describe('o destino depois de entrar (next)', () => {
       kind: 'blocked',
     })
   })
+
+  test('A4: o curso e a aula mandam o próprio endereço; o que não é do Escola cai na raiz', () => {
+    const anonymous: EscolaAccess = { state: 'anonymous' }
+    const aula = '/formacao/cursos/mediador-de-criacao/aulas/aaaaaaaa-aaaa-4aaa-8aaa-000000000001'
+    expect(sectionGate(anonymous, 'formacao', aula)).toEqual({
+      kind: 'redirect',
+      to: `/login?next=${encodeURIComponent(aula)}`,
+    })
+    expect(safeEscolaNext('/jornada/cursos/a-chave-do-farol')).toBe(
+      '/jornada/cursos/a-chave-do-farol',
+    )
+    expect(sectionGate(anonymous, 'jornada', '//exemplo.com/jornada')).toEqual({
+      kind: 'redirect',
+      to: '/login',
+    })
+  })
 })

@@ -1,11 +1,14 @@
 import type { SchoolJourneyView, SchoolLessonCardView } from '@sistemazero/core/institutions'
+import { escolaLessonHref } from '@/lib/escola-course'
 import { journeyCourseTitle, lessonLine, stageProgress } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, Line, PageHead, ProgressBar } from '../escola-ui'
 
 /**
  * P4 Jornada: a Jornada do Criador, posto por posto, pelo currículo publicado (os nomes de lá). Em
  * cada aula, o que a própria conta já fez (a Jornada do professor), o que as turmas fazem com ela e
- * "Atribuir". O cartão ao lado mostra a aula escolhida: tempo, BNCC e se conclui no tablet da escola.
+ * "Atribuir". O cartão ao lado mostra a aula escolhida (pelo título): tempo, BNCC e se conclui no
+ * tablet da escola. A4: "Fazer a aula" (ainda não feita) e "Ver aula" (feita) abrem a aula no Escola,
+ * com a conta da professora (`/jornada/cursos/<curso>/aulas/<aula>`).
  */
 export interface JornadaData {
   /** `null` quando a Jornada não carregou. */
@@ -113,18 +116,23 @@ export function JornadaView({ data }: { data: JornadaData }) {
                           {lesson.number}
                         </span>
                         <div className="escola-grow">
-                          <p className="escola-b">{lesson.title}</p>
+                          <a
+                            className="escola-b escola-les-title"
+                            href={href(lesson.lessonId)}
+                            aria-current={
+                              data.lesson?.lessonId === lesson.lessonId ? 'true' : undefined
+                            }
+                          >
+                            {lesson.title}
+                          </a>
                           <p className="escola-sm escola-sub">{lessonLine(lesson, use)}</p>
                         </div>
                         <a
                           className="escola-btn2"
                           data-size="sm"
-                          href={href(lesson.lessonId)}
-                          aria-current={
-                            data.lesson?.lessonId === lesson.lessonId ? 'true' : undefined
-                          }
+                          href={escolaLessonHref('jornada', course.slug, lesson.lessonId)}
                         >
-                          Ver aula
+                          {lesson.completedAt ? 'Ver aula' : 'Fazer a aula'}
                         </a>
                         <a
                           className="escola-btn"
@@ -189,13 +197,22 @@ function LessonCard({ lesson, turma }: { lesson: SchoolLessonCardView; turma: st
           da família.
         </p>
       )}
-      <a
-        className="escola-btn"
-        data-size="sm"
-        href={`/atividades/atribuir?aula=${lesson.lessonId}${turma}`}
-      >
-        Atribuir esta aula
-      </a>
+      <div className="escola-actions">
+        <a
+          className="escola-btn2"
+          data-size="sm"
+          href={escolaLessonHref('jornada', lesson.courseSlug, lesson.lessonId)}
+        >
+          {lesson.completedAt ? 'Ver aula' : 'Fazer a aula'}
+        </a>
+        <a
+          className="escola-btn"
+          data-size="sm"
+          href={`/atividades/atribuir?aula=${lesson.lessonId}${turma}`}
+        >
+          Atribuir esta aula
+        </a>
+      </div>
     </section>
   )
 }

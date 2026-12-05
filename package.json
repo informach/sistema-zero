@@ -99,8 +99,8 @@
     "test:helpdesk-app": "bun run --filter @sistemazero/helpdesk-app test",
     "dev:institutions": "bun run --filter @sistemazero/institutions dev",
     "test:institutions": "bun run --filter @sistemazero/institutions test",
-    "lesson-theme:gen": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css",
-    "lesson-theme:check": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css --check"
+    "lesson-theme:gen": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css && bun packages/ui/scripts/lesson-theme.mjs packages/escola/src/app/globals.css packages/escola/src/app/globals.generated.css",
+    "lesson-theme:check": "bun packages/ui/scripts/lesson-theme.mjs packages/familia/src/app/globals.css packages/familia/src/app/globals.generated.css --check && bun packages/ui/scripts/lesson-theme.mjs packages/escola/src/app/globals.css packages/escola/src/app/globals.generated.css --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

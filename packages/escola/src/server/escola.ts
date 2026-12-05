@@ -16,12 +16,12 @@ export const readEscolaAccess = cache(
 )
 
 /**
- * A régua de cada página (`sectionGate`): sem sessão vai para o login com a área em `next`;
- * sessão recusada ou não confirmada devolve `null` (o layout já mostra a tela com o motivo); área
+ * A régua de cada página (`sectionGate`): sem sessão vai para o login com a área (ou, na A4, o
+ * endereço do curso e da aula) em `next`; sessão recusada ou não confirmada devolve `null` (o layout já mostra a tela com o motivo); área
  * de outra função volta para a primeira tela do papel.
  */
-export async function requireEscolaSection(section: EscolaSection) {
-  const gate = sectionGate(await readEscolaAccess(), section)
+export async function requireEscolaSection(section: EscolaSection, next?: string) {
+  const gate = sectionGate(await readEscolaAccess(), section, next)
   if (gate.kind === 'redirect') redirect(gate.to)
   return gate.kind === 'ok' ? gate.access : null
 }
