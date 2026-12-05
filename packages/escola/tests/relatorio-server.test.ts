@@ -4,8 +4,30 @@ import { describe, expect, mock, test } from 'bun:test'
 mock.module('server-only', () => ({}))
 mock.module('@/server/shell', () => ({ shell: {} }))
 mock.module('../src/server/shell', () => ({ shell: {} }))
-const { loadSchoolReport, readPeriod } = await import('../src/server/report')
+const { loadSchoolReport, readPeriod, REPORT_ACTIVITY_PAGES } = await import('../src/server/report')
+const { reportCsv, reportNotice } = await import('../src/lib/school-report')
+const { buildReportPdf } = await import('../src/server/report-pdf')
 const data = await import('./fixtures/escola-data')
+
+/** O texto escrito no PDF: as páginas descomprimidas e as cadeias hexadecimais (WinAnsi). */
+async function pdfText(bytes: Uint8Array): Promise<string> {
+  const { inflateSync } = await import('node:zlib')
+  const { PDFDocument, PDFRawStream } = await import('@cantoo/pdf-lib')
+  const doc = await PDFDocument.load(bytes)
+  let out = ''
+  for (const [, object] of doc.context.enumerateIndirectObjects()) {
+    if (!(object instanceof PDFRawStream)) continue
+    let content: string
+    try {
+      content = inflateSync(object.contents).toString('latin1')
+    } catch {
+      continue
+    }
+    for (const match of content.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g))
+      out += `${Buffer.from(match[1] ?? '', 'hex').toString('latin1')}\n`
+  }
+  return out
+}
 
 const BASE = `/institutions/space/${data.ESCOLA}/school`
 
@@ -95,6 +117,91 @@ describe('A2: o relatório da turma no servidor', () => {
       { classId: data.T4A, from: '2027-03-01', to: '2027-03-10' },
     )
     expect(semBncc.ok && semBncc.report.refsUnavailable).toBe(true)
+  })
+
+  // Revisão da A2: o serviço devolve as atividades das mais novas para as mais antigas, em páginas.
+  // A leitura segue o cursor (com teto), fica com as 30 mais recentes do período e avisa.
+  const activity = (n: number) => ({
+    ...data.activities[0]!,
+    id: `aaaaaaaa-aaaa-4aaa-8aaa-${String(1000 + n).padStart(12, '0')}`,
+    // Uma por dia, a partir de 1º de fevereiro.
+    openedAt: new Date(Date.UTC(2027, 1, 1 + n, 15)).toISOString(),
+  })
+  function pagedFetcher(
+    pageOf: (cursor: string | undefined) => { items: unknown[]; next: string | null },
+  ) {
+    const { fetcher: inner, calls } = fetcherWith()
+    const fetcher = async (path: string, opts?: Record<string, unknown>) => {
+      const query = (opts?.query ?? {}) as Record<string, unknown>
+      if (path === `${BASE}/activities` && query.state === 'abertas') {
+        calls.push({ path, opts })
+        const page = pageOf(query.cursor as string | undefined)
+        return { status: 200, body: { items: page.items, nextCursor: page.next } }
+      }
+      return (inner as (p: string, o?: Record<string, unknown>) => Promise<unknown>)(path, opts)
+    }
+    return { fetcher: fetcher as never, calls }
+  }
+
+  test('revisão da A2: segue o cursor e fica com as 30 atividades mais recentes do período', async () => {
+    const all = Array.from({ length: 45 }, (_, n) => activity(n))
+    const newestFirst = [...all].reverse()
+    const pages: Record<string, { items: unknown[]; next: string | null }> = {
+      '': { items: newestFirst.slice(0, 20), next: 'p2' },
+      p2: { items: newestFirst.slice(20, 40), next: 'p3' },
+      p3: { items: newestFirst.slice(40), next: null },
+    }
+    const { fetcher, calls } = pagedFetcher((cursor) => pages[cursor ?? ''] as never)
+    const read = await loadSchoolReport(fetcher, data.ESCOLA, {
+      classId: data.T4A,
+      from: '2027-02-01',
+      to: '2027-03-31',
+    })
+    expect(read.ok).toBe(true)
+    if (!read.ok) return
+    const cursors = calls
+      .filter((c) => (c.opts?.query as { state?: string } | undefined)?.state === 'abertas')
+      .map((c) => (c.opts?.query as { cursor?: string }).cursor ?? null)
+    expect(cursors).toEqual([null, 'p2', 'p3'])
+    // As 30 mais recentes (da 16ª à 45ª), na ordem do calendário.
+    expect(read.report.activities.map((a) => a.id)).toEqual(all.slice(15).map((a) => a.id))
+    expect(read.report.truncated).toBe(true)
+    expect(reportNotice(read.report)).toBe('Mostrando as 30 atividades mais recentes do período.')
+    expect(reportCsv(read.report)).toContain('Mostrando as 30 atividades mais recentes do período.')
+    expect(await pdfText(await buildReportPdf(read.report))).toContain(
+      'Mostrando as 30 atividades mais recentes do período.',
+    )
+  })
+
+  test('revisão da A2: o teto de páginas segura um período sem fim, e o aviso aparece', async () => {
+    let n = 0
+    const { fetcher, calls } = pagedFetcher(() => ({
+      items: Array.from({ length: 5 }, () => activity(n++ % 40)).map((a, i) => ({
+        ...a,
+        id: `aaaaaaaa-aaaa-4aaa-8aaa-${String(5000 + n * 10 + i).padStart(12, '0')}`,
+      })),
+      next: 'mais',
+    }))
+    const read = await loadSchoolReport(fetcher, data.ESCOLA, {
+      classId: data.T4A,
+      from: '2027-02-01',
+      to: '2027-03-31',
+    })
+    const abertas = calls.filter(
+      (c) => (c.opts?.query as { state?: string } | undefined)?.state === 'abertas',
+    )
+    expect(abertas.length).toBe(REPORT_ACTIVITY_PAGES)
+    expect(read.ok && read.report.truncated).toBe(true)
+  })
+
+  test('revisão da A2: o período que cabe inteiro não tem aviso', async () => {
+    const read = await loadSchoolReport(fetcherWith().fetcher, data.ESCOLA, {
+      classId: data.T4A,
+      from: '2027-03-01',
+      to: '2027-03-10',
+    })
+    expect(read.ok && read.report.truncated).toBe(false)
+    expect(read.ok ? reportNotice(read.report) : 'erro').toBeNull()
   })
 
   test('o período pedido: dias que existem, em ordem, até 400 dias', () => {

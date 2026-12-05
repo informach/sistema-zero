@@ -1,5 +1,9 @@
 import 'server-only'
-import type { InvitationPublicView } from '@sistemazero/core/institutions'
+import {
+  type InvitationPublicView,
+  maskInvitationEmail,
+  normalizeInvitationEmail,
+} from '@sistemazero/core/institutions'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
 import type { AuthTokens } from '@sistemazero/member-shell/server/session'
 import { gatewayRaw, readJsonOf } from './raw-gateway'
@@ -12,6 +16,7 @@ import { shell } from './shell'
  * uma sessão de passagem (sem app, a do Família, que nunca vira cookie), e só depois a sessão do
  * Escola nasce, com a mesma senha, já com o vínculo:
  *
+ * 0. para criar a conta, conferir antes que o convite vale e que o e-mail é o dele (revisão);
  * 1. entrar com a senha (ou criar a conta com este e-mail) sem app;
  * 2. aceitar o convite com o Bearer dessa sessão (o serviço confere o e-mail do convite);
  * 3. encerrar a sessão de passagem no Auth;
@@ -147,8 +152,78 @@ function acceptRefusal(status: number, body: AuthBody | null): AcceptOutcome {
   return refused(status, code, fixed[code] ?? fixed.INVITATION_UNAVAILABLE ?? UNAVAILABLE)
 }
 
+/** O convite que não vale mais, com a frase da tela do convite para cada situação. */
+const STATE_REFUSALS: Record<
+  Exclude<InvitationPublicView['state'], 'valid'>,
+  { status: number; code: string; message: string }
+> = {
+  expired: {
+    status: 410,
+    code: 'INVITATION_EXPIRED',
+    message: 'Este convite venceu. Peça um convite novo à gestão da escola.',
+  },
+  used: {
+    status: 409,
+    code: 'INVITATION_UNAVAILABLE',
+    message: 'Este convite já foi aceito. Entre no Escola com o e-mail que recebeu o convite.',
+  },
+  revoked: {
+    status: 409,
+    code: 'INVITATION_UNAVAILABLE',
+    message:
+      'Este convite foi cancelado. Se você ainda faz parte da equipe, peça um convite novo à gestão da escola.',
+  },
+  ended: {
+    status: 409,
+    code: 'INVITATION_UNAVAILABLE',
+    message: 'Este convite não vale mais. Peça um convite novo à gestão da escola.',
+  },
+  unavailable: {
+    status: 409,
+    code: 'INVITATION_UNAVAILABLE',
+    message:
+      'A escola está pausada agora. O convite volta a valer quando a escola voltar a usar o Sistema Zero.',
+  },
+}
+
+/**
+ * Revisão da A2: antes de CRIAR a conta, o convite precisa valer e o e-mail digitado precisa ser o
+ * do convite. A consulta pública só dá a dica mascarada (`pa***@exemplo.com.br`), então a conferência
+ * mascara o e-mail digitado pela mesma régua do core e compara as duas dicas (sem caixa nem espaço).
+ * Sem isso, a conta nascia antes de o aceite recusar o convite vencido ou de outro e-mail.
+ */
+async function checkBeforeRegister(token: string, typed: string): Promise<AcceptOutcome | null> {
+  const found = await lookupInvitation(token)
+  if (found.kind === 'not_found')
+    return refused(
+      404,
+      'INVITATION_NOT_FOUND',
+      'Este convite não existe mais. Peça um convite novo à gestão da escola.',
+    )
+  if (found.kind === 'unavailable') return refused(503, 'SERVICE_UNAVAILABLE', UNAVAILABLE)
+  const { state, emailHint } = found.invitation
+  if (state !== 'valid') {
+    const refusal = STATE_REFUSALS[state] ?? STATE_REFUSALS.ended
+    return refused(refusal.status, refusal.code, refusal.message)
+  }
+  const normalized = normalizeInvitationEmail(typed)
+  const hint = emailHint.trim().toLowerCase()
+  if (!normalized || maskInvitationEmail(normalized) !== hint)
+    return refused(
+      409,
+      'INVITATION_EMAIL_MISMATCH',
+      `Este convite foi enviado para ${emailHint.trim()}. Crie a conta com esse e-mail.`,
+    )
+  return null
+}
+
 export async function acceptInvitation(input: AcceptInput): Promise<AcceptOutcome> {
   const email = input.email.trim().toLowerCase()
+  // 0. Criar a conta só para um convite que vale, com o e-mail dele.
+  if (input.mode === 'criar') {
+    const refusal = await checkBeforeRegister(input.token, input.email)
+    if (refusal) return refusal
+  }
   // 1. A sessão de passagem (sem app): a conta que vai aceitar.
   const first =
     input.mode === 'criar'

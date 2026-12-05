@@ -1,6 +1,7 @@
 import { formatDay } from '@/lib/escola-format'
-import type { SchoolReport } from '@/lib/school-report'
-import { EmptyCard, ErrorCard, PageHead } from '../escola-ui'
+import { reportNotice, type SchoolReport } from '@/lib/school-report'
+import { EmptyCard, ErrorCard, PageHead, Tip } from '../escola-ui'
+import { ReportDownloads } from './relatorios-actions'
 
 /**
  * G12 Relatórios (gestão e coordenação): o que cada turma praticou nas atividades da escola, sem
@@ -28,16 +29,6 @@ function tabHref(data: ReportsData, tab: ReportTab) {
   return `/relatorios?${params.toString()}`
 }
 
-function downloadHref(data: ReportsData, format: 'csv' | 'pdf') {
-  const params = new URLSearchParams({
-    turma: data.classId ?? '',
-    de: data.from,
-    ate: data.to,
-    formato: format,
-  })
-  return `/api/escola/relatorios?${params.toString()}`
-}
-
 export function RelatoriosView({ data }: { data: ReportsData }) {
   const report = data.report
   const head = (
@@ -45,15 +36,8 @@ export function RelatoriosView({ data }: { data: ReportsData }) {
       title="Relatórios"
       subtitle="O que cada turma praticou nas atividades da escola. Sai dos registros das aulas e das atividades, sem ninguém preencher nada."
       actions={
-        report ? (
-          <>
-            <a className="escola-btn2" href={downloadHref(data, 'csv')} download>
-              Baixar a planilha
-            </a>
-            <a className="escola-btn2" href={downloadHref(data, 'pdf')} download>
-              Baixar em PDF
-            </a>
-          </>
+        report && data.classId ? (
+          <ReportDownloads classId={data.classId} from={data.from} to={data.to} />
         ) : null
       }
     />
@@ -151,11 +135,17 @@ export function RelatoriosView({ data }: { data: ReportsData }) {
 }
 
 function ReportBody({ data, report }: { data: ReportsData; report: SchoolReport }) {
+  const notice = reportNotice(report)
   return (
     <>
       <p className="escola-sm escola-sub">
         {report.className} · de {formatDay(report.from)} a {formatDay(report.to)}
       </p>
+      {notice ? (
+        <Tip tone="wait">
+          <b>{notice}</b> Escolha um período menor para ver as outras.
+        </Tip>
+      ) : null}
       <div className="escola-g4">
         <section className="escola-card escola-kpi-card">
           <span className="escola-kpi">{report.students}</span>

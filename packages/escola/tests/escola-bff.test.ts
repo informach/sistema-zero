@@ -199,9 +199,22 @@ describe('A2: o aceite do convite (G1)', () => {
   })
   let fetched: Array<{ url: string; auth: string | null; body: string }>
   let acceptStatus: number
+  /** O convite que a consulta pública devolve (`null`: 404). */
+  let invitation: Record<string, unknown> | null
+  const lookup = () =>
+    invitation
+      ? { status: 200, body: { invitation } }
+      : { status: 404, body: { error: { code: 'INVITATION_NOT_FOUND' } } }
   beforeEach(() => {
     fetched = []
     acceptStatus = 200
+    invitation = {
+      institutionName: 'Escola Ipê Amarelo',
+      institutionKind: 'escola',
+      role: 'professor',
+      emailHint: 'no***@ipe.edu.br',
+      state: 'valid',
+    }
     globalThis.fetch = (async (url: URL | string, init?: RequestInit) => {
       const headers = new Headers(init?.headers)
       fetched.push({
@@ -219,6 +232,7 @@ describe('A2: o aceite do convite (G1)', () => {
       )
     }) as typeof fetch
     authReply = (path, body) => {
+      if (path === '/institutions/invitations/lookup') return lookup()
       if (path === '/auth/login' && body.app === 'escola')
         return { status: 200, body: { tokens: tokens('escola') } }
       if (path === '/auth/login') return { status: 200, body: { tokens: tokens('passagem') } }
@@ -264,11 +278,16 @@ describe('A2: o aceite do convite (G1)', () => {
         lastName: 'Alves',
       }),
     ).toEqual({ kind: 'accepted', session: true })
-    expect(authCalls[0]).toMatchObject({
+    // Revisão da A2: o convite é conferido antes do cadastro.
+    expect(authCalls[0]).toEqual({ path: '/institutions/invitations/lookup', body: { token } })
+    expect(authCalls[1]).toMatchObject({
       path: '/auth/register',
       body: { firstName: 'Bia', lastName: 'Alves', source: 'escola-convite' },
     })
-    authReply = () => ({ status: 409, body: { error: { code: 'EMAIL_ALREADY_IN_USE' } } })
+    authReply = (path) =>
+      path === '/institutions/invitations/lookup'
+        ? lookup()
+        : { status: 409, body: { error: { code: 'EMAIL_ALREADY_IN_USE' } } }
     const outcome = await acceptInvitation({
       token,
       mode: 'criar',
@@ -278,6 +297,62 @@ describe('A2: o aceite do convite (G1)', () => {
       lastName: 'Alves',
     })
     expect(outcome).toMatchObject({ kind: 'refused', status: 409, code: 'EMAIL_ALREADY_IN_USE' })
+  })
+
+  test('revisão da A2: criar confere o convite e o e-mail antes de cadastrar a conta', async () => {
+    const criar = (email: string) =>
+      acceptInvitation({
+        token,
+        mode: 'criar',
+        email,
+        password: 'segredo-longo',
+        firstName: 'Bia',
+        lastName: 'Alves',
+      })
+    const cadastros = () => authCalls.filter((c) => c.path === '/auth/register').length
+
+    // O e-mail digitado precisa ser o do convite (a dica mascarada), sem diferença de caixa ou
+    // espaço; outro e-mail nem chega ao cadastro.
+    expect(await criar('outra@ipe.edu.br')).toEqual({
+      kind: 'refused',
+      status: 409,
+      code: 'INVITATION_EMAIL_MISMATCH',
+      message: 'Este convite foi enviado para no***@ipe.edu.br. Crie a conta com esse e-mail.',
+    })
+    expect(await criar('nova@outra.edu.br')).toMatchObject({ code: 'INVITATION_EMAIL_MISMATCH' })
+    expect(cadastros()).toBe(0)
+
+    // O convite que não vale mais recusa com a frase de cada situação.
+    const casos: Array<[string, number, string, string]> = [
+      ['expired', 410, 'INVITATION_EXPIRED', 'Este convite venceu.'],
+      ['used', 409, 'INVITATION_UNAVAILABLE', 'Este convite já foi aceito.'],
+      ['revoked', 409, 'INVITATION_UNAVAILABLE', 'Este convite foi cancelado.'],
+      ['ended', 409, 'INVITATION_UNAVAILABLE', 'Este convite não vale mais.'],
+      ['unavailable', 409, 'INVITATION_UNAVAILABLE', 'A escola está pausada agora.'],
+    ]
+    for (const [state, status, code, frase] of casos) {
+      invitation = { ...invitation, state }
+      const recusa = await criar('nova@ipe.edu.br')
+      expect(recusa).toMatchObject({ kind: 'refused', status, code })
+      expect(recusa.kind === 'refused' && recusa.message.startsWith(frase)).toBe(true)
+    }
+    invitation = null
+    expect(await criar('nova@ipe.edu.br')).toMatchObject({
+      status: 404,
+      code: 'INVITATION_NOT_FOUND',
+    })
+    expect(cadastros()).toBe(0)
+
+    // Com o convite valendo, o e-mail com caixa e espaço diferentes passa.
+    invitation = {
+      institutionName: 'Escola Ipê Amarelo',
+      institutionKind: 'escola',
+      role: 'professor',
+      emailHint: 'no***@ipe.edu.br',
+      state: 'valid',
+    }
+    expect(await criar('  Nova@IPE.edu.br ')).toEqual({ kind: 'accepted', session: true })
+    expect(cadastros()).toBe(1)
   })
 
   test('o convite recusado encerra a passagem e não abre sessão; a senha errada nem chega ao convite', async () => {

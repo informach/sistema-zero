@@ -84,6 +84,11 @@ export interface SchoolReport {
   withRecord: number
   /** As referências da BNCC não puderam ser lidas agora. */
   refsUnavailable: boolean
+  /**
+   * Revisão da A2: o período tem mais atividades do que cabem no relatório; entram só as mais
+   * recentes (`reportNotice` diz isso na tela, na planilha e no PDF).
+   */
+  truncated: boolean
 }
 
 export function aggregateReport(input: {
@@ -95,6 +100,8 @@ export function aggregateReport(input: {
   activities: readonly ReportActivityInput[]
   /** As referências de cada aula (`null`: o Members não respondeu). */
   refs: ReadonlyMap<string, LessonCurriculumRefView[]> | null
+  /** O período tinha mais atividades do que as que vieram (só as mais recentes entraram). */
+  truncated?: boolean
 }): SchoolReport {
   const any = new Set<string>()
   const byRef = new Map<string, { text: string; where: string[]; ids: Set<string> }>()
@@ -136,16 +143,30 @@ export function aggregateReport(input: {
       .sort((a, b) => a.code.localeCompare(b.code)),
     withRecord: any.size,
     refsUnavailable: input.refs === null,
+    truncated: input.truncated === true,
   }
+}
+
+/** O aviso do relatório que não mostra todas as atividades do período (`null`: mostra todas). */
+export function reportNotice(
+  report: Pick<SchoolReport, 'truncated' | 'activities'>,
+): string | null {
+  if (!report.truncated) return null
+  const shown = report.activities.length
+  return shown === 1
+    ? 'Mostrando só a atividade mais recente do período.'
+    : `Mostrando as ${shown} atividades mais recentes do período.`
 }
 
 /** A planilha do relatório (CSV com `;`, BOM e a fórmula neutralizada pela régua do core). */
 export function reportCsv(report: SchoolReport): string {
   const period = `${formatDay(report.from)} a ${formatDay(report.to)}`
+  const notice = reportNotice(report)
   const rows: (string | number | null)[][] = [
     ['Escola', report.schoolName, '', ''],
     ['Turma', report.className, '', ''],
     ['Período', period, '', ''],
+    ...(notice ? [['Atenção', notice, '', '']] : []),
     ['Alunos na turma', report.students, '', ''],
     ['Com registro nas atividades', report.withRecord, '', ''],
     ['', '', '', ''],

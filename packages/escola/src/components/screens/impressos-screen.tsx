@@ -1,11 +1,12 @@
 import type { SchoolClassView } from '@sistemazero/core/institutions'
+import { ticketSteps } from '@/lib/ticket-copy'
 import { EmptyCard, ErrorCard, PageHead, Tip } from '../escola-ui'
 import { ImpressosForm } from './impressos-form'
 
 /**
  * G10 Bilhetes e crachás (gestão e coordenação): escolher a turma e o que imprimir e gerar o PDF
- * (4 bilhetes por folha A4, 8 crachás por folha, com QR). As prévias mostram o desenho com os dados
- * de exemplo: os códigos de verdade só existem no PDF.
+ * (4 bilhetes por folha A4, 8 crachás por folha, com QR no crachá). As prévias mostram o desenho com
+ * os dados de exemplo: os códigos de verdade só existem no PDF.
  */
 export interface PrintData {
   schoolName: string
@@ -13,10 +14,17 @@ export interface PrintData {
   classId: string | null
   /** Os alunos escolhidos (reimprimir o crachá de um aluno, G9). */
   enrollmentIds: string[]
+  /**
+   * O endereço do `/bilhete` no Família, sem o protocolo, quando a `FAMILIA_URL` existe (lote F).
+   * Sem ele (o padrão), o bilhete sai sem QR e diz o caminho da Conta no app, como o PDF.
+   */
+  ticketAddress?: string | null
 }
 
 export function ImpressosView({ data }: { data: PrintData }) {
   const active = data.classes?.filter((c) => c.status === 'ativa') ?? []
+  const ticketAddress = data.ticketAddress ?? null
+  const [stepOne, stepTwo] = ticketSteps(ticketAddress, 'do aluno')
   const head = (
     <PageHead
       title="Bilhetes e crachás"
@@ -73,20 +81,18 @@ export function ImpressosView({ data }: { data: PrintData }) {
             </p>
             <div className="escola-spread" style={{ alignItems: 'flex-start' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: '1 1 260px' }}>
-                <p className="escola-sm">
-                  <b>1.</b> Entre no Sistema Zero Família ou aponte a câmera para o código ao lado.
-                </p>
-                <p className="escola-sm">
-                  <b>2.</b> Digite o código e a data de nascimento do aluno.
-                </p>
+                <p className="escola-sm">{stepOne}</p>
+                <p className="escola-sm">{stepTwo}</p>
                 <span className="escola-code">XXXX-XXXX</span>
                 <p className="escola-xs escola-sub">Vale 30 dias. Use uma vez só.</p>
               </div>
-              <div
-                className="escola-qr-sample"
-                role="img"
-                aria-label="Lugar do código QR do bilhete"
-              />
+              {ticketAddress ? (
+                <div
+                  className="escola-qr-sample"
+                  role="img"
+                  aria-label="Lugar do código QR do bilhete"
+                />
+              ) : null}
             </div>
             <p className="escola-xs escola-sub">
               O acesso do aluno na escola já está pago pela escola. Ninguém precisa comprar nada.

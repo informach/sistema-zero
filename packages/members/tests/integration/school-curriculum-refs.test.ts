@@ -102,6 +102,19 @@ describe('A2: as referências da BNCC para a equipe da escola', () => {
     expect((await pedir({ 'x-auth-app': 'escola' }, corpo)).status).toBe(401)
   })
 
+  test('revisão da A2: a sessão de suporte (a equipe entrando como a pessoa) não lê', async () => {
+    const { pedir, asked } = montar()
+    const corpo = { lessonIds: [AULA_1] }
+    for (const headers of [
+      { ...ESCOLA_APP, 'x-auth-impersonator-id': '44444444-4444-4444-8444-444444444444' },
+      { ...ESCOLA_APP, 'x-auth-impersonation-mode': 'read' },
+    ]) {
+      const res = await pedir(headers, corpo)
+      expect(res.status).toBe(403)
+    }
+    expect(asked).toEqual([])
+  })
+
   test('a forma: só uuids, de 1 a 60 aulas, e o token interno', async () => {
     const { pedir } = montar()
     expect((await pedir(ESCOLA_APP, { lessonIds: [] })).status).not.toBe(200)

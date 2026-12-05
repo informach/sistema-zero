@@ -7,6 +7,27 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 /**
+ * Revisão da A2: a recusa do serviço volta com o próprio status e a frase dela (a tela baixa com
+ * `fetch` e mostra a frase); só o resto vira o 502 de "não saiu agora".
+ */
+const REFUSALS: Record<number, { code: string; message: string }> = {
+  401: {
+    code: 'UNAUTHORIZED',
+    message: 'A sua sessão terminou. Entre de novo no Escola para baixar o relatório.',
+  },
+  403: {
+    code: 'FORBIDDEN',
+    message:
+      'Os relatórios são da gestão e da coordenação desta escola. Se você ainda faz parte da equipe, entre de novo no Escola.',
+  },
+  404: {
+    code: 'SCHOOL_NOT_FOUND',
+    message:
+      'A escola ou a turma não foi encontrada. Recarregue a página e escolha a turma de novo.',
+  },
+}
+
+/**
  * G12: o relatório da turma para baixar, como planilha (`formato=csv`) ou PDF (`formato=pdf`), com
  * `turma`, `de` e `ate` (dias `AAAA-MM-DD`). Gestão e coordenação.
  */
@@ -23,14 +44,18 @@ export async function GET(request: Request) {
     classId: classId.toLowerCase(),
     ...period,
   })
-  if (!read.ok)
-    return read.reason === 'turma'
-      ? errorResponse('SCHOOL_NOT_FOUND', 'Esta turma não é desta escola.', 404)
+  if (!read.ok) {
+    if (read.reason === 'turma')
+      return errorResponse('SCHOOL_NOT_FOUND', 'Esta turma não é desta escola.', 404)
+    const refusal = REFUSALS[read.status]
+    return refusal
+      ? errorResponse(refusal.code, refusal.message, read.status)
       : errorResponse(
           'UPSTREAM_ERROR',
           'O relatório não saiu agora. Tente de novo em instantes.',
           502,
         )
+  }
   const name = reportFileName(read.report)
   if (format === 'csv')
     return new Response(reportCsv(read.report), {

@@ -68,6 +68,8 @@ export interface SchoolCurriculumRefsRoutesDeps {
  *   refs}]}`. Só a sessão do app Escola com vínculo de equipe com uma escola (os cabeçalhos que só a
  *   borda injeta, `x-auth-app` e `x-auth-institutions`); a sessão de perfil, a do Kids e a de outro
  *   app recebem 403. É conteúdo de autoria da equipe do Sistema Zero, igual para todas as escolas.
+ *   Revisão da A2: a sessão de suporte (`x-auth-impersonator-id` ou o modo de impersonação) também
+ *   recebe 403, como na prévia da equipe (`resolveKidsStaffPreviewActor`).
  */
 export function schoolCurriculumRefsRoutes(deps: SchoolCurriculumRefsRoutesDeps) {
   return new Elysia({ prefix: '/members/school' })
@@ -79,6 +81,11 @@ export function schoolCurriculumRefsRoutes(deps: SchoolCurriculumRefsRoutesDeps)
       '/curriculum-refs',
       ({ headers, body }) => {
         if (!headers['x-auth-user-id']) throw new UnauthorizedError('Autenticação necessária')
+        if (
+          headers['x-auth-impersonator-id'] !== undefined ||
+          headers['x-auth-impersonation-mode'] !== undefined
+        )
+          throw new ForbiddenError('A sessão de suporte não lê os relatórios da escola.')
         const session = resolveCourseSession(headers)
         if (
           session.app !== 'escola' ||

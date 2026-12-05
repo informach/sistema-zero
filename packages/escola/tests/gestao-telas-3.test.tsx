@@ -165,6 +165,14 @@ describe('A2: G10, G11 e G12 na tela', () => {
       />,
     )
     expect(screen.getByText('Prévia do bilhete · folha A4, 4 por página')).toBeTruthy()
+    // Revisão da A2: a prévia é o bilhete que sai sem a FAMILIA_URL (até o /bilhete do lote F):
+    // o caminho da Conta no app, sem endereço e sem o lugar do QR.
+    const bilhete = screen.getByRole('region', { name: 'Prévia do bilhete' }).textContent ?? ''
+    expect(bilhete).toContain(
+      '1. Abra o app Sistema Zero Família, entre em Conta e toque em "Tenho um código".',
+    )
+    expect(bilhete).toContain('2. Digite o código e a data de nascimento do aluno.')
+    expect(screen.queryByRole('img', { name: 'Lugar do código QR do bilhete' }) === null).toBe(true)
     replies = [
       () =>
         new Response(new Uint8Array([37, 80, 68, 70]), {
@@ -255,6 +263,96 @@ describe('A2: G10, G11 e G12 na tela', () => {
     expect(refreshes.length).toBe(1)
   })
 
+  test('revisão da A2, G12: baixar com fetch; a recusa aparece na página e o arquivo baixa', async () => {
+    const clicks: string[] = []
+    const realClick = HTMLAnchorElement.prototype.click
+    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+      clicks.push(this.download)
+    }
+    URL.createObjectURL = () => 'blob:relatorio'
+    URL.revokeObjectURL = () => {}
+    render(
+      <RelatoriosView
+        data={{
+          classes: [{ id: data.T4A, name: '4º A' }],
+          classId: data.T4A,
+          from: '2027-02-02',
+          to: '2027-03-12',
+          tab: 'bncc',
+          report: report(),
+          error: null,
+        }}
+      />,
+    )
+    // A recusa do serviço (aqui, 403) vira a frase na página, nunca o JSON cru numa aba.
+    replies = [
+      () =>
+        Response.json(
+          {
+            error: {
+              code: 'FORBIDDEN',
+              message: 'Os relatórios são da gestão e da coordenação desta escola.',
+            },
+          },
+          { status: 403 },
+        ),
+    ]
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar a planilha' }))
+    await flush()
+    await flush()
+    expect(posts[0]?.url).toBe(
+      `/api/escola/relatorios?turma=${data.T4A}&de=2027-02-02&ate=2027-03-12&formato=csv`,
+    )
+    expect(screen.getByRole('alert').textContent).toBe(
+      'Os relatórios são da gestão e da coordenação desta escola.',
+    )
+    expect(clicks).toEqual([])
+    replies = [
+      () =>
+        new Response(new Uint8Array([37, 80, 68, 70]), {
+          headers: {
+            'content-type': 'application/pdf',
+            'content-disposition':
+              'attachment; filename="relatorio-4-a-2027-02-02-a-2027-03-12.pdf"',
+          },
+        }),
+    ]
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar em PDF' }))
+    await flush()
+    await flush()
+    HTMLAnchorElement.prototype.click = realClick
+    expect(posts[1]?.url).toContain('formato=pdf')
+    expect(clicks).toEqual(['relatorio-4-a-2027-02-02-a-2027-03-12.pdf'])
+    expect(screen.queryByRole('alert') === null).toBe(true)
+  })
+
+  test('revisão da A2, G12: o período com mais atividades avisa que mostra as mais recentes', () => {
+    const cheio = aggregateReport({
+      schoolName: 'Escola Ipê Amarelo',
+      className: '4º A',
+      students: 24,
+      from: '2027-02-02',
+      to: '2027-03-12',
+      activities: [{ activity: data.activities[0]!, rows: [] }],
+      refs: new Map(),
+      truncated: true,
+    })
+    render(
+      <RelatoriosView
+        data={{
+          classes: [{ id: data.T4A, name: '4º A' }],
+          classId: data.T4A,
+          from: '2027-02-02',
+          to: '2027-03-12',
+          tab: 'uso',
+          report: cheio,
+          error: null,
+        }}
+      />,
+    )
+    expect(screen.getByText('Mostrando só a atividade mais recente do período.')).toBeTruthy()
+  })
+
   test('G12: as abas, as contas e os links de baixar com a turma e o período', () => {
     const base = {
       classes: [{ id: data.T4A, name: '4º A' }],
@@ -267,9 +365,9 @@ describe('A2: G10, G11 e G12 na tela', () => {
     const { unmount } = render(<RelatoriosView data={{ ...base, tab: 'bncc' }} />)
     expect(screen.getByText('EF05CO04')).toBeTruthy()
     expect(screen.getByText('2 de 24')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Baixar a planilha' }).getAttribute('href')).toBe(
-      `/api/escola/relatorios?turma=${data.T4A}&de=2027-02-02&ate=2027-03-12&formato=csv`,
-    )
+    // Revisão da A2: baixar é botão (fetch), não link para o JSON cru.
+    expect(screen.queryByRole('link', { name: 'Baixar a planilha' }) === null).toBe(true)
+    expect(screen.getByRole('button', { name: 'Baixar a planilha' })).toBeTruthy()
     unmount()
     const uso = render(<RelatoriosView data={{ ...base, tab: 'uso' }} />)
     expect(screen.getByText('Sem leitura agora')).toBeTruthy()

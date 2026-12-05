@@ -3,6 +3,7 @@ import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from '@ca
 import { formatSchoolBadgeCode, formatSchoolTicketCode } from '@sistemazero/core/institutions'
 import { toBuffer as qrToBuffer } from 'qrcode'
 import { formatLongDay } from '@/lib/escola-format'
+import { ticketSteps } from '@/lib/ticket-copy'
 
 /**
  * G10: o PDF dos bilhetes (4 por folha A4) e dos crachás (8 por folha), com QR, montado no próprio
@@ -31,7 +32,10 @@ export interface BadgePrintItem {
 
 export interface PrintInput {
   schoolName: string
-  /** A base do Família (o QR e o endereço do bilhete); sem ela, o bilhete diz o caminho em texto. */
+  /**
+   * A base do Família (o QR e o endereço do bilhete). Revisão da A2: sem ela (o padrão até o
+   * `/bilhete` do lote F), o bilhete sai sem QR e diz o caminho da Conta no app.
+   */
   familiaUrl: string | null
   tickets: readonly TicketPrintItem[]
   badges: readonly BadgePrintItem[]
@@ -217,26 +221,8 @@ async function drawTicket(
     textW,
   )
   y -= 2
-  y = paragraph(
-    page,
-    fonts.regular,
-    address
-      ? `1. Entre em ${address.shown} ou aponte a câmera para o código ao lado.`
-      : '1. Entre no Sistema Zero Família e escolha "Tenho um código".',
-    x + pad,
-    y,
-    8.5,
-    textW,
-  )
-  y = paragraph(
-    page,
-    fonts.regular,
-    `2. Digite o código e a data de nascimento de ${first}.`,
-    x + pad,
-    y,
-    8.5,
-    textW,
-  )
+  for (const step of ticketSteps(address?.shown ?? null, `de ${first}`))
+    y = paragraph(page, fonts.regular, step, x + pad, y, 8.5, textW)
   y -= 16
   draw(page, fonts.mono, formatSchoolTicketCode(ticket.code), x + pad, y, 20)
   y -= 13

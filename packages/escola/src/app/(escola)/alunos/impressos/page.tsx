@@ -1,5 +1,7 @@
 import { ImpressosView } from '@/components/screens/impressos-screen'
 import { requireEscolaSection } from '@/server/escola'
+import { familiaUrl } from '@/server/print'
+import { ticketAddress } from '@/server/print-pdf'
 import { currentYear, readClasses, readUnit, readYears } from '@/server/school-reads'
 import { isUuid } from '@/server/space-bff'
 
@@ -39,6 +41,8 @@ export default async function ImpressosPage({
         classes: !years.ok ? null : year ? (classes?.ok ? classes.data.classes : null) : [],
         classId,
         enrollmentIds,
+        // A prévia segue o PDF: sem a FAMILIA_URL (até o lote F), o bilhete sai sem QR.
+        ticketAddress: ticketAddress(familiaUrl())?.shown ?? null,
       }}
     />
   )

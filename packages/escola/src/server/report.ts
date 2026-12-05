@@ -29,27 +29,50 @@ export interface ReportFilter {
   to: string
 }
 
-/** Até quantas atividades do período entram (as mais antigas primeiro). */
+/** Até quantas atividades do período entram (as mais recentes; o relatório avisa quando corta). */
 const MAX_ACTIVITIES = 30
 const RESULT_PAGES = 2
+/**
+ * Revisão da A2: o teto de páginas de 100 atividades por situação (abertas e encerradas), as mais
+ * novas primeiro. O período não corta a leitura antes (a atividade criada antes pode ter sido
+ * atribuída dentro dele), então o teto segura a turma com histórico enorme.
+ */
+export const REPORT_ACTIVITY_PAGES = 5
+const ACTIVITY_PAGE_SIZE = 100
 
 export type ReportRead =
   | { ok: true; report: SchoolReport }
   | { ok: false; reason: 'turma' | 'servico'; status: number }
 
-async function activitiesOf(fetcher: ReportFetcher, institutionId: string, classId: string) {
-  const out: SchoolActivityView[] = []
+type ActivitiesRead =
+  | { ok: true; items: SchoolActivityView[]; capped: boolean }
+  | { ok: false; status: number }
+
+/** As atividades da turma, abertas e encerradas, seguindo o cursor até o teto de páginas. */
+async function activitiesOf(
+  fetcher: ReportFetcher,
+  institutionId: string,
+  classId: string,
+): Promise<ActivitiesRead> {
+  const byId = new Map<string, SchoolActivityView>()
+  let capped = false
   for (const state of ['abertas', 'encerradas']) {
-    const res = await fetcher<SchoolActivitiesPageView>(
-      schoolPath({ institutionId }, '/activities'),
-      {
-        query: { classId, state, limit: 100 },
-      },
-    )
-    if (res.status !== 200 || !Array.isArray(res.body?.items)) return null
-    out.push(...res.body.items)
+    let cursor: string | null = null
+    for (let page = 0; page < REPORT_ACTIVITY_PAGES; page++) {
+      const res: GatewayResponse<SchoolActivitiesPageView> =
+        await fetcher<SchoolActivitiesPageView>(schoolPath({ institutionId }, '/activities'), {
+          query: { classId, state, limit: ACTIVITY_PAGE_SIZE, ...(cursor ? { cursor } : {}) },
+        })
+      if (res.status !== 200 || !Array.isArray(res.body?.items))
+        return { ok: false, status: res.status === 200 ? 502 : res.status }
+      // A atividade encerrada entre as duas leituras aparece nas duas: vale uma vez.
+      for (const item of res.body.items) byId.set(item.id, item)
+      cursor = res.body.nextCursor
+      if (!cursor) break
+    }
+    if (cursor) capped = true
   }
-  return out
+  return { ok: true, items: [...byId.values()], capped }
 }
 
 async function resultsOf(
@@ -110,11 +133,13 @@ export async function loadSchoolReport(
   const klass = classes.body.classes.find((c) => c.id === filter.classId)
   if (!klass) return { ok: false, reason: 'turma', status: 404 }
   const all = await activitiesOf(fetcher, institutionId, klass.id)
-  if (!all) return { ok: false, reason: 'servico', status: 502 }
-  const chosen = all
+  if (!all.ok) return { ok: false, reason: 'servico', status: all.status }
+  const inRange = all.items
     .filter((a) => a.status !== 'rascunho' && inPeriod(a, filter.from, filter.to))
-    .sort((a, b) => (a.openedAt ?? '').localeCompare(b.openedAt ?? ''))
-    .slice(0, MAX_ACTIVITIES)
+    .sort((a, b) => (b.openedAt ?? '').localeCompare(a.openedAt ?? ''))
+  // As 30 mais recentes do período, mostradas na ordem do calendário.
+  const chosen = inRange.slice(0, MAX_ACTIVITIES).reverse()
+  const truncated = inRange.length > MAX_ACTIVITIES || all.capped
   const results: ReportActivityInput[] = []
   // Cinco por vez: a turma inteira cabe numa página de resultado.
   for (let i = 0; i < chosen.length; i += 5)
@@ -137,6 +162,7 @@ export async function loadSchoolReport(
       to: filter.to,
       activities: results,
       refs,
+      truncated,
     }),
   }
 }

@@ -1,5 +1,6 @@
 import 'server-only'
 import type { SchoolUnitView } from '@sistemazero/core/institutions'
+import type { GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import { type BadgePrintItem, buildPrintPdf, type TicketPrintItem } from './print-pdf'
 import {
   errorResponse,
@@ -17,6 +18,11 @@ import {
  * G10: os bilhetes e os crachás da turma, emitidos e impressos no mesmo pedido. O serviço das
  * escolas emite (cada um troca o anterior do aluno) e devolve os códigos só nesta resposta; o PDF
  * sai daqui direto para o navegador, e nada com código fica guardado no app.
+ *
+ * Revisão da A2: tudo o que pode recusar vem antes de emitir; as duas emissões correm juntas com um
+ * prazo só (`PRINT_ISSUE_BUDGET_MS`, dentro do `maxDuration` da rota); o PDF fica pronto inteiro
+ * antes da resposta; e a falha depois de emitir diz que os códigos foram trocados e que é preciso
+ * imprimir de novo.
  */
 
 interface TicketRow {
@@ -72,8 +78,12 @@ export function parsePrintRequest(raw: unknown): PrintRequest | null {
   }
 }
 
-/** A base do Família no QR do bilhete (env `FAMILIA_URL`); torta ou ausente, o bilhete diz em texto. */
-function familiaUrl(): string | null {
+/**
+ * A base do Família no QR do bilhete (env `FAMILIA_URL`). Revisão da A2: a variável não está
+ * declarada no Railway até o `/bilhete` do Família (lote F); torta ou ausente, o bilhete sai sem QR
+ * e diz o caminho da Conta no app (`lib/ticket-copy.ts`).
+ */
+export function familiaUrl(): string | null {
   const raw = process.env.FAMILIA_URL?.trim()
   if (!raw) return null
   try {
@@ -96,7 +106,37 @@ function slug(text: string): string {
   )
 }
 
-export async function handlePrint(request: Request): Promise<Response> {
+/**
+ * O teto das duas emissões juntas (bilhetes e crachás correm ao mesmo tempo). A rota tem
+ * `maxDuration = 60`: a emissão fica com 40 s, e o PDF (até 80 QR, poucos segundos) com o resto.
+ */
+export const PRINT_ISSUE_BUDGET_MS = 40_000
+
+/** A emissão passou do prazo: o serviço pode ter trocado os códigos sem que o PDF os receba. */
+const PRINT_TIMEOUT_MESSAGE =
+  'A emissão demorou demais e os códigos podem ter sido trocados. Imprima de novo para gerar códigos novos.'
+
+/** Os códigos foram emitidos (os anteriores deixaram de valer), mas o PDF não saiu. */
+const PRINT_FAILED_MESSAGE =
+  'Os códigos foram trocados, mas o PDF não ficou pronto. Imprima de novo para gerar códigos novos. Os bilhetes e crachás impressos antes não valem mais.'
+
+export interface PrintOptions {
+  /** O teto das emissões (o teste encurta). */
+  issueBudgetMs?: number
+  /** Quem monta o PDF (o teste troca para provar a falha depois de emitir). */
+  buildPdf?: typeof buildPrintPdf
+}
+
+interface Issued<T> {
+  result: GatewayResponse<T>
+  /** A resposta chegou depois do prazo (a chamada foi cortada). */
+  late: boolean
+}
+
+export async function handlePrint(request: Request, options: PrintOptions = {}): Promise<Response> {
+  const budget = options.issueBudgetMs ?? PRINT_ISSUE_BUDGET_MS
+  const buildPdf = options.buildPdf ?? buildPrintPdf
+  // 1. Tudo o que pode recusar vem antes de emitir: quem pede, o pedido e a escola.
   const caller = await escolaCaller(['gestao', 'coordenacao'])
   if (caller instanceof Response) return caller
   const read = await readBody(request, 8 * 1024)
@@ -112,19 +152,70 @@ export async function handlePrint(request: Request): Promise<Response> {
   const unit = await gatewayCall<{ school?: SchoolUnitView }>(schoolPath(caller))
   const schoolName = unit.status === 200 ? unit.body?.school?.institution.name : undefined
   if (!schoolName) return relay(unit.status === 200 ? { status: 502, body: null } : unit)
+  const familia = familiaUrl()
 
+  // 2. As emissões, juntas e com um prazo só. Cada uma troca o código anterior de cada aluno.
   const body = input.enrollmentIds ? { enrollmentIds: input.enrollmentIds } : {}
+  const classPath = schoolPath(caller, `/classes/${input.classId}`)
+  const deadline = AbortSignal.timeout(budget)
+  const issue = async <T>(what: 'tickets' | 'badges'): Promise<Issued<T>> => {
+    try {
+      const result = await gatewayCall<T>(`${classPath}/${what}`, {
+        method: 'POST',
+        body,
+        timeoutMs: budget,
+        signal: deadline,
+      })
+      return { result, late: deadline.aborted && result.status !== 200 }
+    } catch {
+      return { result: { status: 503, body: null as T }, late: deadline.aborted }
+    }
+  }
+  const [ticketIssue, badgeIssue] = await Promise.all([
+    input.tickets ? issue<{ tickets?: TicketRow[] }>('tickets') : null,
+    input.badges ? issue<{ badges?: BadgeRow[] }>('badges') : null,
+  ])
+
+  // 3. Daqui em diante os códigos já foram trocados: qualquer falha diz para imprimir de novo.
+  try {
+    return await printIssued({
+      input,
+      schoolName,
+      familia,
+      ticketIssue,
+      badgeIssue,
+      buildPdf,
+    })
+  } catch {
+    // Sem detalhe no log: a mensagem de um erro do PDF pode carregar o texto de um bilhete.
+    console.error('escola.impressos: o PDF não saiu depois da emissão')
+    return errorResponse('PRINT_FAILED', PRINT_FAILED_MESSAGE, 500)
+  }
+}
+
+async function printIssued({
+  input,
+  schoolName,
+  familia,
+  ticketIssue,
+  badgeIssue,
+  buildPdf,
+}: {
+  input: PrintRequest
+  schoolName: string
+  familia: string | null
+  ticketIssue: Issued<{ tickets?: TicketRow[] }> | null
+  badgeIssue: Issued<{ badges?: BadgeRow[] }> | null
+  buildPdf: typeof buildPrintPdf
+}): Promise<Response> {
   const summary: PrintSummary = { tickets: null, badges: null }
   const tickets: TicketPrintItem[] = []
   const badges: BadgePrintItem[] = []
   let firstRefusal: Response | null = null
   let className = ''
 
-  if (input.tickets) {
-    const result = await gatewayCall<{ tickets?: TicketRow[] }>(
-      schoolPath(caller, `/classes/${input.classId}/tickets`),
-      { method: 'POST', body, timeoutMs: 35_000 },
-    )
+  if (ticketIssue) {
+    const { result } = ticketIssue
     const rows =
       result.status === 200 && Array.isArray(result.body?.tickets) ? result.body.tickets : null
     if (!rows) {
@@ -147,11 +238,8 @@ export async function handlePrint(request: Request): Promise<Response> {
       }
     }
   }
-  if (input.badges) {
-    const result = await gatewayCall<{ badges?: BadgeRow[] }>(
-      schoolPath(caller, `/classes/${input.classId}/badges`),
-      { method: 'POST', body, timeoutMs: 35_000 },
-    )
+  if (badgeIssue) {
+    const { result } = badgeIssue
     const rows =
       result.status === 200 && Array.isArray(result.body?.badges) ? result.body.badges : null
     if (!rows) {
@@ -176,6 +264,8 @@ export async function handlePrint(request: Request): Promise<Response> {
   }
 
   if (tickets.length === 0 && badges.length === 0) {
+    if (ticketIssue?.late || badgeIssue?.late)
+      return errorResponse('PRINT_TIMEOUT', PRINT_TIMEOUT_MESSAGE, 504)
     if (firstRefusal) return firstRefusal
     return Response.json(
       {
@@ -191,7 +281,8 @@ export async function handlePrint(request: Request): Promise<Response> {
       { status: 409, headers: NO_STORE },
     )
   }
-  const pdf = await buildPrintPdf({ schoolName, familiaUrl: familiaUrl(), tickets, badges })
+  // O PDF fica pronto inteiro antes da resposta: nada sai pela metade.
+  const pdf = await buildPdf({ schoolName, familiaUrl: familia, tickets, badges })
   return new Response(new Uint8Array(pdf), {
     status: 200,
     headers: {

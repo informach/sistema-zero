@@ -1,7 +1,7 @@
 import 'server-only'
 import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from '@cantoo/pdf-lib'
 import { formatDay } from '@/lib/escola-format'
-import type { SchoolReport } from '@/lib/school-report'
+import { reportNotice, type SchoolReport } from '@/lib/school-report'
 import { printable } from './print-pdf'
 
 /** G12: o relatório da turma em PDF (A4 em pé), com as referências da BNCC e o uso. */
@@ -55,6 +55,12 @@ export async function buildReportPdf(report: SchoolReport): Promise<Uint8Array> 
     regular,
     MUTED,
   )
+  // Revisão da A2: o período com mais atividades do que cabem diz que mostra só as mais recentes.
+  const notice = reportNotice(report)
+  if (notice) {
+    y -= 16
+    text(notice, M, 10, bold)
+  }
   y -= 24
   for (const [label, value] of [
     ['Alunos na turma', String(report.students)],
