@@ -96,6 +96,19 @@ describe('assinatura pela conta: o BFF', () => {
     expect(status.mock.calls[0]?.[0]).toEqual({ orderId })
   })
 
+  for (const extras of [2, 3]) {
+    test(`FAM53: envia todos os aceites individuais para ${extras} extras`, async () => {
+      const { routes, order } = setup()
+      const acceptances = Array.from({ length: 1 + extras }, (_, index) => ({
+        ...orderBody.acceptances[0]!,
+        componentId: `99999999-aaaa-4999-8999-${String(index).padStart(12, '0')}`,
+      }))
+      const body = { ...orderBody, acceptances }
+      expect((await routes.order.POST(post(body))).status).toBe(200)
+      expect(order.mock.calls[0]?.[0]).toEqual(body)
+    })
+  }
+
   test('recusa sem sessão, suporte, perfil, Kids, sem SID e outra conta, antes do funil', async () => {
     const cases: [Partial<SessionUser> | null, number, string | null][] = [
       [null, 401, 'UNAUTHENTICATED'],

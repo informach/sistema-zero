@@ -7,6 +7,8 @@ import {
   GuardianActivityDemoSchema,
 } from '@sistemazero/core/activity-guidance'
 
+import { sessionFetch as fetch } from '../../lib/session-fetch'
+
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
 export class ActivityRequestError extends Error {
   constructor(
@@ -54,8 +56,8 @@ export type SavedProject = Readonly<{ revision: number; sha256: string; text: st
 export type LoadedProject = Readonly<{ revision: number; project: unknown; text: string }>
 
 /** Projeto de uma etapa (da tentativa ou da demonstração): o BFF devolve o texto conferido. */
-function loadProjectAt(url: string) {
-  return request(url, { method: 'GET' }, (body) => {
+function loadProjectAt(url: string, headers: Record<string, string> = {}) {
+  return request(url, { method: 'GET', headers }, (body) => {
     const value = body as { revision?: unknown; project?: unknown; text?: unknown }
     if (typeof value.revision !== 'number' || typeof value.text !== 'string')
       throw new ActivityRequestError(503, 'UNAVAILABLE', FALLBACK)
@@ -69,11 +71,13 @@ function saveProjectAt(
   expectedRevision: number,
   project: unknown,
   saveOperationId: string,
+  headers: Record<string, string> = {},
 ) {
   return request(
     url,
     {
       method: 'POST',
+      headers,
       body: JSON.stringify({ operationId: saveOperationId, expectedRevision, project }),
     },
     (body) => {
@@ -154,11 +158,13 @@ export type ActivityPlayerApi = ReturnType<typeof createActivityPlayerApi>
 /**
  * "Experimentar como adulto" no Família (`base`, ex.: `/api/familia/children/<id>/bibliotecas`):
  * a demonstração do responsável, que nunca vira tentativa nem conclusão da criança. Mesmo
- * salvamento com revisão esperada e mesmos materiais do player.
+ * salvamento com revisão esperada e mesmos materiais do player. Toda chamada leva a conta que
+ * abriu a página (`x-sz-viewer`): o BFF recusa se a sessão mudou noutra aba.
  */
-export function createGuardianDemoApi(base: string) {
+export function createGuardianDemoApi(base: string, viewerId: string) {
   const demos = `${base}/demonstracoes`
   const demo = (id: string) => `${demos}/${id}`
+  const viewer = { 'x-sz-viewer': viewerId }
   const parse = (body: unknown): GuardianActivityDemo => GuardianActivityDemoSchema.parse(body)
   return {
     open: (revisionId: string, variantId: string | null) =>
@@ -166,13 +172,14 @@ export function createGuardianDemoApi(base: string) {
         demos,
         {
           method: 'POST',
+          headers: viewer,
           body: JSON.stringify({ operationId: operationId(), revisionId, variantId }),
         },
         parse,
       ),
-    get: (demoId: string) => request(demo(demoId), { method: 'GET' }, parse),
+    get: (demoId: string) => request(demo(demoId), { method: 'GET', headers: viewer }, parse),
     loadProject: (demoId: string, stepId: string) =>
-      loadProjectAt(`${demo(demoId)}/projetos/${stepId}`),
+      loadProjectAt(`${demo(demoId)}/projetos/${stepId}`, viewer),
     saveProject: (
       demoId: string,
       stepId: string,
@@ -185,9 +192,31 @@ export function createGuardianDemoApi(base: string) {
         expectedRevision,
         project,
         saveOperationId,
+        viewer,
       ),
-    materialUrl: (demoId: string, materialId: string) =>
-      `${demo(demoId)}/materiais/${encodeURIComponent(materialId)}`,
+    /** O material da etapa (com o cabeçalho da conta, por isso não é um link). */
+    material: async (demoId: string, materialId: string): Promise<Blob> => {
+      let response: Response
+      try {
+        response = await fetch(`${demo(demoId)}/materiais/${encodeURIComponent(materialId)}`, {
+          headers: viewer,
+          cache: 'no-store',
+        })
+      } catch {
+        throw new ActivityRequestError(0, 'NETWORK', 'Sem conexão. Tente de novo.')
+      }
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as {
+          error?: { code?: unknown; message?: unknown }
+        } | null
+        throw new ActivityRequestError(
+          response.status,
+          typeof body?.error?.code === 'string' ? body.error.code : 'UNAVAILABLE',
+          typeof body?.error?.message === 'string' ? body.error.message : FALLBACK,
+        )
+      }
+      return response.blob()
+    },
   }
 }
 export type GuardianDemoApi = ReturnType<typeof createGuardianDemoApi>

@@ -165,11 +165,12 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
   test('parent options transport preserves separate library/activity pages and current session gate', async () => {
     const a = randomUUID(),
       b = randomUUID()
+    const parentSid = randomUUID()
     const parent: SessionUser = {
       ...student,
       kids: undefined,
       activeProfile: undefined,
-      regularSessionId: randomUUID(),
+      regularSessionId: parentSid,
     }
     const calls: unknown[] = []
     const routes = createGuardianPairRoutes({
@@ -180,7 +181,9 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
       },
     })
     const response = await routes.options.GET(
-      new Request(`http://fixture/options?profileIds=${a},${b}&libraryId=${library}&limit=3`),
+      new Request(`http://fixture/options?profileIds=${a},${b}&libraryId=${library}&limit=3`, {
+        headers: { 'x-sz-session': parentSid, 'x-sz-viewer': parent.id },
+      }),
     )
     expect(response.status).toBe(200)
     expect(calls).toEqual([{ profileIds: `${a},${b}`, libraryId: library, limit: '3' }])

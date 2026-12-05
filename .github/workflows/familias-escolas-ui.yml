@@ -5,6 +5,7 @@ on:
     paths:
       - 'packages/admin/**'
       - 'packages/catalog/**'
+      - 'packages/funnel/**'
       - 'packages/core/**'
       - 'packages/ui/**'
       - 'packages/community-kids/**'
@@ -27,6 +28,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Preparar fontes Ubuntu assinadas
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - name: Instalar dependências
@@ -80,6 +84,10 @@ jobs:
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Entrega do aparelho à criança com duas abas abertas (Família)
         run: node packages/familia/tests/device-handoff-browser.mjs
+      - name: Assinatura responsiva, aceite por cotação e recuperação da resposta
+        run: node packages/familia/tests/subscribe-browser.mjs
+      - name: Bibliotecas da família, guia e sugestão com sessão do documento em cinco larguras
+        run: node packages/familia/tests/library-browser.mjs
       - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
         run: node packages/familia/tests/welcome-browser.mjs
       - name: Aceite do convite de responsável na identidade visual Kids
@@ -101,3 +109,42 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           include-hidden-files: true
+
+  oferta-familia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Preparar Chromium do Funil
+        working-directory: packages/funnel
+        run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Compilar as páginas reais de oferta
+        working-directory: packages/funnel
+        run: bun --no-env-file run build
+        env:
+          DATABASE_URL: postgres://qa:qa@127.0.0.1:1/qa
+          GATEWAY_URL: http://127.0.0.1:1
+          FUNNEL_HMAC_SECRET: qa-isolated-local
+          FUNNEL_INTERNAL_TOKEN: qa-isolated-local
+          TRUST_PROXY: 'false'
+          FAMILY_COMMERCE_ENABLED: 'false'
+      - name: Mesmo pacote nas duas portas, preços e cinco larguras
+        working-directory: packages/funnel
+        run: node --import tsx tests/browser/familia-portas.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: familia-portas-${{ github.sha }}
+          path: tmp/familia-portas
+          if-no-files-found: ignore
+          retention-days: 7

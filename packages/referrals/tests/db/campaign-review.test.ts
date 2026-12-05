@@ -20,6 +20,7 @@ import {
   KIDS_GIFT_OFFER,
   silentLogger,
 } from '../fakes/in-memory'
+import { fixtureOperatorId, qualifiedBonusRepository } from '../support/qualified-bonus-repository'
 
 const OFFER_ID = '7a0f6a52-3c1e-4c55-9d1b-6f1c0a1e7d99'
 
@@ -207,7 +208,6 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
         paidAt,
         customer: { email, name: 'Pessoa' },
         amountInCents: 9700n,
-        partialRefundedInCents: 0n,
         subscriptionId: null,
         metadata: { offerId: OFFER_ID },
       })
@@ -307,10 +307,19 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
         ?.paymentId,
     ).toBe(early)
     expect((await campaigns.stats(f.campaign.id)).conversions).toBe(1)
-    expect(await repo.markConversionPaid(selected.id, 'Teste', null)).toBe(false)
-    await repo.matureConversions(new Date(selected.maturesAt.getTime() + 1), 1000)
-    expect(await repo.markConversionPaid(selected.id, 'Teste', null)).toBe(true)
-    expect(await repo.markConversionPaid(selected.id, 'Teste', null)).toBe(false)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(selected.id, 'Teste', null),
+    ).toBe(false)
+    await qualifiedBonusRepository(connection.db).matureConversions(
+      new Date(selected.maturesAt.getTime() + 1),
+      1000,
+    )
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(selected.id, 'Teste', null),
+    ).toBe(true)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(selected.id, 'Teste', null),
+    ).toBe(false)
     await f.paid(early)
     expect(
       (await repo.listConversionsByRedemptions([r.id])).filter((c) => c.status === 'paid'),
@@ -428,16 +437,28 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
     const selectedId = f.payment(r.email, new Date(r.createdAt.getTime() + 2 * 86_400_000))
     await f.paid(selectedId)
     const [selected] = await repo.listConversionsByRedemptions([r.id])
-    await repo.matureConversions(new Date(selected!.maturesAt.getTime() + 1), 1000)
+    await qualifiedBonusRepository(connection.db).matureConversions(
+      new Date(selected!.maturesAt.getTime() + 1),
+      1000,
+    )
     const earlier = f.payment(r.email, new Date(r.createdAt.getTime() + 86_400_000))
     await f.paid(earlier)
     expect(await repo.listConversionsByRedemptions([r.id])).toMatchObject([
       { paymentId: selectedId, status: 'eligible' },
     ])
-    await repo.markConversionPaid(selected!.id, 'Operador', 'Pix confirmado')
+    await qualifiedBonusRepository(connection.db).markConversionPaid(
+      selected!.id,
+      'Operador',
+      'Pix confirmado',
+    )
     await f.paid(earlier)
     expect(await repo.listConversionsByRedemptions([r.id])).toMatchObject([
-      { paymentId: selectedId, status: 'paid', paidMarkedBy: 'Operador', note: 'Pix confirmado' },
+      {
+        paymentId: selectedId,
+        status: 'paid',
+        paidMarkedBy: fixtureOperatorId,
+        note: 'Pix confirmado',
+      },
     ])
   })
 

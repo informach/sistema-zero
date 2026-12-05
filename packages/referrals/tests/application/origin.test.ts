@@ -785,7 +785,6 @@ describe('manutenção e relatórios', () => {
       offerSlug: COMMUNITY.offerSlug,
       amountCents: 9700n,
       bonusCents: 3000,
-      bonusBeforeRefundCents: null,
       status: 'pending',
       paidAt: now,
       maturesAt: now,

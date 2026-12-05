@@ -1899,3 +1899,19 @@ impressões digitais no GitHub; não excluir entradas da assinatura nem trocar i
 ### Identidade institucional versionada (revisão 001, 29/11/2026)
 
 `institutions/identity-sync.ts` exporta os schemas `InstitutionIdentityCommand`, `InstitutionIdentityReceipt` e a prévia `EnrollmentChildAuthorizationPreview`. Referência estável identifica origem e sujeito; versões positivas de inteiro PostgreSQL controlam `prepared|active|ended`. Preparação não significa autorização; tombstone vence versões antigas. Auth possui o ledger e a projeção; Institutions possui a confirmação canônica e sua fila de entregas. Não derivar autoridade de um convite pendente ou da mera criação de perfil.
+
+
+## Paginação das duplas (FAM89,05/12/2026)
+
+`SharedLearningSessionListSchema` é o envelope canônico: sessions(limit20), nextCursor e hasMore.
+Cursor UTC6 tem perfil e finalidade guardian_sessions/learner_sessions. Não reduzir timestamp
+para Date/milissegundos nem aceitar array legado como página. Continuação não concede licença
+ou guarda; a fonte atual continua obrigatória em cada leitura.
+
+## Página do Mural da família (FAM-90, 05/12/2026)
+
+`family-membership/family-showcase.ts` publica query/cursor/view fechados, com UTC6,
+viewer, rosterHash e continuação coerente. O limite 48 é por resposta, nunca quota de jogos.
+O módulo continua seguro para browser: o hash é calculado no Hub, sem crypto de servidor no DTO.
+A validação de transporte aplica-se a cada página; a coleção acumulada pela interface pode
+conter mais de 48 itens e não deve ser revalidada como uma única página de transporte.

@@ -1,3 +1,4 @@
+import type { BonusReconciliationView } from '@sistemazero/core/referrals/bonus-reconciliation'
 import { useId, useState } from 'react'
 import { PAINEL_EMBAIXADOR } from '../content/embaixador'
 import { ApiError, apiPost } from '../lib/api-fetch'
@@ -11,6 +12,7 @@ import { formatBRLFromCents2 } from '../lib/money'
  * sem resolver a única coisa que trava o pagamento.
  */
 export interface BonusItem {
+  reconciliation?: BonusReconciliationView | null
   id: string
   status: 'pending' | 'eligible' | 'paid'
   bonusCents: number
@@ -34,6 +36,13 @@ const dataCurta = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })
 
 export function bonusLabel(item: BonusItem, hasPixKey: boolean): string {
+  if (item.reconciliation?.reviewState !== 'ready') return 'Em conferência financeira'
+  if ((item.reconciliation.contractualOutstandingCents ?? 0) > 0)
+    return 'Acerto contratual em aberto; sem débito automático'
+  if (item.reconciliation.effectiveBonusCents === 0)
+    return item.bonusCents > 0
+      ? 'Bônus ajustado por devolução'
+      : 'Sem bônus em dinheiro nesta indicação'
   if (item.status === 'paid')
     return item.paidMarkedAt
       ? T.estados.pagoEm.replace('{{data}}', dataCurta(item.paidMarkedAt))
@@ -52,7 +61,14 @@ export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) 
   // fazer o rótulo do bônus dizer que o Pix vai sair.
   const [savedPixKey, setSavedPixKey] = useState(bonus.pixKey ?? '')
   const hasPixKey = savedPixKey.trim().length > 0
-  const needsPixKey = !hasPixKey && bonus.items.some((i) => i.status === 'eligible')
+  const needsPixKey =
+    !hasPixKey &&
+    bonus.items.some(
+      (i) =>
+        i.status === 'eligible' &&
+        i.reconciliation?.reviewState === 'ready' &&
+        (i.reconciliation.effectiveBonusCents ?? 0) > 0,
+    )
 
   async function salvarPix() {
     if (savingPix) return
@@ -96,8 +112,27 @@ export default function EmbaixadorBonus({ token, bonus }: EmbaixadorBonusProps) 
               <li key={item.id}>
                 <span>{T.item.replace('{{data}}', dataCurta(item.subscribedAt))}</span>
                 <strong>
-                  {formatBRLFromCents2(item.bonusCents)} · {bonusLabel(item, hasPixKey)}
+                  Original {formatBRLFromCents2(item.bonusCents)} · Líquido{' '}
+                  {item.reconciliation?.effectiveBonusCents === null ||
+                  item.reconciliation?.effectiveBonusCents === undefined
+                    ? 'em conferência'
+                    : formatBRLFromCents2(item.reconciliation.effectiveBonusCents)}{' '}
+                  · {bonusLabel(item, hasPixKey)}
                 </strong>
+                {item.reconciliation?.paidBonusCents !== null &&
+                  item.reconciliation?.paidBonusCents !== undefined && (
+                    <span>
+                      Marcado pago: {formatBRLFromCents2(item.reconciliation.paidBonusCents)}
+                      {item.reconciliation.paidAmountKind === 'legacy_marker'
+                        ? ' (registro legado)'
+                        : ''}
+                      . Diferença contratual:{' '}
+                      {item.reconciliation.contractualOutstandingCents === null
+                        ? 'em conferência'
+                        : formatBRLFromCents2(item.reconciliation.contractualOutstandingCents)}
+                      . Conciliado: {formatBRLFromCents2(item.reconciliation.settledCents)}.
+                    </span>
+                  )}
               </li>
             ))}
           </ul>

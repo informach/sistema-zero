@@ -8,8 +8,6 @@ export interface PaymentSnapshot {
   status: string
   /** bigint: `amountInCents` chega como STRING na view interna (não é JSON-safe). */
   amountInCents: bigint
-  /** Soma das devoluções PARCIAIS liquidadas do pagamento (0 sem nenhuma). */
-  partialRefundedInCents: bigint
   paidAt: Date | null
   customer: { name?: string; email?: string; document?: string } | null
   metadata: Record<string, unknown>

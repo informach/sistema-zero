@@ -1,4 +1,10 @@
-import { and, asc, desc, eq, isNull } from 'drizzle-orm'
+import {
+  type ActivitySuggestionCursor,
+  ActivitySuggestionCursorSchema,
+  type ActivitySuggestionPageQuery,
+} from '@sistemazero/core/activity-guidance'
+import { ValidationError } from '@sistemazero/core/errors'
+import { and, asc, desc, eq, getTableColumns, isNull, sql } from 'drizzle-orm'
 import type {
   ActivitySuggestionRecord,
   NewActivitySuggestion,
@@ -9,9 +15,6 @@ import { activitySuggestions } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Row = typeof activitySuggestions.$inferSelect
-
-/** "Para fazer" e a lista do responsável mostram no máximo isto por criança. */
-const OPEN_LIMIT = 200
 
 function toRecord(row: Row): ActivitySuggestionRecord {
   return {
@@ -70,8 +73,13 @@ export class DrizzleActivitySuggestionRepository implements ActivitySuggestionSt
       )
   }
 
-  async find(id: string) {
-    const [row] = await this.db
+  async find(
+    id: string,
+    executor: Database | Tx = this.db,
+    beforeSql: () => Promise<void> = async () => {},
+  ) {
+    await beforeSql()
+    const [row] = await executor
       .select()
       .from(activitySuggestions)
       .where(eq(activitySuggestions.id, id))
@@ -79,15 +87,47 @@ export class DrizzleActivitySuggestionRepository implements ActivitySuggestionSt
     return row ? toRecord(row) : null
   }
 
-  async openForProfile(profileId: string) {
-    const rows = await this.db
-      .select()
+  async openPageForProfile(
+    profileId: string,
+    query: ActivitySuggestionPageQuery,
+    executor: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    let cursor: ActivitySuggestionCursor | null = null
+    if (query.after !== undefined) {
+      try {
+        cursor = ActivitySuggestionCursorSchema.parse(JSON.parse(query.after))
+      } catch {
+        throw new ValidationError('Página inválida. Abra a lista novamente.')
+      }
+      if (cursor.profileId !== profileId) throw new ValidationError('Página de outra criança.')
+    }
+    await beforeSql()
+    const rows = await executor
+      .select({
+        ...getTableColumns(activitySuggestions),
+        cursorCreatedAt: sql<string>`to_char(${activitySuggestions.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
       .from(activitySuggestions)
       .where(
-        and(eq(activitySuggestions.profileId, profileId), eq(activitySuggestions.state, 'open')),
+        and(
+          eq(activitySuggestions.profileId, profileId),
+          eq(activitySuggestions.state, 'open'),
+          cursor
+            ? sql`(${activitySuggestions.createdAt}<${cursor.createdAt}::timestamptz or (${activitySuggestions.createdAt}=${cursor.createdAt}::timestamptz and ${activitySuggestions.id}>${cursor.id}::uuid))`
+            : undefined,
+        ),
       )
       .orderBy(desc(activitySuggestions.createdAt), asc(activitySuggestions.id))
-      .limit(OPEN_LIMIT)
-    return rows.map(toRecord)
+      .limit(query.limit + 1)
+    const visible = rows.slice(0, query.limit)
+    const last = visible.at(-1)
+    const hasMore = rows.length > query.limit
+    return {
+      items: visible.map(toRecord),
+      hasMore,
+      nextCursor:
+        hasMore && last ? { profileId, createdAt: last.cursorCreatedAt, id: last.id } : null,
+    }
   }
 }

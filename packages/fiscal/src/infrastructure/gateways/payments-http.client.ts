@@ -27,11 +27,14 @@ export class PaymentsHttpClient implements PaymentsClient {
     // bigint não é JSON: aceitar number aqui arredondaria valores acima de
     // Number.MAX_SAFE_INTEGER antes de chegarem ao fiscal.
     const amountInCents = parseCents(body.amountInCents)
-    // Ausente = Payments anterior à devolução parcial (nenhuma existe lá); torto não vira zero.
-    const partialRefundedInCents =
-      body.partialRefundedAmountInCents === undefined
-        ? 0n
-        : parseCents(body.partialRefundedAmountInCents, 'partialRefundedAmountInCents')
+    // Older Payments already supported partial refunds without exposing this sum. Absence
+    // cannot prove zero, and an incoherent sum must never turn into a fictitious full refund.
+    const partialRefundedInCents = parseCents(
+      body.partialRefundedAmountInCents,
+      'partialRefundedAmountInCents',
+    )
+    if (partialRefundedInCents > amountInCents)
+      throw new Error('payments: partialRefundedAmountInCents exceeds amountInCents')
 
     const customer = (body.customer ?? null) as PaymentSnapshot['customer']
     const metadata = (body.metadata ?? {}) as Record<string, unknown>

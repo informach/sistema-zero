@@ -10,8 +10,9 @@ import {
   type PurchasedOfferComponent,
   PurchasedOfferComponentSchema,
 } from '../family-commerce'
-import { IdentityUuidSchema } from '../identity'
+import { IdentityUuidSchema, TEAM_ADMIN_ROLES } from '../identity'
 import { addSaoPauloCalendarMonths } from '../time'
+import { FamilyRefundScopeSchema } from './family-refund-attribution'
 
 /**
  * Pedido familiar com componentes independentes (P1-05). Cada componente leva a própria oferta,
@@ -368,6 +369,7 @@ export const PartialRefundCommandSchema = z.strictObject({
   key: z.string().trim().min(1).max(200),
   amountCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   reason: z.string().trim().min(1).max(500),
+  attribution: FamilyRefundScopeSchema.optional(),
 })
 export type PartialRefundCommand = z.infer<typeof PartialRefundCommandSchema>
 export const PARTIAL_REFUND_STATES = [
@@ -426,6 +428,51 @@ export const RecurringAmountReceiptSchema = z.strictObject({
 })
 export type RecurringAmountReceipt = z.infer<typeof RecurringAmountReceiptSchema>
 
+/** Private read only lookup: absence is never a cancellation/non-send receipt. */
+export const RecurringAmountLookupViewSchema = z
+  .strictObject({
+    request: z.strictObject({ subscriptionId: id, command: RecurringAmountCommandSchema }),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+    result: z.discriminatedUnion('state', [
+      z.strictObject({ state: z.literal('missing') }),
+      z.strictObject({
+        state: z.literal('found'),
+        receipt: RecurringAmountReceiptSchema,
+        executionOutcome: z.enum(['EXECUTING', 'ACKNOWLEDGED', 'UNKNOWN', 'NOT_SENT']).nullable(),
+      }),
+    ]),
+  })
+  .superRefine((value, ctx) => {
+    const elapsed = Date.parse(value.validUntil) - Date.parse(value.checkedAt)
+    if (elapsed <= 0 || elapsed > 2000)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Original lookup window must be at most two seconds.',
+      })
+    if (value.result.state !== 'found') return
+    const { receipt, executionOutcome } = value.result
+    if (
+      receipt.subscriptionId !== value.request.subscriptionId ||
+      receipt.key !== value.request.command.key ||
+      receipt.amountCents !== value.request.command.amountCents
+    )
+      ctx.addIssue({ code: 'custom', message: 'Receipt does not match the requested command.' })
+    if (
+      (executionOutcome === 'EXECUTING' && receipt.state !== 'requested') ||
+      (executionOutcome === 'UNKNOWN' && receipt.state !== 'review') ||
+      (executionOutcome === 'ACKNOWLEDGED' && receipt.state === 'abandoned') ||
+      (executionOutcome === 'NOT_SENT' &&
+        receipt.state !== 'abandoned' &&
+        receipt.state !== 'review')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Receipt state is incompatible with the original execution.',
+      })
+  })
+export type RecurringAmountLookupView = z.infer<typeof RecurringAmountLookupViewSchema>
+
 const cents = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER)
 
 /**
@@ -447,8 +494,24 @@ export const RecurringAmountReviewItemSchema = z.strictObject({
   customerEmail: z.string().max(320).nullable(),
 })
 export type RecurringAmountReviewItem = z.infer<typeof RecurringAmountReviewItemSchema>
+export const RecurringAmountReviewListQuerySchema = z.strictObject({
+  cursor: z
+    .string()
+    .min(1)
+    .max(256)
+    .regex(/^[A-Za-z0-9_-]+$/)
+    .optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+})
+export type RecurringAmountReviewListQuery = z.infer<typeof RecurringAmountReviewListQuerySchema>
 export const RecurringAmountReviewListSchema = z.strictObject({
   items: z.array(RecurringAmountReviewItemSchema).max(100),
+  nextCursor: z
+    .string()
+    .min(1)
+    .max(256)
+    .regex(/^[A-Za-z0-9_-]+$/)
+    .nullable(),
 })
 export type RecurringAmountReviewList = z.infer<typeof RecurringAmountReviewListSchema>
 
@@ -570,8 +633,20 @@ export const FamilyRiderReviewItemSchema = z.strictObject({
   updatedAt: InstantSchema,
 })
 export type FamilyRiderReviewItem = z.infer<typeof FamilyRiderReviewItemSchema>
+export const FamilyRiderReviewCursorSchema = z.strictObject({
+  updatedAt: InstantSchema,
+  orderId: id,
+  componentId: id,
+})
+export type FamilyRiderReviewCursor = z.infer<typeof FamilyRiderReviewCursorSchema>
+export const FamilyRiderReviewPageRequestSchema = z.strictObject({
+  limit: z.number().int().min(1).max(100).default(25),
+  after: FamilyRiderReviewCursorSchema.nullable().default(null),
+})
+export type FamilyRiderReviewPageRequest = z.infer<typeof FamilyRiderReviewPageRequestSchema>
 export const FamilyRiderReviewListSchema = z.strictObject({
   items: z.array(FamilyRiderReviewItemSchema).max(100),
+  nextCursor: FamilyRiderReviewCursorSchema.nullable(),
 })
 export type FamilyRiderReviewList = z.infer<typeof FamilyRiderReviewListSchema>
 
@@ -702,7 +777,7 @@ export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
         componentId: id,
         kind: z.enum(['base', 'extra']),
         description: z.string().min(1).max(500),
-        quantity: z.number().int().min(1).max(FAMILY_EXTRA_PROFILES_MAX),
+        quantity: z.literal(1),
         grossCents: CentsSchema,
         discountCents: CentsSchema,
         netCents: CentsSchema,
@@ -717,7 +792,7 @@ export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
       }),
     )
     .min(1)
-    .max(2),
+    .max(1 + FAMILY_EXTRA_PROFILES_MAX),
   totalCents: CentsSchema,
   /** Os meios que servem a TODOS os componentes (a mensal é só cartão). */
   paymentMethods: subscribeMethods,
@@ -763,7 +838,7 @@ export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
       }),
     )
     .min(1)
-    .max(2),
+    .max(1 + FAMILY_EXTRA_PROFILES_MAX),
   courseCredit: z
     .strictObject({
       sourcePaymentId: id,
@@ -1146,4 +1221,145 @@ export function benefitDelivery(
     profileCapacity:
       benefits.familyProfileCapacity > 0 ? benefits.familyProfileCapacity * quantity : quantity,
   }
+}
+
+/** Aprovação humana atual aceita pelo Funnel; não guarda credencial nem é assinatura autossuficiente. */
+export const EarlyExitAcceptanceRecordSchema = z
+  .strictObject({
+    kind: z.literal('family_early_exit_acceptance_v2'),
+    command: FamilyEarlyExitRequestSchema,
+    familyId: id,
+    endsAt: InstantSchema,
+    acceptedAt: InstantSchema,
+    basis: z.strictObject({
+      sourceId: id,
+      sourceVersion: VersionSchema,
+      fulfillmentOperationId: id,
+      componentHash: Sha256Schema,
+      period: z.strictObject({ startsAt: InstantSchema, endsAt: InstantSchema }),
+    }),
+    operator: z.strictObject({
+      accountId: id,
+      role: z.enum(TEAM_ADMIN_ROLES),
+      userVersion: z.number().int().min(0).max(2147483647),
+      checkedAt: InstantSchema,
+      validUntil: InstantSchema,
+      sourceHash: Sha256Schema,
+    }),
+    recordHash: Sha256Schema,
+  })
+  .superRefine((record, ctx) => {
+    const check = Date.parse(record.operator.checkedAt),
+      until = Date.parse(record.operator.validUntil),
+      accepted = Date.parse(record.acceptedAt),
+      end = Date.parse(record.endsAt),
+      start = Date.parse(record.basis.period.startsAt),
+      paidEnd = Date.parse(record.basis.period.endsAt)
+    if (
+      ![check, until, accepted, end, start, paidEnd].every(Number.isFinite) ||
+      until <= check ||
+      until > check + 2000 ||
+      accepted < check ||
+      accepted >= until ||
+      end < check ||
+      end > accepted ||
+      start >= end ||
+      end >= paidEnd
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Aceite ou período da saída fora da conferência original.',
+      })
+  })
+export type EarlyExitAcceptanceRecord = z.infer<typeof EarlyExitAcceptanceRecordSchema>
+export function canonicalEarlyExitAcceptance(record: EarlyExitAcceptanceRecord): string {
+  return JSON.stringify([
+    record.kind,
+    record.command,
+    record.familyId,
+    record.endsAt,
+    record.acceptedAt,
+    record.basis,
+    record.operator,
+  ])
+}
+/** Metadados novos fora do hash financeiro V1: recibos Members já aceitos continuam repetíveis. */
+export const AuthorizedLicenseEarlyEndV2Schema = z.strictObject({
+  protocol: z.literal('family_early_exit_v2'),
+  command: LicenseEarlyEndCommandSchema,
+  acceptanceHash: Sha256Schema,
+})
+export type AuthorizedLicenseEarlyEndV2 = z.infer<typeof AuthorizedLicenseEarlyEndV2Schema>
+const EarlyExitReadWindowSchema = z
+  .strictObject({ checkedAt: InstantSchema, validUntil: InstantSchema })
+  .superRefine((window, ctx) => {
+    const start = Date.parse(window.checkedAt),
+      until = Date.parse(window.validUntil)
+    if (
+      !Number.isFinite(start) ||
+      !Number.isFinite(until) ||
+      until <= start ||
+      until > start + 2000
+    )
+      ctx.addIssue({ code: 'custom', message: 'Janela original inválida.' })
+  })
+export const EarlyExitIntentReadRequestSchema = z.strictObject({
+  purpose: z.literal('family_early_exit_intent_v2'),
+  nonce: id,
+  delivery: AuthorizedLicenseEarlyEndV2Schema,
+  window: EarlyExitReadWindowSchema,
+})
+export type EarlyExitIntentReadRequest = z.infer<typeof EarlyExitIntentReadRequestSchema>
+export const EarlyExitIntentSourceSchema = z
+  .strictObject({
+    source: z.literal('funnel-family-early-exit-intent-v2'),
+    request: EarlyExitIntentReadRequestSchema,
+    decision: z.discriminatedUnion('state', [
+      z.strictObject({ state: z.literal('accepted'), record: EarlyExitAcceptanceRecordSchema }),
+      z.strictObject({
+        state: z.literal('unqualified'),
+        reason: z.enum(['not_found', 'acceptance_required', 'command_mismatch']),
+      }),
+    ]),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+    snapshotHash: Sha256Schema,
+  })
+  .superRefine((source, ctx) => {
+    const checked = Date.parse(source.checkedAt),
+      until = Date.parse(source.validUntil),
+      original = source.request.window
+    if (
+      checked < Date.parse(original.checkedAt) ||
+      until > Date.parse(original.validUntil) ||
+      until <= checked ||
+      until > checked + 2000
+    )
+      ctx.addIssue({ code: 'custom', message: 'Fonte fora da janela original.' })
+    if (source.decision.state === 'accepted') {
+      const record = source.decision.record,
+        delivery = source.request.delivery,
+        command = delivery.command
+      if (
+        Date.parse(record.acceptedAt) > checked ||
+        record.recordHash !== delivery.acceptanceHash ||
+        record.command.operationId !== command.operationId ||
+        record.command.orderId !== command.orderId ||
+        record.command.componentId !== command.componentId ||
+        record.endsAt !== command.endsAt
+      )
+        ctx.addIssue({ code: 'custom', message: 'Intenção aceita divergente da entrega.' })
+    }
+  })
+export type EarlyExitIntentSource = z.infer<typeof EarlyExitIntentSourceSchema>
+export function canonicalEarlyExitIntentSource(
+  source: Omit<EarlyExitIntentSource, 'snapshotHash'>,
+): string {
+  return JSON.stringify([
+    source.source,
+    source.request,
+    source.decision,
+    source.checkedAt,
+    source.validUntil,
+  ])
 }

@@ -56,6 +56,8 @@ async function prepareTestDatabase(): Promise<string | null> {
 }
 
 const testDatabaseUrl = await prepareTestDatabase()
+if (!testDatabaseUrl && process.env.FISCAL_TEST_REQUIRED === '1')
+  throw new Error('Fiscal PostgreSQL required but unavailable; SQL proof cannot be skipped.')
 if (!testDatabaseUrl) {
   console.warn('[tests/db] Postgres indisponível — testes de concorrência do fiscal PULADOS.')
 }
@@ -476,6 +478,149 @@ describe.skipIf(!testDatabaseUrl)(
       await conn.sql`UPDATE fiscal.invoices SET status = 'EMITTED', claim_token = NULL WHERE id = ${invoice.id}`
       expect(await repo.reduceScheduledAmount(invoice.id, 1000n)).toBe(false)
     })
+
+    test('FAM70: allocated DPS amount and frozen XML are immutable even under its own claim', async () => {
+      const invoice = await repo.schedule(scheduleInput()),
+        [claim] = await repo.claimDueForEmission({ batchSize: 1, staleMs: 60000, maxAttempts: 10 })
+      if (!claim?.claimToken) throw new Error('Missing claim')
+      const allocated = await repo.allocateDpsNumber(
+        invoice.id,
+        '901',
+        (n) => `DPS-901-${n}`,
+        claim.claimToken,
+      )
+      expect(allocated).not.toBeNull()
+      expect(await repo.reduceScheduledAmount(invoice.id, 2500n, claim.claimToken)).toBe(false)
+      expect(
+        await repo.freezeDpsPayload(
+          invoice.id,
+          '<signed-original-37/>',
+          '2026-12-05',
+          claim.claimToken,
+        ),
+      ).toBe(true)
+      expect(
+        await repo.freezeDpsPayload(invoice.id, '<signed-new-25/>', '2026-12-05', claim.claimToken),
+      ).toBe(false)
+      expect(
+        await repo.freezeDpsPayload(
+          invoice.id,
+          '<signed-original-37/>',
+          '2026-12-06',
+          claim.claimToken,
+        ),
+      ).toBe(false)
+      expect(
+        await repo.freezeDpsPayload(
+          invoice.id,
+          '<signed-original-37/>',
+          '2026-12-05',
+          'other-claim',
+        ),
+      ).toBe(false)
+      expect(
+        await repo.freezeDpsPayload(
+          invoice.id,
+          '<signed-original-37/>',
+          '2026-12-05',
+          claim.claimToken,
+        ),
+      ).toBe(true)
+      expect((await repo.findById(invoice.id))?.amountInCents).toBe(3700n)
+      expect((await repo.findById(invoice.id))?.dpsXml).toBe('<signed-original-37/>')
+    })
+
+    for (const mode of ['normal', 'substitute'] as const)
+      test(`FAM70: ${mode} emission and partial-reconciliation audit commit atomically`, async () => {
+        const original = await repo.schedule(scheduleInput()),
+          [first] = await repo.claimDueForEmission({
+            batchSize: 1,
+            staleMs: 60000,
+            maxAttempts: 10,
+          })
+        if (!first?.claimToken) throw new Error('Missing claim')
+        let target = original,
+          token = first.claimToken
+        if (mode === 'substitute') {
+          await repo.allocateDpsNumber(original.id, '901', (n) => `DPS-901-${n}`, token)
+          await repo.freezeDpsPayload(original.id, '<original/>', '2026-12-05', token)
+          await repo.markEmitted(
+            original.id,
+            {
+              dpsXml: '<original/>',
+              nfseXml: '<nfse/>',
+              accessKey: '1'.repeat(50),
+              competenceDate: '2026-12-05',
+              pdfToken: crypto.randomUUID(),
+            },
+            token,
+          )
+          target = await repo.schedule(
+            scheduleInput({ paymentId: original.paymentId, substitutesId: original.id }),
+          )
+          const [subClaim] = await repo.claimDueForEmission({
+            batchSize: 1,
+            staleMs: 60000,
+            maxAttempts: 10,
+          })
+          if (!subClaim?.claimToken) throw new Error('Missing substitute claim')
+          token = subClaim.claimToken
+        }
+        await repo.allocateDpsNumber(target.id, '901', (n) => `DPS-901-${n}`, token)
+        await repo.freezeDpsPayload(target.id, '<accepted-37/>', '2026-12-05', token)
+        const data = {
+          dpsXml: '<accepted-37/>',
+          nfseXml: '<nfse/>',
+          accessKey: '2'.repeat(50),
+          competenceDate: '2026-12-05',
+          pdfToken: crypto.randomUUID(),
+          partialReconciliation: {
+            paymentId: target.paymentId,
+            invoiceCents: '3700',
+            refundedCents: '1200',
+            netCents: '2500',
+          },
+        }
+        const emit = () =>
+          mode === 'normal'
+            ? repo.markEmitted(target.id, data, token)
+            : repo.markEmittedAsSubstitute(target.id, data, original.id, token)
+        await conn.sql.unsafe(
+          `create function fiscal.fam70_reject_audit() returns trigger language plpgsql as $$ begin if new.type='PARTIAL_REFUND_RECONCILIATION_REQUIRED' then raise exception 'synthetic audit insert failure'; end if; return new; end $$; create trigger fam70_reject_audit before insert on fiscal.invoice_events for each row execute function fiscal.fam70_reject_audit()`,
+        )
+        try {
+          let failed = false
+          try {
+            await emit()
+          } catch {
+            failed = true
+          }
+          expect(failed).toBe(true)
+          expect((await repo.findById(target.id))?.status).toBe('SCHEDULED')
+          expect((await repo.findById(target.id))?.accessKey).toBeNull()
+          expect(
+            (await repo.listEvents(target.id)).filter(
+              (e) => e.type === 'PARTIAL_REFUND_RECONCILIATION_REQUIRED',
+            ),
+          ).toHaveLength(0)
+          if (mode === 'substitute')
+            expect((await repo.findById(original.id))?.status).toBe('EMITTED')
+        } finally {
+          await conn.sql.unsafe(
+            'drop trigger fam70_reject_audit on fiscal.invoice_events; drop function fiscal.fam70_reject_audit()',
+          )
+        }
+        await emit()
+        expect((await repo.findById(target.id))?.amountInCents).toBe(3700n)
+        expect((await repo.findById(target.id))?.status).toBe('EMITTED')
+        expect(
+          (await repo.listEvents(target.id)).filter(
+            (e) => e.type === 'PARTIAL_REFUND_RECONCILIATION_REQUIRED',
+          ),
+        ).toHaveLength(1)
+        if (mode === 'substitute')
+          expect((await repo.findById(original.id))?.status).toBe('SUBSTITUTED')
+      })
 
     test('advisory lock entrega a transação bloqueada ao trabalho de retenção', async () => {
       const result = await withAdvisoryLock(conn.db, 7_223_991_888n, async (tx) => {

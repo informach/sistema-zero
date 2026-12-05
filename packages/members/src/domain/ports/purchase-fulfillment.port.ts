@@ -8,6 +8,7 @@ import type {
   SubscriptionEndCommand,
   SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
+import type { AcceptedEarlyExit } from '../commerce/accepted-early-exit'
 
 /** One transaction includes the complete commercial command, all effects and its receipt. */
 export interface PurchaseFulfillment {
@@ -20,5 +21,9 @@ export interface PurchaseFulfillment {
   /** Assinatura da base encerrada a pedido: base e extras ligadas voltam a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand, now: Date): Promise<SubscriptionEndReceipt>
   /** Saída antecipada de um componente de prazo fixo: a base arrasta as extras ligadas. */
-  endLicenseEarly(command: LicenseEarlyEndCommand, now: Date): Promise<LicenseEarlyEndReceipt>
+  endLicenseEarly(
+    command: LicenseEarlyEndCommand,
+    now: Date,
+    accepted?: AcceptedEarlyExit,
+  ): Promise<LicenseEarlyEndReceipt>
 }

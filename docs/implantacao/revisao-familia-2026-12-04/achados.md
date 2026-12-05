@@ -12,7 +12,7 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Infantil e parental corrigidos; corridas e retirada qualificados em SQL |
 | FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Corrigido; Auth HTTP e Hub SQL reais, prazo e sujeito qualificados |
 | FAM-06 | P2 | Comunidade parental permite anexos livres | Corrigido; servidor e apresentação qualificados localmente |
-| FAM-07 | Gate | Cursos parentais Kids/parents ainda não aparecem no Aprender | Etapa 3 explicitamente pendente; ponte anterior preservada, sem regressão confirmada |
+| FAM-07 | Gate | Migração dos cursos parentais delimitada como Etapa 3 no snapshot inicial | Gate histórico preservado; o aceite próprio de cursos parentais não é inferido dos testes de bibliotecas |
 | FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Corrigido; página SSR real distingue falha, exceção e vazio |
 | FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Corrigido; fatos da retomada conservados no catálogo e Início |
 | FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Corrigido; falhas e ausência explícita de limite diferenciadas |
@@ -23,15 +23,15 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 | FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | Corrigido; replay histórico, CAS/outbox e rollout com writer antigo qualificados |
 | FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Corrigido; recibo atômico e fonte digital_catalog real qualificados |
-| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | RED real confirmado; paginação de todos os consumidores em qualificação |
+| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Corrigido; paginação infantil, parental e administrativa qualificada |
 | FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
 | FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | Corrigido; fila/leases/ACK e restart qualificados em PostgreSQL |
 | FAM-21 | P1 | Consentimento revogado atravessa aceite financeiro | Corrigido; witness, fila e relógio efetivo qualificados em SQL |
 | FAM-22 | P1 | Guard da primeira mensalidade não reconfere situação financeira da fonte | Corrigido; PAID e ausência de estorno exigidos em cada rechecagem |
 | FAM-23 | P2 | Retry da pausa move a âncora e adia o lembrete | Corrigido; âncora persistida preservada, inclusive ao trocar 30/60 |
-| FAM-24 | P2 | Recorrência avulsa pode ser confundida com retorno da base familiar | RED confirmado; consulta factual do retorno em correção |
+| FAM-24 | P2 | Recorrência avulsa pode ser confundida com retorno da base familiar | Corrigido; retorno factual separado de recorrência avulsa e rechecado |
 | FAM-25 | P1 | Financiamento misto desalinha o calendário da base e das extras | Corrigido; grupo comum, conciliação e operação já aceita qualificados |
-| FAM-26 | P2 | Primeira participação na comunidade não registra aceite das regras | Em conferência de fonte e desenho; abertura continua bloqueada |
+| FAM-26 | P2 | Primeira participação na comunidade não registra aceite das regras | Corrigido; aceite versionado no Hub e UI; abertura comercial tem gates próprios |
 
 ## FAM-00 — readiness do Auth
 
@@ -109,7 +109,8 @@ dois escapes de leitura — ficha e listagem de duplas — e fechou a guarda fin
 de identidade para o domínio, sem dependência domínio → aplicação, mantendo uma definição
 única e a importação antiga de tipos. **26 testes/176 verificações verdes** na composição
 integrada: PostgreSQL real, HTTP/editorial/decisão reais; Auth e suspensão do avaliador são
-dublês explicitamente declarados. Complemento parental separado ainda não recebe aceite.
+dublês explicitamente declarados. Naquele checkpoint, o complemento parental ainda aguardava prova;
+o fechamento posterior está em Integração FAM-03/04 e, para sugestões, em FAM-76/77/78/81 abaixo.
 
 ## FAM-06 — anexos livres na comunidade parental
 
@@ -120,15 +121,16 @@ do Mural. A tela esconde os dois uploaders e informa a regra. Hub: 8 testes/32 v
 incluindo posse, acesso, moderação e anexos dos demais espaços. A renderização da conversa
 confirma que o comentário permanece e o uploader só desaparece na comunidade parental.
 
-## FAM-07 — migração de cursos parentais ainda não entregue
+## FAM-07 — gate da migração parental no snapshot inicial
 
-Triagem adicional encontrou a delimitação explícita nos consumidores e no plano: trazer os
-cursos físicos `Kids/parents` ao Aprender é da Etapa 3. `ParentCoursesCard` conserva o acesso
-pelo endereço canônico `/kids/pais/cursos`; a ponte, os detalhes e as aulas Kids continuam
-presentes. O teste da página real de Minha família confirma o link, inclusive sem filhos.
-Portanto, não converter cursos nem alterar audiências nesta revisão como se fosse regressão
-comprovada. **A proposta completa continua sem aceite nesse requisito** até a entrega da
-Etapa 3 e sua prova de catálogo, detalhe, aula, materiais, retomada, lista e certificado.
+Na triagem inicial, os consumidores e o plano delimitavam trazer os cursos físicos
+`Kids/parents` ao Aprender como Etapa 3. `ParentCoursesCard` preservava a ponte canônica
+`/kids/pais/cursos`; o teste da página real de Minha família confirmava o link, inclusive sem filhos.
+Esse registro não autoriza converter cursos ou audiências como correção de regressão. Os lotes
+posteriores de bibliotecas, guias e sugestões foram recebidos e corrigidos nas seções75–86;
+essas provas não substituem o aceite próprio de catálogo, detalhe, aula, materiais, retomada,
+lista e certificado dos cursos parentais. Não usar a pendência daquele snapshot como diagnóstico
+automático de toda a composição atual.
 
 ## FAM-08, FAM-09 e FAM-10 — informação fiel nas páginas da família
 
@@ -211,26 +213,31 @@ orquestração pública continuam incrementos próprios e não recebem aceite po
 Novo RED no código de crédito recebido: reservar A, liberar A, reservar/liberar B no mesmo
 curso e repetir A cria uma reserva nova (`created: true`) em vez do recibo RELEASED original.
 O índice/leitor só considera `metadata.courseCredit`; A mudou para `courseCreditHistory`.
-A consulta por claim antigo também deixa de encontrá-lo. A prova RED está preservada fora do
-CI enquanto se define a correção durável; não declarar esse contrato idempotente aceito.
+A consulta por claim antigo também deixava de encontrá-lo. A prova RED foi preservada e motivou
+a correção durável já integrada; consultar o fechamento técnico FAM-16/FAM-17 abaixo. O inventário
+remoto e a execução produtiva da migration continuam gates próprios, distintos da correção local.
 
 ## Funcionalidades parciais e gates, separados dos defeitos
 
-- Gestão do pacote pelo segundo adulto: convite/guarda já existem, mas falta o contrato familiar
-  de cobrança/cancelamento com confirmação e aviso aos dois, preservando compras pessoais,
-  cartão e dados fiscais do titular. Não resolver concedendo acesso irrestrito ao pagamento alheio.
-- Crédito de curso: regra pura e alocação estão no Core; produtor factual entrou depois do
-  snapshot inicial (`a77775e6a`) e será incluído na revisão. Reserva, uso único, consentimento
-  do outro titular, reversões e entrada pública precisam de composição demonstrada.
-- Devolução anual por componente e entrada das extras no acordo recorrente ainda têm partes
-  explicitamente pendentes. Não declarar completas apenas pelo cálculo puro ou cobrança inicial.
-- Trilhas editoriais e bibliotecas no Família, guias, sugestão e demonstração adulta não estão
-  fechadas. Conferência automática ainda tem regras não compostas; bloquear qualificação dos
-  percursos que dependem delas.
-- A aceitação versionada dos combinados na primeira participação e sua autoria operacional
-  continuam requisito de abertura da comunidade; mostrar o texto dos combinados não equivale
-  a registrar aceite. Links externos e imagens do corpo já são neutralizados pelo renderer UGC;
-  não foi introduzido um parser paralelo nem relaxada essa proteção.
+O inventário inicial desta seção precedia os lotes financeiros e de bibliotecas descritos abaixo.
+Ele não é uma lista atual de funcionalidades ainda sem código:
+
+- A administração familiar pelos dois responsáveis exige seu próprio contrato e prova, preservando
+  compras pessoais, cartão e dados fiscais do titular. Convite/guarda ou uma prova de cobrança não
+  concedem acesso irrestrito ao pagamento alheio.
+- Crédito de curso deixou de ser apenas regra pura: fontes, reserva/uso único, histórico durável,
+  consentimento e primeira cobrança receberam correções e composição nos achados15/16/21/22/29/39/40/49.
+  Permanecem os limites expressos de recorrência e rollout de cada seção; não presumir cobrança
+  produtiva ou reutilização do meio de pagamento por outro adulto.
+- Devolução anual por componente e extras recorrentes foram recebidas e corrigidas, incluindo
+  conciliação59/60, leitor66 e fechamento65–68/74. As provas locais vão além do cálculo puro;
+  conciliação da operadora e operação comercial real continuam gates separados.
+- Trilhas editoriais e bibliotecas no Família, guia, sugestões e consumidores Kids foram recebidos
+  e corrigidos em73–86. Isso não qualifica automaticamente a demonstração adulta nem conferências
+  automáticas cuja regra executável ainda não tenha composição e prova próprias.
+- O aceite versionado dos combinados entrou em26. Sua operação e autoria continuam requisito de
+  abertura da comunidade; mostrar o texto não equivale a registrar aceite. Links externos e imagens
+  do corpo continuam neutralizados pelo renderer UGC, sem parser paralelo nem relaxamento.
 - A Jornada compartilhada continua parcial; J2b-3 e os demais aceites não são substituídos por
   estes ajustes. Escola E/G/A/K/F não iniciada permanece fora de uma declaração de entrega.
 - Domínio, migração produtiva dos compradores, aparelhos físicos, acordos de equipe e revisões
@@ -474,10 +481,13 @@ com schema/hash conferidos; não foi alegado um checkout/Efí real. Sem DDL ou d
 
 A revisão independente da entrega anual confirmou: headers de um JWT ainda vivo substituíam a
 consulta ao papel/SID atual; o prefixo de100 fontes históricas podia esconder uma extra vigente;
-a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção em
-andamento na frente de identidade/Members. A retomada exige intenção durável autorizada, não
+a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção integrada bc4cecd17 e71f8ae5c6 na frente de identidade/Members. A retomada exige intenção durável autorizada, não
 remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0038 reservada para o
-recibo fechado do aceite. Ainda não qualificadas ou aceitas essas três correções.
+recibo fechado do aceite. A coordenação repetiu a prova real Auth/Gateway/Funnel/Members
+em3bancos GUID:1/48 verde; também9/77 PG do Funnel e23/97 contratos/relógio. O encerramento
+Members passou5/26, incluindo rollback dos grants e do ledger. Catálogo/Payments são dublês
+declarados, nenhum estorno ou mensagem real. A primeira chamada retorna intenção requested
+durável; o worker executa depois, sem manter sessão humana/RPC financeiro dentro da trava.
 
 ## FAM-36 — compra e saída da mesma família precisam compartilhar a cerca
 
@@ -485,8 +495,9 @@ RED PG confirmou nova compra aceita enquanto uma saída aguardava confirmação 
 agora recusa esse estado antes de criar pedido, reservar crédito ou cobrar; replay conhecido fica
 preservado. O witness familiar inclui também as versões das saídas. Prova inicial1/6 verde cobre
 saída existente antes da leitura e surgindo durante o claim da cotação, sem cobrança extra.
-O sentido inverso (begin da saída sob a mesma trava e witness antes da leitura) será integrado
-com a frente33–35; não declarar a corrida inteira resolvida apenas por esta primeira cerca.
+O sentido inverso foi integrado com33–35: begin usa a mesma trava familiar e compara o witness
+capturado antes dos fatos/aceite. A prova9/77 do Funnel inclui as duas direções; pendências e
+renovações concorrentes não atravessam a cerca, e replays conhecidos continuam idempotentes.
 
 ## Regressões encontradas pelo CI — composição do acervo e do aceite
 
@@ -577,3 +588,813 @@ ou anunciar inclusão. Só ended permite a frase definitiva. O período pago per
 BFF+UI:12 testes/98 checks verdes. A prova local usa transporte simulado; não prova mudança de
 fatura na Efí. O tratamento de uma cobrança já emitida/próxima do ciclo continua exigindo aceite
 operacional do fluxo de extras; mensagens honestas não substituem essa prova financeira.
+
+
+Revisão independente de43–45: dois argumentos de matcher acidentais corrigidos emfd284e302;
+a fonte Auth podia ter validUntil menor que2s, então remainingMs agora é obrigatório no port e
+vem do prazo real do atestado, incluindo o RPC. A cerca SQL usa o menor dos dois orçamentos.
+A prova de constraint diferido revelou que um erro só depois da transação não desfaz o efeito;
+as verificações diferidas são executadas dentro do statement budget antes da guarda final.
+RED reproduzido com estado leaving já persistido; GREEN3/22 PG e27/127 contratos/adapter. O delay
+só existe no trigger temporário do banco GUID de teste, retirado no finally; não foi introduzido
+atraso ou timer de permissão na plataforma. Copy REVIEW também deixou de pressupor “nenhuma
+mudança”: a equipe confere o resultado, que pode estar incerto no provedor.
+
+
+## FAM-38 — atribuição de estorno e ajuste do bônus da primeira base
+
+Bloco1 integrado2e6de0973: a cobrança PIX única guarda a alocação imutável do caixa por componente;
+o Payments resolve papel/valor/hash da fonte, sem confiar no motivo ou num papel enviado pela tela.
+Recibos novos são V2 qualificados; V1 não recebe atribuição inventada. Guard0042 protege o mapa e
+o histórico contra escritores antigos. Eventos próprios de parciais usam o ID do outbox, sem
+simular estorno integral e sem perder a segunda parcial/transição. Fonte privada factual é mínima,
+completa, com orçamento original e consumidor financeiro distinto do chamador. Revisão independente
+somente leitura não confirmou novo defeito. Root repetiu14/98 SQL(composto com41) e12/55 contratos.
+O novo guard impede gravar fixtures corrompidas; o teste41 agora semeia APENAS legado inválido no
+GUID com trigger temporariamente suspenso e restaurado ANTES das leituras reais. Produção mantém
+sempre o guard. Bloco2 Referrals/ledger/visão integrado depois em17b15aac8, com correção adicional58 eme28e4c008.
+O primeiro bloco isolado nunca representou autorização de venda/pagamento do bônus. Guia próprio
+e provas finais ficam nas seções38/58 e em bonus-e-devolucoes.md.
+
+## FAM-47 — janela temporal não se reabre com ajuste do relógio civil
+
+Revisão independente: os três contextos novos da saída anual mediam apenas Date e podiam reabrir
+após uma falha temporal. RED0/7 confirmou extensão/reabertura. Integração71f8ae5c6 mede tempo
+monotônico desde antes do RPC, combina com o prazo civil original e fecha permanentemente após
+expiração/retrocesso. Não há relógio público novo, lease rearmável ou takeover. Prova23/97 de
+contratos e9/77 PG do Funnel verdes. Na integração também se reproduziu a expiração durante
+constraint diferido: resposta503 após COMMIT não revertia fontes/aceite. As verificações diferidas
+agora rodam antes da guarda final, sob orçamento e rollback; Members5/26 inclui before+deferred,
+com grants/períodos/recibos intactos na recusa. O trigger de falha só existe no banco descartável.
+
+## FAM-48 — falha nos inscritos não pode confirmar publicação do pagamento
+
+O handler antigo enfileirava o dono e engolia erro da busca dos demais inscritos; o outbox era
+confirmado sem chegar a Referrals/Fiscal. Isso também atinge as aquisições e devoluções integrais
+da proposta. RED0/2 reproduzido. Agora o erro mantém a mensagem publicável; a entrega já criada
+ao dono é deduplicada quando a busca volta, e cada inscrito recebe uma única entrega. O handler
+novo das parciais foi preservado. Prova4/11 verde, serviço/publisher reais sobre repositórios
+simulados, sem fornecedor financeiro ou mensagem real.
+
+## Limite de ativação — operação fiscal após devoluções parciais
+
+O limite inicial de um consumidor restrito a paid/refunded foi superado: o código atual também
+consome `payment.partially_refunded` e relê o valor financeiro atual. As correções70/71/API72,
+integradas e qualificadas abaixo, persistem o XML antes do envio, preservam o valor/payload já
+alocado, recusam DTO parcial ausente/incoerente e oferecem ajuste explícito ao líquido pelo fluxo
+de substituição. O código desses caminhos não permanece pendente.
+
+Estorno parcial continua distinto de refunded integral; não cancelar toda a nota por esse atalho.
+O resultado financeiro não prova, por si, a correção/cancelamento da NFS-e. A ativação ainda exige
+orientação contábil, responsável e roteiro por pagamento, tratamento dos legados em conferência e
+conciliação com o provedor. Testes locais de API/PG/assinatura não são emissão na prefeitura,
+norma fiscal ou aceite contábil; domínio, oferta vendável e aceites humanos mantêm seus gates.
+
+
+## FAM-46 — a visão de saída usa elegibilidade e histórico completos
+
+Quatro REDs nativos confirmados:200 bibliotecas não anuais ou200 saídas antigas escondiam a base
+anual201; uma saída além do histórico mostrado voltava a oferecer a tupla principal ou uma fonte
+encerrada junto com a base. Integraçãof42997c13 percorre keysets com microssegundos na mesma RR e
+janela original e exclui saídas comprovadas de TODO o histórico antes do limite. O201º elegível
+recusa explicitamente, sem aumentar o cap nem truncar resultado plausível. O histórico exibido é
+rotulado como até200 mais recentes e não decide elegibilidade. Root repetiu5/9 PG sem falhas.
+
+## FAM-49 — sessão da Conta revogada não pode continuar mudando cobrança/benefício
+
+O remoto31ca71cb4 (merge4e8f3f2da) acrescentou autorização do crédito à mesma porta JWT da Conta.
+RED atual Auth PG+Login JWT+Gateway+Funnel confirmou: SID revogado ou usuário suspenso, com token
+ainda válido/recente, alcançava list/leave. A fonte OwnRegular já recusava; a nova porta não a
+consultava e validava só o carrier. Família/billing e store dessa prova são dublês positivos,
+nenhum Payments. Correção das ações de extras/crédito integrada emd3eb2c795: capacidade nominal atual
+obrigatória, ligada à conta/SID/comando e propagada por SQL, locks e constraints diferidas, sem
+rearmar prazo nem substituir a fonte por boolean. Root repetiu6/61 Auth+crédito SQL e36/153
+contratos. A extensão do atestado OwnRegular ao consumidor Referrals foi exercitada com HMAC
+pelo Gateway e Auth reais:2/54, incluindo fonte recusada e consumidor não autorizado403.
+O remoto6f07/eb66 acrescentou depois a criação/acompanhamento de assinatura. A extensão49 a
+essas ações entrou em09ef8c53b: antes do aceite durável, a sessão atual vale até o commit.
+Execução do pedido já aceito conserva hash e idempotência próprios. Root compôs o HTTP e
+qualificou105/807 SQL+46/230 contratos, conforme seção integrada abaixo; CI final ainda pendente.
+
+## FAM-50 — revogar autorização de crédito não desautoriza pedido já aceito
+
+A nova Conta dizia que o crédito “volta a ser só seu”, embora pedidos já aceitos preservem o
+consentimento da aquisição. O texto agora distingue autorização para novos pedidos dos aceites
+anteriores, no estado, na confirmação e no retorno da ação. Nenhuma reserva ou crédito foi
+apagado. BFF/estado/UI9 testes/100 checks verdes. É correção da explicação do contrato existente,
+sem mudança de regra financeira ou nova cobrança.
+
+
+## FAM-51 — extras da compra inicial precisam ser individuais e renovar pelo inventário
+
+RED confirmou duas falhas: uma quantidade2/3 virava um único componente não removível por
+criança, e extras mensais da contratação inicial não criavam riders, continuando na renovação
+original mesmo após a retirada. Integração52b3f1d99 divide os componentes na cotação canônica,
+qualifica cada tupla oferta/revisão/produto no claim e cria as linhas iniciais pelo ciclo factual.
+O valor recorrente retira as extras originais antes de somar as linhas ativas, sem duplicar as
+incluídas depois. Uma retirada conserva o período pago e só interrompe sua própria renovação.
+Prorrata nova por criança arredonda cada linha e soma; não reescreve quote antiga aceita. Sem DDL.
+Provas da frente: Catalog37/188, Funnel10/124 e unidades70/350; Auth/Payments/Members dublês
+explicitados. Revisão independente sem defeito novo; composição com49 qualificada em105/807 SQL abaixo.
+
+## FAM-52 — aceite de termos não pode sobreviver à troca de cotação
+
+A tela nova de assinatura mantinha o checkbox marcado ao trocar extras ou recotar por vencimento.
+RED2/2 reproduziu a associação indevida do aceite anterior aos novos termos/preços. A marcação
+agora se liga ao quoteId mostrado e é retirada ao começar nova cotação. Sem nova confirmação,
+nenhum pedido é enviado. BFF/UI18 testes/131 verificações verdes; transporte de teste simulado,
+sem cartão, Pix ou cobrança reais.
+
+
+## FAM-53 — checkout aceita o aceite de cada criança extra
+
+A composição da cotação individual51 com a tela nova deixou o request limitado a dois aceites.
+RED2/2 no BFF confirmou400 para base+2/3 extras, sem chegar ao pedido. O limite agora acompanha
+1+FAMILY_EXTRA_PROFILES_MAX, mantendo uma aceitação por componente e a conferência nativa da
+cotação, sem agrupar extras. A resposta do pedido já admitia esses componentes; não foi alterada.
+
+## FAM-54 — acompanhamento recupera falhas temporárias
+
+Depois de uma consulta bem-sucedida, um503 deixava o estado antigo visível e interrompia o
+polling, sem mostrar o erro. RED reproduzido. Cada consulta concluída agora agenda a próxima
+quando o pedido ainda pode mudar, inclusive depois de falhas repetidas. A tela informa a falha
+e identifica os dados da última confirmação. Falha da primeira consulta não oferece novo pedido
+como solução para resultado desconhecido. Não se inventa pagamento confirmado por timeout.
+
+## FAM-55 — pagador/cartão e ACK tardio ficam presos ao adulto que iniciou
+
+RED confirmou que trocar viewerId conservava o pagador anterior e que um ACK recebido após
+unmount alterava a URL para o pedido da conta antiga. O estado da tela é recriado pela identidade
+da conta; operações assíncronas não apresentam resultados nem mudam URL depois de desmontar.
+O servidor mantém x-sz-viewer e a fonte atual49. Isso não tenta cancelar um pagamento já aceito.
+
+Composição53–55:23 testes/304 verificações BFF/UI verdes. Transporte simulado; não é prova da Efí.
+Revisão51 independente não encontrou novo defeito no recorte financeiro (somente leitura). Root
+repetiu Catalog4/27 e Funnel3/37 em bancos locais GUID, inclusive extras iniciais+coterminais.
+
+## FAM-56 — cadastro novo precisa preparar a família antes de cotar
+
+Revisão da nova entrada429a51ee5: register/login e boas-vindas não criam família, enquanto a
+cotação exige família ativa com manage_billing. Sem o passo explícito, a nova conta fica presa
+no409. Correção em andamento: ausência comprovada permite preparar a família pelo writer Auth
+já existente; GET/SSR não cria família e indisponibilidade/ambiguidade não significam ausência.
+Nenhuma flexibilização da autoridade de compra foi aprovada.
+
+
+## FAM-57 — cadeado distingue cancelamento mensal e término anual
+
+Remotofe6d4771c preservado no mergef4d54bb87. A tela nova do pacote dizia, para todos os planos,
+que cancelar pela Conta conservaria o período pago. Esse controle é da renovação mensal; a
+saída antecipada anual tem outro cálculo/fluxo e ainda não tem aceite de autosserviço. O texto
+agora distingue interrupção mensal, término anual sem débito automático e ajuda para saída
+antecipada, sem prometer botão inexistente nem suprimir a política de devolução. A lacuna de
+autosserviço anual permanece gate de abertura, não foi mascarada com implementação fictícia.
+Pacote/ferramentas/continuidade36/137 verdes; Mural5/23 isolado verde. A primeira execução conjunta
+teve timeout de import do Mural após5s; não se aumentou timeout ou suprimiu teste para aprovar.
+A repetição isolada concluiu em897ms. Nenhum estado de compra ou acesso foi alterado pela copy.
+
+
+## FAM-58 — constraints posteriores ao guard não podem gravar bônus após a janela
+
+A revisão independente confirmou novo RED no bloco38: sem desligar guard ou timeout,900ms antes
+do INSERT e900ms numa constraint posterior aos guards reais ultrapassaram o JWT original1500ms,
+ainda dentro da fonte Payments2000ms. A aplicação respondeu indisponível, mas `paid`/26000 e o
+recibo tinham commitado. A correçãoe28e4c008 força todas as constraints sob budget antes da guarda
+final interna, sem afrouxar0018. O delta inclui isolamento GUID dos dois novos testes: a primeira
+composição completa falhou63/4 por fatos nativos que contaminavam helpers legados, não por um
+motivo para enfraquecer a checagem de contexto financeiro. A coordenação repetiu o full Referrals na mesma base externa:70 testes/427 verificações
+verdes, incluindo os dois arquivos novos em GUIDs internos e o tail diferido. O URL-base não
+recebe os dados/triggers dos novos testes.
+
+## FAM-59/FAM-60 — fechamento manual da mensalidade precisa preservar executor e sessão
+
+Remotob3c1c8cff recebido depois do snapshot anterior; ainda em revisão. A decisão TEAM_RESTORED
+podia liberar nova intenção enquanto o executor original UNKNOWN continuava incerto, usando só
+o valor observado como prova. A rota também confiava apenas no ator/papel do JWT. A correção
+está reservada à frente de identidade: UNKNOWN/EXECUTING continuam bloqueados; confirmação
+exige ACK durável do executor e fonte da operadora; restauração não inventa NOT_SENT. Todo ato
+novo exige administrador regular atual, vinculado à operação/comando até a transação, usando a
+fonte Auth existente. Nada foi conciliado ou alterado na Efí durante a revisão.
+
+## Qualificação integrada49/51 e correções de integração
+
+A extensão da sessão atual49 à assinatura entrou em09ef8c53b. HTTP da coordenação passa a mesma
+capacidade obrigatória para quote/order/status. O aceite durável do pedido exato ocorre sob essa
+janela e compartilha a transação, hash e chaves existentes. Execução financeira posterior é do
+pedido aceito; não alonga Auth2s para45s nem cria cartão persistido. Crash antes do send continua
+exigindo reenvio explícito do mesmo corpo. Root repetiu105 testes/807 verificações PostgreSQL,
+incluindo bloqueio/deferred, sessão Auth atual e toda a bateria de pedidos;46/230 contratos HTTP.
+
+O CI antecipado779 identificou tipos na composição (Location DOM importada indiretamente pelo
+Catalog, Headers sem DOM.Iterable, array readonly e fixtures antigas). Corrigidos com contratos
+estruturais, Headers.forEach e dados explícitos, sem adicionar DOM ao backend ou casts de fuga.
+A nova prova FAM36B deixava um pedido pendente no banco compartilhado: RED com o par36B+batch
+reproduzido (lote5 seguido de2, esperava1); cleanup/relógio foram corrigidos, preservando o lote5
+e a regra financeira.105/807 também cobre essa correção. FAM24 foi requalificada12/33 após o
+novo aceite33, distinguindo fixtures históricas de writers atuais autorizados.
+
+A fonte OwnRegular de Referrals foi agora exercitada com o cliente nominal real pelo Gateway
+e Auth SQL/login reais: papel atual admin permite; papel retirado, SID revogado e suspensão
+recusam.2/68 verificações após a extensão ao consumidor Payments, com resultado resolvido/negado
+para os consumidores autorizados e403 para o outro. Rotas Gateway4/67 verdes. Ainda não se declara uma
+única execução com Auth+ledger+operadora; efí/SMTP continuam ausentes das provas sintéticas.
+
+
+## FAM-56/61/62/63 — família inicial e retomada sem criar cadastro em leitura
+
+Correções integradas050b893c6/b0d46570b/3ad0f916f. A preparação inicial é explícita e atômica no
+Auth, com sessão regular atual e o vencimento original do JWT, inclusive sob trava e constraints
+diferidas. GET/SSR não cria família; ausência difere de falha/ambiguidade. A presença de uma só
+família ativa também permite ao segundo adulto chegar à autoridade real de cobrança (62), sem
+conceder permissão pelo estado da tela. Um pedido histórico válido abre diretamente (63), sem
+forçar a criação de família só para consultar uma compra antiga. Auth/Gateway reais com SQL:
+10 testes/39 verificações verdes; setup BFF/UI14/84; SSR real com fontes controladas3/46 e harness1/1.
+
+## FAM-64 — resposta antiga não pode desfazer uma confirmação mais nova
+
+RED reproduzido: consulta manual lenta de pedido pendente retornava depois de um polling já
+confirmado, trocando a tela liberada por cobrança Pix. Sequência de consultas descarta respostas
+anteriores, inclusive erros/finalizações; recomeçar invalida a consulta anterior. A guarda de
+adulto também invalida retornos após a troca de sessão/desmontagem. Composição da interface:
+39 testes/394 verificações em cinco arquivos, fontes HTTP controladas; não é cobrança real.
+
+## FAM-59/60 — correção integrada, operação real ainda não aceita
+
+Delta5390d4acd integrado89896a61e: fechamento só usa executor original durável; UNKNOWN não vira
+NOT_SENT por coincidência de preço. Administração exige fonte Auth atual com SID/JWT originais,
+ação e corpo vinculados, até a guarda final SQL após constraints. Provas da frente:20/87 PG e
+171/639 contratos. O cliente nominal recebeu depois a prova Auth/Gateway real2/74 indicada na
+qualificação08f; o leitor66 e a composição65–68/74 também foram repetidos, conforme seções abaixo.
+Inventário de recibos históricos e operação produtiva não são inferidos dessas provas.
+Nenhuma operadora real foi acionada.
+
+## FAM-58 — testemunha SQL portável no CI
+
+O CI reprovou três testemunhas que não alcançaram o bloqueio antes de terminar o polling, sem
+indicar persistência incorreta na fonte atual. Delta2eac15a4f usa advisory lock dedicado e PID
+bloqueado, em vez de contagem de polls/texto da consulta. A mesma prova acusa os três defeitos
+no repositório anterior e passa na correção (3/17; full70/427 da frente). Repetição integrada
+no CI ainda pendente; não aumentar timeouts ou declarar verde por teste que não chegou à trava.
+
+## Recebimento dos lotes — registro histórico e fechamentos posteriores
+
+Recebidos7e65689fa (fila de extras),697c34e56/5ce038a95 (devolução parcial/fiscal/bônus) e7ed8be17f
+(trilhas editoriais). Naquele checkpoint,65–68 foram reservadas para autoridade atual, encerramento
+com prova Payments, comando original e paginação. Esse bloco foi integrado em5a84ff1a2 e repetido,
+como descrito abaixo; trilhas foram corrigidas em73, e Fiscal em70/71/API72. A colisão da migration
+Referrals0017 com a sequência da revisão foi resolvida oficialmente em69, preservando a remota.
+O recebimento não representou aceite automático dos lotes, nem estes fechamentos abrem venda.
+
+
+## FAM-69 — um único cálculo de bônus por componente e migrations ordenadas
+
+Remoto697c34e56 introduziu cálculo pelo total bruto e mutação de bonus_cents. Isso reduz o bônus
+ao devolver só extras, e conflita com a imutabilidade/ledger38. A composição mantém um único
+domínio financeiro qualificado: o novo evento payment.partially_refunded chama a mesma
+BonusReconciliationService, que relê base/alocação/execução na fonte Payments. Não se reduz o
+original, não se inventa estorno integral e nenhuma devolução real foi executada. Os eventos de
+estado38 e liquidação remota coexistem; idempotência continua no ledger/recibo.
+
+Migration0017_sad_sinister_six remota e snapshot foram preservados. As migrations de revisão,
+ainda não implantadas, foram regeneradas oficialmente como0018_bonus_reconciliation e0019_guard,
+com carimbos reais crescentes após a0017; SQL custom guard preservado. Não editar timestamps nem
+aplicar a sequência antiga da branch review em ambiente. A coluna remota histórica permanece
+inerte; a fonte atual usa coordenadas imutáveis/ledger. FullReferrals70/427 verde após a composição;
+naquele checkpoint, a prova adicional do novo evento com ledger real ainda estava em andamento.
+Ela foi posteriormente qualificada em71/433 (seção Qualificação cloud08f). Payments34/129 e
+Fiscal46/117 eram as provas da composição inicial; a revisão fiscal posterior resultou nas
+correções70/71/API72 e nas repetições integradas abaixo, sem aceite fiscal produtivo.
+
+
+## FAM-70/71 — DPS durável e fonte financeira fiscal estrita
+
+Revisão independente confirmou: uma DPS numerada/autorizada com ACK perdido poderia ter sua linha
+reduzida após parcial e recuperar a nota antiga pelo mesmo ID como se tivesse o novo valor.
+Correção integrada em b0d828a84: XML assinado persistido antes do envio e reuso byte-exato;
+sem XML legado, recuperar prova ou manter conferência, sem remontar payload sob o mesmo ID.
+Também confirmado71: campo ausente de parcial não prova zero, pois o produtor anterior já suportava
+parciais. DTO agora recusa ausência e total devolvido acima do pago. O fechamento de código e
+suas provas integradas constam abaixo; operação fiscal/contábil permanece um gate próprio.
+
+## FAM-72 — ajuste fiscal só de valor precisa ser uma ação explícita
+
+A rota/tela de substituição exigiam mudar cadastro/descrição para corrigir apenas o valor após
+parcial. Admin agora oferece escolha explícita adjustToNetPaid, desmarcada ao abrir; não envia
+centavos nem muda o comprador. Sem escolha/campos continua desabilitado. A API integrada confere
+PAID, parcial liquidada e 0<líquido<nota, recusando sem criar se não houver redução. RED da interface
+original1/1 reproduzido; composição inicial37/109 verdes (harness + NFSe), com HTTP controlado.
+O fechamento posterior70/71/API72 inclui a API e a correção do BFF que descartava o flag, não só a tela.
+
+## FAM-73 — trilha editorial preserva início sem aula concluída
+
+Novo7ed8be17f perdia continueLessonId e mostrava Começar agora para a primeira aula já acessada.
+RED2/1 na SSR real reproduzido; a página conserva a referência de Meus cursos e o cartão comum
+oferece Continuar. Acesso atual continua obrigatório, curso fechado segue ao pacote e conclusão
+não é inventada. Prova20/68 verdes em quatro arquivos; SSR3 casos com transporte controlado.
+
+## Qualificação cloud08f e autoridade real59/60
+
+SQL47460141618 e interfaces47460147256 concluíram verdes no SHA08f2546d0. Referrals71/433 locais
+incluem novo evento de liquidação no consumidor e ledger real, extras sem redução indevida;
+Payments lookup66 repetido7/29. Cliente nominal RecurringReviewAuthorityClient também exercitado
+pelo Gateway HMAC e Auth/login/SQL reais, com papel retirado, SID revogado e suspensão:2/74.
+Não confundir com uma execução composta de fornecedor real. Correções de tipos das fixtures
+Auth/Funnel entraram em1dc2594a4; aguardam novo gate. Produção e venda continuam fora deste aceite.
+
+
+## FAM-74 — a fila Payments também precisa alcançar o101ºcaso
+
+A fila de extras68 não cobre a fila das assinaturas Payments. O produtor manual b3 cortava em100,
+sem cursor; casos UNKNOWN retidos podiam esconder todos os seguintes. RED no produtor anterior
+confirmou retorno100, sem avançar. Consulta agora paginada (50 padrão/100 máximo), cursor opaco
+validado e ordenação imutável created_at/id com os microssegundos PostgreSQL preservados. Uma
+leitura RR substitui o N+1. A fonte Auth atual vincula também a consulta normalizada; não se
+reaproveita autorização de outra página. Rota rejeita duplicação/consulta desconhecida/cursor
+torto antes de consultar dados. Sem aumentar limite ou fechar desconhecidos para alcançar a fila.
+
+Prova nativa2/9:101 assinaturas UNKNOWN permanecem Review, todas alcançadas50+50+1, timestamps
+no mesmo milissegundo; autorização de limite50 não vale para1. HTTP/motor111/480 verdes.
+Admin/BFF paginados foram integrados em5a84ff1a2; ver fechamento65–68/74 abaixo. Isso não declara
+CI completo nem integração com a operadora.
+
+
+## FAM-70/71/API72 integradas e repetidas pela coordenação
+
+ac8f014c integrado em b0d828a84. A coordenação repetiu88 testes/247 verificações de aplicação,
+HTTP real Fiscal e adaptador de assinatura XML (chamadas de rede controladas),16/75 no PostgreSQL
+privado, typecheck Fiscal limpo. A prova não enviou nota à prefeitura nem alterou pagamento real.
+XML assinado é persistido antes do POST; retry preserva bytes/competência/valor. DPS legada sem
+payload é recuperada por leitura ou fica para conferência; nenhum PDF/e-mail fictício é gerado.
+Auditoria da parcial e confirmação da emissão são atômicas, também na substituta; falha forçada
+reverte ambas. Fonte financeira não aceita campo ausente nem devolução acima do total como zero.
+
+BFF72 também descartava o novo flag e retornava400 (RED qualificado). Rota e cliente Fiscal do
+Admin foram corrigidos: passam apenas adjustToNetPaid:true, nunca valor/consumer arbitrários;
+string/false/ausência não acionam ajuste. Composição Admin38/110 verdes; fixturesBFF/UI isoladas,
+transporte de Gateway controlado. A APIFiscal88/247 cobre a validação financeira real desse pedido.
+
+Fiscal entra no retorno antecipado SQL com banco próprio e modo obrigatório; o CI global já tinha
+a pasta inteira e agora também recusa pular a prova se o banco exigido estiver indisponível.
+O rollout deve concluir Payments (DTO explícito) antes do Fiscal e encerrar os workers antigos
+antes da troca de versão; a versão antiga não conhece a guarda de payload alocado. Operação
+produtiva, valores de clientes e prefeitura continuam fora deste aceite.
+
+## Revisão independente74 e tipos da composição
+
+Revisão independente do produtor74 não confirmou outro defeito: RR única, cursor com microssegundos,
+mesma autoridade nominal da consulta e orçamento original. Identificou a continuação ausente
+no Admin, posteriormente corrigida no mesmo bloco65–68/74. Payments typecheck local passou;
+dois casos SQL2/9 e HTTP111/480.
+CI global47461384716 encontrou ActClaim sem mode em duas fixtures Família, além do nome errado
+em fake49. Foram corrigidos pelo contrato real, cobrindo suporte readonly/write,11/106 verdes.
+Após ci obrigatório e typecheck-3 falharem, o restante desse run obsoleto foi cancelado; não era
+execução saudável nem qualifica o SHA final. O run tipos08f terminou com os mesmos erros das
+fixtures; run tipos671 também já tinha financeiro reprovado e foi cancelado. Não se cancelou
+CI verde/saudável para publicar código. A composição final terá um novo gate completo.
+
+
+## Recebimento contínuo9eca4a796/282ce5475 — bibliotecas e Atividades
+
+Novo lote9eca foi integrado em9bb24d75d: catálogo parental, guia, sugestões, Members0254 gerada.
+Kids282ce5475 chegou depois, com Para fazer, e foi incorporado; as correções posteriores incluem
+1fc93ac53 e a composição6904a4691.
+A revisão acompanha os novos lotes por orientação explícita da direção, sem transformar suas
+publicações em aceite automático. Members76/77/78/81 foi integrado em4d48da6da e requalificado em
+PG pela coordenação, conforme fechamento abaixo.
+
+## FAM-75 — bibliotecas isolam também o adulto que fez o pedido
+
+O novo BFF aceitava sugestão sem qualquer vínculo com o adulto que originou a tela; depois da
+troca da conta, uma intenção antiga podia usar os cookies novos. RED sem viewer/de outro adulto
+retornava200 e alcançava o Gateway. Agora as rotas novas exigem x-sz-viewer igual ao usuário regular
+lido no servidor; é apenas cerca de intenção, nunca autorização ou substituto de Auth/licença.
+
+A tela é isolada por adulto+filho, com invalidação síncrona de epoch e retornos após desmontagem;
+lista/retirada antiga não atravessam a nova conta nem fazem consulta posterior nela. Guia respeita
+o cancelamento também no retorno bem-sucedido. Testes reproduziram os dois retornos na interface
+anterior, e a composição atual passou11/54 no Família e6/25 no BFF. Fontes de rede controladas;
+backend atual da guarda/licença continua obrigatório e foi requalificado76/77/78/81 abaixo.
+O complemento85 também fecha a troca de SID da mesma conta, além da troca de adulto75.
+
+## FAM-65/66/67/68 e Admin74 — conferência atual, comando durável e filas completas
+
+Bloco integrado em5a84ff1a2. A conferência de extras deixou de confiar somente nos headers de papel:
+65 captura a própria sessão regular atual, SID e vencimento original, exige TEAM para ler e
+ADMIN para aceitar a ação, e vincula finalidade e corpo exatos. A menor janela vale também na
+espera das travas e até a guarda SQL após constraints, sem HTTP financeiro sob a trava.
+
+66 separa consulta de execução: o encerramento lê o recibo Payments pelo comando COMPLETO
+original (assinatura, chave, valor e descrição), sem pedir nova mudança, PUT ou execução na
+operadora. Só `ABANDONED` com resultado original `NOT_SENT` correlacionado permite encerrar;
+UNKNOWN, missing, legado sem resultado e fonte indisponível mantêm a extra em conferência.
+O período já pago não muda. O writer também recusa prova financeira insuficiente, não apenas a UI.
+
+67 preserva o comando financeiro original no recheck, sem repricing. O aceite administrativo
+fica durável e imutável em `rider_review_acceptances`, com ator atual, ação, corpo e comando
+financeiro; o worker recebe essa intenção aceita, não uma sessão humana fabricada. Legado sem
+comando suficiente permanece em Review. As migrations oficiais Funnel0039/0040 incluem o
+registro/guard de imutabilidade e permitem conservar o comando pendente em Review.
+
+68 pagina a fila de extras por cursor com microssegundos, sem deixar os primeiros100 retidos
+esconderem o101º. O complemento Admin74 propaga os contratos estritos de consulta e resposta
+das DUAS filas (Payments e extras), mantém cursores independentes e oferece continuação real.
+Erro na próxima página preserva os itens já conferidos; uma mudança UNKNOWN não é encerrada
+para liberar espaço. A ausência de continuação no Admin, apontada na revisão independente74,
+não permanece pendente.
+
+Repetição da coordenação:109 testes/920 verificações no conjunto de pedidos PostgreSQL em três
+arquivos (`.tmp/fam65-74-root-full-orders.log`); focal65–68,7/45 (`fam65-68-root-pg.log`);
+unidades/HTTP/cliente28/120 (`fam65-68-root-unit.log`); Admin2 wrappers/2 verificações externas,
+BFF e UI (`fam65-74-root-admin.log`). Os casos internos não devem ser confundidos com somente
+duas operações comerciais reais.
+
+Limites das fontes: o focal de papel/SID usa serviço Auth, login e PostgreSQL reais; outros casos
+de trava/paginação usam capacidades sintéticas declaradas. A consulta financeira é fonte
+controlada nesses cenários, e o cliente TCP/HMAC usa produtor de teste. A prova separada de
+Payments66 e a fronteira Auth/Gateway real constam na qualificação08f acima; não se afirma uma
+única execução com Auth real, aceite, worker e operadora real. Nenhuma cobrança foi realizada.
+
+## FAM-76/77/78/81 — sugestões com prazo, continuação e progresso factual
+
+Commit da frente376e70596 integrado em4d48da6da, somente Members; o contrato Core78 e os
+consumidores foram compostos pela coordenação. Não foi alterada a migration0254.
+
+76: o GET de sugestões retornava200 com JWT expirado e depois de uma leitura SQL que atravessava
+o lease original. Agora exige o vencimento original e uma autorização atual `read_progress`
+correlacionada ao mesmo ator/SID/perfil. Esse propósito não concede `organize_activities`.
+Sugestões, fatos de tentativas e títulos são lidos na mesma RR cercada, com orçamento antes de
+cada SQL e guarda até a resposta; guia e consultas posteriores à escrita também usam executor
+cercado. A guarda atual não é inferida de vínculo financeiro, conta criadora ou sugestão.
+
+77: um trigger diferido posterior à última guarda conseguia terminar o COMMIT depois da
+expiração: caller503, mas sugestão e ledger persistidos. O writer agora força `SET CONSTRAINTS
+ALL IMMEDIATE` sob o orçamento original e reconfere a capacidade DENTRO da TX. As provas de criar
+e retirar prendem a fase diferida por advisory lock exato e confirmam rollback integral de
+estado e recibo. Não é uma recusa somente depois de gravar.
+
+78: o produtor real aceitava201 sugestões, mas os dois leitores mostravam apenas200 sem cursor.
+Agora a página tem no máximo20, `hasMore` e `nextCursor` obrigatórios/coerentes, com perfil,
+timestamp UTC6 e ID. A ordem existente DESC data/ASC ID foi preservada; a continuação parte da
+última candidata varrida, não do último item visível. Página infantil toda filtrada por licença
+continua avançável, sem virar prova de inventário vazio. Cursor de outro perfil, campos estranhos
+e limites inválidos são recusados. Não há quota200 nem expansão de todo o inventário.
+
+81: depois de51 atividades iniciadas, a primeira sugestão dizia `not_started` e a criança recebia
+`attempt:null`, embora a tentativa existisse como `created`. A origem era a página GLOBAL50 de
+tentativas. A projeção agora consulta somente os activityIds da página, no mesmo RR/budget:
+estados DISTINCT reais do enum finito e última tentativa por perfil/atividade. Reaplica a função
+pura `suggestionProgress`; não aumenta limite nem inventa estados ou conclusões.
+
+A coordenação repetiu20 testes/297 verificações em cinco arquivos PG/HTTP
+(`.tmp/fam76-78-81-root-pg.log`), incluindo201 publicações/sugestões pelo fluxo real, µs no mesmo
+milissegundo,51 tentativas, revogação, retirada por segurança, espera SQL e constraints diferidas.
+A frente isolada registrou também6/10 de unidade e Biome limpo nos nove arquivos entregues.
+Members, PostgreSQL, migrations, autoria/aprovação, grants, tentativas e rotas HTTP são reais;
+Auth é o dublê expressamente declarado do harness P1-11. Essas provas não qualificam Auth real,
+aparelho físico, geração histórica ou a experiência completa no browser.
+
+## FAM-79/80/82/83/84/85/86 — intenção, variante e documento nos consumidores
+
+Correções Kids integradas em1fc93ac53; paginação e fronteiras do documento foram compostas em
+6904a4691. O comportamento de UI não substitui a licença individual e a sessão/guarda atuais no
+backend:
+
+- 79: Para fazer descarta retornos do sujeito anterior, inclusive A→B→A, desmontagem e o intervalo
+  entre render e effect, mesmo quando o transporte ignora abort. Continuar também é isolado pelo
+  sujeito; falha ou resposta fora do contrato aparece como indisponibilidade, sem falso vazio.
+- 80: `closed_pending_validation` aparece como **Aguardando validação**, sem anunciar conclusão,
+  registrar XP ou alterar a decisão do servidor.
+- 82: a SSR da ficha valida e preserva a variante preferida; preferência inválida ou sessão ausente
+  não abrem a ficha. É preferência de navegação, não licença, material privado ou autoridade.
+- 83: trocar o seletor não permite começar com o conteúdo da variante anterior enquanto a nova
+  ficha está em voo. Começar só fica disponível para a variante efetivamente confirmada.
+- 84: Para fazer, Continuar, Join e Start Kids usam `sessionFetch` canônico. A prova do documento
+  acompanha o request; trocar a sessão de estudo entre abrir a página e agir recusa409 antes de
+  chegar ao backend, mesmo que o perfil seja o mesmo. Não modifica o corpo financeiro/pedagógico.
+- 85: Família publica a referência da sessão no layout e usa Boundary/`sessionFetch`; o BFF confere
+  também o SID do documento, além do viewer75. Mesma conta com outro SID não reaproveita a intenção
+  da página anterior nem chega ao Gateway. Isso continua sendo cerca de intenção, não fonte Auth.
+- 86: o cliente compartilhado do player ainda usava fetch nativo em save/load e recebia409 sem a
+  prova de documento. O transporte canônico foi aplicado: teste TCP pelo proxy real confirma o
+  caminho positivo200 e a troca de estudo409 antes do backend, sem mudar projeto/corpo da operação.
+
+Provas locais da coordenação, sem somar wrappers como se fossem os casos internos: Kids40/143
+em quatro arquivos de UI (`.tmp/fam78-84-root-kids-ui.log`); HTTP/proxy interno4/23
+(`fam84-86-root-http.log`); SSR2/5 com dependências controladas e processo isolado
+(`fam82-root-ssr.log`). Os wrappers correspondentes passaram2/2
+(`fam78-86-root-kids-wrappers.log`). Família UI12/71 (`fam78-86-root-parent.log`) e BFF8/30
+(`fam78-86-root-bff.log`) incluem continuação até a201ª e recusa do SID antigo.
+
+Componentes/SSR/BFF e o roundtrip HTTP foram executados; fontes Gateway/backend, cookies/JWT de
+teste e parte do router são controlados conforme cada fixture. O proxy real não transforma esses
+cenários em login Auth real ou teste de browser/aparelho em produção. Os fechamentos acima são
+locais e limitados ao código integrado; não declaram CI aprovado, deploy ou autorização de venda.
+
+
+## FAM-87 — duplas parentais conservam o documento e a vida da tela
+
+A revisão independente encontrou o caminho legado das duplas sem a prova da sessão. Reprodução
+HTTP real pelo BFF: as quatro rotas chegavam ao Gateway controlado com cookie de outro SID.
+O factory agora exige Request, viewer e SID em opção/criação/lista/retirada, sem alterar a fonte
+da guarda no Members. O portador parental legado e a leitura de suporte continuam tratados
+explicitamente; suporte não recebe permissão de criar/retirar. No Família, o viewer vem da SSR,
+`sessionFetch` leva a prova original e cada vida da tela cancela e descarta leituras e ACKs antigos.
+Falha de leitura não aparece como lista vazia. O convite aponta corretamente para Kids > Atividades.
+
+Delta eb29515b4 integrado em53236770f. A coordenação repetiu UI8/68, SSR via wrapper1/1,
+BFF14/48 (inclui regressões das bibliotecas), HTTP interno4/44 e Kids27/100. As provas de upstream
+são controladas; HTTP/TCP/BFF/carriers assinados são reais, não Auth/guarda implantados.
+
+Uma segunda revisão identificou a desmontagem total entre commit e cleanup passivo. O teste
+anterior desmontava por RTL/act e só depois entregava o ACK; não provava esse intervalo. Root
+acrescentou uma prova no layout da tela seguinte: antes da correção o sinal continuava ativo;
+com cleanup síncrono por useLayoutEffect ele já está abortado, e nenhum GET novo é disparado.
+A bateria passou9/70. Não foi acrescentado método de teste ao código do produto.
+
+## FAM-88 — leitura parental de duplas conserva a autoridade até a resposta
+
+Código integrado em `c4552c3c1`, a partir de `aa3b84d56`. A lista de duplas agora captura o
+vencimento original do JWT ANTES da consulta Auth, admite somente `read_progress` correlacionado
+ao mesmo ator/SID/perfil e conserva a menor janela. Sessões, participantes e revisões são lidos
+com a mesma transação RR e `beforeSql`; a conferência final também ocorre após o término da TX.
+Não há sessão Study fabricada nem guarda derivada de titular financeiro ou criador histórico.
+
+A coordenação repetiu **18 testes/78 verificações**: PG12/45 em
+`.tmp/fam88-root-guardian-read.log` e probe nativo6/33 em `.tmp/fam88-root-native.log`. O primeiro
+grupo cobre dupla preenchida, JWT vencido, lease Auth/JWT durante espera SQL, projeção final,
+timeout real, ausência de efeitos e expiração entre a TX e a resposta. Nesse harness PG, Auth
+continua sendo dublê explicitamente declarado.
+
+O segundo grupo usa dois bancos GUID, `LoginService`, JWT assinado/verificado, SID persistido,
+fonte de guarda Auth, Gateway e Members/PG reais, com tráfego TCP. O hasher de SENHA é o
+`fakeHasher` de teste da fixture, e a chave de assinatura/issuer/audience são sintéticos: a prova
+não qualifica o algoritmo de senha ou credenciais de produção. A autorização não é um frame Auth
+inventado; lê contas, sessões, permissões e revogação persistidas. O responsável B é distinto do
+criador A. Há casos de leitura/guia/sugerir/repetir/retirar, headers forjados, retirada da permissão,
+SID revogado e indisponibilidade Auth sem novos efeitos.
+
+Limite da composição: a lista de DUPLAS no probe com Auth real está vazia; a projeção de dupla
+preenchida e as esperas SQL estão no grupo PG com Auth dublê. Grants e contas são dados locais
+sintéticos, sem compra, avaliador, R2, operadora, login de criança ou geração histórica
+qualificados por essa prova. A revisão independente somente leitura não encontrou novo defeito
+confirmável no recorte88, nem erro claro de índices opcionais/interop; não substitui CI completo.
+O fechamento88 é de autoridade/prazo, não de inventário completo da lista.
+
+## FAM-89 — reprodução inicial do corte em 50 (registro histórico)
+
+**Estado na reprodução inicial, superado pelo fechamento abaixo.** A coordenação criou51 duplas abertas pelo fluxo
+real, mas pai e criança receberam somente50, sem cursor. O limite herdado do leitor continuou
+presente após88; a paginação de sugestões78 não cobre duplas/convites. Não tratar a ausência na
+primeira página como inexistência, nem retirar duplas para alcançar as seguintes. Ainda faltam
+o delta e as provas de continuação completas; nenhum fechamento de código ou aceite é atribuído89
+neste registro.
+
+## CI de67d e correção de inferência das fixtures87
+
+No SHA `67d01c20b`, SQL terminou verde nos11 grupos, interfaces nos dois jobs, e os gates de
+imagem Auth e SSH também ficaram verdes, conforme apuração da coordenação. São resultados
+daquele SHA e de cada gate; não qualificam automaticamente as alterações posteriores.
+
+Tipos e CI global falharam na inferência do novo `pairs-current.test.tsx` de87. A correção
+`e62bfb641` tipa as fixtures e os controles de retirada pelo contrato real, sem mudar o produto
+ou reduzir verificações. Repetição local UI9/70 (`.tmp/fam87-fixture-types-green.log`) e TSC focal
+em cerca de5s, com zero erros (`.tmp/fam87-target-types.log`). Isso não é um resultado verde do
+workflow global de tipos. Os jobs restantes do global foram cancelados após a falha confirmada,
+não considerados aprovados nem usados como evidência de execução.
+
+As correções posteriores, inclusive88 e a89 ainda em curso, exigem sua composição e gates
+próprios. Esta atualização não encerra a revisão, não declara deploy concluído e não autoriza
+venda, cobrança ou operação fiscal real.
+
+
+## FAM-89 — correção integrada: duplas abertas depois do prefixo 50
+
+51 duplas ABERTAS foram criadas pela API, com operações diferentes; não havia quota que
+justificasse limitar o inventário. Pai e criança recebiam50, sem cursor, escondendo a primeira
+atividade ainda acessível. O RED0/2 foi qualificado em PostgreSQL real antes de alterar o código.
+
+Delta3f1b0f62c integrado em761f9c67f,20arquivos e nenhumaDDL. Há páginas20+sentinela, timestamp UTC6
+lido diretamente do SQL e desempate porID. Cursor prende perfil e finalidade; continua sendo
+navegação, nunca autorização. Pais conservam todo o histórico; a criança conserva o filtro
+original de convites/participações atuais. Hidratação e títulos usam a mesma RR/budget, preservando
+88 e a identidade Study original. Perfil/finalidade trocados e consultas estranhas são recusados.
+
+O histórico no Família tem filtro explícito por qualquer filho do diretório, título/vazio dessa
+criança e botão de continuação. Criar continua escolhendo duas crianças. Troca do filtro invalida
+retornos inclusive A→B→A, sem recarregar um histórico antigo pelo ACK. No Kids, catálogo e convites
+têm consultas/cursores independentes, com sessionFetch e prova do documento; o agregado home não
+transporta outro inventário cru de duplas. Lookup de licença/join não depende da primeira página.
+
+Revisão independente somente leitura não confirmou outro defeito. Repetições Root: SQL22/114
+em quatro arquivos (paginação, guarda88, regressão das duplas e Auth/Gateway/Members real),
+Study9/47, Família17/94, Kids50/180, BFF17/62 e Core/Gateway3/16. Wrappers/subprocessos estão
+identificados nos logs, sem soma artificial como cobertura única. A checagem TypeScript focada
+na fixture Família, com flags estritas herdadas e tipos Bun, terminou exit0 com heap limitado1GB.
+Os bancos e processos locais foram encerrados; nenhuma migration ou dado de cliente foi alterado.
+
+A inclusão explícita do probe88 nas duas matrizes SQL já está na composição325d9e252; o novo
+PG89 entra pelo globtests/db existente. O navegador das duplas percorre51 itens por cliques;
+passou nas duas rodadas de interfaces b65552664 e 6ea991d13. Tipos325d9e252 terminaram
+verdes nos cinco grupos, antes do delta89. CI global e runtime da composição final seguem pendentes.
+
+## Integração de materiais: R2 e configuração reais, sem novo achado de protocolo
+
+A leitura da documentação oficial não confirmou incompatibilidade do checksum SHA256 do B5.
+A coordenação fez também uma prova real, isolada, no buckettestes-privado: PUT correto200,
+bytes alterados com a mesma assinatura400/BadDigest, conteúdo original preservado, DELETE e
+HEAD404 confirmando limpeza. O preflight da origem real do Admin staging retornou204 e permitiu
+PUT/cabeçalhos. CORS não precisou mudar; bucket de produção não foi alvo. A comparação derivada
+entre Admin/Gateway confirmou a mesma chave HMAC sem exportar os segredos ou registrar os tags.
+
+Protocolo, fonte e limites estão em[protocolo-r2.md](protocolo-r2.md) e nas evidências sanitizadas.
+Não é login/Admin completo nem teste de arquivos grandes; não amplia os resultados de dublês
+para toda integração. Não foram inventadas proteções alternativas nem alterados pagamentos,
+notas, mensagens, variáveis ou produção.
+
+## CI composto: permissão do retorno da pausa no Gateway
+
+O CI global de `6ea991d13` passou nos quatro grupos de tipos, mas o passo de testes dos
+serviços encontrou uma expectativa antiga no boot real do Gateway. Ela fixava somente as
+quatro capacidades de comunicação do Payments; a consulta da base paga no retorno da pausa
+acrescenta uma quinta capacidade, já coberta pelo fluxo financeiro.
+
+A coordenação conferiu a rota e o consumer reais antes de ajustar o teste: segredo próprio,
+somente POST, HMAC exclusivo do Payments, corpo limitado e destino Funnel. A reprodução
+local apresentou 63 testes verdes e um vermelho. Com a expectativa corrigida e as novas
+asserções de restrição, os 64 testes passaram, com 427 verificações. A regressão do Gateway
+terminou com 514 testes verdes e 6.374 verificações; os dois casos que exigem Redis ficaram
+explicitamente sem execução local. Não foi alterada nenhuma
+permissão de produção para fazer o teste passar. SQL, tipos e interfaces daquele SHA estão
+verdes, mas o CI completo permanece reprovado e não implantou serviços.
+
+## Conferência adicional dos serviços: fixtures de combinados e saída antecipada
+
+Antes de repetir o CI completo, a conferência sequencial encontrou mais duas expectativas
+antigas. Elas foram reproduzidas e corrigidas no teste, preservando as recusas do produto:
+
+- Hub: o cenário do seed tentava publicar no Clube adulto sem aceite dos combinados. Agora
+  participante e administração recebem primeiro 409 `COMMUNITY_AGREEMENT_REQUIRED`, aceitam
+  pelo endpoint HTTP e só então publicam. As verificações de isolamento entre públicos e
+  de canal exclusivo da equipe continuam. Com a regressão dos combinados: 3 testes/39 verificações.
+- Members: a borda da saída antecipada ainda recebia o comando V1. A fixture usa o envelope
+  V2 e uma fonte sintética de intenção aceita, com os hashes canônicos e o prazo original.
+  O port de persistência exige o objeto qualificado do serviço. Comando cru, campos extras,
+  data inválida e hash divergente continuam recusados, sem segunda chamada de persistência.
+  Com a regressão da entrega: 4 testes/66 verificações.
+
+São provas de borda com repositórios/fontes identificados como dublês. Não substituem o SQL
+nem qualificam cobrança ou aceite humano real. Nenhuma rota, permissão ou serviço do produto
+foi alterado para acomodar essas fixtures.
+
+## Qualificação do Kids: mocks de atividades contaminavam outros testes
+
+Quatro arquivos novos registravam mocks parciais de Next Link, navegação e mascote no processo
+compartilhado do Bun. As propriedades ARIA, os estilos e os marcadores da trilha eram descartados;
+outros arquivos também perdiam os exports `usePathname`, `redirect` e `ZAPPY_SRC`.
+
+A composição catálogo + botão Voltar reproduziu a falha: o link existia, mas perdia o nome
+acessível. Os quatro corpos passaram para fixtures em subprocessos, com preload explícito
+e uma única instalação de DOM por filho. Uma comparação automática com o Git confirmou que
+casos e asserções ficaram iguais; só os imports relativos mudaram. O wrapper exige saída zero,
+casos efetivamente executados e ausência de timeout. O filho tem deadline, encerramento próprio
+e drenagem dos logs com tamanho limitado, para uma falha DOM não esgotar a memória do coordenador.
+
+A composição corrigida de dez arquivos passou com 39 cenários e 150 verificações externas,
+incluindo os quatro wrappers e as telas anteriormente afetadas. Os casos internos dos filhos
+não são somados novamente como testes únicos. Revisão independente somente leitura não confirmou
+defeito no delta. A regressão completa do Kids e os gates remotos ainda precisam terminar;
+a execução global de 62e4d364e foi cancelada por estar superada por este defeito reproduzido.
+SQL e tipos dessa versão terminaram verdes, sem implantação. Nenhum componente do produto,
+regra de acesso ou timeout original dos casos foi alterado.
+
+A regressão local completa após o isolamento terminou com 1.848 testes aprovados e um
+timeout no cenário de abertura de oficina. Esse cenário passou isoladamente em 844 ms,
+mantendo o limite original de 15 s. A bateria completa continua registrada com exit 1;
+o focal não a transforma em execução aprovada. Os três timeouts locais do Família também
+passaram isoladamente nos prazos originais. O relatório da conferência distingue esses
+limites de máquina das recusas de contrato efetivamente reproduzidas e corrigidas.
+O helper e os wrappers passaram na checagem TypeScript estrita focal (exit 0), e o Biome
+dos nove arquivos passou. A composição final de dez arquivos foi repetida: 39/150 verdes.
+
+## FAM-90 — o Mural da família não permite alcançar o 49º jogo
+
+**Corrigido no código; CI e implantação finais pendentes.** No código publicado 5c68fae3a, o serviço pede 96 linhas,
+deduplica e devolve no máximo 48; contrato, cliente e aba não têm continuação. Com 49 jogos
+distintos qualificados, o mais antigo não aparece, e recarregar repete a mesma página.
+Muitas republicações ainda podem ocupar a margem e esconder outros jogos distintos.
+
+A correção cobre a mesma aba de ponta a ponta, mantendo o limite por página,
+com deduplicação antes da paginação e identidade/autoridade atuais em cada leitura. Não
+basta ampliar o teto. A revisão não recebe aceite final enquanto esse delta e seus gates
+não estiverem integrados e qualificados. Na abertura, a constatação era por código e não
+havia reprodução PostgreSQL; os resultados executados posteriormente estão descritos abaixo.
+
+O delta congelado bf9ab69f6 foi integrado em f8d78dc4d, abrangendo Core, Hub, BFF e Família.
+A página busca jogos distintos antes do keyset UTC6/ID e usa sentinela, sem quota total.
+Cursor prende viewer e hash estável de visibilidade, sem nonce/clock do atestado. Mudança
+de guarda devolve 409, limpa todas as páginas e permite reinício sem o seed antigo. Cada
+leitura conserva a captura Auth original, a mesma RR, o orçamento SQL e os guards finais.
+
+A coordenação repetiu PostgreSQL e regressões com 11 testes/43 verificações, incluindo um
+probe Auth/Hub TCP em dois bancos próprios. A prova de 49 jogos/100 republicações e as corridas
+SQL usam a fonte Auth de protocolo explicitamente declarada; o probe nativo não qualifica
+sozinho toda a paginação, o login humano ou a fonte de nomes. Core/BFF e documento da biblioteca:
+7 testes externos/42 verificações, sem somar novamente os casos internos do wrapper.
+
+A revisão final da coordenação encontrou uma borda adicional: SSR novo com conteúdo igual
+não invalidava ACKs porque a vida era identificada pelo JSON dos dados. A nova prova chega
+à leitura do JSON, troca o objeto de seed por outro idêntico e entrega a resposta anterior:
+RED 7 aprovados/um reprovado. A correção usa identidade do seed e geração por viewer/SID,
+com guard por objeto e cleanup de layout. GREEN com a regressão do presenter: 15/42; TSC
+estrito focal da interface exit 0. SSR sem prova regular local também omite o RPC familiar,
+mantendo indisponibilidade; é fechamento de fronteira, sem alegar bypass Auth demonstrado.
+Revisão independente somente leitura confirmou o ajuste. Nenhuma migration ou variável nova.
+
+## CI da base 5c68fae3a: fixture do worker fiscal
+
+Os tipos e as interfaces da base passaram. O CI geral encontrou uma expectativa antiga em
+`emission-worker.test.ts`: seu override de `emitDps` descartava o segundo argumento, que leva
+o `beforeSend` responsável por persistir o XML. Assim, a segunda nota ficava corretamente
+agendada, sem XML durável. Além disso, a exceção injetada era tratada pelo serviço e não
+exercitava o catch por item do worker, embora esse fosse o objetivo declarado do teste.
+
+A fixture agora injeta a exceção inesperada na chamada do serviço para a primeira nota e
+delega a segunda com seu claim original. Exige a sequência dos dois itens, a primeira ainda
+agendada, a segunda emitida uma única vez e o XML persistido igual ao enviado pelo gateway
+de teste. Datas distintas tornam a ordem determinística. Nenhuma regra fiscal foi afrouxada.
+RED: 7 testes verdes/um vermelho; GREEN: 8/25. Pacote fiscal: 166 aprovados, 18 cenários de
+banco não executados nessa rodada, zero falhas/519 verificações. TSC focal exit 0 e Biome
+aprovados; revisão independente somente leitura não confirmou defeito no delta.
+
+O CI global 47485685375 permanece reprovado, sem deploy. A rodada documental b0da0a686 foi
+cancelada por repetir o mesmo teste obsoleto. A próxima composição inclui esta correção e
+a FAM-90, ainda sujeita ao CI completo e à confirmação da implantação.
+
+
+## CI final — isolamento do teste SQL de prazo do bônus
+
+No SQL47492851323, a operação podia rejeitar por `statement_timeout` enquanto o teste
+observava o lock do INSERT, antes do `await pending`. O runner encerrava o caso por
+rejeição não tratada e a continuação encontrava a fixture seguinte já truncada.
+A correção anexa o tratamento imediatamente e sempre aguarda o término após liberar
+o lock, antes do teardown. Os mesmos200ms passam a começar depois do DDL/lock da
+fixture. O witness do INSERT, o prazo original, a rejeição, o ledger vazio e a base
+nula continuam obrigatórios; nenhum guard ou fonte financeira foi alterado.
+
+RED: GitHub69b6b9115, job145589293477:70/1 e1erro entre testes. GREEN local:
+71/433 em8arquivos, PostgreSQL descartável próprio limpo, sem erro entre testes.
+Biome1arquivo verde. Revisão independente estática confirmou o isolamento e a
+preservação das assertions, sem executar testes ou modificar arquivos.
+
+
+## FAM-91 — Jogo de Treino sem caminho no catálogo do Zappy
+
+A extensão já pertencia ao editor e ao SERVER_BLOCK_CATALOG, mas faltava no array
+de categorias oficiais percorrido por paletteMap.ts. Os40 blocos sz_jt_* ficavam
+sem caminho, impedindo a orientação correta de onde encontrar o bloco. A fixture
+de conformidade também omitia essa extensão; as três molduras já mapeadas não
+apareciam na toolbox real usada pela prova.
+
+Correção: acrescentar trainingGameToolboxCategory, importada diretamente do módulo
+puro de blocos oficial, aos dois arrays. Sem nomes/caminhos copiados manualmente,
+sem importar editor/runtime no servidor, sem mudar gates, níveis, asserts ou skips.
+As molduras continuam em Áreas do projeto.
+
+RED: global69, job145591659976, e repetição local3/2/6. GREEN:5/6 com as mesmas
+assertions gerais (caminho completo, cobertura de frames e catálogo), Biome2 verde.
+Revisão independente estática conferiu os quatro acréscimos e a pureza do import.
+O global69 aprovou os dezesseis demais jobs e todos os testes dos pacotes web e
+serviços, mas NÃO foi aprovado nem implantou: parou na suíte do Estúdio. O Fiscal
+antigo permaneceu ligado. A rodada3bf contém a mesma omissão e será substituída.
+
+TSC focal do grafo Studio terminou por exaustão do heap local1GB (exit134),
+sem resultado de aprovação; a checagem completa fica no GitHub. A execução global
+3bf47494277464 foi confirmada cancelada antes de qualquer deploy, por conter a
+mesma omissão comprovada no global69. A compilação não foi dispensada no CI.
+
+
+## FAM-92 — verificação dos exemplos presa à contagem anterior
+
+O global eb244694c passou nos outros16jobs, nos tipos completos e nos serviços, mas
+a suíte Studio parou em serverExamples.test.ts: esperava185 itens e recebeu191.
+A igualdade completa com o builder já passava; os seis adicionais são as receitas
+oficiais do Jogo de Treino, não duplicatas ou deriva do gerado.
+
+Correção exclusiva da prova: mantém exatamente185 exemplos fora dessa extensão,
+confere as chaves Jogo de Treino pelo catálogo oficial e mantém o teste do gerado
+e todas as verificações de metadados. RED local1/1/2; GREEN2/576. Nenhum catálogo
+foi alterado ou regenerado para satisfazer o teste.
+
+### Eficiência da conferência sem reduzir gates
+
+O executor Studio encerrava na primeira falha de grupo: a FAM-91 impedia descobrir
+a FAM-92 na mesma rodada. O loop agora mantém descoberta, ordem, isolamento Bun,
+argumentos e execução serial; acumula falhas e reprova ao final. Erro de spawn
+continua interrompendo imediatamente. Nenhum workflow, gate ou prazo foi alterado.
+
+Quatro testes Node verificam sucesso, falhas múltiplas, sinal e erro de infraestrutura;
+rodam antes da mesma suíte pelo packageScript. Duas mutações locais foram detectadas
+(2falhas em4testes cada): interromper no primeiro grupo e aprovar grupo falho.
+A descoberta anterior e atual retorna os mesmos1035arquivos/189processos. Biome5
+verde. Revisão independente estática confirmou preservação e ausência de aprovação
+indevida. A suíte pesada completa continua no GitHub; não foi executada localmente.

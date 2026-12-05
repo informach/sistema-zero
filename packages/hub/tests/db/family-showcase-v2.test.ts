@@ -46,12 +46,12 @@ describe.skipIf(!base)('Mural familiar V2: bindings e prazo SQL real', () => {
       p = childSubject(id, randomUUID()),
       adult = await fixture.publish(a, 'kids'),
       child = await fixture.publish(p, 'adult')
-    const only = await readFamilyShowcase(fixture.connection.db, await context(id), 96)
-    expect(only.map((r) => r.threadId)).toEqual([adult])
-    expect(only[0]?.authorKind).toBe('adult')
-    const both = await readFamilyShowcase(fixture.connection.db, await context(id, [a, p]), 96)
-    expect(both.map((r) => r.threadId)).toEqual([child, adult])
-    expect(both[0]?.authorKind).toBe('child')
+    const only = await readFamilyShowcase(fixture.connection.db, await context(id), 48)
+    expect(only.items.map((r) => r.threadId)).toEqual([adult])
+    expect(only.items[0]?.authorKind).toBe('adult')
+    const both = await readFamilyShowcase(fixture.connection.db, await context(id, [a, p]), 48)
+    expect(both.items.map((r) => r.threadId)).toEqual([child, adult])
+    expect(both.items[0]?.authorKind).toBe('child')
   })
   test('geração divergente e muitos posts alheios não deslocam o válido antes de LIMIT', async () => {
     const id = randomUUID(),
@@ -64,13 +64,13 @@ describe.skipIf(!base)('Mural familiar V2: bindings e prazo SQL real', () => {
       await context(id, [adultSubject(id), expected]),
       1,
     )
-    expect(rows.map((r) => r.threadId)).toEqual([good])
+    expect(rows.items.map((r) => r.threadId)).toEqual([good])
   })
   test('linha sem binding é pendência explícita; hash inválido nunca é identidade', async () => {
     const id = randomUUID(),
       subject = adultSubject(id),
       row = await fixture.publish(subject, 'adult', false)
-    expect(await rejection(readFamilyShowcase(fixture.connection.db, await context(id), 96))).toBe(
+    expect(await rejection(readFamilyShowcase(fixture.connection.db, await context(id), 48))).toBe(
       'HUB_SUBJECT_CLASSIFICATION_REQUIRED',
     )
     await fixture.connection.db.insert(generalContentSubjects).values({
@@ -80,7 +80,7 @@ describe.skipIf(!base)('Mural familiar V2: bindings e prazo SQL real', () => {
       subjectHash: 'a'.repeat(64),
       acceptedAt: new Date(),
     })
-    expect(await rejection(readFamilyShowcase(fixture.connection.db, await context(id), 96))).toBe(
+    expect(await rejection(readFamilyShowcase(fixture.connection.db, await context(id), 48))).toBe(
       'HUB_SUBJECT_CLASSIFICATION_REQUIRED',
     )
   })
@@ -92,7 +92,7 @@ describe.skipIf(!base)('Mural familiar V2: bindings e prazo SQL real', () => {
     await blocker`lock hub.threads in access exclusive mode`
     try {
       const ctx = await context(id)
-      await expect(readFamilyShowcase(fixture.connection.db, ctx, 96)).rejects.toMatchObject({
+      await expect(readFamilyShowcase(fixture.connection.db, ctx, 48)).rejects.toMatchObject({
         code: 'ACCESS_UNAVAILABLE',
       })
     } finally {

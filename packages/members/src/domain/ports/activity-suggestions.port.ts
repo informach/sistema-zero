@@ -29,6 +29,24 @@ export interface ActivitySuggestionStore<Tx = unknown> {
     at: Date,
     beforeSql: () => Promise<void>,
   ): Promise<void>
-  find(id: string): Promise<ActivitySuggestionRecord | null>
-  openForProfile(profileId: string): Promise<readonly ActivitySuggestionRecord[]>
+  find(
+    id: string,
+    tx?: Tx,
+    beforeSql?: () => Promise<void>,
+  ): Promise<ActivitySuggestionRecord | null>
+  openPageForProfile(
+    profileId: string,
+    query: ActivitySuggestionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ): Promise<{
+    items: readonly ActivitySuggestionRecord[]
+    nextCursor: ActivitySuggestionCursor | null
+    hasMore: boolean
+  }>
 }
+
+import type {
+  ActivitySuggestionCursor,
+  ActivitySuggestionPageQuery,
+} from '@sistemazero/core/activity-guidance'

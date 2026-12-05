@@ -69,6 +69,51 @@ function buildCoterm(quote: ReturnType<typeof cotermQuote>['quote']) {
 }
 
 describe('P1-05: regras do pedido familiar', () => {
+  test('FAM51: cotação antiga de extras agrupados é recusada antes do pedido', () => {
+    const original = familyQuote([MONTHLY_PLAN, MONTHLY_EXTRA])
+    const extraId = original.components.find(
+      (item) => item.unit === 'additional_profile',
+    )?.componentId
+    const lines = original.snapshot.lines.map((line) =>
+      line.componentId === extraId
+        ? {
+            ...line,
+            qualifyingQuantity: 2,
+            billableQuantity: 2,
+            blocks: line.blocks.map((block) => ({
+              ...block,
+              through: 2,
+              quantity: 2,
+              subtotalCents: 2 * block.subtotalCents,
+            })),
+            grossCents: 2 * line.grossCents,
+            netCents: 2 * line.netCents,
+            newMoneyCents: 2 * line.newMoneyCents,
+          }
+        : line,
+    )
+    const total = lines.reduce((sum, line) => sum + line.netCents, 0)
+    const quote = FamilyPricingQuoteSchema.parse({
+      ...original,
+      snapshot: { ...original.snapshot, lines, saleTotalCents: total, newMoneyChargedCents: total },
+      components: original.components.map((item) =>
+        item.componentId === extraId ? { ...item, quantity: 2 } : item,
+      ),
+    })
+    expect(() =>
+      buildFamilyOrder({
+        orderId: randomUUID(),
+        accountId: randomUUID(),
+        quote,
+        acceptances: acceptancesFor(quote),
+        libraryIds: {},
+        workshops: [],
+        courseCredit: null,
+        acceptedAt: '2026-12-01T12:02:00.000Z',
+      }),
+    ).toThrow('Cada criança extra exige um componente individual')
+  })
+
   test('FAM-25: base e extras têm calendário único; biblioteca conserva seu financiamento', () => {
     const { snapshot } = build([ANNUAL_PLAN, ANNUAL_EXTRA, ANNUAL_LIBRARY])
     const [base, extra, library] = snapshot.components

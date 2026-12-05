@@ -2,6 +2,7 @@ import type {
   PartialRefundCommand,
   PartialRefundReceipt,
 } from '@sistemazero/core/commerce/family-order'
+import { sameRefundAttribution } from '../../domain/payment/family-refund-attribution'
 import {
   type PartialRefund,
   PartialRefundConflictError,
@@ -41,6 +42,7 @@ export class PartialRefundService {
         key: command.key,
         amountInCents: BigInt(command.amountCents),
         reason: command.reason,
+        ...(command.attribution ? { attribution: command.attribution } : {}),
       },
       this.clock(),
     )
@@ -99,7 +101,11 @@ export class PartialRefundService {
     )
     if (!refund) throw new RefundInProgressError()
     // Também após perder um CAS: a chave do vencedor não autoriza outro valor/motivo.
-    if (refund.amountInCents !== String(command.amountCents) || refund.reason !== command.reason)
+    if (
+      refund.amountInCents !== String(command.amountCents) ||
+      refund.reason !== command.reason ||
+      !sameRefundAttribution(refund.attribution, command.attribution)
+    )
       throw new PartialRefundConflictError('Esta devolução já foi pedida com outro valor.')
     if (partialRefundTerminal(refund) || this.executorAlive(refund, false))
       return toReceipt(payment, refund)

@@ -89,10 +89,12 @@ export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
  * casa, nunca a solução, o projeto base nem a regra que confere.
  */
 export function GuidePanel({
+  viewerId,
   childId,
   libraryId,
   activityId,
 }: {
+  viewerId: string
   childId: string
   libraryId: string
   activityId: string
@@ -108,16 +110,18 @@ export function GuidePanel({
     libraryFetch(
       `/api/familia/children/${childId}/bibliotecas/${libraryId}/atividades/${activityId}/guia`,
       ActivityMediationGuideSchema,
-      { signal: controller.signal },
+      { signal: controller.signal, viewerId },
     ).then(
-      (guide) => setState({ kind: 'ready', guide }),
+      (guide) => {
+        if (!controller.signal.aborted) setState({ kind: 'ready', guide })
+      },
       (error: unknown) => {
         if (controller.signal.aborted) return
         setState({ kind: 'error', text: error instanceof Error ? error.message : String(error) })
       },
     )
     return () => controller.abort()
-  }, [childId, libraryId, activityId])
+  }, [viewerId, childId, libraryId, activityId])
   if (state.kind === 'loading') return <p role="status">Abrindo o guia...</p>
   if (state.kind === 'error') return <p role="alert">{state.text}</p>
   return <GuideContent guide={state.guide} />

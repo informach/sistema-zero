@@ -60,6 +60,7 @@ import {
 import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
+import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 import {
   ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
@@ -81,6 +82,10 @@ import {
   recordingPayments,
   verifiedPeriod,
 } from '../fixtures/family-order'
+import {
+  syntheticRiderReviewAuthority,
+  unusedRiderReviewReceipts,
+} from '../fixtures/rider-review-authority'
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
@@ -101,7 +106,6 @@ const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
 const JANUARY = verifiedPeriod('2027-01-01T12:00:00.000Z', '2027-02-01T12:00:00.000Z')
 const FEBRUARY = verifiedPeriod('2027-02-01T12:00:00.000Z', '2027-03-01T12:00:00.000Z')
 /** Bun 1.3.11 trava em `expect(promise).rejects` sobre transação do Drizzle. */
-const ACTOR = '00000000-0000-4000-8000-0000000000aa'
 const failure = (promise: Promise<unknown>) =>
   promise.then(
     () => null,
@@ -289,7 +293,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     for (let i = 0; i < 21; i++) {
       const operationId = randomUUID()
       ids.push(operationId)
-      await exits.begin({
+      await db.insert(componentEarlyExits).values({
         operationId,
         familyId,
         orderId: randomUUID(),
@@ -297,7 +301,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         actorId: 'review-queue',
         reason: 'Tentativa sem resposta.',
         endsAt: new Date('2000-01-01T00:00:00Z'),
-        now: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        createdAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        updatedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        state: 'requested',
+        lines: [],
+        note: null,
+        attemptedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        acceptanceRecord: null,
       })
     }
     const cutoff = new Date('2001-01-01T00:00:00Z')
@@ -399,7 +409,20 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         .set({ period: { startsAt: PAID_AT, endsAt } })
         .where(eq(fulfillmentOperations.orderId, order.id))
       const store = createEarlyExitStore(db)
-      const facts = await store.componentFacts(order.id, extra.id)
+      const facts = await store.componentFacts(
+        order.id,
+        extra.id,
+        await syntheticEarlyExitAuthority(
+          'early-exit',
+          {
+            operationId: randomUUID(),
+            orderId: order.id,
+            componentId: extra.id,
+            reason: 'Prova do contrato anual.',
+          },
+          () => now,
+        ),
+      )
       expect(facts).not.toBeNull()
       expect(facts?.annualParent).toBe(term === 'annual')
       const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
@@ -479,7 +502,10 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       clock: () => exitNow,
       log: () => {},
     })
-    const before = await exits.overview({ familyId: order.familyId })
+    const before = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
     expect(before.candidates.map((item) => [item.role, item.paidCents]).sort()).toEqual([
       ['base', 319_000],
       ['extra', 53_900],
@@ -491,7 +517,16 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       componentId: baseOperation.componentId,
       reason: 'A família pediu para sair do plano.',
     }
-    const exit = await exits.request(request, 'admin-1')
+    const accepted = await exits.request(
+      request,
+      EARLY_EXIT_ADMIN,
+      await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+    )
+    expect(accepted.state).toBe('requested')
+    expect(ends).toHaveLength(0)
+    await exits.cycle()
+    const exit = await createEarlyExitStore(db).get(operationId)
+    if (!exit) throw new Error('Saída ausente')
     expect(exit.state).toBe('completed')
     expect(exit.endsAt).toBe(exitNow.toISOString())
     // Um pagamento financia os dois componentes: duas devoluções parciais dele, cada uma com a sua parte.
@@ -510,10 +545,19 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       ),
     ).toBe(true)
     // Repetir retoma a mesma operação: nada é encerrado ou devolvido de novo.
-    expect(await exits.request(request, 'admin-1')).toEqual(exit)
+    expect(
+      await exits.request(
+        request,
+        EARLY_EXIT_ADMIN,
+        await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+      ),
+    ).toEqual(exit)
     expect(ends).toHaveLength(1)
     expect(refunds).toHaveLength(2)
-    const after = await exits.overview({ familyId: order.familyId })
+    const after = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
     expect(after.candidates).toEqual([])
     expect(after.exits.map((item) => item.operationId)).toEqual([operationId])
     expect(
@@ -552,16 +596,28 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         now = new Date('2026-12-01T12:07:00Z')
         const priorState = await ctx.store.captureFamilyState(detail.order.familyId)
         const begin = async () => {
-          const result = await createEarlyExitStore(db).begin({
+          const command = {
             operationId: randomUUID(),
-            familyId: detail.order.familyId,
             orderId: base.orderId,
             componentId,
-            actorId: 'admin-review',
             reason: 'Saída aguardando confirmação nativa.',
-            endsAt: now,
-            now,
-          })
+          }
+          const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now)
+          const exitStore = createEarlyExitStore(db),
+            facts = await exitStore.componentFacts(base.orderId, componentId, authority)
+          if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+          const result = await exitStore.begin(
+            {
+              ...command,
+              familyId: facts.familyId,
+              actorId: EARLY_EXIT_ADMIN,
+              endsAt: now,
+              now,
+              expectedState: facts.expectedState,
+              basis: facts.basis,
+            },
+            authority,
+          )
           expect(await ctx.store.captureFamilyState(detail.order.familyId)).not.toBe(priorState)
           return result
         }
@@ -582,6 +638,144 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       now = previous
     }
   })
+
+  test('FAM36B: pedido aceito entre snapshot e begin recusa saída; pendência anterior também recusa', async () => {
+    const previous = now
+    const ids: string[] = []
+    try {
+      const ctx = setup([ANNUAL_PLAN]),
+        base = await ctx.create()
+      ids.push(base.orderId)
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const detail = await ctx.store.detail(base.orderId),
+        componentId = detail?.order.snapshot.components[0]?.id
+      if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+      now = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Conferência concorrente da saída.',
+        },
+        store = createEarlyExitStore(db)
+      const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+      ctx.requote([ANNUAL_LIBRARY])
+      ids.push((await ctx.create()).orderId)
+      const begin = (f: NonNullable<typeof facts>) => {
+        if (!f.basis) throw new Error('Período ausente')
+        return store.begin(
+          {
+            ...command,
+            familyId: f.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: now,
+            now,
+            expectedState: f.expectedState,
+            basis: f.basis,
+          },
+          authority,
+        )
+      }
+      expect(await failure(begin(facts))).toBeInstanceOf(FamilyOrderConflictError)
+      const fresh = await store.componentFacts(base.orderId, componentId, authority)
+      if (!fresh) throw new Error('Fatos ausentes')
+      expect(await failure(begin(fresh))).toBeInstanceOf(FamilyOrderConflictError)
+      expect(await store.get(command.operationId)).toBeNull()
+    } finally {
+      await removeOrders(ids)
+      now = previous
+    }
+  })
+
+  test('FAM33 budget: expiração depois de INSERT reverte aceite; trava anterior não renova janela', async () => {
+    const ctx = setup([ANNUAL_PLAN]),
+      base = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const detail = await ctx.store.detail(base.orderId),
+      componentId = detail?.order.snapshot.components[0]?.id
+    if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+    for (const point of ['family_lock', 'after_insert', 'deferred_insert'] as const) {
+      let observed = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Teste da janela original.',
+        },
+        store = createEarlyExitStore(db),
+        authority = await syntheticEarlyExitAuthority('early-exit', command, () => observed),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos ausentes')
+      const key =
+        point === 'family_lock'
+          ? `family-order:${facts.familyId}`
+          : `fam33-insert:${command.operationId}`
+      let release = () => {},
+        ready = () => {}
+      const gate = new Promise<void>((resolve) => {
+          release = resolve
+        }),
+        arrived = new Promise<void>((resolve) => {
+          ready = resolve
+        })
+      const triggerDefinition =
+        point === 'deferred_insert'
+          ? 'create constraint trigger fam33_wait_insert after insert on funil.component_early_exits deferrable initially deferred'
+          : 'create trigger fam33_wait_insert before insert on funil.component_early_exits'
+      if (point !== 'family_lock')
+        await client.unsafe(
+          `create function funil.fam33_wait_insert() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; ${triggerDefinition} for each row when (NEW.operation_id='${command.operationId}'::uuid) execute function funil.fam33_wait_insert()`,
+        )
+      const blocker = client.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+        ready()
+        await gate
+      })
+      await arrived
+      const pending = failure(
+        store.begin(
+          {
+            ...command,
+            familyId: facts.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: observed,
+            now: observed,
+            expectedState: facts.expectedState,
+            basis: facts.basis,
+          },
+          authority,
+        ),
+      )
+      try {
+        let witnessed = false
+        for (let i = 0; i < 200; i++) {
+          const [row] =
+            await client`select exists(select 1 from pg_locks where locktype='advisory' and not granted and database=(select oid from pg_database where datname=current_database())) as blocked`
+          if (row?.blocked) {
+            witnessed = true
+            break
+          }
+          await Bun.sleep(5)
+        }
+        expect(witnessed).toBe(true)
+        observed = new Date(observed.getTime() + 2001)
+        release()
+        await blocker
+        expect(await pending).toMatchObject({ code: 'EARLY_EXIT_AUTHORITY_UNAVAILABLE' })
+        expect(await store.get(command.operationId)).toBeNull()
+      } finally {
+        release()
+        await blocker
+        await pending
+        if (point !== 'family_lock')
+          await client.unsafe(
+            'drop trigger fam33_wait_insert on funil.component_early_exits; drop function funil.fam33_wait_insert()',
+          )
+      }
+    }
+  }, 15000)
 
   test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
     const ctx = setup([MONTHLY_PLAN])
@@ -838,6 +1032,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const startedAt = now.getTime()
       return {
         familyId: ctx.stages.familyId,
+        remainingMs: () => 2_000,
         assertCurrent() {
           if (now.getTime() - startedAt >= 2000)
             throw new OrderDependencyUnavailableError('P1-02', 'Janela original vencida.')
@@ -1248,7 +1443,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         randomUUID(),
         subscriptionId,
         '2027-01-01T12:05:00.000Z',
-        JANUARY,
+        verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z'),
       )
       now = new Date('2027-01-01T12:06:00.000Z')
       for (let time = 0; time < 3; time++) expect(await ctx.webhook(renewal)).toBe(200)
@@ -1263,8 +1458,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const view = await ctx.status(order.orderId)
       expect(view.state).toBe('fulfilled')
       expect(view.components[0]?.period).toEqual({
-        startsAt: '2027-01-01T12:00:00.000Z',
-        endsAt: '2027-02-01T12:00:00.000Z',
+        startsAt: FIRST_PERIOD.endsAt,
+        endsAt: '2027-02-01T12:05:00.000Z',
       })
       for (const component of view.components)
         expect(ctx.members.versionOf(order.orderId, component.componentId)).toBe(2)
@@ -2704,9 +2899,35 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     /** Valor que o Payments diz que as próximas cobranças levam. */
     let current = baseCharge.amountCents
     let mode: 'confirm' | 'requested' | 'conflict' = 'confirm'
+    let receiptAbandoned = false
     const sent: { subscriptionId: string; key: string; amountCents: number; itemName: string }[] =
       []
     const riders = createRecurringRiders({
+      reviewReceipts: {
+        async read(subscriptionId, command) {
+          return {
+            request: { subscriptionId, command },
+            checkedAt: now.toISOString(),
+            validUntil: new Date(+now + 2000).toISOString(),
+            result: receiptAbandoned
+              ? {
+                  state: 'found',
+                  executionOutcome: 'NOT_SENT',
+                  receipt: {
+                    subscriptionId,
+                    key: command.key,
+                    previousCents: current,
+                    amountCents: command.amountCents,
+                    state: 'abandoned',
+                    requestedAt: now.toISOString(),
+                    resolvedAt: now.toISOString(),
+                    currentCents: current,
+                  },
+                }
+              : { state: 'missing' },
+          }
+        },
+      },
       store: createRecurringRiderStore(db),
       payments: {
         async change(subscriptionId, command): Promise<RecurringAmountResult> {
@@ -2759,116 +2980,271 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       rider,
       leave,
       later,
+      reviewList: async () => {
+        const query = { limit: 100, after: null }
+        return riders.reviews(
+          query,
+          await syntheticRiderReviewAuthority('rider-reviews', query, () => now),
+        )
+      },
+      retry: async (body: { orderId: string; componentId: string; key: string }) =>
+        riders.retryReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-retry', body, () => now),
+        ),
+      end: async (body: { orderId: string; componentId: string; key: string; note: string }) =>
+        riders.endReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-end', body, () => now),
+        ),
+      allowAbandonedReceipt: () => {
+        receiptAbandoned = true
+      },
       setMode: (value: typeof mode) => {
         mode = value
       },
     }
   }
 
-  test('proposta Família: a equipe confere de novo ou encerra a extra em conferência', async () => {
-    const family = await riderFamily(2)
-    const [first, second] = family.orders
-    if (!first || !second) throw new Error('Extras ausentes.')
-    const ref = (extra: typeof first) => ({
-      orderId: extra.orderId,
-      componentId: extra.componentId,
+  for (const extraCount of [2, 3]) {
+    test(`FAM51: ${extraCount} extras mensais iniciais permitem retirar só uma e renovar as demais`, async () => {
+      const ctx = setup([MONTHLY_PLAN, ...Array.from({ length: extraCount }, () => MONTHLY_EXTRA)])
+      const order = await ctx.create()
+      now = new Date('2026-12-01T12:06:00.000Z')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const rows = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(rows).toHaveLength(extraCount)
+      expect(
+        rows.every(
+          (row) =>
+            row.state === 'active' &&
+            row.monthlyCents === MONTHLY_EXTRA.cents &&
+            row.joinedAt?.toISOString() === PAID_AT,
+        ),
+      ).toBe(true)
+      const [removed] = rows
+      if (!removed) throw new Error('Extra inicial ausente.')
+      const sent: { amountCents: number; key: string }[] = []
+      const total = MONTHLY_PLAN.cents + extraCount * MONTHLY_EXTRA.cents
+      const riders = createRecurringRiders({
+        reviewReceipts: unusedRiderReviewReceipts,
+        store: createRecurringRiderStore(db),
+        family: ctx.stages.family,
+        clock: () => now,
+        log: () => {},
+        payments: {
+          async change(subscriptionId, command) {
+            sent.push(command)
+            return {
+              kind: 'receipt',
+              receipt: {
+                subscriptionId,
+                key: command.key,
+                previousCents: total,
+                amountCents: command.amountCents,
+                state: 'confirmed',
+                requestedAt: now.toISOString(),
+                resolvedAt: now.toISOString(),
+                currentCents: command.amountCents,
+              },
+            }
+          },
+        },
+      })
+      const input = { accountId: ctx.accountId, familyId: ctx.stages.familyId }
+      expect((await riders.list(input)).riders).toHaveLength(extraCount)
+      now = new Date('2026-12-02T12:06:00.000Z')
+      expect(
+        await riders.leave({ ...input, orderId: order.orderId, componentId: removed.componentId }),
+      ).toMatchObject({ state: 'leaving', coveredUntil: FIRST_PERIOD.endsAt })
+      expect(await riders.cycle()).toBe(1)
+      expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + (extraCount - 1) * MONTHLY_EXTRA.cents)
+      const after = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(after.find((item) => item.componentId === removed.componentId)?.state).toBe('ended')
+      expect(after.filter((item) => item.state === 'active')).toHaveLength(extraCount - 1)
+      // O pedido pago mantém seu período; o próximo ciclo só renova base e extras ainda dentro.
+      const { subscriptionId } = ctx.payments.subscription()
+      now = new Date('2027-01-01T12:07:00.000Z')
+      const cycle = verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z')
+      const paymentId = randomUUID()
+      expect(
+        await ctx.webhook(
+          paymentEvents.renewalPaid(paymentId, subscriptionId, '2027-01-01T12:06:00.000Z', cycle),
+        ),
+      ).toBe(200)
+      await ctx.cycle()
+      const operations = await operationsOf(order.orderId)
+      expect(operations.filter((item) => item.componentId === removed.componentId)).toHaveLength(1)
+      expect(operations.find((item) => item.componentId === removed.componentId)?.period).toEqual(
+        FIRST_PERIOD,
+      )
+      for (const active of after.filter((item) => item.state === 'active'))
+        expect(
+          operations
+            .filter((item) => item.componentId === active.componentId)
+            .map((item) => item.generation),
+        ).toEqual([1, 2])
+      expect(operations.filter((item) => item.generation === 2)).toHaveLength(extraCount)
     })
-    // O Payments recusa a entrada da primeira: ela vai para a conferência, a segunda espera.
+  }
+
+  test('FAM51: extra coterminal soma ao valor original que já incluía duas extras iniciais', async () => {
+    const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA, MONTHLY_EXTRA])
+    const original = await ctx.create()
+    now = new Date('2026-12-01T12:06:00.000Z')
+    expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+    const [baseOperation] = await operationsOf(original.orderId)
+    const base = (await ctx.status(original.orderId)).components.find(
+      (item) => item.description === MONTHLY_PLAN.description,
+    )
+    const delivered = (await operationsOf(original.orderId)).find(
+      (item) => item.componentId === base?.componentId,
+    )
+    if (!baseOperation || delivered?.receipt?.status !== 'completed')
+      throw new Error('Base não entregue.')
+    const source = delivered.receipt.source
+    ctx.requote(
+      [MONTHLY_EXTRA],
+      () =>
+        cotermQuote({
+          licenseId: source.id,
+          licenseVersion: source.version,
+          periodStart: QUOTED_AT,
+          periodEnd: FIRST_PERIOD.endsAt,
+        }).quote,
+    )
+    const extra = await ctx.create()
+    const payment = ctx.payments.created.find((item) => item.orderId === extra.orderId)
+    if (!payment) throw new Error('Cobrança da extra ausente.')
+    now = new Date('2026-12-01T12:10:00.000Z')
+    expect(await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString()))).toBe(
+      200,
+    )
+    const sent: { amountCents: number }[] = []
+    let confirmed = false
+    const riders = createRecurringRiders({
+      reviewReceipts: unusedRiderReviewReceipts,
+      store: createRecurringRiderStore(db),
+      family: ctx.stages.family,
+      clock: () => now,
+      log: () => {},
+      payments: {
+        async change(subscriptionId, command) {
+          sent.push(command)
+          if (!confirmed)
+            return { kind: 'conflict', message: 'Conferir o valor atual antes de repetir.' }
+          return {
+            kind: 'receipt',
+            receipt: {
+              subscriptionId,
+              key: command.key,
+              previousCents: MONTHLY_PLAN.cents + 2 * MONTHLY_EXTRA.cents,
+              amountCents: command.amountCents,
+              state: 'confirmed',
+              requestedAt: now.toISOString(),
+              resolvedAt: now.toISOString(),
+              currentCents: command.amountCents,
+            },
+          }
+        },
+      },
+    })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + 3 * MONTHLY_EXTRA.cents)
+    const componentId = extra.components[0]?.componentId
+    if (!componentId) throw new Error('Componente extra ausente')
+    const command = {
+      orderId: extra.orderId,
+      componentId,
+      key: recurringRiderKey(extra.orderId, componentId, 'join', 0),
+    }
+    confirmed = true
+    expect(
+      await riders.retryReview(
+        command,
+        await syntheticRiderReviewAuthority('rider-review-retry', command, () => now),
+      ),
+    ).toMatchObject({ state: 'joining' })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent).toHaveLength(2)
+    expect(sent[1]).toEqual(sent[0])
+    const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
+    expect(listed.riders).toHaveLength(3)
+    expect(listed.riders.every((item) => item.state === 'active')).toBe(true)
+  })
+
+  test('proposta Família: a equipe confere de novo ou encerra a extra em conferência', async () => {
+    const family = await riderFamily(1),
+      [first] = family.orders
+    if (!first) throw new Error('Extra ausente')
     family.setMode('conflict')
     await family.riders.cycle()
-    expect(await family.rider(first)).toMatchObject({ state: 'review', pendingChange: null })
-    const joinKey = recurringRiderKey(first.orderId, first.componentId, 'join', 0)
-    const { items } = await family.riders.reviews()
-    expect(items).toEqual([
-      expect.objectContaining({
-        ...ref(first),
-        direction: 'join',
-        key: joinKey,
-        subscriptionId: family.baseCharge.subscriptionId,
-        monthlyCents: (await family.rider(first)).monthlyCents,
-      }),
-    ])
-    expect(FamilyRiderReviewListSchema.safeParse({ items }).success).toBe(true)
-    // Tela velha (outra chave) e extra fora da conferência: conflito, nada muda.
+    const initial = await family.rider(first),
+      key = recurringRiderKey(first.orderId, first.componentId, 'join', 0)
+    expect(initial).toMatchObject({ state: 'review', pendingChange: { key } })
+    const page = await family.reviewList()
+    expect(page.items).toContainEqual(expect.objectContaining({ ...first, key, direction: 'join' }))
+    expect(FamilyRiderReviewListSchema.safeParse(page).success).toBe(true)
+    expect(await failure(family.retry({ ...first, key: 'old-key' }))).toBeInstanceOf(
+      FamilyOrderConflictError,
+    )
     expect(
-      await failure(family.riders.retryReview({ ...ref(first), key: 'rider:velha' }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-    expect(
-      await failure(family.riders.retryReview({ ...ref(second), key: joinKey }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-    expect(
-      await failure(
-        family.riders.retryReview(
-          { orderId: randomUUID(), componentId: randomUUID(), key: joinKey },
-          ACTOR,
-        ),
-      ),
+      await failure(family.retry({ orderId: randomUUID(), componentId: randomUUID(), key })),
     ).toBeInstanceOf(FamilyOrderNotFoundError)
-    // Conferir de novo pede a MESMA chave e o MESMO valor; confirmado, a extra entra.
     family.setMode('confirm')
-    const before = family.sent.length
     family.later(10)
-    expect(await family.riders.retryReview({ ...ref(first), key: joinKey }, ACTOR)).toEqual({
-      ...ref(first),
-      state: 'active',
-      note: null,
+    const before = family.sent.length
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'joining' })
+    expect(family.sent).toHaveLength(before)
+    await family.riders.cycle()
+    expect(await family.rider(first)).toMatchObject({ state: 'active' })
+    expect(family.sent.at(-1)).toMatchObject({
+      key,
+      amountCents: initial.pendingChange?.amountCents,
+      itemName: initial.pendingChange?.itemName,
     })
-    expect(family.sent.slice(before)).toEqual([
-      expect.objectContaining({
-        key: joinKey,
-        amountCents: family.sent[0]?.amountCents,
-        itemName: family.sent[0]?.itemName,
-      }),
-    ])
-    expect((await family.riders.reviews()).items).toEqual([])
-
-    // Saída recusada: a extra já está na mensalidade, a equipe não encerra por fora.
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'active' })
     await family.leave(first)
     family.setMode('conflict')
     family.later(10)
     await family.riders.cycle()
-    const leaving = await family.rider(first)
-    expect(leaving).toMatchObject({ state: 'review' })
     const leaveKey = recurringRiderKey(first.orderId, first.componentId, 'leave', 1)
-    expect((await family.riders.reviews()).items[0]).toMatchObject({
-      direction: 'leave',
-      key: leaveKey,
-    })
     expect(
       await failure(
-        family.riders.endReview(
-          { ...ref(first), key: leaveKey, note: 'A família pediu para encerrar.' },
-          ACTOR,
-        ),
+        family.end({ ...first, key: leaveKey, note: 'A família pediu para encerrar.' }),
       ),
     ).toBeInstanceOf(FamilyOrderConflictError)
     family.setMode('confirm')
     family.later(10)
-    expect(await family.riders.retryReview({ ...ref(first), key: leaveKey }, ACTOR)).toMatchObject({
-      state: 'ended',
-    })
-
-    // A segunda, que nunca entrou, pode ser encerrada pela equipe com a nota.
-    family.setMode('conflict')
-    family.later(10)
+    expect(await family.retry({ ...first, key: leaveKey })).toMatchObject({ state: 'leaving' })
     await family.riders.cycle()
-    expect(await family.rider(second)).toMatchObject({ state: 'review', joinedAt: null })
-    const secondKey = recurringRiderKey(second.orderId, second.componentId, 'join', 0)
-    const ended = await family.riders.endReview(
-      { ...ref(second), key: secondKey, note: 'Conferido com a família: não quer a extra.' },
-      ACTOR,
-    )
-    expect(ended).toEqual({
-      ...ref(second),
-      state: 'ended',
-      note: 'Encerrada pela equipe: Conferido com a família: não quer a extra.',
-    })
-    expect(await family.rider(second)).toMatchObject({ state: 'ended', joinedAt: null })
-    expect((await family.rider(second)).leftAt).not.toBeNull()
-    expect(
-      await failure(family.riders.retryReview({ ...ref(second), key: secondKey }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-  }, 90_000)
+    expect(await family.rider(first)).toMatchObject({ state: 'ended' })
+    const other = await riderFamily(1),
+      [second] = other.orders
+    if (!second) throw new Error('Segunda extra ausente')
+    other.setMode('conflict')
+    await other.riders.cycle()
+    const body = {
+      ...second,
+      key: recurringRiderKey(second.orderId, second.componentId, 'join', 0),
+      note: 'Fonte financeira comprovou abandono sem execução.',
+    }
+    const paidBefore = await operationsOf(second.orderId)
+    expect(paidBefore.length).toBeGreaterThan(0)
+    expect(await failure(other.end(body))).toBeInstanceOf(FamilyOrderConflictError)
+    expect(await other.rider(second)).toMatchObject({ state: 'review', joinedAt: null })
+    other.allowAbandonedReceipt()
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await operationsOf(second.orderId)).toEqual(paidBefore)
+  }, 90000)
 
   test('proposta Família: base encerrada também termina a extra em conferência', async () => {
     const family = await riderFamily(1)
@@ -2883,7 +3259,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await family.ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER')),
     ).toBe(200)
     expect(await family.rider(extra)).toMatchObject({ state: 'ended' })
-    expect((await family.riders.reviews()).items).toEqual([])
+    expect((await family.reviewList()).items).toEqual([])
   }, 90_000)
 
   test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {
@@ -2937,6 +3313,40 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     )
   })
 
+  test('FAM43: o COMMIT respeita a janela menor da fonte Auth e reverte a retirada', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    family.ctx.stages.family.buyerFamily = async () => {
+      const until = performance.now() + 1_000
+      return {
+        familyId: family.ctx.stages.familyId,
+        assertCurrent() {
+          if (performance.now() >= until)
+            throw new OrderDependencyUnavailableError('P1-02', 'Vínculo terminou.')
+        },
+        remainingMs: () => Math.max(0, until - performance.now()),
+      }
+    }
+    // Only this disposable database: delay the actual COMMIT past the shorter source window.
+    await client.unsafe(
+      `create function funil.fam43_commit_delay() returns trigger language plpgsql as $$ begin perform pg_sleep(1.1); return NEW; end $$`,
+    )
+    await client.unsafe(
+      `create constraint trigger fam43_commit_delay after update on funil.recurring_riders deferrable initially deferred for each row execute function funil.fam43_commit_delay()`,
+    )
+    try {
+      expect(await failure(family.leave(extra))).toBeInstanceOf(OrderDependencyUnavailableError)
+      const row = await family.rider(extra)
+      expect(row.state).toBe('active')
+      expect(row.leaveRequestedAt).toBeNull()
+    } finally {
+      await client.unsafe(`drop trigger fam43_commit_delay on funil.recurring_riders`)
+      await client.unsafe(`drop function funil.fam43_commit_delay()`)
+    }
+  })
+
   test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
     const family = await riderFamily(1)
     const [extra] = family.orders
@@ -2945,6 +3355,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     let current = true
     family.ctx.stages.family.buyerFamily = async () => ({
       familyId: family.ctx.stages.familyId,
+      remainingMs: () => 2_000,
       assertCurrent() {
         if (!current) throw new OrderDependencyUnavailableError('P1-02', 'Autoridade encerrada.')
       },

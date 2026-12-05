@@ -8,6 +8,7 @@ import {
   familyCourseCredit,
   familyCourseCreditCoversFirstMonth,
 } from '@sistemazero/core/family-commerce'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 import {
   type CourseCreditAuthorization,
   type CourseCreditAuthorizations,
@@ -260,7 +261,9 @@ export async function grantCourseCreditAuthorization(
     sourcePaymentId: string
     granteeAccountId: string
   }>,
+  current?: CurrentFamilyAccountAuthority,
 ): Promise<Readonly<{ authorization: CourseCreditAuthorization; created: boolean }>> {
+  current?.assertAccount(input.accountId)
   if (input.granteeAccountId === input.accountId)
     throw new FamilyOrderValidationError(
       'Quem é titular do curso já usa o crédito sem autorização.',
@@ -268,10 +271,12 @@ export async function grantCourseCreditAuthorization(
   const purchase = (await deps.courseCredits.purchases([input.accountId])).find(
     (item) => item.paymentId === input.sourcePaymentId && item.accountId === input.accountId,
   )
+  current?.assertCurrent()
   if (!purchase) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
   const [source] = (
     await deps.courseCredits.sources([input.accountId], [input.sourcePaymentId])
   ).filter((item) => item.paymentId === input.sourcePaymentId)
+  current?.assertCurrent()
   if (!source) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
   if (source.ownerAccountId !== input.accountId)
     throw new OrderDependencyUnavailableError(
@@ -281,32 +286,43 @@ export async function grantCourseCreditAuthorization(
   if (source.refunded) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.refunded)
   if (source.claim) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.already_used)
   const adults = await deps.family.courseCreditAdults(input.granteeAccountId, input.familyId)
+  current?.assertCurrent()
   if (!adults?.includes(input.granteeAccountId) || !adults.includes(input.accountId))
     throw new FamilyOrderValidationError(
       'A autorização vale para o outro adulto da família que contrata a assinatura.',
     )
-  return deps.authorizations.grant({
-    familyId: input.familyId,
-    sourcePaymentId: input.sourcePaymentId,
-    ownerAccountId: input.accountId,
-    granteeAccountId: input.granteeAccountId,
-    now: deps.clock(),
-  })
+  const result = await deps.authorizations.grant(
+    {
+      familyId: input.familyId,
+      sourcePaymentId: input.sourcePaymentId,
+      ownerAccountId: input.accountId,
+      granteeAccountId: input.granteeAccountId,
+      now: deps.clock(),
+    },
+    current,
+  )
+  current?.assertCurrent()
+  return result
 }
 
 /** O titular retira a autorização. Pedido já com o crédito reservado segue com o aceite dado. */
 export async function revokeCourseCreditAuthorization(
   deps: Pick<CourseCreditAuthorizationDeps, 'authorizations' | 'clock'>,
   input: Readonly<{ accountId: string; familyId: string; sourcePaymentId: string }>,
+  current?: CurrentFamilyAccountAuthority,
 ): Promise<Readonly<{ revoked: boolean }>> {
-  return {
-    revoked: await deps.authorizations.revoke({
+  current?.assertAccount(input.accountId)
+  const revoked = await deps.authorizations.revoke(
+    {
       familyId: input.familyId,
       sourcePaymentId: input.sourcePaymentId,
       ownerAccountId: input.accountId,
       now: deps.clock(),
-    }),
-  }
+    },
+    current,
+  )
+  current?.assertCurrent()
+  return { revoked }
 }
 
 export type OwnCourseCreditAuthorizations = Readonly<{
@@ -324,11 +340,14 @@ export type OwnCourseCreditAuthorizations = Readonly<{
 export async function ownCourseCreditAuthorizations(
   deps: Pick<CourseCreditAuthorizationDeps, 'courseCredits' | 'authorizations'>,
   input: Readonly<{ accountId: string }>,
+  current?: CurrentFamilyAccountAuthority,
 ): Promise<readonly OwnCourseCreditAuthorizations[]> {
+  current?.assertAccount(input.accountId)
   const [purchases, granted] = await Promise.all([
     deps.courseCredits.purchases([input.accountId]),
-    deps.authorizations.ofOwner(input.accountId),
+    deps.authorizations.ofOwner(input.accountId, current),
   ])
+  current?.assertCurrent()
   return purchases
     .filter((item) => item.accountId === input.accountId)
     .map((item) => ({

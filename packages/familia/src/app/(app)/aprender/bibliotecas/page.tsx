@@ -25,6 +25,7 @@ export default async function LibrariesPage({
 }) {
   const session = await getSession()
   const parent = canViewParentArea(session)
+  const viewerId = session?.id ?? null
   const directory = parent ? await readParentLearnerDirectory().catch(() => null) : null
   const children: LibraryChild[] =
     directory?.kind === 'ok'
@@ -45,7 +46,7 @@ export default async function LibrariesPage({
         <LearnTabs current="bibliotecas" />
       </PageBand>
       <PageBody>
-        {!parent ? (
+        {!parent || !viewerId ? (
           <section role="status" className="sz-card flex flex-col gap-2 p-6">
             <p>As bibliotecas de atividades são acompanhadas pela conta do próprio responsável.</p>
           </section>
@@ -68,7 +69,12 @@ export default async function LibrariesPage({
             </Link>
           </section>
         ) : (
-          <LibrariesClient key={child.id} kids={children} child={child} />
+          <LibrariesClient
+            key={`${viewerId}:${child.id}`}
+            viewerId={viewerId}
+            kids={children}
+            child={child}
+          />
         )}
       </PageBody>
     </>

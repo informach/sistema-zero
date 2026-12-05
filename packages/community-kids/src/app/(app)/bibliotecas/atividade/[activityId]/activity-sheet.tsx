@@ -5,6 +5,7 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -36,10 +37,11 @@ export function ActivitySheet(props: {
   activityId: string
   revisionId: string
   libraryId: string
+  initialVariantId?: string | null
 }) {
   const router = useRouter()
   const sequence = useRef(0)
-  const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}`
+  const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}:${props.initialVariantId ?? ''}`
   const current = useRef<{
     scope: string
     epoch: number
@@ -56,8 +58,11 @@ export function ActivitySheet(props: {
     home: HomeData | null
     failure: string | null
   }>({ scope, sheet: null, home: null, failure: null })
-  const [variant, setVariant] = useState<{ scope: string; id: string | null }>({ scope, id: null })
-  const variantId = variant.scope === scope ? variant.id : null
+  const [variant, setVariant] = useState<{ scope: string; id: string | null }>({
+    scope,
+    id: props.initialVariantId ?? null,
+  })
+  const variantId = variant.scope === scope ? variant.id : (props.initialVariantId ?? null)
   const [mutation, setMutation] = useState<{
     scope: string
     busy: boolean
@@ -80,9 +85,9 @@ export function ActivitySheet(props: {
     current.current.request?.abort()
     current.current.request = null
     setMutation({ scope, busy: false, message: null })
-    setVariant({ scope, id: null })
+    setVariant({ scope, id: props.initialVariantId ?? null })
     setRead({ scope, sheet: null, home: null, failure: null })
-  }, [scope])
+  }, [scope, props.initialVariantId])
 
   const load = useCallback(async () => {
     const ticket = ++sequence.current
@@ -150,9 +155,11 @@ export function ActivitySheet(props: {
   )
   const license = sheet.libraryAccess
   const content = sheet.content
+  const variantPending = variantId !== null && content.variantId !== variantId
 
   async function start() {
-    if (!license || !current.current.mounted || current.current.scope !== scope) return
+    if (!license || variantPending || !current.current.mounted || current.current.scope !== scope)
+      return
     const epoch = ++current.current.epoch,
       request = new AbortController()
     current.current.request?.abort()
@@ -222,7 +229,7 @@ export function ActivitySheet(props: {
               <input
                 type="radio"
                 name="variante"
-                checked={content.variantId === variant.id}
+                checked={(variantId ?? content.variantId) === variant.id}
                 disabled={busy}
                 onChange={() => setVariant({ scope, id: variant.id })}
               />
@@ -231,6 +238,7 @@ export function ActivitySheet(props: {
           ))}
         </fieldset>
       ) : null}
+      {variantPending ? <p role="status">Conferindo essa forma de fazer...</p> : null}
       <section aria-labelledby="objetivos-titulo">
         <h3 id="objetivos-titulo" className="font-semibold">
           O que você vai fazer
@@ -252,7 +260,7 @@ export function ActivitySheet(props: {
             Continuar de onde parei
           </Button>
         ) : license && !sheet.withdrawn ? (
-          <Button disabled={busy} onClick={start}>
+          <Button disabled={busy || variantPending} onClick={start}>
             Começar
           </Button>
         ) : (

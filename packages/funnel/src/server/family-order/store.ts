@@ -36,6 +36,7 @@ import {
   orderFundings,
   purchasedComponents,
 } from '../../db/schema'
+import { CurrentFamilyAccountAuthority } from './account-authority'
 import type { AttentionInput } from './attention'
 import { stableUuid } from './build-order'
 import { deriveDelivery, deriveOrderState, planOperations } from './plan'
@@ -376,18 +377,49 @@ export function createFamilyOrderStore(db: Database) {
   }
 
   return {
-    captureFamilyState: (familyId: string) => captureFamilyOrderState(db, familyId),
-    async findByIdempotency(accountId: string, idempotencyKey: string) {
-      const [row] = await db
-        .select()
-        .from(familyOrders)
-        .where(
-          and(
-            eq(familyOrders.accountId, accountId),
-            eq(familyOrders.idempotencyKey, idempotencyKey),
-          ),
-        )
-      return row ?? null
+    captureFamilyState: (familyId: string, account?: CurrentFamilyAccountAuthority) =>
+      account
+        ? account.read(db, async (tx, beforeSql) => {
+            await beforeSql()
+            return captureFamilyOrderState(tx, familyId)
+          })
+        : captureFamilyOrderState(db, familyId),
+    async findByIdempotency(
+      accountId: string,
+      idempotencyKey: string,
+      account?: CurrentFamilyAccountAuthority,
+    ) {
+      account?.assertAccount(accountId)
+      const read = async (reader: Pick<Database, 'select'>, beforeSql: () => Promise<void>) => {
+        await beforeSql()
+        const [row] = await reader
+          .select()
+          .from(familyOrders)
+          .where(
+            and(
+              eq(familyOrders.accountId, accountId),
+              eq(familyOrders.idempotencyKey, idempotencyKey),
+            ),
+          )
+        return row ?? null
+      }
+      return account ? account.read(db, read) : read(db, async () => {})
+    },
+
+    async detailForAccount(
+      accountId: string,
+      orderId: string,
+      account: CurrentFamilyAccountAuthority,
+    ) {
+      account.assertAccount(accountId)
+      return account.read(db, async (tx, beforeSql) => {
+        await beforeSql()
+        const [own] = await tx
+          .select({ id: familyOrders.id })
+          .from(familyOrders)
+          .where(and(eq(familyOrders.id, orderId), eq(familyOrders.accountId, accountId)))
+        return own ? load(tx, orderId, beforeSql) : null
+      })
     },
 
     /**
@@ -398,11 +430,15 @@ export function createFamilyOrderStore(db: Database) {
     async create(
       input: NewFamilyOrder,
       now: Date,
-      authorization?: Readonly<{ assertCurrent(): void }>,
+      authorization?: CurrentFamilyAccountAuthority | Readonly<{ assertCurrent(): void }>,
     ): Promise<OrderRow> {
-      return db.transaction(async (tx) => {
+      if (authorization instanceof CurrentFamilyAccountAuthority)
+        authorization.assertAccount(input.order.accountId)
+      const work = async (tx: Tx, beforeSql: () => Promise<void>): Promise<OrderRow> => {
+        await beforeSql()
         await lockKey(tx, `family-order:${input.order.familyId}`)
         authorization?.assertCurrent()
+        await beforeSql()
         const [same] = await tx
           .select()
           .from(familyOrders)
@@ -418,6 +454,7 @@ export function createFamilyOrderStore(db: Database) {
           authorization?.assertCurrent()
           return same
         }
+        await beforeSql()
         const [exitPending] = await tx
           .select({ id: componentEarlyExits.operationId })
           .from(componentEarlyExits)
@@ -432,6 +469,7 @@ export function createFamilyOrderStore(db: Database) {
           throw new FamilyOrderConflictError(
             'A saída deste plano ainda está sendo confirmada; aguarde antes de contratar novamente.',
           )
+        await beforeSql()
         const [open] = await tx
           .select({ id: familyOrders.id })
           .from(familyOrders)
@@ -455,6 +493,7 @@ export function createFamilyOrderStore(db: Database) {
         // Uma base por família (proposta Família): a base paga e ainda não entregue não aparece na
         // cobertura do Members, então a cotação não a vê; quem segura a segunda é esta trava.
         if (input.order.snapshot.components.some((item) => isFamilyBaseDelivery(item.delivery))) {
+          await beforeSql()
           const undelivered = await tx
             .select({
               snapshot: familyOrders.snapshot,
@@ -476,11 +515,13 @@ export function createFamilyOrderStore(db: Database) {
               'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
             )
         }
+        await beforeSql()
         if ((await captureFamilyOrderState(tx, input.order.familyId)) !== input.expectedFamilyState)
           throw new FamilyOrderConflictError(
             'A família mudou durante a conferência; solicite uma nova cotação.',
           )
         const snapshot = input.order.snapshot
+        await beforeSql()
         const [row] = await tx
           .insert(familyOrders)
           .values({
@@ -495,6 +536,7 @@ export function createFamilyOrderStore(db: Database) {
           })
           .returning()
         if (!row) throw new FamilyOrderConflictError('Pedido não gravado.')
+        await beforeSql()
         await tx.insert(purchasedComponents).values(
           input.components.map((item) => ({
             ...item,
@@ -502,8 +544,10 @@ export function createFamilyOrderStore(db: Database) {
             deliveryState: 'pending' as const,
           })),
         )
+        await beforeSql()
         await tx.insert(componentAcceptances).values([...input.acceptances])
-        if (input.charges.length)
+        if (input.charges.length) {
+          await beforeSql()
           await tx.insert(orderCharges).values(
             input.charges.map((charge) => ({
               ...charge,
@@ -512,12 +556,17 @@ export function createFamilyOrderStore(db: Database) {
               updatedAt: now,
             })),
           )
+        }
+        await beforeSql()
         await tx
           .insert(orderFundings)
           .values(input.fundings.map((funding) => ({ ...funding, state: 'pending' as const })))
         authorization?.assertCurrent()
         return row
-      })
+      }
+      return authorization instanceof CurrentFamilyAccountAuthority
+        ? authorization.write(db, work)
+        : db.transaction((tx) => work(tx, async () => {}))
     },
 
     detail: (orderId: string): Promise<OrderDetail | null> => load(db, orderId),

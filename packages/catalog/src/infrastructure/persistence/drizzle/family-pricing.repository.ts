@@ -913,7 +913,23 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           )
       : []
     const expected = beforeRevisions.map((row) => FamilyPriceRevisionSchema.parse(row.document))
-    if (allowNew && expected.length !== original.components.length)
+    const offerIds = new Set(original.components.map((item) => item.offerId))
+    const revisionIds = new Set(original.components.map((item) => item.priceRevisionId))
+    if (
+      allowNew &&
+      (expected.length !== revisionIds.size ||
+        original.components.some(
+          (item) =>
+            !expected.some(
+              (revision) =>
+                revision.id === item.priceRevisionId &&
+                revision.offerId === item.offerId &&
+                revision.productId === item.productId &&
+                revision.revision === item.offerRevision &&
+                JSON.stringify(revision.terms) === JSON.stringify(item.terms),
+            ),
+        ))
+    )
       unavailable('Revisão comercial retirada; solicite nova cotação.')
     const availability = await familyLibraryAvailability(
       this.options.libraryDirectory,
@@ -990,7 +1006,15 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           )
           .orderBy(asc(offers.id))
           .for('update')
-        if (selected.length !== quote.components.length)
+        if (
+          selected.length !== offerIds.size ||
+          quote.components.some(
+            (item) =>
+              !selected.some(
+                (offer) => offer.id === item.offerId && offer.productId === item.productId,
+              ),
+          )
+        )
           unavailable('Uma oferta não está mais disponível.')
         const revisions = await tx
           .select()
@@ -1004,7 +1028,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           .orderBy(asc(familyPriceRevisions.id))
           .for('update')
         if (
-          revisions.length !== quote.components.length ||
+          revisions.length !== revisionIds.size ||
           revisions.some((revision) => revision.state !== 'published')
         )
           unavailable('Revisão comercial retirada; solicite nova cotação.')
@@ -1040,7 +1064,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         const drafts = new Map(
           revisions.map((revision) => {
             const document = FamilyPriceRevisionSchema.parse(revision.document)
-            if (!expected.some((old) => old.id === document.id && old.offerId === document.offerId))
+            if (!expected.some((old) => JSON.stringify(old) === JSON.stringify(document)))
               conflict('A revisão comercial mudou durante a reserva.')
             return [document.id, document.draft] as const
           }),

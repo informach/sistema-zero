@@ -31,8 +31,9 @@ sugerir uma atividade sem entrar na conta da criança." `/aprender/bibliotecas`
 - **"Experimentar como adulto"** (`FAMILIA_ROUTES.experimentar`,
   `/aprender/bibliotecas/experimentar?crianca=&revisao=[&variante=]`, link `demoHref` em cada
   atividade): a página (servidor) só aceita criança do diretório da guarda e UUIDs (`uuidParam`);
-  `DemoClient` (`components/familia/learn/libraries/demo-client.tsx`) abre a demonstração do
-  ADULTO pelo BFF e mostra as etapas: construir no Estúdio real (`ActivityStudioEditor` do
+  `DemoClient` (`components/familia/learn/libraries/demo-client.tsx`, `viewerId` da sessão que
+  abriu a página, como nas bibliotecas) abre a demonstração do ADULTO pelo BFF e mostra as etapas
+  (as instruções de cada etapa são BAIXADAS por fetch com a conta, `materialFileName`): construir no Estúdio real (`ActivityStudioEditor` do
   member-shell, salvando na conta do adulto), jogar a última revisão salva e a reflexão só como
   explicação. Sem conferir, jogada registrada, concluir nem progresso: a tela diz que nada conta
   como trabalho da criança. Atalhos `api/familia/children/[id]/bibliotecas/demonstracoes/**`
@@ -1612,3 +1613,32 @@ As rotas GET /api/arquipelago/minijogos e /:id usam o mesmo repasse do member-sh
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas parentais — revisão de composição (05/12/2026)
+
+`/aprender/bibliotecas` tem layout próprio com `sz-session` e `FamilySessionBoundary`, além do
+isolamento por adulto+filho no cliente. Usar `libraryFetch`/`sessionFetch`, com `x-sz-viewer`.
+O BFF compara viewer e SID com a sessão parental atual, e o Members continua decidindo guarda,
+permissão e cobertura. Sugestões são paginadas pelo contrato Core, com botão para continuar e
+preservação da lista se uma página falhar. Não voltar ao prefixo fixo de200 nem usar cookie novo
+para intenção de uma página antiga. Prova visual `tests/library-browser.mjs` usa CSS/fontes reais
+com API controlada; não prova o serviço Auth nem o pagamento.
+
+
+## Histórico das duplas (FAM89,05/12/2026)
+
+O histórico tem filtro explícito por filho e paginação20; o vazio é dessa criança. A criação
+continua escolhendo duas. Viewer/roster/filtro definem vidas distintas: trocar A→B→A cancela a
+operação visual antiga e não permite um ACK recarregar o filtro anterior. O cleanup ocorre no
+commit(useLayoutEffect), sem esperar efeito passivo. Preservar sessionFetch/prova do documento.
+
+## Continuação do Mural da família (FAM-90, 05/12/2026)
+
+`/criar/mural?aba=familia` usa `FamilyShowcaseFeed` e a BFF `/api/hub/showcase/family`.
+SSR sem sessão regular local não consulta nem fornece seed familiar. O documento fornece
+viewer/SID originais e boundary próprio. O cliente valida cada página, acumula jogos e
+preserva retry; 409 de mudança do roster limpa tudo e busca de novo sem o seed antigo.
+Viewer, SID ou nova referência de seed SSR iniciam outra vida, mesmo com conteúdo idêntico.
+Cleanup de layout, abort e guard pós-JSON impedem ACKs da vida anterior. Não recolocar mocks
+parciais globais de Next nos testes para simplificar essa borda.

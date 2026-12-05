@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
 import { CourseCreditFirstChargeGuard } from '../../src/application/create-subscription/course-credit-first-charge'
@@ -43,6 +44,7 @@ import type { PaymentAdminReadRepository } from '../../src/domain/ports/payment-
 import type { PaymentMyReadRepository } from '../../src/domain/ports/payment-my-read.port'
 import type { SubscriptionAdminReadRepository } from '../../src/domain/ports/subscription-admin-read.port'
 import type { SubscriptionMyReadRepository } from '../../src/domain/ports/subscription-my-read.port'
+import type { RecurringReviewAuthoritySource } from '../../src/domain/subscription/current-recurring-review-authority'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { Customer } from '../../src/domain/value-objects/customer'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
@@ -64,6 +66,7 @@ import {
   silentLogger,
 } from '../fakes/in-memory'
 import { InMemoryRecoveryPolicyRepository } from '../fakes/recovery-policy-repository'
+import { memoryReviewRepository, syntheticReviewSource } from '../fakes/recurring-review-authority'
 import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-billing-repository'
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
@@ -78,6 +81,7 @@ interface BuildOpts {
   trustedProxyHops?: number
   /** Liga a checagem `requireAdmin` nas rotas `/payments/admin/*`. */
   requireAdmin?: boolean
+  recurringReviewAuthority?: RecurringReviewAuthoritySource
   /** Token interno do gateway (`x-internal-token`) — admin + minhas compras. */
   internalToken?: string
   /** Define `EFI_WEBHOOK_SECRET` (gate `?token=`/`x-webhook-token` dos webhooks). */
@@ -401,17 +405,16 @@ function buildApp(opts: BuildOpts = {}) {
       silentLogger,
     ),
     recurringAmountReview: new RecurringAmountReviewService(
-      {
-        listSubscriptionIdsInReview: async (limit) =>
-          [...subscriptionRepo.byId.values()]
-            .filter((item) => item.recurringAmountChanges.some((c) => c.state === 'REVIEW'))
-            .map((item) => item.id)
-            .slice(0, limit),
-      },
-      subscriptionRepo,
+      memoryReviewRepository(subscriptionRepo, async () =>
+        [...subscriptionRepo.byId.values()]
+          .filter((item) => item.recurringAmountChanges.some((c) => c.state === 'REVIEW'))
+          .map((item) => item.id)
+          .slice(0, 100),
+      ),
       gateway,
       silentLogger,
     ),
+    recurringReviewAuthority: opts.recurringReviewAuthority ?? syntheticReviewSource(),
     listMyPayments: new ListMyPaymentsService(paymentsMyRead),
     getMyPayment: new GetMyPaymentService(paymentsMyRead),
     listMySubscriptions: new ListMySubscriptionsService(
@@ -1145,8 +1148,15 @@ describe('HTTP server', () => {
       'extra:pedido-1:entra',
       'sys-a',
       executor,
-      'UNKNOWN',
-      'Rede incerta',
+      'ACKNOWLEDGED',
+      null,
+      now,
+    )
+    subscription.resolveRecurringAmount(
+      'extra:pedido-1:entra',
+      'sys-a',
+      'REVIEW',
+      'Cobrança nova após ACK',
       now,
     )
     await subscriptionRepo.save(subscription)
@@ -1159,13 +1169,26 @@ describe('HTTP server', () => {
       'x-auth-user-id': '00000000-0000-4000-8000-0000000000aa',
       'x-auth-user-role': 'staff',
       'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: '00000000-0000-4000-8000-000000000060',
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
     }
     const admin = { ...staff, 'x-auth-user-role': 'admin', 'content-type': 'application/json' }
     expect((await app.handle(new Request(base))).status).toBe(401)
     const list = await app.handle(new Request(base, { headers: staff }))
     expect(list.status).toBe(200)
     expect(list.headers.get('cache-control')).toBe('private, no-store')
-    expect(((await list.json()) as { items: unknown[] }).items).toHaveLength(1)
+    const page = (await list.json()) as { items: unknown[]; nextCursor: string | null }
+    expect(page.items).toHaveLength(1)
+    expect(page.nextCursor).toBeNull()
+    for (const query of [
+      '?limit=0',
+      '?limit=101',
+      '?cursor=@@@@',
+      '?limit=1&limit=2',
+      '?role=admin',
+      '?cursor=bad',
+    ])
+      expect((await app.handle(new Request(base + query, { headers: staff }))).status).toBe(400)
     const detail = await app.handle(new Request(`${base}/${subscription.id}`, { headers: staff }))
     expect(await detail.json()).toMatchObject({ canConfirm: true, canRestore: false })
     expect((await app.handle(new Request(`${base}/nao-uuid`, { headers: staff }))).status).toBe(400)
@@ -1208,6 +1231,55 @@ describe('HTTP server', () => {
       state: 'TEAM_CONFIRMED',
       resolvedBy: staff['x-auth-user-id'],
     })
+  })
+
+  test('FAM60: stale admin JWT cannot override current staff/customer or denied Auth; regular carrier required', async () => {
+    const target = crypto.randomUUID(),
+      base = `http://localhost/payments/admin/recurring-amount-review/${target}/resolve`
+    const body = {
+      consumerId: 'sys-a',
+      key: 'original',
+      resolution: 'new_amount',
+      note: 'Synthetic authority-only negative',
+    }
+    const headers = {
+      'content-type': 'application/json',
+      'x-internal-token': 'review-current',
+      'x-auth-user-id': '00000000-0000-4000-8000-000000000059',
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: '00000000-0000-4000-8000-000000000060',
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
+    }
+    const send = (app: ReturnType<typeof buildApp>['app'], extra: Record<string, string> = {}) =>
+      app.handle(
+        new Request(base, {
+          method: 'POST',
+          headers: { ...headers, ...extra },
+          body: JSON.stringify(body),
+        }),
+      )
+    for (const role of ['staff', 'customer'] as const) {
+      const { app } = buildApp({
+        requireAdmin: true,
+        internalToken: 'review-current',
+        recurringReviewAuthority: syntheticReviewSource(Date.now, role),
+      })
+      expect((await send(app)).status).toBe(403)
+    }
+    const { app } = buildApp({ requireAdmin: true, internalToken: 'review-current' })
+    const otherContexts: Record<string, string>[] = [
+      { 'x-auth-profile-id': crypto.randomUUID() },
+      { 'x-auth-context': 'study' },
+      { 'x-auth-context': 'parent' },
+      { 'x-auth-impersonation-mode': 'support' },
+    ]
+    for (const extra of otherContexts) expect((await send(app, extra)).status).toBe(403)
+    expect((await send(app, { [REGULAR_SESSION_HEADER]: '' })).status).toBe(401)
+    expect(
+      (await send(app, { [SESSION_EXPIRATION_HEADER]: new Date(Date.now() - 1000).toISOString() }))
+        .status,
+    ).toBe(503)
   })
 
   test('lookup canônico pela chave original lê o estado atual sem nova cobrança e sem IDOR', async () => {

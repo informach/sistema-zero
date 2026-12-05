@@ -72,27 +72,13 @@ export class PaymentsHttpClient implements PaymentsClient {
     const status = expectString(body, 'status')
     // bigint não é JSON: aceitar number aqui arredondaria valores altos.
     const amountInCents = parseCents(body.amountInCents)
-    // Ausente = Payments anterior à devolução parcial (nenhuma existe lá); torto não vira zero.
-    const partialRefundedInCents =
-      body.partialRefundedAmountInCents === undefined
-        ? 0n
-        : parseCents(body.partialRefundedAmountInCents, 'partialRefundedAmountInCents')
 
     const customer = (body.customer ?? null) as PaymentSnapshot['customer']
     const metadata = (body.metadata ?? {}) as Record<string, unknown>
     const paidAt = typeof body.paidAt === 'string' ? new Date(body.paidAt) : null
     const subscriptionId = typeof body.subscriptionId === 'string' ? body.subscriptionId : null
 
-    return {
-      id,
-      status,
-      amountInCents,
-      partialRefundedInCents,
-      paidAt,
-      customer,
-      metadata,
-      subscriptionId,
-    }
+    return { id, status, amountInCents, paidAt, customer, metadata, subscriptionId }
   }
 }
 
@@ -103,9 +89,9 @@ function expectString(body: Record<string, unknown>, field: string): string {
   return value
 }
 
-function parseCents(value: unknown, field = 'amountInCents'): bigint {
+function parseCents(value: unknown): bigint {
   if (typeof value !== 'string' || !/^\d+$/.test(value)) {
-    throw new Error(`payments: ${field} deve ser uma string inteira na view`)
+    throw new Error('payments: amountInCents deve ser uma string inteira na view')
   }
   return BigInt(value)
 }

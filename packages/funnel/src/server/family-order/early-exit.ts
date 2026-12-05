@@ -1,4 +1,5 @@
 import {
+  type EarlyExitAcceptanceRecord,
   type FamilyEarlyExitCandidate,
   type FamilyEarlyExitLine,
   type FamilyEarlyExitOverview,
@@ -14,6 +15,7 @@ import {
   refundUnusedDays,
 } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
+import type { CurrentEarlyExitAuthority } from './early-exit-authority'
 import {
   FamilyOrderConflictError,
   FamilyOrderNotFoundError,
@@ -37,6 +39,8 @@ export type EarlyExitRole = 'base' | 'extra'
 /** Fatos do componente pedido, lidos do pedido gravado. */
 export type EarlyExitComponentFacts = Readonly<{
   familyId: string
+  expectedState: string
+  basis: EarlyExitAcceptanceRecord['basis'] | null
   component: PurchasedOfferComponent
   /** Prova local do contrato original da base; coterminalidade não basta. */
   annualParent: boolean
@@ -69,7 +73,11 @@ export type EarlyExitCandidateFacts = EarlyExitMoney &
 export type EarlyExitRecord = FamilyEarlyExitView
 
 export interface EarlyExitStore {
-  componentFacts(orderId: string, componentId: string): Promise<EarlyExitComponentFacts | null>
+  componentFacts(
+    orderId: string,
+    componentId: string,
+    authority: CurrentEarlyExitAuthority,
+  ): Promise<EarlyExitComponentFacts | null>
   /** Grava o pedido. Mesma operação com outros dados → `FamilyOrderConflictError`. */
   begin(
     input: Readonly<{
@@ -81,9 +89,14 @@ export interface EarlyExitStore {
       reason: string
       endsAt: Date
       now: Date
+      expectedState: string
+      basis: EarlyExitAcceptanceRecord['basis']
     }>,
+    authority: CurrentEarlyExitAuthority,
   ): Promise<EarlyExitRecord>
-  get(operationId: string): Promise<EarlyExitRecord | null>
+  get(operationId: string, authority?: CurrentEarlyExitAuthority): Promise<EarlyExitRecord | null>
+  acceptance(operationId: string): Promise<EarlyExitAcceptanceRecord | null>
+  rearm(operationId: string, authority: CurrentEarlyExitAuthority): Promise<EarlyExitRecord>
   /** Dinheiro de cada fonte do Members, pela entrega concluída que a criou. */
   sourceMoney(sourceIds: readonly string[]): Promise<ReadonlyMap<string, readonly EarlyExitMoney[]>>
   /** Já devolvido (ou saindo) por outras saídas, por `pedido:componente`. */
@@ -108,8 +121,12 @@ export interface EarlyExitStore {
     patch: Pick<FamilyEarlyExitLine, 'refundState' | 'providerStatus' | 'note'>,
     now: Date,
   ): Promise<EarlyExitRecord>
-  candidates(familyId: string, now: Date): Promise<readonly EarlyExitCandidateFacts[]>
-  list(familyId: string): Promise<readonly EarlyExitRecord[]>
+  candidates(
+    familyId: string,
+    now: Date,
+    authority?: CurrentEarlyExitAuthority,
+  ): Promise<readonly EarlyExitCandidateFacts[]>
+  list(familyId: string, authority?: CurrentEarlyExitAuthority): Promise<readonly EarlyExitRecord[]>
   /** Saídas em aberto sem movimento desde `cutoff`. */
   due(cutoff: Date, limit: number, attemptedAt: Date): Promise<readonly string[]>
 }
@@ -241,12 +258,29 @@ export function createEarlyExits(deps: EarlyExitDeps) {
 
   async function refundLine(record: EarlyExitRecord, line: FamilyEarlyExitLine) {
     if (line.refundState !== 'pending' || !line.paymentId) return record
+    if (!line.orderId || !line.componentId)
+      return store.updateLine(
+        record.operationId,
+        line.sourceId,
+        {
+          refundState: 'needs_review',
+          providerStatus: null,
+          note: 'Componente da devolução não comprovado.',
+        },
+        clock(),
+      )
     try {
       const receipt = await deps.refunds.request({
         paymentId: line.paymentId,
         key: `early-exit:${record.operationId}:${line.sourceId}`,
         amountCents: line.refundCents,
         reason: earlyExitRefundReason(line),
+        attribution: {
+          kind: 'family_component_v1',
+          familyId: record.familyId,
+          orderId: line.orderId,
+          componentId: line.componentId,
+        },
       })
       const refundState = refundStateOf(receipt)
       return store.updateLine(
@@ -281,12 +315,26 @@ export function createEarlyExits(deps: EarlyExitDeps) {
     let record = await store.get(operationId)
     if (!record) throw new FamilyOrderNotFoundError('Saída antecipada não encontrada.')
     if (record.state === 'requested') {
-      const receipt = await deps.members.endLicenseEarly({
-        operationId: record.operationId,
-        orderId: record.orderId,
-        componentId: record.componentId,
-        endsAt: record.endsAt,
-      })
+      const acceptance = await store.acceptance(operationId)
+      if (!acceptance)
+        return store.settle(
+          operationId,
+          {
+            state: 'needs_review',
+            note: 'Pedido histórico sem aceite atual comprovado; requer nova revisão explícita.',
+            lines: [],
+          },
+          clock(),
+        )
+      const receipt = await deps.members.endLicenseEarly(
+        {
+          operationId: record.operationId,
+          orderId: record.orderId,
+          componentId: record.componentId,
+          endsAt: record.endsAt,
+        },
+        acceptance,
+      )
       if (receipt.status === 'not_active') {
         record = await store.settle(
           operationId,
@@ -321,26 +369,24 @@ export function createEarlyExits(deps: EarlyExitDeps) {
 
   return {
     /** Componentes que a equipe pode encerrar (com a prévia de hoje) e as saídas da família. */
-    async overview(body: unknown): Promise<FamilyEarlyExitOverview> {
+    async overview(
+      body: unknown,
+      authority: CurrentEarlyExitAuthority,
+    ): Promise<FamilyEarlyExitOverview> {
+      authority.assertFor('early-exits', body)
       const { familyId } = OverviewBody.parse(body)
       const now = clock()
       const [facts, exits] = await Promise.all([
-        store.candidates(familyId, now),
-        store.list(familyId),
+        store.candidates(familyId, now, authority),
+        store.list(familyId, authority),
       ])
-      const exited = new Set(
-        exits
-          .filter((exit) => exit.state !== 'not_active')
-          .flatMap((exit) => [
-            pairKey(exit.orderId, exit.componentId),
-            ...exit.lines.flatMap((line) =>
-              line.orderId && line.componentId ? [pairKey(line.orderId, line.componentId)] : [],
-            ),
-          ]),
-      )
+      if (facts.length > 200 || exits.length > 200)
+        throw new FamilyOrderConflictError(
+          'Inventário da visão excede o limite; confira antes de continuar.',
+        )
       const candidates = facts.flatMap<FamilyEarlyExitCandidate>((fact) => {
         const role = earlyExitRole(fact.component, fact.fundingKind, fact.annualParent)
-        if (!role || exited.has(pairKey(fact.orderId, fact.componentId))) return []
+        if (!role) return []
         let preview: FamilyEarlyExitCandidate['preview'] = null
         if (fact.paymentIds.length <= 1)
           try {
@@ -368,13 +414,20 @@ export function createEarlyExits(deps: EarlyExitDeps) {
           },
         ]
       })
-      return { candidates: candidates.slice(0, 200), exits: exits.slice(0, 200) }
+      authority.assertCurrent()
+      return { candidates, exits: [...exits] }
     },
 
     /** Pede a saída agora (ou retoma a mesma operação). */
-    async request(body: unknown, actorId: string): Promise<EarlyExitRecord> {
+    async request(
+      body: unknown,
+      actorId: string,
+      authority: CurrentEarlyExitAuthority,
+    ): Promise<EarlyExitRecord> {
+      authority.assertFor('early-exit', body)
+      if (actorId !== authority.actorId) throw new FamilyOrderConflictError('Ator divergente.')
       const command = FamilyEarlyExitRequestSchema.parse(body)
-      const existing = await store.get(command.operationId)
+      const existing = await store.get(command.operationId, authority)
       if (existing) {
         if (
           existing.orderId !== command.orderId ||
@@ -382,15 +435,15 @@ export function createEarlyExits(deps: EarlyExitDeps) {
           existing.reason !== command.reason
         )
           throw new FamilyOrderConflictError('Esta saída já foi pedida com outros dados.')
-        return run(command.operationId)
+        return existing
       }
-      const facts = await store.componentFacts(command.orderId, command.componentId)
+      const facts = await store.componentFacts(command.orderId, command.componentId, authority)
       if (!facts) throw new FamilyOrderNotFoundError('Componente não encontrado neste pedido.')
       if (!earlyExitRole(facts.component, facts.fundingKind, facts.annualParent))
         throw new FamilyOrderValidationError(
           'Só o plano de 12 meses e as crianças extras dele têm saída antecipada com devolução.',
         )
-      if (!facts.funded || facts.reviewReason || !facts.period)
+      if (!facts.funded || facts.reviewReason || !facts.period || !facts.basis)
         throw new FamilyOrderValidationError('Este componente ainda não foi pago e entregue.')
       const now = clock()
       if (Date.parse(facts.period.endsAt) <= now.getTime())
@@ -399,26 +452,33 @@ export function createEarlyExits(deps: EarlyExitDeps) {
         throw new FamilyOrderConflictError(
           'A família já pagou a renovação deste plano; trate a renovação antes da saída.',
         )
-      await store.begin({
-        operationId: command.operationId,
-        familyId: facts.familyId,
-        orderId: command.orderId,
-        componentId: command.componentId,
-        actorId,
-        reason: command.reason,
-        endsAt: now,
-        now,
-      })
+      const accepted = await store.begin(
+        {
+          operationId: command.operationId,
+          familyId: facts.familyId,
+          orderId: command.orderId,
+          componentId: command.componentId,
+          actorId,
+          reason: command.reason,
+          endsAt: now,
+          now,
+          expectedState: facts.expectedState,
+          basis: facts.basis,
+        },
+        authority,
+      )
       log('family_order.early_exit.requested', {
         operationId: command.operationId,
         orderId: command.orderId,
         componentId: command.componentId,
       })
-      return run(command.operationId)
+      authority.assertCurrent()
+      return accepted
     },
 
-    async resume(body: unknown): Promise<EarlyExitRecord> {
-      return run(ResumeBody.parse(body).operationId)
+    async resume(body: unknown, authority: CurrentEarlyExitAuthority): Promise<EarlyExitRecord> {
+      authority.assertFor('early-exit-resume', body)
+      return store.rearm(ResumeBody.parse(body).operationId, authority)
     },
 
     /** Ciclo: retoma saídas paradas (Members sem resposta, devolução ainda sem liquidação). */

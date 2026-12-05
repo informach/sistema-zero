@@ -12,20 +12,24 @@ function setup(fail: '500' | 'network' | '401' | 'default') {
   let puts = 0,
     auth = 0
   const bodies: unknown[] = []
-  const mock = spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
-    if (String(input).endsWith('/authorize')) {
-      auth++
-      return Response.json({ access_token: 'sintetico', expires_in: 600 })
-    }
-    if (init?.method !== 'PUT') throw new Error('HTTP inesperado na prova')
-    puts++
-    bodies.push(typeof init.body === 'string' ? JSON.parse(init.body) : null)
-    if (fail === 'network') throw new TypeError('Resposta de rede perdida')
-    if (fail === '401') return Response.json({ error: 'Token recusado' }, { status: 401 })
-    if (puts === 1 || fail === '500')
-      return Response.json({ error: 'Fonte indisponível' }, { status: 500 })
-    return Response.json({ code: 200 })
-  })
+  const fakeFetch: typeof fetch = Object.assign(
+    async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+      if (String(input).endsWith('/authorize')) {
+        auth++
+        return Response.json({ access_token: 'sintetico', expires_in: 600 })
+      }
+      if (init?.method !== 'PUT') throw new Error('HTTP inesperado na prova')
+      puts++
+      bodies.push(typeof init.body === 'string' ? JSON.parse(init.body) : null)
+      if (fail === 'network') throw new TypeError('Resposta de rede perdida')
+      if (fail === '401') return Response.json({ error: 'Token recusado' }, { status: 401 })
+      if (puts === 1 || fail === '500')
+        return Response.json({ error: 'Fonte indisponível' }, { status: 500 })
+      return Response.json({ code: 200 })
+    },
+    { preconnect: globalThis.fetch.preconnect },
+  )
+  const mock = spyOn(globalThis, 'fetch').mockImplementation(fakeFetch)
   restore.push(() => mock.mockRestore())
   const client = new EfiCobrancasClient({
     clientId: 'sintetico',

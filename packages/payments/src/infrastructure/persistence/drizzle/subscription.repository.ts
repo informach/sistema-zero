@@ -30,7 +30,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
   constructor(private readonly db: Database) {}
 
   async save(subscription: SubscriptionAggregate): Promise<void> {
-    await this.db.transaction((tx) => this.write(tx, subscription))
+    await this.db.transaction((tx) => this.writeOn(tx, subscription))
     subscription.pullEvents()
   }
 
@@ -86,13 +86,14 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
       const subscription = SubscriptionAggregate.restore(rowToSnapshot(row))
       if (subscription.status === 'PENDING') subscription.activate()
       subscription.recordCharge(input.chargeId, input.paidAt)
-      await this.write(tx, subscription)
+      await this.writeOn(tx, subscription)
     })
   }
 
-  private async write(
+  async writeOn(
     tx: SubscriptionTransaction,
     subscription: SubscriptionAggregate,
+    beforeSql: () => Promise<void> = async () => {},
   ): Promise<void> {
     const snap = subscription.toSnapshot()
     const events = [...subscription.events]
@@ -100,8 +101,10 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 
     if (subscription.isNew) {
       // A unique (consumer_id, idempotency_key) protege contra duplicação por chave.
+      await beforeSql()
       await tx.insert(subscriptions).values(values)
     } else {
+      await beforeSql()
       const updated = await tx
         .update(subscriptions)
         .set({
@@ -130,6 +133,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 
     for (const event of events) {
       if (event instanceof SubscriptionChargePaidEvent) {
+        await beforeSql()
         const inserted = await tx
           .insert(subscriptionPaidCycles)
           .values({ subscriptionId: snap.id, providerPaymentId: event.chargeId })
@@ -142,6 +146,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
     }
 
     if (events.length > 0) {
+      await beforeSql()
       await tx.insert(outbox).values(
         events.map((event) => ({
           aggregateId: event.aggregateId,
@@ -149,16 +154,22 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           payload: event.toPayload(),
         })),
       )
+      await beforeSql()
       await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
     }
   }
 
   async findById(id: string): Promise<SubscriptionAggregate | null> {
-    const [row] = await this.db
-      .select()
-      .from(subscriptions)
-      .where(eq(subscriptions.id, id))
-      .limit(1)
+    return this.findByIdOn(this.db, id)
+  }
+
+  async findByIdOn(
+    reader: Pick<Database, 'select'>,
+    id: string,
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<SubscriptionAggregate | null> {
+    await beforeSql()
+    const [row] = await reader.select().from(subscriptions).where(eq(subscriptions.id, id)).limit(1)
     return row ? SubscriptionAggregate.restore(rowToSnapshot(row)) : null
   }
 
@@ -399,4 +410,9 @@ export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
+}
+
+/** Shared persistence projection for paged review reads; no second aggregate/metadata parser. */
+export function restoreSubscriptionRow(row: SubscriptionRow): SubscriptionAggregate {
+  return SubscriptionAggregate.restore(rowToSnapshot(row))
 }

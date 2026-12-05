@@ -1,3 +1,4 @@
+import type { FamilyShowcaseCursor } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
 import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
@@ -278,8 +279,9 @@ export interface ThreadRepository {
   listFamilyShowcase(
     context: FamilyShowcaseReadContext,
     limit: number,
-  ): Promise<
-    Array<{
+    cursor?: FamilyShowcaseCursor | null,
+  ): Promise<{
+    items: Array<{
       threadId: string
       authorId: string
       authorKind: 'adult' | 'child'
@@ -288,7 +290,9 @@ export interface ThreadRepository {
       coverImageUrl: string | null
       createdAt: Date
     }>
-  >
+    hasMore: boolean
+    nextCursor: FamilyShowcaseCursor | null
+  }>
   findThreadById(id: string, context?: HubActorIdentityContext): Promise<Thread | null>
   /** O post de vitrine do PRÓPRIO autor com aquele link de jogar (qualquer estado), ou `null`. */
   findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null>

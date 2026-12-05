@@ -19,9 +19,9 @@ aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
 - Repetir a chave nunca cria outra: devolve o estado ou retoma a conferência. Mesma chave com
   outro valor/nome é 409 `RECURRING_AMOUNT_CONFLICT`; fora das condições, 409
   `RECURRING_AMOUNT_UNAVAILABLE` sem gravar nada.
-- `ABANDONED`: a Efí ainda tem o valor anterior e a próxima cobrança chegou perto. `REVIEW`:
-  apareceu cobrança fora das conhecidas, a Efí mostra um terceiro valor ou a chamada única ficou
-  incerta; segura novas mudanças até a equipe fechar (seção abaixo). Mesmo valor nasce `CONFIRMED`.
+- `ABANDONED` exige prova original NOT_SENT. Valor anterior observado ou tempo não provam não
+  envio. `REVIEW` preserva executor UNKNOWN/ACK e impede outra mudança concorrente; mesmo valor
+  sem execução nasce `CONFIRMED`. Sem prova terminal, manter conferência e acionar operação.
 - Rollout: Payments antes do Funil. Testes: `tests/application/recurring-amount.test.ts`,
   `tests/unit/recurring-amount.test.ts` e o bloco "valor recorrente da base" em
   `tests/integration/http-server.test.ts`.
@@ -32,21 +32,22 @@ A mudança em `REVIEW` não se resolve sozinha. `RecurringAmountReviewService`
 (`application/subscription/recurring-amount-review.service.ts`) + rotas
 `recurring-amount-review.routes.ts` (contratos `RecurringAmountReview*` e
 `RecurringAmountTeamResolutionRequestSchema` no core `commerce/family-order`):
-- `GET /payments/admin/recurring-amount-review` (equipe, `requireAdmin`): até 100 assinaturas com
-  mudança em `REVIEW` (`DrizzleRecurringAmountReviewQuery`, containment do jsonb; cada agregado
-  passa pelo leitor estrito). `GET …/:id`: a mudança e a Efí lida AGORA (valor, próxima execução,
+- `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` (equipe regular atual):
+  páginas de até100 assinaturas em `REVIEW`, com `nextCursor` (`DrizzleRecurringAmountReviewRepository`,
+  containment do jsonb; cada agregado passa pelo leitor estrito). `GET …/:id`: a mudança e a Efí lida AGORA (valor, próxima execução,
   cobranças fora das conhecidas) com `canConfirm`/`canRestore`.
 - `POST …/:id/resolve` `{consumerId, key, resolution: new_amount|previous_amount, note 10..500}`
   (`requireAdminWrite`, acesso assistido e conta de responsável recusados, ator = uuid do
   `x-auth-user-id`, nunca do corpo): lê a Efí de novo e só aceita o que ela já mostra
-  (`new_amount` com a Efí no valor novo, `previous_amount` com ela no anterior) e com o agregado
-  ainda no valor anterior. Nenhuma escrita na Efí. Grava `TEAM_CONFIRMED` (o `amount` passa ao
+  (`new_amount` com ACK original e Efí no valor novo; `previous_amount` com NOT_SENT original e
+  Efí no anterior) e com o agregado ainda no valor anterior. UNKNOWN nunca é promovido por preço. Nenhuma escrita na Efí. Grava `TEAM_CONFIRMED` (o `amount` passa ao
   novo) ou `TEAM_RESTORED`, com `resolvedBy` e a nota da equipe; repetir a mesma resolução devolve
   o estado sem ler a Efí; a outra é 409. Efí fora → 409 `RECURRING_AMOUNT_UNAVAILABLE`.
 - O recibo do funil continua com quatro estados: `TEAM_CONFIRMED` → `confirmed`,
   `TEAM_RESTORED` → `abandoned` (o funil pede de novo com outra chave).
 - Leitor: os estados da equipe têm 12 campos (`resolvedBy` uuid, nota obrigatória, execução
-  `ACKNOWLEDGED` ou `UNKNOWN`); os outros continuam com 11 e sem `resolvedBy`.
+  `ACKNOWLEDGED` para TEAM_CONFIRMED ou `NOT_SENT` para TEAM_RESTORED); recibos históricos
+  incompatíveis exigem inventário e disposição operacional protegida, sem backfill inventado.
 - ⚠️ Rollout: **Payments antes de qualquer leitor novo** e sem voltar a versão depois que a equipe
   fechar uma revisão: um Payments antigo recusa o registro de 12 campos (falha fechado na assinatura
   inteira). Borda: `payments-admin-recurring-amount-review[-detail|-resolve]`.
@@ -977,3 +978,22 @@ consumer e `operationId`).
 - Nada aqui cria `payment.paid` nem cobrança de valor zero.
 - Prova: `tests/db/credit-applications.test.ts` (corrida pelo último saldo, retry, liberar depois de
   aplicar).
+
+
+## Revisão da composição Família (05/12/2026)
+
+Conciliação manual exige fonte própria regular Auth atual (`RecurringReviewAuthorityClient`),
+ator/SID/JWT originais e papel atual (TEAM para ler, ADMIN para resolver), até a transação final.
+UNKNOWN/EXECUTING não viram prova por preço observado. Confirmar requer ACK original; restaurar
+requer NOT_SENT original; sem novoPUT. As constraints diferidas executam antes da guarda final.
+
+Lista74: `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` responde `{items,nextCursor}`.
+`RecurringAmountReviewListQuerySchema` no Core normaliza consulta estrita (máximo100). Cursor
+opaco/canônico por created_at/id imutáveis, com6dígitos de microssegundo do Postgres. Leitura
+singleRR, sem N+1 e com o orçamento original de2s; cada página exige autoridade atual vinculada
+à sua consulta. O Admin precisa consumir nextCursor, não descartar os casos depois de100.
+
+Consulta66: `POST /payments/subscriptions/:id/recurring-amount/receipt`, HMAC do consumidor dono e
+comando original inteiro. É somente leitura, com janela2s desdeonRequest (Auth/pool/SQL incluídos).
+Retorna missing ou recibo+executor originais; não chama request/reconcile, operadora ou writer.
+Missing não prova que um request anterior não está em voo; consumidor deve manter conferência.

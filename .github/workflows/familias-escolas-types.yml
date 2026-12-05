@@ -16,6 +16,7 @@ on:
       - 'packages/helpdesk/**'
       - 'packages/catalog/**'
       - 'packages/payments/**'
+      - 'packages/referrals/**'
       - 'packages/fiscal/**'
       - 'packages/funnel/**'
       - 'packages/member-shell/**'
@@ -46,7 +47,7 @@ jobs:
           - grupo: aprendizagem
             pacotes: members
           - grupo: financeiro
-            pacotes: catalog payments fiscal funnel messaging
+            pacotes: catalog payments fiscal funnel messaging referrals
           - grupo: operacao
             pacotes: helpdesk
           - grupo: interfaces

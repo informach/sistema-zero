@@ -97,7 +97,6 @@ function setup() {
       id,
       status: 'PAID',
       amountInCents: BigInt(basis.eligiblePaidCents),
-      partialRefundedInCents: 0n,
       paidAt,
       customer: { email },
       // O pedido familiar não grava `offerId` (o Fiscal emite por ele): a oferta vem da base.
@@ -201,7 +200,6 @@ describe('proposta Família: bônus do embaixador proporcional ao dinheiro eleg�
       id: 'biblioteca',
       status: 'PAID',
       amountInCents: 5000n,
-      partialRefundedInCents: 0n,
       paidAt: new Date(PAID_AT.getTime() - 20 * DAY),
       customer: { email: 'paula@example.com' },
       metadata: { offerId: other.id },

@@ -7,6 +7,7 @@ import {
   GuardianCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
+  type ActivitySuggestionCursor,
   type GuardianActivitySuggestion,
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
@@ -16,7 +17,7 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import {
   demoHref,
   type LibraryChild,
@@ -35,6 +36,7 @@ type Library = ActivityCatalogueLibraryPage['items'][number]
 type Activity = ActivityCataloguePage['items'][number]
 const libraryKey = (item: Library) => item.libraryId
 const activityKey = (item: Activity) => item.activityId
+const suggestionKey = (item: GuardianActivitySuggestion) => item.suggestionId
 
 /**
  * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
@@ -43,39 +45,66 @@ const activityKey = (item: Activity) => item.activityId
  * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
  * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
  */
-export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: LibraryChild }) {
+type Props = { viewerId: string; kids: LibraryChild[]; child: LibraryChild }
+export function LibrariesClient(props: Props) {
+  const scope = `${props.viewerId}:${props.child.id}`
+  const epoch = useRef({ scope })
+  if (epoch.current.scope !== scope) epoch.current = { scope }
+  const captured = epoch.current
+  const isCurrent = useCallback(() => epoch.current === captured, [captured])
+  return <ViewerLibrariesClient key={scope} {...props} isCurrent={isCurrent} />
+}
+function ViewerLibrariesClient({
+  viewerId,
+  kids,
+  child,
+  isCurrent,
+}: Props & { isCurrent(): boolean }) {
+  const active = useRef(true)
+  const current = useCallback(() => active.current && isCurrent(), [isCurrent])
+  useLayoutEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
   const base = `/api/familia/children/${child.id}/bibliotecas`
   const [library, setLibrary] = useState<Library | null>(null)
   const [guideOf, setGuideOf] = useState<string | null>(null)
-  const [suggestions, setSuggestions] = useState<GuardianActivitySuggestion[] | null>(null)
-  const [suggestionsError, setSuggestionsError] = useState<string | null>(null)
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
-  const loadSuggestions = useCallback(async () => {
-    try {
-      const list = await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionListSchema)
-      setSuggestions(list.suggestions)
-      setSuggestionsError(null)
-    } catch (error) {
-      setSuggestionsError(error instanceof Error ? error.message : String(error))
-    }
-  }, [base])
-  useEffect(() => {
-    void loadSuggestions()
-  }, [loadSuggestions])
+  const loadSuggestionPage = useCallback(
+    async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
+      const result = await libraryFetch(
+        `${base}/sugestoes?${cataloguePageQuery(cursor)}`,
+        GuardianActivitySuggestionListSchema,
+        { viewerId, signal },
+      )
+      return { items: result.suggestions, hasMore: result.hasMore, nextCursor: result.nextCursor }
+    },
+    [base, viewerId],
+  )
+  const suggestionPage = useCataloguePage<
+    GuardianActivitySuggestion,
+    undefined,
+    ActivitySuggestionCursor
+  >(`${viewerId}:${child.id}`, loadSuggestionPage, suggestionKey)
+  const suggestions = suggestionPage.page?.items ?? null
+  const suggestionsError = suggestionPage.error
+  const loadSuggestions = suggestionPage.reload
 
   const loadLibraries = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const result = await libraryFetch(
         `${base}?${cataloguePageQuery(cursor)}`,
         GuardianCataloguePageSchema,
-        { signal },
+        { signal, viewerId },
       )
       if (result.kind !== 'libraries') throw new Error('Não deu para ler as bibliotecas agora.')
       return result.page
     },
-    [base],
+    [base, viewerId],
   )
   const libraries = useCataloguePage<Library>(child.id, loadLibraries, libraryKey)
 
@@ -87,12 +116,13 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
       query.set('libraryId', libraryId)
       const result = await libraryFetch(`${base}?${query}`, GuardianCataloguePageSchema, {
         signal,
+        viewerId,
       })
       if (result.kind !== 'activities' || result.libraryId !== libraryId)
         throw new Error('Não deu para ler as atividades agora.')
       return result.page
     },
-    [base, libraryId],
+    [base, libraryId, viewerId],
   )
   const activities = useCataloguePage<Activity>(
     `${child.id}:${libraryId}`,
@@ -101,40 +131,47 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
   )
 
   async function suggest(activity: Activity) {
+    if (!current()) return
     setBusy(activity.activityId)
     setMessage(null)
     try {
       await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionSchema, {
         method: 'POST',
+        viewerId,
         body: { operationId: crypto.randomUUID(), revisionId: activity.revisionId },
       })
+      if (!current()) return
       setMessage({
         tone: 'info',
         text: `Sugerida. ${child.name} encontra a atividade no Kids, em Atividades › Para fazer.`,
       })
       await loadSuggestions()
     } catch (error) {
+      if (!current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
     } finally {
-      setBusy(null)
+      if (current()) setBusy(null)
     }
   }
 
   async function withdraw(suggestion: GuardianActivitySuggestion) {
+    if (!current()) return
     setBusy(suggestion.suggestionId)
     setMessage(null)
     try {
       await libraryFetch(
         `${base}/sugestoes/${suggestion.suggestionId}/retirar`,
         GuardianActivitySuggestionSchema,
-        { method: 'POST', body: { operationId: crypto.randomUUID() } },
+        { method: 'POST', viewerId, body: { operationId: crypto.randomUUID() } },
       )
+      if (!current()) return
       setMessage({ tone: 'info', text: 'Sugestão retirada.' })
       await loadSuggestions()
     } catch (error) {
+      if (!current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
     } finally {
-      setBusy(null)
+      if (current()) setBusy(null)
     }
   }
 
@@ -280,6 +317,7 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
                   </div>
                   {guideOpen ? (
                     <GuidePanel
+                      viewerId={viewerId}
                       childId={child.id}
                       libraryId={library.libraryId}
                       activityId={activity.activityId}
@@ -318,7 +356,7 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
           suggestionsError ? null : (
             <p role="status">Lendo as sugestões...</p>
           )
-        ) : suggestions.length === 0 ? (
+        ) : suggestions.length === 0 && !suggestionPage.page?.hasMore ? (
           <p className="text-sm">Nenhuma sugestão aberta.</p>
         ) : (
           <ul className="flex flex-col gap-2">
@@ -347,6 +385,16 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
             ))}
           </ul>
         )}
+        {suggestionPage.page?.hasMore ? (
+          <button
+            type="button"
+            className="sz-btn-outline self-start"
+            disabled={suggestionPage.loading}
+            onClick={() => void suggestionPage.more()}
+          >
+            Ver mais sugestões
+          </button>
+        ) : null}
       </section>
     </div>
   )

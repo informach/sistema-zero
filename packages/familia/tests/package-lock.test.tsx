@@ -131,7 +131,7 @@ describe('a tela do cadeado', () => {
     expect(html).toContain('href="/conta/assinar"')
     expect(html).toContain('Assinar o pacote')
     expect(html).toContain('href="/cursos/meu-curso"')
-    expect(html).toContain('Dá para cancelar pela própria conta')
+    expect(html).toContain('Na assinatura mensal, você interrompe a renovação pela Conta')
     expect(html).not.toContain('Mural do meu curso')
     expect(html).not.toContain('target="_blank"')
   })

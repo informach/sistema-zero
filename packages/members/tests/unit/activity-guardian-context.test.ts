@@ -55,6 +55,28 @@ describe('guardian activity purpose', () => {
     expect(() => f.current.admit({ ...f.proof(), permission: 'read_progress' })).toThrow()
   })
 
+  test('explicit progress purpose admits only that purpose and preserves the original JWT', () => {
+    const f = fixture()
+    const current = new CurrentActivityGuardian(
+      f.actor,
+      new Date(f.now() + 700).toISOString(),
+      () => new Date(f.now()),
+      'read_progress',
+    )
+    current.admit({ ...f.proof(), permission: 'read_progress' })
+    current.assertProfiles([f.child])
+    f.advance(700)
+    expect(() => current.assertCurrent()).toThrow()
+    const other = fixture()
+    const read = new CurrentActivityGuardian(
+      other.actor,
+      new Date(other.now() + 1500).toISOString(),
+      () => new Date(other.now()),
+      'read_progress',
+    )
+    expect(() => read.admit(other.proof())).toThrow()
+  })
+
   test('proof for one child never authorizes a second UUID', () => {
     const f = fixture()
     f.current.admit(f.proof())

@@ -5,6 +5,7 @@ import {
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
+import type { DrizzleActivityAttemptRepository } from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
 import type { DrizzleActivityLibraryRepository } from '../../infrastructure/persistence/drizzle/activity-library.repository'
 import {
   type GuardianCoverageSource,
@@ -22,6 +23,7 @@ export class GuardianActivityAccess {
     private readonly deps: {
       guardian: GuardianAuthorizationAuthority | undefined
       coverage: GuardianCoverageSource
+      repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianRead'>
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
       clock: () => Date
     },
@@ -53,10 +55,16 @@ export class GuardianActivityAccess {
 
   /**
    * Só a revisão vigente, não retirada, com versão `home` (e a variante pedida, se houver).
-   * Devolve a revisão e as variantes domésticas, na ordem da autoria.
+   * Devolve a revisão e as variantes domésticas, na ordem da autoria. A leitura fica dentro da
+   * janela da autoridade do responsável (`inGuardianRead`).
    */
-  async currentHomeRevision(revisionId: string, variantId: string | null) {
-    const pinned = await this.deps.library.pinnedRevision(revisionId)
+  async currentHomeRevision(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    revisionId: string,
+    variantId: string | null,
+  ) {
+    const pinned = await this.pinned(current, profileId, revisionId)
     if (!pinned) throw new ActivityAccessDeniedError()
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     if (!pinned.revision.current || pinned.revision.withdrawal) throw attemptErrors.notCurrent()
@@ -64,5 +72,12 @@ export class GuardianActivityAccess {
     if (home.length === 0 || (variantId && !home.some((variant) => variant.id === variantId)))
       throw new ActivityAccessDeniedError('Esta atividade não tem essa versão para casa.')
     return { pinned, home }
+  }
+
+  /** A revisão fixada, lida dentro da janela da autoridade do responsável. */
+  pinned(current: CurrentActivityGuardian, profileId: string, revisionId: string) {
+    return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.deps.library.pinnedRevision(revisionId, tx, beforeSql),
+    )
   }
 }

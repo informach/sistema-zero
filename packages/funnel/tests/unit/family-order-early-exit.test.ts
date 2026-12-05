@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type {
+  EarlyExitAcceptanceRecord,
   FamilyEarlyExitLine,
   FamilyEarlyExitView,
   LicenseEarlyEndCommand,
@@ -24,6 +25,7 @@ import {
   OrderDependencyUnavailableError,
   PartialRefundRefusedError,
 } from '../../src/server/family-order/ports'
+import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 
 const FAMILY = '10000000-0000-4000-8000-000000000001'
 const ORDER = '20000000-0000-4000-8000-000000000001'
@@ -177,6 +179,8 @@ describe('regras puras da saída antecipada', () => {
 /** Store em memória com a mesma régua do Postgres: Members gravado uma vez, linha terminal fixa. */
 function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
   const rows = new Map<string, FamilyEarlyExitView>()
+  const approvals = new Map<string, EarlyExitAcceptanceRecord>()
+  const attempts = new Map<string, number>()
   const money = new Map<string, EarlyExitMoney[]>([
     [
       BASE_SOURCE,
@@ -192,6 +196,14 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
     async componentFacts() {
       return {
         familyId: FAMILY,
+        expectedState: 'a'.repeat(64),
+        basis: {
+          sourceId: BASE_SOURCE,
+          sourceVersion: 1,
+          fulfillmentOperationId: PAYMENT,
+          componentHash: 'b'.repeat(64),
+          period: { startsAt: '2026-12-01T15:00:00.000Z', endsAt: '2027-12-01T15:00:00.000Z' },
+        },
         component: annualBase,
         annualParent: false,
         fundingKind: 'one_time',
@@ -202,7 +214,21 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
         ...facts,
       }
     },
-    async begin(input) {
+    async begin(input, authority) {
+      approvals.set(
+        input.operationId,
+        authority.acceptance({
+          command: {
+            operationId: input.operationId,
+            orderId: input.orderId,
+            componentId: input.componentId,
+            reason: input.reason,
+          },
+          familyId: input.familyId,
+          endsAt: input.endsAt.toISOString(),
+          basis: input.basis,
+        }),
+      )
       const known = rows.get(input.operationId)
       if (known) return known
       const row: FamilyEarlyExitView = {
@@ -224,6 +250,15 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
     },
     async get(id) {
       return rows.get(id) ?? null
+    },
+    async acceptance(id) {
+      return approvals.get(id) ?? null
+    },
+    async rearm(id) {
+      attempts.delete(id)
+      const row = rows.get(id)
+      if (!row) throw new Error('sem saída')
+      return row
     },
     async sourceMoney(ids) {
       return new Map(ids.flatMap((id) => (money.has(id) ? [[id, money.get(id) ?? []]] : [])))
@@ -250,7 +285,18 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
       return next
     },
     async candidates() {
-      return candidates
+      // Contrato do store: histórico integral filtrado antes do limite público.
+      return candidates.filter(
+        (fact) =>
+          ![...rows.values()].some(
+            (exit) =>
+              exit.state !== 'not_active' &&
+              ((exit.orderId === fact.orderId && exit.componentId === fact.componentId) ||
+                exit.lines.some(
+                  (line) => line.orderId === fact.orderId && line.componentId === fact.componentId,
+                )),
+          ),
+      )
     },
     async list() {
       return [...rows.values()]
@@ -259,7 +305,8 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
       const selected = [...rows.values()]
         .filter(
           (row) =>
-            ['requested', 'refunding'].includes(row.state) && Date.parse(row.updatedAt) < +cutoff,
+            ['requested', 'refunding'].includes(row.state) &&
+            (!attempts.has(row.operationId) || (attempts.get(row.operationId) ?? 0) < +cutoff),
         )
         .sort(
           (a, b) =>
@@ -267,8 +314,10 @@ function memoryStore(facts: Partial<EarlyExitComponentFacts> = {}) {
             a.operationId.localeCompare(b.operationId),
         )
         .slice(0, limit)
-      for (const row of selected)
+      for (const row of selected) {
+        attempts.set(row.operationId, +attemptedAt)
         rows.set(row.operationId, { ...row, updatedAt: attemptedAt.toISOString() })
+      }
       return selected.map((row) => row.operationId)
     },
   }
@@ -349,6 +398,15 @@ function harness(facts: Partial<EarlyExitComponentFacts> = {}) {
   })
   return {
     exits,
+    async requestAndCycle(body: unknown, actorId: string) {
+      const authority = await syntheticEarlyExitAuthority('early-exit', body, () => now, actorId)
+      const accepted = await exits.request(body, actorId, authority)
+      await exits.cycle()
+      return rows.get(accepted.operationId) ?? accepted
+    },
+    async overview(body: unknown) {
+      return exits.overview(body, await syntheticEarlyExitAuthority('early-exits', body, () => now))
+    },
     rows,
     candidates,
     ends,
@@ -370,7 +428,7 @@ const request = {
 describe('saída antecipada: Members encerra, Payments devolve por componente', () => {
   test('base com extra: uma devolução por componente, liquidada, e repetir não devolve de novo', async () => {
     const h = harness()
-    const exit = await h.exits.request(request, 'admin-1')
+    const exit = await h.requestAndCycle(request, EARLY_EXIT_ADMIN)
     expect(h.ends).toEqual([
       {
         operationId: OPERATION,
@@ -380,7 +438,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
       },
     ])
     expect(exit.state).toBe('completed')
-    expect(exit.actorId).toBe('admin-1')
+    expect(exit.actorId).toBe(EARLY_EXIT_ADMIN)
     // 183 de 365 dias não usados em cada componente, sobre o que cada um pagou.
     expect(exit.lines.map((line) => [line.role, line.refundCents, line.refundState])).toEqual([
       ['base', 159_937, 'succeeded'],
@@ -393,25 +451,24 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
     expect(h.refunds[1]?.reason).toBe(
       'Criança extra anual: saída antecipada, 183 de 365 dias não usados sobre R$ 539,00 pagos.',
     )
-    expect(await h.exits.request(request, 'admin-2')).toEqual(exit)
+    expect(await h.requestAndCycle(request, '70000000-0000-4000-8000-000000000003')).toEqual(exit)
     expect(h.refunds).toHaveLength(2)
     expect(h.ends).toHaveLength(1)
     // Mesma operação com outro componente é outra coisa: recusa.
-    const changed = await h.exits.request({ ...request, componentId: EXTRA }, 'admin-1').then(
-      () => null,
-      (error: unknown) => error,
-    )
+    const changed = await h
+      .requestAndCycle({ ...request, componentId: EXTRA }, EARLY_EXIT_ADMIN)
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
     expect(changed).toBeInstanceOf(FamilyOrderConflictError)
   })
 
   test('Members fora do ar segura a saída; o ciclo retoma depois, sem devolução antes', async () => {
     const h = harness()
     h.control.membersDown = true
-    const failed = await h.exits.request(request, 'admin-1').then(
-      () => null,
-      (error) => error,
-    )
-    expect(failed).toBeInstanceOf(OrderDependencyUnavailableError)
+    const failed = await h.requestAndCycle(request, EARLY_EXIT_ADMIN)
+    expect(failed).toMatchObject({ state: 'requested' })
     expect(h.rows.get(OPERATION)?.state).toBe('requested')
     expect(h.refunds).toHaveLength(0)
     h.control.membersDown = false
@@ -423,7 +480,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
   test('devolução sem liquidação fica pendente até a consulta confirmar; recusa vai para a equipe', async () => {
     const h = harness()
     h.control.refund = 'pending'
-    const exit = await h.exits.request(request, 'admin-1')
+    const exit = await h.requestAndCycle(request, EARLY_EXIT_ADMIN)
     expect(exit.state).toBe('refunding')
     h.control.refund = 'ok'
     // Antes de 2 minutos parados, o ciclo não toca a saída.
@@ -434,7 +491,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
 
     const card = harness()
     card.control.refund = 'refused'
-    const reviewed = await card.exits.request(request, 'admin-1')
+    const reviewed = await card.requestAndCycle(request, EARLY_EXIT_ADMIN)
     expect(reviewed.state).toBe('needs_review')
     expect(reviewed.lines[0]?.note).toBe('A devolução parcial no cartão ainda não tem prova.')
   })
@@ -446,7 +503,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
       operationId: OPERATION,
       reason: 'Nada vigente deste componente na data da saída.',
     }
-    const exit = await h.exits.request(request, 'admin-1')
+    const exit = await h.requestAndCycle(request, EARLY_EXIT_ADMIN)
     expect(exit).toMatchObject({ state: 'not_active', lines: [] })
     expect(h.refunds).toHaveLength(0)
   })
@@ -454,7 +511,7 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
   test('recusas antes de encerrar: mensal, não entregue, já vencido, renovação paga', async () => {
     const refused = async (facts: Partial<EarlyExitComponentFacts>) => {
       const h = harness(facts)
-      const error = await h.exits.request(request, 'admin-1').then(
+      const error = await h.requestAndCycle(request, EARLY_EXIT_ADMIN).then(
         () => null,
         (e: unknown) => e,
       )
@@ -499,13 +556,13 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
         paidCents: 53_900,
       },
     )
-    const before = await h.exits.overview({ familyId: FAMILY })
+    const before = await h.overview({ familyId: FAMILY })
     expect(before.candidates.map((item) => [item.role, item.preview?.refundCents])).toEqual([
       ['base', 159_937],
       ['extra', 27_024],
     ])
-    await h.exits.request(request, 'admin-1')
-    const after = await h.exits.overview({ familyId: FAMILY })
+    await h.requestAndCycle(request, EARLY_EXIT_ADMIN)
+    const after = await h.overview({ familyId: FAMILY })
     expect(after.candidates).toEqual([])
     expect(after.exits).toHaveLength(1)
   })
@@ -514,24 +571,50 @@ describe('saída antecipada: Members encerra, Payments devolve por componente', 
 describe('endpoint da equipe', () => {
   const exits = {
     overview: async () => ({ candidates: [], exits: [] }),
-    request: async (_body: unknown, actorId: string) => ({ actorId }) as never,
-    resume: async () => ({}) as never,
+    request: async (_body: unknown, actorId: string): Promise<FamilyEarlyExitView> => ({
+      ...request,
+      familyId: FAMILY,
+      actorId,
+      endsAt: '2027-06-01T15:00:00.000Z',
+      state: 'requested',
+      note: null,
+      lines: [],
+      createdAt: '2027-06-01T15:00:00.000Z',
+      updatedAt: '2027-06-01T15:00:00.000Z',
+    }),
+    resume: async (): Promise<FamilyEarlyExitView> => {
+      throw new Error('não usado')
+    },
   }
   const call = (action: string, headers: Record<string, string>) =>
     handleEarlyExitAction(
       new Request(`http://funil/api/internal/family-early-exits/${action}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...headers },
-        body: JSON.stringify({ familyId: FAMILY }),
+        body: JSON.stringify(action === 'early-exit' ? request : { familyId: FAMILY }),
       }),
       action,
-      { internalToken: 'token-interno-de-teste', exits },
+      {
+        internalToken: 'token-interno-de-teste',
+        exits,
+        authority: {
+          capture: (actor, action, body) =>
+            syntheticEarlyExitAuthority(
+              action,
+              body,
+              () => new Date('2027-06-01T15:00:00.000Z'),
+              actor.userId,
+            ),
+        },
+      },
     )
   const admin = {
     'x-internal-token': 'token-interno-de-teste',
-    'x-auth-user-id': 'admin-1',
+    'x-auth-user-id': EARLY_EXIT_ADMIN,
     'x-auth-user-role': 'admin',
     'x-auth-user-status': 'active',
+    'x-auth-regular-session-id': '70000000-0000-4000-8000-000000000002',
+    'x-auth-session-expires-at': '2027-06-01T16:00:00.000Z',
   }
 
   test('só pela borda, só equipe ativa, sem suporte; devolver é da administração', async () => {
@@ -552,7 +635,7 @@ describe('endpoint da equipe', () => {
     )
     const done = await call('early-exit', admin)
     expect(done.status).toBe(200)
-    expect(await done.json()).toEqual({ actorId: 'admin-1' })
+    expect(await done.json()).toMatchObject({ actorId: EARLY_EXIT_ADMIN, state: 'requested' })
     expect(done.headers.get('cache-control')).toBe('private, no-store')
     expect((await call('outra', admin)).status).toBe(404)
   })

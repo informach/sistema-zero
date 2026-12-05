@@ -2,9 +2,16 @@ import {
   GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS,
   guardianSessionFromGatewayHeaders,
   isRecentGuardianAuth,
+  SESSION_EXPIRATION_HEADER,
 } from '@sistemazero/core/security'
 import { json, jsonError } from '../../lib/http'
 import { safeEqual } from '../../lib/safe-equal'
+import {
+  type CurrentFamilyAccountAuthority,
+  FamilyAccountAuthorityDeniedError,
+  FamilyAccountAuthorityUnavailableError,
+  type FamilyAccountSessionAuthority,
+} from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
@@ -30,8 +37,12 @@ export type FamilyAccountAction = Readonly<{
   reauthMessage?: string
   /** Teto do corpo (padrão 2 KiB; o pedido com pagador e cartão pede mais). */
   maxBodyBytes?: number
-  /** `session.email`: o e-mail da conta, como a borda o injeta (`null` se não veio). */
-  run(accountId: string, body: unknown, session: AccountSession): Promise<unknown>
+  run(
+    accountId: string,
+    body: unknown,
+    authority: CurrentFamilyAccountAuthority,
+    session: AccountSession,
+  ): Promise<unknown>
 }>
 export type AccountSession = Readonly<{ email: string | null }>
 
@@ -56,32 +67,45 @@ export function familyAccountActions(
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
   return {
-    'recurring-riders': { run: (accountId) => deps.riders.listForAccount(accountId) },
+    'recurring-riders': {
+      run: (accountId, _body, authority) => deps.riders.listForAccount(accountId, authority),
+    },
     'recurring-rider-leave': {
       reauthMessage: 'Confirme sua identidade para mudar a mensalidade.',
-      run: (accountId, body) => deps.riders.leaveForAccount(accountId, body),
+      run: (accountId, body, authority) => deps.riders.leaveForAccount(accountId, body, authority),
     },
-    'course-credits': { run: (accountId) => deps.courseCredit.listForAccount(accountId) },
+    'course-credits': {
+      run: (accountId, _body, authority) => deps.courseCredit.listForAccount(accountId, authority),
+    },
     'course-credit-authorize': {
       reauthMessage: benefit,
-      run: (accountId, body) => deps.courseCredit.authorizeForAccount(accountId, body),
+      run: (accountId, body, authority) =>
+        deps.courseCredit.authorizeForAccount(accountId, body, authority),
     },
     'course-credit-authorization-revoke': {
       reauthMessage: benefit,
-      run: (accountId, body) => deps.courseCredit.revokeForAccount(accountId, body),
+      run: (accountId, body, authority) =>
+        deps.courseCredit.revokeForAccount(accountId, body, authority),
     },
     'subscribe-quote': {
-      run: (accountId, body) => deps.subscribe.quoteForAccount(accountId, body),
+      run: async (accountId, body, authority) => {
+        authority.assertAccount(accountId)
+        authority.assertFor('subscribe-quote', body)
+        const view = await deps.subscribe.quoteForAccount(accountId, body, authority)
+        authority.assertCurrent()
+        return view
+      },
     },
     // Sem login recente: é a própria conta pagando com o cartão ou o Pix dela, nada de outra
     // pessoa muda. O pagador e o cartão tokenizado passam de 2 KiB.
     'subscribe-order': {
       maxBodyBytes: 8 * 1024,
-      run: (accountId, body, session) =>
-        deps.subscribe.orderForAccount(accountId, body, session.email),
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.orderForAccount(accountId, body, session.email, authority),
     },
     'subscribe-status': {
-      run: (accountId, body) => deps.subscribe.statusForAccount(accountId, body),
+      run: (accountId, body, authority) =>
+        deps.subscribe.statusForAccount(accountId, body, authority),
     },
   }
 }
@@ -98,6 +122,7 @@ export async function handleFamilyAccountAction(
   deps: Readonly<{
     internalToken: string
     actions: Readonly<Record<string, FamilyAccountAction>>
+    authority: FamilyAccountSessionAuthority
     clock?: () => Date
   }>,
 ): Promise<Response> {
@@ -139,9 +164,23 @@ export async function handleFamilyAccountAction(
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
   try {
+    const sessionExpiresAt = request.headers.get(SESSION_EXPIRATION_HEADER)
+    if (!sessionExpiresAt) throw new FamilyAccountAuthorityDeniedError()
+    const authority = await deps.authority.capture(
+      { userId: accountId, sessionId: carrier.sessionId, sessionExpiresAt },
+      action,
+      body,
+    )
+    authority.assertActor(accountId, carrier.sessionId)
     const email = request.headers.get('x-auth-user-email')?.trim() || null
-    return json(await handler.run(accountId, body, { email }), 200, PRIVATE)
+    const result = await handler.run(accountId, body, authority, { email })
+    authority.assertCurrent()
+    return json(result, 200, PRIVATE)
   } catch (error) {
+    if (error instanceof FamilyAccountAuthorityDeniedError)
+      return json({ error: { code: 'UNAUTHENTICATED', message: error.message } }, 401, PRIVATE)
+    if (error instanceof FamilyAccountAuthorityUnavailableError)
+      return json({ error: { code: error.code, message: error.message } }, 503, PRIVATE)
     const response = familyOrderErrorResponse(error)
     if (response) return response
     throw error

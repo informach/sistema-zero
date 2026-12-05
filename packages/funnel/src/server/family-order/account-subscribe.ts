@@ -12,6 +12,7 @@ import type {
   FamilyOrderService,
   FamilyOrderView,
 } from '../checkout-components'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 import {
   FAMILY_PACKAGE_UNAVAILABLE,
   type FamilyAuthority,
@@ -39,7 +40,10 @@ export function createAccountSubscribe(
   deps: Readonly<{
     family: Pick<FamilyAuthority, 'buyerFamily' | 'coverage'>
     catalog: FamilyPackageCatalog
-    orders: Pick<FamilyOrderService, 'courseCreditOptions' | 'create' | 'status' | 'acceptedAt'>
+    orders: Pick<
+      FamilyOrderService,
+      'courseCreditOptions' | 'createForAccount' | 'status' | 'acceptedAt'
+    >
     pix: PixCharges
     /** `FAMILY_COMMERCE_ENABLED`: fechado até os cenários de aceite, como as duas portas. */
     enabled: boolean
@@ -50,19 +54,27 @@ export function createAccountSubscribe(
   const newId = deps.newId ?? randomUUID
   const clock = deps.clock ?? (() => new Date())
 
-  async function present(order: FamilyOrderView): Promise<FamilyAccountSubscribeOrderView> {
+  async function present(
+    order: FamilyOrderView,
+    account: CurrentFamilyAccountAuthority,
+  ): Promise<FamilyAccountSubscribeOrderView> {
     const charges = await Promise.all(
-      order.charges.map(async (charge) => ({
-        kind: charge.kind,
-        state: charge.state,
-        amountCents: charge.amountCents,
-        // Só a cobrança única já criada no Payments e ainda não paga tem Pix para mostrar.
-        pix:
+      order.charges.map(async (charge) => {
+        account.assertCurrent()
+        const pix =
           charge.kind === 'one_time' && charge.state === 'dispatched' && charge.paymentId
             ? await deps.pix.pix(charge.paymentId)
-            : null,
-      })),
+            : null
+        account.assertCurrent()
+        return {
+          kind: charge.kind,
+          state: charge.state,
+          amountCents: charge.amountCents,
+          pix,
+        }
+      }),
     )
+    account.assertCurrent()
     const components = order.components.map((component) => ({
       componentId: component.componentId,
       description: component.description,
@@ -72,7 +84,7 @@ export function createAccountSubscribe(
       inReview: component.reviewReason !== null || component.deliveryState === 'needs_review',
       period: component.period,
     }))
-    return {
+    const view: FamilyAccountSubscribeOrderView = {
       orderId: order.orderId,
       state: order.state,
       inReview: order.state === 'needs_review' || components.some((item) => item.inReview),
@@ -82,27 +94,36 @@ export function createAccountSubscribe(
       components,
       charges,
     }
+    account.assertCurrent()
+    return view
   }
 
   return {
     async quoteForAccount(
       accountId: string,
       raw: unknown,
+      account: CurrentFamilyAccountAuthority,
     ): Promise<FamilyAccountSubscribeQuoteView> {
+      account.assertAccount(accountId)
+      account.assertFor('subscribe-quote', raw)
       const { plano, extras } = FamilyAccountSubscribeQuoteRequestSchema.parse(raw)
       if (!deps.enabled) throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
       const codes = FAMILY_PACKAGE_OFFER_CODES[plano]
       const authority = await deps.family.buyerFamily(accountId)
+      account.restrictBy(authority)
+      account.assertCurrent()
       authority.assertCurrent()
       const [baseOffer, extraOffer] = await Promise.all([
         deps.catalog.offerId(codes.base),
         extras > 0 ? deps.catalog.offerId(codes.extra) : null,
       ])
+      account.assertCurrent()
       const coverage = await deps.family.coverage({
         accountId,
         familyId: authority.familyId,
         libraries: [],
       })
+      account.assertCurrent()
       const quoteId = newId()
       const checkoutContextId = newId()
       const quote = await deps.catalog.quote({
@@ -114,13 +135,14 @@ export function createAccountSubscribe(
         ],
         coverage,
       })
+      account.assertCurrent()
       const lines = new Map(quote.snapshot.lines.map((line) => [line.componentId, line]))
       const components = quote.components.map((component): Component => {
         const line = lines.get(component.componentId)
         const kind =
           component.offerId === baseOffer && component.quantity === 1
             ? 'base'
-            : component.offerId === extraOffer && component.quantity === extras
+            : component.offerId === extraOffer && component.quantity === 1
               ? 'extra'
               : null
         if (!line || !kind)
@@ -129,7 +151,7 @@ export function createAccountSubscribe(
           componentId: component.componentId,
           kind,
           description: component.description,
-          quantity: component.quantity,
+          quantity: 1,
           grossCents: line.grossCents,
           discountCents: line.discountCents,
           netCents: line.netCents,
@@ -144,7 +166,13 @@ export function createAccountSubscribe(
         }
       })
       const base = components.find((component) => component.kind === 'base')
-      if (!base || components.length !== (extraOffer ? 2 : 1))
+      if (
+        !base ||
+        components.length !== 1 + extras ||
+        components.filter((component) => component.kind === 'base').length !== 1 ||
+        components.filter((component) => component.kind === 'extra').length !== extras ||
+        new Set(components.map((component) => component.componentId)).size !== components.length
+      )
         throw new OrderDependencyUnavailableError('catalog', 'Cotação fora do pedido.')
       const paymentMethods = base.paymentMethods.filter((method) =>
         components.every((component) => component.paymentMethods.includes(method)),
@@ -156,7 +184,8 @@ export function createAccountSubscribe(
         baseNetCents: base.netCents,
         baseRecurring: base.recurring,
       })
-      return {
+      account.assertCurrent()
+      const view: FamilyAccountSubscribeQuoteView = {
         plano,
         quoteId,
         checkoutContextId,
@@ -175,13 +204,18 @@ export function createAccountSubscribe(
           refusal: option.refusal,
         })),
       }
+      account.assertCurrent()
+      return view
     },
 
     async orderForAccount(
       accountId: string,
       raw: unknown,
       email: string | null,
+      account: CurrentFamilyAccountAuthority,
     ): Promise<FamilyAccountSubscribeOrderView> {
+      account.assertAccount(accountId)
+      account.assertFor('subscribe-order', raw)
       const body = FamilyAccountSubscribeOrderRequestSchema.parse(raw)
       if (!deps.enabled) throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
       if (!email) throw new FamilyOrderConflictError('Entre de novo na sua conta para assinar.')
@@ -204,27 +238,36 @@ export function createAccountSubscribe(
         oneTimeMethod: card ? { kind: 'card', ...card } : { kind: 'pix' },
         recurringCard: card,
       })
-      const stored = await deps.orders.acceptedAt(accountId, body.idempotencyKey)
+      const stored = await deps.orders.acceptedAt(accountId, body.idempotencyKey, account)
+      account.assertCurrent()
       const acceptedAt = stored ?? clock().toISOString()
       try {
-        return await present(await deps.orders.create(input(acceptedAt)))
+        return await present(
+          await deps.orders.createForAccount(input(acceptedAt), account, raw),
+          account,
+        )
       } catch (error) {
         // Duas abas com a mesma chave ao mesmo tempo: a outra gravou primeiro com o próprio
         // instante. Repetir com o instante gravado retoma o MESMO pedido (corpo diferente
         // continua recusado pelo hash do pedido).
+        account.assertCurrent()
         if (stored || !(error instanceof FamilyOrderConflictError)) throw error
-        const winner = await deps.orders.acceptedAt(accountId, body.idempotencyKey)
+        const winner = await deps.orders.acceptedAt(accountId, body.idempotencyKey, account)
+        account.assertCurrent()
         if (!winner || winner === acceptedAt) throw error
-        return present(await deps.orders.create(input(winner)))
+        return present(await deps.orders.createForAccount(input(winner), account, raw), account)
       }
     },
 
     async statusForAccount(
       accountId: string,
       raw: unknown,
+      account: CurrentFamilyAccountAuthority,
     ): Promise<FamilyAccountSubscribeOrderView> {
+      account.assertAccount(accountId)
+      account.assertFor('subscribe-status', raw)
       const { orderId } = FamilyAccountSubscribeStatusRequestSchema.parse(raw)
-      return present(await deps.orders.status(accountId, orderId))
+      return present(await deps.orders.status(accountId, orderId, account), account)
     },
   }
 }

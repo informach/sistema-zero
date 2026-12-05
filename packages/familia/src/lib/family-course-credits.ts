@@ -22,7 +22,7 @@ export function courseCreditLine(course: Course, otherAdult: boolean): CourseCre
   if (course.authorized)
     return { status: 'Autorizado para o outro adulto', note, action: 'revoke', tone: 'ok' }
   return {
-    status: 'Só você usa o crédito',
+    status: 'Sem autorização para novos pedidos',
     note,
     action: otherAdult ? 'authorize' : null,
     tone: 'neutro',

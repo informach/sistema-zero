@@ -11,6 +11,7 @@ import {
   GuardianCatalogueQuerySchema,
   LearnerLibraryAccessSchema,
   LearnerLibraryPageSchema,
+  SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
@@ -26,7 +27,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { readParentSession } from '../lib/parent-session'
+import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
@@ -124,16 +125,17 @@ const CommitSchema = z.object({
 })
 
 function pageQuery(request: Request): Record<string, string> | Response {
-  const parsed = ActivityCatalogueQuerySchema.safeParse(
-    Object.fromEntries(new URL(request.url).searchParams),
-  )
-  if (!parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const params = new URL(request.url).searchParams
+  let repeated = false
+  params.forEach((_value, key) => {
+    if (params.getAll(key).length > 1) repeated = true
+  })
+  const parsed = ActivityCatalogueQuerySchema.safeParse(Object.fromEntries(params))
+  if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
   const data = parsed.data
-  return {
-    limit: String(data.limit),
-    ...(data.after === undefined ? {} : { after: data.after }),
-  }
+  return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
+
 function parentPageQuery(request: Request): Record<string, string> | Response {
   const values = Object.fromEntries(new URL(request.url).searchParams)
   delete values.profileIds
@@ -313,23 +315,43 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const [libraries, attempts, pairs] = await Promise.all([
+            const [libraries, attempts] = await Promise.all([
               call(request, '/members/activity-libraries', 'GET', undefined, query),
               call(request, '/members/activity-attempts', 'GET'),
-              call(request, '/members/shared-learning-sessions/mine', 'GET'),
             ])
-            for (const result of [libraries, attempts, pairs])
+            for (const result of [libraries, attempts])
               if (result.status >= 400) return upstreamError(result)
             const parsed = z
               .object({
                 libraries: LearnerLibraryPageSchema,
                 attempts: z.array(ActivityAttemptCardSchema),
-                pairs: z.array(SharedLearningSessionViewSchema),
               })
-              .safeParse({ libraries: libraries.body, attempts: attempts.body, pairs: pairs.body })
+              .safeParse({ libraries: libraries.body, attempts: attempts.body })
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
           'activity.home_failed',
+        )
+      },
+    },
+    /** Convites atuais, com continuação independente do catálogo de bibliotecas. */
+    pairs: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/shared-learning-sessions/mine',
+              'GET',
+              SharedLearningSessionListSchema,
+              undefined,
+              query,
+            ),
+          'activity.pairs_failed',
         )
       },
     },
@@ -338,6 +360,8 @@ export function createActivityPlayerRoutes(deps: {
       async GET(request: Request) {
         const denied = await child(false)
         if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -346,6 +370,8 @@ export function createActivityPlayerRoutes(deps: {
               '/members/activity-suggestions/mine',
               'GET',
               LearnerActivitySuggestionListSchema,
+              undefined,
+              query,
             ),
           'activity.suggestions_failed',
         )
@@ -606,14 +632,18 @@ export function createActivityPlayerRoutes(deps: {
  * lê) e a resposta do Members remontada pelo contrato. Comum à dupla e às bibliotecas.
  */
 function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGateway }) {
-  async function parent(write: boolean) {
+  async function parent(write: boolean, request: Request) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+    if (request.headers.get('x-sz-viewer') !== user.id)
+      return failure('VIEWER_CHANGED', 'A conta mudou. Atualize a página antes de continuar.', 403)
     const verdict = readParentSession(user, { allowSupport: true })
     if (!verdict.ok)
       return verdict.reason === 'unauthorized'
         ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
         : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    if (!documentMatchesParentSession(request, verdict.parent))
+      return failure('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.', 409)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
@@ -659,7 +689,7 @@ export function createGuardianPairRoutes(deps: {
   return {
     options: {
       async GET(request: Request) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const ids = (new URL(request.url).searchParams.get('profileIds') ?? '').split(',')
         if (ids.length !== 2 || !ids.every(uuid))
@@ -684,7 +714,7 @@ export function createGuardianPairRoutes(deps: {
     },
     create: {
       async POST(request: Request) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const body = await bodyOf(request)
         if (body instanceof Response) return body
@@ -704,10 +734,12 @@ export function createGuardianPairRoutes(deps: {
     },
     list: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return failure('NOT_FOUND', 'Perfil não encontrado.', 404)
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -715,7 +747,8 @@ export function createGuardianPairRoutes(deps: {
               request,
               `/members/parents/children/${profileId}/shared-learning-sessions`,
               'GET',
-              z.array(SharedLearningSessionViewSchema),
+              SharedLearningSessionListSchema,
+              { query },
             ),
           'pair.list_failed',
         )
@@ -723,7 +756,7 @@ export function createGuardianPairRoutes(deps: {
     },
     withdraw: {
       async POST(request: Request, { params }: Params<{ sessionId: string; profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { sessionId, profileId } = await params
         if (!uuid(sessionId) || !uuid(profileId))
@@ -774,7 +807,7 @@ export function createGuardianLibraryRoutes(deps: {
   return {
     catalogue: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -799,7 +832,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; libraryId: string; activityId: string }>,
       ) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId, libraryId, activityId } = await params
         if (![profileId, libraryId, activityId].every(uuid)) return notFound()
@@ -818,10 +851,12 @@ export function createGuardianLibraryRoutes(deps: {
     },
     suggestions: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -830,12 +865,13 @@ export function createGuardianLibraryRoutes(deps: {
               `${child(profileId)}/activity-suggestions`,
               'GET',
               GuardianActivitySuggestionListSchema,
+              { query },
             ),
           'libraries.suggestions_failed',
         )
       },
       async POST(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -860,7 +896,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; suggestionId: string }>,
       ) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId, suggestionId } = await params
         if (!uuid(profileId) || !uuid(suggestionId)) return notFound()
@@ -883,7 +919,7 @@ export function createGuardianLibraryRoutes(deps: {
     /** "Experimentar como adulto": abrir (ou reabrir) a demonstração da revisão e variante. */
     demoOpen: {
       async POST(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -905,7 +941,7 @@ export function createGuardianLibraryRoutes(deps: {
     },
     demo: {
       async GET(request: Request, { params }: Params<{ profileId: string; demoId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId, demoId } = await params
         if (!uuid(profileId) || !uuid(demoId)) return notFound()
@@ -921,7 +957,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
       ) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId, demoId, stepId } = await params
         if (![profileId, demoId, stepId].every(uuid)) return notFound()
@@ -936,7 +972,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
       ) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId, demoId, stepId } = await params
         if (![profileId, demoId, stepId].every(uuid)) return notFound()
@@ -961,7 +997,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; demoId: string; materialId: string }>,
       ) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId, demoId, materialId } = await params
         if (!uuid(profileId) || !uuid(demoId) || !validMaterialId(materialId)) return notFound()

@@ -394,14 +394,18 @@ describe('BFFs do player', () => {
     expect(
       (
         await routes.options.GET(
-          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a}`),
+          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a}`, {
+            headers: { 'x-sz-session': parent.kids.sessionId, 'x-sz-viewer': parent.id },
+          }),
         )
       ).status,
     ).toBe(400)
     expect(
       (
         await routes.options.GET(
-          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a},${b}`),
+          new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a},${b}`, {
+            headers: { 'x-sz-session': parent.kids.sessionId, 'x-sz-viewer': parent.id },
+          }),
         )
       ).status,
     ).toBe(200)

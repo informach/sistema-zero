@@ -12,9 +12,11 @@ import type {
   GiftSource,
   ReferralBonusAmounts,
 } from '@sistemazero/core/referrals'
+import type { BonusReconciliationView } from '@sistemazero/core/referrals/bonus-reconciliation'
 import { sql } from 'drizzle-orm'
 import {
   bigint,
+  bigserial,
   boolean,
   check,
   index,
@@ -28,6 +30,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import type { AcquisitionBonusTerms } from '../../../domain/acquisition'
+import type { BonusBasisContext, BonusLedgerData } from '../../../domain/bonus-reconciliation'
 import type { CampaignReferralSnapshot } from '../../../domain/campaign-referral'
 
 /**
@@ -367,11 +370,12 @@ export const conversions = referralsSchema.table(
     amountCents: bigint({ mode: 'bigint' }).notNull(),
     /** Snapshot do bônus no momento (env BONUS_AMOUNT_CENTS; 0 em self_blocked). */
     bonusCents: integer().notNull(),
-    /**
-     * Bônus combinado antes da primeira devolução PARCIAL do pagamento (proposta Família): as
-     * reduções proporcionais partem dele. Null enquanto não houve devolução parcial.
-     */
+    /** Published legacy column; current financial coordinates use the immutable ledger. */
     bonusBeforeRefundCents: integer(),
+    /** Original financial coordinates, frozen at the first qualified observation. */
+    bonusBasisContext: jsonb().$type<BonusBasisContext>(),
+    /** Manual payout recorded after the new qualified check; legacy markers remain null. */
+    paidBonusCents: integer(),
     /** pending | eligible | paid | canceled | self_blocked | unrewarded | superseded */
     status: varchar({ length: 16 }).notNull().default('pending'),
     /** paid_at do PAGAMENTO (âncora da maturação). */
@@ -401,6 +405,27 @@ export const conversions = referralsSchema.table(
     index('conversions_ambassador_status_idx').on(t.ambassadorId, t.status),
     /** Etapas no detalhe do embaixador lista por código (FK não indexa sozinha). */
     index('conversions_code_idx').on(t.codeId),
+  ],
+)
+
+/** Append-only financial receipts and explicit contractual acts. Not a wallet. */
+export const conversionBonusEntries = referralsSchema.table(
+  'conversion_bonus_reconciliation_entries',
+  {
+    sequence: bigserial({ mode: 'bigint' }).primaryKey(),
+    conversionId: uuid()
+      .notNull()
+      .references(() => conversions.id),
+    entryKey: text().notNull(),
+    operationId: uuid(),
+    data: jsonb().$type<BonusLedgerData>().notNull(),
+    receipt: jsonb().$type<BonusReconciliationView>(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('conversion_bonus_entry_key_uq').on(t.conversionId, t.entryKey),
+    uniqueIndex('conversion_bonus_operation_uq').on(t.operationId),
+    index('conversion_bonus_entries_conversion_idx').on(t.conversionId, t.sequence),
   ],
 )
 
@@ -521,6 +546,7 @@ export const schema = {
   scholarshipRedemptions,
   invites,
   conversions,
+  conversionBonusEntries,
   ambassadorOffers,
   acquisitions,
   processedWebhooks,

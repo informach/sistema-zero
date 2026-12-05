@@ -54,7 +54,7 @@ export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
       toast.success(
         action === 'authorize'
           ? 'Pronto. O outro adulto da família pode usar o crédito deste curso.'
-          : 'Pronto. O crédito deste curso volta a ser só seu.',
+          : 'Você deixou de autorizar novos pedidos. Pedidos já aceitos com o crédito mantêm a autorização.',
       )
     } catch (error) {
       const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : null
@@ -175,8 +175,8 @@ export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
         >
           <p className="text-muted-foreground">
             O outro adulto da família poderá usar o valor de “{confirming.name}” para abater a
-            primeira cobrança da assinatura. Você pode deixar de autorizar enquanto o crédito não
-            for usado numa compra.
+            primeira cobrança da assinatura. Você pode deixar de autorizar novos pedidos; pedidos já
+            aceitos com o crédito mantêm a autorização.
           </p>
         </Dialog>
       ) : null}

@@ -791,8 +791,12 @@ export class DrizzleThreadRepository implements ThreadRepository {
     return rows
   }
 
-  async listFamilyShowcase(context: FamilyShowcaseReadContext, limit: number) {
-    return readFamilyShowcase(this.db, context, limit)
+  async listFamilyShowcase(
+    context: FamilyShowcaseReadContext,
+    limit: number,
+    cursor?: import('@sistemazero/core/family-membership').FamilyShowcaseCursor | null,
+  ) {
+    return readFamilyShowcase(this.db, context, limit, cursor)
   }
 
   async showcaseStatsByAuthor(authorId: string): Promise<{ published: number; plays: number }> {

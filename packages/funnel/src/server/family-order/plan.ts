@@ -171,6 +171,18 @@ export function planOperations(
       }
     }
     const own = input.operations.filter((item) => item.componentId === component.id)
+    // Depois do primeiro ciclo, a extra mensal inicial segue apenas os ciclos em que
+    // sua linha ainda integrava a cobrança. Ausência/revisão da linha nunca autoriza renovar.
+    if (
+      own.length &&
+      component.duration.kind === 'billing_cycle' &&
+      delivery.kind === 'family_profile_extension' &&
+      delivery.parent.kind === 'purchase_component'
+    ) {
+      const rider = input.riders?.find((item) => item.componentId === component.id)
+      if (rider) planRider(component.id, rider, own, operations, reviews)
+      continue
+    }
     if (component.duration.kind !== 'billing_cycle') {
       if (own.length) {
         const rider = input.riders?.find((item) => item.componentId === component.id)

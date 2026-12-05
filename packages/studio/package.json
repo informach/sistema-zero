@@ -93,7 +93,7 @@
     "test:e2e:pinta-scenes": "playwright test --config playwright.pinta.config.ts",
     "dev": "vite --config playground/vite.config.ts",
     "typecheck": "NODE_OPTIONS=--max-old-space-size=8192 tsc --noEmit",
-    "test": "node scripts/test-isolated.mjs",
+    "test": "node --test scripts/test-group-runner.test.mjs && node scripts/test-isolated.mjs",
     "gen:pro-kits": "bun scripts/gen-pro-approved-lock.ts && bun scripts/gen-pro-kit-lock.ts && bun scripts/gen-pro-kit-sources.ts && bun scripts/gen-pro-kit-grid.ts",
     "check:pro-kits": "bun pro-kits/canvas-survival/scripts/generate-pack.ts --check && bun scripts/gen-pro-approved-lock.ts --check && bun scripts/gen-pro-kit-lock.ts --check && bun scripts/gen-pro-kit-sources.ts --check && bun scripts/gen-pro-kit-grid.ts --check",
     "test:grid-games": "bun test ./pro-kits/grid-games/tests",

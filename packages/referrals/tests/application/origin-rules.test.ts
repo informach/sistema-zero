@@ -67,7 +67,6 @@ function setup(opts: { legacyBefore?: Date | null } = {}) {
       id,
       status: 'PAID',
       amountInCents: 9700n,
-      partialRefundedInCents: 0n,
       paidAt: PAID_AT,
       customer: { email: 'paula@example.com' },
       metadata: { offerId: COMMUNITY.id, billingAudience: 'kids' },

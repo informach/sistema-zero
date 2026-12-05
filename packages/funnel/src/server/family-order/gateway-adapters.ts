@@ -183,10 +183,14 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
         SubscriptionEndReceiptSchema,
       )
     },
-    async endLicenseEarly(command) {
+    async endLicenseEarly(command, acceptance) {
       const receipt = read(
         'members',
-        await gateway.postSigned('/members/internal/commerce/license-early-ends', command),
+        await gateway.postSigned('/members/internal/commerce/license-early-ends', {
+          protocol: 'family_early_exit_v2',
+          command,
+          acceptanceHash: acceptance.recordHash,
+        }),
         LicenseEarlyEndReceiptSchema,
       )
       if (receipt.operationId !== command.operationId)

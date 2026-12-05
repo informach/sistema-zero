@@ -21,6 +21,10 @@ import { and, eq, gt, inArray, isNull, lt, lte, ne, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import {
+  type AcceptedEarlyExit,
+  EarlyExitIntentUnavailableError,
+} from '../../../domain/commerce/accepted-early-exit'
+import {
   type ExistingFamilyBase,
   fundedPurchaseGrants,
   type PurchaseSourceTerm,
@@ -52,6 +56,7 @@ import {
   profileAllocations,
   purchaseSourcePeriods,
 } from './schema'
+import { transientSqlFailure } from './transient-sql-failure'
 
 /** Mesmo período repetido é idempotente; outro conteúdo no mesmo início exige revisão. */
 async function recordPurchaseSourcePeriod(
@@ -272,11 +277,14 @@ async function capSourceAtPaidEnd(
   operationId: string,
   now: Date,
   cap?: Readonly<{ at: Date; label: string }>,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const key = { kind: 'purchase' as const, id: sourceId }
-  await lockSource(tx, key)
+  await lockSource(tx, key, beforeSql)
+  await beforeSql()
   const [source] = await tx.select().from(accessGrantSources).where(sourceKey(key))
   if (source?.state !== 'confirmed') return null
+  await beforeSql()
   const [period] = await tx
     .select({
       paidEndsAt: sql<Date | null>`max(${purchaseSourcePeriods.periodEndsAt})`.mapWith(
@@ -298,6 +306,7 @@ async function capSourceAtPaidEnd(
       : source.beneficiaryKind === 'profile'
         ? { kind: 'profile' as const, profileId: source.beneficiaryId }
         : { kind: 'institution' as const, institutionId: source.beneficiaryId }
+  await beforeSql()
   const rows = await tx
     .select()
     .from(accessGrants)
@@ -343,6 +352,7 @@ async function capSourceAtPaidEnd(
       grants,
     },
     now,
+    beforeSql,
   )
   return version
 }
@@ -354,16 +364,42 @@ const EARLY_END_MAX_SKEW_MS = 5 * 60_000
  * Períodos pagos de fontes confirmadas que valem na data (começaram antes e terminam depois),
  * em ordem de fonte, sob a trava de cada uma. Trava a fonte antes de ler o período dela.
  */
-async function activePeriods(tx: AccessSourceTransaction, filter: ReturnType<typeof eq>, at: Date) {
+async function activePeriods(
+  tx: AccessSourceTransaction,
+  filter: ReturnType<typeof eq>,
+  at: Date,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   const candidates = await tx
     .selectDistinct({ sourceId: purchaseSourcePeriods.sourceId })
     .from(purchaseSourcePeriods)
-    .where(and(eq(purchaseSourcePeriods.sourceKind, 'purchase'), filter))
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, purchaseSourcePeriods.sourceKind),
+        eq(accessGrantSources.id, purchaseSourcePeriods.sourceId),
+        eq(accessGrantSources.state, 'confirmed'),
+      ),
+    )
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        filter,
+        lt(purchaseSourcePeriods.periodStartsAt, at),
+        gt(purchaseSourcePeriods.periodEndsAt, at),
+      ),
+    )
     .orderBy(purchaseSourcePeriods.sourceId)
-    .limit(LICENSE_EARLY_END_MAX_SOURCES)
+    .limit(LICENSE_EARLY_END_MAX_SOURCES + 1)
+  if (candidates.length > LICENSE_EARLY_END_MAX_SOURCES)
+    throw new EntitlementConflictError(
+      'Fontes vigentes demais; revisão necessária antes do encerramento.',
+    )
   const periods: (typeof purchaseSourcePeriods.$inferSelect)[] = []
   for (const { sourceId } of candidates) {
-    await lockSource(tx, { kind: 'purchase', id: sourceId })
+    await lockSource(tx, { kind: 'purchase', id: sourceId }, beforeSql)
+    await beforeSql()
     const [period] = await tx
       .select({ period: purchaseSourcePeriods })
       .from(purchaseSourcePeriods)
@@ -398,9 +434,10 @@ async function commercialReplay<T extends { operationId: string }>(
   operationId: string,
   hash: string,
   schema: z.ZodType<T>,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<T | null> {
-  if (!(await replay(tx, operationId, hash))) return null
-  const row = await readAccessOperation(tx, operationId)
+  if (!(await replay(tx, operationId, hash, undefined, beforeSql))) return null
+  const row = await readAccessOperation(tx, operationId, beforeSql)
   const stored = schema.safeParse(row?.result)
   if (!stored.success || stored.data.operationId !== operationId)
     throw new EntitlementConflictError('Recibo histórico indisponível; revisão necessária.')
@@ -414,7 +451,9 @@ async function recordReceipt(
   version: number,
   receipt: unknown,
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   await tx.insert(accessRightsOperations).values({
     id: operationId,
     requestHash: hash,
@@ -606,91 +645,158 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
    * comprado original de cada fonte. Mensal não sai assim: cancela a renovação. Mesma ordem de
    * travas do encerramento da assinatura (base, depois extras por id).
    */
-  async endLicenseEarly(input: LicenseEarlyEndCommand, now: Date) {
+  async endLicenseEarly(input: LicenseEarlyEndCommand, now: Date, accepted?: AcceptedEarlyExit) {
     const command = LicenseEarlyEndCommandSchema.parse(input)
     validClock(now)
     const endsAt = new Date(command.endsAt)
     const hash = sha256Hex(JSON.stringify({ kind: 'purchase-license-early-end-v1', command }))
-    return this.db.transaction(async (tx) => {
-      await lockAccessOperations(tx, [command.operationId])
-      const prior = await commercialReplay(
-        tx,
-        command.operationId,
-        hash,
-        LicenseEarlyEndReceiptSchema,
-      )
-      if (prior) return prior
-      if (endsAt.getTime() < now.getTime() - EARLY_END_MAX_SKEW_MS)
-        throw new EntitlementConflictError('A saída antecipada não pode ser retroativa.')
-      const targetId = purchaseSourceId(command.orderId, command.componentId)
-      await lockSource(tx, { kind: 'purchase', id: targetId })
-      const finish = async (
-        receipt: ReturnType<typeof LicenseEarlyEndReceiptSchema.parse>,
-        version: number,
-      ) => {
-        await recordReceipt(tx, command.operationId, hash, version, receipt, now)
-        return receipt
-      }
-      const notActive = (reason: string) =>
-        finish(
-          LicenseEarlyEndReceiptSchema.parse({
-            status: 'not_active',
-            operationId: command.operationId,
-            reason,
-          }),
-          0,
-        )
-      const [target] = await activePeriods(tx, eq(purchaseSourcePeriods.sourceId, targetId), endsAt)
-      if (!target) return notActive('Nada vigente deste componente na data da saída.')
-      if (target.pricingMode !== 'one_time')
-        return notActive('Assinatura mensal não tem saída antecipada: cancele a renovação.')
-      const extras =
-        target.baseSourceId === null
-          ? await activePeriods(tx, eq(purchaseSourcePeriods.baseSourceId, targetId), endsAt)
-          : []
-      if (extras.length >= LICENSE_EARLY_END_MAX_SOURCES)
-        throw new EntitlementConflictError('Crianças extras demais nesta base; revisão necessária.')
-      const sources: LicenseEarlyEndSource[] = []
-      for (const period of [target, ...extras]) {
-        const [source] = await tx
-          .select({ version: accessGrantSources.version })
-          .from(accessGrantSources)
-          .where(sourceKey({ kind: 'purchase', id: period.sourceId }))
-        if (!source) continue
-        const version =
-          (await capSourceAtPaidEnd(tx, period.sourceId, command.operationId, now, {
-            at: endsAt,
-            label: 'purchase-early-end-source',
-          })) ?? source.version
-        await tx
-          .update(purchaseSourcePeriods)
-          .set({ periodEndsAt: endsAt })
-          .where(
-            and(
-              eq(purchaseSourcePeriods.sourceKind, 'purchase'),
-              eq(purchaseSourcePeriods.sourceId, period.sourceId),
-              eq(purchaseSourcePeriods.periodStartsAt, period.periodStartsAt),
-            ),
+    accepted?.assertCommand(command)
+    const result = await this.db
+      .transaction(async (tx) => {
+        const beforeSql = async () => {
+          if (!accepted) return
+          const remaining = accepted.remainingMs()
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
           )
-        sources.push({
-          id: period.sourceId,
-          version,
-          role: period.baseSourceId === null ? 'base' : 'extra',
-          purchasedStart: period.periodStartsAt.toISOString(),
-          purchasedEnd: period.periodEndsAt.toISOString(),
-        })
-      }
-      if (!sources.length) return notActive('A fonte do componente não está confirmada.')
-      return finish(
-        LicenseEarlyEndReceiptSchema.parse({
-          status: 'completed',
-          operationId: command.operationId,
-          endsAt: endsAt.toISOString(),
-          sources,
-        }),
-        sources[0]?.version ?? 0,
-      )
-    })
+          accepted.assertCurrent()
+        }
+        await lockAccessOperations(tx, [command.operationId], beforeSql)
+        const prior = await commercialReplay(
+          tx,
+          command.operationId,
+          hash,
+          LicenseEarlyEndReceiptSchema,
+          beforeSql,
+        )
+        if (prior) {
+          accepted?.assertCurrent()
+          return prior
+        }
+        if (!accepted && endsAt.getTime() < now.getTime() - EARLY_END_MAX_SKEW_MS)
+          throw new EntitlementConflictError('A saída antecipada não pode ser retroativa.')
+        const targetId = purchaseSourceId(command.orderId, command.componentId)
+        await lockSource(tx, { kind: 'purchase', id: targetId }, beforeSql)
+        const finish = async (
+          receipt: ReturnType<typeof LicenseEarlyEndReceiptSchema.parse>,
+          version: number,
+        ) => {
+          await recordReceipt(tx, command.operationId, hash, version, receipt, now, beforeSql)
+          if (accepted) {
+            await beforeSql()
+            await tx.execute(sql`set constraints all immediate`)
+            await beforeSql()
+          }
+          accepted?.assertCurrent()
+          return receipt
+        }
+        const notActive = (reason: string) =>
+          finish(
+            LicenseEarlyEndReceiptSchema.parse({
+              status: 'not_active',
+              operationId: command.operationId,
+              reason,
+            }),
+            0,
+          )
+        const [target] = await activePeriods(
+          tx,
+          eq(purchaseSourcePeriods.sourceId, targetId),
+          endsAt,
+          beforeSql,
+        )
+        if (!target) return notActive('Nada vigente deste componente na data da saída.')
+        if (accepted) {
+          await beforeSql()
+          const [source] = await tx
+            .select()
+            .from(accessGrantSources)
+            .where(sourceKey({ kind: 'purchase', id: targetId }))
+          const basis = accepted.record.basis
+          if (
+            basis.sourceId !== targetId ||
+            source?.state !== 'confirmed' ||
+            source.version !== basis.sourceVersion ||
+            source.beneficiaryKind !== 'family' ||
+            source.beneficiaryId !== accepted.record.familyId ||
+            target.periodStartsAt.toISOString() !== basis.period.startsAt ||
+            target.periodEndsAt.toISOString() !== basis.period.endsAt
+          )
+            throw new EntitlementConflictError(
+              'A fonte ou o período mudou desde o aceite; revisão necessária.',
+            )
+        }
+        if (target.pricingMode !== 'one_time')
+          return notActive('Assinatura mensal não tem saída antecipada: cancele a renovação.')
+        const extras =
+          target.baseSourceId === null
+            ? await activePeriods(
+                tx,
+                eq(purchaseSourcePeriods.baseSourceId, targetId),
+                endsAt,
+                beforeSql,
+              )
+            : []
+        if (extras.length >= LICENSE_EARLY_END_MAX_SOURCES)
+          throw new EntitlementConflictError(
+            'Crianças extras demais nesta base; revisão necessária.',
+          )
+        const sources: LicenseEarlyEndSource[] = []
+        for (const period of [target, ...extras]) {
+          await beforeSql()
+          const [source] = await tx
+            .select({ version: accessGrantSources.version })
+            .from(accessGrantSources)
+            .where(sourceKey({ kind: 'purchase', id: period.sourceId }))
+          if (!source) continue
+          const version =
+            (await capSourceAtPaidEnd(
+              tx,
+              period.sourceId,
+              command.operationId,
+              now,
+              {
+                at: endsAt,
+                label: 'purchase-early-end-source',
+              },
+              beforeSql,
+            )) ?? source.version
+          await beforeSql()
+          await tx
+            .update(purchaseSourcePeriods)
+            .set({ periodEndsAt: endsAt })
+            .where(
+              and(
+                eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+                eq(purchaseSourcePeriods.sourceId, period.sourceId),
+                eq(purchaseSourcePeriods.periodStartsAt, period.periodStartsAt),
+              ),
+            )
+          sources.push({
+            id: period.sourceId,
+            version,
+            role: period.baseSourceId === null ? 'base' : 'extra',
+            purchasedStart: period.periodStartsAt.toISOString(),
+            purchasedEnd: period.periodEndsAt.toISOString(),
+          })
+        }
+        if (!sources.length) return notActive('A fonte do componente não está confirmada.')
+        return finish(
+          LicenseEarlyEndReceiptSchema.parse({
+            status: 'completed',
+            operationId: command.operationId,
+            endsAt: endsAt.toISOString(),
+            sources,
+          }),
+          sources[0]?.version ?? 0,
+        )
+      })
+      .catch((error) => {
+        if (accepted && transientSqlFailure(error)) throw new EarlyExitIntentUnavailableError()
+        throw error
+      })
+    accepted?.assertCurrent()
+    return result
   }
 
   async selectProfiles(

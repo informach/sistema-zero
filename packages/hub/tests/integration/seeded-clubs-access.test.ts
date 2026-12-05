@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
 import { COMMUNITY_SEED_DEFINITIONS } from '../../scripts/community-seed-plan'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
 
@@ -34,6 +35,27 @@ test('seeded clubs isolate entitlement, conversations and team-only announcement
           body: { title: 'Minha criação', body: 'Uma dúvida sobre meu projeto.' },
         }),
       )
+    if (audience === 'adult') {
+      // O seed não concede aceite: participante e equipe passam pelo mesmo endpoint real.
+      for (const actor of [headers, adminHeaders()]) {
+        const blocked = await post(own.general, actor)
+        expect(blocked.status).toBe(409)
+        expect(await blocked.json()).toMatchObject({
+          error: { code: 'COMMUNITY_AGREEMENT_REQUIRED' },
+        })
+        const accepted = await ctx.app.handle(
+          jsonRequest('POST', '/hub/community-agreements', {
+            headers: actor,
+            body: {
+              operationId: randomUUID(),
+              version: COMMUNITY_AGREEMENT.version,
+              documentHash: COMMUNITY_AGREEMENT.documentHash,
+            },
+          }),
+        )
+        expect(accepted.status).toBe(200)
+      }
+    }
     const created = await post(own.general)
     expect(created.status).toBe(201)
     expect(await created.json()).toMatchObject({

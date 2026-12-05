@@ -189,8 +189,6 @@ export interface ConversionRecord {
   offerSlug: string
   amountCents: bigint
   bonusCents: number
-  /** Bônus combinado antes da primeira devolução parcial (as reduções partem dele); null sem devolução. */
-  bonusBeforeRefundCents: number | null
   status: ConversionStatus
   paidAt: Date
   maturesAt: Date
@@ -402,8 +400,6 @@ export interface ReferralRepository {
     offerSlug: string
     amountCents: bigint
     bonusCents: number
-    /** O bônus combinado quando `bonusCents` já nasce reduzido por devolução parcial. */
-    bonusBeforeRefundCents?: number | null
     status: 'pending' | 'self_blocked' | 'unrewarded'
     paidAt: Date
     maturesAt: Date
@@ -424,21 +420,6 @@ export interface ReferralRepository {
     paymentId: string,
   ): Promise<
     { kind: 'canceled' } | { kind: 'not_found' } | { kind: 'not_pending'; status: ConversionStatus }
-  >
-  /**
-   * Devolução parcial do pagamento: a conversão `pending` passa a ter o bônus combinado reduzido
-   * na proporção do que foi devolvido (`bonusAfterPartialRefundCents`, só para baixo, com o
-   * combinado guardado na primeira vez). Elegível ou paga não muda (`not_pending`): ajuste
-   * posterior é conciliação da equipe, sem débito automático.
-   */
-  reducePendingConversionBonusByPayment(
-    paymentId: string,
-    amounts: { paidCents: bigint; refundedCents: bigint },
-  ): Promise<
-    | { kind: 'reduced'; fromCents: number; toCents: number }
-    | { kind: 'unchanged' }
-    | { kind: 'not_found' }
-    | { kind: 'not_pending'; status: ConversionStatus; bonusCents: number }
   >
   /** Sweep: `pending → eligible` quando `matures_at <= now` (lote). */
   matureConversions(now: Date, limit: number): Promise<number>

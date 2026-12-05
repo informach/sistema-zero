@@ -59,7 +59,7 @@ export class ActivityDemoService {
   constructor(
     private readonly deps: {
       demos: ActivityDemoStore<Tx>
-      repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation'>
+      repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation' | 'inGuardianRead'>
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
       guardian: GuardianAuthorizationAuthority | undefined
       coverage: GuardianCoverageSource
@@ -78,6 +78,8 @@ export class ActivityDemoService {
     const actor = current.actor
     await this.access.organize(current, context.profileId)
     const { pinned, home } = await this.access.currentHomeRevision(
+      current,
+      context.profileId,
       command.revisionId,
       command.variantId,
     )
@@ -114,14 +116,18 @@ export class ActivityDemoService {
         return { demoId: opened.id }
       },
     )
-    const view = await this.view(await this.mustOwn(String(response.demoId), actor.userId))
+    const view = await this.view(
+      current,
+      context.profileId,
+      await this.mustOwn(String(response.demoId), actor.userId),
+    )
     current.assertCurrent()
     return view
   }
 
   async get(context: Context, demoId: string): Promise<GuardianActivityDemo> {
     const { current, demo } = await this.admitted(context, demoId)
-    const view = await this.view(demo)
+    const view = await this.view(current, context.profileId, demo)
     current.assertCurrent()
     return view
   }
@@ -133,7 +139,7 @@ export class ActivityDemoService {
     stepId: string,
   ): Promise<AttemptProjectSource> {
     const { current, demo } = await this.admitted(context, demoId)
-    const pinned = await this.executable(demo)
+    const pinned = await this.executable(current, context.profileId, demo)
     const revisions = await this.deps.demos.latest(demo.id)
     const source = resolveProjectSource({
       steps: this.policy(pinned, demo).steps,
@@ -148,7 +154,10 @@ export class ActivityDemoService {
   /** Chave onde o BFF grava os bytes antes da confirmação (a mesma que o Members confirma). */
   async projectKey(context: Context, demoId: string, stepId: string, sha256: string) {
     const { current, demo } = await this.admitted(context, demoId)
-    projectStepOf(this.policy(await this.executable(demo), demo).steps, stepId)
+    projectStepOf(
+      this.policy(await this.executable(current, context.profileId, demo), demo).steps,
+      stepId,
+    )
     if (!/^[0-9a-f]{64}$/.test(sha256)) throw new ValidationError('Projeto inválido.')
     current.assertCurrent()
     return { storageKey: activityDemoProjectKey(demo.id, stepId, sha256) }
@@ -160,7 +169,10 @@ export class ActivityDemoService {
     if (!parsed.success) throw new ValidationError('Projeto inválido. Abra a atividade de novo.')
     const command = parsed.data
     const { current, demo } = await this.admitted(context, demoId)
-    projectStepOf(this.policy(await this.executable(demo), demo).steps, stepId)
+    projectStepOf(
+      this.policy(await this.executable(current, context.profileId, demo), demo).steps,
+      stepId,
+    )
     const now = this.deps.clock()
     const { response } = await this.deps.repository.inGuardianOperation(
       current,
@@ -199,7 +211,7 @@ export class ActivityDemoService {
   /** Material da criança citado pela variante (nunca a solução nem o guia do adulto). */
   async material(context: Context, demoId: string, materialId: string) {
     const { current, demo } = await this.admitted(context, demoId)
-    const pinned = await this.executable(demo)
+    const pinned = await this.executable(current, context.profileId, demo)
     const material = citedLearnerMaterial({
       content: pinned.content,
       variantId: demo.variantId,
@@ -229,8 +241,12 @@ export class ActivityDemoService {
     return demo
   }
 
-  private async executable(demo: ActivityDemoRecord) {
-    const pinned = await this.deps.library.pinnedRevision(demo.revisionId)
+  private async executable(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    demo: ActivityDemoRecord,
+  ) {
+    const pinned = await this.access.pinned(current, profileId, demo.revisionId)
     if (!pinned) throw demoNotFound()
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     return pinned
@@ -242,8 +258,12 @@ export class ActivityDemoService {
     return policy
   }
 
-  private async view(demo: ActivityDemoRecord): Promise<GuardianActivityDemo> {
-    const pinned = await this.executable(demo)
+  private async view(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    demo: ActivityDemoRecord,
+  ): Promise<GuardianActivityDemo> {
+    const pinned = await this.executable(current, profileId, demo)
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()
     const revisions = await this.deps.demos.latest(demo.id)

@@ -1,7 +1,7 @@
 import {
+  AuthorizedLicenseEarlyEndV2Schema,
   AuthorizedProfileSelectionSchema,
   ComponentFulfillmentCommandSchema,
-  LicenseEarlyEndCommandSchema,
   SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
@@ -50,7 +50,7 @@ export function commerceFulfillmentRoutes(deps: {
       body: SubscriptionEndCommandSchema,
     })
     .post('/license-early-ends', ({ body }) => deps.service.endLicenseEarly(body), {
-      body: LicenseEarlyEndCommandSchema,
+      body: AuthorizedLicenseEarlyEndV2Schema,
     })
     .post(
       '/coverage',

@@ -131,14 +131,14 @@ describe('Histórico do valor recorrente (leitor estrito)', () => {
     ...overrides,
   })
 
-  test('resolução da equipe: 12 campos, autor uuid, nota e execução ACK ou incerta', () => {
+  test('resolução da equipe: confirmação exige ACK e restauração exige NOT_SENT', () => {
     expect(readRecurringAmountChanges([team()])[0]?.resolvedBy).toBe(ACTOR)
     const uncertain = team({
       state: 'TEAM_RESTORED',
       execution: {
         id: crypto.randomUUID(),
         startedAt: NOW.toISOString(),
-        outcome: 'UNKNOWN',
+        outcome: 'NOT_SENT',
         settledAt: NOW.toISOString(),
       },
     })
@@ -321,7 +321,10 @@ describe('Agregado: valor recorrente', () => {
     )
   })
 
-  function inReview(cents: bigint = 29_700n) {
+  function inReview(
+    cents: bigint = 29_700n,
+    proof: 'ACKNOWLEDGED' | 'NOT_SENT' | 'UNKNOWN' = 'ACKNOWLEDGED',
+  ) {
     const subscription = active()
     subscription.requestRecurringAmount(
       { ...input, toCents: cents === 29_700n ? 34_690n : cents },
@@ -333,10 +336,25 @@ describe('Agregado: valor recorrente', () => {
       'k1',
       'funnel',
       executor,
-      'UNKNOWN',
+      proof,
       'Rede incerta',
       NOW,
     )
+    if (proof === 'ACKNOWLEDGED')
+      subscription.resolveRecurringAmount('k1', 'funnel', 'REVIEW', 'Charge changed after ACK', NOW)
+    if (proof === 'NOT_SENT') {
+      const snapshot = subscription.toSnapshot()
+      return SubscriptionAggregate.restore({
+        ...snapshot,
+        metadata: {
+          ...snapshot.metadata,
+          recurringAmountChanges: subscription.recurringAmountChanges.map((change) => ({
+            ...change,
+            state: 'REVIEW',
+          })),
+        },
+      })
+    }
     return subscription
   }
   const LATER = new Date(NOW.getTime() + 60_000)
@@ -374,8 +392,19 @@ describe('Agregado: valor recorrente', () => {
     expect(subscription.recurringAmountChanges[1]?.state).toBe('REQUESTED')
   })
 
+  test('equipe não conclui UNKNOWN, nem confirma nem restaura por coincidência do valor', () => {
+    const subscription = inReview(29_700n, 'UNKNOWN')
+    for (const outcome of ['TEAM_CONFIRMED', 'TEAM_RESTORED'] as const) {
+      expect(() =>
+        subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome }, LATER),
+      ).toThrow(RecurringAmountConflictError)
+    }
+    expect(subscription.recurringAmountChanges[0]?.state).toBe('REVIEW')
+    expect(subscription.amount.amountInCents).toBe(29_700n)
+  })
+
   test('equipe mantém o valor anterior: o agregado não muda de valor', () => {
-    const subscription = inReview()
+    const subscription = inReview(29_700n, 'NOT_SENT')
     expect(
       subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_RESTORED' }, LATER),
     ).toBe(true)

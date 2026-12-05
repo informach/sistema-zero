@@ -52,6 +52,7 @@ import { EfiClient } from './infrastructure/gateways/efi/efi.client'
 import { EfiPaymentGateway } from './infrastructure/gateways/efi/efi.gateway'
 import { EfiCobrancasClient } from './infrastructure/gateways/efi/efi-cobrancas.client'
 import { createRecoveryMessagingGateway } from './infrastructure/gateways/recovery-messaging.gateway'
+import { RecurringReviewAuthorityClient } from './infrastructure/gateways/recurring-review-authority.client'
 import { createLogger, type Logger } from './infrastructure/logging/logger'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { OutboxPoller } from './infrastructure/outbox/outbox-poller'
@@ -73,7 +74,8 @@ import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/dr
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
 import { DrizzleRecoveryResolutionRepository } from './infrastructure/persistence/drizzle/recovery-resolution.repository'
 import { DrizzleRecoveryReviewRepository } from './infrastructure/persistence/drizzle/recovery-review.repository'
-import { DrizzleRecurringAmountReviewQuery } from './infrastructure/persistence/drizzle/recurring-amount-review.repository'
+import { DrizzleRecurringAmountLookupReader } from './infrastructure/persistence/drizzle/recurring-amount-lookup.reader'
+import { DrizzleRecurringAmountReviewRepository } from './infrastructure/persistence/drizzle/recurring-amount-review.repository'
 import { DrizzleReviewedAdmissionRepository } from './infrastructure/persistence/drizzle/reviewed-admission.repository'
 import { DrizzleSubscriptionRepository } from './infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionAdminReadRepository } from './infrastructure/persistence/drizzle/subscription-admin-read.repository'
@@ -568,12 +570,16 @@ export function createApplication(env: Env): Application {
       gateway,
       logger,
     ),
+    recurringAmountLookup: new DrizzleRecurringAmountLookupReader(db, subscriptions),
     recurringAmountReview: new RecurringAmountReviewService(
-      new DrizzleRecurringAmountReviewQuery(db),
-      subscriptions,
+      new DrizzleRecurringAmountReviewRepository(db, subscriptions),
       gateway,
       logger,
     ),
+    recurringReviewAuthority: new RecurringReviewAuthorityClient({
+      baseUrl: env.GATEWAY_URL,
+      hmacSecret: env.PAYMENTS_HMAC_SECRET,
+    }),
     recoveryPolicy,
     env,
     logger,
@@ -627,6 +633,7 @@ export function createApplication(env: Env): Application {
     getAdminSubscription,
     paidOffers: paymentsMyRead,
     familyFundingFacts: new DrizzleFamilyFundingFactsReader(db),
+    referralBonusFacts: new DrizzleReferralBonusFactsReader(db),
     getPaymentsStats,
     getDailyPaymentsStats,
     getSubscriptionStats,
@@ -775,3 +782,4 @@ import { createFamilyPauseReturnSource } from './infrastructure/gateways/family-
 import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'
 import { DrizzleFamilyFundingFactsReader } from './infrastructure/persistence/drizzle/family-funding-facts.repository'
+import { DrizzleReferralBonusFactsReader } from './infrastructure/persistence/drizzle/referral-bonus-facts.repository'

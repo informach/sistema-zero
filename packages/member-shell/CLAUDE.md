@@ -16,9 +16,12 @@
 - **Estúdio**: `ActivityStudioEditor({source, readOnly, idleText?, onRevision, onConflict})`
   (`components/activity-library/activity-studio-workspace.tsx`) recebe um `ActivityProjectSource`
   (`key`, `load`, `save`); o `ActivityStudioWorkspace` da criança virou um invólucro dele.
-- **Cliente**: `createGuardianDemoApi(base)` (`activity-player-api.tsx`: `open`, `get`,
-  `loadProject`, `saveProject`, `materialUrl`), sobre os mesmos `loadProjectAt`/`saveProjectAt`
-  do player da criança.
+- **Cliente**: `createGuardianDemoApi(base, viewerId)` (`activity-player-api.tsx`: `open`, `get`,
+  `loadProject`, `saveProject`, `material`), sobre os mesmos `loadProjectAt`/`saveProjectAt`
+  do player da criança. Toda chamada leva `x-sz-viewer` (o `parent(write, request)` do BFF recusa
+  sem ele com 403 `VIEWER_CHANGED`, e o `sessionFetch` põe o `x-sz-session`). Por isso o material
+  não é link: `material()` devolve o `Blob` e a tela o BAIXA (`download`); aberto como página da
+  mesma origem, um HTML de autoria sairia da caixa de areia que o BFF põe na resposta.
 - Teste: `tests/guardian-library-routes.test.ts` (bloco "Experimentar como adulto").
 
 ## Bibliotecas do responsável no Família (proposta Família, Etapa 3, 05/12/2026)
@@ -5195,3 +5198,34 @@ Assim a API não manda campos novos para um jogo ou uma página antiga com schem
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas e sessão do documento — revisão Família (05/12/2026)
+
+- O player compartilhado usa `sessionFetch`: salvamento e leitura levam a prova da sessão
+  que abriu o documento. Não trocar por `fetch` global; o proxy Kids recusa os comandos sem ela.
+- As rotas NOVAS de bibliotecas parentais exigem `x-sz-viewer` e a sessão original do documento,
+  comparadas ao responsável autenticado. Esses campos não concedem guarda nem licença.
+- Sugestões usam paginação Core (`limit`/`after`, cursor UTC6 por perfil). Encaminhar a consulta
+  também na rota infantil; no port infantil a consulta é o sexto argumento, depois do body ausente.
+- `useCataloguePage<T, M, C>` compartilha cancelamento/epoch e conserva os itens se a continuação
+  falha. Não descartar uma página vazia com `hasMore`: a varredura pode ter filtrado todos os itens.
+- As provas HTTP com DOM rodam em processos isolados a partir da raiz, para não herdar o preload
+  de outro app nem misturar mocks de navegação. Backend controlado não representa Auth implantado.
+
+
+## Duplas paginadas no BFF (FAM89,05/12/2026)
+
+A lista parental exige viewer e SID do documento e repassa apenas limit/after estritos.
+A folha infantil pairs usa a própria sessão Study e o envelope SharedLearningSessionListSchema;
+home não carrega outro inventário de convites. Não reconstruir fonte/licença a partir do cursor
+nem usar o primeiro catálogo como lookup para join.
+
+## BFF do Mural da família (FAM-90, 05/12/2026)
+
+`routes/family-showcase.ts`, exposta por `createHubRoutes().hubFamilyShowcase`, recebe
+somente sessão própria regular com viewer e SID originais do documento. Recusa contextos
+Kids/perfil/suporte antes do Gateway; valida query fechada e repetição de parâmetros; mantém
+sinal e `private, no-store` nos resultados. `FAMILY_SHOWCASE_CHANGED` é distinto de outage.
+O client tem leitura SSR sem refresh e leitura BFF com sinal; a autoridade/roster atuais
+continuam no Hub/Auth, nunca no cursor ou nos headers de interface.

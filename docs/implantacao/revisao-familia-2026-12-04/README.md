@@ -1,30 +1,43 @@
-# Revisão completa da implementação da proposta Família
+# Revisão da implementação da proposta Família
 
-**Em andamento. Não é aceite de publicação, migração ou produção.**
-
-Pedido da direção em 04/12/2026: revisar e corrigir tudo que entrou na staging referente à nova
-proposta. A revisão cobre implementação, integração, autorização, dados, operação e experiência;
-não transforma módulos futuros não iniciados em entregas concluídas.
+**Correções compostas e provas focais verdes. O CI global e a implantação finais ainda estão pendentes.**
+A revisão cobre o código recebido na staging e seus consumidores. Não é declaração de que toda a
+proposta comercial, os conteúdos e as fases futuras já estejam implementados ou liberados para venda.
 
 ## Fonte e composição
 
-- Fonte de produto: `C:/Users/tocha/Downloads/Sistema_Zero_Familia_Proposta_Completa.pdf`, 76 páginas.
-- SHA-256 do PDF: `a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf`.
-- Fonte editável versionada: [proposta consolidada](../../propostas/sistema-zero-familia-2026-12-03/index.html).
-- Complemento: [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
-- Snapshot remoto inicial: `f8d3b9bbbfcf95ad07797cb9fb294f28a1187986`.
-- Snapshot local adicional da Jornada: `26aaf211f`, oito commits ainda sem publicação no início
-  da revisão. Sua leitura não autoriza publicar os contratos de banco juntos ou antecipar o
-  estágio seguinte. Consultar [recebimento da Jornada](../escola/recebimento-coordenacao-2026-12-04.md).
-- Worktree da revisão: `D:/sz-familia-proposta-review-20261204`, branch
-  `review/familia-proposta-completa-20261204`. Nenhuma edição na worktree das outras frentes.
+- Proposta: Sistema_Zero_Familia_Proposta_Completa.pdf,76 páginas, fornecida pela direção.
+- SHA256: `a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf`.
+- [Fonte editável](../../propostas/sistema-zero-familia-2026-12-03/index.html) e
+  [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
+- Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
+  282ce5475, incluindo as bibliotecas parentais9eca4a796 e as Atividades Kids.
+- Correções publicadas em staging até 5c68fae3a; b0da0a686 registra a reserva da FAM-90.
+  Candidato integrado local f8d78dc4d inclui paginação/deduplicação do Mural, o teste fiscal
+  1398f68e6 e os ajustes finais de vida SSR. Aguarda publicação e CI; Git não é deploy.
+- Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
+  em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
+  mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
 
-O inventário considera as alterações da nova proposta e os consumidores que elas atingem,
-inclusive módulos comuns preexistentes. Renomeações, arquivos gerados e melhorias alheias não
-são confundidos com funcionalidades de produto entregues. Novos avanços remotos serão
-registrados e conferidos antes da integração final.
+A direção autorizou continuar incorporando os lotes remotos enquanto a outra sessão publica.
+Recebimento, correção, qualificação, deploy e aceite comercial permanecem estados distintos.
 
-## Critérios e andamento
+## Correções qualificadas no código recebido
+
+| Área | Resultado |
+| --- | --- |
+| Identidade e privacidade | Nome privado separado do apelido público; autoridade atual do responsável/equipe; revogação, suspensão e prazo original conferidos; Mural familiar não expõe rascunhos. |
+| Acesso e aprendizagem | Fonte positiva, contexto e continuidade30/90 conservados; retirada de segurança serializa com execução; falha de dependência não concede acesso nem vira inventário vazio. |
+| Financeiro | Base única por família, créditos/consentimentos, extras/calendário, saída anual, recuperação e conciliação manual corrigidos; recibos imutáveis, comandos originais e pagamentos incertos preservados. |
+| Bônus e Fiscal | Conciliação única por componente, valores líquidos factuais, DPS assinada durável e ajuste explícito de substituição; nenhum valor monetário vem do navegador. |
+| Bibliotecas e duplas | Acervo dinâmico, guias e sugestões; páginas completas sem prefixos24/50/200; cursores UTC6 por sujeito/finalidade; sessão do documento e respostas tardias isoladas em Família/Kids. |
+| Experiência | Retomada fiel ao progresso, estados de erro explícitos, variante confirmada antes de começar, validação pendente sem falsa conclusão; identidade visual mantida em computador/tablet/celular. |
+
+O [registro de achados](achados.md) contém causa, reprodução, correção e limites de cada bloco.
+A [revisão anterior do Admin](../admin-melhoria/revisao-2026-12-04.md) foi preservada; seus resultados
+só são reabertos quando há regressão. Não se soma toda repetição de teste como cobertura única.
+
+## Correspondência com a proposta
 
 | ID da proposta | Regra principal | Página | Revisão |
 | --- | --- | --- | --- |
@@ -36,61 +49,88 @@ registrados e conferidos antes da integração final.
 | D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Separação comercial preservada; oficinas completas não recebem aceite nesta revisão |
 | D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Avulso preservado; duplicidade e crédito corrigidos, migração produtiva ainda pendente |
 | D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Player/editorial parciais; fontes e segurança corrigidas, variantes não suportadas sem aceite |
-| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | FAM-18 qualificada e FAM-27 Admin paginado; experiência parental de guias/demonstração ainda incompleta |
+| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | Catálogo/guia/sugestão parentais e Para fazer Kids recebidos; paginação, isolamento e duplas corrigidos 75–89; demonstração adulta parcial |
 | D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Autoridade atual e guardas qualificadas; gestão financeira pelo segundo adulto ainda parcial |
 | D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | FAM-01/02 corrigidas; nomes privados e moderação qualificados |
-| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | FAM-05 corrigida; fonte Auth/Hub reais e recusa de prazo qualificados |
+| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | Fonte Auth/Hub e prazo qualificados; FAM-90 remove corte48/96 com páginas, dedup SQL e vida SSR, pendente dos gates finais |
 | D13 | Apps separados; Jornada e motores comuns; direitos individuais | 6–8, 65–66 | Separação preservada; Jornada compartilhada parcial e Escola sem aceite |
 | D14 | Login adulto e aparelho infantil; entrega segura entre os apps | 16, 63, 65 | Entrega de aparelho servidor/UI13/49; Auth/Study continuam autoridade |
 | D15 | Família sucede comunidade adulta e área parental sem perda | 19–21, 62–63 | Renomeação/ponte preservadas; migração/corte produtivos dos avulsos ainda sem aceite |
-| D16 | Domínio, recuperação, arquivos e redirecionamentos seguros | 62–63 | Qualificação operacional pendente |
+| D16 | Domínio, recuperação, arquivos e redirecionamentos seguros | 62–63 | R2 real, preflight e chave Admin/Gateway conferidos; domínio/corte produtivo pendentes |
 | D17 | Dúvidas privadas sem promessa individual; suporte e proteção próprios | 24, 39–40 | Revisão Admin e caminhos atuais preservados; responsáveis nominais e operação pendentes |
 | D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Revisão Admin referenciada; capacidade observada não equivale a aceite da equipe |
 | D19 | Autoria, revisão e continuidade da equipe | 54–56 | Autoria e revisão conferidas no Admin; acordos de equipe/conteúdo fora do aceite de código |
 | D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Correções FAM-11/12/13/15/16/19/21/22/25 qualificadas; recorrência zero parcial |
-| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/âncora/retorno FAM-24 corrigidos; saída anual sob revisão33–40/41 |
+| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/saída e recuperação corrigidos24/33–74; provedores e abertura mantêm gates próprios |
 | D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 corrigidas; início atômico e30/90 por fonte qualificados |
-| D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola não iniciada |
+| D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola sem aceite; trabalho local não publicado preservado |
 | D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Avulsos e filtros conferidos na revisão Admin; migração real ainda não executada |
 | D25 | Bolsas próprias preservadas como expansão, sem simular cobrança | 17, 70 | Bolsa independente preservada; não convertida em compra, débito ou bônus |
 | D26 | Abertura depende de evidências, sem eficácia ou receita presumidas | 64–71 | Sem aceite de abertura |
 
-## Método de correção e validação
+## Provas e limites
 
-1. Conferir requisito, código e consumidores; separar defeito reproduzível de módulo não iniciado.
-2. Registrar causa, efeito observável, severidade e escopo do achado. Os R01–R17 e C01–C13 da
-   [revisão do Admin](../admin-melhoria/revisao-2026-12-04.md) só são reabertos se houver regressão.
-3. Reproduzir cada defeito antes de alterar; corrigir no domínio dono e testar a regressão e os
-   consumidores afetados, sem afrouxar autorização ou afirmar integração por um dublê.
-4. Rodar testes focados em série e usar os gates do repositório para tipos, SQL e navegador.
-   Manter a identidade visual de cada espaço e exercitar os fluxos críticos suportados.
-5. Fazer revisão independente das correções, incorporar avanços remotos e qualificar a composição
-   final. Preservar a ordem das migrations e a execução saudável do CI/deploy.
-6. Entregar os achados corrigidos e suas provas, os limites reais e a matriz atualizada. Não declarar
-   pronta a proposta completa, Escola ou Jornada enquanto seus aceites estiverem abertos.
+| Prova | Resultado observado | Limite |
+| --- | --- | --- |
+| Funnel composto |109 testes/920 verificações | PostgreSQL descartável; inclui fonte Auth/Gateway real, com fornecedores financeiros controlados. |
+| Referrals completo |71/433 | Ledger e consumers reais em bancos próprios; sem movimentação financeira externa. |
+| Fiscal |88/247 aplicação/HTTP/assinatura e16/75PG | XML e persistência qualificados; não houve emissão/cancelamento real. |
+| Leituras/sugestões Members |20/297 na composição75–81 | Auth controlado nessa bateria;201 sugestões e51tentativas reais. |
+| Guardas/duplas89 |22/114 em quatro arquivos, mais9/47Study | Mesma TX/prazo e páginas51; o teste preenchido usa a fonte Auth controlada. |
+| Auth/Gateway/Members nativos |6/33, incluídos no grupo anterior | Dois GUIDs, login/SID/JWT/guarda reais; password hasher e contas/grants de teste. Não cobre Study infantil/R2/compra. |
+| Família e Kids89 |17/94 e50/180 | Componentes reais; transporte e parte do router controlados; wrappers não são casos internos extras. |
+| BFF e contrato/política89 |17/62 e3/16 | Borda/cursores/política reais; fontes upstream identificadas como dublês. |
+| R2 real na staging | PUT200; troca de bytes400/BadDigest; limpezaHEAD404; preflight204 | Um objeto sintético no bucket testes-privado; não é autoria completa pela interface ou teste de200 MB. |
 
-Sem produção, cobrança, envio real de mensagens ou consulta a dados de clientes nesta revisão.
-Dados sintéticos e bancos locais descartáveis não representam aceite de fornecedores externos.
+[Protocolo R2 e fonte oficial](protocolo-r2.md),
+[evidência R2](evidencias/r2-protocolo-2026-12-05.json) e
+[coerência da chave Admin/Gateway](evidencias/admin-gateway-chave-2026-12-05.json).
+Não foi necessário alterar CORS, variável ou bucket de produção. O objeto temporário foi removido.
 
-Composição adicional recebida: remoto `f442cc3a4`, com primeira mensalidade reduzida pelo crédito
-e autorização do titular do outro adulto; merge `ab0288852`. Migrations Funnel0033/0034 preservadas.
-CI do snapshot096: nove jobs SQL e cinco de tipos verdes; CI global encontrou um teste antigo
-de identidade pública que ainda esperava o nome privado. Ajustado para o contrato de apelido
-(sem fonte Auth, `nickname: null`), com regressão própria verde. Deploy não foi aprovado por esse run.
+As capturas do catálogo/guia das bibliotecas em 390/768 px e do checkout em 768 px foram inspecionadas.
+O navegador automatizado verifica cinco larguras com CSS/fontes reais e transporte controlado.
+O script das duplas alcançou 51 itens por cliques nas rodadas de interfaces b65552664 e 6ea991d13.
+Nenhuma dessas provas substitui um tablet físico ou o aceite pedagógico do conteúdo.
 
-A matriz descreve o trecho efetivamente recebido e seus limites; não é aceite integral da oferta.
-Aceite das regras na primeira participação implementado e qualificado (FAM-26); navegador no CI. Conteúdo
-vendável, integrações de fornecedores, dispositivos físicos, domínio e revisões humanas mantêm
-gates próprios. Os achados corrigidos e os ainda abertos estão no relatório adjacente.
+## Verificações remotas
 
+- Composição 6ea991d13: SQL 47479814830, **onze grupos verdes**; interfaces 47479814781,
+  **dois jobs verdes**; tipos 47479814884, **cinco grupos verdes**. O CI global 47479814812
+  passou nos quatro grupos de tipos, mas falhou na expectativa antiga das permissões do
+  Payments no teste do Gateway. Correção local qualificada; nova rodada e deploy pendentes.
+- Base 5c68fae3a: tipos 47485685387 e interfaces 47485685418 **verdes**; os dezesseis outros
+  jobs do global passaram, mas ci 47485685375 falhou na fixture antiga do worker fiscal.
+  Corrigida em 1398f68e6, pacote fiscal 166/519 verde com 18 skips PG; não se declara CI completo.
+- Tipos325d9e252:47474470324, **cinco grupos verdes**, antes do delta89.
+- SQL67d:47470792469, **onze grupos verdes**; interfaces47470792396, **dois jobs verdes**.
+- Imagem/migração Auth 47470792552 e diagnóstico SSH47470792532: **verdes**.
+- CI67d47470792507: falhou por inferência na fixture87; restante obsoleto cancelado depois de
+  typecheck-3 e ci obrigatório reprovarem. Corrigido eme62bfb641; UI9/70 e tipos focados exit0.
+  Não se apresenta essa execução como CI global aprovado.
+- O fechamento exige CI global completo, seguido de deploy e leitura dos SHAs/saúde efetivos.
+  Push da branch de revisão não implanta o Railway.
 
-Recebimentos adicionais desta rodada:683d308ab(mensalidade de extras),b01a21f5f(Conta/retirada) e
-1a2fbc8ee(duas páginas de oferta) preservados na composição. As páginas novas estão404 por padrão
-via FAMILY_COMMERCE_ENABLED. O destino /conta/assinar ainda não existe no app Família: a abertura
-das portas permanece BLOQUEADA até a entrega/aceite do checkout e das condições financeiras;
-prova visual das páginas sem navegar o destino não é aceite de compra. Não desativar essa cerca
-para demonstrar uma venda. A variável só pode ser habilitada no roteiro de abertura qualificado.
+Os dados detalhados, snapshots e limites estão em
+[evidencias/composicao-2026-12-05.json](evidencias/composicao-2026-12-05.json).
 
-FAM40 integrada43fcbd730(execução financeira única), FAM41 integrada29268beb0(indicadores de caixa),
-FAM43/44/45 integradas7ff1a5ab8+d2b76deea(autoridade/lista/estado na Conta). Não foi feito PUT Efí,
-cobrança ou estorno real. Detalhes e limitações ficam em achados.md.
+## Implantação e critérios de abertura
+
+O [roteiro financeiro](implantacao-financeira.md) exige Payments antes do Fiscal e retirada do
+writer Fiscal antigo antes de iniciar o novo. As contagens lidas na staging eram0, sem claims,
+reservas, entregas ou outbox fiscal PENDING/DEAD; são fotografia pontual e precisam de nova
+conferência na janela de troca. Não houve parada/deploy por essas leituras.
+
+A assinatura familiar permanece fechada por FAMILY_COMMERCE_ENABLED. Esta revisão não emitiu
+cobrança, devolução, nota fiscal, e-mail ou mensagem real, nem alterou produção. O teste externo
+R2 foi limitado a um arquivo sintético privado no bucket de testes, com limpeza confirmada.
+
+Continuam com critérios próprios, sem serem ocultados como defeitos resolvidos: Jornada/Escola
+não publicadas, adapters ainda ausentes do player de bibliotecas, conteúdo vendável/revisão
+humana, oficinas completas e vagas, meios de devolução ainda não implementados, migração dos
+avulsos/contratos em produção, domínio/redirecionamentos, tablet físico e responsáveis nominais
+pelas filas. Custo observado sem medição de Pensa/Mural não equivale a custo total. A direção
+precisa qualificar conteúdo, operação e condições comerciais antes de abrir a oferta.
+
+O [histórico preservado](historico-da-revisao.md) mantém as composições anteriores sem misturá-las
+com o estado atual. O repasse entre frentes permanece em
+[coordenacao-frentes.md](../fase-1/coordenacao-frentes.md).

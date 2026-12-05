@@ -24,7 +24,7 @@ const EXIT_STATE: Record<
   FamilyEarlyExitView['state'],
   { label: string; variant: 'success' | 'muted' | 'warning' }
 > = {
-  requested: { label: 'Encerrando', variant: 'warning' },
+  requested: { label: 'Pedido registrado · aguardando confirmação', variant: 'warning' },
   refunding: { label: 'Devolução em andamento', variant: 'warning' },
   completed: { label: 'Encerrada e devolvida', variant: 'success' },
   not_active: { label: 'Nada vigente para encerrar', variant: 'muted' },
@@ -63,18 +63,30 @@ export function EarlyExitPanel({ familyId, canWrite }: { familyId: string; canWr
     setState({ kind: 'loading' })
     apiGet<unknown>(`/api/familias/${familyId}/saidas`, { signal: controller.signal })
       // Valores e estados de devolução: resposta fora do contrato vira erro, nunca tela inventada.
-      .then((body) => setState({ kind: 'ready', data: FamilyEarlyExitOverviewSchema.parse(body) }))
+      .then((body) => {
+        const data = FamilyEarlyExitOverviewSchema.parse(body)
+        if (!controller.signal.aborted) setState({ kind: 'ready', data })
+      })
       .catch(() => {
         if (!controller.signal.aborted) setState({ kind: 'error' })
       })
     return () => controller.abort()
   }, [familyId, tick])
+  const pending =
+    state.kind === 'ready' &&
+    state.data.exits.some((exit) => exit.state === 'requested' || exit.state === 'refunding')
+  useEffect(() => {
+    if (!pending) return
+    const timer = setTimeout(() => setTick((value) => value + 1), 15000)
+    return () => clearTimeout(timer)
+  }, [pending])
   const reload = () => setTick((value) => value + 1)
 
   async function resume(operationId: string) {
     setResuming(operationId)
     try {
       await apiSend('/api/familias/saidas/retomar', 'POST', { operationId })
+      toast.message('Retomada registrada. A confirmação será atualizada nesta página.')
       reload()
     } catch (error) {
       toast.error((error as ApiError).message ?? 'A saída não foi retomada. Tente de novo.')
@@ -88,9 +100,9 @@ export function EarlyExitPanel({ familyId, canWrite }: { familyId: string; canWr
       <div className="space-y-1">
         <h2 className="font-display text-xl font-bold">Saída antecipada do plano de 12 meses</h2>
         <p className="text-[15px] text-muted-foreground">
-          Encerra na hora e devolve a parte não usada de cada componente, pelo valor pago em
-          dinheiro. Encerrar o plano encerra também as crianças extras ligadas a ele; encerrar uma
-          criança extra não mexe no plano.
+          Registra a data da saída e acompanha a confirmação do encerramento e da devolução da parte
+          não usada de cada componente, pelo valor pago em dinheiro. Encerrar o plano encerra também
+          as crianças extras ligadas a ele; encerrar uma criança extra não mexe no plano.
         </p>
       </div>
       {state.kind === 'loading' ? (
@@ -139,6 +151,7 @@ export function EarlyExitPanel({ familyId, canWrite }: { familyId: string; canWr
           {state.data.exits.length > 0 ? (
             <div className="space-y-3">
               <h3 className="font-semibold">Saídas pedidas</h3>
+              <p className="text-sm text-muted-foreground">Até 200 pedidos mais recentes.</p>
               <ul className="space-y-3">
                 {state.data.exits.map((exit) => (
                   <li
@@ -245,8 +258,8 @@ function ConfirmExit({
       title={`Encerrar ${ROLE_LABELS[candidate.role].toLowerCase()} agora`}
       description={
         candidate.role === 'base'
-          ? 'O plano e as crianças extras ligadas a ele terminam agora. Cada um devolve a sua parte.'
-          : 'Só esta criança extra termina agora. O plano continua.'
+          ? 'A data da saída será registrada agora para o plano e as crianças extras ligadas a ele. A confirmação do encerramento e das devoluções será acompanhada nesta página.'
+          : 'A saída desta criança extra será registrada agora. O plano continua. Aguarde a confirmação nesta página.'
       }
       footer={
         <>

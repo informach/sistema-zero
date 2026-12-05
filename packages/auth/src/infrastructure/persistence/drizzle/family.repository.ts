@@ -1,3 +1,4 @@
+import { InstantSchema } from '@sistemazero/core/contracts'
 import {
   type FamilyAccount,
   FamilyAccountSchema,
@@ -17,14 +18,16 @@ import {
 } from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
   GuardianRevocationCommand,
   GuardianRevocationResult,
+  InitialFamilyPreparation,
   VerifiedParentSession,
 } from '../../../domain/ports/family-repository.port'
-import { activeAccountPredicate } from './account-deletion-state'
+import { activeAccountPredicate, lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
@@ -35,6 +38,7 @@ import {
   readForCurrentParent,
   withCurrentParentCommand,
 } from './parent-session-state'
+import { readCurrentRegularSession } from './regular-session-state'
 import {
   auditLogs,
   familyAccounts,
@@ -45,8 +49,38 @@ import {
   profiles,
   users,
 } from './schema'
+import { isSqlWindowFailure } from './sql-window-failure'
 
 type ReadDb = Pick<Database, 'select'>
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** A mesma inserção usada na criação geral; nenhuma criança/compra/guarda é inventada. */
+async function insertPrincipalFamily(
+  tx: Transaction,
+  userId: string,
+  familyId: string,
+  now: Date,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  const family = FamilyAccountAggregate.create(familyId, userId, now).toSnapshot()
+  await beforeSql()
+  await tx.insert(familyAccounts).values({
+    id: family.id,
+    state: family.state,
+    principalUserId: userId,
+    version: family.version,
+    createdAt: now,
+    updatedAt: now,
+  })
+  await beforeSql()
+  await tx.insert(familyMembers).values({
+    familyId: family.id,
+    userId,
+    permissions: ['manage_family', 'manage_billing'],
+    startsAt: now,
+  })
+  return family
+}
 
 function familyView(row: typeof familyAccounts.$inferSelect): FamilyAccount {
   return FamilyAccountSchema.parse({
@@ -322,25 +356,147 @@ export class DrizzleFamilyRepository implements FamilyRepository {
             limitUntil(member.endsAt)
             return familyView(existing)
           }
-          const family = FamilyAccountAggregate.create(familyId, userId, now).toSnapshot()
-          await tx.insert(familyAccounts).values({
-            id: family.id,
-            state: family.state,
-            principalUserId: userId,
-            version: family.version,
-            createdAt: now,
-            updatedAt: now,
-          })
-          await tx.insert(familyMembers).values({
-            familyId: family.id,
-            userId,
-            permissions: ['manage_family', 'manage_billing'],
-            startsAt: now,
-          })
-          return family
+          return insertPrincipalFamily(tx, userId, familyId, now)
         },
       )
     })
+  }
+
+  async prepareInitialForPrincipal(
+    actor: VerifiedActor,
+    requestId: string,
+    sessionExpiresAt: string,
+  ): Promise<InitialFamilyPreparation> {
+    if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
+      throw new UnauthorizedError('Use a sessão regular da própria conta.')
+    const startedMono = performance.now(),
+      started = this.clock().getTime()
+    const expiration = InstantSchema.safeParse(sessionExpiresAt)
+    if (!expiration.success || Date.parse(expiration.data) <= started)
+      throw new UnauthorizedError('Entre novamente na sua conta.')
+    let deadline = Math.min(started + 2000, Date.parse(expiration.data)),
+      last = started,
+      lastMono = startedMono,
+      closed = false
+    const assertCurrent = () => {
+      const at = this.clock().getTime(),
+        mono = performance.now()
+      if (
+        closed ||
+        !Number.isFinite(startedMono) ||
+        !Number.isFinite(started) ||
+        !Number.isFinite(at) ||
+        !Number.isFinite(mono) ||
+        at < last ||
+        mono < lastMono ||
+        at >= deadline ||
+        mono - startedMono >= deadline - started
+      ) {
+        closed = true
+        throw new FamilyAuthorityUnavailableError()
+      }
+      last = at
+      lastMono = mono
+      return at
+    }
+    assertCurrent()
+    try {
+      const result = await this.db.transaction(async (tx) => {
+        const budget = async () => {
+          const at = assertCurrent(),
+            ms = Math.max(
+              1,
+              Math.floor(Math.min(deadline - at, deadline - started - (lastMono - startedMono))),
+            )
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${ms}ms`},true),set_config('lock_timeout',${`${ms}ms`},true)`,
+          )
+          assertCurrent()
+        }
+        await budget()
+        if (!(await lockActiveAccounts(tx, [actor.actorId])))
+          throw new UnauthorizedError('Entre novamente na sua conta.')
+        await budget()
+        const prepared = await withCurrentParentCommand<InitialFamilyPreparation>(
+          tx,
+          actor.actorId,
+          actor.sessionId,
+          this.clock,
+          false,
+          async ({ now, limitUntil }) => {
+            await budget()
+            const session = await readCurrentRegularSession(
+              tx,
+              { actor: { userId: actor.actorId, sessionId: actor.sessionId } },
+              now,
+            )
+            if (!session) throw new UnauthorizedError('Use a sessão regular atual da sua conta.')
+            deadline = Math.min(deadline, session.expiresAt.getTime())
+            await budget()
+            const memberships = await tx
+              .select({
+                family: familyAccounts,
+                permissions: familyMembers.permissions,
+                endsAt: familyMembers.endsAt,
+              })
+              .from(familyMembers)
+              .innerJoin(familyAccounts, eq(familyAccounts.id, familyMembers.familyId))
+              .where(
+                and(
+                  eq(familyMembers.userId, actor.actorId),
+                  inArray(familyAccounts.state, ['active', 'recovery_pending']),
+                  lte(familyMembers.startsAt, now),
+                  or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
+                ),
+              )
+              .orderBy(asc(familyAccounts.id))
+              .limit(2)
+              .for('update')
+            await budget()
+            if (memberships.length) {
+              const member = memberships[0]
+              if (
+                memberships.length !== 1 ||
+                !member ||
+                member.family.state !== 'active' ||
+                member.family.principalUserId !== actor.actorId ||
+                !member.permissions.includes('manage_family') ||
+                !member.permissions.includes('manage_billing')
+              )
+                return { outcome: 'conflict' }
+              limitUntil(member.endsAt)
+              if (member.endsAt) deadline = Math.min(deadline, member.endsAt.getTime())
+              assertCurrent()
+              return { outcome: 'existing', family: familyView(member.family) }
+            }
+            await budget()
+            await tx.execute(
+              sql`select pg_advisory_xact_lock(hashtextextended(${`family:${requestId}`},0))`,
+            )
+            await budget()
+            const [collision] = await tx
+              .select({ id: familyAccounts.id })
+              .from(familyAccounts)
+              .where(eq(familyAccounts.id, requestId))
+              .for('update')
+            if (collision) return { outcome: 'conflict' }
+            await budget()
+            const family = await insertPrincipalFamily(tx, actor.actorId, requestId, now, budget)
+            assertCurrent()
+            return { outcome: 'created', family }
+          },
+        )
+        await budget()
+        await tx.execute(sql`set constraints all immediate`)
+        await budget()
+        return prepared
+      })
+      assertCurrent()
+      return result
+    } catch (error) {
+      if (isSqlWindowFailure(error)) throw new FamilyAuthorityUnavailableError()
+      throw error
+    }
   }
 
   async listForUser(actor: VerifiedActor, now: Date, page: FamilyPageRequest): Promise<FamilyPage> {

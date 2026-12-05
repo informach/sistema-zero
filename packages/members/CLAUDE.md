@@ -5416,3 +5416,35 @@ Guia: `docs/implantacao/fase-1/bolsas.md`. Módulo próprio: `domain/scholarship
   `tests/scholarship-family-directory-contract.test.ts` (rota real do Auth).
 - `tests/db/journal-historical-lineage.test.ts` deriva a cadeia pendente do journal: migration nova
   não quebra mais essa prova.
+
+
+## Complemento da revisão das sugestões — FAM76/77/78/81 (05/12/2026)
+
+Leituras parentais conservam o JWT e o orçamento originais até a guarda final, na mesma transação
+RR. Writers verificam constraints diferidas antes dessa guarda; uma recusa final reverte também
+sugestão e ledger. Listas de sugestões são paginadas20 por padrão, cursor `(created_at,id)` UTC6
+vinculado ao perfil; não retornar um prefixo de200 como se fosse a lista inteira. A continuação
+acompanha a varredura bruta, mesmo com página filtrada vazia. Progresso e última tentativa são
+consultados por atividade da página, sem o prefixo global de50 tentativas. Sem nova DDL além da0254
+já recebida. As provas SQL usam Auth controlado e não constituem integração Auth implantada.
+
+
+## Duplas: leitura parental e prova real da fonte (FAM88,05/12/2026)
+
+`SharedLearningService.listForGuardian` recebe a expiração original do Gateway e cria a capacidade
+`read_progress` antes do RPC Auth. Sessões, participantes e títulos são lidos na mesma RR por
+`inGuardianRead`, com Tx/beforeSql repassados, incluindo a verificação após TX. Não descartar
+validUntil nem usar o executor global na projeção. O probe `tests/integration/activity-guardian-auth-postgres.test.ts`
+usa dois GUIDs e Auth/Login/JWT/Gateway/Members reais (password hasher sintético do helper),
+com concessões explícitas e sem R2, pagamento ou Study infantil. Ele usa só as variáveis
+ACCESS_RIGHTS_TEST_DATABASE_URL/ACCESS_RIGHTS_TEST_REQUIRED já existentes e integra os gates SQL.
+O limite50 da lista de duplas está em correção FAM89; não tratá-lo como quota do produto.
+
+
+## Duplas paginadas (FAM89,05/12/2026)
+
+Os readers sharedSessionsForProfile/sharedSessionsOf devolvem páginas limitadas20+sentinela,
+com UTC6 direto do SQL e desempate porID. Finalidade e perfil são conferidos antes da leitura.
+Pai mantém todo histórico; criança conserva filtro de participação atual. Não repor o prefixo50
+nem hidratar por executor global: mesmaTX/beforeSql/cap original88. Home não transmite outro
+array cru de duplas; mine é a lista própria. As provas51 são criadas pelaAPI em banco GUID.

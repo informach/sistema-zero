@@ -24,7 +24,9 @@ mock.module(
     ActivityStudioPlayStage: () => <p data-testid="palco">jogo</p>,
   }),
 )
-const { DemoClient } = await import('../src/components/familia/learn/libraries/demo-client')
+const { DemoClient, materialFileName } = await import(
+  '../src/components/familia/learn/libraries/demo-client'
+)
 
 const THEO = { id: '11111111-aaaa-4111-8111-111111111111', name: 'Theo' }
 const LIBRARY = '33333333-aaaa-4333-8333-333333333333'
@@ -107,7 +109,7 @@ const demo = (revisionCurrent = true) => ({
 })
 
 const originalFetch = globalThis.fetch
-type Call = { path: string; method: string; body: unknown }
+type Call = { path: string; method: string; body: unknown; viewer: string | null }
 let calls: Call[] = []
 function install(respond: (call: Call) => Response) {
   calls = []
@@ -117,6 +119,7 @@ function install(respond: (call: Call) => Response) {
         path: String(input),
         method: init?.method ?? 'GET',
         body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
+        viewer: new Headers(init?.headers).get('x-sz-viewer'),
       }
       calls.push(call)
       return respond(call)
@@ -129,7 +132,9 @@ afterEach(() => {
 })
 
 const base = `/api/familia/children/${THEO.id}/bibliotecas`
+const VIEWER = 'dddddddd-aaaa-4ddd-8ddd-dddddddddddd'
 const props = {
+  viewerId: VIEWER,
   child: THEO,
   revisionId: REVISION,
   variantId: null,
@@ -146,13 +151,14 @@ describe('a tela de experimentar como adulto', () => {
       path: `${base}/demonstracoes`,
       method: 'POST',
       body: { operationId: expect.any(String), revisionId: REVISION, variantId: null },
+      viewer: VIEWER,
     })
     expect(screen.getByTestId('editor').textContent).toBe(
       `${DEMO}:${BUILD} · O que você fizer fica salvo na sua conta enquanto trabalha.`,
     )
-    expect(
-      screen.getByRole('link', { name: 'Ver as instruções desta etapa' }).getAttribute('href'),
-    ).toBe(`${base}/demonstracoes/${DEMO}/materiais/doc-1`)
+    // O material pede o cabeçalho da conta: não há link direto para ele.
+    expect(screen.queryByRole('link', { name: /instruções/ }) === null).toBe(true)
+    expect(screen.getByRole('button', { name: 'Baixar as instruções desta etapa' })).toBeTruthy()
     for (const name of [/Verificar/, /Concluir/, /Enviar/])
       expect(screen.queryByRole('button', { name }) === null).toBe(true)
 
@@ -172,7 +178,10 @@ describe('a tela de experimentar como adulto', () => {
     fireEvent.click(screen.getByRole('button', { name: '2. Jogar' }))
     expect(await screen.findByText(/salve uma mudança para poder jogar/)).toBeTruthy()
     expect(
-      calls.some((call) => call.path === `${base}/demonstracoes/${DEMO}/projetos/${BUILD}`),
+      calls.some(
+        (call) =>
+          call.path === `${base}/demonstracoes/${DEMO}/projetos/${BUILD}` && call.viewer === VIEWER,
+      ),
     ).toBe(true)
     expect(screen.queryByTestId('palco') === null).toBe(true)
   })
@@ -189,5 +198,53 @@ describe('a tela de experimentar como adulto', () => {
     install(() => Response.json(demo()))
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
     expect(await screen.findByRole('heading', { name: 'Jogo de treino' })).toBeTruthy()
+  })
+
+  test('as instruções vêm com a conta da página e são baixadas, nunca abertas como página', async () => {
+    install((call) =>
+      call.path.includes('/materiais/')
+        ? new Response('<p>Passo a passo</p>', { headers: { 'content-type': 'text/html' } })
+        : Response.json(demo()),
+    )
+    const created: Blob[] = []
+    const clicked: { href: string; download: string }[] = []
+    const createObjectURL = URL.createObjectURL
+    const revokeObjectURL = URL.revokeObjectURL
+    const click = HTMLAnchorElement.prototype.click
+    URL.createObjectURL = (blob: Blob) => {
+      created.push(blob)
+      return 'blob:instrucoes'
+    }
+    URL.revokeObjectURL = () => {}
+    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+      clicked.push({ href: this.getAttribute('href') ?? '', download: this.download })
+    }
+    try {
+      render(<DemoClient {...props} />)
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Baixar as instruções desta etapa' }),
+      )
+      await screen.findByRole('button', { name: 'Baixar as instruções desta etapa' })
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      const material = calls.find((call) => call.path.includes('/materiais/'))
+      expect(material).toEqual({
+        path: `${base}/demonstracoes/${DEMO}/materiais/doc-1`,
+        method: 'GET',
+        body: null,
+        viewer: VIEWER,
+      })
+      expect(created).toHaveLength(1)
+      expect(clicked).toEqual([{ href: 'blob:instrucoes', download: 'construir.html' }])
+    } finally {
+      URL.createObjectURL = createObjectURL
+      URL.revokeObjectURL = revokeObjectURL
+      HTMLAnchorElement.prototype.click = click
+    }
+  })
+
+  test('nome do arquivo baixado: título sem acento e extensão do tipo', () => {
+    expect(materialFileName('Construir a régua', 'application/pdf')).toBe('construir-a-regua.pdf')
+    expect(materialFileName('Ação!', 'text/html; charset=utf-8')).toBe('acao.html')
+    expect(materialFileName('***', 'application/octet-stream')).toBe('instrucoes')
   })
 })

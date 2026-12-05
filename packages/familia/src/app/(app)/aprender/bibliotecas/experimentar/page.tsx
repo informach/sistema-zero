@@ -26,6 +26,7 @@ export default async function ExperimentarPage({
 }) {
   const session = await getSession()
   const parent = canViewParentArea(session)
+  const viewerId = session?.id ?? null
   const directory = parent ? await readParentLearnerDirectory().catch(() => null) : null
   const query = await searchParams
   const children =
@@ -52,7 +53,7 @@ export default async function ExperimentarPage({
         back={{ href: back, label: 'Bibliotecas de atividades' }}
       />
       <PageBody>
-        {!parent ? (
+        {!parent || !viewerId ? (
           <section role="status" className="sz-card flex flex-col gap-2 p-6">
             <p>As bibliotecas de atividades são acompanhadas pela conta do próprio responsável.</p>
           </section>
@@ -72,7 +73,8 @@ export default async function ExperimentarPage({
           </section>
         ) : (
           <DemoClient
-            key={`${child.id}:${revisionId}:${variantId ?? ''}`}
+            key={`${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`}
+            viewerId={viewerId}
             child={child}
             revisionId={revisionId}
             variantId={variantId}

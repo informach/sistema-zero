@@ -50,6 +50,13 @@ function pairOf(value: string | undefined) {
   return ids
 }
 
+function sharedPageQuery(request: Request) {
+  const params = new URL(request.url).searchParams
+  for (const key of params.keys())
+    if (params.getAll(key).length !== 1) throw new ValidationError('Página inválida.')
+  return Object.fromEntries(params)
+}
+
 /**
  * P1-11: player de atividades (criança), dupla (responsável e criança) e execução da Jornada.
  * Identidade só dos cabeçalhos confiáveis da borda; o corpo nunca informa perfil, família,
@@ -203,8 +210,8 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         { params: t.Object({ executionId: Uuid }) },
       )
       // ── Dupla: criança ────────────────────────────────────────────────────────────────
-      .get('/members/shared-learning-sessions/mine', ({ headers }) =>
-        deps.shared.mine(learner(headers)),
+      .get('/members/shared-learning-sessions/mine', ({ headers, request }) =>
+        deps.shared.mine(learner(headers), sharedPageQuery(request)),
       )
       .post(
         '/members/shared-learning-sessions/:sessionId/join',
@@ -261,8 +268,13 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       )
       .get(
         '/members/parents/children/:profileId/shared-learning-sessions',
-        ({ headers, params }) =>
-          deps.shared.listForGuardian(resolveParentActor(headers), params.profileId),
+        ({ headers, params, request }) =>
+          deps.shared.listForGuardian(
+            resolveParentActor(headers),
+            params.profileId,
+            headers['x-auth-session-expires-at'],
+            sharedPageQuery(request),
+          ),
         { params: t.Object({ profileId: Uuid }) },
       )
   )

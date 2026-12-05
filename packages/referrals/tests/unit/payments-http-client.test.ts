@@ -78,31 +78,3 @@ test('ofertas já pagas: manda e-mail, data e o pagamento de fora; recusa respos
     globalThis.fetch = originalFetch
   }
 })
-
-test('pagamento: lê o total das devoluções parciais; ausente é zero, torto recusa', async () => {
-  const originalFetch = globalThis.fetch
-  const view = {
-    id: 'pay-1',
-    status: 'PAID',
-    amountInCents: '372900',
-    paidAt: '2026-12-04T12:00:00.000Z',
-    customer: null,
-    metadata: {},
-    subscriptionId: null,
-  }
-  let response = Response.json({ ...view, partialRefundedAmountInCents: '163291' })
-  globalThis.fetch = (async () => response) as unknown as typeof fetch
-  try {
-    const client = new PaymentsHttpClient({ baseUrl: 'http://payments.test', timeoutMs: 5000 })
-    expect((await client.getPayment('pay-1'))?.partialRefundedInCents).toBe(163_291n)
-    // Payments anterior à devolução parcial: nenhuma existe lá.
-    response = Response.json(view)
-    expect((await client.getPayment('pay-1'))?.partialRefundedInCents).toBe(0n)
-    for (const value of [163291, '-1', '1.5', null]) {
-      response = Response.json({ ...view, partialRefundedAmountInCents: value })
-      await expect(client.getPayment('pay-1')).rejects.toThrow('partialRefundedAmountInCents')
-    }
-  } finally {
-    globalThis.fetch = originalFetch
-  }
-})

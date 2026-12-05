@@ -40,8 +40,7 @@ export function familyEarlyExitGatewayRoutes(input: { funnelInternalToken: strin
       maxBodyBytes: 2048,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
-      // Encerrar no Members e pedir as devoluções no Payments passa dos 15 s de sempre.
-      timeoutMs: 45_000,
+      // Só aceita/rearma a intenção dentro da autoridade atual; o ciclo executa depois.
     })),
   ]
 }

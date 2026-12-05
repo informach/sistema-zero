@@ -1,0 +1,678 @@
+{
+  "status": "em_revisao",
+  "capturedAt": "2026-12-05T04:54:00Z",
+  "reviewHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
+  "receivedStagingHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
+  "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
+  "local": [
+    {
+      "scope": "Referrals full PostgreSQL after official migration composition",
+      "command": "bun --no-env-file run packages/referrals/.tmp/review-db.ts",
+      "tests": 71,
+      "assertions": 433,
+      "passed": true,
+      "boundary": "isolated GUID databases, synthetic financial source; no provider"
+    },
+    {
+      "scope": "Auth initial family real Auth/Gateway/PostgreSQL",
+      "command": "bun --no-env-file test tests/proposta/p1-02-family-initial.test.ts",
+      "tests": 10,
+      "assertions": 39,
+      "passed": true,
+      "boundary": "real local session, login, Gateway and SQL; no customer data"
+    },
+    {
+      "scope": "Current Payments review client via real Auth/Gateway",
+      "command": "bun --no-env-file test tests/integration/family-account-session-postgres.test.ts",
+      "tests": 2,
+      "assertions": 74,
+      "passed": true,
+      "boundary": "real current-authority sources; no ledger/provider in this probe"
+    },
+    {
+      "scope": "Payments readonly recurring lookup PostgreSQL",
+      "command": "bun --no-env-file test tests/db/recurring-amount-lookup.test.ts",
+      "tests": 7,
+      "assertions": 29,
+      "passed": true,
+      "boundary": "real database and HMAC HTTP, synthetic consumer registry; no provider"
+    },
+    {
+      "scope": "Payments review current authority PostgreSQL",
+      "command": "bun --no-env-file test tests/db/recurring-amount-review-current.test.ts",
+      "tests": 6,
+      "assertions": 26,
+      "passed": true,
+      "boundary": "real PostgreSQL, controlled Auth/provider protocol sources"
+    },
+    {
+      "scope": "Checkout and setup composed UI/BFF/SSR",
+      "tests": 39,
+      "assertions": 394,
+      "passed": true,
+      "boundary": "native components, controlled transport; not full Next app/provider"
+    },
+    {
+      "scope": "Payments partial/refund/current review focused",
+      "tests": 34,
+      "assertions": 129,
+      "passed": true,
+      "boundary": "application/domain over in-memory ports"
+    },
+    {
+      "scope": "Fiscal newly received tests before independent corrections70/71",
+      "tests": 46,
+      "assertions": 117,
+      "passed": true,
+      "boundary": "original tests do not cover confirmed retry/DTO findings"
+    },
+    {
+      "scope": "Fiscal70/71/API72 real local application/HTTP/crypto",
+      "tests": 88,
+      "assertions": 247,
+      "passed": true,
+      "boundary": "real signing adapter, controlled network transport; no real invoice"
+    },
+    {
+      "scope": "Fiscal PostgreSQL private owned GUID",
+      "tests": 16,
+      "assertions": 75,
+      "passed": true,
+      "boundary": "real SQL, official migrations, rollback and immutable payload"
+    },
+    {
+      "scope": "Admin72 BFF/UI/legacy NFSe",
+      "tests": 38,
+      "assertions": 110,
+      "passed": true,
+      "boundary": "native BFF, server client and components; Gateway transport controlled"
+    },
+    {
+      "scope": "Payments74 paging101 unknown reviews",
+      "tests": 2,
+      "assertions": 9,
+      "passed": true,
+      "boundary": "real SQL, synthetic current-auth protocol, no provider call"
+    },
+    {
+      "scope": "Payments74 application/HTTP",
+      "tests": 111,
+      "assertions": 480,
+      "passed": true,
+      "boundary": "HTTP and services with declared in-memory domain ports"
+    },
+    {
+      "scope": "Family73 editorial SSR/related cards",
+      "tests": 20,
+      "assertions": 68,
+      "passed": true,
+      "boundary": "real components with controlled backend sources"
+    },
+    {
+      "scope": "Funnel full orders and current family sources after65–68",
+      "tests": 109,
+      "assertions": 920,
+      "passed": true,
+      "boundary": "owned GUID PostgreSQL, includes actual Auth/Gateway probe; provider controlled"
+    },
+    {
+      "scope": "Members76/77/78/81 SQL and actual publication/suggestions/attempts",
+      "tests": 20,
+      "assertions": 297,
+      "passed": true,
+      "boundary": "owned GUID databases, current Auth protocol controlled; not deployed Auth"
+    },
+    {
+      "scope": "Parent libraries75/78/85 UI",
+      "tests": 12,
+      "assertions": 71,
+      "passed": true,
+      "boundary": "native components, controlled transport;201 suggestions reached explicitly"
+    },
+    {
+      "scope": "Library BFF and document transport85",
+      "tests": 8,
+      "assertions": 30,
+      "passed": true,
+      "boundary": "native BFF/sessionFetch; controlled Gateway; same account changed SID rejected"
+    },
+    {
+      "scope": "Kids78–84 UI with actual package DOM preload",
+      "tests": 40,
+      "assertions": 143,
+      "passed": true,
+      "boundary": "native components; controlled transport and network scheduling"
+    },
+    {
+      "scope": "Kids preferred variant82 SSR",
+      "tests": 2,
+      "assertions": 5,
+      "passed": true,
+      "boundary": "native SSR with isolated session/navigation doubles"
+    },
+    {
+      "scope": "Kids document84/shared player86 actual HTTP/proxy",
+      "tests": 4,
+      "assertions": 23,
+      "passed": true,
+      "boundary": "actual proxy over TCP with synthetic signed JWT and controlled backend; not actual Auth"
+    },
+    {
+      "scope": "Kids isolated wrapper regression with root cwd",
+      "tests": 2,
+      "assertions": 2,
+      "passed": true,
+      "boundary": "isolated subprocesses; not additional unique functional coverage"
+    },
+    {
+      "scope": "Funnel68 typed RowList comparison regression",
+      "tests": 7,
+      "assertions": 45,
+      "passed": true,
+      "boundary": "same factual rows, original SQL and scenarios preserved"
+    },
+    {
+      "scope": "Members78/81 typed factual first attempt regression",
+      "tests": 4,
+      "assertions": 202,
+      "passed": true,
+      "boundary": "owned GUID SQL; missing factual attempt now fails explicitly instead of undefined expected value"
+    },
+    {
+      "scope": "Family pairs87 UI after independent commit-window fix",
+      "tests": 9,
+      "assertions": 70,
+      "passed": true,
+      "boundary": "native components; controlled network, synchronous abort asserted in next layout before passive cleanup"
+    },
+    {
+      "scope": "Pairs87 BFF plus library/catalogue regressions",
+      "tests": 14,
+      "assertions": 48,
+      "passed": true,
+      "boundary": "native routes and isolated TCP wrapper, controlled Gateway"
+    },
+    {
+      "scope": "Pairs87 HTTP native BFF document carriers",
+      "tests": 4,
+      "assertions": 44,
+      "passed": true,
+      "boundary": "TCP with signed synthetic carriers and upstream double, not real Auth"
+    },
+    {
+      "scope": "Kids player and catalogue regression after87",
+      "tests": 27,
+      "assertions": 100,
+      "passed": true,
+      "boundary": "native components under actual package DOM preload"
+    },
+    {
+      "scope": "FAM88 original guardian read window and pair regression",
+      "tests": 12,
+      "assertions": 45,
+      "passed": true,
+      "boundary": "real Members HTTP/SQL, controlled current Auth decisions; filled pairs and real lock timeout"
+    },
+    {
+      "scope": "FAM88 actual Auth Gateway Members two GUIDs",
+      "tests": 6,
+      "assertions": 33,
+      "passed": true,
+      "boundary": "real guardian service/SQL, login/session/JWT pipeline; synthetic password hasher, grants/accounts, not R2/Study or payment"
+    },
+    {
+      "scope": "Core activity contracts regression after88 composition",
+      "tests": 50,
+      "assertions": 223,
+      "passed": true,
+      "boundary": "pure schemas and authoring contracts, not runtime integration"
+    },
+    {
+      "scope": "FAM87 typed tuple and guarded control fixture",
+      "tests": 9,
+      "assertions": 70,
+      "passed": true,
+      "boundary": "same native UI scenarios, targeted semantic TypeScript exit0 with inherited strict flags and Bun types"
+    },
+    {
+      "scope": "FAM89 pair paging,88 read and pair/native regressions",
+      "tests": 22,
+      "assertions": 114,
+      "passed": true,
+      "boundary": "four real SQL files including native Auth Gateway probe; controlled Auth in page/lock cases"
+    },
+    {
+      "scope": "Study authorization regression after89",
+      "tests": 9,
+      "assertions": 47,
+      "passed": true,
+      "boundary": "real SQL/operations with controlled Study source/evaluator; no provider"
+    },
+    {
+      "scope": "Family pairs89 and SSR wrapper",
+      "tests": 17,
+      "assertions": 94,
+      "passed": true,
+      "boundary": "native components, controlled transport; wrapper counted once"
+    },
+    {
+      "scope": "Kids89 and isolated document/SSR wrappers",
+      "tests": 50,
+      "assertions": 180,
+      "passed": true,
+      "boundary": "native components and real proxy wrapper with controlled upstream; not native Study login"
+    },
+    {
+      "scope": "BFF89 and document regressions",
+      "tests": 17,
+      "assertions": 62,
+      "passed": true,
+      "boundary": "native routes and wrappers, controlled Gateway"
+    },
+    {
+      "scope": "Core pagination89 and actual Gateway policy/registry",
+      "tests": 3,
+      "assertions": 16,
+      "passed": true,
+      "boundary": "pure contract + actual leaf policy/registry, not deployed Gateway"
+    },
+    {
+      "scope": "Pair UI semantic TypeScript under inherited strict flags",
+      "passed": true,
+      "exitCode": 0,
+      "boundary": "single changed file/dependencies, Bun types explicit, heap cap1GB; not package/global typecheck"
+    },
+    {
+      "scope": "gatewayBootConfigCorrection",
+      "red": {
+        "passed": 63,
+        "failed": 1
+      },
+      "green": {
+        "passed": 64,
+        "assertions": 427
+      },
+      "wholeGateway": {
+        "passed": 514,
+        "skipped": 2,
+        "failed": 0,
+        "assertions": 6374
+      },
+      "skipBoundary": "Redis-specific fixtures require Redis; not treated as executed"
+    },
+    {
+      "scope": "hub_seeded_clubs_agreement_fixture",
+      "red": {
+        "passed": 0,
+        "failed": 1
+      },
+      "green_with_agreement_regression": {
+        "passed": 3,
+        "assertions": 39
+      },
+      "boundary": "HTTP and repositories/authority protocol in memory; no PG/Auth deployment qualification"
+    },
+    {
+      "scope": "members_early_exit_v2_http_fixture",
+      "red": {
+        "passed": 2,
+        "failed": 1
+      },
+      "green_with_delivery_regression": {
+        "passed": 4,
+        "assertions": 66
+      },
+      "typescript": "targeted strict semantic TSC exit0, heap1024MB",
+      "boundary": "accepted intent source synthetic; actual AcceptedEarlyExit guard and HTTP validation execute; no money or durable acceptance created"
+    },
+    {
+      "scope": "Kids_fixture_module_isolation",
+      "movedBodiesPreserved": 4,
+      "redComposition": {
+        "passed": 0,
+        "failed": 1
+      },
+      "finalComposition": {
+        "outerPassed": 39,
+        "outerAssertions": 150,
+        "files": 10,
+        "childrenNotAddedAgain": true
+      },
+      "typescript": "strict targeted helper/wrappers exit0; not a full Kids TSC claim",
+      "biome": "nine files passed",
+      "wholeKids": {
+        "passed": 1848,
+        "failed": 1,
+        "assertions": 9948,
+        "failure": "15s timeout in live-classroom-opening, no assertion/export error"
+      },
+      "originalDeadlineFocal": {
+        "passed": 1,
+        "failed": 0,
+        "durationMs": 844,
+        "deadlineMs": 15000
+      },
+      "wholeSuiteNotReclassified": true
+    },
+    {
+      "scope": "fiscal_worker_fixture_unexpected_exception",
+      "red": {
+        "passed": 7,
+        "failed": 1,
+        "assertions": 20
+      },
+      "green": {
+        "passed": 8,
+        "failed": 0,
+        "assertions": 25
+      },
+      "wholeFiscal": {
+        "passed": 166,
+        "skipped": 18,
+        "failed": 0,
+        "assertions": 519
+      },
+      "skipBoundary": "Postgres cases not executed by this unit command",
+      "typescript": "targeted strict exit0",
+      "biome": "passed",
+      "independentReview": "read-only, no confirmed defect",
+      "productSourceChanged": false
+    },
+    {
+      "scope": "FAM90_root_integration",
+      "deliveryCommit": "bf9ab69f6893b491bc7817c943d8ad59838d4389",
+      "integratedCommit": "f8d78dc4d",
+      "sqlAndNativeAuthHub": {
+        "passed": 11,
+        "assertions": 43,
+        "files": 3,
+        "boundary": "49/100-repost cases and races use protocol Auth double; separate native TCP case uses actual Auth/Hub in owned GUIDs, names remain a double"
+      },
+      "coreBffDocumentRegression": {
+        "outerPassed": 7,
+        "outerAssertions": 42,
+        "files": 4,
+        "nestedCasesNotAdded": true
+      },
+      "identicalSsrSeedRefinement": {
+        "red": {
+          "passed": 7,
+          "failed": 1
+        },
+        "greenWithPresenter": {
+          "passed": 15,
+          "assertions": 42
+        },
+        "jsonReadAlreadyStarted": true,
+        "strictUiTargetTypecheck": "exit0",
+        "independentReview": "read-only confirmed root refinement",
+        "ssrNoLocalRegularProof": "no family RPC; unavailable, not a demonstrated Auth bypass"
+      },
+      "newDdl": false,
+      "newEnv": false,
+      "newPrice": false
+    }
+  ],
+  "ci": [
+    {
+      "sha": "08f2546d0",
+      "runId": 47460137272,
+      "workflow": "types",
+      "status": "two_test_fixture_errors_corrected_locally_repeat_pending"
+    },
+    {
+      "sha": "08f2546d0",
+      "runId": 47460141618,
+      "workflow": "sql",
+      "status": "success",
+      "confirmedPassed": [
+        "Referrals",
+        "Payments",
+        "Funnel",
+        "Catalog",
+        "Institutions",
+        "Messaging",
+        "Hub",
+        "Helpdesk"
+      ]
+    },
+    {
+      "sha": "08f2546d0",
+      "runId": 47460147256,
+      "workflow": "interfaces",
+      "status": "success"
+    },
+    {
+      "sha": "67162c886",
+      "runId": 47461384716,
+      "workflow": "global CI",
+      "status": "required_ci_and_typecheck3_failed_then_obsolete_run_cancelled",
+      "cause": "two ActClaim fixture modes and mismatched fake49 method names; corrected locally"
+    },
+    {
+      "sha": "67162c886",
+      "runId": 47461388215,
+      "workflow": "types",
+      "status": "financial_failed_then_obsolete_run_cancelled",
+      "cause": "fake49 method names corrected locally"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971590,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971602,
+      "workflow": "interfaces",
+      "status": "success",
+      "artifacts": [15910427679, 15909623411],
+      "visualInspection": [
+        "bibliotecas-familia/guia-768.png",
+        "bibliotecas-familia/catalogo-390.png"
+      ],
+      "boundary": "real components CSS and fonts; controlled transport, not physical tablet"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971564,
+      "workflow": "global CI",
+      "status": "typecheck3_failed_then_obsolete_run_cancelled",
+      "cause": "typed test expectations: optional SID, Headers union, postgres RowList; corrected without changing product behavior"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971987,
+      "workflow": "types",
+      "status": "members_and_financial_failed_then_obsolete_run_cancelled",
+      "cause": "test fixture inference; original SQL and assertions preserved"
+    },
+    {
+      "sha": "65ded5510",
+      "runId": 47468715936,
+      "workflow": "types",
+      "status": "four_groups_passed_interfaces_failed_on_known85_test_fixtures_corrected_in93a28ff0f",
+      "passedGroups": ["financial", "learning", "identity-community", "operation"],
+      "observation": "interfaces still checks the two85 fixtures corrected after this snapshot"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792469,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792396,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792552,
+      "workflow": "Auth image and migration",
+      "status": "success"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792532,
+      "workflow": "SSH diagnostic",
+      "status": "success"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792421,
+      "workflow": "types",
+      "status": "four_groups_passed_interfaces_failed_only87_fixture_inference",
+      "correction": "e62bfb641, targeted semantic TS exit0"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792507,
+      "workflow": "global",
+      "status": "typecheck3_and_required_ci_failed_then_obsolete_remainder_cancelled",
+      "correction": "e62bfb641, no product behavior change"
+    },
+    {
+      "sha": "325d9e252",
+      "runId": 47474470324,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5,
+      "boundary": "before89; no deployment"
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388089,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388010,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2,
+      "includes": "51 pairs reached by browser clicks"
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388070,
+      "workflow": "global",
+      "status": "typecheck3_and_required_ci_failed_then_obsolete_remainder_cancelled",
+      "correction": "6ea991d13; Core test cursor now uses its exported contract, same assertions"
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814830,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814781,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814812,
+      "workflow": "global",
+      "status": "failure_in_gateway_boot_test_stale_four_capability_expectation",
+      "deploymentApproved": false,
+      "typecheckShards": "four_success",
+      "otherJobs": "all_sixteen_success",
+      "correction": "test-only: include paid-base-presence route and assert POST/payments-HMAC/body/service restrictions"
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814884,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483735036,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483735110,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483734916,
+      "workflow": "global",
+      "status": "cancelled_after_local_reproduction_of_processwide_Kids_mock_contamination",
+      "deploymentApproved": false
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685387,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685418,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685375,
+      "workflow": "global",
+      "status": "failed_in_stale_emission_worker_test_dispatch_argument_lost",
+      "deploymentApproved": false
+    }
+  ],
+  "runtime": {
+    "environment": "staging",
+    "paymentsLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "paymentsDeployment": "1a321bd6-4457-4a1a-86a8-1c40c322bf4a",
+    "authLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "authLatestFailure": "25544076-0695-4908-b357-5118226ee211",
+    "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed",
+    "fiscalLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490",
+    "readOnlyFinancialCounts": "staging-fiscal-filas-2026-12-05.json",
+    "r2Protocol": "r2-protocolo-2026-12-05.json",
+    "adminGatewayKeyProof": "admin-gateway-chave-2026-12-05.json",
+    "fiscalCertificateConfiguration": "fiscal-configuracao-2026-12-05.json"
+  },
+  "limits": [
+    "No production changes",
+    "No real charge, refund, invoice or email",
+    "No opening of FAMILY_COMMERCE_ENABLED",
+    "No physical tablet proof",
+    "Counts are per proof, never summed as unique tests",
+    "Final composed CI and staging deployment not yet approved"
+  ],
+  "localTypechecks": {
+    "payments": "exit0",
+    "fiscal": "exit0",
+    "funnel": "exit0 after RowList assertion correction; astro565files20hints",
+    "core89Fixture": "RED exit2 reproduced; typed contract fix GREEN exit0; tests2/assertions11 unchanged"
+  },
+  "cloudCurrent": {
+    "codeHead": "f8d78dc4d",
+    "status": "FAM90_integrated_with_root_ssr_refinement_awaiting_final_publication_and_CI",
+    "deploymentApproved": false
+  },
+  "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"
+}

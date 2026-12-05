@@ -88,6 +88,13 @@ function routesFor(
   return { routes, calls, storage }
 }
 
+const parentRequest = (url: string, init: RequestInit = {}) => {
+  const headers = new Headers(init.headers)
+  if (!headers.has('x-sz-viewer')) headers.set('x-sz-viewer', parent.id)
+  if (!headers.has('x-sz-session')) headers.set('x-sz-session', parent.regularSessionId!)
+  return new Request(url, { ...init, headers })
+}
+
 describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => {
   test('catálogo do filho leva só a navegação e o perfil vai na rota', async () => {
     const { routes, calls } = routesFor(parent, () => ({
@@ -96,13 +103,13 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
       page: { items: [], nextCursor: null, hasMore: false },
     }))
     const response = await routes.catalogue.GET(
-      new Request(`http://fixture/api/familia/bibliotecas?libraryId=${library}&limit=10&x=1`),
+      parentRequest(`http://fixture/api/familia/bibliotecas?libraryId=${library}&limit=10&x=1`),
       params({ profileId: profile }),
     )
     // Campo desconhecido na página é recusado antes de sair do BFF.
     expect(response.status).toBe(400)
     const ok = await routes.catalogue.GET(
-      new Request(`http://fixture/api/familia/bibliotecas?libraryId=${library}&limit=10`),
+      parentRequest(`http://fixture/api/familia/bibliotecas?libraryId=${library}&limit=10`),
       params({ profileId: profile }),
     )
     expect(ok.status).toBe(200)
@@ -120,7 +127,7 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
     const { routes, calls } = routesFor(parent, () => ({ ...view, extra: 'não sai' }))
     const body = { operationId: randomUUID(), revisionId: revision }
     const response = await routes.suggestions.POST(
-      new Request('http://fixture', { method: 'POST', body: JSON.stringify(body) }),
+      parentRequest('http://fixture', { method: 'POST', body: JSON.stringify(body) }),
       params({ profileId: profile }),
     )
     expect(response.status).toBe(503)
@@ -131,7 +138,7 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
     })
     const clean = routesFor(parent, () => view)
     const accepted = await clean.routes.suggestions.POST(
-      new Request('http://fixture', { method: 'POST', body: JSON.stringify(body) }),
+      parentRequest('http://fixture', { method: 'POST', body: JSON.stringify(body) }),
       params({ profileId: profile }),
     )
     expect(accepted.status).toBe(200)
@@ -146,7 +153,7 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
       403,
     )
     const refused = await routes.guide.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, libraryId: library, activityId: activity }),
     )
     expect(refused.status).toBe(403)
@@ -157,7 +164,7 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
       throw new Error('não deveria chamar')
     })
     const bad = await offline.routes.withdraw.POST(
-      new Request('http://fixture', { method: 'POST', body: '{}' }),
+      parentRequest('http://fixture', { method: 'POST', body: '{}' }),
       params({ profileId: 'nao-e-uuid', suggestionId: suggestion }),
     )
     expect(bad.status).toBe(404)
@@ -167,21 +174,23 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
   test('a sessão da criança e o suporte que escreve são recusados', async () => {
     const asChild = routesFor(student, () => view)
     const response = await asChild.routes.suggestions.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile }),
     )
     expect(response.status).toBe(403)
     expect(asChild.calls).toEqual([])
-    const support = routesFor({ ...parent, act: { sub: randomUUID() } } as SessionUser, (call) =>
-      call.method === 'GET' ? { suggestions: [view] } : view,
+    const support = routesFor(
+      { ...parent, act: { sub: randomUUID(), mode: 'readonly' } },
+      (call) =>
+        call.method === 'GET' ? { suggestions: [view], nextCursor: null, hasMore: false } : view,
     )
     const write = await support.routes.suggestions.POST(
-      new Request('http://fixture', { method: 'POST', body: '{}' }),
+      parentRequest('http://fixture', { method: 'POST', body: '{}' }),
       params({ profileId: profile }),
     )
     expect(write.status).toBe(403)
     const read = await support.routes.suggestions.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile }),
     )
     expect(read.status).toBe(200)
@@ -189,7 +198,7 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
     expect(
       (
         await anonymous.routes.catalogue.GET(
-          new Request('http://fixture'),
+          parentRequest('http://fixture'),
           params({ profileId: profile }),
         )
       ).status,
@@ -221,14 +230,16 @@ describe('"Para fazer" da criança no BFF', () => {
     const routes = createActivityPlayerRoutes({
       session: { getSession: async () => student },
       storage,
-      gateway: async (path) => {
+      gateway: async (path, options) => {
+        expect(options.body).toBeUndefined()
+        expect(options.query).toEqual({ limit: '20' })
         paths.push(path)
-        return { status: 200, body: { suggestions: [item] } }
+        return { status: 200, body: { suggestions: [item], nextCursor: null, hasMore: false } }
       },
     })
     const response = await routes.suggestions.GET(new Request('http://fixture'))
     expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ suggestions: [item] })
+    expect(await response.json()).toEqual({ suggestions: [item], nextCursor: null, hasMore: false })
     expect(paths).toEqual(['/members/activity-suggestions/mine'])
     const adult = createActivityPlayerRoutes({
       session: { getSession: async () => parent },
@@ -239,6 +250,37 @@ describe('"Para fazer" da criança no BFF', () => {
     })
     expect((await adult.suggestions.GET(new Request('http://fixture'))).status).toBe(403)
   })
+})
+
+test('FAM75: intenção antiga de outro adulto ou sem viewer não chama o Gateway', async () => {
+  for (const viewer of [null, randomUUID()]) {
+    const f = routesFor(parent, () => view)
+    const headers = new Headers()
+    if (viewer) headers.set('x-sz-viewer', viewer)
+    const request = () =>
+      new Request('http://fixture', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ operationId: randomUUID(), revisionId: revision }),
+      })
+    const response = await f.routes.suggestions.POST(request(), params({ profileId: profile }))
+    expect(response.status).toBe(403)
+    expect(f.calls).toHaveLength(0)
+  }
+})
+
+test('FAM85: mesma conta com outro SID não reaproveita o documento anterior', async () => {
+  const f = routesFor(parent, () => view)
+  const response = await f.routes.suggestions.POST(
+    new Request('http://fixture', {
+      method: 'POST',
+      headers: { 'x-sz-viewer': parent.id, 'x-sz-session': randomUUID() },
+      body: JSON.stringify({ operationId: randomUUID(), revisionId: revision }),
+    }),
+    params({ profileId: profile }),
+  )
+  expect(response.status).toBe(409)
+  expect(f.calls).toHaveLength(0)
 })
 
 const sha = (text: string) => createHash('sha256').update(text).digest('hex')
@@ -313,7 +355,7 @@ const demo = {
 }
 const demoPath = `/members/parents/children/${profile}/activity-demos`
 const post = (body: unknown) =>
-  new Request('http://fixture', { method: 'POST', body: JSON.stringify(body) })
+  parentRequest('http://fixture', { method: 'POST', body: JSON.stringify(body) })
 
 describe('"Experimentar como adulto" no BFF do responsável', () => {
   test('abrir: corpo estrito pelo Core, resposta remontada e ids conferidos sem rede', async () => {
@@ -336,7 +378,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     const badProfile = await routes.demoOpen.POST(post(command), params({ profileId: 'x' }))
     expect(badProfile.status).toBe(404)
     const badDemo = await routes.demo.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId: 'nao-e-uuid' }),
     )
     expect(badDemo.status).toBe(404)
@@ -352,7 +394,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     expect(opened.status).toBe(503)
     const other = routesFor(parent, () => ({ ...demo, demoId: randomUUID() }))
     const read = await other.routes.demo.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId }),
     )
     expect(read.status).toBe(503)
@@ -377,7 +419,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
       storage,
     )
     const read = await routes.demoProject.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId, stepId: build }),
     )
     expect(read.status).toBe(200)
@@ -414,7 +456,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
       storage,
     )
     const read = await tampered.routes.demoProject.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId, stepId: build }),
     )
     expect(read.status).toBe(503)
@@ -475,7 +517,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
       storage,
     )
     const response = await routes.demoMaterial.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId, materialId: 'doc-1' }),
     )
     expect(response.status).toBe(200)
@@ -497,7 +539,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     )
     expect(save.status).toBe(403)
     const read = await support.routes.demo.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture'),
       params({ profileId: profile, demoId }),
     )
     expect(read.status).toBe(200)
@@ -505,10 +547,38 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
 
     const asChild = routesFor(student, () => demo)
     const childRead = await asChild.routes.demo.GET(
-      new Request('http://fixture'),
+      parentRequest('http://fixture', { headers: { 'x-sz-viewer': student.id } }),
       params({ profileId: profile, demoId }),
     )
     expect(childRead.status).toBe(403)
     expect(asChild.calls).toEqual([])
+  })
+
+  test('a página de outra conta ou de outra sessão não abre, lê nem salva', async () => {
+    const { routes, calls } = routesFor(parent, () => demo)
+    const command = { operationId: randomUUID(), revisionId: revision }
+    const withoutViewer = await routes.demoOpen.POST(
+      new Request('http://fixture', {
+        method: 'POST',
+        headers: { 'x-sz-session': parent.regularSessionId! },
+        body: JSON.stringify(command),
+      }),
+      params({ profileId: profile }),
+    )
+    expect(withoutViewer.status).toBe(403)
+    expect(((await withoutViewer.json()) as { error: { code: string } }).error.code).toBe(
+      'VIEWER_CHANGED',
+    )
+    const otherSession = await routes.demoProject.GET(
+      parentRequest('http://fixture', { headers: { 'x-sz-session': randomUUID() } }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(otherSession.status).toBe(409)
+    const material = await routes.demoMaterial.GET(
+      parentRequest('http://fixture', { headers: { 'x-sz-viewer': randomUUID() } }),
+      params({ profileId: profile, demoId, materialId: 'doc-1' }),
+    )
+    expect(material.status).toBe(403)
+    expect(calls).toEqual([])
   })
 })

@@ -560,7 +560,6 @@ describe('presente adulto: conversões', () => {
     id: 'pay-adulto',
     status: 'PAID',
     amountInCents: 4700n,
-    partialRefundedInCents: 0n,
     paidAt: PAID_AT,
     customer: { email: 'ana@example.com' },
     metadata: { offerId: '0ffe0000-0000-4000-8000-0000000000ad', billingAudience: 'adult' },

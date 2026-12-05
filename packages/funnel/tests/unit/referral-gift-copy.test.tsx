@@ -707,6 +707,17 @@ describe('painel do embaixador', () => {
       id: 'b1',
       status: 'eligible' as const,
       bonusCents: 3000,
+      reconciliation: {
+        originalBonusCents: 3000,
+        effectiveBonusCents: 3000,
+        paidBonusCents: null,
+        contractualOutstandingCents: 0,
+        settledCents: 0,
+        reviewState: 'ready' as const,
+        paidAmountKind: 'none' as const,
+        ledgerVersion: '1',
+        asOf: '2026-10-14T12:00:00Z',
+      },
       subscribedAt: '2026-10-14T12:00:00Z',
       paidMarkedAt: null,
     }

@@ -7,6 +7,7 @@ import {
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
+import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 
 // Proposta Família, passo 7: "Se quem contrata for o outro adulto, o titular autoriza o uso do
 // benefício." A família e o outro adulto vêm do Auth; o corpo só diz qual curso.
@@ -32,7 +33,7 @@ function setup(
       async buyerFamily(accountId) {
         asked.push(['buyerFamily', accountId])
         if (options.noFamily) throw new FamilyOrderConflictError('Sem família ativa.')
-        return { familyId, assertCurrent() {} }
+        return { familyId, assertCurrent() {}, remainingMs: () => 2000 }
       },
       async courseCreditAdults(accountId, family) {
         asked.push(['adults', accountId, family])
@@ -72,7 +73,32 @@ function setup(
       },
     },
   }
-  return { credit: createAccountCourseCredit(deps), asked }
+  const service = createAccountCourseCredit(deps)
+  return {
+    credit: {
+      async listForAccount(id: string) {
+        return service.listForAccount(
+          id,
+          await syntheticFamilyAccountAuthority('course-credits', id),
+        )
+      },
+      async authorizeForAccount(id: string, body: unknown) {
+        return service.authorizeForAccount(
+          id,
+          body,
+          await syntheticFamilyAccountAuthority('course-credit-authorize', id, body),
+        )
+      },
+      async revokeForAccount(id: string, body: unknown) {
+        return service.revokeForAccount(
+          id,
+          body,
+          await syntheticFamilyAccountAuthority('course-credit-authorization-revoke', id, body),
+        )
+      },
+    },
+    asked,
+  }
 }
 
 describe('crédito do curso pela conta do Família', () => {
@@ -159,6 +185,8 @@ describe('crédito do curso pela conta do Família', () => {
       },
       orders: {} as Deps['orders'],
     })
-    await expect(down.listForAccount(owner)).rejects.toBeInstanceOf(OrderDependencyUnavailableError)
+    await expect(
+      down.listForAccount(owner, await syntheticFamilyAccountAuthority('course-credits', owner)),
+    ).rejects.toBeInstanceOf(OrderDependencyUnavailableError)
   })
 })

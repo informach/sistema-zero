@@ -2,12 +2,19 @@ import type {
   ActivityAttemptState,
   ActivityCompletionPolicy,
   CompletionMode,
+  SharedLearningSessionCursor,
+  SharedLearningSessionPageQuery,
 } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityAttemptStateSchema,
+  SharedLearningSessionCursorSchema,
+} from '@sistemazero/core/activity-attempts'
+import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
-import type { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
+import { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import {
@@ -315,6 +322,32 @@ export class DrizzleActivityAttemptRepository {
     )
   }
 
+  async inLearnerRead<T>(
+    learner: CurrentActivityLearner,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    learner.assertCurrent()
+    const result = await withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          const beforeSql = async () => {
+            learner.assertCurrent()
+            await budget(learner.validUntil)
+            learner.assertCurrent()
+          }
+          const response = await work(tx, beforeSql)
+          await beforeSql()
+          return response
+        },
+      ),
+    )
+    learner.assertCurrent()
+    return result
+  }
+
   async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
     learner.assertCurrent()
     if (
@@ -349,6 +382,46 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
+  private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian) {
+    return async () => {
+      const remaining = Math.max(
+        1,
+        Math.floor(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
+      )
+      await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
+        set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+      guardian.assertCurrent()
+    }
+  }
+
+  async inGuardianRead<T>(
+    guardian: CurrentActivityGuardian,
+    profileId: string,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    if (!(guardian instanceof CurrentActivityGuardian)) throw new ParentAuthorityUnavailableError()
+    guardian.assertProfiles([profileId])
+    return withPrivateLearningStorage(async () => {
+      try {
+        const result = await this.db.transaction(
+          async (tx) => {
+            const beforeSql = this.guardianBudget(tx, guardian)
+            await beforeSql()
+            const response = await work(tx, beforeSql)
+            await beforeSql()
+            return response
+          },
+          { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        )
+        guardian.assertCurrent()
+        return result
+      } catch (cause) {
+        if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+        throw cause
+      }
+    })
+  }
+
   async inGuardianOperation<T extends Record<string, unknown>>(
     guardian: CurrentActivityGuardian,
     library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
@@ -373,15 +446,7 @@ export class DrizzleActivityAttemptRepository {
     return withPrivateLearningStorage(() =>
       this.db
         .transaction(async (tx) => {
-          const beforeSql = async () => {
-            const remaining = Math.max(
-              1,
-              Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
-            )
-            await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
-          set_config('lock_timeout', ${`${remaining}ms`}, true)`)
-            guardian.assertCurrent()
-          }
+          const beforeSql = this.guardianBudget(tx, guardian)
           this.budgets.set(tx, beforeSql)
           try {
             const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
@@ -401,10 +466,16 @@ export class DrizzleActivityAttemptRepository {
               work(inner, beforeSql),
             )
             await beforeSql()
+            await tx.execute(sql`set constraints all immediate`)
+            await beforeSql()
             return result
           } finally {
             this.budgets.delete(tx)
           }
+        })
+        .then((result) => {
+          guardian.assertCurrent()
+          return result
         })
         .catch((cause: unknown) => {
           if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
@@ -506,6 +577,67 @@ export class DrizzleActivityAttemptRepository {
       )
       .limit(1)
     return row ? toAttempt(row) : null
+  }
+
+  async suggestionAttemptFacts(
+    profileId: string,
+    activityIds: readonly string[],
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    if (activityIds.length > 20) throw attemptErrors.operation()
+    const ids = [...new Set(activityIds)]
+    if (ids.length === 0)
+      return new Map<
+        string,
+        {
+          states: ActivityAttemptState[]
+          latest: { attemptId: string; state: ActivityAttemptState }
+        }
+      >()
+    const selection = and(
+      eq(activityAttempts.profileId, profileId),
+      inArray(activityAttempts.activityId, ids),
+    )
+    await beforeSql()
+    const states = await tx
+      .select({
+        activityId: activityAttempts.activityId,
+        states: sql<string[]>`array_agg(distinct ${activityAttempts.state})`,
+      })
+      .from(activityAttempts)
+      .where(selection)
+      .groupBy(activityAttempts.activityId)
+    await beforeSql()
+    const latest = await tx
+      .selectDistinctOn([activityAttempts.activityId], {
+        activityId: activityAttempts.activityId,
+        attemptId: activityAttempts.id,
+        state: activityAttempts.state,
+      })
+      .from(activityAttempts)
+      .where(selection)
+      .orderBy(
+        activityAttempts.activityId,
+        desc(activityAttempts.updatedAt),
+        asc(activityAttempts.id),
+      )
+    return new Map(
+      states.map((row) => {
+        const last = latest.find((item) => item.activityId === row.activityId)
+        if (!last) throw attemptErrors.version()
+        return [
+          row.activityId,
+          {
+            states: row.states.map((state) => ActivityAttemptStateSchema.parse(state)),
+            latest: {
+              attemptId: last.attemptId,
+              state: ActivityAttemptStateSchema.parse(last.state),
+            },
+          },
+        ] as const
+      }),
+    )
   }
 
   async listAttempts(profileId: string): Promise<readonly AttemptRecord[]> {
@@ -777,7 +909,9 @@ export class DrizzleActivityAttemptRepository {
   async findSharedSession(
     id: string,
     tx: Tx | Database = this.db,
+    beforeSql?: () => Promise<void>,
   ): Promise<SharedSessionRecord | null> {
+    await beforeSql?.()
     await this.beforeSql(tx)
     const [session] = await tx
       .select()
@@ -785,6 +919,7 @@ export class DrizzleActivityAttemptRepository {
       .where(eq(sharedLearningSessions.id, id))
       .limit(1)
     if (!session) return null
+    await beforeSql?.()
     await this.beforeSql(tx)
     const participants = await tx
       .select()
@@ -814,25 +949,13 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Duplas abertas em que o perfil aparece (convidado ou ativo). */
-  async sharedSessionsOf(profileId: string): Promise<readonly SharedSessionRecord[]> {
-    const rows = await this.db
-      .select({ sessionId: sharedLearningParticipants.sessionId })
-      .from(sharedLearningParticipants)
-      .innerJoin(
-        sharedLearningSessions,
-        eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
-      )
-      .where(
-        and(
-          eq(sharedLearningParticipants.profileId, profileId),
-          inArray(sharedLearningParticipants.status, ['invited', 'active']),
-          eq(sharedLearningSessions.state, 'open'),
-        ),
-      )
-      .orderBy(desc(sharedLearningSessions.createdAt))
-      .limit(LIST_LIMIT)
-    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
-    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+  async sharedSessionsOf(
+    profileId: string,
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    return this.sharedPage(profileId, 'learner_sessions', query, tx, beforeSql)
   }
 
   async activateParticipant(
@@ -909,19 +1032,73 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Todas as duplas (abertas ou não) de um perfil que o responsável acompanha. */
-  async sharedSessionsForProfile(profileId: string): Promise<readonly SharedSessionRecord[]> {
-    const rows = await this.db
-      .select({ sessionId: sharedLearningParticipants.sessionId })
+  async sharedSessionsForProfile(
+    profileId: string,
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    return this.sharedPage(profileId, 'guardian_sessions', query, tx, beforeSql)
+  }
+
+  private async sharedPage(
+    profileId: string,
+    kind: SharedLearningSessionCursor['kind'],
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    let cursor: SharedLearningSessionCursor | null = null
+    if (query.after !== undefined) {
+      try {
+        cursor = SharedLearningSessionCursorSchema.parse(JSON.parse(query.after))
+      } catch {
+        throw new ValidationError('Página inválida. Abra a lista novamente.')
+      }
+      if (cursor.profileId !== profileId || cursor.kind !== kind)
+        throw new ValidationError('Página de outro perfil ou lista.')
+    }
+    await beforeSql()
+    const rows = await tx
+      .select({
+        sessionId: sharedLearningParticipants.sessionId,
+        cursorCreatedAt: sql<string>`to_char(${sharedLearningSessions.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
       .from(sharedLearningParticipants)
       .innerJoin(
         sharedLearningSessions,
         eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
       )
-      .where(eq(sharedLearningParticipants.profileId, profileId))
-      .orderBy(desc(sharedLearningSessions.createdAt))
-      .limit(LIST_LIMIT)
-    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
-    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+      .where(
+        and(
+          eq(sharedLearningParticipants.profileId, profileId),
+          kind === 'learner_sessions'
+            ? and(
+                inArray(sharedLearningParticipants.status, ['invited', 'active']),
+                eq(sharedLearningSessions.state, 'open'),
+              )
+            : undefined,
+          cursor
+            ? sql`(${sharedLearningSessions.createdAt}<${cursor.createdAt}::timestamptz or (${sharedLearningSessions.createdAt}=${cursor.createdAt}::timestamptz and ${sharedLearningSessions.id}>${cursor.id}::uuid))`
+            : undefined,
+        ),
+      )
+      .orderBy(desc(sharedLearningSessions.createdAt), asc(sharedLearningSessions.id))
+      .limit(query.limit + 1)
+    const visible = rows.slice(0, query.limit),
+      last = visible.at(-1),
+      hasMore = rows.length > query.limit
+    const sessions = await Promise.all(
+      visible.map((row) => this.findSharedSession(row.sessionId, tx, beforeSql)),
+    )
+    return {
+      sessions: sessions.filter((session): session is SharedSessionRecord => session !== null),
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? { kind, profileId, createdAt: last.cursorCreatedAt, id: last.sessionId }
+          : null,
+    }
   }
 
   /** A primeira criança fixa a família; a segunda precisa ser da mesma. */

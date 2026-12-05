@@ -11,6 +11,10 @@ import {
 import { z } from 'zod'
 import { createGatewayClient } from '../../src/lib/gateway-client'
 import type { CreateFamilyOrderInput, FamilyOrderView } from '../../src/server/checkout-components'
+import {
+  FamilyAccountAuthorityDeniedError,
+  FamilyAccountAuthorityUnavailableError,
+} from '../../src/server/family-order/account-authority'
 import { createAccountSubscribe } from '../../src/server/family-order/account-subscribe'
 import {
   gatewayFamilyPackageCatalog,
@@ -23,6 +27,7 @@ import {
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
+import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import { ANNUAL_EXTRA, ANNUAL_PLAN, familyQuote, MONTHLY_PLAN } from '../fixtures/family-order'
 
 // Proposta Família: "Um único pacote, vendido por duas portas"; as portas levam à conta, que cota
@@ -99,6 +104,9 @@ function setup(
     quote?: FamilyPricingQuote
     enabled?: boolean
     stale?: boolean
+    afterQuote?: () => void
+    afterAcceptedAt?: () => void
+    afterPix?: () => void
     offerOf?: (code: string, index: number) => string
     /** Instantes de aceite gravados, um por consulta (o último se repete). */
     stored?: (string | null)[]
@@ -115,6 +123,7 @@ function setup(
     pix: {
       async pix(paymentId) {
         asked.push(['pix', paymentId])
+        options.afterPix?.()
         return PIX
       },
     },
@@ -123,6 +132,7 @@ function setup(
         asked.push(['buyerFamily', id])
         return {
           familyId,
+          remainingMs: () => 2000,
           assertCurrent() {
             if (options.stale) throw new FamilyOrderConflictError('A família mudou.')
           },
@@ -140,6 +150,7 @@ function setup(
       },
       async quote(input) {
         asked.push(['quote', input.items, input.coverage])
+        options.afterQuote?.()
         const quote = options.quote ?? familyQuote([ANNUAL_PLAN, ANNUAL_EXTRA])
         return {
           ...quote,
@@ -159,9 +170,10 @@ function setup(
     orders: {
       async acceptedAt(id, key) {
         asked.push(['acceptedAt', id, key])
+        options.afterAcceptedAt?.()
         return stored.length > 1 ? (stored.shift() ?? null) : (stored[0] ?? null)
       },
-      async create(input) {
+      async createForAccount(input) {
         asked.push(['create', input])
         attempts += 1
         return options.create ? options.create(input, attempts) : (options.view ?? orderView())
@@ -209,9 +221,98 @@ function setup(
 }
 
 describe('assinatura pela conta: cotação do pacote', () => {
+  test('FAM49: fonte nominal vencida antes do serviço não consulta dependências', async () => {
+    let at = NOW
+    const body = { plano: 'anual', extras: 1 }
+    const authority = await syntheticFamilyAccountAuthority(
+      'subscribe-quote',
+      accountId,
+      body,
+      () => at,
+    )
+    const { asked, subscribe } = setup()
+    at = new Date(NOW.getTime() + 2001)
+    expect(await failure(subscribe.quoteForAccount(accountId, body, authority))).toBeInstanceOf(
+      FamilyAccountAuthorityUnavailableError,
+    )
+    expect(asked).toEqual([])
+  })
+
+  test('FAM49: prazo original que vence dentro do Catalog não consulta crédito nem entrega vista', async () => {
+    let at = NOW
+    const body = { plano: 'anual', extras: 1 }
+    const authority = await syntheticFamilyAccountAuthority(
+      'subscribe-quote',
+      accountId,
+      body,
+      () => at,
+    )
+    const { asked, subscribe } = setup({
+      afterQuote: () => {
+        at = new Date(NOW.getTime() + 2001)
+      },
+    })
+    expect(await failure(subscribe.quoteForAccount(accountId, body, authority))).toBeInstanceOf(
+      FamilyAccountAuthorityUnavailableError,
+    )
+    expect(asked.some((item) => Array.isArray(item) && item[0] === 'credits')).toBe(false)
+  })
+
+  test('FAM49: sessão atual de outra ação não autoriza cotação', async () => {
+    const body = { plano: 'anual', extras: 1 }
+    const authority = await syntheticFamilyAccountAuthority(
+      'subscribe-status',
+      accountId,
+      body,
+      () => NOW,
+    )
+    const { asked, subscribe } = setup()
+    expect(await failure(subscribe.quoteForAccount(accountId, body, authority))).toBeInstanceOf(
+      FamilyAccountAuthorityDeniedError,
+    )
+    expect(asked).toEqual([])
+  })
+
+  for (const extras of [2, 3]) {
+    test(`FAM51: assinatura apresenta ${extras} extras unitários mantendo uma seleção por oferta`, async () => {
+      const { asked, subscribe } = setup({
+        quote: familyQuote([ANNUAL_PLAN, ...Array.from({ length: extras }, () => ANNUAL_EXTRA)]),
+      })
+      const view = await subscribe.quoteForAccount(
+        accountId,
+        { plano: 'anual', extras },
+        await syntheticFamilyAccountAuthority(
+          'subscribe-quote',
+          accountId,
+          { plano: 'anual', extras },
+          () => NOW,
+        ),
+      )
+      expect(FamilyAccountSubscribeQuoteViewSchema.parse(view).components).toHaveLength(1 + extras)
+      expect(view.components.every((item) => item.quantity === 1)).toBe(true)
+      expect(asked.find((item) => Array.isArray(item) && item[0] === 'quote')).toEqual([
+        'quote',
+        [
+          { offerId: baseOffer, quantity: 1 },
+          { offerId: extraOffer, quantity: extras },
+        ],
+        coverage,
+      ])
+    })
+  }
+
   test('12 meses com uma extra: códigos do pacote, família do Auth e a vista do contrato', async () => {
     const { asked, subscribe } = setup()
-    const view = await subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 1 })
+    const view = await subscribe.quoteForAccount(
+      accountId,
+      { plano: 'anual', extras: 1 },
+      await syntheticFamilyAccountAuthority(
+        'subscribe-quote',
+        accountId,
+        { plano: 'anual', extras: 1 },
+        () => NOW,
+      ),
+    )
     expect(FamilyAccountSubscribeQuoteViewSchema.parse(view)).toEqual(view)
     expect(asked.filter((entry) => (entry as unknown[])[0] === 'offer')).toEqual([
       ['offer', FAMILY_PACKAGE_OFFER_CODES.anual.base],
@@ -248,7 +349,16 @@ describe('assinatura pela conta: cotação do pacote', () => {
 
   test('mensal sem extra: não procura a oferta da extra e só aceita cartão', async () => {
     const { asked, subscribe } = setup({ quote: familyQuote([MONTHLY_PLAN]) })
-    const view = await subscribe.quoteForAccount(accountId, { plano: 'mensal', extras: 0 })
+    const view = await subscribe.quoteForAccount(
+      accountId,
+      { plano: 'mensal', extras: 0 },
+      await syntheticFamilyAccountAuthority(
+        'subscribe-quote',
+        accountId,
+        { plano: 'mensal', extras: 0 },
+        () => NOW,
+      ),
+    )
     expect(asked.filter((entry) => (entry as unknown[])[0] === 'offer')).toEqual([
       ['offer', FAMILY_PACKAGE_OFFER_CODES.mensal.base],
     ])
@@ -264,7 +374,16 @@ describe('assinatura pela conta: cotação do pacote', () => {
   test('venda fechada, corpo fora do contrato ou família que mudou param antes da cotação', async () => {
     const closed = setup({ enabled: false })
     const error = await failure(
-      closed.subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 0 }),
+      closed.subscribe.quoteForAccount(
+        accountId,
+        { plano: 'anual', extras: 0 },
+        await syntheticFamilyAccountAuthority(
+          'subscribe-quote',
+          accountId,
+          { plano: 'anual', extras: 0 },
+          () => NOW,
+        ),
+      ),
     )
     expect(error).toBeInstanceOf(FamilyOrderConflictError)
     expect((error as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
@@ -276,21 +395,49 @@ describe('assinatura pela conta: cotação do pacote', () => {
       { plano: 'anual' },
     ]) {
       const invalid = setup()
-      expect(await failure(invalid.subscribe.quoteForAccount(accountId, body))).toBeInstanceOf(
-        z.ZodError,
-      )
+      expect(
+        await failure(
+          invalid.subscribe.quoteForAccount(
+            accountId,
+            body,
+            await syntheticFamilyAccountAuthority('subscribe-quote', accountId, body, () => NOW),
+          ),
+        ),
+      ).toBeInstanceOf(z.ZodError)
       expect(invalid.asked).toEqual([])
     }
     const stale = setup({ stale: true })
     expect(
-      await failure(stale.subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 0 })),
+      await failure(
+        stale.subscribe.quoteForAccount(
+          accountId,
+          { plano: 'anual', extras: 0 },
+          await syntheticFamilyAccountAuthority(
+            'subscribe-quote',
+            accountId,
+            { plano: 'anual', extras: 0 },
+            () => NOW,
+          ),
+        ),
+      ),
     ).toBeInstanceOf(FamilyOrderConflictError)
     expect(stale.asked).toEqual([['buyerFamily', accountId]])
   })
 
   test('cotação com componente que não foi pedido é indisponibilidade, nunca vista', async () => {
     const { subscribe } = setup({ offerOf: () => randomUUID() })
-    const error = await failure(subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 1 }))
+    const error = await failure(
+      subscribe.quoteForAccount(
+        accountId,
+        { plano: 'anual', extras: 1 },
+        await syntheticFamilyAccountAuthority(
+          'subscribe-quote',
+          accountId,
+          { plano: 'anual', extras: 1 },
+          () => NOW,
+        ),
+      ),
+    )
     expect(error).toBeInstanceOf(OrderDependencyUnavailableError)
     expect((error as OrderDependencyUnavailableError).dependency).toBe('catalog')
   })
@@ -335,9 +482,58 @@ const created = (asked: unknown[]) =>
     .map((entry) => (entry as [string, CreateFamilyOrderInput])[1])
 
 describe('assinatura pela conta: o pedido e o estado', () => {
+  test('FAM49: pedido vencido antes da leitura ou durante acceptedAt não chega ao aceite', async () => {
+    const body = orderBody()
+    for (const phase of ['before', 'during'] as const) {
+      let at = NOW
+      const authority = await syntheticFamilyAccountAuthority(
+        'subscribe-order',
+        accountId,
+        body,
+        () => at,
+      )
+      const { asked, subscribe } = setup({
+        afterAcceptedAt: () => {
+          at = new Date(NOW.getTime() + 2001)
+        },
+      })
+      if (phase === 'before') at = new Date(NOW.getTime() + 2001)
+      expect(
+        await failure(subscribe.orderForAccount(accountId, body, 'ana@example.com', authority)),
+      ).toBeInstanceOf(FamilyAccountAuthorityUnavailableError)
+      expect(created(asked)).toHaveLength(0)
+      expect(asked.some((item) => Array.isArray(item) && item[0] === 'pix')).toBe(false)
+    }
+  })
+
+  test('FAM49: status não entrega Pix lido depois do prazo original', async () => {
+    let at = NOW
+    const body = { orderId }
+    const authority = await syntheticFamilyAccountAuthority(
+      'subscribe-status',
+      accountId,
+      body,
+      () => at,
+    )
+    const { asked, subscribe } = setup({
+      afterPix: () => {
+        at = new Date(NOW.getTime() + 2001)
+      },
+    })
+    expect(await failure(subscribe.statusForAccount(accountId, body, authority))).toBeInstanceOf(
+      FamilyAccountAuthorityUnavailableError,
+    )
+    expect(asked).toContainEqual(['pix', pixPayment])
+  })
+
   test('Pix no 12 meses: conta e e-mail da sessão, aceite pelo relógio, Pix aberto na vista', async () => {
     const { asked, subscribe } = setup()
-    const view = await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    const view = await subscribe.orderForAccount(
+      accountId,
+      orderBody(),
+      'ana@example.com',
+      await syntheticFamilyAccountAuthority('subscribe-order', accountId, orderBody(), () => NOW),
+    )
     expect(FamilyAccountSubscribeOrderViewSchema.parse(view)).toEqual(view)
     const [input] = created(asked)
     expect(input).toEqual({
@@ -391,6 +587,12 @@ describe('assinatura pela conta: o pedido e o estado', () => {
       accountId,
       orderBody({ payment: { kind: 'card', ...card }, courseCredit: null }),
       'ana@example.com',
+      await syntheticFamilyAccountAuthority(
+        'subscribe-order',
+        accountId,
+        orderBody({ payment: { kind: 'card', ...card }, courseCredit: null }),
+        () => NOW,
+      ),
     )
     const [input] = created(asked)
     expect(input?.recurringCard).toEqual(card)
@@ -404,7 +606,12 @@ describe('assinatura pela conta: o pedido e o estado', () => {
   test('repetir a chave usa o instante já gravado: o mesmo pedido, nunca outro', async () => {
     const earlier = '2026-12-04T15:00:00.000Z'
     const { asked, subscribe } = setup({ stored: [earlier] })
-    await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    await subscribe.orderForAccount(
+      accountId,
+      orderBody(),
+      'ana@example.com',
+      await syntheticFamilyAccountAuthority('subscribe-order', accountId, orderBody(), () => NOW),
+    )
     expect(created(asked).map((input) => input.acceptances[0]?.acceptedAt)).toEqual([earlier])
   })
 
@@ -418,7 +625,12 @@ describe('assinatura pela conta: o pedido e o estado', () => {
         return orderView()
       },
     })
-    const view = await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    const view = await subscribe.orderForAccount(
+      accountId,
+      orderBody(),
+      'ana@example.com',
+      await syntheticFamilyAccountAuthority('subscribe-order', accountId, orderBody(), () => NOW),
+    )
     expect(view.orderId).toBe(orderId)
     expect(created(asked).map((input) => input.acceptances[0]?.acceptedAt)).toEqual([
       NOW.toISOString(),
@@ -431,7 +643,19 @@ describe('assinatura pela conta: o pedido e o estado', () => {
       },
     })
     expect(
-      await failure(refused.subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')),
+      await failure(
+        refused.subscribe.orderForAccount(
+          accountId,
+          orderBody(),
+          'ana@example.com',
+          await syntheticFamilyAccountAuthority(
+            'subscribe-order',
+            accountId,
+            orderBody(),
+            () => NOW,
+          ),
+        ),
+      ),
     ).toBeInstanceOf(FamilyOrderConflictError)
     expect(created(refused.asked)).toHaveLength(1)
   })
@@ -439,13 +663,30 @@ describe('assinatura pela conta: o pedido e o estado', () => {
   test('venda fechada, conta sem e-mail ou corpo fora do contrato param antes do pedido', async () => {
     const closed = setup({ enabled: false })
     const error = await failure(
-      closed.subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com'),
+      closed.subscribe.orderForAccount(
+        accountId,
+        orderBody(),
+        'ana@example.com',
+        await syntheticFamilyAccountAuthority('subscribe-order', accountId, orderBody(), () => NOW),
+      ),
     )
     expect((error as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
     expect(closed.asked).toEqual([])
     const noEmail = setup()
     expect(
-      await failure(noEmail.subscribe.orderForAccount(accountId, orderBody(), null)),
+      await failure(
+        noEmail.subscribe.orderForAccount(
+          accountId,
+          orderBody(),
+          null,
+          await syntheticFamilyAccountAuthority(
+            'subscribe-order',
+            accountId,
+            orderBody(),
+            () => NOW,
+          ),
+        ),
+      ),
     ).toBeInstanceOf(FamilyOrderConflictError)
     expect(noEmail.asked).toEqual([])
     for (const body of [
@@ -459,7 +700,14 @@ describe('assinatura pela conta: o pedido e o estado', () => {
     ]) {
       const invalid = setup()
       expect(
-        await failure(invalid.subscribe.orderForAccount(accountId, body, 'ana@example.com')),
+        await failure(
+          invalid.subscribe.orderForAccount(
+            accountId,
+            body,
+            'ana@example.com',
+            await syntheticFamilyAccountAuthority('subscribe-order', accountId, body, () => NOW),
+          ),
+        ),
       ).toBeInstanceOf(z.ZodError)
       expect(invalid.asked).toEqual([])
     }
@@ -480,18 +728,44 @@ describe('assinatura pela conta: o pedido e o estado', () => {
         ],
       }),
     })
-    const view = await subscribe.statusForAccount(accountId, { orderId })
+    const view = await subscribe.statusForAccount(
+      accountId,
+      { orderId },
+      await syntheticFamilyAccountAuthority('subscribe-status', accountId, { orderId }, () => NOW),
+    )
     expect(FamilyAccountSubscribeOrderViewSchema.parse(view)).toEqual(view)
     expect(asked).toContainEqual(['status', accountId, orderId])
     expect(asked.some((entry) => (entry as unknown[])[0] === 'pix')).toBe(false)
     expect(view.inReview).toBe(true)
     expect(view.components.map((item) => item.inReview)).toEqual([true, false])
     expect(JSON.stringify(view)).not.toContain(reason)
-    expect(await failure(subscribe.statusForAccount(otherAdult, { orderId }))).toBeInstanceOf(
-      FamilyOrderNotFoundError,
-    )
     expect(
-      await failure(subscribe.statusForAccount(accountId, { orderId, accountId })),
+      await failure(
+        subscribe.statusForAccount(
+          otherAdult,
+          { orderId },
+          await syntheticFamilyAccountAuthority(
+            'subscribe-status',
+            otherAdult,
+            { orderId },
+            () => NOW,
+          ),
+        ),
+      ),
+    ).toBeInstanceOf(FamilyOrderNotFoundError)
+    expect(
+      await failure(
+        subscribe.statusForAccount(
+          accountId,
+          { orderId, accountId },
+          await syntheticFamilyAccountAuthority(
+            'subscribe-status',
+            accountId,
+            { orderId, accountId },
+            () => NOW,
+          ),
+        ),
+      ),
     ).toBeInstanceOf(z.ZodError)
   })
 })

@@ -4,6 +4,7 @@ import {
   isCurrentFamilyCommerceProof,
 } from '@sistemazero/core/family-commerce'
 import {
+  FAMILY_COMMERCE_AUTHORITY_WINDOW_MS,
   type FamilyCommerceAuthorityRequest,
   FamilyCommerceAuthorityRequestSchema,
   FamilyCommerceAuthorityResultSchema,
@@ -40,20 +41,34 @@ export function gatewayFamilyAuthority(
         'Não foi possível conferir a autoridade familiar atual.',
       )
     const result = parsed.data
+    const assertCurrent = () => {
+      if (!isCurrentFamilyCommerceProof(result, startedAt, clock()))
+        throw new OrderDependencyUnavailableError(
+          'P1-02',
+          'A conferência de autoridade familiar venceu antes do efeito.',
+        )
+    }
     return {
       result,
-      assertCurrent() {
-        if (!isCurrentFamilyCommerceProof(result, startedAt, clock()))
-          throw new OrderDependencyUnavailableError(
-            'P1-02',
-            'A conferência de autoridade familiar venceu antes do efeito.',
-          )
+      assertCurrent,
+      remainingMs() {
+        assertCurrent()
+        const now = clock().getTime()
+        return Math.max(
+          1,
+          Math.floor(
+            Math.min(
+              Date.parse(result.validUntil) - now,
+              FAMILY_COMMERCE_AUTHORITY_WINDOW_MS - (now - startedAt.getTime()),
+            ),
+          ),
+        )
       },
     }
   }
   return {
     async buyerFamily(accountId, familyId) {
-      const { result, assertCurrent } = await read({
+      const { result, assertCurrent, remainingMs } = await read({
         op: 'checkout_scope',
         accountId,
         ...(familyId ? { familyId } : {}),
@@ -66,7 +81,7 @@ export function gatewayFamilyAuthority(
         throw new FamilyOrderConflictError(
           'A conta não administra a cobrança de uma família ativa.',
         )
-      return { familyId: result.family.familyId, assertCurrent }
+      return { familyId: result.family.familyId, assertCurrent, remainingMs }
     },
     async canSelectProfiles(accountId, familyId, profileIds) {
       const { result } = await read({ op: 'selection_scope', accountId, familyId, profileIds })

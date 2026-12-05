@@ -4,6 +4,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import {
   type ActivityMediationGuide,
+  ActivitySuggestionPageQuerySchema,
   type GuardianActivitySuggestion,
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
@@ -64,7 +65,10 @@ export class ActivityGuidanceService {
   constructor(
     private readonly deps: {
       suggestions: ActivitySuggestionStore<Tx>
-      repository: Pick<DrizzleActivityAttemptRepository, 'inGuardianOperation' | 'listAttempts'>
+      repository: Pick<
+        DrizzleActivityAttemptRepository,
+        'inGuardianOperation' | 'inGuardianRead' | 'inLearnerRead' | 'suggestionAttemptFacts'
+      >
       library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
       catalogue: ActivityCatalogueReader
       attempts: Pick<ActivityAttemptService, 'learner' | 'readLicense'>
@@ -115,7 +119,9 @@ export class ActivityGuidanceService {
     await this.assertCovered(current, profileId, libraryId)
     const revisionId = await this.deps.catalogue.currentRevision(current, libraryId, activityId)
     if (!revisionId) throw attemptErrors.notFound()
-    const pinned = await this.deps.library.pinnedRevision(revisionId)
+    const pinned = await this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.deps.library.pinnedRevision(revisionId, tx, beforeSql),
+    )
     if (
       !pinned ||
       pinned.revision.libraryId !== libraryId ||
@@ -146,7 +152,12 @@ export class ActivityGuidanceService {
     const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
     actor = current.actor
     const authorizationVersion = await this.organize(current, profileId)
-    const { pinned } = await this.access.currentHomeRevision(command.revisionId, command.variantId)
+    const { pinned } = await this.access.currentHomeRevision(
+      current,
+      profileId,
+      command.revisionId,
+      command.variantId,
+    )
     await this.assertCovered(current, profileId, pinned.revision.libraryId)
     const now = this.deps.clock()
     const requestHash = requestHashOf('suggestion.create', actor.userId, { profileId, ...command })
@@ -197,24 +208,63 @@ export class ActivityGuidanceService {
         return { suggestionId: raced.id }
       },
     )
-    const [view] = await this.guardianViews(actor.userId, profileId, [
-      await this.mustFind(String(response.suggestionId), profileId),
-    ])
+    const [view] = await this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      async (tx, beforeSql) =>
+        this.guardianViews(
+          actor.userId,
+          profileId,
+          [await this.mustFind(String(response.suggestionId), profileId, tx, beforeSql)],
+          tx,
+          beforeSql,
+        ),
+    )
     current.assertCurrent()
     return GuardianActivitySuggestionSchema.parse(view)
   }
 
   /** Sugestões abertas do filho, com o andamento lido das tentativas dele. */
-  async listForGuardian(actor: ParentProfileActor, profileId: string) {
-    await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
+  async listForGuardian(
+    actor: ParentProfileActor,
+    profileId: string,
+    sessionExpiresAt?: string,
+    rawQuery: unknown = {},
+  ) {
+    const query = this.pageQuery(rawQuery)
+    const current = new CurrentActivityGuardian(
       actor,
+      sessionExpiresAt,
+      this.deps.clock,
+      'read_progress',
+    )
+    current.admit(
+      await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
+        actor: current.actor,
+        profileId,
+        permission: 'read_progress',
+      }),
+    )
+    const response = await this.deps.repository.inGuardianRead(
+      current,
       profileId,
-      permission: 'read_progress',
-    })
-    const suggestions = await this.deps.suggestions.openForProfile(profileId)
-    return GuardianActivitySuggestionListSchema.parse({
-      suggestions: await this.guardianViews(actor.userId, profileId, suggestions),
-    })
+      async (tx, beforeSql) => {
+        const page = await this.deps.suggestions.openPageForProfile(profileId, query, tx, beforeSql)
+        return GuardianActivitySuggestionListSchema.parse({
+          suggestions: await this.guardianViews(
+            current.actor.userId,
+            profileId,
+            page.items,
+            tx,
+            beforeSql,
+          ),
+          nextCursor: page.nextCursor,
+          hasMore: page.hasMore,
+        })
+      },
+    )
+    current.assertCurrent()
+    return response
   }
 
   /** Retira a sugestão (de qualquer responsável do filho). Repetir não muda nada. */
@@ -231,7 +281,11 @@ export class ActivityGuidanceService {
     const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
     actor = current.actor
     await this.organize(current, profileId)
-    const suggestion = await this.mustFind(suggestionId, profileId)
+    const suggestion = await this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      (tx, beforeSql) => this.mustFind(suggestionId, profileId, tx, beforeSql),
+    )
     const now = this.deps.clock()
     await this.deps.repository.inGuardianOperation(
       current,
@@ -253,15 +307,24 @@ export class ActivityGuidanceService {
         return { suggestionId }
       },
     )
-    const [view] = await this.guardianViews(actor.userId, profileId, [
-      await this.mustFind(suggestionId, profileId),
-    ])
+    const [view] = await this.deps.repository.inGuardianRead(
+      current,
+      profileId,
+      async (tx, beforeSql) =>
+        this.guardianViews(
+          actor.userId,
+          profileId,
+          [await this.mustFind(suggestionId, profileId, tx, beforeSql)],
+          tx,
+          beforeSql,
+        ),
+    )
     current.assertCurrent()
     return GuardianActivitySuggestionSchema.parse(view)
   }
 
-  private async mustFind(id: string, profileId: string) {
-    const suggestion = await this.deps.suggestions.find(id)
+  private async mustFind(id: string, profileId: string, tx: Tx, beforeSql: () => Promise<void>) {
+    const suggestion = await this.deps.suggestions.find(id, tx, beforeSql)
     if (!suggestion || suggestion.profileId !== profileId) throw suggestionNotFound()
     return suggestion
   }
@@ -270,10 +333,17 @@ export class ActivityGuidanceService {
     viewerId: string,
     profileId: string,
     suggestions: readonly ActivitySuggestionRecord[],
+    tx: Tx,
+    beforeSql: () => Promise<void>,
   ): Promise<GuardianActivitySuggestion[]> {
     if (suggestions.length === 0) return []
-    const attempts = await this.deps.repository.listAttempts(profileId)
-    const titles = this.titles()
+    const attempts = await this.deps.repository.suggestionAttemptFacts(
+      profileId,
+      suggestions.map((item) => item.activityId),
+      tx,
+      beforeSql,
+    )
+    const titles = this.titles(tx, beforeSql)
     const views: GuardianActivitySuggestion[] = []
     for (const suggestion of suggestions)
       views.push({
@@ -285,7 +355,13 @@ export class ActivityGuidanceService {
         variantId: suggestion.variantId,
         activityTitle: (await titles(suggestion.revisionId))?.content.title ?? '',
         state: suggestion.state,
-        progress: suggestionProgress(suggestion.activityId, attempts),
+        progress: suggestionProgress(
+          suggestion.activityId,
+          (attempts.get(suggestion.activityId)?.states ?? []).map((state) => ({
+            activityId: suggestion.activityId,
+            state,
+          })),
+        ),
         mine: suggestion.suggestedByAccountId === viewerId,
         suggestedAt: suggestion.createdAt.toISOString(),
       })
@@ -293,12 +369,12 @@ export class ActivityGuidanceService {
   }
 
   /** Revisões fixadas lidas uma vez por pedido. */
-  private titles() {
+  private titles(tx: Tx, beforeSql: () => Promise<void>) {
     const cache = new Map<string, Promise<PinnedActivityRevision | null>>()
     return (revisionId: string) => {
       let pinned = cache.get(revisionId)
       if (!pinned) {
-        pinned = this.deps.library.pinnedRevision(revisionId)
+        pinned = this.deps.library.pinnedRevision(revisionId, tx, beforeSql)
         cache.set(revisionId, pinned)
       }
       return pinned
@@ -311,14 +387,36 @@ export class ActivityGuidanceService {
    * "Para fazer": sugestões abertas cuja biblioteca a licença atual ainda cobre, apontando para
    * a revisão VIGENTE da atividade. Sem quem sugeriu. Atividade retirada some da lista.
    */
-  async mine(input: ActivityLearnerInput) {
+  private pageQuery(raw: unknown) {
+    const parsed = ActivitySuggestionPageQuerySchema.safeParse(raw)
+    if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
+    return parsed.data
+  }
+
+  async mine(input: ActivityLearnerInput, rawQuery: unknown = {}) {
+    const query = this.pageQuery(rawQuery)
     const learner = await this.deps.attempts.learner(input)
-    const suggestions = await this.deps.suggestions.openForProfile(learner.profileId)
+    const { page, attempts } = await this.deps.repository.inLearnerRead(
+      learner,
+      async (tx, beforeSql) => {
+        const page = await this.deps.suggestions.openPageForProfile(
+          learner.profileId,
+          query,
+          tx,
+          beforeSql,
+        )
+        const attempts = await this.deps.repository.suggestionAttemptFacts(
+          learner.profileId,
+          page.items.map((item) => item.activityId),
+          tx,
+          beforeSql,
+        )
+        return { page, attempts }
+      },
+    )
+    const suggestions = page.items
     const licensed = new Map<string, Promise<string | null>>()
-    const attempts = suggestions.length
-      ? await this.deps.repository.listAttempts(learner.profileId)
-      : []
-    const revisions = this.titles()
+    const revisions = new Map<string, Promise<PinnedActivityRevision | null>>()
     const items: LearnerActivitySuggestion[] = []
     for (const suggestion of suggestions) {
       let license = licensed.get(suggestion.libraryId)
@@ -333,13 +431,19 @@ export class ActivityGuidanceService {
         suggestion.activityId,
       )
       if (!revisionId) continue
-      const pinned = await revisions(revisionId)
+      let revision = revisions.get(revisionId)
+      if (!revision) {
+        revision = this.deps.repository.inLearnerRead(learner, (tx, beforeSql) =>
+          this.deps.library.pinnedRevision(revisionId, tx, beforeSql),
+        )
+        revisions.set(revisionId, revision)
+      }
+      const pinned = await revision
       if (!pinned || pinned.revision.withdrawal?.blocksExecution) continue
       const variantKept = pinned.content.variants.some(
         (variant) => variant.id === suggestion.variantId && variant.audience === 'home',
       )
-      // `listAttempts` vem da mais recente para a mais antiga.
-      const attempt = attempts.find((item) => item.activityId === suggestion.activityId)
+      const attempt = attempts.get(suggestion.activityId)?.latest
       items.push({
         suggestionId: suggestion.id,
         libraryId: suggestion.libraryId,
@@ -348,10 +452,14 @@ export class ActivityGuidanceService {
         variantId: variantKept ? suggestion.variantId : null,
         activityTitle: pinned.content.title,
         suggestedAt: suggestion.createdAt.toISOString(),
-        attempt: attempt ? { attemptId: attempt.id, state: attempt.state } : null,
+        attempt: attempt ?? null,
       })
     }
     learner.assertCurrent()
-    return LearnerActivitySuggestionListSchema.parse({ suggestions: items })
+    return LearnerActivitySuggestionListSchema.parse({
+      suggestions: items,
+      nextCursor: page.nextCursor,
+      hasMore: page.hasMore,
+    })
   }
 }

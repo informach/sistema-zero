@@ -215,7 +215,12 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               `Já existe uma substituta em andamento para esta nota (${inFlight.id})`,
             )
           }
-          if (!body.customerName && !body.customerDocument && !body.serviceDescription) {
+          if (
+            !body.customerName &&
+            !body.customerDocument &&
+            !body.serviceDescription &&
+            !body.adjustToNetPaid
+          ) {
             set.status = 400
             return envelope('NOTHING_TO_FIX', 'Informe ao menos um campo a corrigir')
           }
@@ -238,6 +243,17 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             return envelope(
               'PAYMENT_NOT_PAID',
               `Pagamento está ${snapshot?.status ?? 'NOT_FOUND'} — não é possível substituir`,
+            )
+          }
+          if (
+            body.adjustToNetPaid &&
+            (snapshot.partialRefundedInCents <= 0n ||
+              netPaidCents(snapshot) >= original.amountInCents)
+          ) {
+            set.status = 409
+            return envelope(
+              'NET_ADJUSTMENT_NOT_REQUIRED',
+              'Não há devolução parcial liquidada que reduza o valor desta nota.',
             )
           }
 
@@ -285,6 +301,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         {
           params: t.Object({ id: t.String({ pattern: UUID_RE.source }) }),
           body: t.Object({
+            adjustToNetPaid: t.Optional(t.Boolean()),
             customerName: t.Optional(t.String({ minLength: 2, maxLength: 200 })),
             customerDocument: t.Optional(t.String({ maxLength: 14 })),
             serviceDescription: t.Optional(t.String({ minLength: 3, maxLength: 1900 })),

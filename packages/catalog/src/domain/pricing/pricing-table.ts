@@ -248,6 +248,14 @@ export const FamilyDraftOfferSchema = z
         code: 'custom',
         message: 'Proveniência incompatível com o estado de aprovação.',
       })
+    if (
+      draft.schedule.unit === 'additional_profile' &&
+      (draft.schedule.calculation !== 'fixed' || draft.benefits.additionalProfileCapacity !== 1)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Cada criança extra familiar exige preço fixo e capacidade de um perfil.',
+      })
     if (draft.schedule.buyer !== 'family')
       ctx.addIssue({
         code: 'custom',

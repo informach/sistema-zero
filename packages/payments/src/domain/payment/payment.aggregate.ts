@@ -3,6 +3,7 @@ import {
   readSubscriptionCycleAccess,
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
+import type { FamilyRefundScope } from '@sistemazero/core/commerce/family-refund-attribution'
 import { type PlanChangeCreditInput, planChangeCredit } from '@sistemazero/core/family-plan'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
@@ -31,6 +32,11 @@ import {
   readCourseCreditTargets,
 } from './course-credit-claim'
 import {
+  assertFamilyRefundBounds,
+  resolveFamilyRefundAttribution,
+  sameRefundAttribution,
+} from './family-refund-attribution'
+import {
   PARTIAL_REFUND_LIMIT,
   type PartialRefund,
   PartialRefundConflictError,
@@ -46,6 +52,7 @@ import {
   PaymentFailedEvent,
   PaymentPaidEvent,
   PaymentPartiallyRefundedEvent,
+  PaymentPartialRefundUpdatedEvent,
   PaymentRefundedEvent,
   PaymentSubscriptionPeriodConfirmedEvent,
 } from './payment.events'
@@ -206,6 +213,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       throw new ValidationError('consumerId é obrigatório')
     }
     assertRefundMetadataNotSupplied(input.metadata)
+    assertFamilyRefundBounds(input.metadata ?? {}, input.amount.amountInCents, [])
 
     const id = input.id ?? crypto.randomUUID()
     const now = new Date()
@@ -305,6 +313,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       )
         throw new ValidationError('Fonte financeira da operação de estorno foi alterada')
     const partials = readPartialRefunds(snapshot.metadata.partialRefunds)
+    assertFamilyRefundBounds(snapshot.metadata, snapshot.amountInCents, partials)
     if (
       partials.some(
         (item) =>
@@ -692,7 +701,13 @@ export class PaymentAggregate extends AggregateRoot<string> {
    * execução identificada fica durável antes do efeito externo, como no estorno integral.
    */
   requestPartialRefund(
-    input: Readonly<{ consumerId: string; key: string; amountInCents: bigint; reason: string }>,
+    input: Readonly<{
+      consumerId: string
+      key: string
+      amountInCents: bigint
+      reason: string
+      attribution?: FamilyRefundScope
+    }>,
     now: Date,
   ): { refund: PartialRefund; created: boolean } {
     const refunds = this.partialRefunds
@@ -700,7 +715,11 @@ export class PaymentAggregate extends AggregateRoot<string> {
       (item) => item.consumerId === input.consumerId && item.key === input.key,
     )
     if (same) {
-      if (same.amountInCents !== input.amountInCents.toString() || same.reason !== input.reason)
+      if (
+        same.amountInCents !== input.amountInCents.toString() ||
+        same.reason !== input.reason ||
+        !sameRefundAttribution(same.attribution, input.attribution)
+      )
         throw new PartialRefundConflictError('Esta devolução já foi pedida com outro valor.')
       return { refund: same, created: false }
     }
@@ -734,8 +753,14 @@ export class PaymentAggregate extends AggregateRoot<string> {
     )
       throw new PartialRefundConflictError('A devolução passa do que resta deste pagamento.')
     const id = crypto.randomUUID()
+    const attribution = resolveFamilyRefundAttribution(
+      this.state.metadata,
+      this.state.amount.amountInCents,
+      input.attribution,
+    )
     const refund = readPartialRefunds([
       {
+        ...(attribution ? { version: 2, attribution } : {}),
         id,
         key: input.key,
         consumerId: input.consumerId,
@@ -753,8 +778,18 @@ export class PaymentAggregate extends AggregateRoot<string> {
         providerStatus: null,
       },
     ])[0] as PartialRefund
+    assertFamilyRefundBounds(this.state.metadata, this.state.amount.amountInCents, [
+      ...refunds,
+      refund,
+    ])
     this.state.metadata = { ...this.state.metadata, partialRefunds: [...refunds, refund] }
     this.state.updatedAt = new Date(now)
+    this.addEvent(
+      new PaymentPartialRefundUpdatedEvent(this.id, {
+        consumerId: this.state.consumerId,
+        partialRefundId: refund.id,
+      }),
+    )
     return { refund, created: true }
   }
 
@@ -784,6 +819,12 @@ export class PaymentAggregate extends AggregateRoot<string> {
     const stored = readPartialRefunds(next)
     this.state.metadata = { ...this.state.metadata, partialRefunds: stored }
     this.state.updatedAt = new Date(now)
+    this.addEvent(
+      new PaymentPartialRefundUpdatedEvent(this.id, {
+        consumerId: this.state.consumerId,
+        partialRefundId: current.id,
+      }),
+    )
     // Só a liquidação provada vira evento: bônus e nota fiscal se ajustam pelo dinheiro que saiu.
     if (state === 'SUCCEEDED') {
       this.addEvent(

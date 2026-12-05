@@ -19,6 +19,29 @@ const FAILURE = 'Não deu para abrir a atividade agora. Tente de novo.'
 const errorText = (error: unknown) =>
   error instanceof ActivityRequestError ? error.message : FAILURE
 
+const EXTENSIONS: Record<string, string> = {
+  'application/pdf': 'pdf',
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'image/svg+xml': 'svg',
+  'text/html': 'html',
+  'text/plain': 'txt',
+}
+/** Nome do arquivo baixado: o título da etapa sem acento nem símbolo e a extensão do tipo. */
+export function materialFileName(title: string, mime: string) {
+  const base =
+    title
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'instrucoes'
+  const extension = EXTENSIONS[mime.split(';')[0]?.trim() ?? '']
+  return extension ? `${base}.${extension}` : base
+}
+
 /**
  * "Experimentar como adulto" (proposta Família, Etapa 3): a demonstração é do responsável, na
  * própria conta. Abre a versão para casa da atividade, com o material da criança e o Estúdio
@@ -26,19 +49,21 @@ const errorText = (error: unknown) =>
  * nem progresso: nada aqui conta como trabalho da criança. O servidor decide tudo.
  */
 export function DemoClient({
+  viewerId,
   child,
   revisionId,
   variantId,
   backHref,
 }: Readonly<{
+  viewerId: string
   child: LibraryChild
   revisionId: string
   variantId: string | null
   backHref: string
 }>) {
   const api = useMemo(
-    () => createGuardianDemoApi(`/api/familia/children/${child.id}/bibliotecas`),
-    [child.id],
+    () => createGuardianDemoApi(`/api/familia/children/${child.id}/bibliotecas`, viewerId),
+    [child.id, viewerId],
   )
   const [demo, setDemo] = useState<GuardianActivityDemo | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
@@ -94,6 +119,34 @@ export function DemoClient({
       alive = false
     }
   }, [api, demoId, playtestStepId, needsPlayProject, onRevision])
+
+  // O material pede o cabeçalho da conta, então vem por fetch e é BAIXADO (`download`): aberto
+  // como página da mesma origem, um documento HTML rodaria fora da caixa de areia do BFF.
+  const [downloading, setDownloading] = useState(false)
+  const downloadMaterial = useCallback(
+    async (materialId: string, title: string) => {
+      if (!demoId) return
+      setDownloading(true)
+      setMessage(null)
+      try {
+        const blob = await api.material(demoId, materialId)
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url
+        link.download = materialFileName(title, blob.type)
+        link.rel = 'noopener'
+        document.body.append(link)
+        link.click()
+        link.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 60_000)
+      } catch (error) {
+        setMessage(errorText(error))
+      } finally {
+        setDownloading(false)
+      }
+    },
+    [api, demoId],
+  )
 
   const stepId = workspace?.kind === 'project' ? (step?.id ?? null) : null
   const source = useMemo<ActivityProjectSource | null>(
@@ -182,14 +235,15 @@ export function DemoClient({
       {step ? (
         <div className="sz-card flex flex-col gap-3 p-5">
           <h3 className="sz-h4">{step.title}</h3>
-          <a
-            className="text-sm underline"
-            href={api.materialUrl(demo.demoId, step.learnerDocument.materialId)}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
+            className="self-start text-sm underline"
+            disabled={downloading}
+            aria-busy={downloading}
+            onClick={() => void downloadMaterial(step.learnerDocument.materialId, step.title)}
           >
-            Ver as instruções desta etapa
-          </a>
+            {downloading ? 'Baixando as instruções...' : 'Baixar as instruções desta etapa'}
+          </button>
 
           {workspace?.kind === 'project' ? (
             workspace.tool === 'studio' && source ? (

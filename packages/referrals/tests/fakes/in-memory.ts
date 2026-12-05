@@ -7,7 +7,6 @@ import type {
 } from '@sistemazero/core/referrals'
 import type { AcquisitionRecord } from '../../src/domain/acquisition'
 import { monthsSpanDays } from '../../src/domain/gift-policy'
-import { bonusAfterPartialRefundCents } from '../../src/domain/partial-refund-bonus'
 import type {
   EnsureBuyerInput,
   GatewayResult,
@@ -623,7 +622,6 @@ export class InMemoryReferralRepository implements ReferralRepository {
     offerSlug: string
     amountCents: bigint
     bonusCents: number
-    bonusBeforeRefundCents?: number | null
     status: 'pending' | 'self_blocked' | 'unrewarded'
     paidAt: Date
     maturesAt: Date
@@ -668,7 +666,6 @@ export class InMemoryReferralRepository implements ReferralRepository {
       id: randomUUID(),
       ...values,
       acquisitionId: input.acquisitionId ?? null,
-      bonusBeforeRefundCents: input.bonusBeforeRefundCents ?? null,
       eligibleAt: null,
       notifiedAt: null,
       paidMarkedAt: null,
@@ -690,28 +687,6 @@ export class InMemoryReferralRepository implements ReferralRepository {
       return { kind: 'not_pending', status: c.status }
     c.status = 'canceled'
     return { kind: 'canceled' }
-  }
-
-  async reducePendingConversionBonusByPayment(
-    paymentId: string,
-    amounts: { paidCents: bigint; refundedCents: bigint },
-  ): Promise<
-    | { kind: 'reduced'; fromCents: number; toCents: number }
-    | { kind: 'unchanged' }
-    | { kind: 'not_found' }
-    | { kind: 'not_pending'; status: ConversionStatus; bonusCents: number }
-  > {
-    const c = this.conversions.find((x) => x.paymentId === paymentId)
-    if (!c) return { kind: 'not_found' }
-    if (c.status !== 'pending')
-      return { kind: 'not_pending', status: c.status, bonusCents: c.bonusCents }
-    const agreedCents = c.bonusBeforeRefundCents ?? c.bonusCents
-    const toCents = bonusAfterPartialRefundCents({ agreedCents, ...amounts })
-    if (toCents >= c.bonusCents) return { kind: 'unchanged' }
-    const fromCents = c.bonusCents
-    c.bonusBeforeRefundCents = agreedCents
-    c.bonusCents = toCents
-    return { kind: 'reduced', fromCents, toCents }
   }
 
   async matureConversions(now: Date, limit: number): Promise<number> {

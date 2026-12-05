@@ -251,7 +251,7 @@ describe('Webhook de saída (enqueue no payment.paid)', () => {
     expect(deliveries.enqueued).toHaveLength(0)
   })
 
-  test('fan-out: falha no lookup de subscribers NÃO derruba a entrega ao dono', async () => {
+  test('fan-out: falha no lookup preserva o dono e exige nova entrega aos inscritos', async () => {
     const deliveries = new InMemoryWebhookDeliveryRepository()
     const publisher = new InProcessEventPublisher(silentLogger)
     const broken = {
@@ -262,7 +262,7 @@ describe('Webhook de saída (enqueue no payment.paid)', () => {
     }
     registerPaymentEventHandlers(publisher, deliveries, broken, silentLogger)
 
-    await publisher.publish(paidMessage)
+    await expect(publisher.publish(paidMessage)).rejects.toThrow('db down')
 
     expect(deliveries.enqueued).toHaveLength(1)
     expect(deliveries.enqueued[0]).toMatchObject({ consumerId: 'sys-a' })

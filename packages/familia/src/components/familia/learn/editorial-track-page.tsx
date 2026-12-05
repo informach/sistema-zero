@@ -51,6 +51,8 @@ export async function EditorialTrackPage({ trackId }: { trackId: string }) {
   const courses: LearnCourse[] = (catalog.body?.courses ?? []).map((course) => ({
     ...course,
     progress: progressBySlug.get(course.courseSlug) ?? null,
+    continueLessonId:
+      mine.find((item) => item.courseId === course.courseId)?.continueLessonId ?? null,
   }))
   const [shelf] = editorialShelves([track], courses)
   if (!shelf) notFound()

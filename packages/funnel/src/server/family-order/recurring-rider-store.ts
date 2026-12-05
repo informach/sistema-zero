@@ -1,9 +1,19 @@
+import { randomUUID } from 'node:crypto'
 import type {
   FamilyRecurringRiderView,
   FamilyRiderReviewItem,
 } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
-import { and, asc, eq, inArray, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import {
+  FamilyRiderReviewEndRequestSchema,
+  FamilyRiderReviewRetryRequestSchema,
+  RecurringAmountCommandSchema,
+} from '@sistemazero/core/commerce/family-order'
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferSnapshotV2,
+} from '@sistemazero/core/family-commerce'
+import { and, asc, desc, eq, inArray, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import { z } from 'zod'
 import type { Database } from '../../db/client'
 import {
   familyOrders,
@@ -11,6 +21,7 @@ import {
   orderCharges,
   orderCycles,
   recurringRiders,
+  riderReviewAcceptances,
 } from '../../db/schema'
 import type { RiderPlan } from './plan'
 import {
@@ -30,6 +41,7 @@ import {
   recurringRiderKey,
   riderRetryDelay,
 } from './recurring-riders'
+import type { CurrentRiderReviewAuthority } from './rider-review-authority'
 import { readOrderSnapshot } from './snapshot'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -54,6 +66,16 @@ function cotermExtra(component: PurchasedOfferSnapshotV2['components'][number]) 
   )
 }
 
+/** Extra mensal comprada junto à base: já integra a cobrança aceita, sem RPC de entrada. */
+function initialMonthlyExtra(component: PurchasedOfferSnapshotV2['components'][number]) {
+  return (
+    component.delivery.kind === 'family_profile_extension' &&
+    component.delivery.parent.kind === 'purchase_component' &&
+    component.duration.kind === 'billing_cycle' &&
+    component.duration.intervalMonths === 1
+  )
+}
+
 /** Fim do período já entregue de um componente (a maior vigência das gerações concluídas). */
 function coveredUntil(
   operations: readonly Pick<OperationRow, 'componentId' | 'state' | 'period'>[],
@@ -68,10 +90,10 @@ function coveredUntil(
 }
 
 /**
- * Sob a trava do pedido (dentro do `settle`): cria a linha da extra coterminal entregue cuja base
- * é a assinatura MENSAL de outro pedido da família. A base é achada pela entrega concluída da
- * geração 1 com a fonte que a extra cita (`licenseId`); base de 12 meses, mês zerado pelo crédito
- * ou sem assinatura paga não têm mensalidade para acompanhar (a extra termina com o período).
+ * Sob a trava do pedido (`settle`): a extra mensal inicial já entra ativa pela cobrança e ciclo
+ * entregues do mesmo pedido. A coterminal de outro pedido entra pela fila, depois de localizar
+ * a base mensal pela fonte entregue (`licenseId`). Base anual/mês de crédito/sem assinatura
+ * paga não cria linha de renovação: a extra conserva somente seu período pago.
  */
 export async function ensureRecurringRiders(
   tx: Tx,
@@ -84,7 +106,7 @@ export async function ensureRecurringRiders(
 ): Promise<void> {
   const extras = input.snapshot.components.filter(
     (component) =>
-      cotermExtra(component) &&
+      (cotermExtra(component) || initialMonthlyExtra(component)) &&
       input.operations.some(
         (item) =>
           item.componentId === component.id && item.generation === 1 && item.state === 'completed',
@@ -97,6 +119,81 @@ export async function ensureRecurringRiders(
     .where(eq(recurringRiders.orderId, input.order.id))
   for (const extra of extras) {
     if (known.some((row) => row.componentId === extra.id)) continue
+    if (initialMonthlyExtra(extra)) {
+      if (
+        extra.delivery.kind !== 'family_profile_extension' ||
+        extra.delivery.parent.kind !== 'purchase_component'
+      )
+        continue
+      const baseId = extra.delivery.parent.componentId
+      const base = input.snapshot.components.find((item) => item.id === baseId)
+      const delivered = input.operations.find(
+        (item) =>
+          item.componentId === extra.id && item.generation === 1 && item.state === 'completed',
+      )
+      if (
+        !base ||
+        !isFamilyBaseDelivery(base.delivery) ||
+        base.duration.kind !== 'billing_cycle' ||
+        base.duration.intervalMonths !== 1 ||
+        !delivered?.cyclePaymentId ||
+        !input.operations.some(
+          (item) =>
+            item.componentId === baseId &&
+            item.generation === 1 &&
+            item.state === 'completed' &&
+            item.cyclePaymentId === delivered.cyclePaymentId,
+        )
+      )
+        continue
+      const [charge] = await tx
+        .select()
+        .from(orderCharges)
+        .where(
+          and(
+            eq(orderCharges.orderId, input.order.id),
+            eq(orderCharges.kind, 'subscription'),
+            eq(orderCharges.state, 'paid'),
+            isNotNull(orderCharges.subscriptionId),
+            sql`${orderCharges.componentIds} @> ${JSON.stringify([baseId, extra.id])}::jsonb`,
+          ),
+        )
+      if (!charge) continue
+      const [cycle] = await tx
+        .select()
+        .from(orderCycles)
+        .where(
+          and(
+            eq(orderCycles.chargeId, charge.id),
+            eq(orderCycles.paymentId, delivered.cyclePaymentId),
+            eq(orderCycles.state, 'verified'),
+          ),
+        )
+      if (
+        !delivered.period ||
+        !cycle?.period ||
+        cycle.period.startsAt !== delivered.period.startsAt ||
+        cycle.period.endsAt !== delivered.period.endsAt
+      )
+        continue
+      await tx
+        .insert(recurringRiders)
+        .values({
+          orderId: input.order.id,
+          componentId: extra.id,
+          familyId: input.order.familyId,
+          baseOrderId: input.order.id,
+          baseComponentId: baseId,
+          baseChargeId: charge.id,
+          monthlyCents: extra.grossCents,
+          state: 'active',
+          joinedAt: cycle.paidAt,
+          createdAt: input.now,
+          updatedAt: input.now,
+        })
+        .onConflictDoNothing()
+      continue
+    }
     if (
       extra.delivery.kind !== 'family_profile_extension' ||
       extra.delivery.parent.kind !== 'existing_family_license'
@@ -306,10 +403,8 @@ export async function riderBaseVersion(
 }
 
 /**
- * A mudança da mensalidade desta extra: a base + as extras que estão nela (`active`/`leaving`) e,
- * na saída, esta. Régua única do relógio (`prepare`) e da conferência pela equipe (a mesma chave
- * e o mesmo valor que foram pedidos ao Payments: as outras extras ficam seguradas enquanto esta
- * está em conferência, então a soma não muda).
+ * Primeira intenção: base qualificada + extras já incluídas e, na saída, esta.
+ * A conferência manual reutiliza o comando persistido, sem refazer esta soma.
  */
 function riderChange(
   rider: RiderRow,
@@ -337,6 +432,27 @@ function riderChange(
 /** Em conferência, o sentido da mudança que estava sendo pedida: quem já entrou estava saindo. */
 function reviewDirection(rider: Pick<RiderRow, 'joinedAt'>): 'join' | 'leave' {
   return rider.joinedAt ? 'leave' : 'join'
+}
+const PendingChangeSchema = RecurringAmountCommandSchema.extend({
+  direction: z.enum(['join', 'leave']),
+  previousCents: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+})
+function originalChange(rider: RiderRow): PendingRiderChange | null {
+  if (rider.pendingChange === null) return null
+  const parsed = PendingChangeSchema.safeParse(rider.pendingChange)
+  if (
+    !parsed.success ||
+    parsed.data.itemName !== rider.pendingChange.itemName ||
+    parsed.data.key !==
+      recurringRiderKey(rider.orderId, rider.componentId, parsed.data.direction, rider.changeSeq) ||
+    parsed.data.amountCents !==
+      parsed.data.previousCents +
+        (parsed.data.direction === 'join' ? rider.monthlyCents : -rider.monthlyCents)
+  )
+    throw new FamilyOrderInventoryUnavailableError(
+      'O comando original da mensalidade precisa de conferência.',
+    )
+  return parsed.data
 }
 
 /** A extra continua em conferência e a chave é a da tela; devolve o sentido da mudança. */
@@ -393,6 +509,9 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
         }
         const result = await work(tx, beforeSql)
         await beforeSql()
+        // Run deferred checks while the original statement budget and rollback still apply.
+        await tx.execute(sql`set constraints all immediate`)
+        await beforeSql()
         return result
       })
       authority.assertFor(familyId)
@@ -433,23 +552,52 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
     componentId: string,
     effect: (tx: Tx, rider: RiderRow) => Promise<T>,
   ): Promise<T | null> {
-    return db.transaction(async (tx) => {
-      const [owner] = await tx
-        .select({ familyId: recurringRiders.familyId })
-        .from(recurringRiders)
-        .where(
-          and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
-        )
-      if (!owner) return null
-      await lockKey(tx, `family-order:${owner.familyId}`)
-      const [rider] = await tx
-        .select()
-        .from(recurringRiders)
-        .where(
-          and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
-        )
-        .for('update')
-      return rider ? effect(tx, rider) : null
+    return db.transaction((tx) => underRiderLock(tx, orderId, componentId, async () => {}, effect))
+  }
+
+  async function underRiderLock<T>(
+    tx: Tx,
+    orderId: string,
+    componentId: string,
+    beforeSql: () => Promise<void>,
+    effect: (tx: Tx, rider: RiderRow) => Promise<T>,
+  ): Promise<T | null> {
+    await beforeSql()
+    const [owner] = await tx
+      .select({ familyId: recurringRiders.familyId })
+      .from(recurringRiders)
+      .where(
+        and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
+      )
+    if (!owner) return null
+    await beforeSql()
+    await lockKey(tx, `family-order:${owner.familyId}`)
+    await beforeSql()
+    const [rider] = await tx
+      .select()
+      .from(recurringRiders)
+      .where(
+        and(eq(recurringRiders.orderId, orderId), eq(recurringRiders.componentId, componentId)),
+      )
+      .for('update')
+    return rider ? effect(tx, rider) : null
+  }
+  function reviewLocked<T>(
+    authority: CurrentRiderReviewAuthority,
+    action: 'rider-review-retry' | 'rider-review-end',
+    command: unknown,
+    ref: { orderId: string; componentId: string },
+    effect: (tx: Tx, rider: RiderRow, beforeSql: () => Promise<void>) => Promise<T>,
+  ) {
+    authority.assertFor(action, command)
+    return authority.write(db, (tx, budget) => {
+      const beforeSql = async () => {
+        authority.assertFor(action, command)
+        await budget()
+      }
+      return underRiderLock(tx, ref.orderId, ref.componentId, beforeSql, (tx, rider) =>
+        effect(tx, rider, beforeSql),
+      )
     })
   }
 
@@ -463,6 +611,59 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
           eq(recurringRiders.componentId, rider.componentId),
         ),
       )
+  }
+
+  async function accepted(
+    tx: Tx,
+    rider: RiderRow,
+    action: 'rider-review-retry' | 'rider-review-end',
+    command: { orderId: string; componentId: string; key: string; note?: string },
+    beforeSql: () => Promise<void>,
+  ) {
+    await beforeSql()
+    const [record] = await tx
+      .select()
+      .from(riderReviewAcceptances)
+      .where(
+        and(
+          eq(riderReviewAcceptances.orderId, rider.orderId),
+          eq(riderReviewAcceptances.componentId, rider.componentId),
+          eq(riderReviewAcceptances.action, action),
+          eq(riderReviewAcceptances.changeKey, command.key),
+        ),
+      )
+      .orderBy(desc(riderReviewAcceptances.acceptedAt), desc(riderReviewAcceptances.id))
+      .limit(1)
+    if (!record) return null
+    const parsed =
+      action === 'rider-review-retry'
+        ? FamilyRiderReviewRetryRequestSchema.parse(record.command)
+        : FamilyRiderReviewEndRequestSchema.parse(record.command)
+    if (JSON.stringify(parsed) !== JSON.stringify(command))
+      throw new FamilyOrderConflictError('Este aceite pertence a outro comando de conferência.')
+    return PendingChangeSchema.parse(record.financialCommand)
+  }
+  async function accept(
+    tx: Tx,
+    rider: RiderRow,
+    action: 'rider-review-retry' | 'rider-review-end',
+    command: typeof riderReviewAcceptances.$inferInsert.command,
+    change: PendingRiderChange,
+    authority: CurrentRiderReviewAuthority,
+    beforeSql: () => Promise<void>,
+  ) {
+    const proof = authority.acceptance(action, command)
+    await beforeSql()
+    await tx.insert(riderReviewAcceptances).values({
+      id: randomUUID(),
+      orderId: rider.orderId,
+      componentId: rider.componentId,
+      changeKey: change.key,
+      action,
+      command,
+      financialCommand: change,
+      ...proof,
+    })
   }
 
   return {
@@ -519,7 +720,9 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
               )
               return null
             }
-            return { orderId, componentId, subscriptionId, change: rider.pendingChange }
+            const change = originalChange(rider)
+            if (!change) throw new FamilyOrderInventoryUnavailableError('Comando pendente ausente.')
+            return { orderId, componentId, subscriptionId, change }
           }
           if (!subscriptionId || charge.kind !== 'subscription' || charge.state !== 'paid') {
             await finish(tx, rider, { state: 'ended', leftAt: now, note: BASE_INACTIVE_NOTE }, now)
@@ -563,12 +766,46 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
             await finish(tx, rider, { retryAt: new Date(now.getTime() + RIDER_BUSY_RETRY_MS) }, now)
             return null
           }
-          const change = riderChange(
-            rider,
-            rider.state === 'joining' ? 'join' : 'leave',
-            charge.amountCents,
-            others,
+          const siblings = [rider, ...others]
+          // A cobrança original já contém as extras iniciais. Retire-as antes de somar as
+          // linhas ainda ativas, incluindo as coterminais adicionadas em compras posteriores.
+          const [baseOrder] = await tx
+            .select()
+            .from(familyOrders)
+            .where(eq(familyOrders.id, charge.orderId))
+          const source = baseOrder ? readOrderSnapshot(baseOrder) : null
+          if (!source?.ok)
+            throw new FamilyOrderInventoryUnavailableError(
+              'A cobrança da base e suas extras iniciais precisam de conferência.',
+            )
+          const initial = source.snapshot.components.filter(
+            (item) =>
+              initialMonthlyExtra(item) &&
+              item.delivery.kind === 'family_profile_extension' &&
+              item.delivery.parent.kind === 'purchase_component' &&
+              item.delivery.parent.componentId === rider.baseComponentId &&
+              charge.componentIds.includes(item.id),
           )
+          const baseCents =
+            charge.amountCents - initial.reduce((sum, item) => sum + item.grossCents, 0)
+          if (
+            baseCents <= 0 ||
+            initial.some(
+              (item) =>
+                item.netCents !== item.grossCents ||
+                !siblings.some(
+                  (row) =>
+                    row.orderId === charge.orderId &&
+                    row.componentId === item.id &&
+                    row.monthlyCents === item.grossCents,
+                ),
+            )
+          )
+            throw new FamilyOrderInventoryUnavailableError(
+              'A cobrança da base e suas extras iniciais precisam de conferência.',
+            )
+          const direction = rider.state === 'joining' ? 'join' : 'leave'
+          const change = riderChange(rider, direction, baseCents, others)
           await tx
             .update(recurringRiders)
             .set({ pendingChange: change, updatedAt: now })
@@ -655,100 +892,270 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
         await finish(
           tx,
           rider,
-          { state: 'review', pendingChange: null, retryAt: null, note: outcome.note.slice(0, 500) },
+          { state: 'review', retryAt: null, note: outcome.note.slice(0, 500) },
           now,
         )
       })
     },
 
-    async reviews() {
-      const rows = await db
-        .select({ rider: recurringRiders, subscriptionId: orderCharges.subscriptionId })
-        .from(recurringRiders)
-        .leftJoin(orderCharges, eq(orderCharges.id, recurringRiders.baseChargeId))
-        .where(eq(recurringRiders.state, 'review'))
-        .orderBy(asc(recurringRiders.updatedAt), asc(recurringRiders.orderId))
-        .limit(100)
-      return rows.map(({ rider, subscriptionId }): FamilyRiderReviewItem => {
-        const direction = reviewDirection(rider)
+    async reviews(page, authority) {
+      authority.assertFor('rider-reviews', page)
+      return authority.read(db, async (tx, beforeSql) => {
+        await beforeSql()
+        const rows = await tx
+          .select({
+            rider: recurringRiders,
+            subscriptionId: orderCharges.subscriptionId,
+            cursorAt: sql<string>`to_char(${recurringRiders.updatedAt} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          })
+          .from(recurringRiders)
+          .leftJoin(orderCharges, eq(orderCharges.id, recurringRiders.baseChargeId))
+          .where(
+            and(
+              eq(recurringRiders.state, 'review'),
+              page.after
+                ? sql`(${recurringRiders.updatedAt},${recurringRiders.orderId},${recurringRiders.componentId}) > (${page.after.updatedAt}::timestamptz,${page.after.orderId}::uuid,${page.after.componentId}::uuid)`
+                : undefined,
+            ),
+          )
+          .orderBy(
+            asc(recurringRiders.updatedAt),
+            asc(recurringRiders.orderId),
+            asc(recurringRiders.componentId),
+          )
+          .limit(page.limit + 1)
+        const selected = rows.slice(0, page.limit)
+        const items = selected.map(({ rider, subscriptionId }): FamilyRiderReviewItem => {
+          const direction = reviewDirection(rider)
+          return {
+            orderId: rider.orderId,
+            componentId: rider.componentId,
+            familyId: rider.familyId,
+            monthlyCents: rider.monthlyCents,
+            direction,
+            key: recurringRiderKey(rider.orderId, rider.componentId, direction, rider.changeSeq),
+            subscriptionId: subscriptionId ?? null,
+            note: rider.note,
+            joinedAt: rider.joinedAt?.toISOString() ?? null,
+            leaveRequestedAt: rider.leaveRequestedAt?.toISOString() ?? null,
+            updatedAt: rider.updatedAt.toISOString(),
+          }
+        })
+        const last = selected.at(-1)
         return {
-          orderId: rider.orderId,
-          componentId: rider.componentId,
-          familyId: rider.familyId,
-          monthlyCents: rider.monthlyCents,
-          direction,
-          key: recurringRiderKey(rider.orderId, rider.componentId, direction, rider.changeSeq),
-          subscriptionId: subscriptionId ?? null,
-          note: rider.note,
-          joinedAt: rider.joinedAt?.toISOString() ?? null,
-          leaveRequestedAt: rider.leaveRequestedAt?.toISOString() ?? null,
-          updatedAt: rider.updatedAt.toISOString(),
+          items,
+          nextCursor:
+            rows.length > page.limit && last
+              ? {
+                  updatedAt: last.cursorAt,
+                  orderId: last.rider.orderId,
+                  componentId: last.rider.componentId,
+                }
+              : null,
         }
       })
     },
 
-    async reopenReview(ref, key, now) {
-      return locked(ref.orderId, ref.componentId, async (tx, rider) => {
-        const direction = assertReviewKey(rider, key)
-        const [charge] = await tx
-          .select()
-          .from(orderCharges)
-          .where(eq(orderCharges.id, rider.baseChargeId))
-        const subscriptionId = charge?.subscriptionId
-        if (!charge || !subscriptionId || charge.kind !== 'subscription')
-          throw new FamilyOrderConflictError(
-            'A base desta criança extra não tem assinatura para conferir.',
+    async reopenReview(ref, key, now, authority) {
+      return reviewLocked(
+        authority,
+        'rider-review-retry',
+        { ...ref, key },
+        ref,
+        async (tx, rider, beforeSql) => {
+          if (rider.state !== 'review') {
+            const replay = await accepted(
+              tx,
+              rider,
+              'rider-review-retry',
+              { ...ref, key },
+              beforeSql,
+            )
+            if (replay) {
+              await beforeSql()
+              const [charge] = await tx
+                .select({ subscriptionId: orderCharges.subscriptionId })
+                .from(orderCharges)
+                .where(eq(orderCharges.id, rider.baseChargeId))
+              if (charge?.subscriptionId)
+                return { ...ref, subscriptionId: charge.subscriptionId, change: replay }
+            }
+          }
+          const direction = assertReviewKey(rider, key)
+          await beforeSql()
+          const [charge] = await tx
+            .select()
+            .from(orderCharges)
+            .where(eq(orderCharges.id, rider.baseChargeId))
+          const subscriptionId = charge?.subscriptionId
+          if (!charge || !subscriptionId || charge.kind !== 'subscription')
+            throw new FamilyOrderConflictError(
+              'A base desta criança extra não tem assinatura para conferir.',
+            )
+          await beforeSql()
+          const others = await siblingsOf(tx, rider)
+          if (others.some((item) => item.pendingChange || item.state === 'review'))
+            throw new FamilyOrderConflictError(
+              'Outra criança extra desta assinatura está mudando o valor agora. Tente em alguns minutos.',
+            )
+          const change = originalChange(rider)
+          if (!change)
+            throw new FamilyOrderConflictError(
+              'O comando original desta conferência não está preservado. Mantenha a extra em conferência até conciliar o registro na fonte.',
+            )
+          if (change.key !== key || change.direction !== direction)
+            throw new FamilyOrderConflictError('O comando original diverge desta conferência.')
+          await accept(
+            tx,
+            rider,
+            'rider-review-retry',
+            { ...ref, key },
+            change,
+            authority,
+            beforeSql,
           )
-        const others = await siblingsOf(tx, rider)
-        if (others.some((item) => item.pendingChange))
-          throw new FamilyOrderConflictError(
-            'Outra criança extra desta assinatura está mudando o valor agora. Tente em alguns minutos.',
+          await beforeSql()
+          await finish(
+            tx,
+            rider,
+            {
+              state: direction === 'join' ? 'joining' : 'leaving',
+              pendingChange: change,
+              attempts: 0,
+              retryAt: null,
+              note: null,
+            },
+            now,
           )
-        const change = riderChange(rider, direction, charge.amountCents, others)
-        await finish(
-          tx,
-          rider,
-          {
-            state: direction === 'join' ? 'joining' : 'leaving',
-            pendingChange: change,
-            attempts: 0,
-            retryAt: null,
-            note: null,
-          },
-          now,
-        )
-        return { ...ref, subscriptionId, change }
+          return { ...ref, subscriptionId, change }
+        },
+      )
+    },
+
+    async reviewIntent(input, authority) {
+      authority.assertFor('rider-review-end', input)
+      return authority.read(db, async (tx, beforeSql) => {
+        await beforeSql()
+        const [row] = await tx
+          .select({ rider: recurringRiders, subscriptionId: orderCharges.subscriptionId })
+          .from(recurringRiders)
+          .leftJoin(orderCharges, eq(orderCharges.id, recurringRiders.baseChargeId))
+          .where(
+            and(
+              eq(recurringRiders.orderId, input.orderId),
+              eq(recurringRiders.componentId, input.componentId),
+            ),
+          )
+        if (!row) return null
+        if (row.rider.state === 'ended') {
+          const replay = await accepted(tx, row.rider, 'rider-review-end', input, beforeSql)
+          if (replay && row.subscriptionId)
+            return {
+              orderId: input.orderId,
+              componentId: input.componentId,
+              subscriptionId: row.subscriptionId,
+              change: replay,
+              acceptedOutcome: {
+                orderId: input.orderId,
+                componentId: input.componentId,
+                state: 'ended' as const,
+                note: row.rider.note,
+              },
+            }
+        }
+        if (assertReviewKey(row.rider, input.key) !== 'join')
+          throw new FamilyOrderConflictError(
+            'Esta criança extra já está na mensalidade: confira a saída na origem financeira.',
+          )
+        const change = originalChange(row.rider)
+        if (!change || !row.subscriptionId)
+          throw new FamilyOrderConflictError(
+            'O comando original desta conferência não está preservado. Mantenha a extra em conferência até conciliar o registro na fonte.',
+          )
+        return {
+          orderId: input.orderId,
+          componentId: input.componentId,
+          subscriptionId: row.subscriptionId,
+          change,
+        }
       })
     },
 
-    async endReview(ref, input, now) {
-      return locked(ref.orderId, ref.componentId, async (tx, rider) => {
-        if (assertReviewKey(rider, input.key) !== 'join')
-          throw new FamilyOrderConflictError(
-            'Esta criança extra já está na mensalidade: a Efí precisa parar de cobrar. Confira de novo para pedir a saída.',
+    async endReview(ref, input, now, authority, expected, lookup) {
+      return reviewLocked(
+        authority,
+        'rider-review-end',
+        { ...ref, ...input },
+        ref,
+        async (tx, rider, beforeSql) => {
+          if (assertReviewKey(rider, input.key) !== 'join')
+            throw new FamilyOrderConflictError(
+              'Esta criança extra já está na mensalidade: a Efí precisa parar de cobrar. Confira de novo para pedir a saída.',
+            )
+          const change = originalChange(rider)
+          if (!change || JSON.stringify(change) !== JSON.stringify(expected.change))
+            throw new FamilyOrderConflictError(
+              'O comando desta conferência mudou; atualize a lista.',
+            )
+          await beforeSql()
+          const [charge] = await tx
+            .select({ subscriptionId: orderCharges.subscriptionId })
+            .from(orderCharges)
+            .where(eq(orderCharges.id, rider.baseChargeId))
+          const result = lookup.result
+          if (
+            charge?.subscriptionId !== expected.subscriptionId ||
+            lookup.request.subscriptionId !== expected.subscriptionId ||
+            lookup.request.command.key !== change.key ||
+            lookup.request.command.amountCents !== change.amountCents ||
+            lookup.request.command.itemName !== change.itemName ||
+            result.state !== 'found' ||
+            result.executionOutcome !== 'NOT_SENT' ||
+            result.receipt.state !== 'abandoned' ||
+            result.receipt.previousCents !== change.previousCents ||
+            result.receipt.currentCents !== change.previousCents ||
+            result.receipt.resolvedAt === null
           )
-        const note = `Encerrada pela equipe: ${input.note}`.slice(0, 500)
-        await finish(
-          tx,
-          rider,
-          { state: 'ended', leftAt: now, pendingChange: null, retryAt: null, note },
-          now,
-        )
-        return { ...ref, state: 'ended', note }
-      })
+            throw new FamilyOrderConflictError(
+              'A origem financeira ainda não comprova uma mudança abandonada sem execução. Mantenha esta extra em conferência.',
+            )
+          const note = `Encerrada pela equipe: ${input.note}`.slice(0, 500)
+          await accept(
+            tx,
+            rider,
+            'rider-review-end',
+            { ...ref, ...input },
+            change,
+            authority,
+            beforeSql,
+          )
+          await beforeSql()
+          await finish(
+            tx,
+            rider,
+            { state: 'ended', leftAt: now, pendingChange: null, retryAt: null, note },
+            now,
+          )
+          return { ...ref, state: 'ended', note }
+        },
+      )
     },
 
-    async outcome(ref) {
-      const [rider] = await db
-        .select({ state: recurringRiders.state, note: recurringRiders.note })
-        .from(recurringRiders)
-        .where(
-          and(
-            eq(recurringRiders.orderId, ref.orderId),
-            eq(recurringRiders.componentId, ref.componentId),
-          ),
-        )
-      return rider ? { ...ref, state: rider.state, note: rider.note } : null
+    async outcome(ref, authority, command) {
+      authority.assertFor('rider-review-retry', command)
+      return authority.read(db, async (tx, beforeSql) => {
+        await beforeSql()
+        const [rider] = await tx
+          .select({ state: recurringRiders.state, note: recurringRiders.note })
+          .from(recurringRiders)
+          .where(
+            and(
+              eq(recurringRiders.orderId, ref.orderId),
+              eq(recurringRiders.componentId, ref.componentId),
+            ),
+          )
+        return rider ? { ...ref, state: rider.state, note: rider.note } : null
+      })
     },
 
     async list(familyId, authority) {

@@ -1,3 +1,4 @@
+import { PARTIAL_REFUND_UPDATED_EVENT } from '@sistemazero/core/commerce/family-refund-attribution'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { EventSubscriber } from '../../domain/ports/event-subscriber.port'
 import type { EventPublisher, OutboxMessage } from '../../domain/ports/outbox.port'
@@ -16,8 +17,8 @@ import type { Logger } from '../../infrastructure/logging/logger'
  * parcial (`payment.partially_refunded`) vai também a quem assina `payment.refunded`. A unique
  * `(consumer_id, event_name, dedup_key)` de `webhook_deliveries` torna a
  * republicação do outbox idempotente POR consumer, então o fan-out é seguro
- * sob entrega ≥1 vez. Falha ao resolver subscribers NÃO derruba a entrega ao
- * dono (logada; a republicação do outbox re-tenta o fan-out).
+ * sob entrega ≥1 vez. Falha ao resolver subscribers mantém o outbox pendente; a entrega ao
+ * dono já foi enfileirada e é deduplicada na republicação.
  */
 export function registerPaymentEventHandlers(
   publisher: EventSubscriber & EventPublisher,
@@ -57,7 +58,8 @@ export function registerPaymentEventHandlers(
         aggregateId: message.aggregateId,
         error: error instanceof Error ? error.message : String(error),
       })
-      return
+      // Owner is already idempotently enqueued. Keep the outbox pending for every subscriber.
+      throw error
     }
     for (const subscriber of subscribers) {
       if (subscriber.id === ownerId) continue
@@ -71,6 +73,22 @@ export function registerPaymentEventHandlers(
   }
 
   publisher
+    .on(PARTIAL_REFUND_UPDATED_EVENT, async (message) => {
+      // Transições/reembolsos diferentes do mesmo pagamento não compartilham a chave.
+      // Resolver TODOS inscritos antes de concluir; falha mantém o outbox republicável.
+      const subscribers = await consumers.findSubscribers(message.eventName)
+      const ownerId =
+        typeof message.payload.consumerId === 'string' ? message.payload.consumerId : null
+      const recipients = new Set(subscribers.map((item) => item.id))
+      if (ownerId) recipients.add(ownerId)
+      for (const consumerId of recipients)
+        await deliveries.enqueue({
+          consumerId,
+          eventName: message.eventName,
+          dedupKey: message.id,
+          payload: message.payload,
+        })
+    })
     .on('payment.paid', async (message) => {
       logger.info('handler.payment_paid', { aggregateId: message.aggregateId })
       await enqueueDelivery(message)

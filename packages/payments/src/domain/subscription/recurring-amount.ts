@@ -160,7 +160,8 @@ function readOne(value: unknown): RecurringAmountChange {
     (execution?.outcome === 'EXECUTING' && value.state !== 'REQUESTED') ||
     (value.state === 'REVIEW' && !execution) ||
     // A equipe só fecha o que a execução deixou em revisão (ACK ou chamada incerta).
-    (team && execution?.outcome !== 'ACKNOWLEDGED' && execution?.outcome !== 'UNKNOWN') ||
+    (value.state === 'TEAM_CONFIRMED' && execution?.outcome !== 'ACKNOWLEDGED') ||
+    (value.state === 'TEAM_RESTORED' && execution?.outcome !== 'NOT_SENT') ||
     (typeof value.resolvedAt === 'string' &&
       execution?.settledAt &&
       Date.parse(value.resolvedAt) < Date.parse(execution.settledAt))

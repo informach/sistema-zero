@@ -60,6 +60,7 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
             'courseCreditHistory',
             'courseCreditRefundAcknowledgment',
             'partialRefunds',
+            'familyCashAllocationV1',
           ].includes(key),
       ),
     ),
