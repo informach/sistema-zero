@@ -2705,3 +2705,28 @@ Remotofe6d4771c preservado no mergef4d54bb87; revisão do cadeado corrigiu disti
 pode publicar a branch de revisão e disparar workflows nela. Isso não atualiza staging, não
 aceita38/49/56 ainda abertos e não substitui CI do SHA composto final. A condição do deploy do
 CI exige refs/heads/staging; nenhuma execução da branch de revisão deve alterar o Railway.
+
+
+## 05/12 — integração do bônus e assinatura, sem abertura comercial
+
+FAM38 bloco2 integrado17b15aac8; delta de constraints/isolamento eme28e4c008. Guia versionado:
+`docs/implantacao/revisao-familia-2026-12-04/bonus-e-devolucoes.md`.0017/0018 são oficiais; não
+houve novaDDL no delta. Root repetirá o full Referrals na mesma base externa, com os testes
+nativos em GUIDs internos. Matrizes CI agora qualificam Referrals explicitamente, com URL exigida.
+
+FAM49 assinatura entrou em09ef8c53b; Root compôs o HTTP obrigatório e obteve105/807 PG+46/230
+contratos. FAM36B+batch tiveram RED e cleanup correto, sem alterar lote5. FAM24 repetida12/33.
+Root2/60 agora inclui o CLIENTE nominal Referrals real pelo Auth/Gateway, não só o produtor.
+
+CI antecipado da branch de revisão779: interfaces47450580743 (inclusive build real das portas e
+cinco larguras) verde; tipos identidade/aprendizagem/operação/interfaces verdes. Financeiro
+145451012147 reprovou por tipos de integração, corrigidos na composição; SQL Funnel145451012318
+identificou fixtures36B/24 antigas, já requalificadas localmente. Isso ainda não é CI global verde.
+Novo browser da assinatura (componentes/CSS/fontes reais, API controlada) entrou no gate; pendente
+executar. Não é prova Auth/Payments ou autorização de venda.
+
+Reservas: aprendizagem finaliza FAM56 (setup explícito atômico de família, Auth/Gateway+BFF/UI).
+Identidade corrige o novo remotob3c1c8cff, FAM59/60 (fechamento manual da mensalidade), sem tocar
+as migrations0042 ou0017/18. Root detém a allowlist Payments na fonte OwnRegular e integração
+final/CI. Frente financeira faz somente revisão independente49 após o freeze38. Não publicar
+novos lotes nesses arquivos durante a reserva. Nenhuma produção ou ação financeira real.

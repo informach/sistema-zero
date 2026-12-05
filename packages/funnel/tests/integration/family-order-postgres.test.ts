@@ -631,45 +631,53 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   test('FAM36B: pedido aceito entre snapshot e begin recusa saída; pendência anterior também recusa', async () => {
-    const ctx = setup([ANNUAL_PLAN]),
-      base = await ctx.create()
-    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
-    const detail = await ctx.store.detail(base.orderId),
-      componentId = detail?.order.snapshot.components[0]?.id
-    if (!detail || !componentId) throw new Error('Pedido entregue ausente')
-    now = new Date('2026-12-01T12:07:00Z')
-    const command = {
-        operationId: randomUUID(),
-        orderId: base.orderId,
-        componentId,
-        reason: 'Conferência concorrente da saída.',
-      },
-      store = createEarlyExitStore(db)
-    const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now),
-      facts = await store.componentFacts(base.orderId, componentId, authority)
-    if (!facts?.basis) throw new Error('Fatos entregues ausentes')
-    ctx.requote([ANNUAL_LIBRARY])
-    await ctx.create()
-    const begin = (f: NonNullable<typeof facts>) => {
-      if (!f.basis) throw new Error('Período ausente')
-      return store.begin(
-        {
-          ...command,
-          familyId: f.familyId,
-          actorId: EARLY_EXIT_ADMIN,
-          endsAt: now,
-          now,
-          expectedState: f.expectedState,
-          basis: f.basis,
+    const previous = now
+    const ids: string[] = []
+    try {
+      const ctx = setup([ANNUAL_PLAN]),
+        base = await ctx.create()
+      ids.push(base.orderId)
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const detail = await ctx.store.detail(base.orderId),
+        componentId = detail?.order.snapshot.components[0]?.id
+      if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+      now = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Conferência concorrente da saída.',
         },
-        authority,
-      )
+        store = createEarlyExitStore(db)
+      const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+      ctx.requote([ANNUAL_LIBRARY])
+      ids.push((await ctx.create()).orderId)
+      const begin = (f: NonNullable<typeof facts>) => {
+        if (!f.basis) throw new Error('Período ausente')
+        return store.begin(
+          {
+            ...command,
+            familyId: f.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: now,
+            now,
+            expectedState: f.expectedState,
+            basis: f.basis,
+          },
+          authority,
+        )
+      }
+      expect(await failure(begin(facts))).toBeInstanceOf(FamilyOrderConflictError)
+      const fresh = await store.componentFacts(base.orderId, componentId, authority)
+      if (!fresh) throw new Error('Fatos ausentes')
+      expect(await failure(begin(fresh))).toBeInstanceOf(FamilyOrderConflictError)
+      expect(await store.get(command.operationId)).toBeNull()
+    } finally {
+      await removeOrders(ids)
+      now = previous
     }
-    expect(await failure(begin(facts))).toBeInstanceOf(FamilyOrderConflictError)
-    const fresh = await store.componentFacts(base.orderId, componentId, authority)
-    if (!fresh) throw new Error('Fatos ausentes')
-    expect(await failure(begin(fresh))).toBeInstanceOf(FamilyOrderConflictError)
-    expect(await store.get(command.operationId)).toBeNull()
   })
 
   test('FAM33 budget: expiração depois de INSERT reverte aceite; trava anterior não renova janela', async () => {

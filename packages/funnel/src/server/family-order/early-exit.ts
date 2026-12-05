@@ -415,7 +415,7 @@ export function createEarlyExits(deps: EarlyExitDeps) {
         ]
       })
       authority.assertCurrent()
-      return { candidates, exits }
+      return { candidates, exits: [...exits] }
     },
 
     /** Pede a saída agora (ou retoma a mesma operação). */

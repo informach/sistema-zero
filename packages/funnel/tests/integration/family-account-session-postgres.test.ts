@@ -1,11 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { createApplication } from '../../../api-gateway/src/composition-root'
 import { earlyExitAuthorityGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/early-exit-authority-routes'
 import { loadEnv } from '../../../api-gateway/src/infrastructure/config/env'
 import { familyAccountGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/family-account-routes'
 import { earlyExitAuthServer } from '../../../auth/tests/support/early-exit-authority-fixture'
 import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
+import { BonusAdminAuthorityClient } from '../../../referrals/src/infrastructure/gateways/bonus-admin-authority.client'
 import { createGatewayClient } from '../../src/lib/gateway-client'
 import { gatewayFamilyAccountAuthority } from '../../src/server/family-order/account-authority.gateway'
 import {
@@ -13,6 +15,14 @@ import {
   handleFamilyAccountAction,
 } from '../../src/server/family-order/account-http'
 import { createRecurringRiders } from '../../src/server/family-order/recurring-riders'
+
+function gatewayHeaders(input?: HeadersInit): Record<string, string> {
+  const headers: Record<string, string> = {}
+  new Headers(input).forEach((value, key) => {
+    headers[key] = value
+  })
+  return headers
+}
 
 const base = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 const TOKEN = 'synthetic-fam49-private-token'
@@ -79,6 +89,17 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
       // Dublê de aplicação do benefício, não pagamento ou autorização financeira real.
       const actions = familyAccountActions({
         riders,
+        subscribe: {
+          async quoteForAccount() {
+            throw new Error('Cotação fora desta prova.')
+          },
+          async orderForAccount() {
+            throw new Error('Compra fora desta prova.')
+          },
+          async statusForAccount() {
+            throw new Error('Pedido fora desta prova.')
+          },
+        },
         courseCredit: {
           async listForAccount() {
             counters.credits++
@@ -117,7 +138,7 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         }),
         {
           rawConfig: {
-            consumers: ['funnel', 'referrals', 'other'].map((id) => ({
+            consumers: ['funnel', 'referrals', 'payments', 'other'].map((id) => ({
               id,
               hmacSecret: SECRET,
               allowedCidrs: ['203.0.113.0/24'],
@@ -155,7 +176,7 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           fetch(input, {
             ...init,
             headers: {
-              ...Object.fromEntries(new Headers(init?.headers)),
+              ...gatewayHeaders(init?.headers),
               'x-forwarded-for': '203.0.113.7',
             },
           }),
@@ -188,6 +209,30 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           ),
         })
       try {
+        // Consumidor Referrals real da fonte Auth atual, pelo Gateway HMAC real.
+        const bonus = new BonusAdminAuthorityClient({
+          baseUrl: gatewayUrl,
+          hmacSecret: SECRET,
+          fetchImpl: proxyFetch,
+        })
+        const conversionId = randomUUID()
+        const bonusActor = {
+          userId: actor.userId,
+          sessionId: actor.sessionId,
+          sessionExpiresAt: actor.sessionExpiresAt,
+        }
+        await auth.connection.sql`update auth.users set role='admin' where id=${actor.userId}`
+        const bonusAuthority = await bonus.capture(bonusActor, conversionId, 'refresh', {})
+        expect(() =>
+          bonusAuthority.assertFor(actor.userId, conversionId, 'refresh', {}),
+        ).not.toThrow()
+        await auth.connection.sql`update auth.users set role='customer' where id=${actor.userId}`
+        expect(
+          await bonus.capture(bonusActor, conversionId, 'refresh', {}).then(
+            () => null,
+            (error: unknown) => error,
+          ),
+        ).toBeInstanceOf(ForbiddenError)
         const ownRequest = {
           purpose: 'own_regular_session',
           actor: { userId: actor.userId, sessionId: actor.sessionId },
@@ -198,6 +243,12 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         )
         expect(referralWitness.status).toBe(200)
         expect(referralWitness.body).toMatchObject({ state: 'resolved', accountId: actor.userId })
+        const paymentWitness = await clientFor('payments').postSigned(
+          '/auth/internal/own-regular-session',
+          ownRequest,
+        )
+        expect(paymentWitness.status).toBe(200)
+        expect(paymentWitness.body).toMatchObject({ state: 'resolved', accountId: actor.userId })
         expect(
           (await clientFor('other').postSigned('/auth/internal/own-regular-session', ownRequest))
             .status,
@@ -238,6 +289,18 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         )
         expect(referralDenied.status).toBe(200)
         expect(referralDenied.body).toMatchObject({ state: 'denied' })
+        const paymentDenied = await clientFor('payments').postSigned(
+          '/auth/internal/own-regular-session',
+          ownRequest,
+        )
+        expect(paymentDenied.status).toBe(200)
+        expect(paymentDenied.body).toMatchObject({ state: 'denied' })
+        expect(
+          await bonus.capture(bonusActor, conversionId, 'refresh', {}).then(
+            () => null,
+            (error: unknown) => error,
+          ),
+        ).toBeInstanceOf(ForbiddenError)
 
         const statuses = [
           (await call('recurring-riders')).status,

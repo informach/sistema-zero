@@ -605,8 +605,9 @@ completa, com orçamento original e consumidor financeiro distinto do chamador. 
 somente leitura não confirmou novo defeito. Root repetiu14/98 SQL(composto com41) e12/55 contratos.
 O novo guard impede gravar fixtures corrompidas; o teste41 agora semeia APENAS legado inválido no
 GUID com trigger temporariamente suspenso e restaurado ANTES das leituras reais. Produção mantém
-sempre o guard. Bloco2 Referrals/ledger/visão de conciliação ainda em implementação: NÃO aceitar38
-integral nem abrir venda/pagamento do bônus só com este primeiro bloco.
+sempre o guard. Bloco2 Referrals/ledger/visão integrado depois em17b15aac8, com correção adicional58 eme28e4c008.
+O primeiro bloco isolado nunca representou autorização de venda/pagamento do bônus. Guia próprio
+e provas finais ficam nas seções38/58 e em bonus-e-devolucoes.md.
 
 ## FAM-47 — janela temporal não se reabre com ajuste do relógio civil
 
@@ -659,9 +660,9 @@ rearmar prazo nem substituir a fonte por boolean. Root repetiu6/61 Auth+crédito
 contratos. A extensão do atestado OwnRegular ao consumidor Referrals foi exercitada com HMAC
 pelo Gateway e Auth reais:2/54, incluindo fonte recusada e consumidor não autorizado403.
 O remoto6f07/eb66 acrescentou depois a criação/acompanhamento de assinatura. A extensão49 a
-essas ações está em correção: antes do aceite durável, a sessão atual precisa valer até o
-commit. Execução do pedido já aceito conserva hash e idempotência próprios. Não encerrar49
-integralmente antes dessa composição.
+essas ações entrou em09ef8c53b: antes do aceite durável, a sessão atual vale até o commit.
+Execução do pedido já aceito conserva hash e idempotência próprios. Root compôs o HTTP e
+qualificou105/807 SQL+46/230 contratos, conforme seção integrada abaixo; CI final ainda pendente.
 
 ## FAM-50 — revogar autorização de crédito não desautoriza pedido já aceito
 
@@ -682,7 +683,7 @@ O valor recorrente retira as extras originais antes de somar as linhas ativas, s
 incluídas depois. Uma retirada conserva o período pago e só interrompe sua própria renovação.
 Prorrata nova por criança arredonda cada linha e soma; não reescreve quote antiga aceita. Sem DDL.
 Provas da frente: Catalog37/188, Funnel10/124 e unidades70/350; Auth/Payments/Members dublês
-explicitados. Revisão independente e composição com a autoridade49 ainda em conferência.
+explicitados. Revisão independente sem defeito novo; composição com49 qualificada em105/807 SQL abaixo.
 
 ## FAM-52 — aceite de termos não pode sobreviver à troca de cotação
 
@@ -739,3 +740,49 @@ autosserviço anual permanece gate de abertura, não foi mascarada com implement
 Pacote/ferramentas/continuidade36/137 verdes; Mural5/23 isolado verde. A primeira execução conjunta
 teve timeout de import do Mural após5s; não se aumentou timeout ou suprimiu teste para aprovar.
 A repetição isolada concluiu em897ms. Nenhum estado de compra ou acesso foi alterado pela copy.
+
+
+## FAM-58 — constraints posteriores ao guard não podem gravar bônus após a janela
+
+A revisão independente confirmou novo RED no bloco38: sem desligar guard ou timeout,900ms antes
+do INSERT e900ms numa constraint posterior aos guards reais ultrapassaram o JWT original1500ms,
+ainda dentro da fonte Payments2000ms. A aplicação respondeu indisponível, mas `paid`/26000 e o
+recibo tinham commitado. A correçãoe28e4c008 força todas as constraints sob budget antes da guarda
+final interna, sem afrouxar0018. O delta inclui isolamento GUID dos dois novos testes: a primeira
+composição completa falhou63/4 por fatos nativos que contaminavam helpers legados, não por um
+motivo para enfraquecer a checagem de contexto financeiro. A coordenação repetiu o full Referrals na mesma base externa:70 testes/427 verificações
+verdes, incluindo os dois arquivos novos em GUIDs internos e o tail diferido. O URL-base não
+recebe os dados/triggers dos novos testes.
+
+## FAM-59/FAM-60 — fechamento manual da mensalidade precisa preservar executor e sessão
+
+Remotob3c1c8cff recebido depois do snapshot anterior; ainda em revisão. A decisão TEAM_RESTORED
+podia liberar nova intenção enquanto o executor original UNKNOWN continuava incerto, usando só
+o valor observado como prova. A rota também confiava apenas no ator/papel do JWT. A correção
+está reservada à frente de identidade: UNKNOWN/EXECUTING continuam bloqueados; confirmação
+exige ACK durável do executor e fonte da operadora; restauração não inventa NOT_SENT. Todo ato
+novo exige administrador regular atual, vinculado à operação/comando até a transação, usando a
+fonte Auth existente. Nada foi conciliado ou alterado na Efí durante a revisão.
+
+## Qualificação integrada49/51 e correções de integração
+
+A extensão da sessão atual49 à assinatura entrou em09ef8c53b. HTTP da coordenação passa a mesma
+capacidade obrigatória para quote/order/status. O aceite durável do pedido exato ocorre sob essa
+janela e compartilha a transação, hash e chaves existentes. Execução financeira posterior é do
+pedido aceito; não alonga Auth2s para45s nem cria cartão persistido. Crash antes do send continua
+exigindo reenvio explícito do mesmo corpo. Root repetiu105 testes/807 verificações PostgreSQL,
+incluindo bloqueio/deferred, sessão Auth atual e toda a bateria de pedidos;46/230 contratos HTTP.
+
+O CI antecipado779 identificou tipos na composição (Location DOM importada indiretamente pelo
+Catalog, Headers sem DOM.Iterable, array readonly e fixtures antigas). Corrigidos com contratos
+estruturais, Headers.forEach e dados explícitos, sem adicionar DOM ao backend ou casts de fuga.
+A nova prova FAM36B deixava um pedido pendente no banco compartilhado: RED com o par36B+batch
+reproduzido (lote5 seguido de2, esperava1); cleanup/relógio foram corrigidos, preservando o lote5
+e a regra financeira.105/807 também cobre essa correção. FAM24 foi requalificada12/33 após o
+novo aceite33, distinguindo fixtures históricas de writers atuais autorizados.
+
+A fonte OwnRegular de Referrals foi agora exercitada com o cliente nominal real pelo Gateway
+e Auth SQL/login reais: papel atual admin permite; papel retirado, SID revogado e suspensão
+recusam.2/68 verificações após a extensão ao consumidor Payments, com resultado resolvido/negado
+para os consumidores autorizados e403 para o outro. Rotas Gateway4/67 verdes. Ainda não se declara uma
+única execução com Auth+ledger+operadora; efí/SMTP continuam ausentes das provas sintéticas.

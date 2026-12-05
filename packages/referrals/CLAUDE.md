@@ -732,3 +732,22 @@ somente IDs; o Catálogo valida desconto, oferta e público. O endpoint interno 
 exige token e usa o estado persistido da campanha, sem encerrar o cupom junto com o presente.
 `CATALOG_INTERNAL_TOKEN` permite consultar os termos para cartões e painel somente leitura.
 A migração 0009 acrescenta JSONB nullable; campanhas legadas mantêm datas manuais.
+
+
+### Revisão Família de04/12: bônus proporcional e conciliação
+
+A implementação nova está em `application/conversions/bonus-reconciliation.service.ts` e no
+ledger append-only próprio; consultar `docs/implantacao/revisao-familia-2026-12-04/bonus-e-devolucoes.md`.
+B0 e valor nominal marcado pago são imutáveis. Líquido/receipts/acerto não são transferência ou
+saldo bancário. A base paga usa fatos qualificados do Payments; extras não reduzem o bônus da base.
+Parcial incerta e legado sem prova ficam em hold, nunca viram zero. Os acordos antigos continuam
+históricos; não reclassificar por nome/motivo.
+
+0017/0018 são migrations oficiais. Todo writer novo passa fonte financeira atual e guarda até
+constraints/final da transação. Atos humanos exigem CurrentBonusAdminAuthority (Auth OwnRegular
+atual, admin/superadmin, ator/SID/JWT/op/corpo), sem fallback por papel do JWT. Fonte ausente503.
+Consumidor Referrals deve assinar também `payment.partial_refund_updated`; não reexecutar o seed
+genérico omitindo segredo/URL/CIDRs. Nenhuma variável ou inscrição remota foi alterada pela revisão.
+Os dois novos arquivos tests/db/bonus-reconciliation*.test.ts criam/drop GUID próprio; não remover
+o isolamento para interpretar dados nativos com o dublê legado de testes. Fiscal/efí e parcial de
+cartão/recorrência mantêm gate explícito. Não chamar prova de protocolo dublada de Auth/Efí reais.

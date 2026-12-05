@@ -28,6 +28,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Preparar fontes Ubuntu assinadas
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - name: Instalar dependências
@@ -81,6 +84,8 @@ jobs:
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Entrega do aparelho à criança com duas abas abertas (Família)
         run: node packages/familia/tests/device-handoff-browser.mjs
+      - name: Assinatura responsiva, aceite por cotação e recuperação da resposta
+        run: node packages/familia/tests/subscribe-browser.mjs
       - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
         run: node packages/familia/tests/welcome-browser.mjs
       - name: Aceite do convite de responsável na identidade visual Kids

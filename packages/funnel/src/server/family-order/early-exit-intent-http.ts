@@ -9,13 +9,17 @@ export async function handleEarlyExitIntentSource(
 ) {
   const headers = { 'cache-control': 'private, no-store' },
     token = request.headers.get('x-internal-token')
+  let viewerHeader = false
+  request.headers.forEach((_value, name) => {
+    if (name.startsWith('x-auth-')) viewerHeader = true
+  })
   if (
     !deps.internalToken ||
     !token ||
     !safeEqual(token, deps.internalToken) ||
     request.headers.get('x-consumer-id') !== 'members' ||
     request.headers.has('authorization') ||
-    [...request.headers.keys()].some((name) => name.startsWith('x-auth-')) ||
+    viewerHeader ||
     new URL(request.url).search
   )
     return json(

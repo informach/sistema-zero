@@ -35,7 +35,7 @@ export type FamilyAccountAction = Readonly<{
    * mesmo código das outras ações sensíveis do responsável, e o Família abre o "confirmar").
    */
   reauthMessage?: string
-  /** Teto do corpo (padr�o 2 KiB; o pedido com pagador e cart�o pede mais). */
+  /** Teto do corpo (padrão 2 KiB; o pedido com pagador e cartão pede mais). */
   maxBodyBytes?: number
   run(
     accountId: string,
@@ -91,7 +91,7 @@ export function familyAccountActions(
       run: async (accountId, body, authority) => {
         authority.assertAccount(accountId)
         authority.assertFor('subscribe-quote', body)
-        const view = await deps.subscribe.quoteForAccount(accountId, body)
+        const view = await deps.subscribe.quoteForAccount(accountId, body, authority)
         authority.assertCurrent()
         return view
       },
@@ -100,11 +100,12 @@ export function familyAccountActions(
     // pessoa muda. O pagador e o cartão tokenizado passam de 2 KiB.
     'subscribe-order': {
       maxBodyBytes: 8 * 1024,
-      run: (accountId, body, _authority, session) =>
-        deps.subscribe.orderForAccount(accountId, body, session.email),
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.orderForAccount(accountId, body, session.email, authority),
     },
     'subscribe-status': {
-      run: (accountId, body) => deps.subscribe.statusForAccount(accountId, body),
+      run: (accountId, body, authority) =>
+        deps.subscribe.statusForAccount(accountId, body, authority),
     },
   }
 }

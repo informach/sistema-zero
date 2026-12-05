@@ -48,6 +48,14 @@ import {
   recordingPayments,
 } from '../fixtures/family-order'
 
+function gatewayHeaders(input?: HeadersInit): Record<string, string> {
+  const headers: Record<string, string> = {}
+  new Headers(input).forEach((value, key) => {
+    headers[key] = value
+  })
+  return headers
+}
+
 const base = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 const TOKEN = 'synthetic-fam33-internal',
   SECRET = 'synthetic-fam33-hmac-secret-32-characters',
@@ -109,7 +117,7 @@ describe.skipIf(!base)('FAM33/35/36B: autoridade atual e intenção durável', (
             return fetch(new URL(target.pathname, gatewayUrl), {
               ...init,
               headers: {
-                ...Object.fromEntries(new Headers(init?.headers)),
+                ...gatewayHeaders(init?.headers),
                 'x-forwarded-for': '203.0.113.7',
               },
             })
@@ -201,7 +209,7 @@ describe.skipIf(!base)('FAM33/35/36B: autoridade atual e intenção durável', (
           fetch(input, {
             ...init,
             headers: {
-              ...Object.fromEntries(new Headers(init?.headers)),
+              ...gatewayHeaders(init?.headers),
               'x-forwarded-for': '203.0.113.7',
             },
           }),
@@ -275,7 +283,7 @@ describe.skipIf(!base)('FAM33/35/36B: autoridade atual e intenção durável', (
         libraries: stages.libraries,
         workshops: stages.workshops,
         payments: payments.port,
-        credits: inMemoryCredits().port,
+        credits: inMemoryCredits(0).port,
         courseCredits: courseCreditFacts().port,
         courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
         members: delivery,

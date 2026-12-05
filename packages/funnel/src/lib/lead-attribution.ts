@@ -67,7 +67,9 @@ export function sanitizeLeadAttribution(value: unknown): LeadAttributionV1 | nul
 }
 
 /** Snapshot da URL de entrada enviado pelas ilhas ao criar/reaproveitar o lead. */
-export function leadAttributionFromLocation(location: Pick<Location, 'pathname' | 'search'>) {
+export function leadAttributionFromLocation(
+  location: Readonly<{ pathname: string; search: string }>,
+) {
   const params = new URLSearchParams(location.search)
   return sanitizeLeadAttribution({
     utmSource: params.get('utm_source'),
@@ -83,7 +85,7 @@ export function leadAttributionFromLocation(location: Pick<Location, 'pathname' 
 /** Leva a origem sanitizada da entrada até o próximo passo, sem copiar a query inteira. */
 export function funnelLinkWithAttribution(
   path: string,
-  location: Pick<Location, 'pathname' | 'search'>,
+  location: Readonly<{ pathname: string; search: string }>,
 ): string {
   const attribution = leadAttributionFromLocation(location)
   if (!attribution) return path

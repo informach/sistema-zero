@@ -29,6 +29,7 @@ import {
   serveFamilyPauseFundingFixture,
 } from '../../../payments/tests/support/family-pause-funding-fixture'
 import {
+  componentEarlyExits,
   familyOrders,
   fulfillmentOperations,
   purchasedComponents,
@@ -41,6 +42,7 @@ import { handlePaidFamilyBasePresence } from '../../src/server/family-order/paid
 import { createPauseFundingSource } from '../../src/server/family-order/pause-funding.gateway'
 import { FamilyPauseReturnUnavailableError } from '../../src/server/family-order/pause-return-window'
 import { createFamilyOrderStore, type NewFamilyOrder } from '../../src/server/family-order/store'
+import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 import {
   ANNUAL_PLAN,
   acceptancesFor,
@@ -442,23 +444,22 @@ describe.skipIf(!url)('FAM24 presença: Funnel e Payments em PG real, sem Efí/A
       operation = detail?.operations[0]
     if (!operation) throw new Error('Operação ausente.')
     expect((await reader().read(f.request)).hasFundedBase).toBe(true)
-    const exits = createEarlyExitStore(db),
-      operationId = randomUUID()
-    await exits.begin({
+    const operationId = randomUUID()
+    // Fato histórico, anterior ao aceite obrigatório33: não é uma saída nova sem entrega.
+    await db.insert(componentEarlyExits).values({
       operationId,
       familyId: f.request.familyId,
       orderId: annual.orderId,
       componentId: operation.componentId,
-      actorId: 'disposable-admin',
-      reason: 'Fixture de nada vigente antes da entrega.',
+      actorId: 'legacy-disposable-admin',
+      reason: 'Fixture histórica de nada vigente antes da entrega.',
       endsAt: paidAt,
-      now: paidAt,
+      state: 'not_active',
+      note: 'Fonte ainda não entregue.',
+      lines: [],
+      createdAt: paidAt,
+      updatedAt: paidAt,
     })
-    await exits.settle(
-      operationId,
-      { state: 'not_active', note: 'Fonte ainda não entregue.', lines: [] },
-      paidAt,
-    )
     expect((await reader().read(f.request)).hasFundedBase).toBe(true)
   })
 
@@ -488,16 +489,27 @@ describe.skipIf(!url)('FAM24 presença: Funnel e Payments em PG real, sem Efí/A
     const exits = createEarlyExitStore(db),
       operationId = randomUUID(),
       endsAt = new Date('2026-12-03T12:00:00.000Z')
-    await exits.begin({
+    const command = {
       operationId,
-      familyId: f.request.familyId,
       orderId: annual.orderId,
       componentId: operation.componentId,
-      actorId: 'disposable-admin',
       reason: 'Fixture de saída',
-      endsAt,
-      now: endsAt,
-    })
+    }
+    const authority = await syntheticEarlyExitAuthority('early-exit', command, () => endsAt)
+    const exitFacts = await exits.componentFacts(annual.orderId, operation.componentId, authority)
+    if (!exitFacts?.basis) throw new Error('Entrega da saída sem fonte factual.')
+    await exits.begin(
+      {
+        ...command,
+        familyId: f.request.familyId,
+        actorId: EARLY_EXIT_ADMIN,
+        endsAt,
+        now: endsAt,
+        expectedState: exitFacts.expectedState,
+        basis: exitFacts.basis,
+      },
+      authority,
+    )
     expect(await failure(reader().read(f.request))).toBeInstanceOf(
       FamilyPauseReturnUnavailableError,
     )
@@ -548,15 +560,20 @@ describe.skipIf(!url)('FAM24 presença: Funnel e Payments em PG real, sem Efí/A
           const answer = await facts.read(input)
           if (!changed) {
             changed = true
-            await createEarlyExitStore(db).begin({
+            // Escritor histórico intercalado explicitamente; o reader não pode tomar esse
+            // resultado incerto por ausência. A API nova exige entrega e aceite33.
+            await db.insert(componentEarlyExits).values({
               operationId: randomUUID(),
               familyId: f.request.familyId,
               orderId: annual.orderId,
               componentId,
-              actorId: 'disposable-admin',
-              reason: 'Corrida de encerramento',
+              actorId: 'legacy-disposable-admin',
+              reason: 'Corrida histórica de encerramento',
               endsAt: at,
-              now: at,
+              state: 'requested',
+              lines: [],
+              createdAt: at,
+              updatedAt: at,
             })
           }
           return answer

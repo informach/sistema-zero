@@ -98,7 +98,15 @@ cobrança ou estorno real. Detalhes e limitações ficam em achados.md.
 
 Recebimento adicional eb66c896d/6f07c92ee integrado emb737c6321: checkout na Conta (Pix/cartão),
 crédito e acompanhamento. Revisão inclui novos riscos de sessão/aceite, sem considerar uma tela
-nova como autorização de venda. Extensão49 à criação durável e composição51 estão reservadas
-à frente de identidade. FAM52 já corrigida com prova BFF/UI18/131. Referrals38 permanece em
-conferência do segundo bloco. O relatório marca separadamente código corrigido, prova simulada,
+nova como autorização de venda. Extensão49 à criação durável e composição51 integradas, com105/807 SQL verdes.
+FAM52–55 qualificadas em23/304 BFF/UI. Referrals38 e seu tail58 qualificados em70/427 SQL locais.
+Setup de família56 e a nova conciliação manual59/60 ainda estão em fechamento. O relatório marca separadamente código corrigido, prova simulada,
 integração local com banco/serviços reais e aceite operacional ainda ausente.
+
+
+Verificação antecipada779735148 (branch de revisão, sem deploy): interfaces e cinco grupos de tipos
+rodaram; quatro grupos verdes, financeiro apontou erros de composição que foram corrigidos e
+aguardam repetição. As duas páginas de oferta tiveram build Astro real e checks em cinco larguras;
+artefatos pais390/Kids1440 foram inspecionados visualmente pela coordenação. Novo browser do
+checkout usa componentes, fontes e CSS reais com transporte controlado e está incluído no gate.
+Nenhum desses resultados é teste físico de tablet ou prova de pagamento na operadora.

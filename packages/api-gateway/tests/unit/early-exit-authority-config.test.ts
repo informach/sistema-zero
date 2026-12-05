@@ -9,7 +9,7 @@ test('fontes de saída são consumidor/purpose próprios; humanos continuam READ
   expect(source?.id).toBe('auth-early-exit-own-session')
   expect(source?.auth).toMatchObject({
     strategies: ['hmac'],
-    allowedConsumers: ['funnel', 'referrals'],
+    allowedConsumers: ['funnel', 'referrals', 'payments'],
   })
   const intent = registry.resolve('POST', '/funnel/internal/family-early-exit-intents', 'v1')?.route
   expect(intent?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['members'] })

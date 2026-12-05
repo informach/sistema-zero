@@ -17,7 +17,7 @@ export function earlyExitAuthorityGatewayRoutes(
         required: true,
         mode: 'any',
         strategies: ['hmac'],
-        allowedConsumers: ['funnel', 'referrals'],
+        allowedConsumers: ['funnel', 'referrals', 'payments'],
       },
       transforms: authTransforms,
       maxBodyBytes: 2048,
