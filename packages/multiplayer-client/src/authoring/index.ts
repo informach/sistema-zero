@@ -13,6 +13,7 @@ export {
   AuthoringStateError,
   type ConfirmedAuthoringApi,
   type ConfirmedAuthoringViewOptions,
+  captureConfirmedAuthoringState,
   createConfirmedAuthoringView,
   prepareConfirmedAuthoringView,
 } from './state'

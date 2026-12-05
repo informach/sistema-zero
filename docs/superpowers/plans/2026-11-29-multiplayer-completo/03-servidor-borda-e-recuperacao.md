@@ -132,9 +132,11 @@ Fixture usa browser real e contagem no servidor de teste.
 
 ## MP-22 · Ponte Python browser e módulo pedagógico
 
-**Depende de:** MP-21, MP-08. **Produz:** módulo fornecido `sistema_zero.multiplayer` com API equivalente à autoral e eventos enfileirados no ciclo do interpretador.
+**Depende de:** MP-21, MP-08. **Produz:** namespace `sz` fornecido no módulo principal, com API equivalente à autoral e eventos enfileirados no ciclo do interpretador. A MP-30 definiu esse nome e o compilador recusa imports e aliases; não criar um módulo importável paralelo.
 
-**Arquivos:** criar `packages/studio/src/runtime/python/multiplayer/{protocol,moduleSources}.ts`, `py/sistema_zero/multiplayer.py`; modificar `runtime/python/{controller,frame,frameProtocol,frameMessages,protocol,interpreter}.ts`, `interpreter.py`, `snapshot.ts`, `wireSnapshot.ts`; criar `packages/studio/src/runtime/python/multiplayer/bridge.test.ts`.
+**Arquivos:** `packages/studio/src/runtime/python/multiplayer/{authoring.py,backend.ts,protocol.ts,moduleSources.ts}`, controladores de referências nativas e provas de integração; modificar `runtime/python/{controller,frame,frameProtocol,frameMessages,protocol,interpreter}.ts` e `interpreter.py`. A admissão é uma capacidade transitória separada do snapshot persistido. `snapshot.ts`/`wireSnapshot.ts` conservam a recusa de dados de sala; não passam a armazenar porta, convite ou credencial.
+
+**Estado em 05/12/2026:** [namespace e backend comum qualificados](../../../qa/multiplayer/MP-30-sdk-python-20261205.md); a instalação no interpretador, a admissão concreta, os vínculos nativos e a distribuição real continuam abertos. O [plano corrente do SDK](../2026-12-05-multiplayer-sdk-python.md) detalha a composição sem criar um runtime provisório.
 
 - [ ] Testar chamada Python tentando usar sessão de outra execução:
 
