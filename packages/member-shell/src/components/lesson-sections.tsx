@@ -28,6 +28,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -469,12 +470,14 @@ function LessonSectionsContent({
     sections,
     notify: player?.onSectionProgress,
   })
-  currentProgressOwner.current = {
-    source: lesson.sectionProgress,
-    revision: projectCheckRevision,
-    sections,
-    notify: player?.onSectionProgress,
-  }
+  useLayoutEffect(() => {
+    currentProgressOwner.current = {
+      source: lesson.sectionProgress,
+      revision: projectCheckRevision,
+      sections,
+      notify: player?.onSectionProgress,
+    }
+  }, [lesson.sectionProgress, projectCheckRevision, sections, player?.onSectionProgress])
   // ⭐ Sala ao vivo (14/10/2026): quem abre as partes é a professora. Com o controle presente, a
   // trava é SÓ "a professora ainda não abriu" (a progressão por conclusão não vale no encontro);
   // sem ele, a régua de sempre.
