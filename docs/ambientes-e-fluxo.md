@@ -311,6 +311,12 @@ Institutions:
   ativação de uma vez.
 - O login pede ao Auth uma sessão do Escola (`app=escola`), que só abre para quem tem vínculo de
   equipe ativo com uma escola.
+- A2 (telas da gestão, 05/12/2026): duas variáveis novas, criadas no painel do staging antes do
+  push que as declara em `.railway/variables.ts`:
+  - `FAMILIA_URL` no `escola` (o domínio do `community`): o QR e o endereço impresso do bilhete da
+    família. Sem ela, o bilhete sai sem QR;
+  - `ESCOLA_URL` no `institutions` (o domínio do `escola`): o link do e-mail do convite da equipe
+    (`/convite/instituicao`). Sem ela, o link segue na `COMMUNITY_URL`, onde não há aceite.
 
 ## Custo do staging
 

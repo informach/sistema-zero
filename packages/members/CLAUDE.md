@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## A BNCC para o relatório do app Escola (05/12/2026, lote A2)
+
+`POST /members/school/curriculum-refs` `{lessonIds}` (até 60 uuids): as referências da BNCC das aulas
+(`LessonCurriculumRefsService.listForSchool`, `repository.listMany`), para o G12 do app Escola. Só a
+sessão do app Escola com vínculo de equipe com uma escola (`resolveCourseSession`: `app === 'escola'`,
+`schoolStaff`, conta adulta, sem contexto Kids); senão 403. Rota em
+`interfaces/http/routes/lesson-curriculum-refs.routes.ts` (`schoolCurriculumRefsRoutes`); na borda,
+`members-school-curriculum-refs` (`institutions-routes.ts`), e o Kids não alcança `/members/school/*`.
+Teste: `tests/integration/school-curriculum-refs.test.ts`.
+
 ## Vagas, licenças e regras da escola (Sistema Zero Escola, lote E6, 05/12/2026)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).

@@ -5,6 +5,52 @@ Next.js 16, porta 3018, só no staging por enquanto. Nasceu no lote A1 da frente
 Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão (G1 a G12) chegam
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026).
 
+## As telas da gestão (A2, 05/12/2026)
+
+G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A2.
+
+- **Onde mora cada tela.** A página (`src/app/(escola)/<área>/page.tsx`, Server Component) faz o
+  portão (`requireEscolaSection`), lê o espaço da escola (`server/school-reads.ts`, cada leitura
+  `{ok, data} | {ok:false, status}`) e passa tudo pronto para a vista em
+  `src/components/screens/<tela>-screen.tsx`. As ações ficam nos componentes de cliente
+  `<tela>-actions.tsx` (ou `-form.tsx`), que chamam o BFF e depois `router.refresh()`.
+  - G1 `/convite/instituicao?token=` (fora do grupo logado), G2 `/unidade/passos` (e `/unidade` em
+    implantação), G3/G4 `/unidade`, G5 `/contrato`, G6 `/equipe`, G7 `/turmas` (o professor segue com
+    a página provisória até a A3), G8 `/alunos/importar`, G9 `/alunos`, G10 `/alunos/impressos`, G11
+    `/tablets`, G12 `/relatorios`.
+- **Regras puras** (testadas sem Next): `lib/unit-overview.ts` (qual tela da unidade, a lista da
+  implantação, "Pede sua atenção"), `lib/school-classes.ts` (dica do Zappy, quem dá aula),
+  `lib/school-import-view.ts` (a prévia e a planilha modelo), `lib/school-report.ts` (as contas, o
+  período e o CSV do relatório), `lib/escola-format.ts` (datas de São Paulo, frases) e
+  `lib/escola-api.ts` (o cliente do BFF e a frase de cada erro: a do serviço vence).
+- **BFF.**
+  - `server/space-bff.ts`: quem chama (`escolaCaller`: sessão estrita, renova uma vez o access
+    vencido, a função da tela), `schoolPath` (a escola é a do vínculo, nunca a do navegador),
+    `readBody` com teto e `relay` (status e corpo como vieram, `private, no-store`).
+  - `server/space-routes.ts` + `app/api/escola/[...caminho]/route.ts`: as mutações numa tabela
+    (método, caminho, caminho no serviço, funções, campos do corpo). Rota nova de mutação simples
+    entra na tabela, com o teste em `tests/escola-bff.test.ts`.
+  - Rotas próprias: `api/convite/aceitar` (G1, `server/invite.ts`), `api/escola/impressos` (G10,
+    `server/print.ts` + `server/print-pdf.ts`), `api/escola/relatorios` (G12, `server/report.ts` +
+    `server/report-pdf.ts`) e `api/escola/anos/[id]/planilha` (G7, `server/raw-gateway.ts`).
+- **G1, o aceite.** Quem aceita não tem vínculo, e o Auth só abre a sessão do Escola com vínculo:
+  o BFF entra sem app (sessão de passagem que nunca vira cookie), aceita com esse Bearer, encerra a
+  passagem e só então entra no Escola com a mesma senha. Não mude a ordem.
+- **G10, os códigos.** Os códigos do bilhete e do crachá aparecem só na resposta da emissão e no PDF
+  montado no mesmo pedido. Nunca grave, logue ou devolva um código em JSON; o resumo do cabeçalho
+  `x-escola-impressos` só tem contagens. O QR do bilhete leva o código depois de `#`.
+- **Variáveis.** `FAMILIA_URL` (o QR e o endereço impresso do bilhete; sem ela, sem QR). No serviço
+  das escolas, `ESCOLA_URL` (o link do convite).
+- **CSS.** As peças das telas (`escola-cols`, `escola-g2/3/4`, `escola-chip[data-tone]`,
+  `escola-line`, `escola-table`, `escola-tip`, `escola-step`, `escola-pill`, `escola-tab`,
+  `escola-btn[data-tone="brand"]`, `escola-btn2` etc.) ficam em `@layer components` no
+  `globals.css`, só com os papéis `--sz-escola-*`. Selo sempre com texto (`Chip`).
+- **Provas de navegador.** Uma por tela em `tests/<tela>-browser.mjs`, com a entrada em
+  `tests/fixtures/<tela>-browser.tsx` (a casca real em `escola-frame.tsx`) e o executor
+  `tests/fixtures/escola-component-browser.mjs` (CSS e fontes reais, BFF falso, captura em 1440 e
+  390 px em `.cache/escola-telas/`). No fixture, `router.refresh()` só conta em
+  `window.__escolaRefreshes`. Só no CI (passo "Telas da gestão do app Escola"); não rode aqui.
+
 ## O que existe (A1, 05/12/2026)
 
 - **BFF do member-shell.** `src/server/shell.ts` chama
@@ -46,7 +92,8 @@ na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola
   `GET /institutions/space/:id/school` (E2) e some quando o serviço não responde.
 - **Páginas provisórias** em `src/app/(escola)/<área>/page.tsx`: título real e uma frase do que vem
   (`EscolaPlaceholder`). Cada página chama `requireEscolaSection('<área>')`, que manda área de outra
-  função para a primeira tela do papel.
+  função para a primeira tela do papel. Desde a A2, só Atividades, Jornada, Formação, Ajuda e as
+  Turmas do professor seguem provisórias (A3).
 - **Marca:** `<html data-sz-system="escola" data-sz-palette="blue">`, folha
   `@sistemazero/ui/system-escola.css` (papéis `--sz-escola-*` sobre a paleta, sem cor própria),
   Baloo 2 e Nunito. `public/marca/` e os favicons saem de
@@ -110,6 +157,10 @@ na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola
 - `tests/escola-login.test.tsx`: o caminho para criar ou recuperar a senha, o aviso de
   `PASSWORD_NOT_SET`, a volta ao `next` depois de entrar e os dois passos da `/senha`.
 - `tests/escola-sidebar.test.tsx`: o menu lateral da gestão, da coordenação e do professor.
+- A2: `tests/gestao-rules.test.ts` (regras puras), `tests/escola-bff.test.ts` (a tabela do BFF e o
+  aceite do convite, com dublês), `tests/gestao-telas-1/2/3.test.tsx` (as telas no happy-dom),
+  `tests/impressos-pdf.test.ts` (o PDF e a rota do G10) e `tests/relatorio-server.test.ts` (a leitura
+  do G12). Os dados de exemplo ficam em `tests/fixtures/escola-data.ts`.
 
 Contratos fora do pacote: `ui/tests/system-escola.test.ts` (a folha e o atributo),
 `ui/tests/system-brand.test.ts` (marca e favicons do app), `member-shell/tests/session-app-claim.test.ts`

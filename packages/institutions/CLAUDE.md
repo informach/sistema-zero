@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
+
+- **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção): o convite da equipe de
+  uma escola leva a `<ESCOLA_URL>/convite/instituicao?token=` (G1 do app Escola). Sem ela, o link
+  segue na `COMMUNITY_URL`, como antes (`InstitutionPeopleService.inviteBase`). A consulta pública
+  devolve `expiresAt` (opcional no core).
+- **A equipe pelo app (G6).** `InstitutionSchoolPeopleService` + `school-people.routes.ts`, no espaço
+  da escola: `GET …/school/people` (gestão e coordenação) e `POST …/school/invitations`,
+  `…/:invitationId/resend` e `/revoke` (só a gestão, `SchoolAccess.manage`: o papel conferido no Auth
+  na hora). Depois da porta, o `InstitutionPeopleService` de sempre (limite de professores, 14 dias,
+  e-mail). Ninguém tira a si mesmo (`SCHOOL_PEOPLE_SELF_REMOVAL`). Teste:
+  `tests/integration/school-people-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A2.
+
 ## As turmas no bloco da escola do Admin (05/12/2026, lote G)
 
 `GET /institutions/admin/institutions/:id/school` traz `classes` (`SchoolAdminClassView`: o ano

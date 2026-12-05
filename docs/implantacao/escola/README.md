@@ -1937,3 +1937,130 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
     `kids-proxy-entrada.test.ts` (9), `proxy-palette.test.ts` (7) e `session-app-claim.test.ts` (3);
   - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build` e suítes inteiras
     ficam com o CI.
+
+### A2. App Escola: as telas da gestão (commit local)
+
+As doze telas da gestão do canvas (G1 a G12) entram no `packages/escola`, no lugar das páginas
+provisórias da A1. Cada tela lê o espaço da escola pelo servidor e muda pelo BFF `/api/escola/*`.
+O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy do canvas.
+
+- **G1 Aceitar o convite** (`/convite/instituicao?token=`, pública). O convite com a escola, a
+  unidade, a função, o e-mail mascarado e até quando vale. "Entrar e aceitar o convite" (senha) ou
+  "Ainda não tenho conta com este e-mail" (criar a conta). Quem aceita ainda não tem vínculo, e o
+  Auth só abre a sessão do Escola com vínculo. Por isso o BFF (`server/invite.ts`):
+  1. entra (ou cria a conta) sem app, numa sessão de passagem que nunca vira cookie;
+  2. aceita o convite com o Bearer dessa sessão;
+  3. encerra a sessão de passagem no Auth;
+  4. entra no Escola com a mesma senha e grava os cookies `sz_escola_*`.
+  - O serviço das escolas manda o link do convite da equipe para `<ESCOLA_URL>/convite/instituicao`
+    (env nova). Sem ela, o link continua na `COMMUNITY_URL`, como antes. A consulta pública ganhou
+    `expiresAt`.
+- **G2, G3 e G4 na Visão da unidade** (`/unidade`). Em implantação (escola "preparando"), os
+  primeiros passos, como diz a nota do canvas. Em uso sem nenhum aluno nas turmas, a unidade só com
+  professores. Com alunos, a visão da unidade.
+  - G2 (também em `/unidade/passos`): cinco passos que leem o que já foi feito (contrato, equipe,
+    turmas, alunos e tablets) e, depois, os passos e os encontros que a equipe registrou no Admin,
+    com o calendário.
+  - G3: as vagas em uso, os alunos esperando o acesso, as atividades abertas, os tablets prontos, as
+    turmas com a atividade em andamento, "Pede sua atenção" (cobrança vencida para a gestão, alunos
+    esperando o acesso, tablet sem uso ou vencido), a equipe e o contrato (gestão).
+  - G4: os professores e os convites, as vagas reservadas no plano, a equipe, o próximo encontro e
+    "Criar a primeira turma".
+- **G5 Contrato e vagas** (gestão). O preço faixa por faixa (as faixas congeladas do contrato), a
+  média por aluno e o preço da próxima vaga, a Biblioteca Escolar com as turmas cobertas, as
+  cobranças com a situação em texto e "Copiar o Pix", o contrato e o que acontece se terminar.
+- **G6 Equipe** (gestão). As pessoas com a função, as turmas e a situação; convidar (professor,
+  coordenação ou gestão); reenviar e cancelar o convite; tirar da equipe, com a confirmação na linha.
+  - Serviço das escolas: rotas novas do espaço `GET …/school/people` (gestão e coordenação) e
+    `POST …/school/invitations`, `…/:invitationId/resend` e `/revoke` (só a gestão, com o papel
+    conferido no Auth na hora: `SchoolAccess.manage`). O limite de professores do plano é o do
+    `InstitutionPeopleService` (409 `TEACHER_LIMIT`). Ninguém tira a si mesmo pelo app.
+- **G7 Turmas** (gestão e coordenação; o professor segue com "Minhas turmas" provisória até a A3).
+  Sem ano letivo, criar o ano. As turmas do ano com quem dá aula, os alunos, a regra do Zappy e a
+  Biblioteca Escolar. Criar turma com o ano escolar, o turno, até quantos alunos e quem dá aula, com a
+  dica do Zappy do ano escolar (e a escolha da regra no médio). Pôr e tirar quem dá aula, encerrar a
+  turma vazia e baixar a planilha das turmas do ano (o CSV do E3).
+- **G8 Importar alunos** (`/alunos/importar`). Mandar o CSV, conferir a prévia ("Pedem atenção" e
+  "Todas", o que vai acontecer com cada linha, as colunas ignoradas, as vagas depois de salvar) e
+  salvar ou descartar. A prévia fica no endereço (`?planilha=`). A planilha modelo sai pronta.
+- **G9 Alunos e famílias** (`/alunos`). Os alunos com a matrícula em texto, o apelido do crachá e
+  o responsável do cadastro; os filtros pela situação e pela turma; o aluno escolhido com abrir o
+  acesso, reimprimir o crachá (vai ao G10 com o aluno), mudar de turma e encerrar a matrícula.
+- **G10 Bilhetes e crachás** (`/alunos/impressos`). A turma (ou os alunos escolhidos no G9) e o que
+  imprimir. `POST /api/escola/impressos` emite pelo serviço das escolas e monta o PDF no mesmo
+  pedido:
+  - 4 bilhetes por folha A4 e 8 crachás por folha, com QR (`@cantoo/pdf-lib` e `qrcode`, os mesmos
+    do certificado do member-shell; texto vetorial com as fontes de série);
+  - os códigos só existem nessa resposta e no PDF. Nada é gravado no app; o resumo (contagens) volta
+    no cabeçalho `x-escola-impressos`;
+  - o QR do bilhete leva a `<FAMILIA_URL>/bilhete#codigo=…`: o código vai depois de `#` e não chega
+    ao servidor do Família. O QR do crachá é o do Auth;
+  - os crachás que falham não apagam os bilhetes já emitidos no mesmo pedido.
+- **G11 Tablets da escola** (`/tablets`). A situação de cada tablet em texto (pronto, sem uso há N
+  dias, precisa preparar de novo, desligado em), a última entrada, o código de 10 minutos para
+  preparar e desligar com confirmação.
+- **G12 Relatórios** (`/relatorios`). A turma e o período (no endereço), as abas BNCC Computação, Uso
+  por turma e Habilidades praticadas, e a planilha (CSV) e o PDF para baixar
+  (`GET /api/escola/relatorios`).
+  - O servidor lê as atividades da turma no período (até 30), o resultado de cada uma e as referências
+    da BNCC das aulas da Jornada no Members (`POST /members/school/curriculum-refs`, rota nova, só a
+    sessão do app Escola com vínculo de equipe).
+  - "Com registro" é quem fez algo na atividade da escola, também "Feita antes" (quando a família
+    deixou, E6). Mostra prática, não nota.
+- **BFF e leituras.**
+  - Mutações numa tabela só (`server/space-routes.ts`, rota `/api/escola/[...caminho]`): a escola é
+    a do vínculo da sessão; a função da tela é conferida antes; o corpo leva só os campos da régua; a
+    resposta do serviço volta como veio, com `private, no-store`.
+  - Rotas próprias para o aceite do convite, o PDF, o relatório e a planilha do ano.
+  - Leituras de Server Component em `server/school-reads.ts`. Cada parte que falha vira o cartão de
+    erro dela, nunca um número inventado.
+- **Borda.** As rotas novas em `institutions-routes.ts`: as quatro da equipe e
+  `members-school-curriculum-refs`. O Kids não alcança `/members/school/*`.
+- **Variáveis novas** (criar no painel do staging antes do push):
+  - `ESCOLA_URL` no `institutions` (o domínio do serviço `escola`);
+  - `FAMILIA_URL` no `escola` (o domínio do `community`). Sem ela, o bilhete sai sem QR e diz o
+    caminho em texto.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - institutions: `tests/integration/school-people-routes.test.ts` (4),
+    `institution-people.service` (31), `people-routes` (8) e `env` (12);
+  - members: `tests/integration/school-curriculum-refs.test.ts` (3);
+  - gateway: `institutions-config` (41), `kids-access-policy` (24) e `route-registry` (41);
+  - escola: `gestao-rules` (9), `escola-bff` (9), `gestao-telas-1` (12), `gestao-telas-2` (8),
+    `gestao-telas-3` (8), `impressos-pdf` (7) e `relatorio-server` (3), mais os da A1 (menu 7,
+    sessão 10, next 5, login 5, menu lateral 4);
+  - CI: `railway-config` (48), `runtime-browser-install` (2) e `configure-ubuntu-apt` (11);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck` e as 12 provas de navegador
+  (`packages/escola/tests/*-browser.mjs`, telas reais com CSS e fontes de verdade e BFF falso, com
+  captura em 1440 e 390 px em `.cache/escola-telas/`), no passo "Telas da gestão do app Escola".
+- **Limites:**
+  - **Primeiro acesso e crachá por aluno.** O serviço das escolas não expõe a situação do bilhete
+    (feito, vence em, vencido) nem a do crachá. Por isso o G9 não tem a coluna "Primeiro acesso da
+    família" nem os filtros dela. No G3, "Estudaram na semana" e "Primeiro acesso" deram lugar a
+    "Esperando o acesso" e "Tablets prontos", e "Pede sua atenção" não tem os bilhetes vencidos nem
+    o aluno que saiu. O Auth já tem a leitura do perfil de cada cadastro (provisório ou ligado);
+    falta a rota do espaço.
+  - **G1.** O título é neutro ("Você recebeu um convite para a equipe da…"). "Feito por" não aparece
+    (o convite não guarda quem convidou). O aceite é com a senha ou criando a conta; quem não tem
+    senha usa "Esqueci a senha" e volta pelo link do e-mail. O link do e-mail leva o token na busca,
+    como antes; o BFF manda o token só no corpo.
+  - **G2.** "Quem acompanha" não aparece (sem campo, limite do E2).
+  - **G5.** A nota fiscal não baixa (o espaço só diz que ela existe; falta o link assinado), o
+    contrato assinado não tem campo, a Biblioteca Escolar não tem valor e o CNPJ não está na vista do
+    espaço. "Pedir mais vagas" e "Pedir proposta" levam à Ajuda, ainda provisória.
+  - **G6.** Mudar a função de quem já aceitou não existe (cancelar e convidar de novo). A turma do
+    professor é escolhida em Turmas, depois do aceite. Passar as atividades de quem sai para outra
+    pessoa não existe: elas continuam com a turma.
+  - **G7.** Encerrar o ano letivo e "Preparar o ano seguinte" não têm tela. A planilha do ano é a do
+    E3 (ainda sem tarefas e resultados).
+  - **G8.** Os irmãos e a "família que já usa" não aparecem (limites do E3 e do E5). Corrigir uma
+    linha na tela não existe: corrige na planilha e manda de novo. Só CSV.
+  - **G10.** A prévia é um desenho com dados de exemplo; os códigos só existem no PDF. O F1 precisa
+    ler o código depois de `#` no `/bilhete`. As fontes de série do PDF trocam a letra que não
+    escrevem pela letra sem acento ou `?`. A marca é texto, sem o desenho do logo.
+  - **G12.** "Habilidades praticadas" ainda não tem dado. Não há o filtro de atividades (entram todas
+    da turma no período). Até 30 atividades e duas páginas de resultado por atividade. A BNCC vem só
+    das aulas da Jornada. As contas são lidas na hora, não ficam gravadas.
+  - **Coordenação.** Lê a lista da equipe pelo serviço (para escolher quem dá aula no G7), mas não
+    vê o menu Equipe nem o contrato.
+  - O `next build`, o `typecheck` e as provas de navegador não rodaram aqui.

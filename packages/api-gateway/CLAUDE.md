@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## As telas da gestão do app Escola (05/12/2026, Sistema Zero Escola A2)
+
+Em `institutions-routes.ts`: `institutions-space-school-people` (GET) e
+`institutions-space-school-invitation-create|resend|revoke` (escrita do espaço, com trilha) para o G6;
+`members-school-curriculum-refs` (POST, JWT de conta ativa, token interno do Members) para o G12. O
+`kidsMayAccess` nega `/members/school(/|$)` (o `/members/school-student` do crachá segue à parte).
+Teste: o caso A2 de `tests/unit/institutions-config.test.ts`.
+
 ## Vagas e aula da escola (05/12/2026, Sistema Zero Escola E6)
 
 `src/infrastructure/config/school-licenses-routes.ts`: as internas das vagas no Members (HMAC só do
