@@ -8,7 +8,7 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
 import { CourseCover, ProgressBar } from './courses/course-cover'
 
 interface CatalogCourseCardProps {
-  course: CatalogCourseView
+  course: CatalogCourseView & { continueLessonId?: string | null }
   /** Progresso de Meus cursos (aulas feitas); `null` quando o curso não é da pessoa. */
   progress: CourseProgress | null
   /** O botão de curso bloqueado (`lockedCourseLink`: o cadeado que mostra valor). */
@@ -24,7 +24,10 @@ interface CatalogCourseCardProps {
 export function CatalogCourseCard({ course, progress, locked }: CatalogCourseCardProps) {
   const href = `/cursos/${encodeURIComponent(course.courseSlug)}`
   const done = course.hasAccess && isCourseDone({ milestones: course.milestones, progress })
-  const started = !done && (progress?.completedLessons ?? 0) > 0
+  const started =
+    course.hasAccess &&
+    !done &&
+    ((progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId)
   const journeyLocked = course.hasAccess && course.careerLock?.locked === true
   const journeyLock = creatorCourseLockPresentation(course.curriculum, 'adult')
 
@@ -87,21 +90,25 @@ export function CatalogCourseCard({ course, progress, locked }: CatalogCourseCar
               Revisar curso
             </Link>
           </>
-        ) : started && progress ? (
+        ) : started ? (
           <>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex justify-between gap-3 text-[0.85rem] text-muted-foreground">
-                <span>
-                  {progress.completedLessons} de {progress.totalLessons} aulas
-                </span>
-                <span className="font-bold text-(--acao-texto)">{progress.percent}%</span>
+            {progress ? (
+              <div className="flex flex-col gap-1.5">
+                <div className="flex justify-between gap-3 text-[0.85rem] text-muted-foreground">
+                  <span>
+                    {progress.completedLessons} de {progress.totalLessons} aulas
+                  </span>
+                  <span className="font-bold text-(--acao-texto)">{progress.percent}%</span>
+                </div>
+                <ProgressBar
+                  value={progress.percent}
+                  label={`Progresso em ${course.title}`}
+                  className="h-2.5"
+                />
               </div>
-              <ProgressBar
-                value={progress.percent}
-                label={`Progresso em ${course.title}`}
-                className="h-2.5"
-              />
-            </div>
+            ) : (
+              <span className="text-muted-foreground">Em andamento</span>
+            )}
             <Link href={href} prefetch={false} className="sz-btn sz-btn-sm mt-auto self-start">
               Continuar
             </Link>

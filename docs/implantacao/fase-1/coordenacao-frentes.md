@@ -2752,3 +2752,12 @@ após ela (schema + customguard), porque revisão ainda não foi implantada em s
 cálculo paralelo sobre bruto e conecta evento novo ao ledger38. Aprendizagem gerou Funnel0039
 rider_review_intent: último era0038, não0042 (0042 é Payments). Financeiro entregou706d5710c:
 produtor readonly66; fará revisão independente readonly de Fiscal697. Nenhum provider acessado.
+
+
+Coordenação recebeu706d5710c em08f2546d0 e repetiu lookup66 SQL7/29 e cliente59/60 através de
+Auth/Gateway reais2/74. SQL47460141618 e UI47460147256 verdes na composição08f. Fixtures de tipos
+corrigidas1dc2594a4; aguardam repetição. Root72 assume apenas invoice-detail-dialog e testes do Admin:
+body explícito adjustToNetPaid:true, sem valor do navegador; FiscalAPI72/70/71 com financeiro.
+Root73 corrigiu retomada da trilha editorial,20/68 verdes. Aprendizagem65–68 mantém reserva e
+0039_rider_review_intent; reviewReceipts será dependência obrigatória separada de change().
+Continua valendo incorporar os próximos lotes remotos; último recebido7ed8be17f, sem nova pausa.

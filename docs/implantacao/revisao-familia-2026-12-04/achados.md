@@ -847,3 +847,38 @@ aplicar a sequência antiga da branch review em ambiente. A coluna remota histó
 inerte; a fonte atual usa coordenadas imutáveis/ledger. FullReferrals70/427 verde após a composição;
 prova adicional do novo evento com ledger real em andamento. Payments34/129 e Fiscal46/117 verdes
 na composição; Fiscal sob revisão independente de concorrência antes de qualquer aceite.
+
+
+## FAM-70/71 — DPS durável e fonte financeira fiscal estrita
+
+Revisão independente confirmou: uma DPS numerada/autorizada com ACK perdido poderia ter sua linha
+reduzida após parcial e recuperar a nota antiga pelo mesmo ID como se tivesse o novo valor.
+Correção reservada à frente financeira: XML assinado persistido antes do envio e reuso byte-exato;
+sem XML legado, recuperar prova ou manter conferência, sem remontar payload sob o mesmo ID.
+Também confirmado71: campo ausente de parcial não prova zero, pois o produtor anterior já suportava
+parciais. DTO deve recusar ausência e total devolvido acima do pago. Em andamento, sem aceite fiscal.
+
+## FAM-72 — ajuste fiscal só de valor precisa ser uma ação explícita
+
+A rota/tela de substituição exigiam mudar cadastro/descrição para corrigir apenas o valor após
+parcial. Admin agora oferece escolha explícita adjustToNetPaid, desmarcada ao abrir; não envia
+centavos nem muda o comprador. Sem escolha/campos continua desabilitado. A API está com a frente
+financeira: deve conferir PAID, parcial liquidada e 0<líquido<nota, recusando sem criar se não houver
+redução. RED da interface original1/1 reproduzido; composição37/109 verdes (harness + NFSe),
+componente real/HTTP controlado. Aceite do caminho depende da correção70/71/API72, não só da tela.
+
+## FAM-73 — trilha editorial preserva início sem aula concluída
+
+Novo7ed8be17f perdia continueLessonId e mostrava Começar agora para a primeira aula já acessada.
+RED2/1 na SSR real reproduzido; a página conserva a referência de Meus cursos e o cartão comum
+oferece Continuar. Acesso atual continua obrigatório, curso fechado segue ao pacote e conclusão
+não é inventada. Prova20/68 verdes em quatro arquivos; SSR3 casos com transporte controlado.
+
+## Qualificação cloud08f e autoridade real59/60
+
+SQL47460141618 e interfaces47460147256 concluíram verdes no SHA08f2546d0. Referrals71/433 locais
+incluem novo evento de liquidação no consumidor e ledger real, extras sem redução indevida;
+Payments lookup66 repetido7/29. Cliente nominal RecurringReviewAuthorityClient também exercitado
+pelo Gateway HMAC e Auth/login/SQL reais, com papel retirado, SID revogado e suspensão:2/74.
+Não confundir com uma execução composta de fornecedor real. Correções de tipos das fixtures
+Auth/Funnel entraram em1dc2594a4; aguardam novo gate. Produção e venda continuam fora deste aceite.
