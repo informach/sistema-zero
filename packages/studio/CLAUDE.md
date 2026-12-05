@@ -53,6 +53,15 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
   representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
 
+## Executor dos testes isolados (05/12/2026)
+
+`bun run test` primeiro confere o executor com quatro testes Node, depois mantém os
+mesmos arquivos, grupos, ordem e processos Bun de `scripts/test-isolated.mjs`.
+`test-group-runner.mjs` reúne falhas de todos os grupos para expô-las numa rodada,
+sem encerrar na primeira asserção. Qualquer exit não zero ou sinal reprova a suíte;
+falha ao iniciar o processo continua lançando erro imediatamente. `--list` não executa
+as suítes e mantém a descoberta original. Não substituir o CI obrigatório por essa lista.
+
 ## O canvas descartado não escreve no projeto (04/12/2026)
 
 O callback de pós-carga em `BlocklyPanel` pertence ao efeito que carregou aquele canvas.

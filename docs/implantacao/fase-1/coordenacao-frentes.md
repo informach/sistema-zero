@@ -2996,3 +2996,18 @@ A execução3bf ainda contém o defeito e não deve consumir outro ciclo complet
 Nenhuma parada/deploy Fiscal feita. Qualificado por SELECT RR readonly que Payments
 consegue conferir os contadores Fiscal, sem exportar credenciais; será o caminho
 de observação após a retirada do processo antigo. Todos os contadores eram zero.
+
+
+## 05/12 — FAM-92 e executor Studio que reúne as falhas
+
+Global47496500146:16outrosjobs verdes, tipos completos e serviços verdes, mas Studio
+reprovou o contador antigo185 diante das191receitas (seis Jogo de Treino). Mantido
+o baseline185semJT, chavesJT conferidas pela fonte e igualdade do gerado preservada.
+RED1/1/2 e GREEN2/576. Sem alteração de catálogo ou regeneração oportunista.
+
+Para evitar ciclos de uma falha por rodada, o runner mantém os mesmos1035arquivos,
+189processos, ordem e isolamento e reúne falhas de grupos; qualquer erro/sinal mantém
+exit1, erro de spawn continua throw. Quatro testes Node antes da suíte, duas mutações
+pegas (2/4cada), Biome5 verde e revisão independente readonly sem achado. Nenhum
+gate, workflow ou timeout foi reduzido. Não houve suíte pesada local, parada Fiscal
+ou deploy. A coordenação assume os próximos ajustes e a implantação após CI verde.

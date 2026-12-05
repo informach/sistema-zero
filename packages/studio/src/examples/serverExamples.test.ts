@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import { trainingGameExamples } from '../official-extensions/training-game/examples'
 import { SERVER_EXAMPLES_INDEX } from './serverExamples'
 import { buildServerExamplesIndex } from './serverExamplesBuilder'
 
@@ -7,13 +8,21 @@ describe('server-examples (índice distilado p/ o tutor)', () => {
     expect(SERVER_EXAMPLES_INDEX).toEqual(buildServerExamplesIndex())
   })
 
-  it('cobre os 185 exemplos e todo item tem mecânica pesquisável', () => {
+  it('preserva os exemplos anteriores, inclui Jogo de Treino e mantém mecânicas pesquisáveis', () => {
     // 160 → 161 no lote 10 do review 3D ("Caça às Estrelas", Mundo 3D).
     // 161 → 163 no lote 12 ("Arena dos Cristais" e "Herói do Molda", Jogo 3D Avançado).
     // 163 → 164: "Noite das Fogueiras" (Jogo 3D Avançado, cobertura total dos blocos).
     // 164 → 183: 19 receitas executáveis fecham a cobertura dos blocos 2D.
     // 183 → 185: A Vila e a Floresta nos dois motores.
-    expect(SERVER_EXAMPLES_INDEX.length).toBe(185)
+    // A extensão nova cresce pelo catálogo oficial, sem substituir exemplos anteriores.
+    expect(
+      SERVER_EXAMPLES_INDEX.filter((entry) => entry.extension !== 'jogo-de-treino').length,
+    ).toBe(185)
+    expect(
+      SERVER_EXAMPLES_INDEX.filter((entry) => entry.extension === 'jogo-de-treino')
+        .map((entry) => entry.key)
+        .sort(),
+    ).toEqual(trainingGameExamples.map((example) => `jogo-de-treino:${example.name}`).sort())
     for (const entry of SERVER_EXAMPLES_INDEX) {
       expect(entry.promise.length).toBeGreaterThan(0)
       expect(entry.scenario.length).toBeGreaterThan(0)

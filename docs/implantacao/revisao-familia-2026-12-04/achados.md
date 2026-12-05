@@ -1367,7 +1367,34 @@ O global69 aprovou os dezesseis demais jobs e todos os testes dos pacotes web e
 serviços, mas NÃO foi aprovado nem implantou: parou na suíte do Estúdio. O Fiscal
 antigo permaneceu ligado. A rodada3bf contém a mesma omissão e será substituída.
 
-TSC focal do grafo Studio foi encerrado pela coordenação no orçamento local1GB,
+TSC focal do grafo Studio terminou por exaustão do heap local1GB (exit134),
 sem resultado de aprovação; a checagem completa fica no GitHub. A execução global
 3bf47494277464 foi confirmada cancelada antes de qualquer deploy, por conter a
 mesma omissão comprovada no global69. A compilação não foi dispensada no CI.
+
+
+## FAM-92 — verificação dos exemplos presa à contagem anterior
+
+O global eb244694c passou nos outros16jobs, nos tipos completos e nos serviços, mas
+a suíte Studio parou em serverExamples.test.ts: esperava185 itens e recebeu191.
+A igualdade completa com o builder já passava; os seis adicionais são as receitas
+oficiais do Jogo de Treino, não duplicatas ou deriva do gerado.
+
+Correção exclusiva da prova: mantém exatamente185 exemplos fora dessa extensão,
+confere as chaves Jogo de Treino pelo catálogo oficial e mantém o teste do gerado
+e todas as verificações de metadados. RED local1/1/2; GREEN2/576. Nenhum catálogo
+foi alterado ou regenerado para satisfazer o teste.
+
+### Eficiência da conferência sem reduzir gates
+
+O executor Studio encerrava na primeira falha de grupo: a FAM-91 impedia descobrir
+a FAM-92 na mesma rodada. O loop agora mantém descoberta, ordem, isolamento Bun,
+argumentos e execução serial; acumula falhas e reprova ao final. Erro de spawn
+continua interrompendo imediatamente. Nenhum workflow, gate ou prazo foi alterado.
+
+Quatro testes Node verificam sucesso, falhas múltiplas, sinal e erro de infraestrutura;
+rodam antes da mesma suíte pelo packageScript. Duas mutações locais foram detectadas
+(2falhas em4testes cada): interromper no primeiro grupo e aprovar grupo falho.
+A descoberta anterior e atual retorna os mesmos1035arquivos/189processos. Biome5
+verde. Revisão independente estática confirmou preservação e ausência de aprovação
+indevida. A suíte pesada completa continua no GitHub; não foi executada localmente.
