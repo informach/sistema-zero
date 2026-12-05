@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { type AvatarConfig, defaultAvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { AvatarRepository } from '../../../domain/ports/avatar-repository.port'
 import { readAvatarConfiguration } from './appearance-store'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { avatarConfigs, avatarInventory } from './schema'
 
 export class DrizzleAvatarRepository implements AvatarRepository {
@@ -20,18 +22,19 @@ export class DrizzleAvatarRepository implements AvatarRepository {
 
   async upsertConfig(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     config: AvatarConfig,
     now: Date,
   ): Promise<void> {
     await this.beforeSql()
-    await this.db
+    const saved = await this.db
       .insert(avatarConfigs)
       .values({
         id: randomUUID(),
         userId,
         accountId,
+        ...(await institutionalProfileOriginOn(this.db, userId, accountId)),
         audience,
         equipped: config,
         createdAt: now,
@@ -41,7 +44,10 @@ export class DrizzleAvatarRepository implements AvatarRepository {
         target: [avatarConfigs.userId, avatarConfigs.audience],
         // `accountId` fica de fora do update: IMUTÁVEL por perfil (gravado só no INSERT).
         set: { equipped: config, updatedAt: now },
+        where: sql`${avatarConfigs.accountId} is not distinct from ${accountId}::uuid`,
       })
+      .returning({ id: avatarConfigs.id })
+    if (!saved.length) throw new LearningConflictError()
   }
 
   async listInventory(userId: string, audience: CourseAudience): Promise<string[]> {
@@ -97,18 +103,19 @@ export class DrizzleAvatarRepository implements AvatarRepository {
 
   async setPhotoUrl(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     photoUrl: string,
     now: Date,
   ): Promise<void> {
     await this.beforeSql()
-    await this.db
+    const saved = await this.db
       .insert(avatarConfigs)
       .values({
         id: randomUUID(),
         userId,
         accountId,
+        ...(await institutionalProfileOriginOn(this.db, userId, accountId)),
         audience,
         // A linha pode nascer pela FOTO (antes de equipar) → semeia a config default.
         equipped: defaultAvatarConfig(userId),
@@ -120,6 +127,9 @@ export class DrizzleAvatarRepository implements AvatarRepository {
         target: [avatarConfigs.userId, avatarConfigs.audience],
         // Só a foto: NÃO toca `equipped` (preserva o que a criança montou) nem `accountId`.
         set: { photoUrl, updatedAt: now },
+        where: sql`${avatarConfigs.accountId} is not distinct from ${accountId}::uuid`,
       })
+      .returning({ id: avatarConfigs.id })
+    if (!saved.length) throw new LearningConflictError()
   }
 }

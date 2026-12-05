@@ -1695,7 +1695,11 @@ export const avatarConfigs = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     equipped: jsonb('equipped').$type<AvatarConfig>().notNull(),
     // URL pública do snapshot 3D (a "foto" do avatar, mostrada em todo o app). NULL até
@@ -1704,7 +1708,14 @@ export const avatarConfigs = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'avatar_configs',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const avatarInventory = members.table(
@@ -1830,13 +1841,24 @@ export const roomState = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     state: jsonb('state').$type<RoomState>().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'room_state',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 /** Documento canônico independente do acesso ao jogo. Escrita por revisão (CAS). */
@@ -1845,14 +1867,25 @@ export const moradaHouses = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     house: jsonb('house').$type<MoradaHouse>().notNull(),
     revision: integer('revision').notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'morada_houses',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const roomInventory = members.table(

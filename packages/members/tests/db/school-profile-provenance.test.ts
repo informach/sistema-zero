@@ -7,11 +7,15 @@ import {
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
+import { MoradaHouseService } from '../../src/application/room/morada-house.service'
+import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { CreationHistoryUnavailableError } from '../../src/domain/creations/creation-history'
 import { CreationSubjectGenerationConflictError } from '../../src/domain/creations/creation-subject-generation.errors'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { SchoolLearningContext } from '../../src/domain/learning/school-learning-context'
+import { defaultRoomState } from '../../src/domain/room/room-catalog'
+import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
 import { lockCanonicalLearnerProfile } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
@@ -27,6 +31,8 @@ import {
   withLearningStorageWrite,
 } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { assertLessonCreationSource } from '../../src/infrastructure/persistence/drizzle/lesson-creation-sql-context'
+import { DrizzleMoradaHouseRepository } from '../../src/infrastructure/persistence/drizzle/morada-house.repository'
+import { DrizzleRoomRepository } from '../../src/infrastructure/persistence/drizzle/room.repository'
 import {
   canonicalLearnerProfiles,
   courses,
@@ -245,6 +251,63 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
     expect((await saved.list(context, 10)).map((row) => row.courseId)).toEqual([courseId])
     await saved.remove(context, courseId)
     expect(await saved.list(context, 10)).toEqual([])
+    await withLearningStorageWrite(db(), context, clock, async (tx) => {
+      const avatars = new DrizzleAvatarRepository(tx),
+        rooms = new DrizzleRoomRepository(tx),
+        houses = new DrizzleMoradaHouseRepository(tx),
+        morada = new MoradaHouseService(houses, rooms, clock),
+        avatar = defaultAvatarConfig(value.profileId),
+        room = defaultRoomState()
+      await avatars.upsertConfig(value.profileId, null, 'kids', avatar, clock())
+      await avatars.setPhotoUrl(
+        value.profileId,
+        null,
+        'kids',
+        'https://example.test/photo.png',
+        clock(),
+      )
+      await rooms.upsertState(value.profileId, null, 'kids', room, clock())
+      const originalHouse = await morada.read(value.profileId, 'kids')
+      expect(
+        await houses.compareAndSwap(value.profileId, null, 'kids', 0, originalHouse.house, clock()),
+      ).not.toBeNull()
+      expect(
+        await houses.compareAndSwap(
+          value.profileId,
+          randomUUID(),
+          'kids',
+          1,
+          originalHouse.house,
+          clock(),
+        ),
+      ).toBeNull()
+      expect(await avatars.getConfig(value.profileId, 'kids')).toEqual(avatar)
+      expect(await rooms.getState(value.profileId, 'kids')).toEqual(room)
+      expect((await houses.get(value.profileId, 'kids'))?.revision).toBe(1)
+    })
+    // A later guardian/account must neither replace the original provenance nor mutate its work.
+    expect(
+      await failure(
+        new DrizzleAvatarRepository(db()).upsertConfig(
+          value.profileId,
+          randomUUID(),
+          'kids',
+          defaultAvatarConfig(value.profileId),
+          clock(),
+        ),
+      ),
+    ).not.toBeNull()
+    expect(
+      await failure(
+        new DrizzleRoomRepository(db()).upsertState(
+          value.profileId,
+          randomUUID(),
+          'kids',
+          defaultRoomState(),
+          clock(),
+        ),
+      ),
+    ).not.toBeNull()
     expect(
       await failure(
         db()

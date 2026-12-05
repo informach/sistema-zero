@@ -82,7 +82,7 @@ export interface CreatorMasteryEvidenceResponse {
 export interface CreatorMasteryReviewDetail {
   submission: CreatorMasterySubmission
   userId: string
-  accountId: string
+  accountId: string | null
   audience: 'kids' | 'adult'
   areaTitle: string
   definition: CreatorMasteryLevel
@@ -92,7 +92,7 @@ export interface CreatorMasteryReviewDetail {
 export interface CreatorMasteryReviewQueue {
   submissions: (CreatorMasterySubmission & {
     userId: string
-    accountId: string
+    accountId: string | null
     audience: 'kids' | 'adult'
     areaTitle: string
   })[]

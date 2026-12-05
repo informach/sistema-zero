@@ -78,7 +78,7 @@ export class MoradaHouseService {
 
   async save(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     input: { house: MoradaHouse; revision: number; scope?: 'room' | 'house' },
   ): Promise<MoradaHouseEnvelope> {

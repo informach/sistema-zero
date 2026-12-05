@@ -665,12 +665,14 @@ export class SectionProgressionService {
             admittedBaseline = admitted.baselineId
             configuration = admitted.curation
           } else {
-            if (!dependencies.live) throw new StudioPythonProjectCheckUnavailableError()
+            if (!dependencies.live || owner.accountId === null)
+              throw new StudioPythonProjectCheckUnavailableError()
+            const liveAccountId = owner.accountId
             const live = await authorizeOwned(() =>
               dependencies
                 .live!.forSession(liveContext.context.sessionId ?? undefined)
                 .runtimeContext(
-                  { id: owner.userId, accountId: owner.accountId, staff: false, name: '' },
+                  { id: owner.userId, accountId: liveAccountId, staff: false, name: '' },
                   {
                     ...liveContext,
                     subject: studioRuntimeSubject(parsedProject),
