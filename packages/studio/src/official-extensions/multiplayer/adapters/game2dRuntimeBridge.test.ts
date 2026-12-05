@@ -32,7 +32,14 @@ const APPEARANCE: Game2dReplicaAppearance[] = [
   { w: 10, h: 10, color: '#a3e635' },
 ]
 
-function setup(window: Game2dWindow = createGame2dWindow(FAMILY_GAME_SCRIPT)) {
+function setup(
+  window: Game2dWindow = createGame2dWindow(FAMILY_GAME_SCRIPT),
+  touch?: {
+    subscribeControls(
+      listener: (event: { control: 'left' | 'right' | 'up' | 'primary'; pressed: boolean }) => void,
+    ): () => void
+  },
+) {
   const created: GameTwoDSprite[] = []
   const destroyed = new Set<GameTwoDSprite>()
   const drawn: GameTwoDSprite[] = []
@@ -54,7 +61,7 @@ function setup(window: Game2dWindow = createGame2dWindow(FAMILY_GAME_SCRIPT)) {
   }
   const bridge = createGame2dRuntimeBridge({
     api,
-    events: window.events,
+    events: { ...window.events, ...touch },
     context: () => window.context,
     appearance: APPEARANCE,
     descriptor: GAME_2D_PRESENTATION,
@@ -74,6 +81,52 @@ const score = (value: number) => ({
   entityId: null,
   entityGeneration: null,
   value,
+})
+
+test('touch intents combine with physical keys, release on stop and detach with the bridge', () => {
+  type Control = { control: 'left' | 'right' | 'up' | 'primary'; pressed: boolean }
+  let receive: ((event: Control) => void) | null = null
+  const { bridge, window } = setup(undefined, {
+    subscribeControls(listener) {
+      receive = listener
+      return () => {
+        receive = null
+      }
+    },
+  })
+  const inputs: PlayerInput[] = []
+  bridge.subscribeInput((input) => inputs.push(input))
+  function press(control: Control['control'], pressed: boolean) {
+    if (!receive) throw new Error('Touch source not subscribed')
+    receive({ control, pressed })
+  }
+  try {
+    press('right', true)
+    window.key('d', 'keydown')
+    press('up', true)
+    press('right', false)
+    window.key('d', 'keyup')
+    press('primary', true)
+    press('primary', true)
+    press('primary', false)
+    bridge.stop()
+    press('left', true)
+    bridge.resume()
+    press('left', true)
+    press('left', false)
+    expect(inputs.map(({ action, values }) => [action, values])).toEqual([
+      ['move', [1, 0]],
+      ['move', [1, 1]],
+      ['move', [0, 1]],
+      ['fire', []],
+      ['move', [0, 0]],
+      ['move', [-1, 0]],
+      ['move', [0, 0]],
+    ])
+  } finally {
+    bridge.dispose()
+  }
+  expect(receive === null).toBe(true)
 })
 
 const view = (entityId: number, overrides: Partial<AuthorizedEntityView> = {}) =>
