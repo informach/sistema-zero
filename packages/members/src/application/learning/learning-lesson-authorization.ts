@@ -4,8 +4,8 @@ import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'

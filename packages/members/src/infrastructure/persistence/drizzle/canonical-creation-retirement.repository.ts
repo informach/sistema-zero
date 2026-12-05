@@ -16,7 +16,12 @@ import {
 import type { CanonicalCreationRetirementRepository } from '../../../domain/ports/canonical-creation-retirement.port'
 import { canonicalCreationRetirementReceipts as receipts } from './canonical-creation-retirement.schema'
 import { reapCanonicalPintaUnits } from './canonical-pinta-unit-retirement'
-import { lockRetirementOwner, retirementIdentity } from './canonical-retirement-owner'
+import {
+  lockRetirementOwner,
+  readRetirementIdentity,
+  retirementIdentity,
+} from './canonical-retirement-owner'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import {
   learningCreations as creations,
@@ -61,7 +66,7 @@ function eligible(tx: Tx, tool: Tool, now: Date, leaseExpiredBefore: Date) {
                 and(
                   eq(floors.subjectKind, pinta.subjectKind),
                   eq(floors.userId, pinta.userId),
-                  eq(floors.accountId, pinta.accountId),
+                  sql`${floors.accountId} is not distinct from ${pinta.accountId}`,
                   eq(floors.tool, 'pinta'),
                   or(
                     and(
@@ -81,11 +86,14 @@ function eligible(tx: Tx, tool: Tool, now: Date, leaseExpiredBefore: Date) {
   )
 }
 function receiptView(row: typeof receipts.$inferSelect): CanonicalObjectRetirementReceipt {
-  const subject = retirementIdentity({
-    subjectKind: row.subjectKind,
-    userId: row.subjectId,
-    accountId: row.creatorAccountSnapshotId,
-  })
+  const subject = retirementIdentity(
+    {
+      subjectKind: row.subjectKind,
+      userId: row.subjectId,
+      accountId: row.creatorAccountSnapshotId,
+    },
+    row.subjectIdentity,
+  )
   const receipt = CanonicalObjectRetirementReceiptSchema.parse({
     purpose: CANONICAL_OBJECT_RETIREMENT_PURPOSE,
     state: 'confirmed',
@@ -161,7 +169,7 @@ export class DrizzleCanonicalCreationRetirementRepository
           id: string
           subjectKind: 'adult_account' | 'learner_profile'
           userId: string
-          accountId: string
+          accountId: string | null
           notBefore: Date
         }[] = []
         for (const tool of ['pinta', 'studio', 'molda'] as const) {
@@ -191,7 +199,7 @@ export class DrizzleCanonicalCreationRetirementRepository
         {
           const tool = candidate.tool,
             o = queue(tool)
-          const subject = retirementIdentity(candidate)
+          const subject = await readRetirementIdentity(tx, candidate)
           await lockRetirementOwner(tx, subject)
           assertCurrent()
           const [stored] = await tx
@@ -209,7 +217,7 @@ export class DrizzleCanonicalCreationRetirementRepository
             })
           if (!stored) return null
           // Revalida também a proveniência, sem adotar outro namespace sob o ID da fila.
-          if (JSON.stringify(retirementIdentity(stored)) !== JSON.stringify(subject))
+          if (JSON.stringify(await readRetirementIdentity(tx, stored)) !== JSON.stringify(subject))
             throw new CanonicalRetirementUnavailableError()
           const pending = {
             purpose: CANONICAL_OBJECT_RETIREMENT_PURPOSE,
@@ -306,7 +314,7 @@ export class DrizzleCanonicalCreationRetirementRepository
           row.attempts !== job.lease.attempt ||
           row.lockedAt?.toISOString() !== job.lease.claimedAt ||
           row.notBefore.toISOString() !== job.notBefore ||
-          JSON.stringify(retirementIdentity(row)) !== JSON.stringify(job.subject)
+          JSON.stringify(await readRetirementIdentity(tx, row)) !== JSON.stringify(job.subject)
         )
           throw new CanonicalRetirementConflictError()
         assertLease()
@@ -334,6 +342,7 @@ export class DrizzleCanonicalCreationRetirementRepository
             subjectKind: job.subject.kind,
             subjectId,
             creatorAccountSnapshotId: creator,
+            subjectIdentity: creator === null ? job.subject : null,
             objectKeySha256: job.objectKeySha256,
             intentSha256: job.intentSha256,
             receiptSha256: sha256Hex(JSON.stringify(answer)),
@@ -371,7 +380,7 @@ export class DrizzleCanonicalCreationRetirementRepository
               eq(o.id, job.jobId),
               eq(o.subjectKind, job.subject.kind),
               eq(o.userId, subjectId),
-              eq(
+              creatorAccountMatches(
                 o.accountId,
                 job.subject.kind === 'adult_account'
                   ? job.subject.accountId

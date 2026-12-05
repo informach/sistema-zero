@@ -1,7 +1,7 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import type { LearnerProfileActor } from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { AccountSessionLearningStorageContext as LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   type AffiliationFacts,

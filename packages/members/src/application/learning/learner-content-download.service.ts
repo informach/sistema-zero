@@ -5,7 +5,7 @@ import { isPdfAttachment } from '@sistemazero/core/learning'
 import {
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
-  LearningStorageContextSchema,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import {
   AttachmentNotFoundError,

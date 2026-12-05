@@ -68,18 +68,6 @@ export const lessonCreationIntents = members.table(
       t.revision,
       t.ticketHash,
     ),
-    // Retained through the FK cutover; the next generated cleanup can remove the unused key.
-    unique('lesson_creation_intents_object_origin_uq').on(
-      t.subjectKind,
-      t.subjectId,
-      t.creatorAccountSnapshotId,
-      t.authCreatedAt,
-      t.operationId,
-      t.tool,
-      t.blockId,
-      t.revision,
-      t.ticketHash,
-    ),
     foreignKey({
       name: 'lesson_creation_intents_generation_fk',
       columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],

@@ -50,9 +50,13 @@ import {
   wherePersonal,
   whereUnit,
 } from './pinta-causal-store'
-import type { creations as c, pintaCausalUnits as u } from './schema'
+import type {
+  creations as c,
+  learningPintaCausalUnits as canonicalUnits,
+  pintaCausalUnits as u,
+} from './schema'
 
-type Unit = typeof u.$inferSelect
+type Unit = typeof u.$inferSelect | typeof canonicalUnits.$inferSelect
 type Row = typeof c.$inferSelect
 const LEASE_MS = 600_000
 const MAX_ACTIVE = 8

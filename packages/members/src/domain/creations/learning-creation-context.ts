@@ -161,4 +161,10 @@ export class LearningCreationContext {
       executionWindow,
     })
   }
+  /** Only account-authenticated entry points may use the regular course authorizer. */
+  get accountSessionStorage() {
+    this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
+    return AccountSessionLearningStorageContextSchema.parse(this.storage)
+  }
 }

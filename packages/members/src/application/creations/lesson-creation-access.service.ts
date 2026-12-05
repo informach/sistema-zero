@@ -75,7 +75,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
           parentSessionId: origin.actor.sessionId,
           sessionExpiresAt: origin.actor.sessionExpiresAt,
         },
-        storage: { resolve: async () => creation.storage },
+        storage: { resolve: async () => creation.accountSessionStorage },
       }
     } else {
       const origin = await this.deps.actors.resolve(request.actor)
@@ -101,7 +101,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
                 regularSessionId: actor.sessionId,
                 sessionExpiresAt: actor.sessionExpiresAt,
               },
-        storage: { resolve: async () => creation.storage },
+        storage: { resolve: async () => creation.accountSessionStorage },
       }
     }
     creation.assertCurrent()

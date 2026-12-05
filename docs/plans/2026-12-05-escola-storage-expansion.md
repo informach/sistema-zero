@@ -74,3 +74,11 @@ A retirada dessa candidata usa somente `drizzle-kit drop` oficial, restrita ao �
 SHA-256 exato do SQL falho; verifica o journal inteiro anterior e regenera a partir da 0264.
 A UNIQUE antiga é conservada durante a troca e retirada em uma geração posterior à qualificação
 da FK nova. Não alterar o SQL falho, nem os snapshots ou o journal manualmente.
+
+Após a qualificação da 0265, a limpeza da UNIQUE antiga está solicitada no schema fonte para
+a próxima geração oficial. O fluxo temporário de retirada da candidata inválida foi removido
+do workflow: a 0265 válida permanece intacta. Recibos de manutenção passam a conservar a
+identidade institucional original quando não existe conta criadora; o reclamante da fila lê
+e confere o registro de origem, sem usar o responsável atual. A prova SQL exercita reclamar,
+liberar a tentativa, repetir e confirmar o recibo, sem excluir objeto externo no teste.
+Esse incremento ainda depende do artefato gerado e de nova execução SQL, e não abre o player.

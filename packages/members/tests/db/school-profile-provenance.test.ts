@@ -2,6 +2,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  AccountSessionLearningStorageContextSchema,
   InstitutionalLearnerStorageIdentitySchema,
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
@@ -9,6 +10,7 @@ import { eq } from 'drizzle-orm'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { SchoolLearningContext } from '../../src/domain/learning/school-learning-context'
+import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
 import { lockCanonicalLearnerProfile } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { readCreationSubjectGenerationOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation-sql'
@@ -130,7 +132,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       userId = randomUUID(),
       sessionId = randomUUID()
     // Transport fixture for a claimed profile; SQL below is real. No assertion of Auth custody.
-    const context = LearningStorageContextSchema.parse({
+    const context = AccountSessionLearningStorageContextSchema.parse({
       kind: 'learner_profile',
       scope: {
         state: 'resolved',
@@ -273,5 +275,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
         await qualifyCreationSubjectGeneration(tx, context, true, budget)
       },
     )
+    // Only SQL queue/receipt semantics are qualified here; no external R2 object is deleted.
+    let maintenanceAt = base + 600001
+    const retire = new DrizzleCanonicalCreationRetirementRepository(
+      db(),
+      () => new Date(maintenanceAt),
+    )
+    const job = await retire.claim(new Date(maintenanceAt), new Date(maintenanceAt - 600000))
+    expect(job?.subject).toEqual(value)
+    if (!job) throw new Error('Expected the institutional object queue')
+    expect(await retire.fail(job, new Date(maintenanceAt))).toBe(true)
+    const retried = await retire.claim(new Date(maintenanceAt), new Date(maintenanceAt - 600000))
+    if (!retried) throw new Error('Expected the same queue after retry')
+    expect(retried.jobId).toBe(job.jobId)
+    maintenanceAt++
+    const receipt = await retire.confirm(retried, new Date(maintenanceAt))
+    expect(receipt.subject).toEqual(value)
+    expect(await retire.confirm(retried, new Date(maintenanceAt))).toEqual(receipt)
   })
 })
