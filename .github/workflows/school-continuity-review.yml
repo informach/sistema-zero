@@ -121,7 +121,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |

@@ -53,6 +53,7 @@ import {
   institutionAccessTickets as tickets,
   users,
 } from './schema'
+import { currentSchoolSession as currentSession } from './school-session-state'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Reader = Pick<Database, 'select'>
@@ -1226,55 +1227,6 @@ async function readBadge(
  * parados e das 4 horas; o tablet da claim com o token (quando dado), não desligado, da escola da
  * claim; o crachá da claim em uso e no prazo; o perfil do `sub` é o de agora do aluno e está ativo.
  */
-function currentSession(
-  db: Reader,
-  claim: SchoolSessionClaim,
-  profileId: string,
-  now: Date,
-  opts: { deviceTokenHash?: string } = {},
-) {
-  return db
-    .select({
-      id: sessions.id,
-      expiresAt: sessions.expiresAt,
-      nickname: badges.nickname,
-    })
-    .from(sessions)
-    .innerJoin(devices, eq(devices.id, sessions.deviceId))
-    .innerJoin(badges, eq(badges.id, sessions.badgeId))
-    .innerJoin(
-      learners,
-      and(
-        eq(learners.institutionId, badges.institutionId),
-        eq(learners.registrationId, badges.registrationId),
-      ),
-    )
-    .innerJoin(profiles, eq(profiles.id, sessions.profileId))
-    .where(
-      and(
-        eq(sessions.id, claim.sessionId),
-        eq(sessions.deviceId, claim.deviceId),
-        eq(sessions.badgeId, claim.badgeId),
-        eq(sessions.institutionId, claim.institutionId),
-        eq(sessions.profileId, profileId),
-        isNull(sessions.endedAt),
-        gt(sessions.idleExpiresAt, now),
-        gt(sessions.expiresAt, now),
-        eq(devices.institutionId, claim.institutionId),
-        isNotNull(devices.tokenHash),
-        isNull(devices.revokedAt),
-        gt(devices.expiresAt, now),
-        opts.deviceTokenHash ? eq(devices.tokenHash, opts.deviceTokenHash) : undefined,
-        eq(badges.institutionId, claim.institutionId),
-        eq(badges.profileId, profileId),
-        eq(badges.state, 'active'),
-        gt(badges.validUntil, now),
-        eq(learners.profileId, profileId),
-        eq(profiles.status, 'active'),
-      ),
-    )
-    .limit(1)
-}
 
 type LockedTicket = {
   ticket: typeof tickets.$inferSelect

@@ -56,6 +56,7 @@ import { ReadPensaParticipantFactsService } from './application/internal/read-pe
 import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadRankingCohortFactsService } from './application/internal/read-ranking-cohort-facts.service'
+import { ReadSchoolLearningScopeService } from './application/internal/read-school-learning-scope.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
@@ -171,6 +172,7 @@ import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistenc
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persistence/drizzle/regular-session-step-up.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
+import { DrizzleSchoolLearningScopeRepository } from './infrastructure/persistence/drizzle/school-learning-scope.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
@@ -703,6 +705,10 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     learnerStorage: new ReadLearnerStorageService(
       new DrizzleLearnerStorageRepository(db, () => new Date()),
+    ),
+    schoolLearningScope: new ReadSchoolLearningScopeService(
+      new DrizzleSchoolLearningScopeRepository(db, () => new Date()),
+      () => new Date(),
     ),
     profileAffiliations: new ReadProfileAffiliationsService(
       new DrizzleProfileAffiliationsRepository(db, () => new Date()),

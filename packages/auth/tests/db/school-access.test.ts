@@ -9,6 +9,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { decodeJwt } from 'jose'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadSchoolLearningScopeService } from '../../src/application/internal/read-school-learning-scope.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
@@ -45,11 +46,13 @@ import {
   studyAttempts,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
+import { DrizzleSchoolLearningScopeRepository } from '../../src/infrastructure/persistence/drizzle/school-learning-scope.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
+import { schoolLearningScopeRoutes } from '../../src/interfaces/http/routes/school-learning-scope.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
@@ -991,6 +994,83 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect(
       (await read({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
     ).not.toBe(200)
+  })
+
+  test('prova escolar conserva a origem sem conta no resgate e recusa escola, aluno e sessão diferentes', async () => {
+    const student = await learner(),
+      issued = await badge(student.registrationId),
+      deviceToken = await tablet()
+    const reader = new DrizzleSchoolLearningScopeRepository(conn.db, () => new Date())
+    const enter = async () => {
+      const session = await service().enter({ deviceToken, code: issued.code })
+      const claims = await issuer().verifyAccessToken(session.tokens.accessToken)
+      const school = parseKidsSessionClaim(claims?.kids)
+      if (school?.kind !== 'school') throw new Error('Sessão escolar de prova ausente.')
+      return {
+        purpose: 'school_learning_scope_v1' as const,
+        profileId: student.profileId,
+        institutionId: SCHOOL_A,
+        sessionId: school.sessionId,
+      }
+    }
+    const request = await enter(),
+      before = await reader.read(request)
+    if (before.state !== 'resolved') throw new Error('Identidade escolar não resolvida.')
+    expect(before.identity).toEqual({
+      kind: 'learner_profile',
+      profileId: student.profileId,
+      creatorAccountSnapshotId: null,
+      provenance: {
+        kind: 'institution',
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+      },
+    })
+    expect(before.principal).toEqual({ kind: 'learner_profile', profileId: student.profileId })
+    for (const wrong of [
+      { ...request, profileId: randomUUID() },
+      { ...request, institutionId: SCHOOL_B },
+      { ...request, sessionId: randomUUID() },
+    ])
+      expect((await reader.read(wrong)).state).toBe('denied')
+    const app = new Elysia().use(
+      schoolLearningScopeRoutes({
+        service: new ReadSchoolLearningScopeService(reader, () => new Date()),
+        internalToken: INTERNAL_TOKEN,
+      }),
+    )
+    const readHttp = (headers: Record<string, string>) =>
+      app.handle(
+        new Request('http://local/auth/internal/school-learning-scope', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body: JSON.stringify(request),
+        }),
+      )
+    const response = await readHttp({ 'x-internal-token': INTERNAL_TOKEN })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect((await response.json()).identity).toEqual(before.identity)
+    expect((await readHttp({})).status).not.toBe(200)
+    expect(
+      (await readHttp({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
+    ).not.toBe(200)
+    await service().redeemTicket(claimsOf(adult), {
+      code: await ticket(student.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    const next = await enter(),
+      after = await reader.read(next)
+    if (after.state !== 'resolved')
+      throw new Error('A escola perdeu a identidade depois do resgate.')
+    expect(after.identity).toEqual(before.identity)
+    expect(after.generationCreatedAt).toBe(before.generationCreatedAt)
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+    })
+    expect((await reader.read(next)).state).toBe('denied')
   })
 
   test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {
