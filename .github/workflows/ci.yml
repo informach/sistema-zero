@@ -367,7 +367,11 @@ jobs:
         with:
           name: multiplayer-kernel-${{ github.sha }}
           path: .cache/multiplayer-sim
-      - name: Multiplayer (toolchain, transporte real e contratos)
+      - name: Multiplayer (kernel, regras, cliente e paridade)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-kernel-suites.ts
+      - name: Multiplayer (serviço de salas, transporte real e direitos)
         env:
           MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
         run: bun --no-env-file scripts/multiplayer/test-foundation.ts

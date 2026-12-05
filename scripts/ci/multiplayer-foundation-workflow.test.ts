@@ -12,6 +12,6 @@ test('a suíte isolada exige kernel reproduzível qualificado e executa os teste
     runner.indexOf('const services = await createDisposableServices()'),
   )
   expect(runner).toContain('packages/multiplayer/tests')
-  expect(runner).toContain('packages/multiplayer-sim/tests')
+  expect(runner).not.toContain('packages/multiplayer-sim/tests')
   expect(runner).not.toContain('--pass-with-no-tests')
 })

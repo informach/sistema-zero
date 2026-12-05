@@ -77,7 +77,7 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
       String(step.with?.name).startsWith('multiplayer-kernel-'),
   )
   const run = consumer.steps.findIndex((step) =>
-    step.run?.includes('scripts/multiplayer/test-foundation.ts'),
+    step.run?.includes('scripts/multiplayer/test-kernel-suites.ts'),
   )
   expect(download).toBeGreaterThanOrEqual(0)
   expect(run).toBeGreaterThan(download)
@@ -99,4 +99,19 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
     expect(child.error).toBeUndefined()
     expect(child.status === 0).toBe(result === 'success')
   }
+})
+
+test('as suítes do kernel e do cliente exigem o kernel qualificado e rodam os testes reais', () => {
+  const runner = readFileSync(
+    new URL('../multiplayer/test-kernel-suites.ts', import.meta.url),
+    'utf8',
+  )
+  expect(runner).toContain("if (requiredQualified !== '1') await buildKernel(true)")
+  expect(runner.indexOf('await readQualifiedKernel()')).toBeLessThan(
+    runner.indexOf("'packages/multiplayer-sim/tests'"),
+  )
+  expect(runner).toContain("'packages/multiplayer-client/tests'")
+  expect(runner).toContain('test:contracts')
+  expect(runner).toContain('test:parity')
+  expect(runner).not.toContain('--pass-with-no-tests')
 })
