@@ -138,7 +138,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNotNull, isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, type SQL, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
@@ -190,12 +190,12 @@ export const members = pgSchema('members')
 function institutionalSubjectConstraints(
   name: string,
   t: {
-    subjectKind: AnyPgColumn
     subjectId: AnyPgColumn
     creatorAccountSnapshotId: AnyPgColumn
     institutionProfileId: AnyPgColumn
     institutionOriginSha256: AnyPgColumn
   },
+  learner: SQL,
 ) {
   return [
     foreignKey({
@@ -210,7 +210,7 @@ function institutionalSubjectConstraints(
       `${name}_institution_origin_ck`,
       sql`(
       (${t.creatorAccountSnapshotId} is not null and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
-      or (${t.subjectKind}='learner_profile' and ${t.creatorAccountSnapshotId} is null and
+      or (${learner} and ${t.creatorAccountSnapshotId} is null and
         ${t.institutionProfileId}=${t.subjectId} and ${t.institutionOriginSha256} is not null)
     ) is true`,
     ),
@@ -879,7 +879,11 @@ export const learningLessonSubjects = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    ...institutionalSubjectConstraints('learning_lesson_subjects', t),
+    ...institutionalSubjectConstraints(
+      'learning_lesson_subjects',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.lessonId] }),
     check(
       'learning_lesson_subjects_kind_ck',
@@ -1376,7 +1380,11 @@ export const learningCourseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    ...institutionalSubjectConstraints('learning_course_ratings', t),
+    ...institutionalSubjectConstraints(
+      'learning_course_ratings',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     uniqueIndex('learning_course_ratings_id_uq').on(t.id),
     check(
@@ -1411,7 +1419,11 @@ export const learningSavedCourses = members.table(
     savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    ...institutionalSubjectConstraints('learning_saved_courses', t),
+    ...institutionalSubjectConstraints(
+      'learning_saved_courses',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     index('learning_saved_courses_subject_saved_idx').on(
       t.subjectKind,
@@ -1532,7 +1544,11 @@ export const gamificationProfiles = members.table(
     // conta É o id). IMUTÁVEL por perfil: gravado SÓ no INSERT do award (nunca no
     // update), backfilled = user_id nas linhas legadas (migration 0014). NOT NULL
     // (migration 0015): um `account_id` nulo derrubaria o perfil da própria coorte.
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Vitrine da atividade (audiência do CURSO que gerou o award).
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     xp: integer('xp').notNull().default(0),
@@ -1565,6 +1581,11 @@ export const gamificationProfiles = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'gamification_profiles',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('gamification_profiles_user_audience_uq').on(t.userId, t.audience),
     // Ranking (página de perfil): a coorte filtra por audiência + `privileged=false`
     // e ordena/conta por `xp` — sem este índice cada cálculo varria a tabela inteira
@@ -2245,7 +2266,11 @@ export const masterySubmissions = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2264,6 +2289,11 @@ export const masterySubmissions = members.table(
     submittedAt: timestamp('submitted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_submissions',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('mastery_submission_evidence_uq').on(
       t.userId,
       t.audience,
@@ -2299,7 +2329,11 @@ export const masteryAwards = members.table(
   'mastery_awards',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2313,6 +2347,11 @@ export const masteryAwards = members.table(
     awardedAt: timestamp('awarded_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_awards',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.masteryId, t.level] }),
     check('mastery_award_level_check', sql`${t.level} between 1 and 3`),
   ],
@@ -4710,7 +4749,11 @@ export const kidsJourneyEarned = members.table(
   'kids_journey_earned',
   {
     userId: uuid('user_id').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     level: text('level').$type<JourneyLevelSlug>().notNull(),
     capabilities: jsonb('capabilities').$type<readonly KidsCreatorCapability[]>().notNull(),
     entryTiers: text('entry_tiers')
@@ -4732,6 +4775,11 @@ export const kidsJourneyEarned = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'kids_journey_earned',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`true`,
+    ),
     index('kids_journey_earned_account_idx').on(t.accountId),
     check(
       'kids_journey_earned_level_check',
@@ -4754,7 +4802,11 @@ export const creatorJourneyCourseGrants = members.table(
   'creator_journey_course_grants',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     // No cascade to mutable course content: preserve an earned right through editorial changes.
     courseId: uuid('course_id').notNull(),
@@ -4762,6 +4814,11 @@ export const creatorJourneyCourseGrants = members.table(
     grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'creator_journey_course_grants',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.courseId] }),
     index('creator_journey_course_grants_account_idx').on(t.accountId),
     check('creator_journey_course_grants_audience_check', sql`${t.audience} in ('kids', 'adult')`),

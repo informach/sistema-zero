@@ -28,6 +28,7 @@ import type {
 } from '../../../domain/ports/mastery-repository.port'
 import { courseInAudience } from './course-audience.sql'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import {
   adultJourneyPolicy,
@@ -221,6 +222,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
         .limit(1)
       if (duplicate[0]) return submission(duplicate[0])
       await tx.insert(masterySubmissions).values({
+        ...(await institutionalProfileOriginOn(tx, record.userId, record.accountId)),
         id: record.id,
         userId: record.userId,
         accountId: record.accountId,
@@ -414,7 +416,10 @@ export class DrizzleMasteryRepository implements MasteryRepository {
         throw new ValidationError('A conquista exige uma revisão aprovada da própria entrega.')
       const [saved] = await tx
         .insert(masteryAwards)
-        .values(record)
+        .values({
+          ...record,
+          ...(await institutionalProfileOriginOn(tx, record.userId, record.accountId)),
+        })
         .onConflictDoNothing()
         .returning()
       if (saved) {

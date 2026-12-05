@@ -88,6 +88,7 @@ import {
   entitlementInAudience,
   shownInRanking,
 } from './general-gamification-access.sql'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
 import { withLearningStorageWrite } from './learning-storage-context'
@@ -697,6 +698,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         await tx
           .insert(gamificationProfiles)
           .values({
+            ...(await institutionalProfileOriginOn(tx, input.userId, input.accountId)),
             id: randomUUID(),
             userId: input.userId,
             accountId: input.accountId,

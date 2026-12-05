@@ -45,8 +45,9 @@ export interface LearningActor extends LearningOwner {
  * que as rotas tiram de `resolveLearnerSubjectKind`); o curso canônico serve adulto e criança.
  * Sem ele (chamada direta, sem sessão), vale a regra antiga do curso.
  */
-export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'> &
-  Partial<Pick<LearningActor, 'subjectKind'>> & {
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'privileged'> & {
+  accountId: string
+} & Partial<Pick<LearningActor, 'subjectKind'>> & {
     /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
     session?: CourseSession
   }

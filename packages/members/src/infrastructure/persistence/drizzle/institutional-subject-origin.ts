@@ -24,3 +24,23 @@ export async function institutionalSubjectOriginOn(
   if (!row?.hash) throw new LearningConflictError()
   return { institutionOriginSha256: row.hash }
 }
+
+/** Data provenance for a profile already authorized by its calling domain. Grants no authority. */
+export async function institutionalProfileOriginOn(
+  tx: Pick<Database, 'select'>,
+  profileId: string,
+  creator: string | null,
+) {
+  if (creator !== null) return {}
+  const [row] = await tx
+    .select({ hash: canonicalLearnerProfiles.institutionOriginSha256 })
+    .from(canonicalLearnerProfiles)
+    .where(
+      and(
+        eq(canonicalLearnerProfiles.profileId, profileId),
+        isNull(canonicalLearnerProfiles.creatorAccountSnapshotId),
+      ),
+    )
+  if (!row?.hash) throw new LearningConflictError()
+  return { institutionOriginSha256: row.hash }
+}

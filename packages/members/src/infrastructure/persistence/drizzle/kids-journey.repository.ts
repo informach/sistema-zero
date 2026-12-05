@@ -39,9 +39,11 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import { publishCreatorJourneyCurriculum } from './creator-journey-curriculum-store'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
 import { type KidsJourneyEventFact, kidsMilestonesFromEvents } from './kids-journey-facts'
 import { materializeLearnerV2 } from './learner-materialization-v2'
@@ -65,7 +67,10 @@ import {
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type PreparationRow = typeof kidsJourneyPreparations.$inferSelect
-const OwnerSchema = z.strictObject({ userId: IdentityUuidSchema, accountId: IdentityUuidSchema })
+const OwnerSchema = z.strictObject({
+  userId: IdentityUuidSchema,
+  accountId: IdentityUuidSchema.nullable(),
+})
 const captureUuid = IdentityUuidSchema
 const AuthCaptureSchema = z
   .strictObject({ upperBound: captureUuid.nullable(), cursor: captureUuid.nullable() })
@@ -240,7 +245,7 @@ async function readOwnedEarned(
     const binding = bindingById.get(owner.userId)
     const earned = earnedById.get(owner.userId)
     if (
-      (binding && binding !== owner.accountId) ||
+      (bindingById.has(owner.userId) && binding !== owner.accountId) ||
       (earned && earned.accountId !== owner.accountId)
     )
       throw new Error('Kids journey profile belongs to another account')
@@ -352,6 +357,7 @@ async function saveEarned(
   await tx
     .insert(kidsJourneyEarned)
     .values({
+      ...(await institutionalProfileOriginOn(tx, owner.userId, owner.accountId)),
       ...owner,
       level: earned.level,
       capabilities: earned.capabilities,
@@ -372,7 +378,7 @@ async function saveEarned(
         policyVersion: sql`greatest(${kidsJourneyEarned.policyVersion}, excluded.policy_version)`,
         updatedAt: sql`greatest(${kidsJourneyEarned.updatedAt}, excluded.updated_at)`,
       },
-      setWhere: eq(kidsJourneyEarned.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(kidsJourneyEarned.accountId, owner.accountId),
     })
   await saveCreatorCourseGrants(
     tx,

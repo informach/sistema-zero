@@ -8,6 +8,7 @@ import {
   type SkillFacts,
   verificationResults,
 } from '../../../domain/ports/learning-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import {
   courses,
@@ -20,12 +21,12 @@ import {
 } from './schema'
 
 export type LearningReportExecutor = Pick<Database, 'select' | 'execute'>
-/** Teto já existente: preserva as linhas mais recentes do Mapa. */
+/** Teto jÃ¡ existente: preserva as linhas mais recentes do Mapa. */
 const SKILL_FACTS_LIMIT = 2000
 
 export async function readSkillFactsReport(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -55,7 +56,7 @@ export async function readSkillFactsReport(
       and(
         eq(lessonSectionProgress.subjectKind, subjectKind),
         eq(lessonSectionProgress.userId, userId),
-        eq(lessonSectionProgress.accountId, accountId),
+        creatorAccountMatches(lessonSectionProgress.accountId, accountId),
         gte(lessonSectionProgress.completedAt, since),
         lte(lessonSectionProgress.completedAt, until),
         published,
@@ -66,7 +67,7 @@ export async function readSkillFactsReport(
     .orderBy(desc(lessonSectionProgress.completedAt))
     .limit(SKILL_FACTS_LIMIT + 1)
   await beforeSql()
-  // Só o resultado de cada objetivo sai do banco (o projeto guardado na evidência fica lá).
+  // SÃ³ o resultado de cada objetivo sai do banco (o projeto guardado na evidÃªncia fica lÃ¡).
   const verifications = await db
     .select({
       lessonId: lessonEvidence.lessonId,
@@ -81,7 +82,7 @@ export async function readSkillFactsReport(
       and(
         eq(lessonEvidence.subjectKind, subjectKind),
         eq(lessonEvidence.userId, userId),
-        eq(lessonEvidence.accountId, accountId),
+        creatorAccountMatches(lessonEvidence.accountId, accountId),
         eq(lessonEvidence.kind, 'section_project'),
         gte(lessonEvidence.createdAt, since),
         lte(lessonEvidence.createdAt, until),
@@ -107,7 +108,7 @@ export async function readSkillFactsReport(
 /** Existing callers retain their facts-only contract. Native reports also expose the read boundary. */
 export async function readSkillFacts(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -120,10 +121,10 @@ export async function readSkillFacts(
 }
 
 /**
- * Lote 19 (Famílias e Escolas, contrato `lote-19-area.md`, 6.2): a mesma leitura do Mapa de
- * habilidades, só nas aulas pedidas (o `institutions` manda só as que estão no ar) e SEM o filtro
- * da conta e da audiência: quem decidiu o perfil e as aulas foi o `institutions`, pela política de
- * linha. Só leitura; o projeto guardado na evidência fica no banco (só sai `payload -> 'results'`).
+ * Lote 19 (FamÃ­lias e Escolas, contrato `lote-19-area.md`, 6.2): a mesma leitura do Mapa de
+ * habilidades, sÃ³ nas aulas pedidas (o `institutions` manda sÃ³ as que estÃ£o no ar) e SEM o filtro
+ * da conta e da audiÃªncia: quem decidiu o perfil e as aulas foi o `institutions`, pela polÃ­tica de
+ * linha. SÃ³ leitura; o projeto guardado na evidÃªncia fica no banco (sÃ³ sai `payload -> 'results'`).
  */
 export async function readSkillFactsInLessons(
   db: LearningReportExecutor,
@@ -187,7 +188,7 @@ export async function readSkillFactsInLessons(
 }
 
 /**
- * O fim comum das duas leituras do Mapa: o "já tinha passado antes" (com a conta só quando ela
+ * O fim comum das duas leituras do Mapa: o "jÃ¡ tinha passado antes" (com a conta sÃ³ quando ela
  * filtra) e as estruturas das aulas lidas.
  */
 async function readSkillFactsFrom(
@@ -204,8 +205,8 @@ async function readSkillFactsFrom(
   beforeSql: () => Promise<void> = async () => {},
 ): Promise<SkillFacts> {
   const { userId, accountId } = owner
-  // Objetivo que já tinha passado antes do que foi lido não conta de novo. Só para as partes com
-  // alguma aprovação lida; o corte é a verificação mais antiga lida (ou o começo do período).
+  // Objetivo que jÃ¡ tinha passado antes do que foi lido nÃ£o conta de novo. SÃ³ para as partes com
+  // alguma aprovaÃ§Ã£o lida; o corte Ã© a verificaÃ§Ã£o mais antiga lida (ou o comeÃ§o do perÃ­odo).
   const passedPairs = new Map<string, { lessonId: string; sectionId: string }>()
   for (const row of verifications)
     if (row.sectionId && verificationResults(row.results).some((r) => r.passed))
@@ -287,7 +288,7 @@ async function readSkillFactsFrom(
 }
 export async function readWeeklyTopicsReport(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,
@@ -318,7 +319,7 @@ export async function readWeeklyTopicsReport(
       and(
         eq(lessonBlockProgress.subjectKind, lessonFactKindOfAudience(audience)),
         eq(lessonBlockProgress.userId, userId),
-        eq(lessonBlockProgress.accountId, accountId),
+        creatorAccountMatches(lessonBlockProgress.accountId, accountId),
         gte(lessonBlockProgress.updatedAt, since),
         lte(lessonBlockProgress.updatedAt, until),
         eq(courses.audience, audience),
@@ -347,7 +348,7 @@ export async function readWeeklyTopicsReport(
 
 export async function readWeeklyTopics(
   db: LearningReportExecutor,
-  accountId: string,
+  accountId: string | null,
   userId: string,
   audience: CourseAudience,
   since: Date,

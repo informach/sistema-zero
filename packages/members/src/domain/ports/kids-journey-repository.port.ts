@@ -13,7 +13,7 @@ import type { CourseLevel, CourseTrack } from '../course/course'
 /** Authenticated account ownership; pedagogical rights belong to the profile. */
 export interface KidsJourneyOwner {
   userId: string
-  accountId: string
+  accountId: string | null
 }
 
 export interface KidsJourneyProfileState {

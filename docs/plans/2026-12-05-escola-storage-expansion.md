@@ -87,3 +87,16 @@ A 0266 foi gerada oficialmente no runner 47519316121, base `347877922`, e copiad
 após revisar SQL, journal anterior completo, encadeamento de snapshot e carimbo de tempo.
 Não houve mudança em SQL ou metadados anteriores. A rodada que qualificará esse incremento
 deve incluir novamente a prova de manutenção institucional e as regressões históricas.
+
+Em 05/12, a direção pediu finalizar e integrar na staging local. A candidata incorporou A2/A3
+até `4cb4ba97b`, sem conflitos. A 0267 foi gerada no runner47525042649, base `de3e89bb7`, e
+copiada literalmente após conferir SQL, journal, snapshot e relógio. Expande apenas os fatos
+nativos e a origem de aula/lista/opinião; a conta adulta continua obrigatória. O vínculo da
+aula agora distingue o tipo de sujeito na chave. A nova prova SQL inclui salvar/remover Minha
+lista sem conta criadora e recusar uma origem institucional de outro perfil.
+
+Incremento seguinte em geração: dados de Jornada, gamificação e domínio aceitam conta criadora
+ausente somente com FK para a origem institucional original. As coordenadas dos fatos deixam
+de ser confundidas com o principal que autentica a operação: atores HTTP legados mantêm conta
+concreta. NULL em comparação de proveniência é um valor exato, nunca um curinga financeiro.
+Não alterar os carimbos, conteúdos ou metadados das migrations anteriores.

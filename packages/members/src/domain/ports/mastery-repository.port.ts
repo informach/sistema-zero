@@ -10,7 +10,7 @@ import type {
 
 export interface MasteryOwner {
   userId: string
-  accountId: string
+  accountId: string | null
   audience: 'kids' | 'adult'
 }
 export interface MasteryContext {
