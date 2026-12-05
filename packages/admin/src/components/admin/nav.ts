@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bot,
   CalendarCheck,
   CalendarDays,
   ChartColumn,
@@ -216,6 +217,9 @@ export const NAV_GROUPS: NavGroup[] = [
       // Dono, substituto e prazo de cada fila, ausências e horas planejadas. A equipe vê e
       // registra a própria ausência; o resto é da administração (o Helpdesk confere).
       { label: 'Equipe e filas', href: '/admin/equipe', icon: UsersRound },
+      // Fornecedores, ordem, modelo por uso e teto de gasto da IA (serviço de IA, 05/12/2026).
+      // A equipe vê o que vale; só a administração salva (o gateway confere o papel).
+      { label: 'Fornecedores de IA', href: '/admin/ia-fornecedores', icon: Bot },
       {
         label: 'Políticas',
         href: '/admin/autorizacoes',

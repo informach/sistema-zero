@@ -1,0 +1,169 @@
+# Repasse: serviço de IA único (`@sistemazero/ai`)
+
+Frente de 05/12/2026. O código está na `staging`. **A implantação fica com a frente de
+implantação**: este documento lista o que criar no Railway, em que ordem e como conferir.
+
+## Duas etapas (decisão da dona, 05/12/2026)
+
+**Etapa 1 (já na `staging`):** nada muda para quem usa a plataforma.
+- **Serviço novo `ai`** (`packages/ai`, porta 3017, schema `ai`, journal `ai_migrations`).
+  - É o único que chama OpenAI, Anthropic e OpenRouter.
+  - Guarda a fila por uso, os preços, o contador central e o teto mensal por fornecedor.
+  - A configuração é editável no Admin (Configuração → Fornecedores de IA).
+- **api-gateway:** rotas `/ai/*` **só existem com `AI_URL`** (`aiGatewayFromEnv`). Sem a
+  variável, a borda segue idêntica.
+- **members:** migration aditiva `0258_studio_ai_attempt_provider` (duas colunas nulas e um CHECK
+  em `studio_ai_attempts`). Roda sozinha no preDeploy do members.
+- **admin:** página nova `/admin/ia-fornecedores` e rotas BFF `/api/ai/settings` e
+  `/api/ai/spend`. Sem o serviço no ar, a página avisa que a configuração não carregou.
+- **Consumidores seguem no OpenRouter, como hoje.**
+
+**Etapa 2 (só depois do serviço no ar, passos 1 e 2 abaixo):** os consumidores passam a pedir IA
+ao `ai` pelo gateway, com o HMAC que já têm.
+- **Quem muda:**
+  - helpdesk e marketing;
+  - member-shell, ou seja, os apps `familia` e `community-kids`: Zappy, montador, descrição,
+    Pensa, voz e a conferência de custo do Estúdio.
+- Eles deixam de ler `OPENROUTER_*`.
+- **Como pedir:** avise a frente do serviço de IA quando o `ai` responder pelo gateway
+  (`/ai/internal/status`). O código da etapa 2 está pronto na branch `feat/ia-servico-20261205`.
+
+Não houve mudança no `.railway/` de propósito: o CI criaria o serviço sem chaves nem banco e
+poderia travar a publicação da staging.
+
+## 1. Criar o serviço `ai` na staging
+
+Arquivo `.railway/staging-services/ai.json`, no mesmo molde do `institutions.json`:
+
+```json
+{
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "packages/ai/Dockerfile",
+    "watchPatterns": [
+      "/packages/ai/**",
+      "/packages/ai-contracts/**",
+      "/packages/core/**",
+      "/bun.lock",
+      "/package.json",
+      "/.dockerignore",
+      "/.railway/**"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": ["bun run --filter @sistemazero/ai db:migrate"],
+    "startCommand": "bun run --filter @sistemazero/ai start",
+    "healthcheckPath": "/readyz",
+    "restartPolicyMaxRetries": 3
+  }
+}
+```
+
+**Variáveis do `ai`** (criar no painel antes e declarar em `.railway/variables.ts`, na lista do
+ambiente):
+
+| Variável | Valor |
+|---|---|
+| `DATABASE_URL` | referência ao Postgres (como os outros serviços) |
+| `INTERNAL_API_TOKEN` | segredo novo (≥ 16 caracteres) |
+| `HOST` / `PORT` / `NODE_ENV` | `::` / `3017` / `production` |
+| `OPENAI_API_KEY` | chave da conta da OpenAI (crédito mensal da dona) |
+| `ANTHROPIC_API_KEY` | chave da Anthropic (opcional; sem ela a Claude fica fora) |
+| `OPENROUTER_API_KEY` | a mesma de hoje dos apps (reserva) |
+| `OPENROUTER_REFERER` | opcional, como hoje |
+| `SENTRY_DSN` | opcional |
+
+**Modelos: copiar os valores atuais**, para nada mudar de modelo no dia:
+
+| Variável nova (no `ai`) | Vem de (hoje) |
+|---|---|
+| `AI_MODEL_DEFAULT` | `OPENROUTER_MODEL` (community-kids; padrão `openai/gpt-4o-mini`) |
+| `AI_MODEL_PENSA` | `OPENROUTER_PENSA_SYNTHESIS_MODEL`, senão `OPENROUTER_PENSA_MODEL` |
+| `AI_MODEL_ZAPPY` | `OPENROUTER_ZAPPY_MODEL` (⚠️ preencher: sem ela o Zappy cai no modelo do Pensa) |
+| `AI_MODEL_STUDIO_BUILDER` | `OPENROUTER_STUDIO_BUILDER_MODEL` (community) |
+| `AI_MODEL_STUDIO_DESCRIPTION` | igual ao Zappy (era `OPENROUTER_ZAPPY_MODEL`) |
+| `AI_MODEL_HELPDESK` | `OPENROUTER_HELPDESK_MODEL` (helpdesk) |
+| `AI_MODEL_MARKETING` | `OPENROUTER_MARKETING_MODEL` (marketing) |
+| `AI_MODEL_VOICE` / `AI_MODEL_VOICE_FALLBACK` | `OPENROUTER_TRANSCRIBE_*` (padrão já igual) |
+
+**Opcionais:** `AI_MONTHLY_LIMIT_USD_OPENAI` (ex.: `190`), `AI_CREDIT_RESET_DAY_OPENAI` e iguais
+para `ANTHROPIC`/`OPENROUTER`, `AI_DEFAULT_ORDER`. Tudo isso a dona também ajusta na tela.
+
+## 2. Gateway
+
+No `api-gateway` da staging:
+- `AI_URL=http://ai.railway.internal:3017` (rede privada);
+- `AI_INTERNAL_TOKEN` com o MESMO valor do `INTERNAL_API_TOKEN` do `ai`.
+
+Declarar os dois em `.railway/variables.ts` (lista de staging do `api-gateway`).
+
+Confirmar que os consumidores HMAC já existem na staging: `HELPDESK_HMAC_SECRET`,
+`MARKETING_HMAC_SECRET` e `MEMBER_SHELL_HMAC_SECRET` (no gateway e nos serviços). As rotas `/ai/*`
+aceitam só esses três.
+
+## Avisos de comportamento (conferir com a dona antes da produção)
+
+- **IA do helpdesk:**
+  - Antes ela ligava só com a chave e o modelo do OpenRouter. Agora liga com `GATEWAY_URL` e
+    `HELPDESK_HMAC_SECRET`, que o boot já exige.
+  - Ou seja, chamado novo entra com `ai_status='pending'` em todo ambiente que tiver o serviço
+    `ai` no ar.
+- **Piloto da automação do helpdesk:**
+  - A avaliação passa a conferir `fornecedor:modelo`, o 1º elo da fila do helpdesk (ex.:
+    `anthropic:claude-sonnet-4-5`). Antes era só o slug.
+  - Avaliação antiga não vale mais: se o piloto estiver ligado, ele para até rodar
+    `scripts/evaluate-knowledge.ts` de novo, já pelo serviço.
+  - A automação, a sombra e a avaliação usam só o elo avaliado (`pin`), sem reserva para outro
+    modelo.
+- **Botões de IA:** a copy do marketing, a voz e o Pensa aparecem ligados assim que existe o HMAC
+  de cada consumidor. Sem o serviço `ai`, o pedido falha com "indisponível" (sem quebrar a tela).
+- **Preço da voz:**
+  - O modelo padrão `gpt-transcribe` não tem preço na tabela embutida.
+  - Enquanto a dona não cadastrar o preço por minuto em Admin → Fornecedores de IA → Preços, a
+    voz direta na OpenAI não entra no teto do mês.
+  - O `gpt-4o-mini-transcribe` e o `gpt-4o-transcribe` já têm preço.
+- **Limites na borda:**
+  - `/ai/internal/complete`: 6000 por minuto por consumidor. O member-shell é um consumidor só
+    para todas as crianças.
+  - Voz: 2000 por minuto.
+  - Antes não havia limite na borda. Se houver pico, subir em `ai-routes.ts`.
+
+## 3. Watch patterns e CI (para mudanças futuras só no `ai-contracts`)
+
+Neste push os consumidores mudaram junto, então publicam de qualquer jeito. Para uma mudança
+futura só em `packages/ai-contracts`, acrescentar `"/packages/ai-contracts/**"` em
+`.railway/services/{helpdesk,marketing,familia,community-kids,admin}.json`. Ajustar também o
+espelho no `ci.yml` (seleção do deploy da staging, caso `packages/ai-contracts/*)`) e as linhas em
+`scripts/ci/railway-config.test.ts`. Não fiz para não mexer no portão do Railway nesta entrega.
+
+## 4. Conferência na staging
+
+1. `GET /readyz` do `ai` = ok (banco). No log de boot, `app.started` com as chaves presentes.
+2. Admin → Fornecedores de IA: aparecem as chaves, a fila de cada uso e o gasto zerado.
+3. Uma chamada real por uso:
+   - Zappy numa aula;
+   - "Descrever com IA" no Mural;
+   - uma mensagem no Pensa;
+   - uma fala gravada;
+   - "Sugerir legenda" no marketing;
+   - um rascunho no helpdesk.
+
+   No Admin, o gasto do fornecedor sobe e a tabela "Gasto por uso" mostra o modelo.
+4. Estúdio: em "Custos de uso", a tabela "Quanto custou no Estúdio" passa a mostrar o modelo que
+   respondeu (ex.: `openai:gpt-4.1-mini`).
+5. Teto: pôr um teto baixo na OpenAI (ex.: US$ 0,01). A chamada seguinte vai ao OpenRouter, e o
+   cartão mostra o gasto no teto. Depois voltar o teto.
+
+## 5. Depois de estável
+
+- **Remover as `OPENROUTER_*`** dos apps (helpdesk, marketing, familia, community-kids, admin)
+  no painel e em `.railway/variables.ts`. Até lá elas ficam, porque são o caminho de volta: um
+  revert dos commits dos consumidores volta a usar o OpenRouter direto.
+- **Produção:** mover o `ai.json` para `.railway/services/`, com origem em
+  `production-sources.ts`, e repetir os passos 1, 2 e 4 com as chaves de produção.
+
+## Fora desta frente
+
+- O agente de terminal (`agent-runtime`/TUI) segue com o OpenRouter próprio (decisão da dona).
+- O login dos pais no OpenRouter (OAuth, `members/.../openrouter-oauth.ts`) segue igual. A
+  chamada com a chave do responsável passa pelo `ai`, fora do teto da plataforma.

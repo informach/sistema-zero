@@ -48,10 +48,29 @@ test('private usage API gates consumers and new calls by entitlement; settlement
     (await send({ operation: 'settle', runId, settlement: { attempt: 1, status: 'uncertain' } }))
       .status,
   ).toBe(200)
+  // O serviço de IA informa quem de fato respondeu (fornecedor e modelo com o nome dele).
+  const withProvider = {
+    attempt: 1,
+    status: 'confirmed',
+    actualMicroUsd: 6000,
+    provider: 'openai',
+    model: 'gpt-4.1',
+  }
+  expect((await send({ operation: 'settle', runId, settlement: withProvider })).status).toBe(200)
+  expect(
+    (
+      await send({
+        operation: 'settle',
+        runId,
+        settlement: { ...withProvider, provider: 'google' },
+      })
+    ).status,
+  ).toBe(422)
   entitled = true
   const dispatched = await send({ operation: 'dispatch', runId, attempt: 1 })
   expect(dispatched.status).toBe(200)
   expect(dispatched.headers.get('Cache-Control')).toBe('no-store')
   expect((await send({ operation: 'dispatch', runId, attempt: 7 })).status).toBe(422)
-  expect(calls).toBe(2)
+  // Dois registros aceitos (incerto e confirmado com fornecedor) e um dispatch.
+  expect(calls).toBe(3)
 })

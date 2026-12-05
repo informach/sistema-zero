@@ -462,10 +462,12 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
   }
   stats(month: string, now: Date, excludeAccountIds: readonly string[] = []) {
     const confirmed = sql`coalesce((select sum(${studioAiAttempts.actualMicroUsd}) from ${studioAiAttempts} where ${studioAiAttempts.runId} = ${studioAiRuns.id}), 0)`
+    // O modelo que de fato respondeu (a última tentativa com fornecedor), não o rótulo da reserva.
+    const model = sql<string>`coalesce((select ${studioAiAttempts.provider} || ':' || ${studioAiAttempts.model} from ${studioAiAttempts} where ${studioAiAttempts.runId} = ${studioAiRuns.id} and ${studioAiAttempts.model} is not null order by ${studioAiAttempts.attempt} desc limit 1), ${studioAiRuns.model})`
     return this.db
       .select({
         source: studioAiRuns.source,
-        model: studioAiRuns.model,
+        model,
         purpose: studioAiRuns.purpose,
         privileged: studioAiRuns.privileged,
         confirmedMicroUsd: sql<number>`coalesce(sum(${confirmed}), 0)`.mapWith(Number),
@@ -488,17 +490,7 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
             : undefined,
         ),
       )
-      .groupBy(
-        studioAiRuns.source,
-        studioAiRuns.model,
-        studioAiRuns.purpose,
-        studioAiRuns.privileged,
-      )
-      .orderBy(
-        studioAiRuns.source,
-        studioAiRuns.model,
-        studioAiRuns.purpose,
-        studioAiRuns.privileged,
-      )
+      .groupBy(studioAiRuns.source, model, studioAiRuns.purpose, studioAiRuns.privileged)
+      .orderBy(studioAiRuns.source, model, studioAiRuns.purpose, studioAiRuns.privileged)
   }
 }

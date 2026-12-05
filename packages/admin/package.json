@@ -24,7 +24,9 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@napi-rs/canvas": "^1.0.0",
+    "@sistemazero/ai-contracts": "workspace:*",
     "@sistemazero/arquipelago-admin": "workspace:*",
+    "@sistemazero/arquipelago-contracts": "workspace:*",
     "@sistemazero/core": "workspace:*",
     "@sistemazero/edisvg": "workspace:*",
     "@sistemazero/helpdesk-contracts": "workspace:*",
@@ -54,8 +56,7 @@
     "tailwind-merge": "^3.4.0",
     "tiptap-markdown": "^0.9.0",
     "tus-js-client": "^4.3.1",
-    "zod": "4.3.6",
-    "@sistemazero/arquipelago-contracts": "workspace:*"
+    "zod": "4.3.6"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^20.10.2",

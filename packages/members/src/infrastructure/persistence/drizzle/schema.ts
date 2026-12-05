@@ -4246,6 +4246,10 @@ export const studioAiAttempts = members.table(
     generationId: varchar('generation_id', { length: 128 }),
     promptTokens: integer('prompt_tokens'),
     completionTokens: integer('completion_tokens'),
+    // Quem de fato respondeu (o serviço de IA escolhe na fila do uso; 05/12/2026). Nulo nas
+    // tentativas antigas e nas que não chegaram a um fornecedor.
+    provider: varchar('provider', { length: 16 }),
+    model: varchar('model', { length: 160 }),
     reconcileAttempts: smallint('reconcile_attempts').notNull().default(0),
     reconcileClaimId: uuid('reconcile_claim_id'),
     reconcileAfter: timestamp('reconcile_after', { withTimezone: true }),
@@ -4267,6 +4271,10 @@ export const studioAiAttempts = members.table(
     check(
       'studio_ai_attempt_cost',
       sql`(${table.status} = 'confirmed' and ${table.actualMicroUsd} is not null and ${table.actualMicroUsd} between 0 and 1000000000) or (${table.status} <> 'confirmed' and ${table.actualMicroUsd} is null)`,
+    ),
+    check(
+      'studio_ai_attempt_provider',
+      sql`${table.provider} is null or ${table.provider} in ('openai', 'anthropic', 'openrouter')`,
     ),
     check(
       'studio_ai_attempt_bounds',
