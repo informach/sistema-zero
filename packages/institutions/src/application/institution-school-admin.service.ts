@@ -56,6 +56,7 @@ import {
   type SchoolStaffRepository,
   stepView,
 } from '../domain/school'
+import type { SchoolLicenseSyncService } from './school-license-sync.service'
 
 // Sistema Zero Escola, lote E2 (04/12/2026): o que a equipe do Sistema Zero faz pelo Admin na
 // escola. O contrato (rascunho → em vigor → em aviso → encerrado), as bibliotecas, as cobranças
@@ -159,6 +160,11 @@ export interface SchoolAdminServiceDeps {
   repo: SchoolStaffRepository
   logger: Logger
   clock?: () => Date
+  /**
+   * E6: o contrato em vigor (ou encerrado) e as bibliotecas viram a fonte de acesso da escola no
+   * Members, depois de gravados aqui. O rascunho não vai.
+   */
+  licenses?: Pick<SchoolLicenseSyncService, 'contractChanged'>
 }
 
 function seatsOf(value: unknown): number {
@@ -411,6 +417,7 @@ export class InstitutionSchoolAdminService {
       fields: Object.keys(change),
       actorId: actor.id,
     })
+    await this.deps.licenses?.contractChanged(institutionId, contractId)
     return contractView(updated)
   }
 
@@ -444,6 +451,7 @@ export class InstitutionSchoolAdminService {
       contractId,
       actorId: actor.id,
     })
+    await this.deps.licenses?.contractChanged(institutionId, contractId)
     return contractView(updated)
   }
 
@@ -475,6 +483,7 @@ export class InstitutionSchoolAdminService {
       endsOn: updated.endsOn,
       actorId: actor.id,
     })
+    await this.deps.licenses?.contractChanged(institutionId, contractId)
     return contractView(updated)
   }
 
@@ -506,6 +515,7 @@ export class InstitutionSchoolAdminService {
       contractId,
       actorId: actor.id,
     })
+    await this.deps.licenses?.contractChanged(institutionId, contractId)
     return contractView(updated)
   }
 
@@ -564,6 +574,7 @@ export class InstitutionSchoolAdminService {
       modules: saved.map((m) => m.module),
       actorId: actor.id,
     })
+    await this.deps.licenses?.contractChanged(institutionId, contractId)
     return { modules: saved.map(moduleView) }
   }
 

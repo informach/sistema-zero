@@ -22,6 +22,7 @@ import {
   type SchoolTicketPrint,
 } from '../domain/school-access'
 import { ORGANIZERS, SchoolAccess } from './school-access'
+import type { SchoolLicenseSyncService } from './school-license-sync.service'
 
 // Sistema Zero Escola, lote E5 (04/12/2026): o acesso do aluno da escola pelo lado do serviço das
 // escolas. O Auth guarda o perfil provisório, o bilhete, o tablet e o crachá; aqui a escola pede
@@ -45,6 +46,11 @@ export interface SchoolAccessServiceDeps {
   links: SchoolProfileLinksRepository
   logger: Logger
   clock?: () => Date
+  /**
+   * E6: a vaga no Members acompanha o perfil de agora da matrícula. Quando a família liga o perfil
+   * que já tinha, o provisório solta a vaga e o perfil da família ocupa a dele.
+   */
+  licenses?: Pick<SchoolLicenseSyncService, 'registrationsChanging'>
 }
 
 /** Um aluno da turma, como a impressão precisa (o cadastro de agora e a matrícula ativa). */
@@ -112,7 +118,7 @@ export class InstitutionSchoolAccessService {
         })
         return null
       }
-      await this.deps.links.apply([
+      await this.applyLinks(institutionId, [
         {
           institutionId,
           registrationId: registration.id,
@@ -169,7 +175,18 @@ export class InstitutionSchoolAccessService {
           link.institutionId.toLowerCase() === institutionId &&
           link.profileId.toLowerCase() === profileId,
       )
-    return mine.length > 0 && (await this.deps.links.apply(mine)) > 0
+    return mine.length > 0 && (await this.applyLinks(institutionId, mine)) > 0
+  }
+
+  /** Grava o perfil nas matrículas e, com o E6, acerta as vagas no Members (de antes e de agora). */
+  private applyLinks(institutionId: string, links: readonly SchoolProfileLink[]): Promise<number> {
+    const work = () => this.deps.links.apply(links)
+    if (!this.deps.licenses) return work()
+    return this.deps.licenses.registrationsChanging(
+      institutionId,
+      [...new Set(links.map((link) => link.registrationId.toLowerCase()))],
+      work,
+    )
   }
 
   // ── Bilhetes e crachás (G10) ───────────────────────────────────────────────────────────────

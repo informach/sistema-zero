@@ -159,6 +159,10 @@ describe('Instituições no gateway', () => {
         'auth-internal-school-device-codes',
         'auth-internal-school-devices-list',
         'auth-internal-school-devices-revoke',
+        // E6: as vagas e as licenças da escola no Members.
+        'members-internal-school-access-contract',
+        'members-internal-school-access-seats',
+        'members-internal-school-access-staff',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor

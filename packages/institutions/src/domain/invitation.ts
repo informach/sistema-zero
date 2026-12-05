@@ -147,6 +147,8 @@ export interface LessonEvidenceCall {
   lessonIds: readonly string[]
   profileIds: readonly string[]
   until: string
+  /** E6 ("Feita antes"): quando cada aluno recebeu a atividade (perfil → instante). */
+  assignedSince?: Record<string, string>
 }
 
 export function isSuccess(result: GatewayResult): boolean {

@@ -39,6 +39,7 @@ import {
   publicState,
 } from '../domain/invitation'
 import type { InstitutionIdentityService } from './institution-identity.service'
+import type { SchoolLicenseSyncService } from './school-license-sync.service'
 
 /** Template do Messaging (contrato de variáveis: `instituicao`, `papel`, `link`). */
 export const STAFF_INVITE_TEMPLATE = 'institutions-staff-invite'
@@ -77,6 +78,11 @@ export interface PeopleServiceDeps {
   logger: Logger
   clock?: () => Date
   newToken?: () => string
+  /**
+   * E6: a Jornada do professor no Members (a fonte `institution_link`), aberta no aceite e fechada
+   * quando a pessoa sai da escola (sem outro convite aceito nela). Só nas escolas.
+   */
+  licenses?: Pick<SchoolLicenseSyncService, 'staffChanged'>
 }
 
 /**
@@ -301,6 +307,14 @@ export class InstitutionPeopleService {
           : 'institutions.person.ended',
         log,
       )
+      // E6: quem sai da escola perde a Jornada do professor, se não tem outro convite aceito nela.
+      const userId = current.status === 'pending' ? null : marked.acceptedUserId
+      if (userId && this.deps.licenses && (await repo.institution())?.kind === 'escola') {
+        const still = (await this.people(institutionId)).some(
+          (person) => person.userId === userId && person.status === 'active',
+        )
+        if (!still) await this.deps.licenses.staffChanged(institutionId, userId, false)
+      }
       return { person: personView(marked, this.clock()) }
     }
     throw new InvitationUnavailableError('O convite mudou durante a retirada. Tente novamente.')
@@ -346,6 +360,7 @@ export class InstitutionPeopleService {
       const current = await this.deps.tenant(institution.id).findInvitation(invitation.id)
       if (current?.status !== 'accepted' || current.acceptedUserId !== account.userId)
         throw new InvitationUnavailableError()
+      await this.staffJoined(institution, account.userId)
       return accepted
     }
     if (invitation.status !== 'pending') throw new InvitationUnavailableError()
@@ -384,8 +399,16 @@ export class InstitutionPeopleService {
       settled?.state === 'active' &&
       current?.status === 'accepted' &&
       current.acceptedUserId === account.userId
-    )
+    ) {
+      await this.staffJoined(institution, account.userId)
       return accepted
+    }
     throw new InvitationUnavailableError()
+  }
+
+  /** E6: a Jornada do professor no Members, depois do aceite (repetir não muda nada). */
+  private async staffJoined(institution: { id: string; kind: string }, userId: string) {
+    if (institution.kind === 'escola')
+      await this.deps.licenses?.staffChanged(institution.id, userId, true)
   }
 }

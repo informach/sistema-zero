@@ -44,6 +44,7 @@ import {
   studentView,
 } from '../domain/school-students'
 import { ORGANIZERS, SchoolAccess } from './school-access'
+import type { SchoolLicenseSyncService } from './school-license-sync.service'
 
 // Sistema Zero Escola, lote E3 (04/12/2026): os alunos da escola (G9), a planilha da secretaria (G8)
 // e a matrícula na turma (G7). Só a gestão e a coordenação. Toda leitura e escrita passa pela
@@ -97,6 +98,11 @@ export interface SchoolStudentsServiceDeps {
     ): Promise<string | null>
     revokeLearner(institutionId: string, registrationId: string): Promise<void>
   }
+  /**
+   * E6: a vaga do aluno no Members (a fonte `institution_contract`), depois de ativar, encerrar e
+   * mudar de turma. Sem ela, nada vai ao Members (como no E5).
+   */
+  licenses?: Pick<SchoolLicenseSyncService, 'seatRegistrations'>
 }
 
 export interface SchoolImportInput {
@@ -573,15 +579,18 @@ export class InstitutionSchoolStudentsService {
     // E5: fora da transação, o perfil do aluno no Auth (a matrícula como chave) e o `profile_id` nas
     // matrículas abertas dele. Sem o Auth, a matrícula continua ativa e ativar de novo tenta outra vez.
     const enrollment = student.enrollment
+    let result = student
     if (this.deps.profiles && enrollment?.status === 'ativa' && !enrollment.profileId) {
       const profileId = await this.deps.profiles.ensureProfile(institutionId, {
         id: student.registrationId,
         fullName: student.fullName,
         birthDate: student.birthDate,
       })
-      if (profileId) return { student: { ...student, enrollment: { ...enrollment, profileId } } }
+      if (profileId) result = { ...student, enrollment: { ...enrollment, profileId } }
     }
-    return { student }
+    // E6: a vaga no Members (a Jornada e, na turma coberta, a Biblioteca Escolar).
+    await this.deps.licenses?.seatRegistrations(institutionId, [student.registrationId])
+    return { student: result }
   }
 
   /**
@@ -617,6 +626,13 @@ export class InstitutionSchoolStudentsService {
     // E5: o aluno saiu da escola: o bilhete aberto, o crachá e a sessão no tablet param no Auth.
     if (this.deps.profiles)
       await this.deps.profiles.revokeLearner(institutionId, student.registrationId)
+    // E6: a vaga do perfil no Members fica livre no mesmo dia.
+    const ended = student.enrollment?.profileId
+    await this.deps.licenses?.seatRegistrations(
+      institutionId,
+      [student.registrationId],
+      ended ? [ended] : [],
+    )
     return { student }
   }
 
@@ -681,6 +697,8 @@ export class InstitutionSchoolStudentsService {
       classId: targetId,
       actorId: actor.userId,
     })
+    // E6: a turma nova pode ter (ou não) a Biblioteca Escolar.
+    await this.deps.licenses?.seatRegistrations(institutionId, [result.student.registrationId])
     return { student: result.student }
   }
 

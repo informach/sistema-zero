@@ -524,3 +524,65 @@ describe('E5: o acesso do aluno da escola no Auth', () => {
     ).toBe(502)
   })
 })
+
+describe('E6: as vagas e as licenças da escola no Members', () => {
+  const PROFILE = '77777777-7777-4777-8777-777777777777'
+  const CONTRACT = '88888888-8888-4888-8888-888888888888'
+
+  test('o contrato, as vagas e a Jornada do professor vão em PUT assinados como institutions', async () => {
+    const metodos: string[] = []
+    const { client, pedidos } = cliente(async (init) => {
+      metodos.push(String(init.method))
+      return Response.json({ ok: true })
+    })
+    await client.putSchoolContract({
+      institutionId: INSTITUTION,
+      contractId: CONTRACT,
+      state: 'in_force',
+      seats: 30,
+      startsOn: '2027-02-01',
+      endsOn: null,
+      library: true,
+    })
+    await client.putSchoolSeats({
+      institutionId: INSTITUTION,
+      contractId: CONTRACT,
+      seats: [{ profileId: PROFILE, library: false }],
+      releases: [],
+    })
+    await client.putSchoolStaff({ institutionId: INSTITUTION, userId: USER, active: true })
+    expect(metodos).toEqual(['PUT', 'PUT', 'PUT'])
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      `/members/internal/school-access/contracts/${CONTRACT}`,
+      '/members/internal/school-access/seats',
+      '/members/internal/school-access/staff',
+    ])
+    for (const pedido of pedidos) {
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(
+        verifyHmacSignature({
+          secret: SECRET,
+          body: canonicalHmacMessage({
+            method: 'PUT',
+            path: new URL(pedido.url).pathname,
+            body: pedido.body ?? '',
+          }),
+          signatureHeader: pedido.headers['x-signature'],
+          nowSeconds: Math.floor(Date.now() / 1000),
+          toleranceSeconds: 300,
+        }).valid,
+      ).toBe(true)
+    }
+    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({
+      institutionId: INSTITUTION,
+      contractId: CONTRACT,
+      seats: [{ profileId: PROFILE, library: false }],
+      releases: [],
+    })
+    const nulo = createNullInstitutionsGateway()
+    expect(
+      (await nulo.putSchoolStaff({ institutionId: INSTITUTION, userId: USER, active: false }))
+        .status,
+    ).toBe(502)
+  })
+})

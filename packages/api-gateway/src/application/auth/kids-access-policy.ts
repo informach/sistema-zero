@@ -17,7 +17,8 @@ export function kidsMayAccess(
   const pathname = normalizePolicyPath(rawPath)
   if (!pathname) return false
   // E5: a sessão do crachá da escola só alcança as rotas do aluno daquela escola (a escola vem da
-  // claim, nunca da URL). Nada de área dos pais, compra, Members, Hub, Arquipélago ou outra escola.
+  // claim, nunca da URL). Nada de área dos pais, compra, Hub, Arquipélago ou outra escola; do Members,
+  // só a aula da Jornada pela vaga da escola (E6).
   // O tablet (entrar, renovar, sair) usa as rotas públicas do Auth, que conferem a sessão lá.
   if (claim.kind === 'school') return schoolStudentMayAccess(pathname, method)
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
@@ -100,6 +101,8 @@ export function kidsMayAccess(
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
+  // E6: a aula da Jornada pela vaga da escola é só da sessão do crachá (o Members também recusa).
+  if (/^\/members\/school-student(\/|$)/i.test(pathname)) return false
   if (pathname.startsWith('/auth/')) {
     return (
       (method === 'PATCH' &&
@@ -128,14 +131,24 @@ export function kidsMayAccess(
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
 const ACTIVITY_ROUTE =
   /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
+const SCHOOL_LESSON_ROUTE =
+  /^\/members\/school-student\/lessons\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:\/(position|complete))?$/
 
 /**
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
- * recados e mandar um recado. A aula da Jornada (Members) e o mural (Hub) abrem com o E6, quando os
- * serviços aprendem a sessão da escola.
+ * recados e mandar um recado. E6: a aula da Jornada no Members pela vaga da escola (ler, guardar a
+ * posição do vídeo e concluir). Nada mais do Members (área dos pais, compras, criações, a aula pelo
+ * caminho da família) nem do Hub, do Helpdesk ou do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
+  const lesson = SCHOOL_LESSON_ROUTE.exec(pathname)
+  if (lesson) {
+    const action = lesson[1]
+    if (action === 'position') return method === 'PUT'
+    if (action === 'complete') return method === 'POST'
+    return method === 'GET'
+  }
   const match = ACTIVITY_ROUTE.exec(pathname)
   if (!match) return false
   const action = match[1]

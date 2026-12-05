@@ -16,6 +16,7 @@ import { InstitutionSchoolActivitiesService } from './application/institution-sc
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
+import { SchoolLicenseSyncService } from './application/school-license-sync.service'
 import type { Env } from './infrastructure/config/env'
 import {
   createInstitutionsGatewayClient,
@@ -47,6 +48,7 @@ import {
   DrizzleSchoolActivitiesSystemRepository,
   schoolActivitiesTenantFactory,
 } from './infrastructure/persistence/drizzle/school-activities.repository'
+import { DrizzleSchoolLicenseReader } from './infrastructure/persistence/drizzle/school-licenses.repository'
 import { DrizzleSchoolProfileLinksRepository } from './infrastructure/persistence/drizzle/school-profile-links.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
@@ -109,6 +111,13 @@ export function createApplication(env: Env): Application {
   })
   const syncMural = (institutionId: string) => murals.syncNow(institutionId)
   const service = new InstitutionAdminService(staffRepo, { syncMural })
+  // E6: as vagas e as licenças da escola no Members (contrato, Biblioteca Escolar, vaga de cada
+  // aluno e a Jornada do professor), sempre depois de gravar aqui e fora das transações.
+  const licenses = new SchoolLicenseSyncService({
+    reader: new DrizzleSchoolLicenseReader(connection.db),
+    gateway,
+    logger,
+  })
   const people = new InstitutionPeopleService({
     identity,
     tenant: tenantRepositoryFactory(connection.db),
@@ -116,6 +125,7 @@ export function createApplication(env: Env): Application {
     gateway,
     communityUrl: env.COMMUNITY_URL ?? null,
     logger,
+    licenses,
   })
 
   // As inscrições que existem (ler, escolher a criança e encerrar). E1: a inscrição pelo código,
@@ -145,9 +155,10 @@ export function createApplication(env: Env): Application {
     tenant: schoolTenantFactory(connection.db),
     gateway,
     logger,
+    licenses,
   })
   const schoolStaff = new DrizzleSchoolStaffRepository(connection.db)
-  const schoolAdmin = new InstitutionSchoolAdminService({ repo: schoolStaff, logger })
+  const schoolAdmin = new InstitutionSchoolAdminService({ repo: schoolStaff, logger, licenses })
   // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola). A
   // porta da equipe serve só para o ciclo descartar as prévias esquecidas de todas as escolas.
   // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet) e o
@@ -157,6 +168,7 @@ export function createApplication(env: Env): Application {
     gateway,
     links: new DrizzleSchoolProfileLinksRepository(connection.db),
     logger,
+    licenses,
   })
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),
@@ -164,6 +176,7 @@ export function createApplication(env: Env): Application {
     logger,
     staff: schoolStaff,
     profiles: schoolAccess,
+    licenses,
   })
 
   // E4: a atividade da escola, o resultado (as evidências e as tentativas lidas no Members), os

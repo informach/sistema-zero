@@ -37,6 +37,7 @@ import {
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
+import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
   supportChannelsHelpdeskRoutes,
@@ -1828,6 +1829,8 @@ const config: GatewayConfigInput = {
     }),
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
+    // E6 (Sistema Zero Escola): gravar as referências da BNCC da aula (editor de curso do Admin).
+    ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
     ...businessMetricsGatewayRoutes({

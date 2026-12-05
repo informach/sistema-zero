@@ -839,10 +839,20 @@ export class InstitutionSchoolActivitiesService {
     if (profiles.length) {
       if (activity.content.kind === 'jornada_aula') {
         const request = { lessonIds: [activity.content.id], profileIds: profiles }
+        // E6 ("Feita antes"): quando cada aluno recebeu. O que ele fez antes só volta do Members
+        // quando a família deixou compartilhar com a escola.
+        const assignedSince: Record<string, string> = {}
+        for (const row of page)
+          if (row.profileId) {
+            const current = assignedSince[row.profileId]
+            if (!current || Date.parse(row.createdAt) < Date.parse(current))
+              assignedSince[row.profileId] = new Date(row.createdAt).toISOString()
+          }
         const result = await this.deps.gateway.lessonEvidence({
           institutionId,
           ...request,
           until: now.toISOString(),
+          assignedSince,
         })
         evidence = isSuccess(result) ? parseLessonEvidenceResponse(result.body, request) : null
         progressUnavailable = evidence === null
@@ -928,6 +938,7 @@ export class InstitutionSchoolActivitiesService {
         objectivesTotal: required.length,
         objectivesPassed: passed,
         verifications: mine?.verifications ?? 0,
+        assignedAt: student.createdAt,
       })
       return done(progress, {
         objectives: { passed, total: required.length },

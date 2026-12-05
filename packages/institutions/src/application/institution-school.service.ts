@@ -46,6 +46,7 @@ import {
   TeacherLimitError,
 } from '../domain/school'
 import { EVERYONE, MANAGEMENT, ORGANIZERS, SchoolAccess } from './school-access'
+import type { SchoolLicenseSyncService } from './school-license-sync.service'
 
 // Sistema Zero Escola, lote E2 (04/12/2026): o espaço da escola. A gestão lê a unidade, o contrato
 // com as vagas e as cobranças e a implantação; a gestão e a coordenação organizam o ano letivo, as
@@ -83,6 +84,8 @@ export interface SchoolServiceDeps {
   gateway: Pick<InstitutionsGateway, 'checkStaffLink'>
   logger: Logger
   clock?: () => Date
+  /** E6: encerrar o ano solta as vagas dos alunos das turmas dele no Members. */
+  licenses?: Pick<SchoolLicenseSyncService, 'yearClosing'>
 }
 
 export interface SchoolYearInput {
@@ -319,25 +322,31 @@ export class InstitutionSchoolService {
       if (!isSchoolYearStatus(input.status)) throw new SchoolInvalidError(MESSAGES.yearStatus)
       patch.status = input.status
     }
-    const year = await this.access.write(institutionId, actor, async (tx) => {
-      const current = await tx.findYear(yearId, 'update')
-      if (!current) throw new SchoolNotFoundError(MESSAGES.year)
-      if (patch.status && !schoolYearTransitionAllowed(current.status, patch.status))
-        throw new SchoolConflictError(MESSAGES.yearBack)
-      if (current.status === 'encerrado' && Object.keys(patch).some((key) => key !== 'status'))
-        throw new SchoolConflictError(MESSAGES.yearClosed)
-      const startsOn = patch.startsOn ?? current.startsOn
-      const endsOn = patch.endsOn ?? current.endsOn
-      if (endsOn <= startsOn) throw new SchoolInvalidError(MESSAGES.yearDates)
-      const updated = await tx.updateYear(yearId, patch)
-      if (!updated) throw new SchoolNotFoundError(MESSAGES.year)
-      if (patch.status === 'encerrado' && current.status !== 'encerrado') {
-        const at = this.clock()
-        await tx.closeClassesOfYear(yearId, at)
-        await tx.endEnrollmentsOfYear(yearId, at, schoolRecordsDeleteAfter(saoPauloDayKey(at)))
-      }
-      return updated
-    })
+    const write = () =>
+      this.access.write(institutionId, actor, async (tx) => {
+        const current = await tx.findYear(yearId, 'update')
+        if (!current) throw new SchoolNotFoundError(MESSAGES.year)
+        if (patch.status && !schoolYearTransitionAllowed(current.status, patch.status))
+          throw new SchoolConflictError(MESSAGES.yearBack)
+        if (current.status === 'encerrado' && Object.keys(patch).some((key) => key !== 'status'))
+          throw new SchoolConflictError(MESSAGES.yearClosed)
+        const startsOn = patch.startsOn ?? current.startsOn
+        const endsOn = patch.endsOn ?? current.endsOn
+        if (endsOn <= startsOn) throw new SchoolInvalidError(MESSAGES.yearDates)
+        const updated = await tx.updateYear(yearId, patch)
+        if (!updated) throw new SchoolNotFoundError(MESSAGES.year)
+        if (patch.status === 'encerrado' && current.status !== 'encerrado') {
+          const at = this.clock()
+          await tx.closeClassesOfYear(yearId, at)
+          await tx.endEnrollmentsOfYear(yearId, at, schoolRecordsDeleteAfter(saoPauloDayKey(at)))
+        }
+        return updated
+      })
+    // E6: fechar o ano solta as vagas no Members (lidas antes, conferidas depois).
+    const year =
+      patch.status === 'encerrado' && this.deps.licenses
+        ? await this.deps.licenses.yearClosing(institutionId, yearId.toLowerCase(), write)
+        : await write()
     this.deps.logger.info('institutions.school.year_updated', {
       institutionId,
       yearId,

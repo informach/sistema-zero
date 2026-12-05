@@ -1,5 +1,9 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import {
+  SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
+  schoolLicensesGatewayRoutes,
+} from './school-licenses-routes'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 type Consumer = NonNullable<GatewayConfigInput['consumers']>[number]
@@ -50,6 +54,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-school-device-codes',
   'auth-internal-school-devices-list',
   'auth-internal-school-devices-revoke',
+  // E6: as vagas e as licenças da escola no Members (contrato, vagas e Jornada do professor).
+  ...SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
@@ -1115,6 +1121,9 @@ export function institutionsGateway(opts: {
         timeoutMs: 10_000,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // E6: as vagas e as licenças no Members (HMAC do `institutions`) e a aula da Jornada no
+      // tablet da escola (sessão do crachá). Só existem com o serviço das escolas.
+      ...schoolLicensesGatewayRoutes(opts.membersTransforms ?? []),
     ],
   }
 }

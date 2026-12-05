@@ -1,9 +1,9 @@
 import 'server-only'
 
 import {
+  aiChatAllowed,
   hasKidsCapability,
   type KidsJourneyAccess,
-  parentAllowsAiChat,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { getEnv } from '../lib/env'
@@ -19,11 +19,12 @@ export function prepareStudioServices() {
   return async (
     session: Awaited<ReturnType<typeof getSession>>,
     journey: KidsJourneyAccess,
-    /** A gamificação lida pela página: traz as chaves dos pais. */
-    gamification?: Parameters<typeof parentAllowsAiChat>[0],
+    /** A gamificação lida pela página: traz as chaves dos pais e a regra da escola (E6). */
+    gamification?: Parameters<typeof aiChatAllowed>[0],
   ) => {
-    // Conversa com o Zappy desligada pelos pais: some o Zappy E a descrição com ajuda dele.
-    const aiChatOff = !parentAllowsAiChat(gamification)
+    // Conversa com o Zappy desligada pelos pais ou pela regra da escola (E6): some o Zappy E a
+    // descrição com ajuda dele.
+    const aiChatOff = !aiChatAllowed(gamification)
     const zappyEnabled = Boolean(session && hasKidsCapability(journey, 'ai') && !aiChatOff)
     const [access, creditsResult, voiceProfile] = await Promise.all([
       challengeAccess,

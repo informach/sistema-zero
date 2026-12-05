@@ -2,6 +2,7 @@ import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { SchoolContentGateway } from '../../domain/school-activities'
+import type { SchoolLicenseGateway } from '../../domain/school-licenses'
 
 /**
  * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
@@ -9,7 +10,8 @@ import type { SchoolContentGateway } from '../../domain/school-activities'
  */
 export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolContentGateway &
-  SchoolAccessGateway
+  SchoolAccessGateway &
+  SchoolLicenseGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -198,6 +200,10 @@ export function createInstitutionsGatewayClient(
           lessonIds: [...input.lessonIds],
           profileIds: [...input.profileIds],
           until: input.until,
+          // E6: só quando há (a tarefa antiga do lote 18 não manda).
+          ...(input.assignedSince && Object.keys(input.assignedSince).length > 0
+            ? { assignedSince: { ...input.assignedSince } }
+            : {}),
         },
         membersRead,
       )
@@ -305,6 +311,27 @@ export function createInstitutionsGatewayClient(
         revokedBy: input.revokedBy,
       })
     },
+
+    // ── E6: as vagas e as licenças da escola no Members (o estado desejado) ──────────────────
+    putSchoolContract(command) {
+      return put(
+        `/members/internal/school-access/contracts/${encodeURIComponent(command.contractId)}`,
+        { ...command },
+      )
+    },
+
+    putSchoolSeats(command) {
+      return put('/members/internal/school-access/seats', {
+        institutionId: command.institutionId,
+        contractId: command.contractId,
+        seats: command.seats.map((seat) => ({ profileId: seat.profileId, library: seat.library })),
+        releases: [...command.releases],
+      })
+    },
+
+    putSchoolStaff(command) {
+      return put('/members/internal/school-access/staff', { ...command })
+    },
   }
 }
 
@@ -313,7 +340,8 @@ export function createInstitutionsGatewayClient(
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
  * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
  * escola respondem 502 e o resultado sai com `progressUnavailable`. E5: ativar deixa a matrícula sem
- * perfil, e os bilhetes, os crachás e os tablets respondem 502.
+ * perfil, e os bilhetes, os crachás e os tablets respondem 502. E6: as vagas e as licenças ficam
+ * no log (`institutions.school_license.*_failed`).
  */
 export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
@@ -339,5 +367,8 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     createSchoolDeviceCode: async () => unavailable,
     listSchoolDevices: async () => unavailable,
     revokeSchoolDevice: async () => unavailable,
+    putSchoolContract: async () => unavailable,
+    putSchoolSeats: async () => unavailable,
+    putSchoolStaff: async () => unavailable,
   }
 }
