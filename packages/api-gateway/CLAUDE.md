@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Vagas e aula da escola (05/12/2026, Sistema Zero Escola E6)
+
+`src/infrastructure/config/school-licenses-routes.ts`: as internas das vagas no Members (HMAC só do
+`institutions`, na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`), as três rotas da aula no tablet
+(`/members/school-student/lessons/:lessonId[/position|/complete]`, montadas com o módulo das
+instituições) e o `PUT` da BNCC no Admin (sempre). `kidsMayAccess`: a sessão do crachá alcança só
+essas três rotas do Members, cada uma com o seu método; a criança da família e o responsável nunca
+alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.test.ts`.
+
 ## Sessão do crachá da escola (04/12/2026, Sistema Zero Escola E5)
 
 - **Claim `kids.school`** (`sessionId`, `deviceId`, `institutionId`, `badgeId`): o resolvedor monta o

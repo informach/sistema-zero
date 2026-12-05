@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/members
 
+## Vagas, licenças e regras da escola (Sistema Zero Escola, lote E6, 05/12/2026)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).
+- **Fontes da escola** (tabelas da P1-03, nenhuma nova): o contrato é `institution_contract` com o id
+  do contrato (beneficiária a escola, capacidade = vagas, Jornada Kids); a Biblioteca Escolar é a
+  fonte irmã `stableAccessId('school-library', contrato)`; a Jornada do professor é
+  `institution_link` com `stableAccessId('school-staff', escola, pessoa)` (capacidade 1, Jornada
+  adulta, nunca em `profile_allocations`). Montagem pura em `domain/school-access/school-license.ts`;
+  gravação em `school-access.repository.ts` (estado desejado sob `lockSource`, revisões por
+  `applyAccessSourceInTransaction`). ⚠️ Fonte revogada não volta: a biblioteca tirada e o professor
+  que sai NÃO revogam (revisão nova); só o contrato encerrado revoga.
+- **Rotas:** `PUT /members/internal/school-access/{contracts/:contractId,seats,staff}` (só o
+  consumidor `institutions`); `/members/school-student/lessons/:lessonId[/position|/complete]` (só a
+  sessão do crachá, `resolveSchoolStudent`, o ÚNICO lugar que aceita o contexto `school`);
+  `GET|PUT /members/admin/lessons/:id/curriculum-refs` (BNCC).
+- **Professor:** `CheckAccessService` aceita a licença só com `session.app === 'escola'`, vínculo de
+  equipe e `schoolStaffInstitutionIds` (de `resolveCourseSession`). Entitlement virtual
+  `virtualSchoolStaff` (não persiste).
+- **Zappy da escola:** `SchoolZappyService` (vaga → `POST /institutions/internal/class-sessions/status`
+  pela borda, HMAC `members`, 15 s em memória; falha = desligado). Entra em
+  `ParentControlsService.aiChatRefusal` (Zappy, Pensa, IA do Estúdio: a frase diz quem desligou) e em
+  `schoolControls` da gamificação. Rota nova que libera IA para criança usa `aiChatRefusal`.
+- **"Feita antes":** `parent_controls.share_journey_completions_with_school` (0261, padrão false);
+  `assignedSince` no pedido das evidências corta o que veio antes para quem não compartilha
+  (`hideFactsBeforeAssignment`). ⚠️ Campo novo do fio precisa entrar no DTO do Elysia
+  (`LessonEvidenceBody`), senão some em silêncio.
+- Testes: `tests/db/school-access.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo),
+  `tests/unit/school-e6.test.ts`, o caso E6 de `tests/integration/lesson-evidence.test.ts`.
+
 ## O conteúdo da atividade da escola (Sistema Zero Escola, lote E4, 04/12/2026)
 
 Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só do consumidor HMAC

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Regra do Zappy da escola (05/12/2026, Sistema Zero Escola E6)
+
+A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChatAllowed(body)` =
+`parentAllowsAiChat` E `schoolAllowsAiChat` (`lib/kids-journey-access.ts`); `isStudioZappyAllowed` e
+`readKidsCapabilities` usam ela. A escola só desliga. Porta nova de IA usa `aiChatAllowed`, nunca só a
+chave dos pais. O tipo `ParentControls` ganhou `shareJourneyCompletionsWithSchool` ("Feita antes",
+desligado por padrão; o PUT dos controles aceita pela régua do core).
+
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
 `payments.pauseMySubscription(id, reminderDays)` → `POST /payments/my/subscriptions/:id/pause`;

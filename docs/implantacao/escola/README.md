@@ -75,7 +75,8 @@ foram geradas de novo depois delas, com `when` posterior.
 
 Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3) e 0021 a 0023 (E4).
 
-Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260.
+Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
+0261.
 
 ## Integração e deploy (a partir de 04/12/2026)
 
@@ -1512,3 +1513,149 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
     `tests/db/isolation` (61). Cada teste novo falhou antes da correção (a correção desfeita na
     hora, e depois refeita). O `typecheck` e as suítes inteiras ficam com o CI. Os dois limites
     novos estão na lista de limites acima.
+
+### E6. Vagas, licenças e regras no Members, no serviço das escolas e no member-shell (commit local)
+
+O contrato da escola vira fonte de acesso no Members. Cada aluno com matrícula ativa ocupa uma vaga.
+A professora ganha a Jornada do professor. O Zappy segue a regra do ano escolar. A aula ganha as
+referências da BNCC, e a família decide o "Feita antes". Nenhuma tela do Escola entra neste lote (as
+telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC.
+
+- **Vagas (Members).** O contrato em vigor é a fonte `institution_contract` com o id do contrato,
+  beneficiária a escola e capacidade igual às vagas, com a Jornada no público Kids
+  (`{kind:'journey', audience:'kids'}`). A Biblioteca Escolar mora numa fonte irmã (id derivado do
+  contrato), com a concessão da biblioteca `biblioteca-escolar` no catálogo das instituições. As duas
+  passam pela mesma porta da compra e da bolsa (`applyAccessSourceInTransaction`), com a fonte
+  travada.
+  - A vigência vai do começo do primeiro dia ao fim do último dia de São Paulo.
+  - Repetir o mesmo contrato não abre revisão nova. Mudar as vagas, o fim ou a biblioteca abre uma.
+  - A capacidade nunca fica abaixo das vagas já alocadas (o serviço das escolas já recusa baixar as
+    vagas abaixo das matrículas).
+  - O contrato encerrado revoga as duas fontes e encerra as vagas na mesma transação (causa
+    `commercial_end`). Encerrado não volta.
+  - A biblioteca tirada do contrato não revoga a fonte (fonte revogada não volta): as vagas dela saem
+    pela conciliação das vagas.
+- **A vaga de cada aluno** é uma alocação do perfil na fonte (`profile_allocations`). O pedido é o
+  estado desejado: quem tem vaga agora (com a Biblioteca só nas turmas cobertas) e quem perdeu. Quem
+  perdeu sai primeiro, então a troca do provisório pelo perfil da família cabe na mesma capacidade.
+  Repetir não aloca de novo.
+- **Rotas internas do Members** (só o consumidor HMAC `institutions`, token interno; senão 403):
+  `PUT /members/internal/school-access/contracts/:contractId`, `PUT …/seats` (até 200 vagas e 200
+  solturas) e `PUT …/staff`. O fio e as réguas moram no Core (`school-licenses.ts`).
+- **O serviço das escolas espelha** (`SchoolLicenseSyncService`), sempre depois de gravar e fora das
+  transações. Nunca lança: o Members fora fica no log `institutions.school_license.*_failed`.
+  - Ativar, mudar e dar o aviso, encerrar o contrato e trocar as bibliotecas mandam o contrato e,
+    em vigor, todas as vagas de novo.
+  - Ativar, encerrar e mudar de turma mandam as vagas daquele aluno.
+  - Ligar o perfil da família (o resgate do bilhete corrigido na matrícula) lê as vagas antes e
+    depois: o provisório solta e o perfil da família ocupa. Vale também para o perfil que o Auth
+    devolve na ativação.
+  - Fechar o ano letivo solta as vagas dos alunos das turmas dele.
+  - O convite aceito abre a Jornada do professor; sair da escola (sem outro convite aceito nela)
+    fecha.
+- **Jornada do professor.** Fonte `institution_link` por pessoa e escola (id derivado), beneficiária
+  a escola, capacidade 1, com a Jornada no público adulto (`{kind:'journey', audience:'adult'}`).
+  Nenhuma conta adulta entra em `profile_allocations`: a leitura é pelo id da fonte. Sair fecha a
+  concessão numa revisão nova (sem revogar), e a volta abre outra.
+  - O `CheckAccessService` aceita a licença só no app Escola, com o vínculo de equipe atestado
+    (`resolveCourseSession` leva as escolas do vínculo em `schoolStaffInstitutionIds`). O progresso
+    é o da conta adulta, o mesmo do Família. No Família a licença da escola não vale.
+- **A aula da Jornada no tablet da escola** (sessão do crachá, perfil sem conta):
+  - `GET /members/school-student/lessons/:lessonId`, `PUT …/position` e `POST …/complete`. Só curso
+    da Jornada compartilhada (Kids, das crianças, gravado) e só com a vaga da escola da sessão
+    (`SchoolSeatAccess`: as concessões do perfil filtradas para a escola, pela régua
+    `licenseCoverage` de sempre).
+  - O contexto `school` é aceito só aqui (`resolveSchoolStudent`). Os outros leitores do Members
+    continuam recusando a sessão do crachá.
+  - Grava só a posição do vídeo e a conclusão (`learner_profile`), sem XP nem conquistas. A aula
+    que pede o que só a conta guarda (quiz, Estúdio, Pinta, Molda, certificado, "em breve" ou parte
+    com critério de conclusão) abre para ler, mas a conclusão é recusada com 409
+    `SCHOOL_LESSON_GATED` (`school.completionAvailable: false` na leitura).
+- **Borda.** A política do Kids abre para a sessão do crachá exatamente as três rotas da aula, cada
+  uma com o seu método. A criança da família e o responsável não alcançam `/members/school-student`.
+  As rotas novas moram em `api-gateway/src/infrastructure/config/school-licenses-routes.ts`; as
+  internas entram na lista do consumidor `institutions`.
+- **Zappy pela regra da escola.** Vale para a criança com vaga numa escola, em qualquer aparelho:
+  até o 5º ano, desligado; do 6º ao 9º, só com a aula em sala aberta e a janela ligada; no médio,
+  pela regra da turma.
+  - O Members pergunta ao serviço das escolas (`POST /institutions/internal/class-sessions/status`,
+    HMAC do consumidor `members`) e guarda a resposta 15 s no processo. Sem conseguir ler, desligado
+    (`indisponivel`).
+  - A gamificação do Kids leva `schoolControls` junto de `parentControls`. O member-shell fecha o
+    Zappy do Estúdio e o que pede `ai` por `aiChatAllowed` (pais E escola).
+  - O servidor confere de novo: `ParentControlsService.aiChatRefusal` (Zappy, Pensa e IA do Estúdio)
+    recusa primeiro pelos pais e depois pela escola, com a frase de quem desligou. Os pais só
+    desligam; ninguém liga além da regra da escola.
+- **BNCC.** Tabela `lesson_curriculum_refs` (aula, código, texto, ordem), até 20 por aula, com o
+  código e o texto conferidos em CHECK e no Core (`@sistemazero/core/learning/curriculum-refs`).
+  - Admin: `GET` e `PUT /members/admin/lessons/:id/curriculum-refs` (gravar troca a lista inteira; a
+    escrita é só da administração, com trilha na borda).
+  - O editor de aula do Admin ganha "Referências da BNCC" no painel Dados.
+- **"Feita antes".** Chave nova dos pais `shareJourneyCompletionsWithSchool`, desligada por padrão.
+  - O pedido das evidências ganha `assignedSince` (quando cada aluno recebeu a atividade).
+  - Sem a família deixar, o Members tira da resposta o que o aluno fez antes de receber.
+  - Com a família deixando, a conclusão de antes aparece na escola como "Feita antes"
+    (`feita_antes`).
+- **Migration do Members** `0261_e6_bncc_e_feita_antes` (gerada): a tabela `lesson_curriculum_refs` e
+  a coluna `parent_controls.share_journey_completions_with_school` (padrão `false`). As fontes e as
+  alocações usam as tabelas da P1-03 (nenhuma tabela nova de acesso).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - Members no Postgres local, banco novo: `tests/db/school-access.test.ts` (9 de 9: as duas
+    fontes, repetir sem revisão, a Biblioteca só nas turmas cobertas, a troca do provisório na mesma
+    capacidade, a vaga cheia, a aula no tablet pela vaga, a Jornada do professor que fecha e reabre,
+    o contrato encerrado, o CHECK da capacidade, a BNCC e o "Feita antes");
+  - Members: `tests/unit/school-e6.test.ts` (13), `tests/integration/lesson-evidence.test.ts` (16),
+    `parent-controls` (8 e 13), `studio-ai-usage-parent-controls` (3),
+    `shared-journey-adult-access` (5), `migrations-journal` (3) e `lesson-evidence-build` (12);
+  - Core: `institution-school-licenses` (7), `curriculum-refs` (2), `parent-controls` (5),
+    `institution-school-activities` (6) e `lesson-sets` (31);
+  - institutions: `school-license-sync.service` (6), `gateway-client` (20) e os serviços tocados
+    (pessoas 29, acesso 12, atividades 18, Admin 15, alunos 16, escola 12);
+  - gateway: `school-licenses-routes` (6), `school-session` (7), `kids-access-policy` (24),
+    `institutions-config` (40), `route-registry` (41), `config` (64), `assurance-config` (2) e
+    `kids-access-consertos` (8);
+  - member-shell: `parent-ai-chat-gates` (4), `studio-zappy` (90), `kids-study-bff` (24) e
+    `parent-child-controls-route` (6); Kids: `journey-canonical-ui` (15); Admin:
+    `lesson-curriculum-refs` (2);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - **Autorização vigente preservada.** Em casa, a criança da família continua decidida pela V1 (e
+    a comparação em sombra passa a ver a vaga da escola como "só a licença nova libera", o esperado
+    até o corte comercial). Só a sessão do crachá, que a V1 não atende (não tem conta), usa a vaga.
+  - **A aula no tablet sem conta é parcial.** As partes, os quizzes, as entregas, a navegação e o
+    vínculo do sujeito guardam a conta criadora (`account_id`, `creator_account_snapshot_id`), que o
+    perfil provisório não tem. No tablet só a posição e a conclusão das aulas sem trava são gravadas.
+    Abrir o resto pede uma decisão de modelo (a conta da custódia da escola nos fatos ou a aula da
+    escola só pelo perfil ligado à família), com a coordenação.
+  - **A tentativa da biblioteca sem conta** (`activity_attempts` com família e conta nulas, Members
+    0260) ainda não tem gravador: falta a rota interna do serviço das escolas que confirma quem
+    recebeu a atividade (matrícula, `recipientId` e a revisão presa) e a variante padrão da revisão.
+    Fica para o K, com a licença `libraryLicenseId` = a concessão da fonte da Biblioteca Escolar.
+  - **"Chamar a professora".** O `HelpRequestService` recusa a origem `institution_assignment` (a
+    tarefa institucional era F2), e `help_requests.account_id` e a entrega nos recados da equipe
+    (`teacher_threads`) exigem conta e a sessão de estudo do Auth. Não existe ainda uma caixa da
+    escola no Members. Hoje o caminho que chega à professora é o recado da atividade no serviço das
+    escolas (`/institutions/school-student/activities/:id/messages`, aberto ao crachá no E5, lido no
+    P8). Abrir o pedido de ajuda pede a coluna da conta opcional nessa origem e a leitura pela escola.
+  - **Mural da escola.** O mural de instituição do Hub está contido desde 03/12 (coordenação:
+    `wallAccess` responde 503 sem a autoridade institucional atual). Reabrir com a aprovação pela
+    professora pede essa autoridade (o vínculo conferido no Auth a cada pedido) e é decisão da
+    coordenação. A sessão do crachá também não publica jogo (sem conta não há projeto do Estúdio).
+    A borda continua fechando o Hub para o crachá.
+  - **A regra do Zappy vem da turma, não do claim `inst`.** O crachá não leva `inst`, e os alunos do
+    E3 e do E5 não têm vínculo de aluno no Auth. O ano e a regra vêm do serviço das escolas pela
+    vaga do perfil.
+  - **As solturas perdidas.** Com o Members fora no momento, a soltura de uma vaga fica no log e não
+    é refeita pela conciliação (que só ocupa). O efeito é pequeno: a vaga sobrando não abre nada em
+    casa (a V1 decide), a sessão do crachá exige a matrícula ativa no Auth e a regra do Zappy ignora
+    a escola onde o perfil não está numa turma. Nenhum ciclo periódico concilia ainda.
+  - **O limite do E5** (o plano da família já cheio quando ela assume o provisório) continua. A
+    vaga da escola facilita fechar: com a fonte por perfil, a decisão positiva pode exigir a vaga
+    da família ou a da escola, sem cair no acesso pago da conta. A troca da V1 continua com a
+    coordenação.
+  - A Jornada do professor vale para toda a equipe da escola (gestão, coordenação e professor). A
+    listagem dos cursos no app Escola (A3) ainda não lê a licença: o acesso já abre pela aula.
+  - O pedido das vagas manda até 200 vagas e 200 solturas por chamada; a escola com mais vai em
+    várias chamadas.
+  - O `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+

@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Referências da BNCC no editor de aula (05/12/2026, Sistema Zero Escola E6)
+
+`components/editor/lesson-curriculum-refs.tsx`, no painel Dados do editor de aula: o código e o texto
+de cada habilidade, até 20, com a régua do core (`@sistemazero/core/learning/curriculum-refs`) antes
+do servidor. BFF `app/api/members/lessons/[id]/curriculum-refs` (GET e PUT, a lista inteira). Só
+`superadmin`/`admin` gravam. Teste: `tests/lesson-curriculum-refs.test.tsx`.
+
 ## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
 
 Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,

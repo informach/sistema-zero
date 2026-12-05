@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## As vagas e as licenças no Members (05/12/2026, lote E6)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6). `SchoolLicenseSyncService`
+(`application/school-license-sync.service.ts`) espelha no Members o contrato, as vagas e a Jornada do
+professor, SEMPRE depois de gravar e fora das transações, e nunca lança (log
+`institutions.school_license.*_failed`). Leituras pela porta do espaço em
+`school-licenses.repository.ts` (`withInstitution`). Ganchos: contrato (Admin: mudar, ativar, aviso,
+encerrar, bibliotecas), matrícula (ativar, encerrar, mudar de turma), perfil ligado
+(`applyLinks` no acesso: lê antes e depois e solta o provisório), fechar o ano (`yearClosing`) e
+equipe (aceite e retirada nas escolas). O cliente da borda ganhou `putSchoolContract`,
+`putSchoolSeats` e `putSchoolStaff` (PUT assinados). O resultado da aula da Jornada manda
+`assignedSince` (quando cada aluno recebeu) e mostra "Feita antes" quando a família deixa.
+
 ## O aluno da escola, o bilhete, o tablet e o crachá (04/12/2026, lote E5)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). O Auth guarda o perfil
