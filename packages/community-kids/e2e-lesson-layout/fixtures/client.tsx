@@ -1,5 +1,6 @@
 import { isInteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
+import { PdfBookView } from '@sistemazero/member-shell/components/ebook/pdf-book-view'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
@@ -78,7 +79,11 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const lifetime = new URLSearchParams(location.search).get('workspace-lifetime')
 createRoot(root).render(
-  lifetime === 'exit' ? (
+  lifetime === 'book' ? (
+    <main style={{ maxWidth: 1100, margin: 'auto' }}>
+      <PdfBookView title="Livro de teste" pdfUrl="/sample.pdf" />
+    </main>
+  ) : lifetime === 'exit' ? (
     <JardimExitFixture />
   ) : lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
     <WorkspaceLifetimeFixture transition={lifetime} />

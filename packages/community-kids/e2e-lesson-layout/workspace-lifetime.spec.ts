@@ -107,3 +107,21 @@ for (const delay of [0, 500, 2000])
       ),
     ).toHaveCount(2)
   })
+
+test('Livro 3D mede primeira textura e janela inicial', async ({ page }, info) => {
+  test.setTimeout(90000)
+  const textures: Array<{ num: number; width: number; elapsedMs: number }> = []
+  page.on('console', (m) => {
+    const t = m.text()
+    if (t.startsWith('BOOK_TEXTURE:')) textures.push(JSON.parse(t.slice(13)))
+  })
+  const started = Date.now()
+  await page.goto('/?workspace-lifetime=book')
+  await expect.poll(() => textures.some((t) => t.num === 1), { timeout: 60000 }).toBe(true)
+  const firstTextureMs = Date.now() - started
+  await expect.poll(() => textures.length, { timeout: 30000 }).toBeGreaterThanOrEqual(4)
+  await page.screenshot({ path: info.outputPath('book.png') })
+  const result = { firstTextureMs, textures }
+  await writeFile(info.outputPath('book-timings.json'), JSON.stringify(result))
+  console.log('BOOK_RESULT', JSON.stringify(result))
+})
