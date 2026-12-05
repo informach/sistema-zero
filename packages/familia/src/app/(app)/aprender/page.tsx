@@ -1,16 +1,22 @@
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
-import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
+import { requireStudyCourses, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnCatalog } from '@/components/familia/learn/learn-catalog'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
-import { editorialShelves, type LearnCourse, type SavedCourseRef } from '@/lib/learn-shelves'
-import type { CourseProgress } from '@/lib/types'
+import {
+  editorialShelves,
+  learnCoursesOf,
+  type SavedCourseRef,
+  withParentCourses,
+} from '@/lib/learn-shelves'
 import {
   listCatalog,
   listMyCourses,
+  listParentCatalog,
+  listParentCourses,
   listPublishedTracksReadonly,
   listSavedCoursesReadonly,
 } from '@/server/members'
@@ -23,7 +29,8 @@ export const dynamic = 'force-dynamic'
  * trilha ou abrir direto qualquer curso. A Jornada do Criador mora em Criar jogos. O catálogo traz o
  * acesso, o nível, o eixo e os marcos; Meus cursos traz as aulas feitas; a lista vem do Members
  * (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da página segue). As
- * trilhas editoriais (`GET /members/tracks?audience=adult`) também: sem leitura, só elas somem.
+ * trilhas editoriais (`GET /members/tracks?audience=adult`) também: sem leitura, só elas somem. Os cursos para pais
+ * (catálogo Kids, proposta Família #32) entram na prateleira "Para pais".
  */
 export default async function CatalogPage() {
   const collection = await listMyCourses()
@@ -32,23 +39,27 @@ export default async function CatalogPage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const myCourses = requireStudyCourses(collection.body)
-  const [catalog, savedRead, tracks] = await Promise.all([
+  const [catalog, savedRead, tracks, parentCatalog, parentCollection] = await Promise.all([
     listCatalog().catch(() => null),
     listSavedCoursesReadonly().catch(() => null),
     listPublishedTracksReadonly().catch(() => null),
+    listParentCatalog().catch(() => null),
+    listParentCourses().catch(() => null),
   ])
-  const progressBySlug: Record<string, CourseProgress> = Object.fromEntries(
-    myCourses.map((course) => [course.courseSlug, course.progress]),
-  )
   const catalogAvailable = catalog?.status === 200 && catalog.body !== null
-  const courses: LearnCourse[] = (catalogAvailable ? (catalog.body?.courses ?? []) : []).map(
-    (course) => ({
-      ...course,
-      progress: progressBySlug[course.courseSlug] ?? null,
-      continueLessonId:
-        myCourses.find((mine) => mine.courseId === course.courseId)?.continueLessonId ?? null,
-    }),
+  const adultCourses = learnCoursesOf(
+    catalogAvailable ? (catalog.body?.courses ?? []) : [],
+    myCourses,
   )
+  // Cursos para pais (catálogo Kids, `learner: parents`): só com o catálogo adulto e as duas
+  // leituras de pais em ordem. Sem elas, a prateleira "Para pais" some e o resto segue.
+  const parentStudy =
+    parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
+  const parentCourses =
+    catalogAvailable && parentCatalog?.status === 200 && parentCatalog.body && parentStudy
+      ? learnCoursesOf(parentCatalog.body.courses, parentStudy, { forParents: true })
+      : []
+  const courses = withParentCourses(adultCourses, parentCourses)
   const saved: SavedCourseRef[] | null =
     savedRead?.status === 200 && savedRead.body ? [...savedRead.body.courses] : null
 

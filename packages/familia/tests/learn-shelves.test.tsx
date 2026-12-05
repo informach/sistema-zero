@@ -2,13 +2,18 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { SaveCourseButton } from '../src/components/familia/learn/save-course-button'
+import { courseKicker, PARENTS_COURSE_KICKER, summarizeTrack } from '../src/lib/course-levels'
 import {
   continueWatching,
   editorialShelves,
   type LearnCourse,
+  learnCoursesOf,
+  parentShelf,
   readLearnTab,
   savedShelf,
   shelfCourseState,
+  trackCourses,
+  withParentCourses,
 } from '../src/lib/learn-shelves'
 
 /**
@@ -145,6 +150,53 @@ describe('as prateleiras', () => {
     expect(shelfCourseState(course({ progress: progress(4) }))).toBe('done')
     expect(shelfCourseState(course({ progress: progress(1) }))).toBe('progress')
     expect(shelfCourseState(course())).toBe('start')
+  })
+})
+
+describe('os cursos para pais no Aprender (#32)', () => {
+  test('o progresso e a aula de continuar vêm de Meus cursos dos pais; a marca é forParents', () => {
+    const guia = course({ courseSlug: 'vilao-em-aliado' })
+    const [parent] = learnCoursesOf(
+      [guia],
+      [
+        {
+          courseId: guia.courseId,
+          courseSlug: guia.courseSlug,
+          progress: progress(1),
+          continueLessonId: 'aula-2',
+        },
+      ],
+      { forParents: true },
+    )
+    expect(parent?.forParents).toBe(true)
+    expect(parent?.progress?.completedLessons).toBe(1)
+    expect(parent?.continueLessonId).toBe('aula-2')
+    const [adult] = learnCoursesOf([course()], [])
+    expect(adult?.forParents).toBeUndefined()
+    expect(adult?.progress).toBeNull()
+  })
+
+  test('entram depois da vitrine adulta, sem repetir curso', () => {
+    const adulto = course()
+    const pais = { ...course(), forParents: true }
+    const repetido = { ...adulto, forParents: true }
+    const all = withParentCourses([adulto], [pais, repetido])
+    expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
+  })
+
+  test('ficam fora das trilhas 2D/3D e formam a prateleira Para pais', () => {
+    const adulto = course({ track: '2d' })
+    const pais = { ...course(), forParents: true }
+    const all = [adulto, pais]
+    expect(parentShelf(all)).toEqual([pais])
+    expect(trackCourses(all)).toEqual([adulto])
+    expect(summarizeTrack(trackCourses(all), '2d').courses).toEqual([adulto])
+  })
+
+  test('o rótulo do cartão é "Curso para pais"', () => {
+    expect(courseKicker({ forParents: true, track: '2d' })).toBe(PARENTS_COURSE_KICKER)
+    expect(PARENTS_COURSE_KICKER).toBe('Curso para pais')
+    expect(courseKicker({ track: '2d' })).not.toBe(PARENTS_COURSE_KICKER)
   })
 })
 
