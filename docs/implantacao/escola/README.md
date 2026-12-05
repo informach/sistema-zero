@@ -73,7 +73,7 @@ A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na
 Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
 foram geradas de novo depois delas, com `when` posterior.
 
-Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2) e 0019 e 0020 (E3).
+Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3) e 0021 a 0023 (E4).
 
 ## Integração e deploy (a partir de 04/12/2026)
 
@@ -1161,3 +1161,157 @@ G7 Turmas, G8 Importar alunos e G9 Alunos e famílias. Nenhuma tela entra neste 
     5, `env` 10); a bateria do Postgres em bancos novos, 53 de 53 (o cadastro repetido, o número
     que corrige, a turma do cadastro, as vagas com as solicitadas, as páginas e a prévia vencida,
     com o `skip locked`). Cada correção tem a prova por mutação feita à mão e desfeita.
+
+### E4. Atividade da escola, recados e aula em sala (commit local)
+
+A professora atribui à turma uma aula da Jornada ou uma atividade da Biblioteca Escolar, com a
+instrução e o prazo. Cada aluno recebe a sua versão. A professora e o aluno trocam recados por
+atividade, e a família lê. A aula em sala liga a janela do Zappy do 6º ao 9º ano. As telas que isso
+serve são as do canvas: P3, P5, P6, P7, P8, K3 e K4. Nenhuma tela entra neste lote.
+
+- **Decisão: a atividade é a tarefa que já existia.** A linha de `assignments` com `class_id` é a
+  atividade da turma. As situações são as da tarefa: `rascunho`, `ativa` (a aberta, depois de
+  atribuir) e `encerrada`. A tarefa antiga (lote 18, a inscrição pelo código) fica como histórico e
+  continua no serviço dela, que agora só lê as linhas sem turma. O plano combinado continua só como
+  histórico.
+- **Decisão: quem recebe mora numa tabela nova.** A `assignment_recipients` antiga tem o perfil na
+  chave e aponta para a inscrição da família. O aluno da escola só tem perfil no E5. Quem recebe a
+  atividade é a matrícula na turma (`assignment_students`).
+- **Core** (`@sistemazero/core/institutions`, `school-activities.ts`, roda no navegador, sem zod):
+  - o conteúdo (`jornada_aula`, `biblioteca_atividade`), para quem (`turma`, `alunos`), os tetos (a
+    instrução e o recado com até 2.000 caracteres, as páginas) e a régua do texto
+    (`normalizeSchoolText`: NFC, quebras de linha, sem caractere de controle, contado como o
+    `char_length` do banco);
+  - a biblioteca do contrato pelo slug do Members (`biblioteca_escolar` cobre `biblioteca-escolar`);
+  - a aula em sala e a janela do Zappy: `schoolSessionOpen`, `schoolZappyWindowAllowed` (só a regra
+    "quando o professor liga") e `schoolZappyOn` (livre, sempre; desligada, nunca; na aula, só com a
+    aula aberta e a janela ligada);
+  - a situação de cada aluno no resultado, sempre com a frase (`SCHOOL_ACTIVITY_PROGRESS_LABELS`);
+  - o fio com o Members (os pedidos e as respostas do conteúdo e das tentativas) e as vistas.
+- **Migrations do Institutions** (gerador oficial):
+  - `0021_e4_atividade_da_turma` (gerada): as colunas da atividade em `assignments` (`class_id`, o
+    conteúdo e a revisão, para quem, os escolhidos do rascunho, a versão da instrução, "pode
+    continuar em casa"), as seis colunas do retrato do conjunto aceitando nulo, os CHECKs que separam
+    a tarefa antiga da atividade e o único `(id, institution_id)` de `class_enrollments`;
+  - `0022_e4_atividades_recados_aula` (gerada): `assignment_students`, `assignment_instructions`,
+    `assignment_threads`, `assignment_messages` e `class_sessions`;
+  - `0023_e4_atividades_rls` (custom): FORCE e as duas políticas em cada tabela nova. A escola lê e
+    grava só as linhas dela e nunca apaga. Nos recados, ela só muda as duas colunas de leitura. A
+    instrução e a conversa só se acrescentam;
+  - são duas geradas porque a FK composta de quem recebe precisa do único da matrícula antes.
+- **As tabelas e as regras do banco:**
+  - `assignments` (a atividade): a turma da mesma escola (FK composta); o conteúdo inteiro, para quem
+    e nada do conjunto; o plano combinado não vira atividade; os escolhidos só no rascunho, até 40;
+  - `assignment_students`: uma linha por atividade e matrícula, com a revisão do conteúdo e a versão
+    da instrução de quando recebeu, a última versão que o aluno abriu (sempre com a data da primeira
+    abertura) e se entrou depois. FKs compostas para a atividade e a matrícula da mesma escola;
+  - `assignment_instructions`: cada versão da instrução (de 1 em diante, sem repetir, até 2.000
+    caracteres), com quem escreveu;
+  - `assignment_threads`: uma conversa por atividade e aluno, só com quem recebeu (FK composta para
+    `assignment_students`);
+  - `assignment_messages`: o recado da professora ou do aluno, de 1 a 2.000 caracteres. A leitura do
+    aluno só no recado da professora, e a da professora só no do aluno;
+  - `class_sessions`: a aula em sala da turma da mesma escola, no máximo uma aberta por turma (único
+    parcial), até 4 horas no banco, a atividade da turma opcional e a janela do Zappy desligada no
+    fim (CHECK).
+- **A atividade (P3 e P5):**
+  - quem age: a professora da turma (`class_teachers`), a gestão e a coordenação. Escrever numa turma
+    que não é dela dá 403; ler a atividade de outra turma dá 404;
+  - criar guarda o rascunho; com `open: true`, já atribui. O mesmo `requestId` devolve a mesma;
+  - o conteúdo é lido no Members antes da transação. A aula só da Jornada; a atividade só da
+    Biblioteca Escolar e só nas turmas que o contrato em vigor cobre ("Turma sem biblioteca atribui só
+    as aulas da Jornada"). Fora do ar: 409 `SCHOOL_CONTENT_UNAVAILABLE`. Sem a aula: 404. Members
+    fora: 502;
+  - atribuir lê o conteúdo de novo e prende a revisão publicada de agora. Recebem os alunos com a
+    matrícula ativa da turma (ou os escolhidos que continuam ativos). A turma sem aluno ativo também
+    abre;
+  - depois de atribuir, só mudam a instrução, o prazo e o "pode continuar em casa". Trocar a atividade
+    dá 409 com a frase do canvas ("crie uma nova; esta continua guardada");
+  - encerrar fecha a aberta; no rascunho, descarta. Repetir devolve a mesma.
+- **A versão por aluno e quem entra depois:**
+  - cada instrução nova é uma versão nova; a mesma instrução não cria versão. Quem recebeu guarda a
+    versão de quando recebeu; o aluno sempre vê a de agora quando abre, e a versão vista fica guardada;
+  - quem ganha o acesso ou entra na turma depois aparece em `joiners` (só na turma toda e na aberta).
+    Recebe só quando a professora confirma (`POST …/students`), com a revisão presa e a versão de
+    agora.
+- **O resultado (P7):** em páginas por nome (40 sem dizer, até 60), uma leitura do Members por página,
+  depois da transação. A aula da Jornada pelas evidências da aula (`/members/internal/lesson-evidence`);
+  a biblioteca pela tentativa mais nova com a origem `institution_assignment` desta atividade. Sem
+  perfil: "Ainda sem acesso". Members fora: `progressUnavailable`, sem situação inventada. Mostra o que
+  o aluno fez, não é nota.
+- **Os recados (P8, K4):** a professora escreve na aberta e na encerrada; o aluno, só na aberta. Ler a
+  conversa não marca nada; `POST …/read` marca os recados do aluno como lidos pela professora. Abrir a
+  conversa no aluno marca os da professora. A família só lê.
+- **A aula em sala (P6):** a professora começa a aula na turma (50 minutos sem dizer, de 10 minutos
+  até o teto do env `CLASS_SESSION_MAX_MINUTES`, 120). A janela do Zappy só onde a regra da turma é
+  "quando o professor liga" (do 6º ao 9º e no médio que escolheu assim). Ela liga e desliga durante a
+  aula e desliga sozinha no fim: ao encerrar ou quando chega o fim marcado. A aula que passou do fim
+  sem ninguém encerrar fecha no fim marcado quando a próxima começa.
+- **As travas:** a turma (`share`) antes da atividade ou da aula (`update`), em todos os caminhos.
+  Duas aberturas da aula ao mesmo tempo na mesma turma: uma abre, a outra recebe 409 (o único
+  parcial, provado na bateria).
+- **Rotas do serviço** (espaço, prefixo `/institutions/space/:institutionId/school`):
+  - `GET /activities?classId=&state=&cursor=&limit=` (`abertas`, `rascunhos` ou `encerradas`),
+    `POST /activities` (201; 200 com o mesmo `requestId`), `GET` e `PATCH /activities/:activityId`,
+    `POST /activities/:activityId/open`, `/close` e `/students` `{enrollmentIds}`;
+  - `GET /activities/:activityId/results?cursor=&limit=`;
+  - `GET /activities/:activityId/threads/:enrollmentId?cursor=&limit=`, `POST …/messages` `{body}`
+    (201) e `POST …/read`;
+  - `GET` e `POST /classes/:classId/session` (201), `PATCH /sessions/:sessionId` `{zappyWindow}` e
+    `POST /sessions/:sessionId/close`;
+  - fora do espaço: `POST /institutions/internal/class-sessions/status` `{institutionId, classId}` ou
+    `{institutionId, profileId}` (só o consumidor `members`, com o token interno) e
+    `GET /institutions/family/children/:profileId/school-messages` (a conta da família; o auth confere
+    que o perfil é dela);
+  - erro novo: 409 `SCHOOL_CONTENT_UNAVAILABLE`. Os outros são os do E2 e do E3.
+- **Borda:** as 15 rotas do espaço, a interna (HMAC só do `members`) e a da família entram no
+  `institutions-routes.ts`, mais as duas leituras do Members (`members-internal-school-content-*`, HMAC
+  só do `institutions`, na lista do consumidor). Criar, mudar e atribuir têm 20 s; o resultado, 15 s;
+  o recado, 60 por minuto. O Kids não alcança nenhuma.
+- **Members:** duas rotas internas novas, só leitura (`school-content.routes.ts`):
+  `POST /members/internal/school-content/resolve` (a aula da Jornada com a revisão publicada do curso,
+  pela mesma régua da execução da Jornada, ou a atividade com a revisão de agora e o slug) e
+  `POST /members/internal/school-content/attempts` (a tentativa mais nova de até 60 perfis com a origem
+  da atividade daquela escola). Nenhuma migration do Members: a origem `institution_assignment` já
+  estava no CHECK de `activity_attempts`.
+- **Costuras para o E5 e o E6 (o código já existe, sem rota):**
+  - E5: as rotas do aluno chegam com a sessão do crachá. O serviço já tem `studentActivities` (a parte
+    "Da escola" em Para fazer), `studentOpen` (a instrução de agora e a versão vista),
+    `studentThread` e `studentSend`, todos pelo perfil do aluno na escola da sessão;
+  - E6: o Members chama `POST /institutions/internal/class-sessions/status` para a regra do Zappy. A
+    resposta traz a regra da turma, se há aula aberta e `zappyOn`. A tentativa com a origem
+    `institution_assignment` leva `enrollmentId` = a matrícula na turma e `recipientId` = o `id` de
+    `assignment_students`.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `institution-school-activities` (6);
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-activities.service`
+    (16) e `activities-routes` (3), mais os casos novos de `gateway-client`, `env` e `migrations-journal`;
+  - `tests/db/isolation.test.ts` em bancos novos do Postgres local: 59 de 59. As cinco tabelas estão na
+    `TABLES` e na semente. B não lê, não grava e não muda nada de A, nem pelo repositório nem pela porta
+    do sistema; o espaço não apaga e não muda o texto do recado, a instrução nem a conversa; os CHECKs,
+    os únicos e as FKs compostas; o fluxo inteiro no SQL de verdade (a versão por aluno, quem entra
+    depois, os recados, o resultado, a família, o cursor com microssegundos e a tarefa antiga sem ver a
+    atividade); a aula em sala com as duas aberturas ao mesmo tempo; e a prova por mutação dos recados;
+  - Members: `tests/integration/school-content.test.ts` (4) e `tests/db/school-content.test.ts` (3, num
+    banco novo com as migrations oficiais);
+  - gateway: `institutions-config` (40), `route-registry` (41) e `kids-access-policy` (24);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - nenhuma tela neste lote. As rotas do aluno chegam com o E5 (o perfil e a sessão do crachá); até
+    lá, todo aluno aparece "Ainda sem acesso" no resultado;
+  - o resultado é lido na hora, página por página, e não fica gravado. As contagens são da página. O
+    "onde a turma mais trava", as habilidades e os testes do guia do P7 não existem ainda;
+  - as evidências da aula são as da estrutura de agora, não as da revisão presa. A revisão presa da
+    Jornada é a do curso inteiro (a régua da execução da Jornada);
+  - a biblioteca vale pelo slug `biblioteca-escolar` no Members. Ela precisa existir publicada (o
+    conteúdo é da equipe);
+  - a mudança do prazo depois de atribuir não guarda o histórico (só a instrução tem versões). O fim do
+    prazo não encerra a atividade sozinho;
+  - "Marcar como concluída" (P8), a conferência antes de atribuir (tablet, guia, apoio de cada aluno,
+    P5), quem está no tablet e quem está parado (P6), a fila de ajuda e o "Chamar a professora" (K3)
+    ficam para o E5, o E6 e as telas;
+  - o nome do aluno nos recados é o do cadastro da escola; o apelido do perfil chega no E5;
+  - a família lê as 20 conversas mais novas, com os 50 recados mais novos de cada uma. Até o E5 a lista
+    vem vazia (o perfil não existe);
+  - o bloco "Tarefas" do Admin continua só com a tarefa antiga;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.

@@ -1,5 +1,53 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A atividade da escola, os recados e a aula em sala (04/12/2026, lote E4)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E4). Vocabulário, vistas, a régua do
+texto, a janela do Zappy e o fio com o Members em `@sistemazero/core/institutions`
+(`school-activities.ts`, puro, roda no navegador).
+- **Banco:** `0021_e4_atividade_da_turma` (gerada: as colunas da atividade em `assignments`, as seis do
+  retrato do conjunto aceitando nulo e o único `(id, institution_id)` de `class_enrollments`),
+  `0022_e4_atividades_recados_aula` (gerada: `assignment_students`, `assignment_instructions`,
+  `assignment_threads`, `assignment_messages`, `class_sessions`) e `0023_e4_atividades_rls` (custom). O
+  espaço lê e grava as cinco e nunca apaga; em `assignment_messages` só muda as duas colunas de leitura
+  (`GRANT UPDATE (read_by_student_at, read_by_teacher_at)`), e a instrução e a conversa só se acrescentam.
+  Em duas gerações porque a FK composta de quem recebe precisa do único da matrícula antes.
+- **⚠️ A atividade da turma é a linha de `assignments` com `class_id`.** `assignments_legacy_check` e
+  `assignments_class_check` separam as duas: a tarefa antiga sempre com o retrato do conjunto; a
+  atividade com o conteúdo (`content_*`), `audience` e nada do conjunto. O repositório antigo
+  (`assignment.repository.ts`) filtra `class_id is null` em TODA leitura e escrita (`LEGACY`): a
+  atividade nunca entra na lista, no detalhe, no ciclo do resultado nem no bloco do Admin. O plano
+  combinado segue só como histórico (o CHECK não deixa virar atividade).
+- **Versão por aluno:** `assignment_students` guarda, de cada matrícula que recebeu, a revisão do
+  conteúdo e a versão da instrução de quando recebeu e a última versão que o aluno abriu. A revisão é
+  lida de novo no Members ao atribuir e fica presa; quem entra depois recebe a presa e a versão de
+  agora, só com a confirmação (`POST …/students`). `id` é o `recipientId` da origem
+  `institution_assignment` no Members.
+- **Portas** (`school-activities.repository.ts`): o espaço (`DrizzleSchoolActivitiesTenantRepository`,
+  `withInstitution`, o convite aceito conferido antes, como no E2; o que já existia vem do
+  `DrizzleSchoolTx`, agora exportado) e o sistema (`DrizzleSchoolActivitiesSystemRepository`,
+  `withStaff`: a rota interna filtra pela escola e pela turma; a família, pelo perfil que o auth
+  conferiu). Os cursores levam o `created_at` com os microssegundos (`to_char`), e encerrar a aula no
+  fim marcado grava `closed_at = closes_at` no próprio banco (o `Date` perderia os microssegundos).
+- **Quem age:** `SchoolAccess` ficou genérica na transação e ganhou `teach` (escrita de qualquer papel
+  de escola, todos conferidos no auth). A professora só alcança as turmas em `class_teachers` (escrever
+  numa turma que não é dela: 403; ler a atividade de outra turma: 404); gestão e coordenação, todas.
+  Ordem das travas: turma (`share`) e depois atividade ou aula (`update`).
+- **Serviço** `InstitutionSchoolActivitiesService`: atividade (criar, ler, listar, mudar, atribuir,
+  encerrar, quem entrou depois), resultado (evidências da aula ou tentativas da biblioteca, uma leitura
+  do Members por página, depois da transação), recados, aula em sala, a rota interna da regra do Zappy,
+  as costuras do aluno (`student*`, sem rota até o E5) e a leitura da família.
+- **Rotas** (`activities.routes.ts`): o espaço em `/institutions/space/:institutionId/school`
+  (`activities*`, `classes/:classId/session`, `sessions/:sessionId*`), a interna
+  `POST /institutions/internal/class-sessions/status` (`requireInternalConsumer(headers, 'members')`) e a
+  família `GET /institutions/family/children/:profileId/school-messages`. Erro novo: 409
+  `SCHOOL_CONTENT_UNAVAILABLE`. A borda pelo serviço ganhou `resolveSchoolContent` e `schoolAttempts`
+  (`InstitutionsGatewayClient`). Env nova: `CLASS_SESSION_MAX_MINUTES` (120, de 15 a 240; não vai ao
+  painel).
+- Testes: `institution-school-activities.service` (fakes em `tests/fakes/in-memory-activities.ts`),
+  `activities-routes`, os blocos E4 de `gateway-client`, `env` e `migrations-journal`, e a bateria
+  (as cinco tabelas na `TABLES` e na semente; em `assignments` moram duas linhas semeadas por escola).
+
 ## A matrícula na turma e a planilha da secretaria (04/12/2026, lote E3)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E3). Vocabulário, vistas, a leitura

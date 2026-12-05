@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/members
 
+## O conteúdo da atividade da escola (Sistema Zero Escola, lote E4, 04/12/2026)
+
+Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só do consumidor HMAC
+`institutions` (o `x-consumer-id` re-injetado pela borda, com o token interno), em
+`routes/school-content.routes.ts`, `private, no-store`; o fio mora em `@sistemazero/core/institutions`
+(`school-activities.ts`):
+- `POST /members/internal/school-content/resolve` `{kind:'jornada_aula', lessonId}` ou
+  `{kind:'biblioteca_atividade', activityId}`: a aula SÓ de curso `shared_journey` (outro curso ou aula
+  que não existe: 404 `SCHOOL_CONTENT_NOT_FOUND`), com o número no esboço publicado e a revisão
+  publicada do curso pela MESMA régua da execução da Jornada (`coursePublicationRevisionIdFor` sobre o
+  manifesto das aulas publicadas e das revisões das estruturas); ou a atividade com a revisão de agora
+  (`current_revision_id`), o slug da biblioteca e `available` (biblioteca publicada e revisão sem
+  retirada).
+- `POST /members/internal/school-content/attempts` `{institutionId, assignmentId, profileIds}` (1 a 60):
+  a tentativa mais nova de cada perfil com `origin_kind = 'institution_assignment'` e o `institutionId`
+  e o `assignmentId` daquela origem (filtro no jsonb). Os ids dos perfis nunca vão ao log.
+- Nenhuma migration: a origem `institution_assignment` já estava no CHECK de `activity_attempts`. Sem o
+  serviço montado, 424. Testes: `tests/integration/school-content.test.ts` e o SQL em
+  `tests/db/school-content.test.ts`.
+
 ## Cursos avulsos dos adultos: a origem do crédito do curso (proposta Família, 04/12/2026)
 
 `POST /members/internal/commerce/standalone-courses` (`commerce-fulfillment.routes.ts`, a mesma
