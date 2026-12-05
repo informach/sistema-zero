@@ -1,0 +1,104 @@
+import { afterAll, beforeEach, expect, mock, test } from 'bun:test'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+/** Página e componentes reais, só sessão/me controlados. SSR não deve chamar finanças/família. */
+const adult: SessionUser = {
+  id: '11111111-1111-4111-8111-111111111111',
+  firstName: 'Pessoa',
+  lastName: 'Sintética',
+  email: 'synthetic@example.invalid',
+  role: 'customer',
+  status: 'active',
+  regularSessionId: '22222222-2222-4222-8222-222222222222',
+}
+const orderId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+let session: SessionUser | null = adult,
+  meReads = 0,
+  meUnavailable = false
+const network: string[] = []
+const originalFetch = globalThis.fetch
+globalThis.fetch = Object.assign(
+  mock(async (input: RequestInfo | URL) => {
+    network.push(String(input))
+    throw new Error('SSR não deve consultar ou mutar família/finanças.')
+  }),
+  { preconnect: originalFetch.preconnect },
+)
+afterAll(() => {
+  globalThis.fetch = originalFetch
+})
+beforeEach(() => {
+  session = adult
+  meReads = 0
+  meUnavailable = false
+  network.length = 0
+})
+mock.module('server-only', () => ({}))
+mock.module('@/server/session', () => ({ getSession: async () => session }))
+mock.module('@/server/auth', () => ({
+  getMeReadonly: async () => {
+    meReads++
+    if (meUnavailable) throw new Error('Leitura própria indisponível.')
+    return {
+      status: 200,
+      body: { user: { firstName: adult.firstName, lastName: adult.lastName, phone: null } },
+    }
+  },
+}))
+const page = (await import('../../src/app/(app)/conta/assinar/page')).default
+const renderPage = async (pedido?: string | string[]) =>
+  renderToStaticMarkup(
+    await page({
+      searchParams: Promise.resolve({
+        ...(pedido === undefined ? {} : { pedido }),
+        plano: 'anual',
+        porta: 'pais',
+      }),
+    }),
+  )
+
+test('pedido válido abre acompanhamento sem preparar família, inclusive sem leitura me', async () => {
+  for (const unavailable of [false, true]) {
+    meUnavailable = unavailable
+    const html = await renderPage(orderId.toUpperCase())
+    expect(html).toContain('Conferindo o seu pedido…')
+    expect(html).not.toContain('Preparar sua família')
+    expect(html).not.toContain('synthetic@example.invalid')
+    expect(html).not.toContain(orderId)
+    expect(network).toEqual([])
+  }
+  expect(meReads).toBe(2)
+})
+test('novo pedido ou identificador inválido continua exigindo setup explícito, sem mutação SSR', async () => {
+  for (const query of [undefined, '', 'inválido', '../../outra-conta', ['inválido', orderId]]) {
+    const html = await renderPage(query)
+    expect(html).toContain('Preparar sua família')
+    expect(html).not.toContain('Conferindo o seu pedido…')
+    expect(network).toEqual([])
+  }
+})
+test('pedido na URL não ultrapassa a guarda regular própria da página', async () => {
+  const denied: (SessionUser | null)[] = [
+    null,
+    { ...adult, regularSessionId: undefined },
+    { ...adult, act: { sub: orderId, email: 'team@example.invalid', name: 'Equipe' } },
+    {
+      ...adult,
+      kids: {
+        kind: 'parent',
+        sessionId: adult.regularSessionId ?? orderId,
+        authenticatedAt: 1796428800,
+      },
+    },
+  ]
+  for (const viewer of denied) {
+    session = viewer
+    const html = await renderPage(orderId)
+    expect(html).toContain('A assinatura é feita na conta do próprio adulto')
+    expect(html).not.toContain('Conferindo o seu pedido…')
+    expect(html).not.toContain('Preparar sua família')
+    expect(meReads).toBe(0)
+    expect(network).toEqual([])
+  }
+})

@@ -50,18 +50,24 @@ export default async function SubscribePage({
   const name = [user?.firstName ?? session.firstName, user?.lastName ?? session.lastName]
     .filter(Boolean)
     .join(' ')
+  const orderId = readOrderId(params.pedido)
+  const client = (
+    <SubscribeClient
+      viewerId={session.id}
+      initialPlan={readSubscribePlan(params.plano)}
+      initialOrderId={orderId}
+      initialPayer={{ ...EMPTY_PAYER, name, phone: user?.phone ?? '' }}
+    />
+  )
   return (
     <>
       {band}
       <PageBody>
-        <FamilySubscribeSetup viewerId={session.id}>
-          <SubscribeClient
-            viewerId={session.id}
-            initialPlan={readSubscribePlan(params.plano)}
-            initialOrderId={readOrderId(params.pedido)}
-            initialPayer={{ ...EMPTY_PAYER, name, phone: user?.phone ?? '' }}
-          />
-        </FamilySubscribeSetup>
+        {orderId ? (
+          client
+        ) : (
+          <FamilySubscribeSetup viewerId={session.id}>{client}</FamilySubscribeSetup>
+        )}
       </PageBody>
     </>
   )
