@@ -623,6 +623,39 @@ describe('aula por seções', () => {
       if (['new-server', 'other-viewer'].includes(variant)) expect(next().disabled).toBe(true)
     })
 
+  for (const changedRevision of [false, true])
+    test(`resposta pendente usa a leitura atual do progresso: revisão mudou ${changedRevision}`, () => {
+      const initial = progression()
+      const confirmed = progression(1)
+      let deliver: ((progress: SectionProgressView) => void) | undefined
+      function WaitingCheck() {
+        const context = useLessonPlayer()
+        // Hold the callback that was present when the real asynchronous check started.
+        deliver ??= context?.onSectionProgress
+        return (
+          <button type="button" onClick={() => deliver?.(confirmed)}>
+            Chegou a resposta pendente
+          </button>
+        )
+      }
+      const view = (sectionProgress: SectionProgressView) => (
+        <LessonPlayerProvider value={player}>
+          <LessonSections
+            lesson={{ ...lesson, sectionProgress }}
+            renderBlocks={() => <WaitingCheck />}
+          />
+        </LessonPlayerProvider>
+      )
+      const { rerender } = render(view(initial))
+      const fresh = progression()
+      if (changedRevision) fresh.revision = 'another-revision'
+      rerender(view(fresh))
+      const next = () => screen.getByRole('button', { name: 'Próxima parte' }) as HTMLButtonElement
+      expect(next().disabled).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Chegou a resposta pendente' }))
+      expect(next().disabled).toBe(changedRevision)
+    })
+
   test('no kids o índice mora no cabeçalho da parte, e "o que falta para concluir" sai de vez', () => {
     // A conta das pendências já aparecia em outros DOIS lugares: a barra do topo do kids
     // (que recebe as mesmas `requirements`) e o próprio índice, que marca a parte com
