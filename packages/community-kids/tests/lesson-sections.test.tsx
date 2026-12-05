@@ -13,6 +13,7 @@ import { useLessonDraftEditor } from '@sistemazero/member-shell/components/lesso
 import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
+  useLessonPlayer,
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonProgressBar } from '@sistemazero/member-shell/components/lesson-progress-bar'
 import {
@@ -580,6 +581,48 @@ describe('aula por seções', () => {
   // ⚠️ Os testes acima (e quase todo este arquivo) renderizam SEM a flag `kids`: eles
   // cobrem o layout do ADULTO, que mantém a barra. Os dois abaixo são o único lugar
   // que exercita o caminho do kids, onde a barra deixou de existir (13/09/2026).
+  for (const variant of [
+    'current',
+    'old-revision',
+    'other-sections',
+    'new-server',
+    'other-viewer',
+    'teacher',
+  ] as const)
+    test(`navegação usa o progresso confirmado imediatamente: ${variant}`, () => {
+      const initial = progression()
+      const confirmed = progression(1)
+      if (variant === 'old-revision') confirmed.revision = 'old'
+      if (variant === 'other-sections') confirmed.sections[1]!.id = 'elsewhere'
+      function Receive() {
+        const context = useLessonPlayer()
+        return (
+          <button type="button" onClick={() => context?.onSectionProgress?.(confirmed)}>
+            Receber confirmação
+          </button>
+        )
+      }
+      const view = (viewerId = player.viewerId, sectionProgress = initial) => (
+        <LessonPlayerProvider value={{ ...player, viewerId }}>
+          <LessonSections
+            lesson={{ ...lesson, sectionProgress }}
+            renderBlocks={() => <Receive />}
+            sectionControl={
+              variant === 'teacher' ? { openedIds: ['first'], currentId: 'first' } : undefined
+            }
+          />
+        </LessonPlayerProvider>
+      )
+      const { rerender } = render(view())
+      const next = () => screen.getByRole('button', { name: 'Próxima parte' }) as HTMLButtonElement
+      expect(next().disabled).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Receber confirmação' }))
+      expect(next().disabled).toBe(['old-revision', 'other-sections', 'teacher'].includes(variant))
+      if (variant === 'new-server') rerender(view(player.viewerId, progression()))
+      if (variant === 'other-viewer') rerender(view('another-child'))
+      if (['new-server', 'other-viewer'].includes(variant)) expect(next().disabled).toBe(true)
+    })
+
   test('no kids o índice mora no cabeçalho da parte, e "o que falta para concluir" sai de vez', () => {
     // A conta das pendências já aparecia em outros DOIS lugares: a barra do topo do kids
     // (que recebe as mesmas `requirements`) e o próprio índice, que marca a parte com
