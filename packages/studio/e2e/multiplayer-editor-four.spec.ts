@@ -660,11 +660,40 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
 }) => {
   test.setTimeout(600_000)
   await open(page)
+  // Diagnóstico registrado ANTES de qualquer prazo: o ciclo e a fase em andamento, a duração de
+  // cada fase e os últimos fatos públicos confirmados. A falha nunca lê o DOM depois do timeout.
+  const started = Date.now()
+  const phases: Record<string, number> = {}
+  const progress = { cycle: 0, phase: 'abrir', since: started, lastFacts: '' }
+  const enter = (phase: string) => {
+    const now = Date.now()
+    phases[progress.phase] = (phases[progress.phase] ?? 0) + now - progress.since
+    progress.phase = phase
+    progress.since = now
+  }
+  const report = (label: string) =>
+    console.log(
+      label,
+      JSON.stringify({
+        browser: test.info().project.name,
+        cycle: progress.cycle,
+        phase: progress.phase,
+        elapsedMs: Date.now() - started,
+        phaseMs: phases,
+        lastFacts: progress.lastFacts,
+      }),
+    )
+  page.on('close', () => report('ROOM_RESTART_PAGE_CLOSED'))
   for (let cycle = 1; cycle <= 100; cycle++) {
+    progress.cycle = cycle
     try {
+      enter('clicar-recomecar')
       await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
+      enter('esperar-jogando')
       await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
+      enter('contar-quadros')
       await expect(page.locator('iframe[data-player]')).toHaveCount(4)
+      enter('documentos-prontos')
       // Independent reads of mounted documents; all checks finish before the next reset.
       await Promise.all(
         [1, 2, 3, 4].map(async (slot) => {
@@ -674,7 +703,10 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
           expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
         }),
       )
-      expect(await facts(page)).toMatchObject({
+      enter('fatos-da-sala')
+      const current = await facts(page)
+      progress.lastFacts = JSON.stringify(current)
+      expect(current).toMatchObject({
         restarts: cycle,
         retiredByRoom: cycle * 4,
         active: 4,
@@ -682,12 +714,14 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
         instances: 5,
         sourceSaved: true,
       })
+      enter('entre-ciclos')
+      if (cycle % 10 === 0) report('ROOM_RESTART_PROGRESS')
     } catch (error) {
-      const state = await page.getByLabel('Dados públicos da prova').textContent()
-      console.error('ROOM_RESTART_FAILURE', JSON.stringify({ cycle, state }))
-      throw new Error(`Recomeço ${cycle}: ${String(error).slice(0, 240)}`)
+      report('ROOM_RESTART_FAILURE')
+      throw new Error(`Recomeço ${cycle} (${progress.phase}): ${String(error).slice(0, 240)}`)
     }
   }
+  report('ROOM_RESTART_DONE')
   const before = await author(page, 1)
   await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
   await page.keyboard.down('ArrowRight')
