@@ -19,7 +19,7 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
   FAM-93 atualiza a prova independente dos seis runtimes e dos30pares de conflito.
   CI global47505615964 e implantação concluídos em05/12; Auth, Members, Payments, Fiscal, Família, Kids e Admin no mesmo SHA, anteriores retirados.
   Lotes937af931d/4866cdc75/8b4d81d6e e fixtures872bca5d3 incorporados; correções74fcd94bc/3214aa7d7 publicadas.
-  Correções94–103 concluídas localmente nas0256/0257 e consumidores; nova publicação, CI completo e corte de emissão ainda pendentes.
+  Correções94–104 publicadas em3a4b4f2cb/b28ac7b2b; fechamento de tipos/fixtures e operação em nova composição. CI completo e corte de emissão ainda pendentes.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -141,7 +141,7 @@ Os dados detalhados, snapshots e limites estão em
 O [roteiro financeiro](implantacao-financeira.md) exige Payments antes do Fiscal e retirada do
 writer Fiscal antigo antes de iniciar o novo. As contagens lidas na staging eram0, sem claims,
 reservas, entregas ou outbox fiscal PENDING/DEAD; são fotografia pontual e precisam de nova
-conferência na janela de troca. Não houve parada/deploy por essas leituras.
+conferência na janela de troca. A barreira do Fiscal foi executada depois dessas leituras: processo antigo retirado e composição61c implantada, com evidências próprias; não repetir a parada sem nova mudança incompatível.
 
 A assinatura familiar permanece fechada por FAMILY_COMMERCE_ENABLED. Esta revisão não emitiu
 cobrança, devolução, nota fiscal, e-mail ou mensagem real, nem alterou produção. O teste externo
@@ -162,8 +162,24 @@ com o estado atual. O repasse entre frentes permanece em
 ## Novos lotes recebidos durante a revisão
 
 Os lotes até59ca96370 foram incorporados sem interromper a frente de implementação.
-[FAM-94–103](achados.md) registram correções e provas de continuidade/remoção
+[FAM-94–104](achados.md) registram correções e provas de continuidade/remoção
 privada das demos, interface, cotação e paginação avulsa. O corte de emissão
 continua fechado até a publicação coerente e a atestação explícita da origem.
 A existência do cron e o CAS real foram conferidos separadamente; a integração
 completa da nova fila em staging ainda precisa ser registrada após deployment.
+
+
+### Gates da composição posterior a61c
+
+3a4b4f2cb iniciou os gates completos; tipos apontaram opção Drizzle inválida e
+fixtures desatualizadas. Os quatro cenários SQL antigos reprovados eram
+expectativas da políticaV4: foram ajustados paraV5 com prova adicional do recibo
+privado, preservando os testes históricos. A prova negativa de JSON inválido
+aceita a recusa de qualquer um dos dois CHECKs pertinentes, sem relaxar os dados
+permitidos. Os quatro cenários foram repetidos em PG real:4/70.
+
+b28ac7b2b passou identidade/comunidade e operação nos tipos; a expansão dos
+contratos revelou fixtures adicionais e uma união de DTOs no BFF. A correção
+separa o parse dos dois protocolos, sem cast ou remoção da verificação de
+owner/demo/step/hash. BFF19/93 e HTTP da loja15/78 verdes. Ainda é necessária
+a aprovação completa da próxima composição e sua implantação efetiva.

@@ -409,7 +409,9 @@ test('the adult can consult and export its saved work after editing closes, with
   expect(screen.getByText(/prazo para editar terminou/).textContent).toContain(
     'somente para consulta',
   )
-  expect(screen.getByRole('button', { name: 'Baixar meu projeto' }).disabled).toBe(false)
+  expect(screen.getByRole('button', { name: 'Baixar meu projeto' }).hasAttribute('disabled')).toBe(
+    false,
+  )
   fireEvent.click(screen.getByRole('button', { name: '2. Jogar' }))
   expect(screen.queryByTestId('palco') === null).toBe(true)
   expect(calls.filter((call) => call.method === 'GET')).toHaveLength(0)

@@ -58,7 +58,7 @@ existente; supressão/exclusão de Messaging continua seguindo sua operação pr
 3. Confirmar a origem vazia. Antes da primeira implantação dessas demos, a
    staging 61c não possuía suas tabelas; a evidência está na revisão de 05/12.
 4. Executar em Members o script initialize-activity-demo-private.ts com os
-   argumentos de projeto, ambiente/id, APP_ENV, serviço/deployment/SHA de Members,
+   argumentos de projeto, ambiente/id, serviço/deployment/SHA de Members,
    serviço/deployment/SHA do Família, old-demo-writers=verified-stopped e hash
    da evidência. A comparação com o runtime ocorre ANTES da conexão SQL; o
    script recusa origem não vazia. Nunca chamar esse inicializador pelo usuário.
@@ -78,3 +78,7 @@ de prazo/guarda/concorrência e testes de interface com dublês explícitos. O C
 foi verificado no bucket privado real da staging e seu objeto sintético foi
 removido. A abertura comercial exige os demais aceites da proposta, incluindo
 conteúdo, responsáveis de operação e experiência em tablet físico.
+
+O Members não declara APP_ENV no contrato de configuração. O corte usa os
+identificadores reais de projeto/ambiente/serviço/deployment/SHA do Railway,
+sem criar uma variável paralela para imitar essa identidade.

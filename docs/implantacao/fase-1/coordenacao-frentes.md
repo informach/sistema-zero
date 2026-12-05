@@ -3082,3 +3082,19 @@ relançado por outra frente (attempt2) e a coordenação o cancelou antes de
 qualquer job deploy: ele não contém as cercas privadas nem as correções103.
 Não relançar59ca para implantação; qualificar a composição atual da revisão.
 Os novos envios de lotes continuam permitidos, conforme decisão da direção.
+
+
+### Fechamento de tipos/fixtures e entrada operacional
+
+Coordenação recebeu todos os manifestos e as revisões cruzadas; nenhum novo
+achado de regra foi confirmado na revisão estática adicional de continuidade,
+aviso e exclusão seletiva. Corrigidos DTO discriminado do BFF, expectativa DOM
+do botão de exportar e fixture HTTP paginada. Testes anteriores de remoção
+passam a exigirV5 e privateCleanup confirmado; recibos históricos mantidos.
+Os quatro cenários SQL reprovados passaram em nova execução local4/70.
+
+Leitura do runtime Members61c confirmou ausência de APP_ENV no contrato nativo.
+O inicializador passa a usar somente metadados reais Railway já conferidos,
+sem criar variável paralela. Negativas de contexto continuam antes doSQL2/18.
+A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
+executado e nenhuma variável foi alterada.

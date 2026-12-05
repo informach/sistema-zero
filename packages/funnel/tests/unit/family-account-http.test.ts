@@ -402,7 +402,7 @@ describe('porta da conta: biblioteca avulsa', () => {
     const library: Partial<Library> = {
       async offersForAccount(id, body) {
         seen.push(`offers:${id}:${JSON.stringify(body)}`)
-        return { includedInSubscription: true, items: [] }
+        return { includedInSubscription: true, items: [], hasMore: false, nextCursor: null }
       },
       async quoteForAccount(id, body) {
         seen.push(`quote:${id}:${JSON.stringify(body)}`)

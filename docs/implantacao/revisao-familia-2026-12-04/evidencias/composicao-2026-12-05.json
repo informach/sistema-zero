@@ -1,8 +1,8 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T12:49:22.347096+00:00",
-  "reviewHead": "59ca9637057edb3ae7425ce446828c6611c2edf5",
-  "receivedStagingHead": "59ca9637057edb3ae7425ce446828c6611c2edf5",
+  "capturedAt": "2026-12-05T13:07:13.085325+00:00",
+  "reviewHead": "b28ac7b2bcc846497c323e0a3c0d52fcb9806a3a",
+  "receivedStagingHead": "b28ac7b2bcc846497c323e0a3c0d52fcb9806a3a",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
   "local": [
     {
@@ -481,6 +481,27 @@
       "assertions": 10,
       "passed": true,
       "boundary": "real local Auth finalizer and detachment, synthetic signed peer receipts; not network peers"
+    },
+    {
+      "scope": "Root native Chromium family libraries with21own demos",
+      "command": "node tests/library-browser.mjs",
+      "passed": true,
+      "widths": [320, 390, 768, 1024, 1440],
+      "boundary": "real CSS/fonts/components, fixture HTTP; no real login or physical tablet; RED320 overflow then GREEN5widths"
+    },
+    {
+      "scope": "Root four previous PostgreSQL regression failures, V5+two applicable CHECKs",
+      "tests": 4,
+      "assertions": 70,
+      "passed": true,
+      "boundary": "local owned GUIDs, real repository; historical receipts unchanged"
+    },
+    {
+      "scope": "Root native operator context guards",
+      "tests": 2,
+      "assertions": 18,
+      "passed": true,
+      "boundary": "actual script refuses foreign runtime before invalid DATABASE_URL"
     }
   ],
   "ci": [
@@ -829,5 +850,5 @@
     "deploymentApproved": false
   },
   "lastExternalReceivedHead": "872bca5d3",
-  "pendingLocalCorrectionRange": "FAM-94..103; not yet committed; required CI and deployment pending"
+  "pendingLocalCorrectionRange": "CI DTO/fixture and native operator context corrections; required CI/deploy/cut pending"
 }

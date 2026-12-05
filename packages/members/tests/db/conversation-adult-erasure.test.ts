@@ -188,7 +188,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db.execute(sql`drop function members.qa_cross_subject_delete()`)
       time = Date.now()
       const receipt = await repository.purge(command, purpose())
-      expect(receipt.policy).toBe('members-adult-namespace-v4')
+      expect(receipt.policy).toBe('members-adult-namespace-v5')
+      expect(receipt.privateCleanup).toMatchObject({
+        state: 'confirmed',
+        operationId: receipt.operationId,
+        accountId: receipt.target.accountId,
+        objectCount: 0,
+      })
       expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
       expect(
         await db.select().from(teacherThreads).where(eq(teacherThreads.id, f.adultId)),

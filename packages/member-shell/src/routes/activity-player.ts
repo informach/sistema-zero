@@ -219,25 +219,31 @@ const storedProject = {
   ) {
     const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
     if (keyResult.status >= 400) return upstreamError(keyResult)
-    const key = demoPrivateId
-      ? DemoPrivatePermitSchema.safeParse(keyResult.body)
-      : KeySchema.safeParse(keyResult.body)
-    if (!key.success) return UNAVAILABLE()
-    if (
-      demoPrivateId &&
-      (!('permitId' in key.data) ||
+    let storageKey: string
+    let permit: z.infer<typeof DemoPrivatePermitSchema> | undefined
+    if (demoPrivateId) {
+      const key = DemoPrivatePermitSchema.safeParse(keyResult.body)
+      if (
+        !key.success ||
         key.data.demoId !== demoPrivateId ||
         key.data.stepId !== stepId ||
-        key.data.sha256 !== save.sha)
-    )
-      return UNAVAILABLE()
-    await storage.create(key.data.storageKey, save.bytes, PROJECT_CONTENT_TYPE)
+        key.data.sha256 !== save.sha
+      )
+        return UNAVAILABLE()
+      permit = key.data
+      storageKey = key.data.storageKey
+    } else {
+      const key = KeySchema.safeParse(keyResult.body)
+      if (!key.success) return UNAVAILABLE()
+      storageKey = key.data.storageKey
+    }
+    await storage.create(storageKey, save.bytes, PROJECT_CONTENT_TYPE)
     const commit = await send(`${base}/projects/${stepId}`, 'POST', {
       operationId: save.operationId,
       expectedRevision: save.expectedRevision,
       sha256: save.sha,
       bytes: save.bytes.byteLength,
-      ...(demoPrivateId ? { permit: key.data } : {}),
+      ...(permit ? { permit } : {}),
     })
     if (commit.status >= 400) return upstreamError(commit)
     const parsed = CommitSchema.safeParse(commit.body)

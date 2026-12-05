@@ -85,7 +85,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       state: 'review_required',
       reason: 'unresolved_data',
     })
-    expect(receipt.policy).toBe('members-adult-namespace-v4')
+    expect(receipt.policy).toBe('members-adult-namespace-v5')
+    expect(receipt.privateCleanup).toMatchObject({
+      state: 'confirmed',
+      operationId: receipt.operationId,
+      accountId: receipt.target.accountId,
+      objectCount: 0,
+    })
     expect(receipt.retained.learning_creations).toBe(1)
     expect(receipt.retained.creation_subject_generations).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
