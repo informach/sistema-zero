@@ -24,6 +24,11 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Gerar incremento pelo script oficial, sem conexão com ambientes
         run: bun run --cwd packages/members db:generate --name school_storage_origin
+      - name: Criar scaffold oficial da cerca física quando ainda não existe
+        run: |
+          if test -f packages/members/src/infrastructure/persistence/drizzle/creation-profile-origin.schema.ts && ! node --input-type=module -e "import fs from 'node:fs'; const journal=JSON.parse(fs.readFileSync('packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json','utf8')); process.exit(journal.entries.some(entry=>entry.tag.endsWith('_school_legacy_creation_fence')) ? 0 : 1)"; then
+            bun run --cwd packages/members db:generate --custom --name school_legacy_creation_fence
+          fi
       - name: Registrar origem e delta
         run: |
           mkdir -p .cache/escola-proveniencia

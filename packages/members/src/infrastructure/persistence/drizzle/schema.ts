@@ -7655,4 +7655,5 @@ export const creatorJourneyAdultSyncs = members.table(
   ],
 )
 
+export { creationProfileOrigins } from './creation-profile-origin.schema'
 export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'
