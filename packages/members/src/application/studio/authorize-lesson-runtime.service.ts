@@ -1,4 +1,8 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import {
+  type SchoolLearningScopeRequest,
+  SchoolLearningScopeRequestSchema,
+} from '@sistemazero/core/learning-identity'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { StudioProjectCurationSchema } from '@sistemazero/core/studio/project-capabilities'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
@@ -29,6 +33,7 @@ export class AuthorizeLessonRuntimeService {
       privileged: boolean
       readOnly: boolean
       audience?: 'kids' | 'adult'
+      school?: SchoolLearningScopeRequest
     },
     context: { lessonId: string; blockId: string },
     request: StudioLessonRuntimeRequest,
@@ -76,7 +81,14 @@ export class AuthorizeLessonRuntimeService {
     const issuedAt = this.clock()
     return StudioLessonRuntimeDecisionSchema.parse({
       version: 1,
-      actor: { userId: actor.userId, accountId: actor.accountId },
+      actor:
+        actor.accountId === null
+          ? {
+              userId: actor.userId,
+              accountId: null,
+              school: SchoolLearningScopeRequestSchema.parse(actor.school),
+            }
+          : { userId: actor.userId, accountId: actor.accountId },
       context: { kind: 'lesson', ...context, baselineId: baseline.id },
       projectId: project.id,
       revision: request.revision,

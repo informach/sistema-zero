@@ -124,7 +124,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts tests/hub-access.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts src/studio/runtime-school-actor.test.ts tests/hub-access.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |
@@ -133,6 +133,7 @@ jobs:
           bun test tests/unit/profile-scoped-access.test.ts
           bun test tests/unit/family-profile-allocations.test.ts
           bun test tests/unit/school-learning-context.test.ts
+          bun test tests/unit/school-learning-execution-request.test.ts
           bun test tests/unit/profile-hub-access.test.ts
       - name: Permissões e publicação do Hub
         working-directory: packages/hub

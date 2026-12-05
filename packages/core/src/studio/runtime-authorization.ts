@@ -25,10 +25,29 @@ export const StudioLessonRuntimeRequestSchema = z.strictObject({
 })
 export type StudioLessonRuntimeRequest = z.infer<typeof StudioLessonRuntimeRequestSchema>
 
+export const StudioLessonRuntimeActorSchema = z.union([
+  z.strictObject({ userId: z.uuid(), accountId: z.uuid() }),
+  z
+    .strictObject({
+      userId: z.uuid(),
+      accountId: z.null(),
+      school: z.strictObject({
+        purpose: z.literal('school_learning_scope_v1'),
+        profileId: z.uuid(),
+        institutionId: z.uuid(),
+        sessionId: z.uuid(),
+      }),
+    })
+    .refine(
+      (actor) => actor.userId === actor.school.profileId,
+      'A sessão escolar pertence a outro perfil.',
+    ),
+])
+
 /** A short-lived UI decision, NOT a bearer credential. Servers must authorize every operation. */
 export const StudioLessonRuntimeDecisionSchema = z.strictObject({
   version: z.literal(1),
-  actor: z.strictObject({ userId: z.uuid(), accountId: z.uuid() }),
+  actor: StudioLessonRuntimeActorSchema,
   context: z.strictObject({
     kind: z.literal('lesson'),
     lessonId: z.uuid(),

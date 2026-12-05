@@ -2,6 +2,7 @@ import { ForbiddenError } from '@sistemazero/core/http'
 import { eq, sql } from 'drizzle-orm'
 import type { LearningOwner } from '../../../domain/ports/learning-repository.port'
 import type { Database } from './db'
+import { lockInstitutionalSubjectOn } from './institutional-subject-origin'
 import { accountDeletionFences } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -12,6 +13,10 @@ export async function lockLearningOwner(
   owner: Pick<LearningOwner, 'userId' | 'accountId'>,
   options: { allowDeleted?: boolean } = {},
 ): Promise<void> {
+  if (owner.accountId === null) {
+    await lockInstitutionalSubjectOn(tx, owner.userId)
+    return
+  }
   // Covers a profile created after the deletion job enumerated the account's children.
   if (owner.accountId !== null)
     await tx.execute(

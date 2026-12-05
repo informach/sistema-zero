@@ -6,6 +6,7 @@ import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
   type AccountSessionLearningStorageContext as LearningStorageContext,
   AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
+  type LearningStorageContext as NativeLearningStorageContext,
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
@@ -35,13 +36,16 @@ export interface LearningExecutionActor {
 }
 
 export interface AuthorizedLearningLesson {
-  context: LearningStorageContext
+  context: NativeLearningStorageContext
   lesson: LessonWithContent
   course: Course
   privileged: boolean
   /** Existing enrollment reference only; a positive grant is never a fictional enrollment. */
   commerceAccessSource: CommerceAccessSource | null
   assertCurrent(): number
+}
+export type AuthorizedAccountLearningLesson = Omit<AuthorizedLearningLesson, 'context'> & {
+  context: LearningStorageContext
 }
 
 /** Commercial authority and storage provenance remain separate even when A paid and B authorized. */
@@ -66,7 +70,7 @@ export class LearningLessonAuthorization {
     lessonInput: string,
     action: AccessAction = 'read',
     expectedCourseSlug?: string,
-  ): Promise<AuthorizedLearningLesson> {
+  ): Promise<AuthorizedAccountLearningLesson> {
     const actor = {
         ...actorInput,
         userId: IdentityUuidSchema.parse(actorInput.userId),

@@ -7,6 +7,8 @@ import {
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
+import { CreationHistoryUnavailableError } from '../../src/domain/creations/creation-history'
+import { CreationSubjectGenerationConflictError } from '../../src/domain/creations/creation-subject-generation.errors'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { SchoolLearningContext } from '../../src/domain/learning/school-learning-context'
@@ -24,9 +26,11 @@ import {
   withLearningStorageRead,
   withLearningStorageWrite,
 } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { assertLessonCreationSource } from '../../src/infrastructure/persistence/drizzle/lesson-creation-sql-context'
 import {
   canonicalLearnerProfiles,
   courses,
+  creationInventoryFloors,
   learningLessonSubjects,
   learningMoldaObjects,
   learningSavedCourses,
@@ -252,9 +256,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       }).success,
     ).toBe(false)
   })
-  test('a sessão escolar escreve na mesma geração, com FK institucional efetiva e sem conta fictícia', async () => {
-    const value = identity(),
-      clock = () => new Date(base)
+  async function schoolCreation(value: ReturnType<typeof identity>) {
+    const clock = () => new Date(base)
     const request = {
       purpose: 'school_learning_scope_v1' as const,
       profileId: value.profileId,
@@ -281,7 +284,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       request,
       clock,
     )
-    const context = LearningCreationContext.captureSchool(school, clock)
+    return LearningCreationContext.captureSchool(school, clock)
+  }
+  test('a sessão escolar escreve na mesma geração, com FK institucional efetiva e sem conta fictícia', async () => {
+    const value = identity(),
+      clock = () => new Date(base)
+    const context = await schoolCreation(value)
     expect(context.originSourceKind).toBe('school_learning_scope_v1')
     expect(context.financialOrigin.accountId).toBeNull()
     await withLearningStorageWrite(
@@ -290,6 +298,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       clock,
       async (tx, _identity, _at, budget) => {
         await qualifyCreationSubjectGeneration(tx, context, true, budget)
+        await assertLessonCreationSource(tx, budget, true, context)
         const generation = await readCreationSubjectGenerationOn(tx, value, budget)
         expect(generation?.origin).toBeNull()
         expect(generation?.birth).toBe(birth)
@@ -359,5 +368,33 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
     const receipt = await retire.confirm(retried, new Date(maintenanceAt))
     expect(receipt.subject).toEqual(value)
     expect(await retire.confirm(retried, new Date(maintenanceAt))).toEqual(receipt)
+  })
+  test('origem escolar nova não promove a fonte global nem adota arquivos da via antiga', async () => {
+    const value = identity(),
+      context = await schoolCreation(value),
+      clock = () => new Date(base)
+    await db().insert(creationInventoryFloors).values({
+      userId: value.profileId,
+      accountId: randomUUID(),
+      audience: 'kids',
+      tool: 'studio',
+      requiredVersion: 1,
+    })
+    expect(
+      await failure(
+        withLearningStorageWrite(db(), context.storage, clock, async (tx, _id, _at, budget) => {
+          await qualifyCreationSubjectGeneration(tx, context, true, budget)
+        }),
+      ),
+    ).toBeInstanceOf(CreationSubjectGenerationConflictError)
+    expect(
+      await db()
+        .select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, value.profileId)),
+    ).toEqual([])
+    expect(
+      await failure(db().transaction((tx) => assertLessonCreationSource(tx, async () => {}, true))),
+    ).toBeInstanceOf(CreationHistoryUnavailableError)
   })
 })

@@ -45,6 +45,7 @@ import {
 } from '../get-lesson/lesson-detail-projection'
 import { assertLessonUnlockedFromState, usesSequentialLock } from '../lesson-locking/lesson-locking'
 import { toCourseProgressView, toGamificationDeltaView } from '../mappers/views'
+import type { SchoolLessonAuthorization } from '../school-access/school-lesson-authorization'
 import { AuthorizeLessonRuntimeService } from '../studio/authorize-lesson-runtime.service'
 import type { SubmitStudioProjectOptions } from '../submit-studio-project/submit-studio-project.service'
 import type { LearnerActivityService } from './learner-activity.service'
@@ -56,9 +57,10 @@ import type { LearnerSectionProgressionService } from './learner-section-progres
 import type { LearnerStudioBindingService } from './learner-studio-binding.service'
 import type { LearnerSubmissionInput, LearnerSubmissionService } from './learner-submission.service'
 import type {
-  LearningExecutionRequest,
+  NativeLearningExecutionRequest as LearningExecutionRequest,
   LearningLessonExecutionAuthorization,
 } from './learning-execution-request'
+import { isSchoolLearningExecutionRequest } from './learning-execution-request'
 import type {
   AuthorizedLearningLesson,
   LearningLessonAuthorization,
@@ -73,6 +75,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   constructor(
     private readonly deps: {
       authorization: Pick<LearningLessonAuthorization, 'lesson'>
+      schoolAuthorization?: Pick<SchoolLessonAuthorization, 'lesson'>
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -539,13 +542,25 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     action: 'read' | 'continue' | 'execute' = 'read',
     expectedCourseSlug?: string,
   ) {
-    const scope = await this.deps.authorization.lesson(
-      request.actor,
-      request.storage,
-      lessonId,
-      action,
-      expectedCourseSlug,
-    )
+    let scope: AuthorizedLearningLesson
+    if (isSchoolLearningExecutionRequest(request)) {
+      if (!this.deps.schoolAuthorization)
+        throw new ForbiddenError('A execução escolar está indisponível.')
+      scope = await this.deps.schoolAuthorization.lesson(
+        request,
+        lessonId,
+        action,
+        expectedCourseSlug,
+      )
+    } else {
+      scope = await this.deps.authorization.lesson(
+        request.actor,
+        request.storage,
+        lessonId,
+        action,
+        expectedCourseSlug,
+      )
+    }
     if (!scope.privileged && usesSequentialLock(scope.course)) {
       const progress = await this.deps.progress.read(scope.context, scope.course.id)
       assertLessonUnlockedFromState(

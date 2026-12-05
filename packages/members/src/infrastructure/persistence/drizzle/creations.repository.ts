@@ -682,7 +682,13 @@ class CreationSqlStore implements CreationsRepository {
         scope.clock,
         async (tx, identity, originalBudget) => {
           const budget = this.currentBudget(originalBudget)
-          if (this.lessonOrigin()) await assertLessonCreationSource(tx, budget)
+          if (
+            scope.canonical &&
+            (this.lessonOrigin() ||
+              (scope.qualified.identity.kind === 'learner_profile' &&
+                scope.qualified.identity.creatorAccountSnapshotId === null))
+          )
+            await assertLessonCreationSource(tx, budget, false, scope.qualified)
           if (scope.canonical)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
           await budget()
@@ -706,7 +712,13 @@ class CreationSqlStore implements CreationsRepository {
         scope.clock,
         async (tx, identity, originalBudget) => {
           const budget = this.currentBudget(originalBudget)
-          if (this.lessonOrigin()) await assertLessonCreationSource(tx, budget)
+          if (
+            scope.canonical &&
+            (this.lessonOrigin() ||
+              (scope.qualified.identity.kind === 'learner_profile' &&
+                scope.qualified.identity.creatorAccountSnapshotId === null))
+          )
+            await assertLessonCreationSource(tx, budget, false, scope.qualified)
           if (scope.canonical)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
           await budget()
@@ -740,6 +752,12 @@ class CreationSqlStore implements CreationsRepository {
             await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
           const lesson = this.lessonOrigin()
           if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
+          else if (
+            scope.canonical &&
+            scope.qualified.identity.kind === 'learner_profile' &&
+            scope.qualified.identity.creatorAccountSnapshotId === null
+          )
+            await assertLessonCreationSource(tx, budget, true, scope.qualified)
           await budget()
           await this.provenance(tx, identity)
           const result = await work(tx, budget)

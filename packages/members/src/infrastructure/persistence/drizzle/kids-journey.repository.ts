@@ -687,7 +687,7 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
     const parsedOwner = OwnerSchema.parse(input.owner)
     const owner = {
       userId: parsedOwner.userId.toLowerCase(),
-      accountId: parsedOwner.accountId.toLowerCase(),
+      accountId: parsedOwner.accountId === null ? null : parsedOwner.accountId.toLowerCase(),
     }
     return this.db.transaction(async (tx) => {
       let deleted = false

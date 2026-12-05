@@ -1,6 +1,10 @@
-import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, eq, isNull } from 'drizzle-orm'
+import {
+  InstitutionalLearnerStorageIdentitySchema,
+  type LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
+import { and, eq, isNull, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
 import { canonicalLearnerProfiles } from './schema'
 
@@ -43,4 +47,34 @@ export async function institutionalProfileOriginOn(
     )
   if (!row?.hash) throw new LearningConflictError()
   return { institutionOriginSha256: row.hash }
+}
+
+/** Data lock only; the calling domain retains current session, license and purpose authority. */
+export async function lockInstitutionalSubjectOn(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  profileId: string,
+) {
+  const [row] = await tx
+    .select({
+      creator: canonicalLearnerProfiles.creatorAccountSnapshotId,
+      institutionId: canonicalLearnerProfiles.originInstitutionId,
+      registrationId: canonicalLearnerProfiles.originRegistrationId,
+      birth: sql<
+        string | null
+      >`to_char(${canonicalLearnerProfiles.originAuthCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+    })
+    .from(canonicalLearnerProfiles)
+    .where(eq(canonicalLearnerProfiles.profileId, profileId))
+  if (!row || row.creator !== null || !row.birth) throw new LearningConflictError()
+  const identity = InstitutionalLearnerStorageIdentitySchema.parse({
+    kind: 'learner_profile',
+    profileId,
+    creatorAccountSnapshotId: null,
+    provenance: {
+      kind: 'institution',
+      institutionId: row.institutionId,
+      registrationId: row.registrationId,
+    },
+  })
+  await lockExistingCanonicalLearnerProfile(tx, { ...identity, authCreatedAtUTC6: row.birth })
 }

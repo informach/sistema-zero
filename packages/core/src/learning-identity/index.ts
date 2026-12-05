@@ -97,6 +97,7 @@ export const SchoolLearningStorageContextSchema = z
     executionWindow: LearningExecutionWindowSchema.optional(),
   })
   .readonly()
+export type SchoolLearningStorageContext = z.infer<typeof SchoolLearningStorageContextSchema>
 export const LearningStorageContextSchema = z
   .union([AccountSessionLearningStorageContextSchema, SchoolLearningStorageContextSchema])
   .readonly()

@@ -8,7 +8,10 @@ import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
-import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
+import {
+  hasLegacyInstitutionalCreationHistoryOn,
+  hasUnanchoredSubjectHistoryOn,
+} from './unanchored-subject-history'
 
 /** Chamar depois de conta/perfil/quota em escrita; leitura não cria/adota âncoras ou perfis. */
 export async function qualifyCreationSubjectGeneration(
@@ -27,6 +30,12 @@ export async function qualifyCreationSubjectGeneration(
       context.assertCurrent()
     }
   const row = await readCreationSubjectGenerationOn(tx, identity, beforeSql)
+  if (
+    identity.kind === 'learner_profile' &&
+    identity.creatorAccountSnapshotId === null &&
+    (await hasLegacyInstitutionalCreationHistoryOn(tx, identity.profileId, beforeSql))
+  )
+    throw new CreationSubjectGenerationConflictError()
   const fingerprint =
     identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null
       ? institutionalProfileProvenance(identity, birth).institutionOriginSha256

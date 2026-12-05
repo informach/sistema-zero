@@ -100,3 +100,20 @@ ausente somente com FK para a origem institucional original. As coordenadas dos 
 de ser confundidas com o principal que autentica a operação: atores HTTP legados mantêm conta
 concreta. NULL em comparação de proveniência é um valor exato, nunca um curinga financeiro.
 Não alterar os carimbos, conteúdos ou metadados das migrations anteriores.
+
+A 0268 foi gerada no runner47525670174, base `9392f3b03`, e copiada literalmente após a revisão
+do SQL, journal anterior e cadeia de snapshots. A origem institucional ancora os registros de
+Jornada/gamificação/domínio por FK; contas adultas continuam concretas. Ainda precisa da prova
+SQL desta revisão, dos consumidores e do percurso HTTP completo.
+
+Decisão de implementação para concluir o escopo escolar: um perfil de origem institucional sem
+criador de conta nasce no armazenamento canônico. Não há fonte V1 dele a promover. O legado de
+outros sujeitos conserva seu corte global próprio. A verificação exige o contexto nominal Auth,
+a âncora de geração e ausência de arquivos/metadados V1 desse perfil; histórico misturado é
+recusado, sem cópia automática ou adoção pelo responsável atual. O estado global frozen também
+fecha essa origem. Essa política tem prova SQL própria; não habilitar dois gravadores por perfil.
+
+Em conexão: principal HTTP do crachá separado da conta (accountId nulo real), revalidação da mesma
+sessão/matrícula/revisão entre efeitos, autorização comercial pela vaga da escola e uso dos
+mesmos gravadores pedagógicos. A decisão de runtime representa a sessão escolar explicitamente,
+sem sintetizar conta parental. Não abrir os endpoints antes da composição e do aceite completo.
