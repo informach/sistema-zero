@@ -1,0 +1,252 @@
+/** Local, transient Turtle Frame/Worker commands. Never a room-admission or project format. */
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
+import type { StudioExecutionIdentity } from '../../types'
+import { readPythonExecutionIdentity, samePythonExecutionIdentity } from '../frameProtocol'
+import { readTurtleNativeAppearance, TURTLE_NATIVE_MODEL_LIMITS } from '../turtle/nativeAppearance'
+
+export const TURTLE_NATIVE_PROTOCOL = 1
+// The source is already a bounded, validated JSON model. Escaping it for the envelope
+// doubles quotes/backslashes at most; the remainder holds identity and bounded scalar fields.
+export const TURTLE_NATIVE_WIRE_CHARS = TURTLE_NATIVE_MODEL_LIMITS.chars * 2 + 4096
+const parse = JSON.parse
+const stringify = JSON.stringify
+const descriptors = Object.getOwnPropertyDescriptors
+const ownKeys = Reflect.ownKeys
+const freeze = Object.freeze
+const setPrototype = Object.setPrototypeOf
+const fields = Object.keys
+const own = Object.hasOwn
+const identityFields = [
+  'projectId',
+  'revision',
+  'runtimeManifestSha256',
+  'instanceId',
+  'runId',
+  'writerEpoch',
+]
+
+export type TurtleNativeCommand =
+  | { readonly op: 'capture'; readonly source: string }
+  | {
+      readonly op: 'bind-player'
+      readonly token: string
+      readonly player: number
+      readonly entityId: number
+      readonly generation: number
+      readonly definitionId: string
+    }
+  | { readonly op: 'use-controls' | 'follow-player' | 'release'; readonly token: string }
+export interface TurtleNativeRequest {
+  readonly type: 'turtle-native-request'
+  readonly version: 1
+  readonly identity: StudioExecutionIdentity
+  readonly sequence: number
+  readonly command: TurtleNativeCommand
+}
+export type TurtleNativeResult =
+  | { readonly ok: true; readonly token: string | null }
+  | { readonly ok: false; readonly reason: 'invalid' | 'unavailable' }
+export interface TurtleNativeReply {
+  readonly type: 'turtle-native-result'
+  readonly version: 1
+  readonly identity: StudioExecutionIdentity
+  readonly sequence: number
+  readonly result: TurtleNativeResult
+}
+export class TurtleNativeProtocolError extends Error {
+  constructor() {
+    super('A referência desta tartaruga não corresponde à execução atual.')
+    this.name = 'TurtleNativeProtocolError'
+  }
+}
+function fail(): never {
+  throw new TurtleNativeProtocolError()
+}
+function seal<T extends object>(value: T): Readonly<T> {
+  setPrototype(value, null)
+  return freeze(value)
+}
+function record(value: unknown, expected: readonly string[]): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail()
+  const keys = fields(value)
+  if (keys.length !== expected.length || keys.some((key) => !expected.includes(key))) fail()
+  return value as Record<string, unknown>
+}
+function integer(value: unknown, max = Number.MAX_SAFE_INTEGER) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 1 || value > max) fail()
+  return value
+}
+function token(value: unknown) {
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(value)) fail()
+  return value
+}
+function definition(value: unknown) {
+  if (typeof value !== 'string' || !value.length || value.length > 128) fail()
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index)
+    if (code < 32 || code === 127) fail()
+  }
+  return value
+}
+function tagged(value: unknown, tag: string) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !own(value, tag)) fail()
+  return value as Record<string, unknown>
+}
+function command(value: unknown): TurtleNativeCommand {
+  // Input here came only from JSON.parse, never an author object or accessor.
+  const head = tagged(value, 'op')
+  if (head.op === 'capture') {
+    const data = record(head, ['op', 'source'])
+    if (typeof data.source !== 'string') fail()
+    try {
+      readTurtleNativeAppearance(data.source)
+    } catch {
+      fail()
+    }
+    return seal({ op: 'capture', source: data.source })
+  }
+  if (head.op === 'bind-player') {
+    const data = record(head, ['op', 'token', 'player', 'entityId', 'generation', 'definitionId'])
+    return seal({
+      op: 'bind-player',
+      token: token(data.token),
+      player: integer(data.player, MULTIPLAYER_LIMITS_V1.playersPerRoom),
+      entityId: integer(data.entityId),
+      generation: integer(data.generation),
+      definitionId: definition(data.definitionId),
+    })
+  }
+  if (head.op === 'use-controls' || head.op === 'follow-player' || head.op === 'release') {
+    const data = record(head, ['op', 'token'])
+    return seal({ op: head.op, token: token(data.token) })
+  }
+  return fail()
+}
+function envelope(
+  raw: unknown,
+  expectedIdentity: StudioExecutionIdentity,
+  type: string,
+  payload: string,
+) {
+  if (typeof raw !== 'string' || raw.length > TURTLE_NATIVE_WIRE_CHARS) fail()
+  let parsed: unknown
+  try {
+    parsed = parse(raw)
+  } catch {
+    fail()
+  }
+  const data = record(parsed, ['type', 'version', 'identity', 'sequence', payload])
+  if (data.type !== type || data.version !== TURTLE_NATIVE_PROTOCOL) fail()
+  const source = record(data.identity, identityFields)
+  const identity = readPythonExecutionIdentity(source)
+  if (!identity || !samePythonExecutionIdentity(identity, expectedIdentity)) fail()
+  return { data, identity: seal(identity), sequence: integer(data.sequence, 2 ** 31 - 1) }
+}
+/** The owner separately admits the physical port and enforces request order and deadlines. */
+export function readTurtleNativeRequest(
+  raw: unknown,
+  expectedIdentity: StudioExecutionIdentity,
+): TurtleNativeRequest {
+  const { data, identity, sequence } = envelope(
+    raw,
+    expectedIdentity,
+    'turtle-native-request',
+    'command',
+  )
+  return seal({
+    type: 'turtle-native-request',
+    version: TURTLE_NATIVE_PROTOCOL,
+    identity,
+    sequence,
+    command: command(data.command),
+  })
+}
+export function readTurtleNativeReply(
+  raw: unknown,
+  expectedIdentity: StudioExecutionIdentity,
+): TurtleNativeReply {
+  const { data, identity, sequence } = envelope(
+    raw,
+    expectedIdentity,
+    'turtle-native-result',
+    'result',
+  )
+  const result = data.result
+  const head = tagged(result, 'ok')
+  if (head.ok === true) {
+    const body = record(head, ['ok', 'token'])
+    return seal({
+      type: 'turtle-native-result',
+      version: TURTLE_NATIVE_PROTOCOL,
+      identity,
+      sequence,
+      result: seal({ ok: true, token: body.token === null ? null : token(body.token) }),
+    })
+  }
+  if (head.ok === false) {
+    const body = record(head, ['ok', 'reason'])
+    if (body.reason !== 'invalid' && body.reason !== 'unavailable') fail()
+    return seal({
+      type: 'turtle-native-result',
+      version: TURTLE_NATIVE_PROTOCOL,
+      identity,
+      sequence,
+      result: seal({ ok: false, reason: body.reason }),
+    })
+  }
+  return fail()
+}
+
+/** Snapshot owner data without invoking a serializer, getter or inherited then hook. */
+function ownerData(raw: unknown, expected: readonly string[]) {
+  const data = record(raw, expected)
+  if (ownKeys(data).length !== expected.length) fail()
+  const properties = descriptors(data)
+  const result: Record<string, unknown> = Object.create(null)
+  for (const key of expected) {
+    const descriptor = properties[key]
+    if (!descriptor?.enumerable || !('value' in descriptor)) fail()
+    result[key] = descriptor.value
+  }
+  return result
+}
+export function captureTurtleNativeIdentity(raw: StudioExecutionIdentity): StudioExecutionIdentity {
+  const identity = readPythonExecutionIdentity(ownerData(raw, identityFields))
+  if (!identity) fail()
+  return seal(identity)
+}
+/** Only primitive fields and records returned by the strict reader reach JSON.stringify. */
+export function writeTurtleNativeRequest(
+  rawCommand: string,
+  identity: StudioExecutionIdentity,
+  sequence: number,
+): string {
+  const owned = captureTurtleNativeIdentity(identity)
+  const header = stringify(owned)
+  const raw = `{"type":"turtle-native-request","version":1,"identity":${header},"sequence":${integer(sequence, 2 ** 31 - 1)},"command":${rawCommand}}`
+  return stringify(readTurtleNativeRequest(raw, owned))
+}
+export function writeTurtleNativeReply(
+  rawResult: TurtleNativeResult,
+  identity: StudioExecutionIdentity,
+  sequence: number,
+): string {
+  const owned = captureTurtleNativeIdentity(identity)
+  const tag = Object.getOwnPropertyDescriptor(rawResult, 'ok')
+  if (!tag || !('value' in tag)) fail()
+  const data = ownerData(rawResult, tag.value === true ? ['ok', 'token'] : ['ok', 'reason'])
+  return stringify(
+    readTurtleNativeReply(
+      stringify(
+        seal({
+          type: 'turtle-native-result',
+          version: TURTLE_NATIVE_PROTOCOL,
+          identity: owned,
+          sequence,
+          result: seal(data),
+        }),
+      ),
+      owned,
+    ),
+  )
+}
