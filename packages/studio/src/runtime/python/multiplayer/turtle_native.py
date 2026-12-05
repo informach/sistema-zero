@@ -48,38 +48,22 @@ class TurtleNativeReferences:
     Item lists describe the existing source renderer items. Their adoption belongs to its owner.
     """
     def __init__(self, module, screen, *, coordinate_limit, binding_limit):
-        if (type(coordinate_limit) not in (int, float) or
-                not 0 < coordinate_limit <= (1 << 53) - 1):
-            raise ValueError(_POSE)
-        if type(binding_limit) is not int or binding_limit <= 0:
-            raise ValueError('O motor não forneceu o limite das suas referências.')
-        self._binding_limit = binding_limit
-        self._claimed = {}
-        self._raw = module.RawTurtle
-        self._image = module._TurtleImage
-        self._vector = module.Vec2D
-        self._new_vector = tuple.__new__
-        self._vector_item = tuple.__getitem__
-        self._vector_size = tuple.__len__
-        self._object_storage = _storage_descriptor(self._raw)
-        self._screen_storage = _storage_descriptor(module.TurtleScreen)
-        self._image_storage = _storage_descriptor(self._image)
-        self._shape = module.Shape
-        self._shape_storage = _storage_descriptor(self._shape)
-        self._browser_image = module.BrowserImage
-        self._browser_image_storage = _storage_descriptor(self._browser_image)
-        self._polygon = module._native_shape_polygon
-        self._polygon_pose = module._native_shape_pose
-        self._shape_color = module._native_shape_color
-        self._graphics_error = module.TurtleGraphicsError
-        provided_backend = sys.modules[module.TurtleScreenBase.__module__]
-        self._color = provided_backend.color
-        self._max_source_points = provided_backend.LIMITS['points']
-        self._max_source_parts = provided_backend.LIMITS['operations']
-        if not issubclass(type(screen), module.TurtleScreen):
+        engine = TurtleNativeEngine(module, coordinate_limit=coordinate_limit, binding_limit=binding_limit)
+        self._initialize(engine._definition, screen)
+
+    @classmethod
+    def _from_engine(cls, definition, screen):
+        result = object.__new__(cls)
+        result._initialize(definition, screen)
+        return result
+
+    def _initialize(self, definition, screen):
+        for key, value in definition:
+            object.__setattr__(self, key, value)
+        if not issubclass(type(screen), self._screen_class):
             raise TypeError(_INVALID)
+        self._claimed = {}
         self._screen = _weak_reference(screen)
-        self._limit = coordinate_limit
         self._closed = False
 
     def revoke(self):
@@ -340,3 +324,49 @@ class TurtleNativeReferences:
             self._vector, ((qw * qw - qz * qz) / norm, 2 * qz * qw / norm))
         data['_position'] = position
         data['_orient'] = orientation
+
+
+class TurtleNativeEngine:
+    """Capture the installed engine before author code, without creating a screen.
+
+    A real screen can appear later in the program. Each references() call owns an independent
+    claim lifetime, while its classes/helpers remain the ones captured by the execution owner.
+    This snapshot is not room admission and never resolves an object by an author's id field.
+    """
+    def __init__(self, module, *, coordinate_limit, binding_limit):
+        if (type(coordinate_limit) not in (int, float) or
+                not 0 < coordinate_limit <= (1 << 53) - 1):
+            raise ValueError(_POSE)
+        if type(binding_limit) is not int or binding_limit <= 0:
+            raise ValueError('O motor não forneceu o limite das suas referências.')
+        self._binding_limit = binding_limit
+        self._raw = module.RawTurtle
+        self._image = module._TurtleImage
+        self._vector = module.Vec2D
+        self._new_vector = tuple.__new__
+        self._vector_item = tuple.__getitem__
+        self._vector_size = tuple.__len__
+        self._object_storage = _storage_descriptor(self._raw)
+        self._screen_storage = _storage_descriptor(module.TurtleScreen)
+        self._image_storage = _storage_descriptor(self._image)
+        self._shape = module.Shape
+        self._shape_storage = _storage_descriptor(self._shape)
+        self._browser_image = module.BrowserImage
+        self._browser_image_storage = _storage_descriptor(self._browser_image)
+        self._polygon = module._native_shape_polygon
+        self._polygon_pose = module._native_shape_pose
+        self._shape_color = module._native_shape_color
+        self._graphics_error = module.TurtleGraphicsError
+        provided_backend = sys.modules[module.TurtleScreenBase.__module__]
+        self._color = provided_backend.color
+        self._max_source_points = provided_backend.LIMITS['points']
+        self._max_source_parts = provided_backend.LIMITS['operations']
+        self._screen_class = module.TurtleScreen
+        self._limit = coordinate_limit
+        # Capture the constructor now as well; later writes to the learner module cannot
+        # replace the owner factory. The tuple only contains the owner's private definitions.
+        self._definition = tuple(vars(self).items())
+        self._new_references = TurtleNativeReferences._from_engine
+
+    def references(self, screen):
+        return self._new_references(self._definition, screen)
