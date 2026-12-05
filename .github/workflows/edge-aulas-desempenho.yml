@@ -72,17 +72,25 @@ jobs:
           Copy-Item -LiteralPath '../member-shell/src/components/ebook/book-3d.tsx' -Destination $candidate
           Copy-Item -LiteralPath '../member-shell/src/components/ebook/ebook-book.impl.tsx' -Destination $candidate
           $sample = 0
+          $outcomes = @()
           foreach ($policy in @('baseline','candidate','candidate','baseline','baseline','candidate')) {
             $env:BOOK_POLICY = $policy
             python -c "from pathlib import Path; import os,subprocess; base=Path('../member-shell/src/components/ebook'); saved=Path(os.environ['RUNNER_TEMP'])/'book-candidate'; names=['book-3d.tsx','ebook-book.impl.tsx']; content={n: (saved/n).read_text(encoding='utf-8') if os.environ['BOOK_POLICY']=='candidate' else subprocess.run(['git','show','c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/member-shell/src/components/ebook/'+n],capture_output=True,check=True).stdout.decode('utf-8') for n in names}; anchor='export function Book3D({ pdf, page, onFlip }: Book3DProps) {'; assert content['book-3d.tsx'].count(anchor)==1; content['book-3d.tsx']=content['book-3d.tsx'].replace(anchor,anchor+'\n  useFrame(() => { globalThis.__bookFrames = (globalThis.__bookFrames ?? 0) + 1 })'); [(base/n).write_text(s,encoding='utf-8') for n,s in content.items()]"
             if ($LASTEXITCODE -ne 0) { throw 'Instrumentation failed' }
             bun run e2e:lesson-layout --grep 'Livro 3D:|Edge Windows:'
             $result = $LASTEXITCODE
+            $outcomes += [PSCustomObject]@{ sample=$sample; policy=$policy; exit=$result }
             $sampleDir = Join-Path $out "sample-$sample-$policy"
             New-Item -ItemType Directory -Force -Path $sampleDir | Out-Null
             Copy-Item -LiteralPath '.cache/lesson-layout-results' -Destination $sampleDir -Recurse
-            if ($result -ne 0) { throw "Edge qualification failed: sample $sample" }
+            $outcomes | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out 'outcomes.json')
+            if ($result -ne 0 -and $policy -eq 'candidate') { throw "Candidate failed: sample $sample" }
+            if ($result -ne 0) { Write-Warning "Published baseline failed: sample $sample; preserved as red witness" }
             $sample++
+          }
+          $candidateOutcomes = @($outcomes | Where-Object { $_.policy -eq 'candidate' })
+          if ($candidateOutcomes.Count -ne 3 -or @($candidateOutcomes | Where-Object { $_.exit -ne 0 }).Count -ne 0) {
+            throw 'Three successful candidate reads are required'
           }
       - uses: actions/upload-artifact@v4
         if: always()
