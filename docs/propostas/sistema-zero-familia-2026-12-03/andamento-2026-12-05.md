@@ -314,3 +314,30 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   precisaria repassar o ator qualificado do adulto na leitura das missões.
 - **Achado 4:** fica com a Escola (S03). **Achado 6:** ideia futura (busca por tema e "seguir").
 
+## Fase 2, 2.2: corte do ramo dos pais do Kids, fase 1 (decisões da direção em 05/12)
+
+- **Decisões:** levar o OpenRouter do Estúdio ao Família antes do corte (feito); aceitar a perda dos
+  planos antigos do Kids (o "Incluir um perfil extra" leva a `/conta/assinar`); cortar em duas fases.
+- **Fase 1 (feita, `4a2ec1fa`):**
+  - saíram do Kids as telas e o BFF da área dos pais: 111 arquivos, com 17 testes;
+  - os endereços antigos levam ao Família: `/pais/*`, `/login/responsavel`, `/esqueci-senha`,
+    `/redefinir-senha` (com a consulta) e `/convite/responsavel` (com o fragmento);
+  - no Família, os links da área dos pais apontam para o próprio app e a ponte `/kids/pais/...`
+    só leva links antigos ao lugar novo;
+  - o login do Família volta aos destinos da área dos pais.
+- **Fase 2 (depois que as sessões antigas vencerem, 12 h):**
+  - retirar o tipo de sessão `parent` (Core `kids-session`, carrier `kids_parent`, Gateway
+    `kids-access-policy`/headers, Auth `newParentKidsSession`, `validateSession`, member-shell
+    `proxy`/`kids-bff-policy`/`parent-session`, rotas do shell presas ao Kids: `family-plans`,
+    `guardian-signup`, ramos `family-plan`/`extra-profile` da compra);
+  - apontar os e-mails direto para o Família. Hoje eles passam pelos redirecionamentos do Kids:
+    members (desafio, fim do acesso, lembretes de curso, renovação, relatório dos pais, bolsas),
+    referrals (presente), institutions (cortesia), funnel (boas-vindas, troca de plano) e helpdesk
+    (resposta do portal).
+- **Variável no Railway (pendente):** `STUDIO_AI_CALLBACK_ORIGINS` do members precisa incluir a
+  origem do Família (`COMMUNITY_URL`), senão a conexão do OpenRouter na Conta do Família é recusada.
+- **Revisão independente da venda das oficinas:** grave e médios corrigidos em `767cf701`.
+  Pendentes:
+  - devolução da turma exclusiva dentro dos 7 dias;
+  - a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil.
+
