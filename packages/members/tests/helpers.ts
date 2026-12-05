@@ -1561,6 +1561,8 @@ export function buildApp(
   quizFixtureCourses.set(app, courses)
   return {
     legacyChildrenStats,
+    learningExecution,
+    learnerSections,
     learnerSectionProgress,
     sectionGate,
     parentControlsRepo,
