@@ -148,6 +148,8 @@ describe('loadGatewayConfig', () => {
         'payments-my-card-intent-status',
       ],
       ['POST', '/payments/my/subscriptions/sub/card-intents/intent', 'payments-my-card-update'],
+      // Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete).
+      ['POST', '/payments/my/subscriptions/sub/pause', 'payments-my-subscription-pause'],
     ]) {
       const route = registry.resolve(method!, path!, 'v1')?.route
       expect(route).toMatchObject({
@@ -1297,17 +1299,13 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-creations-commit')?.maxBodyBytes).toBeGreaterThanOrEqual(16 * 1024)
   })
 
-  // Famílias e Escolas, lote 14: o `enroll-existing-plan` (conferir a inscrição até 10 s + ler o
-  // plano 3 s + confirmar até 20 s) e o `status` com a confirmação passam dos 15 s de sempre.
+  // Famílias e Escolas, lote 15: o `status` e o `pay` com a conclusão da troca de plano passam dos
+  // 15 s de sempre (o `enroll-existing-plan` do lote 14 saiu no E1 do Sistema Zero Escola).
   test('o mini checkout do member-shell (member-commerce) espera até 45 s pelo funil', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
-    const route = registry.resolve(
-      'POST',
-      '/funnel/internal/commerce/enroll-existing-plan',
-      'v1',
-    )?.route
+    const route = registry.resolve('POST', '/funnel/internal/commerce/status', 'v1')?.route
     expect(route).toMatchObject({
       id: 'member-commerce',
       service: 'funnel',

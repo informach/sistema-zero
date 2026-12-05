@@ -1,5 +1,122 @@
 # CLAUDE.md — @sistemazero/core
 
+## Crédito do curso avulso: a regra (proposta Família, 04/12/2026)
+
+`family-commerce/course-credit.ts`: `familyCourseCredit` decide o crédito de UM curso avulso na
+primeira assinatura da família ("Regra proposta do crédito"; tabela `standalone_course_credit`):
+pagamento liquidado e não estornado, sem uso anterior, dentro do prazo original do curso (vitalício
+não expira), titular e quem contrata entre os adultos confirmados (o outro adulto precisa da
+autorização do titular), valor = o pago pelo curso limitado à base depois do cupom (pode zerar a
+base; extras ficam de fora); só curso avulso (`standaloneCourse`) e cupom só acumula com
+`couponStackingAllowed`. A alocação é `applyCourseCreditToBase` (`commerce/family-order.ts`): só a
+linha da base; na mensal vale para o primeiro ciclo. Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
+incrementos. Teste: `tests/family-course-credit.test.ts`.
+
+Fatos de família do crédito: `FamilyCommerceAuthorityRequestSchema` ganhou
+`{op:'course_credit_scope', accountId, familyId}` (`family-identity/index.ts`). O resultado traz a
+janela curta de sempre (≤ 2 s, `validCommerceWindow`) e `family: {familyVersion,
+principalAccountId, adultAccountIds}` ou `null`; `adultAccountIds` são os adultos ATUAIS (1 a
+`FAMILY_ADULT_CAPACITY`, sem repetição, importado de `../family-membership`). É de onde sai o
+"titular e quem contrata entre os adultos confirmados". Os leitores antigos (`checkout_scope`,
+`selection_scope`) conferem o `op` e recusam o novo. Teste: `tests/family-commerce-authority.test.ts`.
+
+Contrato funil ↔ Payments (mesmo arquivo): `CourseCreditSourcesRequestSchema` (contas e até 50
+pagamentos), `CourseCreditSourceFactSchema`, `CourseCreditReserveCommandSchema`,
+`CourseCreditStartCommandSchema` (1 a 10 cobranças, chave e `chargeId` sem repetir),
+`CourseCreditApplyCommandSchema` (`zeroCharge`) e `CourseCreditReceiptSchema` (estado em minúsculas;
+motivo da devolução só quando devolvido). Teste: `tests/family-course-credit.test.ts`.
+
+## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
+
+`family-commerce/family-quote.ts`: `familyAnnualNoticeDue({periodEnd, now, sent})` devolve o
+prazo devido agora (de `FAMILY_SUBSCRIPTION_RULES.annualNoticeDays`, em dias civis de São Paulo até
+o fim): o menor prazo já alcançado, se ainda não enviado. Um aviso perdido não sai atrasado depois
+do seguinte (no D-5 sem nenhum enviado vai só o de 7), e nada sai no dia do fim nem depois. Quem
+envia é o funil. Teste: "avisos de 30 e 7 dias" em `tests/family-annual-renewal.test.ts`.
+
+## Renovação do plano de 12 meses com novo aceite (proposta Família, 04/12/2026)
+
+`family-commerce/family-quote.ts`: `familyAnnualRenewal(base, agora)` é a régua única da janela
+("Plano de 12 meses: aviso 30 e 7 dias antes do fim, com novo aceite para renovar"): `open`
+(`startsAt` = fim do período atual, `endsAt` = +`FAMILY_ANNUAL_RENEWAL_MONTHS` pelo calendário de
+São Paulo) a partir de 30 dias civis antes do fim (o maior aviso de `FAMILY_SUBSCRIPTION_RULES`) até
+o dia do fim; `not_yet` com `opensOn`; `not_annual` (mensal), `renewed` e `ended`.
+`FamilyPlanBaseSchema.renewed` é opcional e só `false` explícito abre a janela (documento antigo
+nunca renova no escuro). O componente da cotação ganhou `renewsLicense {licenseId, licenseVersion,
+startsAt, endsAt}`: só no `family_contract` de 12 meses (`one_time`, `fixed`), contra a base
+congelada na mesma cotação, com a janela aberta e as datas exatas. Numa cotação de renovação a
+criança extra NÃO leva `coTerm` (entra no período novo pelo preço cheio). O funil traduz para a
+aquisição `renew_license` que o contrato do pedido já tinha. Teste: `tests/family-annual-renewal.test.ts`.
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`family-commerce/subscription-rules.ts`: `FamilyPauseReminderDays` (30 | 60),
+`isFamilyPauseReminderDays` e `familyPauseReminderAt({paidEndsAt, requestedAt, days})`: o lembrete
+conta de `max(fim pago, pedido)` (só do pedido quando o fim pago é desconhecido); entrada inválida
+lança. É a régua única do Payments (agendar) e da tela (explicar). Pausa = cancelar a próxima
+renovação + lembrete, nunca reativação automática. Teste: `tests/family-pause-reminder.test.ts`.
+
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`commerce/family-order.ts`: `SUBSCRIPTION_END_BY_REQUEST_ORIGINS` (`CUSTOMER`, `ADMIN`,
+`CONSUMER`, `PLAN_CHANGE`) e `subscriptionEndedByRequest(origem)`: encerramento a pedido de uma
+pessoa tira a carência ("Cancelar o mensal: acesso até o fim do período pago"); `NONPAYMENT` e
+`EXTERNAL` mantêm. `SubscriptionEndCommandSchema` (`{operationId, orderId, componentId}`) e
+`SubscriptionEndReceiptSchema` (`completed` com até `SUBSCRIPTION_END_MAX_SOURCES` fontes, ou
+`not_delivered`): funil → Members.
+
+## Regras da assinatura familiar (proposta Família, 04/12/2026)
+
+`family-commerce/subscription-rules.ts` (`@sistemazero/core/family-commerce`):
+`FAMILY_SUBSCRIPTION_RULES` (carência 7 dias, tentativas D0/D3/D7, lembretes da pausa 30/60,
+avisos do plano de 12 meses D-30/D-7, arrependimento 7 dias) e `familyGraceAccessEnd(fimPago)`
+(fim do acesso = fim pago + carência; o período pago não muda). O Catalog prova que os números são
+os da tabela oficial; Members (acesso) e Payments (regularização) leem daqui.
+`commerce/family-order.ts` ganhou `FAMILY_ORDER_BILLING_SOURCE` (`family-order-v1`), a origem que o
+funil grava na assinatura da base e o Payments reconhece.
+
+## Catálogo digital da família e proporcionalidade (proposta Família, 04/12/2026)
+
+- `ResourceRef` ganhou `{kind:'digital_catalog', audience:'family'}`: o grant do pacote familiar
+  cobre todo `course` e toda `activity_library` de `catalogAudience: 'family'`, inclusive as
+  publicadas depois da compra. NÃO cobre oficina, biblioteca institucional nem Arquipélago (jogo,
+  jornada e criação livre continuam com grants próprios). A regra é única:
+  `grantResourceCovers(concedido, pedido)`; o SQL usa `resourcesCovering(pedido)` (o próprio
+  recurso e o catálogo). Não comparar grants por JSON em código novo.
+- `FamilyOfferBenefits.digitalCatalog` (padrão false: documento antigo continua válido) só vale no
+  pacote completo (capacidade familiar, comunidade, criação livre e jogo). `benefitDelivery` emite
+  o grant; `FamilyQuoteCoverage.activeFamilyPlan.includesDigitalCatalog` é obrigatório.
+- `family-commerce/proration.ts`: `contractDaysBetween` (dias civis de São Paulo, fim exclusivo),
+  `prorateByRemainingDays` (extra no meio da base: preço de referência × dias restantes ÷ dias do
+  período) e `refundUnusedDays` (pago × dias não usados ÷ dias do período DAQUELE componente,
+  limitado ao saldo não devolvido). Meio para cima, uma vez por componente, em BigInt; devolvem a
+  memória de cálculo. Exemplo da proposta em `tests/family-proration.test.ts`: 53900 com 180/365
+  = 26581; 90/180 desses = 13291.
+- `ProrationMemorySchema` refaz a conta na validação (memória que não sai das próprias datas e
+  do preço é recusada). `FamilyPlanBaseSchema` / `activeFamilyPlan.base` (opcional e anulável:
+  documentos antigos continuam válidos) e o componente `coTerm` da cotação (`{licenseId,
+  licenseVersion, proration}`): só em `additional_profile` com base congelada na mesma cotação,
+  mesmo período e modalidade, entrada = `quotedAt`, bruto = referência, líquido = cobrado.
+- Criança extra numa base vigente no PEDIDO (`commerce/family-order.ts`): `benefitDelivery` recebe
+  `existingLicense` (exclusivo com `parentComponentId`) e emite o pai
+  `{kind:'existing_family_license', licenseId, expectedLicenseVersion}`. O
+  `PurchasedOfferComponentSchema` exige então duração `co_termed` com `parentComponentId =
+  licenseId` e `parentContractVersion = expectedLicenseVersion` ("Perfil extra na base vigente
+  termina junto com ela."). `fundingGroups` a põe em `oneTime` (cobrança única, sem acordo). O
+  teto `FAMILY_EXTRA_PROFILES_MAX` (3, `family-quote.ts`) é o que o Members confere na entrega; o
+  Catalog prova que é igual ao `max_per_family` da tabela. Teste: `tests/family-order.test.ts`.
+- `isFamilyBaseDelivery(delivery)` (`purchased-offer.ts`): a entrega é o plano principal da
+  família (`resource_access` com capacidade de perfis, jornada Kids e sem biblioteca). Régua única
+  do período da base no Members (`purchaseSourceTerm`) e da recusa de segunda base no funil.
+
+## Bônus do embaixador no pacote familiar (proposta Família, 04/12/2026)
+
+`referrals/family-bonus.ts` (`@sistemazero/core/referrals`): `FAMILY_REFERRAL_BONUS` (9000/26000,
+igual à `referral_bonus` da tabela; o Catalog confere), `FAMILY_BONUS_BASIS_KEYS` e
+`familyBonusBasisMetadata`/`readFamilyBonusBasis` (oferta, lista, pago elegível, ciclo 1 ou 12;
+parcial, pago acima da lista ou malformado = `null`) e `proportionalReferralBonusCents` (`floor(bônus
+× pago ÷ lista)`, teto 1). O funil grava; o serviço de indicações lê. Teste:
+`tests/referrals-family-bonus.test.ts`.
 ## Multiplayer: contrato de autoria v2 preparado (03/12/2026)
 
 `multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. A origem e a persistência nativas foram preparadas em 04/12; consumidores e corte operacional continuam pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md` e `MP-09-10-ledger-nativo-20261204.md`.
@@ -30,7 +147,9 @@ para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult
 `parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
 headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
 Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
-Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
+Auth. Teste: `src/security/guardian-session-carrier.test.ts`. ⚠️ `gatewayKidsContextFromHeaders`
+também devolve `{kind:'school', institutionId}` (a sessão do crachá, E5): quem recusa um contexto
+Kids recusa o `school` também, nunca o trata como a sessão de um adulto.
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 

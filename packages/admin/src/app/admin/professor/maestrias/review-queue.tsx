@@ -108,8 +108,8 @@ export function MasteryReviewQueue({ reviewerId }: { reviewerId: string }) {
           <Link
             href={
               platform === 'kids'
-                ? '/admin/professor/jornada-kids'
-                : '/admin/professor/jornada-adulta'
+                ? '/admin/professor/jornada'
+                : '/admin/professor/jornada?aba=familia'
             }
             className={buttonVariants({ variant: 'outline' })}
           >

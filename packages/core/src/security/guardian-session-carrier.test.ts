@@ -170,4 +170,25 @@ describe('contexto Kids dos headers do Gateway', () => {
     expect(gatewayKidsContextFromHeaders({})).toBeNull()
     expect(gatewayKidsContextFromHeaders({ [KIDS_IDENTITY_HEADERS.context]: 'outro' })).toBeNull()
   })
+
+  test('a sessão do crachá da escola é um contexto Kids (nunca a sessão de um adulto)', () => {
+    const institutionId = randomUUID()
+    expect(
+      gatewayKidsContextFromHeaders({
+        [KIDS_IDENTITY_HEADERS.context]: 'school',
+        [KIDS_IDENTITY_HEADERS.institutionId]: institutionId.toUpperCase(),
+      }),
+    ).toEqual({ kind: 'school', institutionId })
+    expect(gatewayKidsContextFromHeaders({ [KIDS_IDENTITY_HEADERS.context]: 'school' })).toEqual({
+      kind: 'school',
+      institutionId: null,
+    })
+    // Também não porta o responsável, nem com o SID regular junto.
+    expect(
+      guardianSessionFromGatewayHeaders({
+        [KIDS_IDENTITY_HEADERS.context]: 'school',
+        [REGULAR_SESSION_HEADER]: sid,
+      }),
+    ).toBeNull()
+  })
 })

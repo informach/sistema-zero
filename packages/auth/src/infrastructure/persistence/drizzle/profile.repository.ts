@@ -18,6 +18,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { legacyProfileReadPredicate } from './legacy-profile-read'
+import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { persistProfileDetails, profileFromRow, voiceInputEventRow } from './profile-details-state'
 import {
   institutionLinks,
@@ -94,7 +95,12 @@ export class DrizzleProfileRepository implements ProfileRepository {
   }
 
   async findById(id: string): Promise<ProfileAggregate | null> {
-    const [row] = await this.db.select().from(profiles).where(eq(profiles.id, id)).limit(1)
+    // E5: o perfil provisório da escola (sem conta) não é perfil da família.
+    const [row] = await this.db
+      .select()
+      .from(profiles)
+      .where(and(eq(profiles.id, id), ownedProfilePredicate()))
+      .limit(1)
     return row ? profileFromRow(row) : null
   }
 
@@ -121,7 +127,13 @@ export class DrizzleProfileRepository implements ProfileRepository {
     const rows = await this.db
       .select()
       .from(profiles)
-      .where(and(inArray(profiles.id, ids), eq(profiles.admissionState, 'ready')))
+      .where(
+        and(
+          inArray(profiles.id, ids),
+          eq(profiles.admissionState, 'ready'),
+          ownedProfilePredicate(),
+        ),
+      )
     return rows.map(profileFromRow)
   }
 
@@ -135,6 +147,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
           inArray(profiles.id, ids),
           eq(profiles.status, 'active'),
           eq(profiles.admissionState, 'ready'),
+          ownedProfilePredicate(),
         ),
       )
     return rows.map(profileFromRow)
@@ -178,7 +191,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
         publicNickname: row.publicNickname,
         avatarUrl: row.avatarUrl,
         birthDate: row.birthDate,
-        accountUserId: row.accountUserId,
+        accountUserId: requireProfileOwner(row.accountUserId),
         // LEFT JOIN sem linha → todas as colunas da conta vêm null (conta apagada).
         account:
           row.accountId !== null &&
@@ -389,7 +402,12 @@ export class DrizzleProfileRepository implements ProfileRepository {
  * LIKE (\, %, _) — espelha o `buildListWhere` do user.repository (achado B5).
  */
 function buildSearchWhere(qRaw: string | undefined): SQL | undefined {
-  const clauses: SQL[] = [eq(profiles.status, 'active'), eq(profiles.admissionState, 'ready')]
+  // E5: a busca da equipe lista os perfis das famílias; o provisório da escola fica de fora.
+  const clauses: SQL[] = [
+    eq(profiles.status, 'active'),
+    eq(profiles.admissionState, 'ready'),
+    ownedProfilePredicate(),
+  ]
   const q = qRaw?.trim()
   if (q) {
     const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`

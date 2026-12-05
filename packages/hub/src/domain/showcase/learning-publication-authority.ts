@@ -1,9 +1,15 @@
 import { canonicalJson } from '@sistemazero/core/creations'
+import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
+import {
+  ShowcasePublicationNotificationSchema,
+  showcasePublicationFact,
+} from '@sistemazero/core/hub-showcase-delivery'
 import {
   type LearningShowcaseSource,
   LearningShowcaseSourceSchema,
 } from '@sistemazero/core/learning-identity'
 import { AccessUnavailableError } from '../hub-errors'
+import type { Thread } from '../thread/thread'
 
 /** Chave de dados estável entre responsáveis e distinta entre conta e perfil. */
 export function learningPublicationIdentityKey(authority: LearningPublicationAuthority) {
@@ -40,7 +46,7 @@ export interface LearningPublicationAuthority {
 
 export function captureLearningPublicationAuthority(
   authority: LearningPublicationAuthority,
-  expected: { authorId: string; accountId?: string; courseId?: string },
+  expected: { authorId: string; accountId?: string | null; courseId?: string },
   clock: () => Date,
 ) {
   const captured = structuredClone(authority)
@@ -96,4 +102,32 @@ export function captureLearningPublicationAuthority(
     source,
     assertCurrent,
   }
+}
+
+/** Called only with the committed thread and its transaction-qualified Members source. */
+export function learningPublicationNotification(
+  authority: LearningPublicationAuthority,
+  thread: Pick<Thread, 'id' | 'authorId' | 'authorAccountId' | 'createdAt'>,
+) {
+  const source = LearningShowcaseSourceSchema.parse(authority.source)
+  const subject = hubSubjectSnapshotForIdentity(source.identity, source.learnerProfileCreatedAt)
+  if (
+    thread.authorId !== subject.subjectId ||
+    thread.authorAccountId !== subject.creatorAccountSnapshotId
+  )
+    throw new AccessUnavailableError()
+  return ShowcasePublicationNotificationSchema.parse({
+    userId: subject.subjectId,
+    accountId: subject.creatorAccountSnapshotId,
+    courseId: source.payload.courseId,
+    audience: source.payload.audience,
+    publication: showcasePublicationFact({
+      protocol: 'hub-showcase-publication-v1',
+      threadId: thread.id,
+      subject,
+      courseId: source.payload.courseId,
+      audience: source.payload.audience,
+      publishedAt: thread.createdAt.toISOString(),
+    }),
+  })
 }

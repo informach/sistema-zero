@@ -1,12 +1,13 @@
-import { KidsJourneyEditor } from './journey-editor'
+import { redirect } from 'next/navigation'
+import { creatorJourneyPath } from '@/lib/creator-journey-path'
 
 export const dynamic = 'force-dynamic'
 
+/** Jornada única (J6): a Jornada do Criador tem um editor só; o endereço antigo leva a ele. */
 export default async function KidsJourneyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ preparacao?: string | string[] }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const params = await searchParams
-  return <KidsJourneyEditor initialPreparation={params.preparacao} />
+  redirect(creatorJourneyPath(await searchParams))
 }

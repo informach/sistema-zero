@@ -1,10 +1,12 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import type { Logger } from '@sistemazero/core/logging'
 import { Elysia, t } from 'elysia'
 import type { AwardGamificationService } from '../../../application/gamification/award-gamification.service'
 import type { GrantEntitlementService } from '../../../application/grant-entitlement/grant-entitlement.service'
 import type { ReceiveFinancialPurchaseService } from '../../../application/grant-entitlement/receive-financial-purchase.service'
 import type { GrantManualEntitlementService } from '../../../application/grant-manual-entitlement/grant-manual-entitlement.service'
+import type { ApplyShowcasePublicationService } from '../../../application/learning/apply-showcase-publication.service'
 import type { RevokeEntitlementService } from '../../../application/revoke-entitlement/revoke-entitlement.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
@@ -17,6 +19,7 @@ import {
 import { FinancialSourceUnavailableError } from '../../../domain/entitlement/financial-source.errors'
 import { currentChallengeKey } from '../../../domain/gamification/challenges'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
+import { ShowcasePublicationDeliveryUnavailableError } from '../../../domain/learning/showcase-publication-delivery'
 import type { FinancialSourceNotificationQueue } from '../../../domain/ports/financial-source-notification-queue.port'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
 import type { ProcessedWebhookRepository } from '../../../domain/ports/processed-webhook-repository.port'
@@ -75,6 +78,7 @@ export interface WebhooksRoutesDeps {
   /** Notifica o hub (comunidade) no grant → invalida o cache de acesso na hora. */
   hub: HubGateway
   /** Registra o marco `course_showcased` quando o hub avisa que o aluno publicou no Mural. */
+  showcasePublication?: Pick<ApplyShowcasePublicationService, 'execute'>
   award: AwardGamificationService
   /** Canal de retorno: o hub manda o motivo da moderação do Mural → mensagem ao aluno. */
   teacherThreads: TeacherThreadsService
@@ -333,14 +337,20 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
       '/showcase',
       async ({ headers, body, set }) => {
         const deliveryId = resolveDeliveryId(headers)
+        const notification = ShowcasePublicationNotificationSchema.parse(body)
+        if ('publication' in notification) {
+          if (!deps.showcasePublication) throw new ShowcasePublicationDeliveryUnavailableError()
+          const receipt = await deps.showcasePublication.execute(notification.publication)
+          return { ok: true, state: receipt.state }
+        }
         if (deliveryId && (await deps.processed.isProcessed(deliveryId))) {
           return { ok: true, deduped: true }
         }
         const awarded = await deps.award.awardCourseShowcased({
-          userId: body.userId,
-          accountId: body.accountId,
-          courseId: body.courseId,
-          audience: body.audience,
+          userId: notification.userId,
+          accountId: notification.accountId,
+          courseId: notification.courseId,
+          audience: notification.audience,
         })
         if (!awarded) {
           set.status = 502

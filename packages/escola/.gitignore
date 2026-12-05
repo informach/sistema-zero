@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# debug
+npm-debug.log*
+
+# env files (segredos): .env já é ignorado no monorepo; reforço local
+.env
+.env*.local
+
+# typescript (gerado pelo Next)
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+
+# Recursos da aula (A4): copiados do member-shell no dev e no build (sync-lesson-assets).
+/public/sounds/celebracao.mp3
+/public/zappy/coin.webp

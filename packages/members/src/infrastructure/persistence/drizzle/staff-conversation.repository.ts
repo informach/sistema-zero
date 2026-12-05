@@ -33,6 +33,7 @@ import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import {
   findOwnedLearningConversation,
   readLearningConversationCourseTitle,
@@ -214,6 +215,7 @@ async function startLockedConversation(
         subjectKind: identity.kind,
         subjectId,
         creatorAccountSnapshotId: creator,
+        ...(await institutionalSubjectOriginOn(tx, identity)),
         ...target.scope,
         ...command.metadata,
         contextType: command.contextType,

@@ -96,6 +96,23 @@ test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem cr
   ).toBe(false)
 })
 
+test('contatos de quem comprou (avisos do plano de 12 meses): só o funnel, por HMAC', () => {
+  const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+  const route = registry.resolve('POST', '/auth/internal/users/emails', 'v1')?.route
+  expect(route?.id).toBe('auth-internal-users-emails')
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  expect(registry.resolve('GET', '/auth/internal/users/emails', 'v1')).toBeUndefined()
+  const userId = '22222222-2222-4222-8222-222222222222'
+  expect(
+    kidsMayAccess(
+      { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
+      '/auth/internal/users/emails',
+      'POST',
+      userId,
+    ),
+  ).toBe(false)
+})
+
 test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas, nunca Kids', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const id = '33333333-3333-4333-8333-333333333333'

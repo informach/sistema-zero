@@ -51,6 +51,7 @@ import type { ReadPensaParticipantFactsService } from '../../application/interna
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
+import type { ReadSchoolLearningScopeService } from '../../application/internal/read-school-learning-scope.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
@@ -71,6 +72,7 @@ import type { FamilyProfileCreationService } from '../../application/profiles/fa
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
+import type { SchoolAccessService } from '../../application/school-access/school-access.service'
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
@@ -134,6 +136,8 @@ import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
+import { schoolAccessRoutes } from './routes/school-access.routes'
+import { schoolLearningScopeRoutes } from './routes/school-learning-scope.routes'
 import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
@@ -157,6 +161,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  schoolLearningScope?: ReadSchoolLearningScopeService
   profileAffiliations?: ReadProfileAffiliationsService
   learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
   learnerLegacyAccessOriginV2?: ReadLearnerLegacyAccessOriginV2Service
@@ -208,6 +213,8 @@ export interface HttpDeps {
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
   studyAccess?: StudyAccessService
+  /** E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá. */
+  schoolAccess?: SchoolAccessService
   learnerProfileDetails: LearnerProfileDetailsService
   /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
   institutionLinks?: InstitutionLinksService
@@ -456,6 +463,16 @@ export function createServer(deps: HttpDeps) {
         trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
       }),
     )
+  if (deps.schoolAccess)
+    app.use(
+      schoolAccessRoutes({
+        service: deps.schoolAccess,
+        tokenIssuer: deps.tokenIssuer,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        trustProxy: deps.env.TRUST_PROXY,
+        trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+      }),
+    )
   if (deps.institutionLinks)
     app.use(
       institutionLinksRoutes({
@@ -621,6 +638,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerStorageRoutes({
         service: deps.learnerStorage,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.schoolLearningScope)
+    app.use(
+      schoolLearningScopeRoutes({
+        service: deps.schoolLearningScope,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

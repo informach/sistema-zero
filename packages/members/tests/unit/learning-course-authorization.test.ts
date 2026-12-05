@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { AccountSessionLearningStorageContext as LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { LearningJourneyCourseAuthority } from '../../src/application/journey-executions/journey-course-authority'
 import {
   LearningCourseAuthorization,
   type LearningCourseRequest,
@@ -242,6 +243,7 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
     )
     return {
       ...source,
+      license: null,
       accessReason: 'journey',
       curriculum: undefined,
       context,
@@ -353,5 +355,90 @@ test('curso parental antes de cadastrar criança usa OwnParent próprio e não t
   h.course.learner = 'child'
   await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
     AccessDeniedError,
+  )
+})
+
+test('execução da Jornada usa a decisão da aula e conserva a origem institucional após o resgate', async () => {
+  const h = setup()
+  const context: Extract<LearningStorageContext, { kind: 'learner_profile' }> = {
+    ...h.context,
+    scope: {
+      ...h.context.scope,
+      identity: {
+        kind: 'learner_profile',
+        profileId: h.profileId,
+        creatorAccountSnapshotId: null,
+        provenance: {
+          kind: 'institution',
+          institutionId: randomUUID(),
+          registrationId: randomUUID(),
+        },
+      },
+      authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+    },
+  }
+  h.request.storage.resolve = async () => context
+  h.deps.recorded.read = async (context, course) => {
+    expect(context.kind).toBe('learner_profile')
+    if (context.kind !== 'learner_profile' || !('actor' in context.scope))
+      throw new Error('Sessão de estudo esperada.')
+    expect(context.scope.identity.creatorAccountSnapshotId).toBeNull()
+    expect(context.scope.actor.userId).toBe(h.accountId)
+    const source = await h.deps.legacy.requireById(
+      h.accountId,
+      course.id,
+      false,
+      h.profileId,
+      'course',
+    )
+    return {
+      ...source,
+      license: null,
+      accessReason: 'journey',
+      curriculum: undefined,
+      context,
+      checkedAt: new Date(h.base).toISOString(),
+      validUntil: new Date(h.base + 2000).toISOString(),
+      assertCurrent: () => h.base,
+    }
+  }
+  const authority = new LearningJourneyCourseAuthority(h.service())
+  const input = {
+    actor: { userId: h.profileId },
+    subject: { preview: false, storage: h.request.storage },
+  }
+  const lease = await authority.authorize(input, h.course.id, 'create')
+  expect(lease.context.scope.identity.creatorAccountSnapshotId).toBeNull()
+  expect(lease.context.scope.identity).toEqual(context.scope.identity)
+  h.advance(2000)
+  expect(() => lease.assertCurrent()).toThrow(LearningIdentityUnavailableError)
+})
+
+test('Jornada não cria autorização por conta histórica, prévia ou suporte', async () => {
+  const h = setup(),
+    authority = new LearningJourneyCourseAuthority(h.service())
+  const input = {
+    actor: { userId: h.profileId },
+    subject: { preview: false, storage: h.request.storage },
+  }
+  await expect(authority.authorize(input, h.course.id, 'create')).rejects.toBeInstanceOf(
+    AccessDeniedError,
+  )
+  await expect(
+    authority.authorize(
+      { ...input, subject: { ...input.subject, preview: true } },
+      h.course.id,
+      'create',
+    ),
+  ).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+  h.request.storage.resolve = async () => ({
+    ...h.context,
+    scope: {
+      ...h.context.scope,
+      verifiedActor: { ...h.context.scope.verifiedActor, supportCaseId: randomUUID() },
+    },
+  })
+  await expect(authority.authorize(input, h.course.id, 'create')).rejects.toBeInstanceOf(
+    LearningIdentityUnavailableError,
   )
 })

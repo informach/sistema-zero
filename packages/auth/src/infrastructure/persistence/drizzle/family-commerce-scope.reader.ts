@@ -3,6 +3,7 @@ import {
   type FamilyCommerceAuthorityRequest,
   FamilyCommerceAuthorityResultSchema,
 } from '@sistemazero/core/family-identity'
+import { FAMILY_ADULT_CAPACITY } from '@sistemazero/core/family-membership'
 import { and, asc, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import { FamilyCommerceAuthorityUnavailableError } from '../../../domain/family/family-commerce.errors'
 import { activeAccountPredicate } from './account-deletion-state'
@@ -10,7 +11,10 @@ import type { Database } from './db'
 import { familyAccounts, familyMembers, profiles, users } from './schema'
 import { familyStudyStatePredicate } from './study-custody-state'
 
-type Request = Extract<FamilyCommerceAuthorityRequest, { op: 'checkout_scope' | 'selection_scope' }>
+type Request = Extract<
+  FamilyCommerceAuthorityRequest,
+  { op: 'checkout_scope' | 'selection_scope' | 'course_credit_scope' }
+>
 
 /** Leitura atômica de identidade/permissão; o prazo começa antes de obter a conexão. */
 export async function readFamilyCommerceScope(
@@ -30,7 +34,7 @@ export async function readFamilyCommerceScope(
   const result = await db.transaction(
     async (tx) => {
       await tx.execute(sql`set local statement_timeout = '2000ms'`)
-      const permission = request.op === 'checkout_scope' ? 'manage_billing' : 'manage_family'
+      const permission = request.op === 'selection_scope' ? 'manage_family' : 'manage_billing'
       const memberships = await tx
         .select({
           id: familyAccounts.id,
@@ -67,6 +71,45 @@ export async function readFamilyCommerceScope(
             ? memberships[0]
             : undefined
       if (family?.endsAt) until = Math.min(until, family.endsAt.getTime())
+      if (request.op === 'course_credit_scope') {
+        // Os adultos confirmados AGORA (conta ativa e pertença vigente); nunca donos históricos.
+        const adults = family
+          ? await tx
+              .select({ id: familyMembers.userId, endsAt: familyMembers.endsAt })
+              .from(familyMembers)
+              .innerJoin(users, eq(users.id, familyMembers.userId))
+              .where(
+                and(
+                  eq(familyMembers.familyId, family.id),
+                  activeAccountPredicate(),
+                  lte(familyMembers.startsAt, now),
+                  or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
+                ),
+              )
+              .orderBy(asc(familyMembers.userId))
+              .limit(FAMILY_ADULT_CAPACITY + 1)
+          : []
+        // Mais adultos do que a capacidade é dado fora da regra: indisponível, nunca um corte.
+        if (adults.length > FAMILY_ADULT_CAPACITY)
+          throw new FamilyCommerceAuthorityUnavailableError()
+        for (const adult of adults)
+          if (adult.endsAt) until = Math.min(until, adult.endsAt.getTime())
+        assertCurrent()
+        return FamilyCommerceAuthorityResultSchema.parse({
+          op: request.op,
+          accountId: request.accountId,
+          familyId: request.familyId,
+          checkedAt: now.toISOString(),
+          validUntil: new Date(until).toISOString(),
+          family: family?.principal
+            ? {
+                familyVersion: family.version,
+                principalAccountId: family.principal,
+                adultAccountIds: adults.map((row) => row.id),
+              }
+            : null,
+        })
+      }
       const window = { checkedAt: now.toISOString(), validUntil: new Date(until).toISOString() }
       const admitted = family
         ? await tx

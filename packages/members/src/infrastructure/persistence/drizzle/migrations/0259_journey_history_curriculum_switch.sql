@@ -1,0 +1,2 @@
+ALTER TABLE "members"."journey_history_conversion_runs" ADD COLUMN "curriculum_switched" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."journey_history_conversion_runs" ADD COLUMN "adult_curriculum_before" jsonb;

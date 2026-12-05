@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
+
+Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
+- **`/escola/*` é o tablet da escola** (K1 a K7), fora do `(app)` e fora dos `protectedPrefixes`
+  do `proxy.ts`: as páginas conferem a sessão do crachá nos cookies próprios do tablet
+  (`server/school-tablet.ts`, sobre `shell.schoolTablet`) e voltam ao `/escola/entrar` sem ela.
+  O `/login/aluno` (entrega do aparelho da família) não mudou.
+- O menu do tablet sai de `navItemsForSession('school')` em `components/kids/nav.ts` (Início,
+  Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
+  `/api/escola/*` são atalhos de `shell.routes.school*`. Chamada do navegador ao BFF do tablet usa
+  `useSchoolApi` (prova `x-sz-session` da sessão do crachá), nunca o `sessionFetch` do Kids.
+- O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage; o texto de cada
+  recado também mora lá, um por conversa) e o relógio `school-tablet-watch.tsx` renova com
+  atividade e sai sozinho com 10 minutos parado. ⚠️ O vídeo da aula é iframe: tela nova com
+  atividade que a janela não vê chama `useSchoolActivity().markActivity()`. O `/escola/sair` fica
+  fora da moldura e tem o relógio só de saída (`<SchoolTabletWatch renew={false} />`).
+- ⚠️ Ir ao "Sair" é navegação SEM carregar (a lista e os rascunhos vivem na memória da página).
+  O que pode cair no `/escola/entrar` com a sessão acabada carrega a página inteira.
+- A câmera abre só em `/escola/entrar` (`Permissions-Policy` própria no `next.config.ts`; teste
+  `tests/escola-entrar-headers.test.ts`). A política vale por documento: quem chega ao crachá sem
+  carregar herda a da página anterior, e o `BadgeCamera` carrega a página uma vez (`?camera=1`
+  impede a segunda).
+- Em casa, item novo **Atividades** (`/atividades`, `desktopOnly`): Para fazer, Minhas bibliotecas e
+  Continuar. O "Da escola" e o "De casa" em casa esperam a frente Família.
+- Provas de navegador: `tests/escola-<tela>-browser.mjs` (fixture único
+  `tests/fixtures/school-tablet-browser.tsx`).
+
 ## Alcance estático dos módulos críticos (04/12/2026)
 
 `bun run test:reachability` usa `scripts/ci/report-test-reachability.ts` da raiz com o escopo
@@ -379,6 +406,10 @@ o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontr
 Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
 recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
 Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
+Revisão da E6 (Escola): a página do Pensa usa `aiChatAllowed` (pais E escola). Com a escola
+desligando, `KidsPensaAiOff schoolReason` mostra "Combinado da escola" e a frase de
+`SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro. Testes: `tests/kids-pensa-ai-off.test.tsx` e
+`tests/fixtures/pensa-page-support.tsx`.
 
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 

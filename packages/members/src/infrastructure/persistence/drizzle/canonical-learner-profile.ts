@@ -1,34 +1,68 @@
+import type { InstitutionalLearnerStorageIdentity } from '@sistemazero/core/learning-identity'
 import { eq, inArray, or } from 'drizzle-orm'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
 } from '../../../domain/learning/learner-profile.errors'
 import { lockCanonicalSubject } from './canonical-subject-lock'
+import { creationProfileOrigins } from './creation-profile-origin.schema'
 import type { Database } from './db'
+import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+type LearnerProvenance =
+  | { profileId: string; creatorAccountSnapshotId: string }
+  | (Omit<InstitutionalLearnerStorageIdentity, 'kind'> & { authCreatedAtUTC6: string })
 
 async function lockCanonicalLearnerState(
   tx: Transaction,
-  input: { profileId: string; creatorAccountSnapshotId: string },
+  input: LearnerProvenance,
   beforeSql: () => Promise<void> = async () => {},
+  options: { allowDeleted?: boolean } = {},
 ) {
   await lockCanonicalSubject(tx, { kind: 'learner_profile', ...input }, beforeSql)
+  const institutional =
+    input.creatorAccountSnapshotId === null
+      ? institutionalProfileProvenance(
+          {
+            kind: 'learner_profile',
+            profileId: input.profileId,
+            creatorAccountSnapshotId: null,
+            provenance: input.provenance,
+          },
+          input.authCreatedAtUTC6,
+        )
+      : null
   await beforeSql()
   const [existing] = await tx
     .select()
     .from(canonicalLearnerProfiles)
     .where(eq(canonicalLearnerProfiles.profileId, input.profileId))
     .for('update')
+  if (institutional && !existing) {
+    await beforeSql()
+    const [origin] = await tx
+      .select()
+      .from(creationProfileOrigins)
+      .where(eq(creationProfileOrigins.profileId, input.profileId))
+    if (
+      origin &&
+      (origin.origin !== 'institutional' ||
+        origin.institutionOriginSha256 !== institutional.institutionOriginSha256)
+    )
+      throw new LearnerProfileConflictError()
+  }
   await beforeSql()
   const [earned] = await tx
     .select({ accountId: kidsJourneyEarned.accountId })
     .from(kidsJourneyEarned)
     .where(eq(kidsJourneyEarned.userId, input.profileId))
   if (
-    existing?.deletedAt ||
+    (existing?.deletedAt && !options.allowDeleted) ||
     (existing && existing.creatorAccountSnapshotId !== input.creatorAccountSnapshotId) ||
+    (existing &&
+      existing.institutionOriginSha256 !== (institutional?.institutionOriginSha256 ?? null)) ||
     (earned && earned.accountId !== input.creatorAccountSnapshotId)
   )
     throw new LearnerProfileConflictError()
@@ -38,16 +72,29 @@ async function lockCanonicalLearnerState(
 /** Auth has attested a real child. A creator's login fence cannot delete that child's identity. */
 export async function lockCanonicalLearnerProfile(
   tx: Transaction,
-  input: { profileId: string; creatorAccountSnapshotId: string },
+  input: LearnerProvenance,
   now: Date,
   beforeSql: () => Promise<void> = async () => {},
 ) {
   const existing = await lockCanonicalLearnerState(tx, input, beforeSql)
   if (!existing) {
+    const institutional =
+      input.creatorAccountSnapshotId === null
+        ? institutionalProfileProvenance(
+            {
+              kind: 'learner_profile',
+              profileId: input.profileId,
+              creatorAccountSnapshotId: null,
+              provenance: input.provenance,
+            },
+            input.authCreatedAtUTC6,
+          )
+        : {}
     await beforeSql()
     await tx.insert(canonicalLearnerProfiles).values({
       profileId: input.profileId,
       creatorAccountSnapshotId: input.creatorAccountSnapshotId,
+      ...institutional,
       createdAt: now,
     })
   }
@@ -56,9 +103,11 @@ export async function lockCanonicalLearnerProfile(
 /** Historical copy cannot create or resurrect a child; current Auth facts are still required. */
 export async function lockExistingCanonicalLearnerProfile(
   tx: Transaction,
-  input: { profileId: string; creatorAccountSnapshotId: string },
+  input: LearnerProvenance,
+  options: { allowDeleted?: boolean } = {},
+  beforeSql: () => Promise<void> = async () => {},
 ) {
-  const existing = await lockCanonicalLearnerState(tx, input)
+  const existing = await lockCanonicalLearnerState(tx, input, beforeSql, options)
   if (!existing) throw new LearnerProfileConflictError()
   return existing
 }

@@ -8,6 +8,7 @@ const PREFIXES: Readonly<Record<string, string>> = {
   w3d: 'world-3d',
   // Complemento: namespace reservado da IR JavaScript (contrato §3).
   mp: 'multiplayer',
+  jt: 'jogo-de-treino',
 }
 
 /** Referências estruturadas também usam o motor quando vêm de blocos do núcleo. */

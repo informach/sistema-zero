@@ -1,4 +1,3 @@
-import { FAMILY_PLAN_PRODUCT_SKUS, type FamilyPlanProductSku } from '@sistemazero/core/family-tier'
 import {
   ASSIGNMENT_END_REASONS,
   ASSIGNMENT_FOCUS_SKILLS_MAX,
@@ -13,18 +12,6 @@ import {
   type AssignmentKind,
   type AssignmentLessonRef,
   type AssignmentStatus,
-  COURTESY_END_REASONS,
-  COURTESY_GRANT_STATUSES,
-  COURTESY_INDICATED_VIA,
-  COURTESY_MAX_SLOTS,
-  COURTESY_OPEN_STATUSES,
-  COURTESY_STATUSES,
-  type CourtesyEndReason,
-  type CourtesyGrantStatus,
-  type CourtesyIndicatedVia,
-  type CourtesyStatus,
-  ENROLLMENT_PLAN_SOURCES,
-  type EnrollmentPlanSource,
   INSTITUTION_ENROLLMENT_ENDED_BY,
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
   INSTITUTION_ENROLLMENT_STATUSES,
@@ -37,12 +24,69 @@ import {
   type InstitutionKind,
   type InstitutionStaffRole,
   type InstitutionStatus,
+  SCHOOL_ACTIVITY_AUDIENCES,
+  SCHOOL_ACTIVITY_CONTENT_KINDS,
+  SCHOOL_ACTIVITY_INSTRUCTION_MAX,
+  SCHOOL_ACTIVITY_MAX_PICKED,
+  SCHOOL_ACTIVITY_TITLE_MAX,
+  SCHOOL_CHARGE_KINDS,
+  SCHOOL_CHARGE_STATUSES,
+  SCHOOL_CLASS_MAX_STUDENTS,
+  SCHOOL_CLASS_SHIFTS,
+  SCHOOL_CLASS_STATUSES,
+  SCHOOL_CONTRACT_IN_FORCE_STATUSES,
+  SCHOOL_CONTRACT_STATUSES,
+  SCHOOL_ENROLLMENT_END_REASONS,
+  SCHOOL_ENROLLMENT_OPEN_STATUSES,
+  SCHOOL_ENROLLMENT_STATUSES,
+  SCHOOL_HIGH_SCHOOL_GRADES,
+  SCHOOL_IMPLANTATION_STEP_KINDS,
+  SCHOOL_IMPORT_BATCH_STATUSES,
+  SCHOOL_IMPORT_FILE_NAME_MAX,
+  SCHOOL_IMPORT_MAX_ROWS,
+  SCHOOL_INVOICE_KEY_MAX,
+  SCHOOL_LEARNER_NAME_MAX,
+  SCHOOL_LEARNER_NAME_MIN,
+  SCHOOL_MESSAGE_AUTHOR_KINDS,
+  SCHOOL_MESSAGE_KINDS,
+  SCHOOL_MESSAGE_MAX,
+  SCHOOL_MODULES,
+  SCHOOL_PIX_TEXT_MAX,
+  SCHOOL_REGISTRATION_STATUSES,
+  SCHOOL_SESSION_MAX_MINUTES,
+  SCHOOL_STEP_DETAIL_MAX,
+  SCHOOL_YEAR_STATUSES,
+  SCHOOL_ZAPPY_RULES,
+  type SchoolActivityAudience,
+  type SchoolActivityContentKind,
+  type SchoolChargeKind,
+  type SchoolChargeStatus,
+  type SchoolClassShift,
+  type SchoolClassStatus,
+  type SchoolContractStatus,
+  type SchoolEnrollmentEndReason,
+  type SchoolEnrollmentStatus,
+  type SchoolImplantationStepKind,
+  type SchoolImportBatchStatus,
+  type SchoolMessageAuthorKind,
+  type SchoolMessageKind,
+  type SchoolModule,
+  type SchoolRegistrationStatus,
+  type SchoolYearStatus,
+  type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
 import { LESSON_SET_MAX_LESSONS } from '@sistemazero/core/lesson-sets'
+import {
+  SCHOOL_MAX_SEATS,
+  SCHOOL_MAX_TEACHERS,
+  SCHOOL_MIN_SEATS,
+  type SchoolPriceBand,
+} from '@sistemazero/core/school-pricing'
 import { SKILL_IDS, type SkillId } from '@sistemazero/core/skills'
 import { sql } from 'drizzle-orm'
 import {
   boolean,
+  char,
   check,
   date,
   foreignKey,
@@ -61,6 +105,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import type { IdentityIntentPayload } from '../../../domain/identity-sync'
+import type { StoredImportRow } from '../../../domain/school-students'
 
 /** Lista do core como literais do SQL (os valores são ids fixos do core, sem aspas). */
 function sqlList(values: readonly string[]) {
@@ -106,6 +151,8 @@ export const institutions = institutionsSchema.table(
     muralSyncRequestedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     /** O pedido mais novo que o hub já recebeu (`greatest`: nunca volta para trás). */
     muralSyncedAt: timestamp({ withTimezone: true }),
+    /** E2 (Sistema Zero Escola): o nome da unidade que as pessoas veem ("Unidade Centro"). */
+    unitName: varchar({ length: 120 }),
   },
   (t) => [
     uniqueIndex('institutions_slug_uq').on(t.slug),
@@ -127,31 +174,10 @@ export const institutions = institutionsSchema.table(
       'institutions_document_check',
       sql`${t.document} is null or ${t.document} ~ '^[0-9A-Z]{12}[0-9]{2}$'`,
     ),
-  ],
-)
-
-/** O código que a família digita na página pública (lote 14). Único em toda a plataforma. */
-export const institutionCodes = institutionsSchema.table(
-  'institution_codes',
-  {
-    id: uuid().primaryKey().defaultRandom(),
-    institutionId: uuid()
-      .notNull()
-      .references(() => institutions.id, { onDelete: 'cascade' }),
-    code: varchar({ length: 32 }).notNull(),
-    status: text().$type<'active' | 'disabled'>().notNull().default('active'),
-    createdBy: uuid().notNull(),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    disabledAt: timestamp({ withTimezone: true }),
-  },
-  (t) => [
-    uniqueIndex('institution_codes_code_uq').on(t.code),
-    index('institution_codes_institution_idx').on(t.institutionId),
     check(
-      'institution_codes_code_check',
-      sql`${t.code} ~ '^[A-Z0-9][A-Z0-9-]{2,30}[A-Z0-9]$' and position('--' in ${t.code}) = 0`,
+      'institutions_unit_name_check',
+      sql`${t.unitName} is null or (char_length(${t.unitName}) between 2 and 120 and ${t.unitName} = btrim(${t.unitName}))`,
     ),
-    check('institution_codes_status_check', sql`${t.status} in ('active','disabled')`),
   ],
 )
 
@@ -235,7 +261,7 @@ export const staffEntries = institutionsSchema.table(
 )
 
 /**
- * A inscrição da família pelo código (lote 14). A instituição lê esta tabela (o espaço dela tem
+ * A inscrição da família (lote 14). A instituição lê esta tabela (o espaço dela tem
  * `SELECT, INSERT, UPDATE`), mas as rotas do espaço só mostram `confirmada` e `encerrada` (lotes 16
  * e 19): a pendente e a cancelada contariam quem ainda não pagou.
  * - `child_ref`: `profile:<uuid>` (criança da conta) ou `novo:<sha256 hex de lower(NFC(nome))|nasc>`
@@ -243,6 +269,8 @@ export const staffEntries = institutionsSchema.table(
  *   por criança em cada instituição (o único parcial).
  * - `child_birth_date`: só da criança nova ainda sem perfil; apagado na confirmação (e ao cancelar).
  * - `authorization_text`: o texto que a pessoa leu, montado no servidor (`enrollmentAuthorization`).
+ * - `code_id`: E1 (04/12/2026) tirou o código da instituição e a tabela `institution_codes`. A coluna
+ *   fica como histórico (o código que a família usou), opcional e sem chave estrangeira.
  */
 export const enrollments = institutionsSchema.table(
   'enrollments',
@@ -251,9 +279,7 @@ export const enrollments = institutionsSchema.table(
     institutionId: uuid()
       .notNull()
       .references(() => institutions.id, { onDelete: 'cascade' }),
-    codeId: uuid()
-      .notNull()
-      .references(() => institutionCodes.id, { onDelete: 'cascade' }),
+    codeId: uuid(),
     accountId: uuid().notNull(),
     profileId: uuid(),
     childName: varchar({ length: 80 }).notNull(),
@@ -281,8 +307,8 @@ export const enrollments = institutionsSchema.table(
   (t) => [
     index('enrollments_institution_idx').on(t.institutionId, t.createdAt),
     index('enrollments_account_idx').on(t.accountId, t.createdAt),
-    // Lote 16: o alvo da FK composta da cortesia (a cortesia de A nunca aponta para a inscrição de
-    // B, nem pelo papel da equipe: a FK ignora as políticas de linha, por isso é composta).
+    // O alvo das FKs compostas dos destinatários da tarefa e das decisões da família (a linha de A
+    // nunca aponta para a inscrição de B, nem pelo papel da equipe: a FK ignora as políticas).
     unique('enrollments_id_institution_uq').on(t.id, t.institutionId),
     uniqueIndex('enrollments_open_child_uq')
       .on(t.institutionId, t.accountId, t.childRef)
@@ -332,228 +358,11 @@ export const enrollments = institutionsSchema.table(
   ],
 )
 
-/**
- * De onde veio o plano da inscrição confirmada (lote 14). ⚠️ A instituição NÃO lê esta tabela: o
- * espaço dela não tem permissão (o banco recusa), e a contagem das famílias pagantes (lote 16) roda
- * no papel da equipe e sai só como número. Um pagamento conta para uma instituição só (o único
- * parcial por `lead_id`): as outras inscrições do mesmo checkout ficam com `plano-existente`.
- * Lote 16: `cortesia` (o aceite do plano de cortesia, gravado pelo próprio serviço; o funil nunca
- * a manda). O `pagamento` vence a `plano-existente` e a `cortesia` na mesma inscrição.
- */
-export const enrollmentPlans = institutionsSchema.table(
-  'enrollment_plans',
-  {
-    enrollmentId: uuid()
-      .primaryKey()
-      .references(() => enrollments.id, { onDelete: 'cascade' }),
-    institutionId: uuid()
-      .notNull()
-      .references(() => institutions.id, { onDelete: 'cascade' }),
-    accountId: uuid().notNull(),
-    planSource: text().$type<EnrollmentPlanSource>().notNull(),
-    planSku: text().$type<FamilyPlanProductSku>().notNull(),
-    offerSlug: varchar({ length: 140 }),
-    /** A compra no funil (o `lead` do checkout da conta). */
-    leadId: uuid(),
-    confirmedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    index('enrollment_plans_institution_idx').on(t.institutionId, t.planSource),
-    uniqueIndex('enrollment_plans_lead_payment_uq')
-      .on(t.leadId)
-      .where(sql`${t.planSource} = 'pagamento'`),
-    check(
-      'enrollment_plans_source_check',
-      sql`${t.planSource} in (${sqlList(ENROLLMENT_PLAN_SOURCES)})`,
-    ),
-    check(
-      'enrollment_plans_sku_check',
-      sql`${t.planSku} in (${sqlList(FAMILY_PLAN_PRODUCT_SKUS)})`,
-    ),
-    check(
-      'enrollment_plans_lead_check',
-      sql`${t.planSource} <> 'pagamento' or ${t.leadId} is not null`,
-    ),
-  ],
-)
-
-// ── O plano de cortesia (lote 16) ───────────────────────────────────────────────────────────
-// Contrato em `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 5). Políticas de
-// linha e permissões do espaço na migration `0006_courtesies_rls` (escrita à mão).
-
-/** O formato `AAAA-MM` do mês liberado (o mês de São Paulo). */
-const MONTH_PATTERN = "'^[0-9]{4}-(0[1-9]|1[0-2])$'"
-
-/**
- * A contagem do dia das famílias pagantes pelo código (um número por instituição, sem histórico).
- * Quem grava é a equipe (o ciclo diário); o espaço da instituição só LÊ.
- */
-export const courtesyCounts = institutionsSchema.table(
-  'courtesy_counts',
-  {
-    institutionId: uuid()
-      .primaryKey()
-      .references(() => institutions.id, { onDelete: 'cascade' }),
-    payingFamilies: integer().notNull().default(0),
-    /** O dia de São Paulo da contagem. */
-    countedOn: date({ mode: 'string' }).notNull(),
-    countedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [check('courtesy_counts_paying_families_check', sql`${t.payingFamilies} >= 0`)],
-)
-
-/**
- * Cada plano de cortesia (a indicação e o que vem depois). O espaço da instituição lê, indica,
- * cancela e para a renovação (`SELECT, INSERT, UPDATE`). A FK composta da inscrição garante que a
- * cortesia de A nunca aponta para a inscrição de B. Os únicos parciais das ABERTAS (`indicada` e
- * `ativa`) seguram a vaga, o e-mail, a conta e a inscrição: nenhuma cortesia é dada duas vezes.
- */
-export const courtesies = institutionsSchema.table(
-  'courtesies',
-  {
-    id: uuid().primaryKey().defaultRandom(),
-    institutionId: uuid()
-      .notNull()
-      .references(() => institutions.id, { onDelete: 'cascade' }),
-    slot: smallint().notNull(),
-    status: text().$type<CourtesyStatus>().notNull().default('indicada'),
-    /** O e-mail do responsável (normalizado: aparado e minúsculo). */
-    email: varchar({ length: 254 }).notNull(),
-    /** O nome da criança que a instituição escreveu na indicação. */
-    childName: varchar({ length: 80 }).notNull(),
-    indicatedVia: text().$type<CourtesyIndicatedVia>().notNull(),
-    /** A conta de quem indicou (da instituição ou da equipe). */
-    indicatedBy: uuid().notNull(),
-    indicatedByName: varchar({ length: 160 }),
-    indicatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    inviteExpiresAt: timestamp({ withTimezone: true }).notNull(),
-    /** A conta da família, presa no aceite. */
-    accountId: uuid(),
-    /** A inscrição da criança, presa no aceite (FK composta com a instituição). */
-    enrollmentId: uuid(),
-    acceptedAt: timestamp({ withTimezone: true }),
-    /** O último mês liberado (`AAAA-MM`). */
-    grantedMonth: varchar({ length: 7 }),
-    /** A validade do último mês liberado (`courtesyAccessUntil`). */
-    accessUntil: timestamp({ withTimezone: true }),
-    renewalStoppedAt: timestamp({ withTimezone: true }),
-    renewalStoppedBy: uuid(),
-    endingNotifiedAt: timestamp({ withTimezone: true }),
-    endedAt: timestamp({ withTimezone: true }),
-    endedReason: text().$type<CourtesyEndReason>(),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    foreignKey({
-      name: 'courtesies_enrollment_fk',
-      columns: [t.enrollmentId, t.institutionId],
-      foreignColumns: [enrollments.id, enrollments.institutionId],
-    }).onDelete('cascade'),
-    uniqueIndex('courtesies_open_slot_uq')
-      .on(t.institutionId, t.slot)
-      .where(sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)})`),
-    uniqueIndex('courtesies_open_email_uq')
-      .on(t.institutionId, t.email)
-      .where(sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)})`),
-    uniqueIndex('courtesies_open_account_uq')
-      .on(t.institutionId, t.accountId)
-      .where(
-        sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)}) and ${t.accountId} is not null`,
-      ),
-    uniqueIndex('courtesies_open_enrollment_uq')
-      .on(t.enrollmentId)
-      .where(
-        sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)}) and ${t.enrollmentId} is not null`,
-      ),
-    index('courtesies_institution_idx').on(t.institutionId, t.indicatedAt),
-    index('courtesies_cycle_idx').on(t.status, t.accessUntil),
-    check(
-      'courtesies_slot_check',
-      sql`${t.slot} between 1 and ${sql.raw(String(COURTESY_MAX_SLOTS))}`,
-    ),
-    check('courtesies_status_check', sql`${t.status} in (${sqlList(COURTESY_STATUSES)})`),
-    check(
-      'courtesies_email_check',
-      sql`${t.email} = lower(${t.email}) and position('@' in ${t.email}) > 1`,
-    ),
-    check('courtesies_child_name_check', sql`char_length(btrim(${t.childName})) >= 3`),
-    check(
-      'courtesies_indicated_via_check',
-      sql`${t.indicatedVia} in (${sqlList(COURTESY_INDICATED_VIA)})`,
-    ),
-    check(
-      'courtesies_granted_month_check',
-      sql`${t.grantedMonth} is null or ${t.grantedMonth} ~ ${sql.raw(MONTH_PATTERN)}`,
-    ),
-    check(
-      'courtesies_ended_reason_check',
-      sql`${t.endedReason} is null or ${t.endedReason} in (${sqlList(COURTESY_END_REASONS)})`,
-    ),
-    // A `ativa` sempre com a conta, a inscrição, a data do aceite e o mês liberado.
-    check(
-      'courtesies_active_check',
-      sql`${t.status} <> 'ativa' or (${t.accountId} is not null and ${t.enrollmentId} is not null and ${t.acceptedAt} is not null and ${t.grantedMonth} is not null and ${t.accessUntil} is not null)`,
-    ),
-    // A data e o motivo do fim existem só nas finais (e a final sempre com os dois). Cada coluna é
-    // conferida sozinha: com o par junto, uma aberta aceitaria só a data ou só o motivo.
-    check(
-      'courtesies_ended_check',
-      sql`(${t.status} in ('encerrada','cancelada')) = (${t.endedAt} is not null) and (${t.status} in ('encerrada','cancelada')) = (${t.endedReason} is not null)`,
-    ),
-    // O mês liberado e a validade andam juntos.
-    check(
-      'courtesies_granted_check',
-      sql`(${t.grantedMonth} is null) = (${t.accessUntil} is null)`,
-    ),
-  ],
-)
-
-/**
- * Cada mês liberado no members (`grant-manual`). ⚠️ Só a equipe: o espaço da instituição não tem
- * permissão nenhuma (como `enrollment_plans`). A PK `(courtesy_id, month)` faz cada mês ser
- * liberado uma vez só, também entre réplicas.
- */
-export const courtesyGrants = institutionsSchema.table(
-  'courtesy_grants',
-  {
-    courtesyId: uuid()
-      .notNull()
-      .references(() => courtesies.id, { onDelete: 'cascade' }),
-    institutionId: uuid()
-      .notNull()
-      .references(() => institutions.id, { onDelete: 'cascade' }),
-    month: varchar({ length: 7 }).notNull(),
-    /** O `sourceId` mandado ao members (`institution:<inst>:cortesia:<cortesia>:<AAAA-MM>`). */
-    sourceId: varchar({ length: 120 }).notNull(),
-    deliveryId: varchar({ length: 120 }).notNull(),
-    expiresAt: timestamp({ withTimezone: true }).notNull(),
-    status: text().$type<CourtesyGrantStatus>().notNull().default('pendente'),
-    attempts: integer().notNull().default(0),
-    /** O último status HTTP da borda. */
-    lastStatus: integer(),
-    grantedAt: timestamp({ withTimezone: true }),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    primaryKey({ name: 'courtesy_grants_pk', columns: [t.courtesyId, t.month] }),
-    check('courtesy_grants_month_check', sql`${t.month} ~ ${sql.raw(MONTH_PATTERN)}`),
-    check(
-      'courtesy_grants_status_check',
-      sql`${t.status} in (${sqlList(COURTESY_GRANT_STATUSES)})`,
-    ),
-    check(
-      'courtesy_grants_granted_check',
-      sql`(${t.status} = 'liberada') = (${t.grantedAt} is not null)`,
-    ),
-  ],
-)
-
 // ── A tarefa e o plano combinado (lote 18) ──────────────────────────────────────────────────
 // Contrato em `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seção 7.2). Políticas de
 // linha e permissões do espaço na migration `0010_assignments_rls` (escrita à mão). O vocabulário
-// vai em texto com CHECK (nenhum `ALTER TYPE`).
+// vai em texto com CHECK (nenhum `ALTER TYPE`). E1 (04/12/2026): o serviço só grava tarefa; o
+// plano combinado (`kind = 'plano'`), as colunas dele e os CHECKs ficam no banco como histórico.
 
 /**
  * A tarefa (escola) ou o plano combinado (clínica e parceira), um motor só. O espaço da instituição
@@ -577,14 +386,18 @@ export const assignments = institutionsSchema.table(
     createdBy: uuid().notNull(),
     createdByName: varchar({ length: 160 }),
     createdByRole: text().$type<InstitutionStaffRole>().notNull(),
-    /** O conjunto mora no members (sem FK). */
-    lessonSetId: uuid().notNull(),
-    lessonSetTitle: varchar({ length: 120 }).notNull(),
-    courseId: uuid().notNull(),
-    courseTitle: varchar({ length: 160 }).notNull(),
-    lessonIds: uuid().array().notNull(),
+    /**
+     * O conjunto mora no members (sem FK). E4: as seis colunas do retrato do conjunto aceitam nulo
+     * só na atividade da turma (`class_id`); a tarefa antiga sempre as tem
+     * (`assignments_legacy_check`).
+     */
+    lessonSetId: uuid(),
+    lessonSetTitle: varchar({ length: 120 }),
+    courseId: uuid(),
+    courseTitle: varchar({ length: 160 }),
+    lessonIds: uuid().array(),
     /** O retrato das aulas `[{id, number, title}]`, na ordem do conjunto. */
-    lessons: jsonb().$type<AssignmentLessonRef[]>().notNull(),
+    lessons: jsonb().$type<AssignmentLessonRef[]>(),
     draftProfileIds: uuid().array().notNull().default(sql`'{}'::uuid[]`),
     /** A criança do plano combinado (desde o rascunho): o único do plano aberto usa a coluna. */
     planProfileId: uuid(),
@@ -613,11 +426,47 @@ export const assignments = institutionsSchema.table(
     resultNextAttemptAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    // ── A atividade da escola (E4, Sistema Zero Escola) ───────────────────────────────────────
+    /**
+     * A turma da atividade (FK composta: a turma DA MESMA escola). Com ela, a linha é uma atividade
+     * da escola: o conteúdo é uma aula da Jornada ou uma atividade da Biblioteca Escolar, e quem
+     * recebe são as matrículas da turma (`assignment_students`). Sem ela, é a tarefa antiga (lote 18).
+     */
+    classId: uuid(),
+    contentKind: text().$type<SchoolActivityContentKind>(),
+    /** A aula (Jornada) ou a atividade (biblioteca), no Members (sem FK). */
+    contentRefId: uuid(),
+    /**
+     * A revisão presa: a revisão publicada do curso (Jornada) ou a revisão da atividade
+     * (biblioteca). Lida de novo ao abrir; quem recebe guarda a sua (`assignment_students`).
+     */
+    contentRevisionId: uuid(),
+    contentTitle: varchar({ length: SCHOOL_ACTIVITY_TITLE_MAX }),
+    /** O curso (Jornada) ou a biblioteca. */
+    contentParentId: uuid(),
+    contentParentTitle: varchar({ length: SCHOOL_ACTIVITY_TITLE_MAX }),
+    /** O número da aula no curso (só na Jornada). */
+    contentNumber: smallint(),
+    /** Para quem: a turma toda ou alguns alunos. */
+    audience: text().$type<SchoolActivityAudience>(),
+    /** No rascunho com alguns alunos: as matrículas escolhidas. */
+    draftEnrollmentIds: uuid().array().notNull().default(sql`'{}'::uuid[]`),
+    /** A versão de agora da instrução (0 = sem instrução); as versões em `assignment_instructions`. */
+    instructionVersion: integer().notNull().default(0),
+    /** "Pode continuar em casa, no mesmo perfil." */
+    mayContinueAtHome: boolean().notNull().default(false),
   },
   (t) => [
     // O alvo das FKs compostas dos destinatários e dos resultados (a linha de A nunca aponta para a
     // tarefa de B, nem pelo papel da equipe: a FK ignora as políticas de linha).
     unique('assignments_id_institution_uq').on(t.id, t.institutionId),
+    // E4: a turma da atividade DA MESMA escola (MATCH SIMPLE: a tarefa antiga, sem turma, passa).
+    foreignKey({
+      name: 'assignments_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    index('assignments_class_idx').on(t.institutionId, t.classId, t.createdAt),
     uniqueIndex('assignments_request_uq')
       .on(t.institutionId, t.requestId)
       .where(sql`${t.requestId} is not null`),
@@ -697,6 +546,36 @@ export const assignments = institutionsSchema.table(
       sql`${t.closedAt} is null or ${t.resultsRecordedAt} is not null`,
     ),
     check('assignments_result_attempts_check', sql`${t.resultAttempts} >= 0`),
+    // E4: a tarefa antiga sempre tem o retrato do conjunto; a atividade da turma nunca tem.
+    check(
+      'assignments_legacy_check',
+      sql`${t.classId} is not null or (${t.lessonSetId} is not null and ${t.lessonSetTitle} is not null and ${t.courseId} is not null and ${t.courseTitle} is not null and ${t.lessonIds} is not null and ${t.lessons} is not null)`,
+    ),
+    // E4: a atividade da turma é uma tarefa, com o conteúdo inteiro e para quem; sem conjunto, sem
+    // crianças da inscrição antiga.
+    check(
+      'assignments_class_check',
+      sql`${t.classId} is null or (${t.kind} = 'tarefa' and ${t.contentKind} is not null and ${t.contentKind} in (${sqlList(SCHOOL_ACTIVITY_CONTENT_KINDS)}) and ${t.contentRefId} is not null and ${t.contentRevisionId} is not null and ${t.contentTitle} is not null and ${t.contentParentId} is not null and ${t.contentParentTitle} is not null and ${t.audience} is not null and ${t.audience} in (${sqlList(SCHOOL_ACTIVITY_AUDIENCES)}) and ${t.lessonSetId} is null and ${t.lessonIds} is null and ${t.lessons} is null and cardinality(${t.draftProfileIds}) = 0)`,
+    ),
+    // E4: a tarefa antiga não tem nada da atividade da turma.
+    check(
+      'assignments_class_fields_check',
+      sql`${t.classId} is not null or (${t.contentKind} is null and ${t.contentRefId} is null and ${t.contentRevisionId} is null and ${t.contentTitle} is null and ${t.contentParentId} is null and ${t.contentParentTitle} is null and ${t.contentNumber} is null and ${t.audience} is null and ${t.instructionVersion} = 0 and cardinality(${t.draftEnrollmentIds}) = 0 and ${t.mayContinueAtHome} = false)`,
+    ),
+    check(
+      'assignments_content_title_check',
+      sql`(${t.contentTitle} is null or char_length(${t.contentTitle}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_TITLE_MAX))}) and (${t.contentParentTitle} is null or char_length(${t.contentParentTitle}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_TITLE_MAX))})`,
+    ),
+    check(
+      'assignments_content_number_check',
+      sql`${t.contentNumber} is null or ${t.contentNumber} between 1 and 999`,
+    ),
+    // Os escolhidos só no rascunho, no máximo uma turma cheia.
+    check(
+      'assignments_draft_enrollments_check',
+      sql`(cardinality(${t.draftEnrollmentIds}) = 0 or ${t.status} = 'rascunho') and cardinality(${t.draftEnrollmentIds}) <= ${sql.raw(String(SCHOOL_ACTIVITY_MAX_PICKED))}`,
+    ),
+    check('assignments_instruction_version_check', sql`${t.instructionVersion} >= 0`),
   ],
 )
 
@@ -864,19 +743,760 @@ export const enrollmentAuthorizationDecisions = institutionsSchema.table(
   ],
 )
 
+// ── A escola: unidade, ano letivo, turmas, contrato, cobranças e implantação (E2) ──────────────
+// Sistema Zero Escola, lote E2 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school.ts`) e o preço em `@sistemazero/core/school-pricing`. Tabelas na `0017` (gerada) e as
+// políticas de linha e as permissões do espaço na `0018_e2_escola_rls` (escrita à mão): a escola lê
+// tudo o que é dela e grava só o ano letivo, as turmas e quem dá aula nelas; contrato, bibliotecas,
+// cobranças e implantação são gravados só pela equipe do Sistema Zero (Admin).
+
+/** O ano letivo da escola ("2027"). No máximo um em andamento por escola (único parcial). */
+export const schoolYears = institutionsSchema.table(
+  'school_years',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    label: varchar({ length: 40 }).notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }).notNull(),
+    status: text().$type<SchoolYearStatus>().notNull().default('planejado'),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta das turmas (a turma de A nunca aponta para o ano de B).
+    unique('school_years_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('school_years_label_uq').on(t.institutionId, t.label),
+    uniqueIndex('school_years_active_uq').on(t.institutionId).where(sql`${t.status} = 'ativo'`),
+    check('school_years_status_check', sql`${t.status} in (${sqlList(SCHOOL_YEAR_STATUSES)})`),
+    check(
+      'school_years_label_check',
+      sql`char_length(${t.label}) between 1 and 40 and ${t.label} = btrim(${t.label})`,
+    ),
+    check('school_years_dates_check', sql`${t.endsOn} > ${t.startsOn}`),
+  ],
+)
+
+/**
+ * A turma ("6º A"), sempre num ano letivo DA MESMA escola (FK composta). Até 40 alunos. A regra do
+ * Zappy só é escolhida no ensino médio; até o 9º ano, o ano escolar decide (E6).
+ */
+export const classes = institutionsSchema.table(
+  'classes',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    schoolYearId: uuid().notNull(),
+    name: varchar({ length: 40 }).notNull(),
+    grade: text().$type<InstitutionGrade>().notNull(),
+    shift: text().$type<SchoolClassShift>().notNull(),
+    capacity: smallint().notNull().default(SCHOOL_CLASS_MAX_STUDENTS),
+    zappyRule: text().$type<SchoolZappyRule>(),
+    status: text().$type<SchoolClassStatus>().notNull().default('ativa'),
+    endedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta de quem dá aula (e, no E3, da matrícula na turma).
+    unique('classes_id_institution_uq').on(t.id, t.institutionId),
+    foreignKey({
+      name: 'classes_school_year_fk',
+      columns: [t.schoolYearId, t.institutionId],
+      foreignColumns: [schoolYears.id, schoolYears.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('classes_name_uq').on(t.schoolYearId, t.name),
+    index('classes_institution_idx').on(t.institutionId, t.schoolYearId),
+    check(
+      'classes_name_check',
+      sql`char_length(${t.name}) between 1 and 40 and ${t.name} = btrim(${t.name})`,
+    ),
+    check('classes_grade_check', sql`${t.grade} in (${sqlList(INSTITUTION_GRADES)})`),
+    check('classes_shift_check', sql`${t.shift} in (${sqlList(SCHOOL_CLASS_SHIFTS)})`),
+    check(
+      'classes_capacity_check',
+      sql`${t.capacity} between 1 and ${sql.raw(String(SCHOOL_CLASS_MAX_STUDENTS))}`,
+    ),
+    // A regra do Zappy só no médio (no fundamental, o ano escolar decide).
+    check(
+      'classes_zappy_rule_check',
+      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.grade} in (${sqlList(SCHOOL_HIGH_SCHOOL_GRADES)}))`,
+    ),
+    check('classes_status_check', sql`${t.status} in (${sqlList(SCHOOL_CLASS_STATUSES)})`),
+    check('classes_ended_check', sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`),
+  ],
+)
+
+/**
+ * Quem dá aula na turma: uma pessoa da equipe da escola (convite aceito de professor ou coordenação;
+ * o serviço confere). A FK composta garante que a linha de A nunca aponta para a turma de B. Quem
+ * sai da equipe continua aqui como histórico; só conta e aparece como ativo quem tem o convite
+ * aceito.
+ */
+export const classTeachers = institutionsSchema.table(
+  'class_teachers',
+  {
+    classId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    userId: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'class_teachers_pk', columns: [t.classId, t.userId] }),
+    foreignKey({
+      name: 'class_teachers_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    index('class_teachers_user_idx').on(t.institutionId, t.userId),
+  ],
+)
+
+/**
+ * O contrato da escola: um plano só, com os alunos incluídos; muda a quantidade de vagas (mínimo 20)
+ * e de professores (até 4). As faixas de preço são CONGELADAS no contrato (cópia das do dia). O aviso
+ * para sair dá 90 dias (`ends_on = notice_on + 90`). No máximo um contrato em vigor (ativo ou em
+ * aviso) por escola (único parcial).
+ */
+export const contracts = institutionsSchema.table(
+  'contracts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    status: text().$type<SchoolContractStatus>().notNull().default('rascunho'),
+    seats: integer().notNull(),
+    maxTeachers: smallint().notNull().default(SCHOOL_MAX_TEACHERS),
+    priceBands: jsonb().$type<SchoolPriceBand[]>().notNull(),
+    implantationCents: integer().notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }),
+    noticeOn: date({ mode: 'string' }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo das FKs compostas das bibliotecas, das cobranças e da implantação.
+    unique('contracts_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('contracts_in_force_uq')
+      .on(t.institutionId)
+      .where(sql`${t.status} in (${sqlList(SCHOOL_CONTRACT_IN_FORCE_STATUSES)})`),
+    index('contracts_institution_idx').on(t.institutionId, t.createdAt),
+    check('contracts_status_check', sql`${t.status} in (${sqlList(SCHOOL_CONTRACT_STATUSES)})`),
+    check(
+      'contracts_seats_check',
+      sql`${t.seats} between ${sql.raw(String(SCHOOL_MIN_SEATS))} and ${sql.raw(String(SCHOOL_MAX_SEATS))}`,
+    ),
+    check(
+      'contracts_max_teachers_check',
+      sql`${t.maxTeachers} between 1 and ${sql.raw(String(SCHOOL_MAX_TEACHERS))}`,
+    ),
+    check(
+      'contracts_price_bands_check',
+      sql`jsonb_typeof(${t.priceBands}) = 'array' and jsonb_array_length(${t.priceBands}) between 1 and 20`,
+    ),
+    check('contracts_implantation_check', sql`${t.implantationCents} >= 0`),
+    check('contracts_dates_check', sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`),
+    // O aviso só existe no contrato em aviso ou encerrado; em aviso, sempre com o aviso e o fim.
+    check(
+      'contracts_notice_check',
+      sql`(${t.noticeOn} is null or ${t.status} in ('em_aviso','encerrado')) and (${t.status} <> 'em_aviso' or (${t.noticeOn} is not null and ${t.endsOn} is not null))`,
+    ),
+  ],
+)
+
+/** As bibliotecas contratadas à parte (Biblioteca Escolar), com as turmas cobertas. */
+export const contractModules = institutionsSchema.table(
+  'contract_modules',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    contractId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    module: text().$type<SchoolModule>().notNull(),
+    allClasses: boolean().notNull().default(false),
+    /** Os ids das turmas cobertas, quando não são todas (o serviço confere que são da escola). */
+    classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('contract_modules_module_uq').on(t.contractId, t.module),
+    foreignKey({
+      name: 'contract_modules_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    check('contract_modules_module_check', sql`${t.module} in (${sqlList(SCHOOL_MODULES)})`),
+    check(
+      'contract_modules_class_ids_check',
+      sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = false or jsonb_array_length(${t.classIds}) = 0)`,
+    ),
+  ],
+)
+
+/**
+ * As cobranças: a mensalidade de cada mês (o valor sai das faixas congeladas e das vagas do contrato
+ * na hora de cobrar) e a implantação, cobrada uma vez. Pix com nota fiscal: o texto do Pix e a chave
+ * do arquivo da nota são gravados à mão pela equipe. Uma cobrança não cancelada por tipo e mês; uma
+ * implantação não cancelada por contrato.
+ */
+export const charges = institutionsSchema.table(
+  'charges',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    contractId: uuid().notNull(),
+    kind: text().$type<SchoolChargeKind>().notNull(),
+    month: char({ length: 7 }).notNull(),
+    seats: integer(),
+    amountCents: integer().notNull(),
+    dueOn: date({ mode: 'string' }).notNull(),
+    status: text().$type<SchoolChargeStatus>().notNull().default('aberta'),
+    pixText: text(),
+    invoiceStorageKey: varchar({ length: SCHOOL_INVOICE_KEY_MAX }),
+    paidAt: timestamp({ withTimezone: true }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'charges_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('charges_month_uq')
+      .on(t.contractId, t.kind, t.month)
+      .where(sql`${t.status} <> 'cancelada'`),
+    uniqueIndex('charges_implantation_uq')
+      .on(t.contractId)
+      .where(sql`${t.kind} = 'implantacao' and ${t.status} <> 'cancelada'`),
+    index('charges_institution_idx').on(t.institutionId, t.month),
+    check('charges_kind_check', sql`${t.kind} in (${sqlList(SCHOOL_CHARGE_KINDS)})`),
+    check('charges_status_check', sql`${t.status} in (${sqlList(SCHOOL_CHARGE_STATUSES)})`),
+    check('charges_month_check', sql`${t.month} ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'`),
+    // A mensalidade sempre diz as vagas cobradas; a implantação não tem vagas.
+    check(
+      'charges_seats_check',
+      sql`(${t.kind} = 'mensal') = (${t.seats} is not null) and (${t.seats} is null or ${t.seats} > 0)`,
+    ),
+    check('charges_amount_check', sql`${t.amountCents} > 0`),
+    check('charges_paid_check', sql`(${t.status} = 'paga') = (${t.paidAt} is not null)`),
+    check(
+      'charges_pix_text_check',
+      sql`${t.pixText} is null or char_length(${t.pixText}) between 1 and ${sql.raw(String(SCHOOL_PIX_TEXT_MAX))}`,
+    ),
+    check(
+      'charges_invoice_key_check',
+      sql`${t.invoiceStorageKey} is null or char_length(${t.invoiceStorageKey}) >= 1`,
+    ),
+  ],
+)
+
+/** Os passos e os encontros da implantação da unidade (G2), em ordem. */
+export const implantationSteps = institutionsSchema.table(
+  'implantation_steps',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    contractId: uuid().notNull(),
+    kind: text().$type<SchoolImplantationStepKind>().notNull(),
+    title: varchar({ length: 120 }).notNull(),
+    detail: varchar({ length: SCHOOL_STEP_DETAIL_MAX }),
+    scheduledAt: timestamp({ withTimezone: true }),
+    doneAt: timestamp({ withTimezone: true }),
+    sort: smallint().notNull().default(0),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'implantation_steps_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    index('implantation_steps_institution_idx').on(t.institutionId, t.sort),
+    check(
+      'implantation_steps_kind_check',
+      sql`${t.kind} in (${sqlList(SCHOOL_IMPLANTATION_STEP_KINDS)})`,
+    ),
+    check(
+      'implantation_steps_title_check',
+      sql`char_length(${t.title}) between 2 and 120 and ${t.title} = btrim(${t.title})`,
+    ),
+    check('implantation_steps_sort_check', sql`${t.sort} between 0 and 999`),
+  ],
+)
+
+// ── A matrícula na turma e a importação da planilha (E3) ──────────────────────────────────────
+// Sistema Zero Escola, lote E3 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school-students.ts` e `school-import.ts`). Tabelas na `0019` (gerada) e as políticas de linha e
+// as permissões do espaço na `0020_e3_matricula_rls` (escrita à mão): a escola lê e grava as três
+// (`SELECT, INSERT, UPDATE`; nunca apaga). ⚠️ A `enrollments` antiga é a inscrição da família pelo
+// código (colunas da conta, da criança e da autorização obrigatórias) e não serve para a matrícula
+// na turma: a matrícula mora em `class_enrollments`.
+
+/**
+ * A planilha enviada pela escola (G8): a prévia guarda as linhas lidas e o resultado de cada uma em
+ * `rows` (jsonb, até 500). Salvar refaz a conta com o banco de agora e grava o resultado final; salvar
+ * e descartar tiram das linhas o nome, a turma, o nascimento e o e-mail (só ficam a linha e o
+ * resultado: os dados ficam no cadastro de quem entrou).
+ */
+export const importBatches = institutionsSchema.table(
+  'import_batches',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    schoolYearId: uuid().notNull(),
+    status: text().$type<SchoolImportBatchStatus>().notNull().default('previa'),
+    fileName: varchar({ length: SCHOOL_IMPORT_FILE_NAME_MAX }).notNull(),
+    rowCount: integer().notNull(),
+    rows: jsonb().$type<StoredImportRow[]>().notNull().default(sql`'[]'::jsonb`),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    appliedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    // O alvo da FK composta do cadastro (o cadastro de A nunca aponta para a planilha de B).
+    unique('import_batches_id_institution_uq').on(t.id, t.institutionId),
+    foreignKey({
+      name: 'import_batches_school_year_fk',
+      columns: [t.schoolYearId, t.institutionId],
+      foreignColumns: [schoolYears.id, schoolYears.institutionId],
+    }).onDelete('cascade'),
+    index('import_batches_institution_idx').on(t.institutionId, t.createdAt),
+    check(
+      'import_batches_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_IMPORT_BATCH_STATUSES)})`,
+    ),
+    check(
+      'import_batches_file_name_check',
+      sql`char_length(${t.fileName}) between 1 and ${sql.raw(String(SCHOOL_IMPORT_FILE_NAME_MAX))}`,
+    ),
+    check(
+      'import_batches_row_count_check',
+      sql`${t.rowCount} between 0 and ${sql.raw(String(SCHOOL_IMPORT_MAX_ROWS))}`,
+    ),
+    check(
+      'import_batches_rows_check',
+      sql`jsonb_typeof(${t.rows}) = 'array' and jsonb_array_length(${t.rows}) <= ${sql.raw(String(SCHOOL_IMPORT_MAX_ROWS))}`,
+    ),
+    // A data de salvar existe só na salva.
+    check(
+      'import_batches_applied_check',
+      sql`(${t.status} = 'aplicada') = (${t.appliedAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * O cadastro do aluno na escola, com o mínimo: nome, nascimento, a turma como veio na planilha (e a
+ * achada), o e-mail do responsável e a planilha de onde veio. `stable_key` é a chave estável
+ * (`ra:<número da secretaria>` ou `nome:<nome sem acento>|<nascimento>`, `schoolLearnerStableKey` do
+ * core): um cadastro por chave em cada escola. `name_key` é sempre a do nome e nascimento (a
+ * planilha com o número acha o aluno cadastrado antes sem ele).
+ */
+export const learnerRegistrations = institutionsSchema.table(
+  'learner_registrations',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    stableKey: varchar({ length: 200 }).notNull(),
+    nameKey: varchar({ length: 200 }).notNull(),
+    fullName: varchar({ length: SCHOOL_LEARNER_NAME_MAX }).notNull(),
+    birthDate: date({ mode: 'string' }).notNull(),
+    /**
+     * A turma como veio na planilha; mudar de turma grava o nome da turma nova (a matrícula aberta
+     * continua sendo quem diz a turma de agora).
+     */
+    className: varchar({ length: 40 }).notNull(),
+    /** A turma achada pelo nome na planilha; mudar de turma grava a nova. */
+    classId: uuid(),
+    guardianEmail: varchar({ length: 254 }),
+    sourceBatchId: uuid(),
+    status: text().$type<SchoolRegistrationStatus>().notNull().default('nova'),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta da matrícula.
+    unique('learner_registrations_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('learner_registrations_stable_key_uq').on(t.institutionId, t.stableKey),
+    index('learner_registrations_name_key_idx').on(t.institutionId, t.nameKey),
+    index('learner_registrations_name_idx').on(t.institutionId, t.fullName),
+    // A turma e a planilha da MESMA escola (MATCH SIMPLE: nulo não confere).
+    foreignKey({
+      name: 'learner_registrations_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }),
+    foreignKey({
+      name: 'learner_registrations_batch_fk',
+      columns: [t.sourceBatchId, t.institutionId],
+      foreignColumns: [importBatches.id, importBatches.institutionId],
+    }),
+    check(
+      'learner_registrations_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_REGISTRATION_STATUSES)})`,
+    ),
+    check(
+      'learner_registrations_stable_key_check',
+      sql`${t.stableKey} ~ '^(ra|nome):' and char_length(${t.stableKey}) between 4 and 200`,
+    ),
+    check(
+      'learner_registrations_name_key_check',
+      sql`${t.nameKey} ~ '^nome:' and char_length(${t.nameKey}) between 6 and 200`,
+    ),
+    check(
+      'learner_registrations_full_name_check',
+      sql`char_length(${t.fullName}) between ${sql.raw(String(SCHOOL_LEARNER_NAME_MIN))} and ${sql.raw(String(SCHOOL_LEARNER_NAME_MAX))} and ${t.fullName} = btrim(${t.fullName})`,
+    ),
+    check(
+      'learner_registrations_class_name_check',
+      sql`char_length(${t.className}) between 1 and 40`,
+    ),
+    check(
+      'learner_registrations_guardian_email_check',
+      sql`${t.guardianEmail} is null or (${t.guardianEmail} = lower(${t.guardianEmail}) and position('@' in ${t.guardianEmail}) > 1)`,
+    ),
+  ],
+)
+
+/**
+ * A matrícula do aluno numa turma: solicitada (a escola pôs o aluno na turma), ativa (ocupa uma vaga
+ * do contrato) e encerrada (com o motivo; os registros saem depois de `delete_after`, 90 dias depois
+ * do fim). No máximo uma matrícula aberta por aluno (único parcial). A turma nunca passa de quantos
+ * cabem e as ativas nunca passam das vagas do contrato: o serviço confere com a trava das vagas da
+ * escola, na mesma transação. FKs compostas: a turma e o cadastro DA MESMA escola.
+ */
+export const classEnrollments = institutionsSchema.table(
+  'class_enrollments',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    classId: uuid().notNull(),
+    registrationId: uuid().notNull(),
+    /** O perfil do aluno no Auth (o perfil provisório da escola chega no E5). */
+    profileId: uuid(),
+    status: text().$type<SchoolEnrollmentStatus>().notNull().default('solicitada'),
+    startedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    activatedAt: timestamp({ withTimezone: true }),
+    endedAt: timestamp({ withTimezone: true }),
+    endedReason: text().$type<SchoolEnrollmentEndReason>(),
+    deleteAfter: date({ mode: 'string' }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // E4: o alvo das FKs compostas de quem recebe a atividade (a linha de A nunca aponta para a
+    // matrícula de B, nem pelo papel da equipe).
+    unique('class_enrollments_id_institution_uq').on(t.id, t.institutionId),
+    foreignKey({
+      name: 'class_enrollments_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'class_enrollments_registration_fk',
+      columns: [t.registrationId, t.institutionId],
+      foreignColumns: [learnerRegistrations.id, learnerRegistrations.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('class_enrollments_open_uq')
+      .on(t.institutionId, t.registrationId)
+      .where(sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_OPEN_STATUSES)})`),
+    index('class_enrollments_class_idx').on(t.institutionId, t.classId, t.status),
+    index('class_enrollments_registration_idx').on(t.institutionId, t.registrationId, t.createdAt),
+    check(
+      'class_enrollments_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_STATUSES)})`,
+    ),
+    check(
+      'class_enrollments_ended_reason_check',
+      sql`${t.endedReason} is null or ${t.endedReason} in (${sqlList(SCHOOL_ENROLLMENT_END_REASONS)})`,
+    ),
+    // A data e o motivo do fim, cada um conferido sozinho contra a situação.
+    check(
+      'class_enrollments_ended_at_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`,
+    ),
+    check(
+      'class_enrollments_ended_reason_presence_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedReason} is not null)`,
+    ),
+    // O apagar em 90 dias só existe na encerrada; a ativa sempre diz desde quando.
+    check(
+      'class_enrollments_delete_after_check',
+      sql`${t.deleteAfter} is null or ${t.status} = 'encerrada'`,
+    ),
+    check(
+      'class_enrollments_activated_check',
+      sql`${t.status} <> 'ativa' or ${t.activatedAt} is not null`,
+    ),
+  ],
+)
+
+// ── A atividade da escola, os recados e a aula em sala (E4) ───────────────────────────────────
+// Sistema Zero Escola, lote E4 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school-activities.ts`). A atividade é a linha de `assignments` com `class_id` (a `0021`); as
+// tabelas novas estão na `0022` (gerada) e as políticas de linha e as permissões do espaço na
+// `0023_e4_atividades_rls` (escrita à mão). FKs compostas: tudo aponta para a atividade, a matrícula,
+// a conversa e a turma DA MESMA escola (também pelo papel da equipe: a FK ignora as políticas).
+
+/**
+ * Quem recebeu a atividade da turma: a matrícula, a revisão do conteúdo e a versão da instrução que
+ * valiam quando recebeu (a versão POR ALUNO), a última versão que abriu e se entrou depois (a
+ * professora confirmou). O espaço lê, grava ao atribuir e muda só o que o aluno abriu; nunca apaga.
+ * `id` é o `recipientId` da origem `institution_assignment` da tentativa no Members.
+ */
+export const assignmentStudents = institutionsSchema.table(
+  'assignment_students',
+  {
+    id: uuid().notNull().defaultRandom(),
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    contentRevisionId: uuid().notNull(),
+    instructionVersion: integer().notNull(),
+    seenInstructionVersion: integer(),
+    firstOpenedAt: timestamp({ withTimezone: true }),
+    /** Entrou na turma depois de a atividade abrir e recebeu pela confirmação da professora. */
+    lateJoin: boolean().notNull().default(false),
+    addedBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_students_pk', columns: [t.assignmentId, t.classEnrollmentId] }),
+    unique('assignment_students_id_uq').on(t.id),
+    // O alvo da FK composta da conversa (a conversa só existe com quem recebeu, na mesma escola).
+    unique('assignment_students_target_uq').on(
+      t.assignmentId,
+      t.classEnrollmentId,
+      t.institutionId,
+    ),
+    foreignKey({
+      name: 'assignment_students_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'assignment_students_enrollment_fk',
+      columns: [t.classEnrollmentId, t.institutionId],
+      foreignColumns: [classEnrollments.id, classEnrollments.institutionId],
+    }).onDelete('cascade'),
+    index('assignment_students_enrollment_idx').on(t.institutionId, t.classEnrollmentId),
+    check(
+      'assignment_students_versions_check',
+      sql`${t.instructionVersion} >= 0 and (${t.seenInstructionVersion} is null or ${t.seenInstructionVersion} >= 0)`,
+    ),
+    check(
+      'assignment_students_opened_check',
+      sql`(${t.seenInstructionVersion} is null) = (${t.firstOpenedAt} is null)`,
+    ),
+  ],
+)
+
+/**
+ * As versões da instrução da atividade: cada mudança grava uma versão nova (só se acrescenta; o
+ * espaço lê e grava, nunca muda nem apaga). A versão de agora fica em
+ * `assignments.instruction_version`.
+ */
+export const assignmentInstructions = institutionsSchema.table(
+  'assignment_instructions',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    version: integer().notNull(),
+    body: text().notNull(),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_instructions_pk', columns: [t.assignmentId, t.version] }),
+    foreignKey({
+      name: 'assignment_instructions_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    check('assignment_instructions_version_check', sql`${t.version} >= 1`),
+    check(
+      'assignment_instructions_body_check',
+      sql`char_length(${t.body}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_INSTRUCTION_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * A conversa de uma atividade com um aluno (uma por atividade e matrícula). Só existe com quem
+ * recebeu (FK composta para `assignment_students`). O espaço lê e cria; nunca muda nem apaga.
+ */
+export const assignmentThreads = institutionsSchema.table(
+  'assignment_threads',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    assignmentId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta dos recados.
+    unique('assignment_threads_id_institution_uq').on(t.id, t.institutionId),
+    unique('assignment_threads_target_uq').on(t.assignmentId, t.classEnrollmentId),
+    foreignKey({
+      name: 'assignment_threads_student_fk',
+      columns: [t.assignmentId, t.classEnrollmentId, t.institutionId],
+      foreignColumns: [
+        assignmentStudents.assignmentId,
+        assignmentStudents.classEnrollmentId,
+        assignmentStudents.institutionId,
+      ],
+    }).onDelete('cascade'),
+  ],
+)
+
+/**
+ * Os recados da conversa: a professora e o aluno escrevem (a família só lê). Até 2.000 caracteres.
+ * `read_by_student_at` só no recado da professora; `read_by_teacher_at`, só no do aluno. O espaço
+ * lê, grava e muda SÓ as duas colunas de leitura (permissão por coluna na `0023`).
+ */
+export const assignmentMessages = institutionsSchema.table(
+  'assignment_messages',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    threadId: uuid().notNull(),
+    authorKind: text().$type<SchoolMessageAuthorKind>().notNull(),
+    /**
+     * Lote K: `ajuda` é o "Chamar a professora" do tablet (K3), só do aluno; `recado`, o de sempre.
+     * Nunca muda (a `0023` só deixa o espaço mudar as duas colunas de leitura).
+     */
+    kind: text().$type<SchoolMessageKind>().notNull().default('recado'),
+    /** A conta da professora, ou o perfil do aluno (o perfil provisório da escola chega no E5). */
+    authorUserId: uuid().notNull(),
+    body: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    readByStudentAt: timestamp({ withTimezone: true }),
+    readByTeacherAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'assignment_messages_thread_fk',
+      columns: [t.threadId, t.institutionId],
+      foreignColumns: [assignmentThreads.id, assignmentThreads.institutionId],
+    }).onDelete('cascade'),
+    index('assignment_messages_thread_idx').on(t.threadId, t.createdAt),
+    check(
+      'assignment_messages_author_kind_check',
+      sql`${t.authorKind} in (${sqlList(SCHOOL_MESSAGE_AUTHOR_KINDS)})`,
+    ),
+    check(
+      'assignment_messages_body_check',
+      sql`char_length(${t.body}) between 1 and ${sql.raw(String(SCHOOL_MESSAGE_MAX))}`,
+    ),
+    check(
+      'assignment_messages_read_check',
+      sql`(${t.readByStudentAt} is null or ${t.authorKind} = 'professor') and (${t.readByTeacherAt} is null or ${t.authorKind} = 'aluno')`,
+    ),
+    // Lote K: um chamado aberto (sem a professora ler) por conversa. Dois toques ao mesmo tempo no
+    // tablet caem aqui, e o segundo devolve o mesmo chamado.
+    uniqueIndex('assignment_messages_open_help_uq')
+      .on(t.threadId)
+      .where(sql`${t.kind} = 'ajuda' and ${t.readByTeacherAt} is null`),
+    // Lote K: o chamado é só do aluno (à prova de NULL: o `kind` é NOT NULL).
+    check(
+      'assignment_messages_kind_check',
+      sql`${t.kind} in (${sqlList(SCHOOL_MESSAGE_KINDS)}) and (${t.kind} = 'recado' or ${t.authorKind} = 'aluno')`,
+    ),
+  ],
+)
+
+/**
+ * A aula em sala (P6): aberta pela professora da turma (ou pela gestão e coordenação), com o fim
+ * marcado (`closes_at`, até 4 horas no banco; o serviço usa o teto do env) e o fim de verdade
+ * (`closed_at`). A janela do Zappy (`zappy_window`) só vale onde a regra da turma é "quando o
+ * professor liga" (do 6º ao 9º): liga durante a aula e desliga no fim (encerrar ou chegar o fim
+ * marcado). No máximo uma aula aberta por turma (único parcial). O espaço lê, abre e muda.
+ */
+export const classSessions = institutionsSchema.table(
+  'class_sessions',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    classId: uuid().notNull(),
+    /** A atividade da turma que a aula usa (opcional). */
+    assignmentId: uuid(),
+    openedBy: uuid().notNull(),
+    openedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    closesAt: timestamp({ withTimezone: true }).notNull(),
+    closedAt: timestamp({ withTimezone: true }),
+    /** Quem encerrou (nulo quando o fim marcado chegou sozinho). */
+    closedBy: uuid(),
+    zappyWindow: boolean().notNull().default(false),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'class_sessions_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    // A atividade DA MESMA escola (MATCH SIMPLE: a aula sem atividade passa).
+    foreignKey({
+      name: 'class_sessions_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('class_sessions_open_uq').on(t.classId).where(sql`${t.closedAt} is null`),
+    index('class_sessions_class_idx').on(t.institutionId, t.classId, t.openedAt),
+    check(
+      'class_sessions_closes_check',
+      sql`${t.closesAt} > ${t.openedAt} and ${t.closesAt} <= ${t.openedAt} + interval '${sql.raw(String(SCHOOL_SESSION_MAX_MINUTES))} minutes'`,
+    ),
+    check(
+      'class_sessions_closed_check',
+      sql`${t.closedAt} is null or ${t.closedAt} >= ${t.openedAt}`,
+    ),
+    // A janela do Zappy desliga no fim da aula.
+    check('class_sessions_zappy_check', sql`${t.closedAt} is null or ${t.zappyWindow} = false`),
+  ],
+)
+
 export const schema = {
   institutions,
-  institutionCodes,
   invitations,
   staffEntries,
   enrollments,
-  enrollmentPlans,
-  courtesyCounts,
-  courtesies,
-  courtesyGrants,
   assignments,
   assignmentRecipients,
   assignmentResults,
   identityIntents,
   enrollmentAuthorizationDecisions,
+  schoolYears,
+  classes,
+  classTeachers,
+  contracts,
+  contractModules,
+  charges,
+  implantationSteps,
+  importBatches,
+  learnerRegistrations,
+  classEnrollments,
+  assignmentStudents,
+  assignmentInstructions,
+  assignmentThreads,
+  assignmentMessages,
+  classSessions,
 }

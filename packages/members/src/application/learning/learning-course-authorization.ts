@@ -7,11 +7,12 @@ import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { courseMatchesAudience, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   type LearningCoursePeriod,
@@ -106,7 +107,11 @@ export class LearningCourseAuthorization {
       reference.kind === 'slug'
         ? await this.deps.courses.findCourseBySlug(reference.slug)
         : await this.deps.courses.findCourseById(IdentityUuidSchema.parse(reference.courseId))
-    if (!course || !isCourseAccessible(course.status) || (audience && audience !== course.audience))
+    if (
+      !course ||
+      !isCourseAccessible(course.status) ||
+      (audience && !courseMatchesAudience(course, audience))
+    )
       throw new CourseNotFoundError()
     assertCurrent()
     if (actor.privileged) {
@@ -157,6 +162,8 @@ export class LearningCourseAuthorization {
         assertCurrent,
       }
     }
+    // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
+    if (actor.session && !courseServesSession(course, actor.session)) throw new AccessDeniedError()
     const own = await new LearningOwnIdentityService({
         parent: this.deps.parent,
         regular: this.deps.regular,
@@ -182,13 +189,20 @@ export class LearningCourseAuthorization {
       if (own.role && isTeamRole(own.role))
         throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
       if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
-      if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+      // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
+      if (
+        course.audience === 'kids' &&
+        !isParentsCourse(course) &&
+        course.origin !== 'shared_journey'
+      )
+        throw new AccessDeniedError()
       const legacy = await this.deps.legacy.requireById(
           actor.accountId,
           course.id,
           false,
           actor.userId,
           'course',
+          actor.session,
         ),
         state = legacy.entitlement.toSnapshot()
       if (legacy.course.id !== course.id || legacy.course.version !== course.version)
@@ -219,20 +233,28 @@ export class LearningCourseAuthorization {
       )
         throw new AccessDeniedError()
       if (course.modality === 'recorded') {
-        const legacy = await this.deps.recorded.read(context, course),
-          source = legacy.entitlement.toSnapshot()
+        const legacy = await this.deps.recorded.read(context, course)
         deadline = Math.min(deadline, Date.parse(legacy.validUntil))
         assertCurrent()
-        access = {
-          accessType: source.accessType,
-          expiresAt: legacy.accessWindow.endsAt,
-        }
-        period = legacy.accessWindow
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
+        if (legacy.license) {
+          access = {
+            accessType: legacy.license.resource.kind === 'journey' ? 'journey' : 'course',
+            expiresAt: legacy.license.period.endsAt,
+          }
+          period = legacy.license.period
+        } else {
+          const source = legacy.entitlement.toSnapshot()
+          access = {
+            accessType: source.accessType,
+            expiresAt: legacy.accessWindow.endsAt,
+          }
+          period = legacy.accessWindow
+          commerceAccessSource = {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          }
         }
         accessReason = legacy.accessReason
         curriculum = legacy.curriculum

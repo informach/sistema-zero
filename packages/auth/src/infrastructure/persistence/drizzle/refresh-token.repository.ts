@@ -68,6 +68,11 @@ export class DrizzleRefreshTokenRepository implements RefreshTokenRepository {
             input.kidsContext || input.impersonatorUserId || input.activeProfileId
               ? null
               : (input.authenticatedAt ?? null),
+          // Jornada única (J4b): o app da sessão regular, também só ao nascer.
+          app:
+            input.kidsContext || input.impersonatorUserId || input.activeProfileId
+              ? null
+              : (input.app ?? null),
           expiresAt: input.expiresAt,
         })
         .onConflictDoNothing()
@@ -309,6 +314,7 @@ function toRecord(row: RefreshRow, family: RefreshFamilyRow): RefreshTokenRecord
     familyExpiresAt: family.expiresAt,
     familyRevokedAt: family.revokedAt,
     familyAuthenticatedAt: family.authenticatedAt,
+    familyApp: family.app ?? null,
     tokenHash: row.tokenHash,
     expiresAt: row.expiresAt,
     rotatedAt: row.rotatedAt,

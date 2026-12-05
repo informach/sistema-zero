@@ -1,4 +1,4 @@
-import type { KidsSessionClaim } from '@sistemazero/core/security'
+import type { KidsSessionClaim, RegularSessionApp } from '@sistemazero/core/security'
 import type { CreateAuditLogInput } from './audit-log-repository.port'
 
 /** Linha persistida de refresh token (somente o HASH do token é guardado). */
@@ -16,6 +16,11 @@ export interface RefreshTokenRecord {
    * desconhecida ou família de outro tipo: nunca conta como login recente.
    */
   familyAuthenticatedAt: Date | null
+  /**
+   * App em que a família REGULAR foi aberta (J4b). `null` = família de outro tipo ou anterior à
+   * J4b (vale como Família).
+   */
+  familyApp: RegularSessionApp | null
   tokenHash: string
   expiresAt: Date
   rotatedAt: Date | null
@@ -45,6 +50,8 @@ export interface CreateRefreshTokenInput {
    * família nasce; rotacionar nunca a altera (o adapter ignora o valor numa família existente).
    */
   authenticatedAt?: Date | null
+  /** App da família REGULAR que nasce (J4b). Como a hora da autenticação, só vale ao nascer. */
+  app?: RegularSessionApp | null
 }
 
 /**

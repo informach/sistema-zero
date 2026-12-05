@@ -85,6 +85,7 @@ describe.skipIf(!configured)('P1-02: histórico administrativo com autoridade Au
       },
     ])
     await db.insert(courseRatings).values({
+      subjectKind: 'learner_profile',
       id: randomUUID(),
       userId: profileId,
       courseId,

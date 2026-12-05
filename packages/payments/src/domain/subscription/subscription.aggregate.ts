@@ -641,7 +641,12 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     this.state.canceledAt = new Date(now)
     this.state.cancellationRecord = record
     this.recordCancellationEvidence()
-    this.addEvent(new SubscriptionCanceledEvent(this.id, { consumerId: this.state.consumerId }))
+    this.addEvent(
+      new SubscriptionCanceledEvent(this.id, {
+        consumerId: this.state.consumerId,
+        cancellationOrigin: record.origin,
+      }),
+    )
   }
 
   /** Expira a assinatura (fim das repetições ou sinal de expiração da Efí). */

@@ -1,5 +1,10 @@
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
-import type { DesktopSessionClaim, KidsSessionClaim } from '@sistemazero/core/security'
+import type {
+  DesktopSessionClaim,
+  KidsSessionClaim,
+  SchoolSessionClaim,
+  SessionApp,
+} from '@sistemazero/core/security'
 import type { ImpersonationMode } from '../impersonation/impersonation-mode'
 import type { UserAggregate } from '../user/user.aggregate'
 
@@ -62,6 +67,11 @@ export interface AccessTokenClaims {
    * sessão: o perfil na sessão de perfil (aluno), senão a conta. Ausente = nenhum. No máximo 10.
    */
   inst?: InstitutionLinkClaim[]
+  /**
+   * Jornada única (J4b): o app em que a sessão foi aberta (`@sistemazero/core/security`,
+   * `session-app.ts`). Ausente em token antigo: o gateway deduz pelo contexto.
+   */
+  app?: SessionApp
 }
 
 /** Contexto opcional do access token: impersonação (`act`) e/ou sessão de perfil. */
@@ -82,6 +92,19 @@ export interface IssueAccessTokenOptions {
   }
   /** Vínculos com instituições: viram a claim `inst` só quando há algum (no máximo 10). */
   institutions?: readonly InstitutionLinkClaim[]
+  /** App da sessão (J4b): `kids` só com o contexto Kids ou de perfil; nunca no desktop. */
+  app?: SessionApp
+}
+
+/**
+ * E5 (Sistema Zero Escola): o access token do aluno no tablet da escola. Sem conta dona e sem
+ * `pfl`: o `sub` é o perfil, a claim `kids` é a `school` e o prazo é o da sessão parada (10 minutos,
+ * nunca mais que o access token de sempre). Sem e-mail, nome, `inst` nem `app`.
+ */
+export interface SchoolAccessTokenInput {
+  profileId: string
+  kids: SchoolSessionClaim
+  expiresInSeconds: number
 }
 
 /** Conjunto de chaves públicas (JWKS) para verificação externa (RS256). Vazio em HS256. */
@@ -102,6 +125,10 @@ export interface TokenIssuer {
   issueAccessToken(
     user: UserAggregate,
     opts?: IssueAccessTokenOptions,
+  ): Promise<{ token: string; expiresInSeconds: number }>
+  /** E5: o access token da sessão do crachá da escola (ver `SchoolAccessTokenInput`). */
+  issueSchoolAccessToken(
+    input: SchoolAccessTokenInput,
   ): Promise<{ token: string; expiresInSeconds: number }>
   /** Verifica/decodifica um access token. Retorna as claims, ou `null` se inválido/expirado. */
   verifyAccessToken(token: string): Promise<AccessTokenClaims | null>

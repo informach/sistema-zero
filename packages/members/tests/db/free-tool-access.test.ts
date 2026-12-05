@@ -1,6 +1,7 @@
 /** SQL real; frames Auth declarados de contrato. O probe de produtores reais é separado. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { eq, sql } from 'drizzle-orm'
 import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { FreeToolAccessUnavailableError } from '../../src/domain/creations/authorized-free-tool-context'
@@ -115,7 +116,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           payer,
         ]).size,
       ).toBe(4)
-      await grant(source.identity.creatorAccountSnapshotId, 'pinta')
+      await grant(IdentityUuidSchema.parse(source.identity.creatorAccountSnapshotId), 'pinta')
       await grant(source.authorizerAccountId, 'pinta')
       expect((await service(source).inspect(request(source))).view).toMatchObject({
         canReserve: false,
@@ -139,7 +140,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     test('C null não herda matrícula de A/B, master nem Mural visitante viram ferramenta', async () => {
       const missing = freeToolActorFixture({ clock, payer: null })
       if (missing.kind !== 'learner_profile') throw new Error('Perfil esperado.')
-      await grant(missing.identity.creatorAccountSnapshotId, 'pinta')
+      await grant(IdentityUuidSchema.parse(missing.identity.creatorAccountSnapshotId), 'pinta')
       expect((await service(missing).inspect(request(missing))).view.canReserve).toBe(false)
       const source = freeToolActorFixture({ clock }),
         payer = source.financialOrigin.accountId
@@ -186,13 +187,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         updatedBy: source.authorizerAccountId,
         updatedAt: clock(),
       })
-      await db().insert(usageTimeDays).values({
-        userId: source.identity.profileId,
-        accountId: source.identity.creatorAccountSnapshotId,
-        day: '2027-04-01',
-        seconds: 900,
-        updatedAt: clock(),
-      })
+      await db()
+        .insert(usageTimeDays)
+        .values({
+          userId: source.identity.profileId,
+          accountId: IdentityUuidSchema.parse(source.identity.creatorAccountSnapshotId),
+          day: '2027-04-01',
+          seconds: 900,
+          updatedAt: clock(),
+        })
       expect((await service(source).inspect(request(source))).view).toMatchObject({
         blockedBy: 'daily_limit',
         canReserve: false,

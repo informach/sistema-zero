@@ -1,4 +1,3 @@
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import type {
   LessonEvidenceFacts,
   LessonEvidenceLessonRow,
@@ -46,13 +45,9 @@ export interface LessonEvidenceReader {
     since: Date
     until: Date
   }): Promise<SkillFacts>
-}
-
-/**
- * Lote 19 (`POST /members/internal/journey-levels`): o posto GANHO e guardado de cada perfil
- * (`kids_journey_earned`), só `select` pela PK. Perfil sem linha não volta. Nada é calculado nem
- * gravado (o `KidsJourneyProfilesService` não entra: ele pode gravar o posto ganho).
- */
-export interface JourneyLevelsReader {
-  levels(profileIds: readonly string[]): Promise<{ profileId: string; level: JourneyLevelSlug }[]>
+  /**
+   * E6 ("Feita antes"): os perfis cuja família ligou `shareJourneyCompletionsWithSchool`. Sem linha
+   * nas chaves dos pais, o perfil não compartilha (o padrão é desligado).
+   */
+  sharingWithSchool(profileIds: readonly string[]): Promise<Set<string>>
 }

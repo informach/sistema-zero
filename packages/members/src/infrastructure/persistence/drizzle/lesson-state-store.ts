@@ -1,14 +1,19 @@
 import { randomUUID } from 'node:crypto'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import type { Database } from './db'
 import type { LessonFactOwner } from './learning-subject-coordinates'
 import { lessonCompletions, lessonProgress } from './schema'
 
-type Store = Pick<Database, 'select' | 'insert'>
+type Store = Pick<Database, 'select' | 'insert' | 'update'>
 
 /**
  * SQL primitives; the caller qualifies the subject, lesson and authorization window. The owner is
  * the qualified subject (Jornada única): adult and profile with the same UUID never share a row.
+ *
+ * Sistema Zero Escola, revisão da E6: a conclusão continua única (`completed_at` é a primeira, e só
+ * ela devolve `true`: prêmios e certificado não se repetem). Cada passada nova grava
+ * `last_completed_at` (nunca para trás), a prova de que o perfil passou pela aula de novo, que o
+ * "Feita antes" usa quando a família não compartilha o que veio antes.
  */
 export async function recordLessonCompletion(
   store: Store,
@@ -26,12 +31,25 @@ export async function recordLessonCompletion(
       lessonId,
       courseId,
       completedAt: at,
+      lastCompletedAt: at,
     })
-    .onConflictDoNothing({
-      target: [lessonCompletions.userId, lessonCompletions.lessonId],
-    })
+    .onConflictDoNothing()
     .returning({ id: lessonCompletions.id })
-  return inserted.length > 0
+  if (inserted.length > 0) return true
+  await store
+    .update(lessonCompletions)
+    .set({
+      // SQL cru: o instante vai como texto ISO (o `Date` bindado quebra no runtime do container).
+      lastCompletedAt: sql`greatest(coalesce(${lessonCompletions.lastCompletedAt}, ${lessonCompletions.completedAt}), ${at.toISOString()}::timestamptz)`,
+    })
+    .where(
+      and(
+        eq(lessonCompletions.userId, owner.userId),
+        eq(lessonCompletions.subjectKind, owner.subjectKind),
+        eq(lessonCompletions.lessonId, lessonId),
+      ),
+    )
+  return false
 }
 
 export async function readLessonCompletion(store: Store, owner: LessonFactOwner, lessonId: string) {
@@ -69,7 +87,7 @@ export async function saveLessonVideoPosition(
       updatedAt: at,
     })
     .onConflictDoUpdate({
-      target: [lessonProgress.userId, lessonProgress.lessonId],
+      target: [lessonProgress.subjectKind, lessonProgress.userId, lessonProgress.lessonId],
       set: { positionSeconds, updatedAt: at },
     })
 }

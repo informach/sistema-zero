@@ -30,6 +30,10 @@ import {
   JourneySlotConflictError,
   NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
+import {
+  type CourseDistributionChoice,
+  distributionFromChoice,
+} from '../../src/domain/course/course-distribution'
 import type {
   CertificateBlock,
   LessonBlockContent,
@@ -622,16 +626,32 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return this.courses.filter((c) => set.has(c.id))
   }
 
+  /** Jornada única (J7): a conversão do histórico aplicada e as cópias com o canônico delas. */
+  adultJourneyConverted = false
+  adultJourneyCopyAliases = new Map<string, string>()
+  async adultJourneyReading() {
+    return {
+      converted: this.adultJourneyConverted,
+      aliases: this.adultJourneyConverted ? new Map(this.adultJourneyCopyAliases) : new Map(),
+    }
+  }
+
   async listPublishedCourses(
     audience: CourseAudience,
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
+    const converted = this.adultJourneyConverted
+    const inAudience = (c: Course) =>
+      audience === 'adult'
+        ? (c.audience === 'adult' && !(c.origin === 'journey_copy' && converted)) ||
+          (c.origin === 'shared_journey' && converted)
+        : c.audience === audience
     // Espelha o Drizzle: ordem PADRÃO das vitrines = criação (mais antigos primeiro).
     return this.courses
       .filter(
         (c) =>
           c.status === 'published' &&
-          c.audience === audience &&
+          inAudience(c) &&
           c.modality === 'recorded' &&
           courseLearnerOf(c.learner) === learner,
       )
@@ -710,6 +730,12 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
 
   async countLessons(courseId: string): Promise<number> {
     return this.lessons.filter((l) => l.courseId === courseId).length
+  }
+
+  /** Cursos com fatos de aula gravados (Jornada única, J2b-2). */
+  readonly coursesWithLearnerFacts = new Set<string>()
+  async courseHasLearnerFacts(courseId: string): Promise<boolean> {
+    return this.coursesWithLearnerFacts.has(courseId)
   }
 
   async countPublishedLessons(
@@ -955,6 +981,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       journeyRole,
       modality,
       learner,
+      distribution,
       ...rest
     } = fields
     // Mirror do `buildCourseMetadata` do repo Drizzle: as DUAS chaves geridas pelo form
@@ -984,6 +1011,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       modality: modality ?? 'recorded',
       learner: learner ?? 'child',
       metadata: Object.keys(metadata).length > 0 ? metadata : null,
+      ...(distribution ? distributionFromChoice(distribution) : {}),
       createdAt: now,
       updatedAt: now,
     }
@@ -991,7 +1019,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return course
   }
 
-  async updateCourse(course: Course): Promise<boolean> {
+  async updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean> {
     const idx = this.courses.findIndex((c) => c.id === course.id)
     if (idx === -1) return false
     if (this.courses[idx]?.version !== course.version) return false
@@ -1014,7 +1042,12 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     ) {
       throw new JourneySlotConflictError()
     }
-    this.courses[idx] = { ...course, version: course.version + 1, updatedAt: new Date() }
+    this.courses[idx] = {
+      ...course,
+      ...(distribution ? distributionFromChoice(distribution) : {}),
+      version: course.version + 1,
+      updatedAt: new Date(),
+    }
     return true
   }
 
@@ -1969,7 +2002,7 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
 
   /** Upsert por (user, block) — reenvio sobrescreve projeto/data/correção. */
   async upsert(
-    submission: StudioSubmissionRecord & { accountId: string },
+    submission: StudioSubmissionRecord & { accountId: string | null },
     options?: { revision?: string; galleryRequestId?: string },
   ): Promise<StudioSubmissionWriteResult> {
     const existing = this.submissions.find(
@@ -2310,6 +2343,7 @@ export class InMemoryTeacherThreadRepository implements TeacherThreadRepository 
       const existing = this.threads.find(
         (t) =>
           t.userId === input.userId &&
+          t.audience === input.audience &&
           t.contextType === input.contextType &&
           t.contextRef === input.contextRef,
       )
@@ -2384,12 +2418,19 @@ export class InMemoryTeacherThreadRepository implements TeacherThreadRepository 
     userId: string,
     contextType: TeacherThreadRecord['contextType'],
     contextRef: string,
+    audience?: TeacherThreadRecord['audience'],
   ): Promise<TeacherThreadRecord | null> {
-    return this.withCourseTitle(
-      this.threads.find(
-        (t) => t.userId === userId && t.contextType === contextType && t.contextRef === contextRef,
-      ),
-    )
+    // Como o repositório: pelo público quando ele vem; senão, a conversa mais recente.
+    const matches = this.threads
+      .filter(
+        (t) =>
+          t.userId === userId &&
+          (!audience || t.audience === audience) &&
+          t.contextType === contextType &&
+          t.contextRef === contextRef,
+      )
+      .sort((a, b) => b.lastMessageAt.getTime() - a.lastMessageAt.getTime())
+    return this.withCourseTitle(matches[0])
   }
 
   async listMessages(
@@ -2614,7 +2655,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     { earnedToday: number; earnedDate: string | null; lifetime: number }
   >()
   /** Mirror da coluna `account_id` por perfil (chave `userId:audience` → conta). */
-  readonly accountIds = new Map<string, string>()
+  readonly accountIds = new Map<string, string | null>()
   /** Mês do último freeze grátis concedido (`freeze_granted_month`), por perfil. */
   readonly freezeMonths = new Map<string, string>()
   /** Resgates de missão (`<slug>:<periodKey>` por perfil) — idempotência do prêmio. */

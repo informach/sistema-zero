@@ -1,5 +1,244 @@
 # CLAUDE.md — @sistemazero/members
 
+## A tentativa da escola no tablet (05/12/2026, lote K)
+
+`SchoolStudentActivityService` (`application/school-access/school-student-activity.service.ts`) e a
+rota `POST /members/school-student/activities/:activityId/attempt` (só a sessão do crachá,
+`resolveSchoolStudent`): confirma quem recebeu no serviço das escolas
+(`school-recipient-http.gateway.ts`, HMAC do `members`), a revisão presa sem retirada que bloqueia, a
+primeira variante `home` e a vaga da Biblioteca Escolar da escola da sessão (a concessão vira a
+licença). O gravador é `startSchoolAttempt` (família e conta nulas, origem `institution_assignment`,
+a aberta volta como está). Sem a borda configurada, a rota responde 424. Testes:
+`tests/unit/school-student-activity.test.ts` e o caso K de `tests/db/school-access.test.ts`.
+
+## A trilha da formação abre pela licença do professor (05/12/2026, lote A4)
+
+O curso específico do Escola (`origin: 'app_specific'`, `destination: 'escola'`, as trilhas da
+formação) abre SÓ pela licença do professor: `CheckAccessService.assertSchoolCourse` pede a sessão do
+app Escola com o vínculo de equipe atestado (`courseServesSession` antes) e a fonte `institution_link`
+vigente com o contrato da escola em vigor (`staffJourneyLicensed`, a mesma da Jornada do professor). A
+compra pelo slug e a chave-mestra do adulto não abrem (nem são consultadas); no Kids e no Família o
+curso é recusado antes, também pelo id direto. A entrada é a virtual `virtualSchoolStaff`, sem trava
+de posto e sem currículo. Os dois caminhos nativos (curso e aula) chegam aqui por `requireById` com a
+sessão. Prova: `tests/unit/school-formation-access.test.ts`.
+
+Revisão da A4 (05/12/2026):
+
+- **O registro do download de material leva a sessão.** `/internal/material-downloads` é S2S (HMAC do
+  member-shell), sem os cabeçalhos da sessão. O corpo ganhou `session` opcional (`{app, institutions}`,
+  o que o BFF verificou no token); `resolveDeliveryCourseSession` (`interfaces/http/auth.ts`) monta a
+  `CourseSession` pela mesma régua de `resolveCourseSession`, com o sujeito do ator, e recusa o app
+  que não casa com o ator (perfil e responsável são do Kids; a conta regular, do Família ou do
+  Escola). `ResolveLearningCourseDeliveryActorService.resolve(ator, sessão)` põe a sessão no ator, e
+  a autorização do curso decide como nos outros caminhos. Fecha o limite da J7: a trilha do Escola e o
+  canônico da Jornada no Família gravam o download. Sem `session` (BFF anterior), a régua de antes.
+  Prova: `tests/integration/school-material-download.test.ts`.
+- **Curso ao vivo do Escola.** No `CheckAccessService`, o curso `live` ia direto à régua da vaga. O
+  curso ao vivo com destino `escola` passa antes pela licença do professor (`assertSchoolLicense`:
+  app Escola, conta adulta, vínculo atestado e contrato em vigor); os outros cursos ao vivo seguem
+  como sempre, e a equipe segue pela régua do ao vivo. Prova: `school-formation-access.test.ts`.
+- **O detalhe do curso diz a distribuição.** `CourseDetailView` ganhou `origin` e `destination`
+  (`null` no objeto sem a distribuição). O Escola leva o curso à área certa (Jornada ou Formação).
+  Prova: `tests/unit/course-detail-distribution.test.ts`.
+
+## O que quem dá aula lê no app Escola (05/12/2026, lote A3)
+
+`SchoolTeachingService` (`application/school-teaching/`) + `school-teaching.routes.ts`, só leitura,
+com a mesma régua do G12 (`assertSchoolStaffSession`: app Escola, vínculo de equipe, conta adulta, sem
+Kids e sem suporte; a rota da BNCC passou a usar a mesma função):
+
+- `GET /members/school/journey?level=`: os postos do currículo publicado (`publishedCurriculum` do Kids)
+  e o posto pedido, com o curso 2D, o 3D e a missão no ar (só o canônico da Jornada), as aulas
+  publicadas numeradas como na execução e as conclusões da PRÓPRIA conta (`adult_account`). Revisão
+  da A3: a política da Jornada sendo preparada ou não publicada (`KidsJourneyInitializingError`,
+  `KidsJourneyUnavailableError`) é a vista vazia `{stages: [], stage: null}`, não 503.
+- `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula (curso, número, tempo,
+  BNCC, a conclusão da conta e `tabletCompletion`, pela régua `schoolLessonGated` do E6).
+- `GET /members/school/library`: a Biblioteca Escolar publicada (`biblioteca-escolar`) com o resumo de
+  cada atividade no ar (a versão profissional; revisão fora do esquema fica de fora).
+- `GET /members/school/formation`: os cursos publicados com destino `escola`, aulas e conclusões.
+
+Leitor Drizzle: `school-teaching.reader.ts`. Na borda, `members-school-journey|lessons|library|formation`
+(`institutions-routes.ts`). Testes: `tests/integration/school-teaching.test.ts` e, no Postgres do CI,
+`tests/db/school-teaching.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A3.
+Revisão da A3: o `CertificateView` do dono (lista, export e emissão) ganhou `courseId`, porque o
+`courseRef` é o slug guardado na emissão; o P9 do Escola acha a trilha pelo curso.
+
+## A BNCC para o relatório do app Escola (05/12/2026, lote A2)
+
+`POST /members/school/curriculum-refs` `{lessonIds}` (até 60 uuids): as referências da BNCC das aulas
+(`LessonCurriculumRefsService.listForSchool`, `repository.listMany`), para o G12 do app Escola. Só a
+sessão do app Escola com vínculo de equipe com uma escola (`resolveCourseSession`: `app === 'escola'`,
+`schoolStaff`, conta adulta, sem contexto Kids); senão 403. A sessão de suporte (`x-auth-impersonator-id`
+ou `x-auth-impersonation-mode`) também recebe 403 (revisão da A2). Rota em
+`interfaces/http/routes/lesson-curriculum-refs.routes.ts` (`schoolCurriculumRefsRoutes`); na borda,
+`members-school-curriculum-refs` (`institutions-routes.ts`), e o Kids não alcança `/members/school/*`.
+Teste: `tests/integration/school-curriculum-refs.test.ts`.
+
+## Vagas, licenças e regras da escola (Sistema Zero Escola, lote E6, 05/12/2026)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).
+- **Fontes da escola** (tabelas da P1-03, nenhuma nova): o contrato é `institution_contract` com o id
+  do contrato (beneficiária a escola, capacidade = vagas, Jornada Kids); a Biblioteca Escolar é a
+  fonte irmã `stableAccessId('school-library', contrato)`; a Jornada do professor é
+  `institution_link` com `stableAccessId('school-staff', escola, pessoa)` (capacidade 1, Jornada
+  adulta, nunca em `profile_allocations`; os dois ids entram normalizados em minúsculas). Montagem
+  pura em `domain/school-access/school-license.ts`;
+  gravação em `school-access.repository.ts` (estado desejado sob `lockSource`, revisões por
+  `applyAccessSourceInTransaction`). ⚠️ Fonte revogada não volta: a biblioteca tirada e o professor
+  que sai NÃO revogam (revisão nova); só o contrato encerrado revoga.
+- **Rotas:** `PUT /members/internal/school-access/{contracts/:contractId,seats,staff}` (só o
+  consumidor `institutions`); `/members/school-student/lessons/:lessonId[/position|/complete]` (só a
+  sessão do crachá, `resolveSchoolStudent`, o ÚNICO lugar que aceita o contexto `school`);
+  `GET|PUT /members/admin/lessons/:id/curriculum-refs` (BNCC).
+- **Professor:** `CheckAccessService` aceita a licença só com `session.app === 'escola'`, vínculo de
+  equipe e `schoolStaffInstitutionIds` (de `resolveCourseSession`). Entitlement virtual
+  `virtualSchoolStaff` (não persiste). Revisão: antes da conversão (J5) a licença só abre o curso com
+  cópia provada (`via`, a trava e o currículo da cópia), como o adulto; depois, o canônico. A licença
+  só existe com o contrato da escola em vigor: `applyStaff` não abre sem ele (o pedido de abrir
+  fecha) e `staffJourneyLicensed` confere o contrato em vigor agora (`schoolsWithContractInForce`).
+- **Zappy da escola:** `SchoolZappyService` (vaga → `POST /institutions/internal/class-sessions/status`
+  pela borda, HMAC `members`, 15 s em memória; falha = desligado). Só o 404 com o código do Core
+  `SCHOOL_PROFILE_NOT_IN_CLASS` é "sem regra"; qualquer outro 404 é indisponível. A vaga conta só
+  com a concessão da revisão de agora dentro da vigência (`seatInstitutions(perfil, agora)`). Entra em
+  `ParentControlsService.aiChatRefusal` (Zappy, Pensa, IA do Estúdio: a frase diz quem desligou) e em
+  `schoolControls` da gamificação. Rota nova que libera IA para criança usa `aiChatRefusal` (ou
+  `aiChatBlock`, que diz quem desligou: o consumo responde `scope:'school'` e a frase).
+- **"Feita antes":** `parent_controls.share_journey_completions_with_school` (0261, padrão false);
+  `assignedSince` no pedido das evidências corta o que veio antes para quem não compartilha
+  (`hideFactsBeforeAssignment`). ⚠️ Campo novo do fio precisa entrar no DTO do Elysia
+  (`LessonEvidenceBody`), senão some em silêncio. Revisão (0262): `lesson_completions.last_completed_at`
+  guarda a passada mais nova (`recordLessonCompletion`, o gravador de casa, do certificado e do
+  tablet; só a primeira devolve `true`). Sem a família deixar, a conclusão de antes conta só com
+  uma passada depois de receber, e a escola vê a data dela.
+- Testes: `tests/db/school-access.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo),
+  `tests/unit/school-e6.test.ts`, o caso E6 de `tests/integration/lesson-evidence.test.ts`.
+
+## O conteúdo da atividade da escola (Sistema Zero Escola, lote E4, 04/12/2026)
+
+Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só do consumidor HMAC
+`institutions` (o `x-consumer-id` re-injetado pela borda, com o token interno), em
+`routes/school-content.routes.ts`, `private, no-store`; o fio mora em `@sistemazero/core/institutions`
+(`school-activities.ts`):
+- `POST /members/internal/school-content/resolve` `{kind:'jornada_aula', lessonId}` ou
+  `{kind:'biblioteca_atividade', activityId}`: a aula SÓ de curso `shared_journey` (outro curso ou aula
+  que não existe: 404 `SCHOOL_CONTENT_NOT_FOUND`) e com as evidências da aula
+  (`lessonSetCourseEligible`: Kids, das crianças, gravado; senão 409 `SCHOOL_CONTENT_UNAVAILABLE`), com
+  o número no esboço publicado e a revisão publicada do curso pela MESMA régua da execução da Jornada
+  (`coursePublicationRevisionIdFor` sobre o manifesto das aulas publicadas e das revisões das
+  estruturas, lidas numa consulta só: `structureRevisions`); ou a atividade com a revisão de agora
+  (`current_revision_id`), o slug da biblioteca e `available` (biblioteca publicada e revisão sem
+  retirada que bloqueia: só `blocks_execution = true` tira do ar, o `revisionBlocked`).
+- `POST /members/internal/school-content/attempts` `{institutionId, assignmentId, profileIds}` (1 a 60):
+  a tentativa mais nova de cada perfil com `origin_kind = 'institution_assignment'` e o `institutionId`
+  e o `assignmentId` daquela origem (filtro no jsonb). Os ids dos perfis nunca vão ao log.
+- Nenhuma migration: a origem `institution_assignment` já estava no CHECK de `activity_attempts`. Sem o
+  serviço montado, 424. Testes: `tests/integration/school-content.test.ts` e o SQL em
+  `tests/db/school-content.test.ts`.
+
+## Cursos avulsos dos adultos: a origem do crédito do curso (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/standalone-courses` (`commerce-fulfillment.routes.ts`, a mesma
+guarda das rotas da entrega: só o funil pelo Gateway, credencial da entrega, sem identidade do
+navegador). Corpo `StandaloneCoursePurchasesRequestSchema` do Core (`{accountIds}`, 1 ou 2 contas:
+os adultos confirmados da família, que o funil já conferiu no Auth). `StandaloneCoursePurchasesService`
+devolve um item por conta e pagamento (`paymentId` = `source_id` da matrícula): o fim é o maior
+entre as matrículas do pagamento e `null` se alguma é vitalícia. O leitor SQL
+(`DrizzleStandaloneCoursePurchaseReader`) só considera matrícula ATIVA em `now` (status e
+`expires_at`), `source_kind = payment`, sem `subscription_id`, produto e acesso `course` e origem
+que não começa com `institution:` (`left()`, nunca LIKE). Quem decide se o pagamento vira crédito
+(quitado, não devolvido, não usado, dentro do acesso) é o Payments com a regra do Core
+(`familyCourseCredit`); esta rota só lista candidatos. Sem o leitor composto, 503. Testes:
+`tests/unit/standalone-course-purchases.service.test.ts`, o bloco do crédito em
+`tests/commerce-fulfillment-routes.test.ts` e o SQL em `tests/db/standalone-course-purchases.test.ts`.
+
+## Renovação do plano de 12 meses: entrega e cobertura (proposta Família, 04/12/2026)
+
+- Cobertura (`family-commerce-coverage.repository.ts`, `currentPlanBase`): `base.renewed` = existe
+  um período de base confirmado da mesma família começando no fim do atual (outra fonte). É o que
+  fecha a janela de renovação na cotação.
+- Entrega (`purchase-fulfillment.repository.ts`): componente com aquisição `renew_license` passa por
+  `readRenewedFamilyBase` (trava a fonte renovada, confere o período que termina no início pedido e
+  conta outros sucessores) e por `renewalReview` (`domain/commerce/purchase-delivery.ts`) antes do
+  plano de entrega: só o plano principal renova, a fonte existe, na mesma versão e família, o início
+  é o fim dela e não há outra renovação; qualquer falha vira `needs_review` com o motivo. A entrega
+  grava o período [fim atual, fim + 12 meses] como uma base nova (o replay é idempotente).
+- Testes: o bloco "renovação do plano de 12 meses" de `tests/unit/purchase-delivery-existing-base.test.ts`
+  e o caso real de `tests/db/commerce-fulfillment.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
+## Cancelar o mensal a pedido: acesso até o fim pago (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/subscription-ends` (mesma guarda da entrega: funil pelo Gateway,
+credencial exclusiva) recebe `SubscriptionEndCommand` (`{operationId, orderId, componentId}`, Core)
+e devolve `SubscriptionEndReceipt` (`completed` com as fontes encurtadas, ou `not_delivered`).
+`DrizzlePurchaseFulfillmentRepository.endSubscription`, numa transação: ledger da operação (o
+mesmo comando repete o recibo; outro comando com a mesma operação = 409), trava a BASE e depois
+cada criança extra ligada a ela (`purchase_source_periods.base_source_id`, por id) e, em cada uma,
+`paidEndRevisionGrants` (domínio puro): nova versão da fonte com as mesmas concessões terminando
+no fim PAGO (o maior `period_ends_at` da fonte), ids novos (`purchase-grant-paid-end`), concessão
+que só começaria depois sai. Fonte sem período gravado, não confirmada ou já no fim pago fica
+como está. ⚠️ Isso avança a versão da fonte: uma renovação ainda em voo depois do cancelamento
+cai em conflito de versão (revisão no funil), e é o certo (a assinatura acabou).
+- Testes: o bloco "cancelar o mensal a pedido" em `tests/unit/purchase-delivery-existing-base.test.ts`
+  e o caso "proposta Família: cancelar o mensal a pedido…" em `tests/db/commerce-fulfillment.test.ts`
+  (rodado no Postgres 16 local em 04/12/2026). Os casos do mesmo arquivo que conferiam o fim do
+  acesso por ciclo passaram a esperar fim pago + 7 dias (a carência); na carência o plano segue
+  ativo, sem base para cotar criança extra.
+
+## Carência de 7 dias no acesso da família (proposta Família, 04/12/2026)
+
+`purchaseDeliveryPlan` (`domain/commerce/purchase-delivery.ts`): o grant de componente
+`billing_cycle` termina em `familyGraceAccessEnd(fim pago)` (fim pago + 7 dias, Core), para a família
+não perder nada enquanto a renovação recusada se regulariza. `purchase_source_periods` continua com
+o fim PAGO (pró-rata, extras e renovação leem dele; `purchaseSourceTerm` não mudou). A criança
+extra numa base vigente termina junto do acesso da base (`existingBaseTemplates`: nunca depois do
+fim pago + carência). Teste: o bloco "proposta Família: carência de 7 dias após o fim pago" em
+`tests/unit/purchase-delivery-existing-base.test.ts`.
+
+## Catálogo digital da assinatura familiar (04/12/2026)
+
+O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
+(`family-benefit-grants.ts`, ações de aprendizagem) em vez de um grant por curso ou biblioteca.
+- `licenseCoverage` (decisão), a continuidade 30/90 (`work-continuity.ts`, que aceita o kind) e a
+  cobertura comercial (`family-commerce-coverage.repository.ts`) casam pela regra do Core
+  `grantResourceCovers`; os filtros SQL (`access-rights.repository.ts` e
+  `native-own-course-reward-license.ts`) buscam `resourcesCovering(recurso)`. ⚠️ Leitor novo de
+  `access_grants.resource` precisa do mesmo `or`, senão a assinatura não abre o curso.
+- `activeFamilyPlan.includesDigitalCatalog` = algum grupo de plano com o grant do catálogo; o plano
+  antigo (só jornada, jogo e ferramentas) responde false.
+- Provado em Postgres 16 local descartável em 04/12/2026 (`ACCESS_RIGHTS_TEST_DATABASE_URL`):
+  biblioteca publicada depois da compra conta como coberta, sem grant próprio.
+
+## Período da base familiar e das crianças extras (proposta Família, 04/12/2026)
+
+Migration gerada `0248_uneven_revanche` (só CREATE TABLE, FK e índice): `purchase_source_periods`,
+PK `(source_kind='purchase', source_id, period_starts_at)`, FK para `access_grant_sources`,
+`pricing_mode` (`one_time`|`subscription`), `base_source_id` + `additional_profiles` só na linha da
+criança extra (CHECK), índice `(base_source_id, period_ends_at)`.
+- **Escrita:** `DrizzlePurchaseFulfillmentRepository.fulfill`, na mesma transação da fonte, grava o
+  período de `purchaseSourceTerm` (`domain/commerce/purchase-delivery.ts`): base = família como
+  beneficiária, capacidade, jornada Kids e sem biblioteca; extra = `family_profile_extension` com
+  pai no mesmo pedido (`base_source_id = purchaseSourceId(pedido, pai)`). `billing_cycle` →
+  subscription; o resto → one_time. Mesmo início repetido com o mesmo conteúdo é idempotente;
+  conteúdo diferente = `EntitlementConflictError`. A extra do mesmo pedido pode ser entregue antes
+  da base (sem FK na base). Fontes anteriores à tabela não têm linha: a cotação recusa o extra até
+  a renovação.
+- **Leitura:** `family-commerce-coverage.repository.ts` (`currentPlanBase`, mesmo snapshot)
+  devolve `activeFamilyPlan.base` com a única base de compra vigente (`start <= agora < fim`) e a
+  soma das extras confirmadas ligadas a ela no período; nenhuma ou mais de uma base = `null`.
+- **Criança extra numa base vigente** (pai `existing_family_license`, duração `co_termed`): o
+  `fulfill` trava a fonte da BASE antes da própria (`readExistingFamilyBase`, sempre nessa ordem;
+  duas extras da mesma base entram uma de cada vez) e lê no mesmo snapshot a versão, as concessões
+  ativas, a linha de período que contém o início da extra e as extras já ligadas.
+  `purchaseDeliveryPlan(command, base)` exige base confirmada na versão cotada, da mesma família,
+  término igual ao fim do período da base e `extras + novas <= FAMILY_EXTRA_PROFILES_MAX` (3, do
+  Core); senão `needs_review` com o motivo. Copia os recursos/ações da base válidos no início da
+  extra até o fim pago, com `capacity = additionalProfiles`. O período grava `base_source_id` =
+  `licenseId`. Base renovada entre a cotação e a entrega (outra versão) vai para revisão.
+- Testes: os casos "proposta Família" no fim de `tests/db/commerce-fulfillment.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodados num Postgres 16 local descartável em 04/12/2026) e
+  `tests/unit/purchase-delivery-existing-base.test.ts` (roda no CI).
+
 ## Multiplayer: ledger nativo preparado (04/12/2026)
 
 `NativePublicationBindingService` confere origem Hub, geração Auth e revisão exata do runtime; o writer preparado grava recibo e evento v2 atomicamente em `studio_publication_subject_bindings` (migration 0252, aditiva). Sem DI/rota operacional até adaptar política, cotas e demais consumidores. O writer histórico recusa publicação já nativa, e o novo recusa histórico, sob a mesma trava da publicação. Adulto não recebe perfil fictício; criança não é fechada pela cerca adulta do criador. Reader confere corpo/digest/colunas por revisão; ler não concede execução. Não editar o SQL gerado, converter histórico ou apagar recibos no rollback. Provas e limites: `docs/qa/multiplayer/MP-09-10-ledger-nativo-20261204.md`.
@@ -1421,7 +1660,8 @@ limite, a plataforma de antes. `ParentControlsService`:
   `kids_journey_earned` (perfil + conta); perfil de outra família = 404. O perfil-padrão das contas
   antigas (id = conta) também tem chaves.
 - `aiChatAllowed(actor)`: equipe e adulto passam; no Kids lê a chave do perfil. Aplicada em
-  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir), na pergunta
+  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir; revisão da E6:
+  `aiChatBlock` responde `scope:'school'` e `message` quando a escola desligou), na pergunta
   nova ao Zappy (`/internal/zappy/questions`, 403), na reserva/despacho de `studio-ai/usage` (403)
   e no `canGenerate` do Pensa Kids. Frase única `AI_CHAT_OFF_MESSAGE`.
 - `GetGamificationService` (Kids, não equipe) devolve `parentControls` junto e NÃO mexe nas
@@ -3225,8 +3465,8 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    descomprimir pglz e decodificar o jsonb binário num Postgres LOCAL via `create cast (bytea as jsonb)
    without function` — recuperou 5 dos 11 projetos deletados que ainda tinham storage (o toast dos
    outros já tinha sido reciclado pelo autovacuum de 29/07); (4) **`bun run submissions:restore
-   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT (user_id,
-   block_id) DO NOTHING` — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
+   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT DO NOTHING`
+   (sem alvo desde a J2b-1: cobre a chave antiga e a com o tipo do sujeito) — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
    `account_id`, dry-run por padrão; provado em `tests/db/studio-submission-restore.test.ts`. Decisão
    da usuária para aula intermediária sem cópia exata: restaurar com a versão MAIS RECENTE do jogo
    (Mural/aula seguinte). Depois: `reset (autovacuum_enabled, toast.autovacuum_enabled)` + `drop

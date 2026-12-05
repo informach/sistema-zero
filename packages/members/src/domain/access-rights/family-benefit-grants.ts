@@ -32,7 +32,9 @@ export type FamilyBenefitGrantsInput = Readonly<{
 
 /**
  * Benefícios congelados na compra viram concessões positivas e explícitas (T23/T29):
- * - plano direto: Jornada + ferramentas livres + Arquipélago;
+ * - pacote familiar (proposta Família): Jornada + ferramentas livres + Arquipélago + todo o
+ *   catálogo digital (cursos e bibliotecas, inclusive os publicados depois da compra);
+ * - plano direto anterior: Jornada + ferramentas livres + Arquipélago;
  * - parceria: Jornada + ferramentas livres, sem jogo;
  * - jogo avulso: só o jogo; biblioteca: só a biblioteca (sem jogo, XP ou ferramenta livre).
  * Perfil extra amplia a capacidade da licença vinculada e não emite concessão própria. Comunidade
@@ -48,6 +50,8 @@ export function familyBenefitGrants(input: FamilyBenefitGrantsInput): readonly A
       resources.push({ resource: { kind: 'free_tool', tool }, actions: LEARNING })
   if (benefits.game)
     resources.push({ resource: { kind: 'arquipelago', worldRef: 'vagalume' }, actions: GAME })
+  if (benefits.digitalCatalog)
+    resources.push({ resource: { kind: 'digital_catalog', audience: 'family' }, actions: LEARNING })
   if (benefits.library !== null) {
     const libraryId = input.libraryIds[benefits.library]
     if (!libraryId) throw new Error('Biblioteca sem catálogo publicado para a concessão.')

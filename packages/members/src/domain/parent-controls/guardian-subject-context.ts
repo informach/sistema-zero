@@ -5,6 +5,7 @@ import {
   GuardianSubjectContextRequestSchema,
   GuardianSubjectContextSchema,
 } from '@sistemazero/core/guardian-subject-context'
+import { LearnerStorageIdentitySchema } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { ContentNotFoundError } from '../course/course.errors'
 import type { GuardianSubjectContextAuthority } from '../ports/guardian-subject-context-authority.port'
@@ -111,7 +112,8 @@ export class GuardianSubjectContext {
     this.assertCurrent()
     const decision = this.#frame.decision
     if (decision.state !== 'resolved') throw new ParentAuthorityUnavailableError()
-    return Object.freeze({
+    return LearnerStorageIdentitySchema.parse({
+      ...(decision.profile.provenance ? { provenance: decision.profile.provenance } : {}),
       kind: 'learner_profile' as const,
       profileId: decision.profile.profileId,
       creatorAccountSnapshotId: decision.profile.creatorAccountSnapshotId,

@@ -505,20 +505,30 @@ describe('snapshot comercial V2 imutável por componente', () => {
 
   test('extensão de licença anterior exige referência e versão; servidor revalida a autoridade', () => {
     const input = extension(randomUUID())
+    const licenseId = randomUUID()
     const extra: ComponentInput = {
       ...input,
       delivery: {
         kind: 'family_profile_extension',
-        parent: {
-          kind: 'existing_family_license',
-          licenseId: randomUUID(),
-          expectedLicenseVersion: 1,
-        },
+        parent: { kind: 'existing_family_license', licenseId, expectedLicenseVersion: 1 },
         additionalProfiles: 1,
         allocation: { kind: 'selected_profiles', profileIds: [randomUUID()] },
       },
+      // Proposta Família: a extra numa base vigente termina junto com ela, sem acordo próprio.
+      duration: {
+        kind: 'co_termed',
+        parentComponentId: licenseId,
+        parentContractVersion: 1,
+        endsAt: '2027-01-01T12:05:00.000Z',
+      },
+      billingAgreementRef: null,
+      autoRenew: false,
     }
     expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([extra])).success).toBe(true)
+    // Com a própria periodicidade (ciclo, meses), ela não acompanharia a base.
+    expect(
+      PurchasedOfferComponentSchema.safeParse({ ...extra, duration: input.duration }).success,
+    ).toBe(false)
     expect(
       PurchasedOfferComponentSchema.safeParse({
         ...extra,

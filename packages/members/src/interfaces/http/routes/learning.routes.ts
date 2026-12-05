@@ -22,6 +22,7 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveCourseSession,
   resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
@@ -40,6 +41,10 @@ import {
   SectionProjectBody,
   SectionProjectParams,
 } from '../learning.dtos'
+import {
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
 import {
   DraftCommandSchema,
   DraftPublishSchema,
@@ -71,6 +76,7 @@ export interface LearningRoutesDeps {
   clock: () => Date
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
   learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
@@ -82,16 +88,15 @@ const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
   accountId: resolveAccountId(headers),
   subjectKind: resolveLearnerSubjectKind(headers),
+  // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
+  session: resolveCourseSession(headers),
   privileged: isPrivilegedActor(headers),
   regularSessionId: headers['x-auth-regular-session-id'],
 })
 
 export function learningRoutes(deps: LearningRoutesDeps) {
-  const subject = deps.learnerSubject
-  const executionRequest = (headers: Record<string, string | undefined>) => ({
-    actor: actor(headers),
-    storage: subject(headers).storage,
-  })
+  const executionRequest = (headers: Record<string, string | undefined>) =>
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
   return new Elysia({ name: 'learning', prefix: '/members' })
     .use(galleryDeliveryRoutes(deps))
     .use(pintaLessonDeliveryRoutes(deps))

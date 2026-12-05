@@ -24,7 +24,6 @@ import { SetAvatarPhotoService } from '../src/application/avatar/set-avatar-phot
 import { CenariosService } from '../src/application/cenarios/cenarios.service'
 import { PublicacoesDeCenariosService } from '../src/application/cenarios/publicacoes.service'
 import { GetChildrenStatsService } from '../src/application/children-stats/get-children-stats.service'
-import { CodePlanPayersService } from '../src/application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -270,12 +269,21 @@ export function buildApp(
     /** Conjuntos de aulas e evidências (lote 18); sem eles, as rotas respondem 424. */
     lessonSets?: Pick<
       import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
-      'admin' | 'catalog' | 'evidence' | 'journeyLevels'
+      'admin' | 'catalog' | 'evidence'
+    >
+    /** Sistema Zero Escola (E4): o conteúdo da atividade da escola; sem ele, as rotas respondem 424. */
+    schoolContent?: import('../src/application/school-content/school-content.service').SchoolContentService
+    /** Sistema Zero Escola (E6): a regra do Zappy da escola nas chaves dos pais (sem ela, só os pais). */
+    schoolZappy?: Pick<
+      import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+      'control'
     >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
     coursePromotionSource?: Parameters<typeof createServer>[0]['coursePromotionSource']
+    /** Jornada única (J7): a cópia `-adulto` que mudou para o canônico depois da conversão. */
+    journeyCopies?: Parameters<typeof createServer>[0]['members']['journeyCopies']
     profileCapacity?: Parameters<typeof createServer>[0]['profileCapacity']
     kidsProfileAdmission?: Parameters<typeof createServer>[0]['kidsProfileAdmission']
     guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
@@ -418,6 +426,7 @@ export function buildApp(
     parentControlsRepo,
     clock,
     opts.guardianAuthority ?? parentControlsRepo.authority(clock),
+    opts.schoolZappy,
   )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
@@ -433,7 +442,7 @@ export function buildApp(
     adultJourney,
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
-  const accessCheck = new AccessCheckService(entitlements, clock)
+  const accessCheck = new AccessCheckService(entitlements, clock, parentControls)
   const grant =
     opts.grant ??
     new GrantEntitlementService({
@@ -1033,7 +1042,7 @@ export function buildApp(
     courses,
     progress,
     studioSubmissions,
-    new AccessCheckService(entitlements, clock),
+    new AccessCheckService(entitlements, clock, parentControls),
     learningRepository,
     clock,
     kidsJourneyProfiles,
@@ -1136,6 +1145,7 @@ export function buildApp(
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
     members: {
+      journeyCopies: opts.journeyCopies,
       learnerSubject,
       execution: learningExecution,
       adultJourney,
@@ -1147,8 +1157,7 @@ export function buildApp(
         kidsJourneyQuery,
         adultJourney,
       ),
-      accessCheck: new AccessCheckService(entitlements, clock),
-      codePlanPayers: new CodePlanPayersService(entitlements, clock),
+      accessCheck: new AccessCheckService(entitlements, clock, parentControls),
       ...courseHttpServices,
       courseExecution: courseHttpExecution,
 
@@ -1374,7 +1383,7 @@ export function buildApp(
         list: new ListCreationsService(adultCreations),
         reserveUpload: new ReserveCreationUploadService(
           adultCreations,
-          new AccessCheckService(entitlements, clock),
+          new AccessCheckService(entitlements, clock, parentControls),
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression, () =>
             clock().getTime(),
@@ -1388,7 +1397,7 @@ export function buildApp(
       list: new ListCreationsService(creations),
       reserveUpload: new ReserveCreationUploadService(
         creations,
-        new AccessCheckService(entitlements, clock),
+        new AccessCheckService(entitlements, clock, parentControls),
         clock,
         lessonDraftAccess,
       ),
@@ -1508,6 +1517,7 @@ export function buildApp(
       internalToken: opts.internalToken,
       ...opts.lessonSets,
     },
+    schoolContent: { internalToken: opts.internalToken, service: opts.schoolContent },
     content: {
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken: opts.internalToken,

@@ -1,0 +1,18 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+
+// A arte oficial tem uma fonte autoral; o JSON só empacota seus bytes para a prévia sem rede.
+const source = '../community-kids/public/zappy/speaking.webp'
+const bytes = readFileSync(new URL(`../${source}`, import.meta.url))
+const output = new URL(
+  '../src/official-extensions/training-game/art.generated.json',
+  import.meta.url,
+)
+const content = `${JSON.stringify({ source, sha256: createHash('sha256').update(bytes).digest('hex'), dataUrl: `data:image/webp;base64,${bytes.toString('base64')}` }, null, 2)}\n`
+if (process.argv.includes('--check')) {
+  if (readFileSync(output, 'utf8') !== content)
+    throw Error(
+      'Arte oficial do treino desatualizada: rode scripts/gen-training-art.ts no pacote studio.',
+    )
+} else writeFileSync(output, content)
+console.log('Arte do treino idêntica ao Zappy oficial, sem transformação de imagem.')

@@ -1,5 +1,6 @@
 import { canonicalJson } from '@sistemazero/core/creations'
 import { DomainError } from '@sistemazero/core/errors'
+import { hubSubjectStorageIdentity } from '@sistemazero/core/hub-moderation-delivery'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
@@ -87,14 +88,7 @@ export async function withGeneralHubOperation<T>(
       )
       for (const entry of ordered) {
         await budget()
-        const identity =
-          entry.subjectKind === 'adult_account'
-            ? { kind: 'adult_account' as const, accountId: entry.subjectId }
-            : {
-                kind: 'learner_profile' as const,
-                profileId: entry.subjectId,
-                creatorAccountSnapshotId: entry.creatorAccountSnapshotId,
-              }
+        const identity = hubSubjectStorageIdentity(entry)
         await lockLearningSubject(tx, identity)
         await budget()
         await assertLearningSubjectOpen(tx, identity)
@@ -133,6 +127,7 @@ export async function readGeneralContentSubject(
         subjectKind: row.subjectKind,
         subjectId: row.subjectId,
         creatorAccountSnapshotId: row.creatorAccountSnapshotId,
+        ...(row.creatorAccountSnapshotId === null ? { provenance: row.subjectProvenance } : {}),
         subjectCreatedAt: row.subjectCreatedAt,
       })
     : null
@@ -153,6 +148,9 @@ export async function readGeneralContentSubject(
         subjectKind: published.subjectKind,
         subjectId: published.subjectId,
         creatorAccountSnapshotId: published.creatorAccountSnapshotId,
+        ...(published.creatorAccountSnapshotId === null
+          ? { provenance: published.subjectProvenance }
+          : {}),
         subjectCreatedAt: published.learnerProfileCreatedAt,
       })
     : null
@@ -178,6 +176,8 @@ export async function recordGeneralContentSubject(
   scope.assertCurrent()
   await scope.tx.insert(generalContentSubjects).values({
     ...scope.subject,
+    subjectProvenance:
+      scope.subject.creatorAccountSnapshotId === null ? scope.subject.provenance : null,
     targetKind: target.kind,
     targetId: target.id,
     subjectHash: subjectHash(scope.subject),
@@ -192,11 +192,13 @@ export function generalSubjectPredicate(
   id: SQL,
   subject: HubSubjectSnapshot,
 ): SQL {
-  const general = sql`exists(select 1 from hub.general_content_subjects gs where gs.target_kind=${kind} and gs.target_id=${id} and gs.subject_kind=${subject.subjectKind} and gs.subject_id=${subject.subjectId}::uuid and gs.creator_account_snapshot_id=${subject.creatorAccountSnapshotId}::uuid and gs.subject_created_at is not distinct from ${subject.subjectCreatedAt})`
+  const provenance =
+    subject.creatorAccountSnapshotId === null ? JSON.stringify(subject.provenance) : null
+  const general = sql`exists(select 1 from hub.general_content_subjects gs where gs.target_kind=${kind} and gs.target_id=${id} and gs.subject_kind=${subject.subjectKind} and gs.subject_id=${subject.subjectId}::uuid and gs.creator_account_snapshot_id is not distinct from ${subject.creatorAccountSnapshotId}::uuid and gs.subject_provenance is not distinct from ${provenance}::jsonb and gs.subject_created_at is not distinct from ${subject.subjectCreatedAt})`
   if (kind !== 'thread') return general
-  const publication = sql`exists(select 1 from hub.learning_publication_subjects ps where ps.target_kind='thread' and ps.target_id=${id} and ps.subject_kind=${subject.subjectKind} and ps.subject_id=${subject.subjectId}::uuid and ps.creator_account_snapshot_id=${subject.creatorAccountSnapshotId}::uuid and ps.learner_profile_created_at is not distinct from ${subject.subjectCreatedAt})`
+  const publication = sql`exists(select 1 from hub.learning_publication_subjects ps where ps.target_kind='thread' and ps.target_id=${id} and ps.subject_kind=${subject.subjectKind} and ps.subject_id=${subject.subjectId}::uuid and ps.creator_account_snapshot_id is not distinct from ${subject.creatorAccountSnapshotId}::uuid and ps.subject_provenance is not distinct from ${provenance}::jsonb and ps.learner_profile_created_at is not distinct from ${subject.subjectCreatedAt})`
   // Se dois bindings existem, ambos têm de apontar para o sujeito esperado.
-  return sql`((${general}) or (${publication})) and not exists(select 1 from hub.general_content_subjects gs where gs.target_kind='thread' and gs.target_id=${id} and not(gs.subject_kind=${subject.subjectKind} and gs.subject_id=${subject.subjectId}::uuid and gs.creator_account_snapshot_id=${subject.creatorAccountSnapshotId}::uuid and gs.subject_created_at is not distinct from ${subject.subjectCreatedAt})) and not exists(select 1 from hub.learning_publication_subjects ps where ps.target_kind='thread' and ps.target_id=${id} and not(ps.subject_kind=${subject.subjectKind} and ps.subject_id=${subject.subjectId}::uuid and ps.creator_account_snapshot_id=${subject.creatorAccountSnapshotId}::uuid and ps.learner_profile_created_at is not distinct from ${subject.subjectCreatedAt}))`
+  return sql`((${general}) or (${publication})) and not exists(select 1 from hub.general_content_subjects gs where gs.target_kind='thread' and gs.target_id=${id} and not(gs.subject_kind=${subject.subjectKind} and gs.subject_id=${subject.subjectId}::uuid and gs.creator_account_snapshot_id is not distinct from ${subject.creatorAccountSnapshotId}::uuid and gs.subject_provenance is not distinct from ${provenance}::jsonb and gs.subject_created_at is not distinct from ${subject.subjectCreatedAt})) and not exists(select 1 from hub.learning_publication_subjects ps where ps.target_kind='thread' and ps.target_id=${id} and not(ps.subject_kind=${subject.subjectKind} and ps.subject_id=${subject.subjectId}::uuid and ps.creator_account_snapshot_id is not distinct from ${subject.creatorAccountSnapshotId}::uuid and ps.subject_provenance is not distinct from ${provenance}::jsonb and ps.learner_profile_created_at is not distinct from ${subject.subjectCreatedAt}))`
 }
 export async function projectGeneralSubjects<
   T extends { id: string; authorId: string; authorAccountId: string | null },
@@ -237,6 +239,7 @@ export async function projectGeneralSubjects<
       subjectKind: row.subjectKind,
       subjectId: row.subjectId,
       creatorAccountSnapshotId: row.creatorAccountSnapshotId,
+      ...(row.creatorAccountSnapshotId === null ? { provenance: row.subjectProvenance } : {}),
       subjectCreatedAt: row.subjectCreatedAt,
     })
     if (row.subjectHash !== subjectHash(subject)) throw new HubSubjectClassificationRequiredError()
@@ -247,6 +250,7 @@ export async function projectGeneralSubjects<
         subjectKind: row.subjectKind,
         subjectId: row.subjectId,
         creatorAccountSnapshotId: row.creatorAccountSnapshotId,
+        ...(row.creatorAccountSnapshotId === null ? { provenance: row.subjectProvenance } : {}),
         subjectCreatedAt: row.learnerProfileCreatedAt,
       }),
       previous = bindings.get(row.targetId)

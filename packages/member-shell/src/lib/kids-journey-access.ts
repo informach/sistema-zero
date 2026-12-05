@@ -50,6 +50,26 @@ export function parentAllowsAiChat(
   return body?.parentControls?.aiChat !== false
 }
 
+/**
+ * E6 (Sistema Zero Escola): a regra do Zappy da escola deixa? Só `schoolControls.aiChat === false`
+ * desliga (a criança sem escola e o Members antigo seguem como antes). A escola só desliga.
+ */
+export function schoolAllowsAiChat(
+  body: { schoolControls?: { aiChat?: boolean } | null } | null | undefined,
+): boolean {
+  return body?.schoolControls?.aiChat !== false
+}
+
+/** A conversa com IA vale: os pais E a escola. Os pais nunca ligam além da regra da escola. */
+export function aiChatAllowed(
+  body:
+    | { parentControls?: { aiChat?: boolean }; schoolControls?: { aiChat?: boolean } | null }
+    | null
+    | undefined,
+): boolean {
+  return parentAllowsAiChat(body) && schoolAllowsAiChat(body)
+}
+
 export function hasKidsCapability(
   view: KidsJourneyAccess,
   capability: KidsCreatorCapability,

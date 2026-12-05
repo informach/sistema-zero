@@ -22,7 +22,7 @@ export interface StudioReservationInput {
   scopeKey: string
   idempotencyKey: string
   authorId: string
-  accountId: string
+  accountId: string | null
   /** Omitted only by legacy callers. Never infer a historical author's kind from its UUID. */
   authorIdentity?: 'profile' | 'account'
   audience: 'kids' | 'adult'

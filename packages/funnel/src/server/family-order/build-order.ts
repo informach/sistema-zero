@@ -47,6 +47,32 @@ export type BuiltOrder = Readonly<{
  * aceite de cada componente. Ingresso de oficina (P1-16) entra com a própria linha. O crédito é
  * financiamento: não muda o preço cotado.
  */
+/**
+ * Renovação do plano de 12 meses com novo aceite (proposta Família): a base renova a licença
+ * vigente a partir do fim dela; as crianças extras do mesmo carrinho entram no mesmo período novo.
+ * Fora disso a licença começa quando o financiamento é confirmado.
+ */
+function acquisitionOf(
+  item: FamilyPricingQuote['components'][number],
+  plan: FamilyPricingQuote['components'][number] | undefined,
+): PurchasedOfferComponent['acquisition'] {
+  if (item.renewsLicense)
+    return {
+      kind: 'renew_license',
+      targetLicenseId: item.renewsLicense.licenseId,
+      expectedLicenseVersion: item.renewsLicense.licenseVersion,
+      acquiredStartsAt: item.renewsLicense.startsAt,
+      acquiredEndsAt: item.renewsLicense.endsAt,
+    }
+  if (item.benefits.additionalProfileCapacity > 0 && !item.coTerm && plan?.renewsLicense)
+    return {
+      kind: 'scheduled_license',
+      startsAt: plan.renewsLicense.startsAt,
+      endsAt: plan.renewsLicense.endsAt,
+    }
+  return { kind: 'new_license', startsOn: 'financing_confirmed' }
+}
+
 export function buildFamilyOrder(
   input: Readonly<{
     orderId: string
@@ -94,7 +120,12 @@ export function buildFamilyOrder(
         quantity: item.quantity,
         libraryId: item.benefits.library ? (input.libraryIds[item.benefits.library] ?? null) : null,
         parentComponentId:
-          item.benefits.additionalProfileCapacity > 0 ? (plan?.componentId ?? null) : null,
+          item.benefits.additionalProfileCapacity > 0 && !item.coTerm
+            ? (plan?.componentId ?? null)
+            : null,
+        existingLicense: item.coTerm
+          ? { licenseId: item.coTerm.licenseId, licenseVersion: item.coTerm.licenseVersion }
+          : null,
       })
     } catch (error) {
       throw new FamilyOrderValidationError(
@@ -117,14 +148,22 @@ export function buildFamilyOrder(
         acceptedAt: accepted.acceptedAt,
       },
       delivery,
-      acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
-      duration:
-        item.accessPolicy.mode === 'billing_cycle'
+      acquisition: acquisitionOf(item, plan),
+      // Criança extra numa base vigente: cobrança única proporcional e o mesmo término da base.
+      // Na renovação ela passa a acompanhar a base (fluxo do Payments), sem acordo próprio.
+      duration: item.coTerm
+        ? {
+            kind: 'co_termed',
+            parentComponentId: item.coTerm.licenseId,
+            parentContractVersion: item.coTerm.licenseVersion,
+            endsAt: item.coTerm.proration.referenceEnd,
+          }
+        : item.accessPolicy.mode === 'billing_cycle'
           ? { kind: 'billing_cycle', intervalMonths: item.billingIntervalMonths ?? 1 }
           : { kind: 'calendar_months', months: item.accessPolicy.months },
       occurrencePriceAllocations: [],
-      billingAgreementRef: recurring ? agreementRef : null,
-      autoRenew: item.autoRenew,
+      billingAgreementRef: recurring && !item.coTerm ? agreementRef : null,
+      autoRenew: item.coTerm ? false : item.autoRenew,
       guaranteeDays: item.guaranteeDays,
       refundPolicyVersion: FAMILY_REFUND_POLICY,
       profileAllocationPolicyVersion: FAMILY_ALLOCATION_POLICY,

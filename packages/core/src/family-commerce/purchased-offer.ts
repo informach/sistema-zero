@@ -133,6 +133,21 @@ export const PurchasedComponentDeliverySchema = z.discriminatedUnion('kind', [
 ])
 export type PurchasedComponentDelivery = z.infer<typeof PurchasedComponentDeliverySchema>
 
+/**
+ * Plano base da família (proposta Família): capacidade familiar, Jornada Kids e nenhuma biblioteca.
+ * É a mesma regra no Members (período da base) e no funil (uma base por família).
+ */
+export function isFamilyBaseDelivery(delivery: PurchasedComponentDelivery): boolean {
+  return (
+    delivery.kind === 'resource_access' &&
+    delivery.profileCapacity !== null &&
+    delivery.resources.some(
+      (resource) => resource.kind === 'journey' && resource.audience === 'kids',
+    ) &&
+    !delivery.resources.some((resource) => resource.kind === 'activity_library')
+  )
+}
+
 export const PurchasedOfferComponentSchema = z
   .strictObject({
     id,
@@ -220,6 +235,20 @@ export const PurchasedOfferComponentSchema = z
         code: 'custom',
         path: ['acquisition'],
         message: 'Período adquirido ultrapassa o término coterminal.',
+      })
+    const extensionParent =
+      component.delivery.kind === 'family_profile_extension' ? component.delivery.parent : null
+    // Extra numa base vigente termina com ela: duração coterminal amarrada à mesma licença.
+    if (
+      extensionParent?.kind === 'existing_family_license' &&
+      (component.duration.kind !== 'co_termed' ||
+        component.duration.parentComponentId !== extensionParent.licenseId ||
+        component.duration.parentContractVersion !== extensionParent.expectedLicenseVersion)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['duration'],
+        message: 'Perfil extra na base vigente termina junto com ela.',
       })
     if (
       component.delivery.kind === 'family_profile_extension' &&

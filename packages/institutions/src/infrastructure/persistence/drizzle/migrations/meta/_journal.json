@@ -99,6 +99,83 @@
       "when": 1795979124781,
       "tag": "0013_identity_intents_rls_backfill",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796415807759,
+      "tag": "0014_e1_sem_codigo_cortesia_e_plano",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796415817601,
+      "tag": "0015_e1_sem_tabela_de_codigos",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796420211318,
+      "tag": "0016_e1_cancelar_inscricoes_pendentes",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796421128805,
+      "tag": "0017_e2_escola_unidade_turma_contrato",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796421143434,
+      "tag": "0018_e2_escola_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796427339136,
+      "tag": "0019_e3_matricula_importacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796427352204,
+      "tag": "0020_e3_matricula_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796432137464,
+      "tag": "0021_e4_atividade_da_turma",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796432200778,
+      "tag": "0022_e4_atividades_recados_aula",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796432207890,
+      "tag": "0023_e4_atividades_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796485322405,
+      "tag": "0024_k_recado_ajuda",
+      "breakpoints": true
     }
   ]
 }

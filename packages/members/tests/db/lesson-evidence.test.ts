@@ -17,10 +17,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import {
-  DrizzleJourneyLevelsRepository,
-  DrizzleLessonEvidenceRepository,
-} from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonEvidenceRepository } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
   kidsJourneyEarned,
@@ -446,7 +443,7 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
   })
 
   // Lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, 6.1, 6.2 e 15.2).
-  test('lote 19: as três leituras da linha do tempo, o skillFactsInLessons e o journey-levels', async () => {
+  test('lote 19: as três leituras da linha do tempo e o skillFactsInLessons (E1: sem o journey-levels)', async () => {
     const { db } = conn
     // A parte concluída de Ana (conta nenhuma filtra) e a de um perfil que ninguém pergunta.
     await db.insert(lessonSectionProgress).values([
@@ -568,10 +565,6 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
       until: NOW,
     })
     expect(facts).toEqual({ lessons: [], completions: [], verifications: [], passedBefore: [] })
-
-    // O posto guardado, pela PK; perfil sem linha não volta.
-    const levels = await new DrizzleJourneyLevelsRepository(conn.db).levels([bia, ana])
-    expect(levels).toEqual([{ profileId: ana, level: 'hacker' }])
 
     // Só leitura: nada mudou em nenhuma tabela.
     expect(await counts()).toEqual(before)

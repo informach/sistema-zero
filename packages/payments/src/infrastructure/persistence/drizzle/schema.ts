@@ -216,6 +216,18 @@ export const payments = paymentsSchema.table(
     uniqueIndex('payments_provider_payment_uq')
       .on(t.provider, t.providerPaymentId)
       .where(sql`${t.providerPaymentId} is not null`),
+    // Crédito do curso avulso (proposta Família): a reserva mora no pagamento do curso
+    // (`metadata.courseCredit`). O banco garante um id por reserva, uma operação por consumidor
+    // e UMA reserva viva por família; os nomes são lidos em `course-credit-lookup.repository.ts`.
+    uniqueIndex('payments_course_credit_claim_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'id')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_operation_uq')
+      .on(t.consumerId, sql`(${t.metadata}->'courseCredit'->>'operationId')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_family_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'familyId')`)
+      .where(sql`${t.metadata}->'courseCredit'->>'state' <> 'RELEASED'`),
     // Índice parcial para o worker de criação de cobrança (fila de "aguardando charge").
     index('payments_pending_charge_idx')
       .on(t.createdAt)
@@ -1220,6 +1232,55 @@ export const subscriptionExitReasons = paymentsSchema.table(
   ],
 )
 
+/**
+ * Lembrete da pausa mensal da família (proposta Família): um por assinatura pausada. O worker
+ * envia no `remind_at` se a assinatura terminou e a família não voltou. Sem dado pessoal: o
+ * contato é lido da assinatura no envio.
+ */
+export const subscriptionPauseReminders = paymentsSchema.table(
+  'subscription_pause_reminders',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    consumerId: text('consumer_id').notNull(),
+    actorId: text('actor_id').notNull(),
+    days: integer('days').notNull(),
+    pausedFrom: timestamp('paused_from', { withTimezone: true }).notNull(),
+    remindAt: timestamp('remind_at', { withTimezone: true }).notNull(),
+    state: text('state').notNull().default('PENDING'),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    messageId: text('message_id'),
+    skipReason: text('skip_reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('subscription_pause_reminders_days_check', sql`${t.days} in (30, 60)`),
+    check(
+      'subscription_pause_reminders_state_check',
+      sql`${t.state} in ('PENDING','SENT','SKIPPED','FAILED')`,
+    ),
+    check(
+      'subscription_pause_reminders_skip_check',
+      sql`${t.skipReason} is null or ${t.skipReason} in ('RETURNED','NOT_ENDED','NOT_FOUND','NO_CONTACT')`,
+    ),
+    check('subscription_pause_reminders_dates_check', sql`${t.pausedFrom} < ${t.remindAt}`),
+    check('subscription_pause_reminders_attempts_check', sql`${t.attempts} >= 0`),
+    check(
+      'subscription_pause_reminders_resolution_check',
+      sql`(${t.state} = 'PENDING') = (${t.resolvedAt} is null) and (${t.state} = 'SENT') = (${t.messageId} is not null) and (${t.state} = 'SKIPPED') = (${t.skipReason} is not null)`,
+    ),
+    index('subscription_pause_reminders_due_idx')
+      .on(t.nextAttemptAt)
+      .where(sql`${t.state} = 'PENDING'`),
+  ],
+)
+
 export const schema = {
   providerNotificationRecheckAudit,
   providerNotificationRequests,
@@ -1249,4 +1310,5 @@ export const schema = {
   webhookDeliveries,
   metricsExclusions,
   subscriptionExitReasons,
+  subscriptionPauseReminders,
 }

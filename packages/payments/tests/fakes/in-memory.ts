@@ -1,5 +1,6 @@
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import type { Consumer, ConsumerRepository } from '../../src/domain/ports/consumer-repository.port'
+import type { CourseCreditLookup } from '../../src/domain/ports/course-credit-lookup.port'
 import type {
   IdempotencyRecord,
   IdempotencyStore,
@@ -1090,5 +1091,25 @@ export class InMemorySubscriptionPlanRegistry implements SubscriptionPlanRegistr
     if (existing) return existing // ON CONFLICT DO NOTHING → reusa o vencedor
     this.map.set(k, input.providerPlanId)
     return input.providerPlanId
+  }
+}
+
+/** Busca da reserva do crédito do curso sobre o repositório em memória (o real usa índices parciais). */
+export class InMemoryCourseCreditLookup implements CourseCreditLookup {
+  constructor(private readonly repo: InMemoryPaymentRepository) {}
+  async paymentIdByOperation(consumerId: string, operationId: string): Promise<string | null> {
+    for (const payment of this.repo.byId.values())
+      if (payment.consumerId === consumerId && payment.courseCredit?.operationId === operationId)
+        return payment.id
+    return null
+  }
+  async paymentIdByClaim(consumerId: string, claimId: string): Promise<string | null> {
+    for (const payment of this.repo.byId.values())
+      if (payment.consumerId === consumerId && payment.courseCredit?.id === claimId)
+        return payment.id
+    return null
+  }
+  uniqueViolation(): null {
+    return null
   }
 }

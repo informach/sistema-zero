@@ -21,6 +21,7 @@ import {
   programmingEmbeddedBodyEntries,
 } from '../ir/programmingExecution'
 import { multiplayerCompositionIssue } from '../official-extensions/multiplayer/composition'
+import { GAP_BLOCK_TYPE, GAP_MISSING_MESSAGE } from './blocks/gap'
 
 const SEMANTIC_WARNING_ID = 'sz-semantic-diagnostic'
 
@@ -56,6 +57,21 @@ function addBlockMessage(
   const messages = messagesByBlock.get(block) ?? new Set<string>()
   messages.add(message)
   messagesByBlock.set(block, messages)
+}
+
+/**
+ * Lacuna "?" ainda vazia (atividade guiada): o aviso vai para o bloco que tem o soquete, porque a
+ * lacuna é sombra (a criança vê o bloco de fora). Não invalida o programa: ele roda com o "nada".
+ */
+function addGapMessages(
+  workspace: Blockly.Workspace,
+  messagesByBlock: Map<WarnableBlock, Set<string>>,
+): void {
+  for (const block of workspace.getAllBlocks(false)) {
+    if (block.type !== GAP_BLOCK_TYPE) continue
+    const owner = block.isShadow() ? (block.getParent() ?? block) : block
+    addBlockMessage(workspace, messagesByBlock, owner.id, GAP_MISSING_MESSAGE)
+  }
 }
 
 function addHTMLAccessibilityMessages(
@@ -774,6 +790,8 @@ export function applySemanticDiagnostics(
       addBlockMessage(workspace, messagesByBlock, closestBlockId(input, issue.path), issue.message)
     }
   }
+
+  addGapMessages(workspace, messagesByBlock)
 
   const collected: CollectedSemanticIssue[] = []
   for (const [block, messages] of messagesByBlock) {

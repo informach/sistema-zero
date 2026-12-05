@@ -28,19 +28,29 @@ import {
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyPricingRoutes } from '../../src/interfaces/http/routes/family-pricing.routes'
 
-/** Contrato de aceite da P1-04 (plano da fase 1): resultado observável da cotação persistida. */
+/**
+ * Contrato de aceite da P1-04 (plano da fase 1), com o preço da proposta Família de 03/12/2026:
+ * 12 meses por R$ 3.190 em compra única, duas crianças e todo o catálogo digital.
+ */
 export type ProbeP104 = {
   quoteDirectAnnual(): Promise<{
     totalCents: number
     autoRenew: boolean
     profileCapacity: number
     gameIncluded: boolean
+    digitalCatalogIncluded: boolean
   }>
 }
 
 export async function assertP104(sut: ProbeP104) {
   const r = await sut.quoteDirectAnnual()
-  expect(r).toEqual({ totalCents: 97000, autoRenew: false, profileCapacity: 2, gameIncluded: true })
+  expect(r).toEqual({
+    totalCents: 319000,
+    autoRenew: false,
+    profileCapacity: 2,
+    gameIncluded: true,
+    digitalCatalogIncluded: true,
+  })
 }
 
 const configuredUrl = process.env.FAMILY_PRICING_TEST_DATABASE_URL
@@ -143,7 +153,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
     async quoteDirectAnnual() {
       const db = connection?.db
       if (!db) throw new Error('Banco não preparado.')
-      // 1. Preparação administrativa real: quatro produtos e nove ofertas gerais em rascunho.
+      // 1. Preparação administrativa real: dois produtos e quatro ofertas gerais em rascunho.
       const receipt = FamilyCatalogPreparationSchema.parse(
         await post(
           '/catalog/admin/family-prices/prepare',
@@ -151,7 +161,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
           operator,
         ),
       )
-      const offer = receipt.offers.find((item) => item.code === 'familia-completa-12-meses-v1')
+      const offer = receipt.offers.find((item) => item.code === 'familia-completa-12-meses-v2')
       if (!offer) throw new Error('Oferta anual não preparada.')
       // 2. Revisão a partir da fonte versionada e publicação controlada pelo head.
       const revision = FamilyPriceRevisionSchema.parse(
@@ -161,7 +171,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
             revisionId: randomUUID(),
             offerId: offer.id,
             expectedPreviousRevision: 0,
-            sourceCode: 'familia-completa-12-meses-v1',
+            sourceCode: 'familia-completa-12-meses-v2',
             terms,
             guaranteeDays: 7,
           },
@@ -235,11 +245,12 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
         autoRenew: component.autoRenew,
         profileCapacity: component.benefits.familyProfileCapacity,
         gameIncluded: component.benefits.game,
+        digitalCatalogIncluded: component.benefits.digitalCatalog,
       }
     },
   }
 
-  test('anual direto: R$ 970 em compra única, dois perfis e Arquipélago incluído', async () => {
+  test('anual direto: R$ 3.190 em compra única, duas crianças e o catálogo digital inteiro', async () => {
     await assertP104(probe)
   })
 })

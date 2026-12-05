@@ -1,9 +1,10 @@
 import type * as Blockly from 'blockly/core'
-import type { ProjectAreaKind } from '../core/behaviorAreas'
+import { isExtensionAreaFrame } from './extensionAreas'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
 
-function areaKind(type: string): ProjectAreaKind | undefined {
-  return PROJECT_AREA_BY_FRAME.get(type)
+/** A chave da área: o tipo da área do núcleo, ou a própria moldura de extensão. */
+function areaKind(type: string): string | undefined {
+  return PROJECT_AREA_BY_FRAME.get(type) ?? (isExtensionAreaFrame(type) ? type : undefined)
 }
 
 export interface ProjectAreaGuardResult {
@@ -17,7 +18,7 @@ export interface ProjectAreaGuardResult {
  * código da criança.
  */
 export function enforceUniqueProjectAreas(workspace: Blockly.Workspace): ProjectAreaGuardResult {
-  const firstByArea = new Map<ProjectAreaKind, Blockly.Block>()
+  const firstByArea = new Map<string, Blockly.Block>()
   let removed = 0
   let focusedBlockId: string | undefined
 

@@ -103,7 +103,7 @@ describe.skipIf(!databaseUrl)('Studio reservations in PostgreSQL', () => {
       createdAt: now,
       updatedAt: now,
     })
-    const input: StudioReservationInput = {
+    const input: StudioReservationInput & { accountId: string } = {
       id: randomUUID(),
       scopeKey: createHash('sha256').update(randomUUID()).digest('hex'),
       idempotencyKey: randomUUID(),

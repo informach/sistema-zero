@@ -31,6 +31,13 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { ImageUploader } from '@/components/media/image-uploader'
 import { StudioCourseBlocksPicker } from '@/components/studio/studio-course-blocks-picker'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import {
+  adjustedDistribution,
+  COURSE_DISTRIBUTION_LABELS,
+  type CourseDistributionChoice,
+  courseDistributionOf,
+  distributionRefusal,
+} from '@/lib/course-distribution'
 import { courseSaveError } from '@/lib/course-errors'
 import { LIVE_MODALITY_HINT, modalityChangeWarning } from '@/lib/course-modality'
 import { loadAllPages } from '@/lib/load-all-pages'
@@ -85,6 +92,11 @@ interface FormState {
   workloadHours: string
   /** Blocos que este curso libera no Estúdio livre (currículo, 08/2026). */
   studioUnlockBlocks: string[]
+  /**
+   * Jornada única (J6): curso da Jornada compartilhada ou específico de um app. A cópia antiga da
+   * Jornada não é escolha (fica como está).
+   */
+  distribution: CourseDistributionChoice | 'journey_copy'
 }
 
 const EMPTY: FormState = {
@@ -114,6 +126,8 @@ const EMPTY: FormState = {
   // Padrão e mínimo de 1 hora (decisão da dona, 30/11/2026).
   workloadHours: String(DEFAULT_WORKLOAD_HOURS),
   studioUnlockBlocks: [],
+  // Curso Kids para a criança nasce específico do Kids; a Jornada é escolhida de propósito.
+  distribution: 'kids',
 }
 
 /**
@@ -154,6 +168,16 @@ function formFromCourse(c: CourseView): FormState {
     videoBeforeActivity: c.videoBeforeActivity ?? false,
     workloadHours: String(c.workloadHours ?? DEFAULT_WORKLOAD_HOURS),
     studioUnlockBlocks: c.studioUnlockBlocks ?? [],
+    distribution:
+      courseDistributionOf(c) ??
+      adjustedDistribution(
+        {
+          audience: c.audience ?? 'adult',
+          learner: courseLearnerOf(c.learner),
+          modality: courseModalityOf(c.modality),
+        },
+        'kids',
+      ),
   }
 }
 
@@ -168,6 +192,14 @@ function formFromPrefill(prefill: CoursePrefill | undefined): FormState {
     track: prefill.track ?? EMPTY.track,
     careerSlot: prefill.careerSlot != null ? String(prefill.careerSlot) : '',
     journeyRole: prefill.careerSlot != null ? 'positioned' : 'reward',
+    distribution: adjustedDistribution(
+      {
+        audience: prefill.audience ?? EMPTY.audience,
+        learner: prefill.learner ?? EMPTY.learner,
+        modality: prefill.modality ?? EMPTY.modality,
+      },
+      EMPTY.distribution === 'journey_copy' ? 'kids' : EMPTY.distribution,
+    ),
   }
 }
 
@@ -252,6 +284,15 @@ export function CourseFormDialog({
   // Curso para pais (14/11/2026): feito pelo responsável, fora da Jornada e do Estúdio da criança.
   const isParents = isKids && form.learner === 'parents'
   const offJourney = isLive || isParents
+  // A origem muda só em rascunho (o Members recusa a troca num curso publicado).
+  const distributionLocked = Boolean(editing && editing.status !== 'draft')
+  // A escolha da pessoa fica guardada; a origem efetiva volta ao padrão do público só enquanto a
+  // escolha não vale (e volta a ela quando valer de novo). Travado, o curso fica como está: o
+  // destino do curso específico acompanha o público pela regra do banco.
+  const effectiveDistribution: CourseDistributionChoice | 'journey_copy' =
+    form.distribution === 'journey_copy' || distributionLocked
+      ? form.distribution
+      : adjustedDistribution(form, form.distribution)
   const studioUnlockRule = isLive
     ? 'A conclusão da oficina concede estes blocos, sem exigir publicação no Mural. O uso no Estúdio Completo depende do acesso ao produto.'
     : !isKids
@@ -422,6 +463,10 @@ export function CourseFormDialog({
         // SEMPRE enviado (como os demais): o members PRESERVA quando ausente, então
         // omitir aqui esconderia uma limpeza intencional do professor.
         studioUnlockBlocks: form.studioUnlockBlocks,
+        // A cópia antiga da Jornada não muda de origem: o campo não vai.
+        ...(effectiveDistribution === 'journey_copy'
+          ? {}
+          : { distribution: effectiveDistribution }),
       }
       let saved: CourseView | undefined
       if (editing) {
@@ -622,6 +667,50 @@ export function CourseFormDialog({
             </option>
           </Select>
         </Field>
+        {form.distribution === 'journey_copy' ? (
+          <Field label="Origem do curso">
+            <p className="text-sm text-muted-foreground">
+              Cópia antiga de um curso da Jornada, para os adultos. Ela sai do catálogo quando os
+              apps passam a ler o curso da Jornada, e a origem não muda.
+            </p>
+          </Field>
+        ) : (
+          <Field
+            label="Origem do curso"
+            htmlFor="cdistribution"
+            hint={
+              distributionLocked
+                ? 'Para mudar a origem, deixe o curso em rascunho primeiro: quem já começou em um app perderia o acesso.'
+                : effectiveDistribution !== form.distribution
+                  ? `${COURSE_DISTRIBUTION_LABELS[form.distribution]} não vale com este público, "Para quem" ou modalidade. Enquanto for assim, o curso fica como ${COURSE_DISTRIBUTION_LABELS[effectiveDistribution as CourseDistributionChoice].toLowerCase()}.`
+                  : 'O curso da Jornada compartilhada é um só para o Kids, o Família e o Escola: a criança estuda no Kids e o adulto no Família ou no Escola, cada um com o seu progresso. O curso específico aparece só no app dele.'
+            }
+          >
+            <Select
+              id="cdistribution"
+              value={effectiveDistribution}
+              disabled={distributionLocked}
+              onChange={(e) =>
+                setForm((f) => ({
+                  ...f,
+                  distribution: e.target.value as CourseDistributionChoice,
+                }))
+              }
+            >
+              {(Object.keys(COURSE_DISTRIBUTION_LABELS) as CourseDistributionChoice[]).map(
+                (choice) => (
+                  <option
+                    key={choice}
+                    value={choice}
+                    disabled={Boolean(distributionRefusal(form, choice))}
+                  >
+                    {COURSE_DISTRIBUTION_LABELS[choice]}
+                  </option>
+                ),
+              )}
+            </Select>
+          </Field>
+        )}
         <Field
           label="Nível do curso"
           htmlFor="clevel"

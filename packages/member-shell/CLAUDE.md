@@ -1,5 +1,83 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O tablet da escola (05/12/2026, Sistema Zero Escola K)
+
+- `verifySchoolAccessToken` (`server/session.ts`) é a ÚNICA porta que aceita a claim `school` (o
+  crachá). `claimsToUser` continua recusando: a sessão do crachá não vira `SessionUser` em app
+  nenhum. Não abra a claim `school` em outro lugar.
+- `createSchoolTabletModule` (`server/school-tablet.ts`, exposto como `shell.schoolTablet`): os
+  cookies próprios `<base>_tablet`, `<base>_escola` e `<base>_escola_apelido`
+  (`lib/school-tablet.ts`) e as chamadas à borda com o Bearer do tablet (`bearerGatewayFetch` em
+  `server/gateway.ts`, sem refresh). `routes/school-tablet.ts` tem as rotas `school*` que só o Kids
+  reexporta (`/api/escola/*`); as mutações exigem `x-sz-session` igual à sessão do crachá.
+- O proxy pula a prova da sessão do Kids em `/api/escola/*`, e `kidsMayUseBff` deixa a área para os
+  handlers. Teste: `tests/school-tablet-bff.test.ts` e o caso novo de `tests/kids-proxy-entrada.test.ts`.
+
+## A aula no app Escola (05/12/2026, Sistema Zero Escola A4)
+
+O Escola monta a aula com as mesmas peças que o Família (`LessonResume`, `LessonSections`,
+`CreatorLessonBlocks`, `LessonOutlineContent`, `LessonCelebration`) e reexporta as mesmas rotas de
+aula (`shell.routes.*`, o teste `escola/tests/aula-rotas.test.ts` confere byte a byte com o Família).
+Chave nova no `LessonPlayerContextValue`: `helpRequests: false` tira o "Preciso de ajuda" (o app não
+tem onde mostrar a resposta; ausente, segue como sempre). O Escola também liga `helpLinks: false` e
+`enableStudioShare={false}`. Teste: `tests/lesson-help-requests.test.tsx`.
+
+Revisão da A4 (05/12/2026):
+
+- O Escola só reexporta as rotas que o player da aula chama do navegador lá (47 atalhos mais o Pro
+  da aula). Fora: publicar no Mural, o jogo publicado, as limpezas S2S, o Estúdio livre (tutor Zappy
+  e créditos incluídos), a medida dos mundos, o pedido de ajuda do Pinta, a voz e o `section-help`.
+  Rota nova do member-shell que a aula passe a chamar entra no Escola e no `aula-rotas.test.ts`.
+- O registro do download do bloco de material (`recordMaterialDownload`, S2S) leva `session`: o app e
+  os vínculos (claim `inst`) do token que o BFF verificou (`learningCourseDeliveryContext`, em
+  `server/learning-course-delivery-session.ts`). O Members decide onde o curso vale como nos caminhos
+  com a sessão: a trilha do Escola e o canônico da Jornada no Família passam a gravar o download. A
+  sessão sem app (o desktop de marketing) não manda nada. Teste:
+  `tests/material-download-protection.test.ts`.
+- `certificatePdfKey(id, {workloadHours, config, verifyBase})`: a base da verificação (o QR) entra na
+  impressão da chave. O PDF montado sem QR nunca serve o pedido com QR (o bucket é o mesmo para o
+  Família e o Escola). `createCertificateRoutes({ verifyBase })` é injetável só para o teste. No
+  Escola a `APP_PUBLIC_URL` é a base do Família (que serve `/validar`). Teste:
+  `tests/certificate-pdf.test.ts`.
+
+## O app da sessão no `SessionUser` (05/12/2026, Sistema Zero Escola A1)
+
+`claimsToUser` (`server/session.ts`) preenche `user.app` pela régua `resolveSessionApp` do core: a
+sessão do Kids e a de perfil são `kids`; a regular é `escola` com a claim `app` do Auth (J4b) e
+`familia` sem ela (token antigo também); o desktop de marketing fica sem. O app Escola
+(`packages/escola`) recusa a sessão que não for `escola`. É só para a tela: quem decide os dados
+segue sendo a borda (`x-auth-app`). Teste: `tests/session-app-claim.test.ts`.
+
+Revisão da A1 (05/12/2026):
+
+- `createMemberProxy({ loginNext: true })`: fora do Kids, a página protegida sem sessão vai ao
+  `/login?next=<caminho e busca>` pelo mesmo `loginRedirect` do Kids (a raiz não vira `next`). O
+  Escola liga; o Família segue no `/login` puro. Quem lê o `next` confere de novo (no Escola,
+  `safeEscolaNext`). Teste: `tests/proxy-login-next.test.ts`.
+- `scripts/boot-check.mjs` recebe o app em `--app=@sistemazero/<app>` (o CMD do Dockerfile) e o
+  usa na recusa da env. Sem o argumento, ou fora do formato, vale `@sistemazero/familia` (o Kids
+  ainda não passa o seu). Teste: `tests/boot-check.test.ts`.
+- O portão do Escola lê a sessão por `session.verifyAccessTokenLocally` (exp incluso), não pelo
+  `getSession`, que aceita o token vencido para exibição.
+
+## Regra do Zappy da escola (05/12/2026, Sistema Zero Escola E6)
+
+A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChatAllowed(body)` =
+`parentAllowsAiChat` E `schoolAllowsAiChat` (`lib/kids-journey-access.ts`); `isStudioZappyAllowed` e
+`readKidsCapabilities` usam ela. A escola só desliga. Porta nova de IA usa `aiChatAllowed`, nunca só a
+chave dos pais. O tipo `ParentControls` ganhou `shareJourneyCompletionsWithSchool` ("Feita antes",
+desligado por padrão; o PUT dos controles aceita pela régua do core). Revisão: o consumo de IA
+recusado pela escola chega com `scope:'school'` e `message` (a frase do Members);
+`consumeAiQuota[Strict]` devolve os dois e `aiQuotaMessage('school', message)` diz que foi a escola.
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`payments.pauseMySubscription(id, reminderDays)` → `POST /payments/my/subscriptions/:id/pause`;
+rota `paymentsMySubscriptionPause.POST` (UUID, corpo estrito `{reminderDays: 30|60}` até 1 KB). A
+guarda é `requireOwnBillingSession` (a da troca de cartão): suporte em qualquer modo e sessão da
+criança não pausam. `MySubscriptionView.pause?` (`SubscriptionPauseView`, opcional: payments
+antigo). Teste: `tests/subscription-pause-routes.test.ts`.
+
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /hub/showcase/family`
@@ -216,7 +294,8 @@ Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5).
   "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
 - `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
   = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
-  guardado (os antigos seguem a carga do curso).
+  guardado (os antigos seguem a carga do curso). Desde a revisão da A4 a impressão leva também a base
+  da verificação (`verifyBase`, o QR): o PDF sem QR nunca serve o pedido com QR.
 - Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
   (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
 - As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e

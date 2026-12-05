@@ -18,6 +18,7 @@ import {
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AdultJourneyRepository } from '../../domain/ports/adult-journey-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import { canonicalJson } from '../../domain/shared/stable-json'
 import { creatorCourseContexts } from '../creator-journey/course-context'
 import {
   type MasteryJourneyFactsReader,
@@ -44,14 +45,59 @@ export class AdultJourneyService {
     return (await this.repository.getPolicy()) ?? { version: 0, policy: EMPTY_ADULT_JOURNEY_POLICY }
   }
 
+  /**
+   * A política para o Admin, com o impacto de uma publicação da Jornada nos adultos (J6): quantos
+   * têm algo na Jornada e se o currículo adulto já cita os cursos canônicos.
+   */
+  async adminPolicy() {
+    // A contagem é auxiliar: falhar nela não impede o editor de abrir a política.
+    const [record, audience] = await Promise.all([
+      this.policy(),
+      Promise.all([
+        this.repository.countJourneyAdults(),
+        this.repository.isCurriculumCanonical(),
+      ]).then(
+        ([adultsWithJourney, canonical]) => ({ adultsWithJourney, canonical }),
+        () => undefined,
+      ),
+    ])
+    return audience ? { ...record, audience } : record
+  }
+
+  /**
+   * As regras do adulto. Jornada única (J3): o currículo vem da fonte única, pela publicação da
+   * Jornada do Criador; esta configuração nunca o cria nem o muda.
+   */
   async configure(input: unknown, expectedVersion: number) {
+    const policy = await this.validate(input)
+    const current = await this.repository.getPolicy()
+    if (
+      canonicalJson(policy.curriculum ?? null) !== canonicalJson(current?.policy.curriculum ?? null)
+    )
+      throw new ValidationError(
+        'O currículo da Jornada é publicado uma vez só, na Jornada do Criador. Aqui mudam só as regras do adulto.',
+      )
+    return this.save(policy, expectedVersion)
+  }
+
+  /**
+   * Primeiro currículo de um ambiente novo, pelo seed: só enquanto a Jornada adulta ainda não tem
+   * currículo. Depois disso ele vem da publicação da Jornada do Criador.
+   */
+  async seedCurriculum(input: unknown, expectedVersion: number) {
+    const policy = await this.validate(input)
+    if ((await this.repository.getPolicy())?.policy.curriculum)
+      throw new ValidationError('A Jornada adulta já recebe o currículo da Jornada do Criador.')
+    return this.save(policy, expectedVersion)
+  }
+
+  private async save(policy: AdultJourneyPolicy, expectedVersion: number) {
     if (
       !Number.isInteger(expectedVersion) ||
       expectedVersion < 0 ||
       expectedVersion > 2_147_483_646
     )
       throw new ValidationError('Versão de configuração inválida.')
-    const policy = await this.validate(input)
     const saved = await this.repository.savePolicy(policy, expectedVersion, this.clock())
     if (!saved) throw new AdultJourneyConflictError()
     return saved
@@ -90,8 +136,16 @@ export class AdultJourneyService {
       ))
         courses.set(id, course)
     }
+    // Depois da conversão do histórico (J5c), o currículo adulto cita os cursos canônicos da
+    // Jornada compartilhada, que o adulto também estuda. Antes dela, só as cópias adultas: os
+    // fatos dos adultos ainda estão nelas.
+    const canonical = [...courses.values()].some((course) => course?.origin === 'shared_journey')
+      ? await this.repository.isCurriculumCanonical()
+      : false
     for (const course of courses.values()) {
-      if (course?.audience !== 'adult' || course.modality !== 'recorded')
+      const adultCourse =
+        course?.audience === 'adult' || (canonical && course?.origin === 'shared_journey')
+      if (!adultCourse || course?.modality !== 'recorded')
         throw new ValidationError('A jornada adulta aceita somente cursos adultos gravados.')
     }
     // The new curriculum grants capabilities at explicit teaching milestones. Legacy

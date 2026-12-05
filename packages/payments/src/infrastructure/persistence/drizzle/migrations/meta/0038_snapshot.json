@@ -1,5 +1,5 @@
 {
-  "id": "92c10694-e03f-4f48-aedb-13d1169a85f5",
+  "id": "4602de95-43c6-4437-83cd-e10e064fa2a0",
   "prevId": "455166dc-57ce-49b1-b86e-ad299d616cf8",
   "version": "7",
   "dialect": "postgresql",
@@ -382,202 +382,6 @@
       },
       "isRLSEnabled": false
     },
-    "payments.entitlement_source_heads": {
-      "name": "entitlement_source_heads",
-      "schema": "payments",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "consumer_id": {
-          "name": "consumer_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "entitlement_source_heads_source_kind_source_id_source_version_entitlement_source_snapshots_source_kind_source_id_source_version_fk": {
-          "name": "entitlement_source_heads_source_kind_source_id_source_version_entitlement_source_snapshots_source_kind_source_id_source_version_fk",
-          "tableFrom": "entitlement_source_heads",
-          "tableTo": "entitlement_source_snapshots",
-          "schemaTo": "payments",
-          "columnsFrom": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "columnsTo": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "entitlement_source_heads_source_kind_source_id_pk": {
-          "name": "entitlement_source_heads_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_source_head_version": {
-          "name": "entitlement_source_head_version",
-          "value": "\"payments\".\"entitlement_source_heads\".\"source_version\" between 1 and 9007199254740991"
-        },
-        "entitlement_source_head_hashes": {
-          "name": "entitlement_source_head_hashes",
-          "value": "\"payments\".\"entitlement_source_heads\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"payments\".\"entitlement_source_heads\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "payments.entitlement_source_snapshots": {
-      "name": "entitlement_source_snapshots",
-      "schema": "payments",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "consumer_id": {
-          "name": "consumer_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "body": {
-          "name": "body",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "captured_at": {
-          "name": "captured_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "entitlement_source_snapshots_source_kind_source_id_source_version_pk": {
-          "name": "entitlement_source_snapshots_source_kind_source_id_source_version_pk",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "entitlement_source_snapshots_event_id_unique": {
-          "name": "entitlement_source_snapshots_event_id_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "event_id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_source_snapshot_kind": {
-          "name": "entitlement_source_snapshot_kind",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"source_kind\" in ('payment','subscription')"
-        },
-        "entitlement_source_snapshot_version": {
-          "name": "entitlement_source_snapshot_version",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"source_version\" between 1 and 9007199254740991"
-        },
-        "entitlement_source_snapshot_hashes": {
-          "name": "entitlement_source_snapshot_hashes",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"payments\".\"entitlement_source_snapshots\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_source_snapshot_body": {
-          "name": "entitlement_source_snapshot_body",
-          "value": "(jsonb_typeof(\"payments\".\"entitlement_source_snapshots\".\"body\")='object' and \"payments\".\"entitlement_source_snapshots\".\"body\"->'version'='1'::jsonb and octet_length(\"payments\".\"entitlement_source_snapshots\".\"body\"::text)<=3145728) is true"
-        },
-        "entitlement_source_snapshot_time": {
-          "name": "entitlement_source_snapshot_time",
-          "value": "isfinite(\"payments\".\"entitlement_source_snapshots\".\"captured_at\")"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "payments.idempotency_keys": {
       "name": "idempotency_keys",
       "schema": "payments",
@@ -885,92 +689,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "payments.paid_period_recovery": {
-      "name": "paid_period_recovery",
-      "schema": "payments",
-      "columns": {
-        "payment_id": {
-          "name": "payment_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "next_attempt_at": {
-          "name": "next_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "paid_period_recovery_due_idx": {
-          "name": "paid_period_recovery_due_idx",
-          "columns": [
-            {
-              "expression": "next_attempt_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "payment_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "paid_period_recovery_payment_id_payments_id_fk": {
-          "name": "paid_period_recovery_payment_id_payments_id_fk",
-          "tableFrom": "paid_period_recovery",
-          "tableTo": "payments",
-          "schemaTo": "payments",
-          "columnsFrom": [
-            "payment_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "paid_period_recovery_attempts": {
-          "name": "paid_period_recovery_attempts",
-          "value": "\"payments\".\"paid_period_recovery\".\"attempts\" between 0 and 2147483647"
-        },
-        "paid_period_recovery_dates": {
-          "name": "paid_period_recovery_dates",
-          "value": "isfinite(\"payments\".\"paid_period_recovery\".\"created_at\") and isfinite(\"payments\".\"paid_period_recovery\".\"next_attempt_at\")"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "payments.payments": {
       "name": "payments",
       "schema": "payments",
@@ -1043,12 +761,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "provider_creation": {
-          "name": "provider_creation",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
         },
         "card": {
           "name": "card",
@@ -1150,12 +862,6 @@
         },
         "charge_claimed_at": {
           "name": "charge_claimed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "reconciliation_attempted_at": {
-          "name": "reconciliation_attempted_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
@@ -1303,8 +1009,8 @@
           "method": "btree",
           "with": {}
         },
-        "payments_provider_payment_uq": {
-          "name": "payments_provider_payment_uq",
+        "payments_provider_payment_idx": {
+          "name": "payments_provider_payment_idx",
           "columns": [
             {
               "expression": "provider",
@@ -1319,8 +1025,7 @@
               "nulls": "last"
             }
           ],
-          "isUnique": true,
-          "where": "\"payments\".\"payments\".\"provider_payment_id\" is not null",
+          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -1353,50 +1058,6 @@
           ],
           "isUnique": false,
           "where": "status = 'PENDING' AND provider_payment_id IS NOT NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "payments_creation_review_idx": {
-          "name": "payments_creation_review_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"payments\".\"payments\".\"provider_creation\"->>'state' in ('EXECUTING','UNKNOWN')",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "payments_reconciliation_due_idx": {
-          "name": "payments_reconciliation_due_idx",
-          "columns": [
-            {
-              "expression": "greatest(\"updated_at\", coalesce(\"reconciliation_attempted_at\", \"updated_at\"))",
-              "asc": true,
-              "isExpression": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"payments\".\"payments\".\"status\" = 'PENDING'",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -1533,353 +1194,6 @@
         "payments_reporting_audience_check": {
           "name": "payments_reporting_audience_check",
           "value": "\"payments\".\"payments\".\"reporting_audience\" in ('kids', 'adult')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "payments.provider_notification_recheck_audit": {
-      "name": "provider_notification_recheck_audit",
-      "schema": "payments",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "actor_id": {
-          "name": "actor_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_id": {
-          "name": "request_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_id": {
-          "name": "receipt_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "expected_version": {
-          "name": "expected_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "requested_version": {
-          "name": "requested_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "provider_notification_recheck_request_uq": {
-          "name": "provider_notification_recheck_request_uq",
-          "columns": [
-            {
-              "expression": "actor_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "request_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "provider_notification_recheck_receipt_idx": {
-          "name": "provider_notification_recheck_receipt_idx",
-          "columns": [
-            {
-              "expression": "receipt_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "provider_notification_recheck_actor_check": {
-          "name": "provider_notification_recheck_actor_check",
-          "value": "length(\"payments\".\"provider_notification_recheck_audit\".\"actor_id\") between 1 and 128 and \"payments\".\"provider_notification_recheck_audit\".\"actor_id\" !~ '[^!-~]'"
-        },
-        "provider_notification_recheck_versions_check": {
-          "name": "provider_notification_recheck_versions_check",
-          "value": "\"payments\".\"provider_notification_recheck_audit\".\"expected_version\">0 and \"payments\".\"provider_notification_recheck_audit\".\"requested_version\"=\"payments\".\"provider_notification_recheck_audit\".\"expected_version\"+1"
-        },
-        "provider_notification_recheck_date_check": {
-          "name": "provider_notification_recheck_date_check",
-          "value": "isfinite(\"payments\".\"provider_notification_recheck_audit\".\"created_at\")"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "payments.provider_notification_requests": {
-      "name": "provider_notification_requests",
-      "schema": "payments",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "provider": {
-          "name": "provider",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "target_kind": {
-          "name": "target_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'TOKEN'"
-        },
-        "token": {
-          "name": "token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pix_txid": {
-          "name": "pix_txid",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "requested_version": {
-          "name": "requested_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "1"
-        },
-        "completed_version": {
-          "name": "completed_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "0"
-        },
-        "leased_version": {
-          "name": "leased_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_id": {
-          "name": "lease_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "next_attempt_at": {
-          "name": "next_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "now()"
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "last_outcome": {
-          "name": "last_outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "last_reason": {
-          "name": "last_reason",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "last_received_at": {
-          "name": "last_received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "last_attempt_at": {
-          "name": "last_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "last_finished_at": {
-          "name": "last_finished_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "provider_notification_token_uq": {
-          "name": "provider_notification_token_uq",
-          "columns": [
-            {
-              "expression": "provider",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "token",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "provider_notification_pix_uq": {
-          "name": "provider_notification_pix_uq",
-          "columns": [
-            {
-              "expression": "provider",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "pix_txid",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "provider_notification_due_idx": {
-          "name": "provider_notification_due_idx",
-          "columns": [
-            {
-              "expression": "next_attempt_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"payments\".\"provider_notification_requests\".\"completed_version\" < \"payments\".\"provider_notification_requests\".\"requested_version\" and \"payments\".\"provider_notification_requests\".\"next_attempt_at\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "provider_notification_identity_check": {
-          "name": "provider_notification_identity_check",
-          "value": "length(\"payments\".\"provider_notification_requests\".\"provider\") between 1 and 64 and ((\"payments\".\"provider_notification_requests\".\"target_kind\" = 'TOKEN' and \"payments\".\"provider_notification_requests\".\"token\" is not null and \"payments\".\"provider_notification_requests\".\"pix_txid\" is null and length(\"payments\".\"provider_notification_requests\".\"token\") between 1 and 256 and \"payments\".\"provider_notification_requests\".\"token\" ~ '^[a-zA-Z0-9_-]+$') or (\"payments\".\"provider_notification_requests\".\"target_kind\" = 'PIX' and \"payments\".\"provider_notification_requests\".\"token\" is null and \"payments\".\"provider_notification_requests\".\"pix_txid\" is not null and length(\"payments\".\"provider_notification_requests\".\"pix_txid\") between 26 and 35 and \"payments\".\"provider_notification_requests\".\"pix_txid\" ~ '^[a-zA-Z0-9]+$'))"
-        },
-        "provider_notification_versions_check": {
-          "name": "provider_notification_versions_check",
-          "value": "\"payments\".\"provider_notification_requests\".\"requested_version\" > 0 and \"payments\".\"provider_notification_requests\".\"completed_version\" >= 0 and \"payments\".\"provider_notification_requests\".\"completed_version\" <= \"payments\".\"provider_notification_requests\".\"requested_version\""
-        },
-        "provider_notification_lease_check": {
-          "name": "provider_notification_lease_check",
-          "value": "(\"payments\".\"provider_notification_requests\".\"lease_id\" is null and \"payments\".\"provider_notification_requests\".\"lease_until\" is null and \"payments\".\"provider_notification_requests\".\"leased_version\" is null) or (\"payments\".\"provider_notification_requests\".\"lease_id\" is not null and \"payments\".\"provider_notification_requests\".\"lease_until\" is not null and \"payments\".\"provider_notification_requests\".\"leased_version\" is not null and \"payments\".\"provider_notification_requests\".\"leased_version\" > \"payments\".\"provider_notification_requests\".\"completed_version\" and \"payments\".\"provider_notification_requests\".\"leased_version\" <= \"payments\".\"provider_notification_requests\".\"requested_version\")"
-        },
-        "provider_notification_completed_check": {
-          "name": "provider_notification_completed_check",
-          "value": "\"payments\".\"provider_notification_requests\".\"completed_version\" < \"payments\".\"provider_notification_requests\".\"requested_version\" or (\"payments\".\"provider_notification_requests\".\"next_attempt_at\" is null and \"payments\".\"provider_notification_requests\".\"lease_id\" is null)"
-        },
-        "provider_notification_attempts_check": {
-          "name": "provider_notification_attempts_check",
-          "value": "\"payments\".\"provider_notification_requests\".\"attempts\" >= 0"
-        },
-        "provider_notification_outcome_check": {
-          "name": "provider_notification_outcome_check",
-          "value": "(\"payments\".\"provider_notification_requests\".\"last_outcome\" is null and \"payments\".\"provider_notification_requests\".\"last_reason\" is null) or (\"payments\".\"provider_notification_requests\".\"last_outcome\" is not null and ((\"payments\".\"provider_notification_requests\".\"last_outcome\" = 'COMPLETE' and \"payments\".\"provider_notification_requests\".\"last_reason\" is null) or (\"payments\".\"provider_notification_requests\".\"last_outcome\" in ('RETRY','REVIEW') and \"payments\".\"provider_notification_requests\".\"last_reason\" is not null)))"
-        },
-        "provider_notification_reason_check": {
-          "name": "provider_notification_reason_check",
-          "value": "\"payments\".\"provider_notification_requests\".\"last_reason\" is null or \"payments\".\"provider_notification_requests\".\"last_reason\" in ('SOURCE_MISSING', 'CREATION_NOT_STARTED', 'SOURCE_CHANGED', 'PROVIDER_MISMATCH', 'SOURCE_READ_EXPIRED', 'PROVIDER_EVIDENCE_INVALID', 'REFERENCE_CONFLICT', 'SOURCE_NOT_READY', 'EVENT_BUSY', 'LOCAL_FAILURE', 'PROVIDER_UNAVAILABLE', 'SUBSCRIPTION_HANDLER_UNAVAILABLE', 'AMOUNT_MISMATCH', 'REFUND_REQUIRES_REVIEW', 'TOO_MANY_ENTRIES')"
-        },
-        "provider_notification_dates_check": {
-          "name": "provider_notification_dates_check",
-          "value": "isfinite(\"payments\".\"provider_notification_requests\".\"created_at\") and isfinite(\"payments\".\"provider_notification_requests\".\"updated_at\") and isfinite(\"payments\".\"provider_notification_requests\".\"last_received_at\") and (\"payments\".\"provider_notification_requests\".\"next_attempt_at\" is null or isfinite(\"payments\".\"provider_notification_requests\".\"next_attempt_at\")) and (\"payments\".\"provider_notification_requests\".\"lease_until\" is null or isfinite(\"payments\".\"provider_notification_requests\".\"lease_until\")) and (\"payments\".\"provider_notification_requests\".\"last_attempt_at\" is null or isfinite(\"payments\".\"provider_notification_requests\".\"last_attempt_at\")) and (\"payments\".\"provider_notification_requests\".\"last_finished_at\" is null or isfinite(\"payments\".\"provider_notification_requests\".\"last_finished_at\"))"
         }
       },
       "isRLSEnabled": false
@@ -2428,6 +1742,176 @@
         "subscription_paid_cycle_charge_check": {
           "name": "subscription_paid_cycle_charge_check",
           "value": "length(\"payments\".\"subscription_paid_cycles\".\"provider_payment_id\") between 1 and 200"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "payments.subscription_pause_reminders": {
+      "name": "subscription_pause_reminders",
+      "schema": "payments",
+      "columns": {
+        "subscription_id": {
+          "name": "subscription_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "consumer_id": {
+          "name": "consumer_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "days": {
+          "name": "days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paused_from": {
+          "name": "paused_from",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "remind_at": {
+          "name": "remind_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "next_attempt_at": {
+          "name": "next_attempt_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_token": {
+          "name": "lease_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "message_id": {
+          "name": "message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "skip_reason": {
+          "name": "skip_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "resolved_at": {
+          "name": "resolved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "subscription_pause_reminders_due_idx": {
+          "name": "subscription_pause_reminders_due_idx",
+          "columns": [
+            {
+              "expression": "next_attempt_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"payments\".\"subscription_pause_reminders\".\"state\" = 'PENDING'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "subscription_pause_reminders_subscription_id_subscriptions_id_fk": {
+          "name": "subscription_pause_reminders_subscription_id_subscriptions_id_fk",
+          "tableFrom": "subscription_pause_reminders",
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
+          "columnsFrom": [
+            "subscription_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "subscription_pause_reminders_days_check": {
+          "name": "subscription_pause_reminders_days_check",
+          "value": "\"payments\".\"subscription_pause_reminders\".\"days\" in (30, 60)"
+        },
+        "subscription_pause_reminders_state_check": {
+          "name": "subscription_pause_reminders_state_check",
+          "value": "\"payments\".\"subscription_pause_reminders\".\"state\" in ('PENDING','SENT','SKIPPED','FAILED')"
+        },
+        "subscription_pause_reminders_skip_check": {
+          "name": "subscription_pause_reminders_skip_check",
+          "value": "\"payments\".\"subscription_pause_reminders\".\"skip_reason\" is null or \"payments\".\"subscription_pause_reminders\".\"skip_reason\" in ('RETURNED','NOT_ENDED','NOT_FOUND','NO_CONTACT')"
+        },
+        "subscription_pause_reminders_dates_check": {
+          "name": "subscription_pause_reminders_dates_check",
+          "value": "\"payments\".\"subscription_pause_reminders\".\"paused_from\" < \"payments\".\"subscription_pause_reminders\".\"remind_at\""
+        },
+        "subscription_pause_reminders_attempts_check": {
+          "name": "subscription_pause_reminders_attempts_check",
+          "value": "\"payments\".\"subscription_pause_reminders\".\"attempts\" >= 0"
+        },
+        "subscription_pause_reminders_resolution_check": {
+          "name": "subscription_pause_reminders_resolution_check",
+          "value": "(\"payments\".\"subscription_pause_reminders\".\"state\" = 'PENDING') = (\"payments\".\"subscription_pause_reminders\".\"resolved_at\" is null) and (\"payments\".\"subscription_pause_reminders\".\"state\" = 'SENT') = (\"payments\".\"subscription_pause_reminders\".\"message_id\" is not null) and (\"payments\".\"subscription_pause_reminders\".\"state\" = 'SKIPPED') = (\"payments\".\"subscription_pause_reminders\".\"skip_reason\" is not null)"
         }
       },
       "isRLSEnabled": false
@@ -3620,18 +3104,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "initial_payment_id": {
-          "name": "initial_payment_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "initial_provider_payment_id": {
-          "name": "initial_provider_payment_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "billing_origin": {
           "name": "billing_origin",
           "type": "jsonb",
@@ -3650,12 +3122,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": 0
-        },
-        "provider_creation": {
-          "name": "provider_creation",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
         },
         "consumer_id": {
           "name": "consumer_id",
@@ -3866,46 +3332,8 @@
           "method": "btree",
           "with": {}
         },
-        "subscriptions_initial_payment_uq": {
-          "name": "subscriptions_initial_payment_uq",
-          "columns": [
-            {
-              "expression": "initial_payment_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"payments\".\"subscriptions\".\"initial_payment_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "subscriptions_initial_provider_payment_uq": {
-          "name": "subscriptions_initial_provider_payment_uq",
-          "columns": [
-            {
-              "expression": "provider",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "initial_provider_payment_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"payments\".\"subscriptions\".\"initial_provider_payment_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "subscriptions_provider_sub_uq": {
-          "name": "subscriptions_provider_sub_uq",
+        "subscriptions_provider_sub_idx": {
+          "name": "subscriptions_provider_sub_idx",
           "columns": [
             {
               "expression": "provider",
@@ -3920,8 +3348,7 @@
               "nulls": "last"
             }
           ],
-          "isUnique": true,
-          "where": "\"payments\".\"subscriptions\".\"provider_subscription_id\" is not null",
+          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -3937,28 +3364,6 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "subscriptions_creation_review_idx": {
-          "name": "subscriptions_creation_review_idx",
-          "columns": [
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"payments\".\"subscriptions\".\"provider_creation\"->>'state' in ('EXECUTING','UNKNOWN')",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -4112,22 +3517,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "subscriptions_initial_payment_id_payments_id_fk": {
-          "name": "subscriptions_initial_payment_id_payments_id_fk",
-          "tableFrom": "subscriptions",
-          "tableTo": "payments",
-          "schemaTo": "payments",
-          "columnsFrom": [
-            "initial_payment_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},

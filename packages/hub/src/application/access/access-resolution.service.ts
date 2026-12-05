@@ -1,5 +1,6 @@
 import { CREATOR_SHOWCASE_SLUGS, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
+import type { HubCommunityTarget } from '@sistemazero/core/hub-access'
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { AccessConfig } from '../../domain/access/access-config'
@@ -54,6 +55,10 @@ export interface Actor {
 }
 
 interface CourseAccess {
+  profileSpaces?: ReadonlyMap<
+    string,
+    { readRefs: ReadonlySet<string>; publishRefs: ReadonlySet<string> }
+  >
   liveMural?: 'allowed' | 'denied' | 'unavailable'
   granted: Set<string>
   hasMaster: boolean
@@ -69,6 +74,8 @@ interface CourseAccess {
 
 /** O que a conta tem nas refs de comunidade pedidas (`accountCommunityAccess`). */
 export interface AccountCommunityAccess {
+  allocationRequired?: true
+  profileSpaceAccess?: { readRefs: ReadonlySet<string>; publishRefs: ReadonlySet<string> }
   communities: ReadonlySet<string>
   hasMasterKids: boolean
   fullPlan?: boolean
@@ -163,11 +170,26 @@ export class AccessResolutionService {
   async accountCommunityAccess(
     actor: Actor,
     communityRefs: string[],
+    space?: Space,
   ): Promise<AccountCommunityAccess> {
-    const access = await this.resolveCourseAccess(actor, [], communityRefs)
+    const access = await this.resolveCourseAccess(
+      actor,
+      [],
+      communityRefs,
+      undefined,
+      space ? this.communityTargets([space], communityRefs) : undefined,
+    )
     return {
       communities: access.communities,
       hasMasterKids: access.hasMasterKids,
+      ...(access.profileSpaces
+        ? {
+            allocationRequired: true as const,
+            ...(space && access.profileSpaces.get(space.id)
+              ? { profileSpaceAccess: access.profileSpaces.get(space.id) }
+              : {}),
+          }
+        : {}),
       ...(access.fullPlan === undefined ? {} : { fullPlan: access.fullPlan }),
       ...(access.familyTier === undefined ? {} : { familyTier: access.familyTier }),
     }
@@ -253,6 +275,28 @@ export class AccessResolutionService {
     }
     return { courseRefs: [...courseRefs], communityRefs: [...communityRefs] }
   }
+  private communityTargets(
+    spaces: readonly Space[],
+    requested: readonly string[],
+  ): HubCommunityTarget[] {
+    const refs = new Set(requested),
+      targets = new Map<string, HubCommunityTarget>()
+    for (const space of spaces) {
+      if (space.institution) continue
+      const read = this.readConfig(space),
+        publish = space.accessConfig
+      const filtered = (config: AccessConfig) =>
+        config.visibility === 'community_gated'
+          ? [...new Set((config.communities ?? []).filter((ref) => refs.has(ref)))].sort()
+          : []
+      targets.set(space.id, {
+        spaceId: space.id,
+        readRefs: filtered(read),
+        publishRefs: filtered(publish),
+      })
+    }
+    return [...targets.values()].sort((a, b) => a.spaceId.localeCompare(b.spaceId))
+  }
 
   /**
    * O presente de indicação amplia apenas a LEITURA do Mural, nunca a escrita. Kids e adulto têm
@@ -302,7 +346,13 @@ export class AccessResolutionService {
     // O lote de sempre, SEM o perfil: a chave dos pais do Clube vai numa ida à parte (abaixo), e
     // a falha ao ler as chaves só fecha o Clube, nunca os outros espaços da lista.
     const access = needsAccess
-      ? await this.resolveCourseAccessFailClosed(actor, courseRefs, communityRefs)
+      ? await this.resolveCourseAccessFailClosed(
+          actor,
+          courseRefs,
+          communityRefs,
+          undefined,
+          this.communityTargets(plain, communityRefs),
+        )
       : NO_COURSE_ACCESS
     const clube = plain.find((s) => this.clubeProfile(actor, s) !== undefined)
     const clubeOff = clube ? await this.clubeClosed(actor, clube) : false
@@ -318,11 +368,17 @@ export class AccessResolutionService {
           accessible:
             !parentOff &&
             ((this.isMural(space) && liveMural) ||
-              this.evaluate(this.readConfig(space), actor, space.audience, access)),
+              this.evaluate(this.readConfig(space), actor, space.audience, access, {
+                spaceId: space.id,
+                mode: 'read',
+              })),
           canInteract:
             !parentOff &&
             ((this.isMural(space) && liveMural) ||
-              this.evaluate(space.accessConfig, actor, space.audience, access)),
+              this.evaluate(space.accessConfig, actor, space.audience, access, {
+                spaceId: space.id,
+                mode: 'publish',
+              })),
         }
       }),
     )
@@ -345,7 +401,7 @@ export class AccessResolutionService {
     if (space.institution) return (await this.wallAccess(actor, space)).interact
     if (actor.privileged) return true
     if (this.isMural(space) && (await this.liveMural(actor))) return true
-    return this.evaluateWithFetch(space.accessConfig, actor, space)
+    return this.evaluateWithFetch(space.accessConfig, actor, space, 'publish')
   }
 
   /**
@@ -367,13 +423,23 @@ export class AccessResolutionService {
           readConfig.visibility === 'course_gated' ? readConfig.courses : [],
           readConfig.visibility === 'community_gated' ? (readConfig.communities ?? []) : [],
           this.clubeProfile(actor, space),
+          this.communityTargets(
+            [space],
+            readConfig.visibility === 'community_gated' ? (readConfig.communities ?? []) : [],
+          ),
         )
         // A chave dos pais desligada fecha o Clube inteiro (ver e escrever).
         if (this.clubeProfile(actor, space) && access.clube === false)
           return { accessible: false, canInteract: false, unavailable: false, lockReason: 'parent' }
         return {
-          accessible: this.evaluate(readConfig, actor, space.audience, access),
-          canInteract: this.evaluate(space.accessConfig, actor, space.audience, access),
+          accessible: this.evaluate(readConfig, actor, space.audience, access, {
+            spaceId: space.id,
+            mode: 'read',
+          }),
+          canInteract: this.evaluate(space.accessConfig, actor, space.audience, access, {
+            spaceId: space.id,
+            mode: 'publish',
+          }),
           unavailable: false,
         }
       } catch {
@@ -403,11 +469,11 @@ export class AccessResolutionService {
     if (space.institution) {
       if (!(await this.wallAccess(actor, space, channel)).interact) return false
       if (actor.privileged || !channel.accessConfig) return true
-      return this.evaluateWithFetch(channel.accessConfig, actor, space)
+      return this.evaluateWithFetch(channel.accessConfig, actor, space, 'publish')
     }
     if (!(await this.canInteractSpace(actor, space))) return false
     if (actor.privileged || !channel.accessConfig) return true
-    return this.evaluateWithFetch(channel.accessConfig, actor, space)
+    return this.evaluateWithFetch(channel.accessConfig, actor, space, 'publish')
   }
 
   /** Filtra os canais de um servidor visível (o space já foi liberado pelo chamador). */
@@ -427,10 +493,21 @@ export class AccessResolutionService {
         .filter((c): c is AccessConfig => c !== null && c !== undefined),
     )
     const access = needsAccess
-      ? await this.resolveCourseAccessFailClosed(actor, courseRefs, communityRefs)
+      ? await this.resolveCourseAccessFailClosed(
+          actor,
+          courseRefs,
+          communityRefs,
+          undefined,
+          this.communityTargets([space], communityRefs),
+        )
       : NO_COURSE_ACCESS
     return candidates.filter(
-      (c) => !c.accessConfig || this.evaluate(c.accessConfig, actor, space.audience, access),
+      (c) =>
+        !c.accessConfig ||
+        this.evaluate(c.accessConfig, actor, space.audience, access, {
+          spaceId: space.id,
+          mode: 'read',
+        }),
     )
   }
 
@@ -439,6 +516,7 @@ export class AccessResolutionService {
     access: AccessConfig,
     actor: Actor,
     space: Space,
+    mode: 'read' | 'publish' = 'read',
   ): Promise<boolean> {
     if (access.visibility === 'course_gated' || access.visibility === 'community_gated') {
       // Acesso pela CONTA (sessão de perfil → x-auth-account-id); autoria pelo userId.
@@ -449,10 +527,14 @@ export class AccessResolutionService {
         access.visibility === 'course_gated' ? access.courses : [],
         access.visibility === 'community_gated' ? (access.communities ?? []) : [],
         profileId,
+        this.communityTargets(
+          [space],
+          access.visibility === 'community_gated' ? (access.communities ?? []) : [],
+        ),
       )
       // Lote 17: a chave dos pais desligada fecha o Clube Kids (só o `false` explícito).
       if (profileId && ca.clube === false) return false
-      return this.evaluate(access, actor, space.audience, ca)
+      return this.evaluate(access, actor, space.audience, ca, { spaceId: space.id, mode })
     }
     return this.evaluate(access, actor, space.audience, NO_COURSE_ACCESS)
   }
@@ -463,6 +545,7 @@ export class AccessResolutionService {
     actor: Actor,
     audience: Audience,
     courseAccess: CourseAccess,
+    target?: { spaceId: string; mode: 'read' | 'publish' },
   ): boolean {
     switch (access.visibility) {
       case 'public':
@@ -478,6 +561,11 @@ export class AccessResolutionService {
           (courseAccess.hasMasterKids && audience === 'kids')
         )
       case 'community_gated':
+        if (courseAccess.profileSpaces) {
+          const scoped = target ? courseAccess.profileSpaces.get(target.spaceId) : undefined
+          const refs = target?.mode === 'publish' ? scoped?.publishRefs : scoped?.readRefs
+          return (access.communities ?? []).some((ref) => refs?.has(ref) === true)
+        }
         // Tem o acesso de ALGUMA das comunidades exigidas (entitlement `community`).
         return (access.communities ?? []).some((c) => courseAccess.communities.has(c))
     }
@@ -488,6 +576,7 @@ export class AccessResolutionService {
     courseRefs: string[],
     communityRefs: string[],
     _profileId?: string,
+    communityTargets?: readonly HubCommunityTarget[],
   ): Promise<CourseAccess> {
     const context = actor.currentIdentity,
       operation = actor.currentAccess
@@ -500,6 +589,7 @@ export class AccessResolutionService {
         [...new Set(courseRefs)].sort(),
         [...new Set(communityRefs)].sort(),
         context,
+        communityTargets,
       )
       .catch((error: unknown) => {
         if (error instanceof HubActorIdentityDeniedError) operation.deny()
@@ -513,6 +603,19 @@ export class AccessResolutionService {
       hasMaster: facts.hasMaster,
       hasMasterKids: facts.hasMasterKids,
       communities: new Set(facts.communities),
+      ...(facts.profileSpaces
+        ? {
+            profileSpaces: new Map(
+              facts.profileSpaces.map((target) => [
+                target.spaceId,
+                {
+                  readRefs: new Set(target.readRefs),
+                  publishRefs: new Set(target.publishRefs),
+                },
+              ]),
+            ),
+          }
+        : {}),
       ...(facts.clube === null ? {} : { clube: facts.clube }),
       ...(facts.fullPlan === null ? {} : { fullPlan: facts.fullPlan }),
       ...(facts.familyTier === null ? {} : { familyTier: facts.familyTier }),
@@ -523,9 +626,16 @@ export class AccessResolutionService {
     courseRefs: string[],
     communityRefs: string[],
     profileId?: string,
+    communityTargets?: readonly HubCommunityTarget[],
   ): Promise<CourseAccess> {
     try {
-      return await this.resolveCourseAccess(actor, courseRefs, communityRefs, profileId)
+      return await this.resolveCourseAccess(
+        actor,
+        courseRefs,
+        communityRefs,
+        profileId,
+        communityTargets,
+      )
     } catch {
       return NO_COURSE_ACCESS
     }

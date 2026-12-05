@@ -98,6 +98,7 @@ import {
   sceneExpressionSchemas,
   sceneStatementSchemas,
 } from '../official-extensions/scene-2d/ir'
+import * as Jt from '../official-extensions/training-game/ir'
 import {
   W3D_NEW_STATEMENT_TYPES,
   type World3DNewStatement,
@@ -291,6 +292,7 @@ export type JSExpr =
   // A largura e a altura LÓGICAS da tela; os tipos moram na extensão.
   | GameTwoDActionExpression
   | SceneExpression
+  | Jt.TrainingExpression
   | TextSpriteExpression
   | ClassicGameTwoDStageValue
   | (JSExprCommon & { type: 'g2d:touches'; aVar: string; bVar: string })
@@ -784,6 +786,7 @@ export const JSExprSchema: z.ZodType<JSExpr> = z.lazy(() =>
     z.object({ type: z.literal('g2d:keyDown'), key: irText(), ...idField }),
     ...gameTwoDActionExpressionSchemas(irText, idField),
     ...sceneExpressionSchemas(JSExprSchema),
+    ...Jt.trainingExpressionSchemas(JSExprSchema),
     ...textSpriteExpressionSchemas(JSExprSchema, irText, idField),
     ...classicGameTwoDExpressionSchemas(JSExprSchema, irText, idField),
     z.object({
@@ -2867,6 +2870,7 @@ export type JSStatement =
   // Desenho de texto/placar em pixel e o esmaecer: os tipos moram na extensão.
   | GameTwoDActionStatement
   | SceneStatement
+  | Jt.TrainingStatement
   | TextSpriteStatement
   | ClassicGameTwoDStatement
   | (JSStatementCommon & {
@@ -6256,6 +6260,7 @@ export const JSStatementSchema: z.ZodType<JSStatement> = z.lazy(() =>
     }),
     ...gameTwoDActionStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...sceneStatementSchemas(JSExprSchema, JSStatementSchema),
+    ...Jt.trainingStatementSchemas(JSExprSchema, JSStatementSchema),
     ...textSpriteStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...classicGameTwoDStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     z.object({
@@ -12693,5 +12698,6 @@ export function statementIsExtension(stmt: JSStatement, extensionId: string): bo
   if (extensionId === 'game-2d-advanced') return stmt.type.startsWith('gk:')
   if (extensionId === 'game-3d-advanced') return stmt.type.startsWith('g3k:')
   if (extensionId === 'world-3d') return stmt.type.startsWith('w3d:')
+  if (extensionId === 'jogo-de-treino') return stmt.type.startsWith('jt:')
   return false
 }

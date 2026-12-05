@@ -30,6 +30,8 @@ const EXTENSION_LABELS: Record<string, string> = {
   'game-2d-advanced': 'Jogo 2D Avançado',
   'game-3d': 'Jogo 3D',
   'game-3d-advanced': 'Jogo 3D Avançado',
+  'world-3d': 'Mundo 3D',
+  'jogo-de-treino': 'Jogo de Treino',
 }
 
 export interface BlockClipboardPayload {
@@ -70,6 +72,7 @@ function extensionIdForBlockType(type: string): string | null {
   if (type.startsWith('sz_w3d_')) return 'world-3d'
   // O Multiplayer (complemento oculto na loja) NUNCA é ligado por colar: sem ele instalado,
   // o projeto recusa os blocos colados em vez de instalar um complemento sem motor.
+  if (type.startsWith('sz_jt_') || type.startsWith('sz_frame_jt_')) return 'jogo-de-treino'
   return null
 }
 

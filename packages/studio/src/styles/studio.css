@@ -2505,6 +2505,19 @@
   stroke-dasharray: 8 5;
 }
 
+/* A lacuna "?" da atividade guiada (`blocks/gap.ts`): um buraco claro com borda tracejada lilás e
+   o "?" escuro. Claro contra qualquer cor de categoria (todas levam letra branca), nos dois temas. */
+.sz_gap > .blocklyPath {
+  fill: #eeedff;
+  stroke: #5b54d6;
+  stroke-width: 2px;
+  stroke-dasharray: 5 3;
+}
+.sz_gap > .blocklyLabelField > .blocklyText {
+  /* Só a cor: o Blockly mede o texto com a fonte dele (ver o aviso sobre `.blocklyText`). */
+  fill: #3730a3;
+}
+
 /* O bloco onde o jogo parou (redesenho do clássico, 11/2026): o ícone de aviso fica vermelho e
    o contorno ganha um fio vermelho. Só o erro de execução é vermelho; o rascunho segue amarelo. */
 .sz-runtime-error > .blocklyWarningIcon > .blocklyIconShape {

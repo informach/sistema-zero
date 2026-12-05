@@ -52,6 +52,7 @@ const PLAN = {
   game: false,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 } as const
 const JUSTIFICATION_MARKER = 'JUSTIFICATIVA_PRIVADA_QA_7f3a'
 const REASON_MARKER = 'MOTIVO_PRIVADO_QA_9c1d'

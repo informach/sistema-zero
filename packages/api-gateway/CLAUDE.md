@@ -1,5 +1,89 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
+
+O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:
+`members-school-student-activity-attempt` (`POST /members/school-student/activities/:id/attempt`, em
+`school-licenses-routes.ts`). A rota interna `institutions-internal-school-student-recipient`
+(`POST /institutions/internal/school-student/recipient`) é só do HMAC do `members`. O "Chamar a
+professora" usa a rota de recados que o crachá já alcançava (`kind: 'ajuda'` no corpo). Teste: o
+caso K de `tests/unit/school-licenses-routes.test.ts`.
+
+## As telas do professor do app Escola (05/12/2026, Sistema Zero Escola A3)
+
+Em `institutions-routes.ts`: `institutions-space-school-class-students` (GET do espaço) e as quatro
+leituras do Members para quem dá aula, `members-school-journey` (GET), `members-school-lessons` (POST,
+4 KB), `members-school-library` e `members-school-formation` (GET), com JWT de conta ativa, token
+interno do Members, 15 s e 60 por minuto. O Kids não alcança nenhuma (`/members/school(/|$)` negado).
+Teste: o caso A3 de `tests/unit/institutions-config.test.ts`.
+
+## As telas da gestão do app Escola (05/12/2026, Sistema Zero Escola A2)
+
+Em `institutions-routes.ts`: `institutions-space-school-people` (GET) e
+`institutions-space-school-invitation-create|resend|revoke` (escrita do espaço, com trilha) para o G6;
+`members-school-curriculum-refs` (POST, JWT de conta ativa, token interno do Members) para o G12. O
+`kidsMayAccess` nega `/members/school(/|$)` (o `/members/school-student` do crachá segue à parte).
+Teste: o caso A2 de `tests/unit/institutions-config.test.ts`.
+
+## Vagas e aula da escola (05/12/2026, Sistema Zero Escola E6)
+
+`src/infrastructure/config/school-licenses-routes.ts`: as internas das vagas no Members (HMAC só do
+`institutions`, na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`), as três rotas da aula no tablet
+(`/members/school-student/lessons/:lessonId[/position|/complete]`, montadas com o módulo das
+instituições) e o `PUT` da BNCC no Admin (sempre). `kidsMayAccess`: a sessão do crachá alcança só
+essas três rotas do Members, cada uma com o seu método; a criança da família e o responsável nunca
+alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.test.ts`.
+
+## Sessão do crachá da escola (04/12/2026, Sistema Zero Escola E5)
+
+- **Claim `kids.school`** (`sessionId`, `deviceId`, `institutionId`, `badgeId`): o resolvedor monta o
+  usuário sem conta nem e-mail (`kidsContext: 'school'`, `kidsInstitutionId`); com `pfl` ou `act`, o
+  token não vale (também no `jwt.strategy`). Cabeçalho novo de identidade
+  `x-auth-kids-institution-id` (removido da entrada, redigido no log), só com a sessão da escola.
+- **`kidsMayAccess`:** a `school` vai para um ramo próprio, antes de tudo: só
+  `GET /institutions/school-student/activities` e, com uuid, `POST …/:id/open`, `GET …/:id/thread` e
+  `POST …/:id/messages`. Nada de Members, Hub, Auth, pais, compra ou espaço da escola. A aula e o
+  mural abrem com o E6. A sessão é conferida no Auth a cada pedido (`/auth/kids/session/validate`).
+- **Rotas no módulo das instituições** (`institutions-routes.ts`): o espaço
+  (`institutions-space-school-class-{tickets,badges}`, `-devices-list`, `-device-code`,
+  `-device-revoke`), o aluno (`institutions-school-student-*`, JWT), o tablet e o bilhete no Auth
+  (`auth-school-*`, públicas com `passthrough`, sem token interno; 600/min por IP no tablet porque a
+  sala usa a mesma internet, 20/min no preparar, 30/min no bilhete) e as internas
+  (`auth-internal-school-*`, HMAC só do `institutions`, em `INSTITUTIONS_CONSUMER_ROUTE_IDS`).
+- Teste: `tests/unit/school-session.test.ts` (política caminho por caminho, introspecção, resolvedor,
+  cabeçalhos, moldes e colisões).
+
+## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
+
+`payments-course-credit-{sources,reserve,start,apply,release}` (`/payments/course-credits*`, só
+POST) em `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`,
+corpo até 8 KiB, 300/min. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Cursos avulsos para o crédito do curso (proposta Família, 04/12/2026)
+
+`members-commerce-standalone-courses` (`POST /members/internal/commerce/standalone-courses`) entra
+em `familyOrderGatewayRoutes`, com as demais rotas da entrega: só o consumer `funnel` por HMAC e a
+credencial exclusiva da entrega. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Contatos de quem comprou para os avisos do plano de 12 meses (04/12/2026)
+
+`auth-internal-users-emails` (`POST /auth/internal/users/emails`): só o funil, por HMAC
+(`allowedConsumers: ['funnel']`), `authInternalTransforms`, corpo pequeno, 120/min. Devolve e-mail
+e primeiro nome por lote de contas (o Auth aceita até 100). Teste em
+`tests/unit/family-identity-config.test.ts`.
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`payments-my-subscription-pause` (`POST /payments/my/subscriptions/:id/pause`): JWT, conta
+`active`, `paymentsInternalTransforms`, 30/min por principal, `maxBodyBytes: 1024`, auditada. O
+responsável alcança pelo prefixo `/payments/my` da política Kids; o aluno não. Teste em
+`tests/unit/config.test.ts` (bloco das rotas POST do cartão).
+
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`members-commerce-subscription-ends` (`POST /members/internal/commerce/subscription-ends`) entra
+na lista de `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, com a credencial exclusiva
+da entrega injetada. Teste: `tests/unit/family-order-config.test.ts`.
 ## Multiplayer: autoridade financeira interna (30/11/2026, MP-13 em andamento)
 
 - `POST /funnel/internal/financial-source-refresh`: HMAC somente `members`, 4 KiB, timeout 12 s, teto 1.200/min/principal. `financialRefreshRoute` injeta o token existente do Funil e o consumidor real `GATEWAY_CONSUMER_ID`, reescrevendo para `/api/internal/financial-source-refresh`. O Funil confere conta/compra/fonte antes de chamar Payments com sua própria credencial. A atualização automática e a aplicação transacional ainda não estão ligadas. Ver `docs/qa/multiplayer/MP-13-refresh-s2s.md`.
@@ -351,6 +435,19 @@ escola (lote 17) usa o vínculo da criança. Chamada HMAC não tem usuário, log
 As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) entraram no lote 11,
 no módulo opcional das instituições, com o consumidor `institutions` (seção acima). Teste:
 `tests/unit/institution-links-header.test.ts`.
+
+## App da sessão no cabeçalho (04/12/2026, Jornada única J4b)
+
+Cabeçalho de identidade `x-auth-app` (`IDENTITY_HEADERS.app`, nome `SESSION_APP_HEADER` do core):
+`kids`, `familia` ou `escola`. O que o navegador mandar é removido (também em `passthrough`) e
+redigido no log. O `claims-user-resolver` usa o `resolveSessionApp` do core: o contexto verificado
+manda sobre a claim `app` (sessão Kids e de perfil são `kids`; só a regular é `familia` ou
+`escola`), token antigo sem a claim vale `familia` e o desktop de marketing não leva o cabeçalho
+(a sessão do navegador de marketing vale `familia`). O app nunca concede nada sozinho: só restringe
+onde vale um curso específico, e o do Escola ainda exige o vínculo de equipe do
+`x-auth-institutions`.
+O Members usa o app para decidir onde vale um curso específico (J4c). Prova:
+`tests/unit/session-app-header.test.ts`.
 
 ## Instituições (28/11/2026, Famílias e Escolas)
 

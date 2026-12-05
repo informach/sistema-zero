@@ -19,7 +19,7 @@ export class SaveRoomService {
 
   async execute(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     raw: RoomState,
   ): Promise<RoomState> {

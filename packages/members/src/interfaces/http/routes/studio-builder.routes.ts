@@ -75,7 +75,11 @@ export function studioBuilderRoutes(deps: {
         if (body.actor.audience === 'adult' && !retainingWork)
           await assertAdultCreativeAccess(deps, body.actor, 'studio', true, true)
         if (!body.actor.privileged && !retainingWork && body.actor.audience !== 'adult') {
-          const access = await deps.accessCheck.execute(body.actor.accountId, ['estudio-completo'])
+          const access = await deps.accessCheck.execute(
+            body.actor.accountId,
+            ['estudio-completo'],
+            body.actor.userId,
+          )
           if (
             !access.grants.includes('estudio-completo') &&
             !access.communities.includes('estudio-completo')

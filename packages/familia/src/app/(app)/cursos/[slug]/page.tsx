@@ -1,10 +1,13 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { CourseCurriculumContext } from '@sistemazero/member-shell/components/course-curriculum-context'
-import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
+import {
+  courseAccessPeriodText,
+  movedCourseFromBody,
+} from '@sistemazero/member-shell/lib/course-view'
 import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
@@ -34,6 +37,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const { slug } = await params
   const [result, session] = await Promise.all([getMyCourse(slug), getSession()])
   if (result.status === 404 || result.status === 403) notFound()
+  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
+  const moved = result.status === 409 ? movedCourseFromBody(result.body) : null
+  if (moved) redirect(`/cursos/${moved.courseSlug}`)
   if (result.status === 423) {
     const lock = creatorCourseLockFromBody(result.body, 'adult')
     return (

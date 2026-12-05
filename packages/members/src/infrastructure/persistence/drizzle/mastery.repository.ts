@@ -26,7 +26,10 @@ import type {
   MasterySubmissionProgressRecord,
   MasterySubmissionRecord,
 } from '../../../domain/ports/mastery-repository.port'
+import { courseInAudience } from './course-audience.sql'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import {
   adultJourneyPolicy,
@@ -56,7 +59,7 @@ async function beginKidsReceipt(tx: Transaction, owner: MasteryOwner) {
 const ownerWhere = (owner: MasteryOwner) =>
   and(
     eq(masterySubmissions.userId, owner.userId),
-    eq(masterySubmissions.accountId, owner.accountId),
+    creatorAccountMatches(masterySubmissions.accountId, owner.accountId),
     eq(masterySubmissions.audience, owner.audience),
   )
 const { evidencePayload: _snapshotColumn, ...summaryColumns } = getTableColumns(masterySubmissions)
@@ -99,7 +102,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
       .where(
         and(
           eq(masteryAwards.userId, owner.userId),
-          eq(masteryAwards.accountId, owner.accountId),
+          creatorAccountMatches(masteryAwards.accountId, owner.accountId),
           eq(masteryAwards.audience, owner.audience),
         ),
       )
@@ -126,8 +129,8 @@ export class DrizzleMasteryRepository implements MasteryRepository {
             owner.audience === 'kids' ? 'learner_profile' : 'adult_account',
           ),
           eq(lessonEvidence.userId, owner.userId),
-          eq(lessonEvidence.accountId, owner.accountId),
-          eq(courses.audience, owner.audience),
+          creatorAccountMatches(lessonEvidence.accountId, owner.accountId),
+          courseInAudience(owner.audience),
           inArray(lessonEvidence.kind, ['studio', 'section_project']),
           evidenceId ? eq(lessonEvidence.id, evidenceId) : undefined,
         ),
@@ -155,8 +158,8 @@ export class DrizzleMasteryRepository implements MasteryRepository {
             owner.audience === 'kids' ? 'learner_profile' : 'adult_account',
           ),
           eq(lessonEvidence.userId, owner.userId),
-          eq(lessonEvidence.accountId, owner.accountId),
-          eq(courses.audience, owner.audience),
+          creatorAccountMatches(lessonEvidence.accountId, owner.accountId),
+          courseInAudience(owner.audience),
           inArray(lessonEvidence.kind, ['studio', 'section_project']),
         ),
       )
@@ -185,7 +188,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
   async submit(record: MasterySubmissionRecord) {
     record = structuredClone(record)
     return this.db.transaction(async (tx) => {
-      await lockStudioAccount(tx, record.accountId)
+      await lockStudioAccount(tx, record.accountId, record.userId)
       const [admitted] = await tx
         .select({
           definition: masterySubmissions.definition,
@@ -220,6 +223,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
         .limit(1)
       if (duplicate[0]) return submission(duplicate[0])
       await tx.insert(masterySubmissions).values({
+        ...(await institutionalProfileOriginOn(tx, record.userId, record.accountId)),
         id: record.id,
         userId: record.userId,
         accountId: record.accountId,
@@ -348,7 +352,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
     const policyVersion = authorization.policyVersion
     return this.db.transaction(async (tx): Promise<MasteryAwardResult> => {
       try {
-        await lockStudioAccount(tx, record.accountId)
+        await lockStudioAccount(tx, record.accountId, record.userId)
       } catch (error) {
         if (error instanceof AccessDeniedError) return { status: 'deferred' }
         throw error
@@ -413,7 +417,10 @@ export class DrizzleMasteryRepository implements MasteryRepository {
         throw new ValidationError('A conquista exige uma revisão aprovada da própria entrega.')
       const [saved] = await tx
         .insert(masteryAwards)
-        .values(record)
+        .values({
+          ...record,
+          ...(await institutionalProfileOriginOn(tx, record.userId, record.accountId)),
+        })
         .onConflictDoNothing()
         .returning()
       if (saved) {
@@ -426,7 +433,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
         .where(
           and(
             eq(masteryAwards.userId, record.userId),
-            eq(masteryAwards.accountId, record.accountId),
+            creatorAccountMatches(masteryAwards.accountId, record.accountId),
             eq(masteryAwards.audience, record.audience),
             eq(masteryAwards.masteryId, record.masteryId),
             eq(masteryAwards.level, record.level),

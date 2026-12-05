@@ -6,7 +6,9 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
 /**
  * Pedido familiar (P1-05): só o consumer `funnel` (HMAC) chega à entrega de componentes no Members
  * (credencial exclusiva injetada) e à aplicação de crédito no Payments (HMAC re-assinado, escopo do
- * próprio consumidor). Nada disso é exposto ao navegador.
+ * próprio consumidor). Nada disso é exposto ao navegador. `subscription-ends`: assinatura da base
+ * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família). `standalone-courses`:
+ * cursos avulsos dos adultos da família, origem do crédito do curso.
  */
 export function familyOrderGatewayRoutes(
   input: { deliveryToken?: string; membersInternalToken?: string } = {},
@@ -31,7 +33,15 @@ export function familyOrderGatewayRoutes(
     allowedConsumers: ['funnel'],
   }
   return [
-    ...(['fulfillments', 'profile-selections', 'coverage'] as const).map<Route>((path) => ({
+    ...(
+      [
+        'fulfillments',
+        'profile-selections',
+        'coverage',
+        'subscription-ends',
+        'standalone-courses',
+      ] as const
+    ).map<Route>((path) => ({
       id: `members-commerce-${path}`,
       methods: ['POST'],
       pathPattern: `/members/internal/commerce/${path}`,
@@ -64,6 +74,25 @@ export function familyOrderGatewayRoutes(
       auth: funnelOnly,
       upstreamAuth: 'resign',
       maxBodyBytes: 4096,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    })),
+    // Proposta Família: crédito do curso avulso, reservado no próprio pagamento do curso.
+    ...(
+      [
+        ['sources', '/payments/course-credits/sources'],
+        ['reserve', '/payments/course-credits'],
+        ['start', '/payments/course-credits/:id/start'],
+        ['apply', '/payments/course-credits/:id/apply'],
+        ['release', '/payments/course-credits/:id/release'],
+      ] as const
+    ).map<Route>(([id, pathPattern]) => ({
+      id: `payments-course-credit-${id}`,
+      methods: ['POST'],
+      pathPattern,
+      service: 'payments',
+      auth: funnelOnly,
+      upstreamAuth: 'resign',
+      maxBodyBytes: 8192,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     })),
   ]

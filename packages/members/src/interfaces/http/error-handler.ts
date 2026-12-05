@@ -29,7 +29,11 @@ import {
   CenarioInvalidoError,
   CenarioRegioesDesligadasError,
 } from '../../domain/cenarios/cenarios.errors'
-import { CourseJourneyLockedError, QuizCooldownError } from '../../domain/course/course.errors'
+import {
+  CourseJourneyLockedError,
+  CourseMovedError,
+  QuizCooldownError,
+} from '../../domain/course/course.errors'
 import {
   CreationClientOutdatedError,
   CreationPartMissingError,
@@ -138,6 +142,20 @@ const DOMAIN_STATUS: Record<string, number> = {
   LESSON_SET_NOT_FOUND: 404,
   LESSON_SET_STATE: 409,
   LESSON_EVIDENCE_INVALID: 400,
+  // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola.
+  SCHOOL_CONTENT_NOT_FOUND: 404,
+  SCHOOL_CONTENT_INVALID: 400,
+  // Revisão do E4: a aula de curso sem as evidências da aula (não é Kids, das crianças, gravado).
+  SCHOOL_CONTENT_UNAVAILABLE: 409,
+  // Sistema Zero Escola, lote E6: as vagas, as licenças e o aluno no tablet da escola.
+  SCHOOL_ACCESS_INVALID: 400,
+  SCHOOL_SEAT_REQUIRED: 403,
+  SCHOOL_LESSON_GATED: 409,
+  SCHOOL_ACCESS_UNAVAILABLE: 503,
+  // Lote K: a atividade da biblioteca no tablet da escola.
+  SCHOOL_ACTIVITY_NOT_FOUND: 404,
+  SCHOOL_ACTIVITY_UNAVAILABLE: 409,
+  LESSON_CURRICULUM_REFS_INVALID: 400,
   LESSON_LOCKED: 423,
   COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,
@@ -250,6 +268,7 @@ export function buildErrorResponse(input: {
 }): {
   status: number
   body: ErrorEnvelope & {
+    moved?: { courseSlug: string; lessonId?: string }
     reason?: string
     itemId?: string
     retryAvailableAt?: string
@@ -272,6 +291,19 @@ export function buildErrorResponse(input: {
   }
 } {
   const { error, code } = input
+
+  if (error instanceof CourseMovedError) {
+    return {
+      status: 409,
+      body: {
+        ...envelope(error.code, error.message),
+        moved: {
+          courseSlug: error.courseSlug,
+          ...(error.lessonId ? { lessonId: error.lessonId } : {}),
+        },
+      },
+    }
+  }
 
   if (error instanceof CourseJourneyLockedError) {
     return {

@@ -5,7 +5,6 @@ import type {
   LearnerAccessDecisionRequest,
 } from '@sistemazero/core/access-rights'
 import type { Logger } from '@sistemazero/core/logging'
-import type { CheckAccessService } from './application/access/check-access.service'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import {
   ActivityAttemptService,
@@ -14,6 +13,7 @@ import {
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
+import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
 import { SharedLearningService } from './application/shared-learning/shared-learning.service'
 import type { CourseRepository } from './domain/ports/course-repository.port'
@@ -51,7 +51,7 @@ export function createActivityPlayer(input: {
   rules?: ActivityRuleSource
   courses: Pick<CourseRepository, 'findOutline'>
   structures: Pick<LearningRepository, 'getStructure'>
-  courseAccess: Pick<CheckAccessService, 'requireById'>
+  journeyAuthority: JourneyCourseAuthority
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
 }): { attempts: ActivityAttemptService; httpDeps: { activityPlayer: ActivityPlayerRoutesDeps } } {
@@ -73,7 +73,7 @@ export function createActivityPlayer(input: {
     repository,
     courses: input.courses,
     structures: input.structures,
-    access: input.courseAccess,
+    authority: input.journeyAuthority,
     attempts,
     clock: input.clock,
   })

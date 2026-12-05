@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Escolas (Sistema Zero Escola, lote G, 05/12/2026)
+
+`/admin/escolas` (Pessoas, ícone `School`, `roles: TEAM_ROLES` do core): a equipe lê, Admin muda
+(a borda confere com `TEAM_ADMIN_ROLES`). Lista com o resumo de cada escola: o serviço manda o
+resumo (`school`) na própria lista `kind=escola` e o BFF corta a página de 20, com UM pedido à borda
+por página (nunca ler o bloco `/school` de cada escola: esgota o teto de leituras da equipe); sem
+resumo, `summary: null`, "Não carregou". Página da escola em
+`app/admin/escolas/[id]/` com as abas Contrato, Bibliotecas, Cobranças, Implantação, Gestão e
+Encerramento (`?aba=`). O preço do mês sai de `schoolMonthlyPrice` (`@sistemazero/core/school-pricing`)
+com as faixas do contrato; o valor da cobrança é sempre do serviço. A nota fiscal sobe pelo
+`FileUploader` (presign privado) e o serviço guarda a chave sem `r2priv:` (`invoiceKeyFromReference`).
+Só PDF: a tela confere o tipo, e o BFF e o serviço a chave (`schoolInvoiceKeyRefusal` do core).
+Quem só lê vê os botões e os formulários das abas apagados (nunca sumidos), com `ReadOnlyNotice`.
+O convite é sempre da gestão (o BFF força `role: 'gestao'`). BFF `src/server/schools.ts` + 18 rotas
+em `src/app/api/admin/schools/**` (corpos remontados por campo, id torto = 404 sem gateway). Réguas
+puras em `src/lib/schools.ts`. Testes: `tests/schools-bff.test.ts`, `tests/schools-ui.test.tsx` e
+`tests/nav.test.ts`. Detalhes e limites: `docs/implantacao/escola/README.md`, seção G.
+
+## Referências da BNCC no editor de aula (05/12/2026, Sistema Zero Escola E6)
+
+`components/editor/lesson-curriculum-refs.tsx`, no painel Dados do editor de aula: o código e o texto
+de cada habilidade, até 20, com a régua do core (`@sistemazero/core/learning/curriculum-refs`) antes
+do servidor. BFF `app/api/members/lessons/[id]/curriculum-refs` (GET e PUT, a lista inteira). Só
+`superadmin`/`admin` gravam. Teste: `tests/lesson-curriculum-refs.test.tsx`.
 ## Operações: confirmações do banco (30/11/2026, MP-13 privado)
 
 Vendas > Operações acrescenta `ProviderOperationsReview`: criações EXECUTING/UNKNOWN e avisos recebidos ainda não concluídos, com paginação independente, erros distintos de vazio e linhas empilhadas no celular. Reutiliza UI/tokens/fontes reais do Admin. Equipe lê; só admin/superadmin pede releitura. BFF `api/payments/creation-review` e `.../notifications/[id]/recheck` passa sempre pelo Gateway, revalida sessão/CSRF, limita corpo a 1 KiB e confere os contratos estritos do Core antes de devolver sucesso. Nunca expor token/contato/hash nem repetir POST automaticamente após timeout. Geração é bigint decimal em string; autor vem da sessão, não do corpo. Auditoria/concorrência são de Payments (migration 0039). Sem deploy isolado; MP-13 continua aberto. Recibo: `docs/qa/multiplayer/MP-13-diagnostico-da-criacao-financeira.md`.
@@ -69,11 +93,10 @@ sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-202
 
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
-A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
-é etapa futura, com projeto próprio. O grupo "Instituições" do menu, as telas
-`/admin/instituicoes`, o BFF `api/admin/institutions` e os testes deles saíram. O serviço
-`packages/institutions`, os contratos do core e as rotas do gateway continuam parados, só na
-staging, como base do Escola. Não recrie telas de instituição aqui.
+A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições. O grupo
+"Instituições" do menu, as telas `/admin/instituicoes`, o BFF `api/admin/institutions` e os testes
+deles saíram. Não recrie a clínica, a parceira, o código nem a cortesia: a parte das escolas voltou
+como "Escolas" (lote G, seção acima), só para escola.
 
 ## Hold do histórico de denúncias (03/12/2026)
 
@@ -82,7 +105,7 @@ staging, como base do Escola. Não recrie telas de instituição aqui.
 
 ## Preços familiares e bibliotecas livres (03/12/2026)
 
-`/admin/catalogo/familias` conserva9ofertas gerais e prepara2condições por biblioteca escolhida.
+`/admin/catalogo/familias` conserva4ofertas gerais ("Assinatura familiar" e "Criança extra", proposta Família) e prepara2condições por biblioteca escolhida.
 `family-library-prices.tsx` pesquisa nomes/slugs publicados pelo Catalog (`libraries/search`),
 percorre páginas e pede `source/library` pelo UUID antes da confirmação. Nome/versão/fingerprint
 vêm do Members; o navegador não classifica assunto, capacidade ou preço. Preparar envia somente
@@ -727,9 +750,20 @@ publicação à vista (Mudar no rascunho, Comparar com a versão no ar, Dizer o 
 perfis, Publicar), só LENDO o estado do editor. ⚠️ Decisão da dona: **"Conferir o próximo grupo
 de perfis" continua MANUAL, um grupo por clique** (o antigo "Verificar próximo lote"); nada de
 laço automático nem nova tentativa sozinha. O ID da preparação e o da conta que publicou ficam em
-"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). O item "Jornada"
-do menu segue a lente, e as duas páginas fazem `router.replace` para a outra quando a lente
-muda (Kids na lente Adultos vai para `/jornada-adulta`, e vice-versa).
+"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). ~~O item "Jornada"
+do menu segue a lente~~ (substituído pela J6 abaixo).
+
+**Editor único da Jornada (J6, Jornada compartilhada, 04/12/2026):** `/admin/professor/jornada`
+(`jornada/creator-journey-workspace.tsx`) é o único editor, nas duas lentes (está em
+`BOTH_COMMUNITIES_PREFIXES`). Abas: "Editar e publicar" (o editor Kids com `embedded`, que não
+segue a lente e guarda `?preparacao=` na página única), "Regras do Família" (o editor adulto com
+`embedded`) e "Prévias" Kids/Família/Escola da mesma revisão publicada. As prévias só leem e
+marcam cada curso como "Aparece", "Fora deste app" ou "Ainda não publicado" pela origem do curso.
+O Escola aparece como "em preparação". `jornada-kids` e `jornada-adulta` redirecionam no servidor
+(`lib/creator-journey-path.ts`), levando `preparacao` e `posto`. O modo de lente dos dois editores
+continua só nos testes antigos. O cadastro do curso pede a origem
+(`lib/course-distribution.ts`, regra do Core `@sistemazero/core/course/distribution`). O curso
+da Jornada não tem mais "Publicar e atualizar no adulto".
 
 ## Autoria do Estúdio em duas linguagens (18/10/2026)
 

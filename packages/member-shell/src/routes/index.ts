@@ -281,6 +281,10 @@ const TeacherReplyBody = z.strictObject({
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
 /** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
 const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
+/** Pausa mensal da família (proposta Família): lembrete em 30 ou 60 dias, nada mais. */
+const PauseSubscriptionBody = z
+  .object({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
+  .strict()
 
 /** Valida ids de path (perfil etc.) ANTES de tocar gateway/R2 — fail-fast e não
  * deixa um id forjado virar prefixo de chave no R2 (ex.: avatarSnapshot). */
@@ -347,7 +351,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { status, body } = await gateway.loginRequest(parsed.data.email, parsed.data.password)
 
       if (status === 403) {
-        return NextResponse.json({ error: { code: 'INACTIVE' } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar erro de upstream como credencial inválida (já atrapalhou
       // diagnóstico): 429 = rate-limit do gateway (20/min/IP); 5xx = indisponível.
@@ -519,12 +523,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
         // O auth distingue dois 403: conta INATIVA × conta da EQUIPE sem senha (a senha é
         // opcional para o cliente desde 15/11/2026, mas a equipe precisa dela para operar).
         // Repassar o code real deixa a UI orientar "crie sua senha em Esqueci minha senha".
-        const upstreamCode =
-          body?.error && typeof body.error === 'object' && 'code' in body.error
-            ? (body.error as { code?: unknown }).code
-            : undefined
-        const code = upstreamCode === 'PASSWORD_NOT_SET' ? 'PASSWORD_NOT_SET' : 'INACTIVE'
-        return NextResponse.json({ error: { code } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar rate limit/indisponibilidade como "código inválido".
       if (status === 429) {
@@ -764,6 +763,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           itemId,
           expectedRevision: blockRevision,
           expectedStorageRefHash: createHash('sha256').update(storageRef).digest('hex'),
+          // Revisão da A4: o app e os vínculos verificados (o Members decide onde o curso vale).
+          ...(current.context ? { session: current.context } : {}),
         })
         if (recorded.status !== 200) {
           await response.body?.cancel().catch(() => undefined)
@@ -1894,6 +1895,30 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * Pausa mensal da família (proposta Família): cancela a próxima renovação (acesso até o fim pago)
+   * e agenda o lembrete em 30 ou 60 dias, sem reativação automática. Decisão da própria família:
+   * suporte (qualquer modo) e sessão da criança não pausam (a régua da troca de cartão).
+   */
+  const paymentsMySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseMySubscription(id, parsed.data.reminderDays)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
   // ── Perfis (estilo Netflix) ──────────────────────────────────────────────
 
   /**
@@ -2161,6 +2186,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     paymentsMyRetryIntents,
     paymentsMyRetryIntent,
     paymentsMySubscriptionCancel,
+    paymentsMySubscriptionPause,
     profilesList,
     profileCreate,
     profileUpdate,
@@ -2170,4 +2196,23 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     impersonate,
     healthz,
   }
+}
+
+/**
+ * O 403 do login. O Auth distingue: conta INATIVA, conta da EQUIPE sem senha (a UI orienta "crie
+ * sua senha em Esqueci minha senha") e, no app Escola (J4b), conta sem vínculo de equipe com uma
+ * escola (a UI orienta pedir o convite). Fora desses, vale INACTIVE.
+ */
+function forbiddenLoginCode(
+  body: unknown,
+): 'INACTIVE' | 'PASSWORD_NOT_SET' | 'SCHOOL_STAFF_REQUIRED' {
+  const error =
+    body && typeof body === 'object' && 'error' in body
+      ? (body as { error?: unknown }).error
+      : undefined
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? (error as { code?: unknown }).code
+      : undefined
+  return code === 'PASSWORD_NOT_SET' || code === 'SCHOOL_STAFF_REQUIRED' ? code : 'INACTIVE'
 }

@@ -284,6 +284,48 @@ no serviço, e `INSTITUTIONS_HMAC_SECRET` (o mesmo valor) no `api-gateway` do st
 do push.
 Com a variável de repositório vazia, o CI não faz deploy do serviço.
 
+### App Escola (só no staging, por enquanto)
+
+`escola` (05/12/2026, porta 3018, `packages/escola`) é o app da gestão e dos professores do Sistema
+Zero Escola. Não tem banco: é o BFF do member-shell, como o Família. Segue o caminho do
+Institutions:
+
+- Definição em `.railway/staging-services/escola.json` (Dockerfile `packages/escola/Dockerfile`,
+  healthcheck `/api/healthz`). A produção não ganha o serviço.
+- Variáveis em `.railway/variables.ts`, com os valores do `community` do staging: `GATEWAY_URL`,
+  `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET`, `NODE_ENV` e `PORT`
+  (3018). Desde a A4 (a aula da professora), também as da aula do Família: as `R2_*`, as
+  `STUDIO_PRO_RUNTIME_*` e `STUDIO_PYTHON_*`, mais `STUDIO_CLASSIC_SHELL_ENABLED` (só staging). Sem
+  elas o app sobe, mas os anexos, os envios e os runtimes do Estúdio na aula não funcionam. As
+  origens do Python e do Pro entram na CSP no build (o `Dockerfile` as declara como `ARG`). Revisão
+  da A4: a `APP_PUBLIC_URL` é a URL pública do Família (que serve `/validar`), a base do QR do
+  certificado; `ELEVENLABS_*` e `STUDIO_EXAMPLES_ORIGIN` saíram com as rotas da voz e do Estúdio
+  livre.
+- Origem literal em `.railway/staging-sources.ts`, a mesma do Institutions.
+- Portão em `.railway/staging-gates.mjs`: a IaC só declara o `escola` com o id do serviço em
+  `RAILWAY_ESCOLA_SERVICE_ID`. Com a variável vazia, o app fica fora da IaC e da onda, e o código
+  pode chegar ao staging antes do serviço existir.
+- Ordem (detalhe em `docs/implantacao/escola/README.md`, A1):
+  1. Criar o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz,
+     `us-west2`) e desligar o autodeploy nativo dele.
+  2. Criar as variáveis listadas, deixar build e deploy iguais ao `escola.json` e gerar o domínio
+     público.
+  3. Criar a `ESCOLA_URL` no `institutions` do staging com esse domínio (o link do e-mail do convite
+     da equipe, `/convite/instituicao`). Ela entra na IaC com o portão do `escola`.
+  4. Conferir `ESCOLA_SERVICE_ID=<id> railway config plan`: nenhuma mudança do `escola` nem do
+     `institutions`.
+  5. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  6. Disparar o CI na `staging` com `services=escola` para o primeiro deploy.
+- Entre o passo 1 e o passo 5 a onda do staging para com o aviso do passo que falta: fazer a
+  ativação de uma vez.
+- O login pede ao Auth uma sessão do Escola (`app=escola`), que só abre para quem tem vínculo de
+  equipe ativo com uma escola.
+- A2 (telas da gestão, 05/12/2026), depois da revisão: nenhuma variável nova antes do push.
+  - A `ESCOLA_URL` do `institutions` faz parte da ativação acima (passo 3). Sem ela, o link segue na
+    `COMMUNITY_URL`, onde não há aceite.
+  - A `FAMILIA_URL` do `escola` (o QR do bilhete da família) chega com o `/bilhete` do Família, no
+    lote F. Até lá, o bilhete sai sem QR e diz o caminho da Conta no app.
+
 ## Custo do staging
 
 O staging roda 24/7 (≈ dobra o uso do Railway). O recurso nativo de economia

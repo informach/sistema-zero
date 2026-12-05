@@ -14,6 +14,7 @@ import type {
   LessonBlock,
   Module,
 } from '../course/course'
+import type { CourseDistributionChoice } from '../course/course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from '../course/lesson-block'
 import type { StudioChainCandidate } from '../studio/chain-environment'
 
@@ -22,6 +23,12 @@ import type { StudioChainCandidate } from '../studio/chain-environment'
 export interface CourseFields {
   /** Versão devolvida pelo GET/POST anterior; obrigatória no PATCH para evitar lost updates. */
   version?: number
+  /**
+   * Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: no
+   * CREATE vale a regra do público ("Para quem" criança no Kids vai para o Kids, o resto para o
+   * Família); no UPDATE preserva a atual.
+   */
+  distribution?: CourseDistributionChoice
   slug: string
   title: string
   subtitle: string | null
@@ -162,7 +169,17 @@ export interface ContentAdminRepository {
    * Trocar a `modality` de um curso que já tem turma das oficinas (`live_cohorts` com o
    * `courseId` no documento) → `CourseModalityLockedError`, conferido sob a trava do curso.
    */
-  updateCourse(course: Course): Promise<boolean>
+  /**
+   * `distribution` presente troca a origem e o destino (J6). Sair da Jornada compartilhada é
+   * recusado, sob a trava da fonte curricular, quando o curso está no currículo publicado, é o
+   * canônico de uma equivalência ou foi gerado pela Jornada.
+   */
+  updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean>
+  /**
+   * Jornada única (J2b-2): o curso já tem fatos de aula gravados (conclusão, posição do vídeo,
+   * entrega, opinião antiga ou download de material)? Com eles, o público não muda.
+   */
+  courseHasLearnerFacts(courseId: string): Promise<boolean>
   deleteCourse(id: string): Promise<boolean>
   /**
    * Aulas publicadas do curso (guard: curso `published` exige ≥1 aula publicada).

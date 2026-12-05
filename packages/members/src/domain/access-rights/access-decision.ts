@@ -1,4 +1,8 @@
-import type { AccessDecision, AccessGrant } from '@sistemazero/core/access-rights'
+import {
+  type AccessDecision,
+  type AccessGrant,
+  grantResourceCovers,
+} from '@sistemazero/core/access-rights'
 import { z } from 'zod'
 import {
   AccessIdentityScopeSchema,
@@ -156,10 +160,7 @@ export function licenseCoverage(
     if (ids.has(evidence.grant.id)) return { state: 'unavailable' }
     const grant = evidence.grant
     ids.add(grant.id)
-    if (
-      JSON.stringify(grant.resource) !== JSON.stringify(resource) ||
-      !grant.actions.includes(selection.action)
-    )
+    if (!grantResourceCovers(grant.resource, resource) || !grant.actions.includes(selection.action))
       continue
     if (!allocatedToProfile(grant, evidence.allocation, selection.profileId, now)) continue
     if (grant.status === 'revoked') {

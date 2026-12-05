@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import {
   HubAccessCheckRequestSchema,
   ResolvedHubAccessCheckSchema,
@@ -12,7 +13,7 @@ import {
   HubActorIdentityDeniedError,
   HubActorIdentityUnavailableError,
 } from '../../src/domain/identity/hub-actor-identity'
-import type { Space } from '../../src/domain/space/space'
+import type { Channel, Space } from '../../src/domain/space/space'
 import { MicroCache } from '../../src/infrastructure/cache/micro-cache'
 import { createHubAccessHttpGateway } from '../../src/infrastructure/gateways/hub-access-http.gateway'
 import { FakeMembersGateway } from '../fakes/in-memory'
@@ -48,6 +49,140 @@ function fixture() {
     })
   return { ...f, original, operation, reply }
 }
+
+test('o Hub não transfere a concessão entre espaços ou da leitura para publicação e não consulta o plano do responsável', async () => {
+  const f = hubGeneralIdentityFixture(randomUUID(), { allocated: true }),
+    original = f.child(),
+    operation = beginHubOperationAccess(original)
+  expect(
+    original.identity.kind === 'learner_profile' &&
+      original.identity.creatorAccountSnapshotId === null,
+  ).toBe(true)
+  const allowedId = randomUUID(),
+    otherId = randomUUID(),
+    members = new FakeMembersGateway()
+  members.mastersKids.add(f.authorizer)
+  let publish = false
+  const gateway = createHubAccessHttpGateway({
+    baseUrl: 'http://members',
+    internalToken: 'private-token',
+    clock: f.clock,
+    fetchImpl: async (_url, init) => {
+      const request = HubAccessCheckRequestSchema.parse(JSON.parse(String(init.body)))
+      return Response.json(
+        ResolvedHubAccessCheckSchema.parse({
+          state: 'resolved',
+          request,
+          identity: original.identity,
+          generationCreatedAt: original.generationCreatedAt,
+          authorizerAccountId: original.authorizerAccountId,
+          currentRole: original.currentRole,
+          authorizationVersion: original.authorizationVersion,
+          currentUserVersion: original.currentUserVersion,
+          financialOrigin: original.financialOrigin,
+          checkedAt: new Date(f.started).toISOString(),
+          validUntil: new Date(f.started + 1500).toISOString(),
+          access: {
+            granted: [],
+            communities: [],
+            hasMaster: false,
+            hasMasterKids: false,
+            fullPlan: false,
+            familyTier: null,
+            clube: true,
+            liveMural: 'unavailable',
+            profileSpaces: (request.communityTargets ?? []).map((target) => ({
+              spaceId: target.spaceId,
+              readRefs: target.spaceId === allowedId ? target.readRefs : [],
+              publishRefs: publish && target.spaceId === allowedId ? target.publishRefs : [],
+            })),
+          },
+        }),
+      )
+    },
+  })
+  const actor: Actor = {
+    learningActor: original.actor,
+    currentIdentity: operation.context,
+    currentAccess: operation.access,
+    userId: f.same,
+    accountId: f.authorizer,
+    displayName: 'Aprendiz',
+    profilePublic: false,
+    role: 'aluno',
+    status: 'active',
+    privileged: false,
+    institutions: [],
+    kidsContext: true,
+  }
+  const service = new AccessResolutionService(
+    members,
+    new MicroCache(0),
+    undefined,
+    undefined,
+    gateway,
+  )
+  const space = (id: string): Space => ({
+    id,
+    version: 0,
+    slug: `sala-${id}`,
+    name: 'Sala',
+    description: null,
+    iconUrl: null,
+    audience: 'kids',
+    accessConfig: {
+      visibility: 'community_gated',
+      courses: [],
+      roles: [],
+      communities: ['mesma-chave'],
+    },
+    requiresApproval: true,
+    teaserWhenLocked: true,
+    sortOrder: 0,
+    status: 'active',
+    wallKind: null,
+    institution: null,
+    createdAt: f.clock(),
+    updatedAt: f.clock(),
+  })
+  const a = space(allowedId),
+    b = space(otherId)
+  expect(await service.canAccessSpace(actor, a)).toBe(true)
+  expect(await service.canInteractSpace(actor, a)).toBe(false)
+  expect(await service.canAccessSpace(actor, b)).toBe(false)
+  const listed = await service.resolveSpaceVisibility(actor, [a, b])
+  expect(listed.map((item) => [item.accessible, item.canInteract])).toEqual([
+    [true, false],
+    [false, false],
+  ])
+  const channel: Channel = {
+    id: randomUUID(),
+    version: 0,
+    spaceId: a.id,
+    slug: 'restrito',
+    name: 'Restrito',
+    topic: null,
+    accessConfig: {
+      visibility: 'community_gated',
+      courses: [],
+      roles: [],
+      communities: ['outra-chave'],
+    },
+    postingPolicy: 'members',
+    requiresApproval: true,
+    sortOrder: 0,
+    status: 'active',
+    segment: null,
+    createdAt: f.clock(),
+    updatedAt: f.clock(),
+  }
+  expect(await service.canAccessChannel(actor, a, channel)).toBe(false)
+  publish = true
+  expect(await service.canInteractSpace(actor, a)).toBe(true)
+  expect(await service.canInteractChannel(actor, a, channel)).toBe(false)
+  expect(await service.filterVisibleChannels(actor, a, [channel])).toHaveLength(0)
+  expect(members.calls).toBe(0)
+})
 test('RPC privado correlaciona ator/refs e o recurso estreita a mesma janela observada pelo SQL', async () => {
   const f = fixture()
   const gateway = createHubAccessHttpGateway({

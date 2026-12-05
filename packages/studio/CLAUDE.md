@@ -1,5 +1,54 @@
 # @sistemazero/studio
 
+## Jogo de Treino: extensão com áreas próprias (04/12/2026)
+
+Extensão oficial `jogo-de-treino` (`official-extensions/training-game/`, blocos `sz_jt_*`, motor
+`window.SZTreino`): jogos educativos de matemática e computação que a criança monta e depois joga.
+Aparece no "Mais blocos" pela regra dos cursos de sempre (um bloco `sz_jt_*` em `studioUnlockBlocks`
+liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
+`docs/implantacao/fase-1/repasse-jogo-de-treino.md` (raiz do repo).
+
+- **Áreas de extensão** (`blockly/extensionAreas.ts`): a extensão declara as próprias áreas num
+  `ExtensionAreaSet` (`training-game/areas.ts`): "🎨 Aparência do jogo" (`sz_frame_jt_look`),
+  "🧩 A regra do desafio" (`sz_frame_jt_rule`) e "🏁 Rodadas" (`sz_frame_jt_rounds`). É aditivo: as
+  áreas do núcleo (`core/behaviorAreas.ts`) não mudaram, nenhum projeto salvo migra. O `buildIR`
+  junta as três num único `jt:game` na seção `start`; o `workspaceState` devolve apenas um `jt:game`
+  final para as três áreas lado a lado, preservando jogos anteriores e a ordem dos demais comandos.
+  Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
+  conferência de estrutura do core contar os blocos sem mexer no core. Outra extensão que precise de
+  áreas próprias entra em `EXTENSION_AREA_SETS`.
+- **IR em poucos nós** (padrão catálogo + codec do `scene-2d`): `jt:command`, `jt:event`, `jt:value`
+  e `jt:game`. O catálogo (`catalog.ts`) é a fonte única de método, bloco, argumentos e família; as
+  fachadas (`ir/schema.ts`, `parsers/js.ts`, `blockly/buildIR.ts`, `generators`) só têm ganchos de
+  uma linha. Código gerado: `SZTreino.jogo({ visual: function () {…}, regra: …, rodadas: … });`.
+- **A regra roda a cada rodada:** o motor chama `regra` de novo em cada rodada (sorteia, monta a
+  pergunta e a resposta certa). Em "caixas", roda de novo para cada item ao classificar.
+- **Começa sozinho**, sem tela de "Começar": a conferência por execução (`check-objectives.mjs` do
+  studio-runtime) funciona sem mudar o Worker. Ciclo de vida: alvo `jogo-de-treino`
+  (`SZTreino.runProject`), e o envelope está em `parsers/project.ts` (`GENERATED_LIFECYCLE_OPENERS`
+  e o `restart` do contexto). ⚠️ Alvo novo de ciclo de vida precisa entrar ali, senão o projeto
+  volta da Ponte como código avançado.
+- **Artes prontas no seletor de imagem:** `blockly/fields/assetPickerBuiltins.ts` (registro puro,
+  sem Blockly) + `FieldAssetPicker` com `builtins` no JSON do bloco mostram "Artes prontas" e
+  "Meus desenhos". O bloco guarda `pronta:<id>`; a arte fica UMA vez na extensão (`art.ts`) e só
+  vai para o projeto quando a criança pede para mudar no Pinta (`__szAddAsset` no `BlocklyPanel`).
+  Nome sem `pronta:` é desenho do projeto, lido de `window.__SZGAME_ASSETS` na prévia.
+- **Aviso de rodada:** `preview/inputBridge.ts` expõe `window.__szReportRound`, que manda
+  `{ type: 'sz:round-played', round, total, correct, firstTry }` para quem hospeda.
+- Cores: extensão `#0e7490` (azul-petróleo; o anil `#4f46e5` já era do Jogo 3D Avançado) e
+  áreas `#164e63`.
+- Testes: `training-game/__tests__/` (codec, motor com `new Function(trainingGameRuntimeSource)`,
+  exemplos abrindo nas três áreas e voltando iguais) e `generators/__tests__/lifecycle.test.ts`.
+- **Metadados guiados:** `blockly/blockMetadataEvents.ts` usa o histórico nativo para flags e
+  marcas de cartões. Não criar segunda pilha de undo. `guidedMetadata.ts` faz a Ponte ficar de
+  leitura quando há travas, lacunas ou cartões; editar código não pode apagar essas marcas.
+  O montador só escreve em campos marcados/elegíveis de um workspace editável.
+- **Arte oficial e prova remota:** `scripts/gen-training-art.ts --check` confere o Zappy empacotado
+  em `art.generated.json` contra a origem canônica. Workflow `studio-training-game.yml` executa
+  `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
+  Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
+  representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
+
 ## O canvas descartado não escreve no projeto (04/12/2026)
 
 O callback de pós-carga em `BlocklyPanel` pertence ao efeito que carregou aquele canvas.

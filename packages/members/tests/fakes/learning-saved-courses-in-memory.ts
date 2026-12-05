@@ -1,3 +1,8 @@
+import { canonicalJson } from '@sistemazero/core/creations'
+import {
+  type CanonicalCreationViewer,
+  canonicalCreationViewerForIdentity,
+} from '@sistemazero/core/creations/storage-owner'
 import type {
   LearningStorageContext,
   LearningStorageIdentity,
@@ -14,7 +19,8 @@ import type {
 export interface InMemorySavedCourseRow {
   subjectKind: LearningStorageIdentity['kind']
   subjectId: string
-  creatorAccountSnapshotId: string
+  creatorAccountSnapshotId: string | null
+  originalSubject?: CanonicalCreationViewer
   courseId: string
   savedAt: Date
 }
@@ -27,6 +33,17 @@ function coordinates(context: LearningStorageContext) {
         userId: context.scope.identity.profileId,
         accountId: context.scope.identity.creatorAccountSnapshotId,
       }
+}
+
+function originalSubject(context: LearningStorageContext) {
+  return context.kind === 'adult_account'
+    ? canonicalCreationViewerForIdentity({ kind: 'adult_account', accountId: context.accountId })
+    : canonicalCreationViewerForIdentity(
+        context.scope.identity,
+        'generationCreatedAt' in context.scope
+          ? context.scope.generationCreatedAt
+          : context.scope.authCreatedAtUTC6,
+      )
 }
 
 /** Espelho em memória do SQL: PK (kind, sujeito, curso), ordem `saved_at desc, course_id`. */
@@ -43,7 +60,12 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
     )
   }
   private project(row: InMemorySavedCourseRow, context: LearningStorageContext) {
-    if (row.creatorAccountSnapshotId !== coordinates(context).accountId)
+    if (
+      row.creatorAccountSnapshotId !== coordinates(context).accountId ||
+      (row.creatorAccountSnapshotId === null &&
+        (!row.originalSubject ||
+          canonicalJson(row.originalSubject) !== canonicalJson(originalSubject(context))))
+    )
       throw new LearningConflictError()
     return { courseId: row.courseId, savedAt: row.savedAt } satisfies LearningSavedCourse
   }
@@ -66,6 +88,7 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
         subjectKind: owner.kind,
         subjectId: owner.userId,
         creatorAccountSnapshotId: owner.accountId,
+        originalSubject: originalSubject(context),
         courseId,
         savedAt: this.clock(),
       }
@@ -81,6 +104,11 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
           row.courseId === courseId &&
           row.creatorAccountSnapshotId === owner.accountId,
       )
-    if (index >= 0) this.rows.splice(index, 1)
+    if (index >= 0) {
+      const row = this.rows[index]
+      if (!row) throw new LearningConflictError()
+      this.project(row, context)
+      this.rows.splice(index, 1)
+    }
   }
 }

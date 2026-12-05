@@ -9,6 +9,7 @@ import { isCourseAccessible, type LessonWithContent } from '../../../domain/cour
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { CreationDraftState } from '../../../domain/creations/creation'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import { sectionDraftWorkspaces } from '../../../domain/learning/section-progress-calculation'
 import type {
   LearningSectionFacts,
@@ -44,6 +45,7 @@ export async function readQualifiedLearningSectionFacts(
       id: courses.id,
       audience: courses.audience,
       learner: courses.learner,
+      origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
     })
@@ -52,11 +54,7 @@ export async function readQualifiedLearningSectionFacts(
     .where(eq(lessons.id, lesson.id))
     .limit(1)
   if (!course) throw new LessonNotFoundError()
-  if (
-    !(options.historicalReport && binding) &&
-    (identity.kind === 'learner_profile') !==
-      (course.audience === 'kids' && course.learner === 'child')
-  )
+  if (!(options.historicalReport && binding) && !courseInLearningSpace(course, identity.kind))
     throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
   await assertLearningFactProvenance(tx, identity, [lesson.id])
   const owner = learningSubjectCoordinates(identity),

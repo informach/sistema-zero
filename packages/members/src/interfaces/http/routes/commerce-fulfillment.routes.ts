@@ -1,12 +1,17 @@
 import {
   AuthorizedProfileSelectionSchema,
   ComponentFulfillmentCommandSchema,
+  SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
-import { FamilyCommerceCoverageRequestSchema } from '@sistemazero/core/family-commerce'
+import {
+  FamilyCommerceCoverageRequestSchema,
+  StandaloneCoursePurchasesRequestSchema,
+} from '@sistemazero/core/family-commerce'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import type { FamilyCommerceCoverageService } from '../../../application/commerce/family-commerce-coverage.service'
 import type { FulfillPurchasedComponentsService } from '../../../application/commerce/fulfill-purchased-components.service'
+import type { StandaloneCoursePurchasesService } from '../../../application/commerce/standalone-course-purchases.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 
@@ -18,6 +23,8 @@ export function commerceFulfillmentRoutes(deps: {
   service: FulfillPurchasedComponentsService
   deliveryToken: string | undefined
   coverage?: Pick<FamilyCommerceCoverageService, 'read'>
+  /** Cursos avulsos dos adultos da família (crédito do curso, proposta Família). */
+  standaloneCourses?: Pick<StandaloneCoursePurchasesService, 'list'>
 }) {
   return new Elysia({ prefix: '/members/internal/commerce' })
     .onTransform(({ headers, set }) => {
@@ -38,6 +45,9 @@ export function commerceFulfillmentRoutes(deps: {
     .post('/profile-selections', ({ body }) => deps.service.selectProfilesAuthorized(body), {
       body: AuthorizedProfileSelectionSchema,
     })
+    .post('/subscription-ends', ({ body }) => deps.service.endSubscription(body), {
+      body: SubscriptionEndCommandSchema,
+    })
     .post(
       '/coverage',
       ({ body }) => {
@@ -45,5 +55,13 @@ export function commerceFulfillmentRoutes(deps: {
         return deps.coverage.read(body)
       },
       { body: FamilyCommerceCoverageRequestSchema },
+    )
+    .post(
+      '/standalone-courses',
+      ({ body }) => {
+        if (!deps.standaloneCourses) throw new ParentAuthorityUnavailableError()
+        return deps.standaloneCourses.list(body)
+      },
+      { body: StandaloneCoursePurchasesRequestSchema },
     )
 }

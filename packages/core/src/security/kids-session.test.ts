@@ -62,6 +62,43 @@ describe('mesma sessão Kids', () => {
   })
 })
 
+describe('claim kids da escola (E5)', () => {
+  const institutionId = '5b9f6a0e-1c2d-4e3f-8a9b-0c1d2e3f4a5b'
+  const badgeId = '6c0a7b1f-2d3e-4f50-9b0c-1d2e3f4a5b6c'
+  const school: KidsSessionClaim = { kind: 'school', sessionId, deviceId, institutionId, badgeId }
+
+  test('aceita a sessão do crachá completa e devolve só os campos do contrato', () => {
+    expect(parseKidsSessionClaim({ ...school, role: 'admin', profileId: grantId })).toEqual(school)
+  })
+
+  test('recusa a escola incompleta, misturada com outro público ou com id que não é uuid', () => {
+    for (const value of [
+      { kind: 'school', sessionId, deviceId, institutionId },
+      { kind: 'school', sessionId, deviceId, badgeId },
+      { kind: 'school', sessionId, institutionId, badgeId },
+      { ...school, institutionId: 'escola-a' },
+      { ...school, badgeId: 'x' },
+      { ...school, deviceId: '' },
+      { ...school, grantId },
+      { ...school, authenticatedAt: 10 },
+      { kind: 'student', sessionId, deviceId, grantId, institutionId },
+      { kind: 'student', sessionId, deviceId, grantId, badgeId },
+      { kind: 'parent', sessionId, authenticatedAt: 10, institutionId },
+      { kind: 'parent', sessionId, authenticatedAt: 10, badgeId },
+    ])
+      expect(parseKidsSessionClaim(value)).toBeNull()
+  })
+
+  test('cada campo da escola participa da comparação e não casa com o aluno da família', () => {
+    const student: KidsSessionClaim = { kind: 'student', sessionId, deviceId, grantId }
+    expect(sameKidsSession(school, { ...school })).toBe(true)
+    expect(sameKidsSession(school, { ...school, deviceId: grantId })).toBe(false)
+    expect(sameKidsSession(school, { ...school, institutionId: grantId })).toBe(false)
+    expect(sameKidsSession(school, { ...school, badgeId: grantId })).toBe(false)
+    expect(sameKidsSession(school, student)).toBe(false)
+  })
+})
+
 describe('caminho canônico das políticas', () => {
   test('junta barras, ignora query e decodifica os segmentos', () => {
     expect(normalizePolicyPath('/members//parents/report-prefs')).toBe(

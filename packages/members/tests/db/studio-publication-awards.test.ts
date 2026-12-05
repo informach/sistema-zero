@@ -50,7 +50,7 @@ describe.skipIf(!url)('durable standalone publication awards in PostgreSQL', () 
     userId: string = randomUUID(),
     playId: string = randomUUID(),
     today = '2026-06-02',
-  ): AwardInput {
+  ): AwardInput & { accountId: string } {
     if (!owners.includes(userId)) owners.push(userId)
     return {
       userId,

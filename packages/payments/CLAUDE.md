@@ -1,5 +1,97 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
+
+A reserva mora no PRÓPRIO pagamento do curso, em `metadata.courseCredit` (+ `courseCreditHistory`
+com as devolvidas), como a da troca de plano: reservar, iniciar, aplicar, devolver e estornar
+disputam o mesmo CAS da linha. Domínio `domain/payment/course-credit-claim.ts` (leitor estrito,
+estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggregate`, serviço
+`application/course-credit/course-credit.service.ts`, porta `course-credit-lookup.port.ts` e
+`DrizzleCourseCreditLookup`. Contrato no core (`CourseCredit*Schema`, `family-commerce`).
+- **Rotas** (só o consumidor autenticado, pela borda só o `funnel`; `private, no-store`; corpo
+  fora do contrato → 400): `POST /payments/course-credits/sources` (fatos de até 50 pagamentos
+  do próprio consumidor e das contas pedidas: titular, valor pago, liquidado, estornado e a
+  reserva viva), `POST /payments/course-credits` (reservar; 201 criou, 200 repetição da mesma
+  operação), `POST …/:id/start` (`targets` = chave de idempotência + `chargeId` das cobranças do
+  pedido), `POST …/:id/apply` (`zeroCharge`), `POST …/:id/release`.
+- **O que o Payments confere**: pagamento PAID, sem estorno ativo, não é de assinatura, titular em
+  `metadata.accountUserId` (sem ele: recusa, pendência das compras antigas), valor até o pago e
+  sem reserva de troca de plano viva (e vice-versa). Prazo do curso, adultos, primeira assinatura
+  e base cotada são do funil (Members, Auth, cotação).
+- **Aplicar**: sem cobrança, `zeroCharge: true` direto da reserva; com cobrança, só EXECUTING e
+  cada chave com pagamento PAID deste pedido (`metadata.familyOrderId` e `chargeId` conferidos).
+- **Devolver**: da reserva, `BEFORE_TARGET_EXECUTION`; depois de iniciar, só com prova
+  (`TARGETS_UNPAID`): cada cobrança FAILED/EXPIRED/CANCELED, ou ausente depois de 120 s do
+  início. PENDING ou ainda na janela → 503 `COURSE_CREDIT_RELEASE_PENDING` (repetir); paga → 409.
+  Aplicado nunca volta por aqui.
+- **Estorno do curso**: reserva não usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada
+  ou aplicada → `COURSE_CREDIT_IN_USE` (409). A conferência da equipe para estornar curso já usado
+  é o incremento seguinte.
+- **Banco** (migration `0039_bizarre_abomination`, só três índices únicos parciais em `payments`):
+  id da reserva, (consumidor, operação) e **uma reserva viva por família** (`state <> 'RELEASED'`).
+  A recusa do índice da família vira `COURSE_CREDIT_FAMILY_TAKEN` (409).
+- `courseCredit*` é reservado ao sistema (`assertRefundMetadataNotSupplied`) e sai das leituras
+  públicas (`payment-view.ts`).
+- Provas: `tests/application/course-credit.test.ts`, `tests/db/course-credit.test.ts` (duas abas
+  no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do curso
+  avulso" de `tests/integration/http-server.test.ts`.
+
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+"Pausa mensal: cancelar a próxima renovação e oferecer lembrete em 30 ou 60 dias, sem reativação
+automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionService.executeForEmail`
+(origem `CUSTOMER`, o acesso segue até o fim pago) mais um lembrete guardado.
+- **Rota** `POST /payments/my/subscriptions/:id/pause` `{reminderDays: 30|60}` (estrito; borda
+  `payments-my-subscription-pause`, 1 KB). Exige `x-auth-user-id` (o ator do lembrete). Resposta
+  `{subscription, reminder: {days, remindAt}}`. 409 `SUBSCRIPTION_PAUSE_UNAVAILABLE` fora do mensal
+  familiar ativo (`isPausableSubscription`: `intervalMonths === 1` e `isFamilyOrderSubscription`);
+  409 `SUBSCRIPTION_CANCELLATION_PENDING` quando a operadora ainda não confirmou (o lembrete JÁ
+  ficou guardado). Pausa sem lembrete é o cancelamento comum.
+- **`PauseSubscriptionService`** (`application/subscription-pause`): escopa pelo e-mail, cancela,
+  lê o fim pago (`billing.readForSubscriptions(...).paidPeriod.endsAt`) e grava o lembrete por
+  `familyPauseReminderAt` (core). Só grava depois de o cancelamento ser aceito (concluído ou
+  pendente na operadora). `MySubscriptionView.pause = {available, reminder}` (a lista lê os
+  lembretes PENDING em lote: `ListMySubscriptionsService`, 5º argumento opcional).
+- **Tabela** `subscription_pause_reminders` (migration gerada `0038_overrated_newton_destine`: só a
+  tabela, a FK em cascata e o índice parcial `next_attempt_at` where PENDING). Uma linha por
+  assinatura; pedir de novo só troca os dias enquanto PENDING, sem tentativas e sem posse viva.
+  CHECKs de dias, estado, motivo, datas, tentativas e resolução.
+- **Envio** (`SendPauseReminderService` + `PauseReminderWorker`, 300 s, lote 10, posse 120 s,
+  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e sem outra assinatura
+  familiar ACTIVE do mesmo e-mail (`RETURNED`); cancelamento ainda pendente espera 1 h sem contar
+  tentativa; falhas 15 min / 1 h / 6 h / 24 h e então FAILED. Messaging `family-pause-reminder`
+  (`nome`, `dias`, `link`), idempotência `pause-reminder:<assinatura>`. O link reusa
+  `RECOVERY_ADULT_BILLING_URL` (validado no construtor); sem Messaging ou sem essa URL o worker
+  não sobe (aviso no boot) e os lembretes esperam. Resultado gravado só com a posse
+  (`ConcurrencyConflictError` `pause-reminder:<id>`).
+- Testes: `tests/unit/subscription-pause.test.ts` e o opt-in `tests/db/subscription-pause-reminders.test.ts`
+  (`DATABASE_URL` local; rodado num Postgres 16 descartável em 04/12/2026).
+
+## `subscription.canceled` diz quem pediu (proposta Família, 04/12/2026)
+
+`SubscriptionCanceledEvent` leva `cancellationOrigin` (a origem do registro confirmado: `CUSTOMER`,
+`ADMIN`, `CONSUMER`, `PLAN_CHANGE`, `NONPAYMENT`, `EXTERNAL`). O funil tira a carência da família
+só nas origens de pedido (`subscriptionEndedByRequest`, Core): "Cancelar o mensal: acesso até o fim
+do período pago". Teste: "o cancelamento diz de onde veio o pedido" em
+`tests/unit/subscription-aggregate.test.ts`; o contrato com o funil é conferido em
+`funnel/tests/integration/family-order-payments-contract.test.ts`.
+
+## Carência da assinatura familiar na regularização (proposta Família, 04/12/2026)
+
+- A assinatura com `metadata.billingAudienceSource = FAMILY_ORDER_BILLING_SOURCE` e um
+  `familyOrderId` uuid (`isFamilyOrderSubscription`, `billing-audience.ts`) é do adulto
+  responsável (`verifiedBillingAudience` = `adult`; o SQL da fila de revisão faz o mesmo).
+- `recoveryPolicyForSubscription` (`recovery-policy.ts`) é a régua única das duas entradas
+  (admissão automática e revisão histórica): na assinatura familiar o caso congela
+  `familyRecoveryPolicy` (janela = carência 7, lembrete no dia 3, `program: 'family'`, versão da
+  política vigente). D0 = aviso inicial, D3 = lembrete, D7 = releitura da operadora antes de
+  cancelar. A revisão (`reviewed-admission.repository.ts`) compara o retrato com a mesma derivação.
+- ⚠️ Não existe tentativa automática no cartão: a Efí pede `payment_token` novo e o token nunca é
+  guardado. Cada tentativa é a regularização que a família confirma; resultado desconhecido é
+  conciliado antes (regras da regularização, abaixo).
+- Avisos: `recoveryNoticeTemplateKey` dá `recovery-family-*` quando o caso tem `program: 'family'`
+  (o link continua o do público adulto). Os modelos estão no seed do Messaging.
+- Teste: `tests/unit/family-recovery-policy.test.ts`.
 ## Criação financeira durável (30/11/2026, em implementação)
 
 Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Migration customizada `0035_provider_creation_guards` impede reinício/troca/remoção e claims do worker antigo sem nova execução ASYNC no mesmo UPDATE. Só admite preparação de legado ASYNC com hash desconhecido, contador zero e nenhum claim; não reconstruir o hash original. Pix/boleto/cartão e worker já persistem a autorização antes da rede; fonte/hash sobrevivem à limpeza HTTP e resultado incerto não volta à fila. Assinatura normal e recuperação comprovada ainda estão em integração: não publicar isoladamente. Drenar produtores síncronos antigos antes de ativar o novo caminho. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.

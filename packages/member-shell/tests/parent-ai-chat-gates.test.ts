@@ -3,7 +3,10 @@ import { describe, expect, mock, test } from 'bun:test'
 // `server-only` lança fora do React Server; neutraliza para testar as portas.
 mock.module('server-only', () => ({}))
 
-const { parentAllowsAiChat } = await import('../src/lib/kids-journey-access')
+const { aiChatAllowed, parentAllowsAiChat, schoolAllowsAiChat } = await import(
+  '../src/lib/kids-journey-access'
+)
+const { isStudioZappyAllowed } = await import('../src/server/zappy-access')
 const { aiQuotaMessage, consumeAiQuota, consumeAiQuotaStrict } = await import(
   '../src/server/ai-quota'
 )
@@ -32,5 +35,56 @@ describe('chave dos pais nas portas de IA', () => {
     expect(strict).toMatchObject({ allowed: false, scope: 'parent' })
     expect(aiQuotaMessage('parent')).toContain('Seus responsáveis desligaram')
     expect(aiQuotaMessage('day')).toContain('Amanhã')
+  })
+})
+
+describe('a regra do Zappy da escola junto da chave dos pais (E6)', () => {
+  test('a escola só desliga: sem o campo, segue como antes', () => {
+    expect(schoolAllowsAiChat({ schoolControls: { aiChat: false } })).toBe(false)
+    expect(schoolAllowsAiChat({ schoolControls: null })).toBe(true)
+    expect(schoolAllowsAiChat({})).toBe(true)
+    expect(
+      aiChatAllowed({ parentControls: { aiChat: true }, schoolControls: { aiChat: false } }),
+    ).toBe(false)
+    expect(
+      aiChatAllowed({ parentControls: { aiChat: false }, schoolControls: { aiChat: true } }),
+    ).toBe(false)
+    expect(
+      aiChatAllowed({ parentControls: { aiChat: true }, schoolControls: { aiChat: true } }),
+    ).toBe(true)
+  })
+
+  test('o Zappy do Estúdio fecha com a escola desligando, mesmo com a Jornada e os pais deixando', () => {
+    const journey = {
+      kind: 'staff-preview',
+      capabilities: ['ai'],
+    } as never
+    expect(
+      isStudioZappyAllowed({ role: 'customer' }, journey, { parentControls: { aiChat: true } }),
+    ).toBe(true)
+    expect(
+      isStudioZappyAllowed({ role: 'customer' }, journey, {
+        parentControls: { aiChat: true },
+        schoolControls: { aiChat: false },
+      }),
+    ).toBe(false)
+  })
+
+  test('revisão: a recusa da escola no consumo diz que foi a escola, com a frase do Members', async () => {
+    const message = 'A escola deixa o Zappy desligado até o 5º ano.'
+    const members = {
+      aiUsageConsume: async () => ({
+        status: 200,
+        body: { allowed: false, scope: 'school', message, usedDay: 0, usedMonth: 0 },
+      }),
+    }
+    const loose = await consumeAiQuota(members as never, 'studio-describe')
+    const strict = await consumeAiQuotaStrict(members as never, 'studio-describe')
+    expect(loose).toMatchObject({ allowed: false, scope: 'school', message })
+    expect(strict).toMatchObject({ allowed: false, scope: 'school', message })
+    expect(aiQuotaMessage('school', message)).toBe(message)
+    // Sem a frase (Members antigo), a escola continua sendo quem desligou, nunca os pais.
+    expect(aiQuotaMessage('school')).toContain('escola')
+    expect(aiQuotaMessage('school').includes('responsáveis')).toBe(false)
   })
 })

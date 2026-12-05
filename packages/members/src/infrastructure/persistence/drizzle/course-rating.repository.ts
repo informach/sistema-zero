@@ -42,7 +42,7 @@ export class DrizzleCourseRatingRepository implements CourseRatingRepository {
         updatedAt: now,
       })
       .onConflictDoUpdate({
-        target: [courseRatings.userId, courseRatings.courseId],
+        target: [courseRatings.subjectKind, courseRatings.userId, courseRatings.courseId],
         set: { ...fields, updatedAt: now },
       })
       .returning()

@@ -16,6 +16,8 @@ describe('chaves dos pais', () => {
       ranking: true,
       dailyLimitMinutes: null,
       limitWarning: true,
+      // E6: o "Feita antes" da escola nasce desligado (compartilhar é escolha da família).
+      shareJourneyCompletionsWithSchool: false,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })
@@ -35,6 +37,10 @@ describe('chaves dos pais', () => {
     expect(parseParentControlsPatch({ dailyLimitMinutes: null })).toEqual({
       dailyLimitMinutes: null,
     })
+    expect(parseParentControlsPatch({ shareJourneyCompletionsWithSchool: true })).toEqual({
+      shareJourneyCompletionsWithSchool: true,
+    })
+    expect(parseParentControlsPatch({ shareJourneyCompletionsWithSchool: 'sim' })).toBeNull()
     for (const ruim of [
       null,
       [],

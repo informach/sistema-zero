@@ -25,10 +25,33 @@ export const StudioLessonRuntimeRequestSchema = z.strictObject({
 })
 export type StudioLessonRuntimeRequest = z.infer<typeof StudioLessonRuntimeRequestSchema>
 
+export const StudioAccountRuntimeActorSchema = z.strictObject({
+  userId: z.uuid(),
+  accountId: z.uuid(),
+})
+export const StudioLessonRuntimeActorSchema = z.union([
+  StudioAccountRuntimeActorSchema,
+  z
+    .strictObject({
+      userId: z.uuid(),
+      accountId: z.null(),
+      school: z.strictObject({
+        purpose: z.literal('school_learning_scope_v1'),
+        profileId: z.uuid(),
+        institutionId: z.uuid(),
+        sessionId: z.uuid(),
+      }),
+    })
+    .refine(
+      (actor) => actor.userId === actor.school.profileId,
+      'A sessão escolar pertence a outro perfil.',
+    ),
+])
+
 /** A short-lived UI decision, NOT a bearer credential. Servers must authorize every operation. */
 export const StudioLessonRuntimeDecisionSchema = z.strictObject({
   version: z.literal(1),
-  actor: z.strictObject({ userId: z.uuid(), accountId: z.uuid() }),
+  actor: StudioLessonRuntimeActorSchema,
   context: z.strictObject({
     kind: z.literal('lesson'),
     lessonId: z.uuid(),
@@ -76,6 +99,7 @@ export const StudioAuthoringRuntimeRequestSchema = StudioLessonRuntimeRequestSch
 })
 export type StudioAuthoringRuntimeRequest = z.infer<typeof StudioAuthoringRuntimeRequestSchema>
 export const StudioAuthoringRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioAuthoringRuntimeContextSchema,
 })
 export type StudioAuthoringRuntimeDecision = z.infer<typeof StudioAuthoringRuntimeDecisionSchema>
@@ -103,6 +127,7 @@ export const StudioLiveRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.o
 })
 export type StudioLiveRuntimeRequest = z.infer<typeof StudioLiveRuntimeRequestSchema>
 export const StudioLiveRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioLiveRuntimeContextSchema,
   workspaceRevision: z.number().int().nonnegative(),
   baselineId: StudioSha256Schema.nullable(),
@@ -122,6 +147,7 @@ export const StudioFreeRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.o
 })
 export type StudioFreeRuntimeRequest = z.infer<typeof StudioFreeRuntimeRequestSchema>
 export const StudioFreeRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioFreeRuntimeContextSchema,
 })
 export type StudioFreeRuntimeDecision = z.infer<typeof StudioFreeRuntimeDecisionSchema>
@@ -151,6 +177,7 @@ export const StudioArquipelagoRuntimeRequestSchema = StudioLessonRuntimeRequestS
   })
 export type StudioArquipelagoRuntimeRequest = z.infer<typeof StudioArquipelagoRuntimeRequestSchema>
 export const StudioArquipelagoRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioArquipelagoRuntimeContextSchema,
   operation: z.enum(['execute', 'analyze']),
   capabilities: z.array(z.enum(['edit', 'execute', 'pause'])).max(3),
@@ -183,6 +210,7 @@ export type StudioMasteryReviewRuntimeSourceRequest = z.infer<
   typeof StudioMasteryReviewRuntimeSourceRequestSchema
 >
 export const StudioMasteryReviewRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioMasteryReviewRuntimeContextSchema,
   operation: z.enum(['execute', 'analyze']),
   capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
@@ -238,6 +266,7 @@ export type StudioLivePublicationRuntimeRequest = z.infer<
   typeof StudioLivePublicationRuntimeRequestSchema
 >
 export const StudioLivePublicationRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  actor: StudioAccountRuntimeActorSchema,
   context: StudioLivePublicationRuntimeContextSchema,
   operation: z.literal('execute'),
   capabilities: z.array(z.enum(['execute', 'pause', 'publish'])).max(3),

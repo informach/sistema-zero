@@ -208,6 +208,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Lote K (K1): a câmera lê o QR do crachá na entrada do tablet da escola. Só nesta página, que
+      // o tablet sempre abre como documento novo (o adulto que prepara, o "Sair" e a saída sozinha
+      // carregam a página inteira de novo), como a regra acima.
+      {
+        source: '/escola/entrar',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(self), microphone=(self), geolocation=()',
+          },
+        ],
+      },
       // CSP ESTRITA em tudo, EXCETO a rota isolada do modo Código. O lookahead é
       // ancorado em `estudio/pro/` (com barra): uma rota IRMÃ futura de prefixo
       // parecido (ex.: `/estudio/professor`) recebe a CSP estrita normalmente, em

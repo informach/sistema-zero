@@ -40,4 +40,48 @@ describe('journal de migrations', () => {
     // Revisão do lote 18: a espera entre as tentativas de gravar o resultado (só a coluna).
     expect(at('0011_assignment_retry')).toBe(at('0010_assignments_rls') + 1)
   })
+  it('E1: a 0014 tira cortesia, plano e a chave do código; a 0015 tira a tabela dos códigos', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0013_identity_intents_rls_backfill')).toBeGreaterThan(-1)
+    expect(at('0014_e1_sem_codigo_cortesia_e_plano')).toBe(
+      at('0013_identity_intents_rls_backfill') + 1,
+    )
+    // A chave estrangeira de `enrollments.code_id` sai na 0014, antes de a 0015 apagar a tabela
+    // (o `DROP TABLE ... CASCADE` levaria a chave junto e o `DROP CONSTRAINT` gerado falharia).
+    expect(at('0015_e1_sem_tabela_de_codigos')).toBe(at('0014_e1_sem_codigo_cortesia_e_plano') + 1)
+    // A 0016 cancela as inscrições que esperavam o pagamento ou a criança (não há mais confirmação).
+    expect(at('0016_e1_cancelar_inscricoes_pendentes')).toBe(
+      at('0015_e1_sem_tabela_de_codigos') + 1,
+    )
+  })
+  it('E2: a 0017 (gerada) cria as tabelas da escola e a 0018 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0017_e2_escola_unidade_turma_contrato')).toBe(
+      at('0016_e1_cancelar_inscricoes_pendentes') + 1,
+    )
+    // Tabela nova sem as políticas reprova a bateria: as duas sobem juntas, nesta ordem.
+    expect(at('0018_e2_escola_rls')).toBe(at('0017_e2_escola_unidade_turma_contrato') + 1)
+  })
+  it('E3: a 0019 (gerada) cria a matrícula na turma e a importação; a 0020 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0019_e3_matricula_importacao')).toBe(at('0018_e2_escola_rls') + 1)
+    expect(at('0020_e3_matricula_rls')).toBe(at('0019_e3_matricula_importacao') + 1)
+  })
+  it('E4: a 0021 (gerada) muda a tarefa e a matrícula, a 0022 (gerada) cria as tabelas e a 0023 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0021_e4_atividade_da_turma')).toBe(at('0020_e3_matricula_rls') + 1)
+    // O único (id, institution_id) da matrícula sai na 0021, antes das FKs compostas da 0022.
+    expect(at('0022_e4_atividades_recados_aula')).toBe(at('0021_e4_atividade_da_turma') + 1)
+    expect(at('0023_e4_atividades_rls')).toBe(at('0022_e4_atividades_recados_aula') + 1)
+  })
+  it('K: a 0024 (gerada) dá o tipo do recado depois das políticas da E4 (a coluna nova não muda)', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    // A 0023 só deixa o espaço mudar as duas colunas de leitura: o `kind` novo nasce fora delas.
+    expect(at('0024_k_recado_ajuda')).toBe(at('0023_e4_atividades_rls') + 1)
+  })
 })

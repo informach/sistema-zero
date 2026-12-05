@@ -16,6 +16,8 @@ export const proxy = createMemberProxy({
   // de SELEÇÃO — isenta do gate de perfil abaixo.
   protectedPrefixes: [
     '/cursos',
+    // Lote K (K7): Atividades (Para fazer, Minhas bibliotecas e Continuar).
+    '/atividades',
     // Bibliotecas de atividades (P1-11), dentro de Cursos.
     '/bibliotecas',
     '/oficinas',
@@ -45,6 +47,8 @@ export const proxy = createMemberProxy({
     '/como-fazer',
     '/pais',
     '/responsavel',
+    // ⚠️ `/escola/*` (o tablet da escola, lote K) fica FORA de propósito: a página confere a sessão
+    // do crachá nos cookies próprios do tablet e volta ao `/escola/entrar` sem ela.
   ],
   isRootProtected: true,
   // Conta logada SEM perfil selecionado (token sem `pfl`) → escolher um perfil

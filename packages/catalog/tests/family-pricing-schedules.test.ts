@@ -243,7 +243,7 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
     ).snapshot.saleTotalCents
   }
   function annual(drafts: readonly FamilyDraftOffer[]) {
-    const found = drafts.find((item) => item.code === 'familia-completa-12-meses-v1')
+    const found = drafts.find((item) => item.code === 'familia-completa-12-meses-v2')
     if (!found) throw new Error('Rascunho anual ausente.')
     return found
   }
@@ -254,7 +254,7 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
     const changed = annual(
       simulateFamilyPriceDrafts(
         mutated((prices) => {
-          prices.family_complete.annual_cents = 99900
+          prices.family_package.annual_cents = 329900
         }),
         draftOptions,
       ),
@@ -267,10 +267,10 @@ describe('T34 e cenário 5: mudar um parâmetro muda tabela e cotação pelo mes
         billableQuantity: 1,
         asOf,
       }).grossCents
-    expect(quoteFor(original)).toBe(97000)
-    expect(quoteFor(changed)).toBe(99900)
+    expect(quoteFor(original)).toBe(319000)
+    expect(quoteFor(changed)).toBe(329900)
     expect(quoteFor(changed) - quoteFor(original)).toBe(tableDelta)
-    expect(tableDelta).toBe(2900)
+    expect(tableDelta).toBe(10900)
     // A simulação continua sem poder ser publicada.
     expect(changed.provenance.kind).toBe('simulation')
   })

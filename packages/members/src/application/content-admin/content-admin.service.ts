@@ -4,6 +4,7 @@ import {
   MAX_WORKLOAD_HOURS,
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
+import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { journeySlotsForTier } from '@sistemazero/core/journey'
@@ -46,6 +47,10 @@ import {
   NoShowcaseBlockError,
   PintaChainTypeMismatchError,
 } from '../../domain/course/course.errors'
+import {
+  distributionChoiceOf,
+  distributionChoiceRefusal,
+} from '../../domain/course/course-distribution'
 import {
   assertCreatorPlannedLessonsKept,
   creatorSeedRequiredLessonIds,
@@ -216,6 +221,10 @@ export class CourseAdminService {
     assertParentsOffJourney(normalized)
     assertJourneySlot(normalized)
     assertWorkloadHours(normalized.workloadHours)
+    const refusal = normalized.distribution
+      ? distributionChoiceRefusal(normalized, normalized.distribution)
+      : null
+    if (refusal) throw new InvalidContentCommandError(refusal)
     return toCourseView(await this.content.createCourse(normalized))
   }
 
@@ -276,11 +285,50 @@ export class CourseAdminService {
       journeyRole,
       modality,
       learner,
+      distribution,
       version: _version,
       ...rest
     } = fields
+    // Jornada única (J6): a origem muda só com o curso em rascunho (num curso publicado, quem já
+    // começou num app perderia o acesso). A cópia antiga da Jornada não muda de origem.
+    const currentChoice = distributionChoiceOf(existing)
+    // O destino do curso específico do Kids ou do Família acompanha o público pela regra do banco:
+    // o pedido que só repete essa troca (o Admin manda a escolha em todo salvamento) não é troca.
+    const followsAudience =
+      (distribution === 'kids' || distribution === 'familia') &&
+      (currentChoice === 'kids' || currentChoice === 'familia') &&
+      currentChoice === defaultCourseDestination(existing) &&
+      distribution ===
+        defaultCourseDestination({
+          audience: audience ?? existing.audience,
+          learner: learner ?? existing.learner,
+        })
+    const distributionChange =
+      distribution !== undefined && distribution !== currentChoice && !followsAudience
+        ? distribution
+        : undefined
+    if (distributionChange) {
+      if (existing.origin === 'journey_copy')
+        throw new InvalidContentCommandError(
+          'Esta é uma cópia antiga da Jornada e não muda de origem: ela sai do catálogo quando os apps passam a ler o curso da Jornada.',
+        )
+      if (existing.status !== 'draft')
+        throw new InvalidContentCommandError(
+          'Para mudar a origem do curso, deixe-o em rascunho primeiro: quem já começou em um app perderia o acesso.',
+        )
+    }
     const nextModality = modality ?? existing.modality
     const nextLearner = learner ?? existing.learner
+    // Jornada única (J2b-2): o tipo do sujeito dos fatos antigos sai do público e do "Para quem"
+    // do curso. Trocá-los com progresso gravado faria o mesmo aluno gravar com o outro tipo e
+    // ficar com o histórico em duas partes. Para outro público, o caminho é duplicar o curso.
+    if (
+      ((audience ?? existing.audience) !== existing.audience || nextLearner !== existing.learner) &&
+      (await this.content.courseHasLearnerFacts(id))
+    )
+      throw new InvalidContentCommandError(
+        'Este curso já tem progresso de alunos, então o público e o "Para quem" não mudam mais. Para outro público, duplique o curso.',
+      )
     // Trocar "Para quem" só com o curso em rascunho: num curso publicado, quem já começou (as
     // crianças, ou o responsável) perderia o acesso na hora, e o curso sairia da Jornada.
     if (nextLearner !== existing.learner && existing.status !== 'draft')
@@ -339,6 +387,21 @@ export class CourseAdminService {
     assertParentsOffJourney(merged)
     assertJourneySlot(merged)
     assertWorkloadHours(merged.workloadHours)
+    // A escolha nova, a Jornada compartilhada e o Escola continuam conferidos depois de trocar o
+    // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
+    // regra do banco da J4).
+    const finalChoice = distributionChange ?? currentChoice
+    const shapeChanged =
+      merged.audience !== existing.audience ||
+      merged.learner !== existing.learner ||
+      merged.modality !== existing.modality
+    const refusal =
+      finalChoice &&
+      (distributionChange ||
+        (shapeChanged && (finalChoice === 'shared_journey' || finalChoice === 'escola')))
+        ? distributionChoiceRefusal(merged, finalChoice)
+        : null
+    if (refusal) throw new InvalidContentCommandError(refusal)
     // Curso-base kids (slot 1) publicado exige uma aula PUBLICADA com bloco de Estúdio
     // de vitrine — sem ela o aluno nunca qualifica o slot e a etapa trava (armadilha do
     // fail-open). Guard SÓ NA TRANSIÇÃO para o estado-armadilha: um curso que JÁ está
@@ -358,7 +421,7 @@ export class CourseAdminService {
     // Sem item na esteira, nada muda (cursos gravados seguem publicando como sempre).
     const publishing = merged.status === 'published' && existing.status !== 'published'
     if (publishing) await this.editorial.assertReady('course', id, { goingLive: true })
-    const ok = await this.content.updateCourse(merged)
+    const ok = await this.content.updateCourse(merged, distributionChange)
     if (!ok) throw new CourseConflictError()
     const fresh = await this.courses.findCourseById(id)
     return toCourseView(fresh ?? merged)

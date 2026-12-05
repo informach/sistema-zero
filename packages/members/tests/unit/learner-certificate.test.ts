@@ -150,6 +150,14 @@ test('certificado emitido conserva leitura, export e replay após fim do plano s
   ).toBe('Nome congelado')
   expect(f.counts()).toEqual({ financialCalls: 0, effectCalls: 0, nameCalls: 0 })
 })
+test('revisão da A3 do Escola: a lista diz o curso do certificado, além do slug da emissão', async () => {
+  const f = fixture()
+  const [listed] = (await f.service().list(f.request)).certificates
+  expect([listed?.courseId, listed?.courseRef]).toEqual([f.certificate.courseId, 'curso-antigo'])
+  expect((await f.service().exported(f.request, f.certificate.id)).certificate.courseId).toBe(
+    f.certificate.courseId,
+  )
+})
 test('revogação fica visível na lista e bloqueia novo download/replay, sem reemitir', async () => {
   const f = fixture()
   f.certificate.revokedAt = new Date('2027-01-09T12:00:00Z')

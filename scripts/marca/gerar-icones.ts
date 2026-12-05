@@ -3,13 +3,14 @@
  * `packages/ui/assets/marca/` para o `public/marca/` do app de cada área e gera os favicons a
  * partir do ícone oficial (SVG → PNG pelo sharp/rsvg).
  *
- *   bun scripts/marca/gerar-icones.ts
+ *   bun scripts/marca/gerar-icones.ts            (todas as áreas)
+ *   bun scripts/marca/gerar-icones.ts escola     (só as áreas citadas)
  *
  * Saída por app: `public/marca/*.svg` (cópias exatas), `public/favicon-16x16.png`,
  * `public/favicon-32x32.png`, `public/apple-touch-icon.png` (180, fundo cheio: o iOS arredonda
  * sozinho e pintaria de preto o canto transparente), `public/android-chrome-{192x192,512x512}.png`
- * e `src/app/favicon.ico` (16, 32 e 48 em PNG dentro do ICO). A Escola ainda não tem app: os
- * arquivos dela ficam só na pasta canônica.
+ * e `src/app/favicon.ico` (16, 32 e 48 em PNG dentro do ICO). O app Escola (`packages/escola`)
+ * nasceu no lote A1 do Sistema Zero Escola (05/12/2026).
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -28,6 +29,7 @@ const CANON = join(ROOT, 'packages', 'ui', 'assets', 'marca')
 export const BRAND_APPS: { system: BrandSystem; app: string }[] = [
   { system: 'familia', app: 'familia' },
   { system: 'kids', app: 'community-kids' },
+  { system: 'escola', app: 'escola' },
 ]
 
 async function png(svg: Buffer, size: number, background?: string): Promise<Buffer> {
@@ -68,8 +70,12 @@ function write(path: string, data: Buffer) {
   console.log(`  ${path.slice(ROOT.length + 1)}`)
 }
 
-export async function generate(): Promise<void> {
+/** Gera as áreas pedidas (todas, sem filtro). Área sem app é recusada antes de escrever. */
+export async function generate(only: readonly string[] = []): Promise<void> {
+  const unknown = only.filter((system) => !BRAND_APPS.some((entry) => entry.system === system))
+  if (unknown.length > 0) throw new Error(`Área sem app: ${unknown.join(', ')}`)
   for (const { system, app } of BRAND_APPS) {
+    if (only.length > 0 && !only.includes(system)) continue
     const pkg = join(ROOT, 'packages', app)
     console.log(`${system} → packages/${app}`)
     for (const file of brandFilesOf(system)) {
@@ -96,4 +102,4 @@ export async function generate(): Promise<void> {
   }
 }
 
-if (import.meta.main) await generate()
+if (import.meta.main) await generate(process.argv.slice(2))

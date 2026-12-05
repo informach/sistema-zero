@@ -77,6 +77,12 @@ export class DrizzleCreatorJourneySeedRepository {
           sequentialLock: true,
           videoBeforeActivity: false,
           modality: 'recorded',
+          // Jornada única (J4): o curso Kids do seed é o canônico da Jornada; a árvore adulta do
+          // seed é cópia específica do Família (sem prova de equivalência, não vira `journey_copy`).
+          // É a mesma regra de `members.sync_course_distribution()` (0250) para o seed.
+          ...(course.audience === 'kids'
+            ? { origin: 'shared_journey' as const, destination: null }
+            : { origin: 'app_specific' as const, destination: 'familia' as const }),
           metadata: {
             creatorSeed: {
               key: course.key,

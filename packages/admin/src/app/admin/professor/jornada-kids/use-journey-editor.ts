@@ -28,7 +28,7 @@ import {
 import type { CourseView, Paginated } from '@/lib/types'
 
 const base = '/api/members/journey/kids'
-const pagePath = '/admin/professor/jornada-kids'
+const lensPagePath = '/admin/professor/jornada-kids'
 
 async function coursesForEditor(current: () => boolean): Promise<CourseView[]> {
   const courses: CourseView[] = []
@@ -49,8 +49,17 @@ async function coursesForEditor(current: () => boolean): Promise<CourseView[]> {
   return []
 }
 
-export function useKidsJourneyEditor(initialPreparation: unknown) {
-  const platform = usePlatform()
+/**
+ * Jornada única (J6): no editor único (`/admin/professor/jornada`) a Jornada não segue a lente
+ * Kids/Família do painel (`lensIndependent`) e o endereço da preparação é o da página única.
+ */
+export function useKidsJourneyEditor(
+  initialPreparation: unknown,
+  options: { lensIndependent?: boolean; pagePath?: string } = {},
+) {
+  const lens = usePlatform()
+  const platform: typeof lens = options.lensIndependent ? 'kids' : lens
+  const pagePath = options.pagePath ?? lensPagePath
   const router = useRouter()
   const resumeId =
     initialPreparation === undefined

@@ -1,0 +1,446 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3077,
+      "title": "0 · Mapa da proposta (para a equipe)",
+      "page": "mapa"
+    },
+    {
+      "file": "Cobertura.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 3541,
+      "title": "0 · Cobertura da BNCC (para a equipe)",
+      "page": "mapa"
+    },
+    {
+      "file": "A1-Ver.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 892,
+      "title": "A1 · Construir: ver o exemplo",
+      "page": "crianca"
+    },
+    {
+      "file": "A2-Visual.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1068,
+      "title": "A2 · Construir: escolher o visual",
+      "page": "crianca"
+    },
+    {
+      "file": "A3-Regra.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1096,
+      "title": "A3 · Construir: montar a regra (grau Completar)",
+      "page": "crianca"
+    },
+    {
+      "file": "A4-Conferir.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 628,
+      "title": "A4 · Conferir com palpites",
+      "page": "crianca"
+    },
+    {
+      "file": "A5-Jogar.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 801,
+      "title": "A5 · Jogar: acertou",
+      "page": "crianca"
+    },
+    {
+      "file": "A6-Errou.dc.html",
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 801,
+      "title": "A6 · Jogar: tentar de novo",
+      "page": "crianca"
+    },
+    {
+      "file": "A7-Pausa.dc.html",
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 801,
+      "title": "A7 · Jogar: pausa e ajustes",
+      "page": "crianca"
+    },
+    {
+      "file": "A8-Fim.dc.html",
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 801,
+      "title": "A8 · Jogar: fim das rodadas",
+      "page": "crianca"
+    },
+    {
+      "file": "A9-Fechar.dc.html",
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 665,
+      "title": "A9 · Fechar: contar o que mudou",
+      "page": "crianca"
+    },
+    {
+      "file": "G1-Escolher.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1068,
+      "title": "G1 · Escolher (nível 0): Trem dos padrões",
+      "page": "graus"
+    },
+    {
+      "file": "G2-Completo.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1068,
+      "title": "G2 · Completar: regra encaixada",
+      "page": "graus"
+    },
+    {
+      "file": "G3-Consertar.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1096,
+      "title": "G3 · Consertar: o jogo que errava a conta",
+      "page": "graus"
+    },
+    {
+      "file": "G4-Criar.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1096,
+      "title": "G4 · Criar (nível 5): Caixas que decidem",
+      "page": "graus"
+    },
+    {
+      "file": "G5-Desafio.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 801,
+      "title": "G5 · O irmão joga o desafio",
+      "page": "graus"
+    },
+    {
+      "file": "J1-Mecanicas.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2379,
+      "title": "J1 · As mecânicas do motor",
+      "page": "jogos"
+    },
+    {
+      "file": "J2-Robo.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1068,
+      "title": "J2 · Kit Robô: Caminho do robô",
+      "page": "jogos"
+    },
+    {
+      "file": "J3-Situacoes.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1068,
+      "title": "J3 · Kit Situações: Conto ou não conto?",
+      "page": "jogos"
+    },
+    {
+      "file": "B1-Regra.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 940,
+      "h": 900,
+      "title": "B1 · Paleta: Regra",
+      "page": "blocos"
+    },
+    {
+      "file": "B2-Pecas.dc.html",
+      "x": 1020,
+      "y": 0,
+      "w": 940,
+      "h": 900,
+      "title": "B2 · Paleta: Peças",
+      "page": "blocos"
+    },
+    {
+      "file": "B3-Rodadas.dc.html",
+      "x": 2040,
+      "y": 0,
+      "w": 940,
+      "h": 900,
+      "title": "B3 · Paleta: Rodadas",
+      "page": "blocos"
+    },
+    {
+      "file": "B4-Autoria.dc.html",
+      "x": 3060,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B4 · Autoria da equipe no admin",
+      "page": "blocos"
+    },
+    {
+      "file": "D1-Tablet.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1160,
+      "h": 900,
+      "title": "D1 · Tablet (1024)",
+      "page": "aparelhos"
+    },
+    {
+      "file": "D2-Celular.dc.html",
+      "x": 1240,
+      "y": 0,
+      "w": 1000,
+      "h": 976,
+      "title": "D2 · Celular (390): abas Blocos e Jogo",
+      "page": "aparelhos"
+    },
+    {
+      "file": "D3-Escuro.dc.html",
+      "x": 2320,
+      "y": 0,
+      "w": 1440,
+      "h": 1800,
+      "title": "D3 · Modo escuro",
+      "page": "aparelhos"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "nA1",
+      "x": 0,
+      "y": 1176,
+      "w": 560,
+      "text": "Já existe: player da P1-11 com Construir, Conferir, Jogar e Fechar, e o 'jogar o projeto antes de editar' das aulas. Novo: a faixa do passo com o Zappy (Ouvir, Pedir ajuda) e a etapa Construir dividida em três passos.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA2",
+      "x": 1520,
+      "y": 1176,
+      "w": 560,
+      "text": "Foto do Estúdio real (modo aula). Novo: o montador por cartões, ao lado da paleta. Cada cartão muda o campo do bloco travado e a criança vê a escolha virar bloco. No máximo 3 escolhas. Arte própria pelo Trazer do Pinta, quando voltar para jogar.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA3",
+      "x": 3040,
+      "y": 1176,
+      "w": 560,
+      "text": "Foto do Estúdio real. Cadeado = ícone novo (API de ícones do Blockly 12). Lacuna = bloco-sombra '?'. A paleta mostra só a categoria e os 3 blocos da variante. As três áreas usam os moldes de área do Estúdio, com rótulo e cor da atividade. A instrução fica na faixa do Zappy: o Blockly não escreve texto dentro do encaixe.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA4",
+      "x": 4560,
+      "y": 1176,
+      "w": 560,
+      "text": "Novo: Conferir por palpite. O servidor confere o objetivo da variante ('em 30 rodadas sorteadas, a resposta certa é grupos × itens') pelo ruleRef studio-objective, rodado no studio-runtime /v1/check. Os palpites são a parte da criança.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA5",
+      "x": 6080,
+      "y": 1176,
+      "w": 560,
+      "text": "O jogo roda no runtime novo, em DOM e SVG. O motor avisa o player a cada rodada, então 'jogou' vale sem a criança declarar. Sem XP, posto, moeda ou ranking, como manda a regra das bibliotecas.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA6",
+      "x": 7600,
+      "y": 1176,
+      "w": 560,
+      "text": "Erro mantém a pergunta e não tira nada. 'Contar junto com o Zappy' usa a voz que já existe. O que acontece no erro é escolha da atividade (bloco 'Quando errar').",
+      "page": "crianca"
+    },
+    {
+      "id": "nA7",
+      "x": 9120,
+      "y": 1176,
+      "w": 560,
+      "text": "Pausa igual em todos os jogos de treino, com som, voz, música, legendas e modo calmo. As preferências valem para todos os jogos.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA8",
+      "x": 10640,
+      "y": 1176,
+      "w": 560,
+      "text": "Fim sem estrelas nem pontos. 'Jogar de novo' sorteia rodadas novas pela regra da criança: é a prática em vários dias que a pesquisa pede.",
+      "page": "crianca"
+    },
+    {
+      "id": "nA9",
+      "x": 12160,
+      "y": 1176,
+      "w": 560,
+      "text": "Fechar = etapa reflection da P1-11. 'Tive ajuda' vira completionMode with_support. 'Fale com as suas palavras' usa o falar em vez de escrever que já existe.",
+      "page": "crianca"
+    },
+    {
+      "id": "nG1",
+      "x": 0,
+      "y": 1176,
+      "w": 560,
+      "text": "Grau Escolher (formato complete), para quem ainda não lê. A criança não arrasta bloco: toca cartões com figura e voz, e os blocos mudam sozinhos ao lado.",
+      "page": "graus"
+    },
+    {
+      "id": "nG2",
+      "x": 1520,
+      "y": 1176,
+      "w": 560,
+      "text": "Depois de encaixar a regra, o Rodar de novo mostra o jogo com a regra da criança e o acerto aparece na hora.",
+      "page": "graus"
+    },
+    {
+      "id": "nG3",
+      "x": 3040,
+      "y": 1176,
+      "w": 560,
+      "text": "Grau Consertar (formato adapt). A variante publica a regra errada (grupos + itens). O objetivo só aprova quando a resposta certa bate com as maçãs.",
+      "page": "graus"
+    },
+    {
+      "id": "nG4",
+      "x": 4560,
+      "y": 1176,
+      "w": 560,
+      "text": "Grau Criar (formato build), nível 5. Área da regra vazia e paleta de decisões (e, não, ou). Do nível 4 em diante a variante pode oferecer também os blocos de Programação do Estúdio.",
+      "page": "graus"
+    },
+    {
+      "id": "nG5",
+      "x": 6080,
+      "y": 1176,
+      "w": 560,
+      "text": "Usa a dupla de irmãos da P1-11: o projeto é um só e cada criança tem a própria tentativa. Quem cria escolhe três regras para o irmão adivinhar.",
+      "page": "graus"
+    },
+    {
+      "id": "nJ1",
+      "x": 0,
+      "y": 2459,
+      "w": 640,
+      "text": "As dez mecânicas do motor e duas peças de anos maiores (plano e gráfico). Cada mecânica é um molde do motor; cada peça tem rótulo para leitor de tela e foco de teclado. Visual esquemático, sem competição e sem cronômetro por padrão.",
+      "page": "jogos"
+    },
+    {
+      "id": "nJ2",
+      "x": 1520,
+      "y": 1148,
+      "w": 560,
+      "text": "Kit Robô: malha, paredes, tesouro e comandos (andar, virar, repetir, se). Cobre algoritmos, repetição, lógica e localização. Aqui o grau é Criar: a criança faz o labirinto e outra pessoa programa o robô.",
+      "page": "jogos"
+    },
+    {
+      "id": "nJ3",
+      "x": 3040,
+      "y": 1148,
+      "w": 560,
+      "text": "Kit Situações: cenas com escolhas e consequências, com telas simuladas (site, busca, mensagem) e sem internet. É como a Cultura Digital entra nas bibliotecas.",
+      "page": "jogos"
+    },
+    {
+      "id": "nB1",
+      "x": 0,
+      "y": 980,
+      "w": 560,
+      "text": "Paleta completa da extensão, em seis categorias e tons de anil. Aparece inteira no modo de autoria e, mais tarde, no Estúdio livre quando um curso da Jornada liberar o Jogo de Treino.",
+      "page": "blocos"
+    },
+    {
+      "id": "nB4",
+      "x": 3060,
+      "y": 980,
+      "w": 560,
+      "text": "Modo de autoria no admin: quatro itens novos no menu do bloco (API de menu do Blockly). A equipe monta o jogo, trava, abre a lacuna, escolhe o que vai na paleta e cria o objetivo da variante.",
+      "page": "blocos"
+    },
+    {
+      "id": "nD1",
+      "x": 0,
+      "y": 980,
+      "w": 560,
+      "text": "Tablet: a paleta abre por cima quando a criança toca na categoria; blocos e jogo ficam lado a lado.",
+      "page": "aparelhos"
+    },
+    {
+      "id": "nD2",
+      "x": 1240,
+      "y": 1056,
+      "w": 560,
+      "text": "Celular: as abas Blocos, Jogo e Mensagens que o Estúdio já tem.",
+      "page": "aparelhos"
+    },
+    {
+      "id": "nD3",
+      "x": 2320,
+      "y": 1880,
+      "w": 560,
+      "text": "Modo escuro: o escuro de hoje do Estúdio, com o montador e o jogo na versão escura.",
+      "page": "aparelhos"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "mapa"
+  },
+  "pages": [
+    {
+      "id": "mapa",
+      "name": "1 · Mapa e cobertura da BNCC"
+    },
+    {
+      "id": "crianca",
+      "name": "2 · A criança na atividade"
+    },
+    {
+      "id": "graus",
+      "name": "3 · Os quatro graus"
+    },
+    {
+      "id": "jogos",
+      "name": "4 · Os jogos"
+    },
+    {
+      "id": "blocos",
+      "name": "5 · Blocos e autoria"
+    },
+    {
+      "id": "aparelhos",
+      "name": "6 · Aparelhos e modo escuro"
+    }
+  ]
+}

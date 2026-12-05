@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { SCHOOL_RECORDS_RETENTION_DAYS } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { purgeExpiredRecords } from '../../src/application/maintenance/purge-expired'
+import { SCHOOL_LEARNER_RETENTION_MS } from '../../src/domain/school-access/policy'
 import { STUDY_GRANT_RETENTION_MS } from '../../src/domain/study-access/policy'
 
 function recordingLogger() {
@@ -76,5 +78,40 @@ describe('ciclo da purga', () => {
     )
     expect(received).toEqual([new Date(now - graceMs), new Date(now - STUDY_GRANT_RETENTION_MS)])
     expect(STUDY_GRANT_RETENTION_MS).toBe(90 * 86_400_000)
+  })
+
+  test('o aluno da escola sai 90 dias depois do fim da matrícula (a régua do serviço das escolas)', async () => {
+    const { logger, events } = recordingLogger()
+    const now = 1_800_000_000_000
+    let received: Date[] = []
+    await purgeExpiredRecords(
+      {
+        logger,
+        study: {
+          deleteExpired: async () => ({ codes: 0, attempts: 0, grants: 0, devices: 0 }),
+        },
+        schoolAccess: {
+          deleteExpired: async (before, learnersEndedBefore, at) => {
+            received = [before, learnersEndedBefore, at]
+            return { codes: 0, sessions: 0, learners: 1 }
+          },
+        },
+        refreshTokens: counting([]),
+        passwordResetTokens: counting([]),
+        otpCodes: counting([]),
+        impersonationTokens: counting([]),
+        auditLogs: counting([]),
+        graceMs,
+        auditRetentionMs,
+      },
+      now,
+    )
+    expect(received).toEqual([
+      new Date(now - graceMs),
+      new Date(now - SCHOOL_RECORDS_RETENTION_DAYS * 86_400_000),
+      new Date(now),
+    ])
+    expect(SCHOOL_LEARNER_RETENTION_MS).toBe(90 * 86_400_000)
+    expect(events).toContainEqual({ level: 'info', event: 'school_access.purged' })
   })
 })

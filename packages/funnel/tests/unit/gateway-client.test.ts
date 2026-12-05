@@ -2,9 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import type { FinancialPurchaseDelivery } from '@sistemazero/core/commerce'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import {
-  CODE_PLAN_ELIGIBILITY_TIMEOUT_MS,
   createGatewayClient,
-  INSTITUTION_CONFIRM_TIMEOUT_MS,
   PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS,
   PLAN_CHANGE_CANCEL_TIMEOUT_MS,
 } from '../../src/lib/gateway-client'
@@ -441,14 +439,14 @@ describe('timeout/falha de rede (nunca pendura o handler nem lança)', () => {
   })
 })
 
-describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
-  test('conferência e confirmação da inscrição: POST assinado no pathname, rede vira status', async () => {
+describe('lote 15: o cancelamento da troca (HMAC funnel; E1: o institutions saiu do cliente)', () => {
+  test('POST assinado no pathname, com o corpo do contrato; prazo de 35 s; rede vira status', async () => {
     const captured: Request[] = []
     const fetchImpl: typeof fetch = Object.assign(
       async (input: string | URL | Request, init?: RequestInit) => {
         const request = new Request(input, init)
         captured.push(request)
-        if (request.url.endsWith('/confirm')) throw new Error('rede fora')
+        if (request.url.endsWith('/cancel')) throw new Error('rede fora')
         return Response.json({ ok: true })
       },
       { preconnect: () => {} },
@@ -459,64 +457,13 @@ describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
       hmacSecret: SECRET,
       fetchImpl,
     })
-    await gateway.checkInstitutionEnrollment({
-      enrollmentId: '40000000-0000-4000-8000-0000000000e1',
-      accountId: '10000000-0000-4000-8000-000000000001',
-    })
-    const confirmed = await gateway.confirmInstitutionEnrollment({
-      enrollmentId: '40000000-0000-4000-8000-0000000000e1',
-      accountId: '10000000-0000-4000-8000-000000000001',
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: '60000000-0000-4000-8000-000000000001',
-    })
-    // Revisão do lote 14: 15 s por inscrição (elas são confirmadas em paralelo, e o status do
-    // mini checkout cabe nos 45 s da rota member-commerce da borda).
-    expect(INSTITUTION_CONFIRM_TIMEOUT_MS).toBe(15_000)
-    // Rede fora não lança: vira 502 (o afterGrant trata como falha passageira).
-    expect(confirmed.status).toBe(502)
-    expect(captured.map((r) => new URL(r.url).pathname)).toEqual([
-      '/institutions/internal/enrollments/check',
-      '/institutions/internal/enrollments/confirm',
+    // E1: a conferência, a confirmação da inscrição e a elegibilidade ao código saíram do cliente.
+    for (const name of [
+      'checkInstitutionEnrollment',
+      'confirmInstitutionEnrollment',
+      'getCodePlanEligibility',
     ])
-    for (const request of captured) {
-      expect(request.method).toBe('POST')
-      expect(request.headers.get('x-consumer-id')).toBe('funnel')
-      const body = await request.text()
-      expect(
-        verifyHmacSignature({
-          secret: SECRET,
-          body: canonicalHmacMessage({ method: 'POST', path: new URL(request.url).pathname, body }),
-          signatureHeader: request.headers.get('x-signature') ?? '',
-          nowSeconds: Math.floor(Date.now() / 1000),
-          toleranceSeconds: 300,
-        }).valid,
-      ).toBe(true)
-    }
-  })
-})
-
-describe('lote 15: a elegibilidade ao código e o cancelamento da troca (HMAC funnel)', () => {
-  test('POST assinado no pathname, com o corpo do contrato; prazos de 5 s e 35 s; rede vira status', async () => {
-    const captured: Request[] = []
-    const fetchImpl: typeof fetch = Object.assign(
-      async (input: string | URL | Request, init?: RequestInit) => {
-        const request = new Request(input, init)
-        captured.push(request)
-        if (request.url.endsWith('/cancel')) throw new Error('rede fora')
-        return Response.json({ eligible: true, institutions: [], enrollments: [] })
-      },
-      { preconnect: () => {} },
-    )
-    const gateway = createGatewayClient({
-      baseUrl: 'https://gateway.example',
-      consumerId: 'funnel',
-      hmacSecret: SECRET,
-      fetchImpl,
-    })
-    const eligibility = await gateway.getCodePlanEligibility('10000000-0000-4000-8000-000000000001')
-    expect(eligibility.status).toBe(200)
+      expect(name in gateway).toBe(false)
     const canceled = await gateway.cancelSubscriptionForPlanChange(
       '50000000-0000-4000-8000-0000000000a1',
       {
@@ -526,11 +473,9 @@ describe('lote 15: a elegibilidade ao código e o cancelamento da troca (HMAC fu
     )
     // Rede fora não lança: vira 502 (o ciclo da troca repete).
     expect(canceled.status).toBe(502)
-    expect(CODE_PLAN_ELIGIBILITY_TIMEOUT_MS).toBe(5_000)
     expect(PLAN_CHANGE_CANCEL_TIMEOUT_MS).toBe(35_000)
     expect(PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS).toBe(12_000)
     expect(captured.map((r) => new URL(r.url).pathname)).toEqual([
-      '/institutions/internal/families/code-plan-eligibility',
       '/subscriptions/50000000-0000-4000-8000-0000000000a1/cancel',
     ])
     const bodies: unknown[] = []
@@ -550,7 +495,6 @@ describe('lote 15: a elegibilidade ao código e o cancelamento da troca (HMAC fu
       ).toBe(true)
     }
     expect(bodies).toEqual([
-      { accountId: '10000000-0000-4000-8000-000000000001' },
       {
         origin: 'PLAN_CHANGE',
         accountId: '10000000-0000-4000-8000-000000000001',

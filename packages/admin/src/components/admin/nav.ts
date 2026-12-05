@@ -1,3 +1,4 @@
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   BookOpen,
   CalendarCheck,
@@ -15,6 +16,7 @@ import {
   MessageSquareText,
   Package,
   Route,
+  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -135,6 +137,14 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Users,
         alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
       },
+      {
+        // Sistema Zero Escola (lote G): a equipe cria a escola, o contrato, as bibliotecas, as
+        // cobranças e a implantação, e convida a gestão. A equipe lê; Admin muda (a borda confere).
+        label: 'Escolas',
+        href: '/admin/escolas',
+        icon: School,
+        roles: TEAM_ROLES,
+      },
     ],
   },
   {
@@ -158,15 +168,16 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
+      // Jornada única (J6): um editor só, nas duas lentes.
       {
         label: 'Jornada',
-        href: '/admin/professor/jornada-kids',
+        href: '/admin/professor/jornada',
         icon: Route,
-        alsoMatch: ['/admin/professor/jornada-adulta', '/admin/professor/desafio'],
-        platformHref: {
-          kids: '/admin/professor/jornada-kids',
-          adult: '/admin/professor/jornada-adulta',
-        },
+        alsoMatch: [
+          '/admin/professor/jornada-kids',
+          '/admin/professor/jornada-adulta',
+          '/admin/professor/desafio',
+        ],
       },
       { label: 'Oficinas', href: '/admin/oficinas', icon: CalendarDays },
       {
@@ -307,8 +318,7 @@ export const CURSOS_TABS: readonly SectionTab[] = [
 ]
 
 export const JORNADA_TABS: readonly SectionTab[] = [
-  { label: 'Jornada', href: '/admin/professor/jornada-kids', platform: 'kids' },
-  { label: 'Jornada', href: '/admin/professor/jornada-adulta', platform: 'adult' },
+  { label: 'Jornada', href: '/admin/professor/jornada' },
   { label: 'Desafio do mês', href: '/admin/professor/desafio' },
 ]
 
@@ -521,7 +531,8 @@ const PLATFORM_SCOPED_PREFIXES = [
  * Encontros (e as salas) lê os encontros sem filtro de comunidade, então o selo diz
  * "Família e Kids juntos" e o filtro some (23/10/2026).
  */
-const BOTH_COMMUNITIES_PREFIXES = ['/admin/professor/ao-vivo'] as const
+// A Jornada do Criador (J6) é uma só para o Kids, o Família e o Escola: não segue o filtro.
+const BOTH_COMMUNITIES_PREFIXES = ['/admin/professor/ao-vivo', '/admin/professor/jornada'] as const
 
 /**
  * Telas compartilhadas que mesmo assim têm um pedaço por comunidade: em Custos de uso, o

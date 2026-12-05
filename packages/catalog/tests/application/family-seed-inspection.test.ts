@@ -32,7 +32,7 @@ function fixture() {
 }
 
 describe('seed: ofertas familiares só são inspecionadas', () => {
-  test('plan/status/apply listam as nove ofertas gerais da fonte e nunca as criam', async () => {
+  test('plan/status/apply listam as quatro ofertas gerais da fonte e nunca as criam', async () => {
     const source = familyCatalogSourceView(() => crypto.randomUUID(), new Date())
     for (const mode of ['plan', 'status', 'apply'] as const) {
       const ports = fixture()
@@ -42,10 +42,10 @@ describe('seed: ofertas familiares só são inspecionadas', () => {
         apply: 'not_supported',
         preparation: '/admin/catalogo/familias',
       })
-      expect(report.family.entries).toHaveLength(9)
+      expect(report.family.entries).toHaveLength(4)
       expect(report.family.entries.every((entry) => entry.state === 'missing')).toBe(true)
       expect(report.created.some((item) => item.key.startsWith('family-v2'))).toBe(false)
-      expect(await ports.findOfferByCode('familia-completa-12-meses-v1')).toBeNull()
+      expect(await ports.findOfferByCode('familia-completa-12-meses-v2')).toBeNull()
     }
   })
 
@@ -65,8 +65,8 @@ describe('seed: ofertas familiares só são inspecionadas', () => {
     const report = await runCatalogSeed('status', ports)
     const blocked = report.family.entries.filter((entry) => entry.state === 'blocked')
     expect(blocked.map((entry) => entry.code).sort()).toEqual([
-      'familia-completa-12-meses-v1',
-      'familia-completa-mensal-v1',
+      'familia-completa-12-meses-v2',
+      'familia-completa-mensal-v2',
     ])
     expect(blocked.every((entry) => entry.reason === 'identity-conflict')).toBe(true)
   })
@@ -95,17 +95,17 @@ describe('seed: ofertas familiares só são inspecionadas', () => {
         code: Sku.create(code),
         slug: Slug.create(`family-v2-${code}`),
         name: code,
-        priceCents: 9700,
+        priceCents: 29700,
         status: 'draft',
         content: { commerceModel: 'family_v2' },
         metadata: { familyCatalogKey: key },
       })
     // Aponta para o produto do perfil extra, embora o código seja do plano.
-    await ports.offers.create(offer('familia-completa-mensal-v1', other.id, 'familia-completa'))
+    await ports.offers.create(offer('familia-completa-mensal-v2', other.id, 'familia-completa'))
     // Produto certo, chave errada.
-    await ports.offers.create(offer('familia-completa-12-meses-v1', own.id, 'perfil-extra'))
+    await ports.offers.create(offer('familia-completa-12-meses-v2', own.id, 'perfil-extra'))
     const report = await runCatalogSeed('status', ports)
-    for (const code of ['familia-completa-mensal-v1', 'familia-completa-12-meses-v1'])
+    for (const code of ['familia-completa-mensal-v2', 'familia-completa-12-meses-v2'])
       expect(report.family.entries.find((entry) => entry.code === code)).toMatchObject({
         state: 'blocked',
         reason: 'identity-conflict',

@@ -1,6 +1,8 @@
 import { isGalleryBlock } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import type { CourseSession } from '../../domain/course/course-distribution'
+import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import {
   LESSON_CREATION_BLOCK_KIND,
@@ -65,10 +67,17 @@ export class LessonDraftAccessService {
     blockId: string
     /** Context/grant decisions must re-read current lesson and section access. */
     fresh?: boolean
+    /**
+     * Jornada única (J4c): o tipo do sujeito da sessão (o curso canônico serve adulto e criança).
+     * Sem ele, vale a regra antiga do curso.
+     */
+    subjectKind?: 'learner_profile' | 'adult_account'
+    /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
+    session?: CourseSession
   }): Promise<void> {
     if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(input.blockId))
       throw new ValidationError('Identificador de bloco inválido')
-    const cacheKey = `${input.audience ?? 'kids'}:${input.userId}:${input.tool}:${input.blockId}`
+    const cacheKey = `${input.audience ?? 'kids'}:${input.subjectKind ?? 'course'}:${input.userId}:${input.tool}:${input.blockId}`
     const now = this.clock()
     if (!input.fresh && (this.allowedUntil.get(input.accountId)?.get(cacheKey) ?? 0) > now) return
     // Uma revogação que chega no meio das consultas abaixo não pode ser desfeita pelo fim delas.
@@ -89,8 +98,9 @@ export class LessonDraftAccessService {
       input.privileged,
       input.userId,
       { lessonId: lesson.id },
+      input.session,
     )
-    if (course.audience !== (input.audience ?? 'kids')) throw new LessonNotFoundError()
+    if (!courseMatchesAudience(course, input.audience ?? 'kids')) throw new LessonNotFoundError()
     await assertLessonUnlocked(
       this.courses,
       this.progress,
@@ -103,7 +113,9 @@ export class LessonDraftAccessService {
       {
         userId: input.userId,
         accountId: input.accountId,
-        subjectKind: legacyLessonFactKind(course),
+        // A prévia da equipe mantém o tipo do curso até a J2b-3 (vínculos antigos da equipe).
+        subjectKind:
+          input.privileged || !input.subjectKind ? legacyLessonFactKind(course) : input.subjectKind,
       },
       lesson,
       input.blockId,

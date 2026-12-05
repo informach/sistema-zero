@@ -3,6 +3,8 @@ import type {
   ComponentFulfillmentReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
+  SubscriptionEndCommand,
+  SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
 
 /** One transaction includes the complete commercial command, all effects and its receipt. */
@@ -13,4 +15,6 @@ export interface PurchaseFulfillment {
     now: Date,
     authorization?: { assertCurrent(): void; currentTime(): Date },
   ): Promise<ProfileSelectionReceipt>
+  /** Assinatura da base encerrada a pedido: base e extras ligadas voltam a terminar no fim pago. */
+  endSubscription(command: SubscriptionEndCommand, now: Date): Promise<SubscriptionEndReceipt>
 }

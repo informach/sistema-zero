@@ -5,8 +5,12 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
   activityAttempts,
@@ -34,8 +38,9 @@ const EVIDENCE_LIMIT = 2_000
 export type AttemptRecord = Readonly<{
   id: string
   profileId: string
-  creatorAccountId: string
-  familyId: string
+  /** E5: nulos só na tentativa da escola (`institution_assignment`), feita pelo crachá. */
+  creatorAccountId: string | null
+  familyId: string | null
   libraryId: string
   activityId: string
   revisionId: string
@@ -268,12 +273,39 @@ export class DrizzleActivityAttemptRepository {
     return rows.map(toAttempt)
   }
 
+  /**
+   * Lote K (Sistema Zero Escola): a tentativa da escola no tablet, sem conta nem família (o CHECK
+   * `activity_attempts_owner_check` só deixa na origem `institution_assignment`). Numa transação: a
+   * aberta do perfil nesta atividade volta como está (`created: false`); senão grava. Duas ao mesmo
+   * tempo caem no único `activity_attempts_open_solo_uq` e a segunda relê a que venceu.
+   */
+  async startSchoolAttempt(
+    attempt: NewAttempt & {
+      origin: Extract<ActivityOrigin, { kind: 'institution_assignment' }>
+      familyId: null
+      creatorAccountId: null
+    },
+  ): Promise<Readonly<{ attempt: AttemptRecord; created: boolean }>> {
+    return this.db.transaction(async (tx) => {
+      const open = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (open) return { attempt: open, created: false }
+      const inserted = await this.insertAttempt(tx, attempt)
+      if (inserted) return { attempt: inserted, created: true }
+      const raced = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (raced) return { attempt: raced, created: false }
+      throw attemptErrors.version()
+    })
+  }
+
   /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
   async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
     const [row] = await tx
       .insert(activityAttempts)
       .values({
         ...attempt,
+        ...(attempt.origin.kind !== 'institution_assignment'
+          ? await institutionalProfileOriginOn(tx, attempt.profileId, attempt.creatorAccountId)
+          : {}),
         originKind: attempt.origin.kind,
         origin: attempt.origin as unknown as Record<string, unknown>,
         policy: attempt.policy as unknown as Record<string, unknown>,
@@ -687,24 +719,42 @@ export class DrizzleActivityAttemptRepository {
   // ── Jornada ──────────────────────────────────────────────────────────────────────────────
 
   /** Idempotente: a execução própria é uma por perfil e curso; a primeira fixa o manifesto. */
-  async resolveJourney(row: JourneyExecutionRecord & Readonly<{ originKind: string }>) {
-    await this.db
-      .insert(journeyExecutions)
-      .values({ ...row, manifest: [...row.manifest] })
-      .onConflictDoNothing()
-    const [stored] = await this.db
-      .select()
-      .from(journeyExecutions)
-      .where(
-        and(
-          eq(journeyExecutions.profileId, row.profileId),
-          eq(journeyExecutions.courseId, row.courseId),
-          eq(journeyExecutions.originKind, row.originKind),
-        ),
-      )
-      .limit(1)
-    if (!stored) throw attemptErrors.journeyNotFound()
-    return this.toJourney(stored)
+  async resolveJourney(
+    row: JourneyExecutionRecord & Readonly<{ originKind: string }>,
+    authority: JourneyCourseLease,
+  ) {
+    authority.assertCurrent()
+    if (row.profileId !== authority.context.scope.identity.profileId)
+      throw attemptErrors.journeyNotFound()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(
+        this.db,
+        authority.context,
+        () => new Date(authority.assertCurrent()),
+        async (tx, _identity, _at, budget) => {
+          await budget()
+          await tx
+            .insert(journeyExecutions)
+            .values({ ...row, manifest: [...row.manifest] })
+            .onConflictDoNothing()
+          await budget()
+          const [stored] = await tx
+            .select()
+            .from(journeyExecutions)
+            .where(
+              and(
+                eq(journeyExecutions.profileId, row.profileId),
+                eq(journeyExecutions.courseId, row.courseId),
+                eq(journeyExecutions.originKind, row.originKind),
+              ),
+            )
+            .limit(1)
+          if (!stored) throw attemptErrors.journeyNotFound()
+          authority.assertCurrent()
+          return this.toJourney(stored)
+        },
+      ),
+    )
   }
 
   async findJourney(id: string): Promise<JourneyExecutionRecord | null> {

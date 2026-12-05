@@ -10,6 +10,16 @@ export interface AdultJourneyPolicyRecord {
 }
 export interface AdultJourneyRepository {
   getPolicy(): Promise<AdultJourneyPolicyRecord | null>
+  /**
+   * Jornada única (J5c): com uma conversão do histórico aplicada, a Jornada adulta cita os cursos
+   * canônicos da Jornada compartilhada (antes dela, só as cópias adultas).
+   */
+  isCurriculumCanonical(): Promise<boolean>
+  /**
+   * Jornada única (J6): quantos adultos têm conquistas na Jornada (ferramentas congeladas, piso
+   * alcançado ou curso liberado). O impacto da publicação no Admin.
+   */
+  countJourneyAdults(): Promise<number>
   savePolicy(
     policy: AdultJourneyPolicy,
     expectedVersion: number,

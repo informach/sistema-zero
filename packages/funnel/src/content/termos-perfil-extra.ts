@@ -1,6 +1,6 @@
 // Termos de Uso do perfil extra (29/11/2026, Famílias e Escolas, lote 15; contrato
 // `docs/familias-e-escolas/contratos/lote-15-planos.md`, seção 6). Molde: os Termos do plano pelo
-// código (`termos-plano-codigo.ts`). O termo diz só o que existe: o perfil extra soma uma criança ao
+// código (`termos-plano-codigo.ts`, que saiu no E1). O termo diz só o que existe: o perfil extra soma uma criança ao
 // plano da família, é uma assinatura mensal no cartão, vale até o fim do mês pago e, quando acaba,
 // nenhum perfil é apagado (regras adotadas 32 a 34). Nenhum valor escrito à mão: o preço aparece no
 // checkout, vindo do catálogo. Texto para a Helena conferir antes da produção. Mudou o texto? Suba

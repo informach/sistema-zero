@@ -1145,7 +1145,7 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'blender', 'm-1')).status).not.toBe(200)
   })
 
-  test('a posse é CONSULTADA uma vez por minuto por (conta, ferramenta): reservas seguidas não batem nos entitlements; recusa não é guardada', async () => {
+  test('reserva infantil relê o perfil em cada operação e não reaproveita o cache de posse da conta', async () => {
     const ctx = buildWithTools()
     const original = ctx.entitlements.listActiveByUser.bind(ctx.entitlements)
     let lookups = 0
@@ -1156,9 +1156,9 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-2')).status).toBe(200)
     expect((await reserve(ctx, 'pinta', 'd-3')).status).toBe(200)
-    // Ferramenta DIFERENTE = outra chave de cache (uma consulta a mais).
+    // Outra ferramenta também precisa da própria licença atual.
     expect((await reserve(ctx, 'studio', 'p-1')).status).toBe(200)
-    expect(lookups).toBe(2)
+    expect(lookups).toBe(4)
     // Sem posse: cada tentativa consulta de novo (a criança acabou de comprar e tenta outra vez).
     const denied = buildApp()
     const originalDenied = denied.entitlements.listActiveByUser.bind(denied.entitlements)
@@ -1180,7 +1180,7 @@ describe('criações guardadas na conta — HTTP', () => {
       subscriptionId: 'sub-1',
     })
     expect((await reserve(ctx, 'pinta', 'd-1')).status).toBe(200)
-    // Posse em cache: mesmo que os entitlements mudem por fora, a reserva passaria por 60 s…
+    // A revogação também conserva a invalidação do cache para os consumidores adultos.
     const { RevokeEntitlementService } = await import(
       '../../src/application/revoke-entitlement/revoke-entitlement.service'
     )

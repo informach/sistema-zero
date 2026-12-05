@@ -90,6 +90,49 @@ export class DrizzleCourseEquivalenceRepository {
     return result
   }
 
+  /**
+   * Jornada única (J4c): as cópias `-adulto` de um curso canônico, pela equivalência provada. A
+   * compra antiga pelo slug da cópia vale no canônico, e a trava da Jornada adulta é lida pela
+   * cópia até a conversão da J5.
+   */
+  async adultCopiesOf(canonicalCourseId: string): Promise<{ id: string; slug: string }[]> {
+    return this.db
+      .select({ id: courses.id, slug: courses.slug })
+      .from(courseEquivalences)
+      .innerJoin(courses, eq(courses.id, courseEquivalences.legacyCourseId))
+      .where(eq(courseEquivalences.canonicalCourseId, canonicalCourseId))
+      .orderBy(asc(courses.slug))
+  }
+
+  /**
+   * Jornada única (J7): a cópia antiga `-adulto` mudou para o canônico? Só depois da conversão do
+   * histórico; devolve o slug do canônico e o mapa das aulas (cópia → canônico) da prova.
+   */
+  async movedJourneyCopy(
+    slug: string,
+  ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null> {
+    const [row] = await this.db.execute<{
+      slug: string
+      lessons: Record<string, string> | null
+    }>(sql`
+      select canonical.slug, e.proof -> 'maps' -> 'lessons' as lessons
+      from members.courses legacy
+      join members.course_equivalences e on e.legacy_course_id = legacy.id
+      join members.courses canonical on canonical.id = e.canonical_course_id
+      where legacy.slug = ${slug} and legacy.origin = 'journey_copy'
+        and exists (select 1 from members.journey_history_conversion_runs where state = 'applied')
+      limit 1`)
+    return row ? { courseSlug: row.slug, lessons: row.lessons ?? {} } : null
+  }
+
+  async adultJourneyConverted(): Promise<boolean> {
+    const [row] = await this.db.execute<{ converted: boolean }>(sql`
+      select exists (
+        select 1 from members.journey_history_conversion_runs where state = 'applied'
+      ) as converted`)
+    return row?.converted === true
+  }
+
   async listEquivalences() {
     return this.db.select().from(courseEquivalences).orderBy(asc(courseEquivalences.recordedAt))
   }
@@ -121,6 +164,8 @@ export class DrizzleCourseEquivalenceRepository {
         proofHash,
         recordedBy: actor,
       })
+      // Jornada única (J4): o canônico vira curso da Jornada e a cópia, cópia da Jornada.
+      await tx.execute(sql`select members.sync_course_distribution()`)
       return 'recorded'
     })
   }

@@ -207,6 +207,7 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
       })
       .onConflictDoNothing()
     await db.insert(lessonNavigation).values({
+      subjectKind: 'learner_profile',
       userId: profileId,
       accountId: home.principalId,
       lessonId,

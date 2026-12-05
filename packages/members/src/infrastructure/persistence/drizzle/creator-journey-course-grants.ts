@@ -1,8 +1,9 @@
 import { and, eq, inArray } from 'drizzle-orm'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { creatorJourneyCourseGrants } from './schema'
 
-type Owner = { userId: string; accountId: string; audience: 'kids' | 'adult' }
+type Owner = { userId: string; accountId: string | null; audience: 'kids' | 'adult' }
 export async function listCreatorCourseGrants(
   db: Pick<Database, 'select'>,
   owners: readonly Owner[],
@@ -39,7 +40,7 @@ export async function listCreatorCourseGrants(
 
 /** Caller holds owner/deletion and the exact source policy fence in the same transaction. */
 export async function saveCreatorCourseGrants(
-  tx: Pick<Database, 'insert'>,
+  tx: Pick<Database, 'insert' | 'select'>,
   owner: Owner,
   policyVersion: number,
   courseIds: readonly string[],
@@ -47,11 +48,14 @@ export async function saveCreatorCourseGrants(
 ): Promise<void> {
   if (!courseIds.length) return
   await beforeSql()
+  const origin = await institutionalProfileOriginOn(tx, owner.userId, owner.accountId)
+  await beforeSql()
   await tx
     .insert(creatorJourneyCourseGrants)
     .values(
       [...new Set(courseIds)].map((courseId) => ({
         ...owner,
+        ...origin,
         courseId,
         policyVersion,
         grantedAt: new Date(),

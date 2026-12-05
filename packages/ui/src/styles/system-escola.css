@@ -1,0 +1,53 @@
+/*
+ * O SISTEMA ZERO ESCOLA — TOKENS SEMÂNTICOS DO PÚBLICO (Sistema Zero Escola, A1, 05/12/2026).
+ *
+ * Vale sob `data-sz-system="escola"` no <html> do app Escola (`packages/escola`). Como o
+ * `system-familia.css`, este arquivo NÃO tem cor: só diz qual papel cada token da paleta
+ * (`--sz-community-*`, gerada em `packages/ui/src/tokens`) cumpre no Escola. O app fixa a paleta
+ * azul (`data-sz-palette="blue"`), a das telas da proposta: menu marinho, página clara, ação azul,
+ * contador amarelo e o verde dos selos da escola.
+ *
+ * Componentes compartilhados seguem lendo os tokens de sempre; nenhum decide cor por público.
+ * Teste de contrato: `packages/ui/tests/system-escola.test.ts`.
+ */
+[data-sz-system="escola"] {
+  /* A bancada: a página clara, o cartão branco, a tinta e a ação. */
+  --sz-escola-page: var(--sz-community-surface-2);
+  --sz-escola-page-alt: var(--sz-community-ground);
+  --sz-escola-card: var(--sz-community-card);
+  --sz-escola-card-step: var(--sz-community-card-step);
+  --sz-escola-line: var(--sz-community-line);
+  --sz-escola-field: var(--sz-community-field);
+  --sz-escola-ink: var(--sz-community-ink);
+  --sz-escola-ink-muted: var(--sz-community-ink-muted);
+  --sz-escola-action: var(--sz-community-action);
+  --sz-escola-action-hover: var(--sz-community-action-hover);
+  --sz-escola-action-step: var(--sz-community-action-step);
+  --sz-escola-action-light: var(--sz-community-action-light);
+  --sz-escola-on-action: var(--sz-community-on-action);
+  --sz-escola-over-action: var(--sz-community-over-action);
+
+  /* O menu lateral escuro: fundo, cartões (unidade e pessoa), texto, ícones e o item aberto. */
+  --sz-escola-menu: var(--sz-community-menu);
+  --sz-escola-menu-2: var(--sz-community-menu-2);
+  --sz-escola-menu-ink: var(--sz-community-card);
+  --sz-escola-menu-text: var(--sz-community-menu-text);
+  --sz-escola-menu-icon: var(--sz-community-menu-icon);
+  --sz-escola-menu-active: var(--sz-community-action);
+  --sz-escola-menu-on-active: var(--sz-community-on-action);
+
+  /* O verde da escola: os selos "Da escola" e o que é da unidade. */
+  --sz-escola-brand: var(--sz-community-green);
+  --sz-escola-brand-surface: var(--sz-community-mint);
+
+  /* O contador amarelo do menu e as chamadas. */
+  --sz-escola-cta: var(--sz-community-yellow);
+  --sz-escola-cta-step: var(--sz-community-amber);
+  --sz-escola-cta-ink: var(--sz-community-ink);
+  --sz-escola-cta-surface: var(--sz-community-yellow-surface);
+
+  /* Estado: não segue a cor escolhida. */
+  --sz-escola-success: var(--sz-community-green);
+  --sz-escola-success-surface: var(--sz-community-mint);
+  --sz-escola-danger: var(--sz-community-red);
+}

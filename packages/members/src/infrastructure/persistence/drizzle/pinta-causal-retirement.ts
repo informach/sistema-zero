@@ -18,6 +18,7 @@ import {
   insertPintaObjects,
   LEGACY_CREATION_STORE,
 } from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { expirePintaUnits } from './pinta-causal-leases'
@@ -146,7 +147,7 @@ export class DrizzlePintaRetirementRepository {
       await expirePintaUnits(tx, owner, now, true)
       const scoped = and(
         eq(units.userId, owner.userId),
-        eq(units.accountId, owner.accountId),
+        creatorAccountMatches(units.accountId, owner.accountId),
         eq(units.audience, owner.audience),
         terminal,
       )

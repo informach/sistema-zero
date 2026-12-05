@@ -95,11 +95,9 @@ test('an extra keeps the policy title when its course is missing', () => {
   expect(view.ready).toBe(true)
 })
 
-test('the editor link follows the lens and opens the post', () => {
-  expect(creatorJourneyEditorHref('kids')).toBe('/admin/professor/jornada-kids')
-  expect(creatorJourneyEditorHref('adult', 'coder')).toBe(
-    '/admin/professor/jornada-adulta?posto=coder',
-  )
+test('the editor link opens the single editor at the post (J6)', () => {
+  expect(creatorJourneyEditorHref('kids')).toBe('/admin/professor/jornada')
+  expect(creatorJourneyEditorHref('adult', 'coder')).toBe('/admin/professor/jornada?posto=coder')
   expect(creatorCourseId(1)).toMatch(/^10000000/)
 })
 

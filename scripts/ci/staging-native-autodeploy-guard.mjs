@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { STAGING_GATED_SERVICES, stagingGateState } from '../../.railway/staging-gates.mjs'
 import { stagingJourney, uuidPattern } from '../release/kids-journey-bootstrap.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
 import { configuredServiceIds } from './staging-deploy-baseline.mjs'
@@ -16,8 +17,25 @@ export class NativeAutodeployGuardError extends Error {
   }
 }
 
-/** O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. */
-export function stagingNativeServiceIds(workflow, env = {}) {
+/** As definições de `.railway/staging-services/` (a IaC do staging lê a mesma pasta). */
+export function stagingIacDefinitions() {
+  return readdirSync(new URL('../../.railway/staging-services/', import.meta.url))
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => file.slice(0, -5))
+}
+
+/**
+ * O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. O app
+ * Escola (A1 do Sistema Zero Escola, só no staging) segue a IaC: quando a definição dele está na IaC
+ * do staging, o id é obrigatório (`escola-ausente`), porque o `config apply` pode publicá-lo. Com a
+ * definição atrás do portão (`.railway/staging-gates.mjs`) e a variável vazia, ele não está na IaC
+ * nem na onda, e não há o que conferir.
+ */
+export function stagingNativeServiceIds(
+  workflow,
+  env = {},
+  iac = { definitions: stagingIacDefinitions(), gates: STAGING_GATED_SERVICES },
+) {
   let services
   try {
     services = configuredServiceIds(workflow, env)
@@ -32,6 +50,20 @@ export function stagingNativeServiceIds(workflow, env = {}) {
     if (!uuidPattern.test(institutionId ?? ''))
       throw new NativeAutodeployGuardError('institutions-ausente')
     services.institutions = institutionId
+  }
+  let escolaInIac
+  try {
+    escolaInIac =
+      iac.definitions.includes('escola') && stagingGateState('escola', env, iac.gates) !== 'inativo'
+  } catch {
+    throw new NativeAutodeployGuardError('escola-invalido')
+  }
+  const escolaId = env.ESCOLA_SERVICE_ID
+  if (escolaInIac || escolaId) {
+    if (!escolaId) throw new NativeAutodeployGuardError('escola-ausente')
+    if (!uuidPattern.test(escolaId) || services.escola)
+      throw new NativeAutodeployGuardError('escola-invalido')
+    services.escola = escolaId
   }
   return services
 }

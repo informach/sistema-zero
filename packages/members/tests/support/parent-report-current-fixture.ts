@@ -32,14 +32,14 @@ export function reportRecipient(accountId: string = randomUUID()): ParentReportA
     generationCreatedAt: REPORT_BIRTH,
   }
 }
-export function reportChild(profileId: string = randomUUID()): ParentReportAuthorizedChild {
+export function reportChild(profileId: string = randomUUID()) {
   return {
     identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: randomUUID() },
     generationCreatedAt: '2025-01-01T00:00:00.123457Z',
     name: 'Lia',
     authorizationVersion: 1,
     basis: 'guardian',
-  }
+  } satisfies ParentReportAuthorizedChild
 }
 export function reportFacts(profileId: string): GuardianDashboardFacts {
   return {

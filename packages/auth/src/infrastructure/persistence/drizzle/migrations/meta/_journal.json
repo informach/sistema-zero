@@ -379,6 +379,27 @@
       "when": 1796371647132,
       "tag": "0053_special_scrambler",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796396297744,
+      "tag": "0054_refresh_family_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796440064778,
+      "tag": "0055_e5_escola_acesso",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1796443912382,
+      "tag": "0056_e5_revisao_fim_da_matricula",
+      "breakpoints": true
     }
   ]
 }

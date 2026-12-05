@@ -324,6 +324,8 @@ export const CORE_BLOCKLY_BLOCK_TYPES = new Set([
   'sz_val_arg',
   'sz_val_bool',
   'sz_val_null',
+  // A lacuna "?" das atividades guiadas (sombra num soquete).
+  'sz_gap',
   'sz_val_call_function',
   'sz_val_variable',
   'sz_val_vector2d',

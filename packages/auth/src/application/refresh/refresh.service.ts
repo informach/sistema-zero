@@ -147,6 +147,14 @@ export class RefreshService {
       }
     }
 
+    // Jornada única (J4b): a sessão do Escola só renova com o vínculo de equipe ainda ativo.
+    // Conferido ANTES do claim: a falha da leitura não consome o token. Sem o vínculo, a
+    // família acaba (o login seguinte pelo Escola explica que falta o convite).
+    if (record.familyApp === 'escola' && !(await this.tokens.hasSchoolStaffLink(user))) {
+      await this.refreshTokens.revokeFamily(record.familyId)
+      throw new InvalidRefreshTokenError()
+    }
+
     // Rotaciona com claim ATÔMICO: consome o token atual e emite um novo na MESMA
     // família. Perder o claim = outra requisição rotacionou este token entre o
     // findByHash e aqui — semanticamente é REUSO (o fast-path acima não enxerga a
@@ -193,6 +201,8 @@ export class RefreshService {
     return this.tokens.rotate(user, record.familyId, {
       // A rotação PRESERVA a hora da autenticação da família regular (relida após o claim).
       authenticatedAt: claimedRecord.familyAuthenticatedAt,
+      // O app da sessão regular vem da família (J4b); família antiga sem app vale como Família.
+      app: claimedRecord.familyApp ?? undefined,
       kids: record.kidsContext ?? undefined,
       familyExpiresAt: record.kidsContext ? record.familyExpiresAt : undefined,
       userAgent: command.userAgent,

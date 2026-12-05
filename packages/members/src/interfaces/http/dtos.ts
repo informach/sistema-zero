@@ -15,6 +15,7 @@ import {
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
+import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
@@ -26,6 +27,7 @@ import {
   MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
 import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
+import { SESSION_APPS } from '@sistemazero/core/security'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
@@ -86,6 +88,25 @@ export const MaterialDownloadBody = t.Object({
   itemId: UUID,
   expectedRevision: t.String({ pattern: '^[0-9a-f]{32}$' }),
   expectedStorageRefHash: t.String({ pattern: '^[0-9a-f]{64}$' }),
+  /**
+   * Revisão da A4: a sessão que o member-shell verificou (o app e os vínculos da claim `inst`),
+   * para a mesma régua de acesso dos caminhos com os cabeçalhos da sessão. Opcional: o BFF anterior
+   * não manda, e vale a régua de antes.
+   */
+  session: t.Optional(
+    t.Object({
+      app: t.Union(SESSION_APPS.map((app) => t.Literal(app))),
+      institutions: t.Array(
+        t.Object({
+          i: UUID,
+          k: t.String({ minLength: 1, maxLength: 32 }),
+          r: t.String({ minLength: 1, maxLength: 32 }),
+          g: t.Optional(t.String({ minLength: 1, maxLength: 8 })),
+        }),
+        { maxItems: MAX_INSTITUTION_LINK_CLAIMS },
+      ),
+    }),
+  ),
 })
 export const EbookResolveParams = t.Object({ slug: SLUG, lessonId: UUID, blockId: UUID })
 export const QuizAttemptParams = t.Object({ lessonId: UUID, blockId: UUID })
@@ -426,14 +447,6 @@ export const GrantWebhookBody = t.Object({
  */
 const GiftAudienceField = t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')]))
 
-/**
- * Corpo de `POST /members/internal/families/code-plan-payers` (Famílias e Escolas, lote 16): as
- * contas de uma página da contagem do `institutions` (até 500, o teto da rota).
- */
-export const CodePlanPayersBody = t.Object({
-  accountIds: t.Array(t.String({ format: 'uuid' }), { minItems: 1, maxItems: 500 }),
-})
-
 /** Query de `GET /members/webhooks/gift-course/:slug`: `audience` ausente = `kids`. */
 export const GiftCourseQuery = t.Object({ audience: GiftAudienceField })
 
@@ -555,6 +568,8 @@ export const ParentControlsBody = t.Object(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),
     limitWarning: t.Optional(t.Boolean()),
+    /** E6 (Sistema Zero Escola): "Feita antes", desligado por padrão. */
+    shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -641,12 +656,16 @@ export const SubscriptionWebhookBody = t.Object({
  * "qualificado" p/ o NÍVEL DO ALUNO. `accountId` vem do hub (a conta dona do perfil,
  * usada só se o perfil de gamificação ainda não existir — o marco é amount 0).
  */
-export const ShowcaseWebhookBody = t.Object({
-  userId: UUID,
-  accountId: UUID,
-  courseId: UUID,
-  audience: AUDIENCE,
-})
+export const ShowcaseWebhookBody = t.Union([
+  t.Object({ userId: UUID, accountId: UUID, courseId: UUID, audience: AUDIENCE }),
+  t.Object({
+    userId: UUID,
+    accountId: t.Union([UUID, t.Null()]),
+    courseId: UUID,
+    audience: AUDIENCE,
+    publication: t.Unknown(),
+  }),
+])
 
 /**
  * Corpo de `POST /members/webhooks/challenge` — o HUB avisa que o aluno publicou no
@@ -971,6 +990,16 @@ const CourseBodyProperties = {
   // Para quem (14/11/2026): criança ou pais. AUSENTE: create → `child`; update → PRESERVA.
   // ⚠️ Declarado aqui pelo mesmo motivo da modalidade (o `normalize` do Elysia).
   learner: t.Optional(t.Union([COURSE_LEARNER, t.Null()])),
+  // Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: create →
+  // regra do público; update → PRESERVA. ⚠️ Declarado pelo mesmo motivo da modalidade.
+  distribution: t.Optional(
+    t.Union([
+      t.Literal('shared_journey'),
+      t.Literal('kids'),
+      t.Literal('familia'),
+      t.Literal('escola'),
+    ]),
+  ),
   // Blocos que este curso LIBERA no Estúdio livre ao satisfazer o critério atual:
   // bônus Kids e Adult exigem conclusão; curso Kids com posição exige também Mural.
   // Mesmo formato do `allowBlocks` da aula, só que no CURSO. Vira
@@ -1990,9 +2019,6 @@ export const LessonEvidenceBody = t.Object({
   until: t.Optional(t.Unknown()),
   timelineSince: t.Optional(t.Unknown()),
   skillsSince: t.Optional(t.Unknown()),
-})
-
-/** Corpo de `POST /members/internal/journey-levels` (lote 19, `JourneyLevelsRequest` do core). */
-export const JourneyLevelsBody = t.Object({
-  profileIds: t.Optional(t.Unknown()),
+  // E6 ("Feita antes"): quando cada aluno recebeu a atividade da escola.
+  assignedSince: t.Optional(t.Unknown()),
 })

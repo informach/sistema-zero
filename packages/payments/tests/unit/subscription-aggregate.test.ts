@@ -178,6 +178,23 @@ describe('SubscriptionAggregate', () => {
     expect(sub.pullEvents().filter((e) => e.eventName === 'subscription.canceled')).toHaveLength(1)
   })
 
+  test('o cancelamento diz de onde veio o pedido (a família perde a carência só a pedido)', () => {
+    const requested = build()
+    requested.activate()
+    requested.requestCancellation({ origin: 'CUSTOMER', actorId: 'familia' })
+    requested.cancel()
+    const external = build()
+    external.activate()
+    external.cancel()
+    const payload = (sub: ReturnType<typeof build>) =>
+      sub
+        .pullEvents()
+        .find((event) => event.eventName === 'subscription.canceled')
+        ?.toPayload()
+    expect(payload(requested)).toMatchObject({ cancellationOrigin: 'CUSTOMER' })
+    expect(payload(external)).toMatchObject({ cancellationOrigin: 'EXTERNAL' })
+  })
+
   test('não ativa uma assinatura cancelada (transição inválida)', () => {
     const sub = build()
     sub.cancel()

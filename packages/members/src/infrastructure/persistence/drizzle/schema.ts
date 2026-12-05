@@ -28,6 +28,7 @@ import {
   creationSourceImportObjects,
 } from './creation-source-cut.schema'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
 export {
@@ -127,6 +128,7 @@ import type {
   AdultCreatorCapability,
   AdultJourneyPolicy,
   CreatorCapability,
+  CreatorJourneyCurriculum,
   CreatorMasteryId,
   CreatorMasteryLevel,
   JourneyCourseTier,
@@ -182,7 +184,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNotNull, isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, type SQL, sql } from 'drizzle-orm'
 import { nativeStudioPublicationBindings } from './native-publication-binding.schema'
 
 export { nativeStudioPublicationBindings } from './native-publication-binding.schema'
@@ -227,6 +229,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import type { AvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { CourseDestination, CourseOrigin } from '../../../domain/course/course-distribution'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import type { QuizAnswers } from '../../../domain/course/quiz'
 import type {
@@ -248,6 +251,37 @@ import type { RoomState } from '../../../domain/room/room-catalog'
 // Sem FK cross-schema: `user_id`/`product_id`/`offer_id`/`subscription_id` são
 // snapshots de outros serviços (auth/catalog/payments).
 export const members = pgSchema('members')
+
+/** Only a registry-backed institutional origin permits an absent creator. */
+export function institutionalSubjectConstraints(
+  name: string,
+  t: {
+    subjectId: AnyPgColumn
+    creatorAccountSnapshotId: AnyPgColumn
+    institutionProfileId: AnyPgColumn
+    institutionOriginSha256: AnyPgColumn
+  },
+  learner: SQL,
+) {
+  return [
+    foreignKey({
+      name: `${name}_institution_origin_fk`,
+      columns: [t.institutionProfileId, t.institutionOriginSha256],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+      ],
+    }).onDelete('restrict'),
+    check(
+      `${name}_institution_origin_ck`,
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
+      or (${learner} and ${t.creatorAccountSnapshotId} is null and
+        ${t.institutionProfileId}=${t.subjectId} and ${t.institutionOriginSha256} is not null)
+    ) is true`,
+    ),
+  ]
+}
 
 /** Profile and adult account IDs may coincide; their settings must remain independent. */
 export const learningPreferences = members.table(
@@ -313,6 +347,13 @@ export const parentControls = members.table(
     ranking: boolean('ranking').notNull().default(true),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
+    /**
+     * E6 (Sistema Zero Escola), "Feita antes": a escola vê as aulas da Jornada feitas antes da
+     * atividade. Desligada por padrão; só a família liga.
+     */
+    shareJourneyCompletionsWithSchool: boolean('share_journey_completions_with_school')
+      .notNull()
+      .default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -493,6 +534,11 @@ export const courses = members.table(
     // responsável na área dos pais, fora da Jornada e da gamificação). Texto + CHECK, como a
     // modalidade; o UPDATE sem o campo PRESERVA o valor atual.
     learner: text('learner').$type<CourseLearner>().notNull().default('child'),
+    // Jornada única (J4): distribuição explícita (ver `domain/course/course-distribution.ts`).
+    // Curso criado sem destino (versão anterior durante o deploy) recebe o destino do gatilho da
+    // 0250, pelo público e pelo tipo de aluno.
+    origin: text('origin').$type<CourseOrigin>().notNull().default('app_specific'),
+    destination: text('destination').$type<CourseDestination>(),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -524,6 +570,12 @@ export const courses = members.table(
       sql`${t.modality} = 'recorded' or ${t.careerSlot} is null`,
     ),
     check('courses_learner_check', sql`${t.learner} in ('child', 'parents')`),
+    check(
+      'courses_distribution_check',
+      // Sem `is not null` o destino nulo tornaria a expressão NULL, e CHECK com NULL passa. O curso
+      // da Jornada é o canônico (Kids com criança); a cópia `-adulto` é sempre do público adulto.
+      sql`(${t.origin} = 'shared_journey' and ${t.destination} is null and ${t.audience} = 'kids' and ${t.learner} = 'child') or (${t.origin} = 'journey_copy' and ${t.destination} is not null and ${t.destination} = 'familia' and ${t.audience} = 'adult') or (${t.origin} = 'app_specific' and ${t.destination} is not null and ${t.destination} in ('kids', 'familia', 'escola'))`,
+    ),
     // Curso para pais: só Kids, só gravado e nunca na Jornada (espelha `assertParentsOffJourney`).
     check(
       'courses_parents_off_journey_check',
@@ -740,10 +792,10 @@ export const lessonNavigation = members.table(
   'lesson_navigation',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
-    accountId: uuid('account_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -752,11 +804,59 @@ export const lessonNavigation = members.table(
   },
   (t) => [
     check(
+      'lesson_navigation_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
+    check(
       'lesson_navigation_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.lessonId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_navigation_subject_pk',
+      columns: [t.userId, t.subjectKind, t.lessonId],
+    }),
     index('lesson_navigation_account_idx').on(t.accountId),
+  ],
+)
+
+// ── Referências da BNCC de cada aula (Sistema Zero Escola, lote E6) ─────────
+/**
+ * As habilidades da BNCC que uma aula trabalha (o código oficial e o texto), cadastradas pela
+ * equipe no editor de curso do Admin. Servem os relatórios da escola (G12) e o mapa do currículo do
+ * professor (P4). Sem dado de criança: a exclusão de conta não muda. A régua do código e dos tetos
+ * mora no core (`@sistemazero/core/learning/curriculum-refs`) e é repetida aqui em CHECK.
+ */
+export const lessonCurriculumRefs = members.table(
+  'lesson_curriculum_refs',
+  {
+    id: uuid('id').primaryKey(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    /** O código da habilidade (ex.: `EF05MA01`, `EM13MAT101`, `EI03ET01`). */
+    code: varchar('code', { length: 16 }).notNull(),
+    /** O texto da habilidade, como a equipe cadastrou. */
+    text: varchar('text', { length: 600 }).notNull(),
+    /** A ordem na aula (0 em diante). */
+    position: smallint('position').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('lesson_curriculum_refs_lesson_code_uq').on(t.lessonId, t.code),
+    uniqueIndex('lesson_curriculum_refs_lesson_position_uq').on(t.lessonId, t.position),
+    check(
+      'lesson_curriculum_refs_code_check',
+      sql`${t.code} ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'`,
+    ),
+    check(
+      'lesson_curriculum_refs_text_check',
+      sql`char_length(btrim(${t.text})) between 3 and 600`,
+    ),
+    check('lesson_curriculum_refs_position_check', sql`${t.position} between 0 and 19`),
   ],
 )
 
@@ -837,11 +937,20 @@ export const learningLessonSubjects = members.table(
     /** Historical snapshot: evidence/attempts/completions survive catalogue deletion. */
     lessonId: uuid('lesson_id').notNull(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    primaryKey({ columns: [t.subjectId, t.lessonId] }),
+    ...institutionalSubjectConstraints(
+      'learning_lesson_subjects',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.lessonId] }),
     check(
       'learning_lesson_subjects_kind_ck',
       sql`${t.subjectKind} in ('adult_account','learner_profile')`,
@@ -858,10 +967,10 @@ export const lessonSectionProgress = members.table(
   'lesson_section_progress',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
-    accountId: uuid('account_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -878,10 +987,19 @@ export const lessonSectionProgress = members.table(
   },
   (t) => [
     check(
+      'lesson_section_progress_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
+    check(
       'lesson_section_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.lessonId, t.sectionId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_section_progress_subject_pk',
+      columns: [t.userId, t.subjectKind, t.lessonId, t.sectionId],
+    }),
     index('lesson_section_progress_account_idx').on(t.accountId),
   ],
 )
@@ -890,10 +1008,10 @@ export const lessonBlockProgress = members.table(
   'lesson_block_progress',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
-    accountId: uuid('account_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -910,10 +1028,19 @@ export const lessonBlockProgress = members.table(
   },
   (t) => [
     check(
+      'lesson_block_progress_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
+    check(
       'lesson_block_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.blockId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_block_progress_subject_pk',
+      columns: [t.userId, t.subjectKind, t.blockId],
+    }),
     index('lesson_block_progress_account_lesson_idx').on(t.accountId, t.lessonId),
   ],
 )
@@ -924,10 +1051,10 @@ export const learningAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
-    accountId: uuid('account_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id').notNull(),
     blockId: uuid('block_id').notNull(),
     revision: varchar('revision', { length: 32 }).notNull(),
@@ -937,6 +1064,10 @@ export const learningAttempts = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    check(
+      'learning_attempts_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'learning_attempts_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1006,19 +1137,28 @@ export const lessonCompletions = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id').notNull(),
     courseId: uuid('course_id').notNull(),
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
+    // Sistema Zero Escola, revisão da E6 (0262): a passada mais nova pela conclusão (a primeira
+    // também). `completed_at` continua a primeira (prêmios e certificado não mudam); nulo nas linhas
+    // de antes = só a primeira. O "Feita antes" usa a de depois de a escola atribuir a aula.
+    lastCompletedAt: timestamp('last_completed_at', { withTimezone: true }),
   },
   (t) => [
     check(
       'lesson_completions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('lesson_completions_user_lesson_uq').on(t.userId, t.lessonId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('lesson_completions_user_subject_lesson_uq').on(
+      t.userId,
+      t.subjectKind,
+      t.lessonId,
+    ),
     index('lesson_completions_user_course_idx').on(t.userId, t.courseId),
   ],
 )
@@ -1031,9 +1171,9 @@ export const quizAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -1067,9 +1207,9 @@ export const lessonProgress = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -1084,7 +1224,8 @@ export const lessonProgress = members.table(
       'lesson_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('lesson_progress_user_lesson_uq').on(t.userId, t.lessonId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('lesson_progress_user_subject_lesson_uq').on(t.userId, t.subjectKind, t.lessonId),
     index('lesson_progress_user_course_updated_idx').on(t.userId, t.courseId, t.updatedAt),
   ],
 )
@@ -1099,9 +1240,9 @@ export const studioSubmissions = members.table(
     id: uuid('id').primaryKey(),
     /** Quem ENTREGOU: o perfil da criança no kids; a própria conta no adulto. */
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     /** Conta RESPONSÁVEL (kids: o pai/responsável; adulto: = user_id). Null em linhas legadas. */
     accountId: uuid('account_id'),
     blockId: uuid('block_id')
@@ -1166,7 +1307,8 @@ export const studioSubmissions = members.table(
       'studio_submissions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('studio_submissions_user_block_uq').on(t.userId, t.blockId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('studio_submissions_user_subject_block_uq').on(t.userId, t.subjectKind, t.blockId),
     index('studio_submissions_block_idx').on(t.blockId, t.submittedAt),
   ],
 )
@@ -1219,10 +1361,10 @@ export const studioLessonBindings = members.table(
   'studio_lesson_bindings',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
-    accountId: uuid('account_id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    accountId: uuid('account_id'),
     blockId: uuid('block_id')
       .notNull()
       .references(() => lessonBlocks.id, { onDelete: 'cascade' }),
@@ -1234,10 +1376,19 @@ export const studioLessonBindings = members.table(
   },
   (t) => [
     check(
+      'studio_lesson_bindings_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
+    check(
       'studio_lesson_bindings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.blockId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'studio_lesson_bindings_subject_pk',
+      columns: [t.userId, t.subjectKind, t.blockId],
+    }),
     index('studio_lesson_bindings_account_idx').on(t.accountId),
     index('studio_lesson_bindings_workspace_idx').on(t.workspaceId),
   ],
@@ -1251,9 +1402,9 @@ export const courseRatings = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
@@ -1264,7 +1415,8 @@ export const courseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('course_ratings_user_subject_course_uq').on(t.userId, t.subjectKind, t.courseId),
     check(
       'course_ratings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1279,7 +1431,11 @@ export const learningCourseRatings = members.table(
     id: uuid('id').notNull(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
@@ -1290,6 +1446,11 @@ export const learningCourseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_course_ratings',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     uniqueIndex('learning_course_ratings_id_uq').on(t.id),
     check(
@@ -1313,13 +1474,22 @@ export const learningSavedCourses = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
     savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_saved_courses',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     index('learning_saved_courses_subject_saved_idx').on(
       t.subjectKind,
@@ -1440,7 +1610,11 @@ export const gamificationProfiles = members.table(
     // conta É o id). IMUTÁVEL por perfil: gravado SÓ no INSERT do award (nunca no
     // update), backfilled = user_id nas linhas legadas (migration 0014). NOT NULL
     // (migration 0015): um `account_id` nulo derrubaria o perfil da própria coorte.
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Vitrine da atividade (audiência do CURSO que gerou o award).
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     xp: integer('xp').notNull().default(0),
@@ -1473,6 +1647,11 @@ export const gamificationProfiles = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'gamification_profiles',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('gamification_profiles_user_audience_uq').on(t.userId, t.audience),
     // Ranking (página de perfil): a coorte filtra por audiência + `privileged=false`
     // e ordena/conta por `xp` — sem este índice cada cálculo varria a tabela inteira
@@ -1518,7 +1697,14 @@ export const xpEvents = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('xp_events_user_source_uq').on(t.userId, t.sourceType, t.sourceId),
+    // Jornada única (J2b-2b): a recompensa é do sujeito inteiro (UUID e público). O mesmo curso
+    // da Jornada rende XP ao adulto e ao perfil de UUID igual, cada um no seu público.
+    uniqueIndex('xp_events_user_audience_source_uq').on(
+      t.userId,
+      t.audience,
+      t.sourceType,
+      t.sourceId,
+    ),
     index('xp_events_user_created_idx').on(t.userId, t.createdAt),
     // Replay do ranking: audiência + XIDs que não eram visíveis no snapshot original.
     index('xp_events_ranking_snapshot_idx').on(t.audience, t.transactionId, t.userId),
@@ -1575,7 +1761,11 @@ export const avatarConfigs = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     equipped: jsonb('equipped').$type<AvatarConfig>().notNull(),
     // URL pública do snapshot 3D (a "foto" do avatar, mostrada em todo o app). NULL até
@@ -1584,7 +1774,14 @@ export const avatarConfigs = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'avatar_configs',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const avatarInventory = members.table(
@@ -1710,13 +1907,24 @@ export const roomState = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     state: jsonb('state').$type<RoomState>().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'room_state',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 /** Documento canônico independente do acesso ao jogo. Escrita por revisão (CAS). */
@@ -1725,14 +1933,25 @@ export const moradaHouses = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     house: jsonb('house').$type<MoradaHouse>().notNull(),
     revision: integer('revision').notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'morada_houses',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const roomInventory = members.table(
@@ -1763,7 +1982,11 @@ export const certificatesIssued = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
@@ -1780,6 +2003,11 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'certificates_issued',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     uniqueIndex('certificates_issued_native_subject_course_uq')
       .on(t.subjectKind, t.userId, t.courseId)
       .where(isNotNull(t.subjectKind)),
@@ -2119,9 +2347,9 @@ export const lessonEvidence = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id'),
     lessonId: uuid('lesson_id').notNull(),
     blockId: uuid('block_id'),
@@ -2146,7 +2374,11 @@ export const masterySubmissions = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2165,6 +2397,11 @@ export const masterySubmissions = members.table(
     submittedAt: timestamp('submitted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_submissions',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('mastery_submission_evidence_uq').on(
       t.userId,
       t.audience,
@@ -2200,7 +2437,11 @@ export const masteryAwards = members.table(
   'mastery_awards',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2214,6 +2455,11 @@ export const masteryAwards = members.table(
     awardedAt: timestamp('awarded_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_awards',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.masteryId, t.level] }),
     check('mastery_award_level_check', sql`${t.level} between 1 and 3`),
   ],
@@ -2296,8 +2542,9 @@ export const teacherThreads = members.table(
     // Entrega/Mural = 1 conversa por (aluno, contexto, ref). O `general` fica FORA do
     // UNIQUE (NULL é distinto no índice único do Postgres → cada recado geral é sua
     // própria conversa). Índice PARCIAL `WHERE context_type <> 'general'`.
-    uniqueIndex('teacher_threads_context_uq')
-      .on(t.userId, t.contextType, t.contextRef)
+    // Jornada única (J2b-2b): o público entra na chave (adulto e perfil de UUID igual).
+    uniqueIndex('teacher_threads_audience_context_uq')
+      .on(t.userId, t.audience, t.contextType, t.contextRef)
       .where(sql`${t.contextType} <> 'general'`),
     // Caixa de entrada do ALUNO (por vitrine, mais recente primeiro).
     index('teacher_threads_user_lastmsg_idx').on(t.userId, t.audience, t.lastMessageAt),
@@ -2363,7 +2610,11 @@ export const learningConversations = members.table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     scopeKey: varchar('scope_key', { length: 200 }).notNull(),
     contextType: teacherThreadContextEnum('context_type').notNull(),
@@ -2383,6 +2634,11 @@ export const learningConversations = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_conversations',
+      { ...t, subjectId: t.subjectId, creatorAccountSnapshotId: t.creatorAccountSnapshotId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     check(
       'learning_conversations_subject_check',
       sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.subjectId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids')`,
@@ -3595,21 +3851,22 @@ function canonicalCreationOwnerFields() {
   return {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     userId: uuid('subject_id').notNull(),
-    accountId: uuid('creator_account_snapshot_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
   }
 }
 
 function creationGenerationForeignKey(
   name: string,
-  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; storageOriginKey: AnyPgColumn },
 ) {
   return foreignKey({
     name,
-    columns: [t.subjectKind, t.userId, t.accountId],
+    columns: [t.subjectKind, t.userId, t.storageOriginKey],
     foreignColumns: [
       creationSubjectGenerations.subjectKind,
       creationSubjectGenerations.subjectId,
-      creationSubjectGenerations.creatorAccountSnapshotId,
+      creationSubjectGenerations.storageOriginKey,
     ],
   })
 }
@@ -3747,11 +4004,11 @@ export const galleryCopyAttempts = members.table(
   'gallery_copy_attempts',
   {
     generation: uuid('generation').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     blockId: uuid('block_id').notNull(),
     snapshot: jsonb('snapshot')
       .$type<import('@sistemazero/core/learning').LessonCopySnapshot>()
@@ -3767,6 +4024,10 @@ export const galleryCopyAttempts = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'gallery_copy_attempts_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'gallery_copy_attempts_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -4605,7 +4866,11 @@ export const kidsJourneyEarned = members.table(
   'kids_journey_earned',
   {
     userId: uuid('user_id').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     level: text('level').$type<JourneyLevelSlug>().notNull(),
     capabilities: jsonb('capabilities').$type<readonly KidsCreatorCapability[]>().notNull(),
     entryTiers: text('entry_tiers')
@@ -4627,6 +4892,11 @@ export const kidsJourneyEarned = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'kids_journey_earned',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`true`,
+    ),
     index('kids_journey_earned_account_idx').on(t.accountId),
     check(
       'kids_journey_earned_level_check',
@@ -4649,7 +4919,11 @@ export const creatorJourneyCourseGrants = members.table(
   'creator_journey_course_grants',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     // No cascade to mutable course content: preserve an earned right through editorial changes.
     courseId: uuid('course_id').notNull(),
@@ -4657,6 +4931,11 @@ export const creatorJourneyCourseGrants = members.table(
     grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'creator_journey_course_grants',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.courseId] }),
     index('creator_journey_course_grants_account_idx').on(t.accountId),
     check('creator_journey_course_grants_audience_check', sql`${t.audience} in ('kids', 'adult')`),
@@ -5353,12 +5632,42 @@ export const canonicalLearnerProfiles = members.table(
   'canonical_learner_profiles',
   {
     profileId: uuid('profile_id').primaryKey(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    originInstitutionId: uuid('origin_institution_id'),
+    originRegistrationId: uuid('origin_registration_id'),
+    originAuthCreatedAt: timestamp('origin_auth_created_at', {
+      withTimezone: true,
+      precision: 6,
+      mode: 'string',
+    }),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
   (t) => [
     index('canonical_learner_profiles_creator_idx').on(t.creatorAccountSnapshotId),
+    unique('canonical_learner_profiles_institution_origin_uq').on(
+      t.profileId,
+      t.institutionOriginSha256,
+    ),
+    unique('canonical_learner_profiles_institution_generation_uq').on(
+      t.profileId,
+      t.institutionOriginSha256,
+      t.originAuthCreatedAt,
+    ),
+    check(
+      'canonical_learner_profiles_provenance_ck',
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.originInstitutionId} is null and
+        ${t.originRegistrationId} is null and ${t.originAuthCreatedAt} is null and ${t.institutionOriginSha256} is null)
+      or (${t.creatorAccountSnapshotId} is null and ${t.originInstitutionId} is not null and
+        ${t.originRegistrationId} is not null and ${t.originAuthCreatedAt} is not null and
+        isfinite(${t.originAuthCreatedAt}) and ${t.originAuthCreatedAt}<=${t.createdAt} and
+        ${t.institutionOriginSha256}=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',
+          ${t.originInstitutionId}::text,${t.originRegistrationId}::text,
+          to_char(${t.originAuthCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')),'UTF8')),'hex'))
+    ) is true`,
+    ),
     check(
       'canonical_learner_profiles_dates_ck',
       sql`${t.deletedAt} is null or ${t.deletedAt} >= ${t.createdAt}`,
@@ -5430,6 +5739,49 @@ export const accessSourceEndings = members.table(
       sql`${t.cause} in ('commercial_end', 'security_revoked')`,
     ),
     check('access_source_endings_version_check', sql`${t.sourceVersion} > 0`),
+  ],
+)
+
+/**
+ * Proposta Família (04/12/2026): cada período pago da base familiar e das crianças extras, gravado
+ * na entrega do componente. A criança extra que entra depois acompanha a periodicidade e o término
+ * da base e paga a fração dos dias restantes: a cotação lê daqui o período vigente da base e
+ * quantas extras já estão ligadas a ela. `base_source_id` só existe na linha do extra.
+ */
+export const purchaseSourcePeriods = members.table(
+  'purchase_source_periods',
+  {
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    periodStartsAt: timestamp('period_starts_at', { withTimezone: true }).notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    pricingMode: text('pricing_mode').notNull(),
+    baseSourceId: uuid('base_source_id'),
+    additionalProfiles: integer('additional_profiles'),
+    operationId: uuid('operation_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.sourceKind, t.sourceId, t.periodStartsAt],
+      name: 'purchase_source_periods_pk',
+    }),
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'purchase_source_periods_source_fk',
+    }),
+    check('purchase_source_periods_kind_check', sql`${t.sourceKind} = 'purchase'`),
+    check('purchase_source_periods_interval_check', sql`${t.periodEndsAt} > ${t.periodStartsAt}`),
+    check(
+      'purchase_source_periods_mode_check',
+      sql`${t.pricingMode} in ('one_time', 'subscription')`,
+    ),
+    check(
+      'purchase_source_periods_extra_check',
+      sql`(${t.baseSourceId} is null and ${t.additionalProfiles} is null) or (${t.baseSourceId} is not null and ${t.baseSourceId} <> ${t.sourceId} and ${t.additionalProfiles} between 1 and 100)`,
+    ),
+    index('purchase_source_periods_base_idx').on(t.baseSourceId, t.periodEndsAt),
   ],
 )
 
@@ -6425,9 +6777,17 @@ export const activityAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
-    /** Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). */
-    creatorAccountId: uuid('creator_account_id').notNull(),
-    familyId: uuid('family_id').notNull(),
+    /**
+     * Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). E5 (Sistema Zero
+     * Escola): o aluno da escola entra pelo crachá, sem conta nem família, então os dois ficam
+     * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
+     */
+    creatorAccountId: uuid('creator_account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_id is null and origin_kind <> 'institution_assignment' then profile_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
+    familyId: uuid('family_id'),
     libraryId: uuid('library_id').notNull(),
     activityId: uuid('activity_id').notNull(),
     revisionId: uuid('revision_id').notNull(),
@@ -6452,6 +6812,21 @@ export const activityAttempts = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    foreignKey({
+      name: 'activity_attempts_institution_origin_fk',
+      columns: [t.institutionProfileId, t.institutionOriginSha256],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+      ],
+    }),
+    check(
+      'activity_attempts_institution_origin_ck',
+      sql`(
+      ((${t.originKind}='institution_assignment' or ${t.creatorAccountId} is not null) and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
+      or (${t.originKind}<>'institution_assignment' and ${t.creatorAccountId} is null and ${t.institutionProfileId}=${t.profileId} and ${t.institutionOriginSha256} is not null)
+    ) is true`,
+    ),
     check(
       'activity_attempts_state_check',
       sql`${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review', 'completed', 'closed_pending_validation', 'abandoned', 'blocked_by_policy')`,
@@ -6463,6 +6838,10 @@ export const activityAttempts = members.table(
     check(
       'activity_attempts_origin_check',
       sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+    ),
+    check(
+      'activity_attempts_owner_check',
+      sql`(${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))) is true`,
     ),
     check(
       'activity_attempts_closed_check',
@@ -6776,6 +7155,7 @@ export const schema = {
   lessonAttachments,
   lessonStructures,
   lessonNavigation,
+  lessonCurriculumRefs,
   lessonSets,
   lessonSetItems,
   lessonSectionProgress,
@@ -7153,9 +7533,9 @@ export const lessonMaterialDownloads = members.table(
     courseId: uuid('course_id').notNull(),
     attachmentId: uuid('attachment_id').notNull(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     firstAt: timestamp('first_at', { withTimezone: true }).notNull(),
     lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
     downloads: integer('downloads').notNull().default(1),
@@ -7165,7 +7545,12 @@ export const lessonMaterialDownloads = members.table(
       'lesson_material_downloads_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.lessonId, t.attachmentId, t.userId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); a aula continua na frente, para as contagens por aula.
+    primaryKey({
+      name: 'lesson_material_downloads_subject_pk',
+      columns: [t.lessonId, t.attachmentId, t.userId, t.subjectKind],
+    }),
     index('lesson_material_downloads_course_idx').on(t.courseId, t.lessonId),
     check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
   ],
@@ -7202,6 +7587,78 @@ export const courseEquivalences = members.table(
 )
 
 /**
+ * Jornada única (J5): cada conversão do histórico dos adultos das cópias `-adulto` para os cursos
+ * canônicos. Guarda as equivalências usadas (com o hash da prova), as contagens por tabela e os
+ * fatos que ficaram pendentes (sem mapa, ambíguos ou já existentes no canônico). A reversão marca
+ * `reverted` e guarda as próprias contagens; os fatos novos, gravados depois da conversão,
+ * continuam onde estão.
+ */
+export const journeyHistoryConversionRuns = members.table(
+  'journey_history_conversion_runs',
+  {
+    id: uuid('id').primaryKey(),
+    state: text('state').$type<'applied' | 'reverted'>().notNull(),
+    equivalences: jsonb('equivalences')
+      .$type<{ legacyCourseId: string; canonicalCourseId: string; proofHash: string }[]>()
+      .notNull(),
+    counts: jsonb('counts').$type<Record<string, Record<string, number>>>().notNull(),
+    pending: jsonb('pending')
+      .$type<
+        {
+          table: string
+          subjectId: string
+          key: Record<string, string | null>
+          reason: string
+          column: string
+        }[]
+      >()
+      .notNull(),
+    actor: text('actor').notNull(),
+    // Jornada única (J5c): a conversão troca o currículo da Jornada adulta para os ids canônicos
+    // (deixa de ser traduzido pelas cópias); enquanto houver conversão aplicada, a publicação
+    // também. O currículo adulto de antes fica guardado para a reversão.
+    curriculumSwitched: boolean('curriculum_switched').notNull().default(false),
+    adultCurriculumBefore: jsonb('adult_curriculum_before').$type<CreatorJourneyCurriculum>(),
+    appliedAt: timestamp('applied_at', { withTimezone: true }).notNull(),
+    revertedAt: timestamp('reverted_at', { withTimezone: true }),
+    revertCounts: jsonb('revert_counts').$type<Record<string, Record<string, number>>>(),
+  },
+  (t) => [
+    check(
+      'journey_history_conversion_runs_state_check',
+      sql`${t.state} in ('applied', 'reverted')`,
+    ),
+    check(
+      'journey_history_conversion_runs_revert_check',
+      sql`(${t.state} = 'reverted') = (${t.revertedAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * Jornada única (J5): cada fato convertido, com a chave de antes, a de depois e a linha original
+ * (rastreabilidade e reversão). O fato continua com o mesmo autor, as mesmas datas e o mesmo id.
+ */
+export const journeyHistoryConversionRows = members.table(
+  'journey_history_conversion_rows',
+  {
+    runId: uuid('run_id')
+      .notNull()
+      .references(() => journeyHistoryConversionRuns.id),
+    seq: integer('seq').notNull(),
+    tableName: text('table_name').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    keyBefore: jsonb('key_before').$type<Record<string, string | null>>().notNull(),
+    keyAfter: jsonb('key_after').$type<Record<string, string | null>>().notNull(),
+    original: jsonb('original').$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'journey_history_conversion_rows_pk', columns: [t.runId, t.seq] }),
+    index('journey_history_conversion_rows_subject_idx').on(t.subjectId),
+  ],
+)
+
+/**
  * Jornada única (J2): recibo do preenchimento de `subject_kind` nos fatos de aula. Uma linha por
  * tabela, com quantas linhas foram classificadas pelo vínculo da aula (`learning_lesson_subjects`),
  * pelo público do curso em que o fato foi gravado e pelo padrão de fato órfão (aula apagada).
@@ -7213,3 +7670,78 @@ export const subjectKindBackfillReceipts = members.table('subject_kind_backfill_
   byOrphanDefault: bigint('by_orphan_default', { mode: 'number' }).notNull().default(0),
   recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
 })
+
+/**
+ * Jornada única (J3): a fonte única do currículo da Jornada do Criador, com os cursos canônicos.
+ * Cada currículo novo publicado vira uma revisão; revisão publicada não muda. A publicação vem da
+ * Jornada Kids (preparação e captura da coorte), e a política de cada público guarda só uma cópia
+ * derivada, não editável, do currículo da revisão.
+ */
+export const creatorJourneyCurriculumRevisions = members.table(
+  'creator_journey_curriculum_revisions',
+  {
+    version: integer('version').primaryKey(),
+    previousVersion: integer('previous_version'),
+    curriculum: jsonb('curriculum').$type<CreatorJourneyCurriculum>().notNull(),
+    /** sha256 do `curriculum::text` normalizado pelo PostgreSQL (calculado sempre no banco). */
+    curriculumHash: text('curriculum_hash').notNull(),
+    /**
+     * Versão da política Kids que publicou o currículo (a revisão Kids guarda autor e motivo). Sem
+     * chave estrangeira: a revisão Kids tem o próprio ciclo (limpezas de teste, reprocessamento).
+     */
+    kidsPolicyVersion: integer('kids_policy_version').notNull(),
+    source: text('source').$type<'backfill' | 'kids_publication'>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'creator_journey_curriculum_revisions_version_check',
+      sql`(${t.version} = 1 and ${t.previousVersion} is null) or (${t.version} > 1 and ${t.previousVersion} = ${t.version} - 1)`,
+    ),
+    check(
+      'creator_journey_curriculum_revisions_hash_check',
+      sql`${t.curriculumHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'creator_journey_curriculum_revisions_source_check',
+      sql`${t.source} in ('backfill', 'kids_publication')`,
+    ),
+  ],
+)
+
+/**
+ * Jornada única (J3): recibo de cada tentativa de levar a revisão do currículo à Jornada adulta,
+ * na mesma transação da publicação. Até a conversão do histórico (J5) o adulto estuda as cópias
+ * `-adulto`: o currículo adulto é a revisão traduzida pelas equivalências provadas. Faltando prova
+ * para algum curso, a Jornada adulta fica como está e o recibo lista o que falta. Sem política
+ * adulta ainda, também fica pendente: as regras vêm do seed. Recibo gravado não muda (0247).
+ */
+export const creatorJourneyAdultSyncs = members.table(
+  'creator_journey_adult_syncs',
+  {
+    id: uuid('id').primaryKey(),
+    curriculumVersion: integer('curriculum_version')
+      .notNull()
+      .references(() => creatorJourneyCurriculumRevisions.version, { onDelete: 'restrict' }),
+    outcome: text('outcome')
+      .$type<'synced' | 'unchanged' | 'pending_equivalence' | 'pending_adult_policy'>()
+      .notNull(),
+    adultPolicyVersion: integer('adult_policy_version'),
+    missingCourseIds: jsonb('missing_course_ids').$type<string[]>().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('creator_journey_adult_syncs_curriculum_idx').on(t.curriculumVersion, t.createdAt),
+    check(
+      'creator_journey_adult_syncs_outcome_check',
+      sql`${t.outcome} in ('synced', 'unchanged', 'pending_equivalence', 'pending_adult_policy')`,
+    ),
+    check(
+      'creator_journey_adult_syncs_version_check',
+      sql`(${t.outcome} in ('synced', 'unchanged')) = (${t.adultPolicyVersion} is not null)`,
+    ),
+  ],
+)
+
+export { creationProfileOrigins } from './creation-profile-origin.schema'
+export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'

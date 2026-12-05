@@ -5,6 +5,7 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
 import { and, desc, eq, isNull, or, sql } from 'drizzle-orm'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import {
   type IssueLearningCertificate,
@@ -122,10 +123,7 @@ export class DrizzleLearningCertificateRepository implements LearningCertificate
         .where(eq(courses.id, command.courseId))
         .for('share')
       if (!course) throw new CourseNotFoundError()
-      if (
-        (identity.kind === 'learner_profile') !==
-        (course.audience === 'kids' && course.learner === 'child')
-      )
+      if (!courseInLearningSpace(course, identity.kind))
         throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
       if (command.completedAt.getTime() > at.getTime())
         throw new ValidationError('A conclusão não pode estar no futuro.')

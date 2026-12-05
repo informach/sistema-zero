@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/referrals
 
+
+## Bônus do embaixador no pacote familiar (proposta Família, 04/12/2026)
+
+O funil grava na cobrança que leva a base da família a base do bônus
+(`familyBonusBasisMetadata` do Core: `familiaBaseOfertaId`, `familiaBaseListaCentavos`,
+`familiaBasePagoCentavos`, `familiaBaseCicloMeses`). A oferta vai em chave própria, e não em
+`offerId`, porque o Fiscal emite nota por `offerId`. `RecordConversionService` lê com
+`readFamilyBonusBasis`: com a base, a compra é assinatura e conta como conversão sem estar em
+`CONVERSION_OFFER_SLUGS`, e o bônus é `familyBaseBonusCents` (`domain/family-bonus.ts`).
+- Link pessoal com a régua por plano usa a tabela familiar (`FAMILY_REFERRAL_BONUS`: R$ 90 no
+  mensal e R$ 260 no anual; o Catalog prova que é a `referral_bonus` da tabela). Campanha com
+  comissão por plano usa o valor da campanha para aquele ciclo, e acordo fixo antigo usa o valor
+  fixo.
+- Os três são escalados por `pago ÷ lista` (teto 1, `proportionalReferralBonusCents`): o crédito do
+  avulso, o desconto e os extras não rendem bônus. Autoindicação, prazo, "só a primeira cobrança"
+  e `conversions_subscriber_uq` são os de sempre (renovação não converte).
+- Teste: `tests/application/family-bonus.test.ts`.
+
 ## Presente com prazo em meses (27/11/2026)
 
 Decisão da dona: cada curso avulso tem uma oferta só, de 6 meses, e o presente é essa mesma

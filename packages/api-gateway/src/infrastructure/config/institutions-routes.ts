@@ -1,5 +1,9 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import {
+  SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
+  schoolLicensesGatewayRoutes,
+} from './school-licenses-routes'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 type Consumer = NonNullable<GatewayConfigInput['consumers']>[number]
@@ -16,37 +20,47 @@ function isLoopbackHost(url: URL): boolean {
 type Service = GatewayConfigInput['services'][string]
 
 /**
- * O que o consumidor HMAC `institutions` alcança, e nada mais (`allowedRouteIds`): as três rotas
- * internas de vínculo do auth, as duas de perfil do lote 14 (criar o perfil da criança inscrita e
- * conferir o dono), o envio de e-mail do Messaging e, desde o lote 16, a liberação de cada mês da
- * cortesia (`members-webhook-grant-manual`, da config real) e a contagem das famílias pagantes
- * pelo código (`members-internal-code-plan-payers`, daqui), desde o lote 17, a sincronização do
- * mural no hub (`hub-internal-institution-wall-sync`, daqui) e, desde o lote 18, as três leituras
- * do members para a tarefa e o plano (os conjuntos usáveis, um conjunto e as evidências). Sem a
- * lista, uma assinatura válida dele alcançaria qualquer rota HMAC sem `allowedConsumers`
- * (ensure-buyer, password-tokens…).
+ * O que o consumidor HMAC `institutions` alcança, e nada mais (`allowedRouteIds`): as rotas
+ * internas de vínculo do auth, a do dono do perfil (a família escolhe a criança da conta), o envio
+ * de e-mail do Messaging, desde o lote 17 a sincronização do mural no hub
+ * (`hub-internal-institution-wall-sync`, daqui) e, desde o lote 18, as três leituras do members
+ * para a tarefa (os conjuntos usáveis, um conjunto e as evidências). Sem a lista, uma assinatura
+ * válida dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer,
+ * password-tokens…). E1 (04/12/2026): saíram criar o perfil da criança inscrita pelo código, a
+ * liberação da cortesia (`members-webhook-grant-manual`), a contagem dos pagantes, as idades e os
+ * postos da área. E4 (Sistema Zero Escola): as duas leituras do conteúdo da atividade da escola e
+ * das tentativas da biblioteca no members.
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-institution-link-sources-apply',
   'auth-internal-institution-links-check',
-  'auth-internal-profiles-create',
   'auth-internal-profiles-ownership',
   'messaging-send',
-  'members-webhook-grant-manual',
-  'members-internal-code-plan-payers',
   // Lote 17: o estado inteiro da instituição empurrado ao mural do hub.
   'hub-internal-institution-wall-sync',
   // Lote 18: os conjuntos de aulas usáveis e as evidências de vários perfis (só leitura).
   'members-internal-lesson-sets-list',
   'members-internal-lesson-set-get',
   'members-internal-lesson-evidence',
-  // Lote 19: a idade em anos (auth) e o posto guardado (members) para a área da instituição.
-  'auth-internal-profiles-ages',
-  'members-internal-journey-levels',
+  // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
+  'members-internal-school-content-resolve',
+  'members-internal-school-content-attempts',
+  // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
+  'auth-internal-school-profiles',
+  'auth-internal-school-profiles-resolve',
+  'auth-internal-school-tickets',
+  'auth-internal-school-badges',
+  'auth-internal-school-learners-revoke',
+  'auth-internal-school-device-codes',
+  'auth-internal-school-devices-list',
+  'auth-internal-school-devices-revoke',
+  // E6: as vagas e as licenças da escola no Members (contrato, vagas e Jornada do professor).
+  ...SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
- * Instituições (@sistemazero/institutions): escolas, clínicas e projetos parceiros. Só entra na
+ * Instituições (@sistemazero/institutions): o serviço das escolas (E1, 04/12/2026: a clínica, a
+ * parceira, o código, a cortesia e a área saíram; o nome técnico continua). Só entra na
  * config quando `INSTITUTIONS_URL` existe: o serviço nasce só no staging, então o gateway de
  * produção (sem a variável) segue idêntico ao de hoje. Quem é a pessoa vem do JWT (x-auth-*
  * injetados); o serviço exige o token interno (`x-internal-token`).
@@ -59,25 +73,16 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   perfil, a do Kids e a de suporte pelos cabeçalhos de identidade.
  * - As rotas internas de vínculo do auth (`/auth/internal/institution-links*`), por HMAC só do
  *   consumidor `institutions`, com o token interno do auth (`authTransforms`).
- * - A inscrição pelo código (lote 14): a consulta pública do código (POST, limite por IP) e a
- *   interna do SSR do funil (HMAC `funnel`); as rotas da família (JWT de conta ativa; o responsável
- *   do Kids alcança só estas pelo `kidsMayAccess`, o aluno nenhuma) e as internas do funil
- *   (conferir e confirmar, HMAC `funnel`). As de perfil do auth (`/auth/internal/profiles` e
- *   `/ownership`), por HMAC só do consumidor `institutions`.
- * - O plano de cortesia (lote 16): o bloco da equipe (leitura da equipe, escrita só admin, com
- *   trilha), as rotas do espaço da instituição (`/institutions/space/:institutionId/*`: JWT de
- *   conta ativa; quem confere o vínculo de gestão ou coordenação, pelo `x-auth-institutions` que a
- *   borda injeta do token, é o serviço; o Kids não alcança), o aceite da família
- *   (`/institutions/enrollments/:id/courtesy`, o responsável do Kids alcança) e a rota interna do
- *   members que conta as famílias pagantes pelo código (HMAC só do `institutions`, o token interno
- *   do members; mora aqui porque só existe com o serviço).
+ * - A inscrição que existe (lote 14): ler, listar, escolher a criança e encerrar (JWT de conta
+ *   ativa; o Kids não alcança: `/institutions/*` fica fechado ao responsável e ao aluno) e a rota
+ *   do dono do perfil no auth (`/auth/internal/profiles/ownership`), por HMAC só do `institutions`.
  * - O mural de cada instituição (lote 17): o interruptor da equipe e do espaço, a autorização da
  *   família (`/institutions/enrollments/:id/mural`), a sincronização com o hub
  *   (`PUT /hub/internal/institution-walls/:institutionId`, HMAC só do `institutions`, o token
  *   interno do hub) e a moderação da instituição no hub (`/hub/institution/:institutionId/...`,
  *   JWT de conta ativa sem papel: o hub confere o vínculo do `x-auth-institutions`; o aluno do
  *   Kids não alcança pelo `kidsMayAccess`). As do hub moram aqui porque só existem com o serviço.
- * - A tarefa e o plano combinado (lote 18): as rotas do espaço
+ * - A tarefa (lote 18): as rotas do espaço
  *   (`/institutions/space/:institutionId/assignments*`: JWT de conta ativa, sem papel na borda; o
  *   serviço confere o vínculo do `x-auth-institutions` e, nas escritas, de novo no auth), a lista da
  *   equipe (`/institutions/admin/institutions/:id/assignments`, só leitura) e as leituras internas
@@ -85,14 +90,42 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   HMAC só do `institutions`, o token interno do members; moram aqui porque só existem com o
  *   serviço). O Kids não alcança nada disso: `/institutions/space/*` fica fechado aos dois e os
  *   segmentos `admin` e `internal` são sempre negados.
- * - A área da instituição (lote 19): as leituras e escritas do espaço
- *   (`/institutions/space[/:institutionId[/overview|children[/:profileId]|professionals]]`, os
- *   convites, quem atende e tirar do espaço: JWT de conta ativa, sem papel na borda; o serviço
- *   confere o vínculo do `x-auth-institutions`, o convite aceito no banco e, nas escritas, o vínculo
- *   de novo no auth), o cartão do plano da criança (`GET /institutions/me/plans`, o aluno do Kids
- *   alcança) e o acompanhamento que a família vê (`GET /institutions/enrollments/:id/follow-up`, o
- *   responsável alcança), e as leituras internas da idade (`POST /auth/internal/profiles/ages`) e
- *   do posto (`POST /members/internal/journey-levels`), HMAC só do `institutions`.
+ * - A escola (E2 do Sistema Zero Escola, 04/12/2026): o bloco da escola, o contrato, as bibliotecas,
+ *   as cobranças e a implantação pela equipe (`/institutions/admin/institutions/:id/school`,
+ *   `…/contracts*`, `…/charges/*` e `…/steps/*`: leitura da equipe, escrita só admin, com trilha) e
+ *   o espaço da escola (`/institutions/space/:institutionId/school*`: JWT de conta ativa, sem papel
+ *   na borda; o serviço confere o vínculo de escola do `x-auth-institutions`, o convite aceito no
+ *   banco e, nas escritas, o vínculo de novo no auth).
+ * - Os alunos, a planilha e a matrícula na turma (E3, 04/12/2026), no mesmo espaço da escola e com
+ *   a mesma regra: a planilha da secretaria (`…/school/imports*`: o corpo leva o CSV, até 512 KB, e
+ *   salvar grava até 500 alunos numa transação, por isso o prazo maior), os alunos
+ *   (`…/school/students`), a matrícula (`…/school/enrollments/:enrollmentId/activate|end|move`) e a
+ *   planilha das turmas do ano para baixar (`…/school/years/:yearId/export`, CSV). Só a gestão e a
+ *   coordenação (o serviço confere). O Kids não alcança: `/institutions/space/*` fica fechado.
+ * - A atividade da escola, o resultado, os recados e a aula em sala (E4, 04/12/2026), no mesmo
+ *   espaço e com a mesma regra (a professora da turma, a gestão e a coordenação; o serviço confere):
+ *   `…/school/activities*`, `…/school/classes/:classId/session` e `…/school/sessions/:sessionId*`.
+ *   Criar, mudar e atribuir leem o conteúdo no members (o prazo maior); o resultado lê as evidências
+ *   ou as tentativas. A rota interna da regra do Zappy (`POST /institutions/internal/class-sessions/status`)
+ *   é só do consumidor HMAC `members`, com o token interno do serviço. A família lê os recados
+ *   (`GET /institutions/family/children/:profileId/school-messages`, JWT de conta ativa; o serviço
+ *   confere no auth que o perfil é da conta). As leituras do members para a atividade
+ *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
+ *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
+ *   sempre negado.
+ * - A equipe da escola pelo app Escola (A2, 05/12/2026), no mesmo espaço e com a mesma regra:
+ *   `…/school/people` (gestão e coordenação) e `…/school/invitations*` (convidar, reenviar e tirar,
+ *   só a gestão; o serviço confere).
+ * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
+ *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
+ *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
+ *   (`/institutions/school-student/*`: JWT da sessão do crachá, a única sessão Kids que o
+ *   `kidsMayAccess` deixa chegar aqui, e só a estas); o tablet no Auth (`/auth/school/device*`,
+ *   `/badge`, `/enter`, `/session/renew|exit`: públicas com o Bearer e o token do aparelho
+ *   repassados, o Auth confere e limita 10 crachás errados por tablet); o resgate do bilhete pelo
+ *   Família (`/auth/school/tickets/check|redeem`: o Bearer repassado, o Auth confere a sessão
+ *   regular e limita por conta); e as internas do Auth (`/auth/internal/school/*`, HMAC só do
+ *   `institutions`, o token interno do auth).
  */
 export function institutionsGateway(opts: {
   url: string
@@ -101,8 +134,8 @@ export function institutionsGateway(opts: {
   /** O mesmo transform das outras rotas internas do auth (`authInternalTransforms`). */
   authTransforms?: Route['transforms']
   /**
-   * Lotes 16 e 18: o token interno do members (`membersInternalTransforms` da config real), nas
-   * rotas internas dos pagantes, dos conjuntos e das evidências.
+   * Lote 18: o token interno do members (`membersInternalTransforms` da config real), nas rotas
+   * internas dos conjuntos e das evidências.
    */
   membersTransforms?: Route['transforms']
   /** Lote 17: o token interno do hub (`hubInternalTransforms` da config real). */
@@ -141,8 +174,8 @@ export function institutionsGateway(opts: {
     maxBodyBytes: 4 * 1024,
     rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
-  // A família na inscrição pelo código (lote 14): qualquer conta ativa (o serviço recusa a sessão de
-  // perfil, o aluno do Kids, o computador e, nas escritas, o suporte).
+  // A família na inscrição (lote 14): qualquer conta ativa (o serviço recusa a sessão de perfil, o
+  // aluno do Kids, o computador e, nas escritas, o suporte).
   const familia = {
     service: 'institutions',
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
@@ -158,15 +191,8 @@ export function institutionsGateway(opts: {
     timeoutMs: 15_000,
     rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
-  // O funil (SSR da página do código e o mini checkout): HMAC só do consumidor `funnel`.
-  const doFunil = {
-    service: 'institutions',
-    auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
-    transforms: opts.transforms,
-    maxBodyBytes: 4 * 1024,
-  } satisfies Partial<Route>
-  // O espaço da instituição (lote 16): qualquer conta ativa chega; o serviço confere o vínculo de
-  // gestão ou coordenação do cabeçalho e, nas escritas, de novo no auth (por isso o prazo maior).
+  // O espaço da instituição: qualquer conta ativa chega; o serviço confere o vínculo do cabeçalho
+  // e, nas escritas, de novo no auth (por isso o prazo maior).
   const espaco = {
     service: 'institutions',
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
@@ -192,7 +218,7 @@ export function institutionsGateway(opts: {
     audit: {},
     rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
-  // As leituras internas do members para a tarefa e o plano (lote 18): só o consumidor
+  // As leituras internas do members para a tarefa (lote 18): só o consumidor
   // `institutions`, com o token interno do members. O teto é o disjuntor do agregado (o serviço é
   // um principal só).
   const leituraDoMembers = {
@@ -206,11 +232,40 @@ export function institutionsGateway(opts: {
     transforms: opts.membersTransforms ?? [],
     rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
+  // E5: as internas do acesso da escola no Auth (só o consumidor `institutions`).
+  const acessoNoAuth = {
+    ...vinculoNoAuth,
+    rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // E5: o tablet da escola no Auth. Público com o Bearer e o token do aparelho repassados: o Auth
+  // confere tudo. A sala inteira usa a mesma internet, então o teto por IP é alto (o limite que vale
+  // é o do Auth: 10 crachás errados a cada 10 minutos em cada tablet).
+  const tabletNoAuth = {
+    service: 'auth',
+    auth: 'public',
+    upstreamAuth: 'passthrough',
+    // Sem token interno: as rotas do tablet e do bilhete conferem a credencial no próprio Auth.
+    transforms: [],
+    maxBodyBytes: 4 * 1024,
+    rateLimit: { max: 600, windowMs: 60_000, by: 'ip' },
+  } satisfies Partial<Route>
+  // E5: o aluno no tablet da escola, pela sessão do crachá (o serviço lê a escola da claim).
+  const alunoDoTablet = {
+    service: 'institutions',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms: opts.transforms,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
   const vinculos = '/auth/internal/institution-links'
   const inscricoes = '/institutions/enrollments'
   const espacoBase = '/institutions/space/:institutionId'
+  // E1 (04/12/2026): saíram o código da instituição, a inscrição pelo código e as rotas do funil,
+  // o plano de cortesia (equipe, espaço e o aceite da família), a contagem dos pagantes, a área de
+  // clínica e parceira (o espaço, as crianças, a ficha, os profissionais, os convites pelo espaço,
+  // quem atende, tirar do espaço, o cartão do plano e o acompanhamento) e as idades e os postos.
   return {
     service: {
       name: 'institutions',
@@ -231,12 +286,6 @@ export function institutionsGateway(opts: {
         id: 'institutions-admin-update',
         methods: ['PATCH'],
         pathPattern: `${base}/:id`,
-      },
-      {
-        ...escritaDaEquipe,
-        id: 'institutions-admin-codes-create',
-        methods: ['POST'],
-        pathPattern: `${base}/:id/codes`,
       },
       {
         ...registroDaEquipe,
@@ -311,47 +360,12 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${vinculos}/check`,
       },
-      // ── A inscrição pelo código (lote 14) ──────────────────────────────────────────────────
-      // A consulta do código: pública (a família abre o link sem sessão), POST com o código no
-      // corpo, limite por IP. Nunca devolve ids nem pessoas.
-      {
-        id: 'institutions-code-lookup',
-        methods: ['POST'],
-        pathPattern: '/institutions/codes/lookup',
-        service: 'institutions',
-        auth: 'public',
-        transforms: opts.transforms,
-        maxBodyBytes: 4 * 1024,
-        rateLimit: { max: 20, windowMs: 60_000, by: 'ip' },
-      },
-      // A mesma consulta para o SSR do funil: o limite por visitante é o do funil; aqui só o
-      // disjuntor do agregado.
-      {
-        ...doFunil,
-        id: 'institutions-internal-code-lookup',
-        methods: ['POST'],
-        pathPattern: '/institutions/internal/codes/lookup',
-        rateLimit: { max: 3000, windowMs: 60_000, by: 'principal' },
-      },
-      // A família. ⚠️ O literal `options` (GET) vem antes de `/:id` (GET) no registro.
-      {
-        ...familia,
-        id: 'institutions-enrollment-options',
-        methods: ['GET'],
-        pathPattern: `${inscricoes}/options`,
-      },
+      // ── A inscrição que existe (lote 14) ────────────────────────────────────────────────────
       {
         ...familia,
         id: 'institutions-enrollment-list',
         methods: ['GET'],
         pathPattern: inscricoes,
-      },
-      {
-        ...escritaDaFamilia,
-        id: 'institutions-enrollment-create',
-        methods: ['POST'],
-        pathPattern: inscricoes,
-        maxBodyBytes: 8 * 1024,
       },
       {
         ...familia,
@@ -372,135 +386,13 @@ export function institutionsGateway(opts: {
         pathPattern: `${inscricoes}/:id/end`,
         rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
       },
-      // O funil confere antes de cobrar e confirma depois do plano (a confirmação pode criar o
-      // perfil e o vínculo no auth: prazo maior).
-      {
-        ...doFunil,
-        id: 'institutions-internal-enrollment-check',
-        methods: ['POST'],
-        pathPattern: '/institutions/internal/enrollments/check',
-        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
-      },
-      {
-        ...doFunil,
-        id: 'institutions-internal-enrollment-confirm',
-        methods: ['POST'],
-        pathPattern: '/institutions/internal/enrollments/confirm',
-        timeoutMs: 20_000,
-        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
-      },
-      // Lote 15: o preço do código da conta (tela Planos e a cobrança pela origem `family-plan`).
-      // O funil lê a cada `plan-options` e confere de novo antes de cobrar: o teto é o disjuntor do
-      // agregado (o funil é um principal só).
-      {
-        ...doFunil,
-        id: 'institutions-internal-code-plan-eligibility',
-        methods: ['POST'],
-        pathPattern: '/institutions/internal/families/code-plan-eligibility',
-        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
-      },
-      // Os perfis no auth (lote 14): criar o da criança inscrita (dentro do teto do plano) e
-      // conferir o dono. Só o consumidor `institutions`, com o token interno do auth.
-      {
-        ...vinculoNoAuth,
-        id: 'auth-internal-profiles-create',
-        methods: ['POST'],
-        pathPattern: '/auth/internal/profiles',
-      },
+      // O dono do perfil no auth (lote 14): a família escolhe a criança da conta. Só o consumidor
+      // `institutions`, com o token interno do auth.
       {
         ...vinculoNoAuth,
         id: 'auth-internal-profiles-ownership',
         methods: ['POST'],
         pathPattern: '/auth/internal/profiles/ownership',
-        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
-      },
-      // ── O plano de cortesia (lote 16) ──────────────────────────────────────────────────────
-      // A equipe: o bloco da página da instituição no Admin.
-      {
-        ...leituraDaEquipe,
-        id: 'institutions-admin-courtesy-get',
-        methods: ['GET'],
-        pathPattern: `${base}/:id/courtesy`,
-      },
-      {
-        ...escritaDaEquipe,
-        id: 'institutions-admin-courtesy-indicate',
-        methods: ['POST'],
-        pathPattern: `${base}/:id/courtesies`,
-        // A indicação manda o e-mail pela borda antes de responder.
-        timeoutMs: 15_000,
-      },
-      {
-        ...escritaDaEquipe,
-        id: 'institutions-admin-courtesy-cancel',
-        methods: ['POST'],
-        pathPattern: `${base}/:id/courtesies/:courtesyId/cancel`,
-      },
-      {
-        ...escritaDaEquipe,
-        id: 'institutions-admin-courtesy-stop',
-        methods: ['POST'],
-        pathPattern: `${base}/:id/courtesies/:courtesyId/stop`,
-      },
-      {
-        ...escritaDaEquipe,
-        id: 'institutions-admin-courtesy-recount',
-        methods: ['POST'],
-        pathPattern: `${base}/:id/courtesy/recount`,
-        // "Contar de novo agora" pergunta ao members em páginas de 500 contas.
-        timeoutMs: 30_000,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      // O espaço da instituição (a E6 do lote 19 desenha a tela sobre estas rotas).
-      {
-        ...espaco,
-        id: 'institutions-space-courtesy-get',
-        methods: ['GET'],
-        pathPattern: `${espacoBase}/courtesy`,
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-courtesy-indicate',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/courtesies`,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-courtesy-cancel',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/courtesies/:courtesyId/cancel`,
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-courtesy-stop',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/courtesies/:courtesyId/stop`,
-      },
-      // O aceite da família: libera o mês no members, cria o perfil e grava o vínculo no auth.
-      {
-        ...escritaDaFamilia,
-        id: 'institutions-enrollment-courtesy',
-        methods: ['POST'],
-        pathPattern: `${inscricoes}/:id/courtesy`,
-        timeoutMs: 25_000,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      // A contagem das famílias pagantes pelo código: HMAC só do consumidor `institutions`, com o
-      // token interno do members. A lista de até 500 contas cabe em 32 KB.
-      {
-        id: 'members-internal-code-plan-payers',
-        methods: ['POST'],
-        pathPattern: '/members/internal/families/code-plan-payers',
-        service: 'members',
-        auth: {
-          required: true,
-          mode: 'any',
-          strategies: ['hmac'],
-          allowedConsumers: ['institutions'],
-        },
-        transforms: opts.membersTransforms ?? [],
-        maxBodyBytes: 32 * 1024,
         rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
       // ── O mural de cada instituição (lote 17) ──────────────────────────────────────────────
@@ -577,8 +469,8 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: '/hub/institution/:institutionId/comments/:id/hide',
       },
-      // ── A tarefa e o plano combinado (lote 18) ─────────────────────────────────────────────
-      // O espaço: quem passa a tarefa ou combina o plano (o vínculo vem do cabeçalho). ⚠️ O literal
+      // ── A tarefa (lote 18) ──────────────────────────────────────────────────────────────────
+      // O espaço: quem passa a tarefa (o vínculo vem do cabeçalho). ⚠️ O literal
       // `options` (GET) vence o `:assignmentId` (GET) no registro. As opções e o detalhe chamam o
       // members (os conjuntos e as evidências), por isso o prazo maior.
       {
@@ -635,12 +527,655 @@ export function institutionsGateway(opts: {
         pathPattern: `${espacoBase}/assignments/:assignmentId/end`,
         timeoutMs: 20_000,
       },
-      // A equipe: o bloco "Tarefas e planos" da página da instituição (sem nomes nem fatos).
+      // A equipe: o bloco "Tarefas" da página da instituição (sem nomes nem fatos).
       {
         ...leituraDaEquipe,
         id: 'institutions-admin-assignments-get',
         methods: ['GET'],
         pathPattern: `${base}/:id/assignments`,
+      },
+      // ── A escola (E2 do Sistema Zero Escola) ────────────────────────────────────────────────
+      // A equipe: o bloco da escola (leitura da equipe); o contrato, as bibliotecas, as cobranças
+      // (o texto do Pix e a chave do arquivo da nota gravados à mão) e a implantação, só o admin,
+      // com trilha. O nome da unidade muda pelo `PATCH ${base}/:id` de sempre.
+      {
+        ...leituraDaEquipe,
+        id: 'institutions-admin-school-get',
+        methods: ['GET'],
+        pathPattern: `${base}/:id/school`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/contracts/:contractId`,
+      },
+      // Descartar o rascunho (apaga o contrato com as bibliotecas e os passos); o que já entrou em
+      // vigor não se descarta, se encerra.
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-discard',
+        methods: ['DELETE'],
+        pathPattern: `${base}/:id/contracts/:contractId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-activate',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/activate`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-notice',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/notice`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-end',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/end`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-modules',
+        methods: ['PUT'],
+        pathPattern: `${base}/:id/contracts/:contractId/modules`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/charges`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/charges/:chargeId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-paid',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/charges/:chargeId/paid`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-cancel',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/charges/:chargeId/cancel`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/steps`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/steps/:stepId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-delete',
+        methods: ['DELETE'],
+        pathPattern: `${base}/:id/steps/:stepId`,
+      },
+      // O espaço da escola: quem trabalha nela (o vínculo vem do cabeçalho; o papel e o convite
+      // aceito, o serviço confere). As escritas conferem o vínculo no auth (o prazo maior).
+      {
+        ...espaco,
+        id: 'institutions-space-school-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-contract',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/contract`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-charges',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/charges`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-implantation',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/implantation`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-years-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/years`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-year-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/years`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-year-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/years/:yearId`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-classes-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/classes/:classId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/close`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-teacher-add',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/classes/:classId/teachers/:userId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-teacher-remove',
+        methods: ['DELETE'],
+        pathPattern: `${espacoBase}/school/classes/:classId/teachers/:userId`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-my-classes',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/my-classes`,
+      },
+      // ── O relatório da turma no app Escola (A2, G12) ──────────────────────────────────────────
+      // As referências da BNCC das aulas atribuídas (até 60 uuids no corpo). Qualquer conta ativa
+      // chega; o Members só responde à sessão do app Escola com vínculo de equipe com uma escola
+      // (`x-auth-app` e `x-auth-institutions`, que só a borda injeta). Só leitura, sem trilha.
+      {
+        id: 'members-school-curriculum-refs',
+        methods: ['POST'],
+        pathPattern: '/members/school/curriculum-refs',
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        transforms: opts.membersTransforms ?? [],
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      // ── A equipe da escola pelo app Escola (A2, G6) ─────────────────────────────────────────
+      // A gestão e a coordenação leem; só a gestão convida, reenvia e tira (o serviço confere). O
+      // convite manda o e-mail do Messaging depois de gravar (o prazo da escrita do espaço basta).
+      {
+        ...espaco,
+        id: 'institutions-space-school-people',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/people`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-resend',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/resend`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/revoke`,
+      },
+      // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
+      // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
+      // lê a escola inteira para decidir cada linha.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports`,
+        maxBodyBytes: 512 * 1024,
+        timeoutMs: 20_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-import-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/imports/:batchId`,
+      },
+      // Salvar grava até 500 cadastros e matrículas numa transação, com a trava das vagas.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-apply',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports/:batchId/apply`,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-discard',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports/:batchId/discard`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-students-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/students`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-activate',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/activate`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-end',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/end`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-move',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/move`,
+      },
+      // A planilha das turmas do ano (CSV para baixar): leitura, como as outras do espaço.
+      {
+        ...espaco,
+        id: 'institutions-space-school-year-export',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/years/:yearId/export`,
+      },
+      // ── A atividade da escola, os recados e a aula em sala (E4) ──────────────────────────────
+      // Criar, mudar e atribuir conferem o vínculo no auth e leem o conteúdo no members antes de
+      // gravar: 20 s. O corpo leva a instrução (até 2.000 caracteres) e até 40 alunos: 16 KB.
+      {
+        ...espaco,
+        id: 'institutions-space-school-activities-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities`,
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 20_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/activities/:activityId`,
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-open',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/open`,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/close`,
+      },
+      // "Enviar para quem entrou depois": até 40 alunos (uuids).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-students',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/students`,
+        maxBodyBytes: 8 * 1024,
+      },
+      // O resultado lê as evidências ou as tentativas no members (uma leitura por página).
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-results',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/results`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-thread',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId`,
+      },
+      // O recado (até 2.000 caracteres): a professora responde mais de um por minuto na aula.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-message',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/messages`,
+        maxBodyBytes: 16 * 1024,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-thread-read',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/read`,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-session-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/session`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-session-open',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/session`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-session-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/sessions/:sessionId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-session-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/sessions/:sessionId/close`,
+      },
+      // ── As telas do professor no app Escola (A3) ──────────────────────────────────────────────
+      // Os alunos da turma para quem dá aula nela (P2 e P5): o serviço confere a turma da pessoa.
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-students',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/students`,
+      },
+      // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
+      // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
+      {
+        ...espaco,
+        id: 'institutions-space-school-attention',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/attention`,
+        timeoutMs: 15_000,
+      },
+      // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
+      // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
+      // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
+      // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
+      ...(
+        [
+          ['members-school-journey', 'GET', '/members/school/journey'],
+          ['members-school-lessons', 'POST', '/members/school/lessons'],
+          ['members-school-library', 'GET', '/members/school/library'],
+          ['members-school-formation', 'GET', '/members/school/formation'],
+        ] as const
+      ).map(
+        ([id, method, pathPattern]): Route => ({
+          id,
+          methods: [method],
+          pathPattern,
+          service: 'members',
+          auth: { required: true, mode: 'any', strategies: ['jwt'] },
+          authorize: { statuses: ['active'] },
+          transforms: opts.membersTransforms ?? [],
+          ...(method === 'POST' ? { maxBodyBytes: 4 * 1024 } : {}),
+          timeoutMs: 15_000,
+          rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+        }),
+      ),
+      // A regra do Zappy (E6): o members pergunta se há aula em sala aberta na turma. HMAC só do
+      // consumidor `members`, com o token interno do serviço; o teto é o disjuntor do agregado.
+      {
+        id: 'institutions-internal-class-session-status',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/class-sessions/status',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // Lote K: o Members confirma quem recebeu a atividade da biblioteca antes de gravar a tentativa
+      // da escola no tablet (a matrícula ativa, o `recipientId` e a revisão presa). Só o HMAC do
+      // members, com o token interno do serviço.
+      {
+        id: 'institutions-internal-school-student-recipient',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/school-student/recipient',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // ── O aluno da escola, o bilhete, o tablet e o crachá (E5) ────────────────────────────────
+      // Bilhetes e crachás da turma: até 40 alunos (uuids); o serviço confere o vínculo, pede ao Auth
+      // os perfis que faltam e a emissão. Os códigos voltam só nesta resposta.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-tickets',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/tickets`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-badges',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/badges`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-devices-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/devices`,
+        timeoutMs: 10_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-device-code',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/devices/codes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-device-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/devices/:deviceId/revoke`,
+      },
+      // O aluno no tablet: a lista "Da escola", abrir, os recados e mandar um recado.
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activities',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/activities',
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-open',
+        methods: ['POST'],
+        pathPattern: '/institutions/school-student/activities/:activityId/open',
+        maxBodyBytes: 1024,
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-thread',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/activities/:activityId/thread',
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-message',
+        methods: ['POST'],
+        pathPattern: '/institutions/school-student/activities/:activityId/messages',
+        maxBodyBytes: 16 * 1024,
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      // O tablet no Auth: preparar (poucas por IP: o código é de uso único), reconhecer, desligar, o
+      // "É você?", entrar, renovar a sessão parada e sair.
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device-register',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device/register',
+        rateLimit: { max: 20, windowMs: 60_000, by: 'ip' },
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device-disconnect',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device/disconnect',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'ip' },
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-badge',
+        methods: ['POST'],
+        pathPattern: '/auth/school/badge',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-enter',
+        methods: ['POST'],
+        pathPattern: '/auth/school/enter',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-session-renew',
+        methods: ['POST'],
+        pathPattern: '/auth/school/session/renew',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-session-exit',
+        methods: ['POST'],
+        pathPattern: '/auth/school/session/exit',
+      },
+      // O bilhete no Família: conferir e resgatar (o Auth confere a sessão regular e limita por conta).
+      ...(['check', 'redeem'] as const).map((step) => ({
+        ...tabletNoAuth,
+        id: `auth-school-tickets-${step}`,
+        methods: ['POST' as const],
+        pathPattern: `/auth/school/tickets/${step}`,
+        rateLimit: { max: 30, windowMs: 60_000, by: 'ip' as const },
+      })),
+      // As internas do Auth: o perfil pela matrícula, o perfil de agora, os bilhetes e os crachás (até
+      // 40 alunos), o fim do acesso, o código do tablet, a lista e o desligar dos tablets.
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-profiles',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/profiles',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-profiles-resolve',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/profiles/resolve',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-tickets',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/tickets',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-badges',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/badges',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-learners-revoke',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/learners/revoke',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-device-codes',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/device-codes',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-devices-list',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/devices/list',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-devices-revoke',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/devices/revoke',
+      },
+      // A família lê os recados da escola do filho (o serviço confere no auth que o perfil é da conta).
+      {
+        ...familia,
+        id: 'institutions-family-school-messages',
+        methods: ['GET'],
+        pathPattern: '/institutions/family/children/:profileId/school-messages',
       },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de
@@ -667,115 +1202,28 @@ export function institutionsGateway(opts: {
         timeoutMs: 10_000,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
-      // ── A área da instituição (lote 19) ───────────────────────────────────────────────────
-      // As leituras: a lista das áreas (o GET exato), o espaço, o Início da coordenação, as
-      // crianças, a ficha e os profissionais. O início, as crianças e a ficha chamam o auth (as
-      // idades) e o members (o posto e as evidências): 15 s.
+      // E4: o conteúdo da atividade da escola (a aula da Jornada lê as estruturas do curso para a
+      // revisão publicada) e as tentativas de até 60 perfis.
       {
-        ...espaco,
-        id: 'institutions-space-list',
-        methods: ['GET'],
-        pathPattern: '/institutions/space',
-      },
-      {
-        ...espaco,
-        id: 'institutions-space-get',
-        methods: ['GET'],
-        pathPattern: espacoBase,
-      },
-      {
-        ...espaco,
-        id: 'institutions-space-overview',
-        methods: ['GET'],
-        pathPattern: `${espacoBase}/overview`,
-        timeoutMs: 15_000,
-      },
-      {
-        ...espaco,
-        id: 'institutions-space-children',
-        methods: ['GET'],
-        pathPattern: `${espacoBase}/children`,
-        timeoutMs: 15_000,
-      },
-      {
-        ...espaco,
-        id: 'institutions-space-child-get',
-        methods: ['GET'],
-        pathPattern: `${espacoBase}/children/:profileId`,
-        timeoutMs: 15_000,
-      },
-      {
-        ...espaco,
-        id: 'institutions-space-professionals',
-        methods: ['GET'],
-        pathPattern: `${espacoBase}/professionals`,
-      },
-      // As escritas da coordenação (o vínculo de novo no auth antes de gravar; convidar e reenviar
-      // mandam o e-mail).
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-invitations-create',
+        ...leituraDoMembers,
+        id: 'members-internal-school-content-resolve',
         methods: ['POST'],
-        pathPattern: `${espacoBase}/invitations`,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-invitations-resend',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/invitations/:invitationId/resend`,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-invitations-revoke',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/invitations/:invitationId/revoke`,
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-enrollment-professional',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/enrollments/:enrollmentId/professional`,
-      },
-      {
-        ...escritaDoEspaco,
-        id: 'institutions-space-enrollment-end',
-        methods: ['POST'],
-        pathPattern: `${espacoBase}/enrollments/:enrollmentId/end`,
-        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
-      },
-      // O cartão do plano no Início da criança (a sessão de perfil; o aluno do Kids alcança) e o
-      // acompanhamento que a família vê (o responsável alcança). As duas leem as evidências.
-      {
-        ...familia,
-        id: 'institutions-child-plans',
-        methods: ['GET'],
-        pathPattern: '/institutions/me/plans',
+        pathPattern: '/members/internal/school-content/resolve',
+        maxBodyBytes: 4 * 1024,
         timeoutMs: 10_000,
-      },
-      {
-        ...familia,
-        id: 'institutions-enrollment-follow-up',
-        methods: ['GET'],
-        pathPattern: `${inscricoes}/:id/follow-up`,
-        timeoutMs: 10_000,
-      },
-      // As leituras internas da idade (auth) e do posto (members): HMAC só do `institutions`.
-      {
-        ...vinculoNoAuth,
-        id: 'auth-internal-profiles-ages',
-        methods: ['POST'],
-        pathPattern: '/auth/internal/profiles/ages',
-        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
       {
         ...leituraDoMembers,
-        id: 'members-internal-journey-levels',
+        id: 'members-internal-school-content-attempts',
         methods: ['POST'],
-        pathPattern: '/members/internal/journey-levels',
-        maxBodyBytes: 4 * 1024,
+        pathPattern: '/members/internal/school-content/attempts',
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 10_000,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // E6: as vagas e as licenças no Members (HMAC do `institutions`) e a aula da Jornada no
+      // tablet da escola (sessão do crachá). Só existem com o serviço das escolas.
+      ...schoolLicensesGatewayRoutes(opts.membersTransforms ?? []),
     ],
   }
 }

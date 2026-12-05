@@ -1,7 +1,9 @@
+import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
 import {
   type LearningCourseDeliveryActor,
   LearningCourseDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
+import type { SessionApp } from '@sistemazero/core/security'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
@@ -19,10 +21,32 @@ function actorOf(user: SessionUser): LearningCourseDeliveryActor | null {
   })
   return parsed.success && !user.activeProfile ? parsed.data : null
 }
+/**
+ * Revisão da A4: o app e os vínculos (claim `inst`) do token verificado. O registro do download de
+ * material é S2S, sem os cabeçalhos da sessão; o Members usa isto para decidir onde o curso vale (a
+ * trilha do Escola, o canônico da Jornada no Família), como nos caminhos com a sessão. Sem o app
+ * (o desktop de marketing), nada: vale a régua de antes.
+ */
+export interface LearningCourseDeliveryContext {
+  app: SessionApp
+  institutions: InstitutionLinkClaim[]
+}
+
+export function learningCourseDeliveryContext(
+  user: SessionUser,
+): LearningCourseDeliveryContext | undefined {
+  return user.app ? { app: user.app, institutions: [...(user.institutions ?? [])] } : undefined
+}
+
 type Denied = { state: 'denied'; status: number; code: string; message: string }
 export type LearningCourseDeliverySession =
   | Denied
-  | { state: 'resolved'; user: SessionUser; actor: LearningCourseDeliveryActor }
+  | {
+      state: 'resolved'
+      user: SessionUser
+      actor: LearningCourseDeliveryActor
+      context?: LearningCourseDeliveryContext
+    }
 
 /** O download de material aceita curso parental pela sessão própria; nunca promove responsável a aluno infantil. */
 export async function readLearningCourseDeliverySession(
@@ -79,5 +103,6 @@ export async function readLearningCourseDeliverySession(
   }
   if (!actor || Date.parse(actor.sessionExpiresAt) <= Date.now())
     return denied(401, 'UNAUTHORIZED', 'Entre novamente para baixar o material.')
-  return { state: 'resolved', user, actor }
+  const context = learningCourseDeliveryContext(user)
+  return { state: 'resolved', user, actor, ...(context ? { context } : {}) }
 }

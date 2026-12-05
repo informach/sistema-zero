@@ -151,6 +151,18 @@ function buildPreviewControlsRuntime(parentOrigin?: string): string {
     if (!_szReportOrigin || !isFinite(x) || !isFinite(y)) return;
     window.parent.postMessage({ type: 'sz:g2d:group-click', x: x, y: y }, _szReportOrigin);
   };
+  // Jogo de Treino: cada rodada jogada vira um aviso para quem hospeda (o player de atividades
+  // conta "jogou" sem a criança declarar). Só números e booleanos atravessam.
+  window.__szReportRound = function (info) {
+    if (!_szReportOrigin || !info) return;
+    window.parent.postMessage({
+      type: 'sz:round-played',
+      round: Number(info.round) || 0,
+      total: Number(info.total) || 0,
+      correct: info.correct === true,
+      firstTry: info.firstTry === true
+    }, _szReportOrigin);
+  };
   var _szGameReadyReported = false;
   window.__szReportGameReady = function () {
     if (!_szReportOrigin || _szGameReadyReported) return;

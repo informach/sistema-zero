@@ -1,229 +1,9 @@
 {
-  "id": "2a30971a-2733-4899-a9af-e3167c081e25",
+  "id": "f5164259-a384-481c-a17c-1fb951e7c906",
   "prevId": "02e9c604-0905-4a23-8b9a-7ed5e30b471c",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "funil.accepted_purchase_contracts": {
-      "name": "accepted_purchase_contracts",
-      "schema": "funil",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "idempotency_key": {
-          "name": "idempotency_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lead_id": {
-          "name": "lead_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_hash": {
-          "name": "request_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "context_hash": {
-          "name": "context_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "context": {
-          "name": "context",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "captured_at": {
-          "name": "captured_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "payment_id": {
-          "name": "payment_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "subscription_id": {
-          "name": "subscription_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "buyer_account_id": {
-          "name": "buyer_account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "buyer_registered_at": {
-          "name": "buyer_registered_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "buyer_is_new": {
-          "name": "buyer_is_new",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "members_granted_at": {
-          "name": "members_granted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "accepted_purchase_idempotency_uq": {
-          "name": "accepted_purchase_idempotency_uq",
-          "columns": [
-            {
-              "expression": "idempotency_key",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "accepted_purchase_lead_idx": {
-          "name": "accepted_purchase_lead_idx",
-          "columns": [
-            {
-              "expression": "lead_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "accepted_purchase_buyer_idx": {
-          "name": "accepted_purchase_buyer_idx",
-          "columns": [
-            {
-              "expression": "buyer_account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "accepted_purchase_payment_uq": {
-          "name": "accepted_purchase_payment_uq",
-          "columns": [
-            {
-              "expression": "payment_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"funil\".\"accepted_purchase_contracts\".\"payment_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "accepted_purchase_subscription_uq": {
-          "name": "accepted_purchase_subscription_uq",
-          "columns": [
-            {
-              "expression": "subscription_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"funil\".\"accepted_purchase_contracts\".\"subscription_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "accepted_purchase_contracts_lead_id_leads_id_fk": {
-          "name": "accepted_purchase_contracts_lead_id_leads_id_fk",
-          "tableFrom": "accepted_purchase_contracts",
-          "tableTo": "leads",
-          "schemaTo": "funil",
-          "columnsFrom": [
-            "lead_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "accepted_purchase_kind": {
-          "name": "accepted_purchase_kind",
-          "value": "\"funil\".\"accepted_purchase_contracts\".\"kind\" in ('pix','card','boleto','subscription')"
-        },
-        "accepted_purchase_hashes": {
-          "name": "accepted_purchase_hashes",
-          "value": "\"funil\".\"accepted_purchase_contracts\".\"request_hash\" ~ '^[a-f0-9]{64}$' and \"funil\".\"accepted_purchase_contracts\".\"context_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "accepted_purchase_key": {
-          "name": "accepted_purchase_key",
-          "value": "length(\"funil\".\"accepted_purchase_contracts\".\"idempotency_key\") between 1 and 200 and \"funil\".\"accepted_purchase_contracts\".\"idempotency_key\" ~ '^[!-~]+$'"
-        },
-        "accepted_purchase_context": {
-          "name": "accepted_purchase_context",
-          "value": "(jsonb_typeof(\"funil\".\"accepted_purchase_contracts\".\"context\")='object' and \"funil\".\"accepted_purchase_contracts\".\"context\"->'offerSnapshot'->'version'='2'::jsonb and octet_length(\"funil\".\"accepted_purchase_contracts\".\"context\"::text)<=98304) is true"
-        },
-        "accepted_purchase_source": {
-          "name": "accepted_purchase_source",
-          "value": "(\"funil\".\"accepted_purchase_contracts\".\"payment_id\" is null or length(\"funil\".\"accepted_purchase_contracts\".\"payment_id\") between 1 and 100) and (\"funil\".\"accepted_purchase_contracts\".\"subscription_id\" is null or (\"funil\".\"accepted_purchase_contracts\".\"kind\"='subscription' and length(\"funil\".\"accepted_purchase_contracts\".\"subscription_id\") between 1 and 100))"
-        },
-        "accepted_purchase_time": {
-          "name": "accepted_purchase_time",
-          "value": "isfinite(\"funil\".\"accepted_purchase_contracts\".\"captured_at\")"
-        },
-        "accepted_purchase_buyer": {
-          "name": "accepted_purchase_buyer",
-          "value": "(\n      (\"funil\".\"accepted_purchase_contracts\".\"buyer_account_id\" is null and \"funil\".\"accepted_purchase_contracts\".\"buyer_registered_at\" is null and \"funil\".\"accepted_purchase_contracts\".\"buyer_is_new\" is null and \"funil\".\"accepted_purchase_contracts\".\"members_granted_at\" is null)\n      or (\"funil\".\"accepted_purchase_contracts\".\"buyer_account_id\" is not null and \"funil\".\"accepted_purchase_contracts\".\"buyer_registered_at\" is not null and isfinite(\"funil\".\"accepted_purchase_contracts\".\"buyer_registered_at\")\n        and \"funil\".\"accepted_purchase_contracts\".\"buyer_is_new\" is not null and \"funil\".\"accepted_purchase_contracts\".\"payment_id\" is not null\n        and (\"funil\".\"accepted_purchase_contracts\".\"members_granted_at\" is null or isfinite(\"funil\".\"accepted_purchase_contracts\".\"members_granted_at\")))\n    ) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "funil.analytics_events": {
       "name": "analytics_events",
       "schema": "funil",
@@ -885,6 +665,63 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "funil.annual_renewal_notices": {
+      "name": "annual_renewal_notices",
+      "schema": "funil",
+      "columns": {
+        "order_id": {
+          "name": "order_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "component_id": {
+          "name": "component_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notice_days": {
+          "name": "notice_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period_ends_at": {
+          "name": "period_ends_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sent_at": {
+          "name": "sent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "annual_renewal_notices_pk": {
+          "name": "annual_renewal_notices_pk",
+          "columns": [
+            "order_id",
+            "component_id",
+            "notice_days"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "annual_renewal_notices_days_check": {
+          "name": "annual_renewal_notices_days_check",
+          "value": "\"funil\".\"annual_renewal_notices\".\"notice_days\" in (30, 7)"
+        }
+      },
       "isRLSEnabled": false
     },
     "funil.component_acceptances": {
@@ -1556,12 +1393,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "purchase_contract_id": {
-          "name": "purchase_contract_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -1576,21 +1407,6 @@
           "columns": [
             {
               "expression": "lead_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "lead_payments_purchase_contract_idx": {
-          "name": "lead_payments_purchase_contract_idx",
-          "columns": [
-            {
-              "expression": "purchase_contract_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1615,20 +1431,6 @@
             "id"
           ],
           "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "lead_payments_purchase_contract_id_accepted_purchase_contracts_id_fk": {
-          "name": "lead_payments_purchase_contract_id_accepted_purchase_contracts_id_fk",
-          "tableFrom": "lead_payments",
-          "tableTo": "accepted_purchase_contracts",
-          "schemaTo": "funil",
-          "columnsFrom": [
-            "purchase_contract_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
           "onUpdate": "no action"
         }
       },

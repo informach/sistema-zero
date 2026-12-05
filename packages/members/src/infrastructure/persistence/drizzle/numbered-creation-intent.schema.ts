@@ -14,6 +14,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 /** Aceite privado de bytes numerados; nenhum SID/JWT, lease de worker ou documento completo. */
 export const numberedCreationIntents = pgSchema('members').table(
@@ -21,7 +22,8 @@ export const numberedCreationIntents = pgSchema('members').table(
   {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -55,11 +57,11 @@ export const numberedCreationIntents = pgSchema('members').table(
     ),
     foreignKey({
       name: 'numbered_creation_intents_generation_fk',
-      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt],
+      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.creatorAccountSnapshotId,
+        creationSubjectGenerations.storageOriginKey,
         creationSubjectGenerations.authCreatedAt,
       ],
     }),

@@ -3,6 +3,7 @@ import { and, eq, sql } from 'drizzle-orm'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { SaveLearningSectionProgress } from '../../../domain/ports/learning-section-progress-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import type { LessonFactOwner } from './learning-subject-coordinates'
 import {
@@ -15,7 +16,7 @@ import {
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Coordinates = {
   userId: string
-  accountId: string
+  accountId: string | null
   subjectKind: LessonFactOwner['subjectKind']
 }
 
@@ -32,7 +33,7 @@ export async function readSectionProgress(
       and(
         eq(lessonSectionProgress.subjectKind, owner.subjectKind),
         eq(lessonSectionProgress.userId, owner.userId),
-        eq(lessonSectionProgress.accountId, owner.accountId),
+        creatorAccountMatches(lessonSectionProgress.accountId, owner.accountId),
         eq(lessonSectionProgress.lessonId, lessonId),
       ),
     )
@@ -79,6 +80,7 @@ export async function writeSectionProgress(
       })
       .onConflictDoUpdate({
         target: [
+          lessonSectionProgress.subjectKind,
           lessonSectionProgress.userId,
           lessonSectionProgress.lessonId,
           lessonSectionProgress.sectionId,
@@ -97,7 +99,7 @@ export async function writeSectionProgress(
                 : sql`case when ${lessonSectionProgress.revision} = ${r.revision} then ${lessonSectionProgress.objectiveResults} else null end`,
         },
         setWhere: and(
-          eq(lessonSectionProgress.accountId, owner.accountId),
+          creatorAccountMatches(lessonSectionProgress.accountId, owner.accountId),
           sql`${lessonSectionProgress.completedAt} is null`,
         ),
       })
@@ -112,7 +114,7 @@ export async function writeSectionProgress(
           and(
             eq(lessonSectionProgress.subjectKind, owner.subjectKind),
             eq(lessonSectionProgress.userId, owner.userId),
-            eq(lessonSectionProgress.accountId, owner.accountId),
+            creatorAccountMatches(lessonSectionProgress.accountId, owner.accountId),
             eq(lessonSectionProgress.lessonId, lessonId),
             eq(lessonSectionProgress.sectionId, r.sectionId),
             eq(lessonSectionProgress.revision, r.revision),

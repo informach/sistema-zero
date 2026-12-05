@@ -23,6 +23,7 @@ const plan = {
   game: true,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 }
 const coverage = {
   asOf: '2026-12-01T11:59:00.000Z',

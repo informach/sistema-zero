@@ -19,7 +19,7 @@ export class SetAvatarPhotoService {
 
   async execute(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     photoUrl: string,
   ): Promise<{ photoUrl: string }> {

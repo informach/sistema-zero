@@ -40,6 +40,7 @@ import {
 import type { BlockDefinition } from './blocks/types'
 import { type SocketShadow, socketInputsFor } from './blocks/valueSockets'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
+import { offeredExtensionAreaFrames } from './extensionAreas'
 import { paletteEntryFor } from './paletteEntries'
 import {
   isEventProgrammingDefinition,
@@ -728,11 +729,25 @@ export function buildCoreToolbox(
     const node = c as { kind?: string; contents?: readonly unknown[]; custom?: string }
     return node.kind === 'category' && (node.custom !== undefined || offersAnyBlock(node.contents))
   })
-  if (offeredAreas.size === 0 && paletteHasBlocks) offeredAreas.add('start')
+  // Áreas de extensão (Jogo de Treino): entram quando a paleta oferece um bloco da extensão. Um
+  // jogo feito só com elas não precisa do piso ⚙️ Ao iniciar.
+  const offeredTypes = new Set<string>()
+  const collectTypes = (entries: readonly unknown[]): void => {
+    for (const entry of entries) {
+      const node = entry as { kind?: string; type?: string; contents?: readonly unknown[] }
+      if (node.kind === 'block' && node.type) offeredTypes.add(node.type)
+      else if (node.contents) collectTypes(node.contents)
+    }
+  }
+  collectTypes(contents)
+  const extensionFrames = offeredExtensionAreaFrames(offeredTypes)
+  if (offeredAreas.size === 0 && paletteHasBlocks && extensionFrames.length === 0)
+    offeredAreas.add('start')
 
   for (const { area, frame } of AREA_FRAMES) {
     if (offeredAreas.has(area)) projectAreas.contents.push({ kind: 'block', type: frame })
   }
+  for (const frame of extensionFrames) projectAreas.contents.push({ kind: 'block', type: frame })
 
   // Poda final: categoria/sub-categoria sem nenhum bloco some (garante o pedido — sem
   // categorias/sub-categorias vazias na paleta da aula).

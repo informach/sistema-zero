@@ -12,14 +12,12 @@ import {
 
 function productFor(draft: FamilyDraftOffer) {
   const benefits = draft.benefits
+  // Nome comercial definitivo ainda em decisão (proposta Família): rótulos neutros da oferta.
   if (benefits.familyProfileCapacity > 0)
-    return { key: 'familia-completa', name: 'Comunidade dos Criadores — Família completa' }
-  if (benefits.additionalProfileCapacity > 0)
-    return { key: 'perfil-extra', name: 'Perfil adicional da família' }
+    return { key: 'familia-completa', name: 'Assinatura familiar' }
+  if (benefits.additionalProfileCapacity > 0) return { key: 'perfil-extra', name: 'Criança extra' }
   if (draft.library && benefits.library === draft.library.slug)
     return { key: `biblioteca-${draft.library.libraryId}`, name: draft.library.title }
-  if (benefits.game) return { key: 'arquipelago-vagalume', name: 'Arquipélago Vagalume' }
-  if (benefits.freeTools) return { key: 'ferramentas-livres', name: 'Ferramentas de criação livre' }
   throw new Error('Fonte familiar sem produto reconhecido.')
 }
 

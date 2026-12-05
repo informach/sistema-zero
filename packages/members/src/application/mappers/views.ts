@@ -1,4 +1,5 @@
 import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   LessonRequirement,
@@ -111,6 +112,11 @@ export interface CertificateView {
   serial: string
   studentName: string
   courseTitle: string
+  /**
+   * O curso (revisão da A3 do Escola): o `courseRef` é o slug guardado na emissão e pode não ser
+   * mais o do curso; quem procura o certificado de um curso compara pelo id.
+   */
+  courseId: string
   courseRef: string
   completedAt: string
   issuedAt: string
@@ -127,6 +133,7 @@ export function toCertificateView(
     serial: record.serial,
     studentName: record.studentName,
     courseTitle: record.courseTitle,
+    courseId: record.courseId,
     courseRef: record.courseRef,
     completedAt: record.completedAt.toISOString(),
     issuedAt: record.issuedAt.toISOString(),
@@ -238,6 +245,8 @@ export interface GamificationMeView {
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
+  /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). */
+  schoolControls?: import('@sistemazero/core/institutions').SchoolAiChatControl
   xp: number
   /** Revisão curta das ferramentas do Estúdio; presente na vitrine kids. */
   studioUnlockRevision?: string
@@ -320,7 +329,7 @@ export interface RankingLeaderboardView {
 /** Linha interna do ranking, consumida exclusivamente pelo BFF administrativo. */
 export interface AdminRankingEntryView {
   userId: string
-  accountId: string
+  accountId: string | null
   position: number
   xp: number
   lastActivityDate: string | null
@@ -533,7 +542,7 @@ export interface MyCourseView {
 
 export function toMyCourseView(
   course: Course,
-  entitlement: EntitlementReadModel,
+  entitlement: EntitlementReadModel | AccessView,
   progress: CourseProgress,
   continueLessonId: string | null,
   careerLock: JourneyCourseLockView = { locked: false },
@@ -553,7 +562,7 @@ export function toMyCourseView(
     journeyRole: course.journeyRole,
     careerLock,
     milestones,
-    access: toAccessView(entitlement, accessWindow),
+    access: 'toSnapshot' in entitlement ? toAccessView(entitlement, accessWindow) : entitlement,
     progress,
     continueLessonId,
   }
@@ -656,6 +665,7 @@ export interface JourneyCourseLockView {
 
 export type CourseAccessReason =
   | 'journey'
+  | 'profile-license'
   | 'direct-purchase'
   | 'gift'
   | 'manual-grant'
@@ -774,6 +784,13 @@ export interface CourseDetailView {
   coverImageUrl: string | null
   /** Plataforma do curso (`adult` | `kids`) — o BFF pode validar/redirecionar. */
   audience: string
+  /**
+   * Revisão da A4 (Sistema Zero Escola): de onde vem o curso e o app de destino (Jornada única).
+   * O BFF do Escola leva o curso à área certa (a Jornada ou a Formação). `null` = curso sem a
+   * distribuição conhecida (objeto antigo).
+   */
+  origin: CourseOrigin | null
+  destination: CourseDestination | null
   /** Dificuldade do curso (`iniciante` | `intermediario` | `avancado`). */
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
@@ -841,6 +858,8 @@ export function toCourseDetailViewWithAccess(
     description: course.description,
     coverImageUrl: course.coverImageUrl,
     audience: course.audience,
+    origin: course.origin ?? null,
+    destination: course.destination ?? null,
     level: course.level,
     track: course.track,
     careerSlot: course.careerSlot,

@@ -41,7 +41,11 @@ export class RecordStudioActivityDayService {
     }
     const accessRef = creativeToolAccessRef(ESTUDIO_ACCESS_REF, input.audience)
     if (!input.privileged) {
-      const result = await this.accessCheck.execute(input.accountId, [accessRef])
+      const result = await this.accessCheck.execute(
+        input.accountId,
+        [accessRef],
+        input.audience === 'kids' ? input.userId : undefined,
+      )
       const allowed = result.grants.includes(accessRef) || result.communities.includes(accessRef)
       if (!allowed) throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo')
     }

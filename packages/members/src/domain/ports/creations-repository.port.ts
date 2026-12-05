@@ -34,7 +34,7 @@ import type {
 export interface CreationUploadInput {
   numberedIntent?: NumberedCreationAcceptance
   userId: string
-  accountId: string
+  accountId: string | null
   tool: CreationTool
   itemId: string
   name: string
@@ -234,7 +234,7 @@ export interface CreationsRepository {
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
     numberedProof?: NumberedCreationProof
-    paletteProof?: PintaPaletteCommitProof & { accountId: string }
+    paletteProof?: PintaPaletteCommitProof & { accountId: string | null }
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
@@ -255,7 +255,7 @@ export interface CreationsRepository {
     baseRevision: number,
     now: Date,
     maxFormatVersion?: number,
-    paletteWrite?: PintaPaletteBase & { accountId: string },
-    studioSeal?: StudioSealedBase & { accountId: string },
+    paletteWrite?: PintaPaletteBase & { accountId: string | null },
+    studioSeal?: StudioSealedBase & { accountId: string | null },
   ): Promise<CreationDeleteResult>
 }

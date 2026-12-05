@@ -109,18 +109,7 @@ describe('a cortesia pelo grant-manual (o members não muda)', () => {
     expect(new Set(items.map((i) => `${i.kind}|${String(i.origin)}`))).toEqual(
       new Set(['manual|institution-courtesy']),
     )
-    // A cortesia não conta como família pagante pelo código.
-    const payers = await app.handle(
-      new Request('http://local/members/internal/families/code-plan-payers', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          ...internal,
-          'x-consumer-id': 'institutions',
-        },
-        body: JSON.stringify({ accountIds: [ACCOUNT] }),
-      }),
-    )
-    expect(await payers.json()).toEqual({ payers: [] })
+    // E1 do Sistema Zero Escola (04/12/2026): a rota interna dos pagantes pelo código, que o
+    // `institutions` lia para a contagem da cortesia, saiu.
   })
 })

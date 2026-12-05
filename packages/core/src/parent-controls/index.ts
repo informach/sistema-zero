@@ -3,7 +3,8 @@
  * Famílias e Escolas). O members guarda; o BFF e as telas leem este contrato.
  *
  * Sem linha guardada vale `DEFAULT_PARENT_CONTROLS`, que reproduz a plataforma de antes das chaves:
- * nada desligado e sem limite de tempo. Ligar de novo é sempre uma escolha válida.
+ * nada desligado e sem limite de tempo. Ligar de novo é sempre uma escolha válida. A exceção é o
+ * "Feita antes" da escola (E6), que nasce desligado: compartilhar é escolha da família.
  */
 export interface ParentControls {
   /** Conversa com o Zappy, o Pensa e a descrição do jogo feita por IA. As falas prontas das aulas não dependem desta chave. */
@@ -18,6 +19,12 @@ export interface ParentControls {
   readonly dailyLimitMinutes: number | null
   /** Avisar a criança `PARENT_LIMIT_WARNING_MINUTES` antes de o tempo acabar. */
   readonly limitWarning: boolean
+  /**
+   * "Feita antes" (Sistema Zero Escola, E6): a escola vê as aulas da Jornada que a criança já fez
+   * antes de a professora atribuir. Desligada (o padrão), a escola só vê o que a criança fez depois de
+   * receber a atividade. O projeto de casa continua só da família.
+   */
+  readonly shareJourneyCompletionsWithSchool: boolean
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -29,6 +36,7 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   ranking: true,
   dailyLimitMinutes: null,
   limitWarning: true,
+  shareJourneyCompletionsWithSchool: false,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -43,7 +51,14 @@ export const PARENT_LIMIT_WARNING_MINUTES = 5
  */
 export const CLUBE_OFF_BY_PARENT_MESSAGE = 'O Clube dos Criadores está desligado para você agora.'
 
-const BOOLEAN_KEYS = ['aiChat', 'streak', 'clube', 'ranking', 'limitWarning'] as const
+const BOOLEAN_KEYS = [
+  'aiChat',
+  'streak',
+  'clube',
+  'ranking',
+  'limitWarning',
+  'shareJourneyCompletionsWithSchool',
+] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {
   return (

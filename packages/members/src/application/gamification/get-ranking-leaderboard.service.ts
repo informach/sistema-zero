@@ -155,7 +155,7 @@ export class GetRankingLeaderboardService {
 
   /** Auth é enriquecimento best-effort: indisponibilidade não derruba o placar. */
   private async identities(
-    rows: { userId: string; accountId: string }[],
+    rows: { userId: string; accountId: string | null }[],
     audience: CourseAudience,
   ): Promise<Map<string, ProfileIdentity>> {
     const out = new Map<string, ProfileIdentity>()

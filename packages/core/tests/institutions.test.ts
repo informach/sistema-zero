@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  ageOnDay,
   contractModesFor,
   formatInstitutionLinksHeader,
-  INSTITUTION_CODE_PATTERN,
   INSTITUTION_CONTRACT_MODES,
+  INSTITUTION_CREATABLE_CONTRACT_MODES,
+  INSTITUTION_CREATABLE_KINDS,
   INSTITUTION_GRADE_LABELS,
   INSTITUTION_GRADES,
   INSTITUTION_KINDS,
@@ -13,6 +15,8 @@ import {
   INSTITUTION_LINKS_HEADER,
   INSTITUTION_STAFF_ROLES,
   type InstitutionLinkClaim,
+  isCreatableInstitutionContractMode,
+  isCreatableInstitutionKind,
   isInstitutionContractMode,
   isInstitutionGrade,
   isInstitutionKind,
@@ -20,14 +24,15 @@ import {
   isInstitutionLinkStatus,
   isInstitutionStaffRole,
   isInstitutionStatus,
+  isSchoolStaffRole,
   linkRolesFor,
   MAX_INSTITUTION_LINK_CLAIMS,
   normalizeCnpj,
-  normalizeInstitutionCode,
   normalizeInstitutionName,
   normalizeStaffEntryReason,
   parseInstitutionLinkClaims,
   parseInstitutionLinksHeader,
+  SCHOOL_STAFF_ROLES,
   staffRolesFor,
 } from '../src/institutions'
 
@@ -46,6 +51,39 @@ describe('vocabulário das instituições', () => {
     }
   })
 
+  test('E1: só a escola com a grade é criada; os papéis da escola sem o profissional', () => {
+    expect(INSTITUTION_CREATABLE_KINDS).toEqual(['escola'])
+    expect(INSTITUTION_CREATABLE_CONTRACT_MODES).toEqual(['grade'])
+    expect(isCreatableInstitutionKind('escola')).toBe(true)
+    for (const kind of ['clinica', 'parceira', 'Escola', 1])
+      expect(isCreatableInstitutionKind(kind)).toBe(false)
+    expect(isCreatableInstitutionContractMode('grade')).toBe(true)
+    for (const mode of ['codigo', 'vagas', 'programa', null])
+      expect(isCreatableInstitutionContractMode(mode)).toBe(false)
+    expect(SCHOOL_STAFF_ROLES).toEqual(['gestao', 'coordenacao', 'professor'])
+    expect(staffRolesFor('escola')).toEqual(SCHOOL_STAFF_ROLES)
+    expect(isSchoolStaffRole('professor')).toBe(true)
+    expect(isSchoolStaffRole('profissional')).toBe(false)
+    expect(isSchoolStaffRole('aluno')).toBe(false)
+    // As listas inteiras seguem como histórico (os CHECKs do Auth e do Hub leem delas).
+    expect(INSTITUTION_KINDS).toEqual(['escola', 'clinica', 'parceira'])
+    expect(INSTITUTION_STAFF_ROLES).toContain('profissional')
+  })
+
+  test('ageOnDay: aniversário hoje, ontem, amanhã, 29 de fevereiro, data futura e torta', () => {
+    expect(ageOnDay('2015-11-25', '2026-11-25')).toBe(11)
+    expect(ageOnDay('2015-11-24', '2026-11-25')).toBe(11)
+    expect(ageOnDay('2015-11-26', '2026-11-25')).toBe(10)
+    expect(ageOnDay('2016-02-29', '2027-02-28')).toBe(10)
+    expect(ageOnDay('2016-02-29', '2027-03-01')).toBe(11)
+    expect(ageOnDay('2016-02-29', '2028-02-29')).toBe(12)
+    expect(ageOnDay('2026-11-25', '2026-11-25')).toBe(0)
+    expect(ageOnDay('2026-11-26', '2026-11-25')).toBeNull()
+    for (const bad of ['2015-02-31', '25/11/2015', '', '2015-11-25T00:00:00Z'])
+      expect(ageOnDay(bad, '2026-11-25')).toBeNull()
+    expect(ageOnDay('2015-11-25', 'hoje')).toBeNull()
+  })
+
   test('guardas recusam o que não é da lista', () => {
     expect(isInstitutionKind('escola')).toBe(true)
     expect(isInstitutionKind('Escola')).toBe(false)
@@ -54,25 +92,6 @@ describe('vocabulário das instituições', () => {
     expect(isInstitutionContractMode('vagas')).toBe(true)
     expect(isInstitutionContractMode(1)).toBe(false)
     expect(isInstitutionStaffRole('aluno')).toBe(false)
-  })
-})
-
-describe('código da instituição', () => {
-  test('normaliza o que a pessoa digitou', () => {
-    expect(normalizeInstitutionCode('  girassol criar ')).toBe('GIRASSOL-CRIAR')
-    expect(normalizeInstitutionCode('Ipê_2027')).toBe('IPE-2027')
-    expect(normalizeInstitutionCode('a--b--c')).toBe('A-B-C')
-    expect(normalizeInstitutionCode('_girassol_criar_')).toBe('GIRASSOL-CRIAR')
-    expect(normalizeInstitutionCode(' -ABCD- ')).toBe('ABCD')
-  })
-
-  test('recusa código curto, longo ou com hífen nas pontas', () => {
-    expect(normalizeInstitutionCode('abc')).toBeNull()
-    expect(normalizeInstitutionCode('-AB-')).toBeNull()
-    expect(INSTITUTION_CODE_PATTERN.test('-ABCD')).toBe(false)
-    expect(normalizeInstitutionCode('A'.repeat(33))).toBeNull()
-    expect(normalizeInstitutionCode('ÁRVORE!')).toBeNull()
-    expect(INSTITUTION_CODE_PATTERN.test('A'.repeat(32))).toBe(true)
   })
 })
 

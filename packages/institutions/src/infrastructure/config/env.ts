@@ -27,9 +27,8 @@ const optionalBool = (def: boolean) =>
  * staging, que também roda com NODE_ENV=production) o token interno e o APP_ENV são obrigatórios,
  * e, desde o lote 11, a borda (GATEWAY_URL e INSTITUTIONS_HMAC_SECRET) e a COMMUNITY_URL do link do
  * e-mail, sem loopback. Fora de produção, sem elas o cliente da borda é nulo: o aceite e o retirar
- * respondem 502 e o convite sai com `emailSent: false`. Lote 16: a `KIDS_COMMUNITY_URL` (os links
- * dos e-mails do plano de cortesia), obrigatória e sem loopback em produção e na staging; fora de
- * produção, sem ela a indicação sai com `emailSent: false` e o e-mail de fim espera a próxima volta.
+ * respondem 502 e o convite sai com `emailSent: false`. E1 (04/12/2026): a `KIDS_COMMUNITY_URL` e o
+ * `COURTESY_CYCLE_INTERVAL_MS` (o plano de cortesia) saíram; a variável que ficar no painel é ignorada.
  */
 const EnvSchema = z
   .object({
@@ -38,6 +37,12 @@ const EnvSchema = z
     APP_ENV: z.enum(['staging', 'production']).optional(),
     PORT: z.coerce.number().int().positive().default(3016),
     HOST: z.string().min(1).default('::'),
+    /**
+     * Teto do corpo das rotas do serviço (413). Revisão da E3 (04/12/2026): volta a 16 KB; só a
+     * prévia da planilha da secretaria (`POST …/school/imports`) aceita até 512 KB
+     * (`SCHOOL_IMPORT_MAX_BODY_BYTES`, no código). O Bun.serve aceita até o maior dos dois e o
+     * `onParse` do servidor confere o teto de cada rota.
+     */
     MAX_REQUEST_BODY_BYTES: z.coerce
       .number()
       .int()
@@ -66,15 +71,17 @@ const EnvSchema = z
     S2S_TIMEOUT_MS: z.coerce.number().int().positive().default(5_000),
     /** Base da comunidade adulta: o link do e-mail é `<COMMUNITY_URL>/convite/instituicao?token=`. */
     COMMUNITY_URL: z.string().url().optional(),
-
-    // ── O plano de cortesia (lote 16) ─────────────────────────────────────────────────────────
     /**
-     * Base do app Kids: o link da indicação é `<KIDS_COMMUNITY_URL>/codigo/<CÓDIGO>` e o do aviso de
-     * fim, `<KIDS_COMMUNITY_URL>/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`.
+     * A2 do Sistema Zero Escola (05/12/2026): a base do app Escola. O convite da equipe de uma escola
+     * (gestão, coordenação ou professor) leva a `<ESCOLA_URL>/convite/instituicao?token=`, onde a
+     * pessoa aceita (G1). Sem ela, o link continua na `COMMUNITY_URL`, como antes. Revisão: vazia (ou
+     * só com espaços) vale como ausente; a variável nasce no painel na ativação do serviço `escola`
+     * (`.railway/staging-gates.mjs`) e um valor vazio não pode derrubar o boot.
      */
-    KIDS_COMMUNITY_URL: z.string().url().optional(),
-    /** O intervalo do ciclo da cortesia (contagem, aceites, liberações, renovação). `0` desliga. */
-    COURTESY_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(900_000),
+    ESCOLA_URL: z.preprocess(
+      (value) => (typeof value === 'string' ? value.trim() || undefined : value),
+      z.string().url().optional(),
+    ),
 
     // ── O mural de cada instituição (lote 17) ────────────────────────────────────────────────
     /**
@@ -89,6 +96,12 @@ const EnvSchema = z
      * `0` desliga). Tem padrão no código e não vai ao painel.
      */
     ASSIGNMENT_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
+    // ── A aula em sala (E4, Sistema Zero Escola) ─────────────────────────────────────────────
+    /**
+     * O teto da aula em sala em minutos (a janela do Zappy do 6º ao 9º desliga no fim): de 15 a 240
+     * (o teto do banco), 120 sem dizer. Tem padrão no código e não vai ao painel.
+     */
+    CLASS_SESSION_MAX_MINUTES: z.coerce.number().int().min(15).max(240).default(120),
     /** Entregas duráveis de identidade; produção sempre retoma as alterações de autoridade pendentes. */
     IDENTITY_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(30_000),
   })
@@ -124,18 +137,9 @@ const EnvSchema = z
       message: 'COMMUNITY_URL não pode apontar para localhost em produção/staging (vai em e-mail)',
     },
   )
-  .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.KIDS_COMMUNITY_URL), {
-    message: 'Em produção é obrigatório: KIDS_COMMUNITY_URL',
-  })
   .refine(
-    (env) =>
-      env.NODE_ENV !== 'production' ||
-      !env.KIDS_COMMUNITY_URL ||
-      !isLoopbackUrl(env.KIDS_COMMUNITY_URL),
-    {
-      message:
-        'KIDS_COMMUNITY_URL não pode apontar para localhost em produção/staging (vai em e-mail)',
-    },
+    (env) => env.NODE_ENV !== 'production' || !env.ESCOLA_URL || !isLoopbackUrl(env.ESCOLA_URL),
+    { message: 'ESCOLA_URL não pode apontar para localhost em produção/staging (vai em e-mail)' },
   )
 
 export type Env = z.infer<typeof EnvSchema>

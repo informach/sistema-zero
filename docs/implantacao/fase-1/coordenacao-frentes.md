@@ -1,3 +1,30 @@
+## 04/12 — Revisão de integração do Jogo de Treino (direção)
+
+Revisão solicitada pela direção sobre extensão e recursos gerais, isolada em
+`D:/sz-jogo-treino-review-20261204`, branch `review/jogo-treino-20261204`. Base inicial
+`46c0f613e`; composição posterior `395d1d480`. Sem produção, novas licenças ou conteúdo publicado.
+
+Corrigidos codecs/ordem, domínio numérico e visual, ciclo de vida, robô, foco/pausa/contraste,
+autoria com undo nativo, cartões autorizados e arte oficial. A Ponte guiada fica de leitura
+para não perder travas/lacunas/cartões. Evidências e estado da integração em
+`docs/qa/2026-12-04-jogo-de-treino.md`. CI completo remoto em acompanhamento.
+
+Player, `ruleRef`, `WorkshopBinding`, conferência server-side e autoria no Admin continuam nas
+frentes responsáveis. O repasse foi atualizado com os requisitos de validação/deduplicação dos
+avisos de rodada. Não declarar bibliotecas concluídas nem cobertura curricular integral com base
+nas 16 peças atuais. Checkout principal e alterações de outras frentes preservados.
+
+## 04/12 — Frente nova: extensão Jogo de Treino do Estúdio (direção)
+
+A direção aprovou em 04/12/2026 a extensão **Jogo de Treino** do Estúdio (jogos educativos de matemática e computação que a criança monta e joga), com plano em `~/.claude/plans/eu-quero-que-voc-frolicking-matsumoto.md` e canvas da proposta. Worktree própria `D:/sz-jogo-treino-20261204`, destacada da `origin/staging` `d53658e92`, branch temporária `feat/jogo-de-treino-20261204` (apagada depois da integração).
+
+Arquivos comuns que esta frente toca:
+- Studio: pasta nova `official-extensions/training-game/`, registro `blockly/extensionAreas.ts` (áreas de extensão, aditivo) e ganchos de poucas linhas nas fachadas (`ir/schema.ts`, `generators`, `parsers/js.ts`, `blockly/buildIR.ts`, `blockly/workspaceState.ts`), catálogos de blocos, paleta e `preview/inputBridge.ts` (aviso `sz:round-played`).
+- Core: uma condição aditiva em `learning/project-structure.ts` para o objetivo "usou o bloco" contar blocos dentro das áreas de extensão (`sz_frame_<extensão>_<área>`); as áreas do núcleo não mudam.
+- Sem migration, sem Gateway, sem Members.
+
+O player de atividades (P1-11), o `ruleRef` (F3) e o `WorkshopBinding` NÃO são tocados por esta frente: o que a biblioteca precisa sai como repasse para a coordenação no fim da frente.
+
 ## 03/12 — Frente nova: melhoria do admin (direção)
 
 A direção abriu a frente de melhoria do admin, com plano aprovado em 03/12/2026. Documento da frente: [admin-melhoria](../admin-melhoria/README.md). Trabalho na worktree própria `D:/sz-admin-20261203`, destacada da `origin/staging` `22e046e19`. Publicação por lote na staging depois de fetch e rebase, sem force-push e sem tocar worktree de outra frente.
@@ -2307,3 +2334,231 @@ antes de compilar, sem remover as provas globais. O fingerprint alterado aciona 
 Linux da imagem; ainda é necessário acompanhar esse workflow. Não houve build Docker local,
 implantação manual, alteração de produção nem aceite da frente Jornada. Avanços externos
 incorporados até `622df1791`, incluindo a expansão J2, ainda sujeitos à revisão integrada.
+
+### Qualificação da coordenação — fixtures Python após expansão J2 (04/12/2026)
+
+Fast-forward incorporado até `7993937af`, com as correções externas de tipos do Members.
+A coordenação assumiu somente os dois fixtures compartilhados que o CI `47342112538`,
+grupo 3/job `145073130195`, recusou por ausência de `StudioLessonOwner.subjectKind`:
+`member-shell/tests/fixtures/zappy-python.ts` e `tests/studio-python-publish.test.ts`.
+O primeiro deriva o tipo da sessão simulada efetiva. O segundo declara o ator pelo contrato
+do serviço com `satisfies` e cria perfil na sessão apenas quando esse ator é infantil.
+Não alterar a obrigatoriedade do campo nem o runtime reservado da Jornada.
+
+As baterias completas de assistência e publicação Python passaram, respectivamente
+13/135 e 94/672: 107 testes/807 verificações. Biome limpo. Tipos e aceite integrado continuam
+dependentes do CI da composição. O workflow de imagem C06 `47342112433` terminou verde,
+com recibo final, contratos, cenas regionais e Python/Three reais sem rede. Não foi feita
+implantação manual do Worker nem alteração em produção.
+
+### Qualificação da coordenação — quatro fixtures restantes de aprendizagem (04/12/2026)
+
+A tipagem dedicada `47344454711` de `f6804f3dc`, job `145080401033`, encontrou quatro
+pontos de teste. A coordenação assumiu `members/tests/fakes/{live-workspace-in-memory,
+native-learning-lesson-assets}.ts`, `tests/integration/profiles-overview.test.ts` e
+`tests/unit/parent-report.test.ts`, sem mudar o runtime reservado da Jornada ou seus ports.
+O helper de workspace passa apenas os campos aceitos. O leitor nativo recebe o tipo do
+contexto de armazenamento, com contrato `StudioLessonOwner` explícito; os dois fatos de
+teste declaram os tipos correspondentes.
+
+Cinco arquivos completos passaram, seriais: relatório parental 9/33, perfis 3/12, ao vivo
+8/66, continuidade Pinta 4/26 e entregas Estúdio 9/47; total 33 testes/184 verificações.
+Biome limpo. São provas com o harness simulado, não integração SQL/Auth real. O SQL
+`47343850756` de `7993937af` passou 9/9; o delta posterior até `f6804f3dc` foi limitado
+a fixtures member-shell e documentação. Interfaces `47344454706` de `f6804f3dc` verdes.
+O aceite final exige os tipos e CI da composição corrigida.
+
+Antes de publicar estes ajustes, novo fast-forward incorporou `c3c994fca`, incluindo o
+pacote familiar v2 e suas regras de catálogo/proporcionalidade. Não houve interseção com os
+quatro fixtures corrigidos. Os 33 testes/184 verificações foram repetidos depois do avanço,
+e os checks oficiais de SDK 3D e perfil continuaram verdes, com os mesmos hashes qualificados.
+A incorporação preserva a entrega externa; não é aceite integral do novo pacote comercial.
+
+O primeiro push foi recusado porque `feb791297` acabara de publicar as mesmas quatro correções.
+Feita a comparação, a coordenação preservou ambos os commits em merge normal: consulta ao vivo
+com os dois campos do port; leitor nativo com `StudioLessonOwner` e tipo do contexto;
+uma única declaração de tipo em cada fato. Foram conferidos também os trechos que o Git
+mesclou automaticamente, evitando campo `subjectKind` duplicado na entrega de perfil.
+
+### Qualificação da coordenação — navegador do catálogo v2 (04/12/2026)
+
+A coordenação assumiu `admin/tests/family-catalog-browser.mjs`. Interfaces `47345979222`
+do pacote v2 (`c3c994fca`, job `145085673898`) falharam em `annual.code`: os dois códigos
+v1 não existem mais na fonte real. RED isolado confirmado. A seleção usa a chave do produto
+e a vigência, com assertiva explícita de existência e catálogo digital; a contagem base é
+quatro ofertas e o texto responsivo é o de dois adultos/duas crianças. Todas as demais provas
+de revisão, aceites, retomada, biblioteca, identidade visual e cinco larguras foram mantidas.
+
+Preparação com a fonte real, sintaxe Node e Biome passaram; o navegador completo fica no CI,
+sem build ou browser pesado local. Quinze testes/82 verificações dos modelos/BFFs de bolsas e
+catálogo também passaram na composição atualizada. O grupo dedicado de aprendizagem de
+`a393b5498` aprovou as quatro fixtures C08; a qualificação global continua aberta.
+
+### Qualificação da coordenação — fixture de contagem de materiais (04/12/2026)
+
+A coordenação assumiu `members/tests/unit/record-material-download-count.test.ts`.
+O CI `47347497397` de `573685be9`, principal `145096740650`, falhou nos dois casos
+desse arquivo: o fake parcial de cursos não oferecia `findCourseById`, acrescentado ao
+serviço na expansão J2. O cast `as never` impedia o compilador de apontar a lacuna.
+RED local repetido antes de alterar. Agora usa os repositórios completos do harness, curso
+publicado, concessão e `GetAttachmentDownloadService` real em memória. Foram removidos
+todos os `as never` do arquivo. Asserções preservam quem baixou, curso, aula, horário e
+agora também o tipo do sujeito, para criança e adulto; falha de contador segue sem bloquear.
+
+Três testes/seis verificações passaram, com Biome e diff limpos. Não é prova Auth/SQL/R2:
+os repositórios do harness são simulados. Não houve mudança de runtime, port ou migration.
+O CI anterior aprovou os 16 auxiliares, tipos 5/5 e interfaces; Members teve 3459 verdes
+e estes dois erros, e member-shell 3327 verdes. Deploy foi corretamente pulado; novo CI
+necessário para aceitar a composição corrigida.
+
+Antes do push, chegaram `89201ddc8` (J3, currículo único, Members 0246/0247) e `d53658e92`
+(correção equivalente do teste de download). A coordenação comparou as três linhas externas
+com o fixture tipado, preservou ambos os históricos em merge e manteve a consulta de curso
+e a asserção do tipo na versão com repositórios completos e três cenários. Os três testes/
+seis verificações e o Biome foram repetidos após a composição com J3. Os novos arquivos de
+currículo foram preservados; sua incorporação não constitui aceite da Jornada nem qualifica
+as migrations novas pelo SQL anterior.
+
+### Qualificação da coordenação — entrada da prévia adulta na autoria J3 (04/12/2026)
+
+A coordenação assumiu somente o botão de `admin/.../jornada-adulta/journey-editor.tsx`
+e as provas `tests/{adult-journey-editor.test.ts,fixtures/adult-journey-editor.tsx}`.
+Revisão independente confirmou: navegar à rota Kids mantendo lente adulta retorna à prévia.
+RED React reproduzido. O botão usa o `setPlatform('kids')` oficial; o efeito já existente
+faz a navegação preservando `?preparacao=...`. Guards, hook e BFF Kids permanecem intactos.
+Não há novo estado de autorização, política duplicada ou alteração dos arquivos reservados
+à J5. A autoria independente da lente continua sendo requisito da J5, ainda sem aceite.
+
+Dois cenários do componente passaram com 20 verificações: planejamento legado e entrada no
+currículo compartilhado. Runner isolado, navegação e editor Kids existentes também verdes;
+Biome limpo. O transporte e a navegação são controlados; não é prova de browser/servidor real.
+O happy-dom recebeu origem HTTP válida para que history e cookie representem o contexto.
+
+Novo avanço `885da5f84` (uma base por família no pedido) foi incorporado por fast-forward,
+sem interseção com este delta Admin. Tipos 5/5, interfaces e SQL 9/9 de `0260fbbdf` passaram;
+isso não qualifica automaticamente o delta financeiro posterior ou a nova correção de UI.
+
+### Qualificação da coordenação — caminhos de build do Família (04/12/2026)
+
+O CI completo `47354101427` de `d53658e92` aprovou os 17 jobs de validação. Só o deploy
+`145152340647` falhou: o plano real tem uma alteração `community.build`, com Dockerfile
+Community → Família e watch patterns correspondentes. O helper anterior recusava a troca
+de Dockerfile. A falha aconteceu antes do PATCH de caminhos e do rollout de aplicativos.
+
+A coordenação assume `scripts/ci/staging-build-paths.{mjs,test.ts}` (renomeados de
+`staging-watch-paths`), sua chamada em `ci.yml` e o stub de integração. A regra agora aceita
+apenas os dois caminhos iguais ao manifesto `.railway/services/<nome>.json` do tree pinado;
+todos os outros campos before/after devem permanecer iguais. IDs fixos, builder intacto,
+ambiente staging, base fresca, patch único `skipDeploys: true` e confirmação após ACK dos
+dois caminhos e builder. Nada de source, segredos, comandos ou deploys nesta preparação.
+Leitura fresca continua sem CAS contra um escritor externo no intervalo GET/POST.
+
+RED com o plano real reproduzido; GREEN 13 testes/44 verificações do helper, mais 22/144
+do shell do workflow. Preservadas as recusas anteriores; acrescentadas provas de destino
+não aprovado, campo escondido, Dockerfile isolado, base concorrente e readback divergente.
+Biome, Node, YAML e diff limpos; revisão independente sem achado material. O helper tem
+teste antecipado no primeiro grupo de tipos, mantendo a bateria global. Nenhuma mutação
+manual no Railway ou cancelamento do CI saudável de `37be316c9`.
+
+A staging local incorporou até `37be316c9`; os tipos e SQL dedicados dessa fonte passaram
+5/5 e 9/9. J4a/J4b e as etapas comerciais externas continuam sem aceite integral por
+esta revisão do Admin. O sucesso do CI de d536 não é prova das migrations posteriores.
+
+Antes de publicar C12, novo fast-forward incorporou `3b2808542`/`0e7e812f3`, com a
+expansão J2b-1 de chaves tipadas (Members 0252/0253) e sua correção de teste. Não houve
+interseção com os scripts de preparação. Os 13 testes/44 verificações do reconciliador
+foram repetidos depois do avanço. Nenhuma aceitação dessas migrations pelo CI anterior.
+
+Após C12 publicado, leitura direta do serviço Community no ambiente staging confirmou
+Dockerfile `packages/community/Dockerfile`, watch patterns Community e nenhuma alteração
+pendente. O CI ativo de `37be316c9` ainda usa o helper antigo que já recusou esse plano real.
+A coordenação prioriza a composição com C12 e interrompe essa execução sem aceitar seus
+resultados parciais como CI completo. Não há alteração manual de configuração, bypass de
+validação ou mutação em produção; a nova rodada deverá refazer a validação integrada.
+
+### Jornada única — lotes entregues na staging até a J4b (04/12/2026, sessão externa)
+
+Entregues para revisão, sem aceite, cada um com Biome, testes focados e a revisão de código do
+lote; as suítes, o typecheck e o SQL ficam com o CI. Detalhes, provas e limites:
+[escola](../escola/README.md).
+
+| Lote | Commits | Migrations |
+| --- | --- | --- |
+| J1, equivalências provadas | `799e920ad` | Members 0239, 0245 |
+| J2, tipo do sujeito nos fatos (expansão) | `b9dc17c63`, `622df1791`, `7993937af`, `feb791297`, `d53658e92` | Members 0241–0244 |
+| J3, fonte única do currículo | `89201ddc8` | Members 0246, 0247 |
+| J4a, distribuição de cada curso | `049aef55d` | Members 0249–0251 |
+| J4b, app da sessão atestado pelo Auth | (este registro) | Auth 0054 |
+
+Ordem obrigatória na produção, cada passo num deploy próprio, com o anterior já rodando:
+
+1. J2 (expansão), J3, J4a e J4b. As migrations destes lotes valem para a versão anterior.
+2. J2b-1: chaves novas com o tipo do sujeito, ao lado das antigas, com os gravadores mirando nas
+   novas.
+3. J2b-2: saem as chaves antigas.
+4. J4c: o curso canônico passa a servir adulto e criança. Antes do J2b-2, adulto e perfil com o
+   mesmo UUID colidiriam na mesma aula.
+
+Ordinais usados por outras frentes no meio do caminho: Members 0240 e 0248 (Família). As
+migrations desta frente foram geradas de novo depois delas, com `when` posterior.
+
+### Coordenação — plano real de build e avanço remoto (04/12/2026)
+
+Fast-forward até `853bcde49`, incluindo o bloco de carência/recuperação familiar
+`5e997c30c`, sem conflito com os ajustes da coordenação. Nenhum aceite automático desse bloco.
+
+A consulta readonly ao CLI 5.62.1 revelou que `config plan` inclui o campo remoto não gerenciado
+`buildEnvironment: V3` no before, mas o omite do after. Isso ainda bloqueava a proteção C12.
+O comparador agora distingue a projeção do manifesto de uma remoção: continua recusando
+qualquer mudança nos campos declarados no destino/manifesto; campos remotos omitidos são
+preservados pelo patch parcial. Todos os campos não relacionados a caminhos são conferidos
+na leitura fresca e após ACK, inclusive os não gerenciados. Nenhum comando, builder ou
+buildEnvironment é escrito. Não há exceção específica para o Família ou para um campo remoto.
+
+RED com a forma real do plano; GREEN 14 testes/53 verificações, incluindo alteração concorrente
+antes do POST e confirmação divergente depois do ACK; shell 22/144. O plano real inteiro
+passou na validação readonly e gerou somente Dockerfile/watch paths aprovados. Não houve
+PATCH manual nem rollout. A preparação e a implantação continuam dependentes do CI.
+
+A revisão independente do complemento C12 não encontrou regressão material. Publicado em
+`7562e833b`. O CI de `7d25afbe1` foi interrompido pela coordenação porque ainda usa a comparação
+que recusa o plano real; seus resultados parciais não representam aceite. O gate antecipado
+atualizado passou no CI `47375863033` de `7562e833b`.
+
+### Coordenação — C13, seed de avisos e provas de carência (04/12/2026)
+
+O SQL de `853bcde49` (`47373486385`) passou sete serviços e falhou em dois: Messaging
+`145182323180` e Funnel `145182323257`. A coordenação assume os ajustes em
+`messaging/scripts/recovery-template-seed.ts`, sua prova SQL e `funnel/tests/proposta/p1-05.test.ts`.
+Reproduzidas as quatro falhas em PostgreSQL local descartável. Nenhuma mudança na cobrança.
+
+O seed restrito usa a lista fechada dos doze modelos atuais (Kids/adult/family × quatro avisos),
+com cardinalidade e unicidade conferidas antes de qualquer escrita. Preserva modelos alheios,
+desativação intencional e o sinalizador explícito para aposentar o aviso antigo. SQL 3/51 verde,
+com testes de cada chave ausente, duplicata, canal e chave extra, inclusive quantidade correta;
+contrato de copy 1/96 verde. Não executado seed em ambiente remoto nem enviado e-mail.
+
+As duas provas de ciclo do Funil passam a conferir acesso até fim pago + sete dias e, também,
+os registros de período pago do Members, que permanecem iguais ao calendário confirmado pelo
+Payments no início e na renovação. Probe completo com Auth, Members, Payments e PostgreSQL
+reais: 5/83 verdes, sem débito real, com operadora simulada. Tipos e SQL final ficam no CI;
+isso não aceita integralmente o novo bloco de recuperação nem ativa venda.
+
+### Recebimento da frente Jornada/Escola — 04/12/2026
+
+Repasse conferido em Git e no worktree externo `D:/sz-escola-20261204` (HEAD `32fcc262f`).
+Nenhum lote da frente recebeu aceite. Escola E/G/A/K/F não começou. J2b-2a (`a66023ddd`),
+J2b-2b (`47d8b0adf`) e os passos locais da J4c permanecem fora da staging e não foram
+liberados neste recebimento. A ordem exige a versão anterior implantada e conferida.
+J2b-3 está bloqueado pelo redesenho da classificação do histórico; patch preservado em
+`D:/sz-escola-patches/`. O limite adulto/criança de UUID igual continua aberto e impede
+aceite integral da Jornada. Numeração vigente: J5 histórico, J6 Admin, J7 leitores, J8 entrega.
+
+Registro detalhado, pendências, commits e sequência:
+[recebimento da coordenação](../escola/recebimento-coordenacao-2026-12-04.md).
+
+A staging local foi atualizada por fast-forward até `46c0f613e`. A composição qualificada
+`ca04242aa` aprovou 17 jobs do CI `47377565174` e SQL dedicado 9/9. Seu deploy
+`145236338331` passou inclusive a aplicação da configuração e chegou ao rollout; ainda não
+é confirmação de SHA em execução. Preservar esta rodada até a conclusão. Nenhuma integração
+dos contratos seguintes nem operação em produção foi feita por este recebimento.

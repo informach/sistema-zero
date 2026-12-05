@@ -276,6 +276,11 @@ export interface CreatorJourneyCourseFact {
   audience: 'kids' | 'adult'
   modality: 'recorded' | 'live'
   status: 'draft' | 'published' | 'archived'
+  /**
+   * Jornada única (J4c): a distribuição do curso. O canônico da Jornada (`shared_journey`) serve
+   * os dois públicos; os outros seguem a régua do público. Ausente = régua do público.
+   */
+  origin?: 'shared_journey' | 'journey_copy' | 'app_specific'
 }
 export interface CreatorPowerView {
   mechanicId: string
@@ -591,7 +596,7 @@ function courseState(
     if (
       course?.status !== 'published' ||
       course.modality !== 'recorded' ||
-      (input.audience && course.audience !== input.audience)
+      (input.audience && course.audience !== input.audience && course.origin !== 'shared_journey')
     )
       return 'unavailable'
   }

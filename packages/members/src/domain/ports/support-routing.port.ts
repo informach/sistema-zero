@@ -1,4 +1,5 @@
 import type {
+  AccountSessionLearningStorageContext,
   ConversationDeliveryLifecycle,
   LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
@@ -14,7 +15,7 @@ import type { StaffConversationTarget } from '../conversations/learning-conversa
 import type { GuardianActionAuthorization } from '../guardians/guardian-action-authorization'
 import type { HelpRequestRecord, StoredHelpRoute } from '../support-routing/support-route'
 export type HelpRequestAcceptance = Readonly<{
-  context: Extract<LearningStorageContext, { kind: 'learner_profile' }>
+  context: Extract<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>
   lifecycle: ConversationDeliveryLifecycle
 }>
 export type HelpRequestCancellationAuthority =

@@ -72,6 +72,7 @@ import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
 import { LessonBlockKindBadge } from '@/components/editor/lesson-block-kind'
 import { LessonContentCatalog } from '@/components/editor/lesson-content-catalog'
+import { LessonCurriculumRefs } from '@/components/editor/lesson-curriculum-refs'
 import { lessonEditorialWarnings } from '@/components/editor/lesson-editorial-warnings'
 import { LessonManifestExport } from '@/components/editor/lesson-manifest-export'
 import { LessonManifestImport } from '@/components/editor/lesson-manifest-import'
@@ -1737,6 +1738,12 @@ function LessonEditorSession({
             {courseInfo && draft && area === 'data' && !blockOpen && (
               <div id="lesson-roteiro-export">
                 <LessonManifestExport document={draft.document} courseSlug={courseInfo.slug} />
+              </div>
+            )}
+            {/* E6 (Sistema Zero Escola): as referências da BNCC da aula (relatórios da escola). */}
+            {area === 'data' && !blockOpen && (
+              <div id="lesson-bncc">
+                <LessonCurriculumRefs lessonId={lessonId} canWrite={canWrite} />
               </div>
             )}
             {draft && (

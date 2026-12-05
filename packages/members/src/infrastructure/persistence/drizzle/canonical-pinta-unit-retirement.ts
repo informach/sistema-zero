@@ -1,6 +1,7 @@
 import { and, asc, eq, inArray, lt, lte, or, sql } from 'drizzle-orm'
-import { lockRetirementOwner, retirementIdentity } from './canonical-retirement-owner'
+import { lockRetirementOwner, readRetirementIdentity } from './canonical-retirement-owner'
 import { canonicalCreationSqlStore } from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { expirePintaUnits } from './pinta-causal-leases'
 import { learningPintaCausalUnits as units } from './schema'
@@ -34,13 +35,13 @@ export async function reapCanonicalPintaUnits(db: Database, now: Date) {
       .orderBy(asc(units.expiresAt), asc(units.opId))
       .limit(1)
     if (!owner) return
-    const subject = retirementIdentity(owner)
+    const subject = await readRetirementIdentity(tx, owner)
     await lockRetirementOwner(tx, subject)
     await expirePintaUnits(tx, owner, now, true, canonicalCreationSqlStore(subject))
     const scoped = and(
       eq(units.subjectKind, owner.subjectKind),
       eq(units.userId, owner.userId),
-      eq(units.accountId, owner.accountId),
+      creatorAccountMatches(units.accountId, owner.accountId),
       terminal,
     )
     const rows = await tx

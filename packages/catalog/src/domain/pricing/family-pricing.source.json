@@ -1,12 +1,73 @@
 {
-  "sourcePath": "docs/familias-e-escolas/proposta-recomendada/precificacao.py",
-  "sourceSha256": "267d5b1086151c53d706b53179eb02c545a8a6460a8efae45156de0b42844623",
+  "sourcePath": "docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py",
+  "sourceSha256": "692d1e74aa46b2e641f1e1139ced9006a18669786f6213789902b0f6757a3e44",
   "publicationState": "hypothesis",
   "prices": {
-    "version": "proposta-2026-11-29-v7",
+    "version": "proposta-2026-12-03-v8",
     "status": "hipoteses_explicitas_para_revisao; nao_publicado",
     "currency": "BRL",
     "native_profile_resources": ["avatar", "personal_room"],
+    "family_package": {
+      "monthly_cents": 29700,
+      "annual_cents": 319000,
+      "adults": 2,
+      "profiles": 2,
+      "digital_catalog": "all_published_during_term",
+      "libraries_included": true,
+      "free_tools_included": true,
+      "arquipelago_included": true,
+      "workshops_included": false,
+      "annual_renewal": "new_acceptance",
+      "annual_notice_days": [30, 7]
+    },
+    "extra_profile": {
+      "monthly_cents": 4990,
+      "annual_cents": 53900,
+      "max_per_family": 3,
+      "term": "co_termed_prorata_by_days"
+    },
+    "standalone_course_credit": {
+      "eligible": "one_standalone_course",
+      "cap": "first_base_before_extras",
+      "single_use": true
+    },
+    "pause_reminder_days": [30, 60],
+    "grace": {
+      "days": 7,
+      "retry_days": [0, 3, 7]
+    },
+    "referral_bonus": {
+      "monthly_cents": 9000,
+      "annual_cents": 26000,
+      "scaling": "eligible_paid_over_list_price_capped"
+    },
+    "withdrawal_days": 7,
+    "library": {
+      "family_monthly_cents": 1990,
+      "family_annual_cents": 19900,
+      "family_profiles": 2,
+      "price_per_library": true,
+      "catalog": "admin_managed_open_catalog",
+      "example_topics": ["Matemática", "Português", "Socioemocional", "Questões bíblicas"],
+      "scope": "all_current_and_new_published_during_term",
+      "institution_blocks": [
+        {
+          "from": 1,
+          "to": 9,
+          "monthly_cents": 990
+        },
+        {
+          "from": 10,
+          "to": 49,
+          "monthly_cents": 890
+        },
+        {
+          "from": 50,
+          "to": null,
+          "monthly_cents": 790
+        }
+      ]
+    },
     "educational_base": {
       "journey": "all_published_kids",
       "tools": "within_lesson",
@@ -15,14 +76,6 @@
       "free_tools_included": false,
       "game_included": false,
       "workshops_included": false
-    },
-    "family_complete": {
-      "monthly_cents": 9700,
-      "annual_cents": 97000,
-      "profiles": 2,
-      "arquipelago_included": true,
-      "free_tools_included": true,
-      "libraries_included": false
     },
     "partner_family_tiers": [
       {
@@ -51,11 +104,6 @@
       }
     ],
     "new_partner_program_policy": "first_band_without_fabricating_paid_families",
-    "extra_profile": {
-      "monthly_cents": 3990,
-      "six_month_cents": 23940,
-      "annual_cents": 47880
-    },
     "educational_flex": {
       "monthly_cents_per_seat": 4990,
       "school_min_seats": 10,
@@ -84,35 +132,7 @@
         }
       ]
     },
-    "library": {
-      "family_monthly_cents": 1990,
-      "family_annual_cents": 19900,
-      "family_profiles": 2,
-      "price_per_library": true,
-      "catalog": "admin_managed_open_catalog",
-      "example_topics": ["Matemática", "Português", "Socioemocional", "Questões bíblicas"],
-      "scope": "all_current_and_new_published_during_term",
-      "institution_blocks": [
-        {
-          "from": 1,
-          "to": 9,
-          "monthly_cents": 990
-        },
-        {
-          "from": 10,
-          "to": 49,
-          "monthly_cents": 890
-        },
-        {
-          "from": 50,
-          "to": null,
-          "monthly_cents": 790
-        }
-      ]
-    },
     "free_tools": {
-      "monthly_cents_per_profile": 1490,
-      "annual_cents_per_profile": 14900,
       "institution_blocks": [
         {
           "from": 1,
@@ -132,8 +152,6 @@
       ]
     },
     "arquipelago": {
-      "monthly_cents_per_profile": 1990,
-      "annual_cents_per_profile": 19900,
       "sponsor_blocks": [
         {
           "from": 1,
@@ -255,22 +273,6 @@
       "started_or_no_show": "no_automatic_refund_if_service_available",
       "provider_failure": "full_allocated_refund_or_accepted_reschedule",
       "processing_target_business_days": 10
-    },
-    "cost_assumptions": {
-      "payment_and_tax_reserve_percent": 12,
-      "family_without_game_monthly_cents": 2400,
-      "game_monthly_cents_per_profile": 400,
-      "educational_base_monthly_cents_per_seat": 900,
-      "library_monthly_cents_per_profile": 300,
-      "free_tools_monthly_cents_per_profile": 400,
-      "onsite_workshop_unit_monthly_cents": 3400,
-      "media_cents_per_participant_minute": 2,
-      "teacher_hourly_cents": 6000,
-      "institution_onboarding_once_cents": 24000,
-      "official_online_fixed_cents": 20080,
-      "official_onsite_fixed_reference_cents": 30000,
-      "official_variable_cents_per_child": 500,
-      "target_contribution_percent": 40
     }
   }
 }

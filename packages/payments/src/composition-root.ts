@@ -3,6 +3,7 @@ import {
   RecordExitReasonService,
 } from './application/business-metrics/business-metrics.service'
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
+import { CourseCreditService } from './application/course-credit/course-credit.service'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
@@ -30,6 +31,8 @@ import { RecoverProviderCreationService } from './application/recover-provider-c
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
+import { PauseSubscriptionService } from './application/subscription-pause/pause-subscription.service'
+import { SendPauseReminderService } from './application/subscription-pause/send-pause-reminder.service'
 import { ConfirmSubscriptionPeriodService } from './application/subscription-recovery/confirm-subscription-period.service'
 import { ConfirmSubscriptionRetryService } from './application/subscription-recovery/confirm-subscription-retry.service'
 import { ListRecoveryReviewService } from './application/subscription-recovery/list-recovery-review.service'
@@ -61,6 +64,7 @@ import { DrizzleIdempotencyStore } from './infrastructure/persistence/drizzle/id
 import { DrizzleMetricsRepository } from './infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzleOutboxRepository } from './infrastructure/persistence/drizzle/outbox.repository'
 import { DrizzlePaidPeriodRecoveryQueue } from './infrastructure/persistence/drizzle/paid-period-recovery.repository'
+import { DrizzlePauseReminderRepository } from './infrastructure/persistence/drizzle/pause-reminder.repository'
 import { DrizzlePaymentRepository } from './infrastructure/persistence/drizzle/payment.repository'
 import { DrizzlePaymentAdminReadRepository } from './infrastructure/persistence/drizzle/payment-admin-read.repository'
 import { DrizzlePaymentMyReadRepository } from './infrastructure/persistence/drizzle/payment-my-read.repository'
@@ -89,6 +93,7 @@ import { WebhookRateLimiter } from './infrastructure/security/webhook-rate-limit
 import { ChargeCreationWorker } from './infrastructure/workers/charge-creation-worker'
 import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-setup-worker'
 import { PaidPeriodRecoveryWorker } from './infrastructure/workers/paid-period-recovery-worker'
+import { PauseReminderWorker } from './infrastructure/workers/pause-reminder-worker'
 import { ProviderNotificationWorker } from './infrastructure/workers/provider-notification-worker'
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
 import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admission-worker'
@@ -517,11 +522,43 @@ export function createApplication(env: Env): Application {
   const paymentsMyRead = new DrizzlePaymentMyReadRepository(db)
   const listMyPayments = new ListMyPaymentsService(paymentsMyRead)
   const getMyPayment = new GetMyPaymentService(paymentsMyRead)
+  // Pausa mensal da família (proposta Família): o cancelamento pela conta + o lembrete.
+  const pauseReminders = new DrizzlePauseReminderRepository(db)
   const listMySubscriptions = new ListMySubscriptionsService(
     subscriptionsMyRead,
     subscriptionOperations,
     subscriptionBilling,
+    () => new Date(),
+    pauseReminders,
   )
+  const pauseSubscription = new PauseSubscriptionService(
+    subscriptionsMyRead,
+    cancelSubscription,
+    pauseReminders,
+    subscriptionBilling,
+    logger,
+  )
+  // Sem o Messaging ou a página da conta, os lembretes esperam gravados (nada se perde).
+  const pauseReminderWorker =
+    recoveryMessaging && env.RECOVERY_ADULT_BILLING_URL
+      ? new PauseReminderWorker(
+          pauseReminders,
+          new SendPauseReminderService(
+            pauseReminders,
+            subscriptions,
+            subscriptionsMyRead,
+            recoveryMessaging,
+            env.RECOVERY_ADULT_BILLING_URL,
+            logger,
+          ),
+          logger,
+          { intervalMs: 300_000, batchSize: 10, leaseMs: 120_000 },
+        )
+      : null
+  if (!pauseReminderWorker)
+    logger.warn('subscription.pause.reminders_disabled', {
+      reason: 'messaging_or_billing_url_missing',
+    })
 
   // Readiness (`/readyz`, healthcheck do Railway): a réplica só é promovida
   // quando o banco responde E o warm-up da Efí TERMINOU (sucesso OU falha — o
@@ -554,6 +591,7 @@ export function createApplication(env: Env): Application {
     businessMetrics: new BusinessMetricsService(businessMetricsRepository),
     recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
+    courseCredits: new CourseCreditService(payments, new DrizzleCourseCreditLookup(db)),
     recoveryPolicy,
     env,
     logger,
@@ -567,6 +605,7 @@ export function createApplication(env: Env): Application {
     createSubscription,
     getSubscription,
     cancelSubscription,
+    pauseSubscription,
     recoveryReview: new ListRecoveryReviewService(new DrizzleRecoveryReviewRepository(db)),
     confirmSubscriptionRetry: new ConfirmSubscriptionRetryService(
       subscriptionOperations,
@@ -634,6 +673,7 @@ export function createApplication(env: Env): Application {
       subscriptionCancellationWorker.start()
       recoveryAdmissionWorker.start()
       recoveryCaseWorker?.start()
+      pauseReminderWorker?.start()
       webhookWorker.start()
       if (env.ASYNC_CHARGE_CREATION) chargeWorker.start()
       // Assina os canais para acordar os workers na hora (fail-safe: cai no poll).
@@ -743,6 +783,7 @@ export function createApplication(env: Env): Application {
         subscriptionCancellationWorker.stop(),
         recoveryAdmissionWorker.stop(),
         recoveryCaseWorker?.stop(),
+        pauseReminderWorker?.stop(),
         webhookWorker.stop(),
         outboxPoller.stop(),
       ])
@@ -753,4 +794,5 @@ export function createApplication(env: Env): Application {
   }
 }
 
+import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'

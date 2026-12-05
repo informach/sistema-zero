@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { PintaCausalViewerSchema } from './pinta-causal'
+import { InstitutionalCreationViewerSchema } from './storage-owner'
 import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
   StudioSealedPartRefSchema,
@@ -17,7 +18,10 @@ const bytes = z
   .max(40 * 1024 * 1024)
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const isoDate = z.iso.datetime({ offset: true })
-const scope = PintaCausalViewerSchema.extend({ itemId })
+const scope = z.union([
+  PintaCausalViewerSchema.extend({ itemId }),
+  InstitutionalCreationViewerSchema.extend({ itemId }),
+])
 
 export const StudioSealedHeadSchema = z
   .strictObject({

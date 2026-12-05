@@ -23,7 +23,7 @@ export interface SubmissionReceiptMetadata {
 /** Caller qualifies subject/lesson/window and holds subject+block locks. */
 export async function writeStudioSubmission(
   tx: Transaction,
-  submission: StudioSubmissionRecord & { accountId: string },
+  submission: StudioSubmissionRecord & { accountId: string | null },
   options: { revision?: string; galleryRequestId?: string } | undefined,
   evidence: { id: string; metadata: SubmissionReceiptMetadata | null },
   clock: () => Date,
@@ -92,7 +92,7 @@ export async function writeStudioSubmission(
           eq(galleryCopyAttempts.generation, submission.project.copyGeneration),
           eq(galleryCopyAttempts.subjectKind, submission.subjectKind),
           eq(galleryCopyAttempts.userId, submission.userId),
-          eq(galleryCopyAttempts.accountId, submission.accountId),
+          sql`${galleryCopyAttempts.accountId} is not distinct from ${submission.accountId}::uuid`,
           eq(galleryCopyAttempts.blockId, submission.blockId),
           sql`${galleryCopyAttempts.snapshot} = ${JSON.stringify(submission.project)}::jsonb`,
           isNull(galleryCopyAttempts.retiredAt),
@@ -140,7 +140,7 @@ export async function writeStudioSubmission(
     .insert(studioSubmissions)
     .values(values)
     .onConflictDoUpdate({
-      target: [studioSubmissions.userId, studioSubmissions.blockId],
+      target: [studioSubmissions.subjectKind, studioSubmissions.userId, studioSubmissions.blockId],
       set: {
         ...previousBackupSet,
         project: values.project,

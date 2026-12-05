@@ -12,14 +12,16 @@ import {
 } from '../../domain/creations/lesson-creation-context'
 import { OwnParentLessonCreationOrigin } from '../../domain/creations/own-parent-lesson-creation-origin'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { SchoolLearningContext } from '../../domain/learning/school-learning-context'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
 import type { LessonCreationAccess } from '../../domain/ports/lesson-creation-access.port'
 import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
+import type { SchoolLearningScopeAuthority } from '../../domain/ports/school-learning-scope-authority.port'
 import type { LearnerSectionProgressionService } from '../learning/learner-section-progression.service'
 import type {
-  LearningExecutionRequest,
+  NativeLearningExecutionRequest as LearningExecutionRequest,
   LearningLessonExecutionAuthorization,
 } from '../learning/learning-execution-request'
 
@@ -28,6 +30,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
   constructor(
     private readonly deps: {
       actors: CurrentLearningActorAuthority
+      school?: SchoolLearningScopeAuthority
       parent: OwnParentSessionAuthority
       lifecycle: LearningEventDeliveryLifecycleSource
       courses: Pick<CourseRepository, 'findBlockLessonId'>
@@ -59,7 +62,27 @@ export class LessonCreationAccessService implements LessonCreationAccess {
     }
     clock()
     let creation: LearningCreationContext, execution: LearningExecutionRequest
-    if (request.actor.kind === 'own_parent') {
+    if (request.actor.kind === 'school_student') {
+      if (!this.deps.school) throw new LearningIdentityUnavailableError()
+      const origin = await SchoolLearningContext.resolve(
+        this.deps.school,
+        request.actor.school,
+        clock,
+      )
+      creation = LearningCreationContext.captureSchool(origin, clock)
+      creation.restrictUntil(request.actor.sessionExpiresAt)
+      execution = {
+        actor: {
+          kind: 'school_student',
+          userId: origin.identity.profileId,
+          accountId: null,
+          privileged: false,
+          school: request.actor.school,
+        },
+        storage: { resolve: async () => origin.storage },
+        source: { resolve: async () => origin },
+      }
+    } else if (request.actor.kind === 'own_parent') {
       const origin = await OwnParentLessonCreationOrigin.resolve(request.actor, {
         parent: this.deps.parent,
         lifecycle: this.deps.lifecycle,
@@ -75,7 +98,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
           parentSessionId: origin.actor.sessionId,
           sessionExpiresAt: origin.actor.sessionExpiresAt,
         },
-        storage: { resolve: async () => creation.storage },
+        storage: { resolve: async () => creation.accountSessionStorage },
       }
     } else {
       const origin = await this.deps.actors.resolve(request.actor)
@@ -101,7 +124,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
                 regularSessionId: actor.sessionId,
                 sessionExpiresAt: actor.sessionExpiresAt,
               },
-        storage: { resolve: async () => creation.storage },
+        storage: { resolve: async () => creation.accountSessionStorage },
       }
     }
     creation.assertCurrent()
@@ -109,7 +132,7 @@ export class LessonCreationAccessService implements LessonCreationAccess {
       curricular =
         selection.operation === 'reserve' ||
         (selection.operation === 'confirm_accepted' && selection.tool === 'lesson-pinta')
-    if (!curricular)
+    if (!curricular && request.actor.kind !== 'school_student')
       return AuthorizedLessonCreationContext.capture({
         creation,
         request,
@@ -163,6 +186,14 @@ export class LessonCreationAccessService implements LessonCreationAccess {
     )
     creation.assertCurrent()
     authorized.assertCurrent()
+    if (!curricular)
+      return AuthorizedLessonCreationContext.capture({
+        creation,
+        request,
+        started,
+        clock,
+        curriculum: null,
+      })
     return AuthorizedLessonCreationContext.capture({
       creation,
       request,

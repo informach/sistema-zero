@@ -58,7 +58,7 @@ export function AdultCourseAccessContract({
           comunidade, a oferta usa "Todos os cursos". Confira também o direito à Mostra.
         </p>
       )}
-      <Link href="/admin/professor/jornada-adulta" className="text-primary underline">
+      <Link href="/admin/professor/jornada?aba=familia" className="text-primary underline">
         Configurar a jornada adulta
       </Link>
     </section>

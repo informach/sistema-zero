@@ -158,6 +158,12 @@ const goldenCatalogs = {
     count: 0,
     sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
   },
+  'jogo-de-treino': {
+    count: 6,
+    // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e
+    // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
+    sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
+  },
 } as const
 
 describe('catálogos lazy das extensões oficiais', () => {

@@ -11,6 +11,7 @@ import type {
   StudioSealedCommitProof,
   StudioSealedHead,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { CourseSession } from '../../domain/course/course-distribution'
 /**
  * "Guardado na sua conta" — os casos de uso do ÍNDICE das criações (Estúdio
  * Completo e Pinta). O blob nunca passa por aqui: o BFF assina PUT/GET no R2 UGC
@@ -94,17 +95,18 @@ async function assertToolOwned(
   privileged: boolean,
   now: number = Date.now(),
   audience: 'adult' | 'kids' = 'kids',
+  profileId?: string,
 ): Promise<void> {
   if (privileged) return
   // Cache curto da posse (ver `tool-ownership-cache.ts`): quem rebaixa matrícula invalida.
-  if (toolOwnershipCached(accountId, tool, now, audience)) return
+  if (profileId === undefined && toolOwnershipCached(accountId, tool, now, audience)) return
   const since = toolOwnershipGeneration()
   const ref = creativeToolAccessRef(CREATION_ACCESS_REF[tool], audience)
-  const result = await accessCheck.execute(accountId, [ref])
+  const result = await accessCheck.execute(accountId, [ref], profileId)
   if (!result.grants.includes(ref) && !result.communities.includes(ref)) {
     throw new AccessDeniedError(`Você não tem acesso ao ${CREATION_TOOL_NAMES[tool]}`)
   }
-  rememberToolOwned(accountId, tool, now, since, audience)
+  if (profileId === undefined) rememberToolOwned(accountId, tool, now, since, audience)
 }
 
 export class ListCreationsService {
@@ -165,6 +167,7 @@ export class ReserveCreationUploadService {
       privileged,
       this.clock().getTime(),
       this.creations.audience ?? 'kids',
+      this.creations.audience === 'adult' ? undefined : userId,
     )
   }
 
@@ -189,6 +192,9 @@ export class ReserveCreationUploadService {
     parts?: CreationUploadInput['parts']
     /** Impressão digital do conteúdo (`v1:<sha256>`), opaca aqui. */
     fingerprint?: string | null
+    /** Jornada única (J7): o tipo do sujeito e a sessão atestada (rascunho de fase). */
+    subjectKind?: 'learner_profile' | 'adult_account'
+    session?: CourseSession
   }): Promise<CreationUploadTicket> {
     if (isLessonCreationTool(input.tool)) {
       if (!this.lessonDraftAccess) throw new AccessDeniedError('Rascunho de fase indisponível')
@@ -199,6 +205,9 @@ export class ReserveCreationUploadService {
         privileged: input.privileged,
         tool: input.tool,
         blockId: input.itemId,
+        // Jornada única (J7): o adulto no curso da Jornada é decidido pela sessão dele.
+        subjectKind: input.subjectKind,
+        session: input.session,
       })
     } else {
       await this.assertPersonalWrite(input.tool, input.userId, input.accountId, input.privileged)

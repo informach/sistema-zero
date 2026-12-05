@@ -1,6 +1,6 @@
 import {
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { LearnerCertificateIdentityScopeSchema } from '@sistemazero/core/learning-identity/certificate'
 import { ProfileIdentityRequiredError } from '../../domain/course/course.errors'

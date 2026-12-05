@@ -105,32 +105,6 @@ export interface InstitutionsGateway extends IdentityGateway {
    */
   profileOwnership(input: { accountId: string; profileId: string }): Promise<GatewayResult>
   /**
-   * Lote 14. `POST /auth/internal/profiles`: cria o perfil da criança na conta, dentro do teto do
-   * plano. 201 `{ profile: { id, name } }`, também na repetição com o mesmo `requestId`.
-   */
-  createChildProfile(input: {
-    requestId: string
-    accountId: string
-    name: string
-    birthDate: string | null
-  }): Promise<GatewayResult>
-  /**
-   * Lote 16. `POST /members/webhooks/grant-manual` (modo `offer`, a oferta do plano pelo código
-   * mensal): libera um mês da cortesia na conta. O `x-delivery-id` entra na assinatura. 200
-   * `{ok, granted}` ou `{ok, deduped}`; 409 `ENTITLEMENT_CONFLICT` = recusa definitiva do mês.
-   */
-  grantCourtesy(input: {
-    accountId: string
-    sourceId: string
-    expiresAt: string
-    deliveryId: string
-  }): Promise<GatewayResult>
-  /**
-   * Lote 16. `POST /members/internal/families/code-plan-payers` `{accountIds}` (até 500): 200
-   * `{payers}` = as contas que pagam o plano pelo código agora. A resposta vive só na memória.
-   */
-  codePlanPayers(accountIds: readonly string[]): Promise<GatewayResult>
-  /**
    * Lote 16. `GET /auth/internal/institution-links/check` (sujeito `account`): o vínculo da pessoa
    * com a instituição, naquele papel, está ativo AGORA? 200 `{active, links}`.
    */
@@ -165,29 +139,16 @@ export interface InstitutionsGateway extends IdentityGateway {
    * `parseLessonEvidenceResponse`).
    */
   lessonEvidence(input: LessonEvidenceCall): Promise<GatewayResult>
-  /**
-   * Lote 19. `POST /auth/internal/profiles/ages` `{profileIds}` (1 a 60): 200
-   * `ProfileAgesResponse` (só `profileId` e `age`; o serviço confere com `parseProfileAgesResponse`).
-   */
-  profileAges(profileIds: readonly string[]): Promise<GatewayResult>
-  /**
-   * Lote 19. `POST /members/internal/journey-levels` `{profileIds}` (1 a 60): 200
-   * `JourneyLevelsResponse` (o posto guardado; o serviço confere com `parseJourneyLevelsResponse`).
-   */
-  journeyLevels(profileIds: readonly string[]): Promise<GatewayResult>
 }
 
-/**
- * O corpo da leitura das evidências (`LessonEvidenceRequest` do core, com o corte sempre dito).
- * Lote 19: `timelineSince` e `skillsSince` só vão quando vierem (a ficha, um perfil só).
- */
+/** O corpo da leitura das evidências (`LessonEvidenceRequest` do core, com o corte sempre dito). */
 export interface LessonEvidenceCall {
   institutionId: string
   lessonIds: readonly string[]
   profileIds: readonly string[]
   until: string
-  timelineSince?: string
-  skillsSince?: string
+  /** E6 ("Feita antes"): quando cada aluno recebeu a atividade (perfil → instante). */
+  assignedSince?: Record<string, string>
 }
 
 export function isSuccess(result: GatewayResult): boolean {

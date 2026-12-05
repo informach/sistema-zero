@@ -18,6 +18,8 @@ import { multiplayerExpressionToCode } from '../official-extensions/multiplayer/
 import { isMultiplayerExpression } from '../official-extensions/multiplayer/classicIR'
 import { sceneToCode } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression } from '../official-extensions/scene-2d/ir'
+import { trainingExpressionToCode } from '../official-extensions/training-game/codec'
+import { isTrainingExpression } from '../official-extensions/training-game/ir'
 import { normalizeIdentifier, safeIdent } from './identifier'
 import type { SourceMapBuilder } from './sourceMap'
 
@@ -233,6 +235,8 @@ export function compileExpr(
     return `SZGame2D.circleCollides(${identifiers.get(expr.aVar)}, ${identifiers.get(expr.bVar)})`
   if (isSceneExpression(expr))
     return sceneToCode(expr, (arg) => compileExpr(arg, 0, identifiers, rec))
+  if (isTrainingExpression(expr))
+    return trainingExpressionToCode(expr, (arg) => compileExpr(arg, 0, identifiers, rec))
   if (isGameKit3DGameplayExpression(expr))
     return gameKit3DGameplayExpressionToCode(expr, (value) =>
       compileExpr(value, 0, identifiers, rec),

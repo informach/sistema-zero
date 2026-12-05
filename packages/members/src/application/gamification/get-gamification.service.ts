@@ -15,6 +15,7 @@ import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query
 import { creatorStudentLevel, kidsStudentLevel } from '../kids-journey/kids-student-level'
 import type { GamificationMeView } from '../mappers/views'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import type { SchoolZappyService } from '../school-access/school-zappy.service'
 import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ranking-access'
 
 /**
@@ -45,34 +46,45 @@ export class GetGamificationService {
     private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
     /** O degrau da família (lote 12): diz `rankingNotInPlan` quando a posição nunca virá. */
     private readonly familyTier?: FamilyTierReader,
+    /** E6: a regra do Zappy da escola, para a criança com vaga numa escola. */
+    private readonly schoolZappy?: Pick<SchoolZappyService, 'control'>,
   ) {}
 
   async execute(
     inputUserId: string,
-    inputAccountId: string,
+    inputAccountId: string | null,
     opts: { audience: CourseAudience; withRanking?: boolean; privileged?: boolean },
   ): Promise<GamificationMeView> {
     const captured = { ...opts }
     const userId =
       captured.audience === 'kids' ? IdentityUuidSchema.parse(inputUserId) : inputUserId
     const accountId =
-      captured.audience === 'kids' ? IdentityUuidSchema.parse(inputAccountId) : inputAccountId
+      captured.audience === 'kids'
+        ? IdentityUuidSchema.nullable().parse(inputAccountId)
+        : IdentityUuidSchema.parse(inputAccountId)
     if (captured.audience !== 'kids') return this.read(userId, accountId, captured, null)
     // `privileged` here is the team preview already admitted by the HTTP boundary
     // (`resolveKidsStaffPreviewActor`): the staff account or a profile of the staff's OWN
     // account, never a support session. XP/streak/badges still come from `userId` (the profile).
-    if (captured.privileged) {
+    if (captured.privileged && accountId !== null) {
       const preview = await this.kidsJourney.staffPreview()
       return this.read(userId, accountId, captured, null, preview)
     }
     // Uma falha ao ler as chaves dos pais derruba a leitura inteira: liberar a IA sem saber se
     // os pais a desligaram seria pior do que a tela pedir para tentar de novo.
     const kids = await this.kidsJourney.get({ userId, accountId }),
-      controls = await (this.parentControls?.forChild(userId) ?? null)
+      controls = await (this.parentControls?.forChild(userId) ?? null),
+      // E6: a regra do Zappy da escola. A falha ao ler fica DENTRO dela (`indisponivel`, desligada).
+      school = await (this.schoolZappy?.control(userId) ?? null)
     const view = await this.read(userId, accountId, captured, kids)
     // As conquistas da Jornada ficam como são (o Zappy conquistado continua conquistado); quem
-    // usa IA confere `parentControls.aiChat` (BFF e telas) e o servidor confere de novo.
-    return controls ? { ...view, parentControls: controls } : view
+    // usa IA confere `parentControls.aiChat` e `schoolControls.aiChat` (BFF e telas) e o servidor
+    // confere de novo.
+    return {
+      ...view,
+      ...(controls ? { parentControls: controls } : {}),
+      ...(school ? { schoolControls: school } : {}),
+    }
   }
 
   /** Admin route has already authorized inspection; the profile owner comes from Members registry. */

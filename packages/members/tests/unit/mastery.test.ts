@@ -17,9 +17,10 @@ import type {
   MasteryAwardRecord,
   MasteryContext,
   MasteryEvidence,
-  MasteryOwner,
+  MasteryAccountActor as MasteryOwner,
   MasteryRepository,
   MasteryReviewRecord,
+  MasteryOwner as MasteryStorageOwner,
   MasterySubmissionRecord,
 } from '../../src/domain/ports/mastery-repository.port'
 
@@ -161,7 +162,7 @@ function setup() {
     idempotencyKey: 'mastery-test',
   })
   const context = async (
-    _owner: MasteryOwner,
+    _owner: MasteryStorageOwner,
     extraCourseIds: readonly string[] = [],
   ): Promise<MasteryContext> => {
     requestedHistoricalIds = extraCourseIds

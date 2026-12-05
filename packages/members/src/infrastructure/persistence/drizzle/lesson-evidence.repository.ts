@@ -1,4 +1,3 @@
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import { and, desc, eq, gte, inArray, isNull, lte, sql } from 'drizzle-orm'
 import type {
   LessonEvidenceFacts,
@@ -6,15 +5,11 @@ import type {
   LessonEvidenceTimelineRow,
 } from '../../../domain/lesson-sets/lesson-evidence'
 import type { SkillFacts } from '../../../domain/ports/learning-repository.port'
-import type {
-  JourneyLevelsReader,
-  LessonEvidenceReader,
-} from '../../../domain/ports/lesson-evidence-reader.port'
+import type { LessonEvidenceReader } from '../../../domain/ports/lesson-evidence-reader.port'
 import type { Database } from './db'
 import { DrizzleLearningRepository } from './learning.repository'
 import {
   courses,
-  kidsJourneyEarned,
   lessonBlocks,
   lessonCompletions,
   lessonEvidence,
@@ -22,6 +17,7 @@ import {
   lessonStructures,
   lessons,
   modules,
+  parentControls,
   quizAttempts,
 } from './schema'
 
@@ -37,7 +33,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /**
  * As leituras da rota das evidências (lote 18, seção 3.3), SÓ `select`, sempre pelo PERFIL e com os
- * índices que já existem: `lesson_completions_user_lesson_uq`, `lesson_evidence_owner_idx (user_id,
+ * índices que já existem: `lesson_completions_user_subject_lesson_uq`, `lesson_evidence_owner_idx (user_id,
  * lesson_id, created_at)`, `quiz_attempts_user_block_idx` e a PK de `lesson_navigation`.
  * - Das verificações do projeto só sai `payload -> 'results'`, e agregado no banco (a primeira vez
  *   que cada objetivo passou e as tentativas até ela): o projeto (`payload.project`) e as regras
@@ -50,10 +46,25 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
   constructor(private readonly db: Database) {}
 
+  /** E6 ("Feita antes"): só quem a família deixou compartilhar com a escola. */
+  async sharingWithSchool(profileIds: readonly string[]): Promise<Set<string>> {
+    if (profileIds.length === 0) return new Set()
+    const rows = await this.db
+      .select({ userId: parentControls.userId })
+      .from(parentControls)
+      .where(
+        and(
+          inArray(parentControls.userId, [...profileIds]),
+          eq(parentControls.shareJourneyCompletionsWithSchool, true),
+        ),
+      )
+    return new Set(rows.map((row) => row.userId))
+  }
+
   /**
    * Lote 19 (`timelineSince`): três leituras de UM perfil, cada uma com os `limit + 1` mais novos
    * entre `since` e `until`, pelos índices de sempre (`lesson_evidence_owner_idx`,
-   * `lesson_completions_user_lesson_uq`, `quiz_attempts_user_block_idx`). Da verificação só sai o
+   * `lesson_completions_user_subject_lesson_uq`, `quiz_attempts_user_block_idx`). Da verificação só sai o
    * `bool_and` dos resultados (`payload -> 'results'`, com o `case jsonb_typeof` do `skillFacts`;
    * sem resultado ou com item que não é objeto, `false`): o projeto, as regras e a dica ficam no
    * banco. Do quiz, só a data e se passou (as respostas ficam).
@@ -230,6 +241,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
           profileId: lessonCompletions.userId,
           lessonId: lessonCompletions.lessonId,
           completedAt: lessonCompletions.completedAt,
+          lastCompletedAt: lessonCompletions.lastCompletedAt,
         })
         .from(lessonCompletions)
         .where(
@@ -296,7 +308,13 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         ),
     ])
     return {
-      completions,
+      // Revisão da E6: a passada mais nova só quando cabe no corte (depois dele, não se sabe de outra
+      // passada até o corte).
+      completions: completions.map(({ lastCompletedAt, ...row }) =>
+        lastCompletedAt && lastCompletedAt.getTime() <= until.getTime()
+          ? { ...row, lastCompletedAt }
+          : row,
+      ),
       verifications,
       passes,
       quizzes: quizzes.map((row) => ({ ...row, passed: row.passed === true })),
@@ -371,25 +389,5 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         },
       ]
     })
-  }
-}
-
-/**
- * Lote 19 (`POST /members/internal/journey-levels`): `select user_id, level from
- * members.kids_journey_earned where user_id = any(...)`, pela PK. SÓ LEITURA: o posto ganho e
- * guardado; nada é calculado nem gravado.
- */
-export class DrizzleJourneyLevelsRepository implements JourneyLevelsReader {
-  constructor(private readonly db: Database) {}
-
-  async levels(
-    profileIds: readonly string[],
-  ): Promise<{ profileId: string; level: JourneyLevelSlug }[]> {
-    if (!profileIds.length) return []
-    const rows = await this.db
-      .select({ profileId: kidsJourneyEarned.userId, level: kidsJourneyEarned.level })
-      .from(kidsJourneyEarned)
-      .where(inArray(kidsJourneyEarned.userId, [...profileIds]))
-    return rows
   }
 }

@@ -17,6 +17,11 @@ export interface MySubscriptionView {
   canceledAt: string | null
   createdAt: string
   pendingOperation: PendingSubscriptionOperationView | null
+  /**
+   * Pausa mensal da família (proposta Família): `available` quando o plano mensal ativo pode
+   * pausar; `reminder` com o lembrete pedido (30 ou 60 dias). Opcional: o payments antigo não traz.
+   */
+  pause?: SubscriptionPauseView
   billing: {
     nextExecution: string | null
     scheduleObservedAt: string | null
@@ -70,6 +75,13 @@ export function paidSubscriptionPeriodRunning(sub: MySubscriptionView, now: Date
   return (
     Number.isFinite(start.getTime()) && Number.isFinite(end.getTime()) && start <= now && now < end
   )
+}
+
+export type SubscriptionPauseReminderDays = 30 | 60
+
+export interface SubscriptionPauseView {
+  available: boolean
+  reminder: { days: SubscriptionPauseReminderDays; remindAt: string } | null
 }
 
 export interface PendingSubscriptionOperationView {

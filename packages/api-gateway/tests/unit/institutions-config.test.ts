@@ -143,20 +143,33 @@ describe('Instituições no gateway', () => {
       allowedRouteIds: [
         'auth-internal-institution-link-sources-apply',
         'auth-internal-institution-links-check',
-        'auth-internal-profiles-create',
         'auth-internal-profiles-ownership',
         'messaging-send',
-        'members-webhook-grant-manual',
-        'members-internal-code-plan-payers',
         'hub-internal-institution-wall-sync',
         'members-internal-lesson-sets-list',
         'members-internal-lesson-set-get',
         'members-internal-lesson-evidence',
-        'auth-internal-profiles-ages',
-        'members-internal-journey-levels',
+        'members-internal-school-content-resolve',
+        'members-internal-school-content-attempts',
+        'auth-internal-school-profiles',
+        'auth-internal-school-profiles-resolve',
+        'auth-internal-school-tickets',
+        'auth-internal-school-badges',
+        'auth-internal-school-learners-revoke',
+        'auth-internal-school-device-codes',
+        'auth-internal-school-devices-list',
+        'auth-internal-school-devices-revoke',
+        // E6: as vagas e as licenças da escola no Members.
+        'members-internal-school-access-contract',
+        'members-internal-school-access-seats',
+        'members-internal-school-access-staff',
       ],
     })
-    // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
+    // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor
+    // não alcança mais a concessão manual do members (a cortesia saiu).
+    expect(
+      realConfig.routes.find((r) => r.id === 'members-webhook-grant-manual')?.auth,
+    ).toMatchObject({ allowedConsumers: ['referrals'] })
     const ids = new Set([...realConfig.routes, ...montar().routes].map((r) => r.id))
     expect(INSTITUTIONS_CONSUMER_ROUTE_IDS.filter((id) => !ids.has(id))).toEqual([])
 
@@ -193,7 +206,7 @@ describe('Instituições no gateway', () => {
       services: {
         institutions: montado.service,
         auth: { name: 'auth', upstreamGroups: { default: [{ url: 'http://auth.local' }] } },
-        // Lote 16: a contagem das famílias pagantes pelo código mora no módulo e vai ao members.
+        // Lote 18: os conjuntos e as evidências vão ao members.
         members: {
           name: 'members',
           upstreamGroups: { default: [{ url: 'http://members.local' }] },
@@ -215,7 +228,6 @@ describe('Instituições no gateway', () => {
       ['GET', `${base}/${ID}`, 'institutions-admin-get', equipe, false],
       ['POST', base, 'institutions-admin-create', admins, true],
       ['PATCH', `${base}/${ID}`, 'institutions-admin-update', admins, true],
-      ['POST', `${base}/${ID}/codes`, 'institutions-admin-codes-create', admins, true],
       ['POST', `${base}/${ID}/entries`, 'institutions-admin-entries-create', equipe, true],
       ['GET', `${base}/${ID}/people`, 'institutions-admin-people-list', equipe, false],
       ['POST', `${base}/${ID}/invitations`, 'institutions-admin-invitations-create', admins, true],
@@ -255,6 +267,8 @@ describe('Instituições no gateway', () => {
       ['DELETE', `${base}/${ID}`],
       ['PUT', `${base}/${ID}`],
       ['GET', `${base}/${ID}/codes`],
+      // E1: o código da instituição saiu.
+      ['POST', `${base}/${ID}/codes`],
       ['GET', `${base}/${ID}/entries`],
       ['PATCH', base],
       ['GET', `${base}/${ID}/invitations`],
@@ -335,24 +349,13 @@ describe('Instituições no gateway', () => {
     expect((envio?.auth as { allowedConsumers?: string[] }).allowedConsumers).toBeUndefined()
   })
 
-  test('lote 14: a inscrição pelo código, cada rota com a auth, o limite e o corpo do contrato', () => {
+  test('lote 14: a inscrição que existe, cada rota com a auth, o limite e o corpo do contrato', () => {
     const registry = registroComReais()
     const tokenInterno = [
       { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
     ]
-    const publica = registry.resolve('POST', '/institutions/codes/lookup', 'v1')?.route
-    expect(publica).toMatchObject({
-      id: 'institutions-code-lookup',
-      service: 'institutions',
-      auth: 'public',
-      maxBodyBytes: 4 * 1024,
-      rateLimit: { max: 20, by: 'ip' },
-      transforms: tokenInterno,
-    })
     const familia = [
-      ['GET', `${inscricoes}/options`, 'institutions-enrollment-options', 120, undefined, false],
       ['GET', inscricoes, 'institutions-enrollment-list', 120, undefined, false],
-      ['POST', inscricoes, 'institutions-enrollment-create', 20, 8 * 1024, true],
       ['GET', `${inscricoes}/${INSCRICAO}`, 'institutions-enrollment-get', 120, undefined, false],
       ['POST', `${inscricoes}/${INSCRICAO}/child`, 'institutions-enrollment-child', 20, 4096, true],
       ['POST', `${inscricoes}/${INSCRICAO}/end`, 'institutions-enrollment-end', 10, 4096, true],
@@ -373,104 +376,65 @@ describe('Instituições no gateway', () => {
         expect(rota?.audit).toBeUndefined()
       }
     }
-    const doFunil = [
-      ['/institutions/internal/codes/lookup', 'institutions-internal-code-lookup', 3000, undefined],
-      [
-        '/institutions/internal/enrollments/check',
-        'institutions-internal-enrollment-check',
-        1200,
-        undefined,
-      ],
-      [
-        '/institutions/internal/enrollments/confirm',
-        'institutions-internal-enrollment-confirm',
-        600,
-        20_000,
-      ],
-    ] as const
-    for (const [caminho, id, max, prazo] of doFunil) {
-      const rota = registry.resolve('POST', caminho, 'v1')?.route
-      expect(rota?.id).toBe(id)
-      expect(rota?.auth).toEqual({
-        required: true,
-        mode: 'any',
-        strategies: ['hmac'],
-        allowedConsumers: ['funnel'],
-      })
-      expect(rota?.authorize).toBeUndefined()
-      expect(rota?.transforms).toEqual(tokenInterno)
-      expect(rota?.maxBodyBytes).toBe(4 * 1024)
-      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
-      expect(rota?.timeoutMs).toBe(prazo)
-    }
-    for (const [caminho, id, max] of [
-      ['/auth/internal/profiles', 'auth-internal-profiles-create', 120],
-      ['/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership', 300],
-    ] as const) {
-      const rota = registry.resolve('POST', caminho, 'v1')?.route
-      expect(rota?.id).toBe(id)
-      expect(rota?.service).toBe('auth')
-      expect(rota?.auth).toEqual({
-        required: true,
-        mode: 'any',
-        strategies: ['hmac'],
-        allowedConsumers: ['institutions'],
-      })
-      expect(rota?.transforms).toEqual(authTransforms)
-      expect(rota?.maxBodyBytes).toBe(4 * 1024)
-      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
-    }
-    // O que não existe: outros métodos, a consulta por GET (o código vai no corpo) e o resto.
+    // O dono do perfil no auth (a família escolhe a criança da conta): HMAC só do institutions.
+    const dono = registry.resolve('POST', '/auth/internal/profiles/ownership', 'v1')?.route
+    expect(dono?.id).toBe('auth-internal-profiles-ownership')
+    expect(dono?.service).toBe('auth')
+    expect(dono?.auth).toEqual({
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['institutions'],
+    })
+    expect(dono?.transforms).toEqual(authTransforms)
+    expect(dono?.maxBodyBytes).toBe(4 * 1024)
+    expect(dono?.rateLimit).toMatchObject({ max: 300, by: 'principal' })
+    // E1 (04/12/2026): a consulta do código, as opções, criar pelo código, as rotas do funil e
+    // criar o perfil da criança inscrita saíram; o resto nunca existiu.
     for (const [metodo, caminho] of [
+      ['POST', '/institutions/codes/lookup'],
+      ['POST', '/institutions/internal/codes/lookup'],
+      ['GET', `${inscricoes}/options`],
+      ['POST', inscricoes],
+      ['POST', '/institutions/internal/enrollments/check'],
+      ['POST', '/institutions/internal/enrollments/confirm'],
+      ['POST', '/auth/internal/profiles'],
       ['GET', '/institutions/codes/lookup'],
-      ['GET', `/institutions/codes/${'GIRASSOL-CRIAR'}`],
       ['PATCH', `${inscricoes}/${INSCRICAO}`],
       ['DELETE', `${inscricoes}/${INSCRICAO}`],
       ['GET', `${inscricoes}/${INSCRICAO}/child`],
-      ['POST', `${inscricoes}/options`],
-      ['GET', '/institutions/internal/enrollments/check'],
-      ['GET', '/auth/internal/profiles'],
       ['GET', '/auth/internal/profiles/ownership'],
     ] as const) {
       const id = registry.resolve(metodo, caminho, 'v1')?.route.id ?? ''
-      expect({ metodo, caminho, novo: /^institutions-|^auth-internal-profiles-/.test(id) }).toEqual(
-        {
-          metodo,
-          caminho,
-          novo: false,
-        },
-      )
+      // `GET /enrollments/options` cai no `/:id` (o serviço responde 404 para o id torto).
+      const esperado = caminho === `${inscricoes}/options` ? 'institutions-enrollment-get' : ''
+      expect({
+        metodo,
+        caminho,
+        id: /^institutions-|^auth-internal-profiles/.test(id) ? id : '',
+      }).toEqual({
+        metodo,
+        caminho,
+        id: esperado,
+      })
     }
   })
-
   test('lote 14: as colisões resolvem para a rota certa', () => {
     const registry = registroComReais()
-    // O literal `options` vence o `:id` no GET.
-    expect(registry.resolve('GET', `${inscricoes}/options`, 'v1')?.route.id).toBe(
-      'institutions-enrollment-options',
-    )
     expect(registry.resolve('GET', `${inscricoes}/${INSCRICAO}`, 'v1')?.route.id).toBe(
       'institutions-enrollment-get',
-    )
-    // POST exato e os POST de `/:id/child|end` não se confundem.
-    expect(registry.resolve('POST', inscricoes, 'v1')?.route.id).toBe(
-      'institutions-enrollment-create',
     )
     expect(registry.resolve('POST', `${inscricoes}/${INSCRICAO}/end`, 'v1')?.route.id).toBe(
       'institutions-enrollment-end',
     )
-    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
+    // O dono do perfil (POST) não colide com o perfil público (GET).
     expect(
       registry.resolve('GET', `/auth/internal/profiles/${INSCRICAO}/public`, 'v1')?.route.id,
     ).toBe('auth-internal-profile-public')
     expect(registry.resolve('POST', '/auth/internal/profiles/ownership', 'v1')?.route.id).toBe(
       'auth-internal-profiles-ownership',
     )
-    expect(registry.resolve('POST', '/auth/internal/profiles', 'v1')?.route.id).toBe(
-      'auth-internal-profiles-create',
-    )
   })
-
   test('sem telas de instituição: a inscrição pelo código (lote 14) fica fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -505,181 +469,44 @@ describe('Instituições no gateway', () => {
     }
   })
 
-  test('lote 15: a elegibilidade ao código é HMAC só do funil, com o token interno e corpo pequeno', () => {
+  test('E1: a elegibilidade ao preço do código (lote 15) saiu da borda', () => {
     const registry = registroComReais()
     const caminho = '/institutions/internal/families/code-plan-eligibility'
-    const rota = registry.resolve('POST', caminho, 'v1')?.route
-    expect(rota).toMatchObject({
-      id: 'institutions-internal-code-plan-eligibility',
-      service: 'institutions',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
-      transforms: [{ type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }],
-      maxBodyBytes: 4 * 1024,
-      rateLimit: { max: 1200, by: 'principal' },
-    })
-    expect(rota?.authorize).toBeUndefined()
-    expect(rota?.audit).toBeUndefined()
-    // Só o POST; o consumidor institutions não alcança (fora do `allowedRouteIds` dele).
-    for (const metodo of ['GET', 'PUT', 'DELETE'] as const)
+    for (const metodo of ['GET', 'POST', 'PUT', 'DELETE'] as const)
       expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
     const consumerRoutes: readonly string[] = INSTITUTIONS_CONSUMER_ROUTE_IDS
     expect(consumerRoutes.includes('institutions-internal-code-plan-eligibility')).toBe(false)
-    // Sem INSTITUTIONS_URL a rota não existe (produção: elegibilidade "desconhecida"). A config
-    // real só é conferida sem a variável no ambiente (um `.env` local pode ligá-la).
-    if (!process.env.INSTITUTIONS_URL)
-      expect(realConfig.routes.some((r) => r.pathPattern === caminho)).toBe(false)
-    // O responsável e o aluno do Kids nunca alcançam (é S2S).
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
-    const aluno: KidsSessionClaim = {
-      kind: 'student',
-      sessionId: crypto.randomUUID(),
-      deviceId: crypto.randomUUID(),
-      grantId: crypto.randomUUID(),
-    }
-    expect(kidsMayAccess(responsavel, caminho, 'POST', 'pai')).toBe(false)
-    expect(kidsMayAccess(aluno, caminho, 'POST', 'crianca')).toBe(false)
   })
-
-  test('lote 16: as rotas da cortesia, cada uma com a auth, o limite e o corpo do contrato', () => {
-    const membersTransforms = [
-      {
-        type: 'header-inject' as const,
-        options: { headers: { 'x-internal-token': 'm'.repeat(20) } },
-      },
-    ]
-    const montado = institutionsGatewayFromEnv(env, resilience, () => {}, {
-      authTransforms,
-      membersTransforms,
-    })
-    if (!montado) throw new Error('com a URL e o token o serviço deveria existir')
-    const registry = new RouteRegistry(
-      [...realConfig.routes, ...montado.routes].map((r) => routeConfigSchema.parse(r)),
-    )
-    const tokenInterno = [
-      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
-    ]
-    const COURTESY = '55555555-5555-4555-8555-555555555555'
-    const equipe = [...TEAM_ROLES]
-    const admins = [...TEAM_ADMIN_ROLES]
-    // A equipe: leitura da equipe, escrita só admin (com trilha e 16 KB).
-    for (const [metodo, caminho, id, papeis, max, prazo] of [
-      ['GET', `${base}/${ID}/courtesy`, 'institutions-admin-courtesy-get', equipe, 120, undefined],
-      [
-        'POST',
-        `${base}/${ID}/courtesies`,
-        'institutions-admin-courtesy-indicate',
-        admins,
-        60,
-        15_000,
-      ],
-      [
-        'POST',
-        `${base}/${ID}/courtesies/${COURTESY}/cancel`,
-        'institutions-admin-courtesy-cancel',
-        admins,
-        60,
-        undefined,
-      ],
-      [
-        'POST',
-        `${base}/${ID}/courtesies/${COURTESY}/stop`,
-        'institutions-admin-courtesy-stop',
-        admins,
-        60,
-        undefined,
-      ],
-      [
-        'POST',
-        `${base}/${ID}/courtesy/recount`,
-        'institutions-admin-courtesy-recount',
-        admins,
-        10,
-        30_000,
-      ],
-    ] as const) {
-      const rota = registry.resolve(metodo, caminho, 'v1')?.route
-      expect(rota?.id).toBe(id)
-      expect(rota?.service).toBe('institutions')
-      expect(rota?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
-      expect(rota?.authorize).toEqual({ roles: [...papeis], statuses: ['active'] })
-      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
-      expect(rota?.transforms).toEqual(tokenInterno)
-      expect(rota?.timeoutMs).toBe(prazo)
-      if (metodo === 'POST') {
-        expect(rota?.audit).toBeDefined()
-        expect(rota?.maxBodyBytes).toBe(16 * 1024)
-      } else expect(rota?.audit).toBeUndefined()
-    }
-    // O espaço da instituição e o aceite da família: qualquer conta ativa (o serviço confere o
-    // vínculo e a sessão), sem papel na borda.
+  test('E1: as rotas da cortesia (lote 16) e a contagem dos pagantes saíram da borda', () => {
+    const registry = registroComReais()
     const espaco = `/institutions/space/${ID}`
-    for (const [metodo, caminho, id, max, corpo, prazo] of [
-      ['GET', `${espaco}/courtesy`, 'institutions-space-courtesy-get', 120, undefined, undefined],
-      ['POST', `${espaco}/courtesies`, 'institutions-space-courtesy-indicate', 10, 4096, 15_000],
-      [
-        'POST',
-        `${espaco}/courtesies/${COURTESY}/cancel`,
-        'institutions-space-courtesy-cancel',
-        20,
-        4096,
-        15_000,
-      ],
-      [
-        'POST',
-        `${espaco}/courtesies/${COURTESY}/stop`,
-        'institutions-space-courtesy-stop',
-        20,
-        4096,
-        15_000,
-      ],
-      [
-        'POST',
-        `${inscricoes}/${INSCRICAO}/courtesy`,
-        'institutions-enrollment-courtesy',
-        10,
-        4096,
-        25_000,
-      ],
-    ] as const) {
-      const rota = registry.resolve(metodo, caminho, 'v1')?.route
-      expect(rota?.id).toBe(id)
-      expect(rota?.service).toBe('institutions')
-      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
-      expect(rota?.authorize).toEqual({ statuses: ['active'] })
-      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
-      expect(rota?.transforms).toEqual(tokenInterno)
-      expect(rota?.maxBodyBytes).toBe(corpo)
-      expect(rota?.timeoutMs).toBe(prazo)
-      if (metodo === 'POST') expect(rota?.audit).toBeDefined()
-      else expect(rota?.audit).toBeUndefined()
-    }
-    // A contagem dos pagantes no members: HMAC só do institutions, com o token do members.
-    const pagantes = registry.resolve(
-      'POST',
-      '/members/internal/families/code-plan-payers',
-      'v1',
-    )?.route
-    expect(pagantes).toMatchObject({
-      id: 'members-internal-code-plan-payers',
-      service: 'members',
-      auth: {
-        required: true,
-        mode: 'any',
-        strategies: ['hmac'],
-        allowedConsumers: ['institutions'],
-      },
-      maxBodyBytes: 32 * 1024,
-      rateLimit: { max: 300, by: 'principal' },
-    })
-    expect(pagantes?.transforms).toEqual(membersTransforms)
-    expect(pagantes?.authorize).toBeUndefined()
-    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável).
+    for (const [metodo, caminho] of [
+      ['GET', `${base}/${ID}/courtesy`],
+      ['POST', `${base}/${ID}/courtesies`],
+      ['POST', `${base}/${ID}/courtesies/${INSCRICAO}/cancel`],
+      ['POST', `${base}/${ID}/courtesies/${INSCRICAO}/stop`],
+      ['POST', `${base}/${ID}/courtesy/recount`],
+      ['GET', `${espaco}/courtesy`],
+      ['POST', `${espaco}/courtesies`],
+      ['POST', `${espaco}/courtesies/${INSCRICAO}/cancel`],
+      ['POST', `${espaco}/courtesies/${INSCRICAO}/stop`],
+      ['POST', `${inscricoes}/${INSCRICAO}/courtesy`],
+      ['POST', '/members/internal/families/code-plan-payers'],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    const consumerRoutes: readonly string[] = INSTITUTIONS_CONSUMER_ROUTE_IDS
+    for (const id of ['members-webhook-grant-manual', 'members-internal-code-plan-payers'])
+      expect(consumerRoutes.includes(id)).toBe(false)
+    // Sem INSTITUTIONS_URL, nada aparece (a config real só é conferida sem a variável).
     if (!process.env.INSTITUTIONS_URL) {
       for (const caminho of ['/institutions/space', '/members/internal/families/code-plan-payers'])
         expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
     }
   })
-
   test('sem telas de instituição: a cortesia (lote 16) e o espaço da instituição ficam fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1034,167 +861,47 @@ describe('Instituições no gateway', () => {
     }
   })
 
-  test('lote 19: as rotas da área, cada uma com a auth, o limite, o corpo e o prazo', () => {
+  test('E1: as rotas da área (lote 19), as idades e os postos saíram da borda', () => {
     const registry = registroComReais()
-    const tokenInterno = [
-      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
-    ]
     const espaco = `/institutions/space/${ID}`
     const PERFIL = '77777777-7777-4777-8777-777777777777'
-    // O espaço: qualquer conta ativa chega (o serviço confere o vínculo, o convite aceito e, nas
-    // escritas, o vínculo de novo no auth), sem papel na borda.
-    for (const [metodo, caminho, id, max, corpo, prazo] of [
-      ['GET', '/institutions/space', 'institutions-space-list', 120, undefined, undefined],
-      ['GET', espaco, 'institutions-space-get', 120, undefined, undefined],
-      ['GET', `${espaco}/overview`, 'institutions-space-overview', 120, undefined, 15_000],
-      ['GET', `${espaco}/children`, 'institutions-space-children', 120, undefined, 15_000],
-      [
-        'GET',
-        `${espaco}/children/${PERFIL}`,
-        'institutions-space-child-get',
-        120,
-        undefined,
-        15_000,
-      ],
-      [
-        'GET',
-        `${espaco}/professionals`,
-        'institutions-space-professionals',
-        120,
-        undefined,
-        undefined,
-      ],
-      ['POST', `${espaco}/invitations`, 'institutions-space-invitations-create', 10, 4096, 15_000],
-      [
-        'POST',
-        `${espaco}/invitations/${CONVITE}/resend`,
-        'institutions-space-invitations-resend',
-        10,
-        4096,
-        15_000,
-      ],
-      [
-        'POST',
-        `${espaco}/invitations/${CONVITE}/revoke`,
-        'institutions-space-invitations-revoke',
-        20,
-        4096,
-        15_000,
-      ],
-      [
-        'POST',
-        `${espaco}/enrollments/${INSCRICAO}/professional`,
-        'institutions-space-enrollment-professional',
-        20,
-        4096,
-        15_000,
-      ],
-      [
-        'POST',
-        `${espaco}/enrollments/${INSCRICAO}/end`,
-        'institutions-space-enrollment-end',
-        10,
-        4096,
-        15_000,
-      ],
-    ] as const) {
-      const rota = registry.resolve(metodo, caminho, 'v1')?.route
-      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
-      expect(rota?.service).toBe('institutions')
-      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
-      expect(rota?.authorize).toEqual({ statuses: ['active'] })
-      expect(rota?.rateLimit).toMatchObject({ max, windowMs: 60_000, by: 'principal' })
-      expect(rota?.transforms).toEqual(tokenInterno)
-      expect(rota?.maxBodyBytes).toBe(corpo)
-      expect(rota?.timeoutMs).toBe(prazo)
-      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
-      else expect(rota?.audit).toBeDefined()
-    }
-    expect(registry.resolve('GET', `${espaco}/children/${PERFIL}`, 'v1')?.params.profileId).toBe(
-      PERFIL,
-    )
-    // A criança e a família: conta ativa, sem papel, 10 s (as evidências no members).
-    for (const [caminho, id] of [
-      ['/institutions/me/plans', 'institutions-child-plans'],
-      [`${inscricoes}/${INSCRICAO}/follow-up`, 'institutions-enrollment-follow-up'],
-    ] as const) {
-      const rota = registry.resolve('GET', caminho, 'v1')?.route
-      expect({ caminho, id: rota?.id }).toEqual({ caminho, id })
-      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
-      expect(rota?.authorize).toEqual({ statuses: ['active'] })
-      expect(rota?.timeoutMs).toBe(10_000)
-      expect(rota?.transforms).toEqual(tokenInterno)
-      expect(rota?.audit).toBeUndefined()
-    }
-    // As internas: HMAC só do institutions; a idade com o token do auth, o posto com o do members.
-    const idades = registry.resolve('POST', '/auth/internal/profiles/ages', 'v1')?.route
-    expect(idades).toMatchObject({
-      id: 'auth-internal-profiles-ages',
-      service: 'auth',
-      auth: {
-        required: true,
-        mode: 'any',
-        strategies: ['hmac'],
-        allowedConsumers: ['institutions'],
-      },
-      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 4 * 1024,
-      transforms: authTransforms,
-    })
-    const postos = registry.resolve('POST', '/members/internal/journey-levels', 'v1')?.route
-    expect(postos).toMatchObject({
-      id: 'members-internal-journey-levels',
-      service: 'members',
-      auth: {
-        required: true,
-        mode: 'any',
-        strategies: ['hmac'],
-        allowedConsumers: ['institutions'],
-      },
-      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 4 * 1024,
-      transforms: membersTransforms,
-    })
-    const readRouteIds: readonly (typeof INSTITUTIONS_CONSUMER_ROUTE_IDS)[number][] = [
-      'auth-internal-profiles-ages',
-      'members-internal-journey-levels',
-    ]
-    for (const id of readRouteIds) expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain(id)
-    // A rota das evidências não muda (o corpo novo cabe nos 16 KB; o limite do agregado fica).
-    expect(
-      registry.resolve('POST', '/members/internal/lesson-evidence', 'v1')?.route,
-    ).toMatchObject({ maxBodyBytes: 16 * 1024, rateLimit: { max: 600 } })
-    // Nada a mais.
     for (const [metodo, caminho] of [
-      ['POST', '/institutions/space'],
-      ['POST', espaco],
-      ['POST', `${espaco}/overview`],
-      ['POST', `${espaco}/children`],
-      ['DELETE', `${espaco}/children/${PERFIL}`],
-      ['GET', `${espaco}/invitations`],
-      ['GET', `${espaco}/enrollments/${INSCRICAO}/end`],
-      ['POST', '/institutions/me/plans'],
-      ['POST', `${inscricoes}/${INSCRICAO}/follow-up`],
-      ['GET', '/auth/internal/profiles/ages'],
-      ['GET', '/members/internal/journey-levels'],
+      ['GET', '/institutions/space'],
+      ['GET', espaco],
+      ['GET', `${espaco}/overview`],
+      ['GET', `${espaco}/children`],
+      ['GET', `${espaco}/children/${PERFIL}`],
+      ['GET', `${espaco}/professionals`],
+      ['POST', `${espaco}/invitations`],
+      ['POST', `${espaco}/invitations/${CONVITE}/resend`],
+      ['POST', `${espaco}/invitations/${CONVITE}/revoke`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/professional`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
+      ['GET', '/institutions/me/plans'],
+      ['GET', `${inscricoes}/${INSCRICAO}/follow-up`],
+      ['POST', '/auth/internal/profiles/ages'],
+      ['POST', '/members/internal/journey-levels'],
     ] as const)
       expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
         metodo,
         caminho,
         rota: undefined,
       })
-    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável).
-    if (!process.env.INSTITUTIONS_URL) {
-      for (const caminho of [
-        '/institutions/space',
-        '/institutions/me/plans',
-        '/auth/internal/profiles/ages',
-        '/members/internal/journey-levels',
-      ])
-        expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
-    }
+    const consumerRoutes: readonly string[] = INSTITUTIONS_CONSUMER_ROUTE_IDS
+    for (const id of ['auth-internal-profiles-ages', 'members-internal-journey-levels'])
+      expect(consumerRoutes.includes(id)).toBe(false)
+    // A rota das evidências não muda (o limite do agregado e o corpo de 16 KB ficam).
+    expect(
+      registry.resolve('POST', '/members/internal/lesson-evidence', 'v1')?.route,
+    ).toMatchObject({ maxBodyBytes: 16 * 1024, rateLimit: { max: 600 } })
+    // O mural e a tarefa do espaço continuam.
+    expect(registry.resolve('GET', `${espaco}/mural`, 'v1')?.route.id).toBe(
+      'institutions-space-mural-get',
+    )
+    expect(registry.resolve('GET', `${espaco}/assignments`, 'v1')?.route.id).toBe(
+      'institutions-space-assignments-list',
+    )
   })
-
   test('sem telas de instituição: o acompanhamento e o cartão do plano (lote 19) ficam fora do Kids', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1238,6 +945,714 @@ describe('Instituições no gateway', () => {
       }).toEqual({ metodo, caminho, crianca: false })
   })
 
+  test('E2: as rotas da escola, cada uma com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const CONTRATO = '88888888-8888-4888-8888-888888888888'
+    const COBRANCA = '99999999-9999-4999-8999-999999999999'
+    const PASSO = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+    const equipe = [...TEAM_ROLES]
+    const admins = [...TEAM_ADMIN_ROLES]
+    // A equipe: o bloco da escola é leitura da equipe; o resto, escrita só do admin, com trilha.
+    for (const [metodo, caminho, id, papeis] of [
+      ['GET', `${base}/${ID}/school`, 'institutions-admin-school-get', equipe],
+      ['POST', `${base}/${ID}/contracts`, 'institutions-admin-contract-create', admins],
+      [
+        'PATCH',
+        `${base}/${ID}/contracts/${CONTRATO}`,
+        'institutions-admin-contract-update',
+        admins,
+      ],
+      // Descartar o rascunho (o que já entrou em vigor se encerra).
+      [
+        'DELETE',
+        `${base}/${ID}/contracts/${CONTRATO}`,
+        'institutions-admin-contract-discard',
+        admins,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/contracts/${CONTRATO}/activate`,
+        'institutions-admin-contract-activate',
+        admins,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/contracts/${CONTRATO}/notice`,
+        'institutions-admin-contract-notice',
+        admins,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/contracts/${CONTRATO}/end`,
+        'institutions-admin-contract-end',
+        admins,
+      ],
+      [
+        'PUT',
+        `${base}/${ID}/contracts/${CONTRATO}/modules`,
+        'institutions-admin-contract-modules',
+        admins,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/contracts/${CONTRATO}/charges`,
+        'institutions-admin-charge-create',
+        admins,
+      ],
+      ['PATCH', `${base}/${ID}/charges/${COBRANCA}`, 'institutions-admin-charge-update', admins],
+      ['POST', `${base}/${ID}/charges/${COBRANCA}/paid`, 'institutions-admin-charge-paid', admins],
+      [
+        'POST',
+        `${base}/${ID}/charges/${COBRANCA}/cancel`,
+        'institutions-admin-charge-cancel',
+        admins,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/contracts/${CONTRATO}/steps`,
+        'institutions-admin-step-create',
+        admins,
+      ],
+      ['PATCH', `${base}/${ID}/steps/${PASSO}`, 'institutions-admin-step-update', admins],
+      ['DELETE', `${base}/${ID}/steps/${PASSO}`, 'institutions-admin-step-delete', admins],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ roles: [...papeis], statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') {
+        expect(rota?.audit).toBeUndefined()
+        expect(rota?.rateLimit).toMatchObject({ max: 120, by: 'principal' })
+      } else {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.maxBodyBytes).toBe(16 * 1024)
+        expect(rota?.rateLimit).toMatchObject({ max: 60, by: 'principal' })
+      }
+    }
+    // O espaço: qualquer conta ativa chega (o serviço confere o vínculo, o papel e o convite
+    // aceito); as escritas têm trilha, corpo pequeno e o prazo da conferência no auth.
+    const espaco = `/institutions/space/${ID}/school`
+    const TURMA = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+    const PESSOA = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+    for (const [metodo, caminho, id] of [
+      ['GET', espaco, 'institutions-space-school-get'],
+      ['GET', `${espaco}/contract`, 'institutions-space-school-contract'],
+      ['GET', `${espaco}/charges`, 'institutions-space-school-charges'],
+      ['GET', `${espaco}/implantation`, 'institutions-space-school-implantation'],
+      ['GET', `${espaco}/years`, 'institutions-space-school-years-list'],
+      ['POST', `${espaco}/years`, 'institutions-space-school-year-create'],
+      ['PATCH', `${espaco}/years/${TURMA}`, 'institutions-space-school-year-update'],
+      ['GET', `${espaco}/classes`, 'institutions-space-school-classes-list'],
+      ['POST', `${espaco}/classes`, 'institutions-space-school-class-create'],
+      ['PATCH', `${espaco}/classes/${TURMA}`, 'institutions-space-school-class-update'],
+      ['POST', `${espaco}/classes/${TURMA}/close`, 'institutions-space-school-class-close'],
+      [
+        'PUT',
+        `${espaco}/classes/${TURMA}/teachers/${PESSOA}`,
+        'institutions-space-school-teacher-add',
+      ],
+      [
+        'DELETE',
+        `${espaco}/classes/${TURMA}/teachers/${PESSOA}`,
+        'institutions-space-school-teacher-remove',
+      ],
+      ['GET', `${espaco}/my-classes`, 'institutions-space-school-my-classes'],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') {
+        expect(rota?.audit).toBeUndefined()
+        expect(rota?.rateLimit).toMatchObject({ max: 120, by: 'principal' })
+        expect(rota?.maxBodyBytes).toBeUndefined()
+        expect(rota?.timeoutMs).toBeUndefined()
+      } else {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.rateLimit).toMatchObject({ max: 20, by: 'principal' })
+        expect(rota?.maxBodyBytes).toBe(4096)
+        expect(rota?.timeoutMs).toBe(15_000)
+      }
+    }
+    // Nada a mais: a cobrança só nasce no contrato, o espaço não apaga ano nem turma, não muda o
+    // contrato nem as cobranças, e a lista de contratos da equipe sai no bloco da escola.
+    for (const [metodo, caminho] of [
+      ['GET', `${base}/${ID}/contracts`],
+      ['POST', `${base}/${ID}/charges`],
+      ['DELETE', `${base}/${ID}/charges/${COBRANCA}`],
+      ['GET', `${base}/${ID}/steps`],
+      ['POST', espaco],
+      ['PATCH', `${espaco}/contract`],
+      ['POST', `${espaco}/charges`],
+      ['POST', `${espaco}/implantation`],
+      ['DELETE', `${espaco}/years/${TURMA}`],
+      ['DELETE', `${espaco}/classes/${TURMA}`],
+      ['GET', `${espaco}/classes/${TURMA}`],
+      ['POST', `${espaco}/classes/${TURMA}/teachers/${PESSOA}`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    // Sem INSTITUTIONS_URL, nada da escola aparece na config real.
+    if (!process.env.INSTITUTIONS_URL)
+      expect(
+        realConfig.routes.some(
+          (r) => r.pathPattern.includes('/school') && r.pathPattern.startsWith('/institutions'),
+        ),
+      ).toBe(false)
+  })
+
+  test('E2: o aluno e o responsável do Kids não alcançam a escola', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', espaco],
+      ['GET', `${espaco}/my-classes`],
+      ['GET', `${espaco}/classes`],
+      ['POST', `${espaco}/classes`],
+      ['GET', `${espaco}/charges`],
+      ['GET', `${base}/${ID}/school`],
+      ['POST', `${base}/${ID}/contracts`],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
+  test('A2: a equipe da escola pelo app Escola, com a auth do espaço; o Kids não alcança', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/people`, 'institutions-space-school-people'],
+      ['POST', `${espaco}/invitations`, 'institutions-space-school-invitation-create'],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/resend`,
+        'institutions-space-school-invitation-resend',
+      ],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/revoke`,
+        'institutions-space-school-invitation-revoke',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.maxBodyBytes).toBe(4096)
+        expect(rota?.rateLimit).toMatchObject({ max: 20, by: 'principal' })
+      }
+    }
+    // Nada a mais: o espaço não apaga convite nem muda a função de ninguém.
+    for (const [metodo, caminho] of [
+      ['DELETE', `${espaco}/invitations/${CONVITE}`],
+      ['PATCH', `${espaco}/invitations/${CONVITE}`],
+      ['GET', `${espaco}/invitations`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    // G12: as referências da BNCC das aulas atribuídas, no Members, com o token interno dele.
+    const bncc = registry.resolve('POST', '/members/school/curriculum-refs', 'v1')?.route
+    expect(bncc).toMatchObject({
+      id: 'members-school-curriculum-refs',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersTransforms,
+      maxBodyBytes: 4096,
+    })
+    expect(bncc?.audit).toBeUndefined()
+    expect(registry.resolve('GET', '/members/school/curriculum-refs', 'v1')).toBeUndefined()
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/people`],
+      ['POST', `${espaco}/invitations`],
+      ['POST', '/members/school/curriculum-refs'],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
+  test('A3: as telas do professor, com a auth do espaço e do Members; o Kids não alcança', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const TURMA = '77777777-7777-4777-8777-777777777777'
+    const alunos = `/institutions/space/${ID}/school/classes/${TURMA}/students`
+    expect(registry.resolve('GET', alunos, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-class-students',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+    })
+    expect(registry.resolve('POST', alunos, 'v1')).toBeUndefined()
+    // Revisão da A3: o que pede a atenção (P1), só leitura, com o prazo das tentativas no members.
+    const atencao = `/institutions/space/${ID}/school/attention`
+    expect(registry.resolve('GET', atencao, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-attention',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+      timeoutMs: 15_000,
+    })
+    expect(registry.resolve('POST', atencao, 'v1')).toBeUndefined()
+    // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
+    for (const [metodo, caminho, id] of [
+      ['GET', '/members/school/journey', 'members-school-journey'],
+      ['POST', '/members/school/lessons', 'members-school-lessons'],
+      ['GET', '/members/school/library', 'members-school-library'],
+      ['GET', '/members/school/formation', 'members-school-formation'],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota).toMatchObject({
+        id,
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        transforms: membersTransforms,
+        timeoutMs: 15_000,
+        rateLimit: { max: 60, by: 'principal' },
+      })
+      expect(rota?.audit).toBeUndefined()
+      expect(rota?.maxBodyBytes).toBe(metodo === 'POST' ? 4096 : undefined)
+    }
+    expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
+    expect(registry.resolve('POST', '/members/school/journey', 'v1')).toBeUndefined()
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    for (const [metodo, caminho] of [
+      ['GET', alunos],
+      ['GET', atencao],
+      ['GET', '/members/school/journey'],
+      ['POST', '/members/school/lessons'],
+      ['GET', '/members/school/library'],
+      ['GET', '/members/school/formation'],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
+  test('E3: os alunos, a planilha e a matrícula, cada rota com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const PLANILHA = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+    const MATRICULA = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
+    const ANO = 'ffffffff-ffff-4fff-8fff-ffffffffffff'
+    // [método, caminho, id, teto do corpo, prazo, limite por minuto]
+    for (const [metodo, caminho, id, corpo, prazo, limite] of [
+      [
+        'POST',
+        `${espaco}/imports`,
+        'institutions-space-school-import-create',
+        512 * 1024,
+        20_000,
+        10,
+      ],
+      [
+        'GET',
+        `${espaco}/imports/${PLANILHA}`,
+        'institutions-space-school-import-get',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/imports/${PLANILHA}/apply`,
+        'institutions-space-school-import-apply',
+        4096,
+        30_000,
+        10,
+      ],
+      [
+        'POST',
+        `${espaco}/imports/${PLANILHA}/discard`,
+        'institutions-space-school-import-discard',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${espaco}/students`,
+        'institutions-space-school-students-list',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/activate`,
+        'institutions-space-school-enrollment-activate',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/end`,
+        'institutions-space-school-enrollment-end',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/move`,
+        'institutions-space-school-enrollment-move',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${espaco}/years/${ANO}/export`,
+        'institutions-space-school-year-export',
+        undefined,
+        undefined,
+        120,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      expect(rota?.rateLimit).toMatchObject({ max: limite, by: 'principal' })
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // O PATCH do ano (E2) continua o dele; a exportação é só leitura.
+    expect(registry.resolve('PATCH', `${espaco}/years/${ANO}`, 'v1')?.route.id).toBe(
+      'institutions-space-school-year-update',
+    )
+    // Nada a mais: o espaço não apaga planilha, cadastro nem matrícula, nem cria matrícula avulsa.
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/imports`],
+      ['DELETE', `${espaco}/imports/${PLANILHA}`],
+      ['PATCH', `${espaco}/imports/${PLANILHA}`],
+      ['POST', `${espaco}/students`],
+      ['GET', `${espaco}/students/${MATRICULA}`],
+      ['POST', `${espaco}/enrollments`],
+      ['GET', `${espaco}/enrollments/${MATRICULA}`],
+      ['DELETE', `${espaco}/enrollments/${MATRICULA}`],
+      ['POST', `${espaco}/years/${ANO}/export`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+  })
+
+  test('E3: o aluno e o responsável do Kids não alcançam os alunos, a planilha nem a matrícula', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['POST', `${espaco}/imports`],
+      ['GET', `${espaco}/students`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
+      ['GET', `${espaco}/years/${INSCRICAO}/export`],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
+  test('E4: a atividade, os recados e a aula em sala, cada rota com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const ATIVIDADE = 'abababab-abab-4bab-8bab-abababababab'
+    const MATRICULA = 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'
+    const TURMA = 'efefefef-efef-4fef-8fef-efefefefefef'
+    const AULA_EM_SALA = '12121212-1212-4212-8212-121212121212'
+    const atividade = `${espaco}/activities/${ATIVIDADE}`
+    // [método, caminho, id, teto do corpo, prazo, limite por minuto]
+    for (const [metodo, caminho, id, corpo, prazo, limite] of [
+      [
+        'GET',
+        `${espaco}/activities`,
+        'institutions-space-school-activities-list',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/activities`,
+        'institutions-space-school-activity-create',
+        16 * 1024,
+        20_000,
+        20,
+      ],
+      ['GET', atividade, 'institutions-space-school-activity-get', undefined, undefined, 120],
+      ['PATCH', atividade, 'institutions-space-school-activity-update', 16 * 1024, 20_000, 20],
+      ['POST', `${atividade}/open`, 'institutions-space-school-activity-open', 4096, 20_000, 20],
+      ['POST', `${atividade}/close`, 'institutions-space-school-activity-close', 4096, 15_000, 20],
+      [
+        'POST',
+        `${atividade}/students`,
+        'institutions-space-school-activity-students',
+        8192,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${atividade}/results`,
+        'institutions-space-school-activity-results',
+        undefined,
+        15_000,
+        120,
+      ],
+      [
+        'GET',
+        `${atividade}/threads/${MATRICULA}`,
+        'institutions-space-school-activity-thread',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${atividade}/threads/${MATRICULA}/messages`,
+        'institutions-space-school-activity-message',
+        16 * 1024,
+        15_000,
+        60,
+      ],
+      [
+        'POST',
+        `${atividade}/threads/${MATRICULA}/read`,
+        'institutions-space-school-activity-thread-read',
+        4096,
+        15_000,
+        60,
+      ],
+      [
+        'GET',
+        `${espaco}/classes/${TURMA}/session`,
+        'institutions-space-school-class-session-get',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/classes/${TURMA}/session`,
+        'institutions-space-school-class-session-open',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'PATCH',
+        `${espaco}/sessions/${AULA_EM_SALA}`,
+        'institutions-space-school-session-update',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/sessions/${AULA_EM_SALA}/close`,
+        'institutions-space-school-session-close',
+        4096,
+        15_000,
+        20,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      expect(rota?.rateLimit).toMatchObject({ max: limite, by: 'principal' })
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // As rotas do E2 na mesma turma continuam as delas.
+    expect(registry.resolve('PATCH', `${espaco}/classes/${TURMA}`, 'v1')?.route.id).toBe(
+      'institutions-space-school-class-update',
+    )
+    expect(registry.resolve('POST', `${espaco}/classes/${TURMA}/close`, 'v1')?.route.id).toBe(
+      'institutions-space-school-class-close',
+    )
+    // A rota interna da regra do Zappy: só o HMAC do members, com o token interno do serviço.
+    const interna = registry.resolve(
+      'POST',
+      '/institutions/internal/class-sessions/status',
+      'v1',
+    )?.route
+    expect(interna?.id).toBe('institutions-internal-class-session-status')
+    expect(interna?.auth).toEqual({
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['members'],
+    })
+    expect(interna?.transforms).toEqual(tokenInterno)
+    expect(interna?.maxBodyBytes).toBe(4096)
+    // A família lê os recados: conta ativa, sem papel na borda, sem trilha (só leitura).
+    const familia = registry.resolve(
+      'GET',
+      `/institutions/family/children/${MATRICULA}/school-messages`,
+      'v1',
+    )?.route
+    expect(familia?.id).toBe('institutions-family-school-messages')
+    expect(familia?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(familia?.authorize).toEqual({ statuses: ['active'] })
+    expect(familia?.audit).toBeUndefined()
+    // As leituras do members: só o HMAC do institutions, com o token do members.
+    for (const [caminho, id, corpo] of [
+      ['/members/internal/school-content/resolve', 'members-internal-school-content-resolve', 4096],
+      [
+        '/members/internal/school-content/attempts',
+        'members-internal-school-content-attempts',
+        16 * 1024,
+      ],
+    ] as const) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('members')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.transforms).toEqual(membersTransforms)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+    }
+    // Nada a mais: não se apaga atividade, recado nem aula; o recado não muda; a família não escreve.
+    for (const [metodo, caminho] of [
+      ['DELETE', atividade],
+      ['GET', `${atividade}/open`],
+      ['PATCH', `${atividade}/threads/${MATRICULA}/messages`],
+      ['DELETE', `${atividade}/threads/${MATRICULA}`],
+      ['DELETE', `${espaco}/sessions/${AULA_EM_SALA}`],
+      ['GET', `${espaco}/sessions/${AULA_EM_SALA}`],
+      ['POST', `/institutions/family/children/${MATRICULA}/school-messages`],
+      ['GET', '/institutions/internal/class-sessions/status'],
+      ['GET', '/members/internal/school-content/resolve'],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+  })
+
+  test('E4: o aluno e o responsável do Kids não alcançam a atividade, os recados nem a aula em sala', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/activities`],
+      ['POST', `${espaco}/activities/${TAREFA}/threads/${INSCRICAO}/messages`],
+      ['POST', `${espaco}/classes/${TAREFA}/session`],
+      ['GET', `/institutions/family/children/${INSCRICAO}/school-messages`],
+      ['POST', '/institutions/internal/class-sessions/status'],
+      ['POST', '/members/internal/school-content/resolve'],
+      ['POST', '/members/internal/school-content/attempts'],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1270,6 +1685,8 @@ describe('Instituições na requisição', () => {
   const AUDIENCE = 'sistemazero'
   const OUTRO_CONSUMIDOR = 'outro-consumidor-hmac-qa'
   const FUNIL_SEGREDO = 'funnel-hmac-qa-segredo-16'
+  // E4: o members pergunta a aula em sala aberta (a regra do Zappy, E6).
+  const MEMBERS_SEGREDO = 'members-hmac-qa-segredo-16'
   let app: Application
   let encaminhado: { path: string; headers: Headers; url: string } | undefined
 
@@ -1381,6 +1798,7 @@ describe('Instituições na requisição', () => {
             ...(montado.consumer ? [montado.consumer] : []),
             { id: 'outro', hmacSecret: OUTRO_CONSUMIDOR },
             { id: 'funnel', hmacSecret: FUNIL_SEGREDO },
+            { id: 'members', hmacSecret: MEMBERS_SEGREDO },
           ],
         },
         forwarder: fakeForwarder((req) => {
@@ -1410,11 +1828,10 @@ describe('Instituições na requisição', () => {
     }
   })
 
-  test('cadastrar, editar, gerar código e mexer em convites é só do admin', async () => {
+  test('cadastrar, editar e mexer em convites é só do admin', async () => {
     for (const [metodo, caminho] of [
       ['POST', base],
       ['PATCH', `${base}/${ID}`],
-      ['POST', `${base}/${ID}/codes`],
       ['POST', `${base}/${ID}/invitations`],
       ['POST', `${base}/${ID}/invitations/${CONVITE}/resend`],
       ['POST', `${base}/${ID}/invitations/${CONVITE}/revoke`],
@@ -1511,51 +1928,37 @@ describe('Instituições na requisição', () => {
     expect(forjado.status).toBe(401)
   })
 
-  test('lote 14: o funil confere e confirma; os perfis do auth são só do institutions', async () => {
+  test('lote 14: o dono do perfil no auth é só do institutions; o funil não chega mais ao serviço', async () => {
     const corpo = JSON.stringify({ enrollmentId: INSCRICAO, accountId: ID })
+    // E1: as rotas internas do funil saíram; nenhum consumidor chega a elas.
     for (const caminho of [
       '/institutions/internal/codes/lookup',
       '/institutions/internal/enrollments/check',
       '/institutions/internal/enrollments/confirm',
-      // Lote 15: a elegibilidade ao preço do código.
       '/institutions/internal/families/code-plan-eligibility',
     ]) {
-      const ok = await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)
-      expect(ok.status).toBe(200)
-      expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
-      expect(encaminhado?.headers.get('x-consumer-id')).toBe('funnel')
-      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
-      for (const [consumidor, segredo] of [
-        ['outro', OUTRO_CONSUMIDOR],
-        ['institutions', HMAC_SECRET],
-      ] as const) {
-        expect((await assinado(consumidor, segredo, caminho, corpo)).status).toBe(403)
-        expect(encaminhado).toBeUndefined()
-      }
-    }
-    for (const caminho of ['/auth/internal/profiles', '/auth/internal/profiles/ownership']) {
-      const ok = await assinado('institutions', HMAC_SECRET, caminho, corpo)
-      expect(ok.status).toBe(200)
-      expect(encaminhado?.url).toBe('http://auth.local')
-      expect(encaminhado?.headers.get('x-internal-token')).toBe(AUTH_TOKEN)
-      expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
-      expect((await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)).status).toBe(403)
+      const res = await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)
+      expect(res.status).toBe(404)
       expect(encaminhado).toBeUndefined()
     }
+    const caminho = '/auth/internal/profiles/ownership'
+    const ok = await assinado('institutions', HMAC_SECRET, caminho, corpo)
+    expect(ok.status).toBe(200)
+    expect(encaminhado?.url).toBe('http://auth.local')
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(AUTH_TOKEN)
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+    expect((await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)).status).toBe(403)
+    expect(encaminhado).toBeUndefined()
   })
-
-  test('lote 14: a consulta do código é pública; a inscrição pede conta ativa; o aluno do Kids não passa', async () => {
+  test('lote 14: a inscrição pede conta ativa; a consulta do código saiu; o aluno do Kids não passa', async () => {
     const publica = await pedir('POST', '/institutions/codes/lookup')
-    expect(publica.status).toBe(200)
-    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
-    expect(encaminhado?.headers.get('x-auth-user-id')).toBeNull()
+    expect(publica.status).toBe(404)
+    expect(encaminhado).toBeUndefined()
 
     expect((await pedir('GET', inscricoes)).status).toBe(401)
     expect(encaminhado).toBeUndefined()
     for (const [metodo, caminho] of [
-      ['GET', `${inscricoes}/options?code=GIRASSOL-CRIAR`],
       ['GET', inscricoes],
-      ['POST', inscricoes],
       ['GET', `${inscricoes}/${INSCRICAO}`],
       ['POST', `${inscricoes}/${INSCRICAO}/child`],
       ['POST', `${inscricoes}/${INSCRICAO}/end`],
@@ -1704,6 +2107,105 @@ describe('Instituições na requisição', () => {
     expect((await pedir('GET', lista, 'customer')).status).toBe(403)
     expect(encaminhado).toBeUndefined()
     expect((await pedir('GET', lista, 'staff')).status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+  })
+
+  test('E2: o espaço da escola leva o vínculo do token; o contrato pela equipe é do admin', async () => {
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', espaco],
+      ['GET', `${espaco}/my-classes`],
+      ['POST', `${espaco}/years`],
+      ['PUT', `${espaco}/classes/${TAREFA}/teachers/${INSCRICAO}`],
+      ['DELETE', `${espaco}/classes/${TAREFA}/teachers/${INSCRICAO}`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const gestao = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'gestao' }],
+      })
+      expect({ caminho, status: gestao.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:gestao`)
+    }
+    const contratos = `${base}/${ID}/contracts`
+    expect((await pedir('POST', contratos, 'customer')).status).toBe(403)
+    expect((await pedir('POST', contratos, 'staff')).status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+    expect((await pedir('POST', contratos, 'admin')).status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect((await pedir('GET', `${base}/${ID}/school`, 'staff')).status).toBe(200)
+  })
+
+  test('E3: os alunos e a planilha levam o vínculo do token até o serviço; sem login, 401', async () => {
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/students`],
+      ['POST', `${espaco}/imports`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/move`],
+      ['GET', `${espaco}/years/${TAREFA}/export`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const coordenacao = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'coordenacao' }],
+      })
+      expect({ caminho, status: coordenacao.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:coordenacao`)
+    }
+  })
+
+  test('E4: o espaço leva o vínculo; só o members pergunta a aula em sala; só o institutions lê o conteúdo', async () => {
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/activities`],
+      ['POST', `${espaco}/activities`],
+      ['POST', `${espaco}/activities/${TAREFA}/threads/${INSCRICAO}/messages`],
+      ['POST', `${espaco}/classes/${TAREFA}/session`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const professor = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'professor' }],
+      })
+      expect({ caminho, status: professor.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:professor`)
+    }
+    // A aula em sala aberta (E6): só o consumidor members, com o token interno do serviço.
+    const status = '/institutions/internal/class-sessions/status'
+    const corpo = JSON.stringify({ institutionId: ID, classId: TAREFA })
+    const ok = await assinado('members', MEMBERS_SEGREDO, status, corpo)
+    expect(ok.status).toBe(200)
+    expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('members')
+    for (const [consumidor, segredo] of [
+      ['institutions', HMAC_SECRET],
+      ['outro', OUTRO_CONSUMIDOR],
+    ] as const) {
+      expect((await assinado(consumidor, segredo, status, corpo)).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    expect((await pedir('POST', status, 'admin')).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    // O conteúdo e as tentativas no members: só o consumidor institutions.
+    for (const caminho of [
+      '/members/internal/school-content/resolve',
+      '/members/internal/school-content/attempts',
+    ]) {
+      const leitura = await assinado('institutions', HMAC_SECRET, caminho, '{}')
+      expect({ caminho, status: leitura.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.url).toBe('http://members.local')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(MEMBERS_TOKEN)
+      expect((await assinado('members', MEMBERS_SEGREDO, caminho, '{}')).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    // A família: conta ativa; o aluno do Kids é recusado pela política.
+    const familia = `/institutions/family/children/${INSCRICAO}/school-messages`
+    expect((await pedir('GET', familia)).status).toBe(401)
+    expect((await pedir('GET', familia, 'customer')).status).toBe(200)
     expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
   })
 })

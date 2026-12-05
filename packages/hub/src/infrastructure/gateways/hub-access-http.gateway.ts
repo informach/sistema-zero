@@ -19,12 +19,13 @@ export function createHubAccessHttpGateway(options: {
   const clock = options.clock ?? (() => new Date()),
     fetchImpl = options.fetchImpl ?? fetch
   return {
-    async checkAccessForActor(actor, courseRefs, communityRefs, window) {
+    async checkAccessForActor(actor, courseRefs, communityRefs, window, communityTargets) {
       const request = HubAccessCheckRequestSchema.parse({
           purpose: 'hub_access_check_v1',
           actor,
           courseRefs: [...new Set(courseRefs)].sort(),
           communityRefs: [...new Set(communityRefs)].sort(),
+          ...(communityTargets?.length ? { communityTargets } : {}),
         }),
         started = clock().getTime()
       let deadline = Math.min(

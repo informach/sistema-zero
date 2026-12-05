@@ -48,3 +48,24 @@ export function requireStudyCourses(collection: NativeCourseCollectionView | nul
   if (!courses) throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   return courses
 }
+
+/**
+ * Jornada única (J7): o Members responde 409 `COURSE_MOVED` quando a cópia antiga `-adulto` mudou
+ * para o curso canônico (depois da conversão do histórico). Devolve o endereço novo, ou `null`.
+ */
+export function movedCourseFromBody(
+  body: unknown,
+): { courseSlug: string; lessonId?: string } | null {
+  if (!body || typeof body !== 'object') return null
+  const record = body as {
+    error?: { code?: unknown }
+    moved?: { courseSlug?: unknown; lessonId?: unknown }
+  }
+  if (record.error?.code !== 'COURSE_MOVED') return null
+  const courseSlug = record.moved?.courseSlug
+  if (typeof courseSlug !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(courseSlug)) return null
+  const lessonId = record.moved?.lessonId
+  return typeof lessonId === 'string' && /^[0-9a-f-]{36}$/i.test(lessonId)
+    ? { courseSlug, lessonId }
+    : { courseSlug }
+}

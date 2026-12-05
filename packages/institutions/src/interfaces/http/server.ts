@@ -1,16 +1,27 @@
-import { envelope, ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import {
+  envelope,
+  ForbiddenError,
+  PayloadTooLargeError,
+  RequestBodyTooLargeError,
+  readTextBodyWithLimit,
+  UnauthorizedError,
+} from '@sistemazero/core/http'
+import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
-import type { InstitutionAreaService } from '../../application/institution-area.service'
 import type { InstitutionAssignmentService } from '../../application/institution-assignment.service'
-import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
-import { ChildNotFoundError, ProfessionalInvalidError } from '../../domain/area'
+import type { InstitutionSchoolService } from '../../application/institution-school.service'
+import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
+import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
+import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
+import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
+import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -18,32 +29,18 @@ import {
   AssignmentNotFoundError,
   AssignmentStateError,
   LessonSetUnavailableError,
-  PlanAlreadyOpenError,
 } from '../../domain/assignment'
-import {
-  CourtesyCountBusyError,
-  CourtesyExistsError,
-  CourtesyInvalidError,
-  CourtesyNoSlotError,
-  CourtesyNotFoundError,
-  CourtesyStateError,
-  CourtesyTakenError,
-  CourtesyUnavailableError,
-} from '../../domain/courtesy'
 import {
   AuthorizationChangedError,
   ChildAlreadyEnrolledError,
   EnrollmentInvalidError,
   EnrollmentNotFoundError,
-  EnrollmentRequestError,
   EnrollmentUnavailableError,
-  InstitutionCodeNotFoundError,
-  InstitutionCodeUnavailableError,
 } from '../../domain/enrollment'
 import {
-  InstitutionCodeTakenError,
   InstitutionNotFoundError,
   InstitutionValidationError,
+  StaffActorLeftError,
 } from '../../domain/institution'
 import {
   InstitutionUnavailableError,
@@ -56,49 +53,94 @@ import {
   UpstreamUnavailableError,
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
+import {
+  SchoolConflictError,
+  SchoolInvalidError,
+  SchoolNotFoundError,
+  SchoolUnavailableError,
+  TeacherLimitError,
+} from '../../domain/school'
+import {
+  SchoolContentUnavailableError,
+  SchoolProfileNotInClassError,
+} from '../../domain/school-activities'
+import { SchoolCapacityError } from '../../domain/school-students'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
+import { activityRoutes } from './activities.routes'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
-import { areaRoutes } from './area.routes'
 import { assignmentRoutes } from './assignment.routes'
-import { courtesyRoutes } from './courtesy.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
+import { schoolRoutes } from './school.routes'
+import {
+  schoolAccessRoutes,
+  schoolStudentInternalRoutes,
+  schoolStudentRoutes,
+} from './school-access.routes'
+import { schoolAdminRoutes } from './school-admin.routes'
+import { schoolPeopleRoutes } from './school-people.routes'
+import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
+
+/** O teto do corpo do serviço quando o env não diz (as rotas pequenas; a planilha tem o dela). */
+export const DEFAULT_MAX_REQUEST_BODY_BYTES = 16 * 1024
+
+/**
+ * Os pedidos cujo corpo passou do teto da rota, marcados no `onParse` (que vira 400 `PARSE` quando
+ * lança) e recusados com 413 no `onTransform`.
+ */
+const oversizeBodies = new WeakSet<Request>()
 
 export interface HttpDeps {
   logger: Logger
   service: InstitutionAdminService
   /** Pessoas, convites e aceite (lote 11). */
   people: InstitutionPeopleService
-  /** A inscrição da família pelo código (lote 14). */
+  /** As inscrições que existem: a família lê, escolhe a criança e encerra (E1: sem o código). */
   enrollments: InstitutionEnrollmentService
-  /**
-   * O plano de cortesia (lote 16): as rotas da equipe, do espaço da instituição e o aceite da
-   * família. Sem ele (testes de antes), essas rotas não existem.
-   */
-  courtesies?: InstitutionCourtesyService
   /**
    * O mural de cada instituição (lote 17): o interruptor (equipe e espaço) e a autorização da
    * família. Sem ele (testes de antes), essas rotas não existem.
    */
   murals?: InstitutionMuralService
   /**
-   * A tarefa e o plano combinado (lote 18): as rotas do espaço e o bloco do Admin. Sem ele (testes
-   * de antes), essas rotas não existem.
+   * A tarefa da escola (lote 18): as rotas do espaço e o bloco do Admin. Sem ele (testes de antes),
+   * essas rotas não existem.
    */
   assignments?: InstitutionAssignmentService
   /**
-   * A área das instituições (lote 19): as leituras e escritas do espaço, o cartão do plano da
-   * criança e o acompanhamento da família. Sem ele (testes de antes), essas rotas não existem.
+   * E2 (Sistema Zero Escola): o espaço da escola (a unidade, o contrato, as cobranças, a
+   * implantação, o ano letivo, as turmas e quem dá aula) e o que a equipe faz pelo Admin. Sem eles
+   * (testes de antes), essas rotas não existem.
    */
-  area?: InstitutionAreaService
+  schools?: InstitutionSchoolService
+  schoolAdmin?: InstitutionSchoolAdminService
+  /**
+   * E3 (Sistema Zero Escola): os alunos, a planilha e a matrícula na turma. Sem ele (testes de
+   * antes), essas rotas não existem.
+   */
+  students?: InstitutionSchoolStudentsService
+  /**
+   * E4 (Sistema Zero Escola): a atividade da escola, o resultado, os recados, a aula em sala, a rota
+   * interna do Members (a regra do Zappy) e a leitura da família. Sem ele (testes de antes), essas
+   * rotas não existem.
+   */
+  activities?: InstitutionSchoolActivitiesService
+  /** E5: bilhetes, crachás e tablets da escola e as rotas do aluno no tablet (com `activities`). */
+  schoolAccess?: InstitutionSchoolAccessService
+  /** A2: a equipe da escola pelo app Escola (G6). Sem ele (testes de antes), essas rotas não existem. */
+  schoolPeople?: InstitutionSchoolPeopleService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
   metricsToken?: string
   /** Contagem para o `/metrics`. */
   countByStatus?: () => Promise<Record<string, number>>
-  /** Teto de corpo no nível do Bun.serve (413 automático). */
+  /**
+   * O teto do corpo das rotas do serviço (16 KB sem dizer). Revisão da E3: só a prévia da planilha
+   * passa dele (`SCHOOL_IMPORT_MAX_BODY_BYTES`); o Bun.serve aceita até o maior dos dois e o
+   * `onParse` confere o teto de cada rota, também sem `content-length`.
+   */
   maxRequestBodyBytes?: number
   /** Probe de readiness (select 1). */
   readiness: () => Promise<void>
@@ -118,15 +160,13 @@ function invitationEnvelope(error: unknown): { status: number; code: string } | 
   if (error instanceof InstitutionUnavailableError)
     return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
   if (error instanceof UpstreamUnavailableError) return { status: 502, code: 'UPSTREAM_ERROR' }
+  // Revisão da A2: quem agia pela gestão saiu no meio do pedido (o convite aceito, na transação).
+  if (error instanceof StaffActorLeftError) return { status: 403, code: 'FORBIDDEN' }
   return null
 }
 
-/** O status e o código de cada erro da inscrição pelo código (lote 14), ou `null`. */
+/** O status e o código de cada erro da inscrição (lote 14), ou `null`. */
 function enrollmentEnvelope(error: unknown): { status: number; code: string } | null {
-  if (error instanceof InstitutionCodeNotFoundError)
-    return { status: 404, code: 'INSTITUTION_CODE_NOT_FOUND' }
-  if (error instanceof InstitutionCodeUnavailableError)
-    return { status: 409, code: 'INSTITUTION_CODE_UNAVAILABLE' }
   if (error instanceof EnrollmentInvalidError) return { status: 400, code: 'ENROLLMENT_INVALID' }
   if (error instanceof AuthorizationChangedError)
     return { status: 409, code: 'AUTHORIZATION_CHANGED' }
@@ -138,26 +178,11 @@ function enrollmentEnvelope(error: unknown): { status: number; code: string } | 
   return null
 }
 
-/** O status e o código de cada erro do plano de cortesia (lote 16), ou `null`. */
-function courtesyEnvelope(error: unknown): { status: number; code: string } | null {
-  if (error instanceof CourtesyInvalidError) return { status: 400, code: 'COURTESY_INVALID' }
-  if (error instanceof CourtesyNoSlotError) return { status: 409, code: 'COURTESY_NO_SLOT' }
-  if (error instanceof CourtesyExistsError) return { status: 409, code: 'COURTESY_EXISTS' }
-  if (error instanceof CourtesyUnavailableError)
-    return { status: 409, code: 'COURTESY_UNAVAILABLE' }
-  if (error instanceof CourtesyNotFoundError) return { status: 404, code: 'COURTESY_NOT_FOUND' }
-  if (error instanceof CourtesyTakenError) return { status: 409, code: 'COURTESY_TAKEN' }
-  if (error instanceof CourtesyStateError) return { status: 409, code: 'COURTESY_STATE' }
-  if (error instanceof CourtesyCountBusyError) return { status: 409, code: 'COURTESY_COUNT_BUSY' }
-  return null
-}
-
-/** O status e o código de cada erro da tarefa e do plano (lote 18), ou `null`. */
+/** O status e o código de cada erro da tarefa (lote 18), ou `null`. */
 function assignmentEnvelope(error: unknown): { status: number; code: string } | null {
   if (error instanceof AssignmentInvalidError) return { status: 400, code: 'ASSIGNMENT_INVALID' }
   if (error instanceof AssignmentNotFoundError) return { status: 404, code: 'ASSIGNMENT_NOT_FOUND' }
   if (error instanceof AssignmentStateError) return { status: 409, code: 'ASSIGNMENT_STATE' }
-  if (error instanceof PlanAlreadyOpenError) return { status: 409, code: 'PLAN_ALREADY_OPEN' }
   if (error instanceof AssignmentGradingNotAllowedError)
     return { status: 409, code: 'ASSIGNMENT_GRADING_NOT_ALLOWED' }
   if (error instanceof LessonSetUnavailableError)
@@ -167,31 +192,66 @@ function assignmentEnvelope(error: unknown): { status: number; code: string } | 
   return null
 }
 
-/** O status e o código de cada erro da área (lote 19), ou `null`. */
-function areaEnvelope(error: unknown): { status: number; code: string } | null {
-  if (error instanceof ChildNotFoundError) return { status: 404, code: 'CHILD_NOT_FOUND' }
-  if (error instanceof ProfessionalInvalidError)
-    return { status: 400, code: 'PROFESSIONAL_INVALID' }
+/**
+ * O status e o código de cada erro da escola (E2), ou `null`. O limite de professores vale também
+ * no convite da equipe (`POST …/invitations`).
+ */
+function schoolEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof SchoolInvalidError) return { status: 400, code: 'SCHOOL_INVALID' }
+  if (error instanceof SchoolNotFoundError) return { status: 404, code: 'SCHOOL_NOT_FOUND' }
+  if (error instanceof SchoolConflictError) return { status: 409, code: 'SCHOOL_CONFLICT' }
+  if (error instanceof TeacherLimitError) return { status: 409, code: 'TEACHER_LIMIT' }
+  if (error instanceof SchoolUnavailableError)
+    return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
+  // E3: as vagas do contrato ou os lugares da turma acabaram.
+  if (error instanceof SchoolCapacityError)
+    return { status: 409, code: error.kind === 'seats' ? 'SEATS_FULL' : 'CLASS_FULL' }
+  // E4: a aula ou a atividade fora do ar, de fora da Jornada, ou a biblioteca que a turma não tem.
+  if (error instanceof SchoolContentUnavailableError)
+    return { status: 409, code: 'SCHOOL_CONTENT_UNAVAILABLE' }
+  // Revisão da E6: o perfil fora de uma turma (a regra do Zappy); o código mora no Core.
+  if (error instanceof SchoolProfileNotInClassError)
+    return { status: 404, code: SCHOOL_PROFILE_NOT_IN_CLASS }
   return null
 }
 
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
+  const bodyLimit = deps.maxRequestBodyBytes ?? DEFAULT_MAX_REQUEST_BODY_BYTES
   const app = new Elysia({
-    serve: { maxRequestBodySize: deps.maxRequestBodyBytes ?? 16 * 1024 },
+    // O Bun.serve recusa sozinho (413) o que passa do maior teto: o da planilha da secretaria.
+    serve: { maxRequestBodySize: Math.max(bodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES) },
   })
+    // Revisão da E3: cada rota com o seu teto (16 KB; a prévia da planilha, 512 KB), contado no
+    // stream: o `content-length` ausente ou mentiroso não escapa.
+    .onParse({ as: 'global' }, async ({ request, contentType }) => {
+      if (!request.body) return undefined
+      let text: string
+      try {
+        text = await readTextBodyWithLimit(request, requestBodyLimit(request, bodyLimit))
+      } catch (error) {
+        if (!(error instanceof RequestBodyTooLargeError)) throw error
+        oversizeBodies.add(request)
+        return {}
+      }
+      if (contentType === 'application/json') return text ? JSON.parse(text) : {}
+      return text
+    })
+    .onTransform({ as: 'global' }, ({ request }) => {
+      if (oversizeBodies.has(request)) throw new PayloadTooLargeError('Requisição grande demais')
+    })
     .onError(({ error, set, code }) => {
       if (code === 'NOT_FOUND') {
         set.status = 404
         return envelope('NOT_FOUND', 'Página não encontrada')
       }
+      if (error instanceof PayloadTooLargeError) {
+        set.status = 413
+        return envelope('PAYLOAD_TOO_LARGE', error.message)
+      }
       if (error instanceof InstitutionNotFoundError) {
         set.status = 404
         return envelope('INSTITUTION_NOT_FOUND', error.message)
-      }
-      if (error instanceof InstitutionCodeTakenError) {
-        set.status = 409
-        return envelope('INSTITUTION_CODE_TAKEN', error.message)
       }
       if (error instanceof InstitutionValidationError) {
         set.status = 400
@@ -203,7 +263,7 @@ export function createServer(deps: HttpDeps) {
         set.status = invitationError.status
         return envelope(invitationError.code, (error as Error).message)
       }
-      // Inscrição pelo código (lote 14): códigos do contrato lote-14-codigo.md.
+      // Inscrição (lote 14): códigos do contrato lote-14-codigo.md (os do código saíram no E1).
       const enrollmentError = enrollmentEnvelope(error)
       if (enrollmentError) {
         set.status = enrollmentError.status
@@ -218,25 +278,19 @@ export function createServer(deps: HttpDeps) {
         set.status = 409
         return envelope('MURAL_CONSENT_NOT_ALLOWED', error.message)
       }
-      // A área (lote 19): códigos do contrato lote-19-area.md (seção 5.6).
-      const areaError = areaEnvelope(error)
-      if (areaError) {
-        set.status = areaError.status
-        return envelope(areaError.code, (error as Error).message)
-      }
-      // Tarefa e plano (lote 18): códigos do contrato lote-18-tarefas.md.
+      // Tarefa (lote 18): códigos do contrato lote-18-tarefas.md.
       const assignmentError = assignmentEnvelope(error)
       if (assignmentError) {
         set.status = assignmentError.status
         return envelope(assignmentError.code, (error as Error).message)
       }
-      // Plano de cortesia (lote 16): códigos do contrato lote-16-cortesia.md.
-      const courtesyError = courtesyEnvelope(error)
-      if (courtesyError) {
-        set.status = courtesyError.status
-        return envelope(courtesyError.code, (error as Error).message)
+      // A escola (E2): unidade, ano letivo, turmas, contrato, cobranças e implantação.
+      const schoolError = schoolEnvelope(error)
+      if (schoolError) {
+        set.status = schoolError.status
+        return envelope(schoolError.code, (error as Error).message)
       }
-      if (error instanceof InvalidInstitutionIdError || error instanceof EnrollmentRequestError) {
+      if (error instanceof InvalidInstitutionIdError) {
         set.status = 400
         return envelope('VALIDATION_ERROR', 'Requisição inválida')
       }
@@ -264,6 +318,7 @@ export function createServer(deps: HttpDeps) {
       adminRoutes({
         service: deps.service,
         people: deps.people,
+        schoolAdmin: deps.schoolAdmin,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),
@@ -272,9 +327,7 @@ export function createServer(deps: HttpDeps) {
     .use(
       enrollmentRoutes({
         enrollments: deps.enrollments,
-        courtesies: deps.courtesies,
         murals: deps.murals,
-        area: deps.area,
         internalToken: deps.internalToken,
       }),
     )
@@ -290,16 +343,6 @@ export function createServer(deps: HttpDeps) {
     })
 
   // O Elysia registra as rotas na própria instância (sem trocar o tipo da cadeia acima).
-  if (deps.courtesies) {
-    app.use(
-      courtesyRoutes({
-        courtesies: deps.courtesies,
-        requireAdminEnabled: deps.requireAdminEnabled ?? true,
-        internalToken: deps.internalToken,
-      }),
-    )
-  }
-
   if (deps.murals) {
     app.use(
       muralRoutes({
@@ -321,8 +364,45 @@ export function createServer(deps: HttpDeps) {
     )
   }
 
-  if (deps.area) {
-    app.use(areaRoutes({ area: deps.area, internalToken: deps.internalToken }))
+  if (deps.schools) {
+    app.use(schoolRoutes({ schools: deps.schools, internalToken: deps.internalToken }))
+  }
+  if (deps.students) {
+    app.use(studentRoutes({ students: deps.students, internalToken: deps.internalToken }))
+  }
+  if (deps.activities) {
+    app.use(activityRoutes({ activities: deps.activities, internalToken: deps.internalToken }))
+  }
+  if (deps.schoolAccess) {
+    app.use(schoolAccessRoutes({ access: deps.schoolAccess, internalToken: deps.internalToken }))
+    if (deps.activities)
+      app
+        .use(
+          schoolStudentRoutes({
+            access: deps.schoolAccess,
+            activities: deps.activities,
+            internalToken: deps.internalToken,
+          }),
+        )
+        .use(
+          schoolStudentInternalRoutes({
+            access: deps.schoolAccess,
+            activities: deps.activities,
+            internalToken: deps.internalToken,
+          }),
+        )
+  }
+  if (deps.schoolPeople) {
+    app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))
+  }
+  if (deps.schoolAdmin) {
+    app.use(
+      schoolAdminRoutes({
+        schoolAdmin: deps.schoolAdmin,
+        requireAdminEnabled: deps.requireAdminEnabled ?? true,
+        internalToken: deps.internalToken,
+      }),
+    )
   }
 
   const { metricsToken, countByStatus } = deps

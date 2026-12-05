@@ -175,7 +175,7 @@ export interface CreationRecord extends CreationSummary {
   audience?: 'adult' | 'kids'
   id: string
   userId: string
-  accountId: string
+  accountId: string | null
   /** Reserva em voo (`null` = nada reservado). A chave já foi assinada. */
   pending: CreationPendingUpload | null
   /** Maior revisão JÁ RESERVADA (monotônica, nunca volta): cada reserva ganha chave nova no R2. */

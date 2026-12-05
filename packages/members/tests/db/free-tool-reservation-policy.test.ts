@@ -4,9 +4,16 @@ import { randomUUID } from 'node:crypto'
 import { eq, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
-import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/schema'
+import { assertNativeRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
+import {
+  accessRightsOperations,
+  canonicalLearnerProfiles,
+  profileAllocations,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 import {
   grantProvedIndependentEntitlement,
@@ -72,14 +79,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     })
     return id
   }
-  function subject() {
-    const source = freeToolActorFixture({ clock })
-    if (source.kind !== 'learner_profile' || !source.financialOrigin.accountId)
-      throw new Error('Perfil/C obrigatório.')
+  function subject(allocationRequired = false) {
+    const payer = randomUUID()
+    const source = freeToolActorFixture({ clock, payer, allocationRequired })
+    if (source.kind !== 'learner_profile') throw new Error('Perfil/C obrigatório.')
     return {
       source,
       context: LearningCreationContext.capture(source, clock),
-      payer: source.financialOrigin.accountId,
+      payer,
       id: source.identity.profileId,
     }
   }
@@ -98,6 +105,176 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       ).length === 0
     )
   }
+  test('uma vaga familiar não vaza para o perfil assumido e só muda por alocação explícita', async () => {
+    const a = subject(true),
+      b = subject(true),
+      rights = new DrizzleAccessRightsRepository(db())
+    const sourceId = randomUUID(),
+      familyId = randomUUID(),
+      grantId = randomUUID()
+    const course = {
+      id: randomUUID(),
+      slug: 'desafio-primeiro-jogo',
+      origin: 'shared_journey' as const,
+    }
+    const rewardLicense = (f: ReturnType<typeof subject>) =>
+      withLearningStorageWrite(db(), f.context.storage, clock, (tx, _identity, _at, budget) =>
+        assertNativeRecordedCourseRewardOn(tx, f.context, course, budget),
+      )
+    const source = { kind: 'purchase' as const, id: sourceId, version: 1 }
+    await grant(b.payer)
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        state: 'confirmed',
+        beneficiary: { kind: 'family', familyId },
+        profileCapacity: 1,
+        grants: [
+          {
+            id: grantId,
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: selection.resource,
+            actions: ['start'],
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
+          {
+            id: randomUUID(),
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: { kind: 'course', courseId: course.id },
+            actions: ['read'],
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    const allocationId = randomUUID()
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId, source, profileId: a.id },
+      clock(),
+    )
+    expect(await failure(reserve(a))).toBeNull()
+    expect(await failure(reserve(b))).toBeInstanceOf(AccessDeniedError)
+    expect((await rewardLicense(a)).independent).toBe(true)
+    expect(await failure(rewardLicense(b))).toBeInstanceOf(AccessDeniedError)
+    const denied = await failure(
+      rights.allocate(
+        { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: b.id },
+        clock(),
+      ),
+    )
+    expect(denied === null).toBe(false)
+    await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: b.id },
+      clock(),
+    )
+    expect(await failure(reserve(b))).toBeNull()
+    expect(await failure(reserve(a))).toBeInstanceOf(AccessDeniedError)
+    expect((await rewardLicense(b)).independent).toBe(true)
+    expect(await failure(rewardLicense(a))).toBeInstanceOf(AccessDeniedError)
+  })
+  test('escolha parental serializa a última vaga, repete o recibo e registra autoria atomicamente', async () => {
+    const rights = new DrizzleAccessRightsRepository(db()),
+      repository = new DrizzleFamilyProfileAllocationsRepository(db())
+    const familyId = randomUUID(),
+      actorId = randomUUID(),
+      source = { kind: 'manual' as const, id: randomUUID(), version: 1 }
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        state: 'confirmed',
+        beneficiary: { kind: 'family', familyId },
+        profileCapacity: 1,
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: selection.resource,
+            actions: ['start'],
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    const window = {
+      actorId,
+      familyId,
+      validUntil: new Date(base + 2000).toISOString(),
+      assertCurrent: clock,
+    }
+    const choices = [0, 1].map(() => ({
+      operationId: randomUUID(),
+      profileId: randomUUID(),
+      source,
+    }))
+    const results = await Promise.allSettled(
+      choices.map((choice) => repository.allocate(choice, window)),
+    )
+    expect(results.filter((item) => item.status === 'fulfilled')).toHaveLength(1)
+    const winner = choices[results.findIndex((item) => item.status === 'fulfilled')]
+    if (!winner) throw new Error('A última vaga não teve vencedor.')
+    const receipt = await repository.allocate(winner, window)
+    expect(receipt).toEqual({
+      operationId: winner.operationId,
+      allocationId: winner.operationId,
+      version: 1,
+      state: 'active',
+    })
+    const [record] = await db()
+      .select()
+      .from(accessRightsOperations)
+      .where(eq(accessRightsOperations.id, winner.operationId))
+    expect(record?.result).toMatchObject({
+      kind: 'family_profile_allocation',
+      actorId,
+      familyId,
+      command: winner,
+      receipt,
+    })
+    const page = await repository.list(
+      { profileId: winner.profileId, cursor: null, limit: 20 },
+      window,
+    )
+    expect(page.allocations.map((row) => row.id)).toEqual([winner.operationId])
+    expect(
+      await failure(repository.allocate({ ...winner, profileId: randomUUID() }, window)),
+    ).not.toBeNull()
+    const release = {
+      operationId: randomUUID(),
+      allocationId: receipt.allocationId,
+      expectedVersion: 1,
+    }
+    expect(
+      await failure(repository.release(release, { ...window, familyId: randomUUID() })),
+    ).not.toBeNull()
+    const ended = await repository.release(release, window)
+    expect(ended.state).toBe('ended')
+    expect(await repository.release(release, window)).toEqual(ended)
+    const [retained] = await db()
+      .select()
+      .from(profileAllocations)
+      .where(eq(profileAllocations.id, receipt.allocationId))
+    expect(retained?.state).toBe('ended')
+    expect(retained?.profileId).toBe(winner.profileId)
+  })
   async function waitBlocked(pid: number, minimum = 1) {
     const end = Date.now() + 1000
     do {

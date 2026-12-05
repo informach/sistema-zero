@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { JornadaTabs } from '@/components/admin/section-tabs'
+import { apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
   KIDS_POST_LABELS,
@@ -18,6 +19,7 @@ import {
   type KidsPreview,
 } from '@/lib/kids-journey-editor'
 import { journeyLensHref } from '@/lib/platform-transition'
+import type { AdultJourneyPolicyRecord } from '@/server/adult-journey'
 import { KidsJourneyPolicyForm } from './journey-policy-form'
 import { useKidsJourneyEditor } from './use-journey-editor'
 
@@ -102,6 +104,59 @@ function PublishStepper({ done }: { done: boolean[] }) {
         )
       })}
     </ol>
+  )
+}
+
+/**
+ * Jornada única (J6): a publicação acontece uma vez e vale para os três apps. O impacto nas
+ * crianças aparece na comparação; aqui, quem mais recebe a revisão.
+ */
+function PublicationDestinations() {
+  const [adults, setAdults] = useState<AdultJourneyPolicyRecord['audience'] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let alive = true
+    apiGet<AdultJourneyPolicyRecord>('/api/members/journey/adult').then(
+      (record) => {
+        if (!alive) return
+        if (record.audience) setAdults(record.audience)
+        else setFailed(true)
+      },
+      () => {
+        if (alive) setFailed(true)
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
+  return (
+    <Card className="space-y-3 p-5" aria-labelledby="jornada-publicacao-destinos">
+      <h2 id="jornada-publicacao-destinos" className="text-lg font-semibold">
+        Uma publicação para os três apps
+      </h2>
+      <ul className="space-y-2 text-sm">
+        <li>
+          <span className="font-semibold">Kids:</span> o impacto nas crianças aparece na comparação
+          com a versão no ar.
+        </li>
+        <li>
+          <span className="font-semibold">Família:</span>{' '}
+          {failed
+            ? 'não foi possível contar os adultos agora.'
+            : adults
+              ? `${adults.adultsWithJourney} ${adults.adultsWithJourney === 1 ? 'adulto tem' : 'adultos têm'} conquistas na Jornada. O que eles já conquistaram fica guardado quando a Jornada muda.`
+              : 'contando os adultos com conquistas na Jornada…'}
+          {adults && !adults.canonical
+            ? ' Até a conversão do histórico, o Família recebe o currículo com os cursos adultos de cada curso.'
+            : ''}
+        </li>
+        <li>
+          <span className="font-semibold">Escola:</span> em preparação. Nenhum professor recebe a
+          Jornada ainda.
+        </li>
+      </ul>
+    </Card>
   )
 }
 
@@ -232,8 +287,18 @@ const preparationLabels = {
   published: 'Preparação já publicada',
 }
 
-export function KidsJourneyEditor({ initialPreparation }: { initialPreparation?: unknown }) {
-  const editor = useKidsJourneyEditor(initialPreparation)
+export function KidsJourneyEditor({
+  initialPreparation,
+  embedded = false,
+}: {
+  initialPreparation?: unknown
+  /** Dentro do editor único da Jornada (J6): sem cabeçalho próprio e sem seguir a lente. */
+  embedded?: boolean
+}) {
+  const editor = useKidsJourneyEditor(
+    initialPreparation,
+    embedded ? { lensIndependent: true, pagePath: '/admin/professor/jornada' } : {},
+  )
   const { record, preparation, preview } = editor
   const router = useRouter()
   const { keepDraftForLensChange } = editor
@@ -256,21 +321,40 @@ export function KidsJourneyEditor({ initialPreparation }: { initialPreparation?:
   const titles: CourseTitles = new Map(editor.courses.map((course) => [course.id, course.title]))
   return (
     <div className="space-y-6">
-      <AdminHeader
-        title="Jornada do Criador"
-        description="O que a criança precisa fazer para subir de posto e o que ela ganha em cada um. Você muda no rascunho e publica quando estiver tudo conferido."
-        action={
+      {embedded ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            O currículo, os postos e o que cada um libera. Você muda no rascunho e publica uma vez
+            só, quando estiver tudo conferido.
+          </p>
           <Button
             type="button"
             variant="outline"
-            disabled={Boolean(editor.busy) || editor.loading || editor.platform !== 'kids'}
+            disabled={Boolean(editor.busy) || editor.loading}
             onClick={() => void editor.refresh()}
           >
             Atualizar
           </Button>
-        }
-      />
-      <JornadaTabs />
+        </div>
+      ) : (
+        <>
+          <AdminHeader
+            title="Jornada do Criador"
+            description="O que a criança precisa fazer para subir de posto e o que ela ganha em cada um. Você muda no rascunho e publica quando estiver tudo conferido."
+            action={
+              <Button
+                type="button"
+                variant="outline"
+                disabled={Boolean(editor.busy) || editor.loading || editor.platform !== 'kids'}
+                onClick={() => void editor.refresh()}
+              >
+                Atualizar
+              </Button>
+            }
+          />
+          <JornadaTabs />
+        </>
+      )}
       {editor.platform !== 'kids' && draftNotKept ? (
         <Card role="alert" className="space-y-3 p-5">
           <h2 className="font-semibold">O rascunho da Jornada do Criador não foi guardado</h2>
@@ -369,6 +453,7 @@ export function KidsJourneyEditor({ initialPreparation }: { initialPreparation?:
                 {editor.changed && <span className="text-primary">Rascunho com mudanças</span>}
               </div>
               <PublishStepper done={publishStepsDone(editor)} />
+              {embedded ? <PublicationDestinations /> : null}
               <KidsJourneyPolicyForm
                 value={editor.draft}
                 courses={editor.courses}

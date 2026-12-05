@@ -143,7 +143,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('cobertura comercial familiar — fato
     )
     expect(coverage).toEqual({
       asOf: now.toISOString(),
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: false,
+        // Fonte aplicada sem período de compra registrado: sem base para criança extra.
+        base: null,
+      },
       admittedProfiles: 0,
       gameCoveredProfiles: 0,
       freeToolsCoveredProfiles: 0,
@@ -220,7 +226,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('cobertura comercial familiar — fato
       () => {},
     )
     expect(coverage).toMatchObject({
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: false,
+      },
       admittedProfiles: 1,
       gameCoveredProfiles: 1,
       freeToolsCoveredProfiles: 1,
@@ -301,5 +311,83 @@ describe.skipIf(!accessRightsDatabaseUrl)('cobertura comercial familiar — fato
         (error: unknown) => error,
       )
     expect(missing).toMatchObject({ code: 'PARENT_AUTHORITY_UNAVAILABLE' })
+  })
+  test('assinatura com o catálogo digital cobre qualquer biblioteca da família sem grant por biblioteca', async () => {
+    const familyId = randomUUID(),
+      profileId = randomUUID(),
+      creator = randomUUID(),
+      owner = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      beneficiary = { kind: 'family' as const, familyId },
+      library = { id: randomUUID(), slug: `lib-${randomUUID().slice(0, 8)}` },
+      db = database.connection.db,
+      rights = new DrizzleAccessRightsRepository(db)
+    await db.insert(activityLibraries).values({
+      ...library,
+      title: 'Biblioteca publicada depois da compra',
+      description: 'Entra sozinha na assinatura',
+      state: 'published',
+      version: 1,
+      publishedAt: now,
+      createdBy: creator,
+      updatedBy: creator,
+      createdAt: now,
+      updatedAt: now,
+    })
+    const packageResources: readonly ResourceRef[] = [
+      ...resources,
+      { kind: 'digital_catalog', audience: 'family' },
+    ]
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source: owner,
+        beneficiary,
+        profileCapacity: 2,
+        state: 'confirmed',
+        grants: packageResources.map((resource) => ({
+          id: randomUUID(),
+          source: owner,
+          beneficiary,
+          resource,
+          actions: ['start'],
+          startsAt: '2026-12-01T00:00:00.000Z',
+          endsAt: '2027-01-01T00:00:00.000Z',
+          policyVersion: 'test-family-package-v1',
+          status: 'active',
+        })),
+      },
+      now,
+    )
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source: owner, profileId },
+      now,
+    )
+    const coverage = await new DrizzleFamilyCommerceCoverageRepository(db).read(
+      { familyId, familyVersion: 1, legacyAccountIds: [creator], profileIds: [profileId] },
+      now,
+      () => {},
+      [library.slug],
+    )
+    expect(coverage).toMatchObject({
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+      },
+      admittedProfiles: 1,
+      libraries: [{ library: library.slug, coveredProfiles: 1 }],
+    })
+    // A decisão de licença por perfil também acha a biblioteca pelo grant do catálogo.
+    const selection = {
+      profileId,
+      resource: {
+        kind: 'activity_library' as const,
+        libraryId: library.id,
+        catalogAudience: 'family' as const,
+      },
+      action: 'start' as const,
+    }
+    expect(licenseCoverage(selection, await rights.evidence(selection), now).state).toBe('covered')
   })
 })

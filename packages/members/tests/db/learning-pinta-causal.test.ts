@@ -244,7 +244,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     const profile = child(),
       { binding } = await prepared(profile),
       identity = profile.identity
-    if (identity.kind !== 'learner_profile') throw new Error('Perfil esperado.')
+    if (identity.kind !== 'learner_profile' || identity.creatorAccountSnapshotId === null)
+      throw new Error('Perfil com conta esperado nesta fixture.')
     const recreated = learningCreationContextFixture({
       kind: 'learner_profile',
       profileId: identity.profileId,

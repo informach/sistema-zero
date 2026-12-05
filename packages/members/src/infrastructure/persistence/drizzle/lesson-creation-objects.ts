@@ -9,6 +9,7 @@ import { CreationObjectNotPromotableError } from '../../../domain/creations/crea
 import type { AuthorizedLessonCreationContext } from '../../../domain/creations/lesson-creation-context'
 import { lessonCreationHash } from '../../../domain/creations/lesson-creation-protocol'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
@@ -79,7 +80,7 @@ function owner(context: AuthorizedLessonCreationContext) {
   return and(
     eq(objects.subjectKind, context.identity.kind),
     eq(objects.subjectId, id.userId),
-    eq(objects.creatorAccountSnapshotId, id.accountId),
+    creatorAccountMatches(objects.creatorAccountSnapshotId, id.accountId),
     eq(objects.authCreatedAt, context.generationCreatedAt),
     eq(objects.tool, context.selection.tool),
     eq(objects.blockId, context.selection.blockId),

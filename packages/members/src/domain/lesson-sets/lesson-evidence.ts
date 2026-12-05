@@ -37,8 +37,12 @@ export interface LessonEvidenceLessonRow {
 
 /** Os fatos lidos até o corte, já agregados no banco (nenhuma linha de verificação inteira). */
 export interface LessonEvidenceFacts {
-  /** A primeira conclusão de cada aula (`lesson_completions`). */
-  completions: { profileId: string; lessonId: string; completedAt: Date }[]
+  /**
+   * A primeira conclusão de cada aula (`lesson_completions`). `lastCompletedAt` (revisão da E6): a
+   * passada mais nova até o corte (`last_completed_at`); ausente quando só a primeira é conhecida ou
+   * quando a mais nova veio depois do corte.
+   */
+  completions: { profileId: string; lessonId: string; completedAt: Date; lastCompletedAt?: Date }[]
   /** Quantas verificações do projeto e a última, por perfil, aula e parte. */
   verifications: {
     profileId: string
@@ -67,6 +71,53 @@ export interface LessonEvidenceFacts {
   }[]
   /** Existe linha em `lesson_navigation` (estado, sem corte). */
   opened: { profileId: string; lessonId: string }[]
+}
+
+/**
+ * Sistema Zero Escola, E6 ("Feita antes"): tira dos fatos o que cada perfil fez antes de receber a
+ * atividade da escola (`hidden`: perfil → instante em que recebeu), para quem a família NÃO deixou
+ * compartilhar. É conservador: o que não tem data (a navegação, o quiz sem aprovação) só fica se o
+ * perfil tem outro fato da aula depois de receber, e a verificação fica só quando a última veio
+ * depois (a contagem dela pode incluir as de antes, já que o banco devolve o total agregado).
+ *
+ * Revisão: a conclusão é única por perfil e aula, então quem fez em casa antes e refez na aula depois
+ * de receber tem a primeira data antes. Ela conta quando há uma passada (`lastCompletedAt`) depois de
+ * receber, e a data que vai para a escola é a dessa passada (a escola não fica sabendo da de antes).
+ */
+export function hideFactsBeforeAssignment(
+  facts: LessonEvidenceFacts,
+  hidden: ReadonlyMap<string, Date>,
+  quizLessons: ReadonlyMap<string, string>,
+): LessonEvidenceFacts {
+  if (hidden.size === 0) return facts
+  const after = (profileId: string, at: Date) => {
+    const since = hidden.get(profileId)
+    return since === undefined || at.getTime() >= since.getTime()
+  }
+  const completions = facts.completions.flatMap((row) => {
+    if (after(row.profileId, row.completedAt)) return [row]
+    if (row.lastCompletedAt && after(row.profileId, row.lastCompletedAt))
+      return [{ ...row, completedAt: row.lastCompletedAt }]
+    return []
+  })
+  const verifications = facts.verifications.filter((row) => after(row.profileId, row.lastAt))
+  const passes = facts.passes.filter((row) => after(row.profileId, row.passedAt))
+  const quizzes = facts.quizzes.filter(
+    (row) =>
+      !hidden.has(row.profileId) ||
+      (row.firstPassedAt !== null && after(row.profileId, row.firstPassedAt)),
+  )
+  const touched = new Set<string>()
+  for (const row of [...completions, ...verifications, ...passes])
+    touched.add(`${row.profileId}:${row.lessonId}`)
+  for (const row of quizzes) {
+    const lessonId = quizLessons.get(row.blockId)
+    if (lessonId) touched.add(`${row.profileId}:${lessonId}`)
+  }
+  const opened = facts.opened.filter(
+    (row) => !hidden.has(row.profileId) || touched.has(`${row.profileId}:${row.lessonId}`),
+  )
+  return { completions, verifications, passes, quizzes, opened }
 }
 
 /**

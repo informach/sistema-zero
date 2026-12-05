@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
+
+`SubscriptionsSection` (`conta/compras/purchases-client.tsx`): com `pause.available`, o botão
+"Pausar" abre o diálogo com o lembrete em 30 ou 60 dias (contados do fim do período já pago) e
+manda `POST /api/payments/my/subscriptions/:id/pause` (atalho
+`api/payments/my/subscriptions/[id]/pause/route.ts`). Com `pause.reminder`, a linha diz
+"Assinatura pausada. Lembrete por e-mail em dd/mm/aaaa". 409 pendente avisa que o lembrete ficou
+guardado. Testes no fim de `tests/fixtures/subscription-status.tsx`.
+
 ## Alcance estático dos módulos críticos (04/12/2026)
 
 `bun run test:reachability` usa o verificador único `scripts/ci/report-test-reachability.ts` da

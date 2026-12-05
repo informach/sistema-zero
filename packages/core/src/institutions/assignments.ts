@@ -133,34 +133,29 @@ export const ASSIGNMENT_CHILDREN_LIST_MAX = 500
 // ── Quem pode (4.2, regra adotada 79) ───────────────────────────────────────────────────────
 
 /**
- * `create`: passa a tarefa ou combina o plano. `scope`: o que vê (`todas` da instituição, as
- * `proprias` que passou, ou os planos das crianças `atendidas` agora). `facts`: vê os fatos de
- * cada criança.
+ * `create`: passa a tarefa. `scope`: o que vê (`todas` da instituição ou as `proprias` que
+ * passou). `facts`: vê os fatos de cada criança.
  */
 export interface AssignmentAccess {
   create: boolean
-  scope: 'todas' | 'proprias' | 'atendidas'
+  scope: 'todas' | 'proprias'
   facts: boolean
 }
 
 /**
  * A tabela da 4.2; `null` = sem acesso (aluno, papel de outro tipo).
- * - escola: gestão e coordenação passam e veem todas; o professor passa e vê as que passou;
- * - clínica e parceira: o profissional combina e vê os planos das crianças que atende; a
- *   coordenação vê só a lista (`create` e `facts` falsos: a forma de `restrictAssignmentSummary`).
+ * - escola: gestão e coordenação passam e veem todas; o professor passa e vê as que passou.
+ * - E1 (04/12/2026): a clínica e a parceira (o plano combinado do profissional e a lista da
+ *   coordenação) saíram; fora da escola, ninguém tem acesso.
  */
 export function assignmentAccessFor(
   kind: InstitutionKind,
   role: InstitutionLinkRole,
 ): AssignmentAccess | null {
-  if (kind === 'escola') {
-    if (role === 'gestao' || role === 'coordenacao')
-      return { create: true, scope: 'todas', facts: true }
-    if (role === 'professor') return { create: true, scope: 'proprias', facts: true }
-    return null
-  }
-  if (role === 'profissional') return { create: true, scope: 'atendidas', facts: true }
-  if (role === 'coordenacao') return { create: false, scope: 'todas', facts: false }
+  if (kind !== 'escola') return null
+  if (role === 'gestao' || role === 'coordenacao')
+    return { create: true, scope: 'todas', facts: true }
+  if (role === 'professor') return { create: true, scope: 'proprias', facts: true }
   return null
 }
 

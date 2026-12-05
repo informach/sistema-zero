@@ -1,0 +1,262 @@
+import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import { createRoot } from 'react-dom/client'
+import { ActivitiesView } from '../../src/components/escola/activities-view'
+import { SchoolActivityView } from '../../src/components/escola/school-activity-view'
+import { SchoolEntry } from '../../src/components/escola/school-entry'
+import { SchoolExit } from '../../src/components/escola/school-exit'
+import { SchoolHome } from '../../src/components/escola/school-home'
+import { SchoolLessonView } from '../../src/components/escola/school-lesson-view'
+import { SchoolMessagesView } from '../../src/components/escola/school-messages-view'
+import { SchoolMuralView } from '../../src/components/escola/school-mural-view'
+import { SchoolSessionProvider } from '../../src/components/escola/school-session'
+import { SchoolTabletFrame } from '../../src/components/escola/school-tablet-frame'
+import { SchoolTabletWatch } from '../../src/components/escola/school-tablet-watch'
+import { trackSchoolWork, writeSchoolDraft } from '../../src/lib/school-tablet-work'
+
+/**
+ * Lote K: as telas reais do tablet da escola (K1 a K7), com o CSS e as fontes do Kids e o BFF
+ * falso de cada prova (`tests/escola-*-browser.mjs`). A tela sai do endereço. Transporte
+ * controlado: NÃO é aceite do Auth, da borda nem do SQL (provas próprias).
+ */
+const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
+
+export const SESSAO = '33333333-aaaa-4333-8333-333333333333'
+export const ESCOLA = 'Escola Ipê Amarelo'
+const device = { label: 'Tablet 07', location: 'Sala de informática', institutionName: ESCOLA }
+
+export const farol: SchoolStudentActivityView = {
+  id: 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a1a1',
+  className: '5º ano B',
+  content: {
+    kind: 'jornada_aula',
+    id: 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1',
+    revisionId: 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
+    title: 'A luz do farol',
+    parentId: 'd1d1d1d1-d1d1-4d1d-8d1d-d1d1d1d1d1d1',
+    parentTitle: 'A Chave do Farol',
+    number: 3,
+  },
+  instruction: {
+    version: 2,
+    text: 'Teste o farol com e sem a chave antes de me mandar. Capricha na cor da luz!',
+    createdAt: '2027-03-09T12:00:00.000Z',
+  },
+  dueAt: '2027-03-17T03:00:00.000Z',
+  dueOn: '2027-03-16',
+  mayContinueAtHome: true,
+  teacherName: 'Paula',
+  unreadMessages: 1,
+}
+export const pizzaria: SchoolStudentActivityView = {
+  ...farol,
+  id: 'a2a2a2a2-a2a2-4a2a-8a2a-a2a2a2a2a2a2',
+  content: {
+    kind: 'biblioteca_atividade',
+    id: 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e1e1',
+    revisionId: 'e2e2e2e2-e2e2-4e2e-8e2e-e2e2e2e2e2e2',
+    title: 'Pizzaria das frações',
+    parentId: 'e3e3e3e3-e3e3-4e3e-8e3e-e3e3e3e3e3e3',
+    parentTitle: 'Biblioteca Escolar',
+    number: null,
+  },
+  instruction: null,
+  dueAt: null,
+  dueOn: null,
+  mayContinueAtHome: false,
+  unreadMessages: 0,
+}
+const activities = [farol, pizzaria]
+
+function Tablet({ children }: { children: React.ReactNode }) {
+  return (
+    <SchoolSessionProvider
+      session={{ sessionId: SESSAO, nickname: 'Raio Azul', idleExpiresAt: '2027-03-09T15:10:00Z' }}
+    >
+      <SchoolTabletFrame
+        nickname="Raio Azul"
+        className="5º ano B"
+        institutionName={ESCOLA}
+        counts={{ activities: 2, unread: 1 }}
+      >
+        {children}
+      </SchoolTabletFrame>
+    </SchoolSessionProvider>
+  )
+}
+
+function Screen({ path }: { path: string }) {
+  const params = new URLSearchParams(window.location.search)
+  if (path === '/escola/entrar')
+    return (
+      <SchoolEntry
+        device={params.get('tablet') === 'novo' ? null : device}
+        left={params.get('saiu') === 'parado' ? 'parado' : null}
+      />
+    )
+  if (path === '/escola/sair') {
+    if (params.get('falta') === 'recado')
+      writeSchoolDraft(
+        `recado:${farol.id}`,
+        `Recado sobre ${farol.content.title}`,
+        'Professora, testei sem a chave.',
+      )
+    trackSchoolWork(`aula:${farol.content.id}`, 'A luz do farol', 'saved')
+    // Como a página `/escola/sair`: o relógio só de saída (revisão do K).
+    return (
+      <SchoolSessionProvider
+        session={{ sessionId: SESSAO, nickname: 'Raio Azul', idleExpiresAt: 'x' }}
+      >
+        <SchoolExit nickname="Raio Azul" institutionName={ESCOLA} deviceLabel="Tablet 07" />
+        <SchoolTabletWatch renew={false} />
+      </SchoolSessionProvider>
+    )
+  }
+  if (path === '/atividades')
+    return (
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-10">
+        <ActivitiesView
+          sections={{
+            school: null,
+            home: null,
+            libraries: [
+              {
+                libraryId: 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
+                title: 'Mercadinho',
+                description: 'Monte o caixa da loja e descubra o troco certo.',
+                libraryLicenseId: 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2',
+              },
+            ],
+            continuing: [
+              {
+                attemptId: 'f3f3f3f3-f3f3-4f3f-8f3f-f3f3f3f3f3f3',
+                activityId: 'f4f4f4f4-f4f4-4f4f-8f4f-f4f4f4f4f4f4',
+                libraryId: 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1',
+                activityTitle: 'Mercadinho do troco',
+                state: 'paused',
+                sharedSessionId: null,
+                updatedAt: '2027-03-09T12:00:00.000Z',
+              },
+            ],
+          }}
+          tab={
+            params.get('parte') === 'bibliotecas'
+              ? 'bibliotecas'
+              : params.get('parte') === 'continuar'
+                ? 'continuar'
+                : 'para-fazer'
+          }
+          basePath="/atividades"
+          schoolHref={(id) => `/escola/atividades/${id}`}
+          atHome
+        />
+      </main>
+    )
+  if (path === '/escola/atividades')
+    return (
+      <Tablet>
+        <ActivitiesView
+          sections={{ school: activities, home: null, libraries: null, continuing: null }}
+          tab="para-fazer"
+          basePath="/escola/atividades"
+          schoolHref={(id) => `/escola/atividades/${id}`}
+          institutionName={ESCOLA}
+          atHome={false}
+        />
+      </Tablet>
+    )
+  if (path === `/escola/atividades/${farol.id}`)
+    return (
+      <Tablet>
+        <SchoolActivityView
+          activity={farol}
+          lesson={{
+            parts: [
+              { id: 's1', title: 'Assistir: o farol que decide' },
+              { id: 's2', title: 'Montar o Se e o senão' },
+              { id: 's3', title: 'Testar com e sem a chave' },
+              { id: 's4', title: 'Deixar o farol do seu jeito' },
+              { id: 's5', title: 'Mandar para a professora' },
+            ],
+            completed: false,
+            completionAvailable: params.get('trava') !== 'sim',
+          }}
+        />
+      </Tablet>
+    )
+  if (path === `/escola/atividades/${pizzaria.id}`)
+    return (
+      <Tablet>
+        <SchoolActivityView activity={pizzaria} lesson={null} />
+      </Tablet>
+    )
+  if (path === `/escola/aula/${farol.content.id}`)
+    return (
+      <Tablet>
+        <SchoolLessonView
+          lessonId={farol.content.id}
+          activityId={farol.id}
+          courseSlug="a-chave-do-farol"
+          title="A luz do farol"
+          parts={[
+            {
+              id: 's1',
+              title: 'Assistir: o farol que decide',
+              blocks: [
+                {
+                  id: 'b1',
+                  kind: 'rich_text',
+                  sortOrder: 1,
+                  content: {
+                    kind: 'rich_text',
+                    markdown: 'O farol acende quando a chave está com você.',
+                  },
+                },
+              ],
+            },
+            {
+              id: 's2',
+              title: 'Testar com e sem a chave',
+              blocks: [{ id: 'b2', kind: 'studio', sortOrder: 2, content: { kind: 'studio' } }],
+            },
+          ]}
+          positionSeconds={null}
+          completed={false}
+          completionAvailable
+        />
+      </Tablet>
+    )
+  if (path === '/escola/recados')
+    return (
+      <Tablet>
+        <SchoolMessagesView
+          activities={activities}
+          selectedId={farol.id}
+          now={new Date('2027-03-09T15:00:00.000Z')}
+        />
+      </Tablet>
+    )
+  if (path === '/escola/mural')
+    return (
+      <Tablet>
+        <SchoolMuralView institutionName={ESCOLA} />
+      </Tablet>
+    )
+  return (
+    <Tablet>
+      <SchoolHome nickname="Raio Azul" activities={params.get('vazio') ? [] : activities} />
+    </Tablet>
+  )
+}
+
+const path = window.location.pathname
+const root = document.getElementById('root')
+if (!root) throw new Error('Raiz da prova ausente.')
+createRoot(root).render(
+  <AppRouterContext.Provider value={router as never}>
+    <PathnameContext.Provider value={path}>
+      <Screen path={path} />
+    </PathnameContext.Provider>
+  </AppRouterContext.Provider>,
+)

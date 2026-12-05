@@ -8,7 +8,9 @@ import {
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_AUTH_TIME_HEADER,
   REGULAR_SESSION_HEADER,
+  SESSION_APP_HEADER,
   SESSION_EXPIRATION_HEADER,
+  type SessionApp,
 } from '@sistemazero/core/security'
 
 /**
@@ -100,6 +102,9 @@ export const IDENTITY_HEADERS = {
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
   kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
+  // E5: a escola da sessão do crachá (claim `kids.school`). De IDENTIDADE: o que o navegador mandar
+  // é removido; o serviço das escolas lê o aluno por ela, nunca pela URL.
+  kidsInstitutionId: KIDS_IDENTITY_HEADERS.institutionId,
   regularSessionId: REGULAR_SESSION_HEADER,
   // Hora (segundos) da autenticação da sessão REGULAR (claim `auth_time`). Só acompanha o
   // `x-auth-regular-session-id`; o Auth exige login recente do responsável por ela. De
@@ -110,6 +115,9 @@ export const IDENTITY_HEADERS = {
   // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
   // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
   institutions: INSTITUTION_LINKS_HEADER,
+  // App da sessão (claim `app`, Jornada única J4b): kids, familia ou escola. O Members decide
+  // por ele onde vale um curso específico. De IDENTIDADE: o que o navegador mandar é removido.
+  app: SESSION_APP_HEADER,
 } as const
 
 const IDENTITY_HEADER_NAMES = Object.values(IDENTITY_HEADERS)
@@ -131,11 +139,13 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'parent' | 'student'
+  kidsContext?: 'parent' | 'student' | 'school'
+  kidsInstitutionId?: string
   desktopDeviceId?: string
   kidsAuthTime?: number
   kidsSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
+  app?: SessionApp
 }
 
 /** Remove quaisquer headers de identidade da entrada (anti-spoof do cliente). */
@@ -222,9 +232,12 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
   if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
     headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
+  if (user.kidsContext === 'school' && user.kidsInstitutionId)
+    headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
   const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
   if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)
+  if (user.app) headers.set(IDENTITY_HEADERS.app, user.app)
 }
 
 /**

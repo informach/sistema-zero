@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { z } from 'zod'
 import {
   addCalendarMonths,
+  applyCourseCreditToBase,
   applyCreditToQuote,
   BenefitDeliveryError,
   benefitDelivery,
@@ -254,6 +255,20 @@ describe('P1-05: pedido com componentes independentes', () => {
     expect(full.newMoneyChargedCents).toBe(0)
   })
 
+  test('crédito do curso abate só a base: R$ 197 numa base de R$ 297 deixa R$ 100', () => {
+    const plan = { ...monthlyPlan, grossCents: 29700, netCents: 29700 }
+    const priced = quote([plan, annualLibrary, workshop])
+    const credited = applyCourseCreditToBase(priced, plan.id, 19700)
+    expect(credited.lines.map((line) => line.creditAppliedCents)).toEqual([19700, 0, 0])
+    expect(credited.lines[0]?.newMoneyCents).toBe(10000)
+    expect(credited.saleTotalCents).toBe(priced.saleTotalCents)
+    expect(credited.newMoneyChargedCents).toBe(priced.saleTotalCents - 19700)
+    expect(applyCourseCreditToBase(priced, plan.id, 29700).lines[0]?.newMoneyCents).toBe(0)
+    expect(() => applyCourseCreditToBase(priced, plan.id, 29701)).toThrow('base')
+    expect(() => applyCourseCreditToBase(priced, randomUUID(), 100)).toThrow('base')
+    expect(() => applyCourseCreditToBase(priced, plan.id, -1)).toThrow('inválido')
+  })
+
   test('financiamento confirmado exige data; evento confere crédito + dinheiro novo', () => {
     const allocation = {
       id: randomUUID(),
@@ -335,6 +350,7 @@ describe('P1-05: pedido com componentes independentes', () => {
       game: false,
       library: null,
       includesNewLibraryPublications: false,
+      digitalCatalog: false,
     } as const
     const plan = { ...none, familyProfileCapacity: 2, journey: true, freeTools: true, game: true }
     expect(
@@ -388,5 +404,93 @@ describe('P1-05: pedido com componentes independentes', () => {
     expect(() =>
       benefitDelivery({ benefits: none, quantity: 1, libraryId: null, parentComponentId: null }),
     ).toThrow(BenefitDeliveryError)
+    const familyPackage = { ...plan, globalCommunity: true, digitalCatalog: true }
+    expect(
+      benefitDelivery({
+        benefits: familyPackage,
+        quantity: 1,
+        libraryId: null,
+        parentComponentId: null,
+      }),
+    ).toMatchObject({
+      resources: expect.arrayContaining([{ kind: 'digital_catalog', audience: 'family' }]),
+      profileCapacity: 2,
+    })
+  })
+
+  test('proposta Família: criança extra numa base vigente termina com ela', () => {
+    const extra = {
+      familyProfileCapacity: 0,
+      libraryProfileCapacity: 0,
+      additionalProfileCapacity: 1,
+      journey: false,
+      globalCommunity: false,
+      freeTools: false,
+      game: false,
+      library: null,
+      includesNewLibraryPublications: false,
+      digitalCatalog: false,
+    } as const
+    const licenseId = randomUUID()
+    const delivery = benefitDelivery({
+      benefits: extra,
+      quantity: 1,
+      libraryId: null,
+      parentComponentId: null,
+      existingLicense: { licenseId, licenseVersion: 3 },
+    })
+    expect(delivery).toEqual({
+      kind: 'family_profile_extension',
+      parent: { kind: 'existing_family_license', licenseId, expectedLicenseVersion: 3 },
+      additionalProfiles: 1,
+      allocation: { kind: 'pending_selection' },
+    })
+    expect(() =>
+      benefitDelivery({
+        benefits: extra,
+        quantity: 1,
+        libraryId: null,
+        parentComponentId: monthlyPlan.id,
+        existingLicense: { licenseId, licenseVersion: 3 },
+      }),
+    ).toThrow(BenefitDeliveryError)
+    const endsAt = '2027-05-30T03:00:00.000Z'
+    const coTermed = base({
+      grossCents: 53900,
+      discountCents: 27319,
+      netCents: 26581,
+      delivery,
+      duration: {
+        kind: 'co_termed',
+        parentComponentId: licenseId,
+        parentContractVersion: 3,
+        endsAt,
+      },
+    })
+    const parsed = PurchasedOfferComponentSchema.parse(coTermed)
+    expect(componentPeriod(parsed, fundedAt, null)).toEqual({ startsAt: fundedAt, endsAt })
+    expect(fundingGroups([parsed]).oneTime).toEqual([
+      { componentId: parsed.id, amountCents: 26581 },
+    ])
+    // Fim próprio, outra licença ou outra versão da base: o extra não acompanha a base.
+    for (const duration of [
+      { kind: 'calendar_months', months: 12 },
+      { kind: 'co_termed', parentComponentId: randomUUID(), parentContractVersion: 3, endsAt },
+      { kind: 'co_termed', parentComponentId: licenseId, parentContractVersion: 4, endsAt },
+    ] as const)
+      expect(PurchasedOfferComponentSchema.safeParse({ ...coTermed, duration }).success).toBe(false)
+    const command = ComponentFulfillmentCommandSchema.safeParse({
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: parsed.id,
+      generation: 1,
+      snapshotSha256: 'b'.repeat(64),
+      component: parsed,
+      parentComponent: null,
+      beneficiary: { kind: 'family', familyId: randomUUID() },
+      fundedAt,
+      period: { startsAt: fundedAt, endsAt },
+    })
+    expect(command.success).toBe(true)
   })
 })

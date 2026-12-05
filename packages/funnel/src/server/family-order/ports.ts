@@ -6,6 +6,8 @@ import type {
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
   ReserveCreditCommand,
+  SubscriptionEndCommand,
+  SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type {
   FamilyPricingQuote,
@@ -169,6 +171,8 @@ export interface CreditsPort {
 }
 export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
+  /** Assinatura da base encerrada a pedido: o acesso volta a terminar no fim pago. */
+  endSubscription(command: SubscriptionEndCommand): Promise<SubscriptionEndReceipt>
   selectProfiles(
     command: ProfileSelectionCommand,
     accountId: string,

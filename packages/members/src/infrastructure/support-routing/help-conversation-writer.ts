@@ -57,6 +57,8 @@ export function createHelpConversationWriter(deps: {
           profile.profileId !== original.profileId ||
           profile.creatorAccountSnapshotId !== original.creatorAccountSnapshotId ||
           profile.createdAt !== original.createdAt ||
+          profile.provenance?.institutionId !== original.provenance?.institutionId ||
+          profile.provenance?.registrationId !== original.provenance?.registrationId ||
           profile.status !== 'active' ||
           profile.admissionState !== 'ready' ||
           stableJson(profile.custody) !== stableJson(original.custody)
@@ -68,7 +70,12 @@ export function createHelpConversationWriter(deps: {
             Date.parse(current.facts.validUntil) - current.assertCurrent(),
           )
           await tx.execute(sql`select set_config('statement_timeout',${`${remaining}ms`},true)`)
-          await lockExistingCanonicalLearnerProfile(tx, identity)
+          await lockExistingCanonicalLearnerProfile(
+            tx,
+            identity.creatorAccountSnapshotId === null
+              ? { ...identity, authCreatedAtUTC6: original.createdAt }
+              : identity,
+          )
           await assertCanonicalConversationSource(tx)
           current.assertCurrent()
           const [locked] = await tx

@@ -59,9 +59,11 @@ describe('copy do kids — a palavra é jornada, não carreira', () => {
 describe('o menu: Cursos ao lado de Criar', () => {
   test('o item da Jornada chama Cursos e a página dele continua sendo a Jornada do Criador', async () => {
     const { NAV_ITEMS } = await import('../src/components/kids/nav')
+    // Lote K (K7): "Atividades" em casa, logo depois de Cursos (fora da barra do celular).
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Início',
       'Cursos',
+      'Atividades',
       'Oficinas',
       'Arquipélago',
       'Criar',

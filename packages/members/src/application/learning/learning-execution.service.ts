@@ -6,6 +6,7 @@ import type { SectionProjectLiveContext } from '@sistemazero/core/learning'
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
+  AccountSessionLearningStorageContextSchema,
   type LearningShowcaseRequest,
   LearningShowcaseRequestSchema,
   type LearningShowcaseSource,
@@ -20,6 +21,7 @@ import {
   LessonNotFoundError,
   submissionBlockNotFoundError,
 } from '../../domain/course/course.errors'
+import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import type { SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import type { QuizAnswers } from '../../domain/course/quiz'
@@ -43,6 +45,7 @@ import {
 } from '../get-lesson/lesson-detail-projection'
 import { assertLessonUnlockedFromState, usesSequentialLock } from '../lesson-locking/lesson-locking'
 import { toCourseProgressView, toGamificationDeltaView } from '../mappers/views'
+import type { SchoolLessonAuthorization } from '../school-access/school-lesson-authorization'
 import { AuthorizeLessonRuntimeService } from '../studio/authorize-lesson-runtime.service'
 import type { SubmitStudioProjectOptions } from '../submit-studio-project/submit-studio-project.service'
 import type { LearnerActivityService } from './learner-activity.service'
@@ -54,9 +57,10 @@ import type { LearnerSectionProgressionService } from './learner-section-progres
 import type { LearnerStudioBindingService } from './learner-studio-binding.service'
 import type { LearnerSubmissionInput, LearnerSubmissionService } from './learner-submission.service'
 import type {
-  LearningExecutionRequest,
+  NativeLearningExecutionRequest as LearningExecutionRequest,
   LearningLessonExecutionAuthorization,
 } from './learning-execution-request'
+import { isSchoolLearningExecutionRequest } from './learning-execution-request'
 import type {
   AuthorizedLearningLesson,
   LearningLessonAuthorization,
@@ -71,6 +75,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   constructor(
     private readonly deps: {
       authorization: Pick<LearningLessonAuthorization, 'lesson'>
+      schoolAuthorization?: Pick<SchoolLessonAuthorization, 'lesson'>
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -166,7 +171,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   ): Promise<LearningShowcaseSource> {
     const command = LearningShowcaseRequestSchema.parse(input),
       { scope, payload } = await this.showcaseRead(request, command.lessonId, command.blockId),
-      context = scope.context,
+      context = AccountSessionLearningStorageContextSchema.parse(scope.context),
       actor = command.actor,
       window = context.executionWindow
     if (
@@ -282,7 +287,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId, 'execute')
     if (scope.privileged) throw new ForbiddenError('A prévia da equipe não executa como aluno.')
-    if (scope.course.audience !== audience) throw new LessonNotFoundError()
+    if (!courseMatchesAudience(scope.course, audience)) throw new LessonNotFoundError()
     const baseline = await this.deps.bindings.open(scope.context, scope.lesson, blockId),
       runtime = new AuthorizeLessonRuntimeService(
         { execute: async () => baseline },
@@ -350,7 +355,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId, 'execute'),
       block = scope.lesson.blocks.find((item) => item.id === blockId)
-    if (scope.course.audience !== audience || block?.content.kind !== 'studio')
+    if (!courseMatchesAudience(scope.course, audience) || block?.content.kind !== 'studio')
       throw new LessonNotFoundError()
     if (scope.privileged) {
       if (captured) throw new ForbiddenError('A prévia da equipe não vincula projeto de aluno.')
@@ -537,13 +542,25 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     action: 'read' | 'continue' | 'execute' = 'read',
     expectedCourseSlug?: string,
   ) {
-    const scope = await this.deps.authorization.lesson(
-      request.actor,
-      request.storage,
-      lessonId,
-      action,
-      expectedCourseSlug,
-    )
+    let scope: AuthorizedLearningLesson
+    if (isSchoolLearningExecutionRequest(request)) {
+      if (!this.deps.schoolAuthorization)
+        throw new ForbiddenError('A execução escolar está indisponível.')
+      scope = await this.deps.schoolAuthorization.lesson(
+        request,
+        lessonId,
+        action,
+        expectedCourseSlug,
+      )
+    } else {
+      scope = await this.deps.authorization.lesson(
+        request.actor,
+        request.storage,
+        lessonId,
+        action,
+        expectedCourseSlug,
+      )
+    }
     if (!scope.privileged && usesSequentialLock(scope.course)) {
       const progress = await this.deps.progress.read(scope.context, scope.course.id)
       assertLessonUnlockedFromState(
@@ -569,7 +586,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     audience?: 'kids' | 'adult',
   ) {
     const scope = await this.authorize(request, lessonId, 'read', courseSlug)
-    if (scope.course.slug !== courseSlug || (audience && scope.course.audience !== audience))
+    if (
+      scope.course.slug !== courseSlug ||
+      (audience && !courseMatchesAudience(scope.course, audience))
+    )
       throw new LessonNotFoundError()
     if (scope.privileged) {
       // Staff preview is content only. Never read child facts with the staff account's UUID.

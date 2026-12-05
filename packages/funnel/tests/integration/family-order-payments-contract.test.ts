@@ -175,8 +175,11 @@ describe('P1-05: contrato com o Payments', () => {
         ),
       ],
       [
-        new subscriptionEvents.SubscriptionCanceledEvent('s', data),
-        paymentEvents.subscriptionCanceled('s'),
+        new subscriptionEvents.SubscriptionCanceledEvent('s', {
+          ...data,
+          cancellationOrigin: 'CUSTOMER',
+        }),
+        paymentEvents.subscriptionCanceled('s', 'CUSTOMER'),
       ],
     ] as const) {
       expect(real.eventName).toBe(fixture.event)

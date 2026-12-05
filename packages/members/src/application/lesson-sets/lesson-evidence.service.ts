@@ -7,6 +7,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { childSkillsView } from '../../domain/learning/skill-practice'
 import {
   buildLessonEvidence,
+  hideFactsBeforeAssignment,
   type LessonEvidenceExtras,
   type LessonEvidenceFacts,
   lessonEvidenceCourseAllowed,
@@ -83,6 +84,22 @@ export class LessonEvidenceService {
         ? this.reader.skillFacts({ profileId, lessonIds, since: new Date(skillsSince), until })
         : undefined,
     ])
+    // E6 ("Feita antes"): para a escola, o que o aluno fez antes de receber a atividade só chega
+    // quando a família deixou. Sem o `assignedSince`, nada muda (lotes 18 e 19).
+    const assigned = request.assignedSince
+    let visible = facts
+    if (assigned && Object.keys(assigned).length > 0) {
+      const sharing = await this.reader.sharingWithSchool(Object.keys(assigned))
+      const hidden = new Map(
+        Object.entries(assigned)
+          .filter(([profileId]) => !sharing.has(profileId))
+          .map(([profileId, since]) => [profileId, new Date(since)] as const),
+      )
+      const quizLessons = new Map(
+        available.flatMap((lesson) => lesson.quizBlockIds.map((blockId) => [blockId, lesson.id])),
+      )
+      visible = hideFactsBeforeAssignment(facts, hidden, quizLessons)
+    }
     const extras: LessonEvidenceExtras = {}
     if (timelineSince !== null) extras.timeline = timeline ?? { rows: [], cut: false }
     if (skillsSince !== null) {
@@ -102,6 +119,6 @@ export class LessonEvidenceService {
       timeline: timelineSince !== null,
       skills: skillsSince !== null,
     })
-    return buildLessonEvidence({ lessons, facts, extras }, request)
+    return buildLessonEvidence({ lessons, facts: visible, extras }, request)
   }
 }

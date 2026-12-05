@@ -18,12 +18,40 @@ const refs = z
       ctx.addIssue({ code: 'custom', message: 'As referências devem ser únicas e ordenadas.' })
   })
   .readonly()
+export const HubCommunityTargetSchema = z
+  .strictObject({
+    spaceId: IdentityUuidSchema,
+    readRefs: refs,
+    publishRefs: refs,
+  })
+  .readonly()
+export type HubCommunityTarget = z.infer<typeof HubCommunityTargetSchema>
+const targets = z
+  .array(HubCommunityTargetSchema)
+  .max(100)
+  .superRefine((items, ctx) => {
+    if (items.some((item, i) => i > 0 && (items[i - 1]?.spaceId ?? '') >= item.spaceId))
+      ctx.addIssue({ code: 'custom', message: 'Espaços devem ser únicos e ordenados.' })
+  })
+  .readonly()
 export const HubAccessCheckRequestSchema = z
   .strictObject({
     purpose: z.literal('hub_access_check_v1'),
     actor: LearningDeliveryActorSchema,
     courseRefs: refs,
     communityRefs: refs,
+    /** Persisted Hub space configurations. Never supplied by the browser or used as a license. */
+    communityTargets: targets.optional(),
+  })
+  .superRefine((request, ctx) => {
+    if (
+      request.communityTargets?.some((target) =>
+        [...target.readRefs, ...target.publishRefs].some(
+          (ref) => !request.communityRefs.includes(ref),
+        ),
+      )
+    )
+      ctx.addIssue({ code: 'custom', message: 'Referência de espaço fora da consulta.' })
   })
   .readonly()
 export type HubAccessCheckRequest = z.infer<typeof HubAccessCheckRequestSchema>
@@ -37,6 +65,7 @@ export const HubAccessFactsSchema = z
     clube: z.boolean().nullable(),
     fullPlan: z.boolean().nullable(),
     familyTier: z.enum(FAMILY_TIERS).nullable(),
+    profileSpaces: targets.optional(),
   })
   .readonly()
 export type HubAccessFacts = z.infer<typeof HubAccessFactsSchema>
@@ -55,6 +84,7 @@ export const ResolvedHubAccessCheckSchema = z
         state: z.literal('known'),
         accountId: IdentityUuidSchema.nullable(),
         familyId: IdentityUuidSchema.nullable(),
+        allocationRequired: z.literal(true).optional(),
       })
       .readonly(),
     access: HubAccessFactsSchema,
@@ -76,7 +106,8 @@ export const ResolvedHubAccessCheckSchema = z
           scope.currentUserVersion === null ||
           scope.currentRole === 'aluno' ||
           scope.financialOrigin.accountId !== actor.accountId ||
-          scope.financialOrigin.familyId !== null
+          scope.financialOrigin.familyId !== null ||
+          scope.financialOrigin.allocationRequired !== undefined
         : identity.kind !== 'learner_profile' ||
           actor.actor.profileId !== identity.profileId ||
           scope.authorizerAccountId !== actor.actor.userId ||
@@ -94,6 +125,39 @@ export const ResolvedHubAccessCheckSchema = z
       scope.access.communities.some((ref) => !scope.request.communityRefs.includes(ref))
     )
       ctx.addIssue({ code: 'custom', message: 'A resposta concede uma referência não solicitada.' })
+    if (
+      scope.financialOrigin.allocationRequired === true &&
+      (scope.financialOrigin.accountId !== null ||
+        scope.access.hasMaster ||
+        scope.access.hasMasterKids ||
+        scope.access.communities.length > 0 ||
+        scope.access.fullPlan !== false ||
+        scope.access.familyTier !== null ||
+        !scope.access.profileSpaces)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Uma vaga do perfil não concede o plano da conta.' })
+    if (
+      scope.access.profileSpaces !== undefined &&
+      scope.financialOrigin.allocationRequired !== true
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'A projeção por espaço exige a origem comercial do perfil.',
+      })
+    const requested = new Map(
+      scope.request.communityTargets?.map((target) => [target.spaceId, target]),
+    )
+    if (
+      scope.access.profileSpaces?.some((target) => {
+        const original = requested.get(target.spaceId)
+        return (
+          !original ||
+          target.readRefs.some((ref) => !original.readRefs.includes(ref)) ||
+          target.publishRefs.some((ref) => !original.publishRefs.includes(ref))
+        )
+      })
+    )
+      ctx.addIssue({ code: 'custom', message: 'O espaço não corresponde à consulta original.' })
   })
   .readonly()
 export type ResolvedHubAccessCheck = z.infer<typeof ResolvedHubAccessCheckSchema>

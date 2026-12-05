@@ -64,8 +64,16 @@ const nextLibrary = {
   title: 'Bíblia e histórias',
 }
 // Estado comercial simulado: uma oferta sem revisão e outra com revisão em rascunho.
-const annual = source.offers.find((offer) => offer.code === 'familia-completa-12-meses-v1')
-const monthly = source.offers.find((offer) => offer.code === 'familia-completa-mensal-v1')
+const annual = source.offers.find(
+  (offer) => offer.productKey === 'familia-completa' && offer.months === 12,
+)
+const monthly = source.offers.find(
+  (offer) => offer.productKey === 'familia-completa' && offer.months === 1,
+)
+assert.ok(annual, 'A fonte oficial precisa incluir a assinatura familiar anual.')
+assert.ok(monthly, 'A fonte oficial precisa incluir a assinatura familiar mensal.')
+assert.equal(annual.benefits.digitalCatalog, true)
+assert.equal(monthly.benefits.digitalCatalog, true)
 const ids = { annual: randomUUID(), monthly: randomUUID(), monthlyProduct: randomUUID() }
 const draftRevisionId = randomUUID()
 const state = {
@@ -349,7 +357,7 @@ try {
   await page.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
   await page.getByRole('heading', { name: 'O que cada compra entrega', exact: true }).waitFor()
   const sourceTable = page.locator('table').filter({ hasText: 'Preço proposto' })
-  assert.equal(source.offers.length, 9)
+  assert.equal(source.offers.length, 4)
   assert.equal(await sourceTable.locator('tbody tr').count(), source.offers.length)
   await page.getByRole('heading', { name: 'Revisões de preço', exact: true }).waitFor()
   await page.getByText('Pagamento único · 12 meses', { exact: true }).first().waitFor()
@@ -366,7 +374,7 @@ try {
       .locator('tbody tr')
       .first()
       .locator('p')
-      .filter({ hasText: 'Até 2 perfis.' })
+      .filter({ hasText: 'Dois adultos e até 2 crianças.' })
     assert.equal(await mobileCoverage.isVisible(), width < 768)
     await page.screenshot({ path: join(artifacts, `catalogo-${width}.png`), fullPage: true })
   }
@@ -573,7 +581,7 @@ try {
   await page.screenshot({ path: join(artifacts, 'catalogo-tema-console.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
-    'OK: tabela oficial com9ofertas base+2porbiblioteca, UI com transporte simulado, pesquisa/paginação/seleção, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
+    'OK: tabela oficial com 4 ofertas base + 2 por biblioteca, catálogo digital incluído, UI com transporte simulado, pesquisa/paginação/seleção, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
   )
 } finally {
   await browser?.close()

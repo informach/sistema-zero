@@ -141,7 +141,7 @@ export class NativeOwnGamificationService {
         storage: {
           resolve: async () => {
             context.assertCurrent()
-            return context.storage
+            return context.accountSessionStorage
           },
         },
       },

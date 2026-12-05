@@ -130,7 +130,9 @@ export function assertRefundMetadataNotSupplied(
       Object.hasOwn(metadata, 'refundOperationHistory') ||
       Object.hasOwn(metadata, 'planChangeCredit') ||
       Object.hasOwn(metadata, 'planChangeCreditHistory') ||
-      Object.hasOwn(metadata, 'planChangeCreditSource'))
+      Object.hasOwn(metadata, 'planChangeCreditSource') ||
+      Object.hasOwn(metadata, 'courseCredit') ||
+      Object.hasOwn(metadata, 'courseCreditHistory'))
   )
     throw new ValidationError('Campos de operação de estorno são reservados ao sistema')
 }

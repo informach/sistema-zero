@@ -172,6 +172,7 @@ describe('P1-03: benefícios congelados viram concessões positivas (T23/T29)', 
     game: false,
     library: null,
     includesNewLibraryPublications: false,
+    digitalCatalog: false,
   } as const
   const make = (benefits: Parameters<typeof familyBenefitGrants>[0]['benefits']) =>
     familyBenefitGrants({

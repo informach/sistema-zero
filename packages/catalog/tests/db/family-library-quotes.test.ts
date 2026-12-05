@@ -171,7 +171,7 @@ describe.skipIf(!configured)(
     async function sellingFixture(period: 'mensal' | '12-meses' = 'mensal') {
       const f = await fixture(),
         receipt = await f.service.prepareCatalog(f.command)
-      const offer = receipt.offers.find((row) => row.code.endsWith(`-${period}-v1`))
+      const offer = receipt.offers.find((row) => row.code.endsWith(`-${period}-v2`))
       if (!offer) throw new Error('Oferta mensal ausente.')
       const revision = await f.service.createDraft({
         revisionId: randomUUID(),

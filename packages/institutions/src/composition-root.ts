@@ -1,22 +1,23 @@
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { type AssignmentCycleHandle, startAssignmentCycle } from './application/assignment-cycle'
-import { type CourtesyCycleHandle, startCourtesyCycle } from './application/courtesy-cycle'
 import {
   type IdentitySyncCycleHandle,
   startIdentitySyncCycle,
 } from './application/identity-sync-cycle'
 import { InstitutionAdminService } from './application/institution-admin.service'
-import { InstitutionAreaService } from './application/institution-area.service'
 import { InstitutionAssignmentService } from './application/institution-assignment.service'
-import {
-  familyCourtesyOffer,
-  InstitutionCourtesyService,
-} from './application/institution-courtesy.service'
 import { InstitutionEnrollmentService } from './application/institution-enrollment.service'
 import { InstitutionIdentityService } from './application/institution-identity.service'
 import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
+import { InstitutionSchoolService } from './application/institution-school.service'
+import { InstitutionSchoolAccessService } from './application/institution-school-access.service'
+import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
+import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
+import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
+import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
+import { SchoolLicenseSyncService } from './application/school-license-sync.service'
 import type { Env } from './infrastructure/config/env'
 import {
   createInstitutionsGatewayClient,
@@ -24,17 +25,9 @@ import {
 } from './infrastructure/gateways/gateway.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import {
-  areaTenantFactory,
-  DrizzleAreaSystemRepository,
-} from './infrastructure/persistence/drizzle/area.repository'
-import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
 } from './infrastructure/persistence/drizzle/assignment.repository'
-import {
-  courtesyTenantFactory,
-  DrizzleCourtesyRepository,
-} from './infrastructure/persistence/drizzle/courtesy.repository'
 import { createDbConnection } from './infrastructure/persistence/drizzle/db'
 import {
   DrizzleEnrollmentRepository,
@@ -49,8 +42,17 @@ import {
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
 import {
+  DrizzleSchoolStaffRepository,
+  schoolTenantFactory,
+} from './infrastructure/persistence/drizzle/school.repository'
+import {
+  DrizzleSchoolActivitiesSystemRepository,
+  schoolActivitiesTenantFactory,
+} from './infrastructure/persistence/drizzle/school-activities.repository'
+import { DrizzleSchoolLicenseReader } from './infrastructure/persistence/drizzle/school-licenses.repository'
+import { DrizzleSchoolProfileLinksRepository } from './infrastructure/persistence/drizzle/school-profile-links.repository'
+import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
-  COURTESY_CYCLE_LOCK_KEY,
   IDENTITY_SYNC_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
@@ -110,45 +112,37 @@ export function createApplication(env: Env): Application {
   })
   const syncMural = (institutionId: string) => murals.syncNow(institutionId)
   const service = new InstitutionAdminService(staffRepo, { syncMural })
+  // E6: as vagas e as licenças da escola no Members (contrato, Biblioteca Escolar, vaga de cada
+  // aluno e a Jornada do professor), sempre depois de gravar aqui e fora das transações.
+  const licenses = new SchoolLicenseSyncService({
+    reader: new DrizzleSchoolLicenseReader(connection.db),
+    gateway,
+    logger,
+  })
   const people = new InstitutionPeopleService({
     identity,
     tenant: tenantRepositoryFactory(connection.db),
     lookup: new DrizzleInvitationLookupRepository(connection.db),
     gateway,
     communityUrl: env.COMMUNITY_URL ?? null,
+    escolaUrl: env.ESCOLA_URL ?? null,
     logger,
+    licenses,
   })
 
-  // Lote 14: a inscrição da família pelo código (perfis e vínculo `aluno` no auth pela borda).
-  // Lote 16: as opções trazem a indicação do plano de cortesia para o e-mail da conta.
-  const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
+  // As inscrições que existem (ler, escolher a criança e encerrar). E1: a inscrição pelo código,
+  // o funil, a cortesia e a área de clínica e parceira saíram; o serviço é só das escolas.
   const enrollments = new InstitutionEnrollmentService({
     identity,
     repo: enrollmentRepo,
     tenant: enrollmentTenant,
     gateway,
     logger,
-    courtesyOffer: (institutionId, account) =>
-      familyCourtesyOffer(courtesyRepo, institutionId, account),
     syncMural,
   })
 
-  // Lote 16: o plano de cortesia (a contagem do dia, a indicação, o aceite e o ciclo). O ciclo e o
-  // "Contar de novo agora" dividem o lock de SESSÃO entre réplicas.
-  const courtesies = new InstitutionCourtesyService({
-    repo: courtesyRepo,
-    tenant: courtesyTenantFactory(connection.db),
-    staff: staffRepo,
-    enrollmentRepo,
-    enrollments,
-    gateway,
-    kidsCommunityUrl: env.KIDS_COMMUNITY_URL ?? null,
-    lock: (work) => withSessionAdvisoryLock(connection.sql, COURTESY_CYCLE_LOCK_KEY, work),
-    logger,
-  })
-
-  // Lote 18: a tarefa e o plano combinado (o espaço da instituição, o andamento lido das
-  // evidências no members e o resultado no fim do prazo pelo ciclo, sob o lock de SESSÃO).
+  // Lote 18: a tarefa da escola (o espaço da instituição, o andamento lido das evidências no
+  // members e o resultado no fim do prazo pelo ciclo, sob o lock de SESSÃO).
   const assignments = new InstitutionAssignmentService({
     tenant: assignmentTenantFactory(connection.db),
     system: new DrizzleAssignmentSystemRepository(connection.db),
@@ -157,16 +151,52 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
-  // Lote 19: a área das instituições (o espaço na comunidade adulta, a visita da equipe, o cartão
-  // do plano da criança e o acompanhamento da família). Os convites delegam ao `people` e tirar do
-  // espaço ao `enrollments`; a idade, o posto e as evidências vêm pela borda.
-  const area = new InstitutionAreaService({
-    tenant: areaTenantFactory(connection.db),
-    system: new DrizzleAreaSystemRepository(connection.db),
-    people,
-    enrollments,
+  // E2 (Sistema Zero Escola): o espaço da escola (unidade, ano letivo, turmas e quem dá aula; o
+  // contrato, as cobranças e a implantação só para ler) e o que a equipe faz pelo Admin.
+  const schools = new InstitutionSchoolService({
+    tenant: schoolTenantFactory(connection.db),
     gateway,
     logger,
+    licenses,
+  })
+  const schoolStaff = new DrizzleSchoolStaffRepository(connection.db)
+  const schoolAdmin = new InstitutionSchoolAdminService({ repo: schoolStaff, logger, licenses })
+  // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola). A
+  // porta da equipe serve só para o ciclo descartar as prévias esquecidas de todas as escolas.
+  // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet) e o
+  // `profile_id` das matrículas acompanhando o perfil de agora do aluno.
+  const schoolAccess = new InstitutionSchoolAccessService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    links: new DrizzleSchoolProfileLinksRepository(connection.db),
+    logger,
+    licenses,
+  })
+  // A2: a equipe da escola pelo app Escola (G6): a mesma porta do espaço e o serviço de pessoas.
+  const schoolPeople = new InstitutionSchoolPeopleService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+    people,
+  })
+  const students = new InstitutionSchoolStudentsService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+    staff: schoolStaff,
+    profiles: schoolAccess,
+    licenses,
+  })
+
+  // E4: a atividade da escola, o resultado (as evidências e as tentativas lidas no Members), os
+  // recados e a aula em sala (o mesmo espaço da escola); a rota interna do Members e a leitura da
+  // família pela porta do sistema.
+  const activities = new InstitutionSchoolActivitiesService({
+    tenant: schoolActivitiesTenantFactory(connection.db),
+    system: new DrizzleSchoolActivitiesSystemRepository(connection.db),
+    gateway,
+    logger,
+    sessionMaxMinutes: env.CLASS_SESSION_MAX_MINUTES,
   })
 
   const app = createServer({
@@ -174,10 +204,14 @@ export function createApplication(env: Env): Application {
     service,
     people,
     enrollments,
-    courtesies,
     murals,
     assignments,
-    area,
+    schools,
+    schoolAdmin,
+    students,
+    activities,
+    schoolAccess,
+    schoolPeople,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,
@@ -190,7 +224,6 @@ export function createApplication(env: Env): Application {
 
   let identityCycle: IdentitySyncCycleHandle | null = null
   let server: ReturnType<typeof app.listen> | null = null
-  let courtesyCycle: CourtesyCycleHandle | null = null
   let muralCycle: MuralSyncCycleHandle | null = null
   let assignmentCycle: AssignmentCycleHandle | null = null
 
@@ -199,7 +232,7 @@ export function createApplication(env: Env): Application {
     async start() {
       server = app.listen({ hostname: env.HOST, port: env.PORT })
       logger.info('app.started', { port: env.PORT, appEnv: env.APP_ENV ?? 'dev' })
-      // O ciclo da cortesia não sobe nos testes (e `COURTESY_CYCLE_INTERVAL_MS=0` o desliga).
+      // Os ciclos não sobem nos testes.
       if (env.NODE_ENV !== 'test') {
         identityCycle = startIdentitySyncCycle({
           run: () =>
@@ -209,20 +242,23 @@ export function createApplication(env: Env): Application {
           intervalMs: env.IDENTITY_SYNC_INTERVAL_MS,
           logger,
         })
-        courtesyCycle = startCourtesyCycle({
-          run: () => courtesies.runCycle(),
-          intervalMs: env.COURTESY_CYCLE_INTERVAL_MS,
-          logger,
-        })
         // Lote 17: o ciclo do mural (`MURAL_SYNC_INTERVAL_MS=0` o desliga).
         muralCycle = startMuralSyncCycle({
           run: () => murals.runCycle(),
           intervalMs: env.MURAL_SYNC_INTERVAL_MS,
           logger,
         })
-        // Lote 18: o ciclo da tarefa e do plano (`ASSIGNMENT_CYCLE_INTERVAL_MS=0` o desliga).
+        // Lote 18: o ciclo da tarefa e do plano (`ASSIGNMENT_CYCLE_INTERVAL_MS=0` o desliga). Revisão
+        // da E3: a mesma volta descarta as prévias da planilha com mais de 7 dias, de todas as escolas
+        // (cada pedido da planilha de uma escola também descarta as dela; a falha fica no log).
         assignmentCycle = startAssignmentCycle({
-          run: () => assignments.runCycle(),
+          run: async () => {
+            try {
+              await assignments.runCycle()
+            } finally {
+              await students.expireStalePreviews()
+            }
+          },
           intervalMs: env.ASSIGNMENT_CYCLE_INTERVAL_MS,
           logger,
         })
@@ -230,12 +266,7 @@ export function createApplication(env: Env): Application {
     },
     async stop() {
       // Os ciclos primeiro: nenhuma volta nova começa e a que está em voo termina antes da conexão.
-      await Promise.all([
-        identityCycle?.stop(),
-        courtesyCycle?.stop(),
-        muralCycle?.stop(),
-        assignmentCycle?.stop(),
-      ])
+      await Promise.all([identityCycle?.stop(), muralCycle?.stop(), assignmentCycle?.stop()])
       await server?.stop()
       await connection.close()
     },

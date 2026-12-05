@@ -4,6 +4,7 @@ import {
   parseKidsSessionClaim,
   parseRegularSessionAuthTime,
   parseRegularSessionId,
+  resolveSessionApp,
 } from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
 
@@ -48,8 +49,11 @@ export function createClaimsUserResolver(): UserResolver {
         ? parseRegularSessionAuthTime(claims.auth_time)
         : null
       const student = kids?.kind === 'student'
+      // E5: a sessão do crachá da escola é do aluno sem conta: sem e-mail, nome, `pfl` nem `act`.
+      const school = kids?.kind === 'school'
       if (!id || !role || !status) return null
-      if (!student && (!email || !firstName || !lastName)) return null
+      if (!student && !school && (!email || !firstName || !lastName)) return null
+      if (school && (claims.pfl !== undefined || claims.act !== undefined)) return null
 
       // Sessão de perfil: `pfl.accountId` = conta do responsável (vira x-auth-account-id);
       // `pfl.name` = nome da criança (vira x-auth-profile-name — nome de exibição confiável).
@@ -73,6 +77,15 @@ export function createClaimsUserResolver(): UserResolver {
       // Vínculos com instituições (claim `inst`): só o que está no formato, no máximo 10. O
       // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).
       const institutions = parseInstitutionLinkClaims(claims.inst)
+
+      // Jornada única (J4b): o app atestado pelo Auth. O contexto verificado manda sobre a claim
+      // (Kids e perfil são do Kids); token antigo sem a claim vale como Família.
+      const app = resolveSessionApp({
+        claim: claims.app,
+        kids: Boolean(kids),
+        profile: Boolean(pflObj),
+        desktop: Boolean(desktop),
+      })
 
       // Only verified JWT claims supply this transport bound. No clock-derived extension.
       const exp = claims.exp,
@@ -98,6 +111,7 @@ export function createClaimsUserResolver(): UserResolver {
         ...(kids ? { kidsContext: kids.kind } : {}),
         ...(kids ? { kidsSessionId: kids.sessionId } : {}),
         ...(kids?.kind === 'parent' ? { kidsAuthTime: kids.authenticatedAt } : {}),
+        ...(kids?.kind === 'school' ? { kidsInstitutionId: kids.institutionId } : {}),
         ...(str(claims.phone) ? { phone: str(claims.phone) } : {}),
         ...(str(claims.signupSource) ? { signupSource: str(claims.signupSource) } : {}),
         ...(accountId ? { accountId } : {}),
@@ -106,6 +120,7 @@ export function createClaimsUserResolver(): UserResolver {
         ...(impersonatorId ? { impersonatorId } : {}),
         ...(impersonatorId ? { impersonationMode } : {}),
         ...(institutions.length > 0 ? { institutions } : {}),
+        ...(app ? { app } : {}),
       }
       return user
     },

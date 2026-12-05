@@ -18,9 +18,11 @@ import { LESSON_SET_MAX_LESSONS, type LessonSetOption } from '@sistemazero/core/
 import { isSkillId, type SkillId } from '@sistemazero/core/skills'
 import type { GatewayResult } from './invitation'
 
-// A tarefa e o plano combinado (Famílias e Escolas, lote 18). Contrato das rotas, tipos e erros em
+// A tarefa da escola (Famílias e Escolas, lote 18). Contrato das rotas, tipos e erros em
 // `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seções 4, 5, 7.2 e 8.2). As réguas, os
-// fatos, a nota e as vistas moram em `@sistemazero/core/institutions` (`assignments.ts`).
+// fatos, a nota e as vistas moram em `@sistemazero/core/institutions` (`assignments.ts`). E1
+// (04/12/2026): o plano combinado da clínica e da parceira e o alcance do profissional saíram; as
+// linhas `plano` antigas ficam no banco como histórico.
 
 // ── Erros (4.8) ─────────────────────────────────────────────────────────────────────────────
 
@@ -34,11 +36,11 @@ export class AssignmentInvalidError extends Error {
 
 /**
  * 404 `ASSIGNMENT_NOT_FOUND`: de outra instituição, fora do alcance do papel (o professor e a do
- * colega; o profissional e a criança que não atende) ou inexistente. Nada se revela.
+ * colega) ou inexistente. Nada se revela.
  */
 export class AssignmentNotFoundError extends Error {
   constructor() {
-    super('Não encontramos esta tarefa ou este plano.')
+    super('Não encontramos esta tarefa.')
     this.name = 'AssignmentNotFoundError'
   }
 }
@@ -48,16 +50,6 @@ export class AssignmentStateError extends Error {
   constructor(message: string) {
     super(message)
     this.name = 'AssignmentStateError'
-  }
-}
-
-/** 409 `PLAN_ALREADY_OPEN`: a criança já tem um plano aberto (rascunho ou em andamento) aqui. */
-export class PlanAlreadyOpenError extends Error {
-  constructor() {
-    super(
-      'Esta criança já tem um plano combinado aberto aqui. Encerre o plano antes de combinar outro.',
-    )
-    this.name = 'PlanAlreadyOpenError'
   }
 }
 
@@ -90,13 +82,13 @@ export class AssignmentInstitutionUnavailableError extends Error {
   }
 }
 
-/** As frases do 403 (`FORBIDDEN`) da tarefa e do plano. */
+/** As frases do 403 (`FORBIDDEN`) da tarefa. */
 export const ASSIGNMENT_FORBIDDEN_MESSAGES = {
-  notAllowed: 'Esta parte é de quem passa as tarefas e os planos da instituição.',
-  /** A coordenação da clínica e da parceira pedindo o detalhe (`Modelo.txt:214`). */
-  facts: 'O plano e os fatos de cada criança ficam com o profissional e com a família.',
-  supportWrite: 'A sessão de suporte não passa nem muda tarefas e planos.',
-  linkEnded: 'Esta parte é de quem passa as tarefas e os planos da instituição.',
+  notAllowed: 'Esta parte é de quem passa as tarefas da escola.',
+  /** Quem não vê os fatos de cada criança pedindo o detalhe (nenhum papel da escola, hoje). */
+  facts: 'Os fatos de cada criança ficam com quem passou a tarefa e com a família.',
+  supportWrite: 'A sessão de suporte não passa nem muda tarefas.',
+  linkEnded: 'Esta parte é de quem passa as tarefas da escola.',
 } as const
 
 /** A nota pedida num conjunto sem objetivo obrigatório nem quiz (5.6: a nota não é oferecida). */
@@ -127,7 +119,6 @@ export interface AssignmentRecord extends AssignmentSnapshot {
   createdByRole: InstitutionStaffRole
   lessonIds: string[]
   draftProfileIds: string[]
-  planProfileId: string | null
   startsAt: string | null
   dueAt: string | null
   passedAt: string | null
@@ -158,7 +149,6 @@ export interface AssignmentRecipientRecord {
   childName: string
   grade: InstitutionGrade | null
   active: boolean
-  professionalUserId: string | null
 }
 
 /** O resultado gravado de uma criança (5.7). */
@@ -183,16 +173,8 @@ export interface AssignmentInstitution {
   contractModes: InstitutionContractMode[]
 }
 
-/** Quem a lista e o detalhe deixam ver (4.2): todas, as que passou, ou as das crianças atendidas. */
-export type AssignmentScopeFilter =
-  | { scope: 'todas' }
-  | { scope: 'proprias'; userId: string }
-  | { scope: 'atendidas'; userId: string }
-
-/** As crianças que o papel pode escolher: todas as confirmadas, ou só as que o profissional atende. */
-export interface ChildReach {
-  professionalUserId: string | null
-}
+/** Quem a lista e o detalhe deixam ver (4.2): todas ou as que passou (o professor). */
+export type AssignmentScopeFilter = { scope: 'todas' } | { scope: 'proprias'; userId: string }
 
 /** O que criar grava (já passado pela régua do core e com o retrato tirado). */
 export interface NewAssignment {
@@ -218,7 +200,6 @@ export interface NewAssignment {
 export type CreateAssignmentOutcome =
   | { outcome: 'created'; assignment: AssignmentRecord }
   | { outcome: 'request-exists'; assignment: AssignmentRecord }
-  | { outcome: 'plan-open' }
   | { outcome: 'child-out-of-reach' }
 
 /** Os campos do rascunho a mudar (só os presentes). */
@@ -238,7 +219,6 @@ export interface DraftChanges {
 export type UpdateDraftOutcome =
   | { outcome: 'updated'; assignment: AssignmentRecord }
   | { outcome: 'not-draft' }
-  | { outcome: 'plan-open' }
   | { outcome: 'child-out-of-reach' }
 
 /** Os campos da tarefa passada (o prazo e o atraso) ou do plano em andamento. */
@@ -263,16 +243,16 @@ export type PassOutcome =
  * Lote 28 entra também o aluno do cadastro da escola, pela mesma porta.
  */
 export interface ActiveStudentsReader {
-  /** As confirmadas (só as do profissional, com o `reach`), por nome, até `limit`. */
-  assignableChildren(reach: ChildReach, limit: number): Promise<AssignableChildView[]>
+  /** As confirmadas, por nome, até `limit`. */
+  assignableChildren(limit: number): Promise<AssignableChildView[]>
 }
 
 /**
  * A porta do ESPAÇO de UMA instituição (`withInstitution`). ⚠️ As consultas não filtram por
  * `institution_id`: quem filtra é a política de linha do banco (um filtro aqui esconderia uma
- * política furada). O filtro do papel (`AssignmentScopeFilter`: as que passou, as das crianças que
- * atende) é de AUTORIZAÇÃO, não de isolamento. As escritas conferem as crianças NA MESMA
- * transação (inscrição confirmada; o profissional só as que atende).
+ * política furada). O filtro do papel (`AssignmentScopeFilter`: as que o professor passou) é de
+ * AUTORIZAÇÃO, não de isolamento. As escritas conferem as crianças NA MESMA transação (inscrição
+ * confirmada).
  */
 export interface AssignmentTenantRepository extends ActiveStudentsReader {
   readonly institutionId: string
@@ -290,13 +270,9 @@ export interface AssignmentTenantRepository extends ActiveStudentsReader {
     state: AssignmentListState,
     limit: number,
   ): Promise<AssignmentAggregate[]>
-  create(input: NewAssignment, reach: ChildReach): Promise<CreateAssignmentOutcome>
+  create(input: NewAssignment): Promise<CreateAssignmentOutcome>
   /** Muda o rascunho (só se ainda for rascunho), conferindo as crianças de novo quando mudam. */
-  updateDraft(
-    assignmentId: string,
-    changes: DraftChanges,
-    reach: ChildReach,
-  ): Promise<UpdateDraftOutcome>
+  updateDraft(assignmentId: string, changes: DraftChanges): Promise<UpdateDraftOutcome>
   /**
    * Muda a ativa. Com `dueAt`, só enquanto o resultado não foi gravado (`results_recorded_at`
    * nulo); `null` quando o estado não deixou.
@@ -306,7 +282,6 @@ export interface AssignmentTenantRepository extends ActiveStudentsReader {
   pass(
     assignmentId: string,
     input: { snapshot: AssignmentSnapshot; startsAt: Date; now: Date },
-    reach: ChildReach,
   ): Promise<PassOutcome>
   /**
    * Encerra: o rascunho vira `descartada`; a ativa, `encerrada` (com `closed_at` quando o resultado

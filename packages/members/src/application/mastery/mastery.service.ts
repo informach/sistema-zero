@@ -12,6 +12,7 @@ import {
 } from '@sistemazero/core/journey'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type {
+  MasteryAccountActor,
   MasteryContext,
   MasteryOwner,
   MasteryRepository,
@@ -66,24 +67,22 @@ export class MasteryService {
     private readonly nextId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  private async access(owner: MasteryOwner) {
+  private async access(owner: MasteryAccountActor) {
     const active = await this.entitlements.listActiveByUser(owner.accountId, this.clock())
     const masterType = owner.audience === 'kids' ? 'all_kids_courses' : 'all_courses'
     return active.some((entitlement) => entitlement.accessType === masterType)
   }
 
-  async get(owner: MasteryOwner): Promise<CreatorMasteriesResponse> {
-    return this.readState(owner, true)
+  async get(owner: MasteryAccountActor): Promise<CreatorMasteriesResponse> {
+    return this.readState(owner, true, await this.access(owner))
   }
 
   private async readState(
     owner: MasteryOwner,
     reconcile: boolean,
+    hasAccess: boolean,
   ): Promise<CreatorMasteriesResponse> {
-    const [records, hasAccess] = await Promise.all([
-      this.repository.list(owner),
-      this.access(owner),
-    ])
+    const records = await this.repository.list(owner)
     const facts = masteryJourneyFacts(records)
     const historicalCourseIds = masteryDefinitionCourseIds(facts)
     const context = await this.context(owner, historicalCourseIds)
@@ -128,7 +127,7 @@ export class MasteryService {
         const result = await this.repository.award(award, { policyVersion: context.policyVersion })
         // A concurrent policy edit/pause must not leak the obsolete projection into the response.
         // The review already committed; refresh once without another write attempt.
-        if (result.status === 'deferred') return this.readState(owner, false)
+        if (result.status === 'deferred') return this.readState(owner, false, hasAccess)
         awards.push(result.award)
       }
     return {
@@ -163,7 +162,7 @@ export class MasteryService {
     }
   }
 
-  async submit(owner: MasteryOwner, masteryId: string, levelNumber: number, input: unknown) {
+  async submit(owner: MasteryAccountActor, masteryId: string, levelNumber: number, input: unknown) {
     const parsed = MasterySubmissionInputSchema.safeParse(input)
     if (!parsed.success)
       throw new ValidationError(parsed.error.issues[0]?.message ?? 'Entrega inválida.')
@@ -282,7 +281,8 @@ export class MasteryService {
       reviewedAt: this.clock(),
     }
     if (!(await this.repository.review(record))) throw new MasteryConflictError()
-    await this.get(submission)
+    // Staff reconciliation uses immutable storage origin, never the creator as a payer.
+    await this.readState(submission, true, false)
     return view(submission, record)
   }
 }

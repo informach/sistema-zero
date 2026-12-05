@@ -31,6 +31,7 @@ import {
   type Paginated,
   type PaymentView,
   SUBSCRIPTION_STATUS_LABELS,
+  type SubscriptionPauseReminderDays,
 } from '@/lib/types'
 
 const LIMIT = 20
@@ -89,6 +90,38 @@ export function SubscriptionsSection() {
   const [confirming, setConfirming] = useState<MySubscriptionView | null>(null)
   const [canceling, setCanceling] = useState(false)
   const [reason, setReason] = useState<ExitReason | ''>('')
+  // Pausa mensal (proposta Família): cancela a próxima renovação e agenda o lembrete.
+  const [pausing, setPausing] = useState<MySubscriptionView | null>(null)
+  const [pauseDays, setPauseDays] = useState<SubscriptionPauseReminderDays>(30)
+  const [sendingPause, setSendingPause] = useState(false)
+
+  async function pause(sub: MySubscriptionView) {
+    setSendingPause(true)
+    try {
+      const result = await apiSend<{ reminder?: { remindAt?: string } }>(
+        `/api/payments/my/subscriptions/${sub.id}/pause`,
+        'POST',
+        { reminderDays: pauseDays },
+      )
+      // O lembrete conta do fim do período pago (ou do pedido, se esse fim já passou).
+      toast.success(
+        `Assinatura pausada. O acesso continua até o fim do período já pago e o lembrete chega por e-mail em ${formatDay(result?.reminder?.remindAt)}.`,
+      )
+    } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? error.code : null
+      toast.error(
+        code === 'SUBSCRIPTION_CANCELLATION_PENDING'
+          ? 'Pedido de pausa recebido. Estamos aguardando a confirmação da operadora; o lembrete já ficou guardado.'
+          : code === 'SUBSCRIPTION_PAUSE_UNAVAILABLE'
+            ? 'A pausa vale para a assinatura mensal da família que está ativa.'
+            : 'Não foi possível confirmar a pausa. Confira a situação da assinatura.',
+      )
+    } finally {
+      setPausing(null)
+      setSendingPause(false)
+      await load()
+    }
+  }
 
   async function cancel(sub: MySubscriptionView) {
     setCanceling(true)
@@ -175,6 +208,25 @@ export function SubscriptionsSection() {
               {sub.status === 'ACTIVE' && !sub.cancelRequestedAt ? (
                 <SubscriptionCardUpdate subscriptionId={sub.id} onUpdated={() => void load()} />
               ) : null}
+              {sub.pause?.reminder ? (
+                <p role="status" className="text-sm text-muted-foreground">
+                  Assinatura pausada. Lembrete por e-mail em{' '}
+                  {formatDay(sub.pause.reminder.remindAt)}; nada volta a cobrar sem uma nova
+                  contratação.
+                </p>
+              ) : null}
+              {sub.status === 'ACTIVE' && !sub.cancelRequestedAt && sub.pause?.available ? (
+                <button
+                  type="button"
+                  className="sz-btn-outline sz-btn-sm"
+                  onClick={() => {
+                    setPauseDays(30)
+                    setPausing(sub)
+                  }}
+                >
+                  Pausar
+                </button>
+              ) : null}
               {sub.status === 'ACTIVE' && !sub.cancelRequestedAt ? (
                 <button
                   type="button"
@@ -202,6 +254,59 @@ export function SubscriptionsSection() {
       <p className="text-[0.9rem] text-muted-foreground">
         Se cancelar, o acesso continua até o fim do período já pago.
       </p>
+
+      {pausing ? (
+        <Dialog
+          open
+          onClose={() => (sendingPause ? null : setPausing(null))}
+          title="Pausar a assinatura?"
+          description={pausing.description ?? undefined}
+          footer={
+            <div className="flex w-full flex-wrap justify-end gap-3">
+              <Button
+                variant="outline"
+                onClick={() => setPausing(null)}
+                disabled={sendingPause}
+                className="max-sm:w-full"
+              >
+                Manter assinatura
+              </Button>
+              <Button
+                onClick={() => void pause(pausing)}
+                disabled={sendingPause}
+                className="max-sm:w-full"
+              >
+                {sendingPause ? 'Pausando…' : 'Pausar'}
+              </Button>
+            </div>
+          }
+        >
+          <p className="text-muted-foreground">
+            Pausar cancela a próxima renovação: nenhuma nova cobrança acontece e o{' '}
+            <strong className="text-foreground">
+              acesso da família continua até o fim do período já pago
+            </strong>
+            . Nada volta a cobrar sozinho; para voltar, basta contratar de novo pela conta.
+          </p>
+          <fieldset className="mt-4 text-sm" disabled={sendingPause}>
+            <legend className="font-medium">
+              Quando quer o lembrete? Contamos a partir do fim do período já pago.
+            </legend>
+            {([30, 60] as const).map((days) => (
+              <label key={days} className="mt-2 flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="pause-days"
+                  value={days}
+                  checked={pauseDays === days}
+                  onChange={() => setPauseDays(days)}
+                />
+                Em {days} dias
+              </label>
+            ))}
+          </fieldset>
+        </Dialog>
+      ) : null}
 
       {confirming ? (
         <Dialog

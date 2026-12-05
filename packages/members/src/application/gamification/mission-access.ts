@@ -37,6 +37,7 @@ export async function resolveMissionAccess(input: {
     input.accessCheck.execute(
       input.accountId,
       [CLUBE_ACCESS_REF, ESTUDIO_ACCESS_REF].map(scopedRef),
+      input.audience === 'kids' ? input.userId : undefined,
     ),
     input.liveSeats
       ? input.liveSeats.hasActiveSeat({

@@ -1,6 +1,17 @@
-import { CODE_PLAN_DEFAULT_OFFER_SLUG } from '@sistemazero/core/family-tier'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
+import type { SchoolAccessGateway } from '../../domain/school-access'
+import type { SchoolContentGateway } from '../../domain/school-activities'
+import type { SchoolLicenseGateway } from '../../domain/school-licenses'
+
+/**
+ * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
+ * acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
+ */
+export type InstitutionsGatewayClient = InstitutionsGateway &
+  SchoolContentGateway &
+  SchoolAccessGateway &
+  SchoolLicenseGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -14,11 +25,26 @@ import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../d
 export interface GatewayClientOptions {
   baseUrl: string
   hmacSecret: string
+  /** O prazo de cada chamada (`S2S_TIMEOUT_MS`), menos as leituras do Members abaixo. */
   timeoutMs: number
+  /** O prazo das leituras do Members (`MEMBERS_READ_TIMEOUT_MS` sem dizer; o teste encurta). */
+  membersReadTimeoutMs?: number
   fetchImpl?: typeof fetch
 }
 
 export const CONSUMER_ID = 'institutions'
+
+/**
+ * Revisão do E4: o prazo das leituras do Members pela borda (as evidências da aula, o conteúdo da
+ * atividade e as tentativas). A borda dá 10 s a cada uma dessas rotas internas
+ * (`members-internal-lesson-evidence`, `-school-content-resolve` e `-school-content-attempts`), e as
+ * rotas do espaço que as chamam têm 20 s (criar, mudar e atribuir a atividade; criar, mudar e passar
+ * a tarefa do lote 18) e 15 s (o resultado da atividade e o detalhe da tarefa). Com 8 s o serviço
+ * desiste antes da borda do Members e ainda cabe a conferência do vínculo no auth
+ * (`S2S_TIMEOUT_MS`, 5 s) e a transação dentro dos 20 s e dos 15 s. Os 5 s de antes cortavam uma
+ * leitura que a borda ainda deixava terminar.
+ */
+export const MEMBERS_READ_TIMEOUT_MS = 8_000
 
 async function readBody(res: Response): Promise<unknown> {
   try {
@@ -28,16 +54,22 @@ async function readBody(res: Response): Promise<unknown> {
   }
 }
 
-export function createInstitutionsGatewayClient(opts: GatewayClientOptions): InstitutionsGateway {
+export function createInstitutionsGatewayClient(
+  opts: GatewayClientOptions,
+): InstitutionsGatewayClient {
   const doFetch = opts.fetchImpl ?? fetch
   const baseUrl = opts.baseUrl.replace(/\/+$/, '')
+  const membersRead = { timeoutMs: opts.membersReadTimeoutMs ?? MEMBERS_READ_TIMEOUT_MS }
+
+  /** A assinatura (a chave e a entrega) e, por chamada, o prazo (sem dizer, `timeoutMs`). */
+  type CallOptions = { idempotencyKey?: string; deliveryId?: string; timeoutMs?: number }
 
   async function send(
     method: 'GET' | 'POST' | 'PUT',
     path: string,
     url: string,
     rawBody: string,
-    signing: { idempotencyKey?: string; deliveryId?: string } = {},
+    signing: CallOptions = {},
   ): Promise<GatewayResult> {
     const ts = Math.floor(Date.now() / 1000)
     // O path assinado é o MESMO da URL (pathname, sem query).
@@ -65,7 +97,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
     // cancelável e pendura o bun test.
     const timer = setTimeout(
       () => controller.abort(new DOMException('gateway timeout', 'TimeoutError')),
-      opts.timeoutMs,
+      signing.timeoutMs ?? opts.timeoutMs,
     )
     try {
       const res = await doFetch(url, {
@@ -91,11 +123,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
     }
   }
 
-  function post(
-    path: string,
-    body: unknown,
-    signing?: { idempotencyKey?: string; deliveryId?: string },
-  ) {
+  function post(path: string, body: unknown, signing?: CallOptions) {
     return send('POST', path, `${baseUrl}${path}`, JSON.stringify(body), signing)
   }
 
@@ -135,33 +163,6 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
       })
     },
 
-    createChildProfile(input) {
-      return post('/auth/internal/profiles', {
-        requestId: input.requestId,
-        accountId: input.accountId,
-        name: input.name,
-        birthDate: input.birthDate,
-      })
-    },
-
-    grantCourtesy(input) {
-      return post(
-        '/members/webhooks/grant-manual',
-        {
-          mode: 'offer',
-          userId: input.accountId,
-          offerRef: CODE_PLAN_DEFAULT_OFFER_SLUG,
-          expiresAt: input.expiresAt,
-          sourceId: input.sourceId,
-        },
-        { deliveryId: input.deliveryId },
-      )
-    },
-
-    codePlanPayers(accountIds) {
-      return post('/members/internal/families/code-plan-payers', { accountIds: [...accountIds] })
-    },
-
     checkStaffLink(input) {
       return get('/auth/internal/institution-links/check', {
         subjectId: input.userId,
@@ -192,25 +193,144 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
     },
 
     lessonEvidence(input) {
-      return post('/members/internal/lesson-evidence', {
+      return post(
+        '/members/internal/lesson-evidence',
+        {
+          institutionId: input.institutionId,
+          lessonIds: [...input.lessonIds],
+          profileIds: [...input.profileIds],
+          until: input.until,
+          // E6: só quando há (a tarefa antiga do lote 18 não manda).
+          ...(input.assignedSince && Object.keys(input.assignedSince).length > 0
+            ? { assignedSince: { ...input.assignedSince } }
+            : {}),
+        },
+        membersRead,
+      )
+    },
+
+    // ── E4: o conteúdo da atividade da escola e as tentativas da biblioteca (só leitura) ──────
+    resolveSchoolContent(ref) {
+      return post(
+        '/members/internal/school-content/resolve',
+        ref.kind === 'jornada_aula'
+          ? { kind: ref.kind, lessonId: ref.lessonId }
+          : { kind: ref.kind, activityId: ref.activityId },
+        membersRead,
+      )
+    },
+
+    schoolAttempts(input) {
+      return post(
+        '/members/internal/school-content/attempts',
+        {
+          institutionId: input.institutionId,
+          assignmentId: input.assignmentId,
+          profileIds: [...input.profileIds],
+        },
+        membersRead,
+      )
+    },
+
+    // ── E5: o acesso do aluno da escola no Auth ────────────────────────────────────────────────
+    ensureLearnerProfile(input) {
+      return post('/auth/internal/school/profiles', {
+        requestId: input.requestId,
         institutionId: input.institutionId,
-        lessonIds: [...input.lessonIds],
-        profileIds: [...input.profileIds],
-        until: input.until,
-        // Lote 19: os começos da linha do tempo e das habilidades, só quando vierem (sem eles, o
-        // corpo é o do lote 18 byte a byte).
-        ...(input.timelineSince ? { timelineSince: input.timelineSince } : {}),
-        ...(input.skillsSince ? { skillsSince: input.skillsSince } : {}),
+        registrationId: input.registrationId,
+        fullName: input.fullName,
+        birthDate: input.birthDate,
       })
     },
 
-    // ── Lote 19: a idade (auth) e o posto (members) para a área da instituição ──────────────
-    profileAges(profileIds) {
-      return post('/auth/internal/profiles/ages', { profileIds: [...profileIds] })
+    resolveSchoolProfiles(input) {
+      return post(
+        '/auth/internal/school/profiles/resolve',
+        'registrationIds' in input
+          ? { institutionId: input.institutionId, registrationIds: [...input.registrationIds] }
+          : {
+              profileId: input.profileId,
+              ...(input.institutionId ? { institutionId: input.institutionId } : {}),
+            },
+      )
     },
 
-    journeyLevels(profileIds) {
-      return post('/members/internal/journey-levels', { profileIds: [...profileIds] })
+    issueSchoolTickets(input) {
+      return post('/auth/internal/school/tickets', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        issuedBy: input.issuedBy,
+        items: input.items.map((item) => ({
+          registrationId: item.registrationId,
+          className: item.className,
+          fullName: item.fullName,
+          birthDate: item.birthDate,
+        })),
+      })
+    },
+
+    issueSchoolBadges(input) {
+      return post('/auth/internal/school/badges', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        issuedBy: input.issuedBy,
+        validThrough: input.validThrough,
+        items: input.items.map((item) => ({
+          registrationId: item.registrationId,
+          className: item.className,
+          fullName: item.fullName,
+        })),
+      })
+    },
+
+    revokeSchoolLearner(input) {
+      return post('/auth/internal/school/learners/revoke', {
+        institutionId: input.institutionId,
+        registrationId: input.registrationId,
+      })
+    },
+
+    createSchoolDeviceCode(input) {
+      return post('/auth/internal/school/device-codes', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        createdBy: input.createdBy,
+        label: input.label,
+        location: input.location,
+      })
+    },
+
+    listSchoolDevices(institutionId) {
+      return post('/auth/internal/school/devices/list', { institutionId })
+    },
+
+    revokeSchoolDevice(input) {
+      return post('/auth/internal/school/devices/revoke', {
+        institutionId: input.institutionId,
+        deviceId: input.deviceId,
+        revokedBy: input.revokedBy,
+      })
+    },
+
+    // ── E6: as vagas e as licenças da escola no Members (o estado desejado) ──────────────────
+    putSchoolContract(command) {
+      return put(
+        `/members/internal/school-access/contracts/${encodeURIComponent(command.contractId)}`,
+        { ...command },
+      )
+    },
+
+    putSchoolSeats(command) {
+      return put('/members/internal/school-access/seats', {
+        institutionId: command.institutionId,
+        contractId: command.contractId,
+        seats: command.seats.map((seat) => ({ profileId: seat.profileId, library: seat.library })),
+        releases: [...command.releases],
+      })
+    },
+
+    putSchoolStaff(command) {
+      return put('/members/internal/school-access/staff', { ...command })
     },
   }
 }
@@ -218,10 +338,12 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
 /**
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
- * `progressUnavailable` e o ciclo deixa o resultado pendente. Lote 19: a idade e o posto saem
- * `null` na área da instituição.
+ * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
+ * escola respondem 502 e o resultado sai com `progressUnavailable`. E5: ativar deixa a matrícula sem
+ * perfil, e os bilhetes, os crachás e os tablets respondem 502. E6: as vagas e as licenças ficam
+ * no log (`institutions.school_license.*_failed`).
  */
-export function createNullInstitutionsGateway(): InstitutionsGateway {
+export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
     status: 502,
     body: { error: { code: 'GATEWAY_UNCONFIGURED', message: 'GATEWAY_URL ausente' } },
@@ -230,15 +352,23 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     applyIdentitySource: async () => unavailable,
     sendEmail: async () => unavailable,
     profileOwnership: async () => unavailable,
-    createChildProfile: async () => unavailable,
-    grantCourtesy: async () => unavailable,
-    codePlanPayers: async () => unavailable,
     checkStaffLink: async () => unavailable,
     syncInstitutionWall: async () => unavailable,
     lessonSets: async () => unavailable,
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
-    profileAges: async () => unavailable,
-    journeyLevels: async () => unavailable,
+    resolveSchoolContent: async () => unavailable,
+    schoolAttempts: async () => unavailable,
+    ensureLearnerProfile: async () => unavailable,
+    resolveSchoolProfiles: async () => unavailable,
+    issueSchoolTickets: async () => unavailable,
+    issueSchoolBadges: async () => unavailable,
+    revokeSchoolLearner: async () => unavailable,
+    createSchoolDeviceCode: async () => unavailable,
+    listSchoolDevices: async () => unavailable,
+    revokeSchoolDevice: async () => unavailable,
+    putSchoolContract: async () => unavailable,
+    putSchoolSeats: async () => unavailable,
+    putSchoolStaff: async () => unavailable,
   }
 }

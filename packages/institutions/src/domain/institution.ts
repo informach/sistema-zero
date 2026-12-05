@@ -1,5 +1,4 @@
 import type {
-  InstitutionCodeView,
   InstitutionContractMode,
   InstitutionDetailView,
   InstitutionKind,
@@ -20,13 +19,6 @@ export class InstitutionNotFoundError extends Error {
   constructor() {
     super('Instituição não encontrada')
     this.name = 'InstitutionNotFoundError'
-  }
-}
-
-export class InstitutionCodeTakenError extends Error {
-  constructor() {
-    super('Este código já está em uso. Escolha outro.')
-    this.name = 'InstitutionCodeTakenError'
   }
 }
 
@@ -54,6 +46,8 @@ export interface InstitutionPatch {
   name?: string
   status?: InstitutionStatus
   contractModes?: InstitutionContractMode[]
+  /** E2: o nome da unidade (`null` apaga). */
+  unitName?: string | null
 }
 
 export interface NewInvitation {
@@ -95,7 +89,14 @@ export interface InvitationAcceptance {
 /** O convite achado pelo token, com a instituição dele (consulta pública e aceite). */
 export interface InvitationWithInstitution {
   invitation: InvitationRecord
-  institution: { id: string; name: string; kind: InstitutionKind; status: InstitutionStatus }
+  institution: {
+    id: string
+    name: string
+    kind: InstitutionKind
+    status: InstitutionStatus
+    /** E2: o nome da unidade (G1). */
+    unitName: string | null
+  }
 }
 
 /** Um convite ABERTO (pendente ou aceito) para o mesmo e-mail já existe na instituição. */
@@ -113,12 +114,6 @@ export interface StaffInstitutionRepository {
   listInstitutions(filter: { kind?: InstitutionKind }): Promise<InstitutionView[]>
   findInstitution(id: string): Promise<InstitutionDetailView | null>
   updateInstitution(id: string, patch: InstitutionPatch): Promise<InstitutionView | null>
-  /** `null` quando a instituição não existe; lança `InstitutionCodeTakenError` no código repetido. */
-  createCode(
-    institutionId: string,
-    code: string,
-    createdBy: string,
-  ): Promise<InstitutionCodeView | null>
   /** `null` quando a instituição não existe. */
   recordStaffEntry(
     institutionId: string,
@@ -129,13 +124,32 @@ export interface StaffInstitutionRepository {
 }
 
 /**
+ * A2 do Sistema Zero Escola (revisão, G6 pelo app Escola): quem age em nome da gestão da escola.
+ * Com ele, cada transação do espaço confere ANTES do trabalho, na MESMA transação, o convite aceito
+ * dessa pessoa com um destes papéis; sem ele, lança `StaffActorLeftError`. Tirar da gestão vale na
+ * hora, como nas outras escritas do espaço (`SchoolAccess`).
+ */
+export interface TenantActingMember {
+  userId: string
+  roles: readonly InstitutionStaffRole[]
+}
+
+/** Quem agia pela gestão não tem mais o convite aceito (saiu no meio do pedido): 403. */
+export class StaffActorLeftError extends Error {
+  constructor() {
+    super('Você não faz mais parte da gestão desta escola.')
+    this.name = 'StaffActorLeftError'
+  }
+}
+
+/**
  * A porta do espaço de UMA instituição. Toda chamada roda no papel do banco que só enxerga as
- * linhas dela (`withInstitution`): não existe parâmetro de outra instituição para esquecer.
+ * linhas dela (`withInstitution`): não existe parâmetro de outra instituição para esquecer. Com
+ * `TenantActingMember` (a fábrica recebe), cada chamada confere antes o convite aceito de quem age.
  */
 export interface TenantInstitutionRepository {
   readonly institutionId: string
   institution(): Promise<InstitutionView | null>
-  codes(): Promise<InstitutionCodeView[]>
   /** Os convites da instituição, mais novos primeiro. */
   invitations(): Promise<InvitationRecord[]>
   staffEntries(): Promise<InstitutionStaffEntryView[]>
@@ -143,7 +157,12 @@ export interface TenantInstitutionRepository {
   findInvitation(invitationId: string): Promise<InvitationRecord | null>
   /** O convite aberto (pendente, mesmo vencido, ou aceito) deste e-mail, se houver. */
   openInvitationFor(email: string): Promise<InvitationRecord | null>
-  /** Lança `InvitationConflictError` quando já há um convite aberto para o e-mail. */
+  /**
+   * Lança `InvitationConflictError` quando já há um convite aberto para o e-mail. E2: o convite de
+   * PROFESSOR lança `TeacherLimitError` quando a escola já tem os professores que cabem no plano
+   * (convites enviados ou aceitos; o limite do contrato em vigor, ou 4), conferido na mesma
+   * transação, com a contagem travada.
+   */
   createInvitation(input: NewInvitation): Promise<InvitationRecord>
   /** Token e prazo novos, só no pendente (o token antigo para de valer). */
   renewInvitation(

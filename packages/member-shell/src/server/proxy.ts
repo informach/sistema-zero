@@ -24,6 +24,12 @@ export interface MemberProxyConfig {
   /** A raiz `/` exige sessão? (home dos apps de aluno é a própria raiz). */
   isRootProtected: boolean
   /**
+   * Fora do Kids, a página protegida sem sessão vai para `/login` levando o destino INTERNO em
+   * `next` (o mesmo `loginRedirect` do Kids). O Escola usa; o Família segue indo ao `/login` puro.
+   * Quem consome o `next` confere de novo se ele é um caminho do próprio app.
+   */
+  loginNext?: boolean
+  /**
    * Caminhos PÚBLICOS dentro de um prefixo protegido (ex.: `/ajuda/entrar`, a ajuda de quem não
    * consegue entrar, debaixo do `/ajuda` logado do adulto). Vale o caminho exato e as subrotas.
    */
@@ -159,10 +165,13 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       const kids = parseKidsSessionClaim(payload.kids)
       // Também protege handlers S2S/HMAC, que não passam pelo fetch autenticado do Gateway.
       // As entradas públicas e transições conferem seus próprios contratos no handler.
+      // Lote K: `/api/escola/*` é do tablet da escola, com a sessão do crachá e a prova próprias
+      // (cookies fora da sessão do Kids); a prova da sessão do Kids não vale lá.
       if (
         kids &&
         !pathname.startsWith('/api/auth/') &&
         !pathname.startsWith('/api/study/') &&
+        !pathname.startsWith('/api/escola/') &&
         !kidsBffRouteSkipsSessionProof(pathname, req.method)
       ) {
         const expected = req.headers.get('x-sz-session')
@@ -248,7 +257,7 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
    * estudo para a do aluno, as duas com o `next` interno preservado.
    */
   async function redirectWithoutSession(req: NextRequest): Promise<NextResponse> {
-    if (!cfg.kidsAccess) return redirectToLogin(req)
+    if (!cfg.kidsAccess) return cfg.loginNext ? loginRedirect(req, '/login') : redirectToLogin(req)
     const { pathname } = req.nextUrl
     if (pathname === '/') {
       const device = req.cookies.get(studyDeviceCookieOf(accessCookie))?.value
@@ -340,8 +349,9 @@ function isParentArea(pathname: string): boolean {
 }
 
 /**
- * Redireciona a uma entrada do Kids levando o destino INTERNO em `next` (também na área dos
- * pais, que antes perdia o destino). Quem consome o `next` confere de novo o público dele.
+ * Redireciona a uma entrada do Kids (ou ao `/login` de um app com `loginNext`) levando o destino
+ * INTERNO em `next` (também na área dos pais, que antes perdia o destino). Quem consome o `next`
+ * confere de novo o público dele.
  */
 function loginRedirect(req: NextRequest, target: string): NextResponse {
   const url = req.nextUrl.clone()

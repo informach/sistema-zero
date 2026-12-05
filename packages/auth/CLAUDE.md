@@ -1,5 +1,80 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Aluno da escola, bilhete, tablet e crachá (04/12/2026, Sistema Zero Escola E5)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas no core
+(`@sistemazero/core/institutions`, `school-access.ts`; claim `school` em `core/security`).
+- **Migration `0055_e5_escola_acesso`** (gerada): `profiles.account_user_id` passa a aceitar NULL só
+  com `custody_kind = 'institutional_provisional'` (CHECK `profiles_owner_custody_ck`), e seis tabelas
+  novas: `institution_learner_profiles` (a matrícula como chave e o perfil de agora do aluno),
+  `institution_access_tickets`, `institution_devices`, `institution_device_codes`,
+  `institution_badges` e `institution_school_sessions`. Só hashes (sha256 com prefixo por tipo).
+  ⚠️ CHECK com coluna que pode ser NULL é escrito com `is not null and` (NULL passa num CHECK).
+- **⚠️ O perfil provisório não tem conta.** `profileFromRow` recusa linha sem conta; `findById`,
+  `listByIds`, `listActiveByIds`, a busca da equipe, a coorte, o backfill da família e o estudo
+  filtram `ownedProfilePredicate()` (`owned-profile.ts`). Leitor novo de `profiles` por id precisa
+  do mesmo filtro ou tratar `accountUserId: string | null`.
+- **Rotas** (`school-access.routes.ts`, `SchoolAccessService`, `DrizzleSchoolAccessRepository`):
+  `/auth/internal/school/*` (token interno obrigatório, `x-consumer-id: institutions`, nenhum
+  `x-auth-*`): `profiles` (idempotente pelo cadastro; outro nome ou nascimento corrige o provisório
+  ainda sem família), `profiles/resolve`, `tickets`, `badges`, `learners/revoke`, `device-codes`,
+  `devices/list`, `devices/revoke`. O tablet: `POST /auth/school/device/register|device|
+  device/disconnect|badge|enter|session/renew|session/exit` (token do aparelho no corpo; renovar com
+  o Bearer). O Família: `POST /auth/school/tickets/check|redeem` (Bearer da sessão REGULAR própria,
+  app Família; a adulta do Kids e a do Escola não passam; resgatar pede login de até 15 minutos).
+- **Sessão do crachá:** `issueSchoolAccessToken` (sem conta, `sub` = perfil, `kids.school`, prazo de
+  10 minutos); `issueAccessToken` recusa a claim `school`. `validateKidsSession` desvia a `school` para
+  `DrizzleSchoolAccessRepository.validateSession` (sessão aberta e no prazo, tablet ativo da escola,
+  crachá em uso, perfil de agora do aluno, perfil ativo). Um aluno por tablet e um tablet por aluno.
+- **Resgate atômico** (trava conta, aluno, bilhete): ligar o perfil da família (o vínculo passa para
+  ele, o provisório é arquivado, o crachá segue e a sessão aberta acaba) ou assumir o provisório (vira
+  perfil legado da conta, custódia NULL, admissão Kids pendente com `profile_admissions`). Repetir pelo
+  mesmo adulto devolve o mesmo resultado; outro adulto recebe 409 `SCHOOL_TICKET_USED`.
+- **Tentativas** na `study_attempts` (chaves próprias): crachá errado por TABLET, código de tablet por
+  IP, bilhete por conta (10 a cada 10 minutos, só a falha conta); nascimento errado conta no bilhete e
+  trava na 5ª vez. ⚠️ A vaga é RESERVADA antes de conferir (`reserveAttempt`: INSERT ... ON CONFLICT
+  DO UPDATE ... RETURNING, contar e ler numa instrução só) e devolvida (`releaseAttempt`, na mesma
+  janela) quando a conferência não foi um código errado (`SchoolAccessService.limited`). Ler o total
+  e contar depois, em instruções separadas, deixa 40 pedidos ao mesmo tempo conferirem 40 códigos.
+- **O perfil que veio da escola e o teto do plano (revisão do E5):** assumir o provisório nunca
+  consulta o `maxProfiles` (a família só com a escola, F7, assume com teto 0). Depois de assumido, ele
+  CONTA no teto de `createWithinLimit` como qualquer filho da conta, com a matrícula em curso ou não.
+  ⚠️ Não tirar da contagem: a família assumiria o aluno e ainda criaria perfis próprios até o teto,
+  todos com o acesso pago da conta. A admissão dele é só a `profile_admissions` (Jornada no Members,
+  que só grava os postos ganhos): nenhuma intenção nem tentativa da admissão por fonte, então nenhuma
+  alocação da vaga da família. ⚠️ Limite: com o plano já cheio, o modelo antigo do Members dá a esse
+  filho o acesso pago da CONTA (o teto vale só na criação). Fecha com a alocação por perfil (E6
+  `institution_contract`, ou a reserva de acesso da coordenação).
+- **Fim da matrícula** (`institution_learner_profiles.ended_at`, migration
+  `0056_e5_revisao_fim_da_matricula`): `revokeLearner` grava o fim e arquiva o provisório ainda sem
+  família; `ensureLearnerProfile`, `issueTickets` e `issueBadges` reabrem (`reopenLearner`: o mesmo
+  perfil volta, sem duplicar). Purga (`deleteExpired(before, learnersEndedBefore, now)`, corte de
+  `SCHOOL_LEARNER_RETENTION_MS`, os 90 dias do core): o provisório que ficou sem conta perde o nome e
+  o nascimento e os bilhetes, crachás e sessões do aluno saem. ⚠️ O perfil e o vínculo NÃO são
+  apagados (o serviço das escolas guarda o `profile_id`); o hash do pedido vira 64 zeros e a próxima
+  ativação devolve o cadastro de agora.
+- **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
+  SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
+  de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
+- **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
+  `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
+  (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.
+- Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test"; inclui as
+  corridas das tentativas, o teto do plano, o arquivamento, a volta e a purga) e
+  `tests/unit/school-access.test.ts`.
+
+## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)
+
+`POST /auth/internal/family-commerce-authority` aceita `op: 'course_credit_scope'`
+(`{accountId, familyId}`, contrato no core). Mesmo leitor do checkout
+(`family-commerce-scope.reader.ts`, RR readonly, janela ≤ 2 s que começa antes da conexão):
+exige `manage_billing` da conta NESTA família `active` (o segundo adulto, que só tem
+`manage_family`, e família `closed`/`recovery_pending` recebem `family: null`). Devolve
+`familyVersion`, o principal e os adultos ATUAIS (pertença vigente + conta ativa, ordem por id,
+até `FAMILY_ADULT_CAPACITY`; mais que isso é 503, nunca corte). A janela não passa do `ends_at` de
+nenhum adulto listado. Família sem principal → `null`. Sem migration. Prova:
+`tests/db/family-commerce-authority.test.ts` (`FAMILY_IDENTITY_TEST_DATABASE_URL`).
+
 ## Roster do Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 `POST /auth/internal/family-showcase-roster` (`routes/family-showcase-roster.routes.ts`,
@@ -626,6 +701,26 @@ O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem po
   `tests/fakes/institution-links.ts`), o caso do motivo em `tests/integration/http-server.test.ts`
   e `tests/db/institution-links.test.ts` (Postgres real no CI: único parcial com pedidos
   simultâneos, CHECKs, leitura por id e tipo, exclusão da conta).
+
+## App da sessão, claim `app` (04/12/2026, Jornada única J4b)
+
+- **Claim `app`** (`kids`, `familia`, `escola`; `@sistemazero/core/security`, `session-app.ts`):
+  sessão Kids e de perfil são `kids`, a de suporte é `familia` e a regular é a do app que abriu a
+  sessão. O emissor recusa app incoerente com o contexto; o verificador ignora valor fora da lista.
+- **`refresh_token_families.app`** (migration `0054_refresh_family_app`, CHECK `familia`/`escola`
+  ou NULL): gravado só quando a família REGULAR nasce, como o `authenticated_at`. A renovação e o
+  login reforçado mantêm o app. NULL = família de outro tipo ou anterior à J4b (vale Família).
+- **Login do Escola**: `POST /auth/login` e `/auth/otp/verify` aceitam `app` (`familia` ou
+  `escola`), mandado pelo BFF a partir da config do app (`ShellConfig.app` no member-shell), nunca
+  pelo navegador. `escola` exige vínculo de equipe ATIVO com uma escola
+  (`AuthTokenService.assertSchoolStaff`, consulta direta `hasInForceSchoolStaff`, 403
+  `SCHOOL_STAFF_REQUIRED`, que o member-shell repassa); falha na leitura propaga. No código de uso
+  único, o vínculo é conferido antes de gastar o código. A RENOVAÇÃO de uma família do Escola
+  confere o vínculo de novo antes de consumir o token: sem ele, a família acaba. O cadastro abre
+  sessão do Família, e a sessão do Escola não entra em perfil (`SCHOOL_SESSION_PROFILE`), então
+  sair do perfil nunca troca uma sessão do Escola por outra. O vínculo também segue na claim
+  `inst`, relida em toda emissão.
+- Provas: `tests/unit/session-app.test.ts` e `tests/db/repositories.test.ts`.
 
 ## Irmãos da sessão de perfil (Arquipélago, fase3-12, 29/10/2026)
 

@@ -2,6 +2,7 @@ import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { CourseJourneyRole } from '@sistemazero/core/journey'
+import type { CourseDestination, CourseOrigin } from './course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from './lesson-block'
 
 /**
@@ -122,6 +123,12 @@ export interface Course {
    * das listagens da criança, da Jornada, da gamificação e da base do Zappy.
    */
   learner: CourseLearner
+  /**
+   * Jornada única (J4): distribuição explícita (`course-distribution.ts`). Opcional enquanto os
+   * leitores não a usam; quem cria curso sem ela recebe o destino pelo público (gatilho da 0250).
+   */
+  origin?: CourseOrigin
+  destination?: CourseDestination | null
   /** Extras livres (ex.: `salesPageUrl` — URL da página de vendas no funil). */
   metadata: Record<string, unknown> | null
   createdAt: Date

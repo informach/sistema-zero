@@ -10,6 +10,8 @@ import type { ListSiblingsService } from '../../../application/profiles/list-sib
 import type { SelectProfileService } from '../../../application/profiles/select-profile.service'
 import type { UpdateProfileDetailsService } from '../../../application/profiles/update-profile.service'
 import { VOICE_INPUT_PARENT_ONLY_MESSAGE } from '../../../application/profiles/voice-input.policy'
+import { SchoolSessionProfileError } from '../../../domain/session/session-app.errors'
+import { KidsContextForbiddenError } from '../../../domain/study-access/errors'
 import {
   type AuthContext,
   isPrivilegedRole,
@@ -61,9 +63,12 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
   const clientIp = (ctx: AuthContext): string =>
     resolveClientIp(ctx, deps.trustProxy, deps.trustedProxyHops)
 
-  // Prova de origem (gateway) + ator ativo. Devolve a identidade efetiva do token.
+  // Prova de origem (gateway) + ator ativo. Devolve a identidade efetiva do token. A sessão do
+  // crachá da escola (E5) não tem conta: o `x-auth-user-id` dela é o perfil do aluno, nunca a dona
+  // dos perfis. Nenhuma rota de perfil a aceita.
   const ensureOrigin = (headers: Record<string, string | undefined>) => {
     requireInternalToken(headers, deps.internalToken)
+    if (resolveGatewayKidsContext(headers)?.kind === 'school') throw new KidsContextForbiddenError()
     const actor = resolveGatewayActor(headers)
     if (!actor) throw new UnauthorizedError('Identidade do gateway ausente')
     if (actor.status !== 'active') throw new ForbiddenError('Conta sem acesso (status)')
@@ -220,6 +225,9 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
         '/profiles/:id/select',
         async ({ headers, params, body, request, server }) => {
           const accountUserId = accountContext(headers)
+          // Jornada única (J4b): a sessão do Escola não entra no perfil de uma criança (sair do
+          // perfil abriria uma sessão do Família no lugar). O app vem do gateway (`x-auth-app`).
+          if (headers['x-auth-app'] === 'escola') throw new SchoolSessionProfileError()
           return deps.selectProfile.execute({
             accountUserId,
             profileId: params.id,

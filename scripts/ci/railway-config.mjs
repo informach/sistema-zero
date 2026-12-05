@@ -1,6 +1,11 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import {
+  STAGING_GATED_SERVICES,
+  stagingGateState,
+  stagingVariableGate,
+} from '../../.railway/staging-gates.mjs'
 
 export const railwayCliVersion = '5.62.1'
 export const railwayEnvironments = {
@@ -15,6 +20,10 @@ const applicationNames = new Set([
   'catalog',
   'community',
   'community-kids',
+  // App Escola (A1 do Sistema Zero Escola), só no staging (`.railway/staging-services/`). O gate
+  // aceita só atualizar build/deploy, nunca criar: a IaC só declara o serviço com o id na variável
+  // `ESCOLA_SERVICE_ID` (`.railway/staging-gates.mjs`), depois de ele existir no painel.
+  'escola',
   'fiscal',
   'funnel',
   'helpdesk',
@@ -68,6 +77,51 @@ export function validatePinnedPlan(plan, environment, tree) {
   return plan.changeSet.changes.length
 }
 
+/**
+ * Serviços do staging com portão (`.railway/staging-gates.mjs`): o estado de cada um com o ambiente
+ * do processo. Id malformado recusa antes de qualquer chamada à CLI.
+ */
+export function stagingGates(env) {
+  return Object.fromEntries(
+    Object.keys(STAGING_GATED_SERVICES).map((name) => [name, stagingGateState(name, env)]),
+  )
+}
+
+/**
+ * O plano respeita o portão: serviço fora da IaC não aparece no plano, e serviço declarado não pede
+ * criação. Roda antes do gate geral para dizer à coordenação o passo que falta (o gate geral também
+ * recusaria, com uma mensagem genérica).
+ *
+ * Revisão da A2: as variáveis com portão (a `ESCOLA_URL` do institutions) também. Na CLI 5.62.1, o
+ * nome que o painel tem e a IaC não declara vira `variable.delete`: com o portão fechado, a variável
+ * foi criada antes da variável de repositório.
+ */
+export function validateStagingGatedPlan(plan, gates) {
+  for (const change of Array.isArray(plan?.changeSet?.changes) ? plan.changeSet.changes : []) {
+    const name = change?.address?.replace(/^service\./, '')
+    const variableGate =
+      change?.kind === 'variable.delete' && typeof change.variable === 'string'
+        ? stagingVariableGate(name, change.variable)
+        : undefined
+    if (variableGate && gates[variableGate] === 'inativo')
+      throw new Error(
+        `A variável ${change.variable} existe no ${name} do staging, mas ${STAGING_GATED_SERVICES[variableGate].repositoryVariable} está vazia: termine a ativação do serviço ${variableGate} (a variável de repositório com o id) ou apague a variável do painel`,
+      )
+    if (!Object.hasOwn(gates, name)) continue
+    const variable = STAGING_GATED_SERVICES[name].repositoryVariable
+    if (gates[name] === 'inativo')
+      throw new Error(
+        change.kind === 'resource.delete'
+          ? `O serviço ${name} existe no staging, mas ${variable} está vazia: crie a variável de repositório com o id do serviço`
+          : `Plano muda o serviço ${name}, que está fora da IaC sem ${variable}`,
+      )
+    if (change.kind === 'resource.create')
+      throw new Error(
+        `${variable} está preenchida, mas o serviço ${name} não existe no staging: crie o serviço no painel antes`,
+      )
+  }
+}
+
 export function runConfig(command, environment, planPath, exec = execFileSync) {
   if (
     !['plan', 'apply', 'check'].includes(command) ||
@@ -95,6 +149,13 @@ export function runConfig(command, environment, planPath, exec = execFileSync) {
   // O secret existente é um token de conta, usado como Bearer no deploy legado.
   // A CLI chama esse tipo de credencial de RAILWAY_API_TOKEN.
   if (env.RAILWAY_API_TOKEN) delete env.RAILWAY_TOKEN
+  // O `railway.ts` declara o serviço com portão só com o id (a CLI repassa o ambiente ao `node`
+  // que avalia a definição). Fora do staging o portão não vale: a produção lê só `services/`.
+  const gates = environment === 'staging' ? stagingGates(env) : {}
+  for (const [name, gate] of Object.entries(STAGING_GATED_SERVICES))
+    if (gates[name] !== 'ativo') delete env[gate.env]
+  for (const [name, state] of Object.entries(gates))
+    console.log(`${environment}: ${name} ${state === 'ativo' ? 'declarado' : 'fora da IaC'}`)
   const railway = (...args) => exec('railway', args, { stdio: 'inherit', env })
   railway(
     'link',
@@ -105,6 +166,7 @@ export function runConfig(command, environment, planPath, exec = execFileSync) {
   )
   if (command === 'plan') railway('config', 'plan', '--out', planPath)
   const plan = JSON.parse(readFileSync(planPath, 'utf8'))
+  validateStagingGatedPlan(plan, gates)
   const changes = validatePinnedPlan(plan, environment, tree)
   if (environment === 'production' && command !== 'plan') validateProductionRolloutPlan(plan)
   console.log(`${environment}: plano validado, ${changes} alterações, árvore ${tree}`)

@@ -476,9 +476,18 @@ export interface LessonEvidenceRequest {
   timelineSince?: string
   /** Lote 19: as vezes de cada habilidade desde este instante, só nas aulas pedidas. Só com UM perfil. */
   skillsSince?: string
+  /**
+   * Sistema Zero Escola, E6 ("Feita antes"): por perfil, o instante em que o aluno recebeu a atividade
+   * da escola. O que ele fez antes só chega à escola quando a família liga
+   * `shareJourneyCompletionsWithSchool`; sem isso, o Members tira os fatos de antes da resposta.
+   */
+  assignedSince?: Record<string, string>
 }
 
-/** O pedido conferido: o corte sempre dito e os dois campos do lote 19 (`null` = não pedidos). */
+/**
+ * O pedido conferido: o corte sempre dito, os dois campos do lote 19 (`null` = não pedidos) e, só
+ * quando veio, o `assignedSince` do E6 (as chaves em minúsculas, entre os perfis pedidos).
+ */
 export interface ParsedLessonEvidenceRequest {
   institutionId: string
   lessonIds: string[]
@@ -486,6 +495,7 @@ export interface ParsedLessonEvidenceRequest {
   until: string
   timelineSince: string | null
   skillsSince: string | null
+  assignedSince?: Record<string, string>
 }
 
 /** Uma lista de uuids de 1 a `max`, sem repetir (também em maiúsculas); devolve minúsculos. */
@@ -539,6 +549,8 @@ export function parseLessonEvidenceRequest(
   const skillsSince = evidenceSince(input.skillsSince, untilMs)
   if (timelineSince === undefined || skillsSince === undefined) return null
   if ((timelineSince !== null || skillsSince !== null) && profileIds.length !== 1) return null
+  const assignedSince = evidenceAssignedSince(input.assignedSince, profileIds, untilMs)
+  if (assignedSince === undefined) return null
   return {
     institutionId: input.institutionId.toLowerCase(),
     lessonIds,
@@ -546,7 +558,31 @@ export function parseLessonEvidenceRequest(
     until: new Date(untilMs).toISOString(),
     timelineSince,
     skillsSince,
+    ...(assignedSince ? { assignedSince } : {}),
   }
+}
+
+/**
+ * E6: o `assignedSince` (ausente ou `null` = não pedido). Um objeto com chaves entre os perfis
+ * pedidos e valores instantes ISO com fuso, nunca depois do corte. Fora disso recusa (`undefined`).
+ */
+function evidenceAssignedSince(
+  raw: unknown,
+  profileIds: readonly string[],
+  untilMs: number,
+): Record<string, string> | null | undefined {
+  if (raw === undefined || raw === null) return null
+  if (!isRecord(raw)) return undefined
+  const out: Record<string, string> = {}
+  for (const [key, value] of Object.entries(raw)) {
+    const profileId = key.toLowerCase()
+    if (!profileIds.includes(profileId) || profileId in out) return undefined
+    if (!isIsoInstant(value)) return undefined
+    const ms = Date.parse(value)
+    if (ms > untilMs) return undefined
+    out[profileId] = new Date(ms).toISOString()
+  }
+  return out
 }
 
 export interface LessonEvidenceObjective {

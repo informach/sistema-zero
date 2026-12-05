@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import type { LearningLessonPublication } from '../../../domain/learning/lesson-publication'
 import type { Database } from './db'
 import { assertLearningFactProvenance } from './learning-fact-provenance'
@@ -30,6 +31,7 @@ async function readLessonCourse(
       id: courses.id,
       audience: courses.audience,
       learner: courses.learner,
+      origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
     })
@@ -53,6 +55,7 @@ export async function lockLessonCourse(
       id: courses.id,
       audience: courses.audience,
       learner: courses.learner,
+      origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
     })
@@ -78,8 +81,7 @@ export function assertLessonSubject(
   identity: LearningStorageIdentity,
   course: Awaited<ReturnType<typeof readLessonCourse>>,
 ) {
-  const childLesson = course.audience === 'kids' && course.learner === 'child'
-  if ((identity.kind === 'learner_profile') !== childLesson)
+  if (!courseInLearningSpace(course, identity.kind))
     throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
 }
 

@@ -1,8 +1,9 @@
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
+import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
 import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { getAvatarReadonly, getLesson, getMyCourse } from '@/server/members'
@@ -63,6 +64,16 @@ export default async function LessonPage({
     getSession(),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
+  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada (a aula pelo mapa).
+  const moved =
+    (lessonRes.status === 409 ? movedCourseFromBody(lessonRes.body) : null) ??
+    (courseRes.status === 409 ? movedCourseFromBody(courseRes.body) : null)
+  if (moved)
+    redirect(
+      moved.lessonId
+        ? `/cursos/${moved.courseSlug}/aulas/${moved.lessonId}`
+        : `/cursos/${moved.courseSlug}`,
+    )
   if (courseRes.status === 423) {
     const lock = creatorCourseLockFromBody(courseRes.body, 'adult')
     return (

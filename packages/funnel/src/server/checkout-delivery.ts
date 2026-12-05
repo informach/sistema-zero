@@ -3,7 +3,6 @@ import { makeAcceptedPurchaseDelivery } from './accepted-purchase-delivery'
 import type { Deps } from './deps'
 import { makeCompletePlanChanges } from './family-plan'
 import { makeFulfill } from './fulfillment'
-import { makeConfirmInstitutionEnrollments } from './institution-enrollment'
 import { createMemberCommerceStore, type MemberCommerceStore } from './member-commerce-store'
 import { composeAfterGrant, makeGrantMembers } from './members-grant'
 import { makeResolveOffer } from './offer'
@@ -17,10 +16,9 @@ export function makeCheckoutDelivery(
   store: MemberCommerceStore = createMemberCommerceStore(getDb()),
 ) {
   const { repo, gateway, env, log, alert } = deps,
-    afterGrant = composeAfterGrant(
-      makeConfirmInstitutionEnrollments({ gateway, store, repo, log }),
-      makeCompletePlanChanges({ gateway, store, log, alert }),
-    ),
+    // E1 (04/12/2026): a confirmação das inscrições pelo código de instituição saiu; a primeira
+    // concessão só conclui a troca de plano desta compra (lote 15).
+    afterGrant = composeAfterGrant(makeCompletePlanChanges({ gateway, store, log, alert })),
     sendWelcome = makeSendWelcome({
       gateway,
       communityUrl: env.COMMUNITY_URL,

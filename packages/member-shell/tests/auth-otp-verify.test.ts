@@ -59,4 +59,28 @@ describe('authOtpVerify: conta inativa × conta da equipe sem senha', () => {
     expect(res.status).toBe(403)
     expect(await res.json()).toMatchObject({ error: { code: 'INACTIVE' } })
   })
+
+  test('403 sem vínculo de equipe (app Escola, J4b) chega com o código próprio, no código e na senha', async () => {
+    const body = { error: { code: 'SCHOOL_STAFF_REQUIRED' } }
+    const routes = makeRoutes({ status: 403, body })
+    const res = await routes.authOtpVerify.POST(
+      postVerify({ email: 'professora@example.com', code: '123456' }),
+    )
+    expect(res.status).toBe(403)
+    expect(await res.json()).toMatchObject({ error: { code: 'SCHOOL_STAFF_REQUIRED' } })
+
+    const login = createShellRoutes({
+      session: { setSessionCookies: async () => {} },
+      gateway: { loginRequest: async () => ({ status: 403, body }) },
+    } as never)
+    const viaPassword = await login.authLogin.POST(
+      new Request('http://shell.test/api/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'professora@example.com', password: 'senha' }),
+      }),
+    )
+    expect(viaPassword.status).toBe(403)
+    expect(await viaPassword.json()).toMatchObject({ error: { code: 'SCHOOL_STAFF_REQUIRED' } })
+  })
 })

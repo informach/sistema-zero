@@ -6,7 +6,10 @@ import {
   FULFILLMENT_OPERATION_STATES,
   type FulfillmentOperationState,
 } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
+import {
+  FAMILY_SUBSCRIPTION_RULES,
+  type PurchasedOfferSnapshotV2,
+} from '@sistemazero/core/family-commerce'
 import {
   OLD_PLAN_CANCEL_STATES,
   PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS,
@@ -781,6 +784,32 @@ export const fulfillmentOperations = funil.table(
   ],
 )
 
+/**
+ * Avisos do fim do plano de 12 meses já enviados (proposta Família: 30 e 7 dias antes do fim, com
+ * novo aceite para renovar). Uma linha por base entregue e prazo; o Messaging deduplica o envio
+ * pela mesma chave, e esta tabela evita pedir de novo.
+ */
+export const annualRenewalNotices = funil.table(
+  'annual_renewal_notices',
+  {
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    noticeDays: integer('notice_days').notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.orderId, t.componentId, t.noticeDays],
+      name: 'annual_renewal_notices_pk',
+    }),
+    check(
+      'annual_renewal_notices_days_check',
+      sql`${t.noticeDays} in (${sql.raw(FAMILY_SUBSCRIPTION_RULES.annualNoticeDays.join(', '))})`,
+    ),
+  ],
+)
+
 export const schema = {
   acceptedPurchaseContracts,
   familyOrders,
@@ -790,6 +819,7 @@ export const schema = {
   orderFundings,
   orderCycles,
   fulfillmentOperations,
+  annualRenewalNotices,
   memberCustomers,
   memberCheckouts,
   memberProductClaims,

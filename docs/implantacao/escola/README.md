@@ -1,5 +1,11 @@
 # Jornada única + Sistema Zero Escola (implantação)
 
+> **Continuidade, 05/12 — transferência de frente:** o lote técnico de origem/armazenamento,
+> publicação durável e fronteiras nativas foi integrado à staging **local**, com 31/31 jobs
+> aprovados, e encerrado para outra frente continuar, por pedido de Helena. [Estado, CI, merge e retomada](../../plans/2026-12-05-escola-continuity-handoff.md).
+> O tablet completo e o mural ainda não estão liberados. Os relatos dos lotes abaixo são histórico;
+> a pendência de implementação não exige uma nova decisão da coordenação.
+
 Frente aberta em 04/12/2026 pela direção (Helena). Duas fontes:
 
 - **Jornada compartilhada.** Diretriz e aceites em
@@ -49,7 +55,7 @@ aceite da Jornada é dela.
 | J1–J8 | Jornada única: inventário e equivalências; chaves por sujeito; uma fonte curricular; distribuição e autorização (V1 + sombra preservadas); conversão do histórico das cópias e da comunidade adulta; Admin com um editor; Kids e Família nos mesmos leitores; entrega à coordenação |
 | E1–E6 | Serviço das escolas: retirada de clínica/parceira/código; unidade, turma e contrato; matrícula e importação; tarefas, recados e aula em sala; Auth (perfil provisório, bilhete, tablet, crachá); vagas, licenças, Zappy por ano, BNCC |
 | G | Admin: escolas, contrato, convite da gestão, cobranças |
-| A1–A3 | App Escola (`packages/escola`, porta 3018): gestão G1–G12 e professor P1–P9 |
+| A1–A4 | App Escola (`packages/escola`, porta 3018): gestão G1–G12, professor P1–P9 e a aula da professora (Jornada do professor e formação) |
 | K | Kids com escola: tablet e crachá, menu reduzido, atividade, recados, mural, saída segura, Para fazer |
 | F | Família com escola: bilhete, perfil que segue, aba Escola, De onde vem o acesso, família só com a escola |
 | Final | Revisão completa (código e segurança), CI verde, entrega |
@@ -68,9 +74,34 @@ publicar antes no mesmo número, esta frente gera o seguinte.
 | Hub | 0032 | 0033 (se precisar) |
 | Catalog | 0019 | 0020 (se precisar) |
 
-Uso até agora no Members: 0239 e 0245 (J1) e 0241–0244 (J2). A 0240 (`learning_saved_courses`) é da
-frente Família, publicada em `f16b825fb` enquanto o J2 estava aberto. As migrations do J2 foram
-geradas de novo depois dela, com `when` posterior.
+Uso até agora no Members: 0239 e 0245 (J1), 0241–0244 (J2), 0246–0247 (J3) e 0249–0251 (J4a).
+A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na base) são da frente
+Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
+foram geradas de novo depois delas, com `when` posterior.
+
+Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3), 0021 a 0023 (E4) e 0024
+(K).
+
+Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
+0261.
+
+## Integração e deploy (a partir de 04/12/2026)
+
+Esta frente integra na `staging` local, sem push. Os deploys ficam com a frente que coordena essa
+parte. O recebimento da coordenação está em
+[recebimento-coordenacao-2026-12-04.md](recebimento-coordenacao-2026-12-04.md).
+
+Ordem obrigatória de deploy, na staging e na produção. Cada passo é um deploy próprio, porque as
+migrations rodam no preDeploy enquanto a versão anterior ainda serve:
+
+1. J2b-1 (Members 0252 e 0253) rodando.
+2. J2b-2a (0254 e 0255): sai a chave antiga dos fatos de aula. Sobre uma versão anterior à J2b-1,
+   as gravações de aula dessa versão falham até o container novo subir.
+3. J2b-2b (0256 e 0257) e o que vem depois. A J2b-2b também é compatível com a J2b-1 rodando.
+
+Os commits da J2b-2a em diante só entram na `staging` local depois de a J2b-1 estar confirmada
+no ar. Outras sessões dão push da `staging` local a qualquer hora, e o push levaria o contrato
+junto.
 
 ## Lotes
 
@@ -141,26 +172,2491 @@ gravações de aula da versão anterior até o container novo subir.
 - Prova: `members/tests/db/lesson-fact-subject-kind.test.ts`. Cobre a gravação e a leitura pelo
   tipo, o gatilho da versão anterior, o preenchimento com recibo e o CHECK.
 
-**J2b (contrato), entrega seguinte:**
+**J2b-1 (feito): as chaves novas ao lado das antigas.**
 
-Só pode ir para a produção depois que a produção estiver rodando o código desta expansão. A
-coordenação decide quando promover.
+Uma troca de chave só é compatível com a versão em execução em dois passos. A versão do J2 mira
+as chaves antigas no `ON CONFLICT`; se o contrato as tirasse no mesmo deploy, as gravações dela
+dariam erro até o container novo subir.
 
-- `subject_kind` obrigatório. Saem as chaves antigas e o gatilho. As PKs e UNIQUEs passam a ter o
-  tipo, e o `ON CONFLICT` passa a mirá-las na mesma entrega. `learning_lesson_subjects` fica com
-  PK `(subject_kind, subject_id, lesson_id)`.
-- `xp_events` e `teacher_threads` passam a incluir o público no UNIQUE. A busca e o lock de
-  recados passam a usar o público. Sai a recusa `reward_namespace_conflict`.
-- A prova obrigatória do documento da Jornada: adulto e perfil com o mesmo UUID na mesma aula e
-  no mesmo bloco, cada um com os próprios fatos. Os testes que hoje esperam conflito por UUID
-  igual passam a provar que um não adota o histórico do outro.
-- Achados da revisão do J2 que só existem quando os dois tipos convivem no mesmo UUID:
-  - restaurar e marcar como revisada a entrega pelo tipo;
-  - o portão das partes e os contadores de progresso pelo tipo;
-  - a remoção da conta adulta apagando só fatos `adult_account`;
-  - os leitores de vínculo (relatório, projeto ao vivo, inventário) juntando pelo tipo.
-- Leitores antigos que ainda leem só pelo UUID passam a receber o sujeito da sessão. São os
-  repositórios legados de progresso, vídeo, entrega, quiz e opinião, a limpeza de dados, os
-  lembretes, os indicadores, a saúde do curso e o ciclo dos desafios. Hoje isso não mistura
-  sujeitos: cada curso é estudado por um público só e a chave antiga impede dois tipos na mesma
-  aula. Na J4 o curso canônico passa a servir os dois públicos.
+- Migrations:
+  - 0252 (custom): `lock_timeout` de 5 s. Com fila na frente, o preDeploy desiste e a versão
+    anterior segue servindo;
+  - 0253: índices únicos `(subject_kind, user_id, ...)` em navegação, partes, blocos, conclusões,
+    posição do vídeo, entregas, downloads de material, opinião antiga e vínculo do projeto. As
+    chaves antigas continuam valendo, então os dados de hoje já cabem nas novas.
+- Cada índice trava a escrita da tabela até o commit do deploy. A promoção deve ser fora do
+  horário de aula, com a contagem das tabelas conferida antes, como na expansão.
+- Os `ON CONFLICT DO UPDATE` dessas tabelas passam a mirar as chaves novas, dentro de
+  `upsertLessonFact`. Cada gravação roda num ponto de salvamento. Se esbarrar na chave antiga,
+  ela grava de novo uma vez: na corrida de duas primeiras gravações, a linha já existe nas duas
+  chaves. Se esbarrar de novo, a linha do mesmo UUID e da mesma aula tem o outro tipo de sujeito;
+  a versão do J2 juntava as duas, e agora a gravação é recusada como conflito (409), sem misturar
+  os sujeitos. O auxiliar sai no J2b-2.
+- Os `ON CONFLICT DO NOTHING` (conclusão da aula e restauração de entregas) ficam sem alvo e
+  cobrem as duas chaves. Isso continua valendo no J2b-2.
+- Prova: os testes de fatos por tipo, entregas, opinião, restauração e migrations, com as tabelas
+  montadas pelos arquivos das migrations (`studio-migration-tables.ts` inclui a 0253).
+
+**J2b-2a (feito, enviado só depois de a J2b-1 estar rodando na staging): o contrato das chaves.**
+
+- Migrations:
+  - 0254 (custom): `lock_timeout` de 5 s;
+  - 0255: `subject_kind` obrigatório nas 13 tabelas. Saem as chaves sem o tipo e os índices
+    provisórios da J2b-1. As chaves novas começam pelo usuário, para as leituras por usuário
+    seguirem no índice: PK `(user_id, subject_kind, ...)` em navegação, blocos, partes e vínculo
+    do projeto, `(lesson_id, attachment_id, user_id, subject_kind)` nos downloads, e UNIQUE
+    `(user_id, subject_kind, ...)` em conclusões, posição do vídeo, entregas e opinião antiga.
+    As PKs têm nome curto e explícito (`<tabela>_subject_pk`), porque o nome gerado passava de 63
+    caracteres.
+- A versão em execução durante o deploy (J2b-1) já mira as chaves com o tipo, e o Postgres
+  aceita a mesma lista de colunas em outra ordem.
+- O gatilho que dá o tipo ao fato gravado sem ele (0243) continua, como rede.
+- A remoção da conta adulta:
+  - só apaga os fatos de aula do tipo adulto, numa aula com vínculo adulto: o perfil de UUID
+    igual na mesma aula fica com os seus;
+  - conta como ambíguo, para revisão, o fato sem vínculo DO PRÓPRIO TIPO na aula. Entram o fato
+    sem vínculo de nenhum tipo (o tipo dele veio da heurística da 0243) e o fato adulto numa aula
+    com vínculo só de perfil, que antes não era apagado nem contado.
+  - Limite: o recibo continua `members-adult-namespace-v4`. Subir a versão e incluir os downloads
+    de material, o vínculo do projeto e as cópias da galeria mexe no contrato de recibos do Core
+    (`account-removal/peer-destination.ts`). Fica com a frente da remoção adulta, hoje desligada.
+- A classificação do histórico pela equipe é recusada (conflito) quando o tipo decidido já tem
+  fatos numa aula onde o outro tipo também tem: ela juntaria dois sujeitos.
+- O público e o "Para quem" de um curso com progresso de alunos não mudam mais. O cadastro
+  orienta duplicar o curso. Sem essa trava, os gravadores antigos, que tiram o tipo do curso,
+  passariam a gravar o mesmo aluno com o outro tipo, e o histórico ficaria em duas partes.
+- Prova obrigatória do documento da Jornada:
+  `members/tests/db/lesson-fact-subject-kind.test.ts`. Adulto e perfil com o mesmo UUID na mesma
+  aula e no mesmo bloco ficam cada um com a sua conclusão, posição do vídeo, entrega, navegação,
+  bloco e download. O teste do preenchimento (0243) simula o banco antigo numa transação desfeita
+  no fim.
+
+**J2b-2b (feito, enviado depois da J2b-2a estar rodando): XP e recados pelo público.**
+
+- Migrations:
+  - 0256 (custom): `lock_timeout` de 5 s;
+  - 0257: `xp_events` com UNIQUE `(user_id, audience, source_type, source_id)` e recados de
+    contexto com UNIQUE parcial `(user_id, audience, context_type, context_ref)`.
+  - Compatível com a versão da J2b-2a em execução: o XP grava sem alvo, e a conversa é criada sob
+    a trava antiga, que a versão nova também pega (as duas se serializam no deploy).
+- Sai a recusa `reward_namespace_conflict` na premiação e no aviso da opinião. O mesmo curso
+  rende XP ao adulto e ao perfil de UUID igual, cada um no seu público. O auxiliar
+  `learning-reward-namespace` foi removido.
+- Recados: a busca, a trava e a chave da conversa de contexto usam o público. A fila de entregas
+  só conta como respondida a conversa do mesmo sujeito: perfil e curso para pais vêm do Kids e o
+  resto do adulto vem do Família. A abertura pela equipe aceita o público; sem ele, pega a
+  conversa mais recente.
+- Sai o auxiliar `upsertLessonFact` da J2b-1. Depois do contrato, as gravações voltam a ser
+  diretas.
+
+**J2b-3 (em espera): o vínculo de sujeito da aula por sujeito inteiro.**
+
+A PK de `learning_lesson_subjects` com o tipo `(subject_id, subject_kind, lesson_id)` permite dois
+vínculos no mesmo UUID e na mesma aula. O lote foi feito duas vezes, e a segunda revisão mostrou
+que ele exige antes redesenhar o fluxo de classificação do histórico por (sujeito, tipo, aula).
+Hoje o resumo, a prévia e a conferência depois da aplicação agrupam por (sujeito, aula); com dois
+vínculos, a aula nunca sai da fila de classificação ou a aplicação dá conflito sempre.
+
+O lote também precisa de:
+
+- ações da equipe sobre a entrega pelo tipo (marcar revisada, restaurar e ler a versão anterior);
+- contadores antigos de conclusão, quiz e entregas pelo tipo (do contrário o certificado conta a
+  aula do outro sujeito);
+- relatório do sujeito (pular a aula com vínculo do outro tipo, como antes);
+- conflito tipado, e não um 23505 cru, ao aplicar um tipo que já tem vínculo.
+
+O que já foi feito está guardado fora do repositório, em
+`D:/sz-escola-patches/0001-feat-members-v-nculo-de-sujeito-da-aula-pelo-sujeito.patch`. Esse
+material inclui a PK, a leitura do vínculo pelo sujeito inteiro, os leitores que ligam pelo tipo e
+as provas de separação. Até a J2b-3, o vínculo segue a regra do J2: uma aula tem um tipo só por
+UUID, e o outro tipo recebe a recusa clara.
+
+**Ainda para a J4c:** os leitores antigos que leem só pelo UUID (progresso, entregas, quiz,
+opinião, vínculo do projeto, histórico do admin) passam a filtrar pelo tipo quando o tipo deixa
+de sair do curso. Até lá, o curso com progresso não muda de público (trava da J2b-2a).
+
+### J3. Uma fonte curricular (desenho, 04/12)
+
+O currículo está hoje dentro de duas políticas: `kids_journey_policy.policy.curriculum` (com
+preparação, captura da coorte e revisões) e `adult_journey_policy.policy.curriculum` (troca no
+lugar, sem revisões). Cada uma aponta para os próprios cursos. O adulto aponta para as cópias
+`-adulto`, porque o seed gera a árvore duas vezes.
+
+Desenho, na ordem da "Sequência segura" do documento da Jornada (passo 3 antes do 4 e do 5):
+
+- **Fonte única:** tabela de revisões do currículo da Jornada, com o curso canônico (o Kids de
+  origem das cópias). Cada publicação grava uma revisão nova, com hash, autor e motivo. Nunca
+  muda uma revisão publicada.
+- **Uma publicação:** a publicação da Jornada reaproveita a preparação e a captura da coorte
+  Kids, que já existem. Na mesma transação, ela grava a revisão da fonte e captura o adulto
+  (`captureAdultJourneyBeforeChange`), como hoje faz a troca da política adulta.
+- **Políticas por público:** passam a guardar só as regras de apresentação e progressão. O
+  currículo de cada público é lido da fonte.
+- **Adulto até a J4 e a J5:** o adulto ainda estuda as cópias `-adulto` e tem conquistas
+  gravadas com os IDs delas. Até a distribuição (J4) e a conversão do histórico (J5), o
+  currículo do adulto é derivado da revisão canônica pelas equivalências provadas
+  (`course_equivalences`, canônico → cópia). Curso canônico sem equivalência não entra no
+  currículo adulto e aparece no relatório de impacto. A conversão das conquistas adultas para os
+  IDs canônicos passa da J3 para a J5, junto com a conversão dos outros fatos. Converter antes
+  quebraria a Jornada adulta, que ainda não tem acesso aos cursos canônicos.
+- **Prévia de impacto:** antes de publicar, para crianças e adultos, quantos ganham e perdem
+  cursos e marcos. Fica para a J6, na tela única de publicação.
+
+**Como ficou (lote J3):**
+- Migrations 0246 e 0247. A 0246 cria a tabela de revisões e a de recibos da sincronização
+  adulta. A 0247 grava como revisão 1 o currículo Kids publicado e torna as duas tabelas
+  imutáveis no banco, no padrão da 0231 e da 0245.
+- A revisão sai da publicação Kids, na mesma transação, por `publishCreatorJourneyCurriculum`. Um
+  currículo igual ao da última revisão não cria revisão nova; o hash é calculado pelo Postgres.
+- A Jornada adulta recebe o currículo traduzido por `syncAdultJourneyCurriculum`, que faz a
+  captura e troca a versão. Só entram cópias adultas gravadas. Tudo sem espera de trava, porque a
+  cerca da publicação nunca espera segurando travas: travas ocupadas viram "catálogo ocupado".
+- Recibos possíveis: `synced`, `unchanged`, `pending_equivalence` (com os cursos sem prova) e
+  `pending_adult_policy` (o ambiente ainda não tem política adulta; as regras vêm do seed).
+- A configuração adulta não cria nem muda currículo. O seed grava só o primeiro currículo de um
+  ambiente novo (`seedCurriculum`). No Admin, o editor adulto mostra o currículo só para leitura,
+  com o caminho para a Jornada do Criador.
+- Prova: `members/tests/db/kids-journey.repository.test.ts`, caso "J3". Ele confere duas
+  publicações: sem equivalências, o recibo fica pendente; com elas, sai uma revisão nova e a
+  Jornada adulta recebe o currículo traduzido. Confere também a recusa de alterar uma revisão.
+  Teste da tradução: `members/tests/unit/curriculum-translation.test.ts`.
+
+### J4. Distribuição e autorização (em partes)
+
+A J4 é dividida em três partes. Cada uma pode subir sozinha para a staging:
+
+1. **J4a, distribuição no curso.** Colunas `origin` e `destination` em `courses`, sem nenhum leitor
+   novo.
+2. **J4b, app atestado pelo Auth.** A sessão passa a dizer de qual app ela veio (`app`: kids,
+   familia ou escola), e o gateway repassa isso no cabeçalho `x-auth-app`. Nada vem do navegador.
+3. **J4c, autorização pelo sujeito e pelo destino.** A V1 e a comparação em sombra continuam
+   valendo. Curso específico só vale no app de destino. Compra pelo slug `-adulto` passa a valer no
+   curso canônico pela equivalência.
+
+Ordem para a produção: a J4c faz o curso canônico servir aos dois públicos. Por isso ela só pode
+chegar à produção depois do contrato do J2 (J2b), e o J2b só depois de a expansão do J2 estar
+rodando na produção.
+
+**J4a (feito):**
+- Migrations:
+  - 0249: as colunas. `origin` tem padrão `app_specific`, então a tabela não é reescrita.
+  - 0250: o preenchimento, a regra única e o gatilho.
+  - 0251: o CHECK que amarra origem, destino, público e tipo de aluno, com `is not null`
+    explícito, porque CHECK que dá NULL passa. Curso da Jornada é sempre Kids com criança e a
+    cópia `-adulto` é sempre do público adulto.
+- Preenchimento:
+  - cursos de app viram específicos: Kids com criança vai para o Kids, o resto (adulto, curso
+    para pais) para o Família;
+  - depois roda a regra única (abaixo).
+- Regra única, a função `members.sync_course_distribution()` da 0250. Roda no preenchimento,
+  em cada publicação da Jornada (na mesma transação, pedindo a trava sem esperar) e em cada
+  equivalência gravada. Ela só promove:
+  - vira **curso da Jornada** o curso Kids com criança que está citado na revisão atual do
+    currículo, que é canônico de uma equivalência provada ou que foi gerado pelo seed (o clone
+    de um curso do seed fica de fora);
+  - vira **cópia da Jornada** o curso adulto com equivalência provada (destino Família).
+- Curso que nasce fora da Jornada recebe a distribuição explícita no próprio insert: cadastro,
+  clone, cópia entre públicos e promoção entre ambientes. O seed segue a mesma regra do banco.
+- Gatilho `course_destination_default`, com `ENABLE ALWAYS`:
+  - dá o destino ao curso criado sem ele (a versão anterior, durante o deploy);
+  - troca o destino quando um curso específico do Kids ou do Família muda de público ou de
+    tipo de aluno. Curso do Escola só muda pela edição explícita.
+- A sincronização entre públicos e ambientes não leva a distribuição. Cada banco decide a sua, e
+  a conferência final compara só o conteúdo.
+- Limites:
+  - curso que sai do currículo continua da Jornada até a decisão editorial no cadastro (J6);
+  - o curso promovido da staging chega específico na produção e vira da Jornada na primeira
+    publicação da Jornada lá, ou pelo seed.
+- Prova: `members/tests/db/course-distribution.test.ts`.
+
+**J4b (feito): o app atestado pelo Auth.**
+- Core: `@sistemazero/core/security`, arquivo `session-app.ts`. Os apps são `kids`, `familia` e
+  `escola`, e o cabeçalho é `x-auth-app`. O `resolveSessionApp` aplica a regra única:
+  - sessão Kids e sessão de perfil são do Kids;
+  - só a sessão regular é do Família ou do Escola;
+  - token antigo sem a claim vale como Família;
+  - o desktop de marketing não tem app.
+- Auth:
+  - migration `0054_refresh_family_app` (coluna `app` na família de sessão, com CHECK);
+  - claim `app` no token;
+  - o app é gravado quando a família nasce e se mantém na renovação e no login reforçado;
+  - o login por senha e por código aceita `app`, que o BFF manda e o navegador não;
+  - o Escola exige vínculo de equipe ativo com uma escola, por consulta direta (sem o teto de 10
+    vínculos da claim `inst`). Sem ele, o login devolve 403 `SCHOOL_STAFF_REQUIRED` com "Esta
+    conta não faz parte da equipe de uma escola. Peça o convite para a gestão da sua escola.", e
+    o member-shell repassa o código (não vira "conta inativa");
+  - no login por código, o vínculo é conferido antes de gastar o código;
+  - a renovação de uma sessão do Escola confere o vínculo de novo antes de consumir o token. Sem
+    o vínculo, a sessão acaba;
+  - a sessão do Escola não entra no perfil de uma criança (403 `SCHOOL_SESSION_PROFILE`), então
+    sair do perfil nunca troca a sessão do Escola por uma do Família. O cadastro abre sessão do
+    Família;
+  - a sessão de suporte é sempre do Família, e a do navegador de marketing também;
+  - o CHECK da coluna entra `NOT VALID`: a coluna nasce vazia e a tabela, que toda renovação
+    usa, não é varrida no deploy.
+- Gateway: tira o `x-auth-app` que vier do navegador e injeta o do token.
+- member-shell: `ShellConfig.app` (o Escola vai passar `escola` na A1). O Família não manda nada
+  e o Kids continua pelo `platform`.
+- Limites:
+  - o BFF do Escola ainda vai conferir que a sessão é do Escola (A1);
+  - o Members passa a ler o cabeçalho na J4c;
+  - curso específico do Escola vai exigir o app `escola` e o vínculo de equipe na claim `inst`,
+    que o Auth relê em cada emissão.
+- Provas:
+  - `auth/tests/unit/session-app.test.ts` e `auth/tests/db/repositories.test.ts`;
+  - `api-gateway/tests/unit/session-app-header.test.ts`;
+  - `member-shell/tests/login-session-app.test.ts`;
+  - `core/src/security/session-app.test.ts`.
+
+**J4c (desenho, a implementar depois do contrato J2b-2a/2b/3 na staging):**
+
+O curso canônico (Kids com criança, `shared_journey`) passa a servir também o adulto. A J4c
+precisa de quatro mudanças, nesta ordem:
+
+1. **Tipo do sujeito pela sessão.** Os 13 pontos que ainda tiram o tipo do curso
+   (`legacyLessonFactKind`) passam a usar o da sessão (`resolveLearnerSubjectKind`, o
+   `x-auth-account-id` só existe na sessão de perfil). Antes da J4c os dois coincidem, porque cada
+   curso servia um público. A exceção é a prévia da equipe numa aula Kids pelo caminho antigo, que
+   passa a gravar como adulto, o tipo real de quem estuda. Os pontos:
+   - aula (`get-lesson`), conclusão, vídeo, quiz, entrega do Estúdio, avaliação do curso,
+     download de material, certificado e rascunho;
+   - o carryover do Estúdio;
+   - o `LearningService`;
+   - o projeto ao vivo;
+   - os fatos do relatório.
+2. **Leitores pelo tipo (vai com a J7).** Os leitores antigos que leem só pelo UUID passam a
+   filtrar pelo tipo da sessão: progresso, entregas, quiz, opinião, vínculo do projeto e histórico
+   do admin. Até a J7, o Família lista as cópias, e o adulto não chega aos cursos canônicos pelos
+   leitores; por isso esse passo anda junto da troca dos leitores.
+3. **Autorização pelo destino, mantendo a V1 e a sombra.**
+   - Curso `shared_journey`:
+     - vale para o perfil (Kids) e para o adulto (Família e Escola);
+     - no adulto, vale a chave-mestra do adulto (`all_courses`) ou a compra da cópia `-adulto`,
+       achada pela equivalência (canônico → cópia);
+     - a trava da Jornada adulta é lida pela cópia equivalente até a conversão da J5.
+   - Curso `journey_copy`: só o adulto no Família, como hoje.
+   - Curso `app_specific`:
+     - vale só no app de destino (`x-auth-app`);
+     - curso do Escola exige também o vínculo de equipe na claim `inst`;
+     - curso para pais, de destino Família, continua aberto ao responsável no Kids (Aprender dos
+       pais), até a frente Família assumir essa área.
+   - A sombra (`AccessShadowService.observeRecordedCourse`) recebe o recurso canônico.
+4. **Core.** `courseState` deixa de marcar "indisponível" pelo público. O critério passa a ser "o
+   curso está distribuído para este destino".
+
+**J4c-1 (feito, commit local): o tipo do sujeito pela sessão nos caminhos vivos.**
+
+- O `LearningService` e o rascunho da aula (Pinta, Estúdio e criações) usam o tipo que as rotas
+  tiram da sessão. Sem ele, numa chamada direta, vale a regra do curso.
+- O certificado usa a classificação confiável da sessão (`profileSession`).
+- Ficam como estão:
+  - os serviços antigos que nenhuma rota chama mais: aula, conclusão, vídeo, quiz, entrega,
+    download de material, avaliação e carryover;
+  - o projeto ao vivo, porque curso ao vivo é de um app só;
+  - os fatos do relatório, que leem por público e são assunto da J7.
+
+**J4c-3 (feito, commit local): autorização pelo destino e o adulto no curso canônico.**
+
+- A regra fica no domínio, em `courseServesSession` (`domain/course/course-distribution.ts`), e
+  só restringe:
+  - o canônico serve a criança no Kids e o adulto no Família e no Escola;
+  - a cópia serve só o adulto no Família;
+  - o curso específico vale só no app de destino. O do Escola exige o vínculo de equipe, e o
+    curso para pais segue aberto ao responsável no Kids;
+  - token sem app ou curso sem distribuição não muda nada.
+- A sessão (`resolveCourseSession`: app, tipo do sujeito, vínculo de equipe) chega à verificação
+  de acesso pelos dois caminhos, o do `LearningService` e o novo, de curso e de aula. A equipe em
+  prévia não passa pela regra.
+- Adulto no canônico (`assertSharedJourneyAdult`):
+  - vale a chave-mestra do adulto, a compra do próprio curso ou a compra antiga da cópia
+    `-adulto`, achada pela equivalência (`adultCopiesOf`);
+  - a trava é a da Jornada adulta, lida pela cópia até a J5.
+- Provas: `tests/unit/course-serves-session.test.ts`,
+  `tests/unit/shared-journey-adult-access.test.ts` e a consulta das cópias em
+  `tests/db/course-distribution.test.ts`. Acesso, Jornada e pais seguem verdes nas provas
+  integradas.
+- Achados da revisão, corrigidos:
+  - a conferência do projeto do Estúdio leva a mesma sessão do resto da aula;
+  - a compra Kids pelo slug do canônico não abre o curso para o adulto (produtos vendidos à
+    parte). Valem só a chave-mestra adulta e a compra da cópia, e a trava é a da cópia que deu
+    o acesso. Sem cópia provada, o adulto não abre o canônico;
+  - sem o app, o canônico segue a régua do público (só a criança), e o curso do Escola fecha,
+    inclusive nos caminhos que ainda não passam a sessão;
+  - a prévia da equipe mantém o tipo do curso até a J2b-3, para não quebrar os vínculos antigos
+    da equipe;
+  - o pedido de ajuda do adulto no canônico vai para o público adulto;
+  - o cache do rascunho separa o tipo do sujeito.
+- Passo 4 (feito): no Core, o `courseState` não marca "indisponível" o canônico
+  (`origin: 'shared_journey'` no fato do catálogo) quando o público da Jornada é o outro. O
+  Members passa a mandar a origem no catálogo quando a Jornada adulta citar o canônico (J5).
+  Prova: `core/tests/creator-curriculum.test.ts`.
+- A sombra (`AccessShadowService.observeRecordedCourse`) só existe no caminho gravado da criança,
+  que já usa o curso canônico. O caminho do adulto nunca teve comparação em sombra, e a V1 dele
+  segue decidindo.
+- Vão com a J7, quando o adulto chegar ao canônico pelos leitores:
+  - a sessão nos outros caminhos que verificam acesso (27 serviços, entre eles entrega da
+    galeria e do Pinta, Jornada em execução, recados em massa e certificado). Até lá, neles o
+    adulto não abre o canônico, e o curso do Escola fecha sem sessão;
+  - o rascunho do Pinta e do Estúdio do adulto no canônico, que depende do público das criações.
+
+Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
+J7, e a conversão do histórico para os IDs canônicos é a J5.
+
+Limite até a J2b-3: numa família antiga, o perfil-padrão tem o mesmo UUID da conta. O adulto e
+esse perfil não estudam a mesma aula da Jornada pelo caminho novo: o segundo recebe a recusa
+clara do vínculo, sem misturar os fatos. Nas outras famílias, adulto e criança têm UUIDs
+diferentes e cada um tem o seu vínculo.
+
+### J5. Conversão do histórico das cópias (em partes)
+
+**J5a (feito, commit local): o motor da conversão.**
+
+- Planejamento puro (`domain/journey-unification/history-conversion.ts`): para cada fato adulto
+  gravado numa cópia, só a prova de equivalência (J1) decide o novo endereço de curso, aula,
+  bloco, seção e anexo. Ficam pendentes, listados e sem chute:
+  - o id sem mapa;
+  - o id com duas origens;
+  - o fato que o adulto já tem no canônico (não junta nem duplica).
+- Tabelas convertidas: navegação, partes, blocos, tentativas, conclusões, posição do vídeo,
+  quiz, entregas, evidências, downloads de material, opinião antiga e nova, e o vínculo de
+  sujeito da aula. A colisão do vínculo é conferida sem o tipo, como a chave dele até a J2b-3.
+- Migration 0258: o registro das execuções (equivalências com o hash da prova, contagens,
+  pendências) e de cada fato convertido (chave de antes, de depois e a linha original).
+- Repositório (`journey-history-conversion.repository.ts`):
+  - `preview` só lê;
+  - `apply` roda numa transação só, com as tabelas de fatos travadas para escrita. Os
+    gravadores esperam até o commit, sem perder um salvamento nem gravar fato depois da
+    conferência;
+  - repetir não duplica;
+  - `revert` desfaz pelo registro e preserva o fato novo: o fato antigo que colidiria com ele
+    fica no canônico e entra nas contagens da reversão;
+  - datas, autoria e ids das linhas não mudam, e nada é emitido de novo.
+- Operação: `members/scripts/jornada-unica-historico.ts` (`preview`, `apply` e `revert`). Ele
+  exige URL explícita, e para escrever exige `--expect-database` com o nome exato do banco e
+  `--actor`.
+- ⚠️ Num ambiente, `apply` só roda junto com os leitores únicos (J7). Antes deles o Família ainda
+  lista as cópias, e o adulto veria o progresso sumir.
+- Prova: `tests/unit/history-conversion-plan.test.ts` e
+  `tests/db/journey-history-conversion.test.ts` (Postgres real). O teste cobre a conversão com
+  datas e posição do vídeo preservadas, a criança intocada, as pendências, a repetição sem
+  duplicar e a reversão.
+
+**J5b (feito, commit local): recompensas e artefatos da Jornada adulta.**
+
+- XP: a origem segue o tipo do evento. Aula, módulo e curso vão pelos mapas; quiz, Estúdio e
+  entrega vão pelo bloco. Isso evita recompensa dupla quando o adulto repetir a aula no canônico.
+  O XP de "objetivo extra" tem origem derivada (aula, parte e objetivo), não é alcançado pela
+  busca e fica como está; no pior caso, o adulto ganha de novo um XP de objetivo extra.
+- Certificados pelo curso (série e datas ficam), liberações da Jornada pelo curso no público
+  adulto e a evidência da maestria pela aula.
+- A reversão restaura também a coluna que segue o tipo da linha.
+- Prova: os testes da J5a, mais a ida e a volta do XP no Postgres real.
+
+**J5c (feito, commit local): Estúdio e currículo adulto.**
+
+- O vínculo do projeto do Estúdio vai para o bloco canônico e passa a apontar para a base
+  canônica da aula. Essa base é gravada com os ids canônicos e um id novo, pelo mesmo hash. A
+  base original não muda, porque é compartilhada por quem estuda o mesmo bloco. A reversão
+  devolve o vínculo à base original.
+- A conversão passa a ser sempre completa. Se convertesse só parte, a Jornada adulta citaria
+  cópias cujos fatos já foram para o canônico. `--course` fica só na prévia.
+- Na mesma transação, a Jornada adulta passa a citar a última revisão da fonte única como está,
+  com os ids canônicos. A troca usa a mesma captura da publicação e roda ANTES de mover os fatos,
+  enquanto a política velha ainda os vê. A captura também passa a enxergar os cursos da Jornada
+  compartilhada.
+- Sem revisão na fonte única ou sem política adulta, a conversão é recusada.
+- Também entram na conversão:
+  - o certificado antigo sem tipo numa cópia adulta, que ganha o tipo do adulto;
+  - a "Minha lista";
+  - os fatos de aulas e blocos da cópia já apagados do catálogo, alcançados pelos mapas da
+    prova.
+- As conversas com a equipe só são contadas, porque conservam o contexto em que nasceram.
+- Migration 0259: a execução guarda se trocou o currículo e o currículo adulto de antes.
+- Enquanto houver conversão aplicada, a publicação da Jornada leva o currículo sem tradução. A
+  validação do Admin adulto só aceita os cursos da Jornada compartilhada depois da conversão.
+- Recusam a conversão inteira, salvo com `--aceitar-pendencias sim`:
+  - o fato sem mapa ou ambíguo;
+  - a cópia citada pela Jornada adulta sem prova de equivalência.
+
+  Com essa opção, eles ficam na cópia e deixam de contar na Jornada; a prévia lista cada um. O
+  fato que já existe no canônico e o XP de origem derivada não bloqueiam.
+- A reversão segue a ordem inversa: a mais recente primeiro. Uma conversão nova precisa ser
+  posterior à última aplicada.
+  - Só a execução que trocou o currículo o devolve, antes de devolver os fatos. Isso vale ao
+    desfazer a última conversão aplicada: a Jornada adulta volta à tradução da última revisão
+    pelas cópias.
+  - Sem tradução possível, ela volta ao currículo de antes, guardado na execução.
+- A conversão e a publicação passam pela mesma trava da fonte curricular, sempre antes das
+  tabelas de fatos.
+- Prova: `tests/db/journey-history-conversion.test.ts` (Postgres real) cobre:
+  - a recusa com pendência sem mapa;
+  - a troca do currículo na conversão e a publicação seguinte sem tradução;
+  - a execução no mesmo instante recusada;
+  - a reversão fora de ordem recusada;
+  - a volta ao currículo de antes;
+  - o Estúdio indo e voltando.
+
+  Também valem `tests/integration/adult-journey.test.ts` (curso da Jornada compartilhada aceito,
+  específico do Kids recusado) e a prova J3 de `tests/db/kids-journey.repository.test.ts`.
+
+### J6. Admin: um editor e prévias (em partes)
+
+**J6a (feito, commit local): origem no cadastro do curso.**
+
+- O cadastro aceita `distribution`: "Curso da Jornada compartilhada" ou "Curso específico" do
+  Kids, do Família ou do Escola.
+- O servidor confere a escolha contra o público, o "Para quem" e a modalidade. A regra fica no
+  Core (`@sistemazero/core/course/distribution`) e vale igual no Admin e no Members:
+  - Jornada compartilhada: curso Kids gravado para a criança;
+  - Família: curso adulto ou para pais;
+  - Escola: formação do professor, no público adulto.
+- A origem só muda com o curso em rascunho. A cópia antiga da Jornada não muda de origem.
+- Sair da Jornada é recusado, sob a trava da fonte curricular, quando o curso está no currículo
+  publicado, é o canônico de uma equivalência ou foi gerado pela Jornada. É o mesmo critério da
+  regra única do banco, que devolveria o curso à Jornada na publicação seguinte.
+- Prova: `tests/integration/course-distribution-choice.test.ts` e o caso "J6" de
+  `tests/db/course-distribution.test.ts` (Postgres real).
+
+**J6b (feito, commit local): o formulário e a lista do Admin.**
+
+- O formulário pede a origem e desliga as opções que não valem. A escolha que deixa de valer
+  volta ao padrão do público, e o campo fica travado fora do rascunho.
+- A lista mostra a origem de cada curso. O curso da Jornada não tem mais "Publicar e atualizar no
+  adulto" nem a cópia para a outra comunidade.
+- Prova: `admin/tests/course-distribution-field.test.tsx`.
+
+**J6c (feito, commit local): o editor único.**
+
+- `/admin/professor/jornada` é o único editor, nas duas lentes. Ele mostra quem recebe a revisão
+  (Kids, Família e Escola em preparação) e tem três abas:
+  - "Editar e publicar": o editor da Jornada, sem seguir a lente;
+  - "Regras do Família";
+  - "Prévias" Kids, Família e Escola da mesma revisão publicada. Cada curso aparece como
+    "Aparece", "Fora deste app" ou "Ainda não publicado", e a prévia não grava nada.
+- A publicação acontece uma vez e mostra os três destinos. O impacto nas crianças continua na
+  comparação; para os adultos, aparece quantos têm progresso na Jornada (`countJourneyAdults`) e
+  se o currículo adulto já é o canônico.
+- `jornada-kids` e `jornada-adulta` redirecionam no servidor, levando `preparacao` e `posto`. O
+  menu, as abas e os links apontam para o editor único.
+- Prova: `admin/tests/creator-journey-workspace.test.tsx`, os testes de menu, e o caso "J6" de
+  `members/tests/db/adult-journey.repository.test.ts`.
+- Limite: o impacto nos adultos é a contagem de quem tem conquistas na Jornada (ferramentas,
+  piso ou curso liberado), não a simulação por pessoa que o Kids faz. A captura preserva o que
+  eles já conquistaram. A contagem é auxiliar: se falhar, a política abre sem ela.
+
+**Revisão da J6 (correções, commit local):**
+
+- Trocar a comunidade de um curso específico publicado volta a funcionar. O servidor não trata
+  como troca de origem o destino que só acompanha o público; o formulário não muda a origem com o
+  campo travado.
+- O formulário guarda a escolha da pessoa e calcula a origem efetiva. Uma ida e volta (ao vivo e
+  gravado, por exemplo) não tira mais o curso da Jornada.
+- As abas do editor único ficam montadas, e trocar de aba não perde o rascunho, o motivo nem a
+  comparação.
+- "Publicar e atualizar no adulto" continua no curso da Jornada até a conversão do histórico:
+  antes dela, o Família ainda lê as cópias.
+- A regra da Jornada compartilhada só é conferida quando a origem ou o formato do curso muda. O
+  curso ao vivo promovido pela regra do banco ainda edita o título.
+- O cadastro devolve a origem gravada; a prévia segue a regra do servidor e lista o projeto da
+  Maestria.
+
+### J7. Kids e Família nos mesmos leitores (commit local)
+
+A conversão do histórico (J5) é a chave única. Antes dela, o Família continua com as cópias
+`-adulto`; depois dela, passa a ler os cursos canônicos da Jornada, os mesmos do Kids.
+
+- **Espaço de aprendizagem** (`domain/learning/learning-space.ts`): a conta adulta fica nos cursos
+  dela e nos da Jornada compartilhada; o perfil continua só nos cursos Kids para a criança. Os
+  guardas de progresso, avaliação, certificado, partes, contexto da aula e "Minha lista" usam a
+  regra. O app da sessão e o acesso continuam decidindo à parte.
+- **Público pedido pelo app** (`courseMatchesAudience`): o `?audience=adult` do Família aceita o
+  curso da Jornada no detalhe, na aula, no Estúdio da aula e no rascunho da fase.
+- **Vitrine e "meus cursos"**:
+  - depois da conversão, a vitrine adulta troca a cópia pelo canônico, no banco;
+  - a compra da cópia vale no canônico, inclusive a compra avulsa
+    (`listAdultJourneyCopyAliases`);
+  - o cartão da Jornada no Família liga pelo id, que passa a ser o canônico.
+- **Acesso**:
+  - a trava da Jornada adulta é lida pelo curso que o currículo cita (a cópia antes da conversão,
+    o canônico depois);
+  - depois da conversão, a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o
+    curso novo da Jornada nasce sem cópia).
+- **Endereço antigo**: depois da conversão, `/cursos/<cópia>` e a aula dela respondem
+  `409 COURSE_MOVED` no Members, e o Família redireciona para o canônico. A aula vai pelo mapa da
+  prova; sem par, vai para o curso (`movedJourneyCopy`, `movedCourseFromBody`).
+- **Recompensas**: o adulto que conclui o curso canônico recebe os blocos do Estúdio, e as
+  evidências da Maestria adulta contam as aulas canônicas (`courseInAudience`).
+- **Sessão**: o rascunho da fase do Pinta passa a levar a sessão atestada.
+- **Contrato do Escola**:
+  - o professor estuda com a própria conta, pelos mesmos leitores (`courseServesSession`: o
+    curso da Jornada serve o adulto no Escola, e o curso do Escola exige o vínculo de equipe);
+  - a licença escolar continua fechada até a Etapa E.
+- **Provas**:
+  - `tests/integration/shared-journey-readers.test.ts`: regras, vitrine antes e depois e endereço
+    novo;
+  - `tests/unit/shared-journey-adult-access.test.ts`: chave-mestra sem cópia e trava pelo curso
+    citado;
+  - o caso "J7" de `tests/db/course-distribution.test.ts` (Postgres real);
+  - as provas de banco da Maestria e dos cursos ao vivo.
+- **Revisão da J7 (correções)**:
+  - o curso da Jornada só vale para o adulto depois da conversão, pela compra da cópia ou pela
+    chave-mestra dele (`adultSharedJourneyEntitlement`); a compra do Kids pelo slug do canônico
+    não conta, em "meus cursos", na vitrine, nas missões e na lista do Zappy;
+  - missões e a lista antiga (`ListMyCoursesService`, que o Zappy usa) seguem a troca;
+  - o rascunho de Estúdio e Molda e a leitura do modelo do Pinta levam a sessão e o tipo do
+    sujeito;
+  - os apelidos só ligam cópia (`journey_copy`) a canônico (`shared_journey`);
+  - o endereço movido só é consultado para slugs com o sufixo `-adulto`.
+- **Limites (vão para a J8)**:
+  - antes da conversão, o adulto consegue guardar em "Minha lista" o curso da Jornada, mas abrir
+    o curso continua pedindo a compra da cópia;
+  - o `409 COURSE_MOVED` mostra o endereço novo (curso e aula) mesmo a quem não tem matrícula. São
+    endereços públicos da vitrine;
+  - a sessão ainda não chega a alguns caminhos vivos: busca do Zappy, execução das atividades,
+    upload de criação, baú da unidade, downloads de material e origem da ajuda. Neles vale a régua
+    do público e do acesso, sem o recorte por app;
+  - relatórios, missões e cobertura de habilidades ainda juntam pelo público do curso;
+  - a prévia do histórico do Admin (`readLessonHistoryCourseFits`) segue o público do curso, como
+    a reclassificação pendente da J2b-3.
+
+### J8. Entrega da Jornada para a coordenação
+
+- Guia de operação: [`docs/operations/jornada-compartilhada.md`](../../operations/jornada-compartilhada.md)
+  (deploys e migrations na ordem, inventário e equivalências, publicação, prévia, aplicação e
+  reversão da conversão, pendências, como desfazer uma publicação, Escola).
+- SHAs na `staging` local:
+  - J1–J5 até `711960450`;
+  - J6 até `d678a23b1`;
+  - J7 e J8 no commit desta entrega.
+- Migrations: Members 0239, 0241–0247, 0249–0259 e Auth 0054. A ordem de deploy obrigatória está
+  no guia e na seção "Integração e deploy".
+- Provas com banco real (Postgres local nesta frente, no CI pelos passos de `tests/db`):
+  - conversão (J5);
+  - distribuição e origem (J4, J6, J7);
+  - Jornada adulta, publicação (J3), Maestria e cursos ao vivo.
+- **Pendente para a coordenação:**
+  - a prova do caminho completo Auth → Gateway → Members → Família com serviços reais. A sessão
+    regular do adulto passa pela autoridade de sessão do Auth, e a estrutura P1-02
+    (`auth/tests/proposta/support/p102-stack.ts`) ainda não monta essa sessão nem o Gateway com
+    JWT de usuário. As provas desta frente cobrem o Members com Postgres real e as rotas HTTP
+    com dublês;
+  - a J2b-3 (em espera) e os limites da J7.
+- **Fica com a frente Família** (transição da comunidade adulta): a entrada sem filho, as telas, os
+  endereços e o DNS, a comunicação e a retirada do app antigo.
+- A Jornada fica **entregue para revisão**, sem aceite; o aceite é da coordenação. O Escola segue
+  em cima dela.
+
+### E1. Retirada de clínica, parceira, cortesia e código (commit local)
+
+O `packages/institutions` passa a ser só das escolas. O nome técnico continua `institutions`.
+
+- **Saiu do serviço `institutions`:**
+  - a área de clínica e parceira (rotas, serviço, repositório e o `area.ts` do core);
+  - a cortesia (rotas, serviço, ciclo, lock de sessão e as envs `KIDS_COMMUNITY_URL` e
+    `COURTESY_CYCLE_INTERVAL_MS`);
+  - o código de inscrição: consulta, criar a inscrição pelo código, opções, acompanhamento e as
+    rotas internas do funil (`check`, `confirm` e `code-plan-eligibility`);
+  - o plano da inscrição e o plano combinado (a tarefa do tipo `plano`);
+  - o papel `profissional` nos convites novos;
+  - criar clínica ou parceira e os modos `codigo`, `vagas` e `programa`. A escola nova contrata
+    pela grade.
+- **Saiu dos outros pacotes:**
+  - core: o `area.ts` e as réguas da cortesia e do código que ninguém mais usa. Entram as listas
+    do que se cria (`INSTITUTION_CREATABLE_KINDS`, `INSTITUTION_CREATABLE_CONTRACT_MODES`,
+    `SCHOOL_STAFF_ROLES`). O `ageOnDay` mudou para o `index.ts`;
+  - gateway: as rotas removidas, o consumidor `institutions` do `grant-manual` e as rotas que o
+    `institutions` chamava;
+  - members: o `journey-levels` e os pagantes do plano pelo código (`code-plan-payers`);
+  - auth: a rota interna `/auth/internal/profiles/ages`;
+  - funil: a inscrição pela instituição (`enroll-existing-plan`, conferência e confirmação), a
+    elegibilidade ao plano pelo código lida no `institutions` e o termo
+    `/termos/plano-pelo-codigo`.
+- **Migrations do Institutions** (gerador oficial, em dois passos):
+  - `0014_e1_sem_codigo_cortesia_e_plano`: apaga `courtesies`, `courtesy_counts`,
+    `courtesy_grants` e `enrollment_plans`. Tira a chave estrangeira de `enrollments.code_id` e
+    deixa a coluna aceitar nulo;
+  - `0015_e1_sem_tabela_de_codigos`: apaga `institution_codes`.
+  - Num passo só, o `DROP TABLE ... CASCADE` levava a chave junto e o `DROP CONSTRAINT` gerado
+    depois falhava. Por isso são duas.
+- **Histórico que fica de propósito:**
+  - as listas completas do core (tipos, modos, papéis e tipos de tarefa) e as vistas que leem
+    linhas antigas;
+  - a coluna `enrollments.code_id`, os CHECKs do plano em `assignments` e o
+    `invitations_role_check` com `profissional`;
+  - a lógica do mural para clínica e o texto da autorização da clínica;
+  - a origem `institution-enrollment` no `CommerceOriginSchema` e a chave dela no funil. O funil
+    recusa essa origem com 403;
+  - o `listCodePlanPayerAccounts` do members, as constantes da cortesia que a tela Planos do Kids
+    usa e os modelos de e-mail no seed do messaging.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - todos os arquivos de teste do `institutions`, um a um;
+  - `tests/db/isolation.test.ts` num banco novo do Postgres local: 33 de 33;
+  - os testes tocados do core, gateway, members, auth, funil e Kids, também com o Postgres local
+    nos de banco do funil e do members.
+- **Limites:**
+  - o serviço `institutions` só existe na staging. As migrations rodam no preDeploy enquanto a
+    versão anterior ainda serve: até o container novo subir, as rotas antigas de código e cortesia
+    falham e o ciclo da cortesia registra erro;
+  - os dados de códigos, cortesias e planos da inscrição da staging se perdem. Não há volta;
+  - ninguém compra mais o plano pelo código pela tela Planos: sem fonte da elegibilidade, a
+    resposta é "não". Quem já tem o plano continua com ele. A oferta e a tela Planos do Kids
+    ficam como estão até a etapa F;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI;
+  - o `packages/core/CLAUDE.md` ainda descreve o `area.ts` como histórico do lote 19.
+
+**Revisão da E1 (correções e decisões):**
+
+- Migration 0016 (custom): as inscrições que esperavam o pagamento ou a criança viram canceladas
+  pela equipe. Sem a inscrição pelo código, elas não tinham mais como ser confirmadas e ficariam
+  abertas para sempre. Quem pagou continua com o plano.
+- A troca para o plano pelo código já guardada na tela Planos antes da E1 conclui sem conferir de
+  novo a elegibilidade: a família agendou com a de então, e a renovação antiga já foi cancelada.
+  Compra nova do plano pelo código continua recusada pela elegibilidade, que sem a inscrição pelo
+  código é sempre "não". Por isso o `codePlanEligibility` não pode ser ligado em produção.
+- O termo do plano pelo código (`/termos/plano-pelo-codigo`) volta a ser publicado. Quem tem o plano
+  e a troca guardada seguem com o termo que aceitaram.
+- O convite antigo de clínica, parceira ou profissional aparece como "não vale mais" (`ended`), e
+  não como instituição pausada.
+- **Deploy da E1 na staging (decisão consciente):** a 0014 e a 0015 apagam as tabelas de código,
+  cortesia e plano no mesmo deploy que tira o código que as lia. Durante o preDeploy, a versão
+  anterior ainda no ar erra nas rotas de inscrição e no ciclo da cortesia, e a volta para uma
+  imagem anterior à E1 não sobe mais. Aceito porque o serviço só existe na staging, com dados de
+  teste, e o plano manda remover essas tabelas. Na produção, o serviço sobe já com todas as
+  migrations.
+- Ficam sem chamador, até a E3: `endByInstitution` (a escola vai encerrar a matrícula pela turma). O
+  `listCodePlanPayerAccounts` do Members fica porque o teste de bolsas (outra frente) o usa.
+
+
+### E2. Unidade, ano letivo, turma, contrato, cobranças e implantação (commit local)
+
+O serviço das escolas passa a guardar a unidade, o ano letivo, as turmas e quem dá aula nelas, o
+contrato com as vagas, as bibliotecas, as cobranças e a implantação. As telas que isso serve são as
+do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
+
+- **Core:**
+  - `@sistemazero/core/institutions` ganha `school.ts`: as listas (situação do ano, turno, situação
+    da turma, regra do Zappy, situação do contrato, bibliotecas, tipo e situação da cobrança, tipo
+    do passo), as réguas dos nomes, o aviso de 90 dias, a regra do Zappy que vale por ano escolar e
+    as vistas do Admin e do app Escola. Roda no navegador, sem zod.
+  - `InstitutionView` ganha `unitName`; `InvitationPublicView` ganha `unitName` opcional (G1).
+  - O preço segue em `@sistemazero/core/school-pricing`, a mesma função no Admin e no app.
+- **Migrations do Institutions** (gerador oficial):
+  - `0017_e2_escola_unidade_turma_contrato` (gerada): `institutions.unit_name` e as tabelas
+    `school_years`, `classes`, `class_teachers`, `contracts`, `contract_modules`, `charges` e
+    `implantation_steps`;
+  - `0018_e2_escola_rls` (custom): FORCE e as duas políticas em cada tabela nova. A escola lê tudo
+    o que é dela. Ela grava só o ano letivo, as turmas e quem dá aula (`class_teachers` com
+    `DELETE`, para tirar). Contrato, bibliotecas, cobranças e implantação são gravados só pela
+    equipe do Sistema Zero. O espaço não muda `unit_name`.
+- **As tabelas e as regras do banco:**
+  - `school_years`: nome único por escola, no máximo um em andamento (único parcial), fim depois do
+    começo.
+  - `classes`: sempre num ano letivo da mesma escola (FK composta), nome único no ano, de 1 a 40
+    alunos, turno (manhã, tarde, integral, noite), regra do Zappy só no ensino médio, `ended_at` só
+    na encerrada.
+  - `class_teachers`: chave (turma, pessoa) e FK composta para a turma da mesma escola.
+  - `contracts`: de 20 a 5.000 vagas, de 1 a 4 professores, as faixas congeladas em jsonb (conferidas
+    com `schoolPriceBandsRefusal` no serviço), a implantação em centavos, vigência e aviso. No máximo
+    um contrato em vigor (ativo ou em aviso) por escola (único parcial). Em aviso, sempre com o aviso
+    e o fim.
+  - `contract_modules`: uma linha por biblioteca no contrato (hoje só `biblioteca_escolar`), todas as
+    turmas ou a lista delas.
+  - `charges`: mês `AAAA-MM`, vagas só na mensalidade, valor, vencimento (`due_on`), situação, texto
+    do Pix, chave do arquivo da nota e a data do pagamento só na paga. Uma cobrança não cancelada por
+    contrato, tipo e mês; uma implantação não cancelada por contrato.
+  - `implantation_steps`: passo ou encontro, título, explicação (`detail`), data marcada, feito e
+    ordem.
+- **O que a equipe faz (Admin, `InstitutionSchoolAdminService`):**
+  - o contrato: rascunho com as faixas do dia (ou as negociadas), descartar o rascunho, ativar,
+    mudar, dar o aviso (o fim fica 90 dias depois, sem passar do fim combinado e nunca antes do
+    começo) e encerrar o que está em vigor. Em vigor, só mudam as vagas, os professores e o fim (em
+    aviso, nem o fim). As vagas nunca ficam abaixo dos alunos com matrícula ativa, e o limite de
+    professores nunca abaixo dos convidados e aceitos, conferido com a linha do contrato travada;
+  - a Biblioteca Escolar com as turmas cobertas (só turmas da própria escola);
+  - a cobrança do mês: o valor sai das faixas congeladas e das vagas do contrato na hora de cobrar,
+    só num mês da vigência, também depois de encerrado. A implantação usa o valor do contrato, uma
+    vez. O rascunho nunca é cobrado. O texto do Pix e a chave da nota são gravados à mão; pagar e
+    cancelar;
+  - os passos e os encontros: criar, mudar, marcar feito e apagar;
+  - o nome da unidade, pelo `PATCH /:id` de sempre (`unitName`).
+- **O que a escola faz (espaço, `InstitutionSchoolService`):**
+  - quem age vem dos vínculos de escola do cabeçalho (`schoolActor`, todos os papéis daquela
+    escola). A cada pedido, o serviço confere no banco os convites aceitos da pessoa e vale o papel
+    mais alto que ainda tem convite aceito. Nas escritas, confere ainda no auth os papéis de
+    organizar. Escola pausada ou encerrada lê, mas não muda;
+  - a gestão lê a unidade, o contrato em vigor com as contas do G5 (vagas usadas e livres, os
+    professores, o preço do mês), as cobranças (o Pix só em aberto; a nota só diz se existe) e a
+    implantação;
+  - a gestão e a coordenação montam o ano letivo (encerrar o ano encerra as turmas dele), as turmas
+    (criar, mudar, encerrar) e quem dá aula (professor ou coordenação desta escola);
+  - o professor lê as turmas em que dá aula (P1), com o ano escolar, o turno e os alunos.
+- **O limite de 4 professores:**
+  - no convite: o `InstitutionPeopleService` recusa o convite de professor quando a escola já tem
+    os que cabem (convites enviados, também os vencidos, e aceitos), com 409 `TEACHER_LIMIT`. A conta
+    e a gravação saem na mesma transação, com uma trava por escola (dois convites ao mesmo tempo não
+    passam do limite);
+  - nas turmas: as pessoas distintas com convite de professor aceito que dão aula não passam do
+    limite do contrato, com a mesma trava;
+  - o limite é o do contrato em vigor; sem contrato em vigor, 4.
+- **Rotas do serviço:**
+  - equipe, prefixo `/institutions/admin/institutions/:id`: `GET /school`, `POST /contracts`,
+    `PATCH` e `DELETE /contracts/:contractId` (o `DELETE` descarta o rascunho),
+    `POST /contracts/:contractId/activate`, `/notice` e `/end`,
+    `PUT /contracts/:contractId/modules`, `POST /contracts/:contractId/charges`,
+    `PATCH /charges/:chargeId`, `POST /charges/:chargeId/paid` e `/cancel`,
+    `POST /contracts/:contractId/steps`, `PATCH /steps/:stepId` e `DELETE /steps/:stepId`. Leitura
+    da equipe, escrita só admin;
+  - escola, prefixo `/institutions/space/:institutionId/school`: `GET ''`, `GET /contract`,
+    `GET /charges`, `GET /implantation`, `GET /years`, `POST /years`, `PATCH /years/:yearId`,
+    `GET /classes?yearId=`, `POST /classes`, `PATCH /classes/:classId`,
+    `POST /classes/:classId/close`, `PUT` e `DELETE /classes/:classId/teachers/:userId` e
+    `GET /my-classes`;
+  - erros novos: 400 `SCHOOL_INVALID`, 404 `SCHOOL_NOT_FOUND`, 409 `SCHOOL_CONFLICT`, 409
+    `TEACHER_LIMIT` e 409 `INSTITUTION_UNAVAILABLE` (escola pausada).
+- **Borda:** as 29 rotas entram no `institutions-routes.ts`. As da equipe usam os papéis de
+  `TEAM_ROLES` e `TEAM_ADMIN_ROLES`, com trilha nas escritas. As do espaço pedem conta ativa e
+  deixam o vínculo para o serviço. O Kids não alcança nenhuma.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-admin.service`
+    (9), `institution-school.service` (10) e `school-routes` (6), mais os casos novos de pessoas,
+    Admin e journal;
+  - `tests/db/isolation.test.ts` em dois bancos novos do Postgres local: 39 de 39 nas duas vezes.
+    As sete tabelas estão na lista `TABLES` e na semente. B não lê, não grava e não muda nada de A,
+    caminho por caminho. O espaço não grava contrato, biblioteca, cobrança nem passo, nem os
+    próprios. Há os CHECKs, os únicos e as FKs compostas, os dois convites ao mesmo tempo com a
+    trava de verdade, o fluxo inteiro com o SQL de verdade e a prova por mutação das cobranças;
+  - core: `institution-school` (6) e os de instituições e preço; gateway: `institutions-config`
+    (34) e `route-registry` (41);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - a vaga usada conta as inscrições confirmadas e os alunos por turma ficam em 0. A matrícula na
+    turma chega no E3 (costura em `seatsUsed` e `studentsByClass`);
+  - a coordenação não vê o contrato nem as cobranças, como diz o G6. O professor lê a unidade sem as
+    vagas e a equipe;
+  - o convite vencido e não cancelado ocupa o lugar de professor, como no único dos convites abertos;
+  - a coordenação pode dar aula numa turma e não conta no limite. Quem sai da equipe fica na turma
+    como inativo e deixa de contar;
+  - os convites continuam pela equipe do Sistema Zero. A turma escolhida no convite (G6) não é
+    guardada: a turma é escolhida depois do aceite;
+  - a Biblioteca Escolar só marca as turmas cobertas. O valor dela no contrato ainda não existe, e a
+    cobrança é só da mensalidade e da implantação;
+  - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) não têm campo;
+  - da nota fiscal, o E2 guarda só a chave do arquivo. O envio e o link de baixar são do Admin (G) e
+    do app (A);
+  - fora do pedido, entraram `charges.due_on` (vencimento, padrão dia 10 ou hoje se o dia 10 já
+    passou, que o G3 e o G5 mostram),
+    `implantation_steps.detail` (a linha de explicação do G2) e `classes.ended_at`. O único da
+    cobrança do mês vale só para as não canceladas, para dar para refazer uma cobrança cancelada;
+  - o aviso põe o fim em aviso + 90 dias. Se o fim combinado vem antes, fica o combinado. Nunca
+    antes do começo do contrato;
+  - encerrar o ano letivo encerra as turmas ativas dele. A exportação e o apagar em 90 dias são do
+    E3;
+  - no médio, sem escolha, a regra do Zappy é "quando o professor liga". O uso da regra é do E6;
+  - com mais de um vínculo na escola, vale o papel mais alto que ainda tem o convite aceito no banco
+    (nas escritas, também em vigor no auth);
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão da E2 (correções):**
+  - ativar, mudar, dar o aviso e encerrar o contrato travam a linha dele (`select ... for update`)
+    e decidem com os valores de agora. A conta das vagas e dos professores usa a linha travada, não
+    a leitura de antes;
+  - os tetos do preço ficam no core (`SCHOOL_MAX_UNIT_CENTS`, R$ 10.000,00 por vaga;
+    `SCHOOL_MAX_IMPLANTATION_CENTS`, R$ 100.000,00; `SCHOOL_MAX_CHARGE_CENTS`, o `integer` do banco).
+    O contrato cujo total do mês passaria disso é recusado com 400. A cobrança acima do teto dá 409
+    e nada é gravado;
+  - o rascunho não se encerra mais: ele se descarta (`DELETE /contracts/:contractId`, só admin),
+    e o contrato some com as bibliotecas e os passos. Assim, encerrado sempre quer dizer que esteve
+    em vigor. O encerrado ainda cobra os meses entre o começo e o fim e a implantação;
+  - criar turma trava o ano letivo (`for share`) e encerrar o ano trava a linha (`for update`). Pôr
+    e tirar quem dá aula travam a turma. A turma criada enquanto o ano é encerrado espera e é
+    recusada;
+  - o aviso não estica mais o fim combinado;
+  - o vencimento padrão (implantação e mensalidade) é o dia 10 ou hoje, o que vier depois. A
+    cobrança nunca nasce vencida;
+  - a data e hora do pagamento e do encontro precisam do fuso (`Z` ou `-03:00`). Sem ele, 400 com
+    a frase;
+  - todos os papéis de escola do cabeçalho vão à conferência do banco. Quem perdeu a coordenação e
+    segue professora entra como professora, sem o 403 de quem saiu;
+  - nenhuma migration. Provas: os testes de serviço, rotas, core e gateway, um arquivo por vez, e a
+    bateria do Postgres com as corridas de verdade (42 de 42).
+
+### E3. Matrícula na turma e importação de alunos (commit local)
+
+A escola põe os alunos nas turmas pela planilha da secretaria, vê a lista dos alunos, abre o acesso,
+encerra a matrícula, muda o aluno de turma e fecha o ano. As telas que isso serve são as do canvas:
+G7 Turmas, G8 Importar alunos e G9 Alunos e famílias. Nenhuma tela entra neste lote.
+
+- **Decisão: tabela nova para a matrícula.** A `enrollments` antiga é a inscrição da família pelo
+  código: a conta, a criança e o texto da autorização são obrigatórios, e as tarefas antigas apontam
+  para ela. A matrícula do aluno na turma mora em `class_enrollments`. A `enrollments` fica como
+  histórico e não conta mais nas vagas.
+- **Core** (`@sistemazero/core/institutions`, roda no navegador, sem zod):
+  - `school-students.ts`: as situações da matrícula (`solicitada`, `ativa`, `encerrada`), os
+    motivos do fim (`saiu_da_escola`, `mudou_de_turma`, `fim_do_ano`, `equipe`), os 90 dias
+    (`schoolRecordsDeleteAfter`), as situações do cadastro (`nova`, `matriculada`, `arquivada`) e
+    da planilha (`previa`, `aplicada`, `descartada`), os resultados de cada linha e as vistas
+    (`SchoolSeatsView`, `SchoolStudentView`, `SchoolImportBatchView`);
+  - `school-import.ts`: a leitura da planilha (`parseSchoolImportCsv`), a chave estável, o nome da
+    turma comparado sem acento (`schoolClassMatchKey`) e a planilha que a escola baixa
+    (`formatSchoolCsv`, que neutraliza fórmula).
+- **A planilha que vale:** CSV em UTF-8, separado por `;` ou `,`, com a linha dos títulos. Colunas:
+  nome, turma e nascimento (obrigatórias), e-mail do responsável e matrícula (opcionais). Cada coluna
+  vale pelo título inteiro, de uma lista fixa (os nomes aceitos estão na revisão, no fim desta
+  seção). As outras colunas são ignoradas e a prévia diz quais. O nascimento é `dd/mm/aaaa` (também com hora zerada ou
+  `aaaa-mm-dd`), com a idade entre 2 e 25 anos. Até 500 alunos e 200 mil caracteres por planilha.
+  Aspas, aspas dobradas, quebra de linha dentro das aspas, BOM e CRLF são lidos.
+- **A chave estável:** o número de matrícula da secretaria quando a planilha traz (`ra:12345`, sem
+  zeros à esquerda); sem ele, o nome sem acento e o nascimento (`nome:ana clara|2016-03-14`). A
+  turma fica fora da chave de propósito: o aluno que muda de turma ou de ano continua o mesmo. O
+  cadastro guarda também a chave do nome (`name_key`): a planilha com o número acha o aluno
+  cadastrado antes sem ele e, quando o aluno volta para uma turma por essa planilha, o cadastro passa
+  a usar o número. Dois números diferentes com o mesmo nome e nascimento são dois alunos.
+- **Migrations do Institutions** (gerador oficial):
+  - `0019_e3_matricula_importacao` (gerada): as tabelas `import_batches`, `learner_registrations` e
+    `class_enrollments`;
+  - `0020_e3_matricula_rls` (custom): FORCE e as duas políticas em cada tabela. A escola lê e grava
+    as três (`SELECT, INSERT, UPDATE`), só as linhas dela. Nunca apaga.
+- **As tabelas e as regras do banco:**
+  - `import_batches`: o ano letivo da mesma escola (FK composta), a situação, o nome do arquivo, até
+    500 linhas, `rows` (jsonb com a linha, o resultado e a frase) e `applied_at` só na salva;
+  - `learner_registrations`: um cadastro por chave estável em cada escola (único), nome de 3 a 120
+    caracteres, nascimento, a turma como veio e a achada (FK composta), o e-mail em minúsculas, a
+    planilha de onde veio (FK composta) e a situação;
+  - `class_enrollments`: a turma e o cadastro da mesma escola (FKs compostas), `profile_id` (fica
+    nulo até o E5), a situação, `started_at`, `activated_at` (obrigatório na ativa), `ended_at` e
+    `ended_reason` só na encerrada (cada um conferido sozinho) e `delete_after` só na encerrada. No
+    máximo uma matrícula aberta por aluno (único parcial).
+- **As vagas:**
+  - a vaga é de um aluno com matrícula ativa (G5): `seatsUsed` conta as ativas;
+  - a solicitada guarda o lugar: matricular (salvar a planilha) cabe só se ativas mais solicitadas
+    ficam dentro das vagas; ativar cabe só se as ativas ficam dentro das vagas;
+  - encerrar libera a vaga na hora;
+  - a unidade e o contrato do G5 mostram `used`, `reserved` e `free`; o Admin mostra as ativas;
+  - o contrato nunca baixa para menos que as ativas mais as solicitadas, com a trava das vagas (na
+    revisão; antes, só as ativas).
+- **A turma:** até quantos alunos cabem conta as matrículas abertas. Baixar o limite da turma passa
+  pela trava das vagas. A turma com matrícula aberta não se encerra (os alunos mudam de turma ou
+  saem antes; no fim do ano, encerrar o ano encerra tudo).
+- **A planilha (G8):**
+  - enviar grava a prévia: cada linha com o resultado (`ok`, `erro`, `duplicada`, `ja_existe`,
+    `turma_nao_existe`, `turma_cheia`, `sem_vaga`), a frase e as vagas depois de salvar. Nada entra
+    ainda. Sem dizer o ano, vale o em andamento;
+  - a turma é achada pelo nome exato; senão sem acento, sem `º` e sem "ano" ("5º B" acha "5º ano
+    B"). Duas turmas que empatam dão erro na linha;
+  - salvar decide cada linha de novo com o banco de agora, com as travas, e para cada linha que entra
+    cria o cadastro (ou volta o que já existia) e a matrícula `solicitada`. A turma criada depois da
+    prévia já vale;
+  - salvar de novo devolve a mesma planilha. A mesma planilha enviada de novo diz "já está na
+    escola". Nada duplica;
+  - descartar não grava nada. Salvar e descartar tiram das linhas o nome, a turma, o nascimento e o
+    e-mail (ficam a linha, o resultado e os ids).
+- **Os alunos e a matrícula (G9 e G7):**
+  - a lista mostra cada aluno com a matrícula de agora (a aberta ou, sem ela, a última) e a turma,
+    com o filtro da turma e da situação, e as contagens;
+  - ativar abre o acesso da solicitada (até o E5, quem ativa é a gestão ou a coordenação);
+  - encerrar marca `saiu_da_escola`, libera a vaga e arquiva o cadastro sem outra matrícula aberta;
+  - mudar de turma encerra a matrícula de agora com `mudou_de_turma` e abre outra na turma nova com
+    a mesma situação (a ativa continua com a vaga). O cadastro passa a apontar a turma nova. Vale
+    também para uma turma do ano seguinte, na virada;
+  - toda matrícula encerrada ganha `delete_after` 90 dias depois do dia do fim (dia de São Paulo);
+  - encerrar o ano letivo encerra as turmas e as matrículas abertas delas com `fim_do_ano` e arquiva
+    os cadastros sem matrícula aberta;
+  - a planilha das turmas do ano (CSV) é uma leitura: a escola baixa antes de encerrar o ano e, nos
+    90 dias, também depois.
+- **As travas** (para as corridas não passarem dos limites e não se travarem):
+  - uma trava de transação por escola para as vagas (`institutions:seats:<id>`): salvar a planilha,
+    ativar, mudar de turma e baixar o limite da turma. A mudança do contrato pega a dos professores e
+    depois a das vagas;
+  - salvar trava a planilha (`for update`), o ano (`for share`) e as turmas ativas do ano (`for
+    share`): encerrar a turma ou o ano ao mesmo tempo espera;
+  - mudar de turma trava a turma nova antes da matrícula e muda o cadastro por último, na mesma ordem
+    de encerrar o ano (turmas, matrículas, cadastros). Na ordem contrária, as duas se travavam (prova
+    na bateria);
+  - encerrar a turma trava a linha dela (`for update`) antes de contar os alunos.
+- **Rotas do serviço** (espaço, prefixo `/institutions/space/:institutionId/school`, só a gestão e a
+  coordenação):
+  - `POST /imports` `{fileName?, csv, schoolYearId?}` (201), `GET /imports/:batchId`,
+    `POST /imports/:batchId/apply` e `/discard`;
+  - `GET /students?classId=&status=&cursor=&limit=` (páginas de 200, até 500, com `nextCursor`);
+  - `POST /enrollments/:enrollmentId/activate`, `/end` e `/move` `{classId}`;
+  - `GET /years/:yearId/export` (CSV, `attachment`);
+  - erros novos: 409 `SEATS_FULL` (as vagas do contrato) e 409 `CLASS_FULL` (a turma). Os outros são
+    os do E2 (`SCHOOL_INVALID`, `SCHOOL_NOT_FOUND`, `SCHOOL_CONFLICT`, `INSTITUTION_UNAVAILABLE`);
+  - o teto do corpo do serviço continua 16 KB (`MAX_REQUEST_BODY_BYTES`). Só a prévia da planilha
+    aceita até 512 KB (na revisão; antes, o serviço inteiro aceitava 512 KB).
+- **Borda:** as 9 rotas entram no `institutions-routes.ts` com o molde do espaço (conta ativa, sem
+  papel na borda, trilha nas escritas). A prévia aceita até 512 KB e 20 s; salvar tem 30 s. As duas
+  têm 10 pedidos por minuto. O Kids não alcança nenhuma.
+- **Costuras para o E5 e o E6 (sem código novo):**
+  - E5: o perfil provisório da escola chega pelo Auth com a matrícula como chave. Quando ele existir,
+    o serviço grava `profile_id` e ativa a matrícula pelo mesmo caminho de `activate` (a trava das
+    vagas e a conta são as mesmas). O bilhete, o crachá e a "família que já usa" (G8) são do E5;
+  - E6: a vaga no Members (`profile_allocations`) acompanha ativar, encerrar e mudar de turma. A
+    regra da vaga já está toda aqui; o E6 só espelha.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `institution-school-import` (13) e `institution-school` (6);
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-students.service`
+    (11) e `students-routes` (3), mais os casos novos do journal e do E2;
+  - `tests/db/isolation.test.ts` em bancos novos do Postgres local: 51 de 51. As três tabelas estão
+    na `TABLES` e na semente. B não lê, não grava e não muda nada de A, nem pelo repositório; o espaço
+    não apaga; os CHECKs, os únicos e as FKs compostas; o fluxo inteiro no SQL de verdade; as
+    corridas com a trava de verdade (salvar duas vezes, o último lugar da turma, a última vaga do
+    contrato, baixar as vagas no meio de uma ativação, salvar enquanto o ano é encerrado, mudar de
+    turma enquanto o ano é encerrado) e a prova por mutação das matrículas;
+  - provas por mutação feitas à mão e desfeitas: sem a trava das vagas na mudança do contrato, o
+    caso de baixar as vagas reprova; com a ordem antiga de mudar de turma, o banco acusa a trava
+    mútua (deadlock);
+  - gateway: `institutions-config` (37) e `route-registry` (41);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - só CSV. O `.xlsx` não é lido neste lote: a secretaria salva como "CSV UTF-8";
+  - o apagar em 90 dias só marca (`delete_after`). Nenhum ciclo apaga ainda; ele vem quando houver
+    os registros da turma (tarefas e resultados, E4). A planilha das turmas ainda não leva tarefas
+    nem resultados;
+  - a prévia que ninguém salva nem descarta é descartada depois de 7 dias, sem os dados dos alunos
+    (na revisão; antes, guardava os nomes para sempre);
+  - "já está na escola" não muda o cadastro (o e-mail novo de uma linha que já existe não entra). O
+    aluno que volta pela planilha ganha o e-mail novo, quando a linha traz. Quem volta achado pelo
+    número ganha também o nome e o nascimento da planilha (na revisão);
+  - o cadastro `nova` existe no vocabulário, mas a planilha sempre cria o cadastro já matriculado (a
+    linha que não cabe fica de fora e entra quando a escola mandar a planilha de novo);
+  - a "família que já usa o Sistema Zero", os irmãos na mesma família, o bilhete e o crachá do G8 e
+    do G9 são do E5;
+  - o cadastro avulso de um aluno (sem planilha) não existe neste lote;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão da E3 (correções):**
+  - duas linhas que acham o mesmo cadastro não entram as duas. Pode ser uma pelo número e outra pelo
+    nome, ou dois números para o cadastro que não tinha número. A primeira que entra fica com ele; a
+    outra sai `duplicada`, com a frase. Antes, a prévia mostrava as duas prontas e salvar dava 409;
+  - cada coluna vale pelo título inteiro, de uma lista fixa (`SCHOOL_IMPORT_HEADER_NAMES`). A
+    comparação ignora acento, maiúsculas, pontuação, `º` e `ª`. Parecido não vale mais: "Data da
+    matrícula", "Situação da matrícula", "Local de nascimento", "Professor da turma" e "E-mail do
+    aluno" são ignoradas. Dois títulos da mesma coluna recusam a planilha. Os nomes aceitos:
+    - nome: nome, nome do aluno, nome da aluna, nome do estudante, nome completo, nome completo do
+      aluno, nome completo da aluna, aluno, aluna, estudante;
+    - turma: turma, turma do aluno, turma da aluna, classe, sala;
+    - nascimento: nascimento, data de nascimento, data do nascimento, data nascimento, data de
+      nasc., data nasc., dt. de nascimento, dt. nascimento, dt. nasc., nasc.;
+    - e-mail do responsável (com ou sem hífen): e-mail, e-mail do responsável, e-mail da
+      responsável, e-mail dos responsáveis, e-mail responsável, e-mail da família;
+    - matrícula: matrícula, matrícula do aluno, número de matrícula, número da matrícula, nº (ou
+      no.) de matrícula, nº (ou no.) da matrícula, RA, RA do aluno, registro, registro do aluno,
+      código do aluno;
+  - a chave do nome guarda letras e números de qualquer alfabeto (Ł, Ø, cirílico, hangul). Antes,
+    só sobrava a-z e 0-9, e nomes diferentes podiam virar a mesma chave. O nome precisa ter pelo
+    menos 2 letras;
+  - o nome (3 a 120) e a turma (até 40) contam caracteres como o `char_length` do banco. O corte da
+    linha com erro também conta caracteres e não parte uma letra ao meio;
+  - as vagas do contrato nunca ficam abaixo das ativas mais as solicitadas, ao mudar e ao ativar o
+    contrato, na linha travada. A frase diz "matrícula ativa ou esperando o acesso";
+  - salvar com o aluno achado pelo número atualiza o nome, o nascimento e a chave do nome. A frase
+    da linha na prévia avisa. Achado pelo nome e nascimento, os dados ficam;
+  - mudar de turma muda também `class_id` e `class_name` do cadastro, na mesma transação, depois da
+    matrícula;
+  - a lista dos alunos vem em páginas, em ordem de nome e id: `limit` (200 sem dizer, até 500) e
+    `cursor` (o `nextCursor` da página anterior). O cursor torto ou o `limit` fora da régua dão 400
+    `SCHOOL_INVALID` com a frase. Antes, a lista parava em 5.000 sem avisar;
+  - a prévia com mais de 7 dias (`SCHOOL_IMPORT_PREVIEW_DAYS`) vira `descartada` e perde os dados
+    dos alunos, como no descartar. Cada pedido da planilha da escola faz isso nas prévias dela. A
+    volta do ciclo da tarefa faz em todas as escolas, pela porta da equipe (`expireStalePreviews`).
+    A prévia travada por quem salva agora fica para a próxima vez (`skip locked`). Com
+    `ASSIGNMENT_CYCLE_INTERVAL_MS=0`, sobra o descarte a cada pedido;
+  - o teto do corpo do serviço volta a 16 KB. Só `POST …/school/imports` aceita 512 KB
+    (`SCHOOL_IMPORT_MAX_BODY_BYTES`). O `onParse` conta os bytes do corpo e responde 413
+    `PAYLOAD_TOO_LARGE`, também sem `content-length`. O Bun.serve aceita até 512 KB. A borda não
+    mudou;
+  - na bateria, a corrida da última vaga grava o contrato abaixo das matrículas direto no banco
+    (dado de antes da regra), porque o serviço não deixa mais baixar;
+  - nenhuma migration. Provas locais, um arquivo por vez: core `institution-school-import` (16);
+    `institutions` todos os arquivos (`institution-school-students.service` 16, `students-routes`
+    5, `env` 10); a bateria do Postgres em bancos novos, 53 de 53 (o cadastro repetido, o número
+    que corrige, a turma do cadastro, as vagas com as solicitadas, as páginas e a prévia vencida,
+    com o `skip locked`). Cada correção tem a prova por mutação feita à mão e desfeita.
+
+### E4. Atividade da escola, recados e aula em sala (commit local)
+
+A professora atribui à turma uma aula da Jornada ou uma atividade da Biblioteca Escolar, com a
+instrução e o prazo. Cada aluno recebe a sua versão. A professora e o aluno trocam recados por
+atividade, e a família lê. A aula em sala liga a janela do Zappy do 6º ao 9º ano. As telas que isso
+serve são as do canvas: P3, P5, P6, P7, P8, K3 e K4. Nenhuma tela entra neste lote.
+
+- **Decisão: a atividade é a tarefa que já existia.** A linha de `assignments` com `class_id` é a
+  atividade da turma. As situações são as da tarefa: `rascunho`, `ativa` (a aberta, depois de
+  atribuir) e `encerrada`. A tarefa antiga (lote 18, a inscrição pelo código) fica como histórico e
+  continua no serviço dela, que agora só lê as linhas sem turma. O plano combinado continua só como
+  histórico.
+- **Decisão: quem recebe mora numa tabela nova.** A `assignment_recipients` antiga tem o perfil na
+  chave e aponta para a inscrição da família. O aluno da escola só tem perfil no E5. Quem recebe a
+  atividade é a matrícula na turma (`assignment_students`).
+- **Core** (`@sistemazero/core/institutions`, `school-activities.ts`, roda no navegador, sem zod):
+  - o conteúdo (`jornada_aula`, `biblioteca_atividade`), para quem (`turma`, `alunos`), os tetos (a
+    instrução e o recado com até 2.000 caracteres, as páginas) e a régua do texto
+    (`normalizeSchoolText`: NFC, quebras de linha, sem caractere de controle, contado como o
+    `char_length` do banco);
+  - a biblioteca do contrato pelo slug do Members (`biblioteca_escolar` cobre `biblioteca-escolar`);
+  - a aula em sala e a janela do Zappy: `schoolSessionOpen`, `schoolZappyWindowAllowed` (só a regra
+    "quando o professor liga") e `schoolZappyOn` (livre, sempre; desligada, nunca; na aula, só com a
+    aula aberta e a janela ligada);
+  - a situação de cada aluno no resultado, sempre com a frase (`SCHOOL_ACTIVITY_PROGRESS_LABELS`);
+  - o fio com o Members (os pedidos e as respostas do conteúdo e das tentativas) e as vistas.
+- **Migrations do Institutions** (gerador oficial):
+  - `0021_e4_atividade_da_turma` (gerada): as colunas da atividade em `assignments` (`class_id`, o
+    conteúdo e a revisão, para quem, os escolhidos do rascunho, a versão da instrução, "pode
+    continuar em casa"), as seis colunas do retrato do conjunto aceitando nulo, os CHECKs que separam
+    a tarefa antiga da atividade e o único `(id, institution_id)` de `class_enrollments`;
+  - `0022_e4_atividades_recados_aula` (gerada): `assignment_students`, `assignment_instructions`,
+    `assignment_threads`, `assignment_messages` e `class_sessions`;
+  - `0023_e4_atividades_rls` (custom): FORCE e as duas políticas em cada tabela nova. A escola lê e
+    grava só as linhas dela e nunca apaga. Nos recados, ela só muda as duas colunas de leitura. A
+    instrução e a conversa só se acrescentam;
+  - são duas geradas porque a FK composta de quem recebe precisa do único da matrícula antes.
+- **As tabelas e as regras do banco:**
+  - `assignments` (a atividade): a turma da mesma escola (FK composta); o conteúdo inteiro, para quem
+    e nada do conjunto; o plano combinado não vira atividade; os escolhidos só no rascunho, até 40;
+  - `assignment_students`: uma linha por atividade e matrícula, com a revisão do conteúdo e a versão
+    da instrução de quando recebeu, a última versão que o aluno abriu (sempre com a data da primeira
+    abertura) e se entrou depois. FKs compostas para a atividade e a matrícula da mesma escola;
+  - `assignment_instructions`: cada versão da instrução (de 1 em diante, sem repetir, até 2.000
+    caracteres), com quem escreveu;
+  - `assignment_threads`: uma conversa por atividade e aluno, só com quem recebeu (FK composta para
+    `assignment_students`);
+  - `assignment_messages`: o recado da professora ou do aluno, de 1 a 2.000 caracteres. A leitura do
+    aluno só no recado da professora, e a da professora só no do aluno;
+  - `class_sessions`: a aula em sala da turma da mesma escola, no máximo uma aberta por turma (único
+    parcial), até 4 horas no banco, a atividade da turma opcional e a janela do Zappy desligada no
+    fim (CHECK).
+- **A atividade (P3 e P5):**
+  - quem age: a professora da turma (`class_teachers`), a gestão e a coordenação. Escrever numa turma
+    que não é dela dá 403; ler a atividade de outra turma dá 404;
+  - criar guarda o rascunho; com `open: true`, já atribui. O mesmo `requestId` devolve a mesma;
+  - o conteúdo é lido no Members antes da transação. A aula só da Jornada; a atividade só da
+    Biblioteca Escolar e só nas turmas que o contrato em vigor cobre ("Turma sem biblioteca atribui só
+    as aulas da Jornada"). Fora do ar: 409 `SCHOOL_CONTENT_UNAVAILABLE`. Sem a aula: 404. Members
+    fora: 502;
+  - atribuir lê o conteúdo de novo e prende a revisão publicada de agora. Recebem os alunos com a
+    matrícula ativa da turma (ou os escolhidos que continuam ativos). A turma sem aluno ativo também
+    abre;
+  - depois de atribuir, só mudam a instrução, o prazo e o "pode continuar em casa". Trocar a atividade
+    dá 409 com a frase do canvas ("crie uma nova; esta continua guardada");
+  - encerrar fecha a aberta; no rascunho, descarta. Repetir devolve a mesma.
+- **A versão por aluno e quem entra depois:**
+  - cada instrução nova é uma versão nova; a mesma instrução não cria versão. Quem recebeu guarda a
+    versão de quando recebeu; o aluno sempre vê a de agora quando abre, e a versão vista fica guardada;
+  - quem ganha o acesso ou entra na turma depois aparece em `joiners` (só na turma toda e na aberta).
+    Recebe só quando a professora confirma (`POST …/students`), com a revisão presa e a versão de
+    agora.
+- **O resultado (P7):** em páginas por nome (40 sem dizer, até 60), uma leitura do Members por página,
+  depois da transação. A aula da Jornada pelas evidências da aula (`/members/internal/lesson-evidence`);
+  a biblioteca pela tentativa mais nova com a origem `institution_assignment` desta atividade. Sem
+  perfil: "Ainda sem acesso". Members fora: `progressUnavailable`, sem situação inventada. Mostra o que
+  o aluno fez, não é nota.
+- **Os recados (P8, K4):** a professora escreve na aberta e na encerrada; o aluno, só na aberta. Ler a
+  conversa não marca nada; `POST …/read` marca os recados do aluno como lidos pela professora. Abrir a
+  conversa no aluno marca os da professora. A família só lê.
+- **A aula em sala (P6):** a professora começa a aula na turma (50 minutos sem dizer, de 10 minutos
+  até o teto do env `CLASS_SESSION_MAX_MINUTES`, 120). A janela do Zappy só onde a regra da turma é
+  "quando o professor liga" (do 6º ao 9º e no médio que escolheu assim). Ela liga e desliga durante a
+  aula e desliga sozinha no fim: ao encerrar ou quando chega o fim marcado. A aula que passou do fim
+  sem ninguém encerrar fecha no fim marcado quando a próxima começa.
+- **As travas:** a turma (`share`) antes da atividade ou da aula (`update`), em todos os caminhos.
+  Duas aberturas da aula ao mesmo tempo na mesma turma: uma abre, a outra recebe 409 (o único
+  parcial, provado na bateria).
+- **Rotas do serviço** (espaço, prefixo `/institutions/space/:institutionId/school`):
+  - `GET /activities?classId=&state=&cursor=&limit=` (`abertas`, `rascunhos` ou `encerradas`),
+    `POST /activities` (201; 200 com o mesmo `requestId`), `GET` e `PATCH /activities/:activityId`,
+    `POST /activities/:activityId/open`, `/close` e `/students` `{enrollmentIds}`;
+  - `GET /activities/:activityId/results?cursor=&limit=`;
+  - `GET /activities/:activityId/threads/:enrollmentId?cursor=&limit=`, `POST …/messages` `{body}`
+    (201) e `POST …/read`;
+  - `GET` e `POST /classes/:classId/session` (201), `PATCH /sessions/:sessionId` `{zappyWindow}` e
+    `POST /sessions/:sessionId/close`;
+  - fora do espaço: `POST /institutions/internal/class-sessions/status` `{institutionId, classId}` ou
+    `{institutionId, profileId}` (só o consumidor `members`, com o token interno) e
+    `GET /institutions/family/children/:profileId/school-messages` (a conta da família; o auth confere
+    que o perfil é dela);
+  - erro novo: 409 `SCHOOL_CONTENT_UNAVAILABLE`. Os outros são os do E2 e do E3.
+- **Borda:** as 15 rotas do espaço, a interna (HMAC só do `members`) e a da família entram no
+  `institutions-routes.ts`, mais as duas leituras do Members (`members-internal-school-content-*`, HMAC
+  só do `institutions`, na lista do consumidor). Criar, mudar e atribuir têm 20 s; o resultado, 15 s;
+  o recado, 60 por minuto. O Kids não alcança nenhuma.
+- **Members:** duas rotas internas novas, só leitura (`school-content.routes.ts`):
+  `POST /members/internal/school-content/resolve` (a aula da Jornada com a revisão publicada do curso,
+  pela mesma régua da execução da Jornada, ou a atividade com a revisão de agora e o slug) e
+  `POST /members/internal/school-content/attempts` (a tentativa mais nova de até 60 perfis com a origem
+  da atividade daquela escola). Nenhuma migration do Members: a origem `institution_assignment` já
+  estava no CHECK de `activity_attempts`.
+- **Costuras para o E5 e o E6 (o código já existe, sem rota):**
+  - E5: as rotas do aluno chegam com a sessão do crachá. O serviço já tem `studentActivities` (a parte
+    "Da escola" em Para fazer), `studentOpen` (a instrução de agora e a versão vista),
+    `studentThread` e `studentSend`, todos pelo perfil do aluno na escola da sessão;
+  - E6: o Members chama `POST /institutions/internal/class-sessions/status` para a regra do Zappy. A
+    resposta traz a regra da turma, se há aula aberta e `zappyOn`. A tentativa com a origem
+    `institution_assignment` leva `enrollmentId` = a matrícula na turma e `recipientId` = o `id` de
+    `assignment_students`.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `institution-school-activities` (6);
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-activities.service`
+    (16) e `activities-routes` (3), mais os casos novos de `gateway-client`, `env` e `migrations-journal`;
+  - `tests/db/isolation.test.ts` em bancos novos do Postgres local: 59 de 59. As cinco tabelas estão na
+    `TABLES` e na semente. B não lê, não grava e não muda nada de A, nem pelo repositório nem pela porta
+    do sistema; o espaço não apaga e não muda o texto do recado, a instrução nem a conversa; os CHECKs,
+    os únicos e as FKs compostas; o fluxo inteiro no SQL de verdade (a versão por aluno, quem entra
+    depois, os recados, o resultado, a família, o cursor com microssegundos e a tarefa antiga sem ver a
+    atividade); a aula em sala com as duas aberturas ao mesmo tempo; e a prova por mutação dos recados;
+  - Members: `tests/integration/school-content.test.ts` (4) e `tests/db/school-content.test.ts` (3, num
+    banco novo com as migrations oficiais);
+  - gateway: `institutions-config` (40), `route-registry` (41) e `kids-access-policy` (24);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - nenhuma tela neste lote. As rotas do aluno chegam com o E5 (o perfil e a sessão do crachá); até
+    lá, todo aluno aparece "Ainda sem acesso" no resultado;
+  - o resultado é lido na hora, página por página, e não fica gravado. As contagens são da página. O
+    "onde a turma mais trava", as habilidades e os testes do guia do P7 não existem ainda;
+  - as evidências da aula são as da estrutura de agora, não as da revisão presa. A revisão presa da
+    Jornada é a do curso inteiro (a régua da execução da Jornada);
+  - a biblioteca vale pelo slug `biblioteca-escolar` no Members. Ela precisa existir publicada (o
+    conteúdo é da equipe);
+  - a mudança do prazo depois de atribuir não guarda o histórico (só a instrução tem versões). O fim do
+    prazo não encerra a atividade sozinho;
+  - "Marcar como concluída" (P8), a conferência antes de atribuir (tablet, guia, apoio de cada aluno,
+    P5), quem está no tablet e quem está parado (P6), a fila de ajuda e o "Chamar a professora" (K3)
+    ficam para o E5, o E6 e as telas;
+  - o nome do aluno nos recados é o do cadastro da escola; o apelido do perfil chega no E5;
+  - a família lê as 20 conversas mais novas, com os 50 recados mais novos de cada uma. Até o E5 a lista
+    vem vazia (o perfil não existe);
+  - o bloco "Tarefas" do Admin continua só com a tarefa antiga;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão da E4 (correções):**
+  - duas criações com o mesmo `requestId` ao mesmo tempo devolvem a mesma atividade. A segunda cai no
+    único `assignments_request_uq`, relê numa transação nova e sai com `created: false`. Se o pedido é
+    de uma tarefa antiga, a resposta é 409 com a frase;
+  - a atividade da biblioteca só sai do ar com a retirada que bloqueia a execução
+    (`blocks_execution = true`, a de segurança). A correção não tira do ar;
+  - as leituras do Members (evidências, conteúdo e tentativas) esperam até 8 s, abaixo dos 10 s da
+    borda. As outras chamadas seguem com os 5 s do `S2S_TIMEOUT_MS`. O Members lê as revisões das
+    estruturas do curso numa consulta só;
+  - o "Da escola" do aluno filtra quem recebeu no banco, antes do teto de 50;
+  - com o Members fora, a linha do resultado sai "Sem informação agora" (`sem_leitura`), nunca "Não
+    começou", e fica fora das contagens;
+  - a aula da Jornada de curso sem as evidências da aula (não é Kids, das crianças, gravado) é
+    recusada no Members com 409 e chega à escola como 409 `SCHOOL_CONTENT_UNAVAILABLE`;
+  - a escola só muda as duas colunas da versão vista em `assignment_students`
+    (`seen_instruction_version` e `first_opened_at`). A 0023 foi corrigida no lugar, porque ainda não
+    saiu para nenhum ambiente;
+  - provas: `institution-school-activities.service` (18), `gateway-client` (17), `activities-routes`
+    (3), `migrations-journal` (7), o core (6), o Members `tests/integration/school-content.test.ts` (5)
+    e `tests/db/isolation.test.ts` num banco novo (60 de 60). Os casos novos falham sem as correções.
+    O `tests/db/school-content.test.ts` do Members (as duas retiradas, a Jornada ao vivo e as
+    revisões numa consulta) não rodou aqui e fica com o CI.
+
+### E5. O aluno da escola, o bilhete, o tablet e o crachá (commit local)
+
+A escola importa o aluno e abre o acesso; o Auth cria o perfil provisório do aluno, sem conta. A
+família faz o primeiro acesso com o bilhete. O aluno entra no tablet da escola com o crachá. As telas
+que isso serve são as do canvas: G10 Bilhetes e crachás, G11 Tablets da escola, K1 Entrar com o
+crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
+
+- **Decisão: o Auth é a fonte do perfil de cada aluno.** A tabela `institution_learner_profiles` liga
+  a matrícula (o cadastro do serviço das escolas) ao perfil de agora. É a chave de idempotência da
+  criação e muda só no resgate do bilhete. O serviço das escolas guarda o `profile_id` nas matrículas
+  e corrige quando o aluno entra com outro perfil.
+- **Core:**
+  - `security/kids-session.ts`: a variante `KidsSessionClaim` `school` (`sessionId`, `deviceId`,
+    `institutionId`, `badgeId`), lida de forma estrita, e o cabeçalho `x-auth-kids-institution-id`;
+  - `institutions/school-access.ts`: o alfabeto dos códigos (sem 0, O, 1 e I), os tamanhos (bilhete 8,
+    crachá 6, QR 32, tablet 7), os prazos (bilhete 30 dias, código do tablet 10 minutos, sessão parada
+    10 minutos e no máximo 4 horas), o apelido do crachá ("Bruno T.") e o fio com o Auth.
+- **Migration do Auth** `0055_e5_escola_acesso` (gerada):
+  - `profiles.account_user_id` aceita NULL só com a guarda `institutional_provisional` (CHECK
+    `profiles_owner_custody_ck`);
+  - `institution_learner_profiles`: um perfil por matrícula, um aluno por perfil em cada escola
+    (único), o provisório guardado, o modo do resgate só com quem ligou e quando;
+  - `institution_access_tickets`: hash do código, a escola e a turma do papel, geração (única por
+    aluno), um aberto por aluno (único parcial), até 5 nascimentos errados (o 5º trava), 30 dias, o
+    resgate só com quem, quando, o perfil e o modo;
+  - `institution_devices` e `institution_device_codes`: o tablet com o hash do token (desligado apaga
+    o hash), o nome e o lugar, a última entrada e a turma; o código de 10 minutos de uso único;
+  - `institution_badges`: hashes do código e do QR, o apelido, a turma e a escola do papel, um em uso
+    por aluno (único parcial), válido até o fim do último dia do ano letivo;
+  - `institution_school_sessions`: uma aberta por tablet (único parcial), parada até 10 minutos e no
+    máximo 4 horas, o motivo do fim.
+  - Os CHECKs são escritos à prova de NULL (`is not null and`), porque NULL passa num CHECK.
+- **Migration do Members** `0260_e5_tentativa_da_escola` (gerada): `activity_attempts.family_id` e
+  `creator_account_id` nulos só na origem `institution_assignment` (CHECK
+  `activity_attempts_owner_check`).
+- **O perfil provisório** (`POST /auth/internal/school/profiles`): o serviço das escolas pede quando a
+  matrícula fica ativa, com o cadastro como chave. Repetir devolve o mesmo perfil. O nome ou o
+  nascimento corrigidos pela secretaria corrigem o provisório enquanto ele não tem família. O
+  provisório nasce sem conta, pronto, com público e fala desligados. Nenhum leitor de perfil da
+  família o enxerga (`ownedProfilePredicate`).
+- **O bilhete:**
+  - a escola emite por turma (até 40). Cada bilhete troca o anterior do aluno. Quem já fez o primeiro
+    acesso volta "já feito", sem código. O bilhete leva o nome e o nascimento de agora do cadastro;
+  - conferir (`POST /auth/school/tickets/check`): código e nascimento. Só então aparecem o nome, a
+    turma e a escola;
+  - resgatar (`POST /auth/school/tickets/redeem`): a família liga o perfil que já tem (precisa
+    organizar as atividades dele; a matrícula passa para ele, o provisório é arquivado, sem somar, o
+    crachá passa junto e a sessão aberta do provisório acaba) ou assume o provisório (vira perfil da
+    conta, com a admissão Kids de sempre). Tudo numa transação. Repetir pelo mesmo adulto devolve o
+    mesmo; outro adulto recebe "já usado";
+  - só a sessão regular do Família resgata, com login de até 15 minutos. A sessão adulta do Kids e a
+    do Escola não.
+- **O tablet:** quem trabalha na escola gera o código (10 minutos, uso único; outro código cancela o
+  anterior da mesma pessoa). O tablet troca o código pelo token do aparelho (guardado pelo app). A
+  gestão e a coordenação veem a lista (pronto, sem uso, desligado) e desligam o tablet perdido. O
+  próprio tablet também se desliga.
+- **O crachá e a sessão:**
+  - a escola imprime por turma; cada crachá troca o anterior e o antigo para na hora;
+  - no tablet, o "É você?" (`POST /auth/school/badge`) mostra o apelido, a turma e a escola. "Sou eu"
+    (`POST /auth/school/enter`) abre a sessão: um aluno por tablet e um tablet por aluno;
+  - o token é da claim `school`, sem conta, com o perfil no `sub` e 10 minutos de prazo. O tablet
+    renova com o token do aparelho (`/auth/school/session/renew`) enquanto há atividade, até 4 horas;
+    sair (`/auth/school/session/exit`) encerra. Parado 10 minutos, a sessão vence no servidor também;
+  - a borda confere a sessão no Auth a cada pedido: aberta, no prazo, o tablet da claim ativo e da
+    escola, o crachá em uso, o perfil de agora do aluno e ativo. Encerrar a matrícula, reimprimir o
+    crachá, desligar o tablet e ligar o perfil da família derrubam a sessão na hora;
+  - até 10 crachás errados a cada 10 minutos em cada tablet (não por IP). Só a falha conta.
+- **A borda** (`kidsMayAccess`): a sessão do crachá só alcança as quatro rotas do aluno no serviço das
+  escolas (`/institutions/school-student/activities`, `…/:id/open`, `…/:id/thread` e
+  `…/:id/messages`). A escola vem da claim (`x-auth-kids-institution-id`), nunca da URL.
+- **O serviço das escolas:**
+  - ativar pede o perfil ao Auth e grava o `profile_id`; encerrar pede o fim do bilhete, do crachá e
+    da sessão;
+  - espaço: `POST …/school/classes/:classId/tickets` e `/badges`, `GET …/school/devices`,
+    `POST …/school/devices/codes` e `POST …/school/devices/:deviceId/revoke`;
+  - aluno: as costuras do E4 (`studentActivities`, `studentOpen`, `studentThread` e `studentSend`)
+    ganham rota. Quando o perfil da sessão ainda não está na matrícula, o serviço pergunta ao Auth e
+    corrige a matrícula, uma vez por pedido.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `kids-session` (9) e `institution-school-access` (7);
+  - Auth: `tests/unit/school-access` (11), `token-issuer` (8), `route-param-names` (2),
+    `migration-safety` (3), `purge-expired` (2), `study-access-policy` (4), `session-app` (6),
+    `guardian-session-carrier` (7), `profile-cohort` (4), `profile-adult-notice` (18),
+    `institution-links` (13) e `tests/integration/http-server` (151);
+  - Auth no Postgres local, cada arquivo num banco novo: `tests/db/school-access` (13 de 13: o CHECK
+    da conta, a idempotência com corridas, a correção do cadastro, a reemissão, a trava do bilhete, as
+    tentativas, os dois resgates, o resgate ao mesmo tempo, o tablet, o crachá, a sessão em cada fim
+    e a borda HTTP das internas), `tests/db/study-access` (28) e `tests/db/repositories` (14);
+  - Members: `tests/unit/migrations-journal` (3) e `tests/db/school-content` num banco novo (4 de 4,
+    com o CHECK da tentativa da escola);
+  - member-shell: `kids-study-bff` (24, a sessão do crachá não vira sessão nos apps);
+  - institutions: `institution-school-access.service` (9), `school-student-routes` (3),
+    `gateway-client` (19), `institution-school-students.service` (16),
+    `institution-school-activities.service` (18), `students-routes` (5), `activities-routes` (3),
+    `school-routes` (6), `env` (11) e `tests/db/isolation` num banco novo (61 de 61: o perfil entra só
+    na matrícula aberta da escola certa);
+  - gateway: `school-session` (7: a política caminho por caminho, a introspecção, o resolvedor, os
+    cabeçalhos, os moldes e as colisões), `institutions-config` (40), `route-registry` (41),
+    `kids-access-policy` (24), `kids-access-consertos` (8), `kids-jwt` (3), `claims-user-resolver`
+    (14), `edge-auth-headers` (24), `institution-links-header` (5) e `session-app-header` (4);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - nenhuma tela neste lote (K1, K6, G10, G11 e F1 a F3 são das etapas A, K e F);
+  - a aula da Jornada (Members) e o mural da escola (Hub) não abrem para a sessão do crachá: a borda
+    só deixa as quatro rotas do aluno. Os dois serviços aprendem a sessão da escola no E6, com a fonte
+    `institution_contract`;
+  - ligar o perfil da família corrige a matrícula quando o aluno entra no tablet com ele (ou quando a
+    escola ativa de novo). Até lá, o resultado da turma (P7) e a leitura da família ainda leem o
+    provisório. O Família pode chamar a correção no F1 a F3;
+  - assumir o provisório faz dele um perfil legado da conta (custódia NULL, a conta como dona), como
+    os perfis de hoje. A família canônica da fase 1 segue com a coordenação;
+  - o fim do ano letivo não revoga os crachás no Auth: eles vencem no fim do último dia do ano.
+    Encerrar a matrícula revoga na hora quando o Auth responde; senão fica no log, e as rotas do aluno
+    já recusam a matrícula encerrada;
+  - a exclusão física de uma conta que assumiu um perfil da escola é recusada pelo banco (FKs
+    `restrict`); fica para a remoção adulta;
+  - a borda tem teto alto por IP nas rotas do tablet (600 por minuto), porque a sala inteira usa a
+    mesma internet. O limite que vale é o do Auth, por tablet;
+  - o Members, o Hub, o Helpdesk e o Arquipélago não conhecem o contexto `school`; a borda não deixa a
+    sessão chegar a eles. O member-shell recusa a sessão do crachá até o K1;
+  - ninguém grava ainda a tentativa da escola sem conta no Members (o player da escola é do E6 e do K);
+  - `profiles.account_user_id` passou a aceitar NULL: o `typecheck` dos pacotes e as suítes inteiras
+    não rodaram aqui. Ficam com o CI;
+  - assumir o provisório não consulta o teto do plano. Se o plano da família já está cheio quando ela
+    assume, o modelo antigo do Members dá a esse filho o acesso pago do Kids da conta, porque o teto
+    vale só na criação de perfis. Fecha com a alocação por perfil (a fonte `institution_contract` do
+    E6, ou a reserva de acesso da coordenação);
+  - a vaga da tentativa é reservada antes de conferir. Mais de 10 tablets preparados no mesmo
+    instante, do mesmo IP, podem receber 429 num código certo enquanto as vagas não voltam.
+- **Revisão** (05/12/2026, por cima da E5c):
+  - tentativas ao mesmo tempo: a vaga da tentativa é reservada no banco antes de conferir o código
+    (`INSERT ... ON CONFLICT DO UPDATE ... RETURNING`, contar e ler numa instrução só). Só o código
+    errado gasta a vaga; o acerto e o que não é código errado a devolvem na mesma janela. Vale para o
+    crachá por tablet, o bilhete por adulto e o código do tablet por IP. Os 5 nascimentos errados
+    já contavam na linha travada do bilhete; agora há prova com 12 adultos ao mesmo tempo;
+  - assumir o provisório não consulta o teto do plano: a família que só tem a escola (F7, teto 0)
+    assume. Depois de assumido, o perfil que veio da escola conta no teto da família como qualquer
+    outro filho da conta, com a matrícula em curso ou não. Não contar abriria mais acesso pago: a
+    família assumiria o aluno e ainda criaria perfis próprios até o teto. A admissão desse perfil só
+    prepara a Jornada no Members (`profile_admissions`): não abre reserva nem alocação da vaga da
+    família;
+  - `gatewayKidsContextFromHeaders` (core) lê `school` como contexto Kids (com a escola da claim).
+    Nas rotas de perfil do Auth a sessão do crachá é recusada (`KIDS_CONTEXT_FORBIDDEN`): listar,
+    criar, editar, arquivar, entrar e sair do perfil. Os outros leitores do cabeçalho (Members, Hub,
+    Helpdesk, Arquipélago e o serviço das escolas) comparam com `student` ou `parent` e já recusavam
+    qualquer outro valor;
+  - o prazo de 2 segundos da guarda vale só em ligar o perfil da família e segue o relógio do
+    serviço, também no fim do SQL;
+  - fim da matrícula: o vínculo guarda `ended_at` (migration gerada `0056_e5_revisao_fim_da_matricula`).
+    O provisório ainda sem família é arquivado. Ativar de novo a mesma matrícula (ou imprimir para
+    ela) devolve o mesmo perfil, sem duplicar. Na purga do Auth, 90 dias depois do fim, o provisório
+    que ficou sem conta perde o nome e o nascimento, e os bilhetes, os crachás e as sessões daquele
+    aluno saem. O perfil e o vínculo ficam, porque o serviço das escolas guarda o `profile_id` nas
+    matrículas. Quem volta depois disso recebe o mesmo perfil com o cadastro de agora;
+  - o tablet vencido aparece como `vencido`, "Precisa preparar de novo", e não como pronto;
+  - imprimir os escolhidos lê as matrículas pelo id (a turma e a situação ativa conferidas no banco),
+    e não mais da primeira página da lista por nome. O aluno do fim do alfabeto de uma turma grande
+    também imprime;
+  - na impressão, os perfis que faltavam vão ao Auth 5 de cada vez. Um perfil que não veio, ou mais
+    de 15 segundos nessa busca, param tudo antes de emitir qualquer código (502);
+  - as rotas do aluno só perguntam ao Auth quando a matrícula do perfil não é achada (o 404 do
+    serviço). A lista vazia de quem está matriculado não custa mais nenhuma consulta;
+  - provas locais (um arquivo por vez, cada banco novo): Auth `tests/db/school-access` (23),
+    `tests/db/repositories` (14), `tests/db/profile-admission.repository` (20),
+    `tests/unit/school-access` (14), `purge-expired` (3), `migration-safety` (3),
+    `migration-archive` (1) e `tests/integration/http-server` (151); core
+    `guardian-session-carrier` (9) e `institution-school-access` (7); institutions
+    `institution-school-access.service` (12), `school-student-routes` (4),
+    `institution-school-activities.service` (18), `institution-school-students.service` (16) e
+    `tests/db/isolation` (61). Cada teste novo falhou antes da correção (a correção desfeita na
+    hora, e depois refeita). O `typecheck` e as suítes inteiras ficam com o CI. Os dois limites
+    novos estão na lista de limites acima.
+
+### E6. Vagas, licenças e regras no Members, no serviço das escolas e no member-shell (commit local)
+
+O contrato da escola vira fonte de acesso no Members. Cada aluno com matrícula ativa ocupa uma vaga.
+A professora ganha a Jornada do professor. O Zappy segue a regra do ano escolar. A aula ganha as
+referências da BNCC, e a família decide o "Feita antes". Nenhuma tela do Escola entra neste lote (as
+telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC.
+
+- **Vagas (Members).** O contrato em vigor é a fonte `institution_contract` com o id do contrato,
+  beneficiária a escola e capacidade igual às vagas, com a Jornada no público Kids
+  (`{kind:'journey', audience:'kids'}`). A Biblioteca Escolar mora numa fonte irmã (id derivado do
+  contrato), com a concessão da biblioteca `biblioteca-escolar` no catálogo das instituições. As duas
+  passam pela mesma porta da compra e da bolsa (`applyAccessSourceInTransaction`), com a fonte
+  travada.
+  - A vigência vai do começo do primeiro dia ao fim do último dia de São Paulo.
+  - Repetir o mesmo contrato não abre revisão nova. Mudar as vagas, o fim ou a biblioteca abre uma.
+  - A capacidade nunca fica abaixo das vagas já alocadas (o serviço das escolas já recusa baixar as
+    vagas abaixo das matrículas).
+  - O contrato encerrado revoga as duas fontes e encerra as vagas na mesma transação (causa
+    `commercial_end`). Encerrado não volta.
+  - A biblioteca tirada do contrato não revoga a fonte (fonte revogada não volta): as vagas dela saem
+    pela conciliação das vagas.
+- **A vaga de cada aluno** é uma alocação do perfil na fonte (`profile_allocations`). O pedido é o
+  estado desejado: quem tem vaga agora (com a Biblioteca só nas turmas cobertas) e quem perdeu. Quem
+  perdeu sai primeiro, então a troca do provisório pelo perfil da família cabe na mesma capacidade.
+  Repetir não aloca de novo.
+- **Rotas internas do Members** (só o consumidor HMAC `institutions`, token interno; senão 403):
+  `PUT /members/internal/school-access/contracts/:contractId`, `PUT …/seats` (até 200 vagas e 200
+  solturas) e `PUT …/staff`. O fio e as réguas moram no Core (`school-licenses.ts`).
+- **O serviço das escolas espelha** (`SchoolLicenseSyncService`), sempre depois de gravar e fora das
+  transações. Nunca lança: o Members fora fica no log `institutions.school_license.*_failed`.
+  - Ativar, mudar e dar o aviso, encerrar o contrato e trocar as bibliotecas mandam o contrato e,
+    em vigor, todas as vagas de novo.
+  - Ativar, encerrar e mudar de turma mandam as vagas daquele aluno.
+  - Ligar o perfil da família (o resgate do bilhete corrigido na matrícula) lê as vagas antes e
+    depois: o provisório solta e o perfil da família ocupa. Vale também para o perfil que o Auth
+    devolve na ativação.
+  - Fechar o ano letivo solta as vagas dos alunos das turmas dele.
+  - O convite aceito abre a Jornada do professor; sair da escola (sem outro convite aceito nela)
+    fecha.
+- **Jornada do professor.** Fonte `institution_link` por pessoa e escola (id derivado), beneficiária
+  a escola, capacidade 1, com a Jornada no público adulto (`{kind:'journey', audience:'adult'}`).
+  Nenhuma conta adulta entra em `profile_allocations`: a leitura é pelo id da fonte. Sair fecha a
+  concessão numa revisão nova (sem revogar), e a volta abre outra.
+  - O `CheckAccessService` aceita a licença só no app Escola, com o vínculo de equipe atestado
+    (`resolveCourseSession` leva as escolas do vínculo em `schoolStaffInstitutionIds`). O progresso
+    é o da conta adulta, o mesmo do Família. No Família a licença da escola não vale.
+- **A aula da Jornada no tablet da escola** (sessão do crachá, perfil sem conta):
+  - `GET /members/school-student/lessons/:lessonId`, `PUT …/position` e `POST …/complete`. Só curso
+    da Jornada compartilhada (Kids, das crianças, gravado) e só com a vaga da escola da sessão
+    (`SchoolSeatAccess`: as concessões do perfil filtradas para a escola, pela régua
+    `licenseCoverage` de sempre).
+  - O contexto `school` é aceito só aqui (`resolveSchoolStudent`). Os outros leitores do Members
+    continuam recusando a sessão do crachá.
+  - Grava só a posição do vídeo e a conclusão (`learner_profile`), sem XP nem conquistas. A aula
+    que pede o que só a conta guarda (quiz, Estúdio, Pinta, Molda, certificado, "em breve" ou parte
+    com critério de conclusão) abre para ler, mas a conclusão é recusada com 409
+    `SCHOOL_LESSON_GATED` (`school.completionAvailable: false` na leitura).
+- **Borda.** A política do Kids abre para a sessão do crachá exatamente as três rotas da aula, cada
+  uma com o seu método. A criança da família e o responsável não alcançam `/members/school-student`.
+  As rotas novas moram em `api-gateway/src/infrastructure/config/school-licenses-routes.ts`; as
+  internas entram na lista do consumidor `institutions`.
+- **Zappy pela regra da escola.** Vale para a criança com vaga numa escola, em qualquer aparelho:
+  até o 5º ano, desligado; do 6º ao 9º, só com a aula em sala aberta e a janela ligada; no médio,
+  pela regra da turma.
+  - O Members pergunta ao serviço das escolas (`POST /institutions/internal/class-sessions/status`,
+    HMAC do consumidor `members`) e guarda a resposta 15 s no processo. Sem conseguir ler, desligado
+    (`indisponivel`).
+  - A gamificação do Kids leva `schoolControls` junto de `parentControls`. O member-shell fecha o
+    Zappy do Estúdio e o que pede `ai` por `aiChatAllowed` (pais E escola).
+  - O servidor confere de novo: `ParentControlsService.aiChatRefusal` (Zappy, Pensa e IA do Estúdio)
+    recusa primeiro pelos pais e depois pela escola, com a frase de quem desligou. Os pais só
+    desligam; ninguém liga além da regra da escola.
+- **BNCC.** Tabela `lesson_curriculum_refs` (aula, código, texto, ordem), até 20 por aula, com o
+  código e o texto conferidos em CHECK e no Core (`@sistemazero/core/learning/curriculum-refs`).
+  - Admin: `GET` e `PUT /members/admin/lessons/:id/curriculum-refs` (gravar troca a lista inteira; a
+    escrita é só da administração, com trilha na borda).
+  - O editor de aula do Admin ganha "Referências da BNCC" no painel Dados.
+- **"Feita antes".** Chave nova dos pais `shareJourneyCompletionsWithSchool`, desligada por padrão.
+  - O pedido das evidências ganha `assignedSince` (quando cada aluno recebeu a atividade).
+  - Sem a família deixar, o Members tira da resposta o que o aluno fez antes de receber.
+  - Com a família deixando, a conclusão de antes aparece na escola como "Feita antes"
+    (`feita_antes`).
+- **Migration do Members** `0261_e6_bncc_e_feita_antes` (gerada): a tabela `lesson_curriculum_refs` e
+  a coluna `parent_controls.share_journey_completions_with_school` (padrão `false`). As fontes e as
+  alocações usam as tabelas da P1-03 (nenhuma tabela nova de acesso).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - Members no Postgres local, banco novo: `tests/db/school-access.test.ts` (9 de 9: as duas
+    fontes, repetir sem revisão, a Biblioteca só nas turmas cobertas, a troca do provisório na mesma
+    capacidade, a vaga cheia, a aula no tablet pela vaga, a Jornada do professor que fecha e reabre,
+    o contrato encerrado, o CHECK da capacidade, a BNCC e o "Feita antes");
+  - Members: `tests/unit/school-e6.test.ts` (13), `tests/integration/lesson-evidence.test.ts` (16),
+    `parent-controls` (8 e 13), `studio-ai-usage-parent-controls` (3),
+    `shared-journey-adult-access` (5), `migrations-journal` (3) e `lesson-evidence-build` (12);
+  - Core: `institution-school-licenses` (7), `curriculum-refs` (2), `parent-controls` (5),
+    `institution-school-activities` (6) e `lesson-sets` (31);
+  - institutions: `school-license-sync.service` (6), `gateway-client` (20) e os serviços tocados
+    (pessoas 29, acesso 12, atividades 18, Admin 15, alunos 16, escola 12);
+  - gateway: `school-licenses-routes` (6), `school-session` (7), `kids-access-policy` (24),
+    `institutions-config` (40), `route-registry` (41), `config` (64), `assurance-config` (2) e
+    `kids-access-consertos` (8);
+  - member-shell: `parent-ai-chat-gates` (4), `studio-zappy` (90), `kids-study-bff` (24) e
+    `parent-child-controls-route` (6); Kids: `journey-canonical-ui` (15); Admin:
+    `lesson-curriculum-refs` (2);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - **Autorização vigente preservada.** Em casa, a criança da família continua decidida pela V1 (e
+    a comparação em sombra passa a ver a vaga da escola como "só a licença nova libera", o esperado
+    até o corte comercial). Só a sessão do crachá, que a V1 não atende (não tem conta), usa a vaga.
+  - **A aula no tablet sem conta é parcial.** As partes, os quizzes, as entregas, a navegação e o
+    vínculo do sujeito guardam a conta criadora (`account_id`, `creator_account_snapshot_id`), que o
+    perfil provisório não tem. No tablet só a posição e a conclusão das aulas sem trava são gravadas.
+    Atualização de 05/12: o modelo foi decidido — o mesmo perfil, com proveniência institucional
+    real e sem conta fictícia. O esquema e as fronteiras estão preparados; faltam arquivos,
+    admissão e player completos antes de retirar a contenção. Ver a passagem de trabalho acima.
+  - **A tentativa da biblioteca sem conta** (`activity_attempts` com família e conta nulas, Members
+    0260) ainda não tem gravador: falta a rota interna do serviço das escolas que confirma quem
+    recebeu a atividade (matrícula, `recipientId` e a revisão presa) e a variante padrão da revisão.
+    Fica para o K, com a licença `libraryLicenseId` = a concessão da fonte da Biblioteca Escolar.
+  - **"Chamar a professora".** O `HelpRequestService` recusa a origem `institution_assignment` (a
+    tarefa institucional era F2), e `help_requests.account_id` e a entrega nos recados da equipe
+    (`teacher_threads`) exigem conta e a sessão de estudo do Auth. Não existe ainda uma caixa da
+    escola no Members. Hoje o caminho que chega à professora é o recado da atividade no serviço das
+    escolas (`/institutions/school-student/activities/:id/messages`, aberto ao crachá no E5, lido no
+    P8). Abrir o pedido de ajuda pede a coluna da conta opcional nessa origem e a leitura pela escola.
+  - **Mural da escola.** O mural de instituição do Hub está contido desde 03/12 (coordenação:
+    `wallAccess` responde 503 sem a autoridade institucional atual). Reabrir com a aprovação pela
+    professora pede essa autoridade (o vínculo conferido no Auth a cada pedido). Helena autorizou
+    a implementação em 05/12; falta a fonte atual por turma e a aprovação vinculada à revisão/hash.
+    A sessão do crachá ainda não publica jogo; o fluxo de projetos sem conta está em preparação.
+    A borda continua fechando o Hub para o crachá.
+  - **A regra do Zappy vem da turma, não do claim `inst`.** O crachá não leva `inst`, e os alunos do
+    E3 e do E5 não têm vínculo de aluno no Auth. O ano e a regra vêm do serviço das escolas pela
+    vaga do perfil.
+  - **As solturas perdidas.** Com o Members fora no momento, a soltura de uma vaga fica no log e não
+    é refeita pela conciliação (que só ocupa). O efeito é pequeno: a vaga sobrando não abre nada em
+    casa (a V1 decide), a sessão do crachá exige a matrícula ativa no Auth e a regra do Zappy ignora
+    a escola onde o perfil não está numa turma. Nenhum ciclo periódico concilia ainda.
+  - **O limite do E5** (o plano da família já cheio quando ela assume o provisório) continua. A
+    vaga da escola facilita fechar: com a fonte por perfil, a decisão positiva pode exigir a vaga
+    da família ou a da escola, sem cair no acesso pago da conta. A troca da V1 continua com a
+    coordenação.
+  - A Jornada do professor vale para toda a equipe da escola (gestão, coordenação e professor). A
+    listagem dos cursos no app Escola (A3) ainda não lê a licença: o acesso já abre pela aula (desde a
+    A4, o curso e a aula abrem no próprio Escola).
+  - O pedido das vagas manda até 200 vagas e 200 solturas por chamada; a escola com mais vai em
+    várias chamadas.
+  - O `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão** (05/12/2026, por cima da E6c):
+  - a regra do Zappy só lê como "sem regra" o 404 com o código do Core `SCHOOL_PROFILE_NOT_IN_CLASS`
+    (o perfil sem matrícula ativa na escola, que o serviço das escolas agora responde). Qualquer
+    outro 404, como o da borda sem as rotas do serviço das escolas, é regra indisponível: o Zappy
+    fica desligado;
+  - a Jornada do professor só existe com um contrato ativo ou em aviso. O aceite sem contrato em
+    vigor não abre. O contrato que entra em vigor abre a equipe de agora (os convites aceitos), e o
+    que acaba sem outro em vigor fecha a equipe inteira numa revisão nova (sem revogar, então reabre
+    com um contrato novo). No Members, `applyStaff` não abre sem contrato em vigor (o pedido de abrir
+    fecha), e a leitura do acesso confere o contrato em vigor agora;
+  - "Feita antes" com a aula refeita: a conclusão continua única, e a passada nova fica em
+    `lesson_completions.last_completed_at` (migration gerada `0262_e6_revisao_ultima_conclusao`,
+    coluna nula). Casa, certificado e tablet usam o mesmo gravador (`recordLessonCompletion`). Só a
+    primeira conclusão devolve verdadeiro, então XP, conquistas e certificado não se repetem, e
+    `completed_at` não muda. Sem a família deixar, a conclusão de antes conta só com uma passada
+    depois de receber, e a escola vê a data dessa passada;
+  - o Pensa do Kids usa `aiChatAllowed` (pais e escola). Com a escola desligando, o recado é
+    "Combinado da escola" com a frase de `SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro, com o
+    recado de sempre. Nenhuma outra porta de IA do Kids, do Família ou do member-shell lia só a
+    chave dos pais;
+  - a retirada da equipe fecha a licença antes de sincronizar com o Auth, lendo os convites direto
+    no repositório. A repetição de uma retirada já gravada fecha de novo (no Members, repetir não
+    muda nada);
+  - antes da conversão da J5, a licença do professor abre só o curso com cópia provada, com a trava
+    e o currículo da cópia (a régua do adulto). Depois da conversão, o canônico;
+  - o `assignedSince` fica no máximo no corte (`until`). O `created_at` vem do relógio do banco, e um
+    instante depois do corte fazia o Members recusar o pedido inteiro;
+  - a regra do Zappy em casa vale só com a vaga na vigência: `seatInstitutions` lê a concessão da
+    revisão de agora, ativa, entre o começo e o fim do contrato;
+  - a fonte do professor normaliza os ids em minúsculas (`schoolStaffSource`): a leitura com o id em
+    maiúsculas acha a mesma fonte da escrita;
+  - o consumo de IA recusado pela escola responde `scope: 'school'` com a frase (`aiChatBlock`). O
+    member-shell devolve o escopo e a frase, e `aiQuotaMessage('school', frase)` diz que foi a
+    escola;
+  - limites da revisão: em casa, a aula já concluída não confere de novo os requisitos (a regra de
+    antes), então a passada nova é a própria conclusão. As conclusões de antes da 0262 não têm a
+    passada guardada até a próxima. O contrato que começa no futuro já abre a licença no aceite, e a
+    leitura só deixa entrar quando ele começa. Cada mudança de contrato manda a equipe inteira de
+    novo (uma chamada por pessoa);
+  - provas locais (um arquivo por vez, cada banco novo): Members `tests/db/school-access` (14),
+    `tests/unit/school-e6` (17), `tests/integration/lesson-evidence` (16),
+    `tests/integration/parent-controls` (14), `parent-controls.service` (8),
+    `studio-ai-usage-parent-controls` (3), `lesson-evidence-build` (12),
+    `shared-journey-adult-access` (5), `migrations-journal` (3) e `ai-usage` (12); core
+    `institution-school-licenses` (8); institutions `institution-school-activities.service` (19),
+    `activities-routes` (3), `institution-people.service` (30), `school-license-sync.service` (8) e
+    o caso do convite aceito de `tests/db/isolation`; member-shell `parent-ai-chat-gates` (5),
+    `ai-quota` (4) e `ai-credits` (5); Kids `kids-pensa-ai-off` (2), `pensa-page-support` (4 no
+    processo próprio), `copy-sem-ia` (3), `copy-sem-travessao` (3) e `copy-vocabulario` (7); Biome
+    nos arquivos mexidos. Cada teste novo falhou antes da correção. O `typecheck` e as suítes
+    inteiras ficam com o CI.
+
+### G. Admin: a parte das escolas (commit local)
+
+A equipe do Sistema Zero cuida das escolas pelo Admin. Ela cria a escola com a unidade, faz o
+contrato, marca a Biblioteca Escolar, registra as cobranças, prepara a implantação, convida a gestão
+e encerra. É a "equipe do Sistema Zero" do G1, do G2 e do G5 do canvas. Nenhuma tela do app Escola
+entra neste lote.
+
+- **Menu.** Item "Escolas" em Pessoas (`/admin/escolas`, ícone `School`), com os papéis da equipe do
+  core (`TEAM_ROLES`). A equipe lê; só Admin e Superadmin mudam (a borda confere com
+  `TEAM_ADMIN_ROLES`). O professor do Admin não vê o item nem abre a tela.
+- **Lista.** Nome, unidade, situação, contrato, vagas em uso das contratadas e cobranças em aberto,
+  com as vencidas. São 20 escolas por página. O BFF faz um pedido só por página: a lista do serviço
+  (`kind=escola`) já traz o resumo de cada escola (`school`). A linha sem resumo aparece "Não
+  carregou", sem número inventado.
+- **Nova escola.** Nome, unidade e CNPJ. O BFF cria sempre `escola` com a grade e grava a unidade
+  pelo `PATCH` de sempre. Se a escola nasce e a unidade não entra (recusada, ou o `PATCH` cai na rede
+  ou no tempo), a resposta é 201 com o recado, e a tela avisa e abre a escola.
+- **Página da escola.** Os números do G3 e do G5 (vagas em uso, preço do mês, cobranças em aberto,
+  passos feitos), mudar o nome e a unidade, e seis abas:
+  - **Contrato:** o contrato que vale (em vigor, o rascunho ou o último encerrado). Mostra o plano,
+    as vagas usadas e contratadas, os professores, a vigência, o aviso de 90 dias, a implantação, o
+    CNPJ, as faixas congeladas e o preço do mês faixa por faixa. O rascunho novo mostra o preço com
+    `schoolMonthlyPrice` enquanto se digita (mínimo de 20 vagas, até 4 professores). Dá para mudar,
+    ativar e descartar o rascunho. Em vigor, mudam as vagas, os professores e o fim; em aviso, só as
+    vagas e os professores. Uma frase diz o efeito do E6 em cada situação.
+  - **Bibliotecas:** a Biblioteca Escolar contratada ou não, as turmas cobertas e quantos alunos ela
+    alcança ("44 alunos do 5º A e do 5º B"). Todas as turmas ou as escolhidas, por ano letivo.
+  - **Cobranças:** a mensalidade (o valor das faixas e das vagas do contrato, mostrado antes de
+    registrar) ou a implantação, o texto do Pix, o PDF da nota, marcar como paga e cancelar. A nota
+    sobe pelo upload privado do Admin (`/api/media/files/presign`), e o serviço guarda a chave sem o
+    `r2priv:`. Só PDF: a tela recusa outro tipo, e o BFF e o serviço recusam a chave que não termina
+    em `.pdf` (`schoolInvoiceKeyRefusal` do core). A situação vai sempre em texto ("Em aberto, vence em 10/02/2030", "Vencida em
+    10/03/2030", "Paga em 09/02/2030").
+  - **Implantação:** passos e encontros com a explicação e a data, marcar feito, desmarcar e apagar.
+    A hora digitada é de Brasília e vai com `-03:00`.
+  - **Gestão:** convidar a gestão por e-mail (o papel é sempre `gestao`), reenviar, cancelar o
+    convite e retirar. A lista mostra todas as pessoas da escola, cada uma com a situação em texto.
+  - **Encerramento:** dar o aviso (com a prévia do fim pela régua do core), encerrar o contrato e
+    trocar a situação da escola.
+- **Serviço das escolas (só leitura nova).** O bloco da escola do Admin
+  (`GET /institutions/admin/institutions/:id/school`) ganha `classes`: as turmas com o ano letivo e
+  os alunos (matrículas abertas), do ano mais novo para o mais antigo e por nome. Sem elas, a equipe
+  não tinha como escolher as turmas da Biblioteca Escolar. A leitura é da porta da equipe
+  (`classSummaries`), sem rota nova e sem mudança na borda. Core: `SchoolAdminClassView`. Na
+  revisão, a lista da equipe (`GET /institutions/admin/institutions`) ganhou `school` em cada escola
+  (`SchoolAdminListItemView` e `SchoolAdminSummaryView` do core): a situação do contrato, as vagas
+  em uso das contratadas e as cobranças em aberto e vencidas. São três leituras de conjunto pela
+  porta da equipe (`SchoolStaffRepository.summaries`), nunca uma por escola. A clínica e a parceira
+  antigas vêm com `school: null`.
+- **BFF.** `packages/admin/src/server/schools.ts` e 18 rotas finas em `src/app/api/admin/schools/**`:
+  - `GET` e `POST /api/admin/schools` (`?page=`); `GET` e `PATCH /api/admin/schools/:id` (o
+    cadastro e o bloco da escola juntos; nome, unidade e situação);
+  - `GET …/people`, `POST …/invitations`, `POST …/invitations/:invitationId/resend` e `/revoke`;
+  - `POST …/contracts`, `PATCH` e `DELETE …/contracts/:contractId`, `POST …/activate`, `/notice` e
+    `/end`, `PUT …/modules`, `POST …/charges` e `POST …/steps`;
+  - `PATCH …/charges/:chargeId`, `POST …/paid` e `/cancel`; `PATCH` e `DELETE …/steps/:stepId`.
+  - Cada rota remonta o corpo só com os campos da regra. O id fora do formato para no BFF com 404,
+    sem ir ao gateway. As rotas da equipe já estavam todas na borda desde o E2 (`institutions-routes.ts`).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - Admin: `tests/schools-bff.test.ts` (20), `tests/schools-ui.test.tsx` (16: a lista, a nova
+    escola, o rascunho com o preço do mês, o contrato em vigor e a biblioteca, a cobrança do mês, a
+    cobrança recusada no rascunho, o convite da gestão com o Reenviar, a situação de cada pessoa e os
+    oito casos da revisão) e `tests/nav.test.ts` (21);
+  - institutions: `institution-school-admin.service` (17), `tests/integration/school-routes` (7) e
+    `tests/db/isolation.test.ts` (61, num banco novo e descartável);
+  - core: `tests/institution-school.test.ts` (7);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - os quatro estados do pedido (convidado, aceito, ativo e revogado) usam os cinco do serviço, com o
+    rótulo do core e a data: "Convite enviado" e "Convite vencido" (convidado), "Ativa, aceitou em…"
+    (aceito e ativo são o mesmo estado no serviço), "Retirada" e "Convite cancelado" (revogado);
+  - o Admin convida só a gestão. A coordenação e os professores são convidados pela gestão no app
+    Escola (A2); até lá, a lista do Admin mostra quem já existe e permite reenviar, cancelar e retirar;
+  - o valor da Biblioteca Escolar não tem campo no contrato, e a cobrança do mês leva só as vagas;
+  - as faixas negociadas existem no serviço, mas o formulário do Admin usa as faixas do dia;
+  - a nota fiscal é só PDF (a lista do upload privado não aceita XML). O Admin guarda a chave, mas
+    ainda não baixa o arquivo; o link de baixar é do app Escola (A);
+  - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) continuam sem campo;
+  - a lista custa um pedido à borda por página. O serviço calcula o resumo de todas as escolas da
+    lista (até 500) em três leituras de conjunto, e o BFF corta a página de 20;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão** (05/12/2026), um item por achado:
+  - a lista fazia um pedido por escola e travava a equipe no teto de leituras. Agora o resumo vem na
+    lista do serviço, e a página custa um pedido;
+  - o `PATCH` da unidade que cai na rede ou no tempo dava 500 com a escola já criada. Agora é 201
+    com o recado da unidade;
+  - a nota fiscal só PDF: a tela recusa outro tipo de arquivo, e o BFF e o serviço recusam a chave
+    sem `.pdf`. A chave já gravada não é conferida de novo;
+  - as turmas escondidas (encerradas ou de ano encerrado) saem da escolha da Biblioteca Escolar ao
+    abrir e ao salvar. A conta de "pelo menos uma turma" vale só para as que aparecem;
+  - o Cancelar das bibliotecas não deixa sobra: o formulário abre com o que está salvo;
+  - a leitura que falha depois de uma mudança mostra um aviso na página, com "Carregar de novo";
+  - convidar, cancelar o convite e retirar leem a escola de novo, e as contagens do topo e do
+    Contrato ficam certas. Reenviar não muda as contagens;
+  - trocar de aba escreve `?aba=` no endereço e guarda os outros parâmetros;
+  - para quem só lê, os botões e os formulários das abas ficam apagados, com a faixa "Só leitura".
+
+### A1. App Escola: esqueleto (commit local)
+
+O app da gestão e dos professores nasce vazio de telas, mas inteiro por fora: pacote, marca,
+entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 (professor).
+
+- **Pacote.** `packages/escola` (`@sistemazero/escola`), Next.js 16, porta 3018. É o BFF do
+  member-shell, no molde do Família: `createShell({ cookieBase: 'sz_escola', audience: 'adult',
+  app: 'escola' })`, cookies `sz_escola_*`, proxy `createMemberProxy` e Dockerfile com o build do
+  próprio pacote e o `boot-check` do member-shell. Guia do pacote: `packages/escola/CLAUDE.md`.
+- **Entrada.** O login (senha ou código no e-mail) pede ao Auth a sessão do Escola, como a J4b
+  preparou. Sem vínculo de equipe ativo com uma escola, o Auth recusa com
+  `SCHOOL_STAFF_REQUIRED`, e a tela diz para pedir o convite à gestão.
+- **Portão do app.** O member-shell passou a expor o app da sessão (`SessionUser.app`, pela régua
+  `resolveSessionApp` do core). O app só abre com sessão do Escola e vínculo de equipe com escola
+  na claim `inst`. Sessão de suporte, de perfil ou do Kids não entra. Quem tem sessão e não pode
+  entrar vê o motivo e o Sair.
+- **Menu por função.** Vale o vínculo de maior alcance (gestão, coordenação, professor).
+  - Gestão: Visão da unidade, Turmas, Alunos e famílias, Atividades, Jornada, Formação e o grupo
+    UNIDADE (Equipe, Tablets e crachás, Contrato e vagas, Relatórios).
+  - Coordenação: o mesmo, menos Equipe e Contrato e vagas, como na tabela do canvas.
+  - Professor: Turmas, Atividades, Jornada e Formação.
+  - Ajuda no pé, para todos. A primeira tela é a unidade (gestão e coordenação) ou as turmas
+    (professor). Área de outra função volta para a primeira tela.
+  - Cada área tem uma página com o título real e uma frase do que vem.
+  - O cartão da unidade lê `GET /institutions/space/:id/school` (E2) e some se o serviço não
+    responder.
+- **Marca.** `data-sz-system="escola"` com a paleta azul fixa, a folha
+  `packages/ui/src/styles/system-escola.css` (só papéis, sem cor própria) e o teste dela. A marca e
+  os favicons saem de `bun scripts/marca/gerar-icones.ts escola`. O gerador ganhou o filtro por
+  área.
+- **Registros.**
+  - Scripts da raiz (`dev:escola`, `build:escola`, `start:escola`, `typecheck:escola`,
+    `test:escola`) e `scripts/dev.ts`.
+  - `.railway/staging-services/escola.json`, `.railway/variables.ts` (`escola`, só staging) e
+    `.railway/staging-sources.ts` (origem literal, a do Institutions).
+  - Portão da IaC (revisão): `.railway/staging-gates.mjs`. O `railway.ts` só declara o `escola`
+    com o id em `ESCOLA_SERVICE_ID`. Vazia, o serviço fica fora da IaC e o plano não pede criação.
+  - `scripts/ci/railway-config.mjs` aceita atualizar build e deploy do `escola`, nunca criar.
+  - `ci.yml`: `ESCOLA_SERVICE_ID` vem de `vars.RAILWAY_ESCOLA_SERVICE_ID`. Vazia, o app fica fora
+    da IaC e da onda. Com ela, o app entra na IaC, no mapa, nos caminhos (o pacote e as bibliotecas
+    que o member-shell compila) e na guarda do autodeploy nativo.
+  - README (portas), `CLAUDE.md` da raiz e `docs/ambientes-e-fluxo.md` ("App Escola").
+- **Antes da ativação.** O código pode chegar ao staging sem o serviço e sem a variável. O
+  `escola` fica fora da IaC e da onda, e o deploy do staging segue verde.
+- **Ativar o app no staging (quem coordena o deploy), nesta ordem.** Fazer tudo de uma vez: entre
+  o passo 1 e o passo 8, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
+  1. Criar o serviço `escola` no painel do staging, a partir do repositório, na branch `staging`,
+     sem diretório raiz, na região `us-west2` com 1 réplica.
+  2. Desligar o autodeploy nativo do serviço logo em seguida. A guarda do CI exige `enabled=false`.
+  3. Criar as variáveis do serviço com os valores do `community` do staging: `GATEWAY_URL`,
+     `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET` e `NODE_ENV`. `PORT`
+     fica 3018. Desde a A4, também as da aula, com os valores do `community`: as `R2_*`, as
+     `STUDIO_PRO_RUNTIME_*`, as `STUDIO_PYTHON_*` e `STUDIO_CLASSIC_SHELL_ENABLED`. As
+     `STUDIO_PYTHON_FRAME_ORIGINS` e `STUDIO_PRO_RUNTIME_URL` entram na CSP no `next build`: precisam
+     existir antes do primeiro deploy (passo 9). Revisão da A4: `APP_PUBLIC_URL` com a URL pública do
+     Família (a do `community`, que serve `/validar`), a base do QR do certificado. Não criar
+     `ELEVENLABS_*` nem `STUDIO_EXAMPLES_ORIGIN` (saíram na revisão da A4; criadas no painel e fora da
+     declaração, o plano as mostraria como exclusão).
+  4. Deixar build e deploy iguais a `.railway/staging-services/escola.json`: construtor
+     Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
+     `/api/healthz` e até 3 reinícios.
+  5. Gerar o domínio público, na porta 3018.
+  6. Revisão da A2: criar a variável `ESCOLA_URL` no serviço `institutions` do staging, com esse
+     domínio (`https://…`, sem barra no fim). É o link do e-mail do convite da equipe
+     (`<ESCOLA_URL>/convite/instituicao`). Ela entra na IaC junto com o `escola`, pelo portão
+     (`.railway/staging-gates.mjs`); criada antes da variável de repositório, o plano a mostra como
+     exclusão e a onda para até o passo 8.
+  7. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
+     plano não pode ter mudança do `escola` nem do `institutions`. O CI recusa criar o serviço e o
+     `check-plan` recusa build, deploy e origem do `escola` no apply, como nos outros apps do
+     member-shell. O que sobrar se acerta no painel até o plano ficar sem os dois.
+  8. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  9. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
+- **O que o CI faz depois do passo 8.**
+  - A guarda lê o autodeploy nativo do `escola` (antes da configuração e antes da onda).
+  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`, e o
+    `variables.ts` declara a `ESCOLA_URL` no `institutions`. O gate geral aceitaria atualizar build e
+    deploy do `escola`, mas o `check-plan` recusa: o plano precisa chegar sem mudança do `escola`
+    (passo 7). Mudança futura no `escola.json` pede a mesma onda operacional dos outros apps do
+    member-shell.
+  - A onda publica o `escola` quando mudam o pacote ou as bibliotecas que ele compila.
+- **Se a ordem sair errada, o CI para e diz o passo.**
+  - Serviço criado e variável vazia: "O serviço escola existe no staging, mas
+    RAILWAY_ESCOLA_SERVICE_ID está vazia".
+  - `ESCOLA_URL` criada no institutions e variável vazia: "A variável ESCOLA_URL existe no
+    institutions do staging, mas RAILWAY_ESCOLA_SERVICE_ID está vazia".
+  - Variável preenchida e serviço ausente: "o serviço escola não existe no staging".
+  - Variável preenchida e `ESCOLA_URL` esquecida: o plano não muda (na CLI 5.62.1, o `preserve()`
+    de um nome que o painel não tem é pulado) e o convite segue na `COMMUNITY_URL`. Criar a
+    variável no institutions resolve, sem mudar o repositório.
+  - Variável com valor que não é id: o CI recusa antes da CLI e a guarda falha com
+    `escola-invalido`.
+- **Provas locais** (um arquivo por vez):
+  - escola: `tests/escola-menu.test.ts` (7), `tests/escola-session.test.ts` (6) e
+    `tests/escola-sidebar.test.tsx` (4);
+  - ui: `tests/system-escola.test.ts` (4) e `tests/system-brand.test.ts` (5);
+  - member-shell: `tests/session-app-claim.test.ts` (3);
+  - CI: `scripts/ci/railway-config.test.ts` (39), `staging-native-autodeploy-guard.test.ts` (16),
+    `staging-deploy-backlog.test.ts` (1) e `staging-deploy-workflow.test.ts` (22);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - o `next build`, o `typecheck` e as suítes inteiras não rodaram aqui. Ficam com o CI e com o
+    build do Railway;
+  - o `createShell` monta todas as rotas do member-shell, então o build e o `tsc` do Escola passam
+    pelo mesmo grafo do Família (Estúdio, Pinta, Molda);
+  - quem trabalha em mais de uma escola entra na do vínculo de maior alcance. A troca de escola fica
+    para depois;
+  - o e-mail do código de entrar sai com o contexto adulto do member-shell, sem marca do Escola;
+  - o convite da gestão ainda leva ao endereço do Família (`COMMUNITY_URL` do serviço das escolas).
+    O aceite pelo Escola (G1) é da A2;
+  - o push e o deploy ficam com quem coordena. O push pode vir antes do serviço: a IaC só declara
+    o `escola` com a variável.
+- **Revisão** (correções da revisão de código do A1):
+  1. A IaC segue o portão da onda: `.railway/staging-gates.mjs` só deixa o `railway.ts` declarar o
+     `escola` com o id em `ESCOLA_SERVICE_ID`. O `railway-config.mjs` confere o id, repassa à CLI e
+     para com o passo que falta. Sem a variável, o plano não tem o `escola` e passa. Teste:
+     `scripts/ci/railway-config.test.ts`.
+  2. A guarda do autodeploy segue a IaC: com o `escola` na IaC, o id é obrigatório
+     (`escola-ausente`). Atrás do portão e com a variável vazia, ele fica fora. Teste:
+     `scripts/ci/staging-native-autodeploy-guard.test.ts`.
+  3. O `check-plan` da jornada Kids recusa build, deploy e origem do `escola` no apply, como no
+     Família, no Kids e no Admin. Teste: `scripts/ci/kids-journey-railway.test.ts`.
+  4. O portão do app lê a sessão pela verificação estrita (`verifyAccessTokenLocally`). Access
+     vencido sem renovação mostra "Não foi possível confirmar o seu acesso agora", com Tentar de
+     novo e Sair, sem ir ao login. Teste: `packages/escola/tests/escola-session.test.ts`.
+  5. `PASSWORD_NOT_SET` e o modo senha levam a "Criar ou recuperar senha" (`/senha`), pelas rotas
+     do member-shell que o Família usa (`otp/request` com `password_reset` e `password/reset-otp`).
+     A copy fala com a equipe da escola. Teste: `packages/escola/tests/escola-login.test.tsx`.
+  6. O `boot-check` do member-shell recebe o app em `--app=`. O Família passa o próprio nome (a
+     saída não muda) e o Escola passa `@sistemazero/escola`. Teste:
+     `packages/member-shell/tests/boot-check.test.ts`.
+  7. O link para uma área volta depois do login. O proxy do member-shell ganhou `loginNext` (o
+     Escola liga), as páginas mandam a própria área e o login confere o `next` em
+     `safeEscolaNext`: uma barra só, sem barra invertida nem controle, e só as áreas do Escola.
+     Testes: `packages/escola/tests/escola-next.test.ts`, `escola-login.test.tsx` e
+     `packages/member-shell/tests/proxy-login-next.test.ts`.
+  8. `packages/ui/CLAUDE.md` diz que a Escola tem app e ganhou a seção do `system-escola.css`.
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `railway-config.test.ts` (48), `staging-native-autodeploy-guard.test.ts` (17),
+    `kids-journey-railway.test.ts` (47), `staging-build-paths.test.ts` (14) e
+    `staging-deploy-workflow.test.ts` (22);
+  - escola: `escola-session.test.ts` (10), `escola-next.test.ts` (5), `escola-login.test.tsx` (5),
+    `escola-menu.test.ts` (7) e `escola-sidebar.test.tsx` (4);
+  - member-shell: `boot-check.test.ts` (3), `proxy-login-next.test.ts` (2),
+    `kids-proxy-entrada.test.ts` (9), `proxy-palette.test.ts` (7) e `session-app-claim.test.ts` (3);
+  - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build` e suítes inteiras
+    ficam com o CI.
+
+### A2. App Escola: as telas da gestão (commit local)
+
+As doze telas da gestão do canvas (G1 a G12) entram no `packages/escola`, no lugar das páginas
+provisórias da A1. Cada tela lê o espaço da escola pelo servidor e muda pelo BFF `/api/escola/*`.
+O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy do canvas.
+
+- **G1 Aceitar o convite** (`/convite/instituicao?token=`, pública). O convite com a escola, a
+  unidade, a função, o e-mail mascarado e até quando vale. "Entrar e aceitar o convite" (senha) ou
+  "Ainda não tenho conta com este e-mail" (criar a conta). Quem aceita ainda não tem vínculo, e o
+  Auth só abre a sessão do Escola com vínculo. Por isso o BFF (`server/invite.ts`):
+  1. entra (ou cria a conta) sem app, numa sessão de passagem que nunca vira cookie;
+  2. aceita o convite com o Bearer dessa sessão;
+  3. encerra a sessão de passagem no Auth;
+  4. entra no Escola com a mesma senha e grava os cookies `sz_escola_*`.
+  - O serviço das escolas manda o link do convite da equipe para `<ESCOLA_URL>/convite/instituicao`
+    (env nova, criada na ativação do `escola`, A1). Sem ela, o link continua na `COMMUNITY_URL`, como
+    antes. A consulta pública ganhou `expiresAt`.
+  - Para criar a conta, o BFF confere antes o convite (vale e é deste e-mail) pela consulta pública.
+- **G2, G3 e G4 na Visão da unidade** (`/unidade`). Em implantação (escola "preparando"), os
+  primeiros passos, como diz a nota do canvas. Em uso sem nenhum aluno nas turmas, a unidade só com
+  professores. Com alunos, a visão da unidade.
+  - G2 (também em `/unidade/passos`): cinco passos que leem o que já foi feito (contrato, equipe,
+    turmas, alunos e tablets) e, depois, os passos e os encontros que a equipe registrou no Admin,
+    com o calendário.
+  - G3: as vagas em uso, os alunos esperando o acesso, as atividades abertas, os tablets prontos, as
+    turmas com a atividade em andamento, "Pede sua atenção" (cobrança vencida para a gestão, alunos
+    esperando o acesso, tablet sem uso ou vencido), a equipe e o contrato (gestão).
+  - G4: os professores e os convites, as vagas reservadas no plano, a equipe, o próximo encontro e
+    "Criar a primeira turma".
+- **G5 Contrato e vagas** (gestão). O preço faixa por faixa (as faixas congeladas do contrato), a
+  média por aluno e o preço da próxima vaga, a Biblioteca Escolar com as turmas cobertas, as
+  cobranças com a situação em texto e "Copiar o Pix", o contrato e o que acontece se terminar.
+- **G6 Equipe** (gestão). As pessoas com a função, as turmas e a situação; convidar (professor,
+  coordenação ou gestão); reenviar e cancelar o convite; tirar da equipe, com a confirmação na linha.
+  - Serviço das escolas: rotas novas do espaço `GET …/school/people` (gestão e coordenação) e
+    `POST …/school/invitations`, `…/:invitationId/resend` e `/revoke` (só a gestão, com o papel
+    conferido no Auth na hora: `SchoolAccess.manage`). O limite de professores do plano é o do
+    `InstitutionPeopleService` (409 `TEACHER_LIMIT`). Ninguém tira a si mesmo pelo app.
+- **G7 Turmas** (gestão e coordenação; o professor segue com "Minhas turmas" provisória até a A3).
+  Sem ano letivo, criar o ano. As turmas do ano com quem dá aula, os alunos, a regra do Zappy e a
+  Biblioteca Escolar. Criar turma com o ano escolar, o turno, até quantos alunos e quem dá aula, com a
+  dica do Zappy do ano escolar (e a escolha da regra no médio). Pôr e tirar quem dá aula, encerrar a
+  turma vazia e baixar a planilha das turmas do ano (o CSV do E3).
+- **G8 Importar alunos** (`/alunos/importar`). Mandar o CSV, conferir a prévia ("Pedem atenção" e
+  "Todas", o que vai acontecer com cada linha, as colunas ignoradas, as vagas depois de salvar) e
+  salvar ou descartar. A prévia fica no endereço (`?planilha=`). A planilha modelo sai pronta.
+- **G9 Alunos e famílias** (`/alunos`). Os alunos com a matrícula em texto, o apelido do crachá e
+  o responsável do cadastro; os filtros pela situação e pela turma; o aluno escolhido com abrir o
+  acesso, reimprimir o crachá (vai ao G10 com o aluno), mudar de turma e encerrar a matrícula.
+- **G10 Bilhetes e crachás** (`/alunos/impressos`). A turma (ou os alunos escolhidos no G9) e o que
+  imprimir. `POST /api/escola/impressos` emite pelo serviço das escolas e monta o PDF no mesmo
+  pedido:
+  - 4 bilhetes por folha A4 e 8 crachás por folha (`@cantoo/pdf-lib` e `qrcode`, os mesmos do
+    certificado do member-shell; texto vetorial com as fontes de série). O QR do crachá é o do Auth;
+  - os códigos só existem nessa resposta e no PDF. Nada é gravado no app; o resumo (contagens) volta
+    no cabeçalho `x-escola-impressos`;
+  - bilhetes e crachás são emitidos juntos, com um prazo só, e o PDF fica pronto antes da resposta;
+  - o bilhete sai sem QR e diz o caminho que existe no Família: o app, Conta, "Tenho um código". O QR
+    `<FAMILIA_URL>/bilhete#codigo=…` (o código depois de `#`, que não chega ao servidor) fica no código
+    para o lote F e só aparece com a `FAMILIA_URL`, que ainda não está declarada;
+  - os crachás que falham não apagam os bilhetes já emitidos no mesmo pedido.
+- **G11 Tablets da escola** (`/tablets`). A situação de cada tablet em texto (pronto, sem uso há N
+  dias, precisa preparar de novo, desligado em), a última entrada, o código de 10 minutos para
+  preparar e desligar com confirmação.
+- **G12 Relatórios** (`/relatorios`). A turma e o período (no endereço), as abas BNCC Computação, Uso
+  por turma e Habilidades praticadas, e a planilha (CSV) e o PDF para baixar
+  (`GET /api/escola/relatorios`).
+  - O servidor lê as atividades da turma no período (as 30 mais recentes, com aviso quando há mais),
+    o resultado de cada uma e as referências da BNCC das aulas da Jornada no Members
+    (`POST /members/school/curriculum-refs`, rota nova, só a sessão do app Escola com vínculo de
+    equipe, sem a sessão de suporte).
+  - A planilha e o PDF baixam com `fetch`: a recusa aparece na página.
+  - "Com registro" é quem fez algo na atividade da escola, também "Feita antes" (quando a família
+    deixou, E6). Mostra prática, não nota.
+- **BFF e leituras.**
+  - Mutações numa tabela só (`server/space-routes.ts`, rota `/api/escola/[...caminho]`): a escola é
+    a do vínculo da sessão; a função da tela é conferida antes; o corpo leva só os campos da régua; a
+    resposta do serviço volta como veio, com `private, no-store`.
+  - Rotas próprias para o aceite do convite, o PDF, o relatório e a planilha do ano.
+  - Leituras de Server Component em `server/school-reads.ts`. Cada parte que falha vira o cartão de
+    erro dela, nunca um número inventado.
+- **Borda.** As rotas novas em `institutions-routes.ts`: as quatro da equipe e
+  `members-school-curriculum-refs`. O Kids não alcança `/members/school/*`.
+- **Antes do push** (revisão): nenhuma variável precisa ser criada antes do push. O push da A2 pode
+  chegar ao staging com o painel como está hoje.
+  - `ESCOLA_URL` no `institutions` (o domínio do serviço `escola`) faz parte da ordem de ativação
+    (A1, passo 6). Ela não está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do `escola` (`.railway/staging-gates.mjs`), só com `RAILWAY_ESCOLA_SERVICE_ID`.
+  - `FAMILIA_URL` no `escola` não está declarada: entra com o `/bilhete` do Família (lote F).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - institutions: `tests/integration/school-people-routes.test.ts` (4),
+    `institution-people.service` (31), `people-routes` (8) e `env` (12);
+  - members: `tests/integration/school-curriculum-refs.test.ts` (3);
+  - gateway: `institutions-config` (41), `kids-access-policy` (24) e `route-registry` (41);
+  - escola: `gestao-rules` (9), `escola-bff` (9), `gestao-telas-1` (12), `gestao-telas-2` (8),
+    `gestao-telas-3` (8), `impressos-pdf` (7) e `relatorio-server` (3), mais os da A1 (menu 7,
+    sessão 10, next 5, login 5, menu lateral 4);
+  - CI: `railway-config` (48), `runtime-browser-install` (2) e `configure-ubuntu-apt` (11);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck` e as 12 provas de navegador
+  (`packages/escola/tests/*-browser.mjs`, telas reais com CSS e fontes de verdade e BFF falso, com
+  captura em 1440 e 390 px em `.cache/escola-telas/`), no passo "Telas da gestão do app Escola".
+- **Limites:**
+  - **Primeiro acesso e crachá por aluno.** O serviço das escolas não expõe a situação do bilhete
+    (feito, vence em, vencido) nem a do crachá. Por isso o G9 não tem a coluna "Primeiro acesso da
+    família" nem os filtros dela. No G3, "Estudaram na semana" e "Primeiro acesso" deram lugar a
+    "Esperando o acesso" e "Tablets prontos", e "Pede sua atenção" não tem os bilhetes vencidos nem
+    o aluno que saiu. O Auth já tem a leitura do perfil de cada cadastro (provisório ou ligado);
+    falta a rota do espaço.
+  - **G1.** O título é neutro ("Você recebeu um convite para a equipe da…"). "Feito por" não aparece
+    (o convite não guarda quem convidou). O aceite é com a senha ou criando a conta; quem não tem
+    senha usa "Esqueci a senha" e volta pelo link do e-mail. O link do e-mail leva o token na busca,
+    como antes; o BFF manda o token só no corpo.
+  - **G2.** "Quem acompanha" não aparece (sem campo, limite do E2).
+  - **G5.** A nota fiscal não baixa (o espaço só diz que ela existe; falta o link assinado), o
+    contrato assinado não tem campo, a Biblioteca Escolar não tem valor e o CNPJ não está na vista do
+    espaço. "Pedir mais vagas" e "Pedir proposta" levam à Ajuda, ainda provisória.
+  - **G6.** Mudar a função de quem já aceitou não existe (cancelar e convidar de novo). A turma do
+    professor é escolhida em Turmas, depois do aceite. Passar as atividades de quem sai para outra
+    pessoa não existe: elas continuam com a turma.
+  - **G7.** Encerrar o ano letivo e "Preparar o ano seguinte" não têm tela. A planilha do ano é a do
+    E3 (ainda sem tarefas e resultados).
+  - **G8.** Os irmãos e a "família que já usa" não aparecem (limites do E3 e do E5). Corrigir uma
+    linha na tela não existe: corrige na planilha e manda de novo. Só CSV.
+  - **G10.** A prévia é um desenho com dados de exemplo; os códigos só existem no PDF. As fontes de
+    série do PDF trocam a letra que não escrevem pela letra sem acento ou `?`. A marca é texto, sem
+    o desenho do logo.
+  - **G10, o bilhete até o lote F.** O bilhete sai sem QR e sem endereço, com o caminho da Conta no
+    app. O lote F precisa: criar o `/bilhete` no Família e ler o código depois de `#`; pôr a
+    `FAMILIA_URL` na lista do `escola` em `.railway/variables.ts` (o domínio do `community`), criando
+    a variável no painel antes do push que a declara; e conferir a prévia e o PDF com o QR.
+  - **G10, o prazo.** Uma emissão que passa do prazo pode ter trocado os códigos sem que o PDF os
+    receba. A tela diz para imprimir de novo; os códigos dessa tentativa se perdem.
+  - **G12.** "Habilidades praticadas" ainda não tem dado. Não há o filtro de atividades (entram todas
+    da turma no período). As 30 atividades mais recentes do período (lidas em até 5 páginas de 100 por
+    situação) e duas páginas de resultado por atividade. A BNCC vem só das aulas da Jornada. As contas
+    são lidas na hora, não ficam gravadas.
+  - **Coordenação.** Lê a lista da equipe pelo serviço (para escolher quem dá aula no G7), mas não
+    vê o menu Equipe nem o contrato.
+  - O `next build`, o `typecheck` e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código da A2):
+  1. A `ESCOLA_URL` do `institutions` entra na IaC com o portão do `escola`. O `staging-gates.mjs`
+     ganhou as variáveis com portão, e o `variables.ts` só a declara com `ESCOLA_SERVICE_ID`. Criada
+     no painel antes da variável de repositório, o `railway-config.mjs` para e diz o passo. No
+     `institutions`, a `ESCOLA_URL` vazia vale como ausente. A `FAMILIA_URL` saiu da lista do
+     `escola`. Testes: `scripts/ci/railway-config.test.ts` e `packages/institutions/tests/unit/env.test.ts`.
+  2. O bilhete sai sem QR e sem o endereço do `/bilhete`, que o Família ainda não tem. Ele diz para
+     abrir o app Sistema Zero Família, entrar em Conta e tocar em "Tenho um código". A prévia segue
+     o PDF (`lib/ticket-copy.ts`). O QR fica no código, atrás da `FAMILIA_URL`. Testes:
+     `impressos-pdf.test.ts` e `gestao-telas-3.test.tsx`.
+  3. Criar a conta no aceite confere antes o convite (`lookupInvitation`): só `valid`, e o e-mail
+     digitado precisa dar a mesma dica mascarada do convite. Cada recusa tem a sua frase. Teste:
+     `escola-bff.test.ts`.
+  4. O relatório segue o cursor das atividades (até 5 páginas de 100 por situação), fica com as 30
+     mais recentes do período e avisa "Mostrando as 30 atividades mais recentes do período." na
+     tela, na planilha e no PDF. Teste: `relatorio-server.test.ts` e `gestao-telas-3.test.tsx`.
+  5. A impressão confere tudo antes de emitir. Bilhetes e crachás são emitidos juntos, com um prazo
+     de 40 s dentro do `maxDuration` de 60 s. O PDF fica pronto antes da resposta. A falha depois de
+     emitir vira `PRINT_FAILED`, e a emissão fora do prazo vira `PRINT_TIMEOUT`. As duas mandam
+     imprimir de novo. Teste: `impressos-pdf.test.ts`, com dublês do prazo e do PDF.
+  6. As escritas da equipe pelo app (convidar, reenviar, tirar) vão com `actingAs`. Cada transação
+     do serviço de pessoas confere de novo o convite aceito de gestão (`StaffActorLeftError`, 403).
+     Quem sai da gestão no meio não grava nada. Testes: `school-people-routes.test.ts` e, no Postgres
+     do CI, `tests/db/isolation.test.ts`.
+  7. O relatório para baixar devolve 401, 403 e 404 com a frase de cada um, e não mais 502. A tela
+     baixa com `fetch` e mostra a recusa na página. Testes: `relatorio-rota.test.ts`,
+     `gestao-telas-3.test.tsx` e a prova de navegador `relatorios-browser.mjs` (CI).
+  8. As leituras conferem a forma do corpo. A escola sem `school` (e cada lista sem o array) é
+     `{ok:false}`, e a página mostra o cartão de erro. Teste: `escola-leituras.test.ts`.
+  9. `POST /members/school/curriculum-refs` recusa a sessão de suporte (`x-auth-impersonator-id` ou
+     o modo de impersonação). Teste: `packages/members/tests/integration/school-curriculum-refs.test.ts`.
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `railway-config.test.ts` (52), `staging-native-autodeploy-guard.test.ts` (17) e
+    `kids-journey-railway.test.ts` (47);
+  - institutions: `env` (13), `school-people-routes` (5), `institution-people.service` (31) e
+    `people-routes` (8). `tests/db/isolation.test.ts` pula aqui sem banco: o caso novo só qualifica
+    o SQL no CI;
+  - members: `school-curriculum-refs` (4);
+  - escola: `impressos-pdf` (12), `escola-bff` (10), `relatorio-server` (6), `relatorio-rota` (2),
+    `gestao-telas-3` (10), `escola-leituras` (3) e `gestao-rules` (9);
+  - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build`, as provas de
+    navegador e as suítes inteiras ficam com o CI.
+
+### A3. App Escola: as telas do professor (commit local)
+
+As nove telas do professor do canvas (P1 a P9) entram no `packages/escola`, no lugar das páginas
+provisórias. Elas seguem o molde da A2: a página do servidor faz o portão e lê, a vista mora em
+`components/screens/` e as ações chamam o BFF `/api/escola/*`. A copy é a do canvas. Onde o dado não
+existe, a tela não inventa: o item fica de fora e está listado nos limites.
+
+- **P1 Minhas turmas** (`/turmas`, o professor). As turmas da professora (`class_teachers`), a
+  atividade aberta de cada uma com quem começou e concluiu e o prazo, "Abrir a turma" e "Começar a
+  aula". "Pede sua atenção" mostra os trabalhos para olhar e os recados de alunos sem ler. "Antes da
+  aula" lembra a aula da Jornada em andamento que a professora ainda não fez. "Sua formação" mostra a
+  trilha em andamento. A gestão e a coordenação seguem no G7, que ganhou "Abrir a turma".
+- **P2 A turma** (`/turmas/[id]`). A atividade atribuída com os primeiros alunos, os rascunhos, as
+  atividades anteriores, o andamento e o recado do "Feita antes". A aba Alunos (`?parte=alunos`)
+  mostra cada matrícula com a situação em texto.
+- **P3 Atividades** (`/atividades`). O catálogo da Biblioteca Escolar com o guia de cada atividade (o
+  que o aluno faz, como saber se praticou, os apoios e a BNCC), o filtro do tempo e "Atribuir". O
+  catálogo só aparece quando alguma turma de quem lê está coberta pelo contrato. Sem turma coberta, a
+  tela diz que a turma sem biblioteca atribui só as aulas da Jornada.
+- **P4 Jornada** (`/jornada`). O currículo publicado, posto por posto, com os nomes de lá. Em cada
+  posto, o curso da trilha 2D, o 3D e a missão, com as aulas numeradas como na execução. Cada aula diz
+  o que a conta da professora já fez e o que as turmas fazem com ela, com "Ver aula" e "Atribuir". O
+  cartão da aula mostra o curso, o tempo, a BNCC e se ela conclui no tablet da escola.
+- **P5 Atribuir atividade** (`/atividades/atribuir?aula=` ou `?atividade=`). A turma (no endereço), a
+  turma toda ou alguns alunos, a instrução, o prazo e "pode continuar em casa". "Salvar rascunho" ou
+  "Atribuir a N alunos". Cada formulário tem um `requestId`, então o clique repetido não cria duas
+  atividades. "Antes de atribuir" confere os alunos, o tablet, o guia, quem ainda não entrou e quem
+  espera o acesso. A atividade da biblioteca só vai para as turmas cobertas.
+- **P6 Em sala** (`/turmas/[id]/aula`). Sem aula aberta: começar, com a duração, a atividade e o Zappy
+  desde o começo (só onde a regra da turma é "quando o professor liga"). Com a aula aberta: o horário,
+  quem concluiu, quem está fazendo, quem não começou, a turma agora, o interruptor do Zappy (desliga
+  sozinho no fim) e "Encerrar a aula" com confirmação.
+- **P7 Resultado da atividade** (`/atividades/[id]`). Os quatro números, a tabela por aluno com o
+  filtro "Para você olhar", os objetivos da aula e os recados novos. A professora muda o prazo e a
+  instrução (versão nova), envia para quem entrou depois, encerra e baixa a planilha. O rascunho
+  mostra "Atribuir agora" e "Descartar o rascunho". A aula que não conclui no tablet diz isso em texto.
+- **P8 Trabalho do aluno** (`/atividades/[id]/alunos/[matricula]`). A situação e os objetivos da aula, a
+  instrução e a versão que o aluno viu, e a conversa da atividade com ele. Abrir a conversa marca os
+  recados novos do aluno como lidos. O recado da professora aparece para o aluno na atividade; a
+  família lê no Família.
+- **P9 Formação** (`/formacao`). As trilhas da formação (cursos publicados com destino `escola`) com o
+  progresso da conta, a próxima aula, os encontros da implantação, a Jornada do professor e os
+  certificados das trilhas para baixar.
+- **Serviço das escolas.**
+  - `GET …/school/my-classes` devolve a vista inteira da turma (`SchoolTeacherClassView` estende
+    `SchoolClassView`): a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula
+    junto, mais o ano letivo.
+  - `GET …/school/implantation` abre ao professor só com os encontros.
+  - Rota nova `GET …/school/classes/:classId/students`: as matrículas abertas da turma. A professora
+    só nas turmas dela; a de outra pessoa é 404.
+- **Members** (`SchoolTeachingService`, só leitura, só a sessão do app Escola com vínculo de equipe,
+  sem contexto Kids e sem suporte; a rota da BNCC da A2 passou a usar a mesma régua):
+  - `GET /members/school/journey?level=`: os postos e o posto pedido, só com o curso canônico da
+    Jornada no ar, as aulas publicadas e as conclusões da própria conta (`adult_account`);
+  - `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula, com
+    `tabletCompletion` pela régua `schoolLessonGated` do E6;
+  - `GET /members/school/library`: a Biblioteca Escolar publicada com o resumo de cada atividade no ar;
+  - `GET /members/school/formation`: os cursos publicados com destino `escola`.
+- **Borda.** `institutions-space-school-class-students` e as quatro leituras
+  `members-school-journey|lessons|library|formation` em `institutions-routes.ts`. O Kids não alcança
+  nenhuma.
+- **BFF.** A tabela da A2 ganhou o `PATCH`, o prazo de cada chamada e as mutações do professor:
+  criar e atribuir, mudar o prazo, a instrução e "em casa", atribuir o rascunho, encerrar, enviar para
+  quem entrou, o recado e o lido, começar a aula, o Zappy e encerrar a aula. Gestão, coordenação e
+  professor chamam; o serviço confere a turma de quem chama. O download do certificado reexporta a
+  rota do member-shell (`api/certificates/[id]/download`).
+- **Provas locais** (um arquivo por vez):
+  - institutions: `institution-school.service` (12), `institution-school-activities.service` (20),
+    `activities-routes` (4) e `school-routes` (7);
+  - members: `tests/integration/school-teaching.test.ts` (5) e `school-curriculum-refs` (4);
+  - gateway: `institutions-config` (42) e `route-registry` (41);
+  - escola: `professor-rules` (13), `professor-bff` (6), `professor-leituras` (6), `professor-telas-1`
+    (8) e `professor-telas-2` (10), mais os da A1 e da A2 que a A3 toca (`escola-bff` 10,
+    `gestao-telas-1` 12, `escola-menu` 7, `escola-leituras` 3, `escola-next` 5, `escola-sidebar` 4);
+  - os nove fixtures de navegador empacotados com o `bun build` (só o pacote, sem navegador);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck`, as suítes inteiras, as nove provas de
+  navegador (`packages/escola/tests/<tela>-browser.mjs`, passo "Telas do professor do app Escola (A3,
+  P1 a P9)") e o SQL real: o caso do `myClasses` em `institutions/tests/db/isolation.test.ts` e
+  `members/tests/db/school-teaching.test.ts` (as conclusões só da conta adulta, com um perfil de mesmo
+  UUID ao lado, e a biblioteca sem a revisão retirada por segurança).
+- **Limites:**
+  - ~~**Sem player de aula no Escola.**~~ Fechado na A4: o Escola abre o curso e a aula, e "Fazer a
+    aula" (P4, P1) e "Continuar" (P9, P1) levam a eles. "Testar como aluno" (P3) segue fora (ver A4,
+    Limites).
+  - ~~**As trilhas da formação não abrem pela licença.**~~ Fechado na A4: o curso com destino
+    `escola` abre só pela licença do professor, com o contrato em vigor.
+  - **Antes da conversão da J5**, a Jornada do professor lê as conclusões nas aulas canônicas. O que a
+    conta concluiu nas cópias `-adulto` não aparece até a conversão.
+  - **Pedidos de ajuda e mural.** P1, P2 e P6 não têm os pedidos de ajuda, a fila nem o mural da turma
+    (os limites do E6). "Pede sua atenção" mostra só os trabalhos para olhar e os recados sem ler.
+  - **"Chamar a professora" (lote K).** O recado marcado ainda não existe em `SchoolMessageView`. O P8
+    já tem o gancho (`isHelpCall`) e o desenho próprio (`data-kind="ajuda"`, "Chamou a professora").
+  - **P1.** "Próxima aula" não aparece: não existe horário da turma.
+  - **P3.** Os filtros Conteúdo e Ano não têm dado (a atividade não tem matéria nem ano escolar). Só a
+    Biblioteca Escolar existe como biblioteca do contrato. A leitura do catálogo no Members serve
+    qualquer sessão da equipe de uma escola (é conteúdo de autoria, igual para todas); o "só o que a
+    escola contratou" vale na tela e ao atribuir, no serviço das escolas.
+  - **P4.** O mapa mostra a trilha 2D, a 3D e a missão. Os Poderes, os Extras e as Maestrias (a aba
+    Lenda do canvas) não entram. O cartão não tem a ferramenta da aula nem as habilidades.
+  - **P5.** A versão para a turma e o apoio de cada aluno não existem (limite do E4). A mudança do
+    prazo não guarda histórico, então a dica fala só da instrução.
+  - **P6.** "Nos tablets", "Pedem ajuda", "Parados" e a fila de ajuda não têm dado. Os números são os
+    do resultado da atividade da aula.
+  - **P7.** "Onde a turma mais trava", as habilidades, os testes do guia e a coluna de ajuda não
+    existem (limites do E4). A planilha é montada no navegador com a página da tela (até 60 alunos, a
+    turma inteira).
+  - **P8.** "Jogar o projeto" e "Ver os blocos" não aparecem (a escola não lê o projeto do aluno).
+    "O que a aula pede" mostra quantos objetivos foram cumpridos, sem o nome de cada um. "Marcar como
+    concluída" não existe (limite do E4).
+  - **P9.** Os certificados são os da própria conta cujo curso é uma trilha (pelo `courseId`; o
+    Members anterior ao campo, pelo slug da emissão).
+  - **Funções.** A gestão e a coordenação também abrem Atividades, Jornada, Formação, a turma, a aula em
+    sala, o resultado e o trabalho do aluno (o serviço deixa). O P1 é só do professor.
+  - **SQL local.** No lote, a leitura das credenciais do Postgres local foi recusada pelo classificador
+    de permissões (`docker inspect sz-p103-pg`). Na revisão, a bateria das instituições rodou no
+    Postgres local (abaixo); a do Members segue para o CI.
+- **Revisão** (05/12/2026, os achados da revisão de código da A3, um por linha):
+  1. **Planilha do P7.** `resultsCsv` usa o `formatSchoolCsv` do core, a mesma régua do G12. O nome ou
+     o título que começa com `=`, `+`, `-` ou `@` sai com `'` na frente e não vira fórmula. O app não
+     monta outro CSV (a planilha do G7 vem pronta do serviço).
+  2. **P8 sem a conversa.** A marca de lido só existe quando os recados apareceram na tela. A conversa
+     que não carregou não marca nada.
+  3. **P8 da gestão e da coordenação.** Só o vínculo `professor` marca os recados do aluno como lidos
+     ao abrir (`markRead`, dito pela página). A gestão e a coordenação leem sem marcar.
+  4. **`requestId` do P5.** O id é de cada pedido, não do formulário. Repetir o mesmo pedido mantém o
+     id. Trocar a turma, quem recebe, o conteúdo ou o botão (rascunho ou atribuir) faz um id novo.
+  5. **A turma até o P5.** "Atribuir nova" e "Escolher na Jornada" do P2 levam `?turma=`. A Jornada
+     guarda a turma (só um uuid) nos postos, em "Ver aula" e nos "Atribuir", e o "Trocar" do P5 também.
+     O P5 escolhe a turma quando ela é de quem atribui; senão, a primeira.
+  6. **"Pede sua atenção" contado no serviço.** Rota nova `GET …/school/attention`
+     (`activities.attention`; na borda, `institutions-space-school-attention`, 15 s). Só nas turmas da
+     própria pessoa (`class_teachers`): as atividades abertas e as encerradas com recado de aluno sem
+     ler (até 20 de cada), com os recados sem ler e os trabalhos para olhar da biblioteca (uma leitura
+     das tentativas no Members por atividade, depois da transação). A porta nova `unreadActivities`
+     lê no espaço da escola, sob a política. O P1 usa essa conta; sem ela, diz que não carregou.
+  7. **Jornada não publicada.** O `journey()` do Members devolve a vista vazia quando a política da
+     Jornada está sendo preparada ou não está publicada. O P4 e o P9 dizem "A Jornada ainda não foi
+     publicada". Outra falha continua falha.
+  8. **"Fazendo" do P6.** Conta só em andamento e parou no meio (`doing`). Quem está "Para você olhar"
+     fica só no número dele.
+  9. **Certificados do P9.** A lista do Members manda o `courseId` (o `courseRef` é o slug da emissão).
+     O P9 acha o certificado pelo curso da trilha; sem o id, pelo slug. A leitura segue o `nextCursor`
+     até 5 páginas, e uma página que falha faz a leitura falhar.
+  10. **Volta do P7.** A volta para a turma só aparece quando a página da turma abre para quem lê
+      (`readTeachingClass`); a turma de um ano encerrado volta para Turmas. A volta do P8 é o P7, que
+      sempre abre quando o P8 abre.
+  - **Provas** (um arquivo por vez; cada teste novo reprovou sem o conserto e passou com ele):
+    - escola: `professor-rules` (15), `professor-telas-1` (10), `professor-telas-2` (15),
+      `professor-leituras` (8), `escola-leituras` (3) e o novo `professor-paginas` (5, as páginas do
+      servidor chamadas como função);
+    - institutions: `institution-school-activities.service` (21), `activities-routes` (5) e
+      `school-student-routes` (4);
+    - members: `tests/integration/school-teaching` (6), `tests/unit/learner-certificate` (5) e
+      `tests/integration/certificate` (31);
+    - gateway: `institutions-config` (42) e `route-registry` (41);
+    - banco local: `institutions/tests/db/isolation.test.ts` (63) num banco novo, com o caso novo da
+      atenção (quem dá aula só no 6º não vê a conta do 5º; a escola D não vê a de C nem pedindo pelos
+      ids). Tirar da consulta o filtro da turma derruba o caso.
+  - **Não rodou aqui:** `members/tests/db/school-teaching.test.ts` (o comando foi recusado pelo
+    classificador), o `typecheck`, as suítes inteiras, o `next build` e as provas de navegador (os
+    fixtures do P1, P4, P7 e P8 foram atualizados).
+
+### A4. App Escola: a aula da professora (commit local)
+
+A professora estuda com a própria conta no Escola: a Jornada do professor (os cursos da Jornada
+compartilhada) e as trilhas da formação (os cursos com destino `escola`). O curso e a aula moram
+dentro das duas áreas do menu. O player é o do Família, com as mesmas peças do member-shell e as
+mesmas rotas de aula.
+
+- **Onde mora.** `/jornada/cursos/[slug]` e `/jornada/cursos/[slug]/aulas/[lessonId]`, e o mesmo em
+  `/formacao/cursos/...`. Os `page.tsx` só chamam `escolaCoursePage` e `escolaLessonPage`
+  (`server/course-pages.tsx`), com a área. O portão é o de toda página (sessão estrita do Escola,
+  vínculo de equipe, área da função), e o `next` do login leva o endereço do curso ou da aula.
+- **Leitura.** `server/course-reads.ts` lê `/members/courses/:slug` e `/members/courses/:slug/lessons/:id`
+  com `audience=adult` (as rotas que o Família lê), sem renovar o token. A página trata cada resposta:
+  - 200: o curso (`CursoView`) ou o player;
+  - 403: "Este curso não abre para a sua conta agora" (sem a licença ou sem o contrato em vigor);
+  - 423: a trava da Jornada adulta ou, na aula, "Aula bloqueada" (a anterior);
+  - 409 `COURSE_MOVED`: a cópia `-adulto` vai para o curso canônico na mesma área (J7);
+  - 404 e slug ou id tortos: `notFound`.
+- **O curso** (`components/screens/curso-screen.tsx`, no visual do Escola). As aulas na ordem, com o
+  estado em texto ("Você fez", "Continue aqui", "Abre quando a anterior for concluída"), a aula
+  travada sem link, o progresso da conta e o botão "Começar", "Continuar" ou "Ver de novo".
+- **A aula** (`components/course/escola-lesson-player.tsx`). As mesmas peças do Família:
+  `LessonResume`, `LessonSections`, `CreatorLessonBlocks` (vídeo com a posição, partes, blocos, quiz,
+  Estúdio, Pinta, Molda, materiais, certificado), a lista de aulas e a celebração. Fica de fora o que
+  o Escola não tem:
+  - as recompensas da gamificação na tela (o servidor grava o mesmo que no Família);
+  - o "Preciso de ajuda" (o Escola não tem Recados). Chave nova no member-shell, `helpRequests: false`;
+  - o Compartilhar no Mural (`enableStudioShare={false}`): os projetos ficam com a professora;
+  - os links do "Como fazer" (`helpLinks: false`, viram texto).
+  O Pinta guarda na conta adulta (`PintaAccountSession`), e a prévia do Clássico vem do servidor
+  (`classicShellUrlForHost`).
+- **A moldura** (`components/escola-frame.tsx`). Nas telas da escola, o menu e a área clara, como
+  antes. Na aula, a barra escura com "Voltar para a Jornada" ou "Voltar para a Formação" no lugar do
+  menu, e a aula na largura inteira. O curso, sozinho, segue com o menu.
+- **CSS.** O mesmo gerador do Família (`ui/scripts/lesson-theme.mjs`): `globals.generated.css` junta
+  o `globals.css` do Escola (as regras dele só valem fora da aula ou dentro de `sz-community-chrome`,
+  onde moram o menu e a barra) e o tema das aulas (`creator-theme.css`, só sob `sz-lesson-ui`). O
+  layout importa a folha gerada. O `globals.css` ganhou os pares de `@import` e `@source` do Estúdio,
+  do Pinta, do Molda, do Molda Cenários, do Pensa, da ajuda e das cenas, e troca o
+  `community-kids-theme.css` pelo `theme-kids.css` (que o importa e soma os apelidos `--sz-kids-*`).
+  Depois de mexer no `globals.css`, `bun run lesson-theme:gen` na raiz (gera os dois apps).
+- **CSP.** A régua da aula do Família, para o app inteiro (a navegação do Next conserva a CSP do
+  primeiro documento): YouTube nocookie e Vimeo em `frame-src`, `https:` e `data:` onde o bloco
+  interativo e o Estúdio pedem, `'wasm-unsafe-eval'` para o Molda, as origens do Python e do Pro
+  publicado (o `Dockerfile` as passa ao `next build`). O microfone fica fechado (revisão da A4). A
+  casca da prévia do Clássico tem a regra dela, na última posição, e a rota `v1/classic-shell/1.html`.
+- **Rotas.** 47 atalhos de aula iguais aos do Família, byte a byte (`shell.routes.*`): aula,
+  partes, blocos, quiz, entregas do Estúdio, do Pinta e do Molda, certificado, anexos e e-book,
+  criações (o rascunho na conta), Estúdio da aula (runtime, contexto, carryover, Python), Pinta da
+  conta e imagens da aula. O Pro da aula usa o mesmo construtor (`createLessonProRuntimeBuild`) com o
+  `shell` do Escola. Revisão da A4: só as rotas que o player chama do navegador no Escola. Ficam de
+  fora o Compartilhar no Mural e o jogo publicado (`publication`, `publish`, `publish-standalone`,
+  `remix`, `describe`, `play/[id]`, `public-runtime`), as limpezas S2S (`cleanup`,
+  `reservation-cleanup`), o Estúdio livre (`dependencies`, `free-build`, `free-options`,
+  `free-runtime`, `student-tests`, `activity`, `example-files`, o tutor `zappy/*` e `ai-credits`), a
+  medida dos mundos, o pedido de ajuda do Pinta (`recovery-help`), a voz (`narrate`, `transcribe`) e o
+  `section-help`.
+- **Botões das telas do professor.**
+  - P4: "Fazer a aula" (ainda não feita) e "Ver aula" (feita) abrem a aula. O título da aula escolhe
+    o cartão ao lado, que também ganhou o botão da aula. Revisão da A4: só a aula que abre para a
+    conta; a travada leva ao curso ("Ver o curso").
+  - P9: "Continuar" ou "Começar" no cartão da trilha em andamento e em cada trilha; a trilha
+    concluída abre o curso ("Ver a trilha").
+  - P1: "Fazer a aula N" na aula de antes (revisão da A4: só quando ela abre; senão "Ver o curso") e
+    "Continuar" na formação.
+- **Members: a trilha da formação pela licença.** `CheckAccessService.assertSchoolCourse`: o curso com
+  destino `escola` abre só com a sessão do app Escola, o vínculo de equipe atestado e a fonte
+  `institution_link` vigente com o contrato da escola em vigor (`staffJourneyLicensed`, a mesma da
+  Jornada do professor). A compra pelo slug e a chave-mestra do adulto não abrem nem são consultadas.
+  No Kids e no Família o curso é recusado antes (`courseServesSession`), também pelo id direto. Sem
+  trava de posto e sem currículo. A Jornada compartilhada segue a regra da revisão da E6 (antes da
+  conversão da J5, só o curso com cópia provada). A V1 e a sombra dos cursos gravados da criança não
+  mudam.
+- **Progresso.** É o da conta adulta (`adult_account`), pelos mesmos gravadores do Família. A mesma
+  aula feita no Família aparece feita no Escola, e o contrário. Antes da conversão da J5, o Família
+  ainda lista as cópias `-adulto`: aí o que a conta fez na cópia aparece no Escola só depois da
+  conversão (limite da A3).
+- **Registros.**
+  - `packages/escola/package.json`: o dev e o build sincronizam os recursos da aula, conferem a folha
+    gerada e copiam a arte do Zappy, como o Família. O `Dockerfile` roda esse build.
+  - Raiz: `lesson-theme:gen` e `lesson-theme:check` cobrem o Escola; `biome.json` ignora a folha
+    gerada; `.gitignore` ignora `packages/escola/public/edisvg/`, e o do pacote ignora o som e a moeda
+    copiados.
+  - `public/studio-blockly` (pelo `studio/scripts/sync-blockly-media.ts`, que ganhou o host do
+    Escola) e `public/studio-sounds`.
+  - `.railway/variables.ts`: o `escola` declara as variáveis da aula (`R2_*`, `STUDIO_PRO_RUNTIME_*`,
+    `STUDIO_PYTHON_*`), a `APP_PUBLIC_URL` (revisão da A4) e, só no staging,
+    `STUDIO_CLASSIC_SHELL_ENABLED`. Na ativação do serviço, criar também essas, com os valores do
+    `community` do staging (`docs/ambientes-e-fluxo.md`, "App Escola"). Declarada e ausente do painel,
+    a variável é pulada pelo plano. Revisão da A4: `ELEVENLABS_*` e `STUDIO_EXAMPLES_ORIGIN` saíram
+    com as rotas do Estúdio livre e da voz.
+  - `ci.yml`: passo "Aula da professora no app Escola (A4, curso e aula)". O executor das provas de
+    navegador usa a folha gerada e ganhou `splitting` (a aula traz o Estúdio, o Pinta e o Three.js).
+- **Provas locais** (um arquivo por vez; os testes novos falharam sem a mudança):
+  - members: `tests/unit/school-formation-access.test.ts` (6, falhou sem a mudança),
+    `school-e6` (17), `course-serves-session` (4) e `shared-journey-adult-access` (5);
+  - member-shell: `tests/lesson-help-requests.test.tsx` (2, falhou sem a mudança);
+  - escola: `aula-telas` (8), `aula-paginas` (6), `aula-rotas` (4), `aula-csp` (3),
+    `professor-telas-1` (11), `professor-telas-2` (16), `professor-rules` (15), `professor-paginas`
+    (5), `professor-leituras` (8), `escola-next` (6), `escola-session` (10), `escola-sidebar` (4) e
+    `escola-menu` (7);
+  - ui: `lesson-theme` (9, com o caso do Escola), `system-escola` (4) e `tool-chrome` (45);
+  - studio: `src/blockly/media.test.ts` (1, confere o host novo);
+  - CI: `railway-config` (52), `kids-journey-railway` (47), `staging-deploy-workflow` (22) e
+    `staging-build-paths` (14);
+  - os fixtures `curso`, `aula` (com `splitting`), `minhas-turmas`, `jornada` e `formacao` empacotados
+    com o `bun build` (só o pacote, sem navegador);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck`, as suítes inteiras e as provas de navegador
+  (`curso-browser.mjs`, `aula-browser.mjs` e as da A3 que mudaram: P1 e P4). Nenhum SQL novo: a
+  licença com o contrato em vigor já tem a prova de banco da E6 (`members/tests/db/school-access`).
+- **Limites:**
+  - **"Testar como aluno" (P3) fica de fora.** O botão é da atividade da Biblioteca Escolar, e o
+    player de atividades (P1-11) só existe com tentativa gravada. A prévia que não grava nada
+    (`LessonPreviewProvider`) é o ensaio de autoria do Admin, para blocos de aula, e mora no Admin.
+    Abrir uma prévia segura da atividade pede um modo de ensaio no player de atividades.
+  - **Sem "Preciso de ajuda" na aula.** O Escola não tem Recados para a resposta da equipe. A Ajuda do
+    Escola segue provisória.
+  - **Sem fala na aula (revisão da A4).** O microfone fica fechado (`microphone=()`). Ligar a fala
+    (voz para texto) na aula do Escola pede `VOICE_INPUT_ENABLED` e `OPENROUTER_API_KEY` no serviço, a
+    rota `voice/transcribe`, o `voiceInput` no player e `microphone=(self)`.
+  - **Ferramenta à parte.** A parte da aula com `externalTool` aponta para `/pinta` ou `/estudio`,
+    que o Escola não tem. O Pensa também não abre no Escola.
+  - **Gamificação.** A conta ganha no servidor o que o Família daria, mas a tela não mostra XP,
+    conquistas nem o troféu do quarto. O baú da unidade recusa a licença do professor (pede a compra
+    do curso).
+  - **Prévia da equipe** (`content_preview`). Usa as peças do member-shell com o visual do Família. A
+    leitura da prévia não diz a distribuição, então a área do endereço vale; e o P1 e o P4 levam ao
+    curso, não à aula.
+  - **A `APP_PUBLIC_URL` do Escola é a base do Família (revisão da A4).** O QR do certificado leva ao
+    `/validar` do Família. As rotas do member-shell que leem a variável como a própria origem
+    (publicar no Mural, OpenRouter, Estúdio livre do Pro, arquivos do avatar e da morada) não existem
+    no Escola, e o `aula-rotas.test.ts` recusa que entrem. Se uma delas for preciso, a base do QR
+    pede uma variável própria.
+  - **O P1 e o P4 leem o curso de cada aula** para saber se ela abre (uma leitura por curso do posto,
+    a mesma da página do curso). Curso que não carregou leva ao curso, não à aula.
+  - O push, o deploy e a criação das variáveis no painel ficam com quem coordena.
+- **Revisão** (correções da revisão de código da A4):
+  1. O `Dockerfile` do Escola declara os `ARG` que o `next.config.ts` lê no build
+     (`STUDIO_PYTHON_FRAME_ORIGINS` e `STUDIO_PRO_RUNTIME_URL`), como o do Família. Sem eles a CSP
+     publicada saía sem as origens do Python e do Pro. Teste: `scripts/ci/next-csp-build.test.ts`
+     (confere cada `process.env` do `next.config.ts` nos quatro apps).
+  2. O registro do download do bloco de material leva a sessão que o BFF verificou (o app e os
+     vínculos da claim `inst`). O Members monta a mesma `CourseSession` dos outros caminhos, com o
+     sujeito do ator, e recusa o app que não casa com o ator. A professora grava o download da trilha
+     no Escola; o canônico da Jornada no Família também (fecha o limite da J7). Kids e Família seguem
+     recusados no curso do Escola. Testes: `members/tests/integration/school-material-download.test.ts`
+     e `member-shell/tests/material-download-protection.test.ts`.
+  3. O certificado do Escola sai com o QR: a `APP_PUBLIC_URL` entra na lista do `escola` (no staging,
+     a URL pública do Família, que serve `/validar`). A chave do PDF no R2 leva a base da verificação:
+     o PDF sem QR nunca serve o pedido com QR. Testes: `member-shell/tests/certificate-pdf.test.ts` e
+     `scripts/ci/railway-config.test.ts`.
+  4. O curso ao vivo com destino `escola` passa pela licença do professor antes da régua da vaga. Os
+     outros cursos ao vivo seguem como sempre. Testes: `members/tests/unit/school-formation-access.test.ts`
+     e `tests/integration/live-course.test.ts` (sem mudança).
+  5. "Fazer a aula N" (P1) e "Fazer a aula" (P4) só levam à aula que abre para a conta. A página lê o
+     curso (a trava de cada aula); a travada leva ao curso ("Ver o curso"). Testes:
+     `escola/tests/professor-telas-1.test.tsx` e `professor-paginas.test.ts`.
+  6. A área segue o curso lido. O Members passou a mandar `origin` e `destination` no detalhe do
+     curso: o curso da Jornada vai para a Jornada, a trilha para a Formação e o resto é 404. A trava
+     do curso inteiro é da Jornada, e o recado diz a área. Testes: `escola/tests/aula-paginas.test.ts`
+     e `members/tests/unit/course-detail-distribution.test.ts`.
+  7. O microfone fica fechado no Escola (`microphone=()`). A CSP não tinha relaxação só da voz.
+     Teste: `escola/tests/aula-csp.test.ts`.
+  8. Só ficam as rotas de aula que o player chama no Escola (47 atalhos e o Pro da aula). Saíram 20
+     rotas: o jogo publicado, as limpezas S2S, o Estúdio livre, a medida dos mundos, o pedido de ajuda
+     do Pinta, a voz e o `section-help`. Teste: `escola/tests/aula-rotas.test.ts` (as de fora existem
+     no Família e não existem no Escola).
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `next-csp-build.test.ts` (8) e `railway-config.test.ts` (52);
+  - members: `school-material-download.test.ts` (5), `school-formation-access.test.ts` (11),
+    `course-detail-distribution.test.ts` (1), `live-course.test.ts` (30), `school-e6.test.ts` (17),
+    `shared-journey-adult-access.test.ts` (5), `native-material-download-review.test.ts` (1) e
+    `material-video-sections.test.ts` (4);
+  - member-shell: `material-download-protection.test.ts` (5) e `certificate-pdf.test.ts` (20);
+  - escola: `aula-rotas` (5), `aula-csp` (4), `aula-paginas` (9), `professor-telas-1` (13),
+    `professor-paginas` (7), `aula-telas` (8), `professor-telas-2` (16), `professor-leituras` (8),
+    `professor-rules` (15), `escola-next` (6), `escola-session` (10), `escola-menu` (7) e
+    `escola-sidebar` (4);
+  - Biome nos arquivos mexidos. `typecheck`, `next build`, suítes inteiras e as provas de navegador
+    (P1 e P4 mudaram os dados dos fixtures) ficam com o CI. Nenhum SQL novo.
+
+### K. Kids com escola: o tablet, o crachá e as telas do aluno (commit local)
+
+O aluno entra no tablet da escola com o crachá e faz as atividades da escola no Kids. As telas são
+as do canvas: K1 a K7. O Kids de casa ganha a parte Atividades (K7).
+
+- **Onde mora.** Tudo no `community-kids`, em `/escola/*`, fora do `(app)` e fora dos prefixos
+  protegidos do proxy. O `/login/aluno` (a entrega do aparelho da família, com `?perfil=`) não
+  mudou.
+  - `/escola/entrar` (K1), `/escola/sair` (K6) e, com a moldura do tablet, `/escola` (K2),
+    `/escola/atividades` (K7), `/escola/atividades/[id]` (K3), `/escola/aula/[lessonId]` (K3),
+    `/escola/recados` (K4) e `/escola/mural` (K5). Em casa, `/atividades` (K7).
+  - BFF em `/api/escola/*`: 13 atalhos de uma linha para `shell.routes.school*` do member-shell.
+- **A sessão do crachá no app (member-shell).**
+  - Cookies próprios do tablet, fora da sessão do Kids: `<base>_tablet` (o token do aparelho, um
+    ano), `<base>_escola` (o access token da claim `school`, sem refresh) e `<base>_escola_apelido`
+    (só para a tela, preso ao id da sessão). Todos HttpOnly e `__Host-` em produção.
+  - `verifySchoolAccessToken` (`server/session.ts`) é a única porta que aceita a claim `school`:
+    assinatura, prazo e forma (sem `act`, `pfl`, `inst` nem `app`). O `claimsToUser` continua
+    recusando a sessão do crachá; nenhuma outra rota nem página do app a enxerga.
+  - `server/school-tablet.ts` guarda e lê os cookies e chama a borda com o Bearer do tablet
+    (`bearerGatewayFetch`). `routes/school-tablet.ts` tem as rotas: preparar o tablet, o "É
+    você?", entrar, renovar, sair, a lista, abrir, os recados, o chamado, a tentativa da
+    biblioteca e a aula (ler, posição, concluir).
+  - As mutações exigem a prova da página (`x-sz-session` igual à sessão do crachá de agora): a
+    página esquecida do colega anterior não fala por quem entrou depois. O token do aparelho
+    nunca vai para o navegador.
+  - O proxy não aplica a prova da sessão do Kids em `/api/escola/*`, e o `kidsMayUseBff` deixa a
+    área para os handlers. O anti-CSRF de mesma origem continua.
+- **K1 Entrar com o crachá.** Sem o tablet preparado, um adulto da escola digita o código de 10
+  minutos do G11. Preparado, o aluno aponta o crachá para a câmera (QR pelo `BarcodeDetector` do
+  navegador) ou digita o código, e o tablet pergunta "É você?" com o apelido, a turma e a escola.
+  A câmera abre só nesta página (`Permissions-Policy` própria no `next.config.ts`). Erros em texto:
+  crachá errado, 10 tentativas por tablet, tablet desligado.
+- **K2 Início no tablet.** A moldura escura do Kids com o menu reduzido (`navItemsForSession('school')`
+  em `nav.ts`): Início, Atividades e Mural da escola; Recados e Sair no rodapé; o apelido e a turma
+  no pé. Sem Criar livre, Oficinas, Arquipélago, Comunidade, Meu espaço e Cursos. O cartão "Da
+  escola" no topo e o aviso de recado novo.
+- **K3 Atividade da escola.** A instrução de agora (abrir guarda a versão vista, depois que a tela
+  aparece), as partes da aula da Jornada e "Continuar a aula", ou a atividade da biblioteca com
+  "Começar a atividade".
+  - **"Chamar a professora".** Um recado do aluno marcado (`kind: 'ajuda'`) na conversa da própria
+    atividade, pela rota de recados que a sessão do crachá já alcançava. Migration gerada
+    `0024_k_recado_ajuda`: a coluna `assignment_messages.kind` (`recado` ou `ajuda`, padrão
+    `recado`) e o CHECK que deixa o chamado só para o aluno. A `0023` não deixa o espaço mudar a
+    coluna. Chamar de novo antes de a professora ler devolve o mesmo chamado (200). O P8 do app
+    Escola mostra "Chamou a professora" (`isHelpCall` lê o campo), e o P1 conta os chamados à parte
+    (`helpCalls`).
+  - **A aula no tablet** (`/escola/aula/[lessonId]`): o texto e o vídeo de cada parte, a posição do
+    vídeo guardada e "Travei nesta parte" (o chamado leva a parte). O que pede a conta fica "com a
+    professora". A aula com trava diz "Essa aula você termina com a professora" e não mostra o
+    "Concluir"; o 409 `SCHOOL_LESSON_GATED` vira o mesmo recado.
+  - **A tentativa da biblioteca sem conta.** Rota interna nova do serviço das escolas
+    `POST /institutions/internal/school-student/recipient` (só o HMAC do `members`): confirma a
+    matrícula ativa do perfil na escola da sessão, o `recipientId`, a atividade aberta e da
+    biblioteca e a revisão presa. No Members, `SchoolStudentActivityService` e a rota
+    `POST /members/school-student/activities/:activityId/attempt`: a revisão presa sem retirada que
+    bloqueia, a primeira variante `home`, a vaga da Biblioteca Escolar da escola da sessão (a
+    concessão vira a licença) e o gravador `startSchoolAttempt` (família e conta nulas, origem
+    `institution_assignment`, a aberta volta como está, a corrida cai no único parcial). Na borda,
+    `members-school-student-activity-attempt` (só a sessão do crachá, só `POST`) e
+    `institutions-internal-school-student-recipient`.
+- **K4 Recados.** Uma conversa por atividade da escola. Abrir marca os recados da professora; o
+  recado do aluno vai para a conversa. O chamado aparece como "Você chamou a professora".
+- **K5 Mural da escola.** Estado em texto ("O mural da escola ainda não abriu"), sem jogos e sem
+  "Publicar".
+- **K6 Sair.** A lista do que a criança fez nesta vez fica só na memória da página
+  (`lib/school-tablet-work.ts`): a gravação em andamento espera até 5 segundos, e o que não salvou
+  ou não foi mandado aparece antes de sair ("Voltar e terminar" ou "Sair mesmo assim"). Com tudo
+  salvo, encerra a sessão no Auth, mostra o que ficou guardado e devolve o tablet ao crachá com a
+  página carregada de novo.
+  - **Parado.** O relógio (`school-tablet-watch.tsx`) renova a sessão com atividade (no máximo a
+    cada 2 minutos), pergunta "Você ainda está aí?" aos 8 minutos e sai sozinho aos 10, encerrando
+    a sessão. A sessão encerrada no servidor também volta ao crachá.
+- **K7 Atividades.** A mesma tela (`activities-view.tsx`) no tablet e em casa.
+  - No tablet: o Para fazer com o "Da escola".
+  - Em casa (item novo "Atividades" no menu, fora da barra do celular): Para fazer, Minhas
+    bibliotecas e Continuar (as bibliotecas e as tentativas da família da P1-11) e o cartão "Cada
+    coisa no seu lugar".
+- **Provas locais** (um arquivo por vez; cada teste novo falhou sem a mudança):
+  - core: `institution-school-activities` (8, com o caso de importações que já estava vermelho);
+  - institutions: `school-student-routes` (7), `institution-school-activities.service` (21),
+    `activities-routes` (5), `institution-school-access.service` (12), `migrations-journal` (8) e
+    `tests/db/isolation.test.ts` num banco novo (64 de 64, com o caso K do chamado);
+  - members: `tests/unit/school-student-activity` (5), `school-e6` (17) e
+    `tests/db/school-access.test.ts` num banco novo (15 de 15, com a tentativa sem conta e a corrida);
+  - gateway: `school-licenses-routes` (9), `school-session` (7), `institutions-config` (42),
+    `kids-access-policy` (24) e `route-registry` (41);
+  - member-shell: `school-tablet-bff` (12), `kids-proxy-entrada` (10), `kids-bff-policy` (8) e
+    `kids-study-bff` (24);
+  - Kids: `school-nav` (4), `school-entry` (6), `school-exit` (7), `school-activity` (6),
+    `school-activities-sections` (6), `escola-entrar-headers` (1), `nav-back` (23), `nav-menu` (9),
+    `kids-nav-walls` (8) e os de copy;
+  - escola: `professor-rules` (16), `professor-telas-1` (14) e `professor-telas-2` (16);
+  - o fixture das telas (`tests/fixtures/school-tablet-browser.tsx`) empacotado com o `bun build`;
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as sete provas de
+  navegador (`packages/community-kids/tests/escola-<tela>-browser.mjs`, passo "Kids com escola no
+  tablet").
+- **Limites:**
+  - **"Chamar a professora" é um recado, não um pedido de ajuda.** O `HelpRequestService` recusa a
+    origem `institution_assignment` e `help_requests.account_id` exige conta. A fila de ajuda do P6
+    continua sem dado; o chamado aparece no P8 e na conta do P1.
+  - **A aula no tablet é de leitura.** Só o texto, o vídeo, a posição e a conclusão das aulas sem
+    trava (limite do E6). Quiz, Estúdio, Pinta, Molda, materiais e certificado ficam com a
+    professora. As partes não têm "Feito" e "Agora" no tablet (o Members não guarda o progresso por
+    parte do perfil sem conta), então o Início e a atividade não dizem "parte 3 de 5".
+  - **A atividade da biblioteca começa, mas não abre o player.** O player de atividades (projeto,
+    materiais, conferir) continua só na sessão de estudo da família. No tablet, "Começar" grava a
+    tentativa da escola (a professora vê "Começou" no P7), e o resto é com a professora. A variante
+    é a primeira `home` da revisão; sem ela, 409. A tentativa aberta por outro caminho (a da
+    família) dá 409.
+  - **Mural da escola contido.** O mural de instituição do Hub está contido desde 03/12 e a borda
+    fecha o Hub para o crachá. Reabrir é decisão da coordenação (dependência). Por isso o K3 diz "A
+    turma não vê este trabalho".
+  - **O que o tablet não mostra.** Cursos, Meu espaço e o avatar (a sessão do crachá não alcança).
+    O recado novo do Início não traz o trecho do recado: ler a conversa a marcaria como lida. Sem
+    "Falar em vez de escrever" nos recados (a voz não abre para o crachá).
+  - **Sem internet não há fila guardada.** A lista do "Sair" vive na memória da página. Sem
+    internet, o tablet avisa e não sai; o texto não mandado não fica guardado para depois. A dica do
+    canvas foi ajustada para o que é verdade.
+  - **A câmera** depende do `BarcodeDetector` do navegador (Chrome no Android). Sem ele (iPad), o
+    tablet diz em texto e o código digitado vale. A `Permissions-Policy` da câmera vale para o
+    primeiro documento. O tablet abre o `/escola/entrar` como página nova; quem chega sem carregar
+    (a sessão acabou e um link do tablet caiu no crachá) faz uma recarga (revisão, item 4).
+  - **"Pode fazer em casa".** O K3 mostra o aviso quando a professora deixou. A continuação em casa
+    (a leitura do "Da escola" pelo Kids de casa e o combinado da família) é da frente Família.
+  - **Dependências da frente Família no K7:** o "Da escola" em casa e o "De casa" (sugestão dos
+    responsáveis). Os dois não aparecem até a frente Família os criar. Em casa, o Para fazer fica
+    vazio, com a frase de quando algo aparece.
+  - Os números do menu do tablet vêm da lista lida no layout e só mudam na próxima página.
+- **Revisão** (05/12/2026, os achados da revisão de código do K, um por linha; cada teste novo
+  falhou sem a correção):
+  1. **O vídeo conta como atividade.** O player do YouTube e do Vimeo é um iframe e a janela não vê
+     o toque. A sessão do crachá expõe `markActivity` (`useSchoolActivity`), o relógio ouve, e a
+     aula chama no andamento, na pausa e no play do vídeo. Assistir não pergunta "Você ainda está
+     aí?" e renova a sessão. Teste: `school-activity.test.tsx`.
+  2. **Um rascunho por conversa.** O texto do recado mora na memória da página
+     (`writeSchoolDraft` em `lib/school-tablet-work.ts`), um por atividade. Trocar de conversa não
+     leva o texto, e ir ao "Sair" e voltar encontra o texto. Apagado ou mandado, o item sai da lista
+     do "Sair"; o mandado entra à parte como "Enviado". O item diz de qual atividade é ("Recado
+     sobre ..."). Teste: `school-activity.test.tsx`.
+  3. **O "Sair" sai sozinho.** O `/escola/sair` fica fora da moldura e ganhou o relógio só de saída
+     (`renew={false}`). Com 10 minutos parado, encerra a sessão se ainda vale, apaga os cookies do
+     crachá, esquece a lista e carrega o crachá de novo. Teste com relógio falso, na página de
+     verdade: `school-exit.test.tsx`.
+  4. **A câmera depois de chegar sem carregar.** "Voltar e terminar" renova a sessão: viva, volta
+     sem carregar (a lista e os rascunhos continuam); encerrada, abre o crachá como página nova. O
+     `BadgeCamera` carrega a página uma vez quando a política do documento bloqueia a câmera
+     (`?camera=1` impede a segunda). Testes: `school-exit.test.tsx`, `school-entry.test.tsx` e a
+     prova `escola-sair-browser.mjs`.
+  5. **A conversa atrasada.** A resposta de uma conversa já trocada não entra na tela (a leitura
+     guarda se ainda vale). Teste: `school-activity.test.tsx`.
+  6. **Gravações da posição sobrepostas.** Cada gravação tem número, e só a mais nova muda o estado
+     do "Sair". A conclusão confirmada passa na frente das posições que ainda voltam. Teste:
+     `school-activity.test.tsx`.
+  7. **O corpo do Auth nunca volta cru.** Preparar, o "É você?", entrar e renovar levam o token do
+     aparelho ao Auth. A recusa devolve só o status, o código e o `retry-after`; o sucesso sem os
+     campos esperados vira 502 fixo. O token do aparelho só vai para o cookie HttpOnly. Teste:
+     `member-shell/tests/school-tablet-bff.test.ts`.
+  8. **JSDoc no lugar.** O comentário do `insertAttempt` voltou para cima dele no
+     `activity-attempts.repository.ts`; o `startSchoolAttempt` tem o próprio.
+  - **Provas locais:** Kids `school-activity` (10), `school-exit` (9), `school-entry` (8) e os de
+    copy (`copy-sem-travessao`, `copy-vocabulario`, `copy-sem-ia` e `copy-jornada`); member-shell
+    `school-tablet-bff` (13); o fixture das telas empacotado com o `bun build`; Biome nos arquivos
+    mexidos. O `copy-jornada` estava vermelho desde o K7 (o menu de casa ganhou "Atividades" e a
+    lista do teste não): a lista foi acertada. **No CI:** `typecheck`, as suítes inteiras e as
+    provas de navegador.

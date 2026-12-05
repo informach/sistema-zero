@@ -149,3 +149,52 @@ describe('P1-05: filas de entrega e recuperação financeira independentes', () 
     expect(events).toContain('family_order.financial_cycle_error')
   })
 })
+
+describe('proposta Família: avisos do plano de 12 meses no mesmo relógio', () => {
+  test('a fila extra roda com trava própria e o erro dela não para as outras', async () => {
+    const notice = Promise.withResolvers<number>()
+    const failed = Promise.withResolvers<void>()
+    const logged = Promise.withResolvers<void>()
+    const events: string[] = []
+    let notices = 0,
+      deliveries = 0
+    const tick = familyOrderCycleTick(
+      {
+        runCycle: async () => {
+          deliveries++
+          return 0
+        },
+        runFinancialCycle: async () => 0,
+        runPaymentRecoveryCycle: async () => 0,
+      },
+      (event) => {
+        events.push(event)
+        if (event === 'family_order.annual_notice_cycle') logged.resolve()
+        if (event === 'family_order.annual_notice_cycle_error') failed.resolve()
+      },
+      [
+        {
+          event: 'family_order.annual_notice_cycle',
+          run: () => {
+            notices++
+            return notices === 1 ? notice.promise : Promise.reject(new Error('Auth fora do ar'))
+          },
+        },
+      ],
+    )
+    tick()
+    tick()
+    expect(notices).toBe(1)
+    notice.resolve(2)
+    await logged.promise
+    tick()
+    await failed.promise
+    expect(notices).toBe(2)
+    // O segundo toque chegou com a entrega ainda em curso; o terceiro roda mesmo com o erro do aviso.
+    expect(deliveries).toBe(2)
+    expect(events).toEqual([
+      'family_order.annual_notice_cycle',
+      'family_order.annual_notice_cycle_error',
+    ])
+  })
+})

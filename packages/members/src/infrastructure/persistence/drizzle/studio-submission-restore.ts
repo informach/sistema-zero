@@ -190,7 +190,7 @@ export async function restoreStudioSubmissions(
            ${accountId}, ${item.blockId}, ${block.lesson_id}, ${block.course_id},
            ${JSON.stringify(projectToInsert)}::jsonb, ${submittedAt.toISOString()}::timestamptz,
            ${passedAt ? passedAt.toISOString() : null}::timestamptz, ${message})
-        on conflict (user_id, block_id) do nothing
+        on conflict do nothing
         returning id`) as Array<{ id: string }>
       if (row) result.inserted.push(outcome)
       else skip('conflito na inserção (linha viva concorrente)')

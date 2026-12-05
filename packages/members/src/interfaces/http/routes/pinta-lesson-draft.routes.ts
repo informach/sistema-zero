@@ -8,6 +8,7 @@ import {
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
+  resolveCourseSession,
   resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
@@ -40,6 +41,8 @@ export function pintaLessonDraftRoutes(deps: CreationsRoutesDeps) {
             userId: resolveUserId(headers),
             accountId: resolveAccountId(headers),
             subjectKind: resolveLearnerSubjectKind(headers),
+            // Jornada única (J7): o app da sessão também decide o curso do rascunho.
+            session: resolveCourseSession(headers),
             privileged: isPrivilegedActor(headers),
           },
           params.blockId,

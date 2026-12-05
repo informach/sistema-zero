@@ -53,6 +53,8 @@ import {
 import { isMultiplayerStatement } from '../official-extensions/multiplayer/classicIR'
 import { sceneToCode } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
+import { trainingStatementToCode } from '../official-extensions/training-game/codec'
+import { isTrainingExpression, isTrainingStatement } from '../official-extensions/training-game/ir'
 import {
   collectWorld3DNewIdentifiers,
   world3DNewStatementToCode,
@@ -859,6 +861,13 @@ function compileStatementCode(
       styleAccess,
     })
   }
+  if (isTrainingStatement(stmt))
+    return trainingStatementToCode(stmt, {
+      pad,
+      expression: (value) => compileExpr(value, 0, identifiers, recAt(base)),
+      body: (body, extra) =>
+        compileStatements(body, indent + extra, identifiers, childMapContext(mapContext, base + 1)),
+    })
   if (isGameRulesStatement(stmt)) {
     return gameRulesStatementToCode(stmt, {
       pad,
@@ -4543,6 +4552,17 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
     if ('body' in stmt) for (const child of stmt.body) collectStatementIdentifiers(child, names)
     return
   }
+  if (isTrainingStatement(stmt)) {
+    const children =
+      stmt.type === 'jt:game'
+        ? [...stmt.jtLook, ...stmt.jtRule, ...stmt.jtRounds]
+        : stmt.type === 'jt:event'
+          ? stmt.body
+          : []
+    if (stmt.type !== 'jt:game') for (const arg of stmt.args) collectExprIdentifiers(arg, names)
+    for (const child of children) collectStatementIdentifiers(child, names)
+    return
+  }
   if (collectGameRulesIdentifiers(stmt, names, collectExprIdentifiers, collectStatementIdentifiers))
     return
   if (
@@ -8180,6 +8200,10 @@ function collectExprIdentifiers(expr: JSExpr, names: Set<string>): void {
   if (collectMultiplayerExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (collectGameKit3DGameplayExpressionIdentifiers(expr, names, collectExprIdentifiers)) return
   if (isSceneExpression(expr)) {
+    for (const arg of expr.args) collectExprIdentifiers(arg, names)
+    return
+  }
+  if (isTrainingExpression(expr)) {
     for (const arg of expr.args) collectExprIdentifiers(arg, names)
     return
   }

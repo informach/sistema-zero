@@ -1,13 +1,16 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
+import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { EntitlementAccessUnavailableError } from '../../src/domain/entitlement/entitlement-access-definition'
 import { EntitlementReadModel } from '../../src/domain/entitlement/entitlement-read-model'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { silentLogger } from '../fakes/in-memory'
 
 function fixture() {
   const base = Date.parse('2027-01-10T15:00:00Z'),
@@ -21,7 +24,7 @@ function fixture() {
   let provedEnd: string | null | undefined
   const clock = () => new Date(now),
     owners: string[] = [],
-    factOwners: string[] = [],
+    factOwners: (string | null)[] = [],
     observed: boolean[] = [],
     course: Course = {
       id: randomUUID(),
@@ -183,6 +186,87 @@ function fixture() {
     service: () => new LearnerLegacyRecordedAccessService(deps),
   }
 }
+
+test('perfil assumido usa a vaga efetiva, sem herdar matrícula da conta mesmo com o plano cheio', async () => {
+  for (const allocated of [true, false]) {
+    const f = fixture(),
+      read = f.deps.origin.read
+    f.deps.origin.read = async (request) => {
+      const proof = await read(request)
+      return proof.state === 'resolved'
+        ? {
+            ...proof,
+            financialOrigin: { kind: 'profile_allocation', accountId: null, familyId: f.familyId },
+          }
+        : proof
+    }
+    const sourceId = randomUUID(),
+      institutionId = randomUUID(),
+      grantId = randomUUID()
+    const evidence: GrantEvidence = {
+      grant: {
+        id: grantId,
+        beneficiary: { kind: 'institution', institutionId },
+        source: { kind: 'institution_contract', id: sourceId, version: 1 },
+        resource: { kind: 'journey', audience: 'kids' },
+        actions: ['read'],
+        startsAt: new Date(f.base - 1000).toISOString(),
+        endsAt: null,
+        policyVersion: 'school-v1',
+        status: 'active',
+      },
+      source: { kind: 'institution_contract', id: sourceId, version: 1, state: 'confirmed' },
+      allocation: {
+        grantId,
+        profileId: allocated ? f.profileId : randomUUID(),
+        owner: { kind: 'institution', institutionId },
+        state: 'active',
+        version: 1,
+        startsAt: new Date(f.base - 1000).toISOString(),
+        endsAt: null,
+      },
+    }
+    const rights = { evidence: async () => [evidence], recordDecision: async () => {} }
+    f.deps.positive = {
+      rights,
+      inventory: { profileEvidence: async () => [evidence] },
+      decisions: new AccessDecisionService({
+        rights,
+        identity: {
+          scope: async () => ({
+            profileId: f.profileId,
+            admission: 'ready',
+            actorAllowed: true,
+            authorizationVersion: 3,
+            validUntil: new Date(f.base + 1000).toISOString(),
+          }),
+        },
+        policy: {
+          policy: async () => ({
+            state: 'available',
+            actions: ['read'],
+            validUntil: new Date(f.base + 1000).toISOString(),
+          }),
+        },
+        clock: f.deps.clock,
+        id: randomUUID,
+        logger: silentLogger,
+      }),
+    }
+    f.course.origin = 'shared_journey'
+    if (allocated) {
+      const result = await f.service().read(f.context, f.course)
+      expect(result.entitlement).toBeNull()
+      expect(result.license?.resource.kind).toBe('journey')
+      expect(result.license?.decision.sourceGrantIds).toEqual([grantId])
+    } else
+      await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+    const collection = await f.service().collection(f.context)
+    expect(Boolean(collection.profileLicense?.(f.course))).toBe(allocated)
+    await collection.verify([])
+    expect(f.owners).toEqual([])
+  }
+})
 test('criador A, Study B e titular V1 C distintos preservam matrícula verdadeira e fatos do perfil, sem novo direito', async () => {
   const f = fixture(),
     result = await f.service().read(f.context, f.course)

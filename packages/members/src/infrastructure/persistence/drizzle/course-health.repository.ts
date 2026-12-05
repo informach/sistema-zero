@@ -66,6 +66,7 @@ export class DrizzleCourseHealthRepository implements CourseHealthReader, Materi
       })
       .onConflictDoUpdate({
         target: [
+          lessonMaterialDownloads.subjectKind,
           lessonMaterialDownloads.lessonId,
           lessonMaterialDownloads.attachmentId,
           lessonMaterialDownloads.userId,

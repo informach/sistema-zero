@@ -86,9 +86,10 @@ export class GetPublicProfileService {
       this.hub.listShowcaseByAuthor(profileId, MAX_PUBLIC_GAMES, audience),
     ])
     // Ranking só faz sentido com perfil (XP); a coorte usa a conta dona do perfil.
-    const ranking = profile
-      ? await this.gamification.getRanking(profileId, profile.accountId, audience, this.clock())
-      : null
+    const ranking =
+      profile?.accountId !== null && profile
+        ? await this.gamification.getRanking(profileId, profile.accountId, audience, this.clock())
+        : null
     const equipped = canonicalizeAvatarConfig(avatarConfig, profileId)
     // Quarto: `null` se nunca montou; senão canonicalizado (modo visualização).
     const room = roomRaw ? canonicalizeRoomState(roomRaw, new Set(roomInventory)) : null

@@ -1,31 +1,25 @@
 import type { InstitutionIdentityCommand } from '@sistemazero/core/institutions'
 import {
-  CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
+  ENROLLMENT_AUTHORIZATION_VERSION,
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
-  type InstitutionCodeView,
   type InstitutionDetailView,
+  type InstitutionGrade,
   type InstitutionKind,
   type InstitutionStaffEntryView,
   type InstitutionView,
   institutionMuralDefaultOn,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
+import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
-import {
-  type CodeWithInstitution,
-  EnrollmentConflictError,
-  type EnrollmentInstitution,
-  type EnrollmentPlanInput,
-  type EnrollmentRecord,
-  type EnrollmentRepository,
-  type EnrollmentTenantRepository,
-  type EnrollmentWithContext,
-  type NewEnrollment,
-  type PendingEnrollmentPatch,
-  type ProfessionalRecord,
+import type {
+  EnrollmentInstitution,
+  EnrollmentRecord,
+  EnrollmentRepository,
+  EnrollmentTenantRepository,
+  EnrollmentWithContext,
 } from '../../src/domain/enrollment'
 import {
-  InstitutionCodeTakenError,
   type InstitutionPatch,
   type InvitationAcceptance,
   InvitationConflictError,
@@ -35,7 +29,9 @@ import {
   type NewInstitution,
   type NewInvitation,
   type StaffActor,
+  StaffActorLeftError,
   type StaffInstitutionRepository,
+  type TenantActingMember,
   type TenantInstitutionRepository,
 } from '../../src/domain/institution'
 import type {
@@ -44,6 +40,7 @@ import type {
   LessonEvidenceCall,
   SendEmailInput,
 } from '../../src/domain/invitation'
+import { TeacherLimitError } from '../../src/domain/school'
 import { type InMemoryIdentityIntentRepository, inMemoryIdentity } from './in-memory-identity'
 
 export const silentLogger: Logger = {
@@ -51,6 +48,35 @@ export const silentLogger: Logger = {
   info: () => {},
   warn: () => {},
   error: () => {},
+}
+
+/**
+ * A trava do ciclo em memória: `held` simula outra réplica com a trava. (Morava no falso da
+ * cortesia, que saiu no E1; o mural usa.)
+ */
+export class FakeCycleLock {
+  held = false
+  runs = 0
+  readonly lock = async (work: () => Promise<void>): Promise<boolean> => {
+    if (this.held) return false
+    this.held = true
+    try {
+      this.runs += 1
+      await work()
+    } finally {
+      this.held = false
+    }
+    return true
+  }
+}
+
+/** Um logger que guarda tudo (para conferir o que vai e o que nunca vai ao log). */
+export class RecordingLogger implements Logger {
+  readonly entries: { level: string; event: string; data: unknown }[] = []
+  debug = (event: string, data?: unknown) => this.entries.push({ level: 'debug', event, data })
+  info = (event: string, data?: unknown) => this.entries.push({ level: 'info', event, data })
+  warn = (event: string, data?: unknown) => this.entries.push({ level: 'warn', event, data })
+  error = (event: string, data?: unknown) => this.entries.push({ level: 'error', event, data })
 }
 
 /**
@@ -63,17 +89,14 @@ export interface FakeMuralState {
   syncedAt: number | null
 }
 
-/** Repositório da equipe em memória (as regras do banco que importam aqui: slug e código únicos). */
+/** Repositório da equipe em memória (a regra do banco que importa aqui: o slug único). */
 export class InMemoryStaffRepository implements StaffInstitutionRepository {
   readonly institutions = new Map<string, InstitutionView>()
   /** Lote 17: o mural de cada instituição. */
   readonly mural = new Map<string, FakeMuralState>()
-  readonly codes = new Map<string, InstitutionCodeView & { institutionId: string }>()
   readonly entries: (InstitutionStaffEntryView & { institutionId: string })[] = []
   /** Slugs que fingem já existir (para provar a nova tentativa). */
   readonly takenSlugs = new Set<string>()
-  /** Códigos que fingem já existir. */
-  readonly takenCodes = new Set<string>()
   private seq = 0
 
   private id(): string {
@@ -99,6 +122,7 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
       contractModes: [...input.contractModes],
       status: 'preparando',
       document: input.document,
+      unitName: null,
       createdAt: now,
       updatedAt: now,
     }
@@ -122,9 +146,6 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
     if (!found) return null
     return {
       ...found,
-      codes: [...this.codes.values()]
-        .filter((c) => c.institutionId === id)
-        .map(({ institutionId: _, ...c }) => c),
       pendingInvitations: 0,
       staffEntries: this.entries
         .filter((e) => e.institutionId === id)
@@ -140,23 +161,6 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
     // Lote 17: o nome e a situação vão ao mural (pedido de sincronização na mesma gravação).
     if (patch.name !== undefined || patch.status !== undefined) this.markMuralSync(id)
     return updated
-  }
-
-  async createCode(
-    institutionId: string,
-    code: string,
-    _createdBy: string,
-  ): Promise<InstitutionCodeView | null> {
-    if (!this.institutions.has(institutionId)) return null
-    if (this.takenCodes.has(code) || this.codes.has(code)) throw new InstitutionCodeTakenError()
-    const view = {
-      id: this.id(),
-      code,
-      status: 'active' as const,
-      createdAt: new Date().toISOString(),
-    }
-    this.codes.set(code, { ...view, institutionId })
-    return view
   }
 
   async recordStaffEntry(
@@ -200,6 +204,11 @@ function strip(row: StoredInvitation): InvitationRecord {
 export class InMemoryInvitationStore implements InvitationLookupRepository {
   identity?: InMemoryIdentityIntentRepository
   readonly rows: StoredInvitation[] = []
+  /**
+   * E2: até quantos professores cabem na escola (o contrato em vigor; sem ele, 4). O falso da
+   * escola (`in-memory-school.ts`) liga aqui o contrato dele.
+   */
+  teacherLimit: (institutionId: string) => number = () => SCHOOL_MAX_TEACHERS
   private seq = 0
 
   constructor(readonly staff: InMemoryStaffRepository) {}
@@ -209,8 +218,31 @@ export class InMemoryInvitationStore implements InvitationLookupRepository {
     return `00000000-0000-4000-9000-${String(this.seq).padStart(12, '0')}`
   }
 
-  tenant(institutionId: string): TenantInstitutionRepository {
-    return new InMemoryTenantRepository(this, institutionId)
+  /** Com `actingAs`, cada chamada confere antes o convite aceito de quem age (como o banco). */
+  tenant(institutionId: string, actingAs?: TenantActingMember): TenantInstitutionRepository {
+    const repo = new InMemoryTenantRepository(this, institutionId)
+    if (!actingAs) return repo
+    const check = () => {
+      const accepted = this.rows.some(
+        (r) =>
+          r.institutionId === institutionId &&
+          r.status === 'accepted' &&
+          r.acceptedUserId === actingAs.userId &&
+          actingAs.roles.includes(r.role),
+      )
+      if (!accepted) throw new StaffActorLeftError()
+    }
+    // Cada método é uma transação no banco: a conferência vem antes de cada um.
+    return new Proxy(repo, {
+      get(target, key, receiver) {
+        const value = Reflect.get(target, key, receiver)
+        if (typeof value !== 'function') return value
+        return async (...args: unknown[]) => {
+          check()
+          return value.apply(target, args)
+        }
+      },
+    })
   }
 
   byToken(tokenHash: string): StoredInvitation | undefined {
@@ -228,6 +260,7 @@ export class InMemoryInvitationStore implements InvitationLookupRepository {
         name: institution.name,
         kind: institution.kind,
         status: institution.status,
+        unitName: institution.unitName,
       },
     }
   }
@@ -249,10 +282,6 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
 
   async institution(): Promise<InstitutionView | null> {
     return this.store.staff.institutions.get(this.institutionId) ?? null
-  }
-
-  async codes(): Promise<InstitutionCodeView[]> {
-    return []
   }
 
   async invitations(): Promise<InvitationRecord[]> {
@@ -279,6 +308,14 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
   async createInvitation(input: NewInvitation): Promise<InvitationRecord> {
     if (this.store.byToken(input.tokenHash)) throw new Error('token repetido')
     if (await this.openInvitationFor(input.email)) throw new InvitationConflictError()
+    // E2: o limite de professores do plano (convites enviados, também vencidos, ou aceitos).
+    if (input.role === 'professor') {
+      const max = this.store.teacherLimit(this.institutionId)
+      const taken = this.own().filter(
+        (r) => r.role === 'professor' && (r.status === 'pending' || r.status === 'accepted'),
+      ).length
+      if (taken >= max) throw new TeacherLimitError(max)
+    }
     const row: StoredInvitation = {
       id: this.store.id(),
       institutionId: this.institutionId,
@@ -362,8 +399,6 @@ type StudentLinkInput = {
   institutionKind: InstitutionKind
   grade: import('@sistemazero/core/institutions').InstitutionGrade | null
 }
-type CreateProfileInput = Parameters<InstitutionsGateway['createChildProfile']>[0]
-type GrantCourtesyInput = Parameters<InstitutionsGateway['grantCourtesy']>[0]
 type CheckLinkInput = Parameters<InstitutionsGateway['checkStaffLink']>[0]
 type WallSyncInput = Parameters<InstitutionsGateway['syncInstitutionWall']>[1]
 
@@ -376,15 +411,14 @@ export interface FakeProfile {
 
 /**
  * A borda de mentira: grava os pedidos e responde como o auth (vínculo idempotente pelo mesmo
- * sujeito, instituição e papel não encerrado; 404 no encerrar de um id desconhecido; perfil criado
- * uma vez por `requestId` e dentro do teto `profileLimit`) e como o Messaging (202). `down` derruba
- * o auth, `emailDown` derruba o e-mail, `beforeSave` e `beforeStudentSave` seguram a gravação do
- * vínculo (para montar corridas), e `createProfileStatus`/`studentLinkStatus` forçam uma resposta
- * (com o código do erro em `createProfileCode`/`studentLinkCode`; sem ele, o corpo vem vazio, como
- * o de uma rota que a borda não conhece). Lote 16: o `grant-manual` do members (idempotente pelo
- * `x-delivery-id`; `membersDown` e `grantStatus` forçam a falha), a rota dos pagantes (as contas
- * de `payingAccounts`; `payersStatus` força a resposta) e a checagem do vínculo no auth
- * (`linkActive`, `down`). `calls` guarda a ordem das chamadas (concessão, perfil, vínculo).
+ * sujeito, instituição e papel não encerrado; 404 no encerrar de um id desconhecido; o dono do
+ * perfil) e como o Messaging (202). `down` derruba o auth, `emailDown` derruba o e-mail,
+ * `beforeSave` e `beforeStudentSave` seguram a gravação do vínculo (para montar corridas), e
+ * `studentLinkStatus` força uma resposta (com o código do erro em `studentLinkCode`; sem ele, o corpo
+ * vem vazio, como o de uma rota que a borda não conhece). A checagem do vínculo no auth
+ * (`linkActive`, `down`). `calls` guarda a ordem das chamadas que mudam algo (o vínculo do aluno).
+ * E1: o perfil criado pela inscrição, a liberação da cortesia, os pagantes, as idades e os postos
+ * saíram.
  */
 export class FakeInstitutionsGateway implements InstitutionsGateway {
   readonly saves: SaveLinkInput[] = []
@@ -397,30 +431,20 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   beforeIdentityApply: ((command: InstitutionIdentityCommand) => Promise<void>) | null = null
   /** Os perfis do auth (id → perfil). */
   readonly profiles = new Map<string, FakeProfile>()
-  readonly profileRequests: CreateProfileInput[] = []
   readonly ownershipChecks: { accountId: string; profileId: string }[] = []
-  /** Teto de perfis por conta (`null` = sem teto). */
-  profileLimit: number | null = null
-  createProfileStatus: number | null = null
-  createProfileCode: string | null = null
   studentLinkStatus: number | null = null
   studentLinkCode: string | null = null
   down = false
   emailDown = false
   beforeSave: (() => Promise<void>) | null = null
   beforeStudentSave: (() => Promise<void>) | null = null
-  /** Lote 16: as liberações pedidas ao members, as perguntas dos pagantes e as checagens. */
-  readonly grants: GrantCourtesyInput[] = []
-  readonly payerQueries: string[][] = []
+  /** As checagens do vínculo no auth. */
   readonly linkChecks: CheckLinkInput[] = []
-  /** As contas que pagam o plano pelo código (o que o members responderia). */
-  readonly payingAccounts = new Set<string>()
-  /** A ordem das chamadas que mudam algo: `grant`, `profile`, `studentLink`. */
+  /** A ordem das chamadas que mudam algo: `studentLink`. */
   readonly calls: string[] = []
-  membersDown = false
-  grantStatus: number | null = null
-  payersStatus: number | null = null
   linkActive = true
+  /** E2: os papéis cujo vínculo o auth diz encerrado (`active: false`), mesmo com `linkActive`. */
+  readonly inactiveLinkRoles = new Set<string>()
   /**
    * Lote 17: as sincronizações do mural pedidas ao hub, a versão guardada por instituição (como o
    * hub: só aplica a versão maior), `hubDown`/`hubStatus` forçam a falha e `beforeWallSync` roda
@@ -431,8 +455,6 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   hubDown = false
   hubStatus: number | null = null
   beforeWallSync: (() => Promise<void>) | null = null
-  private readonly deliveries = new Set<string>()
-  private readonly byRequest = new Map<string, string>()
   private seq = 0
   private profileSeq = 0
 
@@ -556,28 +578,6 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     return { status: 200, body: { valid: true, name: 'Criador(a)', fullName: profile.name } }
   }
 
-  async createChildProfile(input: CreateProfileInput): Promise<GatewayResult> {
-    this.profileRequests.push(input)
-    this.calls.push('profile')
-    if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    if (this.createProfileStatus !== null) {
-      const code = this.createProfileCode
-      return { status: this.createProfileStatus, body: code ? { error: { code } } : null }
-    }
-    const key = `${input.accountId}:${input.requestId}`
-    const existing = this.byRequest.get(key)
-    if (existing) return { status: 201, body: { profile: { id: existing, name: input.name } } }
-    const count = [...this.profiles.values()].filter(
-      (p) => p.accountId === input.accountId && !p.archived,
-    ).length
-    if (this.profileLimit !== null && count >= this.profileLimit) {
-      return { status: 409, body: { error: { code: 'PROFILE_LIMIT_REACHED' } } }
-    }
-    const id = this.addProfile(input.accountId, input.name)
-    this.byRequest.set(key, id)
-    return { status: 201, body: { profile: { id, name: input.name } } }
-  }
-
   async endLink(linkId: string): Promise<GatewayResult> {
     this.ends.push(linkId)
     if (this.down) return { status: 502, body: null }
@@ -593,30 +593,11 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     return { status: 202, body: { id: 'mensagem' } }
   }
 
-  async grantCourtesy(input: GrantCourtesyInput): Promise<GatewayResult> {
-    this.grants.push(input)
-    this.calls.push('grant')
-    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    if (this.grantStatus !== null) {
-      return { status: this.grantStatus, body: { ok: false, error: 'FORCADO' } }
-    }
-    if (this.deliveries.has(input.deliveryId))
-      return { status: 200, body: { ok: true, deduped: true } }
-    this.deliveries.add(input.deliveryId)
-    return { status: 200, body: { ok: true, granted: 9 } }
-  }
-
-  async codePlanPayers(accountIds: readonly string[]): Promise<GatewayResult> {
-    this.payerQueries.push([...accountIds])
-    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    if (this.payersStatus !== null) return { status: this.payersStatus, body: null }
-    return { status: 200, body: { payers: accountIds.filter((id) => this.payingAccounts.has(id)) } }
-  }
-
   async checkStaffLink(input: CheckLinkInput): Promise<GatewayResult> {
     this.linkChecks.push(input)
     if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    return { status: 200, body: { active: this.linkActive, links: [] } }
+    const active = this.linkActive && !this.inactiveLinkRoles.has(input.role)
+    return { status: 200, body: { active, links: [] } }
   }
 
   async syncInstitutionWall(institutionId: string, input: WallSyncInput): Promise<GatewayResult> {
@@ -650,53 +631,30 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   async lessonEvidence(_input: LessonEvidenceCall): Promise<GatewayResult> {
     return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
   }
+}
 
-  /**
-   * Lote 19: as idades (o auth: perfil → anos; ausente = `null`) e os postos guardados (o members).
-   * `down` derruba o auth e `membersDown` o members; `agesStatus`/`levelsStatus` forçam a resposta.
-   */
-  readonly ages = new Map<string, number | null>()
-  readonly levels = new Map<string, string | null>()
-  readonly ageCalls: string[][] = []
-  readonly levelCalls: string[][] = []
-  agesStatus: number | null = null
-  levelsStatus: number | null = null
+// ── Inscrições (lote 14) ────────────────────────────────────────────────────────────────────
 
-  async profileAges(profileIds: readonly string[]): Promise<GatewayResult> {
-    this.ageCalls.push([...profileIds])
-    if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    if (this.agesStatus !== null) return { status: this.agesStatus, body: null }
-    return {
-      status: 200,
-      body: {
-        ages: profileIds.map((profileId) => ({ profileId, age: this.ages.get(profileId) ?? null })),
-      },
-    }
-  }
-
-  async journeyLevels(profileIds: readonly string[]): Promise<GatewayResult> {
-    this.levelCalls.push([...profileIds])
-    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    if (this.levelsStatus !== null) return { status: this.levelsStatus, body: null }
-    return {
-      status: 200,
-      body: {
-        levels: profileIds.map((profileId) => ({
-          profileId,
-          level: this.levels.get(profileId) ?? null,
-        })),
-      },
-    }
+/** O único parcial das abertas da mesma criança (o banco recusaria a gravação). */
+export class OpenEnrollmentConflict extends Error {
+  constructor() {
+    super('Já existe uma inscrição aberta desta criança nesta instituição')
+    this.name = 'OpenEnrollmentConflict'
   }
 }
 
-// ── Inscrições pelo código (lote 14) ────────────────────────────────────────────────────────
-
-/** A linha do plano em memória (a instituição não lê). */
-export interface StoredPlan extends EnrollmentPlanInput {
-  enrollmentId: string
+/** O que `seed` grava (E1: a inscrição pelo código saiu; os testes semeiam direto na loja). */
+export interface SeedEnrollmentInput {
   institutionId: string
   accountId: string
+  status?: 'aguardando_pagamento' | 'aguardando_crianca' | 'confirmada'
+  childName?: string
+  /** O perfil da confirmada (sem ele, um perfil novo no auth de mentira, quando há `gateway`). */
+  profileId?: string
+  grade?: InstitutionGrade | null
+  professionalUserId?: string | null
+  professionalName?: string | null
+  authorizationText?: string
 }
 
 /** Uma regra do banco (CHECK) foi violada: o serviço tentou gravar algo que o Postgres recusaria. */
@@ -736,16 +694,14 @@ function assertEnrollmentRules(row: EnrollmentRecord): void {
 
 /**
  * As inscrições em memória, com as regras do banco que importam aqui: uma ABERTA por criança em
- * cada instituição (o único parcial), um `pagamento` por lead, os CHECKs de regra, e o espaço de
- * uma instituição sem ver as inscrições de outra (a política de linha). `beforeCreate` roda antes
- * de gravar (para montar a corrida de duas abas).
+ * cada instituição (o único parcial), os CHECKs de regra, e o espaço de uma instituição sem ver as
+ * inscrições de outra (a política de linha). `seed` grava direto (a inscrição pelo código saiu).
  */
 export class InMemoryEnrollmentStore implements EnrollmentRepository {
   identity?: InMemoryIdentityIntentRepository
   readonly rows: EnrollmentRecord[] = []
-  readonly plans: StoredPlan[] = []
-  beforeCreate: (() => Promise<void>) | null = null
   private seq = 0
+  private linkSeq = 0
 
   constructor(
     readonly staff: InMemoryStaffRepository,
@@ -776,14 +732,51 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
   }
 
   context(row: EnrollmentRecord): EnrollmentWithContext | null {
-    const code = [...this.staff.codes.values()].find((c) => c.id === row.codeId)
     const institution = this.institutionOf(row.institutionId)
-    if (!code || !institution) return null
-    return {
-      enrollment: { ...row },
-      code: { code: code.code, status: code.status },
-      institution,
+    if (!institution) return null
+    return { enrollment: { ...row }, institution }
+  }
+
+  /**
+   * Grava uma inscrição direto na loja, como o banco guardaria: esperando o pagamento (com a criança
+   * nova), esperando a criança ou confirmada (com o perfil, o vínculo e a data).
+   */
+  seed(input: SeedEnrollmentInput, gateway?: FakeInstitutionsGateway): EnrollmentRecord {
+    const status = input.status ?? 'confirmada'
+    const childName = input.childName ?? 'Theo Lima'
+    const now = new Date().toISOString()
+    let profileId: string | null = null
+    if (status === 'confirmada') {
+      profileId = input.profileId ?? gateway?.addProfile(input.accountId, childName) ?? null
+      if (!profileId) throw new Error('seed: a confirmada precisa de um perfil')
     }
+    this.linkSeq += 1
+    return this.insert({
+      id: this.id(),
+      institutionId: input.institutionId,
+      accountId: input.accountId,
+      profileId,
+      childName,
+      childBirthDate: status === 'aguardando_pagamento' ? '2017-04-10' : null,
+      childRef: profileId ? `profile:${profileId}` : `novo:${String(this.seq).padStart(64, '0')}`,
+      grade: input.grade ?? null,
+      professionalUserId: input.professionalUserId ?? null,
+      professionalName: input.professionalName ?? null,
+      status,
+      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
+      authorizationText: input.authorizationText ?? 'Texto da autorização.',
+      authorizedAt: now,
+      authLinkId:
+        status === 'confirmada'
+          ? `bbbbbbbb-0000-4000-8000-${String(this.linkSeq).padStart(12, '0')}`
+          : null,
+      confirmedAt: status === 'aguardando_pagamento' ? null : now,
+      endedAt: null,
+      endedBy: null,
+      createdAt: now,
+      updatedAt: now,
+      muralConsentAt: null,
+    })
   }
 
   private contexts(rows: EnrollmentRecord[]): EnrollmentWithContext[] {
@@ -796,7 +789,7 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
       })
   }
 
-  /** Grava a mudança, conferindo o único parcial (lança `EnrollmentConflictError`) e os CHECKs. */
+  /** Grava a mudança, conferindo o único parcial (lança `OpenEnrollmentConflict`) e os CHECKs. */
   write(row: EnrollmentRecord, next: Partial<EnrollmentRecord>): EnrollmentRecord {
     const candidate = { ...row, ...next, updatedAt: new Date().toISOString() }
     assertEnrollmentRules(candidate)
@@ -811,7 +804,7 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
           r.childRef === candidate.childRef,
       )
     )
-      throw new EnrollmentConflictError()
+      throw new OpenEnrollmentConflict()
     Object.assign(row, candidate)
     return { ...row }
   }
@@ -827,48 +820,9 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
           r.childRef === row.childRef,
       )
     )
-      throw new EnrollmentConflictError()
+      throw new OpenEnrollmentConflict()
     this.rows.push(row)
     return { ...row }
-  }
-
-  /** A régua do `writePlan` do banco (lote 16: a `cortesia` como o `plano-existente`). */
-  writePlan(row: EnrollmentRecord, plan: EnrollmentPlanInput): void {
-    const own = this.plans.find((p) => p.enrollmentId === row.id)
-    const leadTaken =
-      plan.source === 'pagamento' &&
-      this.plans.some(
-        (p) => p.source === 'pagamento' && p.leadId === plan.leadId && p.enrollmentId !== row.id,
-      )
-    if (!own) {
-      this.plans.push({
-        ...plan,
-        source: leadTaken ? 'plano-existente' : plan.source,
-        enrollmentId: row.id,
-        institutionId: row.institutionId,
-        accountId: row.accountId,
-      })
-      return
-    }
-    if (
-      (own.source === 'plano-existente' || own.source === 'cortesia') &&
-      plan.source === 'pagamento' &&
-      !leadTaken
-    ) {
-      Object.assign(own, {
-        source: 'pagamento',
-        sku: plan.sku,
-        offerSlug: plan.offerSlug,
-        leadId: plan.leadId,
-      })
-    }
-  }
-
-  async findCode(code: string): Promise<CodeWithInstitution | null> {
-    const found = this.staff.codes.get(code)
-    const institution = found ? this.institutionOf(found.institutionId) : null
-    if (!found || !institution) return null
-    return { code: { id: found.id, code: found.code, status: found.status }, institution }
   }
 
   async findForAccount(id: string, accountId: string): Promise<EnrollmentWithContext | null> {
@@ -878,20 +832,6 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
 
   async listForAccount(accountId: string, limit: number): Promise<EnrollmentWithContext[]> {
     return this.contexts(this.rows.filter((r) => r.accountId === accountId)).slice(0, limit)
-  }
-
-  async listOpenForAccountAt(
-    accountId: string,
-    institutionId: string,
-  ): Promise<EnrollmentWithContext[]> {
-    return this.contexts(
-      this.rows.filter(
-        (r) =>
-          r.accountId === accountId &&
-          r.institutionId === institutionId &&
-          OPEN_STATUSES.has(r.status),
-      ),
-    )
   }
 
   async findOpenByChild(
@@ -908,64 +848,6 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
     )
     return row ? { ...row } : null
   }
-
-  async findWithContext(id: string): Promise<EnrollmentWithContext | null> {
-    const row = this.rows.find((r) => r.id === id)
-    return row ? this.context(row) : null
-  }
-
-  async listCodePlanCandidates(accountId: string, limit: number): Promise<EnrollmentWithContext[]> {
-    const eligible = new Set<string>(CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES)
-    return this.rows
-      .filter((r) => r.accountId === accountId && eligible.has(r.status))
-      .sort(
-        (a, b) =>
-          (a.confirmedAt ?? '').localeCompare(b.confirmedAt ?? '') || a.id.localeCompare(b.id),
-      )
-      .flatMap((row) => {
-        const ctx = this.context(row)
-        return ctx ? [ctx] : []
-      })
-      .slice(0, limit)
-  }
-
-  async confirm(input: {
-    enrollmentId: string
-    profileId: string
-    authLinkId: string
-    plan: EnrollmentPlanInput
-  }): Promise<EnrollmentRecord | null> {
-    const row = this.rows.find((r) => r.id === input.enrollmentId)
-    if (!row || !(['aguardando_pagamento', 'aguardando_crianca'] as string[]).includes(row.status))
-      return null
-    const saved = this.write(row, {
-      status: 'confirmada',
-      profileId: input.profileId,
-      authLinkId: input.authLinkId,
-      childRef: `profile:${input.profileId}`,
-      childBirthDate: null,
-      confirmedAt: new Date().toISOString(),
-    })
-    this.writePlan(row, input.plan)
-    return saved
-  }
-
-  async waitForChild(id: string, plan: EnrollmentPlanInput): Promise<EnrollmentRecord | null> {
-    const row = this.rows.find((r) => r.id === id)
-    if (row?.status !== 'aguardando_pagamento') return null
-    const saved = this.write(row, {
-      status: 'aguardando_crianca',
-      childBirthDate: null,
-      confirmedAt: new Date().toISOString(),
-    })
-    this.writePlan(row, plan)
-    return saved
-  }
-
-  async ensurePlan(id: string, plan: EnrollmentPlanInput): Promise<void> {
-    const row = this.rows.find((r) => r.id === id)
-    if (row?.confirmedAt) this.writePlan(row, plan)
-  }
 }
 
 class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
@@ -979,91 +861,6 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
     return this.store.rows.find(
       (r) => r.id === id && r.institutionId === this.institutionId && r.accountId === accountId,
     )
-  }
-
-  private professionalRows() {
-    return this.store.invitations.rows.filter(
-      (r) =>
-        r.institutionId === this.institutionId &&
-        r.status === 'accepted' &&
-        r.role === 'profissional' &&
-        r.acceptedUserId !== null,
-    )
-  }
-
-  async professionals(): Promise<ProfessionalRecord[]> {
-    return this.professionalRows().map((r) => ({
-      invitationId: r.id,
-      userId: r.acceptedUserId ?? '',
-      name: r.acceptedName,
-    }))
-  }
-
-  async findProfessional(invitationId: string): Promise<ProfessionalRecord | null> {
-    const row = this.professionalRows().find((r) => r.id === invitationId)
-    return row
-      ? { invitationId: row.id, userId: row.acceptedUserId ?? '', name: row.acceptedName }
-      : null
-  }
-
-  async createEnrollment(input: NewEnrollment): Promise<EnrollmentRecord> {
-    if (this.store.beforeCreate) {
-      const hook = this.store.beforeCreate
-      this.store.beforeCreate = null
-      await hook()
-    }
-    const now = new Date().toISOString()
-    return this.store.insert({
-      id: this.store.id(),
-      institutionId: this.institutionId,
-      codeId: input.codeId,
-      accountId: input.accountId,
-      profileId: input.profileId,
-      childName: input.childName,
-      childBirthDate: input.childBirthDate,
-      childRef: input.childRef,
-      grade: input.grade,
-      professionalUserId: input.professionalUserId,
-      professionalName: input.professionalName,
-      status: 'aguardando_pagamento',
-      authorizationVersion: input.authorizationVersion,
-      authorizationText: input.authorizationText,
-      authorizedAt: input.authorizedAt.toISOString(),
-      authLinkId: null,
-      confirmedAt: null,
-      endedAt: null,
-      endedBy: null,
-      createdAt: now,
-      updatedAt: now,
-      muralConsentAt: null,
-    })
-  }
-
-  async updatePending(
-    id: string,
-    accountId: string,
-    patch: PendingEnrollmentPatch,
-  ): Promise<EnrollmentRecord | null> {
-    const row = this.own(id, accountId)
-    if (row?.status !== 'aguardando_pagamento') return null
-    this.store.identity?.endEntity('enrollment', id)
-    return this.store.write(row, { ...patch, authorizedAt: patch.authorizedAt.toISOString() })
-  }
-
-  async chooseChild(
-    id: string,
-    accountId: string,
-    child: { profileId: string; name: string; authLinkId: string },
-  ): Promise<EnrollmentRecord | null> {
-    const row = this.own(id, accountId)
-    if (row?.status !== 'aguardando_crianca') return null
-    return this.store.write(row, {
-      status: 'confirmada',
-      profileId: child.profileId,
-      childName: child.name,
-      childRef: `profile:${child.profileId}`,
-      authLinkId: child.authLinkId,
-    })
   }
 
   async cancel(id: string, accountId: string, at: Date): Promise<EnrollmentRecord | null> {

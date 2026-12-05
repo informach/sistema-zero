@@ -4,6 +4,7 @@ import { gameThreeDPromptSummary } from './game-3d/aiSummary'
 import { gameKit3DPromptContext } from './game-3d-advanced/ai'
 import { GAME_EXTENSION_VISUAL_GUIDANCE } from './gameVisualPolicy'
 import { multiplayerPromptContext } from './multiplayer/ai'
+import { trainingGamePromptContext } from './training-game/ai'
 import { world3DPromptContext } from './world-3d/ai'
 
 export interface ServerMechanicDocument {
@@ -34,6 +35,11 @@ const documents: readonly ServerMechanicDocument[] = [
     extension: 'multiplayer',
     title: 'Manual oficial — Multiplayer (complemento)',
     content: multiplayerPromptContext,
+  },
+  {
+    extension: 'jogo-de-treino',
+    title: 'Manual oficial — Jogo de Treino',
+    content: trainingGamePromptContext,
   },
 ]
 

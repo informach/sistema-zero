@@ -67,6 +67,7 @@ const program = {
       game: false,
       library: null,
       includesNewLibraryPublications: false,
+      digitalCatalog: false,
     },
     libraryId: null,
     periodMonths: 6,

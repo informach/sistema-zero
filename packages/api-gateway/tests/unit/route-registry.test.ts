@@ -754,11 +754,10 @@ test('Famílias e Escolas, lote 15: cancelar da troca de plano não colide com a
   )
 })
 
-test('Famílias e Escolas, lote 16: o grant-manual aceita o institutions e as rotas da cortesia não colidem', () => {
+test('Sistema Zero Escola, E1: o grant-manual volta a ser só do referrals e a cortesia sai da borda', () => {
   const grantManual = realConfig.routes.find((route) => route.id === 'members-webhook-grant-manual')
   expect((grantManual?.auth as { allowedConsumers?: string[] }).allowedConsumers).toEqual([
     'referrals',
-    'institutions',
   ])
   const institutions = institutionsGatewayFromEnv(
     {
@@ -776,49 +775,30 @@ test('Famílias e Escolas, lote 16: o grant-manual aceita o institutions e as ro
   const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
   const base = '/institutions/admin/institutions'
   for (const [method, path, routeId] of [
-    // `/:id/courtesy` (GET) não colide com `/:id/courtesies` (POST) nem com o recount.
-    ['GET', `${base}/${id}/courtesy`, 'institutions-admin-courtesy-get'],
-    ['POST', `${base}/${id}/courtesies`, 'institutions-admin-courtesy-indicate'],
-    ['POST', `${base}/${id}/courtesy/recount`, 'institutions-admin-courtesy-recount'],
-    ['POST', `${base}/${id}/courtesies/${outro}/cancel`, 'institutions-admin-courtesy-cancel'],
-    ['POST', `${base}/${id}/courtesies/${outro}/stop`, 'institutions-admin-courtesy-stop'],
-    // As de antes da equipe continuam onde estavam.
+    // As da equipe continuam onde estavam.
     ['GET', `${base}/${id}`, 'institutions-admin-get'],
     ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
-    // O espaço da instituição (o literal `space` no segundo segmento) e a família.
-    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
-    ['POST', `/institutions/space/${id}/courtesies`, 'institutions-space-courtesy-indicate'],
-    [
-      'POST',
-      `/institutions/space/${id}/courtesies/${outro}/cancel`,
-      'institutions-space-courtesy-cancel',
-    ],
-    [
-      'POST',
-      `/institutions/space/${id}/courtesies/${outro}/stop`,
-      'institutions-space-courtesy-stop',
-    ],
-    ['POST', `/institutions/enrollments/${id}/courtesy`, 'institutions-enrollment-courtesy'],
     ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
     ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
-    // A interna dos pagantes não colide com as outras internas do members.
-    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
     ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
     ['POST', '/members/webhooks/grant-manual', 'members-webhook-grant-manual'],
   ] as const)
     expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  // A cortesia (lote 16) e a contagem dos pagantes saíram no E1.
   for (const [method, path] of [
-    ['GET', `${base}/${id}/courtesies`],
-    ['POST', `${base}/${id}/courtesy`],
-    ['GET', `/institutions/space/${id}/courtesies`],
-    ['POST', `/institutions/space/${id}/courtesy`],
-    ['GET', `/institutions/enrollments/${id}/courtesy`],
-    ['GET', '/members/internal/families/code-plan-payers'],
+    ['GET', `${base}/${id}/courtesy`],
+    ['POST', `${base}/${id}/courtesies`],
+    ['POST', `${base}/${id}/courtesy/recount`],
+    ['POST', `${base}/${id}/courtesies/${outro}/cancel`],
+    ['GET', `/institutions/space/${id}/courtesy`],
+    ['POST', `/institutions/space/${id}/courtesies`],
+    ['POST', `/institutions/enrollments/${id}/courtesy`],
+    ['POST', '/members/internal/families/code-plan-payers'],
   ] as const)
     expect(registry.resolve(method, path, 'v1')).toBeUndefined()
 })
 
-test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não colidem com as reais', () => {
+test('Famílias e Escolas, lote 14: as rotas da inscrição não colidem com as reais (E1: sem o código)', () => {
   const institutions = institutionsGatewayFromEnv(
     {
       INSTITUTIONS_URL: 'http://institutions.local:3016',
@@ -833,31 +813,24 @@ test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não co
   )
   const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
   for (const [method, path, routeId] of [
-    // O literal `options` vence o `:id` no GET.
-    ['GET', '/institutions/enrollments/options', 'institutions-enrollment-options'],
     ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
     ['GET', '/institutions/enrollments', 'institutions-enrollment-list'],
-    // O POST exato e os POST de `/:id/child|end`.
-    ['POST', '/institutions/enrollments', 'institutions-enrollment-create'],
     ['POST', `/institutions/enrollments/${id}/child`, 'institutions-enrollment-child'],
     ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
-    ['POST', '/institutions/codes/lookup', 'institutions-code-lookup'],
-    ['POST', '/institutions/internal/codes/lookup', 'institutions-internal-code-lookup'],
-    ['POST', '/institutions/internal/enrollments/check', 'institutions-internal-enrollment-check'],
-    [
-      'POST',
-      '/institutions/internal/enrollments/confirm',
-      'institutions-internal-enrollment-confirm',
-    ],
-    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
-    ['POST', '/auth/internal/profiles', 'auth-internal-profiles-create'],
+    // O dono do perfil (POST) não colide com o perfil público (GET).
     ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
     ['GET', `/auth/internal/profiles/${id}/public`, 'auth-internal-profile-public'],
   ] as const)
     expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
-  // O que não foi declarado continua sem rota.
+  // O que não foi declarado (ou saiu no E1) continua sem rota.
   for (const [method, path] of [
+    ['POST', '/institutions/enrollments'],
     ['POST', '/institutions/enrollments/options'],
+    ['POST', '/institutions/codes/lookup'],
+    ['POST', '/institutions/internal/codes/lookup'],
+    ['POST', '/institutions/internal/enrollments/check'],
+    ['POST', '/institutions/internal/enrollments/confirm'],
+    ['POST', '/auth/internal/profiles'],
     ['GET', `/institutions/enrollments/${id}/end`],
     ['DELETE', `/institutions/enrollments/${id}`],
     ['GET', '/auth/internal/profiles'],
@@ -930,8 +903,7 @@ test('Famílias e Escolas, lote 17: as rotas do mural na config real e no módul
     ['GET', '/hub/my-threads', 'hub-my-threads'],
     ['GET', `/hub/threads/${id}`, 'hub-thread-get'],
     ['POST', `/hub/admin/threads/${id}/hide`, 'hub-admin-write'],
-    ['POST', `/institutions/enrollments/${id}/courtesy`, 'institutions-enrollment-courtesy'],
-    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
   ] as const)
     expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
   for (const route of institutions.routes)
@@ -993,7 +965,6 @@ test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não
     ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
     ['GET', `/members/internal/lesson-sets/${id}`, 'members-internal-lesson-set-get'],
     ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
-    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
     ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
     // O espaço: o literal `options` vence o `:assignmentId` no GET.
     ['GET', `${espaco}/options`, 'institutions-space-assignments-options'],
@@ -1003,11 +974,9 @@ test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não
     ['PATCH', `${espaco}/${outro}`, 'institutions-space-assignment-update'],
     ['POST', `${espaco}/${outro}/pass`, 'institutions-space-assignment-pass'],
     ['POST', `${espaco}/${outro}/end`, 'institutions-space-assignment-end'],
-    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
     ['GET', `/institutions/space/${id}/mural`, 'institutions-space-mural-get'],
-    // A lista da equipe não colide com as irmãs (`courtesy`, `mural`, `people`).
+    // A lista da equipe não colide com as irmãs (`mural`, `people`).
     ['GET', `${base}/${id}/assignments`, 'institutions-admin-assignments-get'],
-    ['GET', `${base}/${id}/courtesy`, 'institutions-admin-courtesy-get'],
     ['GET', `${base}/${id}/mural`, 'institutions-admin-mural-get'],
     ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
     ['GET', `${base}/${id}`, 'institutions-admin-get'],
@@ -1064,7 +1033,7 @@ test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não
     if (route.service === 'members') expect(route.transforms).toEqual(membersToken)
 })
 
-test('Famílias e Escolas, lote 19: as rotas da área não colidem com as irmãs nem com as reais', () => {
+test('Sistema Zero Escola, E1: as rotas da área (lote 19) saíram; as irmãs do espaço ficam', () => {
   const institutions = institutionsGatewayFromEnv(
     {
       INSTITUTIONS_URL: 'http://institutions.local:3016',
@@ -1083,66 +1052,40 @@ test('Famílias e Escolas, lote 19: as rotas da área não colidem com as irmãs
   const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
   const espaco = `/institutions/space/${id}`
   for (const [method, path, routeId] of [
-    // O GET exato da lista e o espaço com o id, e as irmãs de 3 e 4 segmentos.
-    ['GET', '/institutions/space', 'institutions-space-list'],
-    ['GET', espaco, 'institutions-space-get'],
-    ['GET', `${espaco}/overview`, 'institutions-space-overview'],
-    ['GET', `${espaco}/children`, 'institutions-space-children'],
-    ['GET', `${espaco}/professionals`, 'institutions-space-professionals'],
-    ['GET', `${espaco}/courtesy`, 'institutions-space-courtesy-get'],
     ['GET', `${espaco}/mural`, 'institutions-space-mural-get'],
     ['GET', `${espaco}/assignments`, 'institutions-space-assignments-list'],
     ['GET', `${espaco}/assignments/options`, 'institutions-space-assignments-options'],
-    // As crianças e a ficha de uma.
-    ['GET', `${espaco}/children/${outro}`, 'institutions-space-child-get'],
-    // Os convites do espaço e os de quem foi convidado (outro segundo segmento).
-    ['POST', `${espaco}/invitations`, 'institutions-space-invitations-create'],
-    ['POST', `${espaco}/invitations/${outro}/resend`, 'institutions-space-invitations-resend'],
-    ['POST', `${espaco}/invitations/${outro}/revoke`, 'institutions-space-invitations-revoke'],
     ['POST', '/institutions/invitations/lookup', 'institutions-invitation-lookup'],
     ['POST', '/institutions/invitations/accept', 'institutions-invitation-accept'],
-    // Tirar do espaço (coordenação) e encerrar pela família.
-    ['POST', `${espaco}/enrollments/${outro}/end`, 'institutions-space-enrollment-end'],
-    [
-      'POST',
-      `${espaco}/enrollments/${outro}/professional`,
-      'institutions-space-enrollment-professional',
-    ],
     ['POST', `/institutions/enrollments/${outro}/end`, 'institutions-enrollment-end'],
-    // O acompanhamento ao lado do GET da inscrição e das opções.
-    ['GET', `/institutions/enrollments/${outro}/follow-up`, 'institutions-enrollment-follow-up'],
     ['GET', `/institutions/enrollments/${outro}`, 'institutions-enrollment-get'],
-    ['GET', '/institutions/enrollments/options', 'institutions-enrollment-options'],
-    ['GET', '/institutions/me/plans', 'institutions-child-plans'],
-    // As idades com o POST exato dos perfis e o dono.
-    ['POST', '/auth/internal/profiles/ages', 'auth-internal-profiles-ages'],
-    ['POST', '/auth/internal/profiles', 'auth-internal-profiles-create'],
     ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
-    // Os postos com as outras internas do members.
-    ['POST', '/members/internal/journey-levels', 'members-internal-journey-levels'],
     ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
     ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
-    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
   ] as const)
     expect({ method, path, id: registry.resolve(method, path, 'v1')?.route.id }).toEqual({
       method,
       path,
       id: routeId,
     })
-  expect(registry.resolve('GET', `${espaco}/children/${outro}`, 'v1')?.params).toMatchObject({
-    institutionId: id,
-    profileId: outro,
-  })
   for (const [method, path] of [
-    ['POST', '/institutions/space'],
-    ['DELETE', espaco],
-    ['GET', `${espaco}/invitations/${outro}/resend`],
-    ['GET', `${espaco}/enrollments/${outro}/end`],
-    ['POST', `/institutions/enrollments/${outro}/follow-up`],
-    ['POST', '/institutions/me/plans'],
-    ['GET', '/institutions/me'],
-    ['GET', '/auth/internal/profiles/ages'],
-    ['GET', '/members/internal/journey-levels'],
+    ['GET', '/institutions/space'],
+    ['GET', espaco],
+    ['GET', `${espaco}/overview`],
+    ['GET', `${espaco}/children`],
+    ['GET', `${espaco}/children/${outro}`],
+    ['GET', `${espaco}/professionals`],
+    ['GET', `${espaco}/courtesy`],
+    ['POST', `${espaco}/invitations`],
+    ['POST', `${espaco}/invitations/${outro}/resend`],
+    ['POST', `${espaco}/enrollments/${outro}/end`],
+    ['POST', `${espaco}/enrollments/${outro}/professional`],
+    ['GET', `/institutions/enrollments/${outro}/follow-up`],
+    ['GET', '/institutions/me/plans'],
+    ['POST', '/auth/internal/profiles/ages'],
+    ['POST', '/auth/internal/profiles'],
+    ['POST', '/members/internal/journey-levels'],
+    ['POST', '/members/internal/families/code-plan-payers'],
   ] as const)
     expect({ method, path, route: registry.resolve(method, path, 'v1') }).toEqual({
       method,

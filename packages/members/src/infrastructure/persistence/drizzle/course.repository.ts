@@ -15,6 +15,7 @@ import type {
 } from '../../../domain/course/course'
 import { ACCESSIBLE_COURSE_STATUSES } from '../../../domain/course/course'
 import type { CertificateBlock } from '../../../domain/course/lesson-block'
+import type { AdultJourneyReading } from '../../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
@@ -48,6 +49,9 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     workloadHours: row.workloadHours,
     modality: row.modality,
     learner: row.learner,
+    // Jornada única (J4c): a distribuição decide onde o curso vale.
+    origin: row.origin,
+    destination: row.destination ?? null,
     level: row.level,
     track: row.track,
     careerSlot: row.careerSlot,
@@ -105,6 +109,11 @@ function toAttachment(row: typeof lessonAttachments.$inferSelect): LessonAttachm
     sortOrder: row.sortOrder,
   }
 }
+
+/** Jornada única (J5/J7): há uma conversão do histórico aplicada (os adultos estão no canônico). */
+const adultJourneyConverted = sql`exists (
+  select 1 from members.journey_history_conversion_runs r where r.state = 'applied'
+)`
 
 export class DrizzleCourseRepository implements CourseRepository {
   constructor(
@@ -235,6 +244,21 @@ export class DrizzleCourseRepository implements CourseRepository {
     return rows.map(toCourse)
   }
 
+  async adultJourneyReading(): Promise<AdultJourneyReading> {
+    await this.beforeSql()
+    const [state] = await this.db.execute<{ converted: boolean }>(
+      sql`select ${adultJourneyConverted} as converted`,
+    )
+    if (!state?.converted) return { converted: false, aliases: new Map() }
+    const rows = await this.db.execute<{ copy: string; canonical: string }>(sql`
+      select legacy.slug as copy, canonical.slug as canonical
+      from members.course_equivalences e
+      join members.courses legacy on legacy.id = e.legacy_course_id
+      join members.courses canonical on canonical.id = e.canonical_course_id
+      where legacy.origin = 'journey_copy' and canonical.origin = 'shared_journey'`)
+    return { converted: true, aliases: new Map(rows.map((row) => [row.copy, row.canonical])) }
+  }
+
   async listPublishedCourses(
     audience: CourseAudience,
     learner: CourseLearner = 'child',
@@ -246,7 +270,12 @@ export class DrizzleCourseRepository implements CourseRepository {
       .where(
         and(
           eq(courses.status, 'published'),
-          eq(courses.audience, audience),
+          // Jornada única (J7): depois da conversão do histórico, a vitrine adulta lê o curso
+          // canônico da Jornada no lugar da cópia antiga `-adulto`.
+          audience === 'adult'
+            ? sql`((${courses.audience} = 'adult' and not (${courses.origin} = 'journey_copy' and ${adultJourneyConverted}))
+                or (${courses.origin} = 'shared_journey' and ${adultJourneyConverted}))`
+            : eq(courses.audience, audience),
           // Curso ao vivo só existe em Oficinas: fora do catálogo e da chave-mestra.
           eq(courses.modality, 'recorded'),
           // Curso para pais só existe em "Cursos para pais": fora das vitrines da criança.
@@ -435,7 +464,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     lessonId: string,
     chain: string,
     kind: 'studio' | 'pinta',
-    owner?: { userId: string; accountId: string },
+    owner?: { userId: string; accountId: string | null },
   ): Promise<{ blockId: string; lessonId: string } | null> {
     // Posição da aula atual no curso: (module.sortOrder, lesson.sortOrder).
     const [cur] = await this.db

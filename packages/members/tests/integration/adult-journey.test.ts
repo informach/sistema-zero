@@ -116,6 +116,35 @@ test('política rejeita cursos Kids, cursos ao vivo, IDs repetidos e IA antes de
   )
 })
 
+test('o Admin lê a política com o impacto nos adultos (J6)', async () => {
+  const ctx = buildApp()
+  ctx.adultJourneyRepository.journeyAdults = 3
+  const response = await request(ctx, '/admin/journey/adult', 'GET', undefined, {
+    'x-auth-user-role': 'admin',
+  })
+  expect(response.status).toBe(200)
+  expect((await response.json()).audience).toEqual({ adultsWithJourney: 3, canonical: false })
+})
+
+test('depois da conversão do histórico (J5c), a política aceita o curso da Jornada compartilhada', async () => {
+  const ctx = buildApp()
+  const kids = seedSampleCourse(ctx.courses, 'kids', 'published', 'kids')
+  const row = ctx.courses.courses.find((course) => course.id === kids.courseId)
+  if (!row) throw new Error('Curso ausente')
+  // Curso específico do Kids continua fora da Jornada adulta.
+  row.origin = 'app_specific'
+  await expect(ctx.adultJourney.configure(policy(kids.courseId), 0)).rejects.toThrow(
+    'adultos gravados',
+  )
+  // Antes da conversão, os fatos dos adultos estão nas cópias: o canônico ainda não entra.
+  row.origin = 'shared_journey'
+  await expect(ctx.adultJourney.configure(policy(kids.courseId), 0)).rejects.toThrow(
+    'adultos gravados',
+  )
+  ctx.adultJourneyRepository.canonical = true
+  expect((await ctx.adultJourney.configure(policy(kids.courseId), 0)).version).toBe(1)
+})
+
 test('XP e licença não liberam ferramenta; marco adulto libera e edição futura preserva conquista', async () => {
   const ctx = buildApp()
   const course = seedSampleCourse(ctx.courses)

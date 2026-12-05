@@ -8,6 +8,7 @@ import { CSS_BLOCKS, CSS_GROUPS } from './css'
 import { DOM_BLOCKS } from './dom'
 import { FRAME_BLOCKS } from './frames'
 import { FUNCTION_BLOCKS } from './functions'
+import { GAP_BLOCKS } from './gap'
 import { HTML_BLOCKS, HTML_GROUPS } from './html'
 import { JS_BLOCKS, JS_GROUPS } from './js'
 import { MATH_BLOCKS } from './math'
@@ -60,6 +61,8 @@ export const CORE_BLOCKS: BlockDefinition[] = [
   ...OBJECT_BLOCKS,
   ...FUNCTION_BLOCKS,
   ...ADVANCED_BLOCKS,
+  // A lacuna "?" das atividades guiadas (fora da paleta; nasce pelo menu de autoria).
+  ...GAP_BLOCKS,
 ]
 
 const REGISTERED_DEFINITION_SIGNATURE = Symbol('sz-registered-block-definition')

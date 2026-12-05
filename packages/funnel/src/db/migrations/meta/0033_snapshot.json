@@ -1,6 +1,6 @@
 {
-  "id": "35cb2b00-5d01-477f-bac7-388091e821c4",
-  "prevId": "326ce13a-dfd9-4744-918b-96c5b573fb83",
+  "id": "a7a296a6-96f1-453d-a848-3ac91319be99",
+  "prevId": "f5e2706f-3ae6-4f54-a7c8-6718cffd652d",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -885,6 +885,63 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "funil.annual_renewal_notices": {
+      "name": "annual_renewal_notices",
+      "schema": "funil",
+      "columns": {
+        "order_id": {
+          "name": "order_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "component_id": {
+          "name": "component_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notice_days": {
+          "name": "notice_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period_ends_at": {
+          "name": "period_ends_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sent_at": {
+          "name": "sent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "annual_renewal_notices_pk": {
+          "name": "annual_renewal_notices_pk",
+          "columns": [
+            "order_id",
+            "component_id",
+            "notice_days"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "annual_renewal_notices_days_check": {
+          "name": "annual_renewal_notices_days_check",
+          "value": "\"funil\".\"annual_renewal_notices\".\"notice_days\" in (30, 7)"
+        }
+      },
       "isRLSEnabled": false
     },
     "funil.component_acceptances": {

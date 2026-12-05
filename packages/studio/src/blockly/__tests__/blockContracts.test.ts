@@ -34,6 +34,7 @@ import {
 } from '../blockContracts'
 import { CORE_BLOCKS, registerExtensionBlocks } from '../blocks'
 import { buildIRFromWorkspace } from '../buildIR'
+import { EXTENSION_AREA_FRAME_TYPES, EXTENSION_AREA_SETS } from '../extensionAreas'
 import { HTMLConnectionChecker } from '../htmlConnectionChecker'
 import { BEHAVIOR_AREA_BY_FRAME, PROJECT_AREA_FRAME_TYPES } from '../projectAreas'
 import { ensureBlocklyInitialized } from '../setup'
@@ -80,7 +81,9 @@ describe('contrato central de posicionamento', () => {
     for (const extension of OFFICIAL_CATALOG) {
       const docs = await loadExtensionDocs(extension)
       const ai = extension.ai?.promptContext ?? extension.ai?.promptSummary ?? ''
-      for (const label of Object.values(BEHAVIOR_AREA_LABELS)) {
+      // Extensão com áreas próprias (Jogo de Treino) ensina as dela, não as do núcleo.
+      const own = EXTENSION_AREA_SETS.find((set) => set.extensionId === extension.manifest.id)
+      for (const label of own ? own.labels : Object.values(BEHAVIOR_AREA_LABELS)) {
         expect(docs).toContain(label)
         expect(ai).toContain(label)
       }
@@ -304,6 +307,14 @@ describe('contrato central de posicionamento', () => {
         } else if (contract.placement?.root[0]) {
           const frame = workspace.newBlock(`sz_frame_${contract.placement.root[0]}`)
           connect(frame, 'CHILDREN', target)
+        } else if (block.type.startsWith('sz_jt_')) {
+          // Bloco de extensão com áreas próprias: hospedado na área dele (a que aceitar).
+          const host = [...EXTENSION_AREA_FRAME_TYPES]
+            .map((type) => workspace.newBlock(type))
+            .find((frame) =>
+              frame.getInput('CHILDREN')?.connection?.connect(target.previousConnection!),
+            )
+          if (!host) throw new Error(`${block.type}: nenhuma área de extensão aceitou`)
         } else if (contract.placement?.nested.includes('loop-body')) {
           const frame = workspace.newBlock('sz_frame_loops')
           const loop = workspace.newBlock('sz_canvas_anim_loop')

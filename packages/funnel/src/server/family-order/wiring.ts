@@ -1,6 +1,12 @@
 import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
+import { createAnnualNoticeStore } from './annual-notice-store'
+import {
+  createAnnualRenewalNotices,
+  gatewayAnnualNoticeRecipients,
+  gatewayAnnualNoticeSender,
+} from './annual-notices'
 import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
@@ -42,15 +48,32 @@ export function familyOrderService(
   return service
 }
 
-/** Duas filas por processo: entregas e retomada financeira, ambas com reivindicação no banco. */
+/**
+ * Filas por processo: entregas, retomada financeira e recuperação (com reivindicação no banco) e
+ * os avisos do plano de 12 meses (`accountUrl`: a conta no Família, onde a família renova).
+ */
 export function startFamilyOrderCycle(
   db: Database,
   gateway: GatewayClient,
   log: (msg: string, meta?: Record<string, unknown>) => void,
+  options: Readonly<{ accountUrl: string }>,
 ): void {
   if (started) return
   started = true
   const orders = familyOrderService(db, gateway, log)
-  const timer = setInterval(familyOrderCycleTick(orders, log), CYCLE_MS)
+  const annualNotices = createAnnualRenewalNotices({
+    store: createAnnualNoticeStore(db),
+    recipients: gatewayAnnualNoticeRecipients(gateway),
+    send: gatewayAnnualNoticeSender(gateway),
+    accountUrl: options.accountUrl,
+    clock: () => new Date(),
+    log,
+  })
+  const timer = setInterval(
+    familyOrderCycleTick(orders, log, [
+      { event: 'family_order.annual_notice_cycle', run: annualNotices },
+    ]),
+    CYCLE_MS,
+  )
   timer.unref?.()
 }

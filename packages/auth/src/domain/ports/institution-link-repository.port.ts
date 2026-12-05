@@ -32,4 +32,9 @@ export interface InstitutionLinkRepository {
   ): Promise<InstitutionLinkRecord[]>
   /** Os ativos e no prazo de um sujeito numa instituição (checar na hora). */
   findInForce(input: FindInForceInput): Promise<InstitutionLinkRecord[]>
+  /**
+   * Jornada única (J4b): a conta tem vínculo de equipe (qualquer papel que não `aluno`) ATIVO e no
+   * prazo com alguma escola? Consulta direta, sem o teto de vínculos da claim `inst`.
+   */
+  hasInForceSchoolStaff(accountId: string, at: Date): Promise<boolean>
 }

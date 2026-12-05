@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { SchoolLearningScopeRequestSchema } from '@sistemazero/core/learning-identity'
 import { studioPublicationOwnerMaterial } from '@sistemazero/core/multiplayer'
 import {
   isStudioClassicPublication,
@@ -127,7 +128,24 @@ export async function prepareStudioPublicProject(raw: unknown): Promise<Editable
   return studioPublicProject(project, proof)
 }
 
-export function studioPublicationOwner(userId: string, accountId: string): string {
+export function studioPublicationOwner(
+  userId: string,
+  accountId: string | null,
+  school?: { profileId: string; institutionId: string; sessionId: string },
+): string {
+  if (accountId === null) {
+    const principal = SchoolLearningScopeRequestSchema.safeParse({
+      purpose: 'school_learning_scope_v1',
+      ...school,
+    })
+    if (!principal.success || principal.data.profileId !== userId)
+      throw new StudioPublicationError(400, 'A sessão escolar precisa ser conferida.')
+    return createHash('sha256')
+      .update(
+        JSON.stringify(['studio-school-publication-v1', principal.data.institutionId, userId]),
+      )
+      .digest('hex')
+  }
   return createHash('sha256')
     .update(studioPublicationOwnerMaterial(userId, accountId))
     .digest('hex')
@@ -352,7 +370,11 @@ export async function publishStudioPythonRevision(options: {
     revision: snapshot.revision,
   })
   if (
-    studioPublicationOwner(decision.actor.userId, decision.actor.accountId) !== options.owner ||
+    studioPublicationOwner(
+      decision.actor.userId,
+      decision.actor.accountId,
+      'school' in decision.actor ? decision.actor.school : undefined,
+    ) !== options.owner ||
     decision.operation !== 'execute' ||
     decision.projectId !== project.id ||
     decision.revision !== snapshot.revision ||

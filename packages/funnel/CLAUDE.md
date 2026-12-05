@@ -1,5 +1,89 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
+
+Fila extra do relógio do pedido familiar (`cycle-runner.ts` aceita filas extras com trava própria;
+`wiring.ts` a compõe; `deps.ts` passa `accountUrl` = `COMMUNITY_URL/conta`, a conta no Família onde
+a família renova). `family-order/annual-notices.ts` (`createAnnualRenewalNotices`): no máximo uma
+volta a cada 10 min por processo, só das 8 h às 21 h de São Paulo; o prazo devido vem do Core
+(`familyAnnualNoticeDue`); o contato é de quem comprou (`/auth/internal/users/emails` pelo Gateway,
+lotes de 100; contato ilegível fica sem aviso, Auth fora do ar interrompe a volta) e o envio é o
+modelo `family-annual-renewal-notice` do Messaging com a chave
+`annual-renewal:<pedido>:<componente>:<dias>`. Só depois do envio aceito grava
+`funil.annual_renewal_notices` (PK pedido+componente+prazo, prazo restrito a 30/7; migration
+`0031`). `annual-notice-store.ts`: base de 12 meses (`calendar_months` 12, espelho SQL de
+`isFamilyBaseDelivery`, conferido de novo no Core) com operação de entrega concluída, componente
+sem retenção, `period.endsAt` na janela, sem o aviso de 7 dias e sem renovação PAGA da mesma família
+(`renew_license` financiada começando no fim deste período). Reembolso por componente ainda não
+existe; quando existir, a fila precisa pular o componente devolvido. Testes:
+`tests/unit/family-order-annual-notices.test.ts`, a fila extra em `family-order-cycle.test.ts` e o
+SQL em `tests/integration/family-order-annual-notices-postgres.test.ts`
+(`FAMILY_ORDERS_TEST_DATABASE_URL`, também nos dois workflows de CI).
+
+## Pedido familiar: renovação do plano de 12 meses (proposta Família, 04/12/2026)
+
+`buildFamilyOrder` (`family-order/build-order.ts`, `acquisitionOf`): a base cotada com
+`renewsLicense` vira a aquisição `renew_license` (licença e versão renovadas, período novo da
+cotação) e cada criança extra da mesma cotação (sem `coTerm`) vira `scheduled_license` com o mesmo
+período; o resto continua `new_license`. Assim o pagamento antes do fim nunca adianta o período: o
+plano de entrega usa o período congelado. Os avisos de 30 e 7 dias estão na seção seguinte. Fixtures
+`ANNUAL_PLAN`/`ANNUAL_EXTRA`; teste: o caso "renovação do plano de 12 meses" em
+`tests/unit/family-order-plan.test.ts`.
+
+## Pedido familiar: assinatura paga cancelada a pedido (proposta Família, 04/12/2026)
+
+`handleClosed` (`checkout-components.ts`) recebe do webhook o `cancellationOrigin` do
+`subscription.canceled`. Cobrança de assinatura já PAGA e origem de pedido
+(`subscriptionEndedByRequest`, Core) → `members.endSubscription` para cada componente da cobrança
+(`operationId = stableUuid(assinatura, componente, 'subscription-end')`, reentrega repete a mesma
+operação; Members fora do ar → 502 e o Gateway reentrega). Falta de pagamento e sinal externo da
+operadora mantêm a carência. Porta `MembersDelivery.endSubscription`, adaptador
+`/members/internal/commerce/subscription-ends`. Testes: "cancelar o mensal a pedido" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`) e o
+contrato do evento em `family-order-payments-contract.test.ts`.
+
+## Pedido familiar: origem da assinatura da base (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) grava `billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE` no
+`metadata` da ASSINATURA da base (junto de `familyOrderId` e `chargeId`). É o que faz o Payments
+abrir a regularização com a carência da família (7 dias, D0/D3/D7) e os avisos próprios. As
+cobranças únicas não levam a origem. Teste: a conferência da cobrança no caso "base paga e ainda não
+entregue" de `tests/integration/family-order-postgres.test.ts`.
+
+## Pedido familiar: criança extra numa base vigente (proposta Família, 04/12/2026)
+
+Quando a cotação traz `coTerm` (criança extra com a base da família em andamento),
+`buildFamilyOrder` (`family-order/build-order.ts`) monta o componente com pai
+`existing_family_license` (a licença e a versão cotadas), duração `co_termed` até o fim da base,
+`billingAgreementRef: null` e `autoRenew: false`, mesmo que a oferta da extra seja mensal: ela é
+cobrança ÚNICA proporcional (`fundingGroups` → `oneTime`; nada de assinatura nova nem exigência de
+cartão por recorrência; o crédito pode financiar). Na renovação a extra passa a acompanhar o
+acordo da base: isso é do Payments e ainda não existe. A entrega manda `parentComponent: null`
+(o Members lê a base no banco). Teste: o caso "proposta Família" em
+`tests/unit/family-order-plan.test.ts`.
+
+## Pedido familiar: uma base por família (proposta Família, 04/12/2026)
+
+`createFamilyOrderStore().create` (`family-order/store.ts`), sob o mesmo advisory lock
+`family-order:<familyId>` da recusa de pedido aberto, recusa um pedido com plano principal
+(`isFamilyBaseDelivery` do Core, a mesma régua do `purchaseSourceTerm` do Members) quando outro
+pedido da família tem a base FINANCIADA e ainda não entregue (`paid_pending_fulfillment` ou
+`needs_review`, `funding_state = funded`, entrega diferente de `completed`):
+`FamilyOrderConflictError` "O plano da família já foi pago e está sendo liberado; aguarde antes de
+comprar outro." Biblioteca, extra e avulso passam. Snapshot ilegível conta como base (fecha); mais
+de 200 componentes pendentes também. Depois de entregue, a base vigente é coberta pela cotação
+(`activeFamilyPlan`), não por aqui. Teste: "proposta Família: base paga e ainda não entregue…" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num
+Postgres 16 local descartável em 04/12/2026).
+
+## Pedido familiar: base do bônus do embaixador (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) acrescenta ao `metadata` da cobrança que leva o plano
+principal a base do bônus (`familyReferralBasisMetadata`, `family-order/referral-basis.ts`): oferta
+do componente, lista (`grossCents`), dinheiro novo da linha cotada e ciclo (1 ou 12). As outras
+cobranças não levam nada. O serviço de indicações paga o bônus proporcional a partir disso.
+Testes: `tests/unit/family-order-referral-basis.test.ts` e a conferência da cobrança no caso
+"base paga e ainda não entregue" de `tests/integration/family-order-postgres.test.ts`.
 ## MP-13: consulta financeira vinculada (30/11/2026)
 
 - `gateway.observeFinancialSource` reutiliza a rota privada existente, com assinatura própria e resposta limitada antes de JSON: 2 MiB mais 4 KiB, UTF-8 estrito e prazo incluindo stream/cancelamento.

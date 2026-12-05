@@ -45,7 +45,10 @@ import {
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readMasteryJourneyFacts } from './mastery-journey-facts'
-import { assertNativeLiveCourseRewardOn } from './native-own-course-reward-license'
+import {
+  assertNativeLiveCourseRewardOn,
+  assertNativeRecordedCourseRewardOn,
+} from './native-own-course-reward-license'
 import { readNativeOwnMissionFacts } from './native-own-mission-facts'
 import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -326,6 +329,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         module = outline.get(authorized.course.id)?.find((entry) => entry.id === moduleId)
       if (!module) throw new ContentNotFoundError('Unidade não encontrada neste curso')
       let active: Awaited<ReturnType<typeof readActiveEntitlementsForReservation>> = []
+      let positiveIndependent = false
       if (authorized.course.modality === 'live') {
         if (authorized.liveLessonIds === null) throw new AccessDeniedError()
         await assertNativeLiveCourseRewardOn(
@@ -335,6 +339,10 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           module.lessons.map((lesson) => lesson.id),
           budget,
         )
+      } else if (context.requiresProfileAllocation) {
+        positiveIndependent = (
+          await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
+        ).independent
       } else {
         if (!authorized.commerceAccessSource || payer === null)
           throw new AccessDeniedError('O baú exige a autorização atual do curso.')
@@ -372,6 +380,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       if (isParentsCourse(progress.course)) return null
       if (
         authorized.course.modality === 'recorded' &&
+        !positiveIndependent &&
         !independentCourseAccessReason(
           progress.course.slug,
           active,

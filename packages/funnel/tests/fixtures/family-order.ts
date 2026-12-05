@@ -7,6 +7,8 @@ import {
   type CreditApplicationReceipt,
   type ProfileSelectionCommand,
   type ReserveCreditCommand,
+  type SubscriptionEndCommand,
+  SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_PRICE_INCREASE_NOTICE_DAYS,
@@ -115,9 +117,9 @@ export const paymentEvents = {
     event: 'payment.failed',
     data: { paymentId, consumerId: 'funnel', reason: 'recusada', subscriptionId },
   }),
-  subscriptionCanceled: (subscriptionId: string) => ({
+  subscriptionCanceled: (subscriptionId: string, cancellationOrigin = 'EXTERNAL') => ({
     event: 'subscription.canceled',
-    data: { subscriptionId, consumerId: 'funnel' },
+    data: { subscriptionId, consumerId: 'funnel', cancellationOrigin },
   }),
 }
 export const verifiedPeriod = (
@@ -143,6 +145,7 @@ const benefitsBase = {
   game: false,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 } as const
 
 type Item = Readonly<{
@@ -191,6 +194,21 @@ export const MONTHLY_EXTRA: Item = {
   benefits: { ...benefitsBase, additionalProfileCapacity: 1 },
   monthly: true,
   terms: terms('perfil-extra'),
+}
+
+export const ANNUAL_PLAN: Item = {
+  ...MONTHLY_PLAN,
+  description: 'Família completa por 12 meses',
+  cents: 319000,
+  monthly: false,
+  months: 12,
+}
+export const ANNUAL_EXTRA: Item = {
+  ...MONTHLY_EXTRA,
+  description: 'Perfil extra por 12 meses',
+  cents: 53900,
+  monthly: false,
+  months: 12,
 }
 
 /** Cotação reservada como o Catalog (P1-04) a devolve, validada pelo schema do Core. */
@@ -392,7 +410,12 @@ type PaymentBehavior =
 export function recordingPayments() {
   const paidByKey = new Map<string, PaymentOrigin & { paymentId: string; paidAt: Date }>()
   const paidLookups: string[] = []
-  const calls: { kind: ChargeKind; idempotencyKey: string; amountCents: number }[] = []
+  const calls: {
+    kind: ChargeKind
+    idempotencyKey: string
+    amountCents: number
+    metadata: Readonly<Record<string, string>>
+  }[] = []
   /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
   const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
   const byKey = new Map<string, (typeof created)[number]>()
@@ -406,7 +429,12 @@ export function recordingPayments() {
       metadata: Readonly<Record<string, string>>
     }>,
   ): ChargeResult {
-    calls.push({ kind, idempotencyKey: input.idempotencyKey, amountCents: input.amountCents })
+    calls.push({
+      kind,
+      idempotencyKey: input.idempotencyKey,
+      amountCents: input.amountCents,
+      metadata: input.metadata,
+    })
     const mode = behavior[kind]
     if (mode === 'rejected') return { state: 'rejected', reason: 'Dados recusados.' }
     let payment = byKey.get(input.idempotencyKey)
@@ -572,6 +600,7 @@ export function membersDouble() {
   const versions = new Map<string, number>()
   const commands: ComponentFulfillmentCommand[] = []
   const selections: ProfileSelectionCommand[] = []
+  const subscriptionEnds: SubscriptionEndCommand[] = []
   let mode: MembersMode = 'up'
   let refusal: string | null = null
   const unavailable = () => new OrderDependencyUnavailableError('members', 'Members indisponível.')
@@ -614,6 +643,12 @@ export function membersDouble() {
       if (mode === 'lost') throw unavailable()
       return receipt
     },
+    async endSubscription(raw) {
+      if (mode === 'down') throw unavailable()
+      const command = SubscriptionEndCommandSchema.parse(raw)
+      subscriptionEnds.push(command)
+      return { status: 'completed', operationId: command.operationId, sources: [] }
+    },
     async selectProfiles(command) {
       selections.push(command)
       return {
@@ -629,6 +664,7 @@ export function membersDouble() {
     receipts,
     commands,
     selections,
+    subscriptionEnds,
     versionOf: (orderId: string, componentId: string) =>
       versions.get(`${orderId}:${componentId}`) ?? 0,
     setMode: (value: MembersMode) => {

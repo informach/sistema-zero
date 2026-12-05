@@ -27,6 +27,7 @@ const resolutionSchema = z.discriminatedUnion('status', [
         'licensed-and-manual',
         'independent',
         'staff',
+        'school-staff',
         'live',
       ]),
       window: z.strictObject({ startsAt: instant, endsAt: instant.nullable() }),
@@ -94,6 +95,21 @@ export class EntitlementReadModel {
     })
   }
 
+  /** Call only after the application proved the current school staff license (Escola app,
+   * adult subject, attested staff link and an `institution_link` source in force). */
+  static schoolStaff(userId: string, now: Date) {
+    const original = EntitlementAggregate.virtualSchoolStaff(
+      userId,
+      new Date(now.getTime()),
+    ).toSnapshot()
+    return EntitlementReadModel.capture(original, {
+      status: 'active',
+      authority: 'school-staff',
+      evaluatedAt: now.toISOString(),
+      window: { startsAt: original.grantedAt.toISOString(), endsAt: null },
+    })
+  }
+
   static liveSeat(userId: string, courseRef: string, now: Date, endsAt: Date) {
     const original = EntitlementAggregate.virtualLiveSeat(
       userId,
@@ -128,17 +144,28 @@ export class EntitlementReadModel {
       const virtual =
         state.productId === 'virtual' ||
         state.id === 'virtual-all-courses' ||
+        state.id === 'virtual-school-staff' ||
         state.id === 'virtual-live-seat'
-      if (access.authority === 'staff' || access.authority === 'live') {
-        const staff = access.authority === 'staff',
+      if (
+        access.authority === 'staff' ||
+        access.authority === 'school-staff' ||
+        access.authority === 'live'
+      ) {
+        const staff = access.authority !== 'live',
+          school = access.authority === 'school-staff',
           expectedEnd = state.expiresAt?.toISOString() ?? null
         if (
           !virtual ||
-          state.id !== (staff ? 'virtual-all-courses' : 'virtual-live-seat') ||
+          state.id !==
+            (school
+              ? 'virtual-school-staff'
+              : staff
+                ? 'virtual-all-courses'
+                : 'virtual-live-seat') ||
           state.productId !== 'virtual' ||
           state.productKind !== 'internal' ||
           state.sourceKind !== 'manual' ||
-          state.sourceId !== (staff ? 'internal-staff' : 'live-seat') ||
+          state.sourceId !== (school ? 'school-staff' : staff ? 'internal-staff' : 'live-seat') ||
           state.status !== 'active' ||
           state.offerId !== null ||
           state.subscriptionId !== null ||

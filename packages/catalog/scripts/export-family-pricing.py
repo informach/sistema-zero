@@ -11,7 +11,7 @@ def main():
     parser.add_argument("mode", choices=["check", "write"])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
-    source = root / "docs/familias-e-escolas/proposta-recomendada/precificacao.py"
+    source = root / "docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py"
     target = root / "packages/catalog/src/domain/pricing/family-pricing.source.json"
     raw = source.read_bytes()
     assignments = [

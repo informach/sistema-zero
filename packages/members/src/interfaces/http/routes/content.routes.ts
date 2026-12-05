@@ -86,6 +86,8 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   modality: b.modality ?? null,
   // `null` = não informado (create → child; update → preserva).
   learner: b.learner ?? null,
+  // Jornada única (J6): ausente → create pela regra do público; update preserva.
+  distribution: b.distribution,
   // Currículo do Estúdio — MESMA distinção do `careerSlot`: ausente PRESERVA (build antigo
   // do admin não apaga o que a professora liberou), `null`/`[]` limpam de propósito.
   // ⚠️ Estar no DTO NÃO basta: este mapeador é a fronteira real, e um campo que não é

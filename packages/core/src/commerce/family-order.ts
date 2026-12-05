@@ -20,6 +20,14 @@ import { addSaoPauloCalendarMonths } from '../time'
 const id = IdentityUuidSchema
 const positiveCents = CentsSchema.refine((value) => value > 0, 'Valor deve ser positivo.')
 
+/**
+ * Origem gravada pelo funil no `metadata` da assinatura que leva a base do pedido familiar
+ * (`billingAudienceSource`, com `familyOrderId`). O Payments abre a regularização com a carência
+ * da família por ela (proposta Família); qualquer outro valor segue a regra das assinaturas
+ * antigas.
+ */
+export const FAMILY_ORDER_BILLING_SOURCE = 'family-order-v1'
+
 export const FAMILY_ORDER_STATES = [
   'awaiting_payment',
   'paid_pending_fulfillment',
@@ -262,6 +270,45 @@ export const ProfileSelectionReceiptSchema = z
 export type ProfileSelectionReceipt = z.infer<typeof ProfileSelectionReceiptSchema>
 
 /**
+ * Origens de encerramento da assinatura que vêm do pedido de uma pessoa (a família, a equipe, o
+ * consumidor ou a troca de plano). Proposta Família: "Cancelar o mensal: acesso até o fim do
+ * período pago", sem a carência. O encerramento por falta de pagamento (`NONPAYMENT`) e o sinal
+ * externo da operadora não estão aqui: a carência existe justamente para a cobrança recusada.
+ */
+export const SUBSCRIPTION_END_BY_REQUEST_ORIGINS = [
+  'CUSTOMER',
+  'ADMIN',
+  'CONSUMER',
+  'PLAN_CHANGE',
+] as const
+export function subscriptionEndedByRequest(origin: unknown): boolean {
+  return (SUBSCRIPTION_END_BY_REQUEST_ORIGINS as readonly unknown[]).includes(origin)
+}
+
+/**
+ * Assinatura da base encerrada a pedido: o Members tira a carência da fonte do componente e das
+ * crianças extras ligadas a ela (o acesso volta a terminar no fim pago de cada uma). Idempotente
+ * pela operação.
+ */
+export const SUBSCRIPTION_END_MAX_SOURCES = 100
+export const SubscriptionEndCommandSchema = z
+  .strictObject({ operationId: id, orderId: id, componentId: id })
+  .readonly()
+export type SubscriptionEndCommand = z.infer<typeof SubscriptionEndCommandSchema>
+export const SubscriptionEndReceiptSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    status: z.literal('completed'),
+    operationId: id,
+    /** Fontes cujo acesso foi encurtado; vazio quando já terminavam no fim pago. */
+    sources: z
+      .array(z.strictObject({ kind: z.literal('purchase'), id, version: VersionSchema }))
+      .max(SUBSCRIPTION_END_MAX_SOURCES),
+  }),
+  z.strictObject({ status: z.literal('not_delivered'), operationId: id }),
+])
+export type SubscriptionEndReceipt = z.infer<typeof SubscriptionEndReceiptSchema>
+
+/**
  * Período da licença de um componente. Avulso conta da confirmação do financiamento;
  * recorrente usa o período verificado pelo Payments (nunca estimado aqui); o coterminal termina
  * com o principal; a oficina não abre licença por período (ingresso é da P1-16).
@@ -370,6 +417,38 @@ export function applyCreditToQuote(
   })
 }
 
+/**
+ * Crédito do curso avulso (proposta Família, "Regra proposta do crédito"; tabela
+ * `standalone_course_credit.cap = first_base_before_extras`): abate só a linha da base, depois do
+ * cupom, e nunca extras, bibliotecas ou oficinas. Na base mensal o crédito vale só para o PRIMEIRO
+ * ciclo (`newMoneyCents` da linha é a primeira cobrança; os ciclos seguintes cobram o preço
+ * integral); na base de 12 meses é o próprio pagamento único e pode zerá-lo. O valor já vem
+ * decidido por `familyCourseCredit`; aqui só se aloca, sem mudar preço.
+ */
+export function applyCourseCreditToBase(
+  quote: PricingQuoteSnapshot,
+  baseComponentId: string,
+  creditCents: number,
+): PricingQuoteSnapshot {
+  if (!Number.isSafeInteger(creditCents) || creditCents < 0)
+    throw new CreditAllocationError('Crédito inválido.')
+  const base = quote.lines.find((line) => line.componentId === baseComponentId)
+  if (!base) throw new CreditAllocationError('A base da assinatura não está na cotação.')
+  if (creditCents > base.netCents)
+    throw new CreditAllocationError('O crédito do curso passa do valor da base.')
+  const lines = quote.lines.map((line) =>
+    line.componentId === baseComponentId
+      ? { ...line, creditAppliedCents: creditCents, newMoneyCents: line.netCents - creditCents }
+      : { ...line, creditAppliedCents: 0, newMoneyCents: line.netCents },
+  )
+  return PricingQuoteSnapshotSchema.parse({
+    ...quote,
+    lines,
+    appliedCreditCents: creditCents,
+    newMoneyChargedCents: quote.saleTotalCents - creditCents,
+  })
+}
+
 const LEARNING_ACTIONS = ['start', 'continue', 'edit', 'execute', 'read', 'export'] as const
 const FREE_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
 type ResourceAccessDelivery = Extract<
@@ -385,7 +464,8 @@ export class BenefitDeliveryError extends Error {
  * Entrega congelada de um componente cotado, a partir dos benefícios da oferta (nunca do catálogo
  * atual): plano familiar = Jornada + ferramentas livres (+ jogo no direto) para N perfis;
  * biblioteca = só a biblioteca publicada (id da P1-10); jogo ou ferramentas avulsos = só eles por
- * perfil. Perfil extra amplia o plano principal (`family_profile_extension`).
+ * perfil. Perfil extra amplia o plano principal do mesmo pedido ou a base vigente
+ * (`existing_family_license`), sempre por `family_profile_extension`.
  */
 export function benefitDelivery(
   input: Readonly<{
@@ -393,15 +473,26 @@ export function benefitDelivery(
     quantity: number
     libraryId: string | null
     parentComponentId: string | null
+    /** Base familiar vigente que a criança extra amplia (proposta Família: mesmo término). */
+    existingLicense?: Readonly<{ licenseId: string; licenseVersion: number }> | null
   }>,
 ): PurchasedOfferComponent['delivery'] {
   const { benefits, quantity } = input
   if (benefits.additionalProfileCapacity > 0) {
-    if (!input.parentComponentId)
-      throw new BenefitDeliveryError('Perfil extra sem plano principal no mesmo pedido (P1-06).')
+    const existing = input.existingLicense ?? null
+    if (existing && input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra com dois planos principais.')
+    if (!existing && !input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra sem plano principal.')
     return {
       kind: 'family_profile_extension',
-      parent: { kind: 'purchase_component', componentId: input.parentComponentId },
+      parent: existing
+        ? {
+            kind: 'existing_family_license',
+            licenseId: existing.licenseId,
+            expectedLicenseVersion: existing.licenseVersion,
+          }
+        : { kind: 'purchase_component', componentId: input.parentComponentId as string },
       additionalProfiles: benefits.additionalProfileCapacity * quantity,
       allocation: { kind: 'pending_selection' },
     }
@@ -421,6 +512,7 @@ export function benefitDelivery(
   if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
   if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
   if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })
+  if (benefits.digitalCatalog) resources.push({ kind: 'digital_catalog', audience: 'family' })
   if (resources.length === 0)
     throw new BenefitDeliveryError('Componente sem recurso de acesso para entregar.')
   return {

@@ -174,7 +174,7 @@ export class ReadCommunityService {
       // Em sequência: a leitura e a guarda pedem as MESMAS refs (o pleno e a visita), e a segunda
       // ida sai do micro-cache do acesso (o layout do Kids lê `my-walls` em toda página).
       const reads = await this.access.canAccessSpace(actor, creatorsSpace)
-      const plan = await this.creatorsPlan(actor)
+      const plan = await this.creatorsPlan(actor, creatorsSpace)
       if (reads) {
         creators = 'open'
         walls.push({
@@ -218,13 +218,22 @@ export class ReadCommunityService {
    * conta, pelo micro-cache do acesso. A equipe publica; sem a resposta do members, nada abre e nada
    * vira `not-in-plan`.
    */
-  private async creatorsPlan(actor: Actor): Promise<{ canPublish: boolean; notInPlan: boolean }> {
+  private async creatorsPlan(
+    actor: Actor,
+    space: Space,
+  ): Promise<{ canPublish: boolean; notInPlan: boolean }> {
     if (actor.privileged) return { canPublish: true, notInPlan: false }
     try {
-      const access = await this.access.accountCommunityAccess(actor, [
-        MURAL_FULL_REF,
-        MURAL_VISITOR_REF,
-      ])
+      const access = await this.access.accountCommunityAccess(
+        actor,
+        [MURAL_FULL_REF, MURAL_VISITOR_REF],
+        space,
+      )
+      if (access.allocationRequired)
+        return {
+          canPublish: access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) === true,
+          notInPlan: false,
+        }
       const visitorOnly =
         access.communities.has(MURAL_VISITOR_REF) &&
         !access.communities.has(MURAL_FULL_REF) &&

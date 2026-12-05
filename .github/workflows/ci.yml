@@ -103,6 +103,9 @@ jobs:
           bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check
           bun --no-env-file packages/studio/scripts/generate-scene3d-runtime.ts --check
           (cd packages/studio-runtime && bun --no-env-file scripts/validation-profile.ts --check)
+      - name: Conferir reconciliação dos caminhos de build antes da compilação de tipos
+        if: ${{ matrix.shard == 0 }}
+        run: bun --no-env-file test scripts/ci/staging-build-paths.test.ts
       - name: Typecheck (todos os pacotes, um grupo por runner)
         run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
 
@@ -629,7 +632,7 @@ jobs:
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
         working-directory: packages/funnel
-        run: bun test tests/integration/family-order-postgres.test.ts tests/proposta/p1-05.test.ts
+        run: bun test tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/proposta/p1-05.test.ts
         env:
           FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
@@ -951,8 +954,28 @@ jobs:
         run: node packages/familia/tests/help-routing-browser.mjs
       - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Kids com escola no tablet (lote K, K1 a K7)
+        run: |
+          for prova in entrar inicio atividade recados mural sair atividades; do
+            node "packages/community-kids/tests/escola-${prova}-browser.mjs"
+          done
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
+      - name: Telas da gestão do app Escola (A2, G1 a G12)
+        run: |
+          for prova in convite passos unidade so-professores contrato equipe turmas importar alunos impressos tablets relatorios; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
+      - name: Telas do professor do app Escola (A3, P1 a P9)
+        run: |
+          for prova in minhas-turmas turma atividades jornada atribuir em-sala resultado trabalho formacao; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
+      - name: Aula da professora no app Escola (A4, curso e aula)
+        run: |
+          for prova in curso aula; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
@@ -1258,6 +1281,8 @@ jobs:
       HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
       LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
       INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1302,7 +1327,7 @@ jobs:
           RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
-          node scripts/ci/staging-watch-paths.mjs "$RUNNER_TEMP/railway-staging-plan.json"
+          node scripts/ci/staging-build-paths.mjs "$RUNNER_TEMP/railway-staging-plan.json"
           # O patch acima não deploya e altera o estado remoto: o apply exige plano fresco.
           node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
           node scripts/ci/kids-journey-rollout.mjs check-plan "$RUNNER_TEMP/railway-staging-plan.json"
@@ -1346,6 +1371,8 @@ jobs:
           # Instituições (só no staging por enquanto): fica fora do staging-deploy-baseline.mjs de
           # propósito, porque nasceu depois da fotografia histórica e não tem recibo de bootstrap.
           [ -n "${INSTITUTIONS_SERVICE_ID:-}" ] && SVC_ID[institutions]="$INSTITUTIONS_SERVICE_ID"
+          # App Escola (só no staging): mesmo caminho do Institutions, fora do baseline histórico.
+          [ -n "${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"
 
           declare -A WANT=()
           add() { WANT[$1]=1; }
@@ -1360,6 +1387,8 @@ jobs:
           add_palco() { [ -z "${SVC_ID[palco-gravacao]:-}" ] || add palco-gravacao; }
           # Instituições: com RAILWAY_INSTITUTIONS_SERVICE_ID vazia o serviço não existe e fica fora.
           add_institutions() { [ -z "${SVC_ID[institutions]:-}" ] || add institutions; }
+          # App Escola: com RAILWAY_ESCOLA_SERVICE_ID vazia o serviço não existe e fica fora.
+          add_escola() { [ -z "${SVC_ID[escola]:-}" ] || add escola; }
           add_helpdesk_app() {
             [ -n "${SVC_ID[helpdesk-app]:-}" ] || {
               echo "::error::Configure RAILWAY_HELPDESK_APP_SERVICE_ID antes de deployar packages/helpdesk-app"; exit 1;
@@ -1393,14 +1422,14 @@ jobs:
                 case "$f" in
                   bun.lock|package.json|.dockerignore) add_all ;;
                   .railway/*) add_all ;;
-                  scripts/release/*) add members; add hub; add admin; add community; add community-kids; add_palco ;;
+                  scripts/release/*) add members; add hub; add admin; add community; add community-kids; add_palco; add_escola ;;
                   # core é lib COMPARTILHADA: além dos serviços, os 3 apps Next o EMPACOTAM
                   # (admin/community via member-shell+studio; kids direto) — sem eles aqui, o
                   # front servia um core VELHO até alguém deployar na mão.
-                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_escola; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   # O player e as artes ediSVG são empacotados pelos três aplicativos.
-                  packages/edisvg/*) add admin; add community; add community-kids; add_palco ;;
-                  packages/ui/*) add admin; add community; add community-kids; add_palco; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/edisvg/*) add admin; add community; add community-kids; add_palco; add_escola ;;
+                  packages/ui/*) add admin; add community; add community-kids; add_palco; add_escola; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   packages/api-gateway/*) add api-gateway ;;
                   packages/auth/*) add auth ;;
                   packages/catalog/*) add catalog ;;
@@ -1413,11 +1442,13 @@ jobs:
                   packages/funnel/*) add funnel ;;
                   packages/admin/*) add admin ;;
                   packages/familia/*) add community ;;
-                  packages/member-shell/*) add community; add community-kids; add_palco; add admin ;; # BFF dos 2 apps de aluno + o admin (studio-embed/entregas dependem dele)
+                  # App Escola (só no staging): compila o mesmo grafo do member-shell que o Família.
+                  packages/escola/*) add_escola ;;
+                  packages/member-shell/*) add community; add community-kids; add_palco; add_escola; add admin ;; # BFF dos 2 apps de aluno + o admin (studio-embed/entregas dependem dele)
                   # Avatar 3D e quarto 3D compartilhados pela plataforma e pelo Arquipélago Vagalume.
-                  packages/avatar-quarto/*) add community; add community-kids; add_palco; add admin; add arquipelago-api ;;
+                  packages/avatar-quarto/*) add community; add community-kids; add_palco; add_escola; add admin; add arquipelago-api ;;
                   # Contrato da porta do jogo: a página que hospeda o Arquipélago nas duas comunidades.
-                  packages/arquipelago-contracts/*) add community; add community-kids; add_palco; add arquipelago-api ;;
+                  packages/arquipelago-contracts/*) add community; add community-kids; add_palco; add_escola; add arquipelago-api ;;
                   packages/arquipelago/*|packages/arquipelago-api/*) add arquipelago-api ;;
                   # O adulto empacota as mesmas poses do Zappy usadas pelo Kids nas aulas.
                   packages/community-kids/public/zappy/*.webp) add community; add community-kids; add_palco ;;
@@ -1433,27 +1464,27 @@ jobs:
                   packages/helpdesk/*) add_helpdesk ;;
                   packages/helpdesk-app/*) add_helpdesk_app ;;
                   # Contrato PURO compartilhado: backend + console + member-shell (BFF dos 2 apps de aluno e o admin).
-                  packages/helpdesk-contracts/*) add_helpdesk; add_helpdesk_app; add community; add community-kids; add_palco; add admin ;;
+                  packages/helpdesk-contracts/*) add_helpdesk; add_helpdesk_app; add community; add community-kids; add_palco; add_escola; add admin ;;
                   # lib embarcada: 2 apps de aluno (editor/player) + admin (studio-embed de autoria/entregas,
                   # transpilePackages). E o Members: ele confere as atividades das aulas no servidor com o
                   # catálogo de blocos e o avaliador do Estúdio (`@sistemazero/studio/server-project-checks`);
                   # sem ele aqui, um bloco novo era aceito na autoria (admin) e recusado na correção.
-                  packages/studio/*) add community; add community-kids; add_palco; add admin; add members ;;
-                  packages/pensa/*) add community-kids; add_palco; add community ;; # planejamento compartilhado pelos dois públicos
+                  packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/pensa/*) add community-kids; add_palco; add_escola; add community ;; # planejamento compartilhado pelos dois públicos
                   # Bloco de aula do Pinta: o renderizador de blocos é COMPARTILHADO (o adulto
                   # compila o pacote mesmo sem usar o bloco) e o admin embute o editor na autoria
                   # e no viewer da entrega; o Members valida o mesmo wire no servidor — todos
                   # precisam acompanhar o pacote para não servir contratos de versões diferentes.
-                  packages/pinta/*) add community-kids; add_palco; add community; add admin; add members ;;
-                  packages/molda/*) add community-kids; add_palco; add community ;; # oficina 3D compartilhada pelos dois públicos
+                  packages/pinta/*) add community-kids; add_palco; add_escola; add community; add admin; add members ;;
+                  packages/molda/*) add community-kids; add_palco; add_escola; add community ;; # oficina 3D compartilhada pelos dois públicos
                   # Molda Cenários (a oficina de cenários 3D): o documento vai no members (roda os lotes),
                   # no gateway (limita o corpo do resumo da publicação) e no serviço do jogo, cuja
                   # imagem constrói o jogo, que lê o cenário publicado; as telas e o motor 3D vão
                   # nos dois apps de aluno e no Admin. Sem esta linha, um contrato novo ficava só no
                   # repositório e os serviços seguiam servindo o antigo.
-                  packages/molda-cenarios-core/*) add api-gateway; add arquipelago-api; add admin; add members; add community-kids; add_palco; add community ;;
-                  packages/molda-cenarios-motor/*) add arquipelago-api; add community-kids; add_palco; add community ;;
-                  packages/molda-cenarios/*) add admin; add community-kids; add_palco; add community ;;
+                  packages/molda-cenarios-core/*) add api-gateway; add arquipelago-api; add admin; add members; add community-kids; add_palco; add_escola; add community ;;
+                  packages/molda-cenarios-motor/*) add arquipelago-api; add community-kids; add_palco; add_escola; add community ;;
+                  packages/molda-cenarios/*) add admin; add community-kids; add_palco; add_escola; add community ;;
                 esac
               done <<< "$CHANGED"
             fi

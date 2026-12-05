@@ -764,7 +764,8 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       const parent = await readGuardianSession(this.db, accountUserId, claim.sessionId, now)
       return parent?.carrier === 'kids_parent' && parent.authenticatedAt === claim.authenticatedAt
     }
-    if (!profileId) return false
+    // E5: a sessão do crachá da escola tem leitor próprio (`DrizzleSchoolAccessRepository`).
+    if (claim.kind !== 'student' || !profileId) return false
     const session = await readCurrentStudentSession(this.db, accountUserId, claim.sessionId, now)
     if (
       !session ||
@@ -1222,7 +1223,8 @@ type CustodyProfile = {
   id: string
   familyId: string | null
   custodyKind: string | null
-  accountUserId: string
+  /** E5: nulo só no perfil provisório da escola, que nunca casa com um aparelho da família. */
+  accountUserId: string | null
 }
 
 function deviceMatchesProfile(device: BoundDevice, profile: CustodyProfile, authorizer: string) {

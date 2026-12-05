@@ -1,0 +1,1 @@
+ALTER TABLE "members"."lesson_completions" ADD COLUMN "last_completed_at" timestamp with time zone;

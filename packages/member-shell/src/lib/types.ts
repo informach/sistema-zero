@@ -85,6 +85,13 @@ export interface SessionUser {
    * é o serviço, pelo cabeçalho `x-auth-institutions` da borda.
    */
   institutions?: import('@sistemazero/core/institutions').InstitutionLinkClaim[]
+  /**
+   * O app em que a sessão foi aberta (claim `app`, Jornada única J4b), pela régua única do core
+   * (`resolveSessionApp`): sessão do Kids ou de perfil é `kids`; a regular é `familia` (token
+   * antigo sem a claim também) ou `escola`. Ausente só no desktop de marketing. O app Escola (A1)
+   * recusa a sessão que não for `escola`; quem autoriza os dados continua sendo a borda.
+   */
+  app?: import('@sistemazero/core/security').SessionApp
 }
 
 /** Perfil (estilo Netflix) — a grade do responsável (view do `/auth/profiles`). */
@@ -277,6 +284,11 @@ export interface CertificateView {
   serial: string
   studentName: string
   courseTitle: string
+  /**
+   * O curso do certificado (revisão da A3 do Escola): o slug guardado na emissão pode mudar depois.
+   * Opcional: um members anterior ao campo não manda.
+   */
+  courseId?: string
   courseRef: string
   completedAt: string
   issuedAt: string
@@ -461,6 +473,12 @@ export interface CourseDetailView {
   careerLock?: JourneyCourseLockView
   /** Stable catalog ID; optional while rolling out the Members upgrade. */
   id?: string
+  /**
+   * Jornada única: de onde vem o curso e o app de destino (o Members manda desde a revisão da A4;
+   * opcional para tolerar o anterior). O Escola leva o curso à área certa (Jornada ou Formação).
+   */
+  origin?: import('@sistemazero/core/course/distribution').CourseOrigin | null
+  destination?: import('@sistemazero/core/course/distribution').CourseDestination | null
   /** Permanent course milestones; independent of newly added lessons. */
   milestones?: CourseMilestonesView
   /** Published, unlocked lesson containing the course publication action. */
@@ -1168,6 +1186,8 @@ export interface GamificationMeView {
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
+  /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). A escola só desliga. */
+  schoolControls?: import('@sistemazero/core/institutions').SchoolAiChatControl
   xp: number
   /** Revisão curta das ferramentas conquistadas; presente na vitrine kids. */
   studioUnlockRevision?: string
@@ -1605,8 +1625,13 @@ export interface AiCreditsView {
 
 export interface AiUsageConsumeView {
   allowed: boolean
-  /** `parent` = os pais desligaram a conversa com o Zappy para este perfil. */
-  scope?: 'day' | 'month' | 'parent'
+  /**
+   * `parent` = os pais desligaram a conversa com o Zappy para este perfil; `school` = a regra do
+   * Zappy da escola (E6), com a frase em `message`.
+   */
+  scope?: 'day' | 'month' | 'parent' | 'school'
+  /** E6: a frase da recusa da escola (o motivo: o ano, a aula ou a turma). */
+  message?: string
   usedDay: number
   usedMonth: number
   unlimited?: boolean
@@ -1876,6 +1901,8 @@ export type {
   SubscriptionCardConfigView,
   SubscriptionCardContextView,
   SubscriptionCardIntentView,
+  SubscriptionPauseReminderDays,
+  SubscriptionPauseView,
   SubscriptionRetryContextView,
   SubscriptionRetryIntentView,
 } from './subscription-card'

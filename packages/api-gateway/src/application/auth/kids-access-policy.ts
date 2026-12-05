@@ -16,6 +16,11 @@ export function kidsMayAccess(
 ): boolean {
   const pathname = normalizePolicyPath(rawPath)
   if (!pathname) return false
+  // E5: a sessão do crachá da escola só alcança as rotas do aluno daquela escola (a escola vem da
+  // claim, nunca da URL). Nada de área dos pais, compra, Hub, Arquipélago ou outra escola; do Members,
+  // só a aula da Jornada pela vaga da escola (E6).
+  // O tablet (entrar, renovar, sair) usa as rotas públicas do Auth, que conferem a sessão lá.
+  if (claim.kind === 'school') return schoolStudentMayAccess(pathname, method)
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
   // Rotas com nome histórico /internal que já são APIs JWT do aluno.
   // Os serviços continuam validando visibilidade, posse e direito de publicar.
@@ -96,6 +101,11 @@ export function kidsMayAccess(
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
+  // E6: a aula da Jornada pela vaga da escola é só da sessão do crachá (o Members também recusa).
+  if (/^\/members\/school-student(\/|$)/i.test(pathname)) return false
+  // A2: as leituras da equipe da escola no Members (o relatório do app Escola) nunca são da criança
+  // (o Members também recusa a sessão do Kids).
+  if (/^\/members\/school(\/|$)/i.test(pathname)) return false
   if (pathname.startsWith('/auth/')) {
     return (
       (method === 'PATCH' &&
@@ -119,4 +129,36 @@ export function kidsMayAccess(
       !pathname.toLowerCase().startsWith('/arquipelago/familia/')) ||
     (method === 'GET' && pathname.startsWith('/catalog/'))
   )
+}
+
+const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
+const ACTIVITY_ROUTE =
+  /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
+const SCHOOL_LESSON_ROUTE =
+  /^\/members\/school-student\/lessons\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:\/(position|complete))?$/
+/** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */
+const SCHOOL_ATTEMPT_ROUTE =
+  /^\/members\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/attempt$/
+
+/**
+ * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
+ * recados e mandar um recado. E6: a aula da Jornada no Members pela vaga da escola (ler, guardar a
+ * posição do vídeo e concluir). Lote K: a tentativa da escola na atividade da biblioteca. Nada mais
+ * do Members (área dos pais, compras, criações, a aula pelo caminho da família) nem do Hub, do
+ * Helpdesk ou do Arquipélago.
+ */
+function schoolStudentMayAccess(pathname: string, method: string): boolean {
+  if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
+  if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'
+  const lesson = SCHOOL_LESSON_ROUTE.exec(pathname)
+  if (lesson) {
+    const action = lesson[1]
+    if (action === 'position') return method === 'PUT'
+    if (action === 'complete') return method === 'POST'
+    return method === 'GET'
+  }
+  const match = ACTIVITY_ROUTE.exec(pathname)
+  if (!match) return false
+  const action = match[1]
+  return action === 'thread' ? method === 'GET' : method === 'POST'
 }

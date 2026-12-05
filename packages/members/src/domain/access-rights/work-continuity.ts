@@ -2,6 +2,7 @@ import {
   type AccessAction,
   AccessGrantSchema,
   GrantSourceSchema,
+  grantResourceCovers,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
 import { InstantSchema } from '@sistemazero/core/contracts'
@@ -94,7 +95,7 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
     receipt.source.kind !== grant.source.kind ||
     receipt.source.id !== grant.source.id ||
     receipt.source.version !== grant.source.version ||
-    JSON.stringify(receipt.licensedResource) !== JSON.stringify(grant.resource)
+    !grantResourceCovers(grant.resource, receipt.licensedResource)
   )
     fail()
   if (!grant.actions.some((action) => ['start', 'continue', 'edit', 'execute'].includes(action)))
@@ -105,6 +106,7 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
       'course',
       'journey',
       'activity_library',
+      'digital_catalog',
       'legacy_collection',
       'activity_attempt',
       'journey_execution',

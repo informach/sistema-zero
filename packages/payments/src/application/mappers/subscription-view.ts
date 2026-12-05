@@ -5,6 +5,25 @@ import {
   type SubscriptionBillingView,
 } from '../../domain/subscription/subscription-billing'
 import type { SubscriptionOperation } from '../../domain/subscription/subscription-operation'
+import { canRequestPause, type PauseReminder } from '../../domain/subscription-pause/pause-reminder'
+
+/** O lembrete da pausa que ainda vai sair (proposta Família). */
+export interface PauseReminderView {
+  days: PauseReminder['days']
+  remindAt: string
+}
+
+export function toPauseReminderView(reminder: PauseReminder | null): PauseReminderView | null {
+  return reminder?.state === 'PENDING'
+    ? { days: reminder.days, remindAt: reminder.remindAt.toISOString() }
+    : null
+}
+
+/** Pausa mensal da família: o botão "Pausar" e o lembrete agendado. */
+export interface SubscriptionPauseView {
+  available: boolean
+  reminder: PauseReminderView | null
+}
 
 /** Purchaser-facing status only: no provider IDs, financial proof, actor or execution details. */
 export interface PendingSubscriptionOperationView {
@@ -87,6 +106,7 @@ export interface MySubscriptionView {
   createdAt: string
   pendingOperation: PendingSubscriptionOperationView | null
   billing: SubscriptionBillingView
+  pause: SubscriptionPauseView
 }
 
 export function toMySubscriptionView(subscription: SubscriptionAggregate): MySubscriptionView {
@@ -108,6 +128,7 @@ export function toMySubscriptionView(subscription: SubscriptionAggregate): MySub
     createdAt: subscription.createdAt.toISOString(),
     pendingOperation: null,
     billing: emptySubscriptionBilling(),
+    pause: { available: canRequestPause(subscription), reminder: null },
   }
 }
 

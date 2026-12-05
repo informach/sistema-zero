@@ -1,0 +1,3 @@
+ALTER TABLE "institutions"."assignment_messages" ADD COLUMN "kind" text DEFAULT 'recado' NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "assignment_messages_open_help_uq" ON "institutions"."assignment_messages" USING btree ("thread_id") WHERE "institutions"."assignment_messages"."kind" = 'ajuda' and "institutions"."assignment_messages"."read_by_teacher_at" is null;--> statement-breakpoint
+ALTER TABLE "institutions"."assignment_messages" ADD CONSTRAINT "assignment_messages_kind_check" CHECK ("institutions"."assignment_messages"."kind" in ('recado','ajuda') and ("institutions"."assignment_messages"."kind" = 'recado' or "institutions"."assignment_messages"."author_kind" = 'aluno'));

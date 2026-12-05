@@ -9,7 +9,7 @@ import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
 interface CleanupJob {
   scope?: 'pensa' | 'gallery' | 'pinta' | 'studio-seal'
   id: string
-  accountId: string
+  accountId: string | null
   userIds: string[]
   prefixes: string[]
   objectKeys?: string[]
@@ -90,6 +90,8 @@ export function createCreationCleanupWorkerRoutes(deps: {
             )
           }
           try {
+            if (job.accountId === null && job.scope !== 'gallery')
+              throw new Error('Origem de limpeza inválida')
             if (job.scope === 'pinta' || job.scope === 'studio-seal') {
               const keyShape = job.scope === 'pinta' ? pintaObjectKey : studioObjectKey
               if (
