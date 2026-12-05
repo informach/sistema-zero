@@ -156,10 +156,16 @@ export class LearnerCoursesService {
       }
     }
     assertCurrent()
-    if (!selection.master && !selection.bySlug.size) return { viewMode: 'study', courses: [] }
-    const candidates = selection.master
-      ? await this.deps.courses.listPublishedCourses(audience, learner)
-      : await this.deps.courses.findAccessibleCoursesBySlugs([...selection.bySlug.keys()], learner)
+    const profileLicense = recorded?.profileLicense
+    if (!selection.master && !selection.bySlug.size && !profileLicense)
+      return { viewMode: 'study', courses: [] }
+    const candidates =
+      selection.master || profileLicense
+        ? await this.deps.courses.listPublishedCourses(audience, learner)
+        : await this.deps.courses.findAccessibleCoursesBySlugs(
+            [...selection.bySlug.keys()],
+            learner,
+          )
     if (selection.master && selection.bySlug.size) {
       const present = new Set(candidates.map((course) => course.slug)),
         missing = [...selection.bySlug.keys()].filter((slug) => !present.has(slug))
@@ -170,6 +176,7 @@ export class LearnerCoursesService {
     const courses = candidates.filter(
         (course) =>
           course.modality === 'recorded' &&
+          (!profileLicense || profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||
             (sharedForAdult(course) && entitlementFor(course) !== null)),
@@ -213,18 +220,23 @@ export class LearnerCoursesService {
     const result: MyCourseView[] = []
     for (const course of courses) {
       const state = facts.courses.get(course.id),
-        entitlement = entitlementFor(course)
-      if (!state || state.course.version !== course.version || !entitlement)
+        entitlement = entitlementFor(course),
+        license = profileLicense?.(course)
+      if (!state || state.course.version !== course.version || (!entitlement && !license))
         throw new LearningConflictError()
-      const direct = parents
-          ? parentsCourseAccessReason(course.slug, active, new Date(assertCurrent()))
-          : // A compra avulsa da cópia `-adulto` vale no canônico depois da conversão (J7).
-            ([
-              ...(sharedForAdult(course) ? [] : [course.slug]),
-              ...adultJourneyCopySlugs(course.slug, reading),
-            ]
-              .map((slug) => independentCourseAccessReason(slug, active, new Date(assertCurrent())))
-              .find(Boolean) ?? null),
+      const direct = license?.independent
+          ? ('profile-license' as const)
+          : parents
+            ? parentsCourseAccessReason(course.slug, active, new Date(assertCurrent()))
+            : // A compra avulsa da cópia `-adulto` vale no canônico depois da conversão (J7).
+              ([
+                ...(sharedForAdult(course) ? [] : [course.slug]),
+                ...adultJourneyCopySlugs(course.slug, reading),
+              ]
+                .map((slug) =>
+                  independentCourseAccessReason(slug, active, new Date(assertCurrent())),
+                )
+                .find(Boolean) ?? null),
         careerLock = parents || direct ? { locked: false } : locks.get(course.id),
         complete = new Set(state.completedLessonIds),
         ordered = state.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
@@ -235,7 +247,13 @@ export class LearnerCoursesService {
       result.push({
         ...toMyCourseView(
           course,
-          entitlement,
+          entitlement ?? {
+            accessType: license?.resource.kind === 'journey' ? 'journey' : 'course',
+            expiresAt:
+              license?.coverage.validUntil == null
+                ? null
+                : new Date(license.coverage.validUntil).toISOString(),
+          },
           computeProgress(state.completedLessons, state.totalLessons),
           resume,
           careerLock,

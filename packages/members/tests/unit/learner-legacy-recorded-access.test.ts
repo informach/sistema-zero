@@ -200,6 +200,7 @@ test('perfil assumido usa a vaga efetiva, sem herdar matrícula da conta mesmo c
     const rights = { evidence: async () => [evidence], recordDecision: async () => {} }
     f.deps.positive = {
       rights,
+      inventory: { profileEvidence: async () => [evidence] },
       decisions: new AccessDecisionService({
         rights,
         identity: {
@@ -231,6 +232,9 @@ test('perfil assumido usa a vaga efetiva, sem herdar matrícula da conta mesmo c
       expect(result.license?.decision.sourceGrantIds).toEqual([grantId])
     } else
       await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+    const collection = await f.service().collection(f.context)
+    expect(Boolean(collection.profileLicense?.(f.course))).toBe(allocated)
+    await collection.verify([])
     expect(f.owners).toEqual([])
   }
 })

@@ -16,6 +16,7 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
 import type { LearnerLegacyAccessOriginAuthority } from '../../domain/ports/learner-legacy-access-origin-authority.port'
 import type { AccessShadowService } from '../access-rights/access-shadow.service'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import { profileCourseCoverage } from './profile-course-coverage'
 import {
   type ProfileRecordedLicenseAuthority,
   readProfileRecordedLicense,
@@ -48,6 +49,12 @@ export class LearnerLegacyRecordedAccessService {
         : []
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
+    const profileId = origin.context.scope.identity.profileId
+    const inventory = origin.allocationRequired ? this.deps.positive?.inventory : undefined
+    if (origin.allocationRequired && !inventory) throw new LearningIdentityUnavailableError()
+    const evidence = inventory ? await inventory.profileEvidence(profileId) : null
+    origin.assertCurrent()
+    const selectedLicenses = new Map<string, { course: Course; ids: readonly string[] }>()
     for (const item of active) {
       const state = item.toSnapshot()
       if (
@@ -70,8 +77,43 @@ export class LearnerLegacyRecordedAccessService {
           allowed,
           'read',
         ),
+      ...(evidence !== null
+        ? {
+            profileLicense: (course: Course) => {
+              const covered = profileCourseCoverage(
+                profileId,
+                course,
+                evidence,
+                new Date(origin.assertCurrent()),
+              )
+              if (covered)
+                selectedLicenses.set(course.id, { course, ids: covered.coverage.sourceGrantIds })
+              return covered
+            },
+          }
+        : {}),
       verify: async (selected: readonly EntitlementAggregate[]) => {
         origin.assertCurrent()
+        if (inventory) {
+          const latest = await inventory.profileEvidence(profileId)
+          origin.assertCurrent()
+          for (const { course, ids } of selectedLicenses.values()) {
+            const fresh = profileCourseCoverage(
+              profileId,
+              course,
+              latest,
+              new Date(origin.assertCurrent()),
+            )
+            if (
+              !fresh ||
+              fresh.coverage.sourceGrantIds.length !== ids.length ||
+              fresh.coverage.sourceGrantIds.some((id) => !ids.includes(id))
+            )
+              throw new LearningIdentityUnavailableError()
+          }
+          if (selected.length) throw new LearningIdentityUnavailableError()
+          return
+        }
         if (!accountId) {
           if (selected.length) throw new LearningIdentityUnavailableError()
           return
@@ -141,7 +183,7 @@ export class LearnerLegacyRecordedAccessService {
         [course.id],
       )
       assertCurrent()
-      const direct = license.resource.kind === 'course'
+      const direct = license.independent
       const lock = state.locks.get(course.id)
       if (!direct && lock?.locked && lock.reason)
         throw new CourseJourneyLockedError(

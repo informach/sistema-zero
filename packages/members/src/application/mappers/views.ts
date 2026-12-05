@@ -530,7 +530,7 @@ export interface MyCourseView {
 
 export function toMyCourseView(
   course: Course,
-  entitlement: EntitlementAggregate,
+  entitlement: EntitlementAggregate | AccessView,
   progress: CourseProgress,
   continueLessonId: string | null,
   careerLock: JourneyCourseLockView = { locked: false },
@@ -549,7 +549,7 @@ export function toMyCourseView(
     journeyRole: course.journeyRole,
     careerLock,
     milestones,
-    access: toAccessView(entitlement),
+    access: 'toSnapshot' in entitlement ? toAccessView(entitlement) : entitlement,
     progress,
     continueLessonId,
   }
