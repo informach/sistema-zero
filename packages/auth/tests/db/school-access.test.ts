@@ -1095,8 +1095,13 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
         institutionId: SCHOOL_A,
         registrationId: student.registrationId,
       },
-      custody: { kind: 'family_account' },
     })
+    const [claimed] = await conn.db
+      .select({ owner: profiles.accountUserId })
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    // This fixture claims through the legacy account flow, without fabricating a family row.
+    expect(claimed?.owner).toBe(adult.id)
     await service().revokeLearner({
       institutionId: SCHOOL_A,
       registrationId: student.registrationId,
