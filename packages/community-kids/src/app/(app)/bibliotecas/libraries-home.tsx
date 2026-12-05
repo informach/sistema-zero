@@ -24,6 +24,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { ToDoList } from './to-do-list'
 
 type Home = {
   attempts: ActivityAttemptCard[]
@@ -31,7 +32,10 @@ type Home = {
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
-/** Bibliotecas que a família tem, atividades para continuar e convites de dupla. */
+/**
+ * Kids → Atividades (proposta Família, Etapa 3): Minhas bibliotecas, Para fazer (o que os
+ * responsáveis sugeriram), Continuar e os convites de dupla.
+ */
 const libraryKey = (item: LearnerLibraryCard) => item.libraryId
 export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
@@ -165,51 +169,9 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
           {message}
         </p>
       ) : null}
-      {home.pairs.length ? (
-        <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
-          <h2 id="duplas-titulo" className="text-xl font-semibold">
-            Atividades em dupla
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {home.pairs.map((pair) => (
-              <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
-                <span className="font-semibold">{pair.activityTitle}</span>
-                <span className="text-sm">
-                  Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
-                </span>
-                <Button disabled={joining === pair.id} onClick={() => join(pair)}>
-                  <Users aria-hidden className="size-4" /> Fazer em dupla
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {continuing.length ? (
-        <section aria-labelledby="continuar-titulo" className="flex flex-col gap-3">
-          <h2 id="continuar-titulo" className="text-xl font-semibold">
-            Continuar de onde parou
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {continuing.map((attempt) => (
-              <li key={attempt.attemptId}>
-                <Link
-                  href={`/bibliotecas/tentativa/${attempt.attemptId}`}
-                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-                >
-                  <span className="font-semibold">{attempt.activityTitle}</span>
-                  <span className="text-sm">
-                    {attempt.state === 'paused' ? 'Em pausa' : 'Em construção'}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
       <section aria-labelledby="acervo-titulo" className="flex flex-col gap-3">
         <h2 id="acervo-titulo" className="text-xl font-semibold">
-          Bibliotecas da família
+          Minhas bibliotecas
         </h2>
         {catalog.page.items.length ? (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -244,6 +206,49 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
           </Button>
         ) : null}
       </section>
+      <ToDoList subjectKey={subjectKey} />
+      {continuing.length ? (
+        <section aria-labelledby="continuar-titulo" className="flex flex-col gap-3">
+          <h2 id="continuar-titulo" className="text-xl font-semibold">
+            Continuar
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {continuing.map((attempt) => (
+              <li key={attempt.attemptId}>
+                <Link
+                  href={`/bibliotecas/tentativa/${attempt.attemptId}`}
+                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
+                >
+                  <span className="font-semibold">{attempt.activityTitle}</span>
+                  <span className="text-sm">
+                    {attempt.state === 'paused' ? 'Em pausa' : 'Em construção'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {home.pairs.length ? (
+        <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
+          <h2 id="duplas-titulo" className="text-xl font-semibold">
+            Atividades em dupla
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {home.pairs.map((pair) => (
+              <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
+                <span className="font-semibold">{pair.activityTitle}</span>
+                <span className="text-sm">
+                  Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
+                </span>
+                <Button disabled={joining === pair.id} onClick={() => join(pair)}>
+                  <Users aria-hidden className="size-4" /> Fazer em dupla
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   )
 }
