@@ -3275,3 +3275,17 @@ novas declaram admissão real antes do ACK e fonte de papel controlada, sem fall
 Provas focais18/47Members e12/63Core passaram; SQL da limpeza e CI completos seguem
 pendentes. A branch staging local não foi movida, renomeada, resetada ou mesclada
 pela coordenação. Outras frentes continuam trabalhando nessa branch separadamente.
+
+## Frente Família final (05/12/2026, noite): aviso de coordenação
+
+- **Oficinas da escola (Fase 4 do plano da frente) esperando a junção.** Elas usam o que a Etapa 4
+  publicou na `origin/staging` (venda, grupo, escopo de educador, plano de conteúdo). A `staging`
+  local (`f7cac71985`) está 322 commits atrás da remota e tem 194 próprios. A frente não juntou por
+  conta própria: espera a junção da coordenação, com as migrations renumeradas.
+- **Migrations desta frente na remota:** members `0260_windy_steve_rogers`, `0261_watery_lightspeed`,
+  `0262_hot_king_cobra`, `0263_salty_magik`. Colidem em número com as 0260+ da Escola local. Vale quem
+  publicou primeiro.
+- **Corte do ramo dos pais do Kids, fase 1** (`4a2ec1fa`): saíram do Kids as telas e o BFF da área
+  dos pais, e os endereços antigos levam ao Família. A fase 2 (tipo de sessão `parent`) vem depois
+  das 12 h.
+- **Railway:** `STUDIO_AI_CALLBACK_ORIGINS` (members) precisa incluir a origem do Família.
