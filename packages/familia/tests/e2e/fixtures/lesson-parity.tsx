@@ -18,6 +18,7 @@ createRoot(node).render(
           nextLessonHref={null}
           viewerWatermark={null}
           viewerId={null}
+          viewerSessionId={null}
           lessonDraftsEnabled={false}
           creationSharingEnabled={false}
           viewer={user}

@@ -338,6 +338,7 @@ export function LiveClassroom({
   const lessonCourseSlug = room?.lesson?.courseSlug
   const lessonLessonId = room?.lesson?.lessonId
   const lessonAudience = room?.cohort.course?.audience
+  const compactStage = room ? liveRoomIsOnsite(room) : false
   const teacherLesson = useMemo(() => {
     if (!teacher || !renderLesson || !lessonCourseId || !lessonCourseSlug || !lessonLessonId)
       return null
@@ -347,6 +348,7 @@ export function LiveClassroom({
     return renderLesson({
       lesson: { courseId: lessonCourseId, courseSlug: lessonCourseSlug, lessonId: lessonLessonId },
       stage: TEACHER_STAGE,
+      stageLayout: compactStage ? 'compact' : 'video',
       sectionControl: teacherControlKey
         ? { openedIds: opened ? opened.split(',') : [], currentId: current || null }
         : null,
@@ -368,6 +370,7 @@ export function LiveClassroom({
     reportSection,
     liveWorkspace,
     lessonAudience,
+    compactStage,
   ])
   const teacherStage = useMemo(
     () => ({
@@ -590,10 +593,7 @@ function TeacherStageSlot() {
   // Presencial: o lugar da transmissão diz que o encontro é no local (o Members recusa a mídia).
   if (stage?.room && liveRoomIsOnsite(stage.room))
     return (
-      <section
-        aria-label="Encontro presencial"
-        className="grid aspect-video place-items-center rounded-2xl border bg-card p-6 text-center"
-      >
+      <section aria-label="Encontro presencial" className="rounded-2xl border bg-card p-4">
         <div className="max-w-sm space-y-2">
           <p className="sz-display text-xl font-bold">Encontro presencial</p>
           <p className="font-semibold text-muted-foreground">

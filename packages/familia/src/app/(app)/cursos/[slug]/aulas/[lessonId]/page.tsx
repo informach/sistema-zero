@@ -110,14 +110,19 @@ export default async function LessonPage({
 
   return (
     <LessonPlayer
-      key={`${session?.id ?? 'anonymous'}:${lesson.id}`}
+      key={`${session?.id ?? 'anonymous'}:${session?.regularSessionId ?? 'no-session'}:${lesson.id}`}
       course={course}
       lesson={lesson}
       nextLessonHref={nextLessonHref}
       viewerWatermark={session?.email ?? null}
       viewerId={session?.id ?? null}
+      viewerSessionId={session?.regularSessionId ?? null}
       lessonDraftsEnabled={
-        getEnv().LESSON_DRAFTS_ENABLED && session?.act?.mode !== 'readonly' && Boolean(session?.id)
+        getEnv().LESSON_DRAFTS_ENABLED &&
+        !session?.act &&
+        !session?.kids &&
+        !session?.activeProfile &&
+        Boolean(session?.regularSessionId)
       }
       creationSharingEnabled={Boolean(session?.id) && session?.act?.mode !== 'readonly'}
       viewer={{

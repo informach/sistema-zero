@@ -1,12 +1,11 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { createElement } from 'react'
 
-let replay: any
+let deliveredStageLayout: unknown
 const mediaOptions: any[] = []
 mock.module('../../../member-shell/node_modules/next/dynamic.js', () => ({
   default: () => (props: any) => {
-    replay = props
     return createElement('div', { 'data-testid': 'recording' }, props.occurrenceId)
   },
 }))
@@ -35,7 +34,6 @@ const { LiveLearnerRoom } = await import(
 )
 afterEach(() => {
   cleanup()
-  replay = null
   mediaOptions.length = 0
 })
 const now = new Date().toISOString()
@@ -137,7 +135,10 @@ function view(joined: boolean) {
       onSectionReport: noop,
       outline: null,
       onOutline: noop,
-      renderLesson: (slot: any) => slot.stage,
+      renderLesson: (slot: any) => {
+        deliveredStageLayout = slot.stageLayout
+        return slot.stage
+      },
     }),
   )
 }
@@ -163,7 +164,10 @@ test('presencial, dentro da sala: a professora conduz aí, sem mídia nem contro
   room.occurrence.state = 'live'
   room.access = { ...room.access, status: 'available', canEnterLobby: true }
   view(true)
-  expect(screen.getByLabelText('Encontro presencial') !== null).toBe(true)
+  const notice = screen.getByLabelText('Encontro presencial')
+  expect(notice !== null).toBe(true)
+  expect(notice.classList.contains('aspect-video')).toBe(false)
+  expect(deliveredStageLayout).toBe('compact')
   expect(screen.queryByRole('button', { name: 'Ligar o microfone' }) === null).toBe(true)
   expect(screen.queryByRole('button', { name: 'Ligar a câmera' }) === null).toBe(true)
   expect(screen.queryByRole('button', { name: /Quero falar/ }) === null).toBe(true)
