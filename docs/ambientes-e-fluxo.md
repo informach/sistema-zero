@@ -295,9 +295,12 @@ Institutions:
 - Variáveis em `.railway/variables.ts`, com os valores do `community` do staging: `GATEWAY_URL`,
   `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET`, `NODE_ENV` e `PORT`
   (3018). Desde a A4 (a aula da professora), também as da aula do Família: as `R2_*`, as
-  `STUDIO_PRO_RUNTIME_*` e `STUDIO_PYTHON_*`, `ELEVENLABS_API_KEY` e `ELEVENLABS_VOICE_ID`, mais
-  `STUDIO_CLASSIC_SHELL_ENABLED` e `STUDIO_EXAMPLES_ORIGIN` (só staging). Sem elas o app sobe, mas
-  os anexos, os envios e os runtimes do Estúdio na aula não funcionam.
+  `STUDIO_PRO_RUNTIME_*` e `STUDIO_PYTHON_*`, mais `STUDIO_CLASSIC_SHELL_ENABLED` (só staging). Sem
+  elas o app sobe, mas os anexos, os envios e os runtimes do Estúdio na aula não funcionam. As
+  origens do Python e do Pro entram na CSP no build (o `Dockerfile` as declara como `ARG`). Revisão
+  da A4: a `APP_PUBLIC_URL` é a URL pública do Família (que serve `/validar`), a base do QR do
+  certificado; `ELEVENLABS_*` e `STUDIO_EXAMPLES_ORIGIN` saíram com as rotas da voz e do Estúdio
+  livre.
 - Origem literal em `.railway/staging-sources.ts`, a mesma do Institutions.
 - Portão em `.railway/staging-gates.mjs`: a IaC só declara o `escola` com o id do serviço em
   `RAILWAY_ESCOLA_SERVICE_ID`. Com a variável vazia, o app fica fora da IaC e da onda, e o código

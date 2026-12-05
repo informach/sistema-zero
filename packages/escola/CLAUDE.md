@@ -18,6 +18,11 @@ Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A4.
 - **Leitura.** `server/course-reads.ts` (`readCourse`, `readLesson`): as rotas do Members que o Família
   lê, com `audience=adult`, por `gatewayFetchReadonly`. A página trata 403 (sem a licença), 423 (trava
   da Jornada ou da aula anterior), 409 `COURSE_MOVED` (vai para o canônico na mesma área) e 404.
+- **A área segue o curso** (revisão da A4). O detalhe do Members traz `origin` e `destination`:
+  `courseSectionOf` (`lib/escola-course.ts`) leva o curso da Jornada compartilhada à Jornada, a trilha
+  (destino `escola`) à Formação e dá 404 no resto. A trava do curso inteiro (423) é sempre da Jornada:
+  pela Formação, a página vai para a Jornada. O recado da aula usa `sectionKicker(área)`. Sem a
+  distribuição na leitura (a prévia da equipe), vale a área do endereço.
 - **O player** (`components/course/escola-lesson-player.tsx`) é a composição do Família com as peças do
   member-shell. Não crie peças de aula aqui: se faltar algo, a mudança é no member-shell, para os três
   apps. O Escola liga `helpRequests: false` (sem Recados), `helpLinks: false` (sem "Como fazer") e
@@ -34,18 +39,30 @@ Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A4.
   velha. Na página da aula, as classes `escola-*` NÃO valem fora da barra: o recado da aula
   (`components/course/lesson-notice.tsx`) usa utilitárias e o `sz-btn` do tema das aulas.
 - **CSP.** A régua da aula do Família para o app inteiro (`next.config.ts`), com a regra própria da
-  casca da prévia do Clássico (`v1/classic-shell/1.html`) por último.
-- **Rotas de aula.** 67 atalhos iguais aos do Família (`tests/aula-rotas.test.ts` confere byte a byte)
-  e o Pro da aula (`api/studio/pro-runtime/build`) com o `shell` deste app. Rota de aula nova no
-  Família entra aqui igual; o teste reprova a diferença. Fora, de propósito: o Compartilhar no Mural e
-  o Estúdio livre.
+  casca da prévia do Clássico (`v1/classic-shell/1.html`) por último. As origens do Python e do Pro
+  entram no `next build`: o `Dockerfile` declara os `ARG` de cada `process.env` que o
+  `next.config.ts` lê (`scripts/ci/next-csp-build.test.ts` confere). O microfone fica fechado
+  (`microphone=()`, revisão da A4): a fala não funciona no Escola.
+- **Rotas de aula.** 47 atalhos iguais aos do Família (`tests/aula-rotas.test.ts` confere byte a byte)
+  e o Pro da aula (`api/studio/pro-runtime/build`) com o `shell` deste app. Revisão da A4: só as rotas
+  que o player chama do navegador no Escola. Fora, de propósito (lista `LEFT_OUT` do teste): publicar
+  no Mural e o jogo publicado (público, sem login), as limpezas S2S, o Estúdio livre (tutor Zappy e
+  créditos incluídos), a medida dos mundos, o pedido de ajuda do Pinta, a voz e o `section-help`. Rota
+  de aula nova no Família só entra aqui se a aula do Escola a chamar; o teste reprova a diferença.
+  Nenhuma rota que lê a `APP_PUBLIC_URL` como a própria origem pode entrar (aqui ela é a base do
+  Família, para o QR do certificado).
 - **Botões.** P4 "Fazer a aula"/"Ver aula" (o título escolhe o cartão), P9 "Continuar"/"Começar"/"Ver a
   trilha" (`trackAction`), P1 "Fazer a aula N" e "Continuar" (`formationFocus` leva `slug` e
-  `nextLessonId`).
+  `nextLessonId`). Revisão da A4: o P1 e o P4 só levam à aula que abre para a conta
+  (`readOpenLessons` em `server/course-reads.ts`, pela leitura do curso; `openLessonIds` puro); a
+  travada, ou de curso que não carregou, leva ao curso ("Ver o curso").
 - **Acesso.** Quem decide é o Members: a Jornada pela licença do professor (E6) e a trilha da formação
   (destino `escola`) só pela licença, com o contrato em vigor (`CheckAccessService.assertSchoolCourse`).
-- **Variáveis da aula** (R2, runtimes do Estúdio, voz, casca do Clássico): `.railway/variables.ts` e
-  `.env.example`; os valores são os do `community`.
+- **Variáveis da aula** (R2, runtimes do Estúdio, casca do Clássico): `.railway/variables.ts` e
+  `.env.example`; os valores são os do `community`. A `APP_PUBLIC_URL` (revisão da A4) é a URL
+  pública do Família, que serve `/validar`: é a base do QR do certificado.
+- **O download do material** grava no Escola desde a revisão da A4: o member-shell leva a sessão
+  verificada ao registro S2S, e o Members decide pela licença como nos outros caminhos.
 - **Provas de navegador:** `tests/curso-browser.mjs` e `tests/aula-browser.mjs` (com `splitting` no
   executor), no passo "Aula da professora no app Escola (A4, curso e aula)". Só no CI.
 

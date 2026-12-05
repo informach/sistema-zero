@@ -9,9 +9,26 @@ vigente com o contrato da escola em vigor (`staffJourneyLicensed`, a mesma da Jo
 compra pelo slug e a chave-mestra do adulto não abrem (nem são consultadas); no Kids e no Família o
 curso é recusado antes, também pelo id direto. A entrada é a virtual `virtualSchoolStaff`, sem trava
 de posto e sem currículo. Os dois caminhos nativos (curso e aula) chegam aqui por `requireById` com a
-sessão. Prova: `tests/unit/school-formation-access.test.ts`. Limite herdado da J7: o registro do
-download de material (`/internal/material-downloads`) não leva a sessão, então o bloco de material
-que exige o download não fecha no Escola (nem no curso canônico do adulto no Família).
+sessão. Prova: `tests/unit/school-formation-access.test.ts`.
+
+Revisão da A4 (05/12/2026):
+
+- **O registro do download de material leva a sessão.** `/internal/material-downloads` é S2S (HMAC do
+  member-shell), sem os cabeçalhos da sessão. O corpo ganhou `session` opcional (`{app, institutions}`,
+  o que o BFF verificou no token); `resolveDeliveryCourseSession` (`interfaces/http/auth.ts`) monta a
+  `CourseSession` pela mesma régua de `resolveCourseSession`, com o sujeito do ator, e recusa o app
+  que não casa com o ator (perfil e responsável são do Kids; a conta regular, do Família ou do
+  Escola). `ResolveLearningCourseDeliveryActorService.resolve(ator, sessão)` põe a sessão no ator, e
+  a autorização do curso decide como nos outros caminhos. Fecha o limite da J7: a trilha do Escola e o
+  canônico da Jornada no Família gravam o download. Sem `session` (BFF anterior), a régua de antes.
+  Prova: `tests/integration/school-material-download.test.ts`.
+- **Curso ao vivo do Escola.** No `CheckAccessService`, o curso `live` ia direto à régua da vaga. O
+  curso ao vivo com destino `escola` passa antes pela licença do professor (`assertSchoolLicense`:
+  app Escola, conta adulta, vínculo atestado e contrato em vigor); os outros cursos ao vivo seguem
+  como sempre, e a equipe segue pela régua do ao vivo. Prova: `school-formation-access.test.ts`.
+- **O detalhe do curso diz a distribuição.** `CourseDetailView` ganhou `origin` e `destination`
+  (`null` no objeto sem a distribuição). O Escola leva o curso à área certa (Jornada ou Formação).
+  Prova: `tests/unit/course-detail-distribution.test.ts`.
 
 ## O que quem dá aula lê no app Escola (05/12/2026, lote A3)
 
