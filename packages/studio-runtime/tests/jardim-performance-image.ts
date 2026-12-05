@@ -36,12 +36,14 @@ assert(typeof uid === 'number' && typeof gid === 'number', 'Linux qualification 
 const samples = []
 await mkdir(resolve(root, '.cache/runtime-performance'), { recursive: true })
 for (let sample = 0; sample < count; sample++) {
-  for (const [policy, activeImage] of sample < 3
-    ? ([
-        ['baseline', baselineImage],
-        ['candidate', image],
-      ] as const)
-    : ([['candidate', image]] as const)) {
+  const paired = sample < 4
+  const pair = [
+    ['baseline', baselineImage],
+    ['candidate', image],
+  ] as const
+  const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
+  const runs = paired ? ordered : ([['candidate', image]] as const)
+  for (const [policy, activeImage] of runs) {
     const started = performance.now()
     const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
       [
@@ -87,6 +89,8 @@ for (let sample = 0; sample < count; sample++) {
       sample,
       image: activeImage,
       policy,
+      phase: paired ? 'paired' : 'candidate-only',
+      pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
       verdicts,
     }

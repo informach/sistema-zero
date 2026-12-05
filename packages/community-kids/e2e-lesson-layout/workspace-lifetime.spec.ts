@@ -79,10 +79,18 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       await expect(page.getByText(/^2–3 de/)).toBeVisible()
       await page.waitForTimeout(700) // Virada física de 600 ms, somente para a captura visual.
       await page.screenshot({ path: info.outputPath('inline.png') })
+      const beforeFullscreen = textures.length
+      const highWidth = Math.min(3072, Math.round(2048 * Number(process.env.BOOK_DPR ?? 1)))
       await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
       await expect
-        .poll(() => textures.filter((t) => t.width >= 2048).length, { timeout: 30000 })
-        .toBeGreaterThanOrEqual(2)
+        .poll(
+          () =>
+            [2, 3].every((num) =>
+              textures.slice(beforeFullscreen).some((t) => t.num === num && t.width === highWidth),
+            ),
+          { timeout: 30000 },
+        )
+        .toBe(true)
       await page.screenshot({ path: info.outputPath('fullscreen.png') })
       await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
       await page.getByRole('button', { name: 'Ler por páginas', exact: true }).click()
