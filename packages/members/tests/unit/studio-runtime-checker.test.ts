@@ -357,15 +357,19 @@ test('a impressão e a execução usam a mesma cópia mesmo se o chamador editar
   const current = createEmptyProject('captured-program', 'Jogo')
   current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_ORIGINAL_20261205")'
   const preserved = { ...current, files: { ...current.files } }
-  const ctx = setup((body) =>
-    ok(String(body.document).includes('CACHE_SNAPSHOT_ORIGINAL_20261205')),
-  )
+  const ctx = setup(() => ok())
   const run = (value: unknown) =>
     ctx.checker.check({ requester: 'u1', kind: 'classic', project: value, objectives: [objective] })
   const pending = run(current)
   current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_EDITED_20261205")'
-  expect((await pending).results[0]?.passed).toBe(true)
-  expect((await run(current)).results[0]?.passed).toBe(false)
-  expect((await run(preserved)).results[0]?.passed).toBe(true)
+  await pending
+  expect(ctx.bodies[0]?.document).toBe(
+    await prepareClassicCheckDocument(preserved, String(ctx.bodies[0]?.scope)),
+  )
+  await run(current)
+  expect(ctx.bodies[1]?.document).toBe(
+    await prepareClassicCheckDocument(current, String(ctx.bodies[1]?.scope)),
+  )
+  await run(preserved)
   expect(ctx.bodies).toHaveLength(2)
 })
