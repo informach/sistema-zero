@@ -212,6 +212,7 @@ function KidsLiveLessonPlayer({
         lessonTitle={lesson.title}
         immersive
         stage={slot.stage}
+        stageLayout={slot.stageLayout}
         sectionControl={slot.sectionControl}
         completionAction={completionAction}
         completionMessage={

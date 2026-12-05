@@ -1479,3 +1479,24 @@ describe('P1-14: ajuda da criança passa pelo roteamento', () => {
     expect(requests.some((item) => item.url.endsWith('/section-help'))).toBe(false)
   })
 })
+
+test('presencial usa aviso compacto sem moldura de transmissão, e conserva a ferramenta', () => {
+  const view = render(
+    <LessonPlayerProvider value={player}>
+      <LessonSections
+        lesson={lesson}
+        stageLayout="compact"
+        stage={<p>Encontro presencial</p>}
+        renderBlocks={(blocks) =>
+          blocks.map((block) => <p key={block.id}>Ferramenta {block.id}</p>)
+        }
+      />
+    </LessonPlayerProvider>,
+  )
+  const stage = view.container.querySelector('.sz-lesson-stage')
+  expect(stage !== null).toBe(true)
+  expect(stage?.classList.contains('sticky')).toBe(false)
+  expect(stage?.querySelector('.sz-lesson-video-slot') === null).toBe(true)
+  expect(view.container.querySelector('.sz-lesson-stage-content') !== null).toBe(true)
+  expect(screen.queryAllByText('Ferramenta project').length > 0).toBe(true)
+})

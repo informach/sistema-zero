@@ -158,7 +158,12 @@ test('BFF sela bytes reais e envia prova pequena somente pela rota HMAC', async 
   expect(f.files.get(f.final)).toEqual(f.bytes)
   expect(f.calls[1]?.path).toContain('/internal/creations/lesson-pinta/')
   expect(f.calls[1]?.opts.body).toEqual({
-    actor: { userId: f.user.id, accountId: f.ticket.accountId, privileged: false },
+    actor: {
+      userId: f.user.id,
+      accountId: f.ticket.accountId,
+      subjectKind: 'learner_profile',
+      privileged: false,
+    },
     proof: { ticket: f.ticket, sha256: createHash('sha256').update(f.bytes).digest('hex') },
   })
   expect(f.cleaned).toEqual([f.stage, creationStorageKey(f.user.id, 'lesson-pinta', f.blockId, 1)])

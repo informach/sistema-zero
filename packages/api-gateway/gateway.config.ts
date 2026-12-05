@@ -1,4 +1,8 @@
 import { ACTIVITY_MATERIAL_CONFIRM_CONSUMER } from '@sistemazero/core/activity-library'
+import {
+  CURRENT_OWNED_LESSON_BASE_PATH,
+  CurrentOwnedLessonOperationSchema,
+} from '@sistemazero/core/creations/current-owned-lesson'
 import { SUPERADMIN_ONLY, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { MORADA_LIMITS } from '@sistemazero/core/morada/schema'
@@ -3073,6 +3077,27 @@ const config: GatewayConfigInput = {
     // de PRODUTO (`estudio-completo`/`pinta`) é aplicado pelo members na RESERVA.
     // Literal `creations` no 2º segmento — não colide com `/members/courses…` nem
     // `/members/pensa/*`. Rate mais alto na reserva/commit: é o autosave.
+    // A autoridade atual adulta é resolvida no Members; a borda aceita só o BFF privado.
+    ...CurrentOwnedLessonOperationSchema.options.map((operation) => ({
+      id: `members-current-owned-lesson-${operation}`,
+      methods: ['POST'] as ['POST'],
+      pathPattern: `${CURRENT_OWNED_LESSON_BASE_PATH}/${operation}`,
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any' as const,
+        strategies: ['hmac'] as ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      rateLimit: {
+        max: 600,
+        windowMs: 60_000,
+        by: 'json-field' as const,
+        field: 'actor.accountId',
+      },
+      maxBodyBytes: operation === 'reserve' ? 64 * 1024 : 32 * 1024,
+    })),
     {
       id: 'members-creations-tombstones-compact',
       methods: ['POST'],

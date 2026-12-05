@@ -1069,11 +1069,19 @@ const LiveRecordingStage = dynamic(
 )
 
 /** O lugar da transmissão em 16:9 desde o primeiro quadro (nada pula quando ela conecta). */
-export function StageBox({ label, children }: { label: string; children?: ReactNode }) {
+export function StageBox({
+  label,
+  children,
+  compact = false,
+}: {
+  label: string
+  children?: ReactNode
+  compact?: boolean
+}) {
   return (
     <section
       aria-label={label}
-      className={`grid aspect-video w-full place-items-center overflow-hidden rounded-[1.5rem] ${STAGE_BG} p-6 text-center text-white shadow-lg`}
+      className={`grid ${compact ? 'min-h-0' : 'aspect-video'} w-full place-items-center overflow-hidden rounded-[1.5rem] ${STAGE_BG} ${compact ? 'p-4' : 'p-6'} text-center text-white shadow-lg`}
     >
       {children}
     </section>
@@ -1292,6 +1300,7 @@ function LessonRoom({
     return renderLesson({
       lesson: { courseId, courseSlug, lessonId },
       stage: STAGE_ELEMENT,
+      stageLayout: onsite ? 'compact' : 'video',
       sectionControl: controlKey
         ? { openedIds: opened ? opened.split(',') : [], currentId: current || null }
         : null,
@@ -1311,6 +1320,7 @@ function LessonRoom({
     liveWorkspace,
     onOutline,
     audience,
+    onsite,
   ])
   return (
     <>
@@ -1372,7 +1382,7 @@ function DoorStage({ door }: { door: StageDoor & { onJoin(): void } }) {
   const check = useDeviceCheck()
   const passed = !door.onsite && check !== null && devicesPassed(check)
   return (
-    <StageBox label="Transmissão">
+    <StageBox label={door.onsite ? 'Encontro presencial' : 'Transmissão'} compact={door.onsite}>
       <div className="flex max-w-lg flex-col items-center gap-2 md:gap-3">
         <h2 id="live-door-title" className="sz-display text-xl md:text-2xl">
           {door.title}
@@ -1419,7 +1429,7 @@ function DoorStage({ door }: { door: StageDoor & { onJoin(): void } }) {
 function StagePlaceholder({ model }: { model: StageModel }) {
   const recording = model.recordingState
   return (
-    <StageBox label="Transmissão">
+    <StageBox label={model.onsite ? 'Encontro presencial' : 'Transmissão'} compact={model.onsite}>
       <div className="space-y-3">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-white/15 font-extrabold text-2xl">
           {(model.teacherName ?? 'P').charAt(0).toUpperCase()}
@@ -1443,7 +1453,7 @@ function StagePlaceholder({ model }: { model: StageModel }) {
 /** Na sala presencial o lugar da transmissão vira o recado do encontro: a turma está junta. */
 function OnsiteStage({ model }: { model: StageModel }) {
   return (
-    <StageBox label="Encontro presencial">
+    <StageBox label="Encontro presencial" compact>
       <div className="space-y-3">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-white/15 font-extrabold text-2xl">
           {(model.teacherName ?? 'P').charAt(0).toUpperCase()}

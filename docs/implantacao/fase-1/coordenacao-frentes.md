@@ -3212,3 +3212,35 @@ purpose ou ativar canonical. Inventário real readonly confirmou47itens adultos 
 bindings, incluindo2rascunhos de aula; classificação operacional explícita é gate.
 Nada apagado, enviado, cobrado ou classificado por suposição. Staging executa61,
 AI bootstrap externo executa e01; nenhuma dessas observações aprova o código novo.
+
+
+### Coordenação — qualificação parcial1f e reserva presencial
+
+1f0585101c publicado atomicamente após incorporar os lotes presenciais recebidos.
+Interfaces47542492082 verdes; tipos/SQL/global continuam em curso. A coordenação
+encerrou47538900341 (base4a sem as correções de fixtures já reproduzidas), liberando
+o CI da composição corrigida; nenhum gate virou skip ou sucesso. FAM115 ainda ativo.
+Root reservou ajuste visual116 em lesson-sections, slot live e salas dos três apps:
+aviso presencial compacto, sem moldura/fixação/flutuação; régua adaptativa existente.
+Não disputa autorização/SQL/BFF115 das outras duas frentes. Provas locais verdes
+registradas em achados; sem aceite de oficina, carga ou tablet físico.
+
+
+### Coordenação — FAM115/116 congelados; gravação recebida e reservas117
+
+Root commit77545c2d23 contém UI documental/SID/epoch e presencial compacto; merge
+e4efb7c06b incorporou73c888fd30/ad9c8d4e09. ec004febbd contém37arquivos congelados
+115/Core/Members/BFF e borda/testeCI; fontes117 ficaram fora do commit. Root corrigiu
+também toast tardio confirmado na revisão cruzada, com RED3/3 e GREENwrapper1/1.
+113SQL/UI1f verdes; tipos e global1f falharam pelo null da fixture Pro, porta já
+corrigida em775. Não houve deploy posterior a61c nem corte de emissão privada.
+
+117: Comércio assume Members/live, autoridade atual/guarda, CAS da política vista,
+ordenação de comandos e snapshot imutável; Aprendizagem assume Core/policy helper,
+BFF/UI/eco/TTL e documento SID. Root assume fachada S2S Auth da enumeração existente,
+Coreleaf guarded-profile-discovery e Gateway. Essa enumeração só descobre IDs;
+manage_consents continua fonte canônica por perfil, nunca o pagador ou UUID inferido.
+Reutilizar own_parent_session e GuardianService; nenhum propósito Auth novo.
+FAM115 preserva V1, não30/90adultlesson. Coorte47sem binding e nova continuidade
+comercial continuam gates. Funnelstaging61 foi lido17:10UTC: venda desligada.
+Sem aulas, gravações, cobrança, mensagens ou provedores reais nesta revisão.

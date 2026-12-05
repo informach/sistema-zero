@@ -17,9 +17,10 @@ import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
 import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
+import { currentOwnedLessonCompatibilityHttp } from '../support/current-owned-lesson-compatibility-http'
 
-const USER = '11111111-1111-1111-1111-111111111111'
-const OUTRO = '22222222-2222-2222-2222-222222222222'
+const USER = '11111111-1111-4111-8111-111111111111'
+const OUTRO = '22222222-2222-4222-8222-222222222222'
 const REVISION = '12345678901234567890123456789012'
 const impressao = (letra: string) => `v1:${letra.repeat(64)}`
 /** Um projeto de verdade do Estúdio (tipo, modo e os três arquivos), como o navegador o envia. */
@@ -138,23 +139,42 @@ function setup(
     },
   ]
   env.learningRepository.structures.set(lessonId, { revision: randomUUID(), sections })
-  const request = (
+  const request = async (
     path: string,
     method = 'GET',
     body?: unknown,
     user = USER,
     headers: Record<string, string> = {},
-  ) =>
-    env.app.handle(
+  ) => {
+    if (draftAudience === 'adult') {
+      const current = await currentOwnedLessonCompatibilityHttp(
+        env,
+        path,
+        method,
+        body,
+        user,
+        headers,
+      )
+      if (current) return current
+    }
+    return env.app.handle(
       new Request(
         `http://localhost/members${path}${path.startsWith('/creations/') && draftAudience === 'adult' && !path.includes('audience=') ? `${path.includes('?') ? '&' : '?'}audience=adult` : ''}`,
         {
           method,
-          headers: { 'content-type': 'application/json', 'x-auth-user-id': user, ...headers },
+          headers: {
+            'content-type': 'application/json',
+            'x-auth-user-id': user,
+            ...(draftAudience === 'kids' && path.startsWith('/creations/')
+              ? { 'x-auth-account-id': user }
+              : {}),
+            ...headers,
+          },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         },
       ),
     )
+  }
   const avancar = (minutos: number) => {
     agora = new Date(agora.getTime() + minutos * 60_000)
     env.clockRef.now = agora
@@ -263,6 +283,17 @@ describe('o rascunho da fase guardado na conta', () => {
           `/creations/lesson-studio/${ctx.projeto}/upload?audience=kids`,
           'POST',
           body,
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await ctx.request(
+          `/creations/lesson-studio/${ctx.projeto}/upload?audience=kids`,
+          'POST',
+          body,
+          USER,
+          { 'x-auth-account-id': USER, 'x-auth-kids-context': 'student' },
         )
       ).status,
     ).toBe(404)
@@ -406,7 +437,8 @@ describe('o rascunho da fase guardado na conta', () => {
         itemUpdatedAt: '2026-10-10T12:00:00Z',
       },
     )
-    expect(response.status).toBe(404)
+    // Neither an adult choosing Kids nor a child choosing adult may select the removed writer.
+    expect(response.status).toBe(403)
   })
 
   test('quem não tem o curso, ou o tipo errado de rascunho, não guarda', async () => {

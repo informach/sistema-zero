@@ -11,21 +11,25 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
 - [Fonte editável](../../propostas/sistema-zero-familia-2026-12-03/index.html) e
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
-  e52a276a2, incluindo demonstrações adultas, conferência automática, níveis, compra avulsa, etapas/rodadas do Jogo de Treino e serviço central de IA etapa1.
-- Correções publicadas em staging até `61c448e45d8eaed45b75999d35e0cade13493e77`.
-  Inclui FAM-90 (Mural completo por páginas), isolamento das fixtures SQL/fiscal e
-  FAM-91 (caminhos oficiais do Jogo de Treino para o catálogo do Zappy).
-  Inclui FAM-92 (prova dos exemplos) e executor que reúne todas as falhas de grupos.
-  FAM-93 atualiza a prova independente dos seis runtimes e dos30pares de conflito.
-  CI global47505615964 e implantação concluídos em05/12; Auth, Members, Payments, Fiscal, Família, Kids e Admin no mesmo SHA, anteriores retirados.
-  Lotes937af931d/4866cdc75/8b4d81d6e e fixtures872bca5d3 incorporados; correções74fcd94bc/3214aa7d7 publicadas.
-  Correções94–104 publicadas em3a4b4f2cb/b28ac7b2b/cb142bc45. O job obrigatório ci
-  de47523291513 passou; deploy recusado pelo gate de IaC ao encontrar variáveis da IA
-  criada depois, sem aplicar as exclusões propostas. Não equivale a implantação.
-  FAM105–109 e lotes novos incorporados em b92e67ed6; sua qualificação ainda em curso.
-  AI e Auth/Gateway reais têm provas focais; etapa2 dos consumidores não foi recebida
-  nem ativada. Corte de emissão privada, template de retenção e prova do worker após
-  nova implantação continuam pendentes.
+  ad9c8d4e09, incluindo cursos parentais, salas presenciais e consentimentos de gravação.
+- Última composição publicada pela coordenação: `1f0585101c3a689e1f76f6de5a2d91094f922f69`.
+  SQL47542492129 (12serviços) e interfaces47542492082 verdes. Tipos47542492080:
+  4grupos passaram; interfaces falharam numa fixture Pro404 que devolve null. A porta
+  tipada já foi corrigida para representar a resposta negativa sem cast; ainda exige
+  nova qualificação. CI global47542492121 falhou por esse grupo, sem deploy.
+- Última composição inteiramente implantada/qualificada continua sendo
+  `61c448e45d8eaed45b75999d35e0cade13493e77` (CI47505615964). O job obrigatório ci
+  de47523291513 também passou, mas seu deploy foi recusado pelo gate IaC, corrigido
+  posteriormente sem aplicar as exclusões propostas. Commit publicado não é implantação.
+- Correções94–114 foram publicadas; FAM115 (autoridade atual dos rascunhos adultos)
+  e116 (espaço do tablet na oficina presencial) foram corrigidas no código;117
+  (consentimento/retenção das gravações) está em revisão e correção. Auth real3/18
+  e SQL4/16 qualificam115 separadamente; transporte e conjunto ainda sem aceite.
+  Há47itens adultos sem binding no inventário readonly: classificação é gate, não
+  importação automática. Escola/Jornada em outra worktree permanecem fora do aceite.
+- AI recebeu bootstrap externo no SHAe01; consumidores antigos continuam fora de
+  seu contador até o corte próprio. Corte de emissão privada das demonstrações,
+  template de retenção e prova do worker após nova implantação continuam pendentes.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -75,7 +79,7 @@ só são reabertos quando há regressão. Não se soma toda repetição de teste
 | D19 | Autoria, revisão e continuidade da equipe | 54–56 | Autoria e revisão conferidas no Admin; acordos de equipe/conteúdo fora do aceite de código |
 | D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Correções FAM-11/12/13/15/16/19/21/22/25 qualificadas; recorrência zero parcial |
 | D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/saída e recuperação corrigidos24/33–74; provedores e abertura mantêm gates próprios |
-| D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 corrigidas; início atômico e30/90 por fonte qualificados |
+| D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 e demos corrigidas;30/90 de cursos adultos novos ainda é gate, sem adaptação fictícia do V1 |
 | D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola sem aceite; trabalho local não publicado preservado |
 | D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Avulsos e filtros conferidos na revisão Admin; migração real ainda não executada |
 | D25 | Bolsas próprias preservadas como expansão, sem simular cobrança | 17, 70 | Bolsa independente preservada; não convertida em compra, débito ou bônus |

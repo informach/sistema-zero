@@ -87,6 +87,7 @@
     "./creations": "./src/creations/index.ts",
     "./creations/numbered-intent": "./src/creations/numbered-intent.ts",
     "./creations/lesson-creation-intent": "./src/creations/lesson-creation-intent.ts",
+    "./creations/current-owned-lesson": "./src/creations/current-owned-lesson.ts",
     "./creations/creation-history-key": "./src/creations/creation-history-key.ts",
     "./creations/creation-source-cut": "./src/creations/creation-source-cut.ts",
     "./creations/free-tool-access": "./src/creations/free-tool-access.ts",

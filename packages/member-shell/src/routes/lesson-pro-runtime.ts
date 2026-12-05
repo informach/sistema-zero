@@ -1,8 +1,9 @@
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type { Project } from '@sistemazero/studio'
 import { learnerIdentity } from '../lib/learner-identity'
-import type { SessionUser } from '../lib/types'
+import type { LessonDetailView, SessionUser } from '../lib/types'
 import type { MembersClient } from '../server/clients'
+import type { GatewayResponse } from '../server/gateway'
 import {
   InvalidJsonBodyError,
   RequestBodyTooLargeError,
@@ -33,7 +34,9 @@ interface BuildBody {
 
 export function createLessonProRuntimeBuild(deps: {
   audience: 'adult' | 'kids'
-  getLesson: MembersClient['getLesson']
+  getLesson: (
+    ...args: Parameters<MembersClient['getLesson']>
+  ) => Promise<GatewayResponse<LessonDetailView | null>>
   openLessonStudio: MembersClient['openLessonStudio']
   getSession: () => Promise<SessionUser | null>
 }) {

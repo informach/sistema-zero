@@ -367,6 +367,7 @@ export function LessonSections(props: {
    * vídeo da aula). Ausente: nada muda.
    */
   stage?: ReactNode
+  stageLayout?: 'video' | 'compact'
   /**
    * Partes conduzidas pela professora: a navegação vai só entre as ABERTAS (voltar pode, pular para
    * a frente não) e mudar `currentId` leva a tela junto, com o aviso "A turma está na parte N".
@@ -388,6 +389,7 @@ function LessonSectionsContent({
   completionAction,
   completionMessage,
   stage,
+  stageLayout = 'video',
   sectionControl = null,
 }: {
   lesson: LessonDetailView
@@ -406,6 +408,7 @@ function LessonSectionsContent({
   completionAction?: ReactNode
   completionMessage?: ReactNode
   stage?: ReactNode
+  stageLayout?: 'video' | 'compact'
   sectionControl?: LiveSectionControl | null
 }) {
   const player = useLessonPlayer()
@@ -671,6 +674,8 @@ function LessonSectionsContent({
   // devolução do foco. Sem player (prévia e ensaio do admin) nada flutua.
   // A sala ao vivo tem a TRANSMISSÃO no lugar do vídeo da parte: é ela que flutua (abaixo).
   const hasStage = stage !== undefined && stage !== null
+  const compactStage = stageLayout === 'compact'
+  const floatingStage = hasStage && !compactStage
   const floatMode: VideoFloatMode =
     player && anyExpanded && floatVideoId && !hasStage ? floatChoice : null
   // ⭐ A transmissão flutua sempre que uma atividade amplia (ela é ao vivo: não há "parada"); o
@@ -678,9 +683,9 @@ function LessonSectionsContent({
   // que não tem player.
   const [stageChoice, setStageChoice] = useState<VideoFloatMode>(null)
   useEffect(() => {
-    setStageChoice(hasStage && anyExpanded ? 'floating' : null)
-  }, [hasStage, anyExpanded])
-  const stageMode: VideoFloatMode = hasStage && anyExpanded ? stageChoice : null
+    setStageChoice(floatingStage && anyExpanded ? 'floating' : null)
+  }, [floatingStage, anyExpanded])
+  const stageMode: VideoFloatMode = floatingStage && anyExpanded ? stageChoice : null
   const setVideoPlaying = useCallback((blockId: string, playing: boolean) => {
     setPlayingVideoId((current) => (playing ? blockId : current === blockId ? null : current))
   }, [])
@@ -795,15 +800,17 @@ function LessonSectionsContent({
     blocks: ativos.map(paraSplit),
     // A ação da plataforma e o atalho da ferramenta moram no painel da ESQUERDA: uma parte
     // com eles tem conteúdo dos dois lados mesmo sem um bloco de texto. A transmissão também.
-    extraContent: Boolean(section.completion?.platformAction || section.externalTool || hasStage),
+    extraContent: Boolean(
+      section.completion?.platformAction || section.externalTool || floatingStage,
+    ),
   })
   // ⭐ Na sala ao vivo a coluna da esquerda é da TRANSMISSÃO, em todas as partes: uma parte sem
   // atividade leva o conteúdo dela para a direita, e a transmissão não muda de lugar nem de tamanho
   // quando a professora abre a parte seguinte (pedido dela: nada de pulo ao trocar de parte).
-  const semFerramenta = hasStage && partida.toolIds.length === 0
+  const semFerramenta = floatingStage && partida.toolIds.length === 0
   const contentIds = semFerramenta ? [] : partida.contentIds
   const toolIds = semFerramenta ? partida.contentIds : partida.toolIds
-  const podeDividir = hasStage ? toolIds.length > 0 : partida.podeDividir
+  const podeDividir = floatingStage ? toolIds.length > 0 : partida.podeDividir
   const { arrastavel, contentMinimum, toolMinimum } = resolveLessonSplit({
     contentWidth,
     handleWidth,
@@ -1507,14 +1514,17 @@ function LessonSectionsContent({
                       // sticky enquanto flutua: com z-index ela viraria um contexto de
                       // empilhamento e prenderia o flutuante embaixo da atividade ampliada.
                       className={cn(
-                        'sz-lesson-stage mx-auto w-full max-w-[max(18rem,calc((100dvh-24rem)*16/9))]',
-                        stageMode === null &&
+                        compactStage
+                          ? 'sz-lesson-stage mx-auto w-full'
+                          : 'sz-lesson-stage mx-auto w-full max-w-[max(18rem,calc((100dvh-24rem)*16/9))]',
+                        !compactStage &&
+                          stageMode === null &&
                           (arrastavel || contentWidth < 768) &&
                           'sticky top-[var(--sz-lesson-stage-top,0.5rem)] z-20',
                       )}
                     >
                       <LessonVideoFloatContext.Provider value={stageSlot}>
-                        <LessonVideoFrame>{stage}</LessonVideoFrame>
+                        {compactStage ? stage : <LessonVideoFrame>{stage}</LessonVideoFrame>}
                       </LessonVideoFloatContext.Provider>
                     </div>
                   ) : null}

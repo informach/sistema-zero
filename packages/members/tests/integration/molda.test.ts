@@ -14,8 +14,9 @@ import { MAX_MOLDA_LESSON_CHARS } from '../../src/domain/course/lesson-block'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
 import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
+import { currentOwnedLessonCompatibilityHttp } from '../support/current-owned-lesson-compatibility-http'
 
-const USER = '33333333-3333-3333-3333-333333333333'
+const USER = '33333333-3333-4333-8333-333333333333'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
 
 type App = ReturnType<typeof buildApp>['app']
@@ -47,6 +48,7 @@ function seedMoldaBlock(
     lessonId,
     kind: 'molda',
     sortOrder: 30,
+    contentRevision: randomUUID().replaceAll('-', ''),
     content: { ...BLOCO, ...content } as never,
   })
   return blockId
@@ -59,6 +61,7 @@ function seedPintaLikeStudioBlock(courses: InMemoryCourseRepository, lessonId: s
     lessonId,
     kind: 'studio',
     sortOrder: 20,
+    contentRevision: randomUUID().replaceAll('-', ''),
     content: {
       kind: 'studio',
       // A base do bloco é um projeto de verdade do Estúdio (tipo, modo e os três arquivos): a
@@ -118,12 +121,13 @@ const abrirAula = (app: App, slug: string, lessonId: string) =>
   )
 
 function cenario() {
-  const { app, courses, entitlements } = buildApp()
+  const environment = buildApp(),
+    { app, courses, entitlements } = environment
   const { slug, lessonIds } = seedSampleCourse(courses)
   grantLifetime(entitlements, { userId: USER, courseRef: slug })
   const [lessonId] = lessonIds
   if (!lessonId) throw new Error('fixture sem aula')
-  return { app, courses, slug, lessonId }
+  return { app, courses, slug, lessonId, environment }
 }
 
 describe('bloco Molda — entrega', () => {
@@ -297,30 +301,34 @@ describe('bloco Molda — entrega', () => {
 })
 
 describe('bloco Molda — rascunho guardado na conta (`lesson-molda`)', () => {
-  const reservar = (app: App, tool: string, blockId: string) =>
-    app.handle(
-      new Request(`http://localhost/members/creations/${tool}/${blockId}/upload?audience=adult`, {
-        method: 'POST',
-        headers: authHeaders,
-        body: JSON.stringify({
-          formatVersion: 2,
-          name: 'minha-nave',
-          kind: 'model',
-          bytes: 100,
-          itemUpdatedAt: '2026-10-10T12:00:00.000Z',
-        }),
-      }),
+  const reservar = async (env: ReturnType<typeof buildApp>, tool: string, blockId: string) => {
+    const response = await currentOwnedLessonCompatibilityHttp(
+      env,
+      `/creations/${tool}/${blockId}/upload?audience=adult`,
+      'POST',
+      {
+        formatVersion: 2,
+        name: 'minha-nave',
+        kind: 'model',
+        bytes: 100,
+        itemUpdatedAt: '2026-10-10T12:00:00.000Z',
+      },
+      USER,
+      {},
     )
+    if (!response) throw new Error('Private adult draft fixture unavailable.')
+    return response
+  }
 
   test('o bloco de Molda guarda rascunho como `lesson-molda`, e só ele', async () => {
-    const { app, courses, lessonId } = cenario()
+    const { environment, courses, lessonId } = cenario()
     const moldaId = seedMoldaBlock(courses, lessonId)
     const studioId = seedPintaLikeStudioBlock(courses, lessonId)
 
-    expect((await reservar(app, 'lesson-molda', moldaId)).status).toBe(200)
-    expect((await reservar(app, 'lesson-molda', studioId)).status).toBe(404)
-    expect((await reservar(app, 'lesson-pinta', moldaId)).status).toBe(404)
-    expect((await reservar(app, 'lesson-molda', 'nao-e-uuid')).status).toBe(400)
+    expect((await reservar(environment, 'lesson-molda', moldaId)).status).toBe(200)
+    expect((await reservar(environment, 'lesson-molda', studioId)).status).toBe(404)
+    expect((await reservar(environment, 'lesson-pinta', moldaId)).status).toBe(404)
+    expect((await reservar(environment, 'lesson-molda', 'nao-e-uuid')).status).toBe(400)
   })
 })
 

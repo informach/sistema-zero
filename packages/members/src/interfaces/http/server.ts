@@ -69,6 +69,7 @@ import {
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
+import { currentOwnedLessonRoutes } from './routes/current-owned-lesson.routes'
 import { editorialRoutes } from './routes/editorial.routes'
 import { familyAccessRoutes } from './routes/family-access.routes'
 import { familyProfileSourcesRoutes } from './routes/family-profile-sources.routes'
@@ -174,6 +175,7 @@ export interface HttpDeps {
   pensa: PensaRoutesDeps
   /** Equipe no Pensa (14/10/2026): equipe, funções, recursos e artes da equipe. */
   creations: CreationsRoutesDeps
+  currentOwnedLesson?: Parameters<typeof currentOwnedLessonRoutes>[0]
   /** Molda Cenários: a oficina de cenários 3D. */
   cenarios: CenariosRoutesDeps
   webhooks: WebhooksRoutesDeps
@@ -452,6 +454,7 @@ export function createServer(deps: HttpDeps) {
     }),
   )
   app.use(creationsRoutes(deps.creations))
+  if (deps.currentOwnedLesson) app.use(currentOwnedLessonRoutes(deps.currentOwnedLesson))
   app.use(pintaLessonDraftRoutes(deps.creations))
   app.use(pintaCausalRoutes(deps.creations))
   app.use(pintaPaletteWriteRoutes(deps.creations))

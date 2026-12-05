@@ -60,6 +60,19 @@ test('curso parental sela e retoma desenho completo no namespace adulto', async 
     storageKey: saved?.storageRef,
   })
 })
+test('legacy Pinta private actor kind cannot be replaced by the audience of its ticket', async () => {
+  const f = await fixture()
+  const response = await f.request(
+    '/internal' + f.path + '/lesson-seal-commit',
+    {
+      actor: { ...f.owner, subjectKind: 'adult_account' },
+      proof: f.proof,
+    },
+    { 'x-consumer-id': 'member-shell' },
+  )
+  expect(response.status).toBe(403)
+  expect((await f.creations.get(f.owner.userId, 'lesson-pinta', f.blockId))?.revision).toBe(0)
+})
 
 test('reserva real negocia leitor 8 apenas para a aula e commit privado publica chave selada', async () => {
   const f = await fixture()
