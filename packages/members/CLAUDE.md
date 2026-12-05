@@ -50,6 +50,28 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Matriz de qualificação por ferramenta e aparelho (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 5 e 6. Sem migration.
+- **Conferências de aparelho:** o editorial do curso ganha `tablet_estudio`, `tablet_pinta` e
+  `tablet_molda` (Core `DEVICE_QUALIFICATION_CHECKS`).
+  - Ficam FORA da lista obrigatória da publicação.
+  - Podem ser marcadas depois de publicado: `EditorialService.setCheck` passa
+    `{ allowPublished: true }` e o repositório não exige `stage <> 'publicado'` só para elas.
+- **A matriz:** `readLiveQualificationMatrix` (`live-qualification.reader.ts`) cruza as ferramentas
+  usadas pelas aulas PUBLICADAS do curso com essas conferências (Core
+  `live/qualification.ts`).
+- **Turma presencial (tablet primeiro):** `createCohort` recusa com 409 e a lista do que falta
+  (`liveOnsiteQualificationIssue`). Online não depende do tablet.
+- **Admin:** Publicação › conferências do curso › "Aparelhos para a oficina presencial".
+- ⚠️ Conferir em tablet físico continua sendo a evidência humana que a marca representa (não se
+  prova por código).
+- **Testes:**
+  - Core `live-qualification.test.ts`;
+  - `tests/unit/live-delivery-mode.test.ts`;
+  - `tests/unit/editorial-service.test.ts`;
+  - `tests/db/editorial.repository.test.ts` (Postgres real).
+
 ## Voz e chat da criança nas oficinas: chaves dos pais no servidor (Etapa 4, 05/12/2026)
 
 Decisão preservada 19.

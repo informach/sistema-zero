@@ -206,3 +206,15 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   - Core 5;
   - Família 15;
   - Postgres real 6.
+
+## Fase 1, item 14: matriz de qualificação (decisões preservadas 5 e 6)
+
+- **Conferências do curso:** Estúdio, Pinta e Molda testados no tablet, fora da lista da
+  publicação e marcáveis depois de publicado.
+- **Turma presencial:** só nasce com as ferramentas usadas qualificadas no tablet.
+- **Banco:** sem migration.
+- **Testes:**
+  - Core 2;
+  - members 6 + 12;
+  - Admin 7;
+  - Postgres real 7.

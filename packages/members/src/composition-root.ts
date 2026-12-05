@@ -238,6 +238,7 @@ import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/driz
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
 import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/drizzle/live-lesson-access.repository'
 import { DrizzleLiveMaterialsRepository } from './infrastructure/persistence/drizzle/live-materials.repository'
+import { readLiveQualificationMatrix } from './infrastructure/persistence/drizzle/live-qualification.reader'
 import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/drizzle/live-workspace.repository'
 import { DrizzleMasteryRepository } from './infrastructure/persistence/drizzle/mastery.repository'
 import { readMasteryJourneyFacts } from './infrastructure/persistence/drizzle/mastery-journey-facts'
@@ -926,6 +927,9 @@ export async function createApplication(env: Env): Promise<Application> {
       },
       onRewardsError(error) {
         logger.warn('live.rewards_failed', { error: serializeError(error) })
+      },
+      qualification: {
+        forCourse: (courseId) => readLiveQualificationMatrix(db, courseId),
       },
       parentControls: {
         liveControls: async (learnerId) => {

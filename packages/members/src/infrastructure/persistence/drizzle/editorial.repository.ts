@@ -283,6 +283,7 @@ export class DrizzleEditorialRepository implements EditorialRepository {
     key: string,
     value: { done: true; by: EditorialPerson; note: string | null } | { done: false },
     now: Date,
+    options: { allowPublished?: boolean } = {},
   ): Promise<EditorialItemView | null> {
     return this.db.transaction(async (tx) => {
       const [peek] = await tx.select().from(editorialItems).where(eq(editorialItems.id, id))
@@ -295,7 +296,11 @@ export class DrizzleEditorialRepository implements EditorialRepository {
       const [open] = await tx
         .select()
         .from(editorialItems)
-        .where(and(eq(editorialItems.id, id), ne(editorialItems.stage, 'publicado')))
+        .where(
+          options.allowPublished
+            ? eq(editorialItems.id, id)
+            : and(eq(editorialItems.id, id), ne(editorialItems.stage, 'publicado')),
+        )
         .for('update')
       if (!open || open.targetKind !== peek.targetKind || open.targetId !== peek.targetId)
         return null

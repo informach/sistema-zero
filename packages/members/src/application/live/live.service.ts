@@ -18,6 +18,7 @@ import {
   type LiveOccurrence,
   type LiveParticipation,
   type LivePublishedLessonParts,
+  type LiveQualificationMatrix,
   type LiveRecordingConsentDecision,
   type LiveRecordingPolicy,
   type LiveRecordingSourceView,
@@ -39,7 +40,9 @@ import {
   liveEducatorCan,
   liveEducatorScope,
   liveEducatorScopesIssue,
+  liveEnrollmentEvidence,
   liveOccupiedSeats,
+  liveOnsiteQualificationIssue,
   liveRecordingGate,
   liveRecordingPolicyIssue,
   liveRecordingPolicyOf,
@@ -112,6 +115,11 @@ export interface LiveServiceOptions {
   parentControls?: {
     liveControls(learnerId: string): Promise<{ voice: boolean; chat: boolean }>
   }
+  /**
+   * A matriz de qualificação da fonte (ferramenta × tablet; Etapa 4, decisão preservada 6). A turma
+   * presencial só nasce com as ferramentas usadas qualificadas no tablet. Ausente = sem conferência.
+   */
+  qualification?: { forCourse(courseId: string): Promise<LiveQualificationMatrix> }
   /**
    * Achievements and missions when a child is received in a `live` encounter. Best effort,
    * outside the transaction: a failure never undoes nor fails the teacher's command.
@@ -428,6 +436,13 @@ export class LiveService {
       throw new ValidationError('Escolha se a turma é online ao vivo ou presencial.')
     const capacityIssue = liveCapacityIssue(deliveryMode, input.capacity)
     if (capacityIssue) throw new ValidationError(capacityIssue)
+    // Presencial é tablet primeiro: as ferramentas do curso precisam estar qualificadas nele.
+    if (!liveDeliveryUsesMedia(deliveryMode) && this.options.qualification) {
+      const issue = liveOnsiteQualificationIssue(
+        await this.options.qualification.forCourse(course.id),
+      )
+      if (issue) throw new LiveConflictError(issue)
+    }
     const recordingPolicy = this.recordingPolicyInput(deliveryMode, input.recordingPolicy)
     const teacherIds = validTeachers(input.teacherIds)
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
@@ -1212,6 +1227,19 @@ export class LiveService {
         )
         .flatMap(summaries),
       enrollments: visible.flatMap((item) => item.enrollments.filter(own)),
+      // A família vê a evidência de cada vaga dela: encontros em que a criança esteve e partes
+      // conduzidas com ela na sala (a conclusão e o XP continuam únicos, por aula e curso).
+      ...(mode === 'parents'
+        ? {
+            evidence: visible.flatMap((item) =>
+              item.enrollments
+                .filter(own)
+                .flatMap((enrollment) =>
+                  liveEnrollmentEvidence(enrollment, item.sessions, item.occurrences),
+                ),
+            ),
+          }
+        : {}),
     } satisfies LiveCatalogView)
     window?.assertCurrent()
     return result
