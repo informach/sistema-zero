@@ -680,12 +680,13 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
       mark('roomReady')
       await expect(page.locator('iframe[data-player]')).toHaveCount(4)
       mark('frameCount')
-      for (const slot of [1, 2, 3, 4]) {
+      // Read independent mounted documents concurrently; all assertions finish before reset.
+      await Promise.all([1, 2, 3, 4].map(async (slot) => {
         await expect(
           page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
         ).toHaveAttribute('data-partida', 'pronta')
         expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
-      }
+      }))
       mark('fourFrameReads')
       expect(await facts(page)).toMatchObject({
         restarts: cycle,
