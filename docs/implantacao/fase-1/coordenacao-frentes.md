@@ -2874,3 +2874,14 @@ A próxima etapa da coordenação é enviar a composição e acompanhar CI+deplo
 fechada. Troca do Fiscal exige reconferir únicoLIVE/filas e remover o writer antigo na onda
 apósosgates, antesdo novo. Nenhuma parada/emissão/enviodemensagem foi feita naqualificação.
 Outrasfrentescontinuampublicando; coordenação incorpora novoslotesremotos sem pausar a frente.
+
+## 05/12 — conferência da composição b65552664
+
+O SQL passou nos onze grupos e as duas provas de interfaces passaram, incluindo a navegação
+até a 51ª dupla. A revisão visual das capturas de tablet não mostrou corte de controles.
+O CI completo recusou a composição por uma inferência de tipo no teste do cursor do Core:
+o literal `guardian_sessions` tinha sido ampliado para `string`. A coordenação anotou o
+objeto com o contrato `SharedLearningSessionCursor`, sem alterar produção nem reduzir
+asserções. A reprodução semântica passou de exit 2 para exit 0, e os dois testes mantêm
+onze asserções verdes. O CI anterior continua reprovado; a correção exige nova rodada.
+Não houve implantação, parada de serviço, cobrança ou abertura de venda nesta rodada.

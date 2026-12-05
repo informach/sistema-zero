@@ -1,11 +1,12 @@
 import { expect, test } from 'bun:test'
 import {
+  type SharedLearningSessionCursor,
   SharedLearningSessionCursorSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionPageQuerySchema,
 } from '../src/activity-attempts'
 
-const cursor = {
+const cursor: SharedLearningSessionCursor = {
   kind: 'guardian_sessions',
   profileId: '89000000-0000-4000-8000-000000000001',
   createdAt: '2026-12-05T12:00:00.123456Z',
