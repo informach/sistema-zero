@@ -16,7 +16,16 @@ export function createStudioOpenRouterRoutes(deps: {
   session: SessionModule
   cookieBase: string
   getCookies?: typeof cookies
+  /**
+   * Onde o OpenRouter devolve a pessoa e para onde ela volta (#32: a Conta do Família). Ausente =
+   * os caminhos antigos da área dos pais do Kids.
+   */
+  paths?: { callback: string; returnTo: string }
 }) {
+  const paths = deps.paths ?? {
+    callback: '/api/parents/openrouter/callback',
+    returnTo: '/pais/conta',
+  }
   const getCookies = deps.getCookies ?? cookies
   const cookieName = `${process.env.NODE_ENV === 'production' ? '__Host-' : ''}${deps.cookieBase}_openrouter`
   const cookieOptions = {
@@ -120,7 +129,7 @@ export function createStudioOpenRouterRoutes(deps: {
         const response = await deps.members.studioAiAccount(actor, {
           operation: 'start',
           binding: sessionBinding(binding, context.sessionId),
-          callbackUrl: `${base}/api/parents/openrouter/callback`,
+          callbackUrl: `${base}${paths.callback}`,
         })
         if (
           response.status !== 200 ||
@@ -162,7 +171,7 @@ export function createStudioOpenRouterRoutes(deps: {
           jar.set(cookieName, '', { ...cookieOptions, maxAge: 0 })
         }
         const response = NextResponse.redirect(
-          `${origin(req)}/pais/conta?openrouter=${connected ? 'connected' : 'failed'}`,
+          `${origin(req)}${paths.returnTo}?openrouter=${connected ? 'connected' : 'failed'}`,
           303,
         )
         response.headers.set('Cache-Control', 'no-store')

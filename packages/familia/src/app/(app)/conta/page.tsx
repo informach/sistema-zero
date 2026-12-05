@@ -9,6 +9,7 @@ import { AvatarSection } from '@/components/community/profile/avatar-section'
 import { ProfileNav } from '@/components/community/profile/profile-nav'
 import { PublicProfileSettings } from '@/components/community/public-profile-settings'
 import { PersonAvatar } from '@/components/community/user-menu'
+import { StudioOpenRouterCard } from '@/components/familia/account/studio-openrouter-card'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { getUserDisplayName } from '@/lib/user-display'
 import { getMeReadonly } from '@/server/auth'
@@ -145,6 +146,8 @@ export default async function ProfilePage() {
             }
           />
           {ambassadorView ? <AmbassadorSection initial={ambassadorView} /> : null}
+          {/* A conexão do Estúdio com o OpenRouter (veio da Conta dos pais do Kids, #32). */}
+          {isOwnAdultAccountSession(session) ? <StudioOpenRouterCard /> : null}
           <PasswordSection
             impersonating={Boolean(session?.act)}
             passwordSet={user.passwordSet !== false}

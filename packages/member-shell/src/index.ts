@@ -69,6 +69,8 @@ export interface ShellConfig {
    * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
    */
   parentCourseSales?: boolean
+  /** A conexão do Estúdio com o OpenRouter neste app (#32: o Família); ausente = a do Kids. */
+  studioOpenRouterPaths?: { callback: string; returnTo: string }
 }
 
 export type Shell = ReturnType<typeof createShell>
@@ -152,7 +154,12 @@ export function createShell(cfg: ShellConfig) {
     ...createStudioZappyRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderExecutorRoutes({ members, audience: cfg.audience }),
-    ...createStudioOpenRouterRoutes({ members, session, cookieBase: cfg.cookieBase }),
+    ...createStudioOpenRouterRoutes({
+      members,
+      session,
+      cookieBase: cfg.cookieBase,
+      ...(cfg.studioOpenRouterPaths ? { paths: cfg.studioOpenRouterPaths } : {}),
+    }),
     ...createStudioAiReconcileRoutes({ members }),
     ...createCertificateRoutes({ members, session }),
     ...createPensaRoutes({ members, session, audience: cfg.audience }),

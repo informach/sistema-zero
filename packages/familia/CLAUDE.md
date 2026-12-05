@@ -55,6 +55,15 @@ por assento, pelo BFF `/api/familia/live/[...path]` (já existente). Corrige tam
 da mudança do 1.6: o catálogo pedia `/api/parents/live/enrollments` (rota que só existia no Kids)
 e era montado com a pele do Kids.
 
+## Estúdio com o OpenRouter na Conta (proposta Família #32, 05/12/2026)
+
+O cartão da conexão do Estúdio com a conta OpenRouter da família veio da Conta dos pais do Kids
+(`components/familia/account/studio-openrouter-card.tsx`, em `/conta`, só a conta adulta própria).
+Rotas `api/familia/openrouter/{,connect,callback}` sobre `createStudioOpenRouterRoutes`; o shell do
+Família passa `studioOpenRouterPaths` (o OAuth volta em `/api/familia/openrouter/callback` e leva a
+`/conta?openrouter=connected|failed`). Testes: `tests/studio-openrouter-card.test.tsx` e o caso do
+Família em `member-shell/tests/studio-openrouter.test.ts`.
+
 ## Bolsas e recados vindos do Kids (proposta Família #32, 05/12/2026)
 
 - **Bolsas da família** em Conta › Compras (`components/familia/account/family-scholarships.tsx`,

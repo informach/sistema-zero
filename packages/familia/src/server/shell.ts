@@ -14,4 +14,6 @@ export const shell = createShell({
   serviceName: '@sistemazero/familia',
   // Os cursos para pais (produto do Kids) são vendidos aqui pela oferta de cada curso (#32).
   parentCourseSales: true,
+  // A conexão do Estúdio com o OpenRouter mora na Conta do Família (#32).
+  studioOpenRouterPaths: { callback: '/api/familia/openrouter/callback', returnTo: '/conta' },
 })
