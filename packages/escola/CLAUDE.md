@@ -6,6 +6,12 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## O chamado do tablet (lote K, 05/12/2026)
+
+`SchoolMessageView.kind` (`recado` ou `ajuda`) chega do serviço das escolas: `isHelpCall` lê o campo
+(só o recado do aluno) e o P8 mostra "Chamou a professora". O P1 mostra os chamados à parte
+(`teacherAttention().help`, pelo `helpCalls` da atenção), e a linha dos recados conta só o resto.
+
 ## A aula da professora (A4, 05/12/2026)
 
 Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A4.

@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## A tentativa da escola no tablet (05/12/2026, lote K)
+
+`SchoolStudentActivityService` (`application/school-access/school-student-activity.service.ts`) e a
+rota `POST /members/school-student/activities/:activityId/attempt` (só a sessão do crachá,
+`resolveSchoolStudent`): confirma quem recebeu no serviço das escolas
+(`school-recipient-http.gateway.ts`, HMAC do `members`), a revisão presa sem retirada que bloqueia, a
+primeira variante `home` e a vaga da Biblioteca Escolar da escola da sessão (a concessão vira a
+licença). O gravador é `startSchoolAttempt` (família e conta nulas, origem `institution_assignment`,
+a aberta volta como está). Sem a borda configurada, a rota responde 424. Testes:
+`tests/unit/school-student-activity.test.ts` e o caso K de `tests/db/school-access.test.ts`.
+
 ## A trilha da formação abre pela licença do professor (05/12/2026, lote A4)
 
 O curso específico do Escola (`origin: 'app_specific'`, `destination: 'escola'`, as trilhas da

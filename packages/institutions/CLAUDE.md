@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O tablet da escola (05/12/2026, lote K)
+
+- `assignment_messages.kind` (`recado` | `ajuda`, migration gerada `0024_k_recado_ajuda`): o
+  "Chamar a professora" do tablet é um recado do aluno marcado. CHECK: só o aluno chama. A `0023`
+  não deixa o espaço mudar a coluna. `studentHelp` (pela rota de recados do aluno com
+  `kind: 'ajuda'`) devolve o chamado aberto quando a professora ainda não leu (200).
+  `unreadActivities` conta os chamados (`helpCalls` na atenção do P1).
+- Rota interna nova `POST /institutions/internal/school-student/recipient` (só o consumidor
+  `members`, em `school-access.routes.ts`): `studentRecipient` confirma quem recebeu a atividade da
+  biblioteca (matrícula ativa, `recipientId`, revisão presa) antes de o Members gravar a tentativa
+  da escola. O perfil fora da matrícula é corrigido pelo Auth uma vez.
+
 ## As telas do professor no app Escola (05/12/2026, lote A3)
 
 - `GET …/school/my-classes` devolve a vista inteira de cada turma (`SchoolTeacherClassView` estende

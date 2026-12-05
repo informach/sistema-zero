@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
+
+Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
+- **`/escola/*` é o tablet da escola** (K1 a K7), fora do `(app)` e fora dos `protectedPrefixes`
+  do `proxy.ts`: as páginas conferem a sessão do crachá nos cookies próprios do tablet
+  (`server/school-tablet.ts`, sobre `shell.schoolTablet`) e voltam ao `/escola/entrar` sem ela.
+  O `/login/aluno` (entrega do aparelho da família) não mudou.
+- O menu do tablet sai de `navItemsForSession('school')` em `components/kids/nav.ts` (Início,
+  Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
+  `/api/escola/*` são atalhos de `shell.routes.school*`. Chamada do navegador ao BFF do tablet usa
+  `useSchoolApi` (prova `x-sz-session` da sessão do crachá), nunca o `sessionFetch` do Kids.
+- O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage) e o relógio
+  `school-tablet-watch.tsx` renova com atividade e sai sozinho com 10 minutos parado.
+- A câmera abre só em `/escola/entrar` (`Permissions-Policy` própria no `next.config.ts`; teste
+  `tests/escola-entrar-headers.test.ts`).
+- Em casa, item novo **Atividades** (`/atividades`, `desktopOnly`): Para fazer, Minhas bibliotecas e
+  Continuar. O "Da escola" e o "De casa" em casa esperam a frente Família.
+- Provas de navegador: `tests/escola-<tela>-browser.mjs` (fixture único
+  `tests/fixtures/school-tablet-browser.tsx`).
+
 ## Alcance estático dos módulos críticos (04/12/2026)
 
 `bun run test:reachability` usa `scripts/ci/report-test-reachability.ts` da raiz com o escopo

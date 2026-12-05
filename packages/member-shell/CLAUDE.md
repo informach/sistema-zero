@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O tablet da escola (05/12/2026, Sistema Zero Escola K)
+
+- `verifySchoolAccessToken` (`server/session.ts`) é a ÚNICA porta que aceita a claim `school` (o
+  crachá). `claimsToUser` continua recusando: a sessão do crachá não vira `SessionUser` em app
+  nenhum. Não abra a claim `school` em outro lugar.
+- `createSchoolTabletModule` (`server/school-tablet.ts`, exposto como `shell.schoolTablet`): os
+  cookies próprios `<base>_tablet`, `<base>_escola` e `<base>_escola_apelido`
+  (`lib/school-tablet.ts`) e as chamadas à borda com o Bearer do tablet (`bearerGatewayFetch` em
+  `server/gateway.ts`, sem refresh). `routes/school-tablet.ts` tem as rotas `school*` que só o Kids
+  reexporta (`/api/escola/*`); as mutações exigem `x-sz-session` igual à sessão do crachá.
+- O proxy pula a prova da sessão do Kids em `/api/escola/*`, e `kidsMayUseBff` deixa a área para os
+  handlers. Teste: `tests/school-tablet-bff.test.ts` e o caso novo de `tests/kids-proxy-entrada.test.ts`.
+
 ## A aula no app Escola (05/12/2026, Sistema Zero Escola A4)
 
 O Escola monta a aula com as mesmas peças que o Família (`LessonResume`, `LessonSections`,

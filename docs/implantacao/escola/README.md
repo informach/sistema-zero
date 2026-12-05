@@ -79,7 +79,8 @@ A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na
 Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
 foram geradas de novo depois delas, com `when` posterior.
 
-Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3) e 0021 a 0023 (E4).
+Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3), 0021 a 0023 (E4) e 0024
+(K).
 
 Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
 0261.
@@ -2491,3 +2492,133 @@ mesmas rotas de aula.
     `escola-sidebar` (4);
   - Biome nos arquivos mexidos. `typecheck`, `next build`, suítes inteiras e as provas de navegador
     (P1 e P4 mudaram os dados dos fixtures) ficam com o CI. Nenhum SQL novo.
+
+### K. Kids com escola: o tablet, o crachá e as telas do aluno (commit local)
+
+O aluno entra no tablet da escola com o crachá e faz as atividades da escola no Kids. As telas são
+as do canvas: K1 a K7. O Kids de casa ganha a parte Atividades (K7).
+
+- **Onde mora.** Tudo no `community-kids`, em `/escola/*`, fora do `(app)` e fora dos prefixos
+  protegidos do proxy. O `/login/aluno` (a entrega do aparelho da família, com `?perfil=`) não
+  mudou.
+  - `/escola/entrar` (K1), `/escola/sair` (K6) e, com a moldura do tablet, `/escola` (K2),
+    `/escola/atividades` (K7), `/escola/atividades/[id]` (K3), `/escola/aula/[lessonId]` (K3),
+    `/escola/recados` (K4) e `/escola/mural` (K5). Em casa, `/atividades` (K7).
+  - BFF em `/api/escola/*`: 13 atalhos de uma linha para `shell.routes.school*` do member-shell.
+- **A sessão do crachá no app (member-shell).**
+  - Cookies próprios do tablet, fora da sessão do Kids: `<base>_tablet` (o token do aparelho, um
+    ano), `<base>_escola` (o access token da claim `school`, sem refresh) e `<base>_escola_apelido`
+    (só para a tela, preso ao id da sessão). Todos HttpOnly e `__Host-` em produção.
+  - `verifySchoolAccessToken` (`server/session.ts`) é a única porta que aceita a claim `school`:
+    assinatura, prazo e forma (sem `act`, `pfl`, `inst` nem `app`). O `claimsToUser` continua
+    recusando a sessão do crachá; nenhuma outra rota nem página do app a enxerga.
+  - `server/school-tablet.ts` guarda e lê os cookies e chama a borda com o Bearer do tablet
+    (`bearerGatewayFetch`). `routes/school-tablet.ts` tem as rotas: preparar o tablet, o "É
+    você?", entrar, renovar, sair, a lista, abrir, os recados, o chamado, a tentativa da
+    biblioteca e a aula (ler, posição, concluir).
+  - As mutações exigem a prova da página (`x-sz-session` igual à sessão do crachá de agora): a
+    página esquecida do colega anterior não fala por quem entrou depois. O token do aparelho
+    nunca vai para o navegador.
+  - O proxy não aplica a prova da sessão do Kids em `/api/escola/*`, e o `kidsMayUseBff` deixa a
+    área para os handlers. O anti-CSRF de mesma origem continua.
+- **K1 Entrar com o crachá.** Sem o tablet preparado, um adulto da escola digita o código de 10
+  minutos do G11. Preparado, o aluno aponta o crachá para a câmera (QR pelo `BarcodeDetector` do
+  navegador) ou digita o código, e o tablet pergunta "É você?" com o apelido, a turma e a escola.
+  A câmera abre só nesta página (`Permissions-Policy` própria no `next.config.ts`). Erros em texto:
+  crachá errado, 10 tentativas por tablet, tablet desligado.
+- **K2 Início no tablet.** A moldura escura do Kids com o menu reduzido (`navItemsForSession('school')`
+  em `nav.ts`): Início, Atividades e Mural da escola; Recados e Sair no rodapé; o apelido e a turma
+  no pé. Sem Criar livre, Oficinas, Arquipélago, Comunidade, Meu espaço e Cursos. O cartão "Da
+  escola" no topo e o aviso de recado novo.
+- **K3 Atividade da escola.** A instrução de agora (abrir guarda a versão vista, depois que a tela
+  aparece), as partes da aula da Jornada e "Continuar a aula", ou a atividade da biblioteca com
+  "Começar a atividade".
+  - **"Chamar a professora".** Um recado do aluno marcado (`kind: 'ajuda'`) na conversa da própria
+    atividade, pela rota de recados que a sessão do crachá já alcançava. Migration gerada
+    `0024_k_recado_ajuda`: a coluna `assignment_messages.kind` (`recado` ou `ajuda`, padrão
+    `recado`) e o CHECK que deixa o chamado só para o aluno. A `0023` não deixa o espaço mudar a
+    coluna. Chamar de novo antes de a professora ler devolve o mesmo chamado (200). O P8 do app
+    Escola mostra "Chamou a professora" (`isHelpCall` lê o campo), e o P1 conta os chamados à parte
+    (`helpCalls`).
+  - **A aula no tablet** (`/escola/aula/[lessonId]`): o texto e o vídeo de cada parte, a posição do
+    vídeo guardada e "Travei nesta parte" (o chamado leva a parte). O que pede a conta fica "com a
+    professora". A aula com trava diz "Essa aula você termina com a professora" e não mostra o
+    "Concluir"; o 409 `SCHOOL_LESSON_GATED` vira o mesmo recado.
+  - **A tentativa da biblioteca sem conta.** Rota interna nova do serviço das escolas
+    `POST /institutions/internal/school-student/recipient` (só o HMAC do `members`): confirma a
+    matrícula ativa do perfil na escola da sessão, o `recipientId`, a atividade aberta e da
+    biblioteca e a revisão presa. No Members, `SchoolStudentActivityService` e a rota
+    `POST /members/school-student/activities/:activityId/attempt`: a revisão presa sem retirada que
+    bloqueia, a primeira variante `home`, a vaga da Biblioteca Escolar da escola da sessão (a
+    concessão vira a licença) e o gravador `startSchoolAttempt` (família e conta nulas, origem
+    `institution_assignment`, a aberta volta como está, a corrida cai no único parcial). Na borda,
+    `members-school-student-activity-attempt` (só a sessão do crachá, só `POST`) e
+    `institutions-internal-school-student-recipient`.
+- **K4 Recados.** Uma conversa por atividade da escola. Abrir marca os recados da professora; o
+  recado do aluno vai para a conversa. O chamado aparece como "Você chamou a professora".
+- **K5 Mural da escola.** Estado em texto ("O mural da escola ainda não abriu"), sem jogos e sem
+  "Publicar".
+- **K6 Sair.** A lista do que a criança fez nesta vez fica só na memória da página
+  (`lib/school-tablet-work.ts`): a gravação em andamento espera até 5 segundos, e o que não salvou
+  ou não foi mandado aparece antes de sair ("Voltar e terminar" ou "Sair mesmo assim"). Com tudo
+  salvo, encerra a sessão no Auth, mostra o que ficou guardado e devolve o tablet ao crachá com a
+  página carregada de novo.
+  - **Parado.** O relógio (`school-tablet-watch.tsx`) renova a sessão com atividade (no máximo a
+    cada 2 minutos), pergunta "Você ainda está aí?" aos 8 minutos e sai sozinho aos 10, encerrando
+    a sessão. A sessão encerrada no servidor também volta ao crachá.
+- **K7 Atividades.** A mesma tela (`activities-view.tsx`) no tablet e em casa.
+  - No tablet: o Para fazer com o "Da escola".
+  - Em casa (item novo "Atividades" no menu, fora da barra do celular): Para fazer, Minhas
+    bibliotecas e Continuar (as bibliotecas e as tentativas da família da P1-11) e o cartão "Cada
+    coisa no seu lugar".
+- **Provas locais** (um arquivo por vez; cada teste novo falhou sem a mudança):
+  - core: `institution-school-activities` (8, com o caso de importações que já estava vermelho);
+  - institutions: `school-student-routes` (7), `institution-school-activities.service` (21),
+    `activities-routes` (5), `institution-school-access.service` (12), `migrations-journal` (8) e
+    `tests/db/isolation.test.ts` num banco novo (64 de 64, com o caso K do chamado);
+  - members: `tests/unit/school-student-activity` (5), `school-e6` (17) e
+    `tests/db/school-access.test.ts` num banco novo (15 de 15, com a tentativa sem conta e a corrida);
+  - gateway: `school-licenses-routes` (9), `school-session` (7), `institutions-config` (42),
+    `kids-access-policy` (24) e `route-registry` (41);
+  - member-shell: `school-tablet-bff` (12), `kids-proxy-entrada` (10), `kids-bff-policy` (8) e
+    `kids-study-bff` (24);
+  - Kids: `school-nav` (4), `school-entry` (6), `school-exit` (7), `school-activity` (6),
+    `school-activities-sections` (6), `escola-entrar-headers` (1), `nav-back` (23), `nav-menu` (9),
+    `kids-nav-walls` (8) e os de copy;
+  - escola: `professor-rules` (16), `professor-telas-1` (14) e `professor-telas-2` (16);
+  - o fixture das telas (`tests/fixtures/school-tablet-browser.tsx`) empacotado com o `bun build`;
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as sete provas de
+  navegador (`packages/community-kids/tests/escola-<tela>-browser.mjs`, passo "Kids com escola no
+  tablet").
+- **Limites:**
+  - **"Chamar a professora" é um recado, não um pedido de ajuda.** O `HelpRequestService` recusa a
+    origem `institution_assignment` e `help_requests.account_id` exige conta. A fila de ajuda do P6
+    continua sem dado; o chamado aparece no P8 e na conta do P1.
+  - **A aula no tablet é de leitura.** Só o texto, o vídeo, a posição e a conclusão das aulas sem
+    trava (limite do E6). Quiz, Estúdio, Pinta, Molda, materiais e certificado ficam com a
+    professora. As partes não têm "Feito" e "Agora" no tablet (o Members não guarda o progresso por
+    parte do perfil sem conta), então o Início e a atividade não dizem "parte 3 de 5".
+  - **A atividade da biblioteca começa, mas não abre o player.** O player de atividades (projeto,
+    materiais, conferir) continua só na sessão de estudo da família. No tablet, "Começar" grava a
+    tentativa da escola (a professora vê "Começou" no P7), e o resto é com a professora. A variante
+    é a primeira `home` da revisão; sem ela, 409. A tentativa aberta por outro caminho (a da
+    família) dá 409.
+  - **Mural da escola contido.** O mural de instituição do Hub está contido desde 03/12 e a borda
+    fecha o Hub para o crachá. Reabrir é decisão da coordenação (dependência). Por isso o K3 diz "A
+    turma não vê este trabalho".
+  - **O que o tablet não mostra.** Cursos, Meu espaço e o avatar (a sessão do crachá não alcança).
+    O recado novo do Início não traz o trecho do recado: ler a conversa a marcaria como lida. Sem
+    "Falar em vez de escrever" nos recados (a voz não abre para o crachá).
+  - **Sem internet não há fila guardada.** A lista do "Sair" vive na memória da página. Sem
+    internet, o tablet avisa e não sai; o texto não mandado não fica guardado para depois. A dica do
+    canvas foi ajustada para o que é verdade.
+  - **A câmera** depende do `BarcodeDetector` do navegador (Chrome no Android). Sem ele (iPad), o
+    tablet diz em texto e o código digitado vale. A `Permissions-Policy` da câmera vale para o
+    primeiro documento; o tablet sempre abre o `/escola/entrar` como página nova.
+  - **"Pode fazer em casa".** O K3 mostra o aviso quando a professora deixou. A continuação em casa
+    (a leitura do "Da escola" pelo Kids de casa e o combinado da família) é da frente Família.
+  - **Dependências da frente Família no K7:** o "Da escola" em casa e o "De casa" (sugestão dos
+    responsáveis). Os dois não aparecem até a frente Família os criar. Em casa, o Para fazer fica
+    vazio, com a frase de quando algo aparece.
+  - Os números do menu do tablet vêm da lista lida no layout e só mudam na próxima página.

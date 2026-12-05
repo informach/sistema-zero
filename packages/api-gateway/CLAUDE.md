@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
+
+O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:
+`members-school-student-activity-attempt` (`POST /members/school-student/activities/:id/attempt`, em
+`school-licenses-routes.ts`). A rota interna `institutions-internal-school-student-recipient`
+(`POST /institutions/internal/school-student/recipient`) é só do HMAC do `members`. O "Chamar a
+professora" usa a rota de recados que o crachá já alcançava (`kind: 'ajuda'` no corpo). Teste: o
+caso K de `tests/unit/school-licenses-routes.test.ts`.
+
 ## As telas do professor do app Escola (05/12/2026, Sistema Zero Escola A3)
 
 Em `institutions-routes.ts`: `institutions-space-school-class-students` (GET do espaço) e as quatro
