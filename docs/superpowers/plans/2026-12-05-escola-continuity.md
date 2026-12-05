@@ -149,3 +149,13 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   e as 11 suítes PostgreSQL verdes. A prova nova de transferência de vaga e espaço real passou.
   Core, API Gateway e Família passaram em tipos; os demais consumidores ainda precisam dos
   ajustes da identidade institucional e não estão liberados para integração.
+- `6c23fc662`: rodada 47519634759 concluída. Contratos, navegador, regressões legadas e todas
+  as 11 suítes SQL verdes, incluindo a 0266 e o novo ciclo de manutenção institucional.
+  Tipos: Core, API Gateway e Família verdes; Auth, Members, Hub e member-shell vermelhos.
+  A origem e os arquivos novos estão qualificados isoladamente, mas ainda faltam consumidores
+  de fatos de aula, Jornada, galeria, conversas e publicação que aceitem a ausência real de
+  conta criadora. Não usar casts, conta do responsável ou ids fictícios para fechar esses erros.
+- Dependência de coordenação: perguntar à direção qual frente é responsável por ligar o
+  armazenamento canônico por perfil à aplicação. A pergunta foi enviada; resposta pendente.
+  S02 e o percurso de publicação S03 não podem ser aceitos com escritores apenas preparados.
+  Preservar a A2 e os outros lotes concorrentes, e manter os dois bloqueios até o aceite completo.

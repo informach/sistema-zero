@@ -95,6 +95,11 @@ export function subjectFinancialFactsMatch(
   return (
     matches &&
     !(
+      record.kind === 'learner_profile' &&
+      record.profile?.creatorAccountSnapshotId === null &&
+      origin.state === 'known'
+    ) &&
+    !(
       origin.state === 'known' &&
       (origin.kind === 'adult_self'
         ? record.kind !== 'adult_account' || origin.accountId !== record.accountId

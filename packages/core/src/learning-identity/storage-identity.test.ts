@@ -1,6 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { samePensaSubject } from '../pensa-execution/identity'
+import {
+  SubjectFinancialFactsResultSchema,
+  subjectFinancialFactsMatch,
+} from '../subject-financial-facts'
 import { InstitutionalLearnerStorageIdentitySchema } from './institutional-provenance'
 import { sameLearningStorageIdentity } from './storage-identity'
 
@@ -29,4 +33,38 @@ test('conta criadora nula não iguala matrículas distintas no mesmo perfil e ge
       ),
     ).toBe(false)
   }
+  const target = { identity, generationCreatedAt: birth },
+    result = SubjectFinancialFactsResultSchema.parse({
+      state: 'observed',
+      lifecycle: {
+        kind: 'learner_profile',
+        profileId: identity.profileId,
+        profile: {
+          profileId: identity.profileId,
+          creatorAccountSnapshotId: null,
+          provenance: identity.provenance,
+          status: 'active',
+          admissionState: 'pending',
+          detailsVersion: 1,
+          createdAt: birth,
+          custody: null,
+          registrationKind: 'unproven',
+        },
+      },
+      financialOrigin: { state: 'unqualified', reason: 'financial_source_unproven' },
+    })
+  expect(subjectFinancialFactsMatch(target, result)).toBe(true)
+  if (result.state !== 'observed') throw new Error('Expected the observed institutional fixture')
+  expect(
+    subjectFinancialFactsMatch(target, {
+      ...result,
+      financialOrigin: {
+        state: 'known',
+        kind: 'family_legacy',
+        accountId: randomUUID(),
+        familyId: randomUUID(),
+        familyState: 'active',
+      },
+    }),
+  ).toBe(false)
 })

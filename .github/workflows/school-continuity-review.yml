@@ -124,7 +124,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts tests/hub-access.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts tests/hub-access.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |
@@ -153,6 +153,12 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
         run: bun test tests/db/school-access.test.ts tests/unit/school-learning-scope.test.ts
+      - name: Regressão factual de finanças, Pensa e coorte
+        working-directory: packages/auth
+        env:
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+        run: bun test tests/db/pensa-participant-facts.test.ts tests/db/ranking-cohort-facts.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

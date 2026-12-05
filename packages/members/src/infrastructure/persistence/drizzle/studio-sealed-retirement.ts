@@ -65,7 +65,7 @@ export async function retireStudioRevision(
       creationProtocolObjectKey(selection, resolveCreationPartKey(locator, part)),
     ),
   )
-  const records: (typeof studioSealedObjects.$inferInsert)[] = []
+  const records: Parameters<typeof insertStudioObjects>[2] = []
   const eligibility = new Date(Math.max(notBefore.getTime(), Date.now()) + GRACE_MS)
   const entry = (objectKey: string) => ({
     ...owner,
