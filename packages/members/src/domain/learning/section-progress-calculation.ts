@@ -115,6 +115,11 @@ export interface CalculateSectionProgressInput {
   certificateIssued: boolean
   drafts: ReadonlyMap<string, CreationDraftState>
   freeOrder: boolean
+  /**
+   * Partes desta aula que a professora abriu num encontro ao vivo com a criança admitida na sala
+   * (instrução mediada, Etapa 4): o vídeo delas não exige segundos assistidos.
+   */
+  mediatedSectionIds?: ReadonlySet<string>
   settle?: SectionSettle
   now: Date
 }
@@ -207,6 +212,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         : criteria?.blockIds.filter((id) =>
             lesson.blocks.some((block) => block.id === id && block.kind === 'video'),
           ),
+      mediatedBlockIds: input.mediatedSectionIds?.has(section.id) ? section.blockIds : [],
       materialItems: criteria?.materialItems,
       materialBlockIds:
         (structure.legacyLayout && isLegacyMaterialLesson(lesson.blocks)) ||

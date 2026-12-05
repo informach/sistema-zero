@@ -50,6 +50,29 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Instrução mediada no encontro ao vivo (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 4.
+- **A regra:** a parte da aula que a professora abriu (`open-section`) num encontro `live`/`ended`,
+  com a criança ADMITIDA na sala (a marca depois de ela entrar), dispensa o VÍDEO daquela parte.
+  - O requisito aparece completo com "Explicação feita pela professora no encontro".
+  - Nunca inventa segundos assistidos.
+  - Quiz, construção, objetivos e certificado continuam exigidos.
+  - Presença sozinha não conclui nada.
+- **Leitura:** `readLiveMediatedSections` (`live-mediation-store.ts`), dentro da transação do leitor
+  de fatos (`learning-section-facts.reader.ts`), só em curso `live` ainda não concluído; vira
+  `facts.mediatedSectionIds`.
+- **Uso:**
+  - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
+  - `learningLessonRequirements` faz o mesmo no formato antigo;
+  - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
+- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
+  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
+  é só de curso ao vivo.
+- **Testes:**
+  - Core `lesson-requirements.test.ts`;
+  - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
+
 ## Ajuda no projeto com autoria registrada (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 13. Régua no Core (`live/workspace.ts`: `LiveAssistanceRecord`,

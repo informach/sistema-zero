@@ -60,6 +60,29 @@ describe('lesson completion requirements', () => {
     expect(requirements(false, false)[1]?.action).toBe('Encontre todos os personagens no jogo')
   })
 
+  test('instrução mediada no encontro substitui só o vídeo, nunca o jogo', () => {
+    const blocks = [
+      { id: 'video', kind: 'video', blockRevision: 'v1', content: { kind: 'video' } },
+      {
+        id: 'jogo',
+        kind: 'interactive',
+        blockRevision: 'g1',
+        content: { kind: 'interactive', required: true, activity: { type: 'project-play' } },
+      },
+    ]
+    const requirements = lessonCompletionRequirements({
+      completed: false,
+      blocks,
+      videoBlockIds: ['video'],
+      mediatedBlockIds: ['video', 'jogo'],
+    })
+    expect(requirements.map((item) => [item.blockId, item.complete])).toEqual([
+      ['video', true],
+      ['jogo', false],
+    ])
+    expect(requirements[0]?.action).toBe('Explicação feita pela professora no encontro')
+  })
+
   test('video and selected files must both be completed in the current revision', () => {
     const blocks = [
       { id: 'video', kind: 'video', blockRevision: 'v1', content: { kind: 'video' } },

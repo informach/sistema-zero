@@ -166,3 +166,15 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
 - **Testes:**
   - members 35;
   - Postgres real 7 + 8.
+
+## Fase 1, item 9: conclusão por instrução mediada (decisão preservada 4)
+
+- **A regra:** a parte aberta pela professora com a criança admitida na sala dispensa o vídeo
+  daquela parte, sem inventar segundos assistidos. Quiz, construção e objetivos seguem exigidos.
+- **Banco:** sem migration.
+- **Pendente:** curso gravado como fonte da turma. Precisa de uma marcação editorial "adequado para
+  oficina", que ainda não existe.
+- **Testes:**
+  - Core 10;
+  - members 129;
+  - Postgres real 1 + 300.
