@@ -150,14 +150,14 @@ class TurtleNativeReferences:
         _, image, items, _, _ = self._read(obj)
         return _Reference(self, obj, image, items)
 
-    def _resolve(self, reference):
+    def _resolve(self, reference, *, appearance=True):
         if type(reference) is not _Reference or reference.owner is not self:
             raise ValueError(_INVALID)
         obj = reference.object()
         if obj is None:
             raise ValueError(_STALE)
         data, image, items, position, orientation = self._read(obj)
-        if image is not reference.image() or items != reference.items:
+        if appearance and (image is not reference.image() or items != reference.items):
             raise ValueError(_STALE)
         return obj, data, items, position, orientation
 
@@ -175,7 +175,9 @@ class TurtleNativeReferences:
         engine's presentation contract. This component deliberately owns no scale fallback.
         Renderer adoption and eventual drawing must finish before callbacks are dispatched.
         """
-        _, data, _, _, _ = self._resolve(reference)
+        # An appearance epoch is not an actor generation. A new costume invalidates
+        # the old visual snapshot, but cannot stop confirmed poses of this same live object.
+        _, data, _, _, _ = self._resolve(reference, appearance=False)
         if (not _number(x, self._limit) or not _number(y, self._limit) or
                 not _number(qz, 1) or not _number(qw, 1)):
             raise ValueError(_POSE)
