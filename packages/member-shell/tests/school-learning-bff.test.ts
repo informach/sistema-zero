@@ -177,14 +177,8 @@ describe('C2: o player comum do tablet pelo BFF do crachá', () => {
         'GET',
         `/members/lessons/${AULA}/blocks/${BLOCO}/art-slots`,
       ],
-      // O modelo da professora no bloco do Pinta (revisão do C2): a leitura que semeia o desenho.
-      [
-        `lessons/${AULA}/blocks/${BLOCO}/pinta-model`,
-        'GET',
-        undefined,
-        'GET',
-        `/members/lessons/${AULA}/blocks/${BLOCO}/pinta-model`,
-      ],
+      // O modelo da professora no bloco do Pinta vai assinado (C2b): prova em
+      // `school-learning-c2b-bff`.
     ]
     for (const [path, method, body, upstream, target] of cases) {
       const res = await call(path, { method, body, session: SESSAO })

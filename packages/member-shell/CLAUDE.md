@@ -10,7 +10,8 @@
   confere o plano, deriva a origem com `schoolLessonObjectKey`, copia, assina e confirma. As leituras
   do Pinta (`pinta-submission`, `pinta-carryover`, `art-slots`) trocam a cópia entregue do perfil pelo
   desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
-  professora nunca traz entrega.
+  professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
+  bloco do Pinta semeado pelo modelo não abria no tablet).
 - `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
 - `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
   (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e

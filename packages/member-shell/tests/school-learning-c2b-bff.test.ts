@@ -81,6 +81,7 @@ function harness(
         copies.push([source, destination])
       },
       sign: async (key: string) => `https://ugc.test/${key}?assinado=1`,
+      signModel: async (key: string) => `https://privado.test/${key}?assinado=1`,
       open: async (key: string) => {
         const bytes = options.objects?.get(key)
         if (!bytes) return null
@@ -463,6 +464,35 @@ describe('C2b: a entrega do desenho do Pinta pelo transporte privado', () => {
       const h = harness({ edge: () => ({ status: 200, body }), objects })
       expect((await h.call(`lessons/${AULA}/blocks/${BLOCO}/${route}`)).status).toBe(502)
     }
+  })
+})
+
+describe('C2b: o modelo da professora no bloco do Pinta (achado do C2)', () => {
+  test('vai com o endereço assinado do modelo; modelo torto não sai', async () => {
+    const sha = 'e'.repeat(64)
+    const model = {
+      kind: 'pinta-lesson-model',
+      version: 1,
+      formatVersion: 8,
+      sha256: sha,
+      bytes: 512,
+      root: { id: 'modelo', name: 'Modelo da professora', kind: 'pixel-sprite' },
+      contentFingerprint: `v1:${'f'.repeat(64)}`,
+      storageRef: `r2priv:admin/pinta-lesson-models/${sha}.pinta-lesson.gz`,
+    }
+    const h = harness({ edge: () => ({ status: 200, body: { model } }) })
+    const response = await h.call(`lessons/${AULA}/blocks/${BLOCO}/pinta-model`)
+    expect([response.status, await response.json()]).toEqual([
+      200,
+      {
+        model,
+        downloadUrl: `https://privado.test/admin/pinta-lesson-models/${sha}.pinta-lesson.gz?assinado=1`,
+      },
+    ])
+    const torto = harness({
+      edge: () => ({ status: 200, body: { model: { ...model, sha256: 'x' } } }),
+    })
+    expect((await torto.call(`lessons/${AULA}/blocks/${BLOCO}/pinta-model`)).status).toBe(502)
   })
 })
 

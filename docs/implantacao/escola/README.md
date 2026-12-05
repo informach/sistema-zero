@@ -3216,6 +3216,9 @@ para a sessão do crachá com os mesmos gravadores e critérios").
   - A leitura do desenho entregue no tablet (`pinta-submission`, `pinta-carryover` e `art-slots`):
     o BFF confere que a cópia é do perfil do crachá, lê os bytes, confere o documento e devolve o
     desenho no lugar da referência. A página continua sem o perfil.
+  - **Achado do C2.** O modelo da professora (`pinta-model`) saía do BFF do crachá sem o endereço
+    assinado, e o player não abre o modelo sem ele: o bloco do Pinta semeado pelo modelo não abria
+    no tablet. Agora o BFF assina só o endereço derivado do hash do modelo, como a rota da conta.
 - **O que segue fechado, com recusa explícita.**
   - A galeria: ela escolhe trabalhos da galeria de casa (ferramenta livre), que o crachá não tem. O
     Members recusa (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e o BFF responde 403 sem sair dele. O tablet
@@ -3244,7 +3247,7 @@ para a sessão do crachá com os mesmos gravadores e critérios").
   - gateway: `school-licenses-routes` (11), `school-lesson-creations-routes` (6),
     `kids-access-policy` (24), `config` (64), `route-registry` (41), `school-session` (7) e
     `kids-access-consertos` (8);
-  - member-shell: `school-learning-c2b-bff` (10), `school-learning-bff` (6),
+  - member-shell: `school-learning-c2b-bff` (11), `school-learning-bff` (6),
     `session-fetch-lesson-api` (3), `studio-python-language` (8), `school-lesson-draft-transport`
     (13), `studio-publication-school-owner` (1), `studio-zappy-python` (13), `school-tablet-bff`
     (13) e `kids-bff-policy` (8);

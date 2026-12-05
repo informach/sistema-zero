@@ -6,6 +6,10 @@ import {
   PintaLessonDeliveryInputSchema,
   pintaLessonDeliveryForOwner,
 } from '@sistemazero/core/learning'
+import {
+  PintaLessonModelSchema,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import { LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
 import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
@@ -14,7 +18,13 @@ import {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { CallOpts, GatewayResponse } from './gateway'
-import { bufferFromStream, r2CopyObjectUgc, r2GetObjectUgc, r2PresignGetUgc } from './r2'
+import {
+  bufferFromStream,
+  r2CopyObjectUgc,
+  r2GetObjectUgc,
+  r2PresignGetPrivate,
+  r2PresignGetUgc,
+} from './r2'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from './read-json-body'
 import { schoolLessonActor, schoolLessonObjectKey } from './school-lesson-creation-files'
 import type { SchoolTabletClaims } from './session'
@@ -77,6 +87,8 @@ export interface SchoolPintaStorage {
   copy: typeof r2CopyObjectUgc
   sign: typeof r2PresignGetUgc
   open: typeof r2GetObjectUgc
+  /** O modelo da professora (bucket privado), pelo endereço derivado do hash do modelo. */
+  signModel: typeof r2PresignGetPrivate
 }
 
 /**
@@ -99,6 +111,7 @@ export function createSchoolPintaDelivery(deps: {
     copy: r2CopyObjectUgc,
     sign: r2PresignGetUgc,
     open: r2GetObjectUgc,
+    signModel: r2PresignGetPrivate,
   }
 
   async function deliver(
@@ -273,5 +286,23 @@ export function createSchoolPintaDelivery(deps: {
     return { asset: await readDelivered(record.asset, owner, signal) }
   }
 
-  return { deliver, inline }
+  /**
+   * C2b (achado do C2): o modelo da professora no bloco do Pinta. O player só abre o modelo com o
+   * endereço assinado (`downloadUrl`), como a rota da conta faz; sem ele o desenho não abria no
+   * tablet. Assina só o endereço derivado do hash do modelo que o Members autorizou.
+   */
+  async function model(body: unknown, signal: AbortSignal) {
+    const parsed = PintaLessonModelSchema.parse((body as { model?: unknown } | null)?.model)
+    const downloadUrl = await awaitWithSignal(
+      () =>
+        storage.signModel(pintaLessonModelKey(parsed.sha256), {
+          expiresInSeconds: 300,
+          responseCacheControl: 'private, no-store',
+        }),
+      signal,
+    )
+    return { model: parsed, downloadUrl }
+  }
+
+  return { deliver, inline, model }
 }

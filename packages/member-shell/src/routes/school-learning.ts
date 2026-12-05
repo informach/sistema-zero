@@ -385,6 +385,15 @@ export function createSchoolLearningRoutes({
         if (!view) return error(502, 'UPSTREAM_ERROR')
         return respond({ ...response, body: view }, route)
       }
+      // O modelo da professora vai com o endereço assinado (o player só abre assim).
+      if (route.pintaRead === 'model' && delivery && !hasPintaDelivery(response.body)) {
+        try {
+          const signal = AbortSignal.any([req.signal, AbortSignal.timeout(20_000)])
+          return respond({ ...response, body: await delivery.model(response.body, signal) }, route)
+        } catch {
+          return error(502, 'UPSTREAM_ERROR')
+        }
+      }
       if (
         route.pintaRead &&
         route.pintaRead !== 'model' &&
