@@ -803,6 +803,23 @@ jobs:
           (cd packages/pinta && bun test src/export/pythonPygameRegional.test.ts src/export/pythonSceneRuntime.test.ts src/export/regionImage.test.ts src/export/pythonRegional2dBackends.test.ts)
           (cd packages/studio && bun test src/runtime/python/pintaScenesModule.test.ts)
 
+      - name: Preparar fontes Ubuntu para os navegadores da adoção nativa
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar os três navegadores da apresentação nativa Turtle
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+      - name: Provar adoção nativa Turtle, captura e cliques nos três navegadores
+        timeout-minutes: 4
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js test --config playwright.python-native-turtle.config.ts
+      - name: Preservar falhas da apresentação nativa Turtle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-turtle-adoption-browser
+          include-hidden-files: true
+          path: .cache/multiplayer-native-turtle-host-browser
+
   studio-storage-macos:
     name: studio-storage-macos
     runs-on: macos-latest
