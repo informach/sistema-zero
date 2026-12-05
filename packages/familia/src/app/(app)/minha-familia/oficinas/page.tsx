@@ -16,7 +16,7 @@ export default async function ParentWorkshopsPage() {
         title="Oficinas ao vivo"
         text="Os encontros ao vivo dos seus filhos, quem participa de cada um e como deixar tudo pronto para o dia."
       />
-      <LiveCatalog mode="parent" prepareHref="/minha-familia/criancas" />
+      <LiveCatalog mode="parent" skin="adult" prepareHref="/minha-familia/criancas" />
     </ParentShell>
   )
 }

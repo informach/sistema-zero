@@ -1,6 +1,7 @@
 /** Acceptance regressions converted from the 2026-10-14 review reproductions. */
 import { afterAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { eq } from 'drizzle-orm'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
@@ -48,14 +49,20 @@ async function fixture(repository: LiveRepository = new InMemoryLiveRepository()
     capacity: 8,
     accessDays: 30,
     teacherIds: [teacher.id],
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
     schedule: [{ startsAt, endsAt }],
   })
   await live.updateCohort({ ...teacher, admin: true }, cohort.id, { status: 'open' })
-  await live.enroll(teacher, cohort.id, {
+  const enrollment = await live.enroll(teacher, cohort.id, {
     accountId: child.accountId,
     learnerId: child.id,
     learnerName: child.name,
   })
+  await live.decideRecordingConsent(
+    { id: child.accountId, accountId: child.accountId, name: 'Responsável', staff: false },
+    enrollment.id,
+    { granted: true, termsVersion: LIVE_RECORDING_TERMS_VERSION },
+  )
   await live.control(teacher, session!.id, 1, { kind: 'start' })
   return {
     repository,

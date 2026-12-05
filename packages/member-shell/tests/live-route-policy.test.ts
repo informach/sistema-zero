@@ -20,6 +20,11 @@ describe('live BFF allowlist', () => {
     expect(liveUpstreamPath('parent', 'GET', ['enrollments'])).toBe(
       '/members/parents/live/enrollments',
     )
+    expect(liveUpstreamPath('parent', 'POST', ['enrollments', id, 'recording-consent'])).toBe(
+      `/members/parents/live/enrollments/${id}/recording-consent`,
+    )
+    expect(liveUpstreamPath('parent', 'GET', ['enrollments', id, 'recording-consent'])).toBeNull()
+    expect(liveUpstreamPath('learner', 'POST', ['enrollments', id, 'recording-consent'])).toBeNull()
     expect(liveUpstreamPath('parent', 'POST', ['sessions', id, 'join'])).toBeNull()
     expect(liveUpstreamPath('admin', 'POST', ['programs'])).toBe('/members/admin/live/programs')
     expect(liveUpstreamPath('learner', 'POST', ['programs'])).toBeNull()

@@ -21,6 +21,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { liveDate, liveRequest } from '../../lib/live/client'
 import { devicesPassed } from '../../lib/live/device-check'
 import { isRescheduled, liveTimeline, reviewDeadlineLabel } from '../../lib/live/journey'
+import { PARENT_LIVE_ENROLLMENTS } from '../../lib/live/parent-endpoints'
 import {
   countdown,
   durationLabel,
@@ -36,6 +37,7 @@ import {
   useDeviceCheck,
 } from './live-journey'
 import { LiveParentReservations } from './live-parent-reservations'
+import { LiveRecordingConsents } from './live-recording-consent'
 
 /**
  * A pele dos cartões: a carta do Kids ou o cartão sóbrio da comunidade adulta, que não carrega as
@@ -125,7 +127,7 @@ function Catalog({
   const [error, setError] = useState<string | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
   const [reload, setReload] = useState(0)
-  const endpoint = mode === 'parent' ? '/api/parents/live/enrollments' : '/api/live/catalog'
+  const endpoint = mode === 'parent' ? PARENT_LIVE_ENROLLMENTS : '/api/live/catalog'
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry and profile assignment explicitly invalidate this catalog.
   useEffect(() => {
     const controller = new AbortController()
@@ -242,7 +244,18 @@ function Catalog({
         />
       ) : null}
       {parent ? (
-        <LiveParentReservations catalog={data} onAssigned={() => setReload((value) => value + 1)} />
+        <LiveParentReservations
+          catalog={data}
+          cardClassName={cardSkin}
+          onAssigned={() => setReload((value) => value + 1)}
+        />
+      ) : null}
+      {parent ? (
+        <LiveRecordingConsents
+          catalog={data}
+          cardClassName={cardSkin}
+          onDecided={() => setReload((value) => value + 1)}
+        />
       ) : null}
       {next && !parent ? (
         <NextHero

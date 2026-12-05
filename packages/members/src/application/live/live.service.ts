@@ -3,6 +3,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import {
   addCalendarDays,
   isLiveDeliveryMode,
+  LIVE_RECORDING_TERMS_VERSION,
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
@@ -13,6 +14,7 @@ import {
   type LiveJoinRequest,
   type LiveOccurrence,
   type LiveParticipation,
+  type LiveRecordingPolicy,
   type LiveRecordingSourceView,
   type LiveRecordingState,
   type LiveRecordingSummary,
@@ -24,7 +26,12 @@ import {
   liveCapacityIssue,
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
+  liveRecordingGate,
+  liveRecordingPolicyIssue,
+  liveRecordingPolicyOf,
+  liveRecordingRetainUntil,
   occurrenceIsOpen,
+  sameLiveRecordingPolicy,
   supervisionStatus,
 } from '@sistemazero/core/live'
 import {
@@ -125,16 +132,29 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0]?.slice(0, 50) ||
 /** A recording the child can watch: the platform file or the video already ready on Vimeo. */
 const watchable = (recording: LiveOccurrence['recording']) =>
   recording.storageKey !== null || recording.vimeo?.status === 'ready'
-const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string) =>
+/**
+ * Past the retention of the cohort's recording policy, the replay is gone for everyone (the
+ * file removal is a separate job). A recording without `retainUntil` predates the policy.
+ */
+const recordingExpired = (recording: LiveOccurrence['recording'], now: number) =>
+  typeof recording.retainUntil === 'string' && Date.parse(recording.retainUntil) <= now
+const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
   aggregate.occurrences.some(
     (item) =>
       item.sessionId === sessionId &&
       item.recording.published &&
       item.recording.state === 'ready' &&
-      watchable(item.recording),
+      watchable(item.recording) &&
+      !recordingExpired(item.recording, now),
   )
+/** A strict copy of the policy (never extra keys from a stored document). */
+const policyCopy = (policy: LiveRecordingPolicy): LiveRecordingPolicy => ({
+  purpose: policy.purpose,
+  retentionDays: policy.retentionDays,
+})
 const summary = (
   { plan, ...session }: LiveSession,
+  now: number,
   occurrence?: LiveOccurrence,
   aggregate?: LiveCohortAggregate,
   titles?: Map<string, string>,
@@ -145,12 +165,17 @@ const summary = (
   occurrenceStartsAt: occurrence?.startsAt ?? session.startsAt,
   occurrenceEndsAt: occurrence?.endsAt ?? session.endsAt,
   ...(occurrence ? { occurrenceState: occurrence.state } : {}),
-  ...(aggregate ? { recordingPublished: recordingPublished(aggregate, session.id) } : {}),
+  ...(aggregate ? { recordingPublished: recordingPublished(aggregate, session.id, now) } : {}),
 })
-const sessionSummaries = (aggregate: LiveCohortAggregate, titles?: Map<string, string>) =>
+const sessionSummaries = (
+  aggregate: LiveCohortAggregate,
+  now: number,
+  titles?: Map<string, string>,
+) =>
   aggregate.sessions.map((session) =>
     summary(
       session,
+      now,
       aggregate.occurrences.find((occurrence) => occurrence.id === session.occurrenceId),
       aggregate,
       titles,
@@ -306,6 +331,7 @@ export class LiveService {
       throw new ValidationError('Escolha se a turma é online ao vivo ou presencial.')
     const capacityIssue = liveCapacityIssue(deliveryMode, input.capacity)
     if (capacityIssue) throw new ValidationError(capacityIssue)
+    const recordingPolicy = this.recordingPolicyInput(deliveryMode, input.recordingPolicy)
     const teacherIds = validTeachers(input.teacherIds)
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
     if (input.schedule.length !== course.lessons.length)
@@ -319,6 +345,8 @@ export class LiveService {
       title: text(input.title, 160),
       timeZone: input.timeZone,
       deliveryMode,
+      // Off by default: only an online cohort with a policy chosen by the team records.
+      ...(recordingPolicy ? { recordingPolicy } : {}),
       capacity: input.capacity,
       accessDays: input.accessDays,
       teacherIds,
@@ -394,17 +422,36 @@ export class LiveService {
     }
   }
 
+  /** The recording policy of a cohort: off (null), or valid and only for an online cohort. */
+  private recordingPolicyInput(
+    deliveryMode: LiveCohort['deliveryMode'],
+    value: LiveRecordingPolicy | null | undefined,
+  ): LiveRecordingPolicy | null {
+    if (value === undefined || value === null) return null
+    if (!liveDeliveryUsesMedia(liveDeliveryModeOf({ deliveryMode })))
+      throw new ValidationError('Encontro presencial não tem gravação.')
+    const issue = liveRecordingPolicyIssue(value)
+    if (issue) throw new ValidationError(issue)
+    return policyCopy(value)
+  }
+
   /** Admin-only: status and the assigned teachers (with their display names). Audited. */
   async updateCohort(actor: LiveActor, id: string, patch: LiveUpdateCohort) {
     this.requireAdmin(actor)
     if (
       patch.status === undefined &&
       patch.teacherIds === undefined &&
-      patch.teacherNames === undefined
+      patch.teacherNames === undefined &&
+      patch.recordingPolicy === undefined
     )
       throw new ValidationError('Informe o que muda na turma.')
+    if (patch.recordingPolicy) {
+      const issue = liveRecordingPolicyIssue(patch.recordingPolicy)
+      if (issue) throw new ValidationError(issue)
+    }
     const teacherIds = patch.teacherIds === undefined ? undefined : validTeachers(patch.teacherIds)
     let removedTeachers = false
+    let recordingChanged = false
     let teachersAudited = false
     const result = await this.repository.transaction(id, (aggregate) => {
       const { cohort } = aggregate
@@ -433,6 +480,16 @@ export class LiveService {
           }
         }
       }
+      if (patch.recordingPolicy !== undefined) {
+        const next = this.recordingPolicyInput(cohort.deliveryMode, patch.recordingPolicy)
+        const current = cohort.recordingPolicy ?? null
+        if (next ? !sameLiveRecordingPolicy(current, next) : current !== null) {
+          // A new policy invalidates every family's decision (the consent names the policy).
+          cohort.recordingPolicy = next
+          recordingChanged = true
+          this.audit(aggregate, actor, 'cohort.recording-policy-changed', id)
+        }
+      }
       if (teacherIds || patch.teacherNames !== undefined) {
         // Names merge over the current ones and are pruned to the assigned teachers.
         const names =
@@ -450,7 +507,7 @@ export class LiveService {
         occurrences: aggregate.occurrences.map((o) => o.id),
       }
     })
-    if (removedTeachers)
+    if (removedTeachers || recordingChanged)
       for (const occurrenceId of result.occurrences)
         await this.options.onPermissionsChanged?.(occurrenceId)
     return result.cohort
@@ -569,6 +626,59 @@ export class LiveService {
     )
   }
 
+  /**
+   * The family's decision on recording, for ONE seat (proposta Família, decisão preservada 14):
+   * only the account that holds the seat decides (never the team on its behalf), on the CURRENT
+   * text and policy. Withdrawing is always possible; a live recording stops on the next sync.
+   */
+  async decideRecordingConsent(
+    actor: LiveActor,
+    enrollmentId: string,
+    input: { granted: boolean; termsVersion: string },
+  ) {
+    const found = await this.repository.findByEnrollment(enrollmentId)
+    const current = found?.enrollments.find((enrollment) => enrollment.id === enrollmentId)
+    if (!found || !current || actor.id !== actor.accountId || current.accountId !== actor.accountId)
+      throw new LiveNotFoundError()
+    if (input.termsVersion !== LIVE_RECORDING_TERMS_VERSION)
+      throw new LiveConflictError('O texto da autorização mudou. Leia de novo antes de decidir.')
+    const result = await this.repository.transaction(
+      found.cohort.id,
+      (aggregate) => {
+        const enrollment = aggregate.enrollments.find((item) => item.id === enrollmentId)
+        if (enrollment?.status !== 'active') throw new LiveNotFoundError()
+        const policy = liveRecordingPolicyOf(aggregate.cohort)
+        if (!policy) throw new LiveConflictError('Esta turma não grava os encontros.')
+        enrollment.recordingConsent = {
+          granted: input.granted,
+          termsVersion: LIVE_RECORDING_TERMS_VERSION,
+          policy: policyCopy(policy),
+          decidedAt: this.clock().toISOString(),
+          decidedBy: actor.id,
+        }
+        this.audit(
+          aggregate,
+          actor,
+          input.granted
+            ? 'enrollment.recording-consent-granted'
+            : 'enrollment.recording-consent-withdrawn',
+          enrollment.id,
+        )
+        return {
+          enrollment: structuredClone(enrollment),
+          live: aggregate.occurrences
+            .filter((item) => item.state === 'live')
+            .map((item) => item.id),
+        }
+      },
+      current.accountId,
+    )
+    if (!input.granted)
+      for (const occurrenceId of result.live)
+        await this.options.onPermissionsChanged?.(occurrenceId)
+    return result.enrollment
+  }
+
   async revoke(actor: LiveActor, enrollmentId: string) {
     this.requireStaff(actor)
     const found = await this.repository.findByEnrollment(enrollmentId)
@@ -685,7 +795,9 @@ export class LiveService {
           }
         : cohort
     }
-    const summaries = (aggregate: LiveCohortAggregate) => sessionSummaries(aggregate, titles)
+    const listedAt = this.clock().getTime()
+    const summaries = (aggregate: LiveCohortAggregate) =>
+      sessionSummaries(aggregate, listedAt, titles)
     if (mode === 'admin')
       return this.publicIdentities.catalog({
         nextCursor,
@@ -845,7 +957,7 @@ export class LiveService {
       participant?.admission !== 'removed'
     const usesMedia = liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort))
     return {
-      session: summary(session, occurrence, aggregate),
+      session: summary(session, now.getTime(), occurrence, aggregate),
       cohort: aggregate.cohort,
       lesson,
       access: {
@@ -859,7 +971,7 @@ export class LiveService {
           admitted &&
           occurrenceIsOpen(occurrence, now) &&
           supervision === 'present',
-        canWatchRecording: canOpen && recordingPublished(aggregate, session.id),
+        canWatchRecording: canOpen && recordingPublished(aggregate, session.id, now.getTime()),
         canEnterLobby: reception,
       },
       occurrence: canOpen || early ? occurrence : null,
@@ -870,7 +982,8 @@ export class LiveService {
                 item.sessionId === session.id &&
                 (item.recording.storageKey || item.recording.vimeo) &&
                 ['review', 'ready'].includes(item.recording.state) &&
-                (role === 'teacher' || item.recording.published),
+                (role === 'teacher' || item.recording.published) &&
+                !recordingExpired(item.recording, now.getTime()),
             )
             .sort((a, b) => validDate(b.startsAt) - validDate(a.startsAt))
             .map((item) => recordingSummary(item))
@@ -882,6 +995,10 @@ export class LiveService {
       // Onsite: no broadcast at all (the room never offers media).
       mediaReady: usesMedia && this.options.mediaReady === true,
       ...(presentCount === undefined ? {} : { presentCount }),
+      // Only the teacher sees why the encounter records or not (never who is missing).
+      ...(role === 'teacher'
+        ? { recordingGate: liveRecordingGate(aggregate.cohort, aggregate.enrollments) }
+        : {}),
     }
   }
 
@@ -1585,7 +1702,8 @@ export class LiveService {
           item.sessionId === sessionId &&
           (!occurrenceId || item.id === occurrenceId) &&
           item.recording.storageKey &&
-          (item.recording.published || context.role === 'teacher'),
+          (item.recording.published || context.role === 'teacher') &&
+          !recordingExpired(item.recording, this.clock().getTime()),
       )
       .sort((left, right) => validDate(right.startsAt) - validDate(left.startsAt))[0]
     const recording = occurrence?.recording
@@ -1635,6 +1753,10 @@ export class LiveService {
         throw new LiveConflictError('A gravação precisa de um arquivo confirmado para revisão.')
       recording.state = update.state
       if (update.storageKey !== undefined) recording.storageKey = update.storageKey
+      // The retention is fixed once, from the policy in force when the footage starts.
+      const policy = liveRecordingPolicyOf(aggregate.cohort)
+      if (policy && recording.retainUntil == null)
+        recording.retainUntil = liveRecordingRetainUntil(occurrence.endsAt, policy)
       recording.published = false
       recording.version =
         Math.max(
