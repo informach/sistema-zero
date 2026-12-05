@@ -122,5 +122,16 @@ export function familyOrderGatewayRoutes(
       maxBodyBytes: 1024,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    {
+      id: 'payments-subscription-recurring-amount-receipt',
+      methods: ['POST'],
+      pathPattern: '/payments/subscriptions/:id/recurring-amount/receipt',
+      service: 'payments',
+      auth: funnelOnly,
+      upstreamAuth: 'resign',
+      timeoutMs: 2000,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
   ]
 }

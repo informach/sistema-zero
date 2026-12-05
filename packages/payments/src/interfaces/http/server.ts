@@ -39,6 +39,7 @@ import type { ConsumerRepository } from '../../domain/ports/consumer-repository.
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
 import type { ReferralBonusFactsReader } from '../../domain/ports/referral-bonus-facts.port'
 import type { RecurringReviewAuthoritySource } from '../../domain/subscription/current-recurring-review-authority'
+import type { RecurringAmountLookupReader } from '../../domain/subscription/recurring-amount-lookup'
 import type { FamilyFundingFactsReader } from '../../domain/subscription-pause/family-funding-facts.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
@@ -61,6 +62,7 @@ import { myRoutes } from './routes/my.routes'
 import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
 import { recurringAmountRoutes } from './routes/recurring-amount.routes'
+import { recurringAmountLookupRoutes } from './routes/recurring-amount-lookup.routes'
 import { recurringAmountReviewRoutes } from './routes/recurring-amount-review.routes'
 import { referralBonusFactsRoutes } from './routes/referral-bonus-facts.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
@@ -80,6 +82,7 @@ export interface HttpDeps {
   /** Devolução parcial por componente (proposta Família). */
   partialRefunds?: PartialRefundService
   recurringAmounts?: RecurringAmountService
+  recurringAmountLookup?: RecurringAmountLookupReader
   /** Fila da equipe para a mensalidade da família em revisão. */
   recurringAmountReview?: RecurringAmountReviewService
   recurringReviewAuthority?: RecurringReviewAuthoritySource
@@ -310,6 +313,19 @@ export function createServer(deps: HttpDeps) {
             partialRefunds: deps.partialRefunds,
           })
         : new Elysia(),
+    )
+    .use(
+      recurringAmountLookupRoutes({
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        reader: deps.recurringAmountLookup,
+      }),
     )
     .use(
       deps.recurringAmounts

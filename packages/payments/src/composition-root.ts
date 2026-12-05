@@ -74,6 +74,7 @@ import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/dr
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
 import { DrizzleRecoveryResolutionRepository } from './infrastructure/persistence/drizzle/recovery-resolution.repository'
 import { DrizzleRecoveryReviewRepository } from './infrastructure/persistence/drizzle/recovery-review.repository'
+import { DrizzleRecurringAmountLookupReader } from './infrastructure/persistence/drizzle/recurring-amount-lookup.reader'
 import { DrizzleRecurringAmountReviewRepository } from './infrastructure/persistence/drizzle/recurring-amount-review.repository'
 import { DrizzleReviewedAdmissionRepository } from './infrastructure/persistence/drizzle/reviewed-admission.repository'
 import { DrizzleSubscriptionRepository } from './infrastructure/persistence/drizzle/subscription.repository'
@@ -569,6 +570,7 @@ export function createApplication(env: Env): Application {
       gateway,
       logger,
     ),
+    recurringAmountLookup: new DrizzleRecurringAmountLookupReader(db, subscriptions),
     recurringAmountReview: new RecurringAmountReviewService(
       new DrizzleRecurringAmountReviewRepository(db, subscriptions),
       gateway,

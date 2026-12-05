@@ -428,6 +428,51 @@ export const RecurringAmountReceiptSchema = z.strictObject({
 })
 export type RecurringAmountReceipt = z.infer<typeof RecurringAmountReceiptSchema>
 
+/** Private read only lookup: absence is never a cancellation/non-send receipt. */
+export const RecurringAmountLookupViewSchema = z
+  .strictObject({
+    request: z.strictObject({ subscriptionId: id, command: RecurringAmountCommandSchema }),
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+    result: z.discriminatedUnion('state', [
+      z.strictObject({ state: z.literal('missing') }),
+      z.strictObject({
+        state: z.literal('found'),
+        receipt: RecurringAmountReceiptSchema,
+        executionOutcome: z.enum(['EXECUTING', 'ACKNOWLEDGED', 'UNKNOWN', 'NOT_SENT']).nullable(),
+      }),
+    ]),
+  })
+  .superRefine((value, ctx) => {
+    const elapsed = Date.parse(value.validUntil) - Date.parse(value.checkedAt)
+    if (elapsed <= 0 || elapsed > 2000)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Original lookup window must be at most two seconds.',
+      })
+    if (value.result.state !== 'found') return
+    const { receipt, executionOutcome } = value.result
+    if (
+      receipt.subscriptionId !== value.request.subscriptionId ||
+      receipt.key !== value.request.command.key ||
+      receipt.amountCents !== value.request.command.amountCents
+    )
+      ctx.addIssue({ code: 'custom', message: 'Receipt does not match the requested command.' })
+    if (
+      (executionOutcome === 'EXECUTING' && receipt.state !== 'requested') ||
+      (executionOutcome === 'UNKNOWN' && receipt.state !== 'review') ||
+      (executionOutcome === 'ACKNOWLEDGED' && receipt.state === 'abandoned') ||
+      (executionOutcome === 'NOT_SENT' &&
+        receipt.state !== 'abandoned' &&
+        receipt.state !== 'review')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Receipt state is incompatible with the original execution.',
+      })
+  })
+export type RecurringAmountLookupView = z.infer<typeof RecurringAmountLookupViewSchema>
+
 const cents = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER)
 
 /**
