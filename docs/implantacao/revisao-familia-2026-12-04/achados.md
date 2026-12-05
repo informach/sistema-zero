@@ -1398,3 +1398,23 @@ rodam antes da mesma suíte pelo packageScript. Duas mutações locais foram det
 A descoberta anterior e atual retorna os mesmos1035arquivos/189processos. Biome5
 verde. Revisão independente estática confirmou preservação e ausência de aprovação
 indevida. A suíte pesada completa continua no GitHub; não foi executada localmente.
+
+
+## FAM-93 — prova de conflitos não incluía o sexto runtime
+
+O global47501422008 executou todos os189grupos Studio. O runner reuniu uma única
+falha: extensionsAdapter.test.ts comparava conflitos com cinco runtimes, enquanto
+a fonte central e os seis manifests já incluem Jogo de Treino. Nenhum problema
+funcional novo foi confirmado na regra de incompatibilidade.
+
+A fixture independente agora enumera os seis runtimes (sem derivar o oráculo da
+função sob teste), confere os conflitos simétricos exatos e exercita installExtension
+nos30pares ordenados. Todos devem recusar sem gravar no store. Nenhuma alteração
+no adapter ou nos manifests. RED local7/1/668; GREEN8/733; Biome1verde.
+
+Todos os outros grupos Studio, os serviços e os dezesseis jobs paralelos passaram
+nesse SHA47. A execução global, contudo, foi reprovada e não implantou. Nenhuma
+parada Fiscal ou mudança de produção foi realizada.
+
+Revisão independente estática confirmou o oráculo independente e os30pares reais,
+sem alteração produtiva nem relaxamento das assertions anteriores.

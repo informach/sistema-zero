@@ -3011,3 +3011,17 @@ exit1, erro de spawn continua throw. Quatro testes Node antes da suíte, duas mu
 pegas (2/4cada), Biome5 verde e revisão independente readonly sem achado. Nenhum
 gate, workflow ou timeout foi reduzido. Não houve suíte pesada local, parada Fiscal
 ou deploy. A coordenação assume os próximos ajustes e a implantação após CI verde.
+
+
+## 05/12 — FAM-93, último resultado da suíte Studio completa
+
+Global47501422008 percorreu todos189gruposStudio e reuniu somente src/state como
+reprovado. A única falha foi a fixture de conflitos que ainda enumerava cinco
+runtimes, sem Jogo de Treino. A fonte central e manifests já estavam corretos.
+Corrigida enumeração independente de seis e reforçados30pares bidirecionais de
+instalação recusada semwrite: RED7/1/668; GREEN8/733; Biome1verde. Nenhuma regra
+de produção alterada. Todos os outros gruposStudio, serviços e16jobs passaram.
+
+O Clássico10mil blocos47501422013 passou. O global47continua reprovado, deploy
+foi bloqueado e Fiscal antigo segue ligado. Coordenação assumiu publicar a prova
+corrigida, repetir os gates obrigatórios e implantar com a barreira financeira.

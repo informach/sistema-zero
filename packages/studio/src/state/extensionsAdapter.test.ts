@@ -47,11 +47,35 @@ describe('extensionsAdapter', () => {
   })
 
   it('mantém os conflitos de todos os runtimes de tela cheia simétricos', () => {
-    const ids = ['game-2d', 'game-2d-advanced', 'game-3d', 'game-3d-advanced', 'world-3d']
+    // Independent fixture: do not derive the expected matrix from fullscreenConflictsFor.
+    const ids = [
+      'game-2d',
+      'game-2d-advanced',
+      'game-3d',
+      'game-3d-advanced',
+      'world-3d',
+      'jogo-de-treino',
+    ]
     for (const id of ids) {
       const extension = findExtension(id)
       if (!extension) throw new Error(`extensão ${id} não encontrada`)
       expect(new Set(extension.conflictsWith)).toEqual(new Set(ids.filter((other) => other !== id)))
+      for (const other of ids.filter((candidate) => candidate !== id)) {
+        let installs = 0
+        const api = {
+          getState: () => ({
+            project: {
+              ...createEmptyProject('matrix', 'Projeto'),
+              installedExtensions: [{ id: other, version: '0.1.0', installedAt: 1 }],
+            },
+            installExtension: () => {
+              installs++
+            },
+          }),
+        } as unknown as ProjectStoreApi
+        expect(installExtension(extension, api)).toEqual({ ok: false, conflictId: other })
+        expect(installs).toBe(0)
+      }
     }
   })
 
