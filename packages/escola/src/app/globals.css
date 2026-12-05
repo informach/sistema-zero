@@ -1,0 +1,407 @@
+@import "tailwindcss";
+/* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*`. A cor NÃO se repete aqui: ela nasce
+   no registro de `packages/ui/src/tokens`, e o <html> fixa `data-sz-palette="blue"`. */
+@import "@sistemazero/ui/community-kids-theme.css";
+/* Os papéis de cada token da paleta no Escola (sob `data-sz-system="escola"` no <html>). */
+@import "@sistemazero/ui/system-escola.css";
+/* Componentes compartilhados (@sistemazero/ui): o scanner precisa ver as classes deles. */
+@source "../../../ui/src";
+
+/* Sem tema escuro: os `dark:` do `@sistemazero/ui` não seguem o sistema operacional. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-escola: var(--sz-escola-brand);
+  --color-escola-surface: var(--sz-escola-brand-surface);
+  --color-menu: var(--sz-escola-menu);
+  --color-menu-2: var(--sz-escola-menu-2);
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-baloo), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Os nomes semânticos que os componentes compartilhados leem, apontados para o Escola. */
+:root {
+  --background: var(--sz-escola-page);
+  --foreground: var(--sz-escola-ink);
+  --card: var(--sz-escola-card);
+  --card-foreground: var(--sz-escola-ink);
+  --primary: var(--sz-escola-action);
+  --primary-foreground: var(--sz-escola-on-action);
+  --muted: var(--sz-escola-page);
+  --muted-foreground: var(--sz-escola-ink-muted);
+  --border: var(--sz-escola-line);
+  --input: var(--sz-escola-field);
+  --ring: var(--sz-escola-action);
+  --destructive: var(--sz-escola-danger);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/*
+ * A casca do Escola, desenhada como as telas do canvas (`sz.css` da proposta): menu escuro de
+ * 272 px, área clara, cartões brancos de canto 24 px. Em `@layer components` para as utilitárias
+ * do Tailwind continuarem vencendo quando uma tela precisar.
+ */
+@layer components {
+  .escola-app {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 100dvh;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink);
+  }
+
+  .escola-skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 50;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--sz-escola-card);
+    color: var(--sz-escola-ink);
+    font-weight: 800;
+  }
+  .escola-skip:focus {
+    top: 16px;
+  }
+
+  .escola-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+  }
+  .escola-icon-sm {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Menu escuro */
+  .escola-side {
+    flex: 1 1 272px;
+    max-width: 100%;
+    background: var(--sz-escola-menu);
+    color: var(--sz-escola-menu-text);
+    padding: 28px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .escola-logo {
+    width: 224px;
+    margin: 4px 8px 6px;
+  }
+  .escola-unit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sz-escola-menu-2);
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: var(--sz-escola-menu-ink);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .escola-unit span,
+  .escola-me span {
+    display: block;
+    color: var(--sz-escola-menu-text);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .escola-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .escola-nav-cap {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sz-escola-menu-icon);
+    padding: 14px 14px 4px;
+  }
+  .escola-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--sz-escola-menu-text);
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 17px;
+    min-height: 44px;
+  }
+  .escola-nav-link:hover {
+    background: var(--sz-escola-menu-2);
+    color: var(--sz-escola-menu-ink);
+  }
+  .escola-nav-link[aria-current="page"] {
+    background: var(--sz-escola-menu-active);
+    color: var(--sz-escola-menu-on-active);
+    font-weight: 800;
+  }
+  .escola-nav-link:focus-visible,
+  .escola-logout:focus-visible,
+  .escola-btn:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .escola-me {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--sz-escola-menu-2);
+    border-radius: 16px;
+    padding: 12px 14px;
+    color: var(--sz-escola-menu-ink);
+    font-weight: 700;
+  }
+  .escola-me span {
+    font-size: 13px;
+  }
+  .escola-avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    background: var(--sz-escola-brand-surface);
+    color: var(--sz-escola-brand);
+  }
+  .escola-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--sz-escola-menu-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .escola-logout:hover {
+    background: var(--sz-escola-menu-2);
+    color: var(--sz-escola-menu-ink);
+  }
+  .escola-logout-error {
+    font-size: 13px;
+    color: var(--sz-escola-cta);
+    padding: 0 14px;
+  }
+
+  /* Área do conteúdo */
+  .escola-main {
+    flex: 999 1 720px;
+    min-width: 0;
+    padding: 40px 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .escola-head h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .escola-card {
+    background: var(--sz-escola-card);
+    border-radius: 24px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    box-shadow: 0 1px 0 var(--sz-escola-line);
+  }
+  .escola-sub {
+    color: var(--sz-escola-ink-muted);
+  }
+  .escola-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sz-escola-action);
+    color: var(--sz-escola-on-action);
+    font: inherit;
+    font-weight: 800;
+    box-shadow: 0 4px 0 var(--sz-escola-action-step);
+    cursor: pointer;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .escola-btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  /* Telas cheias, sem menu (entrar e sem acesso) */
+  .escola-full {
+    min-height: 100dvh;
+    padding: 36px 48px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .escola-full-logo {
+    width: 240px;
+  }
+  .escola-full-card {
+    width: 100%;
+    max-width: 520px;
+  }
+  .escola-full-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .escola-full-card .escola-logout-error {
+    color: var(--sz-escola-danger);
+    padding: 0;
+  }
+
+  /* Formulário de entrar */
+  .escola-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--sz-escola-page);
+  }
+  .escola-mode {
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sz-escola-ink-muted);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .escola-mode[aria-pressed="true"] {
+    background: var(--sz-escola-card);
+    color: var(--sz-escola-ink);
+    box-shadow: 0 2px 0 var(--sz-escola-card-step);
+  }
+  .escola-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .escola-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .escola-field label {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .escola-input {
+    height: 50px;
+    border: 1.5px solid var(--sz-escola-field);
+    border-radius: 14px;
+    background: var(--sz-escola-card);
+    padding: 0 16px;
+    font: inherit;
+    color: var(--sz-escola-ink);
+    width: 100%;
+    min-width: 0;
+  }
+  .escola-input:focus-visible,
+  .escola-mode:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-input[aria-invalid="true"] {
+    border-color: var(--sz-escola-danger);
+  }
+  .escola-field-error {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sz-escola-danger);
+  }
+  .escola-alert {
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 15px;
+    background: var(--sz-escola-page);
+  }
+  .escola-alert[data-tone="error"] {
+    background: var(--sz-escola-cta-surface);
+  }
+  .escola-alert[data-tone="ok"] {
+    background: var(--sz-escola-success-surface);
+  }
+  .escola-link {
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    font-weight: 800;
+    color: var(--sz-escola-action);
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  @media (max-width: 700px) {
+    .escola-main,
+    .escola-full {
+      padding: 24px 16px 40px;
+    }
+    .escola-head h1 {
+      font-size: 32px;
+    }
+    .escola-card {
+      padding: 20px 18px;
+    }
+  }
+}

@@ -14,7 +14,7 @@
  *   bun run dev:logs      <serviço> [--once]   acompanha o log de um serviço
  *
  * Serviços válidos: gateway, payments, auth, catalog, members, messaging, funnel, admin,
- * community, kids, fiscal
+ * community, kids, fiscal, escola
  */
 
 import { spawn, spawnSync } from 'node:child_process'
@@ -49,6 +49,9 @@ const SERVICES: ServiceDef[] = [
   { name: 'kids', dir: 'community-kids', script: 'dev:kids', port: 3008 },
   // Fiscal: emissão automática de NFS-e pós-garantia (em dev usa a Produção Restrita).
   { name: 'fiscal', dir: 'fiscal', script: 'dev:fiscal', port: 3009 },
+  // App Escola (Next.js, A1 do Sistema Zero Escola): gestão e professor. BFF do member-shell como o
+  // community; as telas leem o serviço das escolas (`dev:institutions`, 3016) pelo gateway.
+  { name: 'escola', dir: 'escola', script: 'dev:escola', port: 3018 },
 ]
 
 type StateRecord = { pid: number; startedAt: string; port: number; logFile: string }
