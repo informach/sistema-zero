@@ -22,7 +22,16 @@ export class LearnerLessonViewService {
     },
   ) {}
 
-  async read(input: LearningStorageContext, lessonInput: LessonWithContent) {
+  /**
+   * `sequenceByAssignment`: revisão do C2. Só a execução do crachá liga, depois que o serviço das
+   * escolas confirmou a atividade da professora para esta aula (`LearningExecutionService`); a
+   * trava de sequência não é aplicada de novo aqui. Todo o resto da leitura continua igual.
+   */
+  async read(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    options: { sequenceByAssignment?: boolean } = {},
+  ) {
     const current = captureLearningStorageWindow(input, this.deps.clock),
       context = current.context,
       lesson = structuredClone(lessonInput)
@@ -33,12 +42,13 @@ export class LearnerLessonViewService {
     if (!lesson.isPublished || !orderedPublishedLessonIds.includes(lesson.id))
       throw new LessonNotFoundError()
     const { course } = courseState
-    assertLessonUnlockedFromState(
-      course,
-      lesson.id,
-      { completedLessonIds: courseState.completedLessonIds, orderedPublishedLessonIds },
-      false,
-    )
+    if (options.sequenceByAssignment !== true)
+      assertLessonUnlockedFromState(
+        course,
+        lesson.id,
+        { completedLessonIds: courseState.completedLessonIds, orderedPublishedLessonIds },
+        false,
+      )
     const { facts, sectionProgress } = await this.deps.sections.inspect(context, lesson)
     if (facts.publication.courseId !== course.id || facts.publication.modality !== course.modality)
       throw new LearningConflictError()

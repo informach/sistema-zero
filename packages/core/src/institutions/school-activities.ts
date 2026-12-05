@@ -916,6 +916,42 @@ export function parseSchoolStudentRecipient(raw: unknown): SchoolStudentRecipien
   }
 }
 
+// ── Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência ────────────
+
+/**
+ * `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor HMAC `members`):
+ * antes de manter a trava de sequência da aula no tablet, o Members pergunta se o perfil da sessão
+ * do crachá recebeu, numa matrícula ativa desta escola, uma atividade aberta da Jornada para esta
+ * aula. Os três ids vêm das claims do crachá que o BFF conferiu e da aula pedida.
+ */
+export interface SchoolStudentLessonAssignmentRequest {
+  institutionId: string
+  profileId: string
+  lessonId: string
+}
+
+/**
+ * A resposta: só se recebeu e o id da atividade (`null` quando não). Nada da turma, da professora
+ * nem dos colegas.
+ */
+export type SchoolStudentLessonAssignmentView =
+  | { assigned: true; assignmentId: string }
+  | { assigned: false; assignmentId: null }
+
+/** Lê a resposta do serviço das escolas (o fio). Fora da forma exata, `null` (nunca libera). */
+export function parseSchoolStudentLessonAssignment(
+  raw: unknown,
+): SchoolStudentLessonAssignmentView | null {
+  if (!isRecord(raw)) return null
+  const keys = Object.keys(raw)
+  if (keys.length !== 2 || !keys.includes('assigned') || !keys.includes('assignmentId')) return null
+  if (raw.assigned === true && isUuid(raw.assignmentId))
+    return { assigned: true, assignmentId: raw.assignmentId.toLowerCase() }
+  if (raw.assigned === false && raw.assignmentId === null)
+    return { assigned: false, assignmentId: null }
+  return null
+}
+
 /**
  * `POST /members/school-student/activities/:activityId/attempt` (a sessão do crachá): a tentativa
  * da escola na atividade da biblioteca, sem conta nem família. Repetir devolve a aberta.

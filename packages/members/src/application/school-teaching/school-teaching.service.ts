@@ -10,7 +10,6 @@ import {
   type SchoolLibraryActivityView,
   type SchoolLibraryView,
 } from '@sistemazero/core/institutions'
-import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type { Course, Lesson, ModuleWithLessons } from '../../domain/course/course'
 import { isCourseAccessible } from '../../domain/course/course'
 import {
@@ -20,7 +19,7 @@ import {
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { SchoolTeachingReader } from '../../domain/ports/school-teaching-reader.port'
-import { schoolTabletCompletion } from '../../domain/school-access/school-lesson'
+import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { LessonCurriculumRefsService } from '../lesson-curriculum/lesson-curriculum-refs.service'
 
@@ -178,10 +177,7 @@ export class SchoolTeachingService {
       if (!journeyCourse(course)) continue
       const position = orderedLessons(outlines.get(course.id)).findIndex((l) => l.id === lesson.id)
       if (position < 0) continue
-      const structure = playbackLessonStructure(
-        lesson,
-        await this.deps.content.getStructure(lesson.id),
-      )
+      const stored = await this.deps.content.getStructure(lesson.id)
       cards.push({
         lessonId: lesson.id,
         courseId: course.id,
@@ -192,7 +188,7 @@ export class SchoolTeachingService {
         minutes: lesson.estimatedMinutes,
         refs: (refsOf.get(lesson.id) ?? []).map((ref) => ({ code: ref.code, text: ref.text })),
         completedAt: completions.get(lesson.id)?.toISOString() ?? null,
-        tabletCompletion: schoolTabletCompletion(lesson, structure.sections),
+        tabletCompletion: schoolLessonTabletCompletion(lesson, stored),
       })
     }
     return { lessons: cards }

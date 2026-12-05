@@ -1,4 +1,3 @@
-import { schoolTabletCompletion } from '@sistemazero/core/institutions'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import { SchoolActivityView } from '@/components/escola/school-activity-view'
@@ -9,8 +8,10 @@ export const dynamic = 'force-dynamic'
 /**
  * Lote K (K3): a atividade da escola. A vista vem da lista do aluno (a instrução de agora); abrir
  * (guardar a versão vista) acontece na tela, depois que ela aparece. C2: na aula da Jornada, as
- * partes vêm da mesma leitura do player comum (o curso pelo id da atividade e a aula), e o aviso de
- * que a aula não conclui no tablet segue a régua do core (`schoolTabletCompletion`).
+ * partes vêm da mesma leitura do player comum (o curso pelo id da atividade e a aula). Revisão do
+ * C2: o aviso de que a aula não conclui no tablet vem só do `tabletCompletion` do Members (a régua
+ * `schoolTabletCompletion` sobre a estrutura guardada, a mesma do cartão da professora); sem o
+ * campo, o tablet não promete concluir. A aula trancada pela sequência tem o texto próprio.
  */
 export default async function SchoolActivityPage({ params }: { params: Promise<{ id: string }> }) {
   const id = z
@@ -36,11 +37,12 @@ export default async function SchoolActivityPage({ params }: { params: Promise<{
                 : [{ id: lesson.id, title: lesson.title }]
               ).map((part) => ({ id: part.id, title: part.title })),
               completed: lesson.completed,
-              completionAvailable: schoolTabletCompletion(lesson.blocks, lesson.sections ?? []),
+              completionAvailable: lesson.tabletCompletion === true,
             }
           : null
       }
-      lessonFailed={!lesson}
+      lessonFailed={!lesson && read.state !== 'locked'}
+      lessonLocked={read.state === 'locked'}
     />
   )
 }

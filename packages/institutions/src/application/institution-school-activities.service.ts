@@ -51,6 +51,7 @@ import {
   type SchoolMessageView,
   type SchoolStaffRole,
   type SchoolStudentActivityView,
+  type SchoolStudentLessonAssignmentView,
   type SchoolStudentRecipientView,
   type SchoolTeacherAttentionItemView,
   type SchoolTeacherAttentionView,
@@ -1619,6 +1620,32 @@ export class InstitutionSchoolActivitiesService {
         libraryActivityId: activity.content.id,
         revisionId: student.contentRevisionId,
       }
+    })
+  }
+
+  /**
+   * Revisão do C2: o Members pergunta, antes de manter a trava de sequência da aula no tablet, se o
+   * perfil da sessão do crachá recebeu, numa matrícula ATIVA desta escola, uma atividade aberta da
+   * Jornada para esta aula. A resposta é só sim (com o id da atividade) ou não. Sem matrícula ativa
+   * do perfil, 404 (a rota corrige o perfil pelo Auth uma vez e responde que não).
+   */
+  async studentLessonAssignment(input: unknown): Promise<SchoolStudentLessonAssignmentView> {
+    const body = bodyOf(input)
+    const institutionId = readUuid(body.institutionId, MSG.invalid)
+    const profileId = readUuid(body.profileId, MSG.invalid)
+    const lessonId = readUuid(body.lessonId, MSG.invalid)
+    return this.asStudent(institutionId, async (tx) => {
+      const enrollments = (await tx.enrollmentsOfProfile(profileId)).filter(
+        (e) => e.status === 'ativa',
+      )
+      if (!enrollments.length) throw new SchoolNotFoundError(MSG.studentEnrollment)
+      const assignmentId = await tx.receivedLessonActivity(
+        enrollments.map((e) => e.enrollmentId),
+        lessonId,
+      )
+      return assignmentId
+        ? { assigned: true, assignmentId }
+        : { assigned: false, assignmentId: null }
     })
   }
 

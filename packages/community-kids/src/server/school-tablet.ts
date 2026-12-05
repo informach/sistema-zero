@@ -36,6 +36,10 @@ export const readSchoolActivities = cache(async (): Promise<SchoolStudentActivit
  * C2: o curso e a aula da Jornada para o player comum do tablet, pelos caminhos nativos que a borda
  * abre ao crachá (a vaga da escola decide no Members). O curso vem pelo id da atividade da escola, e
  * a aula pelo slug que o Members devolveu. Ler nunca admite o perfil nem grava nada.
+ *
+ * Revisão do C2: `locked` é a trava de sequência (423). O Members só a tira quando o serviço das
+ * escolas confirma que a professora mandou esta aula ao aluno; a tela diz que a aula abre depois
+ * das anteriores, nunca "tente de novo".
  */
 export const readSchoolPlayer = cache(
   async (
@@ -43,14 +47,16 @@ export const readSchoolPlayer = cache(
     lessonId: string,
   ): Promise<
     | { state: 'ready'; course: CourseDetailView; lesson: LessonDetailView }
-    | { state: 'refused' | 'missing' | 'unavailable' }
+    | { state: 'refused' | 'missing' | 'locked' | 'unavailable' }
   > => {
     const verdict = (status: number) =>
       status === 404
         ? ({ state: 'missing' } as const)
         : status === 403
           ? ({ state: 'refused' } as const)
-          : ({ state: 'unavailable' } as const)
+          : status === 423
+            ? ({ state: 'locked' } as const)
+            : ({ state: 'unavailable' } as const)
     const course = await tablet.gatewayFetch<CourseDetailView>(
       `/members/courses/${courseId}`,
       {},

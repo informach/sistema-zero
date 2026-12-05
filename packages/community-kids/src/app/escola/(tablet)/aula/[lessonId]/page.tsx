@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import { SchoolLessonPlayer } from '@/components/escola/school-lesson-player'
+import { SCHOOL_LESSON_LOCKED_TEXT } from '@/lib/school-tablet'
 import { readSchoolActivities, readSchoolPlayer, readSchoolSession } from '@/server/school-tablet'
 
 export const dynamic = 'force-dynamic'
@@ -11,7 +12,8 @@ const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 s
 /**
  * C2 (Sistema Zero Escola): a aula da Jornada no tablet com o player comum, pela vaga da escola da
  * sessão do crachá. A aula abre só pela atividade que o aluno recebeu (`?atividade=`): o curso vem
- * do id da atividade, e o Members confere a vaga e a regra real de cada parte.
+ * do id da atividade, e o Members confere a vaga e a regra real de cada parte. Revisão: a aula
+ * trancada pela sequência (a professora não mandou esta aula) tem o texto próprio.
  */
 export default async function SchoolLessonPage({
   params,
@@ -49,14 +51,16 @@ export default async function SchoolLessonPage({
     return (
       <section className={CARD}>
         <h1 className="sz-display text-3xl">
-          {read.state === 'refused'
+          {read.state === 'refused' || read.state === 'locked'
             ? 'Esta aula ainda não abriu para você'
             : 'A aula não abriu agora'}
         </h1>
         <p className="text-muted-foreground">
           {read.state === 'refused'
             ? 'Ela ainda não está liberada na sua escola. Chame a professora.'
-            : 'Tente de novo daqui a pouco ou chame a professora.'}
+            : read.state === 'locked'
+              ? SCHOOL_LESSON_LOCKED_TEXT
+              : 'Tente de novo daqui a pouco ou chame a professora.'}
         </p>
       </section>
     )

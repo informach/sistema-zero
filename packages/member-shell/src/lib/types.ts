@@ -1850,6 +1850,12 @@ export interface LessonDetailView {
    * equipe. Opcional: members mais antigo que o app não manda o campo, e aí nada tranca.
    */
   videoBeforeActivity?: boolean
+  /**
+   * Revisão do C2 (Sistema Zero Escola): só na leitura da aula pela sessão do crachá. Se a aula
+   * conclui no tablet, pela régua `schoolTabletCompletion` sobre a estrutura GUARDADA (a mesma do
+   * cartão da professora), nunca sobre esta vista. Ausente = o tablet não promete concluir.
+   */
+  tabletCompletion?: boolean
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

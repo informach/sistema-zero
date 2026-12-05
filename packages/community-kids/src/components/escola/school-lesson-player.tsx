@@ -86,11 +86,15 @@ function ResumedSchoolLessonPlayer({
         : schoolLessonDraftCloudFor({ lessonId: lesson.id, sessionId }),
     [lesson.id, sessionId],
   )
-  // O "Sair" sobe o rascunho do editor antes de conferir (a nuvem fica na memória da página).
+  // O "Sair" sobe o rascunho do editor antes de conferir (a nuvem fica na memória da página). Só
+  // entra na lista quando há rascunho que a nuvem ainda não confirmou.
   useEffect(() => {
     if (!lessonDrafts) return
-    registerSchoolFlush(`rascunho:${lesson.id}`, `Rascunho de ${lesson.title}`, (limitMs) =>
-      lessonDrafts.flushAll(limitMs),
+    registerSchoolFlush(
+      `rascunho:${lesson.id}`,
+      `Rascunho de ${lesson.title}`,
+      (limitMs) => lessonDrafts.flushAll(limitMs),
+      () => lessonDrafts.unsaved(),
     )
   }, [lessonDrafts, lesson.id, lesson.title])
 

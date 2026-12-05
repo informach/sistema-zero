@@ -1,5 +1,6 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import { schoolLessonAssignmentGatewayRoutes } from './school-lesson-assignment-routes'
 import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
   schoolLicensesGatewayRoutes,
@@ -1010,6 +1011,9 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet
+      // (o Members pergunta antes de manter a trava). Só o HMAC do members.
+      ...schoolLessonAssignmentGatewayRoutes(opts.transforms),
       // ── O aluno da escola, o bilhete, o tablet e o crachá (E5) ────────────────────────────────
       // Bilhetes e crachás da turma: até 40 alunos (uuids); o serviço confere o vínculo, pede ao Auth
       // os perfis que faltam e a emissão. Os códigos voltam só nesta resposta.

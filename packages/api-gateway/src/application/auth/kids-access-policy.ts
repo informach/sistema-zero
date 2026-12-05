@@ -185,6 +185,9 @@ const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
     method: 'GET',
     pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/(studio|pinta)-carryover$`),
   },
+  // O modelo da professora no bloco do Pinta: a mesma autorização das outras leituras do player
+  // no Members (a vaga e a trava da aula), sem admitir o perfil.
+  { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/pinta-model$`) },
   { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/art-slots$`) },
 ]
 /** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */

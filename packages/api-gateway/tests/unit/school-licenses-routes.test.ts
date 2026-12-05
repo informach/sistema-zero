@@ -63,6 +63,8 @@ const OPEN: readonly (readonly [string, string])[] = [
   ['GET', `${block}/pinta-submission`],
   ['GET', `${block}/studio-carryover`],
   ['GET', `${block}/pinta-carryover`],
+  // O modelo da professora no bloco do Pinta (a mesma autorização das outras leituras, sem admitir).
+  ['GET', `${block}/pinta-model`],
   ['GET', `${block}/art-slots`],
 ]
 
@@ -116,7 +118,6 @@ describe('C2: a sessão do crachá no player comum da aula', () => {
       ['POST', `${block}/pinta-submission`],
       ['POST', `${block}/pinta-document-prepare`],
       ['POST', `${block}/gallery-prepare`],
-      ['GET', `${block}/pinta-model`],
       // Caminhos tortos, outros formatos e as áreas que nunca são do crachá.
       ['GET', '/members/courses/Curso-Maiusculo'],
       ['GET', `/members/courses/${SLUG}/lessons/nao-e-uuid`],

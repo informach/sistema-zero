@@ -1,12 +1,15 @@
 /**
  * C2: the common lesson player on the school tablet, through the production composition of the
- * native execution (`createLearningExecution`) on real PostgreSQL. Auth (the badge source) and
- * the school seat are labelled fixtures; catalogue, admission, facts, quiz, completion and the
- * course projection are the real SQL writers and readers.
+ * native execution (`createLearningExecution`) on real PostgreSQL. Auth (the badge source), the
+ * school seat and (C2 review) the teacher's assignment in the schools service are labelled
+ * fixtures; catalogue, admission, facts, quiz, completion and the course projection are the real
+ * SQL writers and readers.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { schoolTabletCompletion } from '@sistemazero/core/institutions'
 import { defaultLessonSection } from '@sistemazero/core/learning'
+import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { and, eq } from 'drizzle-orm'
@@ -59,6 +62,20 @@ const failure = (work: Promise<unknown>) =>
 const refuse = (what: string) => async () => {
   throw new Error(`A sessão do crachá não consulta ${what}.`)
 }
+/** C2 review: whether the lesson view says it completes on the tablet (only the badge read has it). */
+const tablet = (view: object) => (view as { tabletCompletion?: unknown }).tabletCompletion
+/** The teacher's model in the Pinta block (metadata only: the read never fetches the file). */
+const modelSha = 'e'.repeat(64)
+const pintaModel: PintaLessonModel = {
+  kind: 'pinta-lesson-model',
+  version: 1,
+  formatVersion: 8,
+  sha256: modelSha,
+  bytes: 512,
+  root: { id: 'modelo-da-professora', name: 'Modelo da professora', kind: 'pixel-sprite' },
+  contentFingerprint: `v1:${'f'.repeat(64)}`,
+  storageRef: `r2priv:admin/pinta-lesson-models/${modelSha}.pinta-lesson.gz`,
+}
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'C2: o player da aula no tablet da escola, pelos gravadores nativos no PostgreSQL real',
@@ -83,6 +100,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       moldaId = randomUUID(),
       pintaLessonId = randomUUID(),
       pintaId = randomUUID(),
+      // C2 review: a platform action in a later (locked) part, and a material part.
+      actionLessonId = randomUUID(),
+      actionActivityId = randomUUID(),
+      actionTextId = randomUUID(),
+      actionFirstSection = randomUUID(),
+      actionLaterSection = randomUUID(),
+      materialLessonId = randomUUID(),
+      materialTextId = randomUUID(),
+      materialSectionId = randomUUID(),
       scene = sceneToJson(
         createLessonSceneDocument({
           start: { kind: 'template', templateId: 'nave' },
@@ -210,7 +236,98 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'pinta',
         sortOrder: 0,
         contentRevision: '9'.repeat(32),
-        content: { kind: 'pinta' },
+        // C2 review: the block seeded from the teacher's stored model (`pinta-model`).
+        content: { kind: 'pinta', initialAsset: pintaModel },
+      })
+      // C2 review: the color is chosen in the second part, locked until the first is done. The
+      // student view hides the criterion of a locked part; the stored structure keeps it.
+      await db.insert(lessons).values({
+        id: actionLessonId,
+        moduleId,
+        courseId,
+        slug: actionLessonId,
+        title: 'Aula C2 da cor',
+        sortOrder: 5,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessonBlocks).values([
+        {
+          id: actionActivityId,
+          lessonId: actionLessonId,
+          sortOrder: 0,
+          kind: 'interactive',
+          contentRevision: '1'.repeat(32),
+          content: {
+            kind: 'interactive',
+            title: 'Escolha',
+            instructions: 'Escolha uma opção.',
+            hints: [],
+            required: true,
+            activity: { type: 'html', html: '<p>Escolha</p>' },
+            checkpoint: {
+              prompt: 'Qual?',
+              choices: [
+                { id: 'yes', label: 'Sim' },
+                { id: 'no', label: 'Não' },
+              ],
+              correctChoiceId: 'yes',
+              explanation: 'Sim.',
+            },
+          },
+        },
+        {
+          id: actionTextId,
+          lessonId: actionLessonId,
+          sortOrder: 1,
+          kind: 'rich_text',
+          contentRevision: '2'.repeat(32),
+          content: { kind: 'rich_text', markdown: 'Escolha a sua cor.' },
+        },
+      ])
+      await db.insert(lessonStructures).values({
+        lessonId: actionLessonId,
+        revision: randomUUID(),
+        sections: [
+          {
+            ...defaultLessonSection(actionFirstSection, 'Escolha', [actionActivityId]),
+            completion: { version: 1, blockIds: [actionActivityId] },
+          },
+          {
+            ...defaultLessonSection(actionLaterSection, 'Escolha a sua cor', [actionTextId]),
+            completion: { version: 1, blockIds: [], platformAction: 'change-theme' },
+          },
+        ],
+      })
+      await db.insert(lessons).values({
+        id: materialLessonId,
+        moduleId,
+        courseId,
+        slug: materialLessonId,
+        title: 'Aula C2 do material',
+        sortOrder: 6,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessonBlocks).values({
+        id: materialTextId,
+        lessonId: materialLessonId,
+        sortOrder: 0,
+        kind: 'rich_text',
+        contentRevision: '3'.repeat(32),
+        content: { kind: 'rich_text', markdown: 'Leia o material.' },
+      })
+      await db.insert(lessonStructures).values({
+        lessonId: materialLessonId,
+        revision: randomUUID(),
+        sections: [
+          {
+            ...defaultLessonSection(materialSectionId, 'Baixe e leia', [materialTextId]),
+            intent: 'material',
+          },
+        ],
       })
       // A aula dos objetivos: uma parte com o objetivo estático do projeto (usar um laço).
       await db.insert(lessons).values({
@@ -347,8 +464,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await database?.close()
     })
 
-    function compose(options: { seat?: () => boolean } = {}) {
+    function compose(
+      options: { seat?: () => boolean; assigned?: (lessonId: string) => boolean } = {},
+    ) {
       const f = schoolExecutionRequestFixture(),
+        asked: { institutionId: string; profileId: string; lessonId: string }[] = [],
         db = database.connection.db,
         clock = f.options.clock,
         catalogue = new DrizzleCourseRepository(db),
@@ -372,6 +492,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           seats,
           store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
         }),
+        // C2 review: the schools service answers whether the teacher sent this lesson (fixture).
+        schoolAssignments: {
+          assigned: async ({ institutionId, profileId, lessonId }) => {
+            asked.push({ institutionId, profileId, lessonId })
+            return options.assigned?.(lessonId) ?? false
+          },
+        },
         courses: catalogue,
         legacyAccess: { requireById: refuse('a matrícula da conta') },
         recorded: { read: refuse('o acesso gravado da conta') },
@@ -403,7 +530,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       // Each HTTP request resolves a new badge source (the factory of the production routes).
       const request = () => createSchoolLearningExecutionRequest(f.options)
-      return { f, db, execution, course, request }
+      return { f, db, execution, course, request, asked }
     }
     async function rows(profileId: string) {
       const db = database.connection.db
@@ -606,6 +733,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         project: null,
       })
       expect((await failure(execution.complete(request(), pintaLessonId))) === null).toBe(false)
+      // C2 review: the teacher's model in the block reads with the same authorization.
+      expect(await execution.pintaModel(request(), pintaLessonId, pintaId)).toEqual({
+        model: pintaModel,
+      })
       const detail = await course.schoolDetail(request(), slug())
       if (detail.viewMode !== 'study') throw new Error('Projeção de estudo esperada.')
       expect(detail.progress.completedLessons).toBe(4)
@@ -638,6 +769,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           ),
         () => revoked.execution.complete(revoked.request(), lessonId),
         () => revoked.execution.open(revoked.request(), slug(), lessonId, 'kids'),
+        () => revoked.execution.pintaModel(revoked.request(), lessonId, quizId),
       ])
         expect(await failure(work())).toBeInstanceOf(SchoolSeatRequiredError)
       const state = await rows(revoked.f.profileId)
@@ -649,6 +781,48 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .where(eq(quizAttempts.userId, revoked.f.profileId))
       expect(writes).toEqual([])
     })
+
+    test('revisão do C2: a aula que a professora mandou abre fora da ordem; a outra fica trancada (423)', async () => {
+      const sent = new Set([pintaLessonId, actionLessonId, materialLessonId])
+      const { f, execution, request, asked } = compose({ assigned: (id) => sent.has(id) })
+      // A primeira aula abre pela sequência, sem perguntar ao serviço das escolas.
+      const first = await execution.open(request(), slug(), lessonId, 'kids')
+      expect(asked).toEqual([])
+      // A aula do Pinta (a quinta) foi mandada: abre, e o modelo da professora é lido, sem admitir.
+      const pinta = await execution.open(request(), slug(), pintaLessonId, 'kids')
+      expect(pinta.id).toBe(pintaLessonId)
+      expect(await execution.pintaModel(request(), pintaLessonId, pintaId)).toEqual({
+        model: pintaModel,
+      })
+      expect(asked[0]).toEqual({
+        institutionId: f.options.headers['x-auth-kids-institution-id'],
+        profileId: f.profileId,
+        lessonId: pintaLessonId,
+      })
+      expect((await rows(f.profileId)).profiles).toEqual([])
+      // A aula do meio não foi mandada: trancada para ler e para gravar, sem admitir nada.
+      expect(
+        await failure(execution.open(request(), slug(), checkLessonId, 'kids')),
+      ).toBeInstanceOf(LessonLockedError)
+      expect(
+        await failure(execution.navigate(request(), checkLessonId, checkSectionId, true)),
+      ).toBeInstanceOf(LessonLockedError)
+      expect((await rows(f.profileId)).profiles).toEqual([])
+      // Gravar na aula mandada admite o perfil e grava, como qualquer escrita do crachá.
+      expect(
+        await execution.navigate(request(), actionLessonId, actionFirstSection, true),
+      ).toBeTruthy()
+      expect((await rows(f.profileId)).profiles.length).toBe(1)
+      // Concluir no tablet vem da estrutura GUARDADA: a vista esconde o critério da parte trancada
+      // e a intenção das partes, e a régua sobre a vista diria que sim.
+      expect([tablet(first), tablet(pinta)]).toEqual([true, false])
+      const action = await execution.open(request(), slug(), actionLessonId, 'kids'),
+        material = await execution.open(request(), slug(), materialLessonId, 'kids')
+      expect(action.sections?.find((s) => s.id === actionLaterSection)?.completion).toBeUndefined()
+      expect([tablet(action), tablet(material)]).toEqual([false, false])
+      expect(schoolTabletCompletion(action.blocks, action.sections ?? [])).toBe(true)
+      expect(schoolTabletCompletion(material.blocks, material.sections ?? [])).toBe(true)
+    }, 60_000)
 
     test('curso fora da Jornada compartilhada: a sessão do crachá não abre nem grava', async () => {
       const { f, execution, request } = compose()

@@ -18,6 +18,7 @@ import {
   StudioLessonRuntimeRequestSchema,
 } from '@sistemazero/core/studio/runtime-authorization'
 import {
+  LessonLockedError,
   LessonNotFoundError,
   submissionBlockNotFoundError,
 } from '../../domain/course/course.errors'
@@ -36,7 +37,9 @@ import type { LearningLessonAssetsReader } from '../../domain/ports/learning-les
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { LearningStudioConfirmation } from '../../domain/ports/learning-studio-binding-repository.port'
 import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
+import type { SchoolLessonAssignmentSource } from '../../domain/ports/school-lesson-assignment.port'
 import { computeProgress } from '../../domain/progress/progress'
+import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import {
@@ -60,6 +63,7 @@ import type { LearnerSubmissionInput, LearnerSubmissionService } from './learner
 import type {
   NativeLearningExecutionRequest as LearningExecutionRequest,
   LearningLessonExecutionAuthorization,
+  SchoolLearningExecutionRequest,
 } from './learning-execution-request'
 import { isSchoolLearningExecutionRequest } from './learning-execution-request'
 import type {
@@ -82,6 +86,12 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        * authorization and before the canonical writer; reads never admit (no profile on a GET).
        */
       schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
+      /**
+       * Revisão do C2: a atividade que a professora mandou é a autoridade da sequência no tablet.
+       * Só a confirmação do serviço das escolas (servidor a servidor) tira a trava da aula do
+       * crachá; sem ela, com erro ou sem resposta, a trava continua. A conta nunca pergunta.
+       */
+      schoolAssignments?: Pick<SchoolLessonAssignmentSource, 'assigned'>
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -551,7 +561,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     lessonId: string,
     action: 'read' | 'continue' | 'execute' = 'read',
     expectedCourseSlug?: string,
-  ) {
+  ): Promise<AuthorizedLearningLesson & { sequenceByAssignment?: true }> {
     let scope: AuthorizedLearningLesson
     if (isSchoolLearningExecutionRequest(request)) {
       if (!this.deps.schoolAuthorization)
@@ -571,22 +581,49 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         expectedCourseSlug,
       )
     }
+    let sequenceByAssignment = false
     if (!scope.privileged && usesSequentialLock(scope.course)) {
       const progress = await this.deps.progress.read(scope.context, scope.course.id)
-      assertLessonUnlockedFromState(
-        scope.course,
-        scope.lesson.id,
-        {
-          completedLessonIds: progress.completedLessonIds,
-          orderedPublishedLessonIds: progress.modules.flatMap((module) =>
-            module.lessons.map((lesson) => lesson.id),
-          ),
-        },
-        false,
-      )
+      try {
+        assertLessonUnlockedFromState(
+          scope.course,
+          scope.lesson.id,
+          {
+            completedLessonIds: progress.completedLessonIds,
+            orderedPublishedLessonIds: progress.modules.flatMap((module) =>
+              module.lessons.map((lesson) => lesson.id),
+            ),
+          },
+          false,
+        )
+      } catch (error) {
+        // Revisão do C2: só a sequência cede, e só com a atividade confirmada pelo serviço das
+        // escolas. A vaga, a licença e o curso já foram conferidos acima e continuam valendo.
+        if (
+          !(error instanceof LessonLockedError) ||
+          !isSchoolLearningExecutionRequest(request) ||
+          !(await this.assignedBySchool(request, scope.lesson.id))
+        )
+          throw error
+        sequenceByAssignment = true
+      }
     }
     scope.assertCurrent()
-    return scope
+    return sequenceByAssignment ? { ...scope, sequenceByAssignment: true } : scope
+  }
+
+  /** A professora mandou esta aula ao aluno da sessão do crachá? Na dúvida, não (fail closed). */
+  private async assignedBySchool(request: SchoolLearningExecutionRequest, lessonId: string) {
+    if (!this.deps.schoolAssignments) return false
+    try {
+      const { institutionId, profileId } = request.actor.school
+      return (
+        (await this.deps.schoolAssignments.assigned({ institutionId, profileId, lessonId })) ===
+        true
+      )
+    } catch {
+      return false
+    }
   }
 
   /**
@@ -652,8 +689,21 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       return result
     }
     const result = {
-      ...(await this.deps.view.read(scope.context, scope.lesson)),
+      ...(await this.deps.view.read(scope.context, scope.lesson, {
+        sequenceByAssignment: scope.sequenceByAssignment === true,
+      })),
       commerceAccessSource: scope.commerceAccessSource,
+    }
+    if (isSchoolLearningExecutionRequest(request)) {
+      // Revisão do C2: se a aula conclui no tablet sai da estrutura GUARDADA, a mesma régua do
+      // cartão da professora (`SchoolTeachingService`), nunca da vista que esconde as partes
+      // trancadas. O tablet usa só este campo.
+      const tabletCompletion = schoolLessonTabletCompletion(
+        scope.lesson,
+        await this.deps.content.getStructure(scope.lesson.id),
+      )
+      scope.assertCurrent()
+      return { ...result, tabletCompletion }
     }
     scope.assertCurrent()
     return result

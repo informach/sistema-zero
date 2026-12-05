@@ -21,6 +21,7 @@ import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learni
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
+import type { SchoolLessonAssignmentSource } from './domain/ports/school-lesson-assignment.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
@@ -47,6 +48,11 @@ export function createLearningExecution(input: {
   schoolSeats?: SchoolSeatAuthority
   /** C2: the badge's explicit admission before the first write (reads never admit). */
   schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
+  /**
+   * C2 review: the teacher's assignment, confirmed server to server by the schools service, is
+   * the only thing that lifts the sequence lock of a badge lesson. Absent = the lock stays.
+   */
+  schoolAssignments?: SchoolLessonAssignmentSource
   courses: CourseRepository
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
@@ -70,6 +76,7 @@ export function createLearningExecution(input: {
       ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
       : undefined,
     schoolAdmission: input.schoolAdmission,
+    schoolAssignments: input.schoolAssignments,
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

@@ -233,17 +233,23 @@ function Screen({ path }: { path: string }) {
       <Tablet>
         <SchoolActivityView
           activity={farol}
-          lesson={{
-            parts: [
-              { id: 's1', title: 'Assistir: o farol que decide' },
-              { id: 's2', title: 'Montar o Se e o senão' },
-              { id: 's3', title: 'Testar com e sem a chave' },
-              { id: 's4', title: 'Deixar o farol do seu jeito' },
-              { id: 's5', title: 'Mandar para a professora' },
-            ],
-            completed: false,
-            completionAvailable: params.get('trava') !== 'sim',
-          }}
+          lesson={
+            params.get('trava') === 'sequencia'
+              ? null
+              : {
+                  parts: [
+                    { id: 's1', title: 'Assistir: o farol que decide' },
+                    { id: 's2', title: 'Montar o Se e o senão' },
+                    { id: 's3', title: 'Testar com e sem a chave' },
+                    { id: 's4', title: 'Deixar o farol do seu jeito' },
+                    { id: 's5', title: 'Mandar para a professora' },
+                  ],
+                  completed: false,
+                  completionAvailable: params.get('trava') !== 'sim',
+                }
+          }
+          // Revisão do C2: a aula trancada pela sequência (a professora não mandou esta aula).
+          lessonLocked={params.get('trava') === 'sequencia'}
         />
       </Tablet>
     )

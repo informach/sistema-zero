@@ -9,7 +9,8 @@ import {
 
 // Lote K (K3): a atividade da escola (a instrução, as partes, "Chamar a professora"), o aviso da
 // aula que não conclui no tablet e a atividade da biblioteca com o "Começar". C2: a aula em si
-// (o player comum) tem a prova própria, `escola-aula-browser.mjs`.
+// (o player comum) tem a prova própria, `escola-aula-browser.mjs`. Revisão do C2: a aula trancada
+// pela sequência tem o texto próprio.
 await runSchoolTabletBrowser(
   {
     artifacts: 'escola-k3-atividade',
@@ -29,6 +30,11 @@ await runSchoolTabletBrowser(
     await page
       .getByText('Essa aula você termina com a professora: algumas partes só abrem com ela.')
       .waitFor()
+    // Revisão do C2: a aula trancada pela sequência diz que abre depois das anteriores.
+    await page.goto(`${origin}/escola/atividades/${ATIVIDADE}?trava=sequencia`)
+    await page.getByText('Esta aula abre depois das anteriores. Fale com a professora.').waitFor()
+    assert.equal(await page.getByText('A aula não carregou agora.').count(), 0)
+    await captureWidths(page, artifacts, assertFonts, 'atividade-trancada')
     await page.goto(`${origin}/escola/atividades/${BIBLIOTECA}`)
     await page.getByRole('button', { name: 'Começar a atividade' }).click()
     await page.getByText(/Você começou a atividade/).waitFor()

@@ -2,11 +2,7 @@ import { CREATION_LIMITS, canonicalJson, sha256Hex } from '@sistemazero/core/cre
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import type { CloudPart, FetchLike } from './creations-cloud'
-import {
-  createMemorySyncedMarks,
-  createStoredSyncedMarks,
-  type SyncedMarks,
-} from './creations-sync'
+import { createMemorySyncedMarks, type SyncedMarks } from './creations-sync'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
@@ -67,11 +63,6 @@ export interface SchoolLessonDraftOptions {
   lessonId: string
   /** A sessão do crachá desta página (`x-sz-session`). */
   sessionId: string
-  /**
-   * O perfil do crachá (as marcas de sincronia são do perfil). C2: a página do tablet não recebe o
-   * perfil; sem ele, as marcas ficam presas à sessão do crachá.
-   */
-  profileId?: string
   fetch?: FetchLike
   marks?: Partial<Record<Ferramenta, SyncedMarks>>
   gzip?: (text: string) => Promise<Uint8Array>
@@ -164,7 +155,7 @@ function canalEscola(
     idleMs: number
     retryMs: readonly number[]
   },
-): LessonDraftChannel & { dispose(): void } {
+): LessonDraftChannel & { dispose(): void; unsaved(): boolean } {
   const tool = TOOL[ferramenta],
     states = new Map<
       string,
@@ -603,6 +594,13 @@ function canalEscola(
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
+    unsaved() {
+      // O bloco subindo agora está em `saving` até o desfecho (`active` some só depois do aviso).
+      return (
+        pending.size > 0 ||
+        [...states.values()].some((state) => state.status !== 'saved' && state.status !== 'idle')
+      )
+    },
     dispose() {
       disposed = true
       if (timer) clearTimeout(timer)
@@ -614,12 +612,46 @@ function canalEscola(
 }
 
 /**
+ * Revisão do C2: as marcas de sincronia do crachá vivem só na memória da página, uma coleção por
+ * sessão do crachá (as nuvens das aulas da mesma sessão partem da revisão confirmada). O tablet é
+ * compartilhado: nada do aluno vai para o `localStorage`, e a sessão nova (outro aluno) descarta as
+ * marcas da anterior. A volta do mesmo aluno numa sessão nova lê a revisão da nuvem.
+ */
+function sessionMarks(sessionId: string, ferramenta: Ferramenta): SyncedMarks {
+  const KEY = Symbol.for('sz.escola.lesson-draft-marks')
+  const store = globalThis as unknown as Record<
+    symbol,
+    { sessionId: string; marks: Map<Ferramenta, SyncedMarks> } | undefined
+  >
+  let current = store[KEY]
+  if (current?.sessionId !== sessionId) {
+    current = { sessionId, marks: new Map() }
+    store[KEY] = current
+  }
+  let marks = current.marks.get(ferramenta)
+  if (!marks) {
+    marks = createMemorySyncedMarks()
+    current.marks.set(ferramenta, marks)
+  }
+  return marks
+}
+
+/** A nuvem do rascunho da aula no tablet. */
+export interface SchoolLessonDraftCloud extends KidsLessonDraftCloud {
+  /**
+   * Revisão do C2: algum rascunho ainda não está confirmado na nuvem (na fila, subindo, sem
+   * internet ou recusado). O "Sair" do tablet só lista o editor quando isto é `true`.
+   */
+  unsaved(): boolean
+}
+
+/**
  * A nuvem do rascunho da aula no tablet: uma por sessão do crachá e aula. Trocar de aluno é outra
  * sessão, e a nuvem anterior é descartada (`dispose` sobe o pendente com teto e desliga).
  */
 export function createSchoolLessonDraftCloud(
   options: SchoolLessonDraftOptions,
-): KidsLessonDraftCloud {
+): SchoolLessonDraftCloud {
   const shared = {
     lessonId: options.lessonId,
     sessionId: options.sessionId,
@@ -629,12 +661,7 @@ export function createSchoolLessonDraftCloud(
     retryMs: options.retryMs ?? RETRY_MS,
   }
   const marks = (ferramenta: Ferramenta) =>
-    options.marks?.[ferramenta] ??
-    (typeof localStorage === 'undefined'
-      ? createMemorySyncedMarks()
-      : createStoredSyncedMarks(
-          `sz:creations-synced:escola:lesson-${ferramenta}:${options.profileId ?? options.sessionId}`,
-        ))
+    options.marks?.[ferramenta] ?? sessionMarks(options.sessionId, ferramenta)
   const channel = (ferramenta: Ferramenta) =>
     canalEscola(ferramenta, {
       ...shared,
@@ -652,6 +679,7 @@ export function createSchoolLessonDraftCloud(
     async flushAll(timeoutMs) {
       await Promise.all([studio.flush(timeoutMs), pinta.flush(timeoutMs), molda.flush(timeoutMs)])
     },
+    unsaved: () => studio.unsaved() || pinta.unsaved() || molda.unsaved(),
     async dispose() {
       await Promise.all([studio.flush(5000), pinta.flush(5000), molda.flush(5000)]).catch(() => {})
       studio.dispose()
@@ -665,10 +693,9 @@ export function createSchoolLessonDraftCloud(
 export function schoolLessonDraftCloudFor(input: {
   lessonId: string
   sessionId: string
-  profileId?: string
-}): KidsLessonDraftCloud {
+}): SchoolLessonDraftCloud {
   const KEY = Symbol.for('sz.escola.lesson-drafts')
-  const store = globalThis as unknown as Record<symbol, Map<string, KidsLessonDraftCloud>>
+  const store = globalThis as unknown as Record<symbol, Map<string, SchoolLessonDraftCloud>>
   store[KEY] ??= new Map()
   const clouds = store[KEY],
     id = `${input.sessionId}:${input.lessonId}`

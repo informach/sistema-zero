@@ -5,6 +5,7 @@ import { and, eq } from 'drizzle-orm'
 import { LearnerCourseService } from '../../src/application/learning/learner-course.service'
 import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
+import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleLearningCourseRatingRepository } from '../../src/infrastructure/persistence/drizzle/learning-course-rating.repository'
 import { DrizzleLearningCourseStateReader } from '../../src/infrastructure/persistence/drizzle/learning-course-state.reader'
@@ -22,6 +23,19 @@ import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
+
+/**
+ * The error a promise rejects with, or `null`. Never `expect(promise).rejects` here: against
+ * postgres.js under bun test it hangs past the timeout and ends the shared connection.
+ */
+async function rejection(work: Promise<unknown>) {
+  try {
+    await work
+    return null
+  } catch (error) {
+    return error
+  }
+}
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'admissão explícita da sessão escolar no PostgreSQL real',
@@ -154,7 +168,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       if (view.viewMode !== 'study') throw new Error('Expected actual School study projection')
       expect(view.progress.completedLessons).toBe(0)
       covered = false
-      await expect(service.schoolDetail(request, courseId)).rejects.toBeInstanceOf(Error)
+      expect(await rejection(service.schoolDetail(request, courseId))).toBeInstanceOf(
+        SchoolSeatRequiredError,
+      )
       const [profile] = await db
         .select()
         .from(canonicalLearnerProfiles)

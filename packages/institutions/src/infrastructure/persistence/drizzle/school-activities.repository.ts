@@ -418,6 +418,35 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
     return rows.map(({ enrollmentId, ...row }) => ({ activity: activityRecord(row), enrollmentId }))
   }
 
+  async receivedLessonActivity(
+    enrollmentIds: readonly string[],
+    lessonId: string,
+  ): Promise<string | null> {
+    if (!enrollmentIds.length) return null
+    // Quem filtra a escola é a política de linha; o perfil (as matrículas) é filtro de autorização.
+    const [row] = await this.tx
+      .select({ id: assignments.id })
+      .from(assignments)
+      .innerJoin(
+        assignmentStudents,
+        and(
+          eq(assignmentStudents.assignmentId, assignments.id),
+          inArray(assignmentStudents.classEnrollmentId, [...enrollmentIds]),
+        ),
+      )
+      .where(
+        and(
+          CLASS_ACTIVITY,
+          eq(assignments.status, 'ativa'),
+          eq(assignments.contentKind, 'jornada_aula'),
+          eq(assignments.contentRefId, lessonId),
+        ),
+      )
+      .orderBy(desc(assignments.createdAt), desc(assignments.id))
+      .limit(1)
+    return row?.id ?? null
+  }
+
   async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
     const [row] = await this.tx
       .insert(assignments)

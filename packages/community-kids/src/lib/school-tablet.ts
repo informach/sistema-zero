@@ -75,6 +75,13 @@ export function nicknameInitial(nickname: string): string {
 }
 
 /** O recado de cada resposta da borda e do Auth, sempre em texto para a criança. */
+/**
+ * Revisão do C2: a aula da Jornada trancada pela sequência no tablet (423). O Members tira a trava
+ * só quando a professora mandou esta aula ao aluno; a tela nunca diz "tente de novo".
+ */
+export const SCHOOL_LESSON_LOCKED_TEXT =
+  'Esta aula abre depois das anteriores. Fale com a professora.'
+
 export function schoolTabletErrorText(status: number, code?: string | null): string {
   if (code === 'SCHOOL_BADGE_INVALID')
     return 'Não achamos esse crachá neste tablet. Confira o código ou chame a professora.'

@@ -362,6 +362,11 @@ export interface SchoolActivitiesTx {
     enrollmentIds: readonly string[],
     limit: number,
   ): Promise<ReceivedActivityRecord[]>
+  /**
+   * Revisão do C2: a atividade aberta da Jornada para esta aula que alguma destas matrículas
+   * recebeu (a mais nova), ou `null`. O rascunho e a encerrada não contam.
+   */
+  receivedLessonActivity(enrollmentIds: readonly string[], lessonId: string): Promise<string | null>
   createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord>
   /** Muda só se a situação ainda é uma das esperadas (`null` quando não). */
   updateActivity(

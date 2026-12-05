@@ -96,7 +96,6 @@ function cloudWith(server: ReturnType<typeof fakeServer>) {
   const cloud = createSchoolLessonDraftCloud({
     lessonId: LESSON,
     sessionId: SESSION,
-    profileId: randomUUID(),
     fetch: server.fetch,
     marks,
     gzip: async (text) => new Uint8Array(gzipSync(text)),
@@ -454,5 +453,76 @@ describe('rascunho da aula no tablet da escola', () => {
       expect(next.marks.molda.revision(BLOCK)).toBeUndefined()
       expect(next.cloud.molda?.getState(BLOCK).status).toBe('error')
     }
+  })
+
+  test('revisão do C2: as marcas de sincronia ficam na memória da sessão do crachá, nunca no tablet', async () => {
+    const saved = new Map<string, string>()
+    const storage = {
+      get length() {
+        return saved.size
+      },
+      key: (index: number) => [...saved.keys()][index] ?? null,
+      getItem: (key: string) => saved.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        saved.set(key, String(value))
+      },
+      removeItem: (key: string) => {
+        saved.delete(key)
+      },
+      clear: () => saved.clear(),
+    }
+    const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true })
+    try {
+      const server = fakeServer()
+      const open = (sessionId: string, lessonId = LESSON) =>
+        createSchoolLessonDraftCloud({
+          lessonId,
+          sessionId,
+          fetch: server.fetch,
+          gzip: async (text) => new Uint8Array(gzipSync(text)),
+          gunzip: async (bytes) => gunzipSync(bytes).toString('utf8'),
+          idleMs: 0,
+          retryMs: [0, 0],
+        })
+      const first = open(SESSION)
+      first.molda?.enqueue(BLOCK, molda(1000))
+      await first.molda?.confirm(BLOCK, 5000)
+      expect(first.molda?.mark(BLOCK)).toEqual({ revision: 1, updatedAt: 1000 })
+      // Nada do aluno fica no armazenamento do tablet compartilhado.
+      expect([...saved.keys()]).toEqual([])
+      // A mesma sessão em outra aula (nuvem nova) parte da revisão confirmada.
+      expect(open(SESSION, randomUUID()).molda?.mark(BLOCK)).toEqual({
+        revision: 1,
+        updatedAt: 1000,
+      })
+      // O próximo aluno (outra sessão) começa do zero, e a sessão anterior não volta.
+      expect(open(randomUUID()).molda?.mark(BLOCK)).toBeNull()
+      expect(open(SESSION).molda?.mark(BLOCK)).toBeNull()
+      expect([...saved.keys()]).toEqual([])
+    } finally {
+      if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+      else delete (globalThis as { localStorage?: unknown }).localStorage
+    }
+  })
+
+  test('revisão do C2: `unsaved` diz se algum rascunho ainda não chegou à nuvem (o "Sair" do tablet)', async () => {
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    expect(cloud.unsaved()).toBe(false)
+    cloud.molda?.enqueue(BLOCK, molda(1000))
+    expect(cloud.unsaved()).toBe(true)
+    await cloud.molda?.confirm(BLOCK, 5000)
+    expect(cloud.unsaved()).toBe(false)
+    // Recusado pelo servidor: o trabalho continua no tablet e conta como não salvo.
+    server.answer((call) =>
+      call.url.endsWith('/reservar')
+        ? Response.json({ error: { code: 'SCHOOL_SEAT_REQUIRED' } }, { status: 403 })
+        : undefined,
+    )
+    cloud.molda?.enqueue(BLOCK, molda(2000))
+    await cloud.molda?.confirm(BLOCK, 5000).catch(() => {})
+    expect(cloud.molda?.getState(BLOCK).status).toBe('error')
+    expect(cloud.unsaved()).toBe(true)
   })
 })

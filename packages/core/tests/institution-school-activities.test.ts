@@ -8,6 +8,7 @@ import {
   parseSchoolAttemptsResponse,
   parseSchoolContentRef,
   parseSchoolContentResolution,
+  parseSchoolStudentLessonAssignment,
   parseSchoolStudentRecipient,
   SCHOOL_ACTIVITY_PROGRESS,
   SCHOOL_ACTIVITY_PROGRESS_LABELS,
@@ -240,5 +241,28 @@ describe('o tablet da escola no core (K)', () => {
     expect(parseSchoolStudentRecipient({ ...ok, revisionId: 'r1' })).toBeNull()
     expect(parseSchoolStudentRecipient({ ...ok, recipientId: undefined })).toBeNull()
     expect(parseSchoolStudentRecipient(null)).toBeNull()
+  })
+
+  test('revisão do C2: a atividade da aula no tablet só vale na forma exata (o resto nunca libera)', () => {
+    const upper = id(7).toUpperCase()
+    expect(parseSchoolStudentLessonAssignment({ assigned: true, assignmentId: upper })).toEqual({
+      assigned: true,
+      assignmentId: id(7),
+    })
+    expect(parseSchoolStudentLessonAssignment({ assigned: false, assignmentId: null })).toEqual({
+      assigned: false,
+      assignmentId: null,
+    })
+    for (const raw of [
+      { assigned: true, assignmentId: null },
+      { assigned: true, assignmentId: 'x' },
+      { assigned: 'true', assignmentId: id(7) },
+      { assigned: false, assignmentId: id(7) },
+      { assigned: true, assignmentId: id(7), className: '5º ano' },
+      { assigned: true },
+      [true, id(7)],
+      null,
+    ])
+      expect(parseSchoolStudentLessonAssignment(raw)).toBeNull()
   })
 })

@@ -4632,6 +4632,81 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect((await activities.familySchool(FAMILIA, PERFIL)).enrollments).toEqual([])
   })
 
+  test('C2 (revisão): a atividade da aula para a trava do tablet: só a aberta, recebida na matrícula ativa, na escola da sessão', async () => {
+    const { C, quinto, PERFIL, paula, activities } = await escolaE4('escola-c2-aula')
+    const outra = await escolaE4('escola-c2-aula-outra')
+    const jornada = { kind: 'jornada_aula', lessonId: AULA }
+    const nao = { assigned: false, assignmentId: null }
+    const pergunta = (escola: { C: string; activities: typeof activities }, profileId = PERFIL) =>
+      escola.activities.studentLessonAssignment({
+        institutionId: escola.C,
+        profileId,
+        lessonId: AULA,
+      })
+    // O mesmo perfil também tem matrícula ativa na outra escola (a política separa as duas).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.class_enrollments set profile_id = ${PERFIL}
+        where id = (select ce.id from institutions.class_enrollments ce
+          join institutions.learner_registrations lr on lr.id = ce.registration_id
+          where ce.institution_id = ${outra.C} and lr.full_name = 'Aluno 1')`),
+    )
+    expect(await pergunta({ C, activities })).toEqual(nao)
+    // O rascunho não conta.
+    await activities.create(C, { classId: quinto.id, content: jornada }, paula)
+    expect(await pergunta({ C, activities })).toEqual(nao)
+    // A atividade só para o colega (outro aluno da turma) não conta.
+    const [colega] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        select ce.id from institutions.class_enrollments ce
+        join institutions.learner_registrations lr on lr.id = ce.registration_id
+        where ce.institution_id = ${C} and lr.full_name = 'Aluno 1'`),
+    )
+    const aluno1 = colega?.id ?? ''
+    await activities.create(
+      C,
+      {
+        classId: quinto.id,
+        content: jornada,
+        audience: 'alunos',
+        enrollmentIds: [aluno1],
+        open: true,
+      },
+      paula,
+    )
+    expect(await pergunta({ C, activities })).toEqual(nao)
+    // A aberta para a turma: sim, com o id da atividade.
+    const { activity: aberta } = await activities.create(
+      C,
+      { classId: quinto.id, content: jornada, open: true },
+      paula,
+    )
+    expect(await pergunta({ C, activities })).toEqual({ assigned: true, assignmentId: aberta.id })
+    // A outra escola não vê a atividade de C, nem pelo mesmo perfil.
+    expect(await pergunta(outra)).toEqual(nao)
+    // Um aluno da outra escola nunca é aluno de C.
+    expect(await erroDe(() => pergunta({ C, activities }, outra.PERFIL))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // A encerrada não conta.
+    await activities.close(C, aberta.id, paula)
+    expect(await pergunta({ C, activities })).toEqual(nao)
+    // A matrícula encerrada não conta (a rota responde que não).
+    const { activity: deNovo } = await activities.create(
+      C,
+      { classId: quinto.id, content: jornada, open: true },
+      paula,
+    )
+    expect(await pergunta({ C, activities })).toEqual({ assigned: true, assignmentId: deNovo.id })
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.class_enrollments
+        set status = 'encerrada', ended_at = now(), ended_reason = 'saiu_da_escola'
+        where profile_id = ${PERFIL} and institution_id = ${C}`),
+    )
+    expect(await erroDe(() => pergunta({ C, activities }))).toBeInstanceOf(SchoolNotFoundError)
+  })
+
   test('A3 (revisão): o que pede a atenção só nas turmas de quem dá aula; a política esconde a outra escola', async () => {
     const c = await escolaE4('escola-a3-atencao-c')
     const d = await escolaE4('escola-a3-atencao-d')

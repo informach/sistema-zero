@@ -177,6 +177,14 @@ describe('C2: o player comum do tablet pelo BFF do crachá', () => {
         'GET',
         `/members/lessons/${AULA}/blocks/${BLOCO}/art-slots`,
       ],
+      // O modelo da professora no bloco do Pinta (revisão do C2): a leitura que semeia o desenho.
+      [
+        `lessons/${AULA}/blocks/${BLOCO}/pinta-model`,
+        'GET',
+        undefined,
+        'GET',
+        `/members/lessons/${AULA}/blocks/${BLOCO}/pinta-model`,
+      ],
     ]
     for (const [path, method, body, upstream, target] of cases) {
       const res = await call(path, { method, body, session: SESSAO })
@@ -218,7 +226,7 @@ describe('C2: o player comum do tablet pelo BFF do crachá', () => {
       [`lessons/${AULA}/blocks/${BLOCO}/pinta-document-delivery`, 'POST'],
       [`lessons/${AULA}/blocks/${BLOCO}/gallery-delivery`, 'POST'],
       [`lessons/${AULA}/blocks/${BLOCO}/pinta-submission`, 'POST'],
-      [`lessons/${AULA}/blocks/${BLOCO}/pinta-model`, 'GET'],
+      [`lessons/${AULA}/blocks/${BLOCO}/pinta-model`, 'POST'],
       [`courses/${SLUG}`, 'GET'],
       [`courses/${SLUG}/progress`, 'GET'],
       [`lessons/${AULA}/complete`, 'GET'],
@@ -278,6 +286,58 @@ describe('C2: o player comum do tablet pelo BFF do crachá', () => {
     ])
     // O 401 da borda apaga o cookie do crachá (a sessão acabou no Auth).
     expect(jar.has(names.accessCookie)).toBe(false)
+  })
+
+  test('os detalhes da recusa: só as chaves que o player lê, com teto, como no player da família', async () => {
+    jar.set(names.accessCookie, await schoolToken())
+    const path = `lessons/${AULA}/blocks/${BLOCO}/molda-submission`
+    const body = { operationId: REVISAO, revision: 'r1', scene: {} }
+    const hash = 'c'.repeat(64)
+    reply = () =>
+      Response.json(
+        {
+          error: {
+            code: 'CREATION_CLIENT_OUTDATED',
+            message: 'Atualize a página.',
+            details: {
+              requiredVersion: 9,
+              currentRevision: 3,
+              hashes: [hash, 'nao-e-hash'],
+              storageKey: 'privado/x',
+              nested: { deep: true },
+            },
+          },
+        },
+        { status: 409 },
+      )
+    const refused = await call(path, { method: 'POST', body, session: SESSAO })
+    expect([refused.status, await refused.json()]).toEqual([
+      409,
+      {
+        error: {
+          code: 'CREATION_CLIENT_OUTDATED',
+          message: 'Atualize a página.',
+          details: { requiredVersion: 9, currentRevision: 3, hashes: [hash] },
+        },
+      },
+    ])
+    // Valor fora da forma, lista acima do teto ou detalhe que não é objeto: nada vai.
+    for (const details of [
+      { requiredVersion: -1, currentRevision: 1.5, hashes: 'x' },
+      { hashes: Array.from({ length: 65 }, () => hash) },
+      ['currentRevision', 1],
+      'currentRevision',
+    ]) {
+      reply = () =>
+        Response.json(
+          { error: { code: 'CREATION_STALE_BASE', message: 'Base vencida.', details } },
+          { status: 409 },
+        )
+      const res = await call(path, { method: 'POST', body, session: SESSAO })
+      expect(await res.json()).toEqual({
+        error: { code: 'CREATION_STALE_BASE', message: 'Base vencida.' },
+      })
+    }
   })
 
   test('as leituras do Pinta nunca levam um desenho entregue (só a família assina)', async () => {

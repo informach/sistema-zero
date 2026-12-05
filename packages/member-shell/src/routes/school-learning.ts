@@ -104,7 +104,7 @@ const ROUTES: readonly Route[] = [
   {
     method: 'GET',
     pattern: new RegExp(
-      `^lessons/${UUID}/blocks/${UUID}/(pinta-submission|pinta-carryover|art-slots)$`,
+      `^lessons/${UUID}/blocks/${UUID}/(pinta-submission|pinta-carryover|pinta-model|art-slots)$`,
     ),
     upstream: 'GET',
     pintaRead: true,
@@ -112,6 +112,31 @@ const ROUTES: readonly Route[] = [
 ]
 const SMALL = 64_000
 const LARGE = 2 * 1024 * 1024
+const SHA256 = /^[a-f0-9]{64}$/
+const DETAIL_HASHES_MAX = 64
+
+/**
+ * Revisão do C2: os detalhes da recusa que o cliente comum lê (`ApiError.details`): a revisão da
+ * conta (`currentRevision`), a versão do editor que a conta pede (`requiredVersion`) e as partes
+ * que faltam (`hashes`). Só essas chaves, cada uma na sua forma, e a lista com teto; o resto do
+ * corpo do Members nunca sai daqui.
+ */
+function playerDetails(raw: unknown): Record<string, unknown> | null {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const input = raw as Record<string, unknown>,
+    out: Record<string, unknown> = {}
+  const count = (value: unknown, min: number) =>
+    typeof value === 'number' && Number.isSafeInteger(value) && value >= min
+  if (count(input.currentRevision, 0)) out.currentRevision = input.currentRevision
+  if (count(input.requiredVersion, 1)) out.requiredVersion = input.requiredVersion
+  if (Array.isArray(input.hashes) && input.hashes.length <= DETAIL_HASHES_MAX) {
+    const hashes = input.hashes.filter(
+      (hash): hash is string => typeof hash === 'string' && SHA256.test(hash),
+    )
+    if (hashes.length) out.hashes = hashes
+  }
+  return Object.keys(out).length ? out : null
+}
 
 function error(status: number, code: string, message?: string) {
   return NextResponse.json(
@@ -128,8 +153,9 @@ function hasPintaDelivery(value: unknown, depth = 0): boolean {
 }
 /**
  * A resposta da borda para a página. O sucesso vai como veio (a mesma vista do player da família);
- * a recusa vai só com o código, a frase do Members e o prazo do quiz. Um 401 é a sessão do crachá
- * que acabou; um 403 que não é a recusa da fonte ou da vaga é defeito de configuração (502).
+ * a recusa vai só com o código, a frase do Members, os detalhes que o player lê
+ * (`playerDetails`) e o prazo do quiz. Um 401 é a sessão do crachá que acabou; um 403 que não é a
+ * recusa da fonte ou da vaga é defeito de configuração (502).
  */
 function respond(response: GatewayResponse<unknown>, route: Route) {
   const headers = {
@@ -144,19 +170,21 @@ function respond(response: GatewayResponse<unknown>, route: Route) {
   if (response.status === 401) return error(401, 'SCHOOL_SESSION_REQUIRED')
   if (response.status < 400 || response.status > 599) return error(502, 'UPSTREAM_ERROR')
   const envelope = response.body as {
-    error?: { code?: unknown; message?: unknown }
+    error?: { code?: unknown; message?: unknown; details?: unknown }
     retryAvailableAt?: unknown
   } | null
   const raw = envelope?.error?.code,
     code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
   if (response.status === 403 && code !== 'ACCESS_DENIED' && code !== 'SCHOOL_SEAT_REQUIRED')
     return error(502, 'UPSTREAM_ERROR')
-  const message = envelope?.error?.message
+  const message = envelope?.error?.message,
+    details = playerDetails(envelope?.error?.details)
   return NextResponse.json(
     {
       error: {
         code,
         ...(typeof message === 'string' && message.length <= 500 ? { message } : {}),
+        ...(details ? { details } : {}),
       },
       ...(typeof envelope?.retryAvailableAt === 'string' &&
       !Number.isNaN(Date.parse(envelope.retryAvailableAt))

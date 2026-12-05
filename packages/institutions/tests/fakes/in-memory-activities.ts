@@ -474,6 +474,29 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     return out.slice(0, limit)
   }
 
+  async receivedLessonActivity(
+    enrollmentIds: readonly string[],
+    lessonId: string,
+  ): Promise<string | null> {
+    const open = this.mine(this.s.activities)
+      .filter(
+        (a) =>
+          a.status === 'ativa' &&
+          a.content.kind === 'jornada_aula' &&
+          a.content.id.toLowerCase() === lessonId.toLowerCase(),
+      )
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+    for (const activity of open)
+      if (
+        this.mine(this.s.students).some(
+          (student) =>
+            student.activityId === activity.id && enrollmentIds.includes(student.classEnrollmentId),
+        )
+      )
+        return activity.id
+    return null
+  }
+
   async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
     // O único `assignments_request_uq` (por escola), com a tarefa antiga também.
     if (

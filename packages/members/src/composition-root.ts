@@ -195,6 +195,7 @@ import { createParentReportGamesGateway } from './infrastructure/gateways/parent
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
+import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
 import { createSchoolRecipientHttpGateway } from './infrastructure/gateways/school-recipient-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
@@ -1482,6 +1483,16 @@ export async function createApplication(env: Env): Promise<Application> {
       seats: schoolSeats,
       store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
     }),
+    // C2 review: the teacher's assignment (schools service, through the gateway) lifts only the
+    // sequence lock of a badge lesson. Without the gateway configured, the lock stays.
+    ...(env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+      ? {
+          schoolAssignments: createSchoolLessonAssignmentHttpGateway({
+            gatewayUrl: env.GATEWAY_URL,
+            hmacSecret: env.MEMBERS_HMAC_SECRET,
+          }),
+        }
+      : {}),
     regular: createOwnRegularSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
