@@ -162,6 +162,9 @@ export const gameTwoDMultiplayerHostRuntime = `
         return function () { if (following === selection) following = null; };
       },
       stageSize: function () {
+        // Recipient confirmations must not depend on rAF for an offscreen sandbox.
+        // While parsing, preserve the authored canvas that has not arrived yet.
+        if (!disposed && !_stageCtx && typeof document !== 'undefined' && document.body && document.readyState !== 'loading') ensureStage();
         if (disposed || !_stageCanvas || !_stageCtx) return null;
         return record({ width: stageW(_stageCtx), height: stageH(_stageCtx) });
       },

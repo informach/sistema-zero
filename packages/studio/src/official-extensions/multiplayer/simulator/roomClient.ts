@@ -167,7 +167,8 @@ export async function openLocalRoom(
       return Promise.reject(new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.'))
     const id = nextId++
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => close('RUNTIME_BUDGET_EXCEEDED', true), deadlineMs)
+      const sentAt = performance.now()
+      const timer = setTimeout(() => {console.error('[room-deadline]', JSON.stringify({id, method:body.method, elapsed:performance.now()-sentAt, deadline:deadlineMs}));close('RUNTIME_BUDGET_EXCEEDED', true)}, deadlineMs)
       waiting.set(id, { resolve, reject, timer })
       worker.postMessage({ ...body, id } satisfies RoomRequest)
     })

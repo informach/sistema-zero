@@ -70,6 +70,20 @@ describe('private native presentation of game-2d', () => {
     ).toBe('[[0,null],[0,null],1,{"width":320,"height":480}]')
   })
 
+  test('confirmed native poses can resolve the parsed stage without waiting for a visible animation frame', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      let queries=0;document.querySelector=()=>{queries++;return canvas};
+      document.body={style:{},appendChild(){}};document.readyState='loading';
+      const parsing=[queries,nativeHost.stageSize()];
+      document.readyState='interactive';
+      const ready=nativeHost.stageSize();
+      return JSON.stringify([parsing,queries,ready]);
+    })()`),
+    ).toBe('[[0,null],1,{"width":320,"height":480}]')
+  })
+
   test('a private presentation phase surrounds authored drawing once per physical frame', () => {
     const { run } = runtime()
     expect(run('typeof nativeHost.present')).toBe('function')
