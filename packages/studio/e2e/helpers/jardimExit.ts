@@ -51,7 +51,11 @@ export async function disk() {
 
 function canvas() {
   const ws = Blockly.Workspace.getAll().find(
-    (w) => !w.isFlyout && w.getAllBlocks(false).some((b) => b.type === 'sz_frame_start'),
+    (w) =>
+      w instanceof Blockly.WorkspaceSvg &&
+      w.getParentSvg()?.isConnected &&
+      !w.isFlyout &&
+      w.getAllBlocks(false).some((b) => b.type === 'sz_frame_start'),
   )
   if (!ws) throw new Error('Canvas da aula ainda não abriu')
   return ws

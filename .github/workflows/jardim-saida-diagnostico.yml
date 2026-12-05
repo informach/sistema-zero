@@ -2,6 +2,12 @@ name: Jardim — saída pelo menu
 on:
   push:
     branches: [diagnose/jardim-saida-20261205]
+    paths:
+      - .github/workflows/jardim-saida-diagnostico.yml
+      - packages/community-kids/e2e-lesson-layout/**
+      - packages/studio/e2e/helpers/jardimExit.ts
+      - packages/studio/src/**
+      - packages/member-shell/src/components/studio/**
   workflow_dispatch:
 permissions:
   contents: read
