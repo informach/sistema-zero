@@ -51,7 +51,10 @@ async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentit
     await assertAdultNamespaceOpen(tx, identity.accountId)
   } else {
     const [profile] = await tx
-      .select()
+      .select({
+        deletedAt: canonicalLearnerProfiles.deletedAt,
+        creatorAccountSnapshotId: canonicalLearnerProfiles.creatorAccountSnapshotId,
+      })
       .from(canonicalLearnerProfiles)
       .where(eq(canonicalLearnerProfiles.profileId, identity.profileId))
       .limit(1)
