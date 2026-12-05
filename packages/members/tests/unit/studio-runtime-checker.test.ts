@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { ValidationError } from '@sistemazero/core/errors'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { prepareClassicCheckDocument } from '@sistemazero/studio/server-check'
 import {
@@ -303,7 +304,7 @@ test('a data de salvamento não faz a verificação ignorar regras novas', async
   expect(ctx.bodies).toHaveLength(2)
 })
 
-test('um estado de blocos diferente não é servido pelo resultado anterior', async () => {
+test('um estado de blocos inválido continua recusado mesmo com resultado anterior', async () => {
   const ctx = setup(() => ok())
   await ctx.run()
   // A semântica do IR ainda será conferida pelo preparador; nunca removê-lo da impressão.
@@ -312,6 +313,18 @@ test('um estado de blocos diferente não é servido pelo resultado anterior', as
     updatedAt: project.updatedAt + 1000,
     blocksState: { changed: true },
   }
-  await ctx.run(false, changed)
-  expect(ctx.bodies.length === 2).toBe(true)
+  await expect(ctx.run(false, changed)).rejects.toBeInstanceOf(ValidationError)
+  expect(ctx.bodies).toHaveLength(1)
+})
+
+test('o programa equivalente de outro perfil tem sua própria execução', async () => {
+  const ctx = setup(() => ok())
+  await ctx.run()
+  await ctx.checker.check({
+    requester: 'outro-perfil',
+    kind: 'classic',
+    project,
+    objectives: [objective],
+  })
+  expect(ctx.bodies).toHaveLength(2)
 })
