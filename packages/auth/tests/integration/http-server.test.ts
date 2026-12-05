@@ -3575,7 +3575,8 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
 
   test('seleção e saída antigas recusam qualquer sessão do Kids no próprio Auth', async () => {
     const { app, accountId, refreshTokens } = await setup()
-    for (const kind of ['parent', 'student']) {
+    // `school` é a sessão do crachá (E5): também um contexto Kids, nunca a conta.
+    for (const kind of ['parent', 'student', 'school']) {
       const headers = gwAccount(accountId, { 'x-auth-kids-context': kind })
       const select = await app.handle(req('POST', `/auth/profiles/${PROFILE_ID}/select`, headers))
       expect(select.status).toBe(403)
@@ -3590,6 +3591,25 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
       )
       expect(exit.status).toBe(403)
       expect(await code(exit)).toBe('KIDS_CONTEXT_FORBIDDEN')
+    }
+    // A sessão do crachá também não lista, cria nem arquiva perfis (o `x-auth-user-id` dela é o
+    // perfil do aluno, sem conta).
+    const school = gwAccount(accountId, {
+      'x-auth-kids-context': 'school',
+      'x-auth-kids-institution-id': crypto.randomUUID(),
+    })
+    for (const request of [
+      req('GET', '/auth/profiles', school),
+      req('POST', '/auth/profiles', school, {
+        requestId: crypto.randomUUID(),
+        name: 'Outra criança',
+        birthDate: '2016-05-10',
+      }),
+      req('DELETE', `/auth/profiles/${PROFILE_ID}`, school),
+    ]) {
+      const refused = await app.handle(request)
+      expect(refused.status).toBe(403)
+      expect(await code(refused)).toBe('KIDS_CONTEXT_FORBIDDEN')
     }
     // Sem o header (Gateway antigo), o refresh da família Kids também denuncia o contexto.
     const refreshToken = 'refresh-de-uma-familia-kids'

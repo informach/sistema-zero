@@ -31,12 +31,20 @@ import { ORGANIZERS, SchoolAccess } from './school-access'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const YEAR_CLOSED = 'Este ano letivo já foi encerrado.'
 const CLASS_NOT_FOUND = 'Não encontramos esta turma nesta escola.'
+/** Na impressão, até quantos perfis que faltavam vão ao Auth ao mesmo tempo. */
+const PROFILE_CONCURRENCY = 5
+/**
+ * O tempo para buscar os perfis que faltavam antes de imprimir. Passou: nada é emitido (a borda
+ * corta o pedido em 30 segundos, e um código emitido depois disso se perderia).
+ */
+const PROFILE_BUDGET_MS = 15_000
 
 export interface SchoolAccessServiceDeps {
   tenant: (institutionId: string) => SchoolTenantRepository
   gateway: Pick<InstitutionsGateway, 'checkStaffLink'> & SchoolAccessGateway
   links: SchoolProfileLinksRepository
   logger: Logger
+  clock?: () => Date
 }
 
 /** Um aluno da turma, como a impressão precisa (o cadastro de agora e a matrícula ativa). */
@@ -376,16 +384,28 @@ export class InstitutionSchoolAccessService {
 
   /**
    * Os alunos com matrícula ativa na turma (ou os escolhidos, que precisam estar entre eles), até
-   * 40 por vez, com o cadastro de agora.
+   * 40 por vez, com o cadastro de agora. Os escolhidos são lidos pelo id (a turma e a situação
+   * conferidas no banco), nunca recortados da primeira página da lista por nome: o aluno do fim do
+   * alfabeto numa turma grande também imprime.
    */
   private async printStudents(
     tx: SchoolTenantTx,
     classId: string,
     enrollmentIds: string[] | undefined,
   ): Promise<PrintStudent[]> {
+    const wanted =
+      enrollmentIds === undefined
+        ? undefined
+        : [...new Set(enrollmentIds.map((id) => id.toLowerCase()))]
+    if (wanted !== undefined) {
+      if (!wanted.length || !wanted.every((id) => UUID.test(id)))
+        throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.noStudents)
+      if (wanted.length > SCHOOL_ACCESS_BATCH_MAX)
+        throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.tooMany)
+    }
     const records = await tx.students(
-      { classId, status: 'ativa' },
-      { after: null, limit: SCHOOL_ACCESS_BATCH_MAX * 2 + 1 },
+      { classId, status: 'ativa', ...(wanted ? { enrollmentIds: wanted } : {}) },
+      { after: null, limit: (wanted?.length ?? SCHOOL_ACCESS_BATCH_MAX * 2) + 1 },
     )
     const active = records.flatMap((record): PrintStudent[] =>
       record.enrollment?.status === 'ativa' && record.enrollment.classId === classId
@@ -400,28 +420,40 @@ export class InstitutionSchoolAccessService {
           ]
         : [],
     )
-    let chosen = active
-    if (enrollmentIds !== undefined) {
-      const wanted = [...new Set(enrollmentIds.map((id) => id.toLowerCase()))]
-      chosen = active.filter((student) => wanted.includes(student.enrollmentId))
-      if (chosen.length !== wanted.length)
-        throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.noStudents)
-    }
-    if (!chosen.length) throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.noStudents)
-    if (chosen.length > SCHOOL_ACCESS_BATCH_MAX)
+    if (wanted !== undefined && active.length !== wanted.length)
+      throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.noStudents)
+    if (!active.length) throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.noStudents)
+    if (active.length > SCHOOL_ACCESS_BATCH_MAX)
       throw new SchoolInvalidError(SCHOOL_ACCESS_MESSAGES.tooMany)
-    return chosen
+    return active
   }
 
-  /** A matrícula ativa sem perfil (a ativação não alcançou o Auth): tenta de novo, um por um. */
+  /**
+   * A matrícula ativa sem perfil (a ativação não alcançou o Auth): tenta de novo, até 5 ao mesmo
+   * tempo. Um perfil que não veio, ou o tempo que passou do limite, param a impressão ANTES de
+   * emitir qualquer código (502): o código emitido para um pedido que a borda já cortou se perde.
+   */
   private async ensureMissingProfiles(institutionId: string, students: readonly PrintStudent[]) {
-    for (const student of students)
-      if (!student.profileId)
-        await this.ensureProfile(institutionId, {
-          id: student.registrationId,
-          fullName: student.fullName,
-          birthDate: student.birthDate,
-        })
+    const missing = students.filter((student) => !student.profileId)
+    const started = this.now()
+    for (let at = 0; at < missing.length; at += PROFILE_CONCURRENCY) {
+      const round = missing.slice(at, at + PROFILE_CONCURRENCY)
+      const found = await Promise.all(
+        round.map((student) =>
+          this.ensureProfile(institutionId, {
+            id: student.registrationId,
+            fullName: student.fullName,
+            birthDate: student.birthDate,
+          }),
+        ),
+      )
+      if (found.some((profileId) => profileId === null)) throw this.upstream('profiles', 502)
+      if (this.now() - started > PROFILE_BUDGET_MS) throw this.upstream('profiles_slow', 504)
+    }
+  }
+
+  private now(): number {
+    return (this.deps.clock?.() ?? new Date()).getTime()
   }
 
   private upstream(step: string, status: number): UpstreamUnavailableError {

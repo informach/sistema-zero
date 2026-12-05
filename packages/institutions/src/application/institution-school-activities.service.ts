@@ -1275,7 +1275,9 @@ export class InstitutionSchoolActivitiesService {
       const enrollments = (await tx.enrollmentsOfProfile(profileId)).filter(
         (e) => e.status === 'ativa',
       )
-      if (!enrollments.length) return []
+      // Sem matrícula ativa do perfil nesta escola: 404, para a rota corrigir pelo Auth (o perfil
+      // da família ligado). A matrícula sem atividade é a lista vazia de sempre.
+      if (!enrollments.length) throw new SchoolNotFoundError(MSG.studentEnrollment)
       // Só as que o aluno recebeu, filtradas no banco ANTES do teto: as abertas da turma para
       // outros alunos não tomam o lugar das dele.
       const received = await tx.receivedActivities(

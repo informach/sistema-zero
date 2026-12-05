@@ -4,12 +4,15 @@ import path from 'node:path'
 import { TooManyRequestsError } from '@sistemazero/core/http'
 import { normalizeSchoolTicketCode } from '@sistemazero/core/institutions'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { eq, sql } from 'drizzle-orm'
+import { eq, inArray, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { decodeJwt } from 'jose'
+import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
+import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import { ProfileLimitReachedError } from '../../src/domain/profile/profile.errors'
 import {
   SchoolBadgeInvalidError,
   SchoolDeviceCodeInvalidError,
@@ -20,7 +23,7 @@ import {
   SchoolTicketLockedError,
   SchoolTicketUsedError,
 } from '../../src/domain/school-access/errors'
-import { schoolSecretHash } from '../../src/domain/school-access/policy'
+import { schoolAttemptKey, schoolSecretHash } from '../../src/domain/school-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import {
@@ -33,8 +36,11 @@ import {
   institutionBadges,
   institutionLearnerProfiles,
   institutionSchoolSessions,
+  profileAdmissionAttempts,
   profileAdmissions,
+  profileCreationIntents,
   profiles,
+  studyAttempts,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
@@ -82,9 +88,10 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
           ? repository.validateSession(claims.kids, claims.sub, new Date())
           : Promise.resolve(false),
     })
-  const service = () =>
+  const service = (options: { repository?: SchoolAccessRepository; clock?: () => Date } = {}) =>
     new SchoolAccessService({
-      repository,
+      repository: options.repository ?? repository,
+      clock: options.clock,
       tokens: issuer(),
       guardians: {
         resolveParentSession: async (userId, sessionId) => ({
@@ -147,6 +154,42 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     await users.create(adult)
     await users.create(otherAdult)
   })
+
+  /** O repositório de verdade, contando quantas vezes cada conferência de código chegou ao banco. */
+  function counting() {
+    const checks = new Map<string, number>()
+    const counted = new Proxy(repository, {
+      get(target, property: string, receiver) {
+        const value = Reflect.get(target, property, receiver)
+        if (typeof value !== 'function') return value
+        return (...args: unknown[]) => {
+          checks.set(property, (checks.get(property) ?? 0) + 1)
+          return value.apply(target, args)
+        }
+      },
+    })
+    return { repository: counted as SchoolAccessRepository, checks }
+  }
+
+  /** Quantas vezes cada desfecho apareceu entre pedidos ao mesmo tempo. */
+  async function outcomes(promises: Promise<unknown>[]) {
+    const settled = await Promise.allSettled(promises)
+    const tally = new Map<string, number>()
+    for (const result of settled) {
+      const name =
+        result.status === 'fulfilled' ? 'ok' : ((result.reason as Error)?.constructor?.name ?? '?')
+      tally.set(name, (tally.get(name) ?? 0) + 1)
+    }
+    return Object.fromEntries(tally)
+  }
+
+  async function attemptCount(key: string) {
+    const [row] = await conn.db
+      .select({ count: studyAttempts.count })
+      .from(studyAttempts)
+      .where(eq(studyAttempts.keyHash, key))
+    return row?.count ?? 0
+  }
 
   function claimsOf(user: UserAggregate): AccessTokenClaims {
     return {
@@ -714,6 +757,390 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect((await service().enter({ deviceToken: other, code: issued.code })).profile.id).toBe(
       student.profileId,
     )
+  })
+
+  test('40 crachás errados ao mesmo tempo no mesmo tablet: no máximo 10 chegam a ser conferidos', async () => {
+    const device = await tablet()
+    const spy = counting()
+    const tally = await outcomes(
+      Array.from({ length: 40 }, (_, i) =>
+        service({ repository: spy.repository }).previewBadge({
+          deviceToken: device,
+          code: `ZZZ${String(i).padStart(3, '0').replace(/[01]/g, 'Z')}`,
+        }),
+      ),
+    )
+    expect(spy.checks.get('findBadge') ?? 0).toBe(10)
+    expect(tally).toEqual({ SchoolBadgeInvalidError: 10, TooManyRequestsError: 30 })
+    // Também no "Sou eu": nada mais é conferido neste tablet na janela.
+    const entering = counting()
+    expect(
+      await failure(
+        service({ repository: entering.repository }).enter({ deviceToken: device, code: 'ZZZZZZ' }),
+      ),
+    ).toBeInstanceOf(TooManyRequestsError)
+    expect(entering.checks.get('openSession') ?? 0).toBe(0)
+  })
+
+  test('40 bilhetes errados ao mesmo tempo do mesmo adulto: no máximo 10 conferidos', async () => {
+    const student = await learner()
+    await ticket(student.registrationId)
+    const spy = counting()
+    const claims = claimsOf(adult)
+    const tally = await outcomes(
+      Array.from({ length: 40 }, (_, i) =>
+        i % 2 === 0
+          ? service({ repository: spy.repository }).checkTicket(claims, {
+              code: 'ZZZZ-ZZZZ',
+              birthDate: '2016-03-14',
+            })
+          : service({ repository: spy.repository }).redeemTicket(claims, {
+              code: 'ZZZZ-ZZZZ',
+              birthDate: '2016-03-14',
+              mode: 'take_provisional',
+            }),
+      ),
+    )
+    expect((spy.checks.get('checkTicket') ?? 0) + (spy.checks.get('redeemTicket') ?? 0)).toBe(10)
+    expect(tally).toEqual({ SchoolTicketInvalidError: 10, TooManyRequestsError: 30 })
+  })
+
+  test('40 códigos de tablet errados ao mesmo tempo do mesmo IP: no máximo 10 conferidos', async () => {
+    const spy = counting()
+    const ip = `10.9.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`
+    const tally = await outcomes(
+      Array.from({ length: 40 }, () =>
+        service({ repository: spy.repository }).registerDevice({ code: 'ZZZ-ZZZZ', ip }),
+      ),
+    )
+    expect(spy.checks.get('registerDevice') ?? 0).toBe(10)
+    expect(tally).toEqual({ SchoolDeviceCodeInvalidError: 10, TooManyRequestsError: 30 })
+  })
+
+  test('nascimentos errados ao mesmo tempo, de adultos diferentes: o bilhete trava na 5ª falha', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const others: UserAggregate[] = []
+    for (let i = 0; i < 12; i++) {
+      const other = UserAggregate.register({
+        id: randomUUID(),
+        email: Email.create(`tentativa-${randomUUID()}@example.com`),
+        passwordHash: 'unused-test-hash',
+        firstName: 'Tentativa',
+        lastName: String(i),
+        role: 'customer',
+      })
+      await users.create(other)
+      others.push(other)
+    }
+    const tally = await outcomes(
+      others.map((other) =>
+        service().checkTicket(claimsOf(other), { code, birthDate: '2016-03-15' }),
+      ),
+    )
+    expect(tally).toEqual({ SchoolTicketInvalidError: 4, SchoolTicketLockedError: 8 })
+    const [row] = await conn.db
+      .select()
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, student.registrationId))
+    expect(row?.failedAttempts).toBe(5)
+    expect(row?.lockedAt).not.toBeNull()
+  })
+
+  test('só a falha gasta tentativa: o acerto devolve a vaga reservada', async () => {
+    const student = await learner()
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    const deviceId = (await service().listDevices(SCHOOL_A)).devices[0]?.id ?? ''
+    const key = schoolAttemptKey.badge(deviceId)
+    for (let i = 0; i < 9; i++)
+      expect(
+        await failure(service().previewBadge({ deviceToken: device, code: 'ZZZ ZZZ' })),
+      ).toBeInstanceOf(SchoolBadgeInvalidError)
+    expect(await attemptCount(key)).toBe(9)
+    await service().previewBadge({ deviceToken: device, code: issued.code })
+    await service().enter({ deviceToken: device, code: issued.code })
+    expect(await attemptCount(key)).toBe(9)
+    // A 10ª falha ainda é conferida; a 11ª, não.
+    expect(
+      await failure(service().previewBadge({ deviceToken: device, code: 'ZZZ ZZZ' })),
+    ).toBeInstanceOf(SchoolBadgeInvalidError)
+    expect(
+      await failure(service().enter({ deviceToken: device, code: issued.code })),
+    ).toBeInstanceOf(TooManyRequestsError)
+  })
+
+  test('assumir o provisório não tem prazo de guarda: vale com o relógio do serviço atrasado', async () => {
+    // O relógio do serviço um minuto atrás do relógio da máquina, em todos os passos.
+    const late = service({ clock: () => new Date(Date.now() - 60_000) })
+    const registrationId = randomUUID()
+    const { profileId } = await late.ensureLearnerProfile({
+      requestId: registrationId,
+      institutionId: SCHOOL_A,
+      registrationId,
+      fullName: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    const { tickets } = await late.issueTickets({
+      institutionId: SCHOOL_A,
+      institutionName: 'Escola Ipê Amarelo',
+      issuedBy: STAFF,
+      items: [
+        {
+          registrationId,
+          className: '5º ano B',
+          fullName: 'Theo Almeida Costa',
+          birthDate: '2016-03-14',
+        },
+      ],
+    })
+    const issued = tickets[0]
+    if (issued?.outcome !== 'issued') throw new Error('Bilhete não saiu')
+    expect(
+      await late.redeemTicket(claimsOf(adult), {
+        code: issued.code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+    ).toEqual({ mode: 'take_provisional', profileId, replay: false })
+  })
+
+  /** A criação de perfil da família com o teto do plano dado (o Members falso). */
+  function createProfile(maxProfiles: number) {
+    return new CreateProfileService(
+      new DrizzleProfileRepository(conn.db),
+      { getAllowance: async () => ({ maxProfiles }) },
+      () => randomUUID(),
+      () => new Date(),
+      { tryProfile: async () => {} },
+    )
+  }
+  const createOwn = (maxProfiles: number, owner: UserAggregate) =>
+    createProfile(maxProfiles).execute({
+      requestId: randomUUID(),
+      accountUserId: owner.id,
+      name: 'Filha da família',
+      birthDate: '2017-08-01',
+    })
+
+  test('família só com a escola (teto 0) assume o provisório; o perfil da escola não ocupa vaga do plano', async () => {
+    // Sem compra do Kids o teto é 0: criar perfil próprio é recusado...
+    expect(await failure(createOwn(0, adult))).toBeInstanceOf(ProfileLimitReachedError)
+    // ...e assumir o provisório não consulta o teto (a escola paga a vaga).
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+    ).toEqual({ mode: 'take_provisional', profileId: student.profileId, replay: false })
+    // A admissão de agora só prepara a Jornada (`profile_admissions`): nenhuma reserva de vaga da
+    // família (intenção e tentativa da admissão por fonte) é aberta para o perfil da escola.
+    expect(
+      await conn.db
+        .select()
+        .from(profileCreationIntents)
+        .where(eq(profileCreationIntents.profileId, student.profileId)),
+    ).toEqual([])
+    expect(
+      await conn.db
+        .select()
+        .from(profileAdmissionAttempts)
+        .where(eq(profileAdmissionAttempts.profileId, student.profileId)),
+    ).toEqual([])
+    // Com o plano de 1 perfil, a família ainda cria o filho dela: o da escola não conta.
+    const own = await createOwn(1, adult)
+    expect(own.id).not.toBe(student.profileId)
+    expect(await failure(createOwn(1, adult))).toBeInstanceOf(ProfileLimitReachedError)
+    // Encerrada a matrícula, o perfil assumido passa a contar (como um filho da conta): 2 de 2.
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+    })
+    expect(await failure(createOwn(2, adult))).toBeInstanceOf(ProfileLimitReachedError)
+    const [kept] = await conn.db.select().from(profiles).where(eq(profiles.id, student.profileId))
+    expect(kept).toMatchObject({ accountUserId: adult.id, status: 'active' })
+  })
+
+  test('o perfil da família ligado à escola segue contando no teto do plano', async () => {
+    const own = await createOwn(1, otherAdult)
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    await conn.db.update(profiles).set({ admissionState: 'ready' }).where(eq(profiles.id, own.id))
+    await service().redeemTicket(claimsOf(otherAdult), {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: own.id,
+    })
+    expect(await failure(createOwn(1, otherAdult))).toBeInstanceOf(ProfileLimitReachedError)
+  })
+
+  test('fim da matrícula: o provisório sem família é arquivado e ativar de novo o devolve, sem duplicar', async () => {
+    const student = await learner()
+    await ticket(student.registrationId)
+    await badge(student.registrationId)
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+    })
+    const [archived] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect(archived?.status).toBe('archived')
+    const [ended] = await conn.db
+      .select()
+      .from(institutionLearnerProfiles)
+      .where(eq(institutionLearnerProfiles.registrationId, student.registrationId))
+    expect(ended?.endedAt).not.toBeNull()
+    // Ativar de novo a mesma matrícula: o mesmo perfil volta a valer.
+    const again = await service().ensureLearnerProfile({
+      requestId: student.registrationId,
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+      fullName: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    expect(again).toEqual({ profileId: student.profileId, provisional: true, created: false })
+    const [restored] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect(restored?.status).toBe('active')
+    const [open] = await conn.db
+      .select()
+      .from(institutionLearnerProfiles)
+      .where(eq(institutionLearnerProfiles.registrationId, student.registrationId))
+    expect(open?.endedAt).toBeNull()
+    expect(
+      await conn.db
+        .select()
+        .from(profiles)
+        .where(eq(profiles.custodyRegistrationId, student.registrationId)),
+    ).toHaveLength(1)
+    // O crachá novo entra de novo no tablet.
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    expect((await service().enter({ deviceToken: device, code: issued.code })).profile.id).toBe(
+      student.profileId,
+    )
+  })
+
+  test('90 dias depois do fim, a purga tira o nome e o nascimento do provisório sem conta', async () => {
+    const now = new Date()
+    const cutoff = new Date(now.getTime() - 90 * 86_400_000)
+    const old = new Date(cutoff.getTime() - 86_400_000)
+    // A: nunca resgatado. B: a família ligou o perfil dela (o provisório ficou arquivado).
+    // C: a família assumiu o provisório (é dela). D: acabou há pouco.
+    const a = await learner()
+    await ticket(a.registrationId)
+    const aBadge = await badge(a.registrationId)
+    const device = await tablet()
+    await service().enter({ deviceToken: device, code: aBadge.code })
+    const b = await learner()
+    const bCode = await ticket(b.registrationId)
+    const family = await legacyChild(adult)
+    await service().redeemTicket(claimsOf(adult), {
+      code: bCode,
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: family,
+    })
+    const c = await learner()
+    const cCode = await ticket(c.registrationId)
+    await service().redeemTicket(claimsOf(otherAdult), {
+      code: cCode,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    const d = await learner()
+    for (const student of [a, b, c, d])
+      await service().revokeLearner({
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+      })
+    // O fim de A, B e C foi há mais de 90 dias (a linha nasceu antes, para o CHECK das datas).
+    await conn.db
+      .update(institutionLearnerProfiles)
+      .set({ endedAt: old, createdAt: new Date(old.getTime() - 1000) })
+      .where(
+        inArray(institutionLearnerProfiles.registrationId, [
+          a.registrationId,
+          b.registrationId,
+          c.registrationId,
+        ]),
+      )
+    const result = await repository.deleteExpired(new Date(0), cutoff, now)
+    expect(result.learners).toBeGreaterThanOrEqual(2)
+    const read = async (id: string) =>
+      (await conn.db.select().from(profiles).where(eq(profiles.id, id)))[0]
+    for (const id of [a.profileId, b.profileId])
+      expect(await read(id)).toMatchObject({
+        name: 'Aluno da escola',
+        birthDate: null,
+        status: 'archived',
+        accountUserId: null,
+      })
+    // O perfil que a família assumiu, o perfil dela que foi ligado e o fim recente ficam.
+    expect(await read(c.profileId)).toMatchObject({
+      name: 'Theo Almeida Costa',
+      accountUserId: otherAdult.id,
+    })
+    expect((await read(family))?.name).toBe('Theo da família')
+    expect(await read(d.profileId)).toMatchObject({
+      name: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    // Os bilhetes, os crachás e as sessões de A e B saíram; o vínculo e o id do perfil ficam.
+    for (const registrationId of [a.registrationId, b.registrationId]) {
+      expect(
+        await conn.db
+          .select()
+          .from(institutionAccessTickets)
+          .where(eq(institutionAccessTickets.registrationId, registrationId)),
+      ).toEqual([])
+      expect(
+        await conn.db
+          .select()
+          .from(institutionBadges)
+          .where(eq(institutionBadges.registrationId, registrationId)),
+      ).toEqual([])
+    }
+    expect(
+      await conn.db
+        .select()
+        .from(institutionSchoolSessions)
+        .where(eq(institutionSchoolSessions.profileId, a.profileId)),
+    ).toEqual([])
+    expect(
+      (await service().resolve({ institutionId: SCHOOL_A, registrationIds: [a.registrationId] }))
+        .links,
+    ).toEqual([
+      {
+        institutionId: SCHOOL_A,
+        registrationId: a.registrationId,
+        profileId: a.profileId,
+        provisional: true,
+      },
+    ])
+    // Repetir a purga não faz nada; o aluno A que volta à escola recebe o mesmo perfil com o
+    // cadastro de agora.
+    expect((await repository.deleteExpired(new Date(0), cutoff, now)).learners).toBe(0)
+    await service().ensureLearnerProfile({
+      requestId: a.registrationId,
+      institutionId: SCHOOL_A,
+      registrationId: a.registrationId,
+      fullName: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    expect(await read(a.profileId)).toMatchObject({
+      name: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+      status: 'active',
+    })
   })
 
   test('na borda HTTP: interna só do consumidor institutions, renovar sem Bearer é sessão inválida', async () => {

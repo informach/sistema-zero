@@ -55,6 +55,7 @@ function montar() {
   // O Auth: o cadastro da Ana (na fake, o id da matrícula) e o perfil de agora dela.
   const authLinks: SchoolProfileLink[] = []
   const resolves: SchoolProfileResolveRequest[] = []
+  const openChecks: string[] = []
   const auth: SchoolAccessGateway = {
     ensureLearnerProfile: async () => notUsed(),
     issueSchoolTickets: async () => notUsed(),
@@ -97,6 +98,7 @@ function montar() {
         return changed
       },
       async hasOpenEnrollment(institutionId, profileId) {
+        openChecks.push(profileId)
         return world.state.enrollments.some(
           (e) =>
             e.institutionId === institutionId &&
@@ -132,7 +134,7 @@ function montar() {
     internalToken: TOKEN,
     readiness: async () => {},
   })
-  return { server, world, sexto, ana, authLinks, resolves }
+  return { server, world, sexto, ana, authLinks, resolves, openChecks }
 }
 
 type Server = ReturnType<typeof montar>['server']
@@ -217,6 +219,19 @@ describe('rotas do aluno no tablet da escola (E5)', () => {
     expect((ok.body?.activities as { content: { title: string } }[])[0]?.content.title).toBe(
       'Mova a nave',
     )
+  })
+
+  test('o aluno matriculado sem atividade recebe a lista vazia sem perguntar nada ao Auth', async () => {
+    const { server, resolves, openChecks } = montar()
+    const vazia = await call(
+      server,
+      'GET',
+      '/institutions/school-student/activities',
+      cracha(PERFIL),
+    )
+    expect([vazia.status, vazia.body?.activities]).toEqual([200, []])
+    expect(openChecks).toEqual([])
+    expect(resolves).toEqual([])
   })
 
   test('a escola é a da claim: o mesmo perfil com outra escola não vê nada', async () => {

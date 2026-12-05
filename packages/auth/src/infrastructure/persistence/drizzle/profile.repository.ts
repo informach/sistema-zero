@@ -28,6 +28,7 @@ import {
   profileVoiceInputEvents,
   users,
 } from './schema'
+import { notSchoolSeatedProfile } from './school-seated-profile'
 
 const OwnerSchema = z.strictObject({ profileId: z.uuid(), accountUserId: z.uuid() })
 const CreationRequestSchema = z.strictObject({
@@ -248,9 +249,11 @@ export class DrizzleProfileRepository implements ProfileRepository {
         return existing.requestHash === request.requestHash
           ? { outcome: 'reused', profile: profileFromRow(existing.profile) }
           : { outcome: 'request_conflict' }
+      // O perfil que veio da escola (assumido, matrícula em curso) não ocupa vaga do plano: a escola
+      // paga a vaga dele (revisão do E5). A ordem segue contando todos.
       const [agg] = await tx
         .select({
-          count: sql<number>`count(*)::int`,
+          count: sql<number>`(count(*) filter (where ${notSchoolSeatedProfile(tx)}))::int`,
           maxOrder: sql<number>`coalesce(max(${profiles.sortOrder}), -1)::int`,
         })
         .from(profiles)

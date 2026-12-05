@@ -2291,6 +2291,13 @@ export const institutionLearnerProfiles = auth.table(
     linkMode: text('link_mode', { enum: SCHOOL_TICKET_REDEMPTION_MODES }),
     linkedBy: uuid('linked_by'),
     linkedAt: timestamp('linked_at', { withTimezone: true }),
+    /**
+     * Revisão do E5: a matrícula acabou (o serviço das escolas revogou o aluno). Nulo = em curso.
+     * Ativar de novo limpa. O provisório sem conta é arquivado no fim e, 90 dias depois, perde o
+     * nome e o nascimento na purga. O perfil assumido pela família só fica fora do teto do plano
+     * enquanto este campo é nulo.
+     */
+    endedAt: timestamp('ended_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
@@ -2314,6 +2321,10 @@ export const institutionLearnerProfiles = auth.table(
     `,
     ),
     check('institution_learner_profiles_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+    check(
+      'institution_learner_profiles_ended_ck',
+      sql`${t.endedAt} is null or ${t.endedAt} >= ${t.createdAt}`,
+    ),
   ],
 )
 

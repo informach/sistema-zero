@@ -6,6 +6,7 @@ import {
   SCHOOL_CODE_ALPHABET,
   SCHOOL_DEVICE_CODE_TTL_MINUTES,
   SCHOOL_DEVICE_VALID_DAYS,
+  SCHOOL_RECORDS_RETENTION_DAYS,
   SCHOOL_SESSION_IDLE_MINUTES,
   SCHOOL_SESSION_MAX_HOURS,
   SCHOOL_TICKET_VALID_DAYS,
@@ -22,6 +23,8 @@ export const SCHOOL_SESSION_IDLE_MS = SCHOOL_SESSION_IDLE_MINUTES * 60_000
 export const SCHOOL_SESSION_MAX_MS = SCHOOL_SESSION_MAX_HOURS * 3_600_000
 export const SCHOOL_ATTEMPT_LIMIT = SCHOOL_ACCESS_ATTEMPT_LIMIT
 export const SCHOOL_ATTEMPT_WINDOW_MS = SCHOOL_ACCESS_ATTEMPT_WINDOW_MINUTES * 60_000
+/** Os 90 dias do serviço das escolas depois do fim da matrícula (a purga do provisório sem conta). */
+export const SCHOOL_LEARNER_RETENTION_MS = SCHOOL_RECORDS_RETENTION_DAYS * 86_400_000
 
 /** Um código do alfabeto da escola, do tamanho pedido (bilhete 8, crachá 6, tablet 7, QR 32). */
 export function createSchoolCode(length: number): string {

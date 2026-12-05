@@ -92,6 +92,7 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   pageSize: 'Peça menos itens por página.',
   child: 'Não encontramos esta criança na sua família.',
   studentActivity: 'Não encontramos esta atividade para este aluno.',
+  studentEnrollment: 'Não encontramos a matrícula deste aluno nesta escola.',
   requestTaken:
     'Este pedido já foi usado por uma tarefa antiga desta escola. Abra a página de novo e crie a atividade.',
 } as const

@@ -56,12 +56,16 @@ export const SCHOOL_PROFILE_RESOLVE_MAX = 200
 export const SCHOOL_TICKET_REDEMPTION_MODES = ['link_existing', 'take_provisional'] as const
 export type SchoolTicketRedemptionMode = (typeof SCHOOL_TICKET_REDEMPTION_MODES)[number]
 
-/** Situação do tablet na lista da escola (G11), sempre com texto. */
-export const SCHOOL_DEVICE_STATUSES = ['pronto', 'sem_uso', 'desligado'] as const
+/**
+ * Situação do tablet na lista da escola (G11), sempre com texto. `vencido`: o prazo do aparelho
+ * acabou e ele não entra mais até ser preparado de novo com outro código.
+ */
+export const SCHOOL_DEVICE_STATUSES = ['pronto', 'sem_uso', 'vencido', 'desligado'] as const
 export type SchoolDeviceStatus = (typeof SCHOOL_DEVICE_STATUSES)[number]
 export const SCHOOL_DEVICE_STATUS_LABELS: Readonly<Record<SchoolDeviceStatus, string>> = {
   pronto: 'Pronto',
   sem_uso: 'Sem uso',
+  vencido: 'Precisa preparar de novo',
   desligado: 'Desligado',
 }
 
@@ -143,13 +147,22 @@ export function isSchoolBirthDate(value: unknown): value is string {
 
 /**
  * A situação do tablet na lista (G11): desligado quando a escola ou o próprio tablet desligou;
- * sem uso quando ninguém entrou nos últimos 7 dias; pronto no resto.
+ * vencido quando o prazo do aparelho acabou (o Auth não o aceita mais); sem uso quando ninguém
+ * entrou nos últimos 7 dias; pronto no resto.
  */
 export function schoolDeviceStatus(
-  device: { revokedAt: string | null; lastEntryAt: string | null; createdAt: string },
+  device: {
+    revokedAt: string | null
+    lastEntryAt: string | null
+    createdAt: string
+    expiresAt: string
+  },
   now: Date,
 ): SchoolDeviceStatus {
   if (device.revokedAt) return 'desligado'
+  // Prazo ilegível vale como vencido (o tablet que o Auth recusa nunca aparece pronto).
+  const expiresAt = Date.parse(device.expiresAt)
+  if (!(expiresAt > now.getTime())) return 'vencido'
   const last = Date.parse(device.lastEntryAt ?? device.createdAt)
   return now.getTime() - last > SCHOOL_DEVICE_IDLE_DAYS * 86_400_000 ? 'sem_uso' : 'pronto'
 }

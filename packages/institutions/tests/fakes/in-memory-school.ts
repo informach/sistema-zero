@@ -715,6 +715,7 @@ class InMemorySchoolTx implements SchoolTenantTx {
         if (!enrollment) return false
         if (after && order(registration, after) <= 0) return false
         if (filter.classId && enrollment.classId !== filter.classId) return false
+        if (filter.enrollmentIds && !filter.enrollmentIds.includes(enrollment.id)) return false
         return filter.status
           ? enrollment.status === filter.status
           : isSchoolEnrollmentOpen(enrollment.status)

@@ -33,7 +33,7 @@ import {
   type SchoolActivitiesTx,
   SchoolContentUnavailableError,
 } from '../../src/domain/school-activities'
-import type { SchoolCapacityError } from '../../src/domain/school-students'
+import type { SchoolCapacityError, SchoolStudentsFilter } from '../../src/domain/school-students'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -3737,6 +3737,21 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(todos).toHaveLength(23)
     expect(vistos).toEqual(todos.map((s) => s.registrationId))
     expect(new Set(vistos).size).toBe(23)
+    // A impressão dos escolhidos (revisão do E5): o aluno do fim da lista, pelo id da matrícula.
+    const repoC = new DrizzleSchoolTenantRepository(connection.db, C)
+    const lerC = async (filter: SchoolStudentsFilter, limit: number) => {
+      const lido = await repoC.run(null, (tx) => tx.students(filter, { after: null, limit }))
+      if (!lido.ok) throw new Error('leitura recusada')
+      return lido.value
+    }
+    const ultimo = (await lerC({ status: 'ativa' }, 500)).at(-1)?.enrollment
+    expect(ultimo?.status).toBe('ativa')
+    const escolhidos = await lerC(
+      { classId: ultimo?.classId, status: 'ativa', enrollmentIds: [ultimo?.id ?? ''] },
+      2,
+    )
+    expect(escolhidos.map((r) => r.enrollment?.id)).toEqual([ultimo?.id])
+    expect(await lerC({ status: 'ativa', enrollmentIds: [] }, 2)).toEqual([])
   })
 
   test('E3 (revisão): a prévia esquecida passa de 7 dias e perde os dados, no espaço e no ciclo da equipe', async () => {

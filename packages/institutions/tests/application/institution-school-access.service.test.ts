@@ -284,6 +284,43 @@ async function montar() {
   return { world, auth, gateway, access, students, A, B, ano, quinto, theo, bruno }
 }
 
+/**
+ * Mais alunos ativos na turma do Theo, direto no mundo de mentira (o contrato de 20 vagas não
+ * deixaria ativar tantos pela tela). `profiled` decide se a matrícula já tem o perfil do Auth.
+ */
+function semear(
+  world: InMemorySchoolWorld,
+  theo: { registrationId: string },
+  names: readonly string[],
+  profiled: boolean,
+) {
+  const baseRegistration = world.state.registrations.find((r) => r.id === theo.registrationId)
+  const baseEnrollment = world.state.enrollments.find(
+    (e) => e.registrationId === theo.registrationId,
+  )
+  if (!baseRegistration || !baseEnrollment) throw new Error('seed')
+  return names.map((fullName, i) => {
+    const registrationId = `55555555-5555-4555-8555-${String(i + 1).padStart(12, '0')}`
+    const enrollmentId = `66666666-6666-4666-8666-${String(i + 1).padStart(12, '0')}`
+    world.state.registrations.push({
+      ...baseRegistration,
+      id: registrationId,
+      stableKey: `nome:${registrationId}`,
+      nameKey: `nome:${registrationId}`,
+      fullName,
+    })
+    world.state.enrollments.push({
+      ...baseEnrollment,
+      id: enrollmentId,
+      registrationId,
+      status: 'ativa',
+      activatedAt: '2027-03-09T15:00:00.000Z',
+      profileId: profiled ? perfil(500 + i) : null,
+    })
+    return { registrationId, enrollmentId, fullName }
+  })
+}
+
 describe('o perfil do aluno no Auth (E5)', () => {
   test('ativar cria o perfil pela matrícula e guarda o profile_id; o Auth fora deixa para depois', async () => {
     const ctx = await montar()
@@ -387,6 +424,106 @@ describe('bilhetes e crachás (G10)', () => {
         ),
       ),
     ).toBeInstanceOf(SchoolInvalidError)
+  })
+
+  test('os escolhidos são achados pelo id, mesmo no fim do alfabeto de uma turma grande', async () => {
+    const { access, world, A, quinto, theo } = await montar()
+    const turma = semear(
+      world,
+      theo,
+      [
+        ...Array.from({ length: 90 }, (_, i) => `Aluno ${String(i + 1).padStart(3, '0')}`),
+        'Zuleica Zanetti',
+      ],
+      true,
+    )
+    const zuleica = turma.at(-1)
+    if (!zuleica) throw new Error('seed')
+    const { tickets } = await access.tickets(
+      A,
+      quinto.id,
+      { enrollmentIds: [zuleica.enrollmentId.toUpperCase()] },
+      gestao,
+    )
+    expect(tickets.map((t) => [t.enrollmentId, t.studentName])).toEqual([
+      [zuleica.enrollmentId, 'Zuleica Zanetti'],
+    ])
+    const { badges } = await access.badges(
+      A,
+      quinto.id,
+      { enrollmentIds: [zuleica.enrollmentId] },
+      gestao,
+    )
+    expect(badges.map((b) => b.enrollmentId)).toEqual([zuleica.enrollmentId])
+    // Id que não é uuid, ou de outra turma: 400, sem consulta quebrada.
+    expect(
+      await falha(() => access.tickets(A, quinto.id, { enrollmentIds: ['nao-e-id'] }, gestao)),
+    ).toBeInstanceOf(SchoolInvalidError)
+  })
+
+  test('os perfis que faltavam vão ao Auth 5 de cada vez; sem todos eles, nenhum código sai', async () => {
+    const { access, auth, world, A, quinto, theo } = await montar()
+    const turma = semear(
+      world,
+      theo,
+      Array.from({ length: 12 }, (_, i) => `Aluna ${String(i + 1).padStart(2, '0')}`),
+      false,
+    )
+    const ensure = auth.ensureLearnerProfile.bind(auth)
+    let inFlight = 0
+    let peak = 0
+    let failFor: string | null = turma[7]?.registrationId ?? null
+    auth.ensureLearnerProfile = async (input) => {
+      inFlight++
+      peak = Math.max(peak, inFlight)
+      await Bun.sleep(5)
+      inFlight--
+      if (input.registrationId === failFor)
+        return { status: 504, body: { error: { code: 'GATEWAY_TIMEOUT' } } }
+      return ensure(input)
+    }
+    const ids = turma.map((t) => t.enrollmentId)
+    expect(
+      await falha(() => access.tickets(A, quinto.id, { enrollmentIds: ids }, gestao)),
+    ).toBeInstanceOf(UpstreamUnavailableError)
+    expect(auth.ticketRequests).toEqual([])
+    expect(peak).toBe(5)
+    // Com o Auth de volta, os mesmos alunos imprimem (os perfis que vieram já ficaram guardados).
+    failFor = null
+    const { tickets } = await access.tickets(A, quinto.id, { enrollmentIds: ids }, gestao)
+    expect(tickets).toHaveLength(12)
+    expect(tickets.every((t) => t.outcome === 'issued')).toBe(true)
+  })
+
+  test('os perfis que faltavam demoraram demais: a impressão para antes de emitir', async () => {
+    const { world, auth, gateway, A, quinto, theo } = await montar()
+    const turma = semear(
+      world,
+      theo,
+      Array.from({ length: 10 }, (_, i) => `Aluna ${String(i + 1).padStart(2, '0')}`),
+      false,
+    )
+    let now = new Date('2027-03-09T15:00:00Z').getTime()
+    const ensure = auth.ensureLearnerProfile.bind(auth)
+    auth.ensureLearnerProfile = async (input) => {
+      now += 4_000
+      return ensure(input)
+    }
+    const access = new InstitutionSchoolAccessService({
+      tenant: (id) => world.tenant(id),
+      gateway: Object.assign(Object.create(auth), {
+        checkStaffLink: gateway.checkStaffLink.bind(gateway),
+      }),
+      links: { apply: async () => 0, hasOpenEnrollment: async () => false },
+      logger: silentLogger,
+      clock: () => new Date(now),
+    })
+    expect(
+      await falha(() =>
+        access.tickets(A, quinto.id, { enrollmentIds: turma.map((t) => t.enrollmentId) }, gestao),
+      ),
+    ).toBeInstanceOf(UpstreamUnavailableError)
+    expect(auth.ticketRequests).toEqual([])
   })
 
   test('só a gestão e a coordenação imprimem, e só na escola delas', async () => {

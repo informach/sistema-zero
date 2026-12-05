@@ -347,24 +347,21 @@ export class SchoolAccessService {
   async registerDevice(input: { code: string; ip: string }) {
     const now = this.clock()
     // IP confiável vem da borda HTTP. Só a falha conta (a sala inteira usa a mesma internet).
-    const key = schoolAttemptKey.deviceCode(input.ip)
-    if (await this.repo.attemptsExhausted(key, now)) throw new TooManyRequestsError(600)
-    const code = normalizeSchoolDeviceCode(input.code)
-    const deviceToken = createSchoolDeviceToken()
-    const device = code
-      ? await this.repo.registerDevice({
-          codeHash: schoolSecretHash('device-code', code),
-          deviceId: randomUUID(),
-          tokenHash: schoolSecretHash('device', deviceToken),
-          expiresAt: new Date(now.getTime() + SCHOOL_DEVICE_TTL_MS),
-          now,
-        })
-      : null
-    if (!device) {
-      await this.repo.takeAttempt(key, now)
-      throw new SchoolDeviceCodeInvalidError()
-    }
-    return { deviceToken, device: tabletView(device) }
+    return this.limited(schoolAttemptKey.deviceCode(input.ip), now, async () => {
+      const code = normalizeSchoolDeviceCode(input.code)
+      const deviceToken = createSchoolDeviceToken()
+      const device = code
+        ? await this.repo.registerDevice({
+            codeHash: schoolSecretHash('device-code', code),
+            deviceId: randomUUID(),
+            tokenHash: schoolSecretHash('device', deviceToken),
+            expiresAt: new Date(now.getTime() + SCHOOL_DEVICE_TTL_MS),
+            now,
+          })
+        : null
+      if (!device) throw new SchoolDeviceCodeInvalidError()
+      return { deviceToken, device: tabletView(device) }
+    })
   }
 
   async recognizeDevice(deviceToken: string) {
@@ -382,46 +379,41 @@ export class SchoolAccessService {
   async previewBadge(input: { deviceToken: string; code?: string; qr?: string }) {
     const device = await this.liveDevice(input.deviceToken)
     const now = this.clock()
-    const key = schoolAttemptKey.badge(device.id)
-    if (await this.repo.attemptsExhausted(key, now)) throw new TooManyRequestsError(600)
-    const secret = badgeSecret(input)
-    const badge = secret
-      ? await this.repo.findBadge({ institutionId: device.institutionId, secret, now })
-      : null
-    if (!badge) {
-      await this.repo.takeAttempt(key, now)
-      throw new SchoolBadgeInvalidError()
-    }
-    return {
-      badge: {
-        nickname: badge.nickname,
-        className: badge.className,
-        institutionName: badge.institutionName,
-      },
-    }
+    return this.limited(schoolAttemptKey.badge(device.id), now, async () => {
+      const secret = badgeSecret(input)
+      const badge = secret
+        ? await this.repo.findBadge({ institutionId: device.institutionId, secret, now })
+        : null
+      if (!badge) throw new SchoolBadgeInvalidError()
+      return {
+        badge: {
+          nickname: badge.nickname,
+          className: badge.className,
+          institutionName: badge.institutionName,
+        },
+      }
+    })
   }
 
   /** "Sou eu, entrar": abre a sessão do crachá neste tablet (a anterior do tablet acaba). */
   async enter(input: { deviceToken: string; code?: string; qr?: string }) {
     const device = await this.liveDevice(input.deviceToken)
     const now = this.clock()
-    const key = schoolAttemptKey.badge(device.id)
-    if (await this.repo.attemptsExhausted(key, now)) throw new TooManyRequestsError(600)
-    const secret = badgeSecret(input)
-    const opened = secret
-      ? await this.repo.openSession({
-          deviceTokenHash: schoolSecretHash('device', input.deviceToken),
-          secret,
-          sessionId: randomUUID(),
-          idleExpiresAt: new Date(now.getTime() + SCHOOL_SESSION_IDLE_MS),
-          expiresAt: new Date(now.getTime() + SCHOOL_SESSION_MAX_MS),
-          now,
-        })
-      : null
-    if (!opened) {
-      await this.repo.takeAttempt(key, now)
-      throw new SchoolBadgeInvalidError()
-    }
+    const opened = await this.limited(schoolAttemptKey.badge(device.id), now, async () => {
+      const secret = badgeSecret(input)
+      const session = secret
+        ? await this.repo.openSession({
+            deviceTokenHash: schoolSecretHash('device', input.deviceToken),
+            secret,
+            sessionId: randomUUID(),
+            idleExpiresAt: new Date(now.getTime() + SCHOOL_SESSION_IDLE_MS),
+            expiresAt: new Date(now.getTime() + SCHOOL_SESSION_MAX_MS),
+            now,
+          })
+        : null
+      if (!session) throw new SchoolBadgeInvalidError()
+      return session
+    })
     const claim: SchoolSessionClaim = {
       kind: 'school',
       sessionId: opened.sessionId,
@@ -473,25 +465,22 @@ export class SchoolAccessService {
   async checkTicket(claims: AccessTokenClaims, input: { code: string; birthDate: string }) {
     const { actorId } = await this.parent(claims, false)
     const now = this.clock()
-    const key = schoolAttemptKey.ticket(actorId)
-    if (await this.repo.attemptsExhausted(key, now)) throw new TooManyRequestsError(600)
-    const code = normalizeSchoolTicketCode(input.code)
-    const result =
-      code && isSchoolBirthDate(input.birthDate)
-        ? await this.repo.checkTicket({
-            codeHash: schoolSecretHash('ticket', code),
-            birthDate: input.birthDate,
-            actorId,
-            now,
-          })
-        : ({ outcome: 'invalid' } as const)
-    if (result.outcome === 'invalid' || result.outcome === 'locked') {
-      await this.repo.takeAttempt(key, now)
-      throw result.outcome === 'locked'
-        ? new SchoolTicketLockedError()
-        : new SchoolTicketInvalidError()
-    }
-    if (result.outcome === 'used') throw new SchoolTicketUsedError()
+    const result = await this.limited(schoolAttemptKey.ticket(actorId), now, async () => {
+      const code = normalizeSchoolTicketCode(input.code)
+      const checked =
+        code && isSchoolBirthDate(input.birthDate)
+          ? await this.repo.checkTicket({
+              codeHash: schoolSecretHash('ticket', code),
+              birthDate: input.birthDate,
+              actorId,
+              now,
+            })
+          : ({ outcome: 'invalid' } as const)
+      if (checked.outcome === 'locked') throw new SchoolTicketLockedError()
+      if (checked.outcome === 'invalid') throw new SchoolTicketInvalidError()
+      if (checked.outcome === 'used') throw new SchoolTicketUsedError()
+      return checked
+    })
     if (result.outcome === 'redeemed')
       return {
         status: 'redeemed' as const,
@@ -526,46 +515,45 @@ export class SchoolAccessService {
   ) {
     const parent = await this.parent(claims, true)
     const now = this.clock()
-    const key = schoolAttemptKey.ticket(parent.actorId)
-    if (await this.repo.attemptsExhausted(key, now)) throw new TooManyRequestsError(600)
-    const code = normalizeSchoolTicketCode(input.code)
-    if (!code || !isSchoolBirthDate(input.birthDate)) {
-      await this.repo.takeAttempt(key, now)
-      throw new SchoolTicketInvalidError()
-    }
-    let validUntil = new Date(now.getTime() + 2_000)
-    let targetProfileId: string | null = null
-    if (input.mode === 'link_existing') {
-      if (!input.profileId || !UUID.test(input.profileId))
-        throw new SchoolLinkProfileUnavailableError()
-      targetProfileId = input.profileId.toLowerCase()
-      validUntil = await this.authorizeTarget(parent, targetProfileId, now)
-    }
-    const result = await this.repo.redeemTicket({
-      codeHash: schoolSecretHash('ticket', code),
-      birthDate: input.birthDate,
-      actorId: parent.actorId,
-      mode: input.mode,
-      targetProfileId,
-      validUntil,
-      now,
+    const result = await this.limited(schoolAttemptKey.ticket(parent.actorId), now, async () => {
+      const code = normalizeSchoolTicketCode(input.code)
+      if (!code || !isSchoolBirthDate(input.birthDate)) throw new SchoolTicketInvalidError()
+      // A guarda do adulto sobre o perfil escolhido vale até 2 segundos e é conferida de novo no
+      // fim do SQL (pelo relógio do serviço). Assumir o provisório não escolhe perfil: sem prazo.
+      let authorizationCurrent: (() => boolean) | null = null
+      let targetProfileId: string | null = null
+      if (input.mode === 'link_existing') {
+        if (!input.profileId || !UUID.test(input.profileId))
+          throw new SchoolLinkProfileUnavailableError()
+        targetProfileId = input.profileId.toLowerCase()
+        const validUntil = await this.authorizeTarget(parent, targetProfileId, now)
+        authorizationCurrent = () => validUntil.getTime() > this.clock().getTime()
+      }
+      const redeemed = await this.repo.redeemTicket({
+        codeHash: schoolSecretHash('ticket', code),
+        birthDate: input.birthDate,
+        actorId: parent.actorId,
+        mode: input.mode,
+        targetProfileId,
+        authorizationCurrent,
+        now,
+      })
+      switch (redeemed.outcome) {
+        case 'redeemed':
+          return redeemed
+        case 'invalid':
+          throw new SchoolTicketInvalidError()
+        case 'locked':
+          throw new SchoolTicketLockedError()
+        case 'used':
+          throw new SchoolTicketUsedError()
+        case 'link_conflict':
+          throw new SchoolLinkConflictError()
+        default:
+          throw new SchoolLinkProfileUnavailableError()
+      }
     })
-    switch (result.outcome) {
-      case 'redeemed':
-        return { mode: result.mode, profileId: result.profileId, replay: result.replay }
-      case 'invalid':
-        await this.repo.takeAttempt(key, now)
-        throw new SchoolTicketInvalidError()
-      case 'locked':
-        await this.repo.takeAttempt(key, now)
-        throw new SchoolTicketLockedError()
-      case 'used':
-        throw new SchoolTicketUsedError()
-      case 'link_conflict':
-        throw new SchoolLinkConflictError()
-      default:
-        throw new SchoolLinkProfileUnavailableError()
-    }
+    return { mode: result.mode, profileId: result.profileId, replay: result.replay }
   }
 
   // ── Apoio ──────────────────────────────────────────────────────────────────────────────────
@@ -648,11 +636,32 @@ export class SchoolAccessService {
       answer.profileId !== request.profileId ||
       answer.permission !== request.permission ||
       validUntil > now.getTime() + 2_000 ||
-      validUntil <= Date.now()
+      validUntil <= this.clock().getTime()
     )
       throw new SchoolAccessUnavailableError()
     if (!answer.allowed) throw new SchoolLinkProfileUnavailableError()
     return new Date(validUntil)
+  }
+
+  /**
+   * Uma tentativa limitada (crachá por tablet, bilhete por adulto, código do tablet por IP). A vaga
+   * é reservada no banco ANTES de conferir o código: contar e ler o total é uma instrução só, então
+   * pedidos ao mesmo tempo nunca conferem mais que o limite. Só a falha conta: a conferência que
+   * não terminou em código errado (acerto, bilhete já usado, perfil indisponível, erro) devolve a
+   * vaga.
+   */
+  private async limited<T>(key: string, now: Date, check: () => Promise<T>): Promise<T> {
+    const slot = await this.repo.reserveAttempt(key, now)
+    if (!slot) throw new TooManyRequestsError(600)
+    let value: T
+    try {
+      value = await check()
+    } catch (error) {
+      if (!countsAsFailedAttempt(error)) await this.repo.releaseAttempt(slot)
+      throw error
+    }
+    await this.repo.releaseAttempt(slot)
+    return value
   }
 
   /** Um código novo que bate com um que já existe: o banco recusa; tenta de novo com outro. */
@@ -665,6 +674,16 @@ export class SchoolAccessService {
       }
     }
   }
+}
+
+/** O código errado (ou o bilhete travado por ele): a única coisa que gasta uma tentativa. */
+function countsAsFailedAttempt(error: unknown): boolean {
+  return (
+    error instanceof SchoolBadgeInvalidError ||
+    error instanceof SchoolDeviceCodeInvalidError ||
+    error instanceof SchoolTicketInvalidError ||
+    error instanceof SchoolTicketLockedError
+  )
 }
 
 function uniqueItems<T extends { registrationId: string; className: string }>(items: T[]): T[] {
@@ -719,6 +738,7 @@ function deviceView(device: SchoolDeviceRecord, now: Date): SchoolDeviceView {
       revokedAt: device.revokedAt?.toISOString() ?? null,
       lastEntryAt: device.lastEntryAt?.toISOString() ?? null,
       createdAt: device.createdAt.toISOString(),
+      expiresAt: device.expiresAt.toISOString(),
     },
     now,
   )

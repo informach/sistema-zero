@@ -79,17 +79,33 @@ export function resolveGuardianSessionCarrier(
 
 type GatewayHeaders = Readonly<Record<string, string | undefined>>
 
-/** Contexto Kids que o GATEWAY injeta a partir da claim `kids` verificada. */
-export type GatewayKidsContext = { kind: 'parent'; authenticatedAt: number } | { kind: 'student' }
+/**
+ * Contexto Kids que o GATEWAY injeta a partir da claim `kids` verificada. `school` é a sessão do
+ * crachá no tablet da escola (E5): um aluno sem conta, nunca um adulto.
+ */
+export type GatewayKidsContext =
+  | { kind: 'parent'; authenticatedAt: number }
+  | { kind: 'student' }
+  | { kind: 'school'; institutionId: string | null }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
  * Lê o contexto Kids dos headers de identidade do Gateway (`x-auth-kids-*`, removidos da entrada
  * como os `x-auth-user-*`; só valem depois da prova do token interno). Ausente = sessão de outro
  * produto (ou suporte). ⚠️ Responsável com hora de login ilegível vale como login ANTIGO (0).
+ * ⚠️ Quem recusa um contexto Kids recusa também o `school` (o crachá nunca vale como a conta).
  */
 export function gatewayKidsContextFromHeaders(headers: GatewayHeaders): GatewayKidsContext | null {
   const kind = headers[KIDS_IDENTITY_HEADERS.context]?.trim()
   if (kind === 'student') return { kind: 'student' }
+  if (kind === 'school') {
+    const institutionId = headers[KIDS_IDENTITY_HEADERS.institutionId]?.trim() ?? ''
+    return {
+      kind: 'school',
+      institutionId: UUID.test(institutionId) ? institutionId.toLowerCase() : null,
+    }
+  }
   if (kind !== 'parent') return null
   const raw = headers[KIDS_IDENTITY_HEADERS.authTime]?.trim() ?? ''
   const authenticatedAt = /^\d{1,12}$/.test(raw) ? Number(raw) : 0

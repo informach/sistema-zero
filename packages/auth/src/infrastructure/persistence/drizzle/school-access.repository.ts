@@ -20,6 +20,7 @@ import {
 } from 'drizzle-orm'
 import type {
   SchoolAccessRepository,
+  SchoolAttemptSlot,
   SchoolBadgeIssueOutcome,
   SchoolBadgePreview,
   SchoolBadgeSecret,
@@ -89,6 +90,7 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         )
         .limit(1)
       if (existing) {
+        await reopenLearner(tx, existing, input.now)
         await refreshProvisional(tx, existing, input, input.now)
         return { outcome: 'existing' as const, link: linkOf(existing) }
       }
@@ -181,6 +183,8 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           })
           continue
         }
+        // A escola só imprime para a matrícula ativa: a que tinha acabado volta a valer.
+        await reopenLearner(tx, learner, input.now)
         if (learner.linkMode !== null) {
           out.set(item.registrationId, { registrationId: item.registrationId, outcome: 'redeemed' })
           continue
@@ -260,6 +264,7 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           })
           continue
         }
+        await reopenLearner(tx, learner, input.now)
         const generation = await nextGeneration(
           tx,
           badges,
@@ -320,10 +325,32 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
     })
   }
 
-  /** A matrícula acabou: o bilhete aberto é cancelado, o crachá para e a sessão aberta sai. */
+  /**
+   * A matrícula acabou: o bilhete aberto é cancelado, o crachá para e a sessão aberta sai. O vínculo
+   * guarda quando acabou; o provisório ainda sem família é arquivado (ativar de novo a mesma
+   * matrícula o devolve) e, 90 dias depois, perde o nome e o nascimento na purga.
+   */
   async revokeLearner(input: { institutionId: string; registrationId: string; now: Date }) {
     await this.db.transaction(async (tx) => {
       await lockLearner(tx, input.institutionId, input.registrationId)
+      const learner = await findLearner(tx, input.institutionId, input.registrationId, true)
+      if (learner) {
+        if (learner.endedAt === null)
+          await tx
+            .update(learners)
+            .set({ endedAt: input.now, updatedAt: input.now })
+            .where(
+              and(
+                eq(learners.institutionId, input.institutionId),
+                eq(learners.registrationId, input.registrationId),
+              ),
+            )
+        if (learner.linkMode === null)
+          await tx
+            .update(profiles)
+            .set({ status: 'archived', updatedAt: input.now })
+            .where(and(provisionalOf(learner.provisionalProfileId), eq(profiles.status, 'active')))
+      }
       await tx
         .update(tickets)
         .set({ state: 'cancelled', endedAt: input.now })
@@ -805,8 +832,9 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         })
         .where(eq(tickets.id, ticket.id))
       // A autorização do adulto sobre o perfil escolhido vale até o fim do SQL: vencida aqui, nada
-      // fica gravado e o pedido pode ser repetido.
-      if (input.validUntil.getTime() <= Date.now()) throw new SchoolAccessUnavailableError()
+      // fica gravado e o pedido pode ser repetido. Só no `link_existing` (o relógio é o do serviço).
+      if (input.authorizationCurrent && !input.authorizationCurrent())
+        throw new SchoolAccessUnavailableError()
       return {
         outcome: 'redeemed' as const,
         mode: input.mode,
@@ -820,8 +848,13 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
 
   // ── Tentativas e purga ──────────────────────────────────────────────────────────────────────
 
-  /** Conta uma tentativa errada (a mesma tabela e a mesma régua do estudo, chaves próprias). */
-  async takeAttempt(keyHash: string, now: Date): Promise<boolean> {
+  /**
+   * Reserva uma tentativa ANTES da conferência (a mesma tabela e a mesma régua do estudo, chaves
+   * próprias): o INSERT ... ON CONFLICT DO UPDATE ... RETURNING conta e devolve o total numa
+   * instrução só, sob a trava da linha. Pedidos ao mesmo tempo recebem 1, 2, 3...; só os que
+   * cabem no limite conferem o código. A janela vencida recomeça do 1.
+   */
+  async reserveAttempt(keyHash: string, now: Date): Promise<SchoolAttemptSlot | null> {
     const resetsAt = new Date(now.getTime() + SCHOOL_ATTEMPT_WINDOW_MS)
     const [attempt] = await this.db
       .insert(studyAttempts)
@@ -833,21 +866,31 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           resetsAt: sql`case when ${studyAttempts.resetsAt} <= ${now.toISOString()}::timestamptz then ${resetsAt.toISOString()}::timestamptz else ${studyAttempts.resetsAt} end`,
         },
       })
-      .returning({ count: studyAttempts.count })
-    return Boolean(attempt && attempt.count <= SCHOOL_ATTEMPT_LIMIT)
+      .returning({ count: studyAttempts.count, resetsAt: studyAttempts.resetsAt })
+    if (!attempt || attempt.count > SCHOOL_ATTEMPT_LIMIT) return null
+    return { keyHash, resetsAt: attempt.resetsAt }
   }
 
-  async attemptsExhausted(keyHash: string, now: Date): Promise<boolean> {
-    const [attempt] = await this.db
-      .select({ count: studyAttempts.count })
-      .from(studyAttempts)
-      .where(and(eq(studyAttempts.keyHash, keyHash), gt(studyAttempts.resetsAt, now)))
-      .limit(1)
-    return Boolean(attempt && attempt.count >= SCHOOL_ATTEMPT_LIMIT)
+  /** Devolve a tentativa só na janela em que ela foi contada (a janela nova não ganha vaga). */
+  async releaseAttempt(slot: SchoolAttemptSlot): Promise<void> {
+    await this.db
+      .update(studyAttempts)
+      .set({ count: sql`${studyAttempts.count} - 1` })
+      .where(
+        and(
+          eq(studyAttempts.keyHash, slot.keyHash),
+          eq(studyAttempts.resetsAt, slot.resetsAt),
+          gt(studyAttempts.count, 0),
+        ),
+      )
   }
 
-  /** Os códigos de tablet vencidos e as sessões que acabaram (ou venceram) antes do corte. */
-  async deleteExpired(before: Date) {
+  /**
+   * Os códigos de tablet vencidos e as sessões que acabaram (ou venceram) antes do corte, e a purga
+   * dos alunos cuja matrícula acabou antes de `learnersEndedBefore` (os 90 dias do serviço das
+   * escolas).
+   */
+  async deleteExpired(before: Date, learnersEndedBefore: Date, now: Date) {
     const codes = await this.db
       .delete(deviceCodes)
       .where(lt(deviceCodes.expiresAt, before))
@@ -861,11 +904,137 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         ),
       )
       .returning({ id: sessions.id })
-    return { codes: codes.length, sessions: ended.length }
+    const purged = await this.purgeEndedLearners(learnersEndedBefore, now)
+    return { codes: codes.length, sessions: ended.length, learners: purged }
+  }
+
+  /**
+   * 90 dias depois do fim da matrícula, o provisório que ficou sem conta (nunca resgatado, ou
+   * arquivado quando a família ligou o perfil dela) perde o nome e o nascimento, e os bilhetes, os
+   * crachás e as sessões daquele aluno saem. ⚠️ O perfil e o vínculo não são apagados: o serviço das
+   * escolas guarda o `profile_id` nas matrículas e as tentativas da escola (Members) apontam para
+   * ele. Ativar de novo a mesma matrícula devolve o mesmo perfil e o cadastro de agora volta pelo
+   * hash do pedido (marcado como apagado). O perfil que a família assumiu é dela e nunca entra aqui.
+   */
+  private async purgeEndedLearners(endedBefore: Date, now: Date): Promise<number> {
+    const due = await this.db
+      .select({ institutionId: learners.institutionId, registrationId: learners.registrationId })
+      .from(learners)
+      .innerJoin(profiles, eq(profiles.id, learners.provisionalProfileId))
+      .where(
+        and(
+          isNotNull(learners.endedAt),
+          lt(learners.endedAt, endedBefore),
+          ne(learners.requestHash, PURGED_REQUEST_HASH),
+          isNull(profiles.accountUserId),
+        ),
+      )
+      .orderBy(asc(learners.endedAt))
+      .limit(LEARNER_PURGE_BATCH)
+    let purged = 0
+    for (const row of due) {
+      const done = await this.db.transaction(async (tx) => {
+        // A mesma trava da ativação: quem volta à escola agora não perde o cadastro.
+        await lockLearner(tx, row.institutionId, row.registrationId)
+        const learner = await findLearner(tx, row.institutionId, row.registrationId, true)
+        if (
+          !learner?.endedAt ||
+          learner.endedAt >= endedBefore ||
+          learner.requestHash === PURGED_REQUEST_HASH
+        )
+          return false
+        const own = and(
+          eq(badges.institutionId, row.institutionId),
+          eq(badges.registrationId, row.registrationId),
+        )
+        const badgeIds = (await tx.select({ id: badges.id }).from(badges).where(own)).map(
+          (badge) => badge.id,
+        )
+        await tx
+          .delete(sessions)
+          .where(
+            or(
+              eq(sessions.profileId, learner.provisionalProfileId),
+              badgeIds.length ? inArray(sessions.badgeId, badgeIds) : undefined,
+            ),
+          )
+        await tx.delete(badges).where(own)
+        await tx
+          .delete(tickets)
+          .where(
+            and(
+              eq(tickets.institutionId, row.institutionId),
+              eq(tickets.registrationId, row.registrationId),
+            ),
+          )
+        await tx
+          .update(profiles)
+          .set({
+            name: PURGED_LEARNER_NAME,
+            birthDate: null,
+            publicNickname: null,
+            avatarUrl: null,
+            status: 'archived',
+            ageVersion: sql`${profiles.ageVersion} + 1`,
+            updatedAt: now,
+          })
+          .where(provisionalOf(learner.provisionalProfileId))
+        await tx
+          .update(learners)
+          .set({ requestHash: PURGED_REQUEST_HASH, updatedAt: now })
+          .where(
+            and(
+              eq(learners.institutionId, row.institutionId),
+              eq(learners.registrationId, row.registrationId),
+            ),
+          )
+        return true
+      })
+      if (done) purged++
+    }
+    return purged
   }
 }
 
 // ── Leitores e travas compartilhados ──────────────────────────────────────────────────────────
+
+/** Até quantos alunos a purga dos 90 dias trata por ciclo (o resto fica para o próximo). */
+const LEARNER_PURGE_BATCH = 100
+/** O hash do pedido de um aluno purgado: nunca bate com um pedido de verdade (64 zeros). */
+const PURGED_REQUEST_HASH = '0'.repeat(64)
+/** O nome que sobra no provisório purgado (sem dado pessoal). */
+const PURGED_LEARNER_NAME = 'Aluno da escola'
+
+/** O perfil provisório ainda sem conta, com a guarda da escola. */
+function provisionalOf(profileId: string): SQL | undefined {
+  return and(
+    eq(profiles.id, profileId),
+    isNull(profiles.accountUserId),
+    eq(profiles.custodyKind, 'institutional_provisional'),
+  )
+}
+
+/**
+ * Ativar de novo a matrícula que acabou: o vínculo volta a valer e o provisório ainda sem família,
+ * arquivado no fim, volta a ser o perfil do aluno (o mesmo, nunca um novo).
+ */
+async function reopenLearner(tx: Tx, learner: typeof learners.$inferSelect, now: Date) {
+  if (learner.endedAt === null) return
+  await tx
+    .update(learners)
+    .set({ endedAt: null, updatedAt: now })
+    .where(
+      and(
+        eq(learners.institutionId, learner.institutionId),
+        eq(learners.registrationId, learner.registrationId),
+      ),
+    )
+  if (learner.linkMode === null)
+    await tx
+      .update(profiles)
+      .set({ status: 'active', updatedAt: now })
+      .where(and(provisionalOf(learner.provisionalProfileId), eq(profiles.status, 'archived')))
+}
 
 function byRegistration(a: { registrationId: string }, b: { registrationId: string }) {
   return a.registrationId < b.registrationId ? -1 : a.registrationId > b.registrationId ? 1 : 0

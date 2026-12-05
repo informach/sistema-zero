@@ -1,6 +1,7 @@
 import type { Logger } from '@sistemazero/core/logging'
 import type { SchoolAccessRepository } from '../../domain/ports/school-access-repository.port'
 import type { StudyAccessRepository } from '../../domain/ports/study-access-repository.port'
+import { SCHOOL_LEARNER_RETENTION_MS } from '../../domain/school-access/policy'
 import { STUDY_GRANT_RETENTION_MS } from '../../domain/study-access/policy'
 
 interface Purgeable {
@@ -10,7 +11,10 @@ interface Purgeable {
 export interface PurgeDeps {
   logger: Logger
   study: Pick<StudyAccessRepository, 'deleteExpired'>
-  /** E5: os códigos de tablet vencidos e as sessões do crachá que acabaram (opcional). */
+  /**
+   * E5: os códigos de tablet vencidos, as sessões do crachá que acabaram e, 90 dias depois do fim
+   * da matrícula, o nome e o nascimento do provisório sem conta (opcional).
+   */
   schoolAccess?: Pick<SchoolAccessRepository, 'deleteExpired'>
   refreshTokens: Purgeable
   passwordResetTokens: Purgeable
@@ -42,8 +46,13 @@ export async function purgeExpiredRecords(deps: PurgeDeps, now = Date.now()): Pr
   }
   if (deps.schoolAccess)
     try {
-      const school = await deps.schoolAccess.deleteExpired(cutoff)
-      if (school.codes + school.sessions > 0) deps.logger.info('school_access.purged', school)
+      const school = await deps.schoolAccess.deleteExpired(
+        cutoff,
+        new Date(now - SCHOOL_LEARNER_RETENTION_MS),
+        new Date(now),
+      )
+      if (school.codes + school.sessions + school.learners > 0)
+        deps.logger.info('school_access.purged', school)
     } catch (error) {
       deps.logger.error('school_access.purge.failed', {
         error: error instanceof Error ? error.message : String(error),

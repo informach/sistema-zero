@@ -11,6 +11,8 @@ import {
   parseSchoolBadgeQr,
   SCHOOL_BADGE_QR_TOKEN_LENGTH,
   SCHOOL_CODE_ALPHABET,
+  SCHOOL_DEVICE_STATUS_LABELS,
+  SCHOOL_DEVICE_STATUSES,
   schoolBadgeNickname,
   schoolDeviceStatus,
 } from '../src/institutions'
@@ -63,17 +65,38 @@ describe('códigos da escola (E5)', () => {
       expect(isSchoolBirthDate(value)).toBe(false)
   })
 
-  test('o tablet aparece desligado, sem uso ou pronto, sempre com texto', () => {
+  test('o tablet aparece desligado, vencido, sem uso ou pronto, sempre com texto', () => {
     const now = new Date('2026-12-04T12:00:00Z')
     const createdAt = '2026-11-01T12:00:00Z'
+    const expiresAt = '2027-11-01T12:00:00Z'
     expect(
-      schoolDeviceStatus({ revokedAt: '2026-12-01T10:00:00Z', lastEntryAt: null, createdAt }, now),
+      schoolDeviceStatus(
+        { revokedAt: '2026-12-01T10:00:00Z', lastEntryAt: null, createdAt, expiresAt },
+        now,
+      ),
     ).toBe('desligado')
     expect(
-      schoolDeviceStatus({ revokedAt: null, lastEntryAt: '2026-11-20T10:00:00Z', createdAt }, now),
+      schoolDeviceStatus(
+        { revokedAt: null, lastEntryAt: '2026-11-20T10:00:00Z', createdAt, expiresAt },
+        now,
+      ),
     ).toBe('sem_uso')
     expect(
-      schoolDeviceStatus({ revokedAt: null, lastEntryAt: '2026-12-04T10:00:00Z', createdAt }, now),
+      schoolDeviceStatus(
+        { revokedAt: null, lastEntryAt: '2026-12-04T10:00:00Z', createdAt, expiresAt },
+        now,
+      ),
     ).toBe('pronto')
+    // O prazo do aparelho acabou (o tablet não entra mais): nem pronto, nem só "sem uso".
+    for (const lastEntryAt of ['2026-12-04T10:00:00Z', null])
+      expect(
+        schoolDeviceStatus(
+          { revokedAt: null, lastEntryAt, createdAt, expiresAt: '2026-12-04T12:00:00Z' },
+          now,
+        ),
+      ).toBe('vencido')
+    expect(SCHOOL_DEVICE_STATUS_LABELS.vencido).toBe('Precisa preparar de novo')
+    for (const status of SCHOOL_DEVICE_STATUSES)
+      expect(SCHOOL_DEVICE_STATUS_LABELS[status].length).toBeGreaterThan(0)
   })
 })

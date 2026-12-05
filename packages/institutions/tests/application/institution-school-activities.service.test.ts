@@ -676,7 +676,10 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
         unreadMessages: 1,
       },
     ])
-    expect(await service.studentActivities(A, perfil(9))).toEqual([])
+    // O perfil sem matrícula ativa nesta escola: 404 (a rota corrige pelo Auth e devolve a lista).
+    expect(await falha(() => service.studentActivities(A, perfil(9)))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
     gateway.owners.set(perfil(1), FAMILIA)
     const familia = await service.familyThreads(FAMILIA, perfil(1))
     expect(familia).toHaveLength(1)

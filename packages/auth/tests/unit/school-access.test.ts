@@ -1,16 +1,25 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import type {
+  GuardianAuthorizationDecision,
+  GuardianAuthorizationRequest,
+} from '@sistemazero/core/family-identity'
 import { ForbiddenError, TooManyRequestsError } from '@sistemazero/core/http'
 import type { SchoolSessionClaim } from '@sistemazero/core/security'
 import { SignJWT } from 'jose'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
-import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
+import type {
+  SchoolAccessRepository,
+  SchoolTicketRedeemInput,
+} from '../../src/domain/ports/school-access-repository.port'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import {
   SchoolBadgeInvalidError,
   SchoolDeviceRequiredError,
   SchoolTicketInvalidError,
+  SchoolTicketLockedError,
+  SchoolTicketUsedError,
 } from '../../src/domain/school-access/errors'
 import {
   createSchoolCode,
@@ -146,15 +155,24 @@ describe('régua do acesso da escola (E5)', () => {
 })
 
 describe('SchoolAccessService sem banco (E5)', () => {
-  function stub(overrides: Partial<SchoolAccessRepository> = {}) {
+  function stub(
+    overrides: Partial<SchoolAccessRepository> = {},
+    options: {
+      clock?: () => Date
+      recent?: boolean
+      authorize?: (
+        request: GuardianAuthorizationRequest,
+        now: Date,
+      ) => Promise<GuardianAuthorizationDecision>
+    } = {},
+  ) {
     const calls: string[] = []
     const repository = new Proxy({} as SchoolAccessRepository, {
       get(_target, property: string) {
         if (property in overrides) return overrides[property as keyof SchoolAccessRepository]
-        return async () => {
+        return async (keyHash: string) => {
           calls.push(property)
-          if (property === 'attemptsExhausted') return false
-          if (property === 'takeAttempt') return true
+          if (property === 'reserveAttempt') return { keyHash, resetsAt: new Date() }
           return null
         }
       },
@@ -165,14 +183,16 @@ describe('SchoolAccessService sem banco (E5)', () => {
       guardians: {
         resolveParentSession: async (userId, sessionId) => ({
           actor: { actorId: userId, sessionId },
-          recentAuthentication: false,
+          recentAuthentication: options.recent ?? false,
         }),
       },
       guardianAuthority: {
-        authorize: async () => {
-          throw new Error('não deveria autorizar')
+        authorize: async (request, now) => {
+          if (!options.authorize) throw new Error('não deveria autorizar')
+          return options.authorize(request, now)
         },
       },
+      clock: options.clock,
     })
     return { service, calls }
   }
@@ -275,11 +295,11 @@ describe('SchoolAccessService sem banco (E5)', () => {
     expect(
       await failure(service.checkTicket(adult(), { code: 'curto', birthDate: '2016-03-14' })),
     ).toBeInstanceOf(SchoolTicketInvalidError)
-    expect(calls).toEqual(['attemptsExhausted', 'takeAttempt'])
+    expect(calls).toEqual(['reserveAttempt'])
   })
 
   test('tentativas esgotadas: 429 antes de qualquer conferência', async () => {
-    const { service, calls } = stub({ attemptsExhausted: async () => true })
+    const { service, calls } = stub({ reserveAttempt: async () => null })
     expect(
       await failure(service.checkTicket(adult(), { code: 'K7QM-4P2X', birthDate: '2016-03-14' })),
     ).toBeInstanceOf(TooManyRequestsError)
@@ -307,6 +327,139 @@ describe('SchoolAccessService sem banco (E5)', () => {
     expect(await failure(service.enter({ deviceToken: token, code: 'QM74P' }))).toBeInstanceOf(
       SchoolBadgeInvalidError,
     )
-    expect(calls).toEqual(['attemptsExhausted', 'takeAttempt'])
+    expect(calls).toEqual(['reserveAttempt'])
+  })
+
+  test('a tentativa é reservada antes de conferir e só o acerto (ou o que não é código errado) a devolve', async () => {
+    const device = {
+      id: randomUUID(),
+      institutionId: randomUUID(),
+      institutionName: 'Escola',
+      label: 'Tablet 07',
+      location: null,
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 86_400_000),
+      lastEntryAt: null,
+      lastClassName: null,
+      revokedAt: null,
+    }
+    const order: string[] = []
+    const badge = {
+      badgeId: randomUUID(),
+      profileId: randomUUID(),
+      nickname: 'Theo C.',
+      className: '5º B',
+      institutionName: 'Escola',
+    }
+    const { service, calls } = stub({
+      findDevice: async () => device,
+      reserveAttempt: async (keyHash) => {
+        order.push('reserveAttempt')
+        return { keyHash, resetsAt: new Date() }
+      },
+      findBadge: async () => {
+        order.push('findBadge')
+        return badge
+      },
+    })
+    const token = 'a'.repeat(43)
+    expect((await service.previewBadge({ deviceToken: token, code: 'QM74P2' })).badge).toEqual({
+      nickname: 'Theo C.',
+      className: '5º B',
+      institutionName: 'Escola',
+    })
+    expect(order).toEqual(['reserveAttempt', 'findBadge'])
+    expect(calls).toEqual(['releaseAttempt'])
+    // O bilhete já usado por outro adulto não é código errado: a tentativa volta.
+    const used = stub({ checkTicket: async () => ({ outcome: 'used' }) })
+    expect(
+      await failure(
+        used.service.checkTicket(adult(), { code: 'K7QM-4P2X', birthDate: '2016-03-14' }),
+      ),
+    ).toBeInstanceOf(SchoolTicketUsedError)
+    expect(used.calls).toEqual(['reserveAttempt', 'releaseAttempt'])
+    // O bilhete travado (5º nascimento errado) conta.
+    const locked = stub({ checkTicket: async () => ({ outcome: 'locked' }) })
+    expect(
+      await failure(
+        locked.service.checkTicket(adult(), { code: 'K7QM-4P2X', birthDate: '2016-03-14' }),
+      ),
+    ).toBeInstanceOf(SchoolTicketLockedError)
+    expect(locked.calls).toEqual(['reserveAttempt'])
+  })
+
+  test('o tablet vencido aparece como "Precisa preparar de novo", não como pronto', async () => {
+    const now = new Date('2026-12-04T12:00:00.000Z')
+    const base = {
+      institutionId: randomUUID(),
+      institutionName: 'Escola',
+      location: null,
+      createdAt: new Date('2026-11-01T12:00:00.000Z'),
+      lastEntryAt: new Date('2026-12-04T10:00:00.000Z'),
+      lastClassName: '5º B',
+      revokedAt: null,
+    }
+    const { service } = stub(
+      {
+        listDevices: async () => [
+          { ...base, id: randomUUID(), label: 'Vencido', expiresAt: now },
+          {
+            ...base,
+            id: randomUUID(),
+            label: 'No prazo',
+            expiresAt: new Date('2027-11-01T12:00:00.000Z'),
+          },
+        ],
+      },
+      { clock: () => now },
+    )
+    const { devices } = await service.listDevices(randomUUID())
+    expect(devices.map((device) => [device.label, device.status, device.statusLabel])).toEqual([
+      ['Vencido', 'vencido', 'Precisa preparar de novo'],
+      ['No prazo', 'pronto', 'Pronto'],
+    ])
+  })
+
+  test('o prazo da guarda vale só no ligar e segue o relógio do serviço', async () => {
+    // O relógio do serviço fica no passado: o `Date.now()` da máquina não decide nada.
+    const at = new Date('2020-01-01T12:00:00.000Z')
+    const inputs: SchoolTicketRedeemInput[] = []
+    const redeemTicket = async (input: SchoolTicketRedeemInput) => {
+      inputs.push(input)
+      if (input.authorizationCurrent && !input.authorizationCurrent())
+        throw new Error('autorização vencida')
+      return {
+        outcome: 'redeemed' as const,
+        mode: input.mode,
+        profileId: input.targetProfileId ?? randomUUID(),
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+        replay: false,
+      }
+    }
+    const { service } = stub(
+      { redeemTicket },
+      {
+        clock: () => at,
+        recent: true,
+        authorize: async (request, now) => ({
+          actor: request.actor,
+          profileId: request.profileId,
+          permission: request.permission,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(now.getTime() + 1500).toISOString(),
+        }),
+      },
+    )
+    const claims = adult({ app: 'familia' })
+    const base = { code: 'K7QM-4P2X', birthDate: '2016-03-14' }
+    await service.redeemTicket(claims, { ...base, mode: 'take_provisional' })
+    expect(inputs[0]?.authorizationCurrent).toBeNull()
+    const target = randomUUID()
+    expect(
+      await service.redeemTicket(claims, { ...base, mode: 'link_existing', profileId: target }),
+    ).toEqual({ mode: 'link_existing', profileId: target, replay: false })
+    expect(inputs[1]?.authorizationCurrent?.()).toBe(true)
   })
 })

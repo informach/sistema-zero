@@ -110,27 +110,22 @@ export function schoolStudentRoutes(deps: {
   activities: InstitutionSchoolActivitiesService
   internalToken?: string
 }) {
-  /** Na falta da matrícula do perfil, corrige pelo Auth e tenta de novo uma vez. */
+  /**
+   * Na falta da matrícula do perfil (o 404 do serviço), corrige pelo Auth e tenta de novo uma vez.
+   * A matrícula encontrada nunca chama o Auth, nem quando a lista vem vazia.
+   */
   async function withProfile<T>(
     student: { institutionId: string; profileId: string },
     work: () => Promise<T>,
-    missing: (value: T) => boolean = () => false,
   ): Promise<T> {
-    let value: T
     try {
-      value = await work()
+      return await work()
     } catch (error) {
       if (!(error instanceof SchoolNotFoundError)) throw error
       if (!(await deps.access.syncStudentProfile(student.institutionId, student.profileId)))
         throw error
       return work()
     }
-    if (
-      missing(value) &&
-      (await deps.access.syncStudentProfile(student.institutionId, student.profileId))
-    )
-      return work()
-    return value
   }
   return new Elysia({ prefix: '/institutions/school-student' })
     .onTransform(({ headers, set }) => {
@@ -139,11 +134,13 @@ export function schoolStudentRoutes(deps: {
     })
     .get('/activities', async ({ headers }) => {
       const student = schoolStudent(headers)
-      const activities = await withProfile(
-        student,
-        () => deps.activities.studentActivities(student.institutionId, student.profileId),
-        (list) => list.length === 0,
-      )
+      // Sem matrícula nesta escola nem depois da correção: a lista vazia (como antes).
+      const activities = await withProfile(student, () =>
+        deps.activities.studentActivities(student.institutionId, student.profileId),
+      ).catch((error: unknown) => {
+        if (error instanceof SchoolNotFoundError) return []
+        throw error
+      })
       return { activities }
     })
     .post(

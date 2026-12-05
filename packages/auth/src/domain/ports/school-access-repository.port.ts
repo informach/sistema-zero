@@ -100,9 +100,18 @@ export interface SchoolTicketRedeemInput {
   mode: SchoolTicketRedemptionMode
   /** O perfil da família que segue (só em `link_existing`). */
   targetProfileId: string | null
-  /** Até quando vale a autorização do adulto sobre o perfil escolhido (lida antes, até 2 s). */
-  validUntil: Date
+  /**
+   * A autorização do adulto sobre o perfil escolhido ainda vale? Conferida no fim do SQL (falsa:
+   * nada fica gravado). Só em `link_existing`; `null` em `take_provisional`, que não escolhe perfil.
+   */
+  authorizationCurrent: (() => boolean) | null
   now: Date
+}
+
+/** Uma tentativa reservada: a chave e a janela em que ela foi contada (para devolver nela). */
+export interface SchoolAttemptSlot {
+  keyHash: string
+  resetsAt: Date
 }
 
 export type SchoolTicketRedeemOutcome =
@@ -203,7 +212,21 @@ export interface SchoolAccessRepository {
     now: Date
   }): Promise<SchoolTicketCheckOutcome>
   redeemTicket(input: SchoolTicketRedeemInput): Promise<SchoolTicketRedeemOutcome>
-  takeAttempt(keyHash: string, now: Date): Promise<boolean>
-  attemptsExhausted(keyHash: string, now: Date): Promise<boolean>
-  deleteExpired(before: Date): Promise<{ codes: number; sessions: number }>
+  /**
+   * Conta uma tentativa e lê o total numa instrução só (atômico entre pedidos ao mesmo tempo).
+   * `null` = acima do limite da janela: nada é conferido.
+   */
+  reserveAttempt(keyHash: string, now: Date): Promise<SchoolAttemptSlot | null>
+  /** Devolve a tentativa reservada (a conferência não foi um código errado), na mesma janela. */
+  releaseAttempt(slot: SchoolAttemptSlot): Promise<void>
+  /**
+   * Os códigos de tablet vencidos, as sessões que acabaram antes de `before` e a purga dos alunos
+   * cuja matrícula acabou antes de `learnersEndedBefore` (o provisório sem conta perde o nome e o
+   * nascimento; os bilhetes, os crachás e as sessões dele saem).
+   */
+  deleteExpired(
+    before: Date,
+    learnersEndedBefore: Date,
+    now: Date,
+  ): Promise<{ codes: number; sessions: number; learners: number }>
 }

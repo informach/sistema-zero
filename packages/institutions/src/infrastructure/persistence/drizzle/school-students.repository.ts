@@ -308,6 +308,7 @@ export async function studentsOf(
   filter: SchoolStudentsFilter & { registrationId?: string },
   page: SchoolStudentsPage,
 ): Promise<SchoolStudentRecord[]> {
+  if (filter.enrollmentIds?.length === 0) return []
   const current = tx
     .selectDistinctOn([classEnrollments.registrationId], {
       id: classEnrollments.id,
@@ -360,6 +361,7 @@ export async function studentsOf(
       and(
         filter.registrationId ? eq(learnerRegistrations.id, filter.registrationId) : undefined,
         filter.classId ? eq(current.classId, filter.classId) : undefined,
+        filter.enrollmentIds ? inArray(current.id, [...filter.enrollmentIds]) : undefined,
         statusFilter,
         page.after
           ? sql`(${learnerRegistrations.fullName}, ${learnerRegistrations.id}) > (${page.after.fullName}, ${page.after.id}::uuid)`

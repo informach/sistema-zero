@@ -198,6 +198,8 @@ export interface SchoolExportRow {
 export interface SchoolStudentsFilter {
   classId?: string
   status?: SchoolEnrollmentStatus
+  /** Só os alunos cuja matrícula de agora é uma destas (a impressão dos escolhidos, pelo id). */
+  enrollmentIds?: readonly string[]
 }
 
 /**
