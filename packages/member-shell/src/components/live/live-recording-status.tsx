@@ -1,5 +1,5 @@
 'use client'
-import type { LiveRecordingGate, LiveRoomView } from '@sistemazero/core/live'
+import type { LiveRecordingGate, LiveRecordingState, LiveRoomView } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui'
 import { useState } from 'react'
 import { liveRequest } from '../../lib/live/client'
@@ -40,7 +40,8 @@ export function LiveRecordingStatus({
     failed: 'A gravação foi interrompida. A chamada continua.',
     empty: 'Este encontro terminou sem trechos gravados.',
     unavailable: 'O gravador não está respondendo. A chamada continua.',
-  }
+    purged: 'O prazo da gravação terminou e os arquivos foram apagados.',
+  } satisfies Record<LiveRecordingState, string>
   async function command(action: 'pause' | 'resume') {
     setBusy(true)
     setError(null)

@@ -154,8 +154,9 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     // Parts: the published structure, or the single default part (the lesson id).
     const sections: string[] = [randomUUID(), randomUUID()]
     await structure(live.lessons[0]!, sections)
-    const [{ revision }] = await connection.sql<{ revision: string }[]>`
+    const [stored] = await connection.sql<{ revision: string }[]>`
       select revision from members.lesson_structures where lesson_id = ${live.lessons[0]!}`
+    const revision = stored?.revision
     expect(await repository.lessonSections(live.lessons[0]!)).toEqual({
       lessonId: live.lessons[0]!,
       courseId: live.id,
