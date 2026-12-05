@@ -86,6 +86,9 @@ function App() {
     clock = useRef<RoomClock | null>(null)
   const runs = useRef<LocalMultiplayerExecution[]>([])
   const controllers = useRef<AbortController[]>([])
+  const restarts = useRef(0),
+    retiredByRoom = useRef(0)
+  const previousNonces = useRef<string[]>([])
   const factory = useRef<PreviewDocumentFactory | null>(null)
   const fail = useCallback((reason: unknown) => {
     setError(String(reason))
@@ -101,6 +104,8 @@ function App() {
     const state = room.current?.snapshot
     proof.current.textContent = JSON.stringify({
       tick: state?.stats.tick ?? 0,
+      restarts: restarts.current,
+      retiredByRoom: retiredByRoom.current,
       kernelHash: loaded?.kernel.hash ?? null,
       instances: state?.stats.liveKernelInstances ?? 0,
       players: state?.stats.players.length ?? 0,
@@ -190,10 +195,20 @@ function App() {
     for (const slot of slots) await local.join(slot)
     await local.start()
     local.subscribe(publish)
+    await mountDocuments(local, data)
+    clock.current = createRoomClock({ step: (ticks) => local.step(ticks), onError: fail })
+    clock.current.start()
+    publish()
+    setPhase('jogando')
+  }
+  async function mountDocuments(local: LocalRoomClient, data: Awaited<ReturnType<typeof inputs>>) {
+    const createDocument = factory.current
+    const container = host.current
+    if (!createDocument || !container) throw new Error('Fábrica ou janelas indisponíveis.')
     for (const slot of slots) {
       const controller = new AbortController()
       controllers.current.push(controller)
-      const result = await factory.current({
+      const result = await createDocument({
         parentOrigin: location.origin,
         transformScript: (s) => s,
         trustedScripts: [],
@@ -236,6 +251,9 @@ function App() {
       if (!('document' in result) || !result.execution)
         throw new Error('A fábrica recusou a participação.')
       const execution = result.execution
+      if (previousNonces.current[slot - 1] === execution.context.nonce)
+        throw new Error('Um documento novo reutilizou a identidade da execução anterior.')
+      previousNonces.current[slot - 1] = execution.context.nonce
       runs.current.push(execution)
       const frame = document.createElement('iframe')
       frame.title = `Tela do Jogador ${slot}`
@@ -265,13 +283,36 @@ function App() {
         )
       })
       frame.srcdoc = result.document
-      const section = host.current.querySelector(`[data-host="${slot}"]`)
+      const section = container.querySelector(`[data-host="${slot}"]`)
       if (!section) throw new Error('Janela ausente.')
       section.append(frame)
       await bound
     }
-    clock.current = createRoomClock({ step: (ticks) => local.step(ticks), onError: fail })
-    clock.current.start()
+  }
+  async function restart() {
+    const local = room.current
+    if (!loaded || !local) throw new Error('Sala ausente.')
+    setPhase('recomecando')
+    clock.current?.stop()
+    await local.step()
+    const old = runs.current
+    await local.reset()
+    // The real room must revoke streams before any manual controller cleanup.
+    const reasons = await Promise.all(old.map((run) => run.closed))
+    if (reasons.some((reason) => reason !== 'replaced') || old.some((run) => !run.signal.aborted))
+      throw new Error('A sala não revogou todas as execuções antigas.')
+    retiredByRoom.current += old.length
+    await Promise.all(old.map((run) => run.close('replaced')))
+    for (const controller of controllers.current) controller.abort()
+    controllers.current = []
+    runs.current = []
+    host.current?.querySelectorAll('iframe').forEach((frame) => {
+      frame.remove()
+    })
+    await local.start()
+    await mountDocuments(local, loaded)
+    restarts.current++
+    clock.current?.start()
     publish()
     setPhase('jogando')
   }
@@ -363,6 +404,14 @@ function App() {
                 onClick={() => void rejoinFirst().catch(fail)}
               >
                 Reabrir vaga 1
+              </button>
+              <button
+                type="button"
+                className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
+                disabled={phase !== 'jogando'}
+                onClick={() => void restart().catch(fail)}
+              >
+                Recomeçar a sala
               </button>
               <button
                 type="button"
