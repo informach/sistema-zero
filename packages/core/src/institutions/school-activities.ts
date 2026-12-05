@@ -16,6 +16,7 @@
 import type { AssignmentStatus } from './assignments'
 import type { InstitutionGrade, InstitutionStaffRole } from './index'
 import { SCHOOL_CLASS_MAX_STUDENTS, type SchoolModule, type SchoolZappyRule } from './school'
+import type { SchoolEnrollmentStatus } from './school-students'
 
 function includes<T extends string>(list: readonly T[], value: unknown): value is T {
   return typeof value === 'string' && (list as readonly string[]).includes(value)
@@ -534,6 +535,18 @@ export interface SchoolActivityJoinerView {
   activatedAt: string | null
 }
 
+/**
+ * A3: um aluno da turma como quem dá aula nela lê (P2, aba Alunos, e P5, "Alguns alunos"): a
+ * matrícula aberta, o nome do cadastro da escola e se o perfil já existe.
+ */
+export interface SchoolClassStudentView {
+  enrollmentId: string
+  name: string
+  status: SchoolEnrollmentStatus
+  hasProfile: boolean
+  activatedAt: string | null
+}
+
 export interface SchoolActivityDetailView extends SchoolActivityView {
   /** As versões da instrução, da mais nova para a mais velha. */
   instructions: { version: number; text: string; createdAt: string; createdBy: string }[]
@@ -547,6 +560,35 @@ export interface SchoolActivityDetailView extends SchoolActivityView {
 export interface SchoolActivitiesPageView {
   items: SchoolActivityView[]
   nextCursor: string | null
+}
+
+/**
+ * Revisão da A3: o teto de cada parte do "Pede sua atenção" (P1): as atividades abertas das turmas
+ * de quem dá aula e as encerradas com recado de aluno sem ler, as mais novas primeiro.
+ */
+export const SCHOOL_ATTENTION_MAX_ACTIVITIES = 20
+
+/** Uma atividade que pede a atenção de quem dá aula (P1). */
+export interface SchoolTeacherAttentionItemView {
+  activity: SchoolActivityView
+  /** Os recados dos alunos que a equipe ainda não leu. */
+  unreadMessages: number
+  /**
+   * Os trabalhos prontos para olhar (a tentativa da biblioteca em revisão). Na aula da Jornada, 0;
+   * `null` quando a leitura das tentativas no Members falhou.
+   */
+  toLook: number | null
+}
+
+/**
+ * Revisão da A3: `GET …/school/attention`. O que pede a atenção de quem dá aula, só nas turmas da
+ * própria pessoa (`class_teachers`): as atividades abertas e as encerradas com recado de aluno sem
+ * ler. Só vem a atividade com recado sem ler ou trabalho para olhar (ou sem a leitura do Members).
+ */
+export interface SchoolTeacherAttentionView {
+  items: SchoolTeacherAttentionItemView[]
+  /** Alguma leitura das tentativas no Members falhou (o `toLook` dessas atividades é `null`). */
+  progressUnavailable: boolean
 }
 
 /** Uma linha do resultado (P7). Mostra o que o aluno fez; não é nota. */

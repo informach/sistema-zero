@@ -140,6 +140,7 @@ import {
 } from './application/school-access/school-student.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
+import { SchoolTeachingService } from './application/school-teaching/school-teaching.service'
 import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from './application/studio/authorize-live-publication-runtime.service'
@@ -271,6 +272,7 @@ import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
 import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
+import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
@@ -1654,6 +1656,11 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         )
       : undefined
+  // E6 e A2: as referências da BNCC de cada aula (o Admin grava; o Admin e a escola leem).
+  const curriculumRefs = new LessonCurriculumRefsService({
+    repository: new DrizzleLessonCurriculumRefsRepository(db),
+    clock,
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     ...(adultRemovalPeer
@@ -2035,9 +2042,20 @@ export async function createApplication(env: Env): Promise<Application> {
     lessonCurriculumRefs: {
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
-      service: new LessonCurriculumRefsService({
-        repository: new DrizzleLessonCurriculumRefsRepository(db),
-        clock,
+      service: curriculumRefs,
+    },
+    // A2: a mesma leitura para a equipe da escola, no relatório do app Escola (G12).
+    schoolCurriculumRefs: { internalToken: env.INTERNAL_API_TOKEN, service: curriculumRefs },
+    // A3: o que quem dá aula lê no app Escola (o mapa da Jornada, o cartão da aula, a Biblioteca
+    // Escolar e as trilhas da formação), com a régua da equipe da escola.
+    schoolTeaching: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new SchoolTeachingService({
+        curriculum: kidsJourneyQuery,
+        courses,
+        content: learningRepository,
+        refs: curriculumRefs,
+        reader: new DrizzleSchoolTeachingReader(db),
       }),
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela

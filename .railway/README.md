@@ -6,7 +6,7 @@ Esta pasta substitui os 17 arquivos `packages/*/railway.json`. O formato antigo 
 - `services/*.json`: Dockerfile, padrões de arquivos, preDeploy, comando inicial e healthcheck de cada aplicação.
 - `production-sources.ts`: origens literais dos 18 serviços após desligamento nativo, sem defaults de branch.
 - `staging-sources.ts`: fonte literal de Institutions após desligamento nativo; preserva repo e ausência de branch/checkSuites.
-- `staging-gates.mjs`: serviços do staging com portão (hoje o `escola`), declarados só com o id do serviço numa variável.
+- `staging-gates.mjs`: serviços do staging com portão (hoje o `escola`), declarados só com o id do serviço numa variável, e as variáveis de outros serviços que entram junto (a `ESCOLA_URL` do `institutions`).
 - `variables.ts`: nomes das variáveis que devem permanecer no Railway. Não contém valores nem credenciais.
 - `package-lock.json`: SDK Railway 3.11.0. A automação fixa a CLI em 5.62.1 e usa Node 24.
 
@@ -52,6 +52,16 @@ repositório `RAILWAY_ESCOLA_SERVICE_ID`). Assim o código chega ao staging ante
 - A guarda do autodeploy exige o id quando o serviço está na IaC (`escola-ausente`).
 - O `check-plan` da jornada Kids recusa build, deploy e origem do `escola` no apply, como nos
   outros apps do member-shell.
+- Variáveis com portão (revisão da A2): o portão do `escola` também leva a `ESCOLA_URL` do
+  `institutions` (o domínio do `escola`, no link do convite da equipe). O `variables.ts` só a põe na
+  lista do institutions com o id na variável (`gatedStagingVariables`). O que a CLI 5.62.1 faz com
+  as variáveis (`src/iac/change_set.rs`, `diff_variables`):
+  - `preserve()` de um nome que o painel não tem: nenhuma mudança no plano (o `preserve` é pulado
+    na comparação);
+  - nome que o painel tem e a IaC não declara: `variable.delete`, destrutivo, que o gate recusa.
+  - Por isso a `ESCOLA_URL` é criada no painel do institutions na mesma ativação do `escola`, antes
+    da variável de repositório. Criada antes, com o portão fechado, o `railway-config.mjs` para e
+    diz o passo que falta.
 - Para conferir à mão: `ESCOLA_SERVICE_ID=<id> railway config plan`. A ordem de ativação está em
   `docs/implantacao/escola/README.md` (A1).
 
@@ -76,7 +86,7 @@ Edite o JSON do serviço e teste em staging. Mudanças em `.railway/` acionam to
 
 O apply do Railway pode iniciar deployments quando altera build ou deploy. Por isso, staging só aplica após os testes, usa sua própria branch como origem e depois confere a publicação do SHA validado. Alterações incompatíveis de infraestrutura ou de contrato precisam de rollout específico por ondas. Na migração inicial, o Fiscal teve apenas sua configuração migrada: o certificado vencido impede seu redeploy, e a validação de staging usa CSV explícito dos outros 16 serviços.
 
-Ao adicionar uma variável pelo painel, inclua seu nome em `variables.ts`, na lista comum ou na lista específica do ambiente. Use `preserve()` para manter seu valor no Railway. Se o nome estiver ausente, o plano mostrará uma exclusão e o gate impedirá a aplicação. Alterar apenas o valor de uma variável preservada não exige editar o repositório.
+Ao adicionar uma variável pelo painel, inclua seu nome em `variables.ts`, na lista comum ou na lista específica do ambiente. Use `preserve()` para manter seu valor no Railway. Se o nome estiver ausente, o plano mostrará uma exclusão e o gate impedirá a aplicação. Na CLI 5.62.1, o inverso (nome com `preserve()` que o painel ainda não tem) não muda o plano. Alterar apenas o valor de uma variável preservada não exige editar o repositório. A variável que só existe com um serviço do staging com portão mora em `staging-gates.mjs` (seção acima).
 
 O catálogo grande do Estúdio usa `members.STUDIO_AUTHORING_POLICY_SHA256`, que seleciona um JSON
 versionado dentro da imagem. Não configure simultaneamente `STUDIO_AUTHORING_POLICY_JSON`.

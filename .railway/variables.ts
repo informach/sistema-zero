@@ -1,6 +1,9 @@
 import { preserve } from 'railway/iac'
+import { gatedStagingVariables, type StagingGateEnv } from './staging-gates.mjs'
 
-// Apenas nomes. Valores e referências permanecem no Railway de cada ambiente.
+// Apenas nomes. Valores e referências permanecem no Railway de cada ambiente. As variáveis que só
+// existem com um serviço do staging com portão (a `ESCOLA_URL` do institutions, com o `escola`)
+// moram em `staging-gates.mjs` e entram aqui só com o portão aberto.
 const common: Record<string, string[]> = {
   hub: [
     'ADULT_BFF_BASE_URL',
@@ -512,6 +515,10 @@ const common: Record<string, string[]> = {
     // o MESMO segredo do gateway). Criar no painel do staging antes do push.
     'COMMUNITY_URL',
     'DATABASE_URL',
+    // A2 do Sistema Zero Escola (05/12/2026): a `ESCOLA_URL` (a base do app Escola no link do
+    // convite da equipe da escola) NÃO mora aqui: ela entra com o portão do `escola`
+    // (`staging-gates.mjs`, `variables.institutions`), só com `ESCOLA_SERVICE_ID`. Criar no painel
+    // do staging (o domínio do serviço `escola`) na ativação, antes da variável de repositório.
     'GATEWAY_URL',
     'INSTITUTIONS_HMAC_SECRET',
     // Reconciliação durável de vínculos: 30000 ms, obrigatoriamente > 0 em staging/produção.
@@ -532,6 +539,8 @@ const common: Record<string, string[]> = {
   // antes da variável de repositório `RAILWAY_ESCOLA_SERVICE_ID`, que põe o serviço na IaC
   // (`staging-gates.mjs`).
   escola: [
+    // Revisão da A2: a `FAMILIA_URL` (o QR do bilhete da família) entra aqui com o `/bilhete` do
+    // Família (lote F). Até lá o bilhete sai sem QR, com o caminho da Conta em texto.
     'GATEWAY_URL',
     'JWT_AUDIENCE',
     'JWT_ISSUER',
@@ -645,9 +654,15 @@ const extra: Record<string, Record<string, string[]>> = {
   },
 }
 
-export function preservedVariables(environment: string, service: string) {
+/**
+ * Os nomes preservados do serviço no ambiente. `gateEnv` é o ambiente do processo que avalia a
+ * definição (o `railway.ts` passa `process.env`): no staging, as variáveis dos portões abertos
+ * entram junto (`ESCOLA_SERVICE_ID` válida põe a `ESCOLA_URL` no institutions).
+ */
+export function preservedVariables(environment: string, service: string, gateEnv?: StagingGateEnv) {
   if (!common[service] || !extra[environment]) throw new Error('Ambiente ou serviço desconhecido')
+  const gated = environment === 'staging' ? gatedStagingVariables(service, gateEnv) : []
   return Object.fromEntries(
-    [...common[service], ...extra[environment][service]].map((key) => [key, preserve()]),
+    [...common[service], ...extra[environment][service], ...gated].map((key) => [key, preserve()]),
   )
 }

@@ -169,6 +169,27 @@ describe('a atividade da escola (E4)', () => {
     expect((await service.list(A, paula, { state: 'rascunhos' })).items).toHaveLength(1)
   })
 
+  test('A3: os alunos da turma para quem dá aula nela; a turma de outra pessoa é invisível', async () => {
+    const { world, service, quinto, ana, bia, caio } = montar()
+    world.addStudent(A, quinto, 'Davi Lima', { status: 'encerrada' })
+    const { students } = await service.classStudents(A, quinto, paula)
+    // Só as matrículas abertas, em ordem de nome, com a situação e se o perfil existe.
+    expect(students.map((s) => [s.enrollmentId, s.name, s.status, s.hasProfile])).toEqual([
+      [ana, 'Ana Clara', 'ativa', true],
+      [bia, 'Bia Souza', 'ativa', false],
+      [caio, 'Caio Nunes', 'solicitada', false],
+    ])
+    // A coordenação lê qualquer turma; o professor de outra turma recebe 404; B não lê nada de A.
+    expect((await service.classStudents(A, quinto, carla)).students).toHaveLength(3)
+    expect(await falha(() => service.classStudents(A, quinto, marcos))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    expect(await falha(() => service.classStudents(B, quinto, sergio))).toBeInstanceOf(Error)
+    expect(await falha(() => service.classStudents(A, 'turma', paula))).toBeInstanceOf(
+      SchoolInvalidError,
+    )
+  })
+
   test('a biblioteca só nas turmas do contrato; fora do ar e de outra biblioteca, 409; sem a aula, 404; Members fora, 502', async () => {
     const { service, gateway, quinto, sexto } = montar()
     const { activity } = await service.create(A, { classId: quinto, content: biblioteca }, paula)
@@ -608,6 +629,82 @@ describe('o resultado (E4, P7)', () => {
     ])
     expect(Object.values(torto.counts).reduce((a, b) => a + b, 0)).toBe(1)
     expect(torto.counts.nao_comecou).toBe(0)
+  })
+})
+
+describe('o que pede a atenção de quem dá aula (revisão da A3, P1)', () => {
+  test('todas as abertas e as encerradas com recado sem ler, só nas turmas da pessoa', async () => {
+    const { world, service, gateway, quinto, sexto, ana } = montar()
+    const abrir = async (classId: string, content: Record<string, unknown>) =>
+      (await service.create(A, { classId, content, open: true }, paula)).activity
+    // A mais velha do 5º A tem o recado da Ana sem ler; uma mais nova vem depois (a P1 antiga só lia
+    // a mais nova de cada turma).
+    const velha = await abrir(quinto, jornada)
+    await service.studentSend(A, perfil(1), velha.id, { body: 'Professora, travei.' })
+    // A encerrada com o recado sem ler entra; a aberta com o recado já lido não.
+    const encerrada = await abrir(quinto, jornada)
+    await service.studentSend(A, perfil(1), encerrada.id, { body: 'Terminei!' })
+    await service.close(A, encerrada.id, paula)
+    const lida = await abrir(quinto, jornada)
+    await service.studentSend(A, perfil(1), lida.id, { body: 'Oi' })
+    await service.markThreadRead(A, lida.id, ana, paula)
+    // A biblioteca: a tentativa da Ana em revisão é um trabalho para olhar.
+    const livro = await abrir(quinto, biblioteca)
+    gateway.attempts = [
+      {
+        assignmentId: livro.id,
+        profileId: perfil(1),
+        attemptId: rev(30),
+        revisionId: rev(10),
+        state: 'ready_for_review',
+        completionMode: null,
+        startedAt: '2027-03-09T13:00:00.000Z',
+        updatedAt: '2027-03-09T14:00:00.000Z',
+        completedAt: null,
+      },
+    ]
+    const nova = await abrir(quinto, jornada)
+    // O 6º A também é da Paula: o recado do Theo entra.
+    const doSexto = await abrir(sexto, jornada)
+    await service.studentSend(A, perfil(4), doSexto.id, { body: 'Pronto.' })
+    // A turma do Marcos, com recado sem ler, não aparece para a Paula.
+    const setimo = world.addClass(A, { name: '7º A', grade: 'ef7' }, [MARCOS])
+    world.addStudent(A, setimo, 'Lia Prado', { profileId: perfil(7) })
+    const doMarcos = (
+      await service.create(A, { classId: setimo, content: jornada, open: true }, marcos)
+    ).activity
+    await service.studentSend(A, perfil(7), doMarcos.id, { body: 'Professor?' })
+
+    const atencao = await service.attention(A, paula)
+    expect(atencao.progressUnavailable).toBe(false)
+    expect(
+      atencao.items.map((i) => [i.activity.id, i.activity.status, i.unreadMessages, i.toLook]),
+    ).toEqual([
+      [doSexto.id, 'ativa', 1, 0],
+      [livro.id, 'ativa', 0, 1],
+      [encerrada.id, 'encerrada', 1, 0],
+      [velha.id, 'ativa', 1, 0],
+    ])
+    expect(atencao.items.map((i) => i.activity.id)).not.toContain(nova.id)
+    expect(atencao.items.map((i) => i.activity.id)).not.toContain(lida.id)
+    expect(atencao.items[0]?.activity.students).toBe(1)
+    // Cada pessoa vê só as turmas em que dá aula: o Marcos, a dele; a coordenação sem turma, nada.
+    expect((await service.attention(A, marcos)).items.map((i) => i.activity.id)).toEqual([
+      doMarcos.id,
+    ])
+    expect(await service.attention(A, carla)).toEqual({ items: [], progressUnavailable: false })
+    // Outra escola: a Paula não é da equipe de B.
+    expect(await falha(() => service.attention(B, paula))).toBeInstanceOf(ForbiddenError)
+    // O Members fora: o trabalho para olhar fica sem leitura, e os recados continuam.
+    gateway.down = true
+    const semMembers = await service.attention(A, paula)
+    expect(semMembers.progressUnavailable).toBe(true)
+    expect(semMembers.items.map((i) => [i.activity.id, i.unreadMessages, i.toLook])).toEqual([
+      [doSexto.id, 1, 0],
+      [livro.id, 0, null],
+      [encerrada.id, 1, 0],
+      [velha.id, 1, 0],
+    ])
   })
 })
 

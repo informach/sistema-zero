@@ -304,13 +304,21 @@ Institutions:
      `us-west2`) e desligar o autodeploy nativo dele.
   2. Criar as variáveis listadas, deixar build e deploy iguais ao `escola.json` e gerar o domínio
      público.
-  3. Conferir `ESCOLA_SERVICE_ID=<id> railway config plan`: nenhuma mudança do `escola`.
-  4. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
-  5. Disparar o CI na `staging` com `services=escola` para o primeiro deploy.
-- Entre o passo 1 e o passo 4 a onda do staging para com o aviso do passo que falta: fazer a
+  3. Criar a `ESCOLA_URL` no `institutions` do staging com esse domínio (o link do e-mail do convite
+     da equipe, `/convite/instituicao`). Ela entra na IaC com o portão do `escola`.
+  4. Conferir `ESCOLA_SERVICE_ID=<id> railway config plan`: nenhuma mudança do `escola` nem do
+     `institutions`.
+  5. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  6. Disparar o CI na `staging` com `services=escola` para o primeiro deploy.
+- Entre o passo 1 e o passo 5 a onda do staging para com o aviso do passo que falta: fazer a
   ativação de uma vez.
 - O login pede ao Auth uma sessão do Escola (`app=escola`), que só abre para quem tem vínculo de
   equipe ativo com uma escola.
+- A2 (telas da gestão, 05/12/2026), depois da revisão: nenhuma variável nova antes do push.
+  - A `ESCOLA_URL` do `institutions` faz parte da ativação acima (passo 3). Sem ela, o link segue na
+    `COMMUNITY_URL`, onde não há aceite.
+  - A `FAMILIA_URL` do `escola` (o QR do bilhete da família) chega com o `/bilhete` do Família, no
+    lote F. Até lá, o bilhete sai sem QR e diz o caminho da Conta no app.
 
 ## Custo do staging
 

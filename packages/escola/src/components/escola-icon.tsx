@@ -1,7 +1,17 @@
 import type { ReactNode } from 'react'
 import type { EscolaSection } from '@/lib/escola-menu'
 
-export type EscolaIconName = EscolaSection | 'escola' | 'sair'
+export type EscolaIconName =
+  | EscolaSection
+  | 'escola'
+  | 'sair'
+  | 'check'
+  | 'x'
+  | 'info'
+  | 'seta'
+  | 'relogio'
+  | 'recado'
+  | 'alerta'
 
 /** Os ícones de traço das telas do canvas (os mesmos desenhos, 24×24, cor do texto). */
 const PATHS: Record<EscolaIconName, ReactNode> = {
@@ -66,6 +76,30 @@ const PATHS: Record<EscolaIconName, ReactNode> = {
   ),
   escola: <path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5" />,
   sair: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
+  // A2: as listas, as dicas e os encontros das telas da gestão.
+  check: <path d="m5 12 5 5 9-10" />,
+  x: <path d="M6 6l12 12M18 6 6 18" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7h.01" />
+    </>
+  ),
+  seta: <path d="M5 12h14M13 6l6 6-6 6" />,
+  relogio: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  // A3: os recados dos alunos e o aviso antes de atribuir.
+  recado: <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z" />,
+  alerta: (
+    <>
+      <path d="M12 3 2 21h20z" />
+      <path d="M12 10v5M12 18h.01" />
+    </>
+  ),
 }
 
 export function EscolaIcon({ name, className }: { name: EscolaIconName; className?: string }) {

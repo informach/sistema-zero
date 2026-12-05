@@ -46,6 +46,13 @@ function montar() {
     available: true,
   })
   gateway.owners.set(PERFIL, FAMILIA)
+  const activities = new InstitutionSchoolActivitiesService({
+    tenant: (id) => world.tenant(id),
+    system: world.system(),
+    gateway,
+    logger: silentLogger,
+    clock: () => new Date('2027-03-09T15:00:00.000Z'),
+  })
   const server = createServer({
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
@@ -58,18 +65,12 @@ function montar() {
       logger: silentLogger,
     }),
     enrollments: inMemoryEnrollments(staff, store, legacy).service,
-    activities: new InstitutionSchoolActivitiesService({
-      tenant: (id) => world.tenant(id),
-      system: world.system(),
-      gateway,
-      logger: silentLogger,
-      clock: () => new Date('2027-03-09T15:00:00.000Z'),
-    }),
+    activities,
     requireAdminEnabled: true,
     internalToken: TOKEN,
     readiness: async () => {},
   })
-  return { server, world, gateway, sexto, ana }
+  return { server, world, gateway, activities, sexto, ana }
 }
 
 type Server = ReturnType<typeof montar>['server']
@@ -198,6 +199,69 @@ describe('rotas da atividade, dos recados e da aula em sala (E4)', () => {
     gateway.down = false
     const encerrada = await call(server, 'POST', `${base}/${activity.id}/close`, paula)
     expect((encerrada.body?.activity as { status: string }).status).toBe('encerrada')
+  })
+
+  test('A3: os alunos da turma para quem dá aula nela; outra turma 404, id torto 400', async () => {
+    const { server, sexto, ana } = montar()
+    const caminho = `/institutions/space/${A}/school/classes/${sexto}/students`
+    const lidos = await call(server, 'GET', caminho, espaco(PAULA, 'professor'))
+    expect([lidos.status, lidos.cache]).toEqual([200, 'private, no-store'])
+    expect(lidos.body).toEqual({
+      students: [
+        {
+          enrollmentId: ana,
+          name: 'Ana Clara',
+          status: 'ativa',
+          hasProfile: true,
+          activatedAt: expect.any(String),
+        },
+      ],
+    })
+    const outro = await call(server, 'GET', caminho, espaco(MARCOS, 'professor'))
+    expect([outro.status, code(outro)]).toEqual([404, 'SCHOOL_NOT_FOUND'])
+    const torto = await call(
+      server,
+      'GET',
+      `/institutions/space/${A}/school/classes/turma/students`,
+      espaco(PAULA, 'professor'),
+    )
+    expect(torto.status).toBe(400)
+  })
+
+  test('revisão da A3: o que pede a atenção, só nas turmas de quem pede; sem o token, 401', async () => {
+    const { server, activities, sexto } = montar()
+    const base = `/institutions/space/${A}/school/activities`
+    const criada = await call(server, 'POST', base, espaco(PAULA, 'professor'), {
+      classId: sexto,
+      content: { kind: 'jornada_aula', lessonId: AULA },
+      open: true,
+    })
+    const id = (criada.body?.activity as { id: string }).id
+    await activities.studentSend(A, PERFIL, id, { body: 'Professora, travei.' })
+    const caminho = `/institutions/space/${A}/school/attention`
+    const lida = await call(server, 'GET', caminho, espaco(PAULA, 'professor'))
+    expect([lida.status, lida.cache]).toEqual([200, 'private, no-store'])
+    expect(lida.body?.progressUnavailable).toBe(false)
+    expect(
+      (lida.body?.items as { activity: { id: string }; unreadMessages: number }[]).map((i) => [
+        i.activity.id,
+        i.unreadMessages,
+      ]),
+    ).toEqual([[id, 1]])
+    // O Marcos não dá aula no 6º A: nada pede a atenção dele.
+    expect((await call(server, 'GET', caminho, espaco(MARCOS, 'professor'))).body).toEqual({
+      items: [],
+      progressUnavailable: false,
+    })
+    const semToken = { ...espaco(PAULA, 'professor'), 'x-internal-token': 'outro' }
+    expect((await call(server, 'GET', caminho, semToken)).status).toBe(401)
+    const torto = await call(
+      server,
+      'GET',
+      '/institutions/space/escola/school/attention',
+      espaco(PAULA, 'professor'),
+    )
+    expect(torto.status).toBe(400)
   })
 
   test('os recados: mandar (201), ler a conversa e marcar como lida; a família só lê', async () => {

@@ -1852,7 +1852,7 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
 - **Antes da ativação.** O código pode chegar ao staging sem o serviço e sem a variável. O
   `escola` fica fora da IaC e da onda, e o deploy do staging segue verde.
 - **Ativar o app no staging (quem coordena o deploy), nesta ordem.** Fazer tudo de uma vez: entre
-  o passo 1 e o passo 7, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
+  o passo 1 e o passo 8, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
   1. Criar o serviço `escola` no painel do staging, a partir do repositório, na branch `staging`,
      sem diretório raiz, na região `us-west2` com 1 réplica.
   2. Desligar o autodeploy nativo do serviço logo em seguida. A guarda do CI exige `enabled=false`.
@@ -1863,23 +1863,34 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
      Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
      `/api/healthz` e até 3 reinícios.
   5. Gerar o domínio público, na porta 3018.
-  6. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
-     plano não pode ter mudança do `escola`. O CI recusa criar o serviço e o `check-plan` recusa
-     build, deploy e origem do `escola` no apply, como nos outros apps do member-shell. O que
-     sobrar se acerta no painel até o plano ficar sem o `escola`.
-  7. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
-  8. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
-- **O que o CI faz depois do passo 7.**
+  6. Revisão da A2: criar a variável `ESCOLA_URL` no serviço `institutions` do staging, com esse
+     domínio (`https://…`, sem barra no fim). É o link do e-mail do convite da equipe
+     (`<ESCOLA_URL>/convite/instituicao`). Ela entra na IaC junto com o `escola`, pelo portão
+     (`.railway/staging-gates.mjs`); criada antes da variável de repositório, o plano a mostra como
+     exclusão e a onda para até o passo 8.
+  7. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
+     plano não pode ter mudança do `escola` nem do `institutions`. O CI recusa criar o serviço e o
+     `check-plan` recusa build, deploy e origem do `escola` no apply, como nos outros apps do
+     member-shell. O que sobrar se acerta no painel até o plano ficar sem os dois.
+  8. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  9. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
+- **O que o CI faz depois do passo 8.**
   - A guarda lê o autodeploy nativo do `escola` (antes da configuração e antes da onda).
-  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`. O
-    gate geral aceitaria atualizar build e deploy dele, mas o `check-plan` recusa: o plano precisa
-    chegar sem mudança do `escola` (passo 6). Mudança futura no `escola.json` pede a mesma onda
-    operacional dos outros apps do member-shell.
+  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`, e o
+    `variables.ts` declara a `ESCOLA_URL` no `institutions`. O gate geral aceitaria atualizar build e
+    deploy do `escola`, mas o `check-plan` recusa: o plano precisa chegar sem mudança do `escola`
+    (passo 7). Mudança futura no `escola.json` pede a mesma onda operacional dos outros apps do
+    member-shell.
   - A onda publica o `escola` quando mudam o pacote ou as bibliotecas que ele compila.
 - **Se a ordem sair errada, o CI para e diz o passo.**
   - Serviço criado e variável vazia: "O serviço escola existe no staging, mas
     RAILWAY_ESCOLA_SERVICE_ID está vazia".
+  - `ESCOLA_URL` criada no institutions e variável vazia: "A variável ESCOLA_URL existe no
+    institutions do staging, mas RAILWAY_ESCOLA_SERVICE_ID está vazia".
   - Variável preenchida e serviço ausente: "o serviço escola não existe no staging".
+  - Variável preenchida e `ESCOLA_URL` esquecida: o plano não muda (na CLI 5.62.1, o `preserve()`
+    de um nome que o painel não tem é pulado) e o convite segue na `COMMUNITY_URL`. Criar a
+    variável no institutions resolve, sem mudar o repositório.
   - Variável com valor que não é id: o CI recusa antes da CLI e a guarda falha com
     `escola-invalido`.
 - **Provas locais** (um arquivo por vez):
@@ -1937,3 +1948,351 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
     `kids-proxy-entrada.test.ts` (9), `proxy-palette.test.ts` (7) e `session-app-claim.test.ts` (3);
   - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build` e suítes inteiras
     ficam com o CI.
+
+### A2. App Escola: as telas da gestão (commit local)
+
+As doze telas da gestão do canvas (G1 a G12) entram no `packages/escola`, no lugar das páginas
+provisórias da A1. Cada tela lê o espaço da escola pelo servidor e muda pelo BFF `/api/escola/*`.
+O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy do canvas.
+
+- **G1 Aceitar o convite** (`/convite/instituicao?token=`, pública). O convite com a escola, a
+  unidade, a função, o e-mail mascarado e até quando vale. "Entrar e aceitar o convite" (senha) ou
+  "Ainda não tenho conta com este e-mail" (criar a conta). Quem aceita ainda não tem vínculo, e o
+  Auth só abre a sessão do Escola com vínculo. Por isso o BFF (`server/invite.ts`):
+  1. entra (ou cria a conta) sem app, numa sessão de passagem que nunca vira cookie;
+  2. aceita o convite com o Bearer dessa sessão;
+  3. encerra a sessão de passagem no Auth;
+  4. entra no Escola com a mesma senha e grava os cookies `sz_escola_*`.
+  - O serviço das escolas manda o link do convite da equipe para `<ESCOLA_URL>/convite/instituicao`
+    (env nova, criada na ativação do `escola`, A1). Sem ela, o link continua na `COMMUNITY_URL`, como
+    antes. A consulta pública ganhou `expiresAt`.
+  - Para criar a conta, o BFF confere antes o convite (vale e é deste e-mail) pela consulta pública.
+- **G2, G3 e G4 na Visão da unidade** (`/unidade`). Em implantação (escola "preparando"), os
+  primeiros passos, como diz a nota do canvas. Em uso sem nenhum aluno nas turmas, a unidade só com
+  professores. Com alunos, a visão da unidade.
+  - G2 (também em `/unidade/passos`): cinco passos que leem o que já foi feito (contrato, equipe,
+    turmas, alunos e tablets) e, depois, os passos e os encontros que a equipe registrou no Admin,
+    com o calendário.
+  - G3: as vagas em uso, os alunos esperando o acesso, as atividades abertas, os tablets prontos, as
+    turmas com a atividade em andamento, "Pede sua atenção" (cobrança vencida para a gestão, alunos
+    esperando o acesso, tablet sem uso ou vencido), a equipe e o contrato (gestão).
+  - G4: os professores e os convites, as vagas reservadas no plano, a equipe, o próximo encontro e
+    "Criar a primeira turma".
+- **G5 Contrato e vagas** (gestão). O preço faixa por faixa (as faixas congeladas do contrato), a
+  média por aluno e o preço da próxima vaga, a Biblioteca Escolar com as turmas cobertas, as
+  cobranças com a situação em texto e "Copiar o Pix", o contrato e o que acontece se terminar.
+- **G6 Equipe** (gestão). As pessoas com a função, as turmas e a situação; convidar (professor,
+  coordenação ou gestão); reenviar e cancelar o convite; tirar da equipe, com a confirmação na linha.
+  - Serviço das escolas: rotas novas do espaço `GET …/school/people` (gestão e coordenação) e
+    `POST …/school/invitations`, `…/:invitationId/resend` e `/revoke` (só a gestão, com o papel
+    conferido no Auth na hora: `SchoolAccess.manage`). O limite de professores do plano é o do
+    `InstitutionPeopleService` (409 `TEACHER_LIMIT`). Ninguém tira a si mesmo pelo app.
+- **G7 Turmas** (gestão e coordenação; o professor segue com "Minhas turmas" provisória até a A3).
+  Sem ano letivo, criar o ano. As turmas do ano com quem dá aula, os alunos, a regra do Zappy e a
+  Biblioteca Escolar. Criar turma com o ano escolar, o turno, até quantos alunos e quem dá aula, com a
+  dica do Zappy do ano escolar (e a escolha da regra no médio). Pôr e tirar quem dá aula, encerrar a
+  turma vazia e baixar a planilha das turmas do ano (o CSV do E3).
+- **G8 Importar alunos** (`/alunos/importar`). Mandar o CSV, conferir a prévia ("Pedem atenção" e
+  "Todas", o que vai acontecer com cada linha, as colunas ignoradas, as vagas depois de salvar) e
+  salvar ou descartar. A prévia fica no endereço (`?planilha=`). A planilha modelo sai pronta.
+- **G9 Alunos e famílias** (`/alunos`). Os alunos com a matrícula em texto, o apelido do crachá e
+  o responsável do cadastro; os filtros pela situação e pela turma; o aluno escolhido com abrir o
+  acesso, reimprimir o crachá (vai ao G10 com o aluno), mudar de turma e encerrar a matrícula.
+- **G10 Bilhetes e crachás** (`/alunos/impressos`). A turma (ou os alunos escolhidos no G9) e o que
+  imprimir. `POST /api/escola/impressos` emite pelo serviço das escolas e monta o PDF no mesmo
+  pedido:
+  - 4 bilhetes por folha A4 e 8 crachás por folha (`@cantoo/pdf-lib` e `qrcode`, os mesmos do
+    certificado do member-shell; texto vetorial com as fontes de série). O QR do crachá é o do Auth;
+  - os códigos só existem nessa resposta e no PDF. Nada é gravado no app; o resumo (contagens) volta
+    no cabeçalho `x-escola-impressos`;
+  - bilhetes e crachás são emitidos juntos, com um prazo só, e o PDF fica pronto antes da resposta;
+  - o bilhete sai sem QR e diz o caminho que existe no Família: o app, Conta, "Tenho um código". O QR
+    `<FAMILIA_URL>/bilhete#codigo=…` (o código depois de `#`, que não chega ao servidor) fica no código
+    para o lote F e só aparece com a `FAMILIA_URL`, que ainda não está declarada;
+  - os crachás que falham não apagam os bilhetes já emitidos no mesmo pedido.
+- **G11 Tablets da escola** (`/tablets`). A situação de cada tablet em texto (pronto, sem uso há N
+  dias, precisa preparar de novo, desligado em), a última entrada, o código de 10 minutos para
+  preparar e desligar com confirmação.
+- **G12 Relatórios** (`/relatorios`). A turma e o período (no endereço), as abas BNCC Computação, Uso
+  por turma e Habilidades praticadas, e a planilha (CSV) e o PDF para baixar
+  (`GET /api/escola/relatorios`).
+  - O servidor lê as atividades da turma no período (as 30 mais recentes, com aviso quando há mais),
+    o resultado de cada uma e as referências da BNCC das aulas da Jornada no Members
+    (`POST /members/school/curriculum-refs`, rota nova, só a sessão do app Escola com vínculo de
+    equipe, sem a sessão de suporte).
+  - A planilha e o PDF baixam com `fetch`: a recusa aparece na página.
+  - "Com registro" é quem fez algo na atividade da escola, também "Feita antes" (quando a família
+    deixou, E6). Mostra prática, não nota.
+- **BFF e leituras.**
+  - Mutações numa tabela só (`server/space-routes.ts`, rota `/api/escola/[...caminho]`): a escola é
+    a do vínculo da sessão; a função da tela é conferida antes; o corpo leva só os campos da régua; a
+    resposta do serviço volta como veio, com `private, no-store`.
+  - Rotas próprias para o aceite do convite, o PDF, o relatório e a planilha do ano.
+  - Leituras de Server Component em `server/school-reads.ts`. Cada parte que falha vira o cartão de
+    erro dela, nunca um número inventado.
+- **Borda.** As rotas novas em `institutions-routes.ts`: as quatro da equipe e
+  `members-school-curriculum-refs`. O Kids não alcança `/members/school/*`.
+- **Antes do push** (revisão): nenhuma variável precisa ser criada antes do push. O push da A2 pode
+  chegar ao staging com o painel como está hoje.
+  - `ESCOLA_URL` no `institutions` (o domínio do serviço `escola`) faz parte da ordem de ativação
+    (A1, passo 6). Ela não está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do `escola` (`.railway/staging-gates.mjs`), só com `RAILWAY_ESCOLA_SERVICE_ID`.
+  - `FAMILIA_URL` no `escola` não está declarada: entra com o `/bilhete` do Família (lote F).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - institutions: `tests/integration/school-people-routes.test.ts` (4),
+    `institution-people.service` (31), `people-routes` (8) e `env` (12);
+  - members: `tests/integration/school-curriculum-refs.test.ts` (3);
+  - gateway: `institutions-config` (41), `kids-access-policy` (24) e `route-registry` (41);
+  - escola: `gestao-rules` (9), `escola-bff` (9), `gestao-telas-1` (12), `gestao-telas-2` (8),
+    `gestao-telas-3` (8), `impressos-pdf` (7) e `relatorio-server` (3), mais os da A1 (menu 7,
+    sessão 10, next 5, login 5, menu lateral 4);
+  - CI: `railway-config` (48), `runtime-browser-install` (2) e `configure-ubuntu-apt` (11);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck` e as 12 provas de navegador
+  (`packages/escola/tests/*-browser.mjs`, telas reais com CSS e fontes de verdade e BFF falso, com
+  captura em 1440 e 390 px em `.cache/escola-telas/`), no passo "Telas da gestão do app Escola".
+- **Limites:**
+  - **Primeiro acesso e crachá por aluno.** O serviço das escolas não expõe a situação do bilhete
+    (feito, vence em, vencido) nem a do crachá. Por isso o G9 não tem a coluna "Primeiro acesso da
+    família" nem os filtros dela. No G3, "Estudaram na semana" e "Primeiro acesso" deram lugar a
+    "Esperando o acesso" e "Tablets prontos", e "Pede sua atenção" não tem os bilhetes vencidos nem
+    o aluno que saiu. O Auth já tem a leitura do perfil de cada cadastro (provisório ou ligado);
+    falta a rota do espaço.
+  - **G1.** O título é neutro ("Você recebeu um convite para a equipe da…"). "Feito por" não aparece
+    (o convite não guarda quem convidou). O aceite é com a senha ou criando a conta; quem não tem
+    senha usa "Esqueci a senha" e volta pelo link do e-mail. O link do e-mail leva o token na busca,
+    como antes; o BFF manda o token só no corpo.
+  - **G2.** "Quem acompanha" não aparece (sem campo, limite do E2).
+  - **G5.** A nota fiscal não baixa (o espaço só diz que ela existe; falta o link assinado), o
+    contrato assinado não tem campo, a Biblioteca Escolar não tem valor e o CNPJ não está na vista do
+    espaço. "Pedir mais vagas" e "Pedir proposta" levam à Ajuda, ainda provisória.
+  - **G6.** Mudar a função de quem já aceitou não existe (cancelar e convidar de novo). A turma do
+    professor é escolhida em Turmas, depois do aceite. Passar as atividades de quem sai para outra
+    pessoa não existe: elas continuam com a turma.
+  - **G7.** Encerrar o ano letivo e "Preparar o ano seguinte" não têm tela. A planilha do ano é a do
+    E3 (ainda sem tarefas e resultados).
+  - **G8.** Os irmãos e a "família que já usa" não aparecem (limites do E3 e do E5). Corrigir uma
+    linha na tela não existe: corrige na planilha e manda de novo. Só CSV.
+  - **G10.** A prévia é um desenho com dados de exemplo; os códigos só existem no PDF. As fontes de
+    série do PDF trocam a letra que não escrevem pela letra sem acento ou `?`. A marca é texto, sem
+    o desenho do logo.
+  - **G10, o bilhete até o lote F.** O bilhete sai sem QR e sem endereço, com o caminho da Conta no
+    app. O lote F precisa: criar o `/bilhete` no Família e ler o código depois de `#`; pôr a
+    `FAMILIA_URL` na lista do `escola` em `.railway/variables.ts` (o domínio do `community`), criando
+    a variável no painel antes do push que a declara; e conferir a prévia e o PDF com o QR.
+  - **G10, o prazo.** Uma emissão que passa do prazo pode ter trocado os códigos sem que o PDF os
+    receba. A tela diz para imprimir de novo; os códigos dessa tentativa se perdem.
+  - **G12.** "Habilidades praticadas" ainda não tem dado. Não há o filtro de atividades (entram todas
+    da turma no período). As 30 atividades mais recentes do período (lidas em até 5 páginas de 100 por
+    situação) e duas páginas de resultado por atividade. A BNCC vem só das aulas da Jornada. As contas
+    são lidas na hora, não ficam gravadas.
+  - **Coordenação.** Lê a lista da equipe pelo serviço (para escolher quem dá aula no G7), mas não
+    vê o menu Equipe nem o contrato.
+  - O `next build`, o `typecheck` e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código da A2):
+  1. A `ESCOLA_URL` do `institutions` entra na IaC com o portão do `escola`. O `staging-gates.mjs`
+     ganhou as variáveis com portão, e o `variables.ts` só a declara com `ESCOLA_SERVICE_ID`. Criada
+     no painel antes da variável de repositório, o `railway-config.mjs` para e diz o passo. No
+     `institutions`, a `ESCOLA_URL` vazia vale como ausente. A `FAMILIA_URL` saiu da lista do
+     `escola`. Testes: `scripts/ci/railway-config.test.ts` e `packages/institutions/tests/unit/env.test.ts`.
+  2. O bilhete sai sem QR e sem o endereço do `/bilhete`, que o Família ainda não tem. Ele diz para
+     abrir o app Sistema Zero Família, entrar em Conta e tocar em "Tenho um código". A prévia segue
+     o PDF (`lib/ticket-copy.ts`). O QR fica no código, atrás da `FAMILIA_URL`. Testes:
+     `impressos-pdf.test.ts` e `gestao-telas-3.test.tsx`.
+  3. Criar a conta no aceite confere antes o convite (`lookupInvitation`): só `valid`, e o e-mail
+     digitado precisa dar a mesma dica mascarada do convite. Cada recusa tem a sua frase. Teste:
+     `escola-bff.test.ts`.
+  4. O relatório segue o cursor das atividades (até 5 páginas de 100 por situação), fica com as 30
+     mais recentes do período e avisa "Mostrando as 30 atividades mais recentes do período." na
+     tela, na planilha e no PDF. Teste: `relatorio-server.test.ts` e `gestao-telas-3.test.tsx`.
+  5. A impressão confere tudo antes de emitir. Bilhetes e crachás são emitidos juntos, com um prazo
+     de 40 s dentro do `maxDuration` de 60 s. O PDF fica pronto antes da resposta. A falha depois de
+     emitir vira `PRINT_FAILED`, e a emissão fora do prazo vira `PRINT_TIMEOUT`. As duas mandam
+     imprimir de novo. Teste: `impressos-pdf.test.ts`, com dublês do prazo e do PDF.
+  6. As escritas da equipe pelo app (convidar, reenviar, tirar) vão com `actingAs`. Cada transação
+     do serviço de pessoas confere de novo o convite aceito de gestão (`StaffActorLeftError`, 403).
+     Quem sai da gestão no meio não grava nada. Testes: `school-people-routes.test.ts` e, no Postgres
+     do CI, `tests/db/isolation.test.ts`.
+  7. O relatório para baixar devolve 401, 403 e 404 com a frase de cada um, e não mais 502. A tela
+     baixa com `fetch` e mostra a recusa na página. Testes: `relatorio-rota.test.ts`,
+     `gestao-telas-3.test.tsx` e a prova de navegador `relatorios-browser.mjs` (CI).
+  8. As leituras conferem a forma do corpo. A escola sem `school` (e cada lista sem o array) é
+     `{ok:false}`, e a página mostra o cartão de erro. Teste: `escola-leituras.test.ts`.
+  9. `POST /members/school/curriculum-refs` recusa a sessão de suporte (`x-auth-impersonator-id` ou
+     o modo de impersonação). Teste: `packages/members/tests/integration/school-curriculum-refs.test.ts`.
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `railway-config.test.ts` (52), `staging-native-autodeploy-guard.test.ts` (17) e
+    `kids-journey-railway.test.ts` (47);
+  - institutions: `env` (13), `school-people-routes` (5), `institution-people.service` (31) e
+    `people-routes` (8). `tests/db/isolation.test.ts` pula aqui sem banco: o caso novo só qualifica
+    o SQL no CI;
+  - members: `school-curriculum-refs` (4);
+  - escola: `impressos-pdf` (12), `escola-bff` (10), `relatorio-server` (6), `relatorio-rota` (2),
+    `gestao-telas-3` (10), `escola-leituras` (3) e `gestao-rules` (9);
+  - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build`, as provas de
+    navegador e as suítes inteiras ficam com o CI.
+
+### A3. App Escola: as telas do professor (commit local)
+
+As nove telas do professor do canvas (P1 a P9) entram no `packages/escola`, no lugar das páginas
+provisórias. Elas seguem o molde da A2: a página do servidor faz o portão e lê, a vista mora em
+`components/screens/` e as ações chamam o BFF `/api/escola/*`. A copy é a do canvas. Onde o dado não
+existe, a tela não inventa: o item fica de fora e está listado nos limites.
+
+- **P1 Minhas turmas** (`/turmas`, o professor). As turmas da professora (`class_teachers`), a
+  atividade aberta de cada uma com quem começou e concluiu e o prazo, "Abrir a turma" e "Começar a
+  aula". "Pede sua atenção" mostra os trabalhos para olhar e os recados de alunos sem ler. "Antes da
+  aula" lembra a aula da Jornada em andamento que a professora ainda não fez. "Sua formação" mostra a
+  trilha em andamento. A gestão e a coordenação seguem no G7, que ganhou "Abrir a turma".
+- **P2 A turma** (`/turmas/[id]`). A atividade atribuída com os primeiros alunos, os rascunhos, as
+  atividades anteriores, o andamento e o recado do "Feita antes". A aba Alunos (`?parte=alunos`)
+  mostra cada matrícula com a situação em texto.
+- **P3 Atividades** (`/atividades`). O catálogo da Biblioteca Escolar com o guia de cada atividade (o
+  que o aluno faz, como saber se praticou, os apoios e a BNCC), o filtro do tempo e "Atribuir". O
+  catálogo só aparece quando alguma turma de quem lê está coberta pelo contrato. Sem turma coberta, a
+  tela diz que a turma sem biblioteca atribui só as aulas da Jornada.
+- **P4 Jornada** (`/jornada`). O currículo publicado, posto por posto, com os nomes de lá. Em cada
+  posto, o curso da trilha 2D, o 3D e a missão, com as aulas numeradas como na execução. Cada aula diz
+  o que a conta da professora já fez e o que as turmas fazem com ela, com "Ver aula" e "Atribuir". O
+  cartão da aula mostra o curso, o tempo, a BNCC e se ela conclui no tablet da escola.
+- **P5 Atribuir atividade** (`/atividades/atribuir?aula=` ou `?atividade=`). A turma (no endereço), a
+  turma toda ou alguns alunos, a instrução, o prazo e "pode continuar em casa". "Salvar rascunho" ou
+  "Atribuir a N alunos". Cada formulário tem um `requestId`, então o clique repetido não cria duas
+  atividades. "Antes de atribuir" confere os alunos, o tablet, o guia, quem ainda não entrou e quem
+  espera o acesso. A atividade da biblioteca só vai para as turmas cobertas.
+- **P6 Em sala** (`/turmas/[id]/aula`). Sem aula aberta: começar, com a duração, a atividade e o Zappy
+  desde o começo (só onde a regra da turma é "quando o professor liga"). Com a aula aberta: o horário,
+  quem concluiu, quem está fazendo, quem não começou, a turma agora, o interruptor do Zappy (desliga
+  sozinho no fim) e "Encerrar a aula" com confirmação.
+- **P7 Resultado da atividade** (`/atividades/[id]`). Os quatro números, a tabela por aluno com o
+  filtro "Para você olhar", os objetivos da aula e os recados novos. A professora muda o prazo e a
+  instrução (versão nova), envia para quem entrou depois, encerra e baixa a planilha. O rascunho
+  mostra "Atribuir agora" e "Descartar o rascunho". A aula que não conclui no tablet diz isso em texto.
+- **P8 Trabalho do aluno** (`/atividades/[id]/alunos/[matricula]`). A situação e os objetivos da aula, a
+  instrução e a versão que o aluno viu, e a conversa da atividade com ele. Abrir a conversa marca os
+  recados novos do aluno como lidos. O recado da professora aparece para o aluno na atividade; a
+  família lê no Família.
+- **P9 Formação** (`/formacao`). As trilhas da formação (cursos publicados com destino `escola`) com o
+  progresso da conta, a próxima aula, os encontros da implantação, a Jornada do professor e os
+  certificados das trilhas para baixar.
+- **Serviço das escolas.**
+  - `GET …/school/my-classes` devolve a vista inteira da turma (`SchoolTeacherClassView` estende
+    `SchoolClassView`): a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula
+    junto, mais o ano letivo.
+  - `GET …/school/implantation` abre ao professor só com os encontros.
+  - Rota nova `GET …/school/classes/:classId/students`: as matrículas abertas da turma. A professora
+    só nas turmas dela; a de outra pessoa é 404.
+- **Members** (`SchoolTeachingService`, só leitura, só a sessão do app Escola com vínculo de equipe,
+  sem contexto Kids e sem suporte; a rota da BNCC da A2 passou a usar a mesma régua):
+  - `GET /members/school/journey?level=`: os postos e o posto pedido, só com o curso canônico da
+    Jornada no ar, as aulas publicadas e as conclusões da própria conta (`adult_account`);
+  - `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula, com
+    `tabletCompletion` pela régua `schoolLessonGated` do E6;
+  - `GET /members/school/library`: a Biblioteca Escolar publicada com o resumo de cada atividade no ar;
+  - `GET /members/school/formation`: os cursos publicados com destino `escola`.
+- **Borda.** `institutions-space-school-class-students` e as quatro leituras
+  `members-school-journey|lessons|library|formation` em `institutions-routes.ts`. O Kids não alcança
+  nenhuma.
+- **BFF.** A tabela da A2 ganhou o `PATCH`, o prazo de cada chamada e as mutações do professor:
+  criar e atribuir, mudar o prazo, a instrução e "em casa", atribuir o rascunho, encerrar, enviar para
+  quem entrou, o recado e o lido, começar a aula, o Zappy e encerrar a aula. Gestão, coordenação e
+  professor chamam; o serviço confere a turma de quem chama. O download do certificado reexporta a
+  rota do member-shell (`api/certificates/[id]/download`).
+- **Provas locais** (um arquivo por vez):
+  - institutions: `institution-school.service` (12), `institution-school-activities.service` (20),
+    `activities-routes` (4) e `school-routes` (7);
+  - members: `tests/integration/school-teaching.test.ts` (5) e `school-curriculum-refs` (4);
+  - gateway: `institutions-config` (42) e `route-registry` (41);
+  - escola: `professor-rules` (13), `professor-bff` (6), `professor-leituras` (6), `professor-telas-1`
+    (8) e `professor-telas-2` (10), mais os da A1 e da A2 que a A3 toca (`escola-bff` 10,
+    `gestao-telas-1` 12, `escola-menu` 7, `escola-leituras` 3, `escola-next` 5, `escola-sidebar` 4);
+  - os nove fixtures de navegador empacotados com o `bun build` (só o pacote, sem navegador);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck`, as suítes inteiras, as nove provas de
+  navegador (`packages/escola/tests/<tela>-browser.mjs`, passo "Telas do professor do app Escola (A3,
+  P1 a P9)") e o SQL real: o caso do `myClasses` em `institutions/tests/db/isolation.test.ts` e
+  `members/tests/db/school-teaching.test.ts` (as conclusões só da conta adulta, com um perfil de mesmo
+  UUID ao lado, e a biblioteca sem a revisão retirada por segurança).
+- **Limites:**
+  - **Sem player de aula no Escola.** O app não abre aula, vídeo nem Estúdio. "Fazer a aula" (P4),
+    "Continuar" (P9) e "Testar como aluno" (P3) não aparecem; "Ver aula" mostra o cartão da aula. A
+    Jornada do professor e a formação mostram o progresso que a conta já tem. Abrir as aulas no Escola
+    é um lote próprio (a CSP do Família, os componentes de aula do member-shell e o Estúdio).
+  - **As trilhas da formação não abrem pela licença.** A licença do professor (`institution_link`)
+    cobre só a Jornada. O curso com destino `escola` ainda pede uma concessão pelo slug, mesmo com um
+    player. A lista mostra as trilhas e o progresso.
+  - **Antes da conversão da J5**, a Jornada do professor lê as conclusões nas aulas canônicas. O que a
+    conta concluiu nas cópias `-adulto` não aparece até a conversão.
+  - **Pedidos de ajuda e mural.** P1, P2 e P6 não têm os pedidos de ajuda, a fila nem o mural da turma
+    (os limites do E6). "Pede sua atenção" mostra só os trabalhos para olhar e os recados sem ler.
+  - **"Chamar a professora" (lote K).** O recado marcado ainda não existe em `SchoolMessageView`. O P8
+    já tem o gancho (`isHelpCall`) e o desenho próprio (`data-kind="ajuda"`, "Chamou a professora").
+  - **P1.** "Próxima aula" não aparece: não existe horário da turma.
+  - **P3.** Os filtros Conteúdo e Ano não têm dado (a atividade não tem matéria nem ano escolar). Só a
+    Biblioteca Escolar existe como biblioteca do contrato. A leitura do catálogo no Members serve
+    qualquer sessão da equipe de uma escola (é conteúdo de autoria, igual para todas); o "só o que a
+    escola contratou" vale na tela e ao atribuir, no serviço das escolas.
+  - **P4.** O mapa mostra a trilha 2D, a 3D e a missão. Os Poderes, os Extras e as Maestrias (a aba
+    Lenda do canvas) não entram. O cartão não tem a ferramenta da aula nem as habilidades.
+  - **P5.** A versão para a turma e o apoio de cada aluno não existem (limite do E4). A mudança do
+    prazo não guarda histórico, então a dica fala só da instrução.
+  - **P6.** "Nos tablets", "Pedem ajuda", "Parados" e a fila de ajuda não têm dado. Os números são os
+    do resultado da atividade da aula.
+  - **P7.** "Onde a turma mais trava", as habilidades, os testes do guia e a coluna de ajuda não
+    existem (limites do E4). A planilha é montada no navegador com a página da tela (até 60 alunos, a
+    turma inteira).
+  - **P8.** "Jogar o projeto" e "Ver os blocos" não aparecem (a escola não lê o projeto do aluno).
+    "O que a aula pede" mostra quantos objetivos foram cumpridos, sem o nome de cada um. "Marcar como
+    concluída" não existe (limite do E4).
+  - **P9.** Os certificados são os da própria conta cujo curso é uma trilha (pelo `courseId`; o
+    Members anterior ao campo, pelo slug da emissão).
+  - **Funções.** A gestão e a coordenação também abrem Atividades, Jornada, Formação, a turma, a aula em
+    sala, o resultado e o trabalho do aluno (o serviço deixa). O P1 é só do professor.
+  - **SQL local.** No lote, a leitura das credenciais do Postgres local foi recusada pelo classificador
+    de permissões (`docker inspect sz-p103-pg`). Na revisão, a bateria das instituições rodou no
+    Postgres local (abaixo); a do Members segue para o CI.
+- **Revisão** (05/12/2026, os achados da revisão de código da A3, um por linha):
+  1. **Planilha do P7.** `resultsCsv` usa o `formatSchoolCsv` do core, a mesma régua do G12. O nome ou
+     o título que começa com `=`, `+`, `-` ou `@` sai com `'` na frente e não vira fórmula. O app não
+     monta outro CSV (a planilha do G7 vem pronta do serviço).
+  2. **P8 sem a conversa.** A marca de lido só existe quando os recados apareceram na tela. A conversa
+     que não carregou não marca nada.
+  3. **P8 da gestão e da coordenação.** Só o vínculo `professor` marca os recados do aluno como lidos
+     ao abrir (`markRead`, dito pela página). A gestão e a coordenação leem sem marcar.
+  4. **`requestId` do P5.** O id é de cada pedido, não do formulário. Repetir o mesmo pedido mantém o
+     id. Trocar a turma, quem recebe, o conteúdo ou o botão (rascunho ou atribuir) faz um id novo.
+  5. **A turma até o P5.** "Atribuir nova" e "Escolher na Jornada" do P2 levam `?turma=`. A Jornada
+     guarda a turma (só um uuid) nos postos, em "Ver aula" e nos "Atribuir", e o "Trocar" do P5 também.
+     O P5 escolhe a turma quando ela é de quem atribui; senão, a primeira.
+  6. **"Pede sua atenção" contado no serviço.** Rota nova `GET …/school/attention`
+     (`activities.attention`; na borda, `institutions-space-school-attention`, 15 s). Só nas turmas da
+     própria pessoa (`class_teachers`): as atividades abertas e as encerradas com recado de aluno sem
+     ler (até 20 de cada), com os recados sem ler e os trabalhos para olhar da biblioteca (uma leitura
+     das tentativas no Members por atividade, depois da transação). A porta nova `unreadActivities`
+     lê no espaço da escola, sob a política. O P1 usa essa conta; sem ela, diz que não carregou.
+  7. **Jornada não publicada.** O `journey()` do Members devolve a vista vazia quando a política da
+     Jornada está sendo preparada ou não está publicada. O P4 e o P9 dizem "A Jornada ainda não foi
+     publicada". Outra falha continua falha.
+  8. **"Fazendo" do P6.** Conta só em andamento e parou no meio (`doing`). Quem está "Para você olhar"
+     fica só no número dele.
+  9. **Certificados do P9.** A lista do Members manda o `courseId` (o `courseRef` é o slug da emissão).
+     O P9 acha o certificado pelo curso da trilha; sem o id, pelo slug. A leitura segue o `nextCursor`
+     até 5 páginas, e uma página que falha faz a leitura falhar.
+  10. **Volta do P7.** A volta para a turma só aparece quando a página da turma abre para quem lê
+      (`readTeachingClass`); a turma de um ano encerrado volta para Turmas. A volta do P8 é o P7, que
+      sempre abre quando o P8 abre.
+  - **Provas** (um arquivo por vez; cada teste novo reprovou sem o conserto e passou com ele):
+    - escola: `professor-rules` (15), `professor-telas-1` (10), `professor-telas-2` (15),
+      `professor-leituras` (8), `escola-leituras` (3) e o novo `professor-paginas` (5, as páginas do
+      servidor chamadas como função);
+    - institutions: `institution-school-activities.service` (21), `activities-routes` (5) e
+      `school-student-routes` (4);
+    - members: `tests/integration/school-teaching` (6), `tests/unit/learner-certificate` (5) e
+      `tests/integration/certificate` (31);
+    - gateway: `institutions-config` (42) e `route-registry` (41);
+    - banco local: `institutions/tests/db/isolation.test.ts` (63) num banco novo, com o caso novo da
+      atenção (quem dá aula só no 6º não vê a conta do 5º; a escola D não vê a de C nem pedindo pelos
+      ids). Tirar da consulta o filtro da turma derruba o caso.
+  - **Não rodou aqui:** `members/tests/db/school-teaching.test.ts` (o comando foi recusado pelo
+    classificador), o `typecheck`, as suítes inteiras, o `next build` e as provas de navegador (os
+    fixtures do P1, P4, P7 e P8 foram atualizados).

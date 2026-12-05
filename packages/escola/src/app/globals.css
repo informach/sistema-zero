@@ -392,6 +392,688 @@
     min-height: 44px;
   }
 
+  /*
+   * As telas da gestão (A2), no desenho do canvas: cabeçalho com ações, colunas larga e estreita,
+   * cartões de número, linhas de rótulo e valor, selos com texto (nunca só a cor), tabelas que rolam
+   * dentro do cartão e as dicas.
+   */
+  .escola-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .escola-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .escola-head-text > p {
+    font-size: 18px;
+    color: var(--sz-escola-ink-muted);
+  }
+  .escola-crumb {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sz-escola-ink-muted);
+    text-decoration: none;
+  }
+  .escola-crumb:hover {
+    text-decoration: underline;
+  }
+  .escola-actions,
+  .escola-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .escola-spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .escola-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .escola-wide {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .escola-narrow {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .escola-g2,
+  .escola-g3,
+  .escola-g4 {
+    display: grid;
+    gap: 16px;
+  }
+  .escola-g2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .escola-g3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .escola-g4 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px;
+  }
+  .escola-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .escola-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .escola-card[data-tone="dark"] {
+    background: var(--sz-escola-menu);
+    color: var(--sz-escola-menu-ink);
+  }
+  .escola-card[data-tone="brand"] {
+    background: var(--sz-escola-brand-surface);
+  }
+  .escola-kpi-card {
+    gap: 8px;
+  }
+  .escola-kpi {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .escola-cap {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sz-escola-ink-muted);
+  }
+  .escola-card[data-tone="dark"] .escola-cap {
+    color: var(--sz-escola-cta);
+  }
+  .escola-card[data-tone="brand"] .escola-cap {
+    color: var(--sz-escola-brand);
+  }
+  .escola-sm {
+    font-size: 14px;
+  }
+  .escola-xs {
+    font-size: 13px;
+  }
+  .escola-b {
+    font-weight: 800;
+  }
+  .escola-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--sz-escola-line);
+    font-size: 15px;
+    min-width: 0;
+  }
+  .escola-line:first-of-type {
+    border-top: 0;
+  }
+  .escola-line > b,
+  .escola-line > span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .escola-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--sz-escola-line);
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .escola-row:first-of-type {
+    border-top: 0;
+  }
+  .escola-grow {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .escola-grow p {
+    overflow-wrap: anywhere;
+  }
+  .escola-soft {
+    background: var(--sz-escola-page);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .escola-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink-muted);
+    max-width: 100%;
+  }
+  .escola-chip[data-tone="ok"] {
+    background: var(--sz-escola-success-surface);
+    color: color-mix(in oklab, var(--sz-escola-success) 80%, black);
+  }
+  .escola-chip[data-tone="run"] {
+    background: color-mix(in oklab, var(--sz-escola-action) 12%, white);
+    color: var(--sz-escola-action-step);
+  }
+  .escola-chip[data-tone="wait"] {
+    background: var(--sz-escola-cta-surface);
+    color: color-mix(in oklab, var(--sz-escola-cta-step) 55%, black);
+  }
+  .escola-chip[data-tone="bad"] {
+    background: color-mix(in oklab, var(--sz-escola-danger) 12%, white);
+    color: color-mix(in oklab, var(--sz-escola-danger) 85%, black);
+  }
+  .escola-chip[data-tone="brand"] {
+    background: var(--sz-escola-brand);
+    color: var(--sz-escola-on-action);
+  }
+  .escola-btn[data-tone="brand"] {
+    background: var(--sz-escola-brand);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--sz-escola-brand) 72%, black);
+  }
+  .escola-btn2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid var(--sz-escola-line);
+    border-radius: 999px;
+    background: var(--sz-escola-card);
+    color: var(--sz-escola-ink);
+    font: inherit;
+    font-weight: 800;
+    box-shadow: 0 3px 0 var(--sz-escola-card-step);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  .escola-btn2[data-tone="danger"] {
+    color: var(--sz-escola-danger);
+  }
+  .escola-btn2:disabled,
+  .escola-btn2[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .escola-btn[data-size="sm"],
+  .escola-btn2[data-size="sm"] {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .escola-btn2:focus-visible,
+  .escola-link:focus-visible,
+  .escola-pill:focus-visible,
+  .escola-tab:focus-visible,
+  .escola-crumb:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  a.escola-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    min-height: 0;
+  }
+  .escola-link[data-tone="danger"] {
+    color: var(--sz-escola-danger);
+  }
+  .escola-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .escola-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .escola-table th {
+    text-align: left;
+    color: var(--sz-escola-ink-muted);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--sz-escola-line);
+    white-space: nowrap;
+  }
+  .escola-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--sz-escola-line);
+    vertical-align: middle;
+  }
+  .escola-table tr[aria-current="true"] td {
+    background: color-mix(in oklab, var(--sz-escola-action) 7%, white);
+  }
+  .escola-tip {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--sz-escola-page);
+    border-radius: 18px;
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+  .escola-tip[data-tone="brand"] {
+    background: var(--sz-escola-brand-surface);
+  }
+  .escola-tip[data-tone="action"] {
+    background: color-mix(in oklab, var(--sz-escola-action) 9%, white);
+  }
+  .escola-tip[data-tone="wait"] {
+    background: var(--sz-escola-cta-surface);
+  }
+  .escola-tip > svg {
+    margin-top: 2px;
+  }
+  .escola-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .escola-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .escola-list li > svg {
+    margin-top: 3px;
+  }
+  .escola-card[data-tone="dark"] .escola-sub,
+  .escola-card[data-tone="dark"] .escola-list {
+    color: var(--sz-escola-menu-text);
+  }
+  .escola-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-top: 1px solid var(--sz-escola-line);
+    flex-wrap: wrap;
+  }
+  .escola-step:first-of-type {
+    border-top: 0;
+  }
+  .escola-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex: 0 0 32px;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink-muted);
+    font-size: 14px;
+  }
+  .escola-dot[data-state="done"] {
+    background: var(--sz-escola-brand);
+    color: var(--sz-escola-on-action);
+  }
+  .escola-dot[data-state="now"] {
+    background: var(--sz-escola-action);
+    color: var(--sz-escola-on-action);
+  }
+  .escola-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--sz-escola-line);
+    overflow: hidden;
+  }
+  .escola-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--sz-escola-brand);
+    border-radius: 999px;
+  }
+  .escola-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .escola-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--sz-escola-card);
+    border: 1.5px solid var(--sz-escola-line);
+    color: var(--sz-escola-ink);
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .escola-pill[aria-current="true"] {
+    background: var(--sz-escola-ink);
+    border-color: var(--sz-escola-ink);
+    color: var(--sz-escola-card);
+  }
+  .escola-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--sz-escola-line);
+  }
+  .escola-tab {
+    padding: 10px 16px;
+    color: var(--sz-escola-ink-muted);
+    font-weight: 800;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    text-decoration: none;
+  }
+  .escola-tab[aria-current="page"] {
+    color: var(--sz-escola-action);
+    border-bottom-color: var(--sz-escola-action);
+  }
+  .escola-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--sz-escola-page);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .escola-check input {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    flex: 0 0 22px;
+    accent-color: var(--sz-escola-action);
+  }
+  .escola-field .escola-hint {
+    font-size: 13px;
+    color: var(--sz-escola-ink-muted);
+  }
+  select.escola-input {
+    padding-right: 12px;
+  }
+  .escola-code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    background: var(--sz-escola-page);
+    border: 2px dashed var(--sz-escola-field);
+    border-radius: 14px;
+    padding: 10px 16px;
+    align-self: flex-start;
+  }
+  .escola-avatar-lg {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    background: var(--sz-escola-cta);
+    color: var(--sz-escola-cta-ink);
+  }
+  .escola-paper {
+    background: var(--sz-escola-card);
+    border: 1.5px dashed var(--sz-escola-field);
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .escola-badge-preview {
+    border: 1.5px solid var(--sz-escola-line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--sz-escola-card);
+    max-width: 320px;
+  }
+  .escola-badge-preview > p:first-child {
+    background: var(--sz-escola-brand);
+    color: var(--sz-escola-on-action);
+    font-weight: 800;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .escola-badge-preview > div {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .escola-qr-sample {
+    width: 112px;
+    height: 112px;
+    border-radius: 10px;
+    background:
+      repeating-linear-gradient(90deg, var(--sz-escola-ink) 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(0deg, var(--sz-escola-ink) 0 6px, transparent 6px 12px);
+    opacity: 0.85;
+    flex: 0 0 auto;
+  }
+  .escola-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .escola-sk {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--sz-escola-page);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .escola-sk b {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1;
+  }
+  .escola-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /*
+   * As telas do professor (A3): o cartão da atividade da biblioteca, a linha da aula no mapa da
+   * Jornada, o aluno na aula em sala, o recado, o interruptor do Zappy e a escolha de "para quem".
+   */
+  textarea.escola-input {
+    height: auto;
+    min-height: 112px;
+    padding: 12px 16px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .escola-act {
+    background: var(--sz-escola-card);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 0 var(--sz-escola-line);
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .escola-act[aria-current="true"] {
+    box-shadow: 0 0 0 3px var(--sz-escola-action);
+  }
+  .escola-act:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-act-in {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .escola-thumb {
+    min-height: 96px;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 18px;
+    background: var(--sz-escola-brand-surface);
+    color: var(--sz-escola-brand);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .escola-les {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--sz-escola-line);
+    flex-wrap: wrap;
+  }
+  .escola-les:first-of-type {
+    border-top: 0;
+  }
+  .escola-les .escola-grow {
+    flex: 1 1 260px;
+  }
+  .escola-kid {
+    background: var(--sz-escola-page);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .escola-msgs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .escola-msg {
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 92%;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .escola-msg[data-from="aluno"] {
+    background: var(--sz-escola-page);
+    align-self: flex-start;
+  }
+  .escola-msg[data-from="professor"] {
+    background: var(--sz-escola-brand-surface);
+    align-self: flex-end;
+  }
+  .escola-msg[data-kind="ajuda"] {
+    background: var(--sz-escola-cta-surface);
+    border: 1.5px solid var(--sz-escola-cta);
+  }
+  .escola-switch {
+    position: relative;
+    width: 56px;
+    height: 32px;
+    flex: 0 0 56px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--sz-escola-field);
+    cursor: pointer;
+  }
+  .escola-switch::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--sz-escola-card);
+    transition: transform 0.15s ease;
+  }
+  .escola-switch[aria-checked="true"] {
+    background: var(--sz-escola-success);
+  }
+  .escola-switch[aria-checked="true"]::after {
+    transform: translateX(24px);
+  }
+  .escola-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .escola-switch:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-radio {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1.5px solid var(--sz-escola-line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .escola-radio:has(input:checked) {
+    border-color: var(--sz-escola-action);
+    background: color-mix(in oklab, var(--sz-escola-action) 6%, white);
+  }
+  .escola-radio input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    flex: 0 0 20px;
+    accent-color: var(--sz-escola-action);
+  }
+  .escola-picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 8px;
+  }
+
   @media (max-width: 700px) {
     .escola-main,
     .escola-full {

@@ -1,7 +1,11 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { STAGING_GATED_SERVICES, stagingGateState } from '../../.railway/staging-gates.mjs'
+import {
+  STAGING_GATED_SERVICES,
+  stagingGateState,
+  stagingVariableGate,
+} from '../../.railway/staging-gates.mjs'
 
 export const railwayCliVersion = '5.62.1'
 export const railwayEnvironments = {
@@ -87,10 +91,22 @@ export function stagingGates(env) {
  * O plano respeita o portão: serviço fora da IaC não aparece no plano, e serviço declarado não pede
  * criação. Roda antes do gate geral para dizer à coordenação o passo que falta (o gate geral também
  * recusaria, com uma mensagem genérica).
+ *
+ * Revisão da A2: as variáveis com portão (a `ESCOLA_URL` do institutions) também. Na CLI 5.62.1, o
+ * nome que o painel tem e a IaC não declara vira `variable.delete`: com o portão fechado, a variável
+ * foi criada antes da variável de repositório.
  */
 export function validateStagingGatedPlan(plan, gates) {
   for (const change of Array.isArray(plan?.changeSet?.changes) ? plan.changeSet.changes : []) {
     const name = change?.address?.replace(/^service\./, '')
+    const variableGate =
+      change?.kind === 'variable.delete' && typeof change.variable === 'string'
+        ? stagingVariableGate(name, change.variable)
+        : undefined
+    if (variableGate && gates[variableGate] === 'inativo')
+      throw new Error(
+        `A variável ${change.variable} existe no ${name} do staging, mas ${STAGING_GATED_SERVICES[variableGate].repositoryVariable} está vazia: termine a ativação do serviço ${variableGate} (a variável de repositório com o id) ou apague a variável do painel`,
+      )
     if (!Object.hasOwn(gates, name)) continue
     const variable = STAGING_GATED_SERVICES[name].repositoryVariable
     if (gates[name] === 'inativo')

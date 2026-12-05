@@ -284,6 +284,11 @@ export interface CertificateView {
   serial: string
   studentName: string
   courseTitle: string
+  /**
+   * O curso do certificado (revisão da A3 do Escola): o slug guardado na emissão pode mudar depois.
+   * Opcional: um members anterior ao campo não manda.
+   */
+  courseId?: string
   courseRef: string
   completedAt: string
   issuedAt: string

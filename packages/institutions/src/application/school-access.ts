@@ -121,6 +121,15 @@ export class SchoolAccess<Tx extends SchoolAccessTx = SchoolTenantTx> {
     return this.writeAs(institutionId, actor, EVERYONE, work)
   }
 
+  /**
+   * A2: as escritas só da gestão (convidar, reenviar e tirar pessoas da equipe pelo app Escola). O
+   * papel de gestão do cabeçalho conferido NA HORA no auth; dentro da transação, o convite aceito de
+   * gestão e a escola em uso.
+   */
+  manage<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T, Tx>): Promise<T> {
+    return this.writeAs(institutionId, actor, MANAGEMENT, work)
+  }
+
   private async writeAs<T>(
     institutionId: string,
     actor: SchoolActor,

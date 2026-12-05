@@ -27,6 +27,19 @@ export class LessonCurriculumRefsService {
     return { refs }
   }
 
+  /**
+   * A2 (Sistema Zero Escola, G12 Relatórios): as referências das aulas que a escola atribuiu, para o
+   * relatório da turma. Só leitura; ids repetidos ou em maiúsculas viram um só. A aula sem referência
+   * volta com a lista vazia.
+   */
+  async listForSchool(
+    lessonIds: readonly string[],
+  ): Promise<{ lessons: { lessonId: string; refs: LessonCurriculumRefView[] }[] }> {
+    const ids = [...new Set(lessonIds.map((id) => id.toLowerCase()))]
+    const found = await this.deps.repository.listMany(ids)
+    return { lessons: ids.map((lessonId) => ({ lessonId, refs: found.get(lessonId) ?? [] })) }
+  }
+
   async replace(
     lessonId: string,
     input: unknown,

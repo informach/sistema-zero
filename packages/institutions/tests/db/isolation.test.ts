@@ -21,7 +21,7 @@ import { InstitutionSchoolAdminService } from '../../src/application/institution
 import { InstitutionSchoolStudentsService } from '../../src/application/institution-school-students.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
-import { InvitationConflictError } from '../../src/domain/institution'
+import { InvitationConflictError, StaffActorLeftError } from '../../src/domain/institution'
 import {
   SchoolConflictError,
   SchoolInvalidError,
@@ -780,6 +780,88 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect((await repoB.invitations())[0]?.authLinkId).toBeNull()
   })
 
+  /**
+   * `expect(promise).rejects` trava contra o postgres.js no `bun test` (a mesma armadilha do E5):
+   * a recusa é lida com try/catch.
+   */
+  const actorLeft = async (work: Promise<unknown>) => {
+    try {
+      await work
+      return false
+    } catch (error) {
+      return error instanceof StaffActorLeftError
+    }
+  }
+
+  test('revisão da A2: agindo pela gestão, cada transação confere o convite aceito de gestão', async () => {
+    const repoA = new DrizzleTenantInstitutionRepository(connection.db, A)
+    const GESTAO = '77777777-7777-4777-8777-777777777777'
+    const prazo = () => new Date(Date.now() + 86_400_000)
+    const tokenHash = hash()
+    const convite = await repoA.createInvitation({
+      email: 'gestao@escola-a.com',
+      role: 'gestao',
+      tokenHash,
+      invitedBy: ACTOR.id,
+      expiresAt: prazo(),
+    })
+    const aceito = await repoA.markAccepted(convite.id, tokenHash, {
+      userId: GESTAO,
+      name: 'Gestão A',
+      authLinkId: '88888888-8888-4888-8888-888888888888',
+      acceptedAt: new Date(),
+    })
+    expect(aceito?.status).toBe('accepted')
+    const comoGestao = new DrizzleTenantInstitutionRepository(connection.db, A, {
+      userId: GESTAO,
+      roles: ['gestao'],
+    })
+    const novo = await comoGestao.createInvitation({
+      email: 'coordenacao@escola-a.com',
+      role: 'coordenacao',
+      tokenHash: hash(),
+      invitedBy: GESTAO,
+      expiresAt: prazo(),
+    })
+    expect(novo.status).toBe('pending')
+    // O convite aceito de A não vale em B, e o de gestão não vale como outro papel.
+    expect(
+      await actorLeft(
+        new DrizzleTenantInstitutionRepository(connection.db, B, {
+          userId: GESTAO,
+          roles: ['gestao'],
+        }).invitations(),
+      ),
+    ).toBe(true)
+    expect(
+      await actorLeft(
+        new DrizzleTenantInstitutionRepository(connection.db, A, {
+          userId: GESTAO,
+          roles: ['professor'],
+        }).invitations(),
+      ),
+    ).toBe(true)
+
+    // Tirada da gestão, nenhuma escrita grava (nem convidar, nem reenviar, nem cancelar).
+    expect((await repoA.markEnded(convite.id, new Date()))?.status).toBe('ended')
+    const antes = (await repoA.invitations()).length
+    expect(
+      await actorLeft(
+        comoGestao.createInvitation({
+          email: 'outra@escola-a.com',
+          role: 'coordenacao',
+          tokenHash: hash(),
+          invitedBy: GESTAO,
+          expiresAt: prazo(),
+        }),
+      ),
+    ).toBe(true)
+    expect(await actorLeft(comoGestao.renewInvitation(novo.id, hash(), prazo()))).toBe(true)
+    expect(await actorLeft(comoGestao.revokeInvitation(novo.id))).toBe(true)
+    expect((await repoA.invitations()).length).toBe(antes)
+    expect((await repoA.findInvitation(novo.id))?.status).toBe('pending')
+  })
+
   test('as regras novas do banco: aceito exige conta e vínculo, data de retirada só no retirado', async () => {
     const [convite] = await new DrizzleTenantInstitutionRepository(connection.db, A).invitations()
     if (!convite) throw new Error('seed')
@@ -825,6 +907,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       emailHint: 'pr***@clinica-b.com',
       state: 'valid',
       unitName: null,
+      expiresAt: expect.any(String),
     })
     const USER = '66666666-6666-4666-8666-666666666666'
     expect(
@@ -2724,7 +2807,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ['1ª série A', false, ['Júlia Martins']],
       ['5º A', true, ['Paula Ribeiro']],
     ])
-    expect((await schools.myClasses(C, paula)).classes).toEqual([
+    // A3: a vista inteira da turma, com a Biblioteca Escolar do contrato de C e quem dá aula.
+    expect((await schools.myClasses(C, paula)).classes).toMatchObject([
       {
         id: quinto.id,
         schoolYearId: ano.id,
@@ -2733,6 +2817,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         grade: 'ef5',
         shift: 'manha',
         students: 0,
+        zappy: 'desligado',
+        libraryCovered: true,
+        teachers: [{ userId: PAULA, name: 'Paula Ribeiro' }],
       },
     ])
     // A gestão lê as contas do G5, as cobranças (o Pix só em aberto, a nota sem a chave) e a
@@ -4436,6 +4523,95 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const vistos = [...primeira.items, ...segunda.items].map((i) => i.instruction?.text)
     expect(vistos).toEqual(['Rascunho 3', 'Rascunho 2', 'Rascunho 1'])
     expect(segunda.nextCursor).toBeNull()
+  })
+
+  test('A3 (revisão): o que pede a atenção só nas turmas de quem dá aula; a política esconde a outra escola', async () => {
+    const c = await escolaE4('escola-a3-atencao-c')
+    const d = await escolaE4('escola-a3-atencao-d')
+    const jornada = { kind: 'jornada_aula', lessonId: AULA }
+    const abrir = async (escola: typeof c, content: Record<string, unknown>) =>
+      (
+        await escola.activities.create(
+          escola.C,
+          { classId: escola.quinto.id, content, open: true },
+          escola.paula,
+        )
+      ).activity
+    // Em C, o Rui dá aula só no 6º; a Paula, no 5º e no 6º.
+    const RUI = randomUUID()
+    await aceita(c.C, RUI, 'professor', 'Rui')
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.class_teachers (class_id, institution_id, user_id)
+        values (${c.sexto.id}, ${c.C}, ${RUI})`),
+    )
+    const rui = { userId: RUI, name: 'Rui', roles: ['professor' as const] }
+    // Em C, no 5º: a mais velha com o recado do Aluno 0 sem ler, uma encerrada também com recado,
+    // uma aberta sem nada e a biblioteca com a tentativa em revisão.
+    const velha = await abrir(c, jornada)
+    await c.activities.studentSend(c.C, c.PERFIL, velha.id, { body: 'Travei.' })
+    const encerrada = await abrir(c, jornada)
+    await c.activities.studentSend(c.C, c.PERFIL, encerrada.id, { body: 'Terminei!' })
+    await c.activities.close(c.C, encerrada.id, c.paula)
+    const nova = await abrir(c, jornada)
+    const livro = await abrir(c, { kind: 'biblioteca_atividade', activityId: CONJUNTO })
+    const agora = new Date().toISOString()
+    c.gateway.attempts = [
+      {
+        assignmentId: livro.id,
+        profileId: c.PERFIL,
+        attemptId: randomUUID(),
+        revisionId: randomUUID(),
+        state: 'ready_for_review',
+        completionMode: null,
+        startedAt: agora,
+        updatedAt: agora,
+        completedAt: null,
+      },
+    ]
+    // Em D, outra escola, um recado sem ler também.
+    const deD = await abrir(d, jornada)
+    await d.activities.studentSend(d.C, d.PERFIL, deD.id, { body: 'Oi' })
+
+    const atencao = await c.activities.attention(c.C, c.paula)
+    expect(atencao.progressUnavailable).toBe(false)
+    expect(
+      atencao.items.map((i) => [i.activity.id, i.activity.status, i.unreadMessages, i.toLook]),
+    ).toEqual([
+      [livro.id, 'ativa', 0, 1],
+      [encerrada.id, 'encerrada', 1, 0],
+      [velha.id, 'ativa', 1, 0],
+    ])
+    expect(atencao.items.map((i) => i.activity.id)).not.toContain(nova.id)
+    // O Rui (só o 6º de C) não vê as contas do 5º; a Paula de D vê só a de D.
+    expect(await c.activities.attention(c.C, rui)).toEqual({
+      items: [],
+      progressUnavailable: false,
+    })
+    expect((await d.activities.attention(d.C, d.paula)).items.map((i) => i.activity.id)).toEqual([
+      deD.id,
+    ])
+    // A Paula de C não é da equipe de D.
+    expect(await erroDe(() => d.activities.attention(d.C, c.paula))).toBeInstanceOf(Error)
+    // A política: no espaço de D, as turmas de C não têm conta nenhuma, nem pedindo pelos ids; no
+    // de C, a turma de D pedida junto não traz nada de D.
+    const repoD = new DrizzleSchoolActivitiesTenantRepository(connection.db, d.C)
+    expect(
+      await repoD.run(null, (tx) => tx.unreadActivities([c.quinto.id, c.sexto.id], 20)),
+    ).toEqual({ ok: true, value: [] })
+    const repoC = new DrizzleSchoolActivitiesTenantRepository(connection.db, c.C)
+    const deC = await repoC.run(null, (tx) => tx.unreadActivities([c.quinto.id, d.quinto.id], 20))
+    expect(deC.ok ? deC.value.map((i) => [i.activity.id, i.unread]) : null).toEqual([
+      [encerrada.id, 1],
+      [velha.id, 1],
+    ])
+    // Lido pela professora, sai da conta.
+    const aluno0 = velha.recipients.find((r) => r.name === 'Aluno 0')?.enrollmentId ?? ''
+    await c.activities.markThreadRead(c.C, velha.id, aluno0, c.paula)
+    expect((await c.activities.attention(c.C, c.paula)).items.map((i) => i.activity.id)).toEqual([
+      livro.id,
+      encerrada.id,
+    ])
   })
 
   test('E4 (revisão): duas criações com o mesmo requestId ao mesmo tempo devolvem a mesma; o pedido da tarefa antiga dá 409', async () => {

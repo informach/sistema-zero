@@ -1,5 +1,39 @@
 # CLAUDE.md — @sistemazero/members
 
+## O que quem dá aula lê no app Escola (05/12/2026, lote A3)
+
+`SchoolTeachingService` (`application/school-teaching/`) + `school-teaching.routes.ts`, só leitura,
+com a mesma régua do G12 (`assertSchoolStaffSession`: app Escola, vínculo de equipe, conta adulta, sem
+Kids e sem suporte; a rota da BNCC passou a usar a mesma função):
+
+- `GET /members/school/journey?level=`: os postos do currículo publicado (`publishedCurriculum` do Kids)
+  e o posto pedido, com o curso 2D, o 3D e a missão no ar (só o canônico da Jornada), as aulas
+  publicadas numeradas como na execução e as conclusões da PRÓPRIA conta (`adult_account`). Revisão
+  da A3: a política da Jornada sendo preparada ou não publicada (`KidsJourneyInitializingError`,
+  `KidsJourneyUnavailableError`) é a vista vazia `{stages: [], stage: null}`, não 503.
+- `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula (curso, número, tempo,
+  BNCC, a conclusão da conta e `tabletCompletion`, pela régua `schoolLessonGated` do E6).
+- `GET /members/school/library`: a Biblioteca Escolar publicada (`biblioteca-escolar`) com o resumo de
+  cada atividade no ar (a versão profissional; revisão fora do esquema fica de fora).
+- `GET /members/school/formation`: os cursos publicados com destino `escola`, aulas e conclusões.
+
+Leitor Drizzle: `school-teaching.reader.ts`. Na borda, `members-school-journey|lessons|library|formation`
+(`institutions-routes.ts`). Testes: `tests/integration/school-teaching.test.ts` e, no Postgres do CI,
+`tests/db/school-teaching.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A3.
+Revisão da A3: o `CertificateView` do dono (lista, export e emissão) ganhou `courseId`, porque o
+`courseRef` é o slug guardado na emissão; o P9 do Escola acha a trilha pelo curso.
+
+## A BNCC para o relatório do app Escola (05/12/2026, lote A2)
+
+`POST /members/school/curriculum-refs` `{lessonIds}` (até 60 uuids): as referências da BNCC das aulas
+(`LessonCurriculumRefsService.listForSchool`, `repository.listMany`), para o G12 do app Escola. Só a
+sessão do app Escola com vínculo de equipe com uma escola (`resolveCourseSession`: `app === 'escola'`,
+`schoolStaff`, conta adulta, sem contexto Kids); senão 403. A sessão de suporte (`x-auth-impersonator-id`
+ou `x-auth-impersonation-mode`) também recebe 403 (revisão da A2). Rota em
+`interfaces/http/routes/lesson-curriculum-refs.routes.ts` (`schoolCurriculumRefsRoutes`); na borda,
+`members-school-curriculum-refs` (`institutions-routes.ts`), e o Kids não alcança `/members/school/*`.
+Teste: `tests/integration/school-curriculum-refs.test.ts`.
+
 ## Vagas, licenças e regras da escola (Sistema Zero Escola, lote E6, 05/12/2026)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).

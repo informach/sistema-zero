@@ -460,6 +460,8 @@ export interface InvitationPublicView {
    * serviço de antes não manda.
    */
   unitName?: string | null
+  /** A2 (G1): até quando o convite vale (ISO). Opcional: o serviço de antes não manda. */
+  expiresAt?: string
 }
 
 /** O que o aceite devolve. */
@@ -808,4 +810,5 @@ export * from './school-activities'
 export * from './school-import'
 export * from './school-licenses'
 export * from './school-students'
+export * from './school-teaching'
 export * from './walls'

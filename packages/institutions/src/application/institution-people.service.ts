@@ -21,6 +21,7 @@ import {
   type InvitationLookupRepository,
   type InvitationRecord,
   type StaffActor,
+  type TenantActingMember,
   type TenantInstitutionRepository,
 } from '../domain/institution'
 import {
@@ -67,14 +68,22 @@ export interface InviteeAccount {
 }
 
 export interface PeopleServiceDeps {
-  /** O espaço de UMA instituição (`withInstitution`): o convite de outra é invisível. */
-  tenant: (institutionId: string) => TenantInstitutionRepository
+  /**
+   * O espaço de UMA instituição (`withInstitution`): o convite de outra é invisível. Com `actingAs`
+   * (a gestão da escola pelo app Escola), cada transação confere antes o convite aceito de quem age.
+   */
+  tenant: (institutionId: string, actingAs?: TenantActingMember) => TenantInstitutionRepository
   /** Achar o convite pelo token, em qualquer instituição (`withStaff`). */
   lookup: InvitationLookupRepository
   identity: InstitutionIdentityService
   gateway: InstitutionsGateway
   /** Base da comunidade adulta (link do e-mail). Sem ela, o convite é criado sem e-mail. */
   communityUrl: string | null
+  /**
+   * A2 do Sistema Zero Escola: a base do app Escola. O convite da equipe de uma escola leva ao aceite
+   * de lá (G1). Sem ela, o link segue na `communityUrl`, como antes.
+   */
+  escolaUrl?: string | null
   logger: Logger
   clock?: () => Date
   newToken?: () => string
@@ -90,6 +99,10 @@ export interface PeopleServiceDeps {
  * consulta pública e o aceite (quem foi convidado). ⚠️ Nenhuma chamada HTTP acontece dentro de uma
  * transação do banco: cada passo do repositório é uma transação curta, e o auth e o Messaging são
  * chamados entre elas.
+ *
+ * Revisão da A2: convidar, reenviar e retirar recebem `actingAs` quando a gestão da escola age pelo
+ * app Escola. Cada transação curta confere então, antes do trabalho e na mesma transação, o convite
+ * aceito de gestão de quem age (`StaffActorLeftError`): quem sai da gestão no meio não grava nada.
  */
 export class InstitutionPeopleService {
   private readonly clock: () => Date
@@ -149,6 +162,20 @@ export class InstitutionPeopleService {
     throw new InvitationExistsError(isInvitationExpired(open, this.clock()))
   }
 
+  /**
+   * A base do link do e-mail. A2: o convite da equipe de uma escola (o único que se manda desde o E1)
+   * leva ao aceite do app Escola; sem a `escolaUrl`, segue na `communityUrl`, como antes.
+   */
+  private inviteBase(
+    institution: Pick<InstitutionView, 'kind'>,
+    invitation: Pick<InvitationRecord, 'role'>,
+  ): string | null {
+    const school =
+      isCreatableInstitutionKind(institution.kind) && isSchoolStaffRole(invitation.role)
+    const base = (school && this.deps.escolaUrl) || this.deps.communityUrl
+    return base ? base.replace(/\/+$/, '') : null
+  }
+
   /** Manda o e-mail do convite. Falha nunca desfaz o convite: devolve `false`. */
   private async sendInvite(
     institution: InstitutionView,
@@ -156,7 +183,7 @@ export class InstitutionPeopleService {
     token: string,
     tokenHash: string,
   ): Promise<boolean> {
-    const base = this.deps.communityUrl?.replace(/\/+$/, '')
+    const base = this.inviteBase(institution, invitation)
     if (!base) {
       this.deps.logger.warn('institutions.invitation.email_skipped', {
         invitationId: invitation.id,
@@ -207,10 +234,11 @@ export class InstitutionPeopleService {
     institutionId: string,
     input: { email: string; role: string },
     actor: StaffActor,
+    actingAs?: TenantActingMember,
   ): Promise<{ person: InstitutionPersonView; emailSent: boolean }> {
     const email = normalizeInvitationEmail(input.email)
     if (!email) throw new InstitutionValidationError('E-mail inválido.')
-    const repo = this.deps.tenant(institutionId)
+    const repo = this.deps.tenant(institutionId, actingAs)
     const institution = await this.institution(repo)
     this.assertReceiving(institution)
     if (!isCreatableInstitutionKind(institution.kind))
@@ -253,8 +281,9 @@ export class InstitutionPeopleService {
     institutionId: string,
     invitationId: string,
     actor: StaffActor,
+    actingAs?: TenantActingMember,
   ): Promise<{ person: InstitutionPersonView; emailSent: boolean }> {
-    const repo = this.deps.tenant(institutionId)
+    const repo = this.deps.tenant(institutionId, actingAs)
     const institution = await this.institution(repo)
     this.assertReceiving(institution)
     const current = await this.invitation(repo, invitationId)
@@ -286,8 +315,9 @@ export class InstitutionPeopleService {
     institutionId: string,
     invitationId: string,
     actor: StaffActor,
+    actingAs?: TenantActingMember,
   ): Promise<{ person: InstitutionPersonView }> {
-    const repo = this.deps.tenant(institutionId)
+    const repo = this.deps.tenant(institutionId, actingAs)
     const log = { institutionId, invitationId, actorId: actor.id }
     for (let attempt = 0; attempt < REVOKE_ATTEMPTS; attempt++) {
       const current = await this.invitation(repo, invitationId)
@@ -339,6 +369,8 @@ export class InstitutionPeopleService {
       state: !school && (state === 'valid' || state === 'expired') ? 'ended' : state,
       // E2 (G1): "Escola Ipê Amarelo · Unidade Centro".
       unitName: found.institution.unitName,
+      // A2 (G1): "Vale até 18 de dezembro de 2026".
+      expiresAt: found.invitation.expiresAt,
     }
   }
 

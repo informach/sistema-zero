@@ -82,6 +82,10 @@ const emptyBody = t.Optional(t.Object({}))
  *   `POST …/read` (P8): a conversa com o aluno.
  * - `GET` e `POST /classes/:classId/session` (201), `PATCH /sessions/:sessionId` `{zappyWindow}` e
  *   `POST /sessions/:sessionId/close` (P6): a aula em sala e a janela do Zappy.
+ * - A3: `GET /classes/:classId/students` (P2 e P5): os alunos da turma com a matrícula aberta (a
+ *   professora, só nas turmas dela).
+ * - Revisão da A3: `GET /attention` (P1): o que pede a atenção de quem dá aula, só nas turmas da
+ *   própria pessoa (os recados sem ler e os trabalhos para olhar, por atividade).
  *
  * Fora do espaço: `POST /institutions/internal/class-sessions/status` (só o Members, pelo HMAC da
  * borda: a regra do Zappy do E6) e `GET /institutions/family/children/:profileId/school-messages` (a
@@ -104,6 +108,26 @@ export function activityRoutes(deps: {
         return deps.activities.list(institutionId, schoolActor(headers, institutionId), query)
       },
       { params: spaceParams, query: listQuery },
+    )
+    .get(
+      '/:institutionId/school/attention',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.attention(institutionId, schoolActor(headers, institutionId))
+      },
+      { params: spaceParams },
+    )
+    .get(
+      '/:institutionId/school/classes/:classId/students',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.activities.classStudents(
+          institutionId,
+          params.classId.toLowerCase(),
+          schoolActor(headers, institutionId),
+        )
+      },
+      { params: classParams },
     )
     .post(
       '/:institutionId/school/activities',

@@ -1,5 +1,49 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## As telas do professor no app Escola (05/12/2026, lote A3)
+
+- `GET …/school/my-classes` devolve a vista inteira de cada turma (`SchoolTeacherClassView` estende
+  `SchoolClassView`: a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula junto),
+  mais `schoolYearLabel`.
+- `GET …/school/implantation` abre ao professor só com os encontros (as contas feitas sobre eles); a
+  gestão e a coordenação seguem lendo tudo.
+- Rota nova `GET …/school/classes/:classId/students` (`activities.classStudents`): as matrículas
+  abertas da turma (nome, situação, se o perfil existe). A professora só nas turmas dela (outra turma é
+  404); a gestão e a coordenação, todas.
+- Revisão da A3: rota nova `GET …/school/attention` (`activities.attention`, o "Pede sua atenção" do
+  P1). Só nas turmas da própria pessoa (`teacherClassIds`, também para quem é gestão ou coordenação):
+  as abertas (`listActivities`) e as encerradas com recado de aluno sem ler (porta nova
+  `unreadActivities`, as contas antes do teto e depois a vista), até
+  `SCHOOL_ATTENTION_MAX_ACTIVITIES` (20) de cada. Na biblioteca, os trabalhos para olhar saem das
+  tentativas `ready_for_review` no Members (uma leitura por atividade, juntas, depois da transação;
+  sem leitura, `toLook: null` e `progressUnavailable`). Só volta a atividade que pede alguma coisa.
+  O fake `schoolAttempts` filtra pelo `assignmentId` quando a tentativa tem um.
+- Testes: `institution-school.service`, `institution-school-activities.service`, `activities-routes`,
+  `school-routes` e os casos do `myClasses` e da atenção (revisão) em `tests/db/isolation.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, A3.
+
+## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
+
+- **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção; vazia ou só com espaços
+  vale como ausente): o convite da equipe de uma escola leva a `<ESCOLA_URL>/convite/instituicao?token=`
+  (G1 do app Escola). Sem ela, o link segue na `COMMUNITY_URL`, como antes
+  (`InstitutionPeopleService.inviteBase`). A consulta pública devolve `expiresAt` (opcional no core).
+  - No Railway, o nome NÃO está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do serviço `escola` (`.railway/staging-gates.mjs`, `variables.institutions`), só com
+    `ESCOLA_SERVICE_ID`. Criar no painel na ativação do `escola`, antes da variável de repositório
+    (ordem em `docs/implantacao/escola/README.md`, A1).
+- **A equipe pelo app (G6).** `InstitutionSchoolPeopleService` + `school-people.routes.ts`, no espaço
+  da escola: `GET …/school/people` (gestão e coordenação) e `POST …/school/invitations`,
+  `…/:invitationId/resend` e `/revoke` (só a gestão, `SchoolAccess.manage`: o papel conferido no Auth
+  na hora). Depois da porta, o `InstitutionPeopleService` de sempre (limite de professores, 14 dias,
+  e-mail). Ninguém tira a si mesmo (`SCHOOL_PEOPLE_SELF_REMOVAL`). Teste:
+  `tests/integration/school-people-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A2.
+  - Revisão: as escritas vão com `actingAs` (`TenantActingMember`, a gestão de quem age). A fábrica do
+    espaço (`tenantRepositoryFactory(db)(id, actingAs)`) confere em CADA transação, antes do trabalho,
+    o convite aceito de gestão (`StaffActorLeftError`, 403). Quem é tirado da gestão entre a porta e a
+    escrita não grava nada. O Admin (equipe do Sistema Zero) segue sem `actingAs`. Prova no Postgres:
+    `tests/db/isolation.test.ts` ("agindo pela gestão").
+
 ## As turmas no bloco da escola do Admin (05/12/2026, lote G)
 
 `GET /institutions/admin/institutions/:id/school` traz `classes` (`SchoolAdminClassView`: o ano

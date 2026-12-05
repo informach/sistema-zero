@@ -113,6 +113,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
  *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
  *   sempre negado.
+ * - A equipe da escola pelo app Escola (A2, 05/12/2026), no mesmo espaço e com a mesma regra:
+ *   `…/school/people` (gestão e coordenação) e `…/school/invitations*` (convidar, reenviar e tirar,
+ *   só a gestão; o serviço confere).
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -713,6 +716,48 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/my-classes`,
       },
+      // ── O relatório da turma no app Escola (A2, G12) ──────────────────────────────────────────
+      // As referências da BNCC das aulas atribuídas (até 60 uuids no corpo). Qualquer conta ativa
+      // chega; o Members só responde à sessão do app Escola com vínculo de equipe com uma escola
+      // (`x-auth-app` e `x-auth-institutions`, que só a borda injeta). Só leitura, sem trilha.
+      {
+        id: 'members-school-curriculum-refs',
+        methods: ['POST'],
+        pathPattern: '/members/school/curriculum-refs',
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        transforms: opts.membersTransforms ?? [],
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      // ── A equipe da escola pelo app Escola (A2, G6) ─────────────────────────────────────────
+      // A gestão e a coordenação leem; só a gestão convida, reenvia e tira (o serviço confere). O
+      // convite manda o e-mail do Messaging depois de gravar (o prazo da escrita do espaço basta).
+      {
+        ...espaco,
+        id: 'institutions-space-school-people',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/people`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-resend',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/resend`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/revoke`,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.
@@ -883,6 +928,48 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/sessions/:sessionId/close`,
       },
+      // ── As telas do professor no app Escola (A3) ──────────────────────────────────────────────
+      // Os alunos da turma para quem dá aula nela (P2 e P5): o serviço confere a turma da pessoa.
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-students',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/students`,
+      },
+      // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
+      // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
+      {
+        ...espaco,
+        id: 'institutions-space-school-attention',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/attention`,
+        timeoutMs: 15_000,
+      },
+      // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
+      // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
+      // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
+      // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
+      ...(
+        [
+          ['members-school-journey', 'GET', '/members/school/journey'],
+          ['members-school-lessons', 'POST', '/members/school/lessons'],
+          ['members-school-library', 'GET', '/members/school/library'],
+          ['members-school-formation', 'GET', '/members/school/formation'],
+        ] as const
+      ).map(
+        ([id, method, pathPattern]): Route => ({
+          id,
+          methods: [method],
+          pathPattern,
+          service: 'members',
+          auth: { required: true, mode: 'any', strategies: ['jwt'] },
+          authorize: { statuses: ['active'] },
+          transforms: opts.membersTransforms ?? [],
+          ...(method === 'POST' ? { maxBodyBytes: 4 * 1024 } : {}),
+          timeoutMs: 15_000,
+          rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+        }),
+      ),
       // A regra do Zappy (E6): o members pergunta se há aula em sala aberta na turma. HMAC só do
       // consumidor `members`, com o token interno do serviço; o teto é o disjuntor do agregado.
       {

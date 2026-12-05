@@ -369,6 +369,7 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
     source?: unknown
     build?: unknown
     deploy?: unknown
+    env?: Record<string, unknown>
   }
   async function withEscolaId<T>(value: string | undefined, run: () => T | Promise<T>) {
     const previous = process.env.ESCOLA_SERVICE_ID
@@ -433,6 +434,74 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
 
   test('id malformado na variável recusa a definição, em vez de tirar o Escola da IaC', async () => {
     await expect(servicesOf('staging', 'nao-e-uuid')).rejects.toThrow('RAILWAY_ESCOLA_SERVICE_ID')
+  })
+
+  // Revisão da A2: a `ESCOLA_URL` do institutions (o domínio do serviço `escola`) entra na IaC junto
+  // com o escola. Na CLI 5.62.1, nome existente no painel e ausente da declaração vira
+  // `variable.delete` (destrutivo, o gate recusa); por isso a variável e o portão andam juntos.
+  const institutionsHoje = [
+    'APP_ENV',
+    'COMMUNITY_URL',
+    'DATABASE_URL',
+    'GATEWAY_URL',
+    'IDENTITY_SYNC_INTERVAL_MS',
+    'INSTITUTIONS_HMAC_SECRET',
+    'INTERNAL_API_TOKEN',
+    'KIDS_COMMUNITY_URL',
+    'METRICS_TOKEN',
+    'NODE_ENV',
+    'PORT',
+  ]
+  const envOf = async (id: string | undefined, name: string) =>
+    Object.keys((await servicesOf('staging', id)).find((item) => item.name === name)?.env ?? {})
+
+  test('A2: variável vazia, o institutions declara o que o painel tem hoje, sem a ESCOLA_URL', async () => {
+    for (const id of [undefined, '']) {
+      expect((await envOf(id, 'institutions')).sort()).toEqual(institutionsHoje)
+    }
+  })
+
+  test('A2: com o id, o institutions declara a ESCOLA_URL junto com o escola', async () => {
+    expect((await envOf(escolaId, 'institutions')).sort()).toEqual(
+      [...institutionsHoje, 'ESCOLA_URL'].sort(),
+    )
+    // A produção nunca declara a ESCOLA_URL (o institutions nem existe lá).
+    const production = (await servicesOf('production', escolaId)).map((item) => item.name)
+    expect(production).not.toContain('institutions')
+  })
+
+  test('A2: a régua das variáveis com portão', async () => {
+    const { gatedStagingVariables } = await import('../../.railway/staging-gates.mjs')
+    expect(gatedStagingVariables('institutions', {})).toEqual([])
+    expect(gatedStagingVariables('institutions', { ESCOLA_SERVICE_ID: '' })).toEqual([])
+    expect(gatedStagingVariables('institutions', { ESCOLA_SERVICE_ID: escolaId })).toEqual([
+      'ESCOLA_URL',
+    ])
+    expect(gatedStagingVariables('community', { ESCOLA_SERVICE_ID: escolaId })).toEqual([])
+    expect(() =>
+      gatedStagingVariables('institutions', { ESCOLA_SERVICE_ID: 'nao-e-uuid' }),
+    ).toThrow('RAILWAY_ESCOLA_SERVICE_ID')
+  })
+
+  test('A2: variável vazia e a ESCOLA_URL criada no painel: o plano para e diz o passo que falta', async () => {
+    await withEscolaId('', () => {
+      const f = execution({
+        ...stagingPlan([
+          {
+            kind: 'variable.delete',
+            address: 'service.institutions',
+            variable: 'ESCOLA_URL',
+            severity: 'destructive',
+            summary: 'Delete variable institutions.ESCOLA_URL',
+          },
+        ]),
+        destructive: true,
+      })
+      expect(() => runConfig('apply', 'staging', f.path, f.exec)).toThrow(
+        'A variável ESCOLA_URL existe no institutions do staging, mas RAILWAY_ESCOLA_SERVICE_ID está vazia',
+      )
+      expect(railwayConfigCalls(f.calls)).toEqual([])
+    })
   })
 
   const escolaChange = (kind: string, field = 'build') => ({
@@ -569,6 +638,8 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
       'PORT',
     ])
       expect(declaration?.[1]).toContain(`'${key}'`)
+    // Revisão da A2: a `FAMILIA_URL` entra com o `/bilhete` do Família (lote F), não antes.
+    expect(declaration?.[1]).not.toContain(`'FAMILIA_URL'`)
     const production = source.slice(source.indexOf('  production: {'))
     expect(production).not.toMatch(/\bescola:/)
     const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))

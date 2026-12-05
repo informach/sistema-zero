@@ -386,6 +386,15 @@ export interface SchoolActivitiesTx {
     activityIds: readonly string[],
     reader: MessageReader,
   ): Promise<Map<string, Map<string, number>>>
+  /**
+   * Revisão da A3 ("Pede sua atenção", P1): as atividades destas turmas (abertas e encerradas, nunca
+   * o rascunho nem o descartado) com recado de aluno que a equipe ainda não leu, com quantos, as
+   * mais novas primeiro, até `limit`. A turma é filtro de AUTORIZAÇÃO; a escola é a da política.
+   */
+  unreadActivities(
+    classIds: readonly string[],
+    limit: number,
+  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]>
   /** A aula aberta da turma (sem `closed_at`; pode ter passado do fim marcado). */
   openSessionOf(classId: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null>
   findSession(id: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null>
