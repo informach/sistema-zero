@@ -2,10 +2,13 @@
 import { resolve } from 'node:path'
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
-import { buildPythonRuntimeDistribution } from '../../../scripts/build-python-runtime'
+import {
+  buildPythonRuntimeDistribution,
+  PYTHON_RELEASE_BUILD_OPTIONS,
+} from '../../../scripts/build-python-runtime'
 import { TURTLE_EXTENSION } from '../../../src/runtime/python/turtle/contract'
 
-const distribution = await buildPythonRuntimeDistribution()
+const distribution = await buildPythonRuntimeDistribution(PYTHON_RELEASE_BUILD_OPTIONS)
 const release = await createStudioRuntimeRelease({
   manifestVersion: 1,
   profileId: 'python-multiplayer-qualification',
