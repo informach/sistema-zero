@@ -227,6 +227,18 @@ function Catalog({
               .map((item) => item.learnerName || 'Vaga sem criança escolhida')
           : []
       }
+      attendedNames={
+        parent
+          ? (data.evidence ?? [])
+              .filter((item) => item.sessionId === session.id && item.attended)
+              .map(
+                (item) =>
+                  data.enrollments.find((enrollment) => enrollment.id === item.enrollmentId)
+                    ?.learnerName ?? '',
+              )
+              .filter(Boolean)
+          : []
+      }
     />
   )
   return (
@@ -528,12 +540,15 @@ function SessionCard({
   state,
   mode,
   learnerNames,
+  attendedNames = [],
 }: {
   session: LiveSessionSummary
   cohort?: LiveCohort
   state: LiveScheduleState
   mode: 'learner' | 'parent' | 'teacher'
   learnerNames: string[]
+  /** Quem esteve no encontro (a evidência da vaga; só a família vê). */
+  attendedNames?: string[]
 }) {
   const zone = cohort?.timeZone ?? 'America/Sao_Paulo'
   const start = session.occurrenceStartsAt ?? session.startsAt
@@ -577,6 +592,9 @@ function SessionCard({
       {teacher ? <p className="font-medium text-muted-foreground text-sm">Com {teacher}</p> : null}
       {mode === 'parent' && learnerNames.length ? (
         <p className="font-semibold text-sm">Participa: {learnerNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && attendedNames.length ? (
+        <p className="text-sm">Esteve no encontro: {attendedNames.join(', ')}</p>
       ) : null}
       {mode === 'parent' && session.contentPlan ? (
         <LiveContentPlanParts plan={session.contentPlan} />

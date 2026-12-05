@@ -527,3 +527,29 @@ describe('Oficinas: quem chegou na sala', () => {
     expect(future.presentCount).toBeUndefined()
   })
 })
+
+test('a família vê a evidência de cada vaga: esteve no encontro e partes conduzidas (Etapa 4)', async () => {
+  const f = await fixture()
+  const before = await f.service.catalog(f.parent, 'parents')
+  expect(before.evidence).toEqual([])
+  await f.start()
+  f.setTime('2026-11-07T17:20:00Z')
+  const second = f.lessons[0]!.sectionIds[1]!
+  await f.service.control(teacher, f.session.id, undefined, {
+    kind: 'open-section',
+    sectionId: second,
+  })
+  const catalog = await f.service.catalog(f.parent, 'parents')
+  expect(catalog.evidence).toEqual([
+    {
+      enrollmentId: f.enrollment.id,
+      sessionId: f.session.id,
+      occurrenceId: f.session.occurrenceId,
+      attended: true,
+      // A primeira parte abriu no mesmo instante em que ela entrou; a segunda, depois.
+      mediatedSectionIds: expect.arrayContaining([second]),
+    },
+  ])
+  // A criança e a equipe não recebem a evidência da família pela vitrine delas.
+  expect((await f.service.catalog(learner)).evidence).toBeUndefined()
+})

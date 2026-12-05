@@ -40,6 +40,7 @@ import {
   liveEducatorCan,
   liveEducatorScope,
   liveEducatorScopesIssue,
+  liveEnrollmentEvidence,
   liveOccupiedSeats,
   liveOnsiteQualificationIssue,
   liveRecordingGate,
@@ -1226,6 +1227,19 @@ export class LiveService {
         )
         .flatMap(summaries),
       enrollments: visible.flatMap((item) => item.enrollments.filter(own)),
+      // A família vê a evidência de cada vaga dela: encontros em que a criança esteve e partes
+      // conduzidas com ela na sala (a conclusão e o XP continuam únicos, por aula e curso).
+      ...(mode === 'parents'
+        ? {
+            evidence: visible.flatMap((item) =>
+              item.enrollments
+                .filter(own)
+                .flatMap((enrollment) =>
+                  liveEnrollmentEvidence(enrollment, item.sessions, item.occurrences),
+                ),
+            ),
+          }
+        : {}),
     } satisfies LiveCatalogView)
     window?.assertCurrent()
     return result

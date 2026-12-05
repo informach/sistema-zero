@@ -2,6 +2,7 @@ import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
 import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
 import type { LiveEducatorScope } from './educator-scope'
+import type { LiveEnrollmentEvidence } from './evidence'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -315,6 +316,8 @@ export interface LiveCatalogView {
   cohorts: LiveCohort[]
   sessions: LiveSessionSummary[]
   enrollments: LiveEnrollment[]
+  /** Só na vitrine da família: a evidência de cada vaga dela (`evidence.ts`). */
+  evidence?: LiveEnrollmentEvidence[]
 }
 export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   title: string
