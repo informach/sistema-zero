@@ -23,10 +23,32 @@ A régua é do Core (`live/recording-policy.ts`).
   PROFESSORA (nunca quem falta).
 - **Prazo**: ao ir para `review`, a gravação ganha `retainUntil` (fim do encontro + dias da
   política, fixado uma vez). Depois dele a gravação some da sala, do resumo
-  (`recordingPublished`) e do `recording()` para todos. ⚠️ Apagar o ARQUIVO depois do prazo ainda
-  não existe (job pendente): hoje só a leitura recusa.
-- Testes: `tests/unit/live-recording-consent.test.ts` e o caso no fim de
-  `tests/integration/live.test.ts`.
+  (`recordingPublished`) e do `recording()` para todos.
+- **Remoção dos arquivos depois do prazo** (05/12, régua no Core `live/recording-purge.ts`, sem
+  migration: o estado mora em `recording.purge` do `document` da ocorrência).
+  - `OwnRecordingProvider.runCycle` roda `runPurgeCycle` no máximo 1×/min.
+  - `duePurges` lê os encontros com `retainUntil` vencido, estado ≠ `purged` e fora da espera
+    (SQL sobre o jsonb, 20 por vez).
+  - `purgeOccurrence` não segura trava durante HTTP:
+    1. `DELETE {LIVE_RECORDER_URL}/occurrences/:id/recordings`: o gravador apaga
+       `live/recordings/<encontro>/` inteiro e responde 409 se ainda captura;
+    2. zera `manifestKey`/`replayKey`/`segments` do job;
+    3. apaga o vídeo no Vimeo pela porta `vimeo-video-deleter.ts` (`VIMEO_ACCESS_TOKEN` opcional,
+       o mesmo do Admin; 404 conta como apagado).
+  - `LiveService.recordRecordingPurge` grava o resultado numa transação da sala:
+    - os dois lados feitos = `purged` (sem `storageKey`, `vimeo`, capítulos ou publicação);
+    - falha = `attempts` + `nextAttemptAt` (1 min dobrando até 6 h), **nunca desiste**;
+    - sem o token do Vimeo, o armazenamento sai e o Vimeo fica `pending` com o motivo em
+      `lastError`.
+  - Evento atrasado do gravador não ressuscita `purged` (`setRecordingState` ignora).
+  - ⚠️ Operação: criar `VIMEO_ACCESS_TOKEN` no serviço members (referência à do Admin) e só então
+    pô-la em `.railway/variables.ts`.
+  - ⚠️ A credencial R2 do gravador precisa de permissão de apagar no bucket dele.
+- Testes:
+  - `tests/unit/live-recording-consent.test.ts` e o caso no fim de
+    `tests/integration/live.test.ts`;
+  - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
+    `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
 ## Turma ao vivo presencial e capacidade por modalidade (proposta Família, Etapa 4, 05/12/2026)
 

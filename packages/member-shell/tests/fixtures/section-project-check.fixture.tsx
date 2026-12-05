@@ -57,6 +57,7 @@ async function harness(
     isDirty: () => false,
   }
   const ref: { current: StudioHandle | null } = { current: handle }
+  const received: unknown[] = []
   let refreshed = 0
   let player: LessonPlayerContextValue = {
     lessonId: 'lesson',
@@ -69,6 +70,9 @@ async function harness(
       sectionId: 'section',
       revision: 'revision',
       objectives: [{ id: 'loop', label: 'Repita', kind: 'idea' }],
+    },
+    onSectionProgress: (progress) => {
+      received.push(progress)
     },
     refreshAfterLearning: () => {
       refreshed++
@@ -93,9 +97,11 @@ async function harness(
       project = { ...project, files: { ...project.files, 'script.js': 'let changed = true' } }
       for (const listener of listeners) listener()
     })
-  const reply = (passed = true) =>
+  const reply = (passed = true, sectionProgress?: unknown) =>
     act(async () => {
-      response.resolve(Response.json({ passed, results: [{ id: 'loop', passed }] }))
+      response.resolve(
+        Response.json({ passed, results: [{ id: 'loop', passed }], sectionProgress }),
+      )
       await new Promise((resolve) => setTimeout(resolve, 20))
     })
   return {
@@ -118,6 +124,7 @@ async function harness(
     replaceHandle: () => {
       ref.current = { ...handle }
     },
+    received,
     refreshed: () => refreshed,
     replaceRevision: async () => {
       player = {
@@ -478,3 +485,18 @@ test('a parte com objetivo que roda o jogo aquece o contêiner ao abrir e enquan
     host.remove()
   }
 })
+
+for (const variant of ['current', 'old-revision', 'failed', 'retired'] as const)
+  test(`progresso confirmado chega à navegação sem esperar refresh: ${variant}`, async () => {
+    const h = await harness()
+    try {
+      await h.verify()
+      await h.entered.promise
+      if (variant === 'retired') await h.replaceRevision()
+      const receipt = { revision: variant === 'old-revision' ? 'old' : 'revision', sections: [] }
+      await h.reply(variant !== 'failed', receipt)
+      expect(h.received).toEqual(variant === 'current' ? [receipt] : [])
+    } finally {
+      await h.close()
+    }
+  })

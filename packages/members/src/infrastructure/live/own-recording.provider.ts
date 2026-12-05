@@ -5,6 +5,8 @@ import {
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
   liveRecordingGate,
+  liveRecordingPurgeDue,
+  liveRecordingPurgeStart,
 } from '@sistemazero/core/live'
 import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { LiveService } from '../../application/live/live.service'
@@ -17,13 +19,19 @@ import {
 import type { LiveActor, LiveRepository } from '../../domain/ports/live-repository.port'
 import type { Database } from '../persistence/drizzle/db'
 import { withLiveRecordingFrontier } from '../persistence/drizzle/live.repository'
-import { liveRecordingJobs, liveWorkspaces } from '../persistence/drizzle/schema'
+import { liveOccurrences, liveRecordingJobs, liveWorkspaces } from '../persistence/drizzle/schema'
 import { DrizzleLiveMediaRegistry } from './drizzle-media-registry'
 import { canReceiveLivePublication, LiveMediaError } from './media-registry'
+import type { VimeoVideoDeleter } from './vimeo-video-deleter'
 
 export interface OwnRecordingConfiguration {
   url: string
   token: string
+  /**
+   * Apaga a gravação publicada no Vimeo depois do prazo. Sem ele, os arquivos do armazenamento
+   * saem e o vídeo do Vimeo fica pendente, com o motivo para a equipe (nunca dado como apagado).
+   */
+  vimeo?: VimeoVideoDeleter
 }
 export interface RecordingEvent {
   jobId: string
@@ -55,6 +63,11 @@ const RETRY_BASE_MS = 5_000
 const RETRY_MAX_MS = 10 * 60_000
 const MAX_ATTEMPTS = 8
 const SYNC_CONCURRENCY = 4
+/** The retention purge runs at most once a minute, a few recordings per round. */
+const PURGE_INTERVAL_MS = 60_000
+const PURGE_BATCH = 20
+const MISSING_VIMEO_CREDENTIAL =
+  'Falta a credencial do Vimeo no members (VIMEO_ACCESS_TOKEN) para apagar o vídeo publicado.'
 const CAPTURING: LiveRecordingState[] = ['starting', 'recording', 'processing', 'failed']
 
 /** Why the online encounter may not record now (proposta Família, decisão preservada 14). */
@@ -79,6 +92,7 @@ export class OwnRecordingProvider {
   private timer: ReturnType<typeof setInterval> | null = null
   private reconciling = false
   private pendingReconciliation: Promise<void> | null = null
+  private lastPurgeAt = Number.NEGATIVE_INFINITY
   constructor(
     private readonly db: Database,
     private readonly repository: LiveRepository,
@@ -147,6 +161,98 @@ export class OwnRecordingProvider {
           )
       }),
     )
+    if (this.now() - this.lastPurgeAt >= PURGE_INTERVAL_MS) {
+      this.lastPurgeAt = this.now()
+      await this.runPurgeCycle().catch(() =>
+        console.error('[live-recording] Retention purge failed; retry scheduled'),
+      )
+    }
+  }
+
+  /**
+   * Recordings past the retention of their policy that still have files somewhere, whose
+   * backoff after a failure has elapsed. The state lives in the occurrence document.
+   */
+  async duePurges(): Promise<string[]> {
+    const now = new Date(this.now()).toISOString()
+    const recording = sql`${liveOccurrences.document}->'recording'`
+    const rows = await this.db
+      .select({ occurrenceId: liveOccurrences.id })
+      .from(liveOccurrences)
+      .where(
+        sql`${recording}->>'retainUntil' is not null
+          and (${recording}->>'retainUntil')::timestamptz <= ${now}::timestamptz
+          and coalesce(${recording}->>'state', '') <> 'purged'
+          and coalesce((${recording}->'purge'->>'nextAttemptAt')::timestamptz <= ${now}::timestamptz, true)`,
+      )
+      .limit(PURGE_BATCH)
+    return rows.map((row) => row.occurrenceId)
+  }
+
+  async runPurgeCycle(): Promise<void> {
+    for (const occurrenceId of await this.duePurges())
+      await this.purgeOccurrence(occurrenceId).catch(() =>
+        console.error('[live-recording] Purge failed; retry scheduled', { occurrenceId }),
+      )
+  }
+
+  /**
+   * Deletes a recording past its retention: every file of the occurrence in the private storage
+   * (through the recorder, which holds the bucket credentials) and the video published on Vimeo.
+   * No lock is held across the HTTP calls; the outcome is recorded in one room transaction, and a
+   * failure only spaces the next attempt.
+   */
+  async purgeOccurrence(occurrenceId: string): Promise<void> {
+    const [row] = await this.db
+      .select({ document: liveOccurrences.document })
+      .from(liveOccurrences)
+      .where(eq(liveOccurrences.id, occurrenceId))
+    const recording = row?.document.recording
+    if (!recording || !liveRecordingPurgeDue(recording, this.now())) return
+    const purge = liveRecordingPurgeStart(recording)
+    let storageDeleted = purge.storage === 'done'
+    let vimeoDeleted = purge.vimeo !== 'pending'
+    let error: string | null = null
+    try {
+      if (!storageDeleted) {
+        await this.deleteStoredRecording(occurrenceId)
+        storageDeleted = true
+        await this.db
+          .update(liveRecordingJobs)
+          .set({ manifestKey: null, replayKey: null, segments: null })
+          .where(eq(liveRecordingJobs.occurrenceId, occurrenceId))
+      }
+      if (!vimeoDeleted) {
+        const videoId = recording.vimeo?.videoId
+        if (!videoId) vimeoDeleted = true
+        else if (!this.config.vimeo) error = MISSING_VIMEO_CREDENTIAL
+        else {
+          await this.config.vimeo.deleteVideo(videoId)
+          vimeoDeleted = true
+        }
+      }
+    } catch (cause) {
+      error = cause instanceof Error ? cause.message : 'Falha ao apagar a gravação.'
+    }
+    await this.live.recordRecordingPurge(occurrenceId, { storageDeleted, vimeoDeleted, error })
+  }
+
+  /** The recorder deletes `live/recordings/<occurrence>/` (all jobs and generations). */
+  private async deleteStoredRecording(occurrenceId: string): Promise<void> {
+    const response = await fetch(
+      `${this.config.url.replace(/\/$/, '')}/occurrences/${occurrenceId}/recordings`,
+      {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${this.config.token}` },
+        signal: AbortSignal.timeout(30_000),
+      },
+    )
+    if (!response.ok)
+      throw new Error(
+        response.status === 409
+          ? 'O gravador ainda está gravando este encontro.'
+          : `O gravador recusou apagar os arquivos (${response.status}).`,
+      )
   }
 
   private async findJob(occurrenceId: string): Promise<RecordingJobRow | null> {
@@ -160,7 +266,7 @@ export class OwnRecordingProvider {
   /** Room state shown to people; failures here never break the recording coordination. */
   private async showState(
     occurrenceId: string,
-    state: Exclude<LiveRecordingState, 'ready'>,
+    state: Exclude<LiveRecordingState, 'ready' | 'purged'>,
     storageKey?: string | null,
   ) {
     await this.live
@@ -227,7 +333,10 @@ export class OwnRecordingProvider {
       result.state &&
       ['starting', 'recording', 'paused', 'processing'].includes(result.state)
     )
-      await this.showState(occurrenceId, result.state as Exclude<LiveRecordingState, 'ready'>)
+      await this.showState(
+        occurrenceId,
+        result.state as Exclude<LiveRecordingState, 'ready' | 'purged'>,
+      )
     if (
       !live &&
       result.state === 'failed' &&

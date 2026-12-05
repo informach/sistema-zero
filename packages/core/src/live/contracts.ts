@@ -5,6 +5,7 @@ import type {
   LiveRecordingGate,
   LiveRecordingPolicy,
 } from './recording-policy'
+import type { LiveRecordingPurge } from './recording-purge'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -24,6 +25,8 @@ export type LiveRecordingState =
   | 'empty'
   /** The private recorder stopped confirming its state; never shown as "recording". */
   | 'unavailable'
+  /** Terminal: past the policy's retention the files were deleted (storage and Vimeo). */
+  | 'purged'
 export interface LiveMaterial {
   id: string
   title: string
@@ -228,6 +231,8 @@ export interface LiveOccurrence {
       acceptedAt: string
       retainUntil: string
     }
+    /** A remoção dos arquivos depois do prazo (`recording-purge.ts`). Ausente = ainda não venceu. */
+    purge?: LiveRecordingPurge | null
   }
 }
 export interface LiveSectionControl {
