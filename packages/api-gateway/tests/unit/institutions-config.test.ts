@@ -1141,6 +1141,79 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('A2: a equipe da escola pelo app Escola, com a auth do espaço; o Kids não alcança', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/people`, 'institutions-space-school-people'],
+      ['POST', `${espaco}/invitations`, 'institutions-space-school-invitation-create'],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/resend`,
+        'institutions-space-school-invitation-resend',
+      ],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/revoke`,
+        'institutions-space-school-invitation-revoke',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.maxBodyBytes).toBe(4096)
+        expect(rota?.rateLimit).toMatchObject({ max: 20, by: 'principal' })
+      }
+    }
+    // Nada a mais: o espaço não apaga convite nem muda a função de ninguém.
+    for (const [metodo, caminho] of [
+      ['DELETE', `${espaco}/invitations/${CONVITE}`],
+      ['PATCH', `${espaco}/invitations/${CONVITE}`],
+      ['GET', `${espaco}/invitations`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    // G12: as referências da BNCC das aulas atribuídas, no Members, com o token interno dele.
+    const bncc = registry.resolve('POST', '/members/school/curriculum-refs', 'v1')?.route
+    expect(bncc).toMatchObject({
+      id: 'members-school-curriculum-refs',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersTransforms,
+      maxBodyBytes: 4096,
+    })
+    expect(bncc?.audit).toBeUndefined()
+    expect(registry.resolve('GET', '/members/school/curriculum-refs', 'v1')).toBeUndefined()
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/people`],
+      ['POST', `${espaco}/invitations`],
+      ['POST', '/members/school/curriculum-refs'],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
   test('E3: os alunos, a planilha e a matrícula, cada rota com a auth, o limite, o corpo e o prazo', () => {
     const registry = registroComReais()
     const tokenInterno = [

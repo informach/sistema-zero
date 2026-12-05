@@ -13,6 +13,7 @@ function prodEnv(overrides: Record<string, string | undefined> = {}) {
     GATEWAY_URL: 'http://api-gateway.railway.internal:8080',
     INSTITUTIONS_HMAC_SECRET: SECRET,
     COMMUNITY_URL: 'https://comunidade.sistemazero.com.br',
+    ESCOLA_URL: undefined,
     KIDS_COMMUNITY_URL: undefined,
     COURTESY_CYCLE_INTERVAL_MS: undefined,
     REQUIRE_ADMIN: undefined,
@@ -60,6 +61,17 @@ describe('env', () => {
     const env = loadEnv(prodEnv({ INSTITUTIONS_HMAC_SECRET: ` ${SECRET} ` }))
     expect(env.INSTITUTIONS_HMAC_SECRET).toBe(SECRET)
     expect(env.S2S_TIMEOUT_MS).toBe(5_000)
+  })
+
+  test('A2: a ESCOLA_URL é opcional e, em produção, nunca aponta para localhost', () => {
+    expect(loadEnv(prodEnv()).ESCOLA_URL).toBeUndefined()
+    expect(loadEnv(prodEnv({ ESCOLA_URL: 'https://escola.sistemazero.com.br' })).ESCOLA_URL).toBe(
+      'https://escola.sistemazero.com.br',
+    )
+    expect(() => loadEnv(prodEnv({ ESCOLA_URL: 'http://localhost:3018' }))).toThrow(
+      /ESCOLA_URL não pode/,
+    )
+    expect(() => loadEnv(prodEnv({ ESCOLA_URL: 'não é endereço' }))).toThrow(/ESCOLA_URL/)
   })
 
   test('dev sobe sem a borda (o cliente fica nulo)', () => {

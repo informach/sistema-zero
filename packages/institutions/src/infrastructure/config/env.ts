@@ -71,6 +71,12 @@ const EnvSchema = z
     S2S_TIMEOUT_MS: z.coerce.number().int().positive().default(5_000),
     /** Base da comunidade adulta: o link do e-mail é `<COMMUNITY_URL>/convite/instituicao?token=`. */
     COMMUNITY_URL: z.string().url().optional(),
+    /**
+     * A2 do Sistema Zero Escola (05/12/2026): a base do app Escola. O convite da equipe de uma escola
+     * (gestão, coordenação ou professor) leva a `<ESCOLA_URL>/convite/instituicao?token=`, onde a
+     * pessoa aceita (G1). Sem ela, o link continua na `COMMUNITY_URL`, como antes.
+     */
+    ESCOLA_URL: z.string().url().optional(),
 
     // ── O mural de cada instituição (lote 17) ────────────────────────────────────────────────
     /**
@@ -125,6 +131,10 @@ const EnvSchema = z
     {
       message: 'COMMUNITY_URL não pode apontar para localhost em produção/staging (vai em e-mail)',
     },
+  )
+  .refine(
+    (env) => env.NODE_ENV !== 'production' || !env.ESCOLA_URL || !isLoopbackUrl(env.ESCOLA_URL),
+    { message: 'ESCOLA_URL não pode apontar para localhost em produção/staging (vai em e-mail)' },
   )
 
 export type Env = z.infer<typeof EnvSchema>

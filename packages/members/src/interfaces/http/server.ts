@@ -87,6 +87,8 @@ import {
 import {
   type LessonCurriculumRefsRoutesDeps,
   lessonCurriculumRefsRoutes,
+  type SchoolCurriculumRefsRoutesDeps,
+  schoolCurriculumRefsRoutes,
 } from './routes/lesson-curriculum-refs.routes'
 import { lessonQuestionRoutes } from './routes/lesson-questions.routes'
 import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
@@ -198,6 +200,8 @@ export interface HttpDeps {
   schoolStudent?: SchoolStudentRoutesDeps
   /** E6: as referências da BNCC de cada aula (editor de curso do Admin). */
   lessonCurriculumRefs?: LessonCurriculumRefsRoutesDeps
+  /** A2: a equipe da escola lê as referências da BNCC das aulas atribuídas (G12). */
+  schoolCurriculumRefs?: SchoolCurriculumRefsRoutesDeps
   content: ContentRoutesDeps
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
@@ -504,6 +508,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.lessonCurriculumRefs
       ? lessonCurriculumRefsRoutes(deps.lessonCurriculumRefs)
+      : new Elysia(),
+  )
+  app.use(
+    deps.schoolCurriculumRefs
+      ? schoolCurriculumRefsRoutes(deps.schoolCurriculumRefs)
       : new Elysia(),
   )
   app.use(contentRoutes(deps.content))

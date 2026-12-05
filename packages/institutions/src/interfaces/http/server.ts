@@ -20,6 +20,7 @@ import type { InstitutionSchoolService } from '../../application/institution-sch
 import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
+import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import {
   AssignmentGradingNotAllowedError,
@@ -70,6 +71,7 @@ import { muralRoutes } from './mural.routes'
 import { schoolRoutes } from './school.routes'
 import { schoolAccessRoutes, schoolStudentRoutes } from './school-access.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
+import { schoolPeopleRoutes } from './school-people.routes'
 import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
 
 /** O teto do corpo do serviço quando o env não diz (as rotas pequenas; a planilha tem o dela). */
@@ -118,6 +120,8 @@ export interface HttpDeps {
   activities?: InstitutionSchoolActivitiesService
   /** E5: bilhetes, crachás e tablets da escola e as rotas do aluno no tablet (com `activities`). */
   schoolAccess?: InstitutionSchoolAccessService
+  /** A2: a equipe da escola pelo app Escola (G6). Sem ele (testes de antes), essas rotas não existem. */
+  schoolPeople?: InstitutionSchoolPeopleService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -369,6 +373,9 @@ export function createServer(deps: HttpDeps) {
           internalToken: deps.internalToken,
         }),
       )
+  }
+  if (deps.schoolPeople) {
+    app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))
   }
   if (deps.schoolAdmin) {
     app.use(

@@ -3,7 +3,7 @@ import type {
   LessonCurriculumRef,
   LessonCurriculumRefView,
 } from '@sistemazero/core/learning/curriculum-refs'
-import { asc, eq } from 'drizzle-orm'
+import { asc, eq, inArray } from 'drizzle-orm'
 import type { LessonCurriculumRefsRepository } from '../../../domain/ports/lesson-curriculum-refs.port'
 import type { Database } from './db'
 import { lessonCurriculumRefs, lessons } from './schema'
@@ -36,6 +36,27 @@ export class DrizzleLessonCurriculumRefsRepository implements LessonCurriculumRe
       .where(eq(lessonCurriculumRefs.lessonId, lessonId))
       .orderBy(asc(lessonCurriculumRefs.position))
     return rows
+  }
+
+  async listMany(lessonIds: readonly string[]): Promise<Map<string, LessonCurriculumRefView[]>> {
+    const out = new Map<string, LessonCurriculumRefView[]>()
+    if (!lessonIds.length) return out
+    const rows = await this.db
+      .select({
+        lessonId: lessonCurriculumRefs.lessonId,
+        code: lessonCurriculumRefs.code,
+        text: lessonCurriculumRefs.text,
+        position: lessonCurriculumRefs.position,
+      })
+      .from(lessonCurriculumRefs)
+      .where(inArray(lessonCurriculumRefs.lessonId, [...lessonIds]))
+      .orderBy(asc(lessonCurriculumRefs.lessonId), asc(lessonCurriculumRefs.position))
+    for (const { lessonId, ...ref } of rows) {
+      const list = out.get(lessonId) ?? []
+      list.push(ref)
+      out.set(lessonId, list)
+    }
+    return out
   }
 
   async replace(

@@ -103,6 +103,9 @@ export function kidsMayAccess(
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
   // E6: a aula da Jornada pela vaga da escola é só da sessão do crachá (o Members também recusa).
   if (/^\/members\/school-student(\/|$)/i.test(pathname)) return false
+  // A2: as leituras da equipe da escola no Members (o relatório do app Escola) nunca são da criança
+  // (o Members também recusa a sessão do Kids).
+  if (/^\/members\/school(\/|$)/i.test(pathname)) return false
   if (pathname.startsWith('/auth/')) {
     return (
       (method === 'PATCH' &&

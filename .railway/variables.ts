@@ -512,6 +512,10 @@ const common: Record<string, string[]> = {
     // o MESMO segredo do gateway). Criar no painel do staging antes do push.
     'COMMUNITY_URL',
     'DATABASE_URL',
+    // A2 do Sistema Zero Escola (05/12/2026): a base do app Escola no link do convite da equipe da
+    // escola (`<ESCOLA_URL>/convite/instituicao?token=`). Sem ela, o link segue na COMMUNITY_URL.
+    // Criar no painel do staging (o domínio do serviço `escola`) antes do push.
+    'ESCOLA_URL',
     'GATEWAY_URL',
     'INSTITUTIONS_HMAC_SECRET',
     // Reconciliação durável de vínculos: 30000 ms, obrigatoriamente > 0 em staging/produção.

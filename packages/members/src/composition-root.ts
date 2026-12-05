@@ -1622,6 +1622,11 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         )
       : undefined
+  // E6 e A2: as referências da BNCC de cada aula (o Admin grava; o Admin e a escola leem).
+  const curriculumRefs = new LessonCurriculumRefsService({
+    repository: new DrizzleLessonCurriculumRefsRepository(db),
+    clock,
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     ...(adultRemovalPeer
@@ -1999,11 +2004,10 @@ export async function createApplication(env: Env): Promise<Application> {
     lessonCurriculumRefs: {
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
-      service: new LessonCurriculumRefsService({
-        repository: new DrizzleLessonCurriculumRefsRepository(db),
-        clock,
-      }),
+      service: curriculumRefs,
     },
+    // A2: a mesma leitura para a equipe da escola, no relatório do app Escola (G12).
+    schoolCurriculumRefs: { internalToken: env.INTERNAL_API_TOKEN, service: curriculumRefs },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.
     schoolContent: {

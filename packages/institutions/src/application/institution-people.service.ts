@@ -75,6 +75,11 @@ export interface PeopleServiceDeps {
   gateway: InstitutionsGateway
   /** Base da comunidade adulta (link do e-mail). Sem ela, o convite é criado sem e-mail. */
   communityUrl: string | null
+  /**
+   * A2 do Sistema Zero Escola: a base do app Escola. O convite da equipe de uma escola leva ao aceite
+   * de lá (G1). Sem ela, o link segue na `communityUrl`, como antes.
+   */
+  escolaUrl?: string | null
   logger: Logger
   clock?: () => Date
   newToken?: () => string
@@ -149,6 +154,20 @@ export class InstitutionPeopleService {
     throw new InvitationExistsError(isInvitationExpired(open, this.clock()))
   }
 
+  /**
+   * A base do link do e-mail. A2: o convite da equipe de uma escola (o único que se manda desde o E1)
+   * leva ao aceite do app Escola; sem a `escolaUrl`, segue na `communityUrl`, como antes.
+   */
+  private inviteBase(
+    institution: Pick<InstitutionView, 'kind'>,
+    invitation: Pick<InvitationRecord, 'role'>,
+  ): string | null {
+    const school =
+      isCreatableInstitutionKind(institution.kind) && isSchoolStaffRole(invitation.role)
+    const base = (school && this.deps.escolaUrl) || this.deps.communityUrl
+    return base ? base.replace(/\/+$/, '') : null
+  }
+
   /** Manda o e-mail do convite. Falha nunca desfaz o convite: devolve `false`. */
   private async sendInvite(
     institution: InstitutionView,
@@ -156,7 +175,7 @@ export class InstitutionPeopleService {
     token: string,
     tokenHash: string,
   ): Promise<boolean> {
-    const base = this.deps.communityUrl?.replace(/\/+$/, '')
+    const base = this.inviteBase(institution, invitation)
     if (!base) {
       this.deps.logger.warn('institutions.invitation.email_skipped', {
         invitationId: invitation.id,
@@ -339,6 +358,8 @@ export class InstitutionPeopleService {
       state: !school && (state === 'valid' || state === 'expired') ? 'ended' : state,
       // E2 (G1): "Escola Ipê Amarelo · Unidade Centro".
       unitName: found.institution.unitName,
+      // A2 (G1): "Vale até 18 de dezembro de 2026".
+      expiresAt: found.invitation.expiresAt,
     }
   }
 

@@ -41,6 +41,7 @@ const TOKEN_ANTIGO_ESCOLA = 'B'.repeat(43)
 async function montar(
   opts: {
     communityUrl?: string | null
+    escolaUrl?: string | null
     gateway?: FakeInstitutionsGateway
     licenses?: ConstructorParameters<typeof InstitutionPeopleService>[0]['licenses']
   } = {},
@@ -55,6 +56,7 @@ async function montar(
     lookup: store,
     gateway,
     communityUrl: opts.communityUrl === undefined ? COMMUNITY : opts.communityUrl,
+    escolaUrl: opts.escolaUrl,
     licenses: opts.licenses,
     logger: silentLogger,
     clock: () => clock.now,
@@ -391,6 +393,31 @@ describe('convidar', () => {
     ).toBeInstanceOf(PersonAlreadyActiveError)
   })
 
+  test('A2: com a ESCOLA_URL, o convite da equipe da escola leva ao aceite do app Escola', async () => {
+    const { service, gateway, escola } = await montar({
+      escolaUrl: 'https://escola.exemplo.com.br/',
+    })
+    await service.invite(escola, { email: PAULA.email, role: 'coordenacao' }, ACTOR)
+    const token = tokenDoEmail(gateway)
+    expect(gateway.emails[0]?.input.variables.link).toBe(
+      `https://escola.exemplo.com.br/convite/instituicao?token=${token}`,
+    )
+    // Sem a COMMUNITY_URL, a ESCOLA_URL basta para o convite da escola.
+    const soEscola = await montar({
+      communityUrl: null,
+      escolaUrl: 'https://escola.exemplo.com.br',
+    })
+    const enviado = await soEscola.service.invite(
+      soEscola.escola,
+      { email: PAULA.email, role: 'professor' },
+      ACTOR,
+    )
+    expect(enviado.emailSent).toBe(true)
+    expect(soEscola.gateway.emails[0]?.input.variables.link).toStartWith(
+      'https://escola.exemplo.com.br/convite/instituicao?token=',
+    )
+  })
+
   test('falha no e-mail não desfaz o convite; sem COMMUNITY_URL não manda', async () => {
     const { service, gateway, escola } = await montar()
     gateway.emailDown = true
@@ -515,6 +542,8 @@ describe('consulta pública e aceite', () => {
       state: 'valid',
       // E2: o nome da unidade (G1), ainda sem nome.
       unitName: null,
+      // A2: até quando vale (G1), 14 dias depois do convite.
+      expiresAt: new Date(Date.parse('2026-12-01T12:00:00Z') + 14 * DAY).toISOString(),
     })
     expect(await falha(() => service.publicView('x'.repeat(43)))).toBeInstanceOf(
       InvitationNotFoundError,

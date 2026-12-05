@@ -113,6 +113,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
  *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
  *   sempre negado.
+ * - A equipe da escola pelo app Escola (A2, 05/12/2026), no mesmo espaço e com a mesma regra:
+ *   `…/school/people` (gestão e coordenação) e `…/school/invitations*` (convidar, reenviar e tirar,
+ *   só a gestão; o serviço confere).
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -712,6 +715,48 @@ export function institutionsGateway(opts: {
         id: 'institutions-space-school-my-classes',
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/my-classes`,
+      },
+      // ── O relatório da turma no app Escola (A2, G12) ──────────────────────────────────────────
+      // As referências da BNCC das aulas atribuídas (até 60 uuids no corpo). Qualquer conta ativa
+      // chega; o Members só responde à sessão do app Escola com vínculo de equipe com uma escola
+      // (`x-auth-app` e `x-auth-institutions`, que só a borda injeta). Só leitura, sem trilha.
+      {
+        id: 'members-school-curriculum-refs',
+        methods: ['POST'],
+        pathPattern: '/members/school/curriculum-refs',
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        transforms: opts.membersTransforms ?? [],
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      // ── A equipe da escola pelo app Escola (A2, G6) ─────────────────────────────────────────
+      // A gestão e a coordenação leem; só a gestão convida, reenvia e tira (o serviço confere). O
+      // convite manda o e-mail do Messaging depois de gravar (o prazo da escrita do espaço basta).
+      {
+        ...espaco,
+        id: 'institutions-space-school-people',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/people`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-resend',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/resend`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-invitation-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/invitations/:invitationId/revoke`,
       },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e

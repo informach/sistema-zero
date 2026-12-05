@@ -14,6 +14,7 @@ import { InstitutionSchoolService } from './application/institution-school.servi
 import { InstitutionSchoolAccessService } from './application/institution-school-access.service'
 import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
+import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import { SchoolLicenseSyncService } from './application/school-license-sync.service'
@@ -124,6 +125,7 @@ export function createApplication(env: Env): Application {
     lookup: new DrizzleInvitationLookupRepository(connection.db),
     gateway,
     communityUrl: env.COMMUNITY_URL ?? null,
+    escolaUrl: env.ESCOLA_URL ?? null,
     logger,
     licenses,
   })
@@ -170,6 +172,13 @@ export function createApplication(env: Env): Application {
     logger,
     licenses,
   })
+  // A2: a equipe da escola pelo app Escola (G6): a mesma porta do espaço e o serviço de pessoas.
+  const schoolPeople = new InstitutionSchoolPeopleService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+    people,
+  })
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),
     gateway,
@@ -202,6 +211,7 @@ export function createApplication(env: Env): Application {
     students,
     activities,
     schoolAccess,
+    schoolPeople,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,
