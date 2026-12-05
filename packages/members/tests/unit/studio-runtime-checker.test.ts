@@ -355,13 +355,15 @@ test('o documento 3D oficial também é idêntico após somente salvar novamente
 
 test('a impressão e a execução usam a mesma cópia mesmo se o chamador editar durante o preparo', async () => {
   const current = createEmptyProject('captured-program', 'Jogo')
-  current.files['script.js'] = 'console.log("ANTES")'
+  current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_ORIGINAL_20261205")'
   const preserved = { ...current, files: { ...current.files } }
-  const ctx = setup((body) => ok(String(body.document).includes('ANTES')))
+  const ctx = setup((body) =>
+    ok(String(body.document).includes('CACHE_SNAPSHOT_ORIGINAL_20261205')),
+  )
   const run = (value: unknown) =>
     ctx.checker.check({ requester: 'u1', kind: 'classic', project: value, objectives: [objective] })
   const pending = run(current)
-  current.files['script.js'] = 'console.log("DEPOIS")'
+  current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_EDITED_20261205")'
   expect((await pending).results[0]?.passed).toBe(true)
   expect((await run(current)).results[0]?.passed).toBe(false)
   expect((await run(preserved)).results[0]?.passed).toBe(true)

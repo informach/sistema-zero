@@ -1,4 +1,3 @@
-import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 /**
  * `@sistemazero/studio/server-check` (etapa 3 dos objetivos, 18/10/2026): o que o Members precisa
  * para pedir ao `studio-runtime` que RODE um projeto e confira os objetivos de execução. Seguro no
@@ -8,6 +7,7 @@ import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
  *   variáveis injetado no `script.js` (`instrumentCheckScript`).
  * - Pro: os arquivos de texto da árvore e os materiais binários, no formato do `/v1/build`.
  */
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { Project } from '#core'
 import { buildProAssetBundle } from '../core/proAssets'
 import { sanitizeProjectAssets } from '../core/project'
