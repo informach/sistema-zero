@@ -862,6 +862,11 @@ jobs:
         run: node packages/familia/tests/help-routing-browser.mjs
       - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Kids com escola no tablet (lote K, K1 a K7)
+        run: |
+          for prova in entrar inicio atividade recados mural sair atividades; do
+            node "packages/community-kids/tests/escola-${prova}-browser.mjs"
+          done
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Telas da gestão do app Escola (A2, G1 a G12)
