@@ -1,4 +1,4 @@
-// Operação restrita à regra `farol` de Moedas no caminho. Usa autoria/CAS/validação oficiais.
+// Manutenção restrita à regra `farol`: CAS/auditoria do rascunho e validação/publicação oficiais.
 // `inspect` guarda backup no caller; `apply` exige esse snapshot; `verify-project` é ensaio sem progresso.
 import { createHash } from 'node:crypto'
 
@@ -163,8 +163,6 @@ export async function run(input) {
       input.expected.draftRevision !== before.draft.revision
     )
       throw new Error('Destino mudou depois do backup; inspecione novamente')
-    if (before.draftDifferent)
-      throw new Error('Há autoria não publicada; recusar sobrescrever outra frente')
     const currentRule = goal(before.published.document).check.rule
     if (digest(currentRule) !== input.expected.ruleHash) throw new Error('Regra publicada mudou')
     if (input.rule?.type !== 'behavior' || digest(input.rule.steps) !== digest(currentRule.steps))
@@ -172,12 +170,94 @@ export async function run(input) {
         'A correção deve conservar os passos e trocar somente a conferência da imagem',
       )
     if (digest(currentRule) === digest(input.rule)) return { unchanged: true, courseId: course.id }
-    const expected = structuredClone(before.draft.document)
-    goal(expected).check.rule = input.rule
-    await call(`/lessons/${before.lesson.id}/draft`, 'PATCH', {
-      expectedRevision: before.draft.revision,
-      operationId: crypto.randomUUID(),
-      change: { type: 'structure', sections: expected.sections },
+    let baseDocument = before.draft.document
+    if (before.draftDifferent) {
+      // Recovery is confined to this operator's unpublished staging/adult attempt. Never infer ownership of arbitrary WIP.
+      if (
+        input.environmentId !== 'f634cff6-aafb-4804-8b69-172fad4e946e' ||
+        course.audience !== 'adult' ||
+        !input.repairOwnDraft
+      )
+        throw new Error('Há autoria não publicada; recusar sobrescrever outra frente')
+      const original = input.repairOwnDraft.originalDocument
+      if (
+        digest(publishedContent(original)) !== digest(publishedContent(before.published.document))
+      )
+        throw new Error('O backup de recuperação não é a versão publicada')
+      const stripped = structuredClone(original)
+      goal(stripped).check.rule = structuredClone(input.rule)
+      for (const section of stripped.sections)
+        for (const check of section.completion?.projectChecks ?? []) delete check.rule.checkpoints
+      if (digest(stripped) !== digest(before.draft.document))
+        throw new Error('A edição pendente não corresponde exatamente à tentativa desta operação')
+      baseDocument = original
+    }
+    const expected = structuredClone(baseDocument)
+    goal(expected).check.rule = structuredClone(input.rule)
+    if (outsideGoal(expected) !== before.outsideGoalHash)
+      throw new Error('A manutenção precisa preservar todo o conteúdo fora deste objetivo')
+    const permitted = {
+      type: 'behavior',
+      steps: currentRule.steps,
+      expect: {
+        target: { kind: 'value', path: 'farol.imageName' },
+        compare: 'contains',
+        value: '-aceso',
+      },
+      checkpoints: [
+        {
+          afterStep: 1,
+          expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: true },
+        },
+        {
+          afterStep: 2,
+          expect: {
+            target: { kind: 'value', path: 'farol.imageName' },
+            compare: 'contains',
+            value: 'farol-',
+          },
+        },
+        {
+          afterStep: 2,
+          expect: { target: { kind: 'value', path: 'farol.image.url' }, compare: 'truthy' },
+        },
+      ],
+    }
+    if (digest(input.rule) !== digest(permitted))
+      throw new Error('Regra fora do reparo qualificado')
+    // The deployed generic structure DTO removes checkpoints. Use an explicit maintenance transaction,
+    // never that lossy transport or a silent fallback. Same course -> lesson -> draft lock order and journal.
+    const editOperationId = crypto.randomUUID(),
+      nextRevision = crypto.randomUUID()
+    await sql.begin(async (tx) => {
+      await tx.unsafe("set local statement_timeout='10s'")
+      await tx.unsafe("set local lock_timeout='1s'")
+      const lockedCourse =
+        await tx`select id from members.courses where id=${course.id} and status='published' for update`
+      if (lockedCourse.length !== 1) throw new Error('Curso deixou de estar publicado')
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`lesson-block-order:${before.lesson.id}`},0))`
+      const rows =
+        await tx`select document,revision,published_revision from members.lesson_drafts where lesson_id=${before.lesson.id} for update`
+      if (
+        rows.length !== 1 ||
+        rows[0].revision !== before.draft.revision ||
+        rows[0].published_revision !== before.draft.publishedRevision ||
+        digest(rows[0].document) !== digest(before.draft.document)
+      )
+        throw new Error('A revisão mudou antes da edição; nenhuma mudança foi gravada')
+      const fingerprint = digest({
+        authorId: authority.actor.id,
+        expectedRevision: before.draft.revision,
+        input: {
+          maintenance: 'moedas-farol-20261205',
+          beforeHash: digest(before.draft.document),
+          afterHash: digest(expected),
+        },
+      })
+      const changed =
+        await tx`update members.lesson_drafts set document=${JSON.stringify(expected)}::jsonb,revision=${nextRevision}::uuid,previous_document=null,updated_by=${authority.actor.id}::uuid,updated_at=now() where lesson_id=${before.lesson.id} and revision=${before.draft.revision}::uuid returning revision`
+      if (changed.length !== 1) throw new Error('CAS não alterou uma única aula')
+      await tx`insert into members.lesson_draft_operations(lesson_id,operation_id,author_id,fingerprint,revision) values(${before.lesson.id},${editOperationId},${authority.actor.id},${fingerprint},${nextRevision})`
     })
     const updated = await call(`/lessons/${before.lesson.id}/draft`)
     if (digest(updated.document) !== digest(expected))
@@ -214,6 +294,7 @@ export async function run(input) {
       outsideGoalHash: after.outsideGoalHash,
       preservedEverythingOutsideGoal: true,
       draftRevision: after.draft.revision,
+      editOperationId,
       published: true,
     }
   } finally {
