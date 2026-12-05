@@ -11,8 +11,8 @@ reprovado. Os dados do aluno e seu projeto ficam fora do repositório e das prov
 
 A regra nova conserva id, rótulo, navegação até a chave e até o farol, tempo e os demais objetivos.
 Confere a imagem acesa de qualquer um dos quatro estilos oficiais. Faróis apagados, imagens
-estranhas e ausência de imagem continuam reprovando. O código usa a regra `script` que já existe
-no executor publicado. Não é necessário implantar editor, serviço, runtime ou migration.
+estranhas e ausência de imagem continuam reprovando. O código lê o nome da imagem no motor (`farol.imageName`), confere a chave e exige
+uma imagem presente. Usa a regra `behavior` que já existe no executor publicado. Não é necessário implantar editor, serviço, runtime ou migration.
 
 ## Qualificação e preservação
 

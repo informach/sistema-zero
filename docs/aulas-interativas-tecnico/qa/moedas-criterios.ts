@@ -35,23 +35,6 @@ const check = (
   rule: { type: 'behavior', steps, expect, ...(points.length ? { checkpoints: points } : {}) },
 })
 const ABERTO_2D = MOEDAS_ASSETS_2D.find((a) => a.name === 'bau-aberto')!.dataUrl.slice(-180)
-// A criança pode escolher qualquer estilo oficial; a versão apagada nunca satisfaz o objetivo.
-const FAROIS_ACESOS_2D = [
-  ...new Set(
-    [
-      'farol-listrado-aceso',
-      'farol-de-pedra-aceso',
-      'farol-de-madeira-aceso',
-      'farol-colorido-aceso',
-    ].map((name) => {
-      const asset = MOEDAS_ASSETS_2D.find((candidate) => candidate.name === name)
-      if (!asset) throw new Error(`Arte oficial do farol ausente: ${name}`)
-      return asset.dataUrl.slice(-180)
-    }),
-  ),
-]
-const FAROL_ACESO_CODE = `const url = jogo.farol?.image?.url;
-return typeof url === "string" && ${JSON.stringify(FAROIS_ACESOS_2D)}.some((suffix) => url.endsWith(suffix));`
 
 export function moedasChecks(d: MoedasDimensao, etapa: MoedasEtapa): SectionProjectCheck[] {
   const three = d === '3d'
@@ -210,15 +193,18 @@ export function moedasChecks(d: MoedasDimensao, etapa: MoedasEtapa): SectionProj
   )
   const farol = three
     ? null
-    : ({
-        id: 'farol',
-        label: 'O farol continua: com a chave, ele acende.',
-        rule: {
-          type: 'script',
-          steps: [approach('chave', 2500), approach('farol', 3500), { action: 'wait', ms: 300 }],
-          code: FAROL_ACESO_CODE,
-        },
-      } satisfies SectionProjectCheck)
+    : check(
+        'farol',
+        'O farol continua: com a chave, ele acende.',
+        [approach('chave', 2500), approach('farol', 3500), { action: 'wait', ms: 300 }],
+        // Estado semântico do motor, independente dos bytes/estilo do SVG escolhido.
+        value('farol.imageName', 'contains', '-aceso'),
+        [
+          { afterStep: 1, expect: value('temChave', 'equals', true) },
+          { afterStep: 2, expect: value('farol.imageName', 'contains', 'farol-') },
+          { afterStep: 2, expect: value('farol.image.url', 'truthy') },
+        ],
+      )
   const lista: (SectionProjectCheck | null)[] = []
   if (n >= 1) lista.push(zero)
   if (n >= 2) lista.push(contar, umaVez)
