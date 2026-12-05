@@ -1,0 +1,64 @@
+name: Livro — interações Edge Windows
+on:
+  push:
+    branches: [qa/livro-interacoes-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interactions:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      LESSON_LAYOUT_CHANNEL: msedge
+      BOOK_PERFORMANCE: '1'
+      BOOK_SAMPLES: '1'
+      BOOK_POLICY: candidate
+      BOOK_VIEWPORT: '1280'
+      BOOK_DPR: '1.5'
+      BOOK_IDLE_PROBE: '1'
+      BOOK_INTERACTIONS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Conferir fonte e instrumentar somente a cópia remota
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+          source='8f64ea6e841155f4d9b8e4576c91c82f5923920e'
+          subprocess.run(['git','fetch','--depth=1','origin',source],check=True)
+          base=Path('packages/member-shell/src/components/ebook')
+          for name in ['book-3d.tsx','ebook-book.impl.tsx']:
+            expected=subprocess.run(['git','show',source+':'+(base/name).as_posix()],capture_output=True,check=True).stdout.decode().replace('\r\n','\n')
+            assert (base/name).read_text(encoding='utf-8').replace('\r\n','\n')==expected
+          p=base/'use-pdf-pages.ts'
+          s=p.read_text(encoding='utf-8')
+          a='  const page = await pdf.getPage(num)'
+          assert s.count(a)==1
+          s=s.replace(a,'  const started=performance.now()\n'+a)
+          a='  return tex'
+          assert s.count(a)==1
+          s=s.replace(a,"  console.log('BOOK_TEXTURE:'+JSON.stringify({num,width:targetWidth,elapsedMs:Math.round(performance.now()-started)}))\n"+a)
+          p.write_text(s,encoding='utf-8')
+          p=base/'book-3d.tsx'
+          s=p.read_text(encoding='utf-8')
+          a='export function Book3D({ pdf, page, onFlip }: Book3DProps) {'
+          assert s.count(a)==1
+          s=s.replace(a,a+"\n  useFrame((state) => { globalThis.__bookFrames=(globalThis.__bookFrames ?? 0)+1; globalThis.__bookProbe={camera:state.camera.quaternion.toArray(),ambient:state.scene.getObjectByProperty('type','AmbientLight')?.intensity,directional:state.scene.getObjectByProperty('type','DirectionalLight')?.intensity,firstSheetY:state.scene.getObjectByProperty('type','SkinnedMesh')?.skeleton.bones[0].rotation.y} })")
+          p.write_text(s,encoding='utf-8')
+      - name: Leitura, arraste, luzes e retomada da virada
+        working-directory: packages/community-kids
+        run: bun run e2e:lesson-layout --grep 'Livro 3D:'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livro-interacoes-edge
+          include-hidden-files: true
+          path: packages/community-kids/.cache/lesson-layout-results/

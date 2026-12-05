@@ -134,6 +134,55 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
         'aria-pressed',
         'false',
       )
+      if (process.env.BOOK_INTERACTIONS) {
+        proof.phase = 'interaction-resume'
+        await page.getByRole('button', { name: 'Livro 3D', exact: true }).click()
+        const read = () =>
+          page.evaluate(
+            () =>
+              (
+                window as Window & {
+                  __bookProbe?: {
+                    camera: number[]
+                    ambient: number
+                    directional: number
+                    firstSheetY: number
+                  }
+                }
+              ).__bookProbe,
+          )
+        await expect.poll(async () => (await read())?.camera.length, { timeout: 10000 }).toBe(4)
+        const before = await read()
+        expect(before).toBeDefined()
+        const canvas = page.locator('canvas').first()
+        const box = await canvas.boundingBox()
+        expect(box).not.toBeNull()
+        if (!box || !before) throw new Error('Canvas/probe missing')
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2 + 25, { steps: 8 })
+        await page.mouse.up()
+        await expect
+          .poll(async () => JSON.stringify((await read())?.camera), { timeout: 10000 })
+          .not.toBe(JSON.stringify(before.camera))
+        const brightness = page.getByRole('slider', { name: 'Brilho da página' })
+        await brightness.focus()
+        await brightness.press('Home')
+        await brightness.press('ArrowRight')
+        await expect(brightness).toHaveValue('0.55')
+        await expect
+          .poll(async () => (await read())?.ambient, { timeout: 10000 })
+          .toBeCloseTo(2.75 * 0.55)
+        await expect
+          .poll(async () => (await read())?.directional, { timeout: 10000 })
+          .toBeCloseTo(0.5 * 0.55)
+        await page.getByRole('button', { name: 'Próxima página', exact: true }).click()
+        await expect
+          .poll(async () => (await read())?.firstSheetY, { timeout: 10000 })
+          .toBeLessThan(-1)
+        await page.screenshot({ path: info.outputPath('interactions.png'), timeout: 30000 })
+        proof.interactions = await read()
+      }
       const result = {
         sample,
         policy: process.env.BOOK_POLICY,
