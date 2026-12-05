@@ -13,7 +13,7 @@ import {
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type {
   MasteryContext,
-  MasteryOwner,
+  MasteryAccountActor as MasteryOwner,
   MasteryRepository,
   MasteryReviewRecord,
   MasterySubmissionProgressRecord,

@@ -1953,7 +1953,7 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
 
   /** Upsert por (user, block) — reenvio sobrescreve projeto/data/correção. */
   async upsert(
-    submission: StudioSubmissionRecord & { accountId: string },
+    submission: StudioSubmissionRecord & { accountId: string | null },
     options?: { revision?: string; galleryRequestId?: string },
   ): Promise<StudioSubmissionWriteResult> {
     const existing = this.submissions.find(
@@ -2606,7 +2606,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     { earnedToday: number; earnedDate: string | null; lifetime: number }
   >()
   /** Mirror da coluna `account_id` por perfil (chave `userId:audience` → conta). */
-  readonly accountIds = new Map<string, string>()
+  readonly accountIds = new Map<string, string | null>()
   /** Mês do último freeze grátis concedido (`freeze_granted_month`), por perfil. */
   readonly freezeMonths = new Map<string, string>()
   /** Resgates de missão (`<slug>:<periodKey>` por perfil) — idempotência do prêmio. */

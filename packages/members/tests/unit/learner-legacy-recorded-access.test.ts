@@ -21,7 +21,7 @@ function fixture() {
   let now = base
   const clock = () => new Date(now),
     owners: string[] = [],
-    factOwners: string[] = [],
+    factOwners: (string | null)[] = [],
     observed: boolean[] = [],
     course: Course = {
       id: randomUUID(),

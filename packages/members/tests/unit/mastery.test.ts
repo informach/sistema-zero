@@ -16,7 +16,7 @@ import type {
   MasteryAwardRecord,
   MasteryContext,
   MasteryEvidence,
-  MasteryOwner,
+  MasteryAccountActor as MasteryOwner,
   MasteryRepository,
   MasteryReviewRecord,
   MasterySubmissionRecord,

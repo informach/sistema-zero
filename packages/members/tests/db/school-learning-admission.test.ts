@@ -64,9 +64,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(anchor?.institutionOriginSha256).toBe(profile?.institutionOriginSha256)
       expect(journey?.accountId).toBeNull()
       expect(journey?.institutionOriginSha256).toBe(profile?.institutionOriginSha256)
-      expect(origins.map((row) => row.domain).sort()).toEqual(
-        ['learning', 'curriculum', 'gamification', 'creations', 'persona'].sort(),
-      )
+      expect(
+        origins
+          .map((row) => row.domain)
+          .sort()
+          .join(','),
+      ).toBe('creations,curriculum,gamification,learning,persona')
       expect(
         origins.every(
           (row) =>

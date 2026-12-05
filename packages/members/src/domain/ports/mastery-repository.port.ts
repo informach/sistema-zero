@@ -13,6 +13,8 @@ export interface MasteryOwner {
   accountId: string | null
   audience: 'kids' | 'adult'
 }
+/** Legacy account-authenticated entry point. Storage provenance remains nullable on records. */
+export type MasteryAccountActor = MasteryOwner & { accountId: string }
 export interface MasteryContext {
   policyVersion: number
   curriculum: CreatorJourneyCurriculum | null
