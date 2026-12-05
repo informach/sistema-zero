@@ -23,6 +23,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { createMeasurementQueue, createStepTimer } from '../../lib/activity-measurement'
 import type { TrainingRound } from '../../lib/training-round'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import {
@@ -121,6 +122,57 @@ function missingText(
  * separadas; a conferência e a conclusão são decididas no servidor. Biblioteca não mostra XP,
  * posto nem ranking: o reconhecimento é o projeto e o relato da criança.
  */
+/**
+ * Medição agregada do Jogo de Treino: tempo à vista em cada etapa e as rodadas que o jogo conta.
+ * Manda a cada 10 s, ao trocar de etapa, ao esconder a aba e ao sair (com `keepalive`); erro some
+ * calado. Nada aqui muda a tela nem decide conclusão.
+ */
+function useActivityMeasurement(api: ActivityPlayerApi, attemptId: string, stepId: string) {
+  const queueRef = useRef<ReturnType<typeof createMeasurementQueue> | null>(null)
+  useEffect(() => {
+    const queue = createMeasurementQueue((items, options) => api.measure(attemptId, items, options))
+    const timer = createStepTimer(() => Date.now())
+    queueRef.current = queue
+    const visible = () => typeof document === 'undefined' || document.visibilityState !== 'hidden'
+    const settle = () => {
+      const slice = timer.stop()
+      if (slice) queue.push(slice)
+    }
+    if (stepId && visible()) timer.start(stepId)
+    const onVisibility = () => {
+      if (visible()) {
+        if (stepId && timer.stepId === null) timer.start(stepId)
+        return
+      }
+      settle()
+      queue.flush(true)
+    }
+    const onPageHide = () => {
+      settle()
+      queue.flush(true)
+    }
+    const interval = setInterval(() => queue.flush(), 10_000)
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', onPageHide)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', onPageHide)
+      settle()
+      queue.flush(true)
+      if (queueRef.current === queue) queueRef.current = null
+    }
+  }, [api, attemptId, stepId])
+  return useCallback((roundStepId: string, round: TrainingRound) => {
+    queueRef.current?.push({
+      kind: 'round',
+      stepId: roundStepId,
+      correct: round.correct,
+      firstTry: round.firstTry,
+    })
+  }, [])
+}
+
 export function ActivityPlayer({
   initial,
   api,
@@ -150,6 +202,7 @@ export function ActivityPlayer({
   const [current, setCurrent] = useState(firstPending)
   const step = view.content.steps.find((item) => item.id === current)
   const progress = view.steps.find((item) => item.stepId === current)
+  const measureRound = useActivityMeasurement(api, attempt.id, current)
 
   const run = useCallback(async (work: () => Promise<ActivityPlayerView>, success?: string) => {
     setBusy(true)
@@ -228,7 +281,9 @@ export function ActivityPlayer({
   const playtestPending =
     workspace?.kind === 'playtest' &&
     view.missing.some((item) => item.kind === 'playtest' && item.stepId === step?.id)
-  const recordPlayFromGame = () => {
+  const recordPlayFromGame = (round: TrainingRound) => {
+    // Toda rodada nova conta na medição (também depois de concluir: "voltou para jogar?").
+    if (step?.workspace.kind === 'playtest') measureRound(step.id, round)
     if (!open || !playtestPending || busy || !step || !latest || latest.revision === 0) return
     const key = `${attempt.id}:${step.id}:${latest.revision}`
     if (playedByGame.current.has(key)) return

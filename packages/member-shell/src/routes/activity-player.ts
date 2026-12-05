@@ -4,6 +4,8 @@ import {
   ActivityAttemptCardSchema,
   ActivityCataloguePageSchema,
   ActivityCatalogueQuerySchema,
+  ActivityMeasurementsCommandSchema,
+  ActivityMeasurementsReceiptSchema,
   ActivityPlayerViewSchema,
   ATTEMPT_PROJECT_MAX_BYTES,
   AttemptProjectSourceSchema,
@@ -109,6 +111,7 @@ const ATTEMPT_ACTIONS = new Set([
   'verifications',
   'participation-records',
   'complete',
+  'measurements',
 ])
 const SaveBodySchema = z.strictObject({
   operationId: IdentityUuidSchema,
@@ -564,6 +567,23 @@ export function createActivityPlayerRoutes(deps: {
           action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
         )
         if (body instanceof Response) return body
+        if (action === 'measurements') {
+          // Medição agregada do Jogo de Treino: corpo pelo contrato do Core, recibo próprio.
+          const command = ActivityMeasurementsCommandSchema.safeParse(body)
+          if (!command.success) return failure('INVALID_BODY', 'Medição inválida.', 400)
+          return guarded(
+            request,
+            () =>
+              forward(
+                request,
+                `/members/activity-attempts/${attemptId}/measurements`,
+                'POST',
+                ActivityMeasurementsReceiptSchema,
+                command.data,
+              ),
+            'activity.measurements_failed',
+          )
+        }
         return guarded(
           request,
           () =>

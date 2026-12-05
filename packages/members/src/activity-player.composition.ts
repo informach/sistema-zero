@@ -12,6 +12,7 @@ import {
   type ActivityObjectiveEvaluator,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
@@ -29,6 +30,7 @@ import { DrizzleActivityDemoNoticeRepository } from './infrastructure/persistenc
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityDemoRepository } from './infrastructure/persistence/drizzle/activity-demos.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
+import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
@@ -159,6 +161,11 @@ export function createActivityPlayer(input: {
       },
       activityPlayer: {
         attempts,
+        measurements: new ActivityMeasurementService({
+          attempts,
+          repository: new DrizzleActivityMeasurementRepository(input.db),
+          clock: input.clock,
+        }),
         reader: input.reader,
         journeys,
         shared,

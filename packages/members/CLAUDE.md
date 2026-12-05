@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/members
 
+## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
+
+`ActivityMeasurementService` (`application/activity-attempts/activity-measurement.service.ts`,
+composto no `activity-player.composition.ts`), regra pura `domain/activity-measurements/
+measurements.ts` (`measurementCounters`) e `DrizzleActivityMeasurementRepository`.
+- **Gravar**: ação `measurements` da rota genérica `POST /members/activity-attempts/:id/:action`.
+  Passa pelo `ActivityAttemptService.get` (sessão de estudo, dona da tentativa, licença atual);
+  cada etapa precisa ser da revisão fixada; rodada só em etapa `playtest` (400). Soma por
+  (revisão, variante, etapa, dia de São Paulo, `after_completion` = tentativa concluída) com
+  upsert aditivo. NUNCA grava perfil, tentativa ou família.
+- **Ler**: `GET /members/admin/library-activities/:activityId/measurements` (equipe,
+  `activityLibraryActor(headers, 'read')`), últimos 90 dias, com o número da revisão.
+- **Banco**: migration gerada `0259_hot_thaddeus_ross` (só `activity_measurements`, PK, índice
+  `(activity_id, day)` e CHECKs). ⚠️ Nova: precisa do `db:migrate` no preDeploy. Sem dado pessoal:
+  a exclusão de conta não muda.
+- Testes: `tests/unit/activity-measurements.test.ts` e `tests/db/activity-measurements.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodado num Postgres 16 local em 05/12/2026).
+
 ## Ficha da atividade no catálogo (Etapa 3, 05/12/2026)
 
 Sem migration: a ficha mora no `content` jsonb da revisão (regra no Core, `activity-library/record.ts`).

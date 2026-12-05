@@ -1,4 +1,5 @@
 import {
+  type ActivityMeasurement,
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -148,6 +149,25 @@ export function createActivityPlayerApi(base: string) {
         expectedRevision,
         project,
         saveOperationId,
+      ),
+    /**
+     * Medição agregada do Jogo de Treino (sem perfil no servidor): sem resposta útil e sem erro na
+     * tela. `keepalive` deixa o último lote sair quando a página fecha.
+     */
+    measure: (
+      attemptId: string,
+      items: readonly ActivityMeasurement[],
+      options: Readonly<{ keepalive?: boolean }> = {},
+    ): Promise<boolean> =>
+      fetch(`${attempt(attemptId)}/measurements`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ items }),
+        cache: 'no-store',
+        ...(options.keepalive ? { keepalive: true } : {}),
+      }).then(
+        (response) => response.ok,
+        () => false,
       ),
     materialUrl: (attemptId: string, materialId: string) =>
       `${attempt(attemptId)}/materiais/${encodeURIComponent(materialId)}`,
