@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./abi": "./src/abi.ts",
+    "./supervision": "./src/kernelSupervision.ts",
     "./bindings": "./src/bindings.ts",
     "./session": "./src/session.ts",
     "./prediction": "./src/prediction.ts",

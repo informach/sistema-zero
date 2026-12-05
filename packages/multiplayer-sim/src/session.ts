@@ -19,6 +19,11 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { instantiateKernelArtifact } from './abi'
+import {
+  captureKernelSupervision,
+  type KernelSupervision,
+  runKernelInvocation,
+} from './kernelSupervision'
 
 export interface SimulationConfig {
   rules: unknown
@@ -94,10 +99,17 @@ export interface SimulationSession {
 class WasmSimulation implements SimulationSession {
   #instance: WebAssembly.Instance | undefined
   #memory: WebAssembly.Memory | undefined
+  #supervision: KernelSupervision | undefined
   #busy = false
   #state: PublicState
   #host: PlayerSlot
-  constructor(instance: WebAssembly.Instance, init: Uint8Array, host: PlayerSlot) {
+  constructor(
+    instance: WebAssembly.Instance,
+    init: Uint8Array,
+    host: PlayerSlot,
+    supervision?: KernelSupervision,
+  ) {
+    this.#supervision = supervision
     const memory = instance.exports.memory
     if (!(memory instanceof WebAssembly.Memory)) throw new SimulationError('PROTOCOL_MISMATCH')
     this.#memory = memory
@@ -148,6 +160,9 @@ class WasmSimulation implements SimulationSession {
     this.#memory = undefined
   }
   #call(name: string, input?: Uint8Array, args: readonly number[] = []): Uint8Array {
+    return runKernelInvocation(this.#supervision, name, () => this.#invoke(name, input, args))
+  }
+  #invoke(name: string, input?: Uint8Array, args: readonly number[] = []): Uint8Array {
     if (!this.#instance) throw new SimulationError('RULES_INVALID')
     if (this.#busy) throw new SimulationError('RUNTIME_BUDGET_EXCEEDED')
     this.#busy = true
@@ -233,13 +248,17 @@ class WasmSimulation implements SimulationSession {
   dispose(): void {
     if (!this.#instance) return
     try {
-      this.#number('sz_dispose')
+      runKernelInvocation(this.#supervision, 'sz_dispose', () => this.#number('sz_dispose'))
     } finally {
       this.#retire()
     }
   }
 }
-export async function createSimulation(config: SimulationConfig): Promise<SimulationSession> {
+export async function createSimulation(
+  config: SimulationConfig,
+  observer?: KernelSupervision,
+): Promise<SimulationSession> {
+  const supervision = captureKernelSupervision(observer)
   const rules = validateRules(config.rules)
   if (!rules.ok) throw new SimulationError(rules.diagnostics[0]?.code ?? 'RULES_INVALID')
   const canonical = canonicalRulesBytes(rules.value),
@@ -256,10 +275,11 @@ export async function createSimulation(config: SimulationConfig): Promise<Simula
   })
   if (!init.ok) throw new SimulationError('RULES_INVALID')
   if ((await hash(kernel)) !== init.value.kernelHash) throw new SimulationError('PROTOCOL_MISMATCH')
-  const instance = await instantiateKernelArtifact(kernel)
+  const instance = await instantiateKernelArtifact(kernel, supervision)
   return new WasmSimulation(
     instance,
     encode({ ...init.value, rulesHash: await hash(canonical) }),
     init.value.hostSlot,
+    supervision,
   )
 }

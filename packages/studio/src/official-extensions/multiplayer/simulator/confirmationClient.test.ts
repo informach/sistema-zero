@@ -3,6 +3,7 @@ import type { ConfirmedSnapshot, PlayerSlot } from '@sistemazero/core/multiplaye
 import race from '../../../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import { roomConfig, SCENARIOS } from './__tests__/scenarios'
 import { openLocalRoom } from './roomClient'
+import type { RoomKernelEvent } from './roomDeadlines'
 import type { RoomRequest, RoomResponse } from './roomProtocol'
 
 const realWorker = () =>
@@ -109,8 +110,10 @@ function interceptWorker(change: (response: RoomResponse) => RoomResponse) {
     postMessage: (request: RoomRequest) => native.postMessage(request),
     terminate: () => native.terminate(),
   }
-  native.onmessage = (event: MessageEvent<RoomResponse>) =>
-    port.onmessage?.call(native, { data: change(event.data) } as MessageEvent<RoomResponse>)
+  native.onmessage = (event: MessageEvent<RoomResponse | RoomKernelEvent>) => {
+    if ('type' in event.data) port.onmessage?.call(native, event)
+    else port.onmessage?.call(native, { data: change(event.data) } as MessageEvent<RoomResponse>)
+  }
   native.onerror = (event) => port.onerror?.call(native, event)
   return port as unknown as Worker
 }

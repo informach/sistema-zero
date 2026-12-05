@@ -44,8 +44,18 @@ Arquivos: `preview/bootstrap.ts`, `runtime/javascript/classicDocument.ts`, `comp
 
 - [x] Empacotar o bootstrap oficial, preparar a API síncrona antes de qualquer script autoral, capturar a porta nativa e manter os scripts clássicos/globais e CSP.
 - [x] Usar a própria fábrica do documento salvo e a fonte real do Worker para quatro participações, com cancelamento por execução; não construir uma segunda receita de projeto na bancada.
-- [ ] Qualificar a prévia real em Chromium, Firefox e WebKit: fonte sem alteração, teclado/toque, privado, recomeços, troca de projeto e ataques a protótipos. Corrigir cada defeito com prova que falhe antes.
-- [ ] Revisar a integração e registrar os aceites efetivamente cumpridos. MP-30 à MP-38 só encerram depois também dos módulos Python e das dependências reais de servidor/publicação.
+- [x] Qualificar a prévia real em Chromium, Firefox e WebKit: fonte sem alteração, teclado/toque, privado, recomeços, troca de projeto e ataques a protótipos. Corrigir cada defeito com prova que falhe antes.
+- [x] Revisar a integração e registrar os aceites efetivamente cumpridos. MP-30 à MP-38 só encerram depois também dos módulos Python e das dependências reais de servidor/publicação.
+
+### Lote de toque e recomeço
+
+- [x] Oferecer direcional e ações com os tokens Kids, alvos de 48 px, nome acessível e ativação por teclado, ponteiro e tecnologia assistiva. A criança encontra o direcional à esquerda e as ações à direita, como nos kits da plataforma; não depende só de cor.
+- [x] Entregar intenções pelo mesmo adaptador, sem simular teclado. Liberar ponteiros e teclas na pausa, perda de foco, troca do personagem e descarte; controles só aparecem para um personagem próprio habilitado.
+- [x] Provar toque confiável no navegador e ausência de movimento após soltar; conferir as ações no estado decidido pelo kernel. O adaptador conserva um pulso entre coletas, mas o canal contínuo admite substituição/perda conforme o contrato de rede. Não prometer que um gesto inteiro entre dois ticks da autoridade será executado. Ações discretas usam o canal confirmável.
+- [x] Recomeçar cem vezes pela mesma fábrica do projeto salvo, com novas execuções e quatro documentos; a sala deve revogar as execuções anteriores antes da limpeza manual, sem retirar as vagas e sem acumular instâncias.
+- [x] Rodar os três navegadores, regressões, tipos e geradores sobre fontes congeladas; registrar revisão e limites antes do aceite.
+
+Os três primeiros itens têm [aceite funcional próprio](../../qa/multiplayer/MP-34-toque-e-isolamento-20261204.md): seis casos nos três navegadores, tipos e 2.163 testes de regressão. Foram corrigidos o canal de ações dos botões e o palco implícito fora da tela, ambos com reprodutor negativo. O critério dos cem recomeços e o aceite integral do lote continuam abertos.
 
 ## Revisão do custo do motor
 
@@ -74,3 +84,7 @@ A [qualificação autoral](../../qa/multiplayer/MP-34-operacoes-autorais-2026120
 A [prova de troca de projeto](../../qa/multiplayer/MP-34-troca-projeto-20261204.md) acrescentou a revogação dos quatro documentos pelo ciclo de vida real da prévia: as APIs respondem antes da troca e recusam consulta depois dela; encerrar documento não fabrica saída da vaga, e o encerramento explícito da sala libera as instâncias. Os 18 casos canônicos dos três navegadores, tipos completos e Biome passaram. O complemento não encerra a caixa inteira de privacidade, recomeços e protótipos.
 
 A [prova de protótipos autorais](../../qa/multiplayer/MP-34-prototipos-autorais-20261204.md) acrescentou hooks ativos em seis métodos de coleções, controle positivo do detector e recusa de referência forjada sem ler seus traps. As quatro telas continuam funcionando, sem captura de vínculo privado, e o teclado real segue o kernel. Os 21 casos canônicos dos três navegadores, tipos completos e Biome passaram. A seção 3 permanece aberta para as demais famílias de privacidade, toque, recomeços e integração do produto.
+
+## Aceite local da prévia nativa em 05/12/2026
+
+O [lote final](../../qa/multiplayer/MP-32-supervisao-independente-20261205.md) passou 36 casos nos três navegadores, inclusive cem recomeços, tipos completos de Core/Sim/Client/Studio, 129 arquivos com 2.521 testes sem falha ou skip e quatro geradores oficiais. Fonte `ea8f24f50d0b3e6ccc139c7dc9d21158cc7782de`, execução `47473052390`; 37 blobs comparados. A revisão corrigiu a fronteira do relógio: 100 ms por chamada ABI, conforme o contrato, e guardas distintas para o controlador e transporte. A exceção necessária à restrição inicial de Core é o subpath puro de limites; a otimização do codificador é uma mudança independente, medida e com replay idêntico. O observador opcional fica na biblioteca do kernel e é fornecido apenas pelo executor, fora do documento. Não houve mudança de Rust, física, limite de dados, direito, servidor ou catálogo. O motor individual mantém os bytes históricos. Esse aceite de componentes locais não encerra nenhuma MP inteira nem equivale a publicação no produto conectado.

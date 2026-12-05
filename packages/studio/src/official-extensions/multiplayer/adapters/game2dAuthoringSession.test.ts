@@ -18,7 +18,11 @@ import {
   prepareGame2dAuthoringSession,
 } from './game2dAuthoringSession'
 
-async function setup(additionalSource = '', observeEngine = true) {
+async function setup(
+  additionalSource = '',
+  observeEngine = true,
+  onControlsActive?: (active: boolean) => void,
+) {
   const kernel = await readQualifiedKernel()
   const compiled = await compileFamilyRules('cooperative', kernel.hash, 'game-2d', additionalSource)
   const context: BridgeContext = {
@@ -80,6 +84,7 @@ async function setup(additionalSource = '', observeEngine = true) {
     signal: controller.signal,
     onError: (error) => errors.push(error),
     engine: {
+      onControlsActive,
       api: observeEngine ? observation.api : window.api,
       events: window.events,
       context: () => window.context,
@@ -113,6 +118,7 @@ async function setup(additionalSource = '', observeEngine = true) {
     window,
     observation,
     inputs,
+    commands,
     owner,
     options,
     host,
@@ -154,6 +160,42 @@ async function setup(additionalSource = '', observeEngine = true) {
     },
   }
 }
+
+test('control surface follows only a live own-player selection, pause and disposal', async () => {
+  const active: boolean[] = []
+  const data = await setup('', true, (value) => active.push(value))
+  try {
+    data.owner.start()
+    expect(active).toEqual([])
+    data.owner.api.bindPlayer(data.sprite, 1)
+    data.controlPlayer(data.sprite)
+    expect(active).toEqual([true])
+    data.owner.stop()
+    data.owner.resume()
+    data.owner.dispose()
+    expect(active).toEqual([true, false, true, false])
+  } finally {
+    await data.close()
+  }
+})
+
+test('native action buttons use the confirmable action channel rather than being dropped as movement', async () => {
+  const data = await setup()
+  try {
+    data.owner.api.bindPlayer(data.sprite, 1)
+    data.controlPlayer(data.sprite)
+    data.owner.start()
+    data.window.key(' ', 'keydown')
+    data.window.key(' ', 'keyup')
+    data.owner.flushInput(data.simulation.state.tick + 1)
+    // Real port barrier: the explicit second request follows the native button's request.
+    expect(await data.owner.api.requestAction('fire', [])).toBe(true)
+    expect(data.commands.map((command) => command.action)).toEqual(['fire', 'fire'])
+    expect(data.inputs.every((input) => input.action === 'move')).toBe(true)
+  } finally {
+    await data.close()
+  }
+})
 
 test('sprite real substitui apenas sua réplica e a entrada só move o que o kernel confirmou', async () => {
   const data = await setup()
