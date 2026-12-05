@@ -100,7 +100,9 @@ const renders3d =
 
 // Isolated processes avoid cross-world renderer contention. More than two
 // changed valid verdicts in qualification, so keep the four-core budget bounded.
-const isolated3d = renders3d && mode === 'classic' && options.screenshots !== true
+// The Worker selects the four-core sandbox by navigation steps, not by renderer.
+// Key-only 3D worlds still use the smaller sandbox and retain sequential execution.
+const isolated3d = has3dNavigation && mode === 'classic' && options.screenshots !== true
 const concurrency = isolated3d ? 2 : renders3d ? 1 : CONCURRENCY
 const browsers = []
 const observations = []

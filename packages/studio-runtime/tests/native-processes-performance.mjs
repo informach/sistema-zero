@@ -15,11 +15,6 @@ const image = process.env.STUDIO_PERFORMANCE_IMAGE
 assert(/^sha256:[a-f0-9]{64}$/.test(image ?? ''))
 const uid = process.getuid(),
   gid = process.getgid()
-const source = await readFile(
-  resolve(root, 'packages/studio-runtime/runtime/check-objectives.mjs'),
-  'utf8',
-)
-const hash = createHash('sha256').update(source).digest('hex')
 async function command(args) {
   const child = Bun.spawn(args, { cwd: root, stdout: 'pipe', stderr: 'pipe' })
   const [exit, stdout, stderr] = await Promise.all([
@@ -36,12 +31,17 @@ const embedded = await command([
   '--network',
   'none',
   '--entrypoint',
-  'sha256sum',
+  'cat',
   image,
   '/opt/sz-runtime/check-objectives.mjs',
 ])
 assert.equal(embedded.exit, 0)
-assert.equal(embedded.stdout.trim().split(/\s+/)[0], hash, 'Baseline must be the published script')
+const source = embedded.stdout
+const hash = createHash('sha256').update(source).digest('hex')
+// Read the immutable image, never the working-tree candidate. Verify the expected
+// sequential policy before producing any diagnostic variant.
+assert(source.includes('const concurrency = renders3d ? 1 : CONCURRENCY'))
+assert(source.includes('let browser\n'))
 const prepared = await command([
   'bun',
   'docs/aulas-interativas-tecnico/qa/jardim-browser.ts',
@@ -175,6 +175,9 @@ for (let sample = 0; sample < count; sample++) {
       observations.length === 5 && observations.every((item) => !item.error && !item.errors?.length)
     const matchesGolden =
       run.exit === 0 &&
+      Number.isSafeInteger(memoryPeakBytes) &&
+      memoryPeakBytes > 0 &&
+      memoryPeakBytes <= 3 * 1024 ** 3 &&
       verdicts.length === 5 &&
       noGenericErrors &&
       verdicts.every((v) => v.passed === expected(v.id))

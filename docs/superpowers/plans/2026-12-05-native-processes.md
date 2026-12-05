@@ -93,10 +93,17 @@ Four actual host CPUs were recorded. Correct-program timings: baseline 44.670/44
 shared2 31.278/31.539 ms; isolated2 29.685/29.598 ms. Isolated peak memory across cases was
 at most 547,962,880 bytes under a 3-GiB limit. This is exploratory evidence, not release acceptance.
 
-Production candidate: two owned Chromium processes only for classic 3D without captures; fresh
+Production candidate: two owned Chromium processes only for classic 3D with navigation steps
+and without captures. The Worker selects the four-core sandbox by those steps. Key-only 3D
+uses the smaller sandbox and retains sequential execution; renderer detection alone cannot
+opt it into two processes. Fresh
 context per goal, original-index results, original clocks/steps/density/security. Other modes keep
 one process and their previous context concurrency. Launches are serial so a later failure closes
 all completed launches; contexts close per goal and every owned browser closes in finally.
 The existing overall deadline and sandbox destruction remain authoritative on timeout. No memory
 or progress is shared between worlds. Qualification now compares with published c2daf84abf (DPR .15),
 not the pre-rasterization baseline, and rejects generic errors even on negative cases.
+
+Review remediation: the reusable diagnostic reads its baseline script from the immutable
+published image, rather than from the now-modified working tree, and requires a positive
+bounded memory measurement. The fresh release qualification must include the navigation gate.
