@@ -5,7 +5,8 @@
 `POST /members/school/curriculum-refs` `{lessonIds}` (até 60 uuids): as referências da BNCC das aulas
 (`LessonCurriculumRefsService.listForSchool`, `repository.listMany`), para o G12 do app Escola. Só a
 sessão do app Escola com vínculo de equipe com uma escola (`resolveCourseSession`: `app === 'escola'`,
-`schoolStaff`, conta adulta, sem contexto Kids); senão 403. Rota em
+`schoolStaff`, conta adulta, sem contexto Kids); senão 403. A sessão de suporte (`x-auth-impersonator-id`
+ou `x-auth-impersonation-mode`) também recebe 403 (revisão da A2). Rota em
 `interfaces/http/routes/lesson-curriculum-refs.routes.ts` (`schoolCurriculumRefsRoutes`); na borda,
 `members-school-curriculum-refs` (`institutions-routes.ts`), e o Kids não alcança `/members/school/*`.
 Teste: `tests/integration/school-curriculum-refs.test.ts`.

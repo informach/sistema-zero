@@ -2,16 +2,25 @@
 
 ## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
 
-- **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção): o convite da equipe de
-  uma escola leva a `<ESCOLA_URL>/convite/instituicao?token=` (G1 do app Escola). Sem ela, o link
-  segue na `COMMUNITY_URL`, como antes (`InstitutionPeopleService.inviteBase`). A consulta pública
-  devolve `expiresAt` (opcional no core).
+- **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção; vazia ou só com espaços
+  vale como ausente): o convite da equipe de uma escola leva a `<ESCOLA_URL>/convite/instituicao?token=`
+  (G1 do app Escola). Sem ela, o link segue na `COMMUNITY_URL`, como antes
+  (`InstitutionPeopleService.inviteBase`). A consulta pública devolve `expiresAt` (opcional no core).
+  - No Railway, o nome NÃO está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do serviço `escola` (`.railway/staging-gates.mjs`, `variables.institutions`), só com
+    `ESCOLA_SERVICE_ID`. Criar no painel na ativação do `escola`, antes da variável de repositório
+    (ordem em `docs/implantacao/escola/README.md`, A1).
 - **A equipe pelo app (G6).** `InstitutionSchoolPeopleService` + `school-people.routes.ts`, no espaço
   da escola: `GET …/school/people` (gestão e coordenação) e `POST …/school/invitations`,
   `…/:invitationId/resend` e `/revoke` (só a gestão, `SchoolAccess.manage`: o papel conferido no Auth
   na hora). Depois da porta, o `InstitutionPeopleService` de sempre (limite de professores, 14 dias,
   e-mail). Ninguém tira a si mesmo (`SCHOOL_PEOPLE_SELF_REMOVAL`). Teste:
   `tests/integration/school-people-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`, A2.
+  - Revisão: as escritas vão com `actingAs` (`TenantActingMember`, a gestão de quem age). A fábrica do
+    espaço (`tenantRepositoryFactory(db)(id, actingAs)`) confere em CADA transação, antes do trabalho,
+    o convite aceito de gestão (`StaffActorLeftError`, 403). Quem é tirado da gestão entre a porta e a
+    escrita não grava nada. O Admin (equipe do Sistema Zero) segue sem `actingAs`. Prova no Postgres:
+    `tests/db/isolation.test.ts` ("agindo pela gestão").
 
 ## As turmas no bloco da escola do Admin (05/12/2026, lote G)
 

@@ -1852,7 +1852,7 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
 - **Antes da ativação.** O código pode chegar ao staging sem o serviço e sem a variável. O
   `escola` fica fora da IaC e da onda, e o deploy do staging segue verde.
 - **Ativar o app no staging (quem coordena o deploy), nesta ordem.** Fazer tudo de uma vez: entre
-  o passo 1 e o passo 7, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
+  o passo 1 e o passo 8, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
   1. Criar o serviço `escola` no painel do staging, a partir do repositório, na branch `staging`,
      sem diretório raiz, na região `us-west2` com 1 réplica.
   2. Desligar o autodeploy nativo do serviço logo em seguida. A guarda do CI exige `enabled=false`.
@@ -1863,23 +1863,34 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
      Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
      `/api/healthz` e até 3 reinícios.
   5. Gerar o domínio público, na porta 3018.
-  6. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
-     plano não pode ter mudança do `escola`. O CI recusa criar o serviço e o `check-plan` recusa
-     build, deploy e origem do `escola` no apply, como nos outros apps do member-shell. O que
-     sobrar se acerta no painel até o plano ficar sem o `escola`.
-  7. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
-  8. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
-- **O que o CI faz depois do passo 7.**
+  6. Revisão da A2: criar a variável `ESCOLA_URL` no serviço `institutions` do staging, com esse
+     domínio (`https://…`, sem barra no fim). É o link do e-mail do convite da equipe
+     (`<ESCOLA_URL>/convite/instituicao`). Ela entra na IaC junto com o `escola`, pelo portão
+     (`.railway/staging-gates.mjs`); criada antes da variável de repositório, o plano a mostra como
+     exclusão e a onda para até o passo 8.
+  7. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
+     plano não pode ter mudança do `escola` nem do `institutions`. O CI recusa criar o serviço e o
+     `check-plan` recusa build, deploy e origem do `escola` no apply, como nos outros apps do
+     member-shell. O que sobrar se acerta no painel até o plano ficar sem os dois.
+  8. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  9. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
+- **O que o CI faz depois do passo 8.**
   - A guarda lê o autodeploy nativo do `escola` (antes da configuração e antes da onda).
-  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`. O
-    gate geral aceitaria atualizar build e deploy dele, mas o `check-plan` recusa: o plano precisa
-    chegar sem mudança do `escola` (passo 6). Mudança futura no `escola.json` pede a mesma onda
-    operacional dos outros apps do member-shell.
+  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`, e o
+    `variables.ts` declara a `ESCOLA_URL` no `institutions`. O gate geral aceitaria atualizar build e
+    deploy do `escola`, mas o `check-plan` recusa: o plano precisa chegar sem mudança do `escola`
+    (passo 7). Mudança futura no `escola.json` pede a mesma onda operacional dos outros apps do
+    member-shell.
   - A onda publica o `escola` quando mudam o pacote ou as bibliotecas que ele compila.
 - **Se a ordem sair errada, o CI para e diz o passo.**
   - Serviço criado e variável vazia: "O serviço escola existe no staging, mas
     RAILWAY_ESCOLA_SERVICE_ID está vazia".
+  - `ESCOLA_URL` criada no institutions e variável vazia: "A variável ESCOLA_URL existe no
+    institutions do staging, mas RAILWAY_ESCOLA_SERVICE_ID está vazia".
   - Variável preenchida e serviço ausente: "o serviço escola não existe no staging".
+  - Variável preenchida e `ESCOLA_URL` esquecida: o plano não muda (na CLI 5.62.1, o `preserve()`
+    de um nome que o painel não tem é pulado) e o convite segue na `COMMUNITY_URL`. Criar a
+    variável no institutions resolve, sem mudar o repositório.
   - Variável com valor que não é id: o CI recusa antes da CLI e a guarda falha com
     `escola-invalido`.
 - **Provas locais** (um arquivo por vez):
@@ -1953,8 +1964,9 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
   3. encerra a sessão de passagem no Auth;
   4. entra no Escola com a mesma senha e grava os cookies `sz_escola_*`.
   - O serviço das escolas manda o link do convite da equipe para `<ESCOLA_URL>/convite/instituicao`
-    (env nova). Sem ela, o link continua na `COMMUNITY_URL`, como antes. A consulta pública ganhou
-    `expiresAt`.
+    (env nova, criada na ativação do `escola`, A1). Sem ela, o link continua na `COMMUNITY_URL`, como
+    antes. A consulta pública ganhou `expiresAt`.
+  - Para criar a conta, o BFF confere antes o convite (vale e é deste e-mail) pela consulta pública.
 - **G2, G3 e G4 na Visão da unidade** (`/unidade`). Em implantação (escola "preparando"), os
   primeiros passos, como diz a nota do canvas. Em uso sem nenhum aluno nas turmas, a unidade só com
   professores. Com alunos, a visão da unidade.
@@ -1989,12 +2001,14 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
 - **G10 Bilhetes e crachás** (`/alunos/impressos`). A turma (ou os alunos escolhidos no G9) e o que
   imprimir. `POST /api/escola/impressos` emite pelo serviço das escolas e monta o PDF no mesmo
   pedido:
-  - 4 bilhetes por folha A4 e 8 crachás por folha, com QR (`@cantoo/pdf-lib` e `qrcode`, os mesmos
-    do certificado do member-shell; texto vetorial com as fontes de série);
+  - 4 bilhetes por folha A4 e 8 crachás por folha (`@cantoo/pdf-lib` e `qrcode`, os mesmos do
+    certificado do member-shell; texto vetorial com as fontes de série). O QR do crachá é o do Auth;
   - os códigos só existem nessa resposta e no PDF. Nada é gravado no app; o resumo (contagens) volta
     no cabeçalho `x-escola-impressos`;
-  - o QR do bilhete leva a `<FAMILIA_URL>/bilhete#codigo=…`: o código vai depois de `#` e não chega
-    ao servidor do Família. O QR do crachá é o do Auth;
+  - bilhetes e crachás são emitidos juntos, com um prazo só, e o PDF fica pronto antes da resposta;
+  - o bilhete sai sem QR e diz o caminho que existe no Família: o app, Conta, "Tenho um código". O QR
+    `<FAMILIA_URL>/bilhete#codigo=…` (o código depois de `#`, que não chega ao servidor) fica no código
+    para o lote F e só aparece com a `FAMILIA_URL`, que ainda não está declarada;
   - os crachás que falham não apagam os bilhetes já emitidos no mesmo pedido.
 - **G11 Tablets da escola** (`/tablets`). A situação de cada tablet em texto (pronto, sem uso há N
   dias, precisa preparar de novo, desligado em), a última entrada, o código de 10 minutos para
@@ -2002,9 +2016,11 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
 - **G12 Relatórios** (`/relatorios`). A turma e o período (no endereço), as abas BNCC Computação, Uso
   por turma e Habilidades praticadas, e a planilha (CSV) e o PDF para baixar
   (`GET /api/escola/relatorios`).
-  - O servidor lê as atividades da turma no período (até 30), o resultado de cada uma e as referências
-    da BNCC das aulas da Jornada no Members (`POST /members/school/curriculum-refs`, rota nova, só a
-    sessão do app Escola com vínculo de equipe).
+  - O servidor lê as atividades da turma no período (as 30 mais recentes, com aviso quando há mais),
+    o resultado de cada uma e as referências da BNCC das aulas da Jornada no Members
+    (`POST /members/school/curriculum-refs`, rota nova, só a sessão do app Escola com vínculo de
+    equipe, sem a sessão de suporte).
+  - A planilha e o PDF baixam com `fetch`: a recusa aparece na página.
   - "Com registro" é quem fez algo na atividade da escola, também "Feita antes" (quando a família
     deixou, E6). Mostra prática, não nota.
 - **BFF e leituras.**
@@ -2016,10 +2032,12 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
     erro dela, nunca um número inventado.
 - **Borda.** As rotas novas em `institutions-routes.ts`: as quatro da equipe e
   `members-school-curriculum-refs`. O Kids não alcança `/members/school/*`.
-- **Variáveis novas** (criar no painel do staging antes do push):
-  - `ESCOLA_URL` no `institutions` (o domínio do serviço `escola`);
-  - `FAMILIA_URL` no `escola` (o domínio do `community`). Sem ela, o bilhete sai sem QR e diz o
-    caminho em texto.
+- **Antes do push** (revisão): nenhuma variável precisa ser criada antes do push. O push da A2 pode
+  chegar ao staging com o painel como está hoje.
+  - `ESCOLA_URL` no `institutions` (o domínio do serviço `escola`) faz parte da ordem de ativação
+    (A1, passo 6). Ela não está na lista do `institutions` em `.railway/variables.ts`: entra com o
+    portão do `escola` (`.railway/staging-gates.mjs`), só com `RAILWAY_ESCOLA_SERVICE_ID`.
+  - `FAMILIA_URL` no `escola` não está declarada: entra com o `/bilhete` do Família (lote F).
 - **Provas locais** (um arquivo por vez; o resto roda no CI):
   - institutions: `tests/integration/school-people-routes.test.ts` (4),
     `institution-people.service` (31), `people-routes` (8) e `env` (12);
@@ -2055,12 +2073,61 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
     E3 (ainda sem tarefas e resultados).
   - **G8.** Os irmãos e a "família que já usa" não aparecem (limites do E3 e do E5). Corrigir uma
     linha na tela não existe: corrige na planilha e manda de novo. Só CSV.
-  - **G10.** A prévia é um desenho com dados de exemplo; os códigos só existem no PDF. O F1 precisa
-    ler o código depois de `#` no `/bilhete`. As fontes de série do PDF trocam a letra que não
-    escrevem pela letra sem acento ou `?`. A marca é texto, sem o desenho do logo.
+  - **G10.** A prévia é um desenho com dados de exemplo; os códigos só existem no PDF. As fontes de
+    série do PDF trocam a letra que não escrevem pela letra sem acento ou `?`. A marca é texto, sem
+    o desenho do logo.
+  - **G10, o bilhete até o lote F.** O bilhete sai sem QR e sem endereço, com o caminho da Conta no
+    app. O lote F precisa: criar o `/bilhete` no Família e ler o código depois de `#`; pôr a
+    `FAMILIA_URL` na lista do `escola` em `.railway/variables.ts` (o domínio do `community`), criando
+    a variável no painel antes do push que a declara; e conferir a prévia e o PDF com o QR.
+  - **G10, o prazo.** Uma emissão que passa do prazo pode ter trocado os códigos sem que o PDF os
+    receba. A tela diz para imprimir de novo; os códigos dessa tentativa se perdem.
   - **G12.** "Habilidades praticadas" ainda não tem dado. Não há o filtro de atividades (entram todas
-    da turma no período). Até 30 atividades e duas páginas de resultado por atividade. A BNCC vem só
-    das aulas da Jornada. As contas são lidas na hora, não ficam gravadas.
+    da turma no período). As 30 atividades mais recentes do período (lidas em até 5 páginas de 100 por
+    situação) e duas páginas de resultado por atividade. A BNCC vem só das aulas da Jornada. As contas
+    são lidas na hora, não ficam gravadas.
   - **Coordenação.** Lê a lista da equipe pelo serviço (para escolher quem dá aula no G7), mas não
     vê o menu Equipe nem o contrato.
   - O `next build`, o `typecheck` e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código da A2):
+  1. A `ESCOLA_URL` do `institutions` entra na IaC com o portão do `escola`. O `staging-gates.mjs`
+     ganhou as variáveis com portão, e o `variables.ts` só a declara com `ESCOLA_SERVICE_ID`. Criada
+     no painel antes da variável de repositório, o `railway-config.mjs` para e diz o passo. No
+     `institutions`, a `ESCOLA_URL` vazia vale como ausente. A `FAMILIA_URL` saiu da lista do
+     `escola`. Testes: `scripts/ci/railway-config.test.ts` e `packages/institutions/tests/unit/env.test.ts`.
+  2. O bilhete sai sem QR e sem o endereço do `/bilhete`, que o Família ainda não tem. Ele diz para
+     abrir o app Sistema Zero Família, entrar em Conta e tocar em "Tenho um código". A prévia segue
+     o PDF (`lib/ticket-copy.ts`). O QR fica no código, atrás da `FAMILIA_URL`. Testes:
+     `impressos-pdf.test.ts` e `gestao-telas-3.test.tsx`.
+  3. Criar a conta no aceite confere antes o convite (`lookupInvitation`): só `valid`, e o e-mail
+     digitado precisa dar a mesma dica mascarada do convite. Cada recusa tem a sua frase. Teste:
+     `escola-bff.test.ts`.
+  4. O relatório segue o cursor das atividades (até 5 páginas de 100 por situação), fica com as 30
+     mais recentes do período e avisa "Mostrando as 30 atividades mais recentes do período." na
+     tela, na planilha e no PDF. Teste: `relatorio-server.test.ts` e `gestao-telas-3.test.tsx`.
+  5. A impressão confere tudo antes de emitir. Bilhetes e crachás são emitidos juntos, com um prazo
+     de 40 s dentro do `maxDuration` de 60 s. O PDF fica pronto antes da resposta. A falha depois de
+     emitir vira `PRINT_FAILED`, e a emissão fora do prazo vira `PRINT_TIMEOUT`. As duas mandam
+     imprimir de novo. Teste: `impressos-pdf.test.ts`, com dublês do prazo e do PDF.
+  6. As escritas da equipe pelo app (convidar, reenviar, tirar) vão com `actingAs`. Cada transação
+     do serviço de pessoas confere de novo o convite aceito de gestão (`StaffActorLeftError`, 403).
+     Quem sai da gestão no meio não grava nada. Testes: `school-people-routes.test.ts` e, no Postgres
+     do CI, `tests/db/isolation.test.ts`.
+  7. O relatório para baixar devolve 401, 403 e 404 com a frase de cada um, e não mais 502. A tela
+     baixa com `fetch` e mostra a recusa na página. Testes: `relatorio-rota.test.ts`,
+     `gestao-telas-3.test.tsx` e a prova de navegador `relatorios-browser.mjs` (CI).
+  8. As leituras conferem a forma do corpo. A escola sem `school` (e cada lista sem o array) é
+     `{ok:false}`, e a página mostra o cartão de erro. Teste: `escola-leituras.test.ts`.
+  9. `POST /members/school/curriculum-refs` recusa a sessão de suporte (`x-auth-impersonator-id` ou
+     o modo de impersonação). Teste: `packages/members/tests/integration/school-curriculum-refs.test.ts`.
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `railway-config.test.ts` (52), `staging-native-autodeploy-guard.test.ts` (17) e
+    `kids-journey-railway.test.ts` (47);
+  - institutions: `env` (13), `school-people-routes` (5), `institution-people.service` (31) e
+    `people-routes` (8). `tests/db/isolation.test.ts` pula aqui sem banco: o caso novo só qualifica
+    o SQL no CI;
+  - members: `school-curriculum-refs` (4);
+  - escola: `impressos-pdf` (12), `escola-bff` (10), `relatorio-server` (6), `relatorio-rota` (2),
+    `gestao-telas-3` (10), `escola-leituras` (3) e `gestao-rules` (9);
+  - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build`, as provas de
+    navegador e as suítes inteiras ficam com o CI.

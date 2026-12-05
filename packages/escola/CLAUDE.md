@@ -35,12 +35,31 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
     `server/report-pdf.ts`) e `api/escola/anos/[id]/planilha` (G7, `server/raw-gateway.ts`).
 - **G1, o aceite.** Quem aceita não tem vínculo, e o Auth só abre a sessão do Escola com vínculo:
   o BFF entra sem app (sessão de passagem que nunca vira cookie), aceita com esse Bearer, encerra a
-  passagem e só então entra no Escola com a mesma senha. Não mude a ordem.
+  passagem e só então entra no Escola com a mesma senha. Não mude a ordem. Para criar a conta, o BFF
+  confere antes, pela consulta pública, que o convite vale e que o e-mail digitado é o dele (a dica
+  mascarada, pela régua `maskInvitationEmail` do core): conta nenhuma nasce para convite que não vale.
 - **G10, os códigos.** Os códigos do bilhete e do crachá aparecem só na resposta da emissão e no PDF
   montado no mesmo pedido. Nunca grave, logue ou devolva um código em JSON; o resumo do cabeçalho
-  `x-escola-impressos` só tem contagens. O QR do bilhete leva o código depois de `#`.
-- **Variáveis.** `FAMILIA_URL` (o QR e o endereço impresso do bilhete; sem ela, sem QR). No serviço
-  das escolas, `ESCOLA_URL` (o link do convite).
+  `x-escola-impressos` só tem contagens.
+  - Tudo o que recusa vem antes de emitir. Bilhetes e crachás são emitidos juntos, com um prazo só
+    (`PRINT_ISSUE_BUDGET_MS`, 40 s, dentro do `maxDuration = 60` da rota). O PDF fica pronto inteiro
+    antes da resposta.
+  - Depois de emitir, a falha vira `PRINT_FAILED` (500) e a emissão que passou do prazo, sem nada
+    para imprimir, vira `PRINT_TIMEOUT` (504). As duas dizem que os códigos foram (ou podem ter sido)
+    trocados e que é preciso imprimir de novo.
+  - O bilhete sai sem QR e diz o caminho da Conta no app ("Tenho um código"), com a mesma frase no
+    PDF e na prévia (`lib/ticket-copy.ts`). O QR (`<FAMILIA_URL>/bilhete#codigo=…`, o código depois
+    de `#`) só aparece com a `FAMILIA_URL` explícita, que o lote F declara com o `/bilhete`.
+- **G12, baixar.** Os botões da planilha e do PDF baixam com `fetch` (`relatorios-actions.tsx`): a
+  recusa (401, 403, 404, com a frase da rota) aparece na página. A leitura segue o cursor das
+  atividades até `REPORT_ACTIVITY_PAGES` por situação e fica com as 30 mais recentes do período; se
+  houver mais, `reportNotice` avisa na tela, na planilha e no PDF.
+- **Leituras.** `server/school-reads.ts` confere a forma do corpo de cada leitura (a escola com
+  `school.institution`, cada lista com o array). Corpo torto é `{ok:false, status: 502}`, e a página
+  mostra o cartão de erro daquela parte.
+- **Variáveis.** `FAMILIA_URL` (o QR e o endereço impresso do bilhete) ainda NÃO está declarada no
+  Railway: entra com o `/bilhete` do lote F. No serviço das escolas, `ESCOLA_URL` (o link do convite),
+  que entra na IaC com o portão do `escola` (`.railway/staging-gates.mjs`).
 - **CSS.** As peças das telas (`escola-cols`, `escola-g2/3/4`, `escola-chip[data-tone]`,
   `escola-line`, `escola-table`, `escola-tip`, `escola-step`, `escola-pill`, `escola-tab`,
   `escola-btn[data-tone="brand"]`, `escola-btn2` etc.) ficam em `@layer components` no
@@ -133,7 +152,9 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   (`escola`), `.railway/staging-sources.ts` (origem literal, como o Institutions) e
   `scripts/ci/railway-config.mjs` (o gate aceita atualizar build/deploy, nunca criar o serviço).
 - Portão da IaC: `.railway/staging-gates.mjs`. O `railway.ts` só declara o `escola` com o id em
-  `ESCOLA_SERVICE_ID`; sem ele o serviço fica fora da IaC e o plano não pede criação.
+  `ESCOLA_SERVICE_ID`; sem ele o serviço fica fora da IaC e o plano não pede criação. O mesmo portão
+  leva a `ESCOLA_URL` do `institutions` (`variables.institutions`): ela entra na lista do
+  institutions só com o id.
 - CI (`ci.yml`): `ESCOLA_SERVICE_ID` vem de `vars.RAILWAY_ESCOLA_SERVICE_ID`; vazia, o app fica
   fora da IaC e da onda. Com ela, entra na IaC, no mapa, no `add_escola` dos caminhos (o próprio
   pacote e as libs que o member-shell compila) e na guarda do autodeploy nativo
@@ -161,6 +182,10 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   aceite do convite, com dublês), `tests/gestao-telas-1/2/3.test.tsx` (as telas no happy-dom),
   `tests/impressos-pdf.test.ts` (o PDF e a rota do G10) e `tests/relatorio-server.test.ts` (a leitura
   do G12). Os dados de exemplo ficam em `tests/fixtures/escola-data.ts`.
+- Revisão da A2: `tests/relatorio-rota.test.ts` (as recusas da rota do relatório) e
+  `tests/escola-leituras.test.ts` (a forma do corpo das leituras). `impressos-pdf` ganhou o prazo
+  das emissões, a falha do PDF e o bilhete sem QR; `escola-bff`, o convite conferido antes de criar
+  a conta; `relatorio-server`, o cursor e o aviso; `gestao-telas-3`, baixar com `fetch` e o aviso.
 
 Contratos fora do pacote: `ui/tests/system-escola.test.ts` (a folha e o atributo),
 `ui/tests/system-brand.test.ts` (marca e favicons do app), `member-shell/tests/session-app-claim.test.ts`
