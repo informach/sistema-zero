@@ -550,6 +550,64 @@ export const FamilyAccountRiderLeaveRequestSchema = FamilyRecurringRiderLeaveReq
 export type FamilyAccountRiderLeaveRequest = z.infer<typeof FamilyAccountRiderLeaveRequestSchema>
 
 /**
+ * Funil → equipe: criança extra em `review` (a mudança da mensalidade não se confirmou sozinha).
+ * `direction`: o que estava sendo pedido ao Payments (`join`: a extra entraria na mensalidade;
+ * `leave`: sairia); `key`: a chave dessa mudança no Payments (a mesma da fila da mensalidade em
+ * revisão, quando o Payments também a pôs em revisão); `subscriptionId`: a assinatura da base
+ * (nula sem assinatura); `note`: o porquê gravado pelo funil.
+ */
+export const FamilyRiderReviewItemSchema = z.strictObject({
+  orderId: id,
+  componentId: id,
+  familyId: id,
+  monthlyCents: positiveCents,
+  direction: z.enum(['join', 'leave']),
+  key: z.string().min(1).max(200),
+  subscriptionId: id.nullable(),
+  note: z.string().max(500).nullable(),
+  joinedAt: InstantSchema.nullable(),
+  leaveRequestedAt: InstantSchema.nullable(),
+  updatedAt: InstantSchema,
+})
+export type FamilyRiderReviewItem = z.infer<typeof FamilyRiderReviewItemSchema>
+export const FamilyRiderReviewListSchema = z.strictObject({
+  items: z.array(FamilyRiderReviewItemSchema).max(100),
+})
+export type FamilyRiderReviewList = z.infer<typeof FamilyRiderReviewListSchema>
+
+/**
+ * Equipe → funil: conferir de novo a mesma mudança, com a mesma chave. O Payments devolve o
+ * desfecho que já tem (inclusive o fechado pela equipe na fila da mensalidade) sem pedir valor
+ * novo; a extra segue o fluxo normal (entra, sai, espera ou volta para revisão com o motivo).
+ * `key` é a que a equipe viu: tela velha é conflito.
+ */
+export const FamilyRiderReviewRetryRequestSchema = z.strictObject({
+  orderId: id,
+  componentId: id,
+  key: z.string().min(1).max(200),
+})
+export type FamilyRiderReviewRetryRequest = z.infer<typeof FamilyRiderReviewRetryRequestSchema>
+
+/**
+ * Equipe → funil: encerrar a extra que NUNCA entrou na mensalidade (`direction: join`). Ela não
+ * renova; o período pago continua. A extra que já está na mensalidade sai pela conferência (a Efí
+ * precisa parar de cobrar), não por aqui. A nota diz o que a equipe conferiu.
+ */
+export const FamilyRiderReviewEndRequestSchema = FamilyRiderReviewRetryRequestSchema.extend({
+  note: z.string().trim().min(10).max(500),
+})
+export type FamilyRiderReviewEndRequest = z.infer<typeof FamilyRiderReviewEndRequestSchema>
+
+/** Funil → equipe: como a extra ficou depois da ação. */
+export const FamilyRiderReviewOutcomeSchema = z.strictObject({
+  orderId: id,
+  componentId: id,
+  state: z.enum(RECURRING_RIDER_STATES),
+  note: z.string().max(500).nullable(),
+})
+export type FamilyRiderReviewOutcome = z.infer<typeof FamilyRiderReviewOutcomeSchema>
+
+/**
  * Família (pela borda) → funil: os cursos avulsos do TITULAR e se o crédito de cada um está
  * autorizado para o outro adulto da família (proposta Família, passo 7: "Se quem contrata for o
  * outro adulto, o titular autoriza o uso do benefício"). A família e o outro adulto vêm do Auth;

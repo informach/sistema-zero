@@ -63,6 +63,24 @@ o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem 
 não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
 sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
 
+## Mensalidade da família (proposta Família, 04/12/2026)
+
+Vendas › "Mensalidade da família" (`/admin/pagamentos/mensalidade-familia`,
+`monthly-review-client.tsx`): duas filas. **Valor da mensalidade na Efí** (Payments): a mudança
+que não se confirmou sozinha; "Ler a Efí agora" abre o detalhe (valor que a Efí cobra, próxima
+cobrança, cobranças novas desde o pedido) e só então aparecem "Fica o valor novo" e "Fica o valor
+anterior", habilitados por `canConfirm`/`canRestore` e com a nota de 10+ caracteres; `consumerId` e
+`key` vêm do item. Fechar só registra (nada muda na Efí). **Crianças extras em conferência**
+(funil): "Conferir de novo" manda a mesma chave e fica apagado enquanto a mesma chave está na
+revisão da Efí acima ("Feche lá primeiro"); "Encerrar a extra" só para a que nunca entrou na
+mensalidade, com a nota. A equipe lê; só a administração muda (`canWrite` + `ReadOnlyNotice`; a
+borda e os serviços recusam de novo). Fila que não carrega diz o motivo, nunca "vazia". BFF:
+`server/family-monthly-reviews.ts` + `server/family-monthly-review-endpoints.ts` e cinco rotas
+finas em `app/api/payments/mensalidade-familia/{payments,payments/[id],payments/[id]/resolve,
+extras,extras/[action]}` (leitura `allowStaff`, escrita só admin; corpo JSON até 2 KiB conferido
+pelos schemas do Core; `private, no-store`). Testes: `tests/family-monthly-review-boundaries.test.ts`
+(fixtures `family-monthly-review-bff.ts` e `family-monthly-review-ui.tsx` em processo isolado).
+
 ## Saída antecipada do plano de 12 meses (proposta Família, 04/12/2026)
 
 Na ficha da família (`familias/[familyId]/early-exit-panel.tsx`): o que pode ser encerrado hoje

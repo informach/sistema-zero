@@ -4,6 +4,11 @@ import {
   FamilyRecurringRiderLeaveRequestSchema,
   FamilyRecurringRidersRequestSchema,
   type FamilyRecurringRiderView,
+  FamilyRiderReviewEndRequestSchema,
+  type FamilyRiderReviewItem,
+  type FamilyRiderReviewList,
+  type FamilyRiderReviewOutcome,
+  FamilyRiderReviewRetryRequestSchema,
   type RecurringAmountReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import {
@@ -73,6 +78,8 @@ export type PreparedRiderChange = Readonly<{
   change: PendingRiderChange
 }>
 
+export type RiderRef = Readonly<{ orderId: string; componentId: string }>
+
 export type RiderOutcome =
   | Readonly<{ kind: 'confirmed'; resolvedAt: Date }>
   | Readonly<{ kind: 'retry'; error: string }>
@@ -103,6 +110,26 @@ export interface RecurringRiderStore {
     familyId: string,
     authority: CurrentRiderFamilyAuthority,
   ): Promise<readonly FamilyRecurringRiderView[]>
+  /** Equipe: as extras em conferência, as mais antigas primeiro (até 100). */
+  reviews(): Promise<readonly FamilyRiderReviewItem[]>
+  /**
+   * Equipe, sob a trava da família: devolve a extra em conferência ao relógio com a MESMA mudança
+   * (mesma chave e mesmo valor) já gravada como pendente. `null` = extra inexistente. Recusa
+   * (conflito) a extra que já não está em conferência, a chave que não é a da tela, a base sem
+   * assinatura e outra extra da assinatura com mudança no meio.
+   */
+  reopenReview(ref: RiderRef, key: string, now: Date): Promise<PreparedRiderChange | null>
+  /**
+   * Equipe, sob a trava da família: encerra a extra em conferência que nunca entrou na
+   * mensalidade (`join`). `null` = extra inexistente.
+   */
+  endReview(
+    ref: RiderRef,
+    input: Readonly<{ key: string; note: string }>,
+    now: Date,
+  ): Promise<FamilyRiderReviewOutcome | null>
+  /** Como a extra está agora (para a resposta da ação da equipe). */
+  outcome(ref: RiderRef): Promise<FamilyRiderReviewOutcome | null>
   /** `null` quando a extra não é desta família. */
   requestLeave(
     input: Readonly<{ familyId: string; orderId: string; componentId: string; now: Date }>,
@@ -262,6 +289,41 @@ export function createRecurringRiders(
     async leaveForAccount(accountId: string, raw: unknown): Promise<FamilyRecurringRiderView> {
       const ref = FamilyAccountRiderLeaveRequestSchema.parse(raw)
       return leaveIn(await authorize(accountId), ref)
+    },
+
+    /** Equipe: as extras em conferência (a mensalidade não se confirmou sozinha). */
+    async reviews(): Promise<FamilyRiderReviewList> {
+      return { items: [...(await store.reviews())] }
+    },
+
+    /**
+     * Equipe: conferir de novo a MESMA mudança, agora. O Payments devolve o desfecho que já tem
+     * para a chave (inclusive o fechado pela equipe na fila da mensalidade em revisão) e a extra
+     * segue o fluxo normal; nada de valor novo. Responde como a extra ficou.
+     */
+    async retryReview(raw: unknown, actorId: string): Promise<FamilyRiderReviewOutcome> {
+      const input = FamilyRiderReviewRetryRequestSchema.parse(raw)
+      const ref = { orderId: input.orderId, componentId: input.componentId }
+      const prepared = await store.reopenReview(ref, input.key, clock())
+      if (!prepared) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+      log('family_order.recurring_rider_review_reopened', { ...ref, key: input.key, actorId })
+      await process(ref.orderId, ref.componentId)
+      const outcome = await store.outcome(ref)
+      if (!outcome) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+      return outcome
+    },
+
+    /**
+     * Equipe: encerrar a extra em conferência que nunca entrou na mensalidade (não renova; o
+     * período pago continua). A que já está na mensalidade sai pela conferência.
+     */
+    async endReview(raw: unknown, actorId: string): Promise<FamilyRiderReviewOutcome> {
+      const input = FamilyRiderReviewEndRequestSchema.parse(raw)
+      const ref = { orderId: input.orderId, componentId: input.componentId }
+      const outcome = await store.endReview(ref, { key: input.key, note: input.note }, clock())
+      if (!outcome) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+      log('family_order.recurring_rider_review_ended', { ...ref, key: input.key, actorId })
+      return outcome
     },
   }
 }

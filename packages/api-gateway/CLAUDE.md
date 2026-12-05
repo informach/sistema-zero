@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Extra em conferência pela equipe (proposta Família, 04/12/2026)
+
+`family-rider-review-routes.ts` (`familyRiderReviewGatewayRoutes`, logo depois de
+`familyEarlyExitGatewayRoutes`): `POST /funnel/internal/family-rider-reviews/<ação>` com JWT
+`active`, token interno do funil injetado e caminho reescrito para
+`/api/internal/family-rider-reviews/<ação>`. `funnel-family-rider-reviews-read` (`rider-reviews`,
+`TEAM_ROLES`, 1 KiB, 120/min); `funnel-family-rider-review-retry` e `-end` (`TEAM_ADMIN_ROLES`,
+2 KiB, 30/min, auditadas, `timeoutMs: 35_000`: conferir de novo chama o Payments). Teste:
+`tests/unit/family-order-config.test.ts`.
+
 ## Mensalidade da família em revisão (proposta Família, 04/12/2026)
 
 Em `subscription-recovery-routes.ts`: `payments-admin-recurring-amount-review` (GET

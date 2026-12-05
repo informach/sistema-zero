@@ -21,7 +21,12 @@ todos estritos: BFF → funil. Para a porta da conta (família vinda do Auth, nu
 `FamilyAccountRidersViewSchema` (`{managesBilling, riders}`) e `FamilyAccountRiderLeaveRequestSchema`
 (`{orderId, componentId}`); para o crédito do curso (passo 7), `FamilyAccountCourseCreditsViewSchema`
 (`{otherAdult, courses: [{sourcePaymentId, name, accessEndsAt, authorized}]}`, até 50) e
-`FamilyAccountCourseCreditRequestSchema` (`{sourcePaymentId}`, só o curso). Ao lado dos `RecurringAmount*` (funil → Payments) e de
+`FamilyAccountCourseCreditRequestSchema` (`{sourcePaymentId}`, só o curso). Equipe → funil (extra em conferência): `FamilyRiderReviewItemSchema` (`{orderId, componentId,
+familyId, monthlyCents, direction: join|leave, key, subscriptionId, note, joinedAt,
+leaveRequestedAt, updatedAt}`), `FamilyRiderReviewListSchema` (até 100),
+`FamilyRiderReviewRetryRequestSchema` (`{orderId, componentId, key}`),
+`FamilyRiderReviewEndRequestSchema` (`+ note` de 10 a 500 depois do trim) e
+`FamilyRiderReviewOutcomeSchema` (`{orderId, componentId, state, note}`). Ao lado dos `RecurringAmount*` (funil → Payments) e de
 `riderCycleComponent` (`family-commerce/rider-cycle.ts`). ⚠️ Na geração do ciclo o comando de
 entrega leva `fundedAt` = início do período: `ComponentFulfillmentCommandSchema` confere a vigência
 coterminal como `[fundedAt, endsAt]`.
