@@ -1,0 +1,13 @@
+{
+  "run": 47503560425,
+  "source": "bbc9cb43d685f507b77fbe384db1f0e3c97bda5c",
+  "status": "success",
+  "sourceBlobsCompared": 2,
+  "testSummary": {
+    "pass": 99,
+    "fail": 0,
+    "skip": 0,
+    "expect() calls": 5401
+  },
+  "globalMPsClosed": false
+}

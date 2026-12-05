@@ -184,8 +184,10 @@ function channel(
 
 export interface BridgeHostSink {
   sendInput(intent: BridgeIntent, signal: AbortSignal): void
-  /** Resolves on forwarding, never an authoritative game acknowledgement. */
-  sendAction(intent: BridgeIntent, signal: AbortSignal): Promise<void>
+  /** A relay may return false for refused forwarding. Void preserves existing direct sinks.
+   * This is never an authoritative game outcome acknowledgement. */
+  // biome-ignore lint/suspicious/noConfusingVoidType: existing direct sinks return Promise<void>; relay sinks return the downstream boolean.
+  sendAction(intent: BridgeIntent, signal: AbortSignal): Promise<void | boolean>
   leave(reason: BridgeCloseReason, signal: AbortSignal): Promise<void>
 }
 export interface HostBridge {
@@ -288,9 +290,16 @@ export async function createHostBridge(
             return options.sink.sendAction(packet.body, operations.signal)
           })
           .then(
-            () => {
-              if (!link.ended)
-                link.send({ type: 'ack', body: { requestSequence: sequence, forwarded: true } })
+            (forwarded) => {
+              if (link.ended) return
+              if (forwarded !== undefined && typeof forwarded !== 'boolean') {
+                link.finish('protocol', 'closed')
+                return
+              }
+              link.send({
+                type: 'ack',
+                body: { requestSequence: sequence, forwarded: forwarded !== false },
+              })
             },
             () => {
               if (!link.ended) link.finish('transport', 'closed')
