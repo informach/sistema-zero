@@ -13,6 +13,7 @@ import {
   activityRevisions,
   activityRevisionWithdrawals,
   courses,
+  lessonStructures,
   lessons,
   modules,
 } from './schema'
@@ -37,6 +38,9 @@ export class DrizzleSchoolContentRepository implements SchoolContentReader {
         courseTitle: courses.title,
         courseStatus: courses.status,
         courseOrigin: courses.origin,
+        courseAudience: courses.audience,
+        courseLearner: courses.learner,
+        courseModality: courses.modality,
       })
       .from(lessons)
       .innerJoin(courses, eq(courses.id, lessons.courseId))
@@ -51,8 +55,21 @@ export class DrizzleSchoolContentRepository implements SchoolContentReader {
       courseTitle: row.courseTitle,
       courseStatus: row.courseStatus,
       courseOrigin: row.courseOrigin,
+      courseAudience: row.courseAudience,
+      courseLearner: row.courseLearner,
+      courseModality: row.courseModality,
       lessonOnAir: row.isPublished && row.archivedAt === null && row.moduleArchivedAt === null,
     }
+  }
+
+  async structureRevisions(lessonIds: readonly string[]): Promise<Map<string, string>> {
+    if (!lessonIds.length) return new Map()
+    // Uma leitura para o curso inteiro (até 500 aulas), no lugar de um `getStructure` por aula.
+    const rows = await this.db
+      .select({ lessonId: lessonStructures.lessonId, revision: lessonStructures.revision })
+      .from(lessonStructures)
+      .where(inArray(lessonStructures.lessonId, [...lessonIds]))
+    return new Map(rows.map((row) => [row.lessonId, row.revision]))
   }
 
   async libraryActivity(activityId: string): Promise<SchoolLibraryActivityRow | null> {
@@ -65,7 +82,7 @@ export class DrizzleSchoolContentRepository implements SchoolContentReader {
         libraryState: activityLibraries.state,
         revisionId: activityRevisions.id,
         revisionTitle: activityRevisions.title,
-        withdrawnAt: activityRevisionWithdrawals.withdrawnAt,
+        blocksExecution: activityRevisionWithdrawals.blocksExecution,
       })
       .from(activities)
       .innerJoin(activityLibraries, eq(activityLibraries.id, activities.libraryId))
@@ -86,7 +103,9 @@ export class DrizzleSchoolContentRepository implements SchoolContentReader {
       libraryState: row.libraryState,
       revisionId: row.revisionId,
       revisionTitle: row.revisionTitle,
-      revisionWithdrawn: row.withdrawnAt !== null,
+      // Só a retirada que bloqueia a execução tira do ar (o contrato `SchoolContentResolution`);
+      // sem retirada, a junção à esquerda dá nulo.
+      revisionBlocked: row.blocksExecution === true,
     }
   }
 

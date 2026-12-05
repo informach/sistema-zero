@@ -136,6 +136,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola.
   SCHOOL_CONTENT_NOT_FOUND: 404,
   SCHOOL_CONTENT_INVALID: 400,
+  // Revisão do E4: a aula de curso sem as evidências da aula (não é Kids, das crianças, gravado).
+  SCHOOL_CONTENT_UNAVAILABLE: 409,
   LESSON_LOCKED: 423,
   COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,

@@ -67,10 +67,23 @@ class FakeReader implements SchoolContentReader {
   lessons = new Map<string, SchoolLessonRow>()
   activities = new Map<string, SchoolLibraryActivityRow>()
   attempts: SchoolAttemptRow[] = []
+  structures = new Map<string, string>()
   asked: unknown[] = []
+  /** Cada leitura das revisões das estruturas (uma por curso, nunca uma por aula). */
+  structureReads: string[][] = []
 
   async lesson(lessonId: string) {
     return this.lessons.get(lessonId) ?? null
+  }
+
+  async structureRevisions(lessonIds: readonly string[]) {
+    this.structureReads.push([...lessonIds])
+    return new Map(
+      lessonIds.flatMap((id) => {
+        const revision = this.structures.get(id)
+        return revision ? [[id, revision] as const] : []
+      }),
+    )
   }
 
   async libraryActivity(activityId: string) {
@@ -96,6 +109,9 @@ function setup() {
     courseTitle: 'Nave Contra Asteroides',
     courseStatus: 'published',
     courseOrigin: 'shared_journey',
+    courseAudience: 'kids',
+    courseLearner: 'child',
+    courseModality: 'recorded',
     lessonOnAir: true,
     ...extra,
   })
@@ -110,9 +126,9 @@ function setup() {
     libraryState: 'published',
     revisionId: uuid(11),
     revisionTitle: 'Grupos que multiplicam',
-    revisionWithdrawn: false,
+    revisionBlocked: false,
   })
-  const structures = new Map<string, string>([[AULA_1, uuid(12)]])
+  reader.structures.set(AULA_1, uuid(12))
   const logs: { message: string; context?: Record<string, unknown> }[] = []
   const logger: Logger = {
     debug: () => {},
@@ -123,12 +139,6 @@ function setup() {
   const service = new SchoolContentService({
     reader,
     courses: { findOutline: async () => OUTLINE },
-    structures: {
-      getStructure: async (lessonId: string) => {
-        const revision = structures.get(lessonId)
-        return revision ? { revision, sections: [] } : null
-      },
-    },
     logger,
   })
   const built = buildApp({ internalToken: TOKEN, schoolContent: service })
@@ -158,9 +168,11 @@ async function post(
 
 describe('o conteúdo da atividade da escola (E4)', () => {
   test('a aula da Jornada sai com a revisão publicada do curso (a régua da execução da Jornada)', async () => {
-    const { app } = setup()
+    const { app, reader } = setup()
     const res = await post(app, 'resolve', { kind: 'jornada_aula', lessonId: AULA_2 })
     expect([res.status, res.cache]).toEqual([200, 'private, no-store'])
+    // Revisão: as revisões das estruturas do curso inteiro numa leitura só, nunca uma por aula.
+    expect(reader.structureReads).toEqual([[AULA_1, AULA_2]])
     const content = parseSchoolContentResolution(res.body)
     const manifest = [
       { lessonId: AULA_1, structureRevision: uuid(12) },
@@ -192,6 +204,26 @@ describe('o conteúdo da atividade da escola (E4)', () => {
     }
   })
 
+  test('revisão: a aula da Jornada de curso sem as evidências da aula (não é Kids, das crianças, gravado) é 409', async () => {
+    const { app, reader } = setup()
+    const base = reader.lessons.get(AULA_2)
+    if (!base) throw new Error('semente')
+    for (const extra of [
+      { courseAudience: 'adult' as const },
+      { courseLearner: 'parents' as const },
+      { courseModality: 'live' as const },
+    ]) {
+      reader.lessons.set(AULA_2, { ...base, ...extra })
+      const recusa = await post(app, 'resolve', { kind: 'jornada_aula', lessonId: AULA_2 })
+      expect([recusa.status, (recusa.body?.error as { code: string }).code]).toEqual([
+        409,
+        'SCHOOL_CONTENT_UNAVAILABLE',
+      ])
+    }
+    // Recusada antes de ler o curso: nenhuma estrutura lida.
+    expect(reader.structureReads).toEqual([])
+  })
+
   test('a atividade da biblioteca sai com a revisão de agora, o slug e se está no ar', async () => {
     const { app, reader } = setup()
     const res = await post(app, 'resolve', { kind: 'biblioteca_atividade', activityId: ATIVIDADE })
@@ -207,7 +239,7 @@ describe('o conteúdo da atividade da escola (E4)', () => {
       available: true,
     })
     const atividade = reader.activities.get(ATIVIDADE)
-    if (atividade) atividade.revisionWithdrawn = true
+    if (atividade) atividade.revisionBlocked = true
     const retirada = await post(app, 'resolve', {
       kind: 'biblioteca_atividade',
       activityId: ATIVIDADE,

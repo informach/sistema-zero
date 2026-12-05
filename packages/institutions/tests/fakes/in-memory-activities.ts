@@ -35,6 +35,7 @@ import type {
   NewActivityStudent,
   NewClassSession,
   NewSchoolActivity,
+  ReceivedActivityRecord,
   SchoolActivitiesSystemRepository,
   SchoolActivitiesTenantRepository,
   SchoolActivitiesTx,
@@ -126,6 +127,16 @@ const OPEN_ENROLLMENT: readonly SchoolEnrollmentStatus[] = ['solicitada', 'ativa
 export class InMemoryActivitiesWorld {
   state: ActivitiesState = emptyState()
   readonly locks: string[] = []
+  /**
+   * Os `request_id` das tarefas antigas (lote 18, sem turma), `<escola>:<pedido>`: o único do pedido
+   * vale para as duas, mas a atividade da turma nunca as lê.
+   */
+  readonly legacyRequests = new Set<string>()
+  /**
+   * A corrida do mesmo pedido: a próxima busca por este `request_id` ainda não vê a outra criação
+   * (ela grava entre a busca e o INSERT desta). Vale uma vez.
+   */
+  readonly racingRequests = new Set<string>()
   private seq = 0
   private tick = Date.parse('2027-03-01T12:00:00.000Z')
 
@@ -410,6 +421,7 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
   }
 
   async findActivityByRequest(requestId: string): Promise<SchoolActivityRecord | null> {
+    if (this.world.racingRequests.delete(requestId)) return null
     const found = this.mine(this.s.activities).find((a) => a.requestId === requestId)
     return found ? this.world.record(found) : null
   }
@@ -442,12 +454,35 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
       .map((a) => this.world.record(a))
   }
 
+  async receivedActivities(
+    enrollmentIds: readonly string[],
+    limit: number,
+  ): Promise<ReceivedActivityRecord[]> {
+    const out: ReceivedActivityRecord[] = []
+    const open = this.mine(this.s.activities)
+      .filter((a) => a.status === 'ativa')
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+    for (const activity of open)
+      for (const student of this.mine(this.s.students))
+        if (student.activityId === activity.id && enrollmentIds.includes(student.classEnrollmentId))
+          out.push({
+            activity: this.world.record(activity),
+            enrollmentId: student.classEnrollmentId,
+          })
+    return out.slice(0, limit)
+  }
+
   async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
+    // O único `assignments_request_uq` (por escola), com a tarefa antiga também.
     if (
       input.requestId &&
-      this.mine(this.s.activities).some((a) => a.requestId === input.requestId)
+      (this.mine(this.s.activities).some((a) => a.requestId === input.requestId) ||
+        this.world.legacyRequests.has(`${this.institutionId}:${input.requestId}`))
     )
-      throw new SchoolConflictError('Esta atividade já foi criada. Abra a lista de novo.')
+      throw new SchoolConflictError(
+        'Esta atividade já foi criada. Abra a lista de novo.',
+        'assignments_request_uq',
+      )
     const at = this.world.stamp()
     const activity: StoredActivity = {
       id: this.world.id(),
@@ -721,6 +756,7 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     if (this.s.sessions.some((s) => s.classId === input.classId && s.closedAt === null))
       throw new SchoolConflictError(
         'Esta turma já está em aula. Encerre a aula de agora antes de começar outra.',
+        'class_sessions_open_uq',
       )
     const row: StoredSession = {
       institutionId: this.institutionId,
@@ -832,6 +868,8 @@ export class FakeActivitiesGateway {
   readonly inactive = new Set<string>()
   readonly owners = new Map<string, string>()
   readonly contents = new Map<string, Record<string, unknown>>()
+  /** As aulas que o Members recusa com 409 (curso que não é das crianças, gravado). */
+  readonly refused = new Set<string>()
   attempts: Record<string, unknown>[] = []
   evidence:
     | ((body: { lessonIds: readonly string[]; profileIds: readonly string[] }) => unknown)
@@ -855,6 +893,11 @@ export class FakeActivitiesGateway {
     this.calls.push(`content:${ref.kind}`)
     if (this.down) return { status: 502, body: null }
     const id = ref.kind === 'jornada_aula' ? ref.lessonId : ref.activityId
+    if (this.refused.has(id))
+      return {
+        status: 409,
+        body: { error: { code: 'SCHOOL_CONTENT_UNAVAILABLE', message: 'Recusada no Members.' } },
+      }
     const content = this.contents.get(id)
     return content ? { status: 200, body: { content } } : { status: 404, body: null }
   }

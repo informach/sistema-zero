@@ -9,7 +9,9 @@ import {
   parseSchoolContentResolution,
   SCHOOL_ACTIVITY_PROGRESS,
   SCHOOL_ACTIVITY_PROGRESS_LABELS,
+  SCHOOL_ACTIVITY_PROGRESS_UNKNOWN,
   SCHOOL_MODULE_LIBRARY_SLUGS,
+  schoolActivityProgressLabel,
   schoolAttemptProgress,
   schoolClassZappyRule,
   schoolLessonProgress,
@@ -93,6 +95,13 @@ describe('a atividade da escola no core (E4)', () => {
     // Toda situação tem a frase (o estado sempre com texto, não só cor).
     for (const progress of SCHOOL_ACTIVITY_PROGRESS)
       expect(SCHOOL_ACTIVITY_PROGRESS_LABELS[progress].length).toBeGreaterThan(3)
+    // Revisão: a linha sem a leitura do Members tem a frase dela e não é uma situação das
+    // contagens (nunca "Não começou").
+    expect(schoolActivityProgressLabel(SCHOOL_ACTIVITY_PROGRESS_UNKNOWN)).toBe(
+      'Sem informação agora',
+    )
+    expect(schoolActivityProgressLabel('nao_comecou')).toBe('Não começou')
+    expect((SCHOOL_ACTIVITY_PROGRESS as readonly string[]).includes('sem_leitura')).toBe(false)
   })
 
   test('a biblioteca do contrato pelo slug do Members', () => {

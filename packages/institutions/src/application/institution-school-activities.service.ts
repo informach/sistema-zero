@@ -16,7 +16,7 @@ import {
   SCHOOL_ACTIVITY_MAX_PICKED,
   SCHOOL_ACTIVITY_PAGE_MAX,
   SCHOOL_ACTIVITY_PAGE_SIZE,
-  SCHOOL_ACTIVITY_PROGRESS_LABELS,
+  SCHOOL_ACTIVITY_PROGRESS_UNKNOWN,
   SCHOOL_ACTIVITY_RESULTS_PAGE_MAX,
   SCHOOL_ACTIVITY_RESULTS_PAGE_SIZE,
   SCHOOL_MESSAGE_MAX,
@@ -29,9 +29,9 @@ import {
   type SchoolActivitiesPageView,
   type SchoolActivityAudience,
   type SchoolActivityDetailView,
-  type SchoolActivityProgress,
   type SchoolActivityResultRowView,
   type SchoolActivityResultsView,
+  type SchoolActivityRowProgress,
   type SchoolAttemptView,
   type SchoolClassSessionStatusView,
   type SchoolClassSessionView,
@@ -41,6 +41,7 @@ import {
   type SchoolStaffRole,
   type SchoolStudentActivityView,
   type SchoolThreadView,
+  schoolActivityProgressLabel,
   schoolAttemptProgress,
   schoolClassZappyRule,
   schoolLessonProgress,
@@ -65,6 +66,7 @@ import {
   SchoolNotFoundError,
 } from '../domain/school'
 import {
+  ACTIVITY_REQUEST_UNIQUE,
   type ActivityContentSnapshot,
   type ActivityMessageRecord,
   type ActivityStudentRecord,
@@ -135,6 +137,17 @@ export interface SchoolPageQuery {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/** O `error.code` da resposta da borda (`{error: {code}}`), ou `null`. */
+function errorCode(body: unknown): string | null {
+  const error = isRecord(body) ? body.error : null
+  return isRecord(error) && typeof error.code === 'string' ? error.code : null
+}
+
+/** A outra criação com o mesmo `requestId` venceu: a transação desta caiu no único do pedido. */
+function isRequestTaken(error: unknown): boolean {
+  return error instanceof SchoolConflictError && error.constraint === ACTIVITY_REQUEST_UNIQUE
 }
 
 function bodyOf(input: unknown): Record<string, unknown> {
@@ -256,11 +269,14 @@ export class InstitutionSchoolActivitiesService {
 
   /**
    * A aula da Jornada (com a revisão publicada do curso) ou a atividade da Biblioteca Escolar (com
-   * a revisão de agora). Sem a aula: 404; fora do ar ou de outra biblioteca: 409; Members fora: 502.
+   * a revisão de agora). Sem a aula: 404; fora do ar, de outra biblioteca ou de curso que não é das
+   * crianças (o Members recusa com 409, a régua das evidências da aula): 409; Members fora: 502.
    */
   private async resolveContent(ref: SchoolContentRef): Promise<ActivityContentSnapshot> {
     const result = await this.deps.gateway.resolveSchoolContent(ref)
     if (result.status === 404) throw new SchoolNotFoundError(MSG.contentNotFound)
+    if (result.status === 409 && errorCode(result.body) === 'SCHOOL_CONTENT_UNAVAILABLE')
+      throw new SchoolContentUnavailableError(MSG.notJourney)
     if (!isSuccess(result)) {
       this.deps.logger.warn('institutions.school_activity.content_failed', {
         status: result.status,
@@ -463,8 +479,24 @@ export class InstitutionSchoolActivitiesService {
   }
 
   /**
+   * O mesmo pedido devolve a mesma atividade (`created: false`). O mesmo pedido de outra pessoa não
+   * abre a atividade de uma turma que ela não alcança (404).
+   */
+  private async sameRequest(
+    tx: SchoolActivitiesTx,
+    existing: SchoolActivityRecord,
+    role: SchoolStaffRole,
+    userId: string,
+  ): Promise<{ activity: SchoolActivityDetailView; created: boolean }> {
+    await this.visibleActivity(tx, existing.id, role, userId)
+    return { activity: await this.detail(tx, existing), created: false }
+  }
+
+  /**
    * Cria a atividade (rascunho) e, com `open: true`, já atribui. O mesmo `requestId` devolve a mesma
-   * (`created: false`). O conteúdo é lido no Members antes da transação.
+   * (`created: false`), também quando as duas criações correm ao mesmo tempo: a segunda cai no único
+   * do pedido e relê a que venceu numa transação nova. O conteúdo é lido no Members antes da
+   * transação.
    */
   async create(
     institutionId: string,
@@ -490,14 +522,44 @@ export class InstitutionSchoolActivitiesService {
     const picked = this.readPicked(audience, body.enrollmentIds)
     const open = readFlag(body.open, false)
     const content = await this.resolveContent(ref)
+    const work = { classId, content, instruction, dueAt, mayContinueAtHome, audience, picked, open }
+    try {
+      return await this.createNow(institutionId, actor, requestId, work, now)
+    } catch (error) {
+      if (!requestId || !isRequestTaken(error)) throw error
+      // A outra criação com o mesmo pedido venceu (o único derrubou esta transação inteira): relê
+      // numa transação nova, que já vê a que venceu, e devolve a mesma.
+      return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+        const existing = await tx.findActivityByRequest(requestId)
+        // O pedido é de uma tarefa antiga (lote 18, sem turma): nunca vira esta atividade.
+        if (!existing) throw new SchoolConflictError(MSG.requestTaken)
+        return this.sameRequest(tx, existing, role, actor.userId)
+      })
+    }
+  }
+
+  private createNow(
+    institutionId: string,
+    actor: SchoolActor,
+    requestId: string | null,
+    input: {
+      classId: string
+      content: ActivityContentSnapshot
+      instruction: string | null
+      dueAt: Date | null
+      mayContinueAtHome: boolean
+      audience: SchoolActivityAudience
+      picked: string[]
+      open: boolean
+    },
+    now: Date,
+  ): Promise<{ activity: SchoolActivityDetailView; created: boolean }> {
+    const { classId, content, instruction, dueAt, mayContinueAtHome, audience, picked, open } =
+      input
     return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
       if (requestId) {
         const existing = await tx.findActivityByRequest(requestId)
-        if (existing) {
-          // O mesmo pedido de outra pessoa não abre a atividade de uma turma que ela não alcança.
-          await this.visibleActivity(tx, existing.id, role, actor.userId)
-          return { activity: await this.detail(tx, existing), created: false }
-        }
+        if (existing) return this.sameRequest(tx, existing, role, actor.userId)
       }
       await this.classForWrite(tx, classId, role, actor.userId)
       await this.assertCovered(tx, content, classId)
@@ -803,7 +865,8 @@ export class InstitutionSchoolActivitiesService {
     const counts = emptySchoolProgressCounts()
     const rows = page.map((student): SchoolActivityResultRowView => {
       const row = this.resultRow(student, activity, evidence, attempts)
-      counts[row.progress]++
+      // Sem a leitura do Members, a linha não entra nas contagens (nenhum "Não começou" inventado).
+      if (row.progress !== SCHOOL_ACTIVITY_PROGRESS_UNKNOWN) counts[row.progress]++
       return { ...row, unreadMessages: unread.get(student.classEnrollmentId) ?? 0 }
     })
     const last = page.at(-1)
@@ -831,20 +894,22 @@ export class InstitutionSchoolActivitiesService {
       active: student.enrollmentStatus === 'ativa',
     }
     const done = (
-      progress: SchoolActivityProgress,
+      progress: SchoolActivityRowProgress,
       rest: Partial<SchoolActivityResultRowView>,
     ) => ({
       ...base,
       progress,
-      label: SCHOOL_ACTIVITY_PROGRESS_LABELS[progress],
+      label: schoolActivityProgressLabel(progress),
       objectives: null,
       completedAt: null,
       updatedAt: null,
       ...rest,
     })
     if (student.profileId === null) return done('sem_acesso', {})
+    // O Members não respondeu (evidências ou tentativas): a situação fica sem leitura, nunca "Não
+    // começou".
     if (activity.content.kind === 'jornada_aula') {
-      if (!evidence) return done('nao_comecou', {})
+      if (!evidence) return done(SCHOOL_ACTIVITY_PROGRESS_UNKNOWN, {})
       const lessonId = activity.content.id
       const lesson = evidence.lessons.find((l) => l.lessonId === lessonId)
       const required = (lesson?.objectives ?? []).filter((o) => !o.optional)
@@ -870,7 +935,7 @@ export class InstitutionSchoolActivitiesService {
         updatedAt: mine?.lastVerificationAt ?? mine?.completedAt ?? null,
       })
     }
-    if (!attempts) return done('nao_comecou', {})
+    if (!attempts) return done(SCHOOL_ACTIVITY_PROGRESS_UNKNOWN, {})
     const attempt = attempts.get(student.profileId) ?? null
     return done(schoolAttemptProgress(attempt), {
       completedAt: attempt?.completedAt ?? null,
@@ -1211,25 +1276,23 @@ export class InstitutionSchoolActivitiesService {
         (e) => e.status === 'ativa',
       )
       if (!enrollments.length) return []
-      const byClass = new Map(enrollments.map((e) => [e.classId, e]))
-      const activities = await tx.listActivities(
-        { classIds: [...byClass.keys()], state: 'abertas' },
-        { after: null, limit: STUDENT_ACTIVITIES_MAX },
+      // Só as que o aluno recebeu, filtradas no banco ANTES do teto: as abertas da turma para
+      // outros alunos não tomam o lugar das dele.
+      const received = await tx.receivedActivities(
+        enrollments.map((e) => e.enrollmentId),
+        STUDENT_ACTIVITIES_MAX,
       )
       const unread = await tx.unread(
-        activities.map((a) => a.id),
+        received.map((r) => r.activity.id),
         'aluno',
       )
+      const seen = new Set<string>()
       const out: SchoolStudentActivityView[] = []
-      for (const activity of activities) {
-        const enrollment = byClass.get(activity.classId)
-        if (!enrollment || !(await tx.activityStudent(activity.id, enrollment.enrollmentId)))
-          continue
+      for (const { activity, enrollmentId } of received) {
+        if (seen.has(activity.id)) continue
+        seen.add(activity.id)
         out.push(
-          this.studentActivityView(
-            activity,
-            unread.get(activity.id)?.get(enrollment.enrollmentId) ?? 0,
-          ),
+          this.studentActivityView(activity, unread.get(activity.id)?.get(enrollmentId) ?? 0),
         )
       }
       return out

@@ -196,6 +196,16 @@ describe('a atividade da escola (E4)', () => {
         ),
       ),
     ).toBeInstanceOf(SchoolNotFoundError)
+    // Revisão: a aula de curso que não é das crianças, gravado (sem evidência da aula): o Members
+    // recusa com 409 e a escola também (409 `SCHOOL_CONTENT_UNAVAILABLE`), nunca 502.
+    gateway.contents.set(AULA, aula(rev(1)))
+    gateway.refused.add(AULA)
+    const naoKids = await falha(() =>
+      service.create(A, { classId: quinto, content: jornada }, paula),
+    )
+    expect(naoKids).toBeInstanceOf(SchoolContentUnavailableError)
+    expect((naoKids as Error).message).toContain('Jornada das crianças')
+    gateway.refused.delete(AULA)
     // A resposta torta do Members (outro id) também é 502, nunca grava.
     gateway.contents.set(AULA, aula(rev(1), { id: CURSO }))
     expect(
@@ -374,6 +384,39 @@ describe('a atividade da escola (E4)', () => {
     expect(segunda.activity.id).toBe(primeira.activity.id)
   })
 
+  test('revisão: duas criações com o mesmo requestId ao mesmo tempo devolvem a mesma; o pedido da tarefa antiga dá 409 com a frase', async () => {
+    const { service, world, quinto } = montar()
+    const requestId = 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1'
+    const primeira = await service.create(
+      A,
+      { requestId, classId: quinto, content: jornada },
+      paula,
+    )
+    // A outra criação gravou entre a busca e o INSERT desta: o único do pedido derruba a transação,
+    // e a releitura numa transação nova devolve a que venceu.
+    world.racingRequests.add(requestId)
+    const corrida = await service.create(A, { requestId, classId: quinto, content: jornada }, paula)
+    expect(corrida.created).toBe(false)
+    expect(corrida.activity.id).toBe(primeira.activity.id)
+    expect(world.state.activities.filter((a) => a.requestId === requestId)).toHaveLength(1)
+    // Quem não alcança a turma da que venceu também não a abre pela corrida (404).
+    const setimo = world.addClass(A, { name: '7º A', grade: 'ef7' }, [MARCOS])
+    world.racingRequests.add(requestId)
+    expect(
+      await falha(() =>
+        service.create(A, { requestId, classId: setimo, content: jornada }, marcos),
+      ),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    // O pedido de uma tarefa antiga (lote 18): 409 com a frase, nunca a tarefa no lugar.
+    const antigo = 'f2f2f2f2-f2f2-4f2f-8f2f-f2f2f2f2f2f2'
+    world.legacyRequests.add(`${A}:${antigo}`)
+    const recusa = await falha(() =>
+      service.create(A, { requestId: antigo, classId: quinto, content: jornada }, paula),
+    )
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('tarefa antiga')
+  })
+
   test('escola pausada lê e não muda; quem saiu da equipe ou perdeu o vínculo no auth recebe 403', async () => {
     const { service, world, gateway, quinto } = montar()
     const { activity } = await service.create(A, { classId: quinto, content: jornada }, paula)
@@ -478,7 +521,15 @@ describe('o resultado (E4, P7)', () => {
     gateway.down = true
     const fora = await service.results(A, activity.id, paula)
     expect(fora.progressUnavailable).toBe(true)
-    expect(fora.rows.map((r) => r.progress)).toEqual(['nao_comecou', 'sem_acesso'])
+    // Revisão: sem a leitura do Members, a linha não diz "Não começou" e não entra nas contagens;
+    // quem não tem perfil continua "Ainda sem acesso".
+    expect(fora.rows.map((r) => [r.progress, r.label, r.objectives])).toEqual([
+      ['sem_leitura', 'Sem informação agora', null],
+      ['sem_acesso', 'Ainda sem acesso', null],
+    ])
+    expect(fora.counts.nao_comecou).toBe(0)
+    expect(Object.values(fora.counts).reduce((a, b) => a + b, 0)).toBe(1)
+    expect(fora.counts.sem_acesso).toBe(1)
   })
 
   test('a biblioteca pela tentativa mais nova com a origem desta atividade', async () => {
@@ -520,9 +571,17 @@ describe('o resultado (E4, P7)', () => {
     expect(resultado.rows.find((r) => r.enrollmentId === dani)?.completedAt).toBe(
       '2027-03-09T14:30:00.000Z',
     )
-    // O fio torto do Members não vira situação inventada.
+    // O fio torto do Members não vira situação inventada: sem leitura e fora das contagens.
     gateway.attempts = [{ profileId: perfil(1), state: 'inventado' }]
-    expect((await service.results(A, activity.id, paula)).progressUnavailable).toBe(true)
+    const torto = await service.results(A, activity.id, paula)
+    expect(torto.progressUnavailable).toBe(true)
+    expect(torto.rows.map((r) => [r.name, r.progress])).toEqual([
+      ['Ana Clara', 'sem_leitura'],
+      ['Bia Souza', 'sem_acesso'],
+      ['Dani Lima', 'sem_leitura'],
+    ])
+    expect(Object.values(torto.counts).reduce((a, b) => a + b, 0)).toBe(1)
+    expect(torto.counts.nao_comecou).toBe(0)
   })
 })
 
@@ -632,6 +691,23 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
     expect(await falha(() => service.familyThreads(FAMILIA, perfil(1)))).toBeInstanceOf(
       UpstreamUnavailableError,
     )
+  })
+
+  test('revisão: o teto das atividades do aluno vale depois do filtro de quem recebeu', async () => {
+    const { service, quinto, bia } = montar()
+    // A mais velha vai para a turma toda (a Ana recebe); as 50 mais novas, só para a Bia.
+    const { activity: daAna } = await service.create(
+      A,
+      { classId: quinto, content: jornada, open: true },
+      paula,
+    )
+    for (let i = 0; i < 50; i++)
+      await service.create(
+        A,
+        { classId: quinto, content: jornada, audience: 'alunos', enrollmentIds: [bia], open: true },
+        paula,
+      )
+    expect((await service.studentActivities(A, perfil(1))).map((a) => a.id)).toEqual([daAna.id])
   })
 })
 

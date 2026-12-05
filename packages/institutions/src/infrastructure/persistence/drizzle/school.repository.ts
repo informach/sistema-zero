@@ -120,6 +120,7 @@ export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
     throw new SchoolConflictError(
       (name ? SCHOOL_CONFLICT_MESSAGES[name] : undefined) ??
         'Já existe um item igual nesta escola.',
+      name,
     )
   }
 }

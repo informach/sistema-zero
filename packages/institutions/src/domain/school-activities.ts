@@ -59,7 +59,8 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   content: 'Escolha uma aula da Jornada ou uma atividade da Biblioteca Escolar.',
   contentNotFound: 'Não encontramos esta aula ou atividade.',
   contentOffline: 'Esta aula ou atividade não está no ar agora.',
-  notJourney: 'Esta aula não é da Jornada.',
+  notJourney:
+    'Esta aula não é da Jornada das crianças. Escolha uma aula do curso gravado das crianças.',
   notLibrary: 'Esta atividade não é da Biblioteca Escolar.',
   libraryNotContracted:
     'A escola não contratou a Biblioteca Escolar para esta turma. Turma sem biblioteca atribui só as aulas da Jornada.',
@@ -91,7 +92,15 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   pageSize: 'Peça menos itens por página.',
   child: 'Não encontramos esta criança na sua família.',
   studentActivity: 'Não encontramos esta atividade para este aluno.',
+  requestTaken:
+    'Este pedido já foi usado por uma tarefa antiga desta escola. Abra a página de novo e crie a atividade.',
 } as const
+
+/**
+ * O único de `assignments` para o `request_id` (por escola). Duas criações com o mesmo pedido ao
+ * mesmo tempo: a segunda cai nele, e o serviço relê a que venceu numa transação nova.
+ */
+export const ACTIVITY_REQUEST_UNIQUE = 'assignments_request_uq'
 
 // ── Registros ───────────────────────────────────────────────────────────────────────────────
 
@@ -134,6 +143,12 @@ export interface SchoolActivityRecord {
   updatedAt: string
   /** O `created_at` com os microssegundos (o cursor da lista; o `Date` perderia a ordem). */
   cursorAt: string
+}
+
+/** A atividade aberta que o aluno recebeu, com a matrícula dele que recebeu. */
+export interface ReceivedActivityRecord {
+  activity: SchoolActivityRecord
+  enrollmentId: string
 }
 
 export interface ActivityInstructionRecord {
@@ -318,6 +333,14 @@ export interface SchoolActivitiesTx {
   findActivity(id: string, lock?: SchoolRowLock): Promise<SchoolActivityRecord | null>
   findActivityByRequest(requestId: string): Promise<SchoolActivityRecord | null>
   listActivities(filter: ActivityListFilter, page: ActivityPage): Promise<SchoolActivityRecord[]>
+  /**
+   * As atividades abertas que alguma destas matrículas recebeu (a junção com `assignment_students`
+   * vem antes do teto), as mais novas primeiro, até `limit`.
+   */
+  receivedActivities(
+    enrollmentIds: readonly string[],
+    limit: number,
+  ): Promise<ReceivedActivityRecord[]>
   createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord>
   /** Muda só se a situação ainda é uma das esperadas (`null` quando não). */
   updateActivity(
@@ -402,7 +425,10 @@ export interface SchoolActivitiesSystemRepository {
  * (consumidor HMAC `institutions`).
  */
 export interface SchoolContentGateway {
-  /** `POST /members/internal/school-content/resolve`: 200 `{content}`, 404 sem a aula ou atividade. */
+  /**
+   * `POST /members/internal/school-content/resolve`: 200 `{content}`; 404 sem a aula ou atividade;
+   * 409 `SCHOOL_CONTENT_UNAVAILABLE` na aula de curso que não é das crianças, gravado.
+   */
   resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult>
   /** `POST /members/internal/school-content/attempts`: 200 `{attempts}`. */
   schoolAttempts(input: SchoolAttemptsRequest): Promise<GatewayResult>

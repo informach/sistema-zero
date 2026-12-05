@@ -2,7 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
+import {
+  ENROLLMENT_AUTHORIZATION_VERSION,
+  type SchoolStaffRole,
+} from '@sistemazero/core/institutions'
 import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
@@ -22,10 +25,14 @@ import { InvitationConflictError } from '../../src/domain/institution'
 import {
   SchoolConflictError,
   SchoolInvalidError,
+  type SchoolMemberRef,
   SchoolNotFoundError,
   TeacherLimitError,
 } from '../../src/domain/school'
-import { SchoolContentUnavailableError } from '../../src/domain/school-activities'
+import {
+  type SchoolActivitiesTx,
+  SchoolContentUnavailableError,
+} from '../../src/domain/school-activities'
 import type { SchoolCapacityError } from '../../src/domain/school-students'
 import {
   assignmentTenantFactory,
@@ -3848,6 +3855,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         await tx.listActivities({ classIds: null, state: 'abertas' }, { after: null, limit: 50 })
       ).map((a) => a.id),
       recebidos: await tx.activityStudents(semente.A.atividade ?? ''),
+      recebidasPeloAlunoDeA: await tx.receivedActivities([semente.A.matricula ?? ''], 50),
+      recebidasPeloAlunoDeB: (await tx.receivedActivities([semente.B.matricula ?? ''], 50)).map(
+        (r) => [r.activity.id, r.enrollmentId],
+      ),
       instrucoes: await tx.instructions(semente.A.atividade ?? ''),
       conversa: await tx.threadOf(semente.A.atividade ?? '', semente.A.matricula ?? ''),
       recados: await tx.messages(semente.A.conversa ?? '', { before: null, limit: 50 }),
@@ -3867,6 +3878,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         atividadeDeA: null,
         lista: [semente.B.atividade],
         recebidos: [],
+        recebidasPeloAlunoDeA: [],
+        recebidasPeloAlunoDeB: [[semente.B.atividade, semente.B.matricula]],
         instrucoes: [],
         conversa: null,
         recados: [],
@@ -3967,6 +3980,12 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       sql`update institutions.assignment_messages set author_user_id = ${PROF_SEMENTE_A} where institution_id = ${B}`,
       sql`update institutions.assignment_instructions set body = 'Outra' where institution_id = ${B}`,
       sql`update institutions.assignment_threads set class_enrollment_id = ${semente.B.matricula} where institution_id = ${B}`,
+      // Revisão: em quem recebeu, a revisão presa, a versão de quando recebeu e o "entrou depois"
+      // nunca mudam (a permissão é só das duas colunas da versão vista).
+      sql`update institutions.assignment_students set content_revision_id = ${randomUUID()} where institution_id = ${B}`,
+      sql`update institutions.assignment_students set instruction_version = 7 where institution_id = ${B}`,
+      sql`update institutions.assignment_students set late_join = true where institution_id = ${B}`,
+      sql`update institutions.assignment_students set class_enrollment_id = ${semente.B.matricula} where institution_id = ${B}`,
     ])
       expect(
         await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
@@ -3978,6 +3997,20 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ),
     )
     expect(lidos.length).toBe(1)
+    // E em quem recebeu, só a versão vista: o aluno abriu a atividade.
+    const abertos = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.assignment_students set seen_instruction_version = 1, first_opened_at = now()
+            where institution_id = ${B} returning id`,
+      ),
+    )
+    expect(abertos.length).toBe(1)
+    const [recebido] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ revisao: string; versao: number; depois: boolean }>(sql`
+        select content_revision_id as revisao, instruction_version as versao, late_join as depois
+        from institutions.assignment_students where id = ${semente.B.recebido}`),
+    )
+    expect(recebido).toEqual({ revisao: REVISAO, versao: 1, depois: false })
   })
 
   test('E4: as regras do banco: a tarefa antiga e a atividade da turma não se misturam, os CHECKs e os únicos', async () => {
@@ -4191,6 +4224,21 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ['Aluno 1', REVISAO, 1],
     ])
     expect(activity.recipients.map((r) => r.hasProfile)).toEqual([true, false])
+    // Revisão: as abertas do aluno saem pela junção com quem recebeu (o filtro antes do teto). A
+    // atividade só para o Aluno 1 não aparece para o Aluno 0.
+    const aluno1 = activity.recipients.find((r) => r.name === 'Aluno 1')?.enrollmentId ?? ''
+    await activities.create(
+      C,
+      {
+        classId: quinto.id,
+        content: jornada,
+        audience: 'alunos',
+        enrollmentIds: [aluno1],
+        open: true,
+      },
+      paula,
+    )
+    expect((await activities.studentActivities(C, PERFIL)).map((a) => a.id)).toEqual([activity.id])
     // A tarefa antiga (lote 18) nunca vê a atividade da turma: nem a lista, nem o ciclo, nem o Admin.
     expect(
       await new DrizzleAssignmentTenantRepository(connection.db, C).list(
@@ -4333,6 +4381,80 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const vistos = [...primeira.items, ...segunda.items].map((i) => i.instruction?.text)
     expect(vistos).toEqual(['Rascunho 3', 'Rascunho 2', 'Rascunho 1'])
     expect(segunda.nextCursor).toBeNull()
+  })
+
+  test('E4 (revisão): duas criações com o mesmo requestId ao mesmo tempo devolvem a mesma; o pedido da tarefa antiga dá 409', async () => {
+    const { C, quinto, paula, gestao, gateway, activities } = await escolaE4('escola-e4-pedido')
+    // A corrida de verdade: as duas transações passam pela busca do pedido antes de qualquer uma
+    // gravar. A segunda espera o INSERT da primeira no único `assignments_request_uq`, cai nele e
+    // relê a que venceu numa transação nova.
+    let esperando = 2
+    let soltar: () => void = () => {}
+    const todas = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    const comBarreira = (tx: SchoolActivitiesTx): SchoolActivitiesTx =>
+      Object.assign(Object.create(tx) as SchoolActivitiesTx, {
+        findActivityByRequest: async (requestId: string) => {
+          const found = await tx.findActivityByRequest(requestId)
+          if (esperando > 0) {
+            esperando -= 1
+            if (esperando === 0) soltar()
+            await todas
+          }
+          return found
+        },
+      })
+    const real = schoolActivitiesTenantFactory(connection.db)
+    const corrida = new InstitutionSchoolActivitiesService({
+      tenant: (institutionId) => {
+        const repo = real(institutionId)
+        return {
+          institutionId,
+          run<T>(
+            member: SchoolMemberRef | null,
+            work: (tx: SchoolActivitiesTx, role: SchoolStaffRole | null) => Promise<T>,
+          ) {
+            return repo.run(member, (tx, role) => work(comBarreira(tx), role))
+          },
+        }
+      },
+      system: new DrizzleSchoolActivitiesSystemRepository(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    const pedido = randomUUID()
+    const corpo = {
+      requestId: pedido,
+      classId: quinto.id,
+      content: { kind: 'jornada_aula', lessonId: AULA },
+    }
+    const [uma, outra] = await Promise.all([
+      corrida.create(C, corpo, paula),
+      corrida.create(C, corpo, gestao),
+    ])
+    expect(esperando).toBe(0)
+    expect([uma.created, outra.created].sort()).toEqual([false, true])
+    expect(uma.activity.id).toBe(outra.activity.id)
+    const [gravadas] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(sql`
+        select count(*)::int as n from institutions.assignments
+        where institution_id = ${C} and request_id = ${pedido}`),
+    )
+    expect(gravadas?.n).toBe(1)
+    // O pedido de uma tarefa antiga (lote 18, sem turma) da mesma escola: 409 com a frase, nunca a
+    // tarefa no lugar da atividade.
+    const antigo = randomUUID()
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.assignments (institution_id, kind, request_id, created_by, created_by_role,
+          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons, accept_late)
+        values (${C}, 'tarefa', ${antigo}, ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Antiga', ${CURSO}, 'Curso',
+          array[${AULA}]::uuid[], '[]'::jsonb, true)`),
+    )
+    const recusa = await erroDe(() => activities.create(C, { ...corpo, requestId: antigo }, paula))
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('tarefa antiga')
   })
 
   test('E4: a aula em sala no SQL de verdade: a janela do Zappy, a rota interna, o fim e duas aberturas ao mesmo tempo', async () => {

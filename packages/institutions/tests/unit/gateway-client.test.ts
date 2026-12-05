@@ -3,6 +3,7 @@ import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/sec
 import {
   createInstitutionsGatewayClient,
   createNullInstitutionsGateway,
+  MEMBERS_READ_TIMEOUT_MS,
 } from '../../src/infrastructure/gateways/gateway.client'
 
 const SECRET = 'segredo-hmac-de-teste-institutions'
@@ -385,5 +386,63 @@ describe('E4: o conteúdo da atividade da escola e as tentativas no members', ()
         })
       ).status,
     ).toBe(502)
+  })
+
+  test('revisão: as leituras do Members têm o prazo delas, abaixo dos 10 s da borda e acima do S2S', async () => {
+    expect(MEMBERS_READ_TIMEOUT_MS).toBeLessThan(10_000)
+    expect(MEMBERS_READ_TIMEOUT_MS).toBeGreaterThan(5_000)
+    // O Members responde em 150 ms: o prazo geral (50 ms) cortaria; o das leituras (400 ms) espera.
+    const lento = (init: RequestInit) =>
+      new Promise<Response>((resolve, reject) => {
+        const timer = setTimeout(() => resolve(Response.json({ ok: true })), 150)
+        init.signal?.addEventListener('abort', () => {
+          clearTimeout(timer)
+          reject(init.signal?.reason)
+        })
+      })
+    const client = createInstitutionsGatewayClient({
+      baseUrl: 'http://api-gateway.local:8080/',
+      hmacSecret: SECRET,
+      timeoutMs: 50,
+      membersReadTimeoutMs: 400,
+      fetchImpl: (async (_url: string, init: RequestInit) =>
+        lento(init)) as unknown as typeof fetch,
+    })
+    expect(
+      (await client.resolveSchoolContent({ kind: 'jornada_aula', lessonId: LESSON })).status,
+    ).toBe(200)
+    expect(
+      (
+        await client.schoolAttempts({
+          institutionId: INSTITUTION,
+          assignmentId: ACTIVITY,
+          profileIds: [PROFILE],
+        })
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await client.lessonEvidence({
+          institutionId: INSTITUTION,
+          lessonIds: [LESSON],
+          profileIds: [PROFILE],
+          until: '2026-09-03T03:00:00.000Z',
+        })
+      ).status,
+    ).toBe(200)
+    // As outras chamadas seguem com o prazo geral.
+    expect((await client.lessonSets()).status).toBe(504)
+    // Passou do prazo das leituras: 504, sem lançar.
+    const curto = createInstitutionsGatewayClient({
+      baseUrl: 'http://api-gateway.local:8080/',
+      hmacSecret: SECRET,
+      timeoutMs: 5_000,
+      membersReadTimeoutMs: 50,
+      fetchImpl: (async (_url: string, init: RequestInit) =>
+        lento(init)) as unknown as typeof fetch,
+    })
+    expect(
+      (await curto.resolveSchoolContent({ kind: 'jornada_aula', lessonId: LESSON })).status,
+    ).toBe(504)
   })
 })

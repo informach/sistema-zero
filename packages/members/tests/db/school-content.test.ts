@@ -6,6 +6,7 @@ import {
   sha256Hex,
   stableJson,
 } from '../../src/domain/activity-attempts/attempt'
+import { SchoolContentUnavailableError } from '../../src/domain/school-content/school-content'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleSchoolContentRepository } from '../../src/infrastructure/persistence/drizzle/school-content.repository'
 import { silentLogger } from '../fakes/in-memory'
@@ -22,8 +23,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
   const CURSO = randomUUID()
   const CURSO_APP = randomUUID()
+  /** Revisão do E4: um curso da Jornada ao vivo (sem as evidências da aula). */
+  const CURSO_AO_VIVO = randomUUID()
   const MODULO = randomUUID()
   const [aula1, aula2, rascunho, aulaApp] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()]
+  const aulaAoVivo = randomUUID()
   const ESTRUTURA = randomUUID()
   const BIBLIOTECA = randomUUID()
   const ATIVIDADE = randomUUID()
@@ -41,20 +45,28 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
     for (const [id, title] of [
       [CURSO, 'Nave Contra Asteroides'],
       [CURSO_APP, 'Curso do app'],
+      [CURSO_AO_VIVO, 'Jornada ao vivo'],
     ])
       await sql`insert into members.courses (id, slug, title, audience, learner, status, created_at, updated_at)
         values (${id}, ${`escola-${id}`}, ${title}, 'kids', 'child', 'published', now(), now())`
     await sql`update members.courses set origin = 'shared_journey', destination = null where id = ${CURSO}`
+    // O CHECK da distribuição só deixa a Jornada ser Kids e das crianças; ao vivo ela pode ser.
+    await sql`update members.courses set origin = 'shared_journey', destination = null, modality = 'live'
+      where id = ${CURSO_AO_VIVO}`
     await sql`insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
       values (${MODULO}, ${CURSO}, 'Unidade', 0, now(), now())`
     const moduloApp = randomUUID()
     await sql`insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
       values (${moduloApp}, ${CURSO_APP}, 'Unidade', 0, now(), now())`
+    const moduloAoVivo = randomUUID()
+    await sql`insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
+      values (${moduloAoVivo}, ${CURSO_AO_VIVO}, 'Unidade', 0, now(), now())`
     for (const [id, course, module, order, published] of [
       [aula1, CURSO, MODULO, 0, true],
       [aula2, CURSO, MODULO, 1, true],
       [rascunho, CURSO, MODULO, 2, false],
       [aulaApp, CURSO_APP, moduloApp, 0, true],
+      [aulaAoVivo, CURSO_AO_VIVO, moduloAoVivo, 0, true],
     ] as const)
       await sql`insert into members.lessons (id, module_id, course_id, slug, title, sort_order, is_published, created_at, updated_at)
         values (${id}, ${module}, ${course}, ${`aula-${id}`}, ${`Aula ${order + 1}`}, ${order}, ${published}, now(), now())`
@@ -127,17 +139,21 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
       courseTitle: 'Nave Contra Asteroides',
       courseStatus: 'published',
       courseOrigin: 'shared_journey',
+      courseAudience: 'kids',
+      courseLearner: 'child',
+      courseModality: 'recorded',
       lessonOnAir: true,
     })
     expect((await reader.lesson(aulaApp))?.courseOrigin).toBe('app_specific')
     expect(await reader.lesson(randomUUID())).toBeNull()
+    // Revisão: as revisões das estruturas numa consulta só; a aula sem estrutura fica de fora.
+    expect(await reader.structureRevisions([aula1, aula2, rascunho])).toEqual(
+      new Map([[aula1, ESTRUTURA]]),
+    )
+    expect(await reader.structureRevisions([])).toEqual(new Map())
     const service = new SchoolContentService({
       reader,
       courses: new DrizzleCourseRepository(database.connection.db),
-      structures: {
-        getStructure: async (lessonId: string) =>
-          lessonId === aula1 ? { revision: ESTRUTURA, sections: [] } : null,
-      },
       logger: silentLogger,
     })
     const { content } = await service.resolve({ kind: 'jornada_aula', lessonId: aula2 })
@@ -152,6 +168,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
     })
     const emRascunho = await service.resolve({ kind: 'jornada_aula', lessonId: rascunho })
     expect([emRascunho.content.available, emRascunho.content.number]).toEqual([false, null])
+    // Revisão: a Jornada ao vivo não tem as evidências da aula; a escola não atribui (409).
+    expect((await reader.lesson(aulaAoVivo))?.courseModality).toBe('live')
+    let recusa: unknown = null
+    try {
+      await service.resolve({ kind: 'jornada_aula', lessonId: aulaAoVivo })
+    } catch (error) {
+      recusa = error
+    }
+    expect(recusa).toBeInstanceOf(SchoolContentUnavailableError)
   })
 
   test('a atividade da biblioteca: a revisão de agora, o slug e a retirada', async () => {
@@ -164,9 +189,31 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
       libraryState: 'published',
       revisionId: REVISAO,
       revisionTitle: 'Grupos que multiplicam',
-      revisionWithdrawn: false,
+      revisionBlocked: false,
     })
     expect(await reader.libraryActivity(randomUUID())).toBeNull()
+    // Revisão: só a retirada que bloqueia a execução (`blocks_execution`, a de segurança) tira do
+    // ar. A correção não bloqueia: a atividade continua atribuível.
+    const { sql } = database.connection
+    const service = new SchoolContentService({
+      reader,
+      courses: new DrizzleCourseRepository(database.connection.db),
+      logger: silentLogger,
+    })
+    const noAr = async () =>
+      (await service.resolve({ kind: 'biblioteca_atividade', activityId: ATIVIDADE })).content
+        .available
+    await sql`insert into members.activity_revision_withdrawals (revision_id, reason, impact,
+        blocks_execution, withdrawn_by, withdrawn_at)
+      values (${REVISAO}, 'correction', 'Corrigimos um enunciado da atividade.', false,
+        ${randomUUID()}, now())`
+    expect((await reader.libraryActivity(ATIVIDADE))?.revisionBlocked).toBe(false)
+    expect(await noAr()).toBe(true)
+    await sql`update members.activity_revision_withdrawals
+      set reason = 'safety', blocks_execution = true where revision_id = ${REVISAO}`
+    expect((await reader.libraryActivity(ATIVIDADE))?.revisionBlocked).toBe(true)
+    expect(await noAr()).toBe(false)
+    await sql`delete from members.activity_revision_withdrawals where revision_id = ${REVISAO}`
   })
 
   test('as tentativas: a mais nova de cada perfil, só da origem daquela escola e atividade', async () => {

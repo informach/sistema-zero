@@ -1315,3 +1315,25 @@ serve são as do canvas: P3, P5, P6, P7, P8, K3 e K4. Nenhuma tela entra neste l
     vem vazia (o perfil não existe);
   - o bloco "Tarefas" do Admin continua só com a tarefa antiga;
   - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão da E4 (correções):**
+  - duas criações com o mesmo `requestId` ao mesmo tempo devolvem a mesma atividade. A segunda cai no
+    único `assignments_request_uq`, relê numa transação nova e sai com `created: false`. Se o pedido é
+    de uma tarefa antiga, a resposta é 409 com a frase;
+  - a atividade da biblioteca só sai do ar com a retirada que bloqueia a execução
+    (`blocks_execution = true`, a de segurança). A correção não tira do ar;
+  - as leituras do Members (evidências, conteúdo e tentativas) esperam até 8 s, abaixo dos 10 s da
+    borda. As outras chamadas seguem com os 5 s do `S2S_TIMEOUT_MS`. O Members lê as revisões das
+    estruturas do curso numa consulta só;
+  - o "Da escola" do aluno filtra quem recebeu no banco, antes do teto de 50;
+  - com o Members fora, a linha do resultado sai "Sem informação agora" (`sem_leitura`), nunca "Não
+    começou", e fica fora das contagens;
+  - a aula da Jornada de curso sem as evidências da aula (não é Kids, das crianças, gravado) é
+    recusada no Members com 409 e chega à escola como 409 `SCHOOL_CONTENT_UNAVAILABLE`;
+  - a escola só muda as duas colunas da versão vista em `assignment_students`
+    (`seen_instruction_version` e `first_opened_at`). A 0023 foi corrigida no lugar, porque ainda não
+    saiu para nenhum ambiente;
+  - provas: `institution-school-activities.service` (18), `gateway-client` (17), `activities-routes`
+    (3), `migrations-journal` (7), o core (6), o Members `tests/integration/school-content.test.ts` (5)
+    e `tests/db/isolation.test.ts` num banco novo (60 de 60). Os casos novos falham sem as correções.
+    O `tests/db/school-content.test.ts` do Members (as duas retiradas, a Jornada ao vivo e as
+    revisões numa consulta) não rodou aqui e fica com o CI.

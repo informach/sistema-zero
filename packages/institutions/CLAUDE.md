@@ -10,7 +10,9 @@ texto, a janela do Zappy e o fio com o Members em `@sistemazero/core/institution
   `0022_e4_atividades_recados_aula` (gerada: `assignment_students`, `assignment_instructions`,
   `assignment_threads`, `assignment_messages`, `class_sessions`) e `0023_e4_atividades_rls` (custom). O
   espaço lê e grava as cinco e nunca apaga; em `assignment_messages` só muda as duas colunas de leitura
-  (`GRANT UPDATE (read_by_student_at, read_by_teacher_at)`), e a instrução e a conversa só se acrescentam.
+  (`GRANT UPDATE (read_by_student_at, read_by_teacher_at)`), em `assignment_students` só a versão vista
+  (`GRANT UPDATE (seen_instruction_version, first_opened_at)`), e a instrução e a conversa só se
+  acrescentam.
   Em duas gerações porque a FK composta de quem recebe precisa do único da matrícula antes.
 - **⚠️ A atividade da turma é a linha de `assignments` com `class_id`.** `assignments_legacy_check` e
   `assignments_class_check` separam as duas: a tarefa antiga sempre com o retrato do conjunto; a
@@ -44,6 +46,13 @@ texto, a janela do Zappy e o fio com o Members em `@sistemazero/core/institution
   `SCHOOL_CONTENT_UNAVAILABLE`. A borda pelo serviço ganhou `resolveSchoolContent` e `schoolAttempts`
   (`InstitutionsGatewayClient`). Env nova: `CLASS_SESSION_MAX_MINUTES` (120, de 15 a 240; não vai ao
   painel).
+- **Revisão do E4:** o mesmo `requestId` ao mesmo tempo relê numa transação nova a que venceu
+  (`SchoolConflictError.constraint === 'assignments_request_uq'`, vindo do `withConflicts`); o pedido de
+  uma tarefa antiga dá 409 com a frase. As leituras do Members (`lessonEvidence`,
+  `resolveSchoolContent`, `schoolAttempts`) têm o prazo `MEMBERS_READ_TIMEOUT_MS` (8 s, abaixo dos 10 s
+  da borda), não o `S2S_TIMEOUT_MS`. O "Da escola" do aluno filtra quem recebeu no banco antes do teto
+  (`receivedActivities`). Sem a leitura do Members, a linha do resultado sai `sem_leitura` e fica fora
+  das contagens.
 - Testes: `institution-school-activities.service` (fakes em `tests/fakes/in-memory-activities.ts`),
   `activities-routes`, os blocos E4 de `gateway-client`, `env` e `migrations-journal`, e a bateria
   (as cinco tabelas na `TABLES` e na semente; em `assignments` moram duas linhas semeadas por escola).

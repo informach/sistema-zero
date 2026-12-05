@@ -38,7 +38,8 @@ export interface SchoolContentRoutesDeps {
  *
  * - `POST /members/internal/school-content/resolve` `{kind, lessonId | activityId}`: a aula da
  *   Jornada com a revisão publicada do curso, ou a atividade da biblioteca com a revisão de agora
- *   (200 `{content}`; 404 `SCHOOL_CONTENT_NOT_FOUND`).
+ *   (200 `{content}`; 404 `SCHOOL_CONTENT_NOT_FOUND`; 409 `SCHOOL_CONTENT_UNAVAILABLE` na aula de
+ *   curso sem as evidências da aula, que não é Kids, das crianças, gravado).
  * - `POST /members/internal/school-content/attempts` `{institutionId, assignmentId, profileIds}`: a
  *   tentativa mais nova de cada perfil (até 60) com a origem `institution_assignment` da atividade
  *   (200 `{attempts}`).

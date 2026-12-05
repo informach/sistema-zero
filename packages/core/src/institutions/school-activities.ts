@@ -225,6 +225,23 @@ export function emptySchoolProgressCounts(): Record<SchoolActivityProgress, numb
   return out
 }
 
+/**
+ * A linha sem a situação lida (revisão do E4): o Members não respondeu as evidências ou as
+ * tentativas. Não é "Não começou" e fica fora das contagens (`progressUnavailable`). Quem não tem
+ * perfil continua "Ainda sem acesso", que não depende do Members.
+ */
+export const SCHOOL_ACTIVITY_PROGRESS_UNKNOWN = 'sem_leitura'
+export type SchoolActivityRowProgress =
+  | SchoolActivityProgress
+  | typeof SCHOOL_ACTIVITY_PROGRESS_UNKNOWN
+
+/** A frase de cada situação da linha, também a da linha sem leitura. */
+export function schoolActivityProgressLabel(progress: SchoolActivityRowProgress): string {
+  return progress === SCHOOL_ACTIVITY_PROGRESS_UNKNOWN
+    ? 'Sem informação agora'
+    : SCHOOL_ACTIVITY_PROGRESS_LABELS[progress]
+}
+
 /** Os estados da tentativa no Members (`activity_attempts.state`). */
 export const SCHOOL_ATTEMPT_STATES = [
   'created',
@@ -524,7 +541,8 @@ export interface SchoolActivityResultRowView {
   enrollmentId: string
   name: string
   active: boolean
-  progress: SchoolActivityProgress
+  /** A situação lida, ou `sem_leitura` quando o Members não respondeu (fora das contagens). */
+  progress: SchoolActivityRowProgress
   label: string
   /** Na Jornada: os objetivos obrigatórios cumpridos e o total. Na biblioteca: `null`. */
   objectives: { passed: number; total: number } | null
@@ -538,12 +556,15 @@ export interface SchoolActivityResultsView {
   activityId: string
   content: SchoolActivityContentView
   rows: SchoolActivityResultRowView[]
-  /** As contagens por situação nesta página. */
+  /** As contagens por situação nesta página (as linhas `sem_leitura` não entram). */
   counts: Record<SchoolActivityProgress, number>
   /** Quantos alunos receberam (todas as páginas). */
   total: number
   nextCursor: string | null
-  /** O Members não respondeu: quem tem perfil sai sem a situação lida (`nao_comecou`). */
+  /**
+   * O Members não respondeu: quem tem perfil sai `sem_leitura` ("Sem informação agora"), nunca
+   * "Não começou", e fica fora das contagens.
+   */
   progressUnavailable: boolean
 }
 

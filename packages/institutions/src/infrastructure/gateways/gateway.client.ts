@@ -17,11 +17,26 @@ export type InstitutionsGatewayClient = InstitutionsGateway & SchoolContentGatew
 export interface GatewayClientOptions {
   baseUrl: string
   hmacSecret: string
+  /** O prazo de cada chamada (`S2S_TIMEOUT_MS`), menos as leituras do Members abaixo. */
   timeoutMs: number
+  /** O prazo das leituras do Members (`MEMBERS_READ_TIMEOUT_MS` sem dizer; o teste encurta). */
+  membersReadTimeoutMs?: number
   fetchImpl?: typeof fetch
 }
 
 export const CONSUMER_ID = 'institutions'
+
+/**
+ * Revisão do E4: o prazo das leituras do Members pela borda (as evidências da aula, o conteúdo da
+ * atividade e as tentativas). A borda dá 10 s a cada uma dessas rotas internas
+ * (`members-internal-lesson-evidence`, `-school-content-resolve` e `-school-content-attempts`), e as
+ * rotas do espaço que as chamam têm 20 s (criar, mudar e atribuir a atividade; criar, mudar e passar
+ * a tarefa do lote 18) e 15 s (o resultado da atividade e o detalhe da tarefa). Com 8 s o serviço
+ * desiste antes da borda do Members e ainda cabe a conferência do vínculo no auth
+ * (`S2S_TIMEOUT_MS`, 5 s) e a transação dentro dos 20 s e dos 15 s. Os 5 s de antes cortavam uma
+ * leitura que a borda ainda deixava terminar.
+ */
+export const MEMBERS_READ_TIMEOUT_MS = 8_000
 
 async function readBody(res: Response): Promise<unknown> {
   try {
@@ -36,13 +51,17 @@ export function createInstitutionsGatewayClient(
 ): InstitutionsGatewayClient {
   const doFetch = opts.fetchImpl ?? fetch
   const baseUrl = opts.baseUrl.replace(/\/+$/, '')
+  const membersRead = { timeoutMs: opts.membersReadTimeoutMs ?? MEMBERS_READ_TIMEOUT_MS }
+
+  /** A assinatura (a chave e a entrega) e, por chamada, o prazo (sem dizer, `timeoutMs`). */
+  type CallOptions = { idempotencyKey?: string; deliveryId?: string; timeoutMs?: number }
 
   async function send(
     method: 'GET' | 'POST' | 'PUT',
     path: string,
     url: string,
     rawBody: string,
-    signing: { idempotencyKey?: string; deliveryId?: string } = {},
+    signing: CallOptions = {},
   ): Promise<GatewayResult> {
     const ts = Math.floor(Date.now() / 1000)
     // O path assinado é o MESMO da URL (pathname, sem query).
@@ -70,7 +89,7 @@ export function createInstitutionsGatewayClient(
     // cancelável e pendura o bun test.
     const timer = setTimeout(
       () => controller.abort(new DOMException('gateway timeout', 'TimeoutError')),
-      opts.timeoutMs,
+      signing.timeoutMs ?? opts.timeoutMs,
     )
     try {
       const res = await doFetch(url, {
@@ -96,11 +115,7 @@ export function createInstitutionsGatewayClient(
     }
   }
 
-  function post(
-    path: string,
-    body: unknown,
-    signing?: { idempotencyKey?: string; deliveryId?: string },
-  ) {
+  function post(path: string, body: unknown, signing?: CallOptions) {
     return send('POST', path, `${baseUrl}${path}`, JSON.stringify(body), signing)
   }
 
@@ -170,12 +185,16 @@ export function createInstitutionsGatewayClient(
     },
 
     lessonEvidence(input) {
-      return post('/members/internal/lesson-evidence', {
-        institutionId: input.institutionId,
-        lessonIds: [...input.lessonIds],
-        profileIds: [...input.profileIds],
-        until: input.until,
-      })
+      return post(
+        '/members/internal/lesson-evidence',
+        {
+          institutionId: input.institutionId,
+          lessonIds: [...input.lessonIds],
+          profileIds: [...input.profileIds],
+          until: input.until,
+        },
+        membersRead,
+      )
     },
 
     // ── E4: o conteúdo da atividade da escola e as tentativas da biblioteca (só leitura) ──────
@@ -185,15 +204,20 @@ export function createInstitutionsGatewayClient(
         ref.kind === 'jornada_aula'
           ? { kind: ref.kind, lessonId: ref.lessonId }
           : { kind: ref.kind, activityId: ref.activityId },
+        membersRead,
       )
     },
 
     schoolAttempts(input) {
-      return post('/members/internal/school-content/attempts', {
-        institutionId: input.institutionId,
-        assignmentId: input.assignmentId,
-        profileIds: [...input.profileIds],
-      })
+      return post(
+        '/members/internal/school-content/attempts',
+        {
+          institutionId: input.institutionId,
+          assignmentId: input.assignmentId,
+          profileIds: [...input.profileIds],
+        },
+        membersRead,
+      )
     },
   }
 }

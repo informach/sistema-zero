@@ -50,9 +50,16 @@ export class SchoolNotFoundError extends Error {
 
 /** 409 `SCHOOL_CONFLICT`: a mudança não cabe na situação de agora, ou já existe igual. */
 export class SchoolConflictError extends Error {
-  constructor(message: string) {
+  /**
+   * O único do banco que recusou, quando a frase veio de uma violação de único (`withConflicts`).
+   * Quem precisa reler depois da corrida confere por ele (E4: `assignments_request_uq`).
+   */
+  readonly constraint: string | null
+
+  constructor(message: string, constraint: string | null = null) {
     super(message)
     this.name = 'SchoolConflictError'
+    this.constraint = constraint
   }
 }
 

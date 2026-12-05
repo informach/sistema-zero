@@ -4,8 +4,9 @@
 -- tinha SELECT, INSERT, UPDATE em `assignments` (0010), e as colunas novas valem por ela.
 --
 -- A escola (o espaço, papel institutions_tenant) só alcança as linhas dela:
--- assignment_students: lê, grava quem recebe (atribuir e confirmar quem entrou depois) e muda o que o
---   aluno abriu (a versão vista). Nunca apaga. As FKs compostas recusam a atividade e a matrícula de
+-- assignment_students: lê, grava quem recebe (atribuir e confirmar quem entrou depois) e muda SÓ o
+--   que o aluno abriu (as duas colunas da versão vista: a revisão, a versão de quando recebeu e o
+--   "entrou depois" nunca mudam). Nunca apaga. As FKs compostas recusam a atividade e a matrícula de
 --   outra escola, também na equipe.
 -- assignment_instructions: lê e grava cada versão nova. Nunca muda nem apaga (o histórico fica).
 -- assignment_threads: lê e cria a conversa de quem recebeu. Nunca muda nem apaga.
@@ -13,7 +14,9 @@
 --   a data nunca mudam). Nunca apaga.
 -- class_sessions: lê, abre e muda (a janela do Zappy e o encerrar). Nunca apaga.
 -- A equipe já tem todas pelo ALTER DEFAULT PRIVILEGES da 0001.
-GRANT SELECT, INSERT, UPDATE ON "institutions"."assignment_students" TO institutions_tenant;
+GRANT SELECT, INSERT ON "institutions"."assignment_students" TO institutions_tenant;
+--> statement-breakpoint
+GRANT UPDATE ("seen_instruction_version", "first_opened_at") ON "institutions"."assignment_students" TO institutions_tenant;
 --> statement-breakpoint
 ALTER TABLE "institutions"."assignment_students" ENABLE ROW LEVEL SECURITY;
 --> statement-breakpoint

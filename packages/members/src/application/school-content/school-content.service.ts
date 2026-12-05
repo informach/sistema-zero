@@ -12,12 +12,13 @@ import {
   sha256Hex,
   stableJson,
 } from '../../domain/activity-attempts/attempt'
+import { lessonSetCourseEligible } from '../../domain/lesson-sets/lesson-set'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
-import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { SchoolContentReader } from '../../domain/ports/school-content-reader.port'
 import {
   SchoolContentInvalidError,
   SchoolContentNotFoundError,
+  SchoolContentUnavailableError,
 } from '../../domain/school-content/school-content'
 
 /** O mesmo teto do manifesto da execução da Jornada (a revisão sai da mesma régua). */
@@ -31,11 +32,12 @@ function includes<T extends string>(list: readonly T[], value: unknown): value i
  * Sistema Zero Escola, lote E4 (04/12/2026): o que o serviço das escolas (`institutions`, consumidor
  * HMAC pela borda) lê do Members para a atividade da escola. Só leitura.
  *
- * - `resolve`: a aula da Jornada (só curso `shared_journey`) com a revisão publicada do curso, a
- *   MESMA régua da execução da Jornada (`coursePublicationRevisionIdFor` sobre o manifesto das aulas
- *   publicadas e as revisões das estruturas), o número da aula e se está no ar; ou a atividade da
- *   biblioteca com a revisão publicada de agora, o slug da biblioteca e se está no ar (a biblioteca
- *   publicada e a revisão sem retirada).
+ * - `resolve`: a aula da Jornada (só curso `shared_journey`, e só o que tem as evidências da aula:
+ *   Kids, das crianças, gravado, senão 409) com a revisão publicada do curso, a MESMA régua da
+ *   execução da Jornada (`coursePublicationRevisionIdFor` sobre o manifesto das aulas publicadas e
+ *   as revisões das estruturas, lidas numa consulta só), o número da aula e se está no ar; ou a
+ *   atividade da biblioteca com a revisão publicada de agora, o slug da biblioteca e se está no ar
+ *   (a biblioteca publicada e a revisão sem retirada que bloqueia a execução).
  * - `attempts`: a tentativa mais nova de cada perfil (até 60) com a origem `institution_assignment`
  *   da atividade daquela escola. Quem decide de quais perfis perguntar é o `institutions` (as
  *   matrículas da turma, pela política de linha dele); aqui, os ids dos perfis nunca vão ao log.
@@ -45,7 +47,6 @@ export class SchoolContentService {
     private readonly deps: {
       reader: SchoolContentReader
       courses: Pick<CourseRepository, 'findOutline'>
-      structures: Pick<LearningRepository, 'getStructure'>
       logger: Logger
     },
   ) {}
@@ -62,16 +63,26 @@ export class SchoolContentService {
     // Só a Jornada: curso específico de um app (ou para pais) não é atividade da escola.
     if (lesson?.courseOrigin !== 'shared_journey')
       throw new SchoolContentNotFoundError('Não encontramos esta aula na Jornada.')
+    // A régua das evidências da aula (lote 18): só o curso Kids, das crianças, gravado. Outro curso
+    // nunca teria o resultado da atividade, então a escola não atribui (409).
+    if (
+      !lessonSetCourseEligible({
+        audience: lesson.courseAudience,
+        learner: lesson.courseLearner,
+        modality: lesson.courseModality,
+      })
+    )
+      throw new SchoolContentUnavailableError()
     const outline = await this.deps.courses.findOutline(lesson.courseId, { publishedOnly: true })
     const lessonIds = outline
       .flatMap((module) => module.lessons.map((item) => item.id))
       .slice(0, MAX_MANIFEST_LESSONS)
-    const manifest: { lessonId: string; structureRevision: string | null }[] = []
-    for (const id of lessonIds)
-      manifest.push({
-        lessonId: id,
-        structureRevision: (await this.deps.structures.getStructure(id))?.revision ?? null,
-      })
+    // As revisões das estruturas numa leitura só (a mesma coluna do `getStructure` da execução).
+    const revisions = await this.deps.reader.structureRevisions(lessonIds)
+    const manifest = lessonIds.map((id) => ({
+      lessonId: id,
+      structureRevision: revisions.get(id) ?? null,
+    }))
     const position = lessonIds.indexOf(lesson.id)
     return {
       kind: 'jornada_aula',
@@ -98,7 +109,7 @@ export class SchoolContentService {
       parentTitle: activity.libraryTitle,
       number: null,
       librarySlug: activity.librarySlug,
-      available: activity.libraryState === 'published' && !activity.revisionWithdrawn,
+      available: activity.libraryState === 'published' && !activity.revisionBlocked,
     }
   }
 

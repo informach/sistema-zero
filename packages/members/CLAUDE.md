@@ -8,11 +8,13 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
 (`school-activities.ts`):
 - `POST /members/internal/school-content/resolve` `{kind:'jornada_aula', lessonId}` ou
   `{kind:'biblioteca_atividade', activityId}`: a aula SÓ de curso `shared_journey` (outro curso ou aula
-  que não existe: 404 `SCHOOL_CONTENT_NOT_FOUND`), com o número no esboço publicado e a revisão
-  publicada do curso pela MESMA régua da execução da Jornada (`coursePublicationRevisionIdFor` sobre o
-  manifesto das aulas publicadas e das revisões das estruturas); ou a atividade com a revisão de agora
+  que não existe: 404 `SCHOOL_CONTENT_NOT_FOUND`) e com as evidências da aula
+  (`lessonSetCourseEligible`: Kids, das crianças, gravado; senão 409 `SCHOOL_CONTENT_UNAVAILABLE`), com
+  o número no esboço publicado e a revisão publicada do curso pela MESMA régua da execução da Jornada
+  (`coursePublicationRevisionIdFor` sobre o manifesto das aulas publicadas e das revisões das
+  estruturas, lidas numa consulta só: `structureRevisions`); ou a atividade com a revisão de agora
   (`current_revision_id`), o slug da biblioteca e `available` (biblioteca publicada e revisão sem
-  retirada).
+  retirada que bloqueia: só `blocks_execution = true` tira do ar, o `revisionBlocked`).
 - `POST /members/internal/school-content/attempts` `{institutionId, assignmentId, profileIds}` (1 a 60):
   a tentativa mais nova de cada perfil com `origin_kind = 'institution_assignment'` e o `institutionId`
   e o `assignmentId` daquela origem (filtro no jsonb). Os ids dos perfis nunca vão ao log.

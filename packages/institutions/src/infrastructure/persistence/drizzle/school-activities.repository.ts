@@ -42,6 +42,7 @@ import type {
   NewActivityStudent,
   NewClassSession,
   NewSchoolActivity,
+  ReceivedActivityRecord,
   SchoolActivitiesSystemRepository,
   SchoolActivitiesTenantRepository,
   SchoolActivitiesTx,
@@ -381,6 +382,37 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       .orderBy(desc(assignments.createdAt), desc(assignments.id))
       .limit(page.limit)
     return rows.map(activityRecord)
+  }
+
+  async receivedActivities(
+    enrollmentIds: readonly string[],
+    limit: number,
+  ): Promise<ReceivedActivityRecord[]> {
+    if (!enrollmentIds.length) return []
+    // A junção com quem recebeu filtra ANTES do teto: as abertas da turma que o aluno não recebeu
+    // nunca ocupam o lugar das que ele recebeu.
+    const rows = await this.tx
+      .select({ ...activityColumns, enrollmentId: assignmentStudents.classEnrollmentId })
+      .from(assignments)
+      .innerJoin(classes, eq(classes.id, assignments.classId))
+      .innerJoin(
+        assignmentStudents,
+        and(
+          eq(assignmentStudents.assignmentId, assignments.id),
+          inArray(assignmentStudents.classEnrollmentId, [...enrollmentIds]),
+        ),
+      )
+      .leftJoin(
+        assignmentInstructions,
+        and(
+          eq(assignmentInstructions.assignmentId, assignments.id),
+          eq(assignmentInstructions.version, assignments.instructionVersion),
+        ),
+      )
+      .where(and(CLASS_ACTIVITY, eq(assignments.status, 'ativa')))
+      .orderBy(desc(assignments.createdAt), desc(assignments.id))
+      .limit(limit)
+    return rows.map(({ enrollmentId, ...row }) => ({ activity: activityRecord(row), enrollmentId }))
   }
 
   async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
