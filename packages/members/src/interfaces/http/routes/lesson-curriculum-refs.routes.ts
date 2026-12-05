@@ -1,7 +1,7 @@
-import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { LessonCurriculumRefsService } from '../../../application/lesson-curriculum/lesson-curriculum-refs.service'
-import { assertInternalCaller, requireAdmin, resolveCourseSession, resolveUserId } from '../auth'
+import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
+import { assertSchoolStaffSession } from './school-teaching.routes'
 
 export interface LessonCurriculumRefsRoutesDeps {
   service: Pick<LessonCurriculumRefsService, 'list' | 'replace'>
@@ -80,20 +80,8 @@ export function schoolCurriculumRefsRoutes(deps: SchoolCurriculumRefsRoutesDeps)
     .post(
       '/curriculum-refs',
       ({ headers, body }) => {
-        if (!headers['x-auth-user-id']) throw new UnauthorizedError('Autenticação necessária')
-        if (
-          headers['x-auth-impersonator-id'] !== undefined ||
-          headers['x-auth-impersonation-mode'] !== undefined
-        )
-          throw new ForbiddenError('A sessão de suporte não lê os relatórios da escola.')
-        const session = resolveCourseSession(headers)
-        if (
-          session.app !== 'escola' ||
-          !session.schoolStaff ||
-          session.subjectKind !== 'adult_account' ||
-          headers['x-auth-kids-context']
-        )
-          throw new ForbiddenError('Esta parte é da equipe da escola, no app Escola.')
+        // A3: a mesma régua das leituras de quem dá aula (`school-teaching.routes.ts`).
+        assertSchoolStaffSession(headers)
         return deps.service.listForSchool(body.lessonIds)
       },
       {

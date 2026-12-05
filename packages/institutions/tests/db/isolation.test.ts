@@ -2807,7 +2807,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ['1ª série A', false, ['Júlia Martins']],
       ['5º A', true, ['Paula Ribeiro']],
     ])
-    expect((await schools.myClasses(C, paula)).classes).toEqual([
+    // A3: a vista inteira da turma, com a Biblioteca Escolar do contrato de C e quem dá aula.
+    expect((await schools.myClasses(C, paula)).classes).toMatchObject([
       {
         id: quinto.id,
         schoolYearId: ano.id,
@@ -2816,6 +2817,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         grade: 'ef5',
         shift: 'manha',
         students: 0,
+        zappy: 'desligado',
+        libraryCovered: true,
+        teachers: [{ userId: PAULA, name: 'Paula Ribeiro' }],
       },
     ])
     // A gestão lê as contas do G5, as cobranças (o Pix só em aberto, a nota sem a chave) e a

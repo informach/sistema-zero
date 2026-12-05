@@ -169,6 +169,27 @@ describe('a atividade da escola (E4)', () => {
     expect((await service.list(A, paula, { state: 'rascunhos' })).items).toHaveLength(1)
   })
 
+  test('A3: os alunos da turma para quem dá aula nela; a turma de outra pessoa é invisível', async () => {
+    const { world, service, quinto, ana, bia, caio } = montar()
+    world.addStudent(A, quinto, 'Davi Lima', { status: 'encerrada' })
+    const { students } = await service.classStudents(A, quinto, paula)
+    // Só as matrículas abertas, em ordem de nome, com a situação e se o perfil existe.
+    expect(students.map((s) => [s.enrollmentId, s.name, s.status, s.hasProfile])).toEqual([
+      [ana, 'Ana Clara', 'ativa', true],
+      [bia, 'Bia Souza', 'ativa', false],
+      [caio, 'Caio Nunes', 'solicitada', false],
+    ])
+    // A coordenação lê qualquer turma; o professor de outra turma recebe 404; B não lê nada de A.
+    expect((await service.classStudents(A, quinto, carla)).students).toHaveLength(3)
+    expect(await falha(() => service.classStudents(A, quinto, marcos))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    expect(await falha(() => service.classStudents(B, quinto, sergio))).toBeInstanceOf(Error)
+    expect(await falha(() => service.classStudents(A, 'turma', paula))).toBeInstanceOf(
+      SchoolInvalidError,
+    )
+  })
+
   test('a biblioteca só nas turmas do contrato; fora do ar e de outra biblioteca, 409; sem a aula, 404; Members fora, 502', async () => {
     const { service, gateway, quinto, sexto } = montar()
     const { activity } = await service.create(A, { classId: quinto, content: biblioteca }, paula)

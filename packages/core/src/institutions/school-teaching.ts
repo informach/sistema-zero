@@ -1,0 +1,122 @@
+/**
+ * Sistema Zero Escola, lote A3 (05/12/2026): o que quem dá aula lê do Members no app Escola (telas
+ * P1, P3, P4, P7 e P9). Só a sessão do app Escola com vínculo de equipe com uma escola chega a
+ * estas leituras (`/members/school/*`). É conteúdo de autoria da equipe do Sistema Zero (o mesmo
+ * para todas as escolas), mais o progresso da PRÓPRIA conta de quem lê (a Jornada do professor).
+ * Nenhuma delas lê dado de aluno.
+ *
+ * Sem zod e sem nada de servidor: roda no navegador.
+ */
+
+import type { CreatorPostLevel } from '../journey/creator-curriculum'
+
+/** Até quantas aulas cabem num pedido do cartão da aula (`POST /members/school/lessons`). */
+export const SCHOOL_TEACHING_LESSONS_MAX = 20
+
+/** Uma referência da BNCC da aula, como o Admin cadastrou (E6). */
+export interface SchoolTeachingRefView {
+  code: string
+  text: string
+}
+
+/** Uma aula do curso da Jornada no mapa do professor (P4). */
+export interface SchoolJourneyLessonView {
+  lessonId: string
+  title: string
+  /** A posição da aula no curso (1, 2, 3...), a mesma do "aula 3" da atividade. */
+  number: number
+  minutes: number | null
+  /** Quando a conta de quem lê concluiu a aula (a Jornada do professor), ou `null`. */
+  completedAt: string | null
+}
+
+/** Os cursos de cada posto que o mapa mostra: os da trilha (2D e 3D) e a missão. */
+export const SCHOOL_JOURNEY_COURSE_ROLES = ['base2d', 'base3d', 'mission'] as const
+export type SchoolJourneyCourseRole = (typeof SCHOOL_JOURNEY_COURSE_ROLES)[number]
+
+export interface SchoolJourneyCourseView {
+  role: SchoolJourneyCourseRole
+  courseId: string
+  slug: string
+  title: string
+  lessons: SchoolJourneyLessonView[]
+}
+
+/** O posto aberto no mapa (P4). */
+export interface SchoolJourneyStageView {
+  level: CreatorPostLevel
+  title: string
+  genre: string | null
+  goal: string | null
+  courses: SchoolJourneyCourseView[]
+}
+
+/**
+ * `GET /members/school/journey?level=`: os postos do currículo publicado (as abas) e o posto pedido
+ * (sem `level`, o primeiro). Os ids são os canônicos da Jornada compartilhada: são os que a escola
+ * atribui (a atividade `jornada_aula`).
+ */
+export interface SchoolJourneyView {
+  stages: { level: CreatorPostLevel; title: string }[]
+  stage: SchoolJourneyStageView | null
+}
+
+/**
+ * `POST /members/school/lessons` `{lessonIds}`: o cartão de cada aula da Jornada (P4 "Ver aula", P1
+ * "Antes da aula de hoje" e P7). `tabletCompletion: false` quando a aula pede o que só a conta da
+ * família guarda (quiz, Estúdio, Pinta, Molda, certificado ou parte com critério de conclusão): no
+ * tablet da escola ela abre para ler, e a conclusão é recusada com `SCHOOL_LESSON_GATED` (E6).
+ */
+export interface SchoolLessonCardView {
+  lessonId: string
+  courseId: string
+  courseSlug: string
+  courseTitle: string
+  title: string
+  number: number
+  minutes: number | null
+  refs: SchoolTeachingRefView[]
+  completedAt: string | null
+  tabletCompletion: boolean
+}
+
+/** Uma atividade da Biblioteca Escolar no catálogo do professor (P3), da revisão publicada. */
+export interface SchoolLibraryActivityView {
+  activityId: string
+  revisionId: string
+  title: string
+  description: string
+  /** O tempo da versão mais curta, em minutos. */
+  minutes: number
+  /** Os aparelhos em que alguma versão funciona (`tablet`, `computer`...). */
+  devices: string[]
+  /** O que o aluno faz (as instruções de começo). */
+  startingInstructions: string
+  /** Como saber se praticou (o procedimento do teste do jogo). */
+  playtest: string[]
+  /** Os apoios das versões, sem repetir. */
+  supports: string[]
+  /** Os códigos das referências curriculares (BNCC). */
+  curricularCodes: string[]
+}
+
+/** `GET /members/school/library`: a Biblioteca Escolar publicada (ou `null`) e as atividades. */
+export interface SchoolLibraryView {
+  library: { id: string; title: string; description: string | null } | null
+  activities: SchoolLibraryActivityView[]
+}
+
+/** Uma trilha da formação: curso específico do Escola, com as aulas e o progresso de quem lê. */
+export interface SchoolFormationCourseView {
+  courseId: string
+  slug: string
+  title: string
+  subtitle: string | null
+  description: string | null
+  lessons: { lessonId: string; title: string; completedAt: string | null }[]
+}
+
+/** `GET /members/school/formation`: as trilhas da formação publicadas (destino `escola`). */
+export interface SchoolFormationView {
+  courses: SchoolFormationCourseView[]
+}

@@ -35,6 +35,7 @@ import {
   type SchoolAttemptView,
   type SchoolClassSessionStatusView,
   type SchoolClassSessionView,
+  type SchoolClassStudentView,
   type SchoolContentRef,
   type SchoolFamilyThreadView,
   type SchoolMessageView,
@@ -477,6 +478,32 @@ export class InstitutionSchoolActivitiesService {
     return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) =>
       this.detail(tx, await this.visibleActivity(tx, activityId, role, actor.userId)),
     )
+  }
+
+  /**
+   * A3: os alunos da turma com a matrícula aberta (P2, aba Alunos, e P5, "Alguns alunos"), em ordem
+   * de nome. A professora só lê as turmas dela (a de outra é invisível: 404); a gestão e a
+   * coordenação, todas. Só o nome do cadastro, a situação e se o perfil existe.
+   */
+  async classStudents(
+    institutionId: string,
+    classId: string,
+    actor: SchoolActor,
+  ): Promise<{ students: SchoolClassStudentView[] }> {
+    const id = readUuid(classId, MSG.class)
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      const klass = await this.classForRead(tx, id, role, actor.userId)
+      const students = await tx.classStudents(klass.id, ['ativa', 'solicitada'])
+      return {
+        students: students.map((s) => ({
+          enrollmentId: s.enrollmentId,
+          name: s.name,
+          status: s.status,
+          hasProfile: s.profileId !== null,
+          activatedAt: s.activatedAt,
+        })),
+      }
+    })
   }
 
   /**

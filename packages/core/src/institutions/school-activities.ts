@@ -16,6 +16,7 @@
 import type { AssignmentStatus } from './assignments'
 import type { InstitutionGrade, InstitutionStaffRole } from './index'
 import { SCHOOL_CLASS_MAX_STUDENTS, type SchoolModule, type SchoolZappyRule } from './school'
+import type { SchoolEnrollmentStatus } from './school-students'
 
 function includes<T extends string>(list: readonly T[], value: unknown): value is T {
   return typeof value === 'string' && (list as readonly string[]).includes(value)
@@ -531,6 +532,18 @@ export interface SchoolActivityStudentView {
 export interface SchoolActivityJoinerView {
   enrollmentId: string
   name: string
+  activatedAt: string | null
+}
+
+/**
+ * A3: um aluno da turma como quem dá aula nela lê (P2, aba Alunos, e P5, "Alguns alunos"): a
+ * matrícula aberta, o nome do cadastro da escola e se o perfil já existe.
+ */
+export interface SchoolClassStudentView {
+  enrollmentId: string
+  name: string
+  status: SchoolEnrollmentStatus
+  hasProfile: boolean
   activatedAt: string | null
 }
 

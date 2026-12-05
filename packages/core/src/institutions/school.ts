@@ -478,16 +478,12 @@ export interface SchoolUnitView {
   teachers: { active: number; invited: number; max: number } | null
 }
 
-/** A turma do professor (P1 Minhas turmas). */
-export interface SchoolTeacherClassView {
-  id: string
-  schoolYearId: string
+/**
+ * A turma de quem dá aula nela (P1 Minhas turmas e P2 A turma). A3: a vista inteira da turma (a
+ * regra do Zappy, a Biblioteca Escolar e quem dá aula junto), mais o nome do ano letivo.
+ */
+export interface SchoolTeacherClassView extends SchoolClassView {
   schoolYearLabel: string
-  name: string
-  grade: InstitutionGrade
-  shift: SchoolClassShift
-  /** Alunos na turma (as matrículas abertas). */
-  students: number
 }
 
 /**

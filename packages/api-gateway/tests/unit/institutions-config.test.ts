@@ -1214,6 +1214,63 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('A3: as telas do professor, com a auth do espaço e do Members; o Kids não alcança', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const TURMA = '77777777-7777-4777-8777-777777777777'
+    const alunos = `/institutions/space/${ID}/school/classes/${TURMA}/students`
+    expect(registry.resolve('GET', alunos, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-class-students',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+    })
+    expect(registry.resolve('POST', alunos, 'v1')).toBeUndefined()
+    // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
+    for (const [metodo, caminho, id] of [
+      ['GET', '/members/school/journey', 'members-school-journey'],
+      ['POST', '/members/school/lessons', 'members-school-lessons'],
+      ['GET', '/members/school/library', 'members-school-library'],
+      ['GET', '/members/school/formation', 'members-school-formation'],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota).toMatchObject({
+        id,
+        service: 'members',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        transforms: membersTransforms,
+        timeoutMs: 15_000,
+        rateLimit: { max: 60, by: 'principal' },
+      })
+      expect(rota?.audit).toBeUndefined()
+      expect(rota?.maxBodyBytes).toBe(metodo === 'POST' ? 4096 : undefined)
+    }
+    expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
+    expect(registry.resolve('POST', '/members/school/journey', 'v1')).toBeUndefined()
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    for (const [metodo, caminho] of [
+      ['GET', alunos],
+      ['GET', '/members/school/journey'],
+      ['POST', '/members/school/lessons'],
+      ['GET', '/members/school/library'],
+      ['GET', '/members/school/formation'],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
   test('E3: os alunos, a planilha e a matrícula, cada rota com a auth, o limite, o corpo e o prazo', () => {
     const registry = registroComReais()
     const tokenInterno = [

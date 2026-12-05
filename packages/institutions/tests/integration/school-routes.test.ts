@@ -457,7 +457,8 @@ describe('rotas do espaço da escola', () => {
     expect((await call(server, 'GET', `${base}/classes`, professor)).status).toBe(403)
     expect((await call(server, 'GET', `${base}/contract`, professor)).status).toBe(403)
     const minhas = await call(server, 'GET', `${base}/my-classes`, professor)
-    expect(minhas.body).toEqual({
+    // A3: a vista inteira da turma (a regra do Zappy e a Biblioteca Escolar), mais o ano letivo.
+    expect(minhas.body).toMatchObject({
       classes: [
         {
           id: classId,
@@ -467,6 +468,9 @@ describe('rotas do espaço da escola', () => {
           grade: 'ef6',
           shift: 'tarde',
           students: 0,
+          status: 'ativa',
+          zappy: 'em_aula',
+          libraryCovered: false,
         },
       ],
     })

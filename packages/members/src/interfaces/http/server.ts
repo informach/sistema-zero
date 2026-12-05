@@ -109,6 +109,10 @@ import { scholarshipRoutes } from './routes/scholarship.routes'
 import { type SchoolAccessRoutesDeps, schoolAccessRoutes } from './routes/school-access.routes'
 import { type SchoolContentRoutesDeps, schoolContentRoutes } from './routes/school-content.routes'
 import { type SchoolStudentRoutesDeps, schoolStudentRoutes } from './routes/school-student.routes'
+import {
+  type SchoolTeachingRoutesDeps,
+  schoolTeachingRoutes,
+} from './routes/school-teaching.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -202,6 +206,8 @@ export interface HttpDeps {
   lessonCurriculumRefs?: LessonCurriculumRefsRoutesDeps
   /** A2: a equipe da escola lê as referências da BNCC das aulas atribuídas (G12). */
   schoolCurriculumRefs?: SchoolCurriculumRefsRoutesDeps
+  /** A3: o que quem dá aula lê no app Escola (Jornada, aula, Biblioteca Escolar e formação). */
+  schoolTeaching?: SchoolTeachingRoutesDeps
   content: ContentRoutesDeps
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
@@ -515,6 +521,7 @@ export function createServer(deps: HttpDeps) {
       ? schoolCurriculumRefsRoutes(deps.schoolCurriculumRefs)
       : new Elysia(),
   )
+  app.use(deps.schoolTeaching ? schoolTeachingRoutes(deps.schoolTeaching) : new Elysia())
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))

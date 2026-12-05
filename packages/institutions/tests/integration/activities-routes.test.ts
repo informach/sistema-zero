@@ -200,6 +200,33 @@ describe('rotas da atividade, dos recados e da aula em sala (E4)', () => {
     expect((encerrada.body?.activity as { status: string }).status).toBe('encerrada')
   })
 
+  test('A3: os alunos da turma para quem dá aula nela; outra turma 404, id torto 400', async () => {
+    const { server, sexto, ana } = montar()
+    const caminho = `/institutions/space/${A}/school/classes/${sexto}/students`
+    const lidos = await call(server, 'GET', caminho, espaco(PAULA, 'professor'))
+    expect([lidos.status, lidos.cache]).toEqual([200, 'private, no-store'])
+    expect(lidos.body).toEqual({
+      students: [
+        {
+          enrollmentId: ana,
+          name: 'Ana Clara',
+          status: 'ativa',
+          hasProfile: true,
+          activatedAt: expect.any(String),
+        },
+      ],
+    })
+    const outro = await call(server, 'GET', caminho, espaco(MARCOS, 'professor'))
+    expect([outro.status, code(outro)]).toEqual([404, 'SCHOOL_NOT_FOUND'])
+    const torto = await call(
+      server,
+      'GET',
+      `/institutions/space/${A}/school/classes/turma/students`,
+      espaco(PAULA, 'professor'),
+    )
+    expect(torto.status).toBe(400)
+  })
+
   test('os recados: mandar (201), ler a conversa e marcar como lida; a família só lê', async () => {
     const { server, sexto, ana } = montar()
     const base = `/institutions/space/${A}/school/activities`

@@ -244,10 +244,15 @@ export class InstitutionSchoolService {
     }))
   }
 
-  /** Os passos e os encontros da implantação (G2): gestão e coordenação. */
+  /**
+   * Os passos e os encontros da implantação (G2): gestão e coordenação. A3: o professor lê só os
+   * encontros (a Formação, P9), com as contas feitas sobre eles.
+   */
   implantation(institutionId: string, actor: SchoolActor): Promise<SchoolImplantationView> {
-    return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => {
-      const steps = (await tx.steps()).map(stepView)
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, _institution, role) => {
+      const steps = (await tx.steps())
+        .map(stepView)
+        .filter((step) => ORGANIZERS.includes(role) || step.kind === 'encontro')
       return {
         steps,
         done: steps.filter((step) => step.doneAt !== null).length,
@@ -551,24 +556,23 @@ export class InstitutionSchoolService {
     return view
   }
 
-  /** As turmas em que a pessoa dá aula (P1 Minhas turmas): as ativas de anos não encerrados. */
+  /**
+   * As turmas em que a pessoa dá aula (P1 Minhas turmas): as ativas de anos não encerrados. A3: a
+   * vista inteira de cada turma (a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem
+   * dá aula junto), mais o nome do ano letivo.
+   */
   myClasses(
     institutionId: string,
     actor: SchoolActor,
   ): Promise<{ classes: SchoolTeacherClassView[] }> {
     return this.access.read(institutionId, actor, EVERYONE, async (tx) => {
       const records = await tx.classesTaughtBy(actor.userId)
-      const students = await tx.studentsByClass(records.map((record) => record.id))
+      const views = await this.classViews(tx, records)
       return {
-        classes: records.map((record) => ({
-          id: record.id,
-          schoolYearId: record.schoolYearId,
-          schoolYearLabel: record.schoolYearLabel,
-          name: record.name,
-          grade: record.grade,
-          shift: record.shift,
-          students: students.get(record.id) ?? 0,
-        })),
+        classes: records.flatMap((record, index) => {
+          const view = views[index]
+          return view ? [{ ...view, schoolYearLabel: record.schoolYearLabel }] : []
+        }),
       }
     })
   }

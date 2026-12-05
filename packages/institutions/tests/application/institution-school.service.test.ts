@@ -128,7 +128,6 @@ describe('o espaço da escola: quem pode o quê', () => {
     for (const leitura of [
       () => service.classes(A, professora),
       () => service.years(A, professora),
-      () => service.implantation(A, professora),
       () =>
         service.createYear(
           A,
@@ -578,7 +577,8 @@ describe('quem dá aula na turma', () => {
     await service.addTeacher(A, sexto.id, PAULA, gestao)
     await service.addTeacher(A, sexto.id, JULIA, gestao)
     world.students.set(sexto.id, 20)
-    expect((await service.myClasses(A, professora)).classes).toEqual([
+    const minhas = (await service.myClasses(A, professora)).classes
+    expect(minhas).toMatchObject([
       {
         id: quinto.id,
         schoolYearId: ano.id,
@@ -587,6 +587,9 @@ describe('quem dá aula na turma', () => {
         grade: 'ef5',
         shift: 'manha',
         students: 0,
+        status: 'ativa',
+        zappy: 'desligado',
+        libraryCovered: false,
       },
       {
         id: sexto.id,
@@ -596,8 +599,17 @@ describe('quem dá aula na turma', () => {
         grade: 'ef6',
         shift: 'tarde',
         students: 20,
+        zappy: 'em_aula',
+        libraryCovered: false,
       },
     ])
+    // A3: a vista inteira da turma, com quem dá aula junto (a mesma da lista da gestão).
+    expect(minhas[1]?.teachers.map((t) => t.userId).sort()).toEqual([PAULA, JULIA].sort())
+    const daGestao = (await service.classes(A, gestao)).classes.find((c) => c.id === sexto.id)
+    expect({ ...minhas[1], schoolYearLabel: undefined }).toEqual({
+      ...daGestao,
+      schoolYearLabel: undefined,
+    } as never)
     // A turma encerrada sai; a gestão sem turma vê a lista vazia; B não vê nada de A.
     await service.closeClass(A, quinto.id, gestao)
     expect((await service.myClasses(A, professora)).classes.map((c) => c.id)).toEqual([sexto.id])
@@ -736,6 +748,12 @@ describe('o contrato, as cobranças e a implantação para a gestão', () => {
     expect(view.steps.map((s) => [s.kind, s.title, s.doneAt !== null])).toEqual([
       ['passo', 'Contrato aceito', true],
       ['encontro', 'Formação da equipe', false],
+    ])
+    // A3: o professor lê só os encontros (a Formação, P9), com as contas feitas sobre eles.
+    const doProfessor = await service.implantation(A, professora)
+    expect([doProfessor.done, doProfessor.total]).toEqual([0, 1])
+    expect(doProfessor.steps.map((s) => [s.kind, s.title])).toEqual([
+      ['encontro', 'Formação da equipe'],
     ])
     expect(await service.implantation(B, gestaoB)).toEqual({ steps: [], done: 0, total: 0 })
   })

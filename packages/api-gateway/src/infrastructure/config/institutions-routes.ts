@@ -928,6 +928,39 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/sessions/:sessionId/close`,
       },
+      // ── As telas do professor no app Escola (A3) ──────────────────────────────────────────────
+      // Os alunos da turma para quem dá aula nela (P2 e P5): o serviço confere a turma da pessoa.
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-students',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/students`,
+      },
+      // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
+      // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
+      // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
+      // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
+      ...(
+        [
+          ['members-school-journey', 'GET', '/members/school/journey'],
+          ['members-school-lessons', 'POST', '/members/school/lessons'],
+          ['members-school-library', 'GET', '/members/school/library'],
+          ['members-school-formation', 'GET', '/members/school/formation'],
+        ] as const
+      ).map(
+        ([id, method, pathPattern]): Route => ({
+          id,
+          methods: [method],
+          pathPattern,
+          service: 'members',
+          auth: { required: true, mode: 'any', strategies: ['jwt'] },
+          authorize: { statuses: ['active'] },
+          transforms: opts.membersTransforms ?? [],
+          ...(method === 'POST' ? { maxBodyBytes: 4 * 1024 } : {}),
+          timeoutMs: 15_000,
+          rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+        }),
+      ),
       // A regra do Zappy (E6): o members pergunta se há aula em sala aberta na turma. HMAC só do
       // consumidor `members`, com o token interno do serviço; o teto é o disjuntor do agregado.
       {
