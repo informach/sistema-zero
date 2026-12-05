@@ -44,6 +44,10 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  initializeEmptySubjectDomainOn,
+  requireSubjectDomainOriginOn,
+} from '../../src/infrastructure/persistence/drizzle/subject-domain-origin'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-05T13:00:00Z'),
@@ -402,6 +406,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       async (tx, _identity, _at, budget) => {
         await qualifyCreationSubjectGeneration(tx, context, true, budget)
         await assertLessonCreationSource(tx, budget, true, context)
+        const origin = await initializeEmptySubjectDomainOn(tx, context, 'creations', budget)
+        expect(origin.key.identity).toEqual(value)
+        expect(origin.proof.source).toBe('school_learning_scope_v1')
+        expect(await requireSubjectDomainOriginOn(tx, context, 'creations', budget)).toEqual(origin)
         const generation = await readCreationSubjectGenerationOn(tx, value, budget)
         expect(generation?.origin).toBeNull()
         expect(generation?.birth).toBe(birth)

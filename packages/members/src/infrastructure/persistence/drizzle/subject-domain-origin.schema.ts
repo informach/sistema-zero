@@ -1,5 +1,4 @@
-/** DRAFT ISOLADO: não exportado pelo schema principal; sem migration/ordinal ou runtime ativado.
- * As duas tabelas precisam triggers INSERT-only (inclusive TRUNCATE) no mesmo corte antes de uso. */
+/** Recibos de origem por domínio. Gravação exige geração e proveniência imutável qualificadas. */
 
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import type {
@@ -20,6 +19,8 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { canonicalLearnerProfiles } from './schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')
 const digest = (parts: SQL[]) =>
@@ -149,7 +150,11 @@ export const subjectDomainOrigins = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
+    originInstitutionId: uuid('origin_institution_id'),
+    originRegistrationId: uuid('origin_registration_id'),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -161,6 +166,7 @@ export const subjectDomainOrigins = members.table(
     sourceKind: text('source_kind')
       .$type<
         | 'current_learning_actor'
+        | 'school_learning_scope_v1'
         | 'guardian_subject_context_v1'
         | 'learner_materialization_v2'
         | 'own_parent_learning_v1'
@@ -183,7 +189,7 @@ export const subjectDomainOrigins = members.table(
   (t) => [
     primaryKey({
       name: 'subject_domain_origins_pk',
-      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt, t.domain],
+      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt, t.domain],
     }),
     unique('subject_domain_origins_receipt_uq').on(t.receiptRef),
     unique('subject_domain_origins_binding_uq').on(
@@ -197,11 +203,11 @@ export const subjectDomainOrigins = members.table(
     ),
     foreignKey({
       name: 'subject_domain_origins_generation_fk',
-      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt],
+      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.creatorAccountSnapshotId,
+        creationSubjectGenerations.storageOriginKey,
         creationSubjectGenerations.authCreatedAt,
       ],
     })
@@ -236,6 +242,24 @@ export const subjectDomainOrigins = members.table(
     })
       .onDelete('restrict')
       .onUpdate('restrict'),
+    foreignKey({
+      name: 'subject_domain_origins_institution_fk',
+      columns: [t.subjectId, t.institutionOriginSha256, t.authCreatedAt],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+        canonicalLearnerProfiles.originAuthCreatedAt,
+      ],
+    }),
+    check(
+      'subject_domain_origins_institution_ck',
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.originInstitutionId} is null and ${t.originRegistrationId} is null and ${t.institutionOriginSha256} is null)
+      or (${t.subjectKind}='learner_profile' and ${t.creatorAccountSnapshotId} is null and ${t.originKind}='empty_initialization'
+        and ${t.originInstitutionId} is not null and ${t.originRegistrationId} is not null
+        and ${t.institutionOriginSha256}=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',${t.originInstitutionId}::text,${t.originRegistrationId}::text,${utc6(sql`${t.authCreatedAt}`)}),'UTF8')),'hex'))
+    ) is true`,
+    ),
     check(
       'subject_domain_origins_kind_ck',
       sql`${t.subjectKind} in ('adult_account','learner_profile') and
@@ -249,7 +273,7 @@ export const subjectDomainOrigins = members.table(
     check(
       'subject_domain_origins_proof_ck',
       sql`(
-    (${t.originKind}='empty_initialization' and ${t.sourceKind} in ('current_learning_actor','guardian_subject_context_v1','learner_materialization_v2','own_parent_learning_v1','own_parent_lesson_creation_v1')
+    (${t.originKind}='empty_initialization' and ${t.sourceKind} in ('current_learning_actor','school_learning_scope_v1','guardian_subject_context_v1','learner_materialization_v2','own_parent_learning_v1','own_parent_lesson_creation_v1')
       and ${t.reviewReceiptRef} is null and ${t.reviewReceiptHash} is null and ${t.reviewDisposition} is null)
     or (${t.originKind}='historical_review' and ${t.sourceKind}='subject_generation_review_v1'
       and ${t.reviewReceiptRef} is not null and ${t.reviewReceiptHash} is not null and ${t.reviewDisposition}='confirmed_for_generation')
@@ -258,6 +282,7 @@ export const subjectDomainOrigins = members.table(
     check(
       'subject_domain_origins_purpose_ck',
       sql`(${t.sourceKind}<>'guardian_subject_context_v1' or ${t.domain}='parent_controls')
+    and (${t.sourceKind}<>'school_learning_scope_v1' or ${t.subjectKind}='learner_profile')
     and (${t.sourceKind}<>'learner_materialization_v2' or ${t.subjectKind}='learner_profile')
     and (${t.sourceKind}<>'own_parent_learning_v1' or (${t.subjectKind}='adult_account' and ${t.domain} in ('curriculum','learning','certificates','gamification')))
     and (${t.sourceKind}<>'own_parent_lesson_creation_v1' or (${t.subjectKind}='adult_account' and ${t.domain}='creations'))`,
@@ -270,7 +295,7 @@ export const subjectDomainOrigins = members.table(
       sql`${t.receiptRef}::text`,
       sql`${t.subjectKind}`,
       sql`${t.subjectId}::text`,
-      sql`${t.creatorAccountSnapshotId}::text`,
+      sql`case when ${t.creatorAccountSnapshotId} is null then 'institution:' || ${t.originInstitutionId}::text || ':' || ${t.originRegistrationId}::text else ${t.creatorAccountSnapshotId}::text end`,
       utc6(sql`${t.authCreatedAt}`),
       sql`${t.domain}`,
       sql`${t.originKind}`,

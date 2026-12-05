@@ -1586,7 +1586,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
   async setVacation(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,
@@ -2052,9 +2052,9 @@ export async function claimMissionInTransaction(
 
 /** Upsert legado compartilhado; origem e lifecycle são qualificados pelo chamador. */
 export async function setVacationOn(
-  tx: Pick<Database, 'insert'>,
+  tx: Pick<Database, 'insert' | 'select'>,
   userId: string,
-  accountId: string,
+  accountId: string | null,
   audience: CourseAudience,
   from: string | null,
   to: string | null,
@@ -2064,12 +2064,13 @@ export async function setVacationOn(
   // O perfil pode não existir ainda (criança que nunca pontuou querendo agendar férias):
   // upsert garante a linha. `accountId` imutável (só no INSERT).
   await beforeSql()
-  await tx
+  const saved = await tx
     .insert(gamificationProfiles)
     .values({
       id: randomUUID(),
       userId,
       accountId,
+      ...(await institutionalProfileOriginOn(tx, userId, accountId)),
       audience,
       xp: 0,
       streakCurrent: 0,
@@ -2084,5 +2085,8 @@ export async function setVacationOn(
     .onConflictDoUpdate({
       target: [gamificationProfiles.userId, gamificationProfiles.audience],
       set: { vacationFrom: from, vacationTo: to, updatedAt: now },
+      where: sql`${gamificationProfiles.accountId} is not distinct from ${accountId}::uuid`,
     })
+    .returning({ id: gamificationProfiles.id })
+  if (!saved.length) throw new ForbiddenError('A origem deste perfil mudou.')
 }

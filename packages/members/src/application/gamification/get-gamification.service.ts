@@ -52,19 +52,21 @@ export class GetGamificationService {
 
   async execute(
     inputUserId: string,
-    inputAccountId: string,
+    inputAccountId: string | null,
     opts: { audience: CourseAudience; withRanking?: boolean; privileged?: boolean },
   ): Promise<GamificationMeView> {
     const captured = { ...opts }
     const userId =
       captured.audience === 'kids' ? IdentityUuidSchema.parse(inputUserId) : inputUserId
     const accountId =
-      captured.audience === 'kids' ? IdentityUuidSchema.parse(inputAccountId) : inputAccountId
+      captured.audience === 'kids'
+        ? IdentityUuidSchema.nullable().parse(inputAccountId)
+        : IdentityUuidSchema.parse(inputAccountId)
     if (captured.audience !== 'kids') return this.read(userId, accountId, captured, null)
     // `privileged` here is the team preview already admitted by the HTTP boundary
     // (`resolveKidsStaffPreviewActor`): the staff account or a profile of the staff's OWN
     // account, never a support session. XP/streak/badges still come from `userId` (the profile).
-    if (captured.privileged) {
+    if (captured.privileged && accountId !== null) {
       const preview = await this.kidsJourney.staffPreview()
       return this.read(userId, accountId, captured, null, preview)
     }

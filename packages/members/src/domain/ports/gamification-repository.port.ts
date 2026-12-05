@@ -454,7 +454,7 @@ export interface GamificationRepository {
   /** Define (ou limpa, com `from=to=null`) a janela de férias do perfil. */
   setVacation(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,

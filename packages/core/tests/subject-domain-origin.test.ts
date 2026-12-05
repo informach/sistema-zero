@@ -106,6 +106,65 @@ function reviewRecord() {
 }
 
 describe('origem por domínio e geração', () => {
+  test('a origem escolar conserva a matrícula original no digest sem alterar bytes históricos', () => {
+    const old = SubjectDomainOriginSchema.parse(empty)
+    const historic = [
+      'subject-domain-origin-v1',
+      r,
+      'learner_profile',
+      p,
+      a,
+      key.authCreatedAtUTC6,
+      'gamification',
+      'empty_initialization',
+      'learner_materialization_v2',
+      'a'.repeat(64),
+      'b'.repeat(64),
+      '-',
+      '-',
+      '-',
+      empty.acceptedAtUTC6,
+    ].join('\n')
+    expect(canonicalSubjectDomainOrigin(old)).toBe(historic)
+    const school = SubjectDomainOriginSchema.parse({
+      ...empty,
+      key: {
+        ...key,
+        identity: {
+          kind: 'learner_profile',
+          profileId: p,
+          creatorAccountSnapshotId: null,
+          provenance: { kind: 'institution', institutionId: a, registrationId: r },
+        },
+      },
+      proof: { ...empty.proof, source: 'school_learning_scope_v1' },
+    })
+    const before = canonicalSubjectDomainOrigin(school)
+    expect(before).toContain(`institution:${a}:${r}`)
+    if (
+      school.key.identity.kind !== 'learner_profile' ||
+      school.key.identity.creatorAccountSnapshotId !== null
+    )
+      throw new Error('Expected institution')
+    expect(
+      canonicalSubjectDomainOrigin({
+        ...school,
+        key: {
+          ...school.key,
+          identity: {
+            ...school.key.identity,
+            provenance: { ...school.key.identity.provenance, registrationId: p },
+          },
+        },
+      }),
+    ).not.toBe(before)
+    expect(
+      SubjectDomainOriginSchema.safeParse({
+        ...school,
+        key: { ...school.key, identity: { kind: 'adult_account', accountId: a } },
+      }).success,
+    ).toBe(false)
+  })
   test('canonicalização inclui namespace, origem A, geração, domínio, recibo e fonte', () => {
     const value = SubjectDomainOriginSchema.parse(empty)
     const before = canonicalSubjectDomainOrigin(value)
