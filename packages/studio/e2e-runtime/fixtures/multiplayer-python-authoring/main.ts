@@ -1,6 +1,7 @@
 import { MULTIPLAYER_AUTHORING_VERSION, validateRules } from '@sistemazero/core/multiplayer'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioRuntimeSelectionSchema } from '@sistemazero/core/studio/project-environment'
+import { StudioPythonRuntimeFeaturesSchema } from '@sistemazero/core/studio/python-runtime-features'
 import { z } from 'zod'
 import { createLocalMultiplayerExecution } from '../../../src/official-extensions/multiplayer/bridge/localExecution'
 import {
@@ -19,7 +20,7 @@ import '../../../playground/styles.css'
 
 const configuration = z.object({
   providerFrameURL: z.string().url(),
-  runtime: StudioRuntimeSelectionSchema,
+  runtime: StudioRuntimeSelectionSchema.extend({ features: StudioPythonRuntimeFeaturesSchema }),
 })
 const payload = z.object({
   source: z.string(),
