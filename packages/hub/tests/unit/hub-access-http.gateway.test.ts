@@ -13,7 +13,6 @@ import {
   HubActorIdentityUnavailableError,
 } from '../../src/domain/identity/hub-actor-identity'
 import type { Space } from '../../src/domain/space/space'
-import { MicroCache } from '../../src/infrastructure/cache/micro-cache'
 import { createHubAccessHttpGateway } from '../../src/infrastructure/gateways/hub-access-http.gateway'
 import { FakeMembersGateway } from '../fakes/in-memory'
 import { hubGeneralIdentityFixture } from '../support/hub-general-identity-fixture'
@@ -177,13 +176,7 @@ test('licença normal do Mural permanece válida com fonte live indisponível; n
     institutions: [],
     kidsContext: true,
   }
-  const service = new AccessResolutionService(
-    members,
-    new MicroCache(0),
-    undefined,
-    undefined,
-    gateway,
-  )
+  const service = new AccessResolutionService(members, undefined, undefined, gateway)
   const space: Space = {
     id: f.same,
     version: 0,

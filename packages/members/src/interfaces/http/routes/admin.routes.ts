@@ -367,8 +367,6 @@ export function adminRoutes(deps: AdminRoutesDeps) {
                   ? { mode: 'all_kids_courses', userId: body.userId, expiresAt }
                   : { mode: 'all_courses', userId: body.userId, expiresAt }
           const result = await deps.grantManual.execute(cmd)
-          // Comunidade: avisa o hub p/ liberar espaços gated na hora (best-effort).
-          await deps.hub.notifyAccessChanged(body.userId, 'grant')
           set.status = 201
           return result
         },
@@ -383,9 +381,6 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             action: body.action,
             expiresAt: parseDate(body.expiresAt) ?? undefined,
           })
-          // Mudança manual de acesso também invalida o micro-cache do hub
-          // (revogar/expirar corta acesso; estender/reativar libera).
-          await deps.hub.notifyAccessChanged(result.userId, body.action)
           return result
         },
         { body: ManageEntitlementBody, params: IdParams },

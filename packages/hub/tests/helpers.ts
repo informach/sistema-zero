@@ -145,15 +145,8 @@ export function buildApp(
   const clock = opts.clock ?? (() => new Date())
   const members = new FakeMembersGateway(clock)
   const internalToken = opts.internalToken ?? TEST_INTERNAL_API_TOKEN
-  const cache = new MicroCache<{
-    granted: Set<string>
-    hasMaster: boolean
-    hasMasterKids: boolean
-    communities: Set<string>
-  }>(opts.accessCacheTtlMs ?? 0)
   const access = new AccessResolutionService(
     members,
-    cache,
     wallRepo,
     new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
     protocolHubAccess(members, clock),
@@ -309,12 +302,6 @@ export function buildApp(
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken,
       moderation: moderationService,
-    },
-    webhooks: {
-      access,
-      processed: processedWebhookRepo,
-      webhookSecret: TEST_WEBHOOK_SECRET,
-      toleranceSeconds: 300,
     },
     internal: {
       showcase: showcaseService(),

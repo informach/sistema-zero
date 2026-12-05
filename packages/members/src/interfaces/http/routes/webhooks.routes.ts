@@ -150,9 +150,6 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
         }
 
         if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant')
-        // Comunidade: avisa o hub p/ liberar espaços community_gated/course_gated NA
-        // HORA (best-effort — nunca lança; o TTL do cache de acesso do hub cobre se falhar).
-        await deps.hub.notifyAccessChanged(body.userId, 'grant')
         return { ok: true, granted: result.granted }
       },
       { body: GrantWebhookBody },
@@ -224,7 +221,6 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
                     },
           )
           if (deliveryId) await deps.processed.markProcessed(deliveryId, 'grant-manual')
-          await deps.hub.notifyAccessChanged(body.userId, 'grant')
           return { ok: true, granted: result.granted.length }
         } catch (error) {
           if (error instanceof CourseNotFoundError) {
@@ -276,9 +272,6 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
             : await deps.revoke.expire(body.subscriptionId)
 
         if (deliveryId) await deps.processed.markProcessed(deliveryId, `subscription.${body.event}`)
-        for (const userId of result.userIds) {
-          await deps.hub.notifyAccessChanged(userId, body.event)
-        }
         return { ok: true, affected: result.affected }
       },
       { body: SubscriptionWebhookBody },

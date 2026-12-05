@@ -430,7 +430,6 @@ export function buildApp(
 
   // Fake do hub: registra as notificações de mudança de acesso (grant) p/ asserção.
   // `showcaseByAuthors` é configurável por teste (default null = hub indisponível).
-  const hubCalls: { userId: string; event: string }[] = []
   const hubShowcaseByAuthors: {
     items: { authorId: string; title: string; playId: string | null; createdAt: string }[] | null
   } = { items: null }
@@ -453,9 +452,6 @@ export function buildApp(
   const hub: HubGateway = {
     async canUseAdultShowcase() {
       return adultCommunityAvailability.value
-    },
-    async notifyAccessChanged(userId, event) {
-      hubCalls.push({ userId, event })
     },
     async listShowcaseByAuthor(profileId, limit) {
       const items = hubGamesByAuthor.get(profileId)
@@ -1608,7 +1604,6 @@ export function buildApp(
     processed,
     catalog,
     clockRef,
-    hubCalls,
     hubShowcaseByAuthors,
     hubGamesByAuthor,
     hubActivityByAuthors,

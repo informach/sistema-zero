@@ -62,7 +62,6 @@ import { DrizzleGeneralModerationDecisionRepository } from './infrastructure/per
 import { DrizzleGeneralModerationDeliveryRepository } from './infrastructure/persistence/drizzle/general-moderation-delivery.repository'
 import { DrizzleGeneralThreadRepository } from './infrastructure/persistence/drizzle/general-thread.repository'
 import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/drizzle/institution-wall.repository'
-import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleProtectedReportTargetReader } from './infrastructure/persistence/drizzle/protected-report-target.reader'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
@@ -129,7 +128,6 @@ export async function createApplication(env: Env): Promise<Application> {
     baseUrl: env.AUTH_BASE_URL,
     internalToken: env.AUTH_INTERNAL_TOKEN,
   })
-  const processedWebhookRepo = new DrizzleProcessedWebhookRepository(db)
   const members = createMembersHttpGateway({
     baseUrl: env.MEMBERS_BASE_URL,
     timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
@@ -150,12 +148,6 @@ export async function createApplication(env: Env): Promise<Application> {
           logger,
         })
       : noopStudioArtifactGateway
-  const accessCache = new MicroCache<{
-    granted: Set<string>
-    hasMaster: boolean
-    hasMasterKids: boolean
-    communities: Set<string>
-  }>(accessCacheTtlMs(env))
   const limits = attachmentLimits(env)
 
   // Casos de uso (admin da estrutura)
@@ -171,7 +163,6 @@ export async function createApplication(env: Env): Promise<Application> {
   const institutionWallRepo = new DrizzleInstitutionWallRepository(db)
   const accessResolution = new AccessResolutionService(
     members,
-    accessCache,
     institutionWallRepo,
     new MicroCache<boolean>(accessCacheTtlMs(env)),
     generalAccess,
@@ -410,12 +401,6 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
       moderation: moderationService,
-    },
-    webhooks: {
-      access: accessResolution,
-      processed: processedWebhookRepo,
-      webhookSecret: env.GATEWAY_HMAC_SECRET,
-      toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
     },
     // S2S direto members→hub (HMAC — report dos pais). NUNCA expor no gateway.
     internal: {

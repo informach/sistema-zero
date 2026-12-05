@@ -123,7 +123,7 @@ describe('presente adulto: grant-manual', () => {
   })
 
   test('Mural adulto do presente: pleno até o vencimento, visita adulta permanente, idempotente', async () => {
-    const { app, entitlements, expiresAt, adult, hubCalls } = setup()
+    const { app, entitlements, expiresAt, adult } = setup()
     expect((await post(app, { ...adult, mode: 'course' }, 'c-1')).status).toBe(200)
     const trial = { ...adult, mode: 'mural_trial' }
     const first = await post(app, trial, 'm-1')
@@ -152,7 +152,6 @@ describe('presente adulto: grant-manual', () => {
       'adult-mural-dos-criadores',
       'adult-mural-dos-criadores-visitante',
     ])
-    expect(hubCalls.length).toBeGreaterThanOrEqual(2)
   })
 
   test('recusas do Mural adulto espelham o Kids', async () => {

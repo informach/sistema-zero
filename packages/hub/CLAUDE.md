@@ -63,9 +63,13 @@ com a janela original limitada pelo JWT, e responde `private, no-store`.
   projetam o vínculo da prova da aula. ⚠️ O Estúdio livre e a oficina não gravam vínculo nenhum:
   esses jogos aparecem como `Criador(a)` e o autor não consegue pedir revisão deles
   (`ownsGeneralContent`). O fake (`publicationRow`) espelha isso; não "consertar" no teste.
-- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura; o
-  `MicroCache` e o `invalidate` do webhook de grant ficaram sem efeito (o webhook segue aceito). A
-  licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista fecha tudo.
+- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura. O
+  cache de acesso a cursos da `AccessResolutionService`, o `invalidate` e o webhook de concessão
+  (`POST /hub/webhooks/grant`) SAÍRAM (05/12/2026, achado 5), junto com as chamadas do members
+  (`notifyAccessChanged`). Fica o cache do participante do mural de instituição (`wallCache`,
+  contido; é da frente da Escola, lote S03). A tabela `processed_webhooks` só é drenada pela
+  retenção. A licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista
+  fecha tudo.
 - **Papel da equipe** vem da conta adulta atestada, não do cabeçalho numa sessão de perfil (a
   chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
 - **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do

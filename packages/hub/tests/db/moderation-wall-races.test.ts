@@ -8,7 +8,6 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { AccessResolutionService } from '../../src/application/access/access-resolution.service'
 import { InstitutionWallService } from '../../src/application/institution-walls/institution-wall.service'
 import { ModerationService } from '../../src/application/moderation/moderation.service'
-import { MicroCache } from '../../src/infrastructure/cache/micro-cache'
 import { DrizzleAttachmentRepository } from '../../src/infrastructure/persistence/drizzle/attachment.repository'
 import { DrizzleCommunityReadRepository } from '../../src/infrastructure/persistence/drizzle/community-read.repository'
 import {
@@ -107,7 +106,7 @@ describe.skipIf(!databaseUrl)(
       const walls = new DrizzleInstitutionWallRepository(connection.db)
       const service = new InstitutionWallService(
         walls,
-        new AccessResolutionService(new FakeMembersGateway(), new MicroCache(0), walls),
+        new AccessResolutionService(new FakeMembersGateway(), walls),
         () => NOW,
         randomUUID,
       )
