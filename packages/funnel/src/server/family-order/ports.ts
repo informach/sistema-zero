@@ -30,6 +30,7 @@ import type {
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
+import type { LiveSeatHoldCommand, LiveSeatHoldView } from '@sistemazero/core/live'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
@@ -119,6 +120,14 @@ export interface FamilyAuthority {
 /** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
   publishedLibraryId(slug: ActivityLibrarySlug): Promise<string | null>
+}
+/**
+ * Reserva da vaga da oficina oficial no Members (proposta Família, Etapa 4): a cotação reserva, a
+ * mesma operação relê a reserva (idempotente), e a compra abandonada desfaz.
+ */
+export interface WorkshopHolds {
+  hold(input: Readonly<LiveSeatHoldCommand>): Promise<LiveSeatHoldView>
+  release(holdId: string, operationId: string): Promise<LiveSeatHoldView>
 }
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {

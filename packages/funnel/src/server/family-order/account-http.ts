@@ -56,7 +56,9 @@ export type AccountSession = Readonly<{ email: string | null }>
  * portas"): `subscribe-quote` (a cotação), `subscribe-order` (o pedido, Pix ou cartão, com o
  * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix). Biblioteca
  * avulsa ("avulsos para não assinantes"): `library-offers` (a vitrine) e `library-quote` (a
- * cotação); o pedido e o estado são os da assinatura.
+ * cotação); o pedido e o estado são os da assinatura. Ingresso da oficina oficial (Etapa 4):
+ * `workshop-quote` (reserva a vaga da criança e mostra o texto) e `workshop-order` (o pedido, Pix ou
+ * cartão); o estado é o `subscribe-status`.
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -65,7 +67,14 @@ export function familyAccountActions(
       AccountCourseCredit,
       'listForAccount' | 'authorizeForAccount' | 'revokeForAccount'
     >
-    subscribe: Pick<AccountSubscribe, 'quoteForAccount' | 'orderForAccount' | 'statusForAccount'>
+    subscribe: Pick<
+      AccountSubscribe,
+      | 'quoteForAccount'
+      | 'orderForAccount'
+      | 'statusForAccount'
+      | 'workshopQuoteForAccount'
+      | 'workshopOrderForAccount'
+    >
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
@@ -117,6 +126,16 @@ export function familyAccountActions(
     },
     'library-quote': {
       run: (accountId, body, authority) => deps.library.quoteForAccount(accountId, body, authority),
+    },
+    'workshop-quote': {
+      run: (accountId, body, authority) =>
+        deps.subscribe.workshopQuoteForAccount(accountId, body, authority),
+    },
+    // Como o `subscribe-order`: a própria conta pagando; pagador e cartão passam de 2 KiB.
+    'workshop-order': {
+      maxBodyBytes: 8 * 1024,
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.workshopOrderForAccount(accountId, body, session.email, authority),
     },
   }
 }

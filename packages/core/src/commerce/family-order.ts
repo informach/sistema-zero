@@ -856,6 +856,68 @@ export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
 export type FamilyAccountSubscribeOrderRequest = z.infer<
   typeof FamilyAccountSubscribeOrderRequestSchema
 >
+/**
+ * Ingresso da oficina oficial pela CONTA do Família (proposta Família, Etapa 4; proposta técnica
+ * 08, seção 10). A cotação reserva a vaga da criança escolhida (a operação dá a idempotência da
+ * reserva); o pedido refaz a leitura da mesma reserva, confere o texto aceito e cobra no Pix ou no
+ * cartão. O acompanhamento é o `subscribe-status`.
+ */
+export const FamilyAccountWorkshopQuoteRequestSchema = z.strictObject({
+  operationId: id,
+  cohortId: id,
+  /** A criança da família; `null` só na turma adulta (a própria conta participa). */
+  profileId: id.nullable(),
+})
+export type FamilyAccountWorkshopQuoteRequest = z.infer<
+  typeof FamilyAccountWorkshopQuoteRequestSchema
+>
+export const FamilyAccountWorkshopQuoteViewSchema = z.strictObject({
+  operationId: id,
+  holdId: id,
+  cohortId: id,
+  title: z.string().min(1).max(200),
+  /** O fuso da turma: os encontros aparecem no horário dela. */
+  timeZone: z.string().min(1).max(64),
+  /** Até quando a vaga fica guardada durante o pagamento. */
+  expiresAt: z.iso.datetime({ offset: true }),
+  occurrences: z
+    .array(
+      z.strictObject({
+        occurrenceId: id,
+        startsAt: z.iso.datetime({ offset: true }),
+        endsAt: z.iso.datetime({ offset: true }),
+      }),
+    )
+    .min(1)
+    .max(24),
+  occurrencePriceCents: z.number().int().positive(),
+  totalCents: z.number().int().positive(),
+  /** Os dias para desistir da compra (os mesmos do componente do pedido). */
+  guaranteeDays: z.number().int().min(0).max(30),
+  terms: z.strictObject({
+    version: z.string().min(1).max(100),
+    sha256: Sha256Schema,
+    text: z.string().min(1).max(4000),
+  }),
+})
+export type FamilyAccountWorkshopQuoteView = z.infer<typeof FamilyAccountWorkshopQuoteViewSchema>
+export const FamilyAccountWorkshopOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  operationId: id,
+  cohortId: id,
+  profileId: id.nullable(),
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: Sha256Schema,
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountWorkshopOrderRequest = z.infer<
+  typeof FamilyAccountWorkshopOrderRequestSchema
+>
+
 /** Família (pela borda) → funil: qual pedido acompanhar (só os da própria conta). */
 export const FamilyAccountSubscribeStatusRequestSchema = z.strictObject({ orderId: id })
 

@@ -142,6 +142,9 @@ function setup(
         asked.push(['coverage', input])
         return coverage
       },
+      async canSelectProfiles() {
+        throw new Error('Perfis fora desta prova.')
+      },
     },
     catalog: {
       async libraryOffer() {
@@ -183,6 +186,9 @@ function setup(
         asked.push(['create', input])
         attempts += 1
         return options.create ? options.create(input, attempts) : (options.view ?? orderView())
+      },
+      async createWorkshopForAccount() {
+        throw new Error('Ingresso fora desta prova.')
       },
       async status(id, order) {
         asked.push(['status', id, order])

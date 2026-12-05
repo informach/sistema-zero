@@ -8,6 +8,9 @@ import {
   FamilyAccountSubscribeQuoteRequestSchema,
   FamilyAccountSubscribeQuoteViewSchema,
   FamilyAccountSubscribeStatusRequestSchema,
+  FamilyAccountWorkshopOrderRequestSchema,
+  FamilyAccountWorkshopQuoteRequestSchema,
+  FamilyAccountWorkshopQuoteViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
   documentMatchesParentSession,
@@ -42,6 +45,12 @@ export type FamilySubscribeDeps = {
   /** Biblioteca avulsa (proposta Família: "avulsos para não assinantes"): vitrine e cotação. */
   libraryOffers: (body: unknown) => Promise<Upstream>
   libraryQuote: (body: unknown) => Promise<Upstream>
+  /**
+   * Ingresso da oficina oficial (Etapa 4): a cotação reserva a vaga da criança escolhida; o pedido
+   * cobra. O acompanhamento é o mesmo `status`.
+   */
+  workshopQuote: (body: unknown) => Promise<Upstream>
+  workshopOrder: (body: unknown) => Promise<Upstream>
 }
 
 const PRIVATE = { 'cache-control': 'private, no-store' }
@@ -177,6 +186,24 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountLibraryQuoteViewSchema,
         deps.libraryQuote,
         UNAVAILABLE,
+      ),
+    },
+    workshopQuote: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopQuoteRequestSchema,
+        FamilyAccountWorkshopQuoteViewSchema,
+        deps.workshopQuote,
+        UNAVAILABLE,
+      ),
+    },
+    workshopOrder: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopOrderRequestSchema,
+        FamilyAccountSubscribeOrderViewSchema,
+        deps.workshopOrder,
+        ORDER_UNKNOWN,
       ),
     },
   }

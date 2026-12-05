@@ -79,7 +79,8 @@ export function buildFamilyOrder(
   input: Readonly<{
     orderId: string
     accountId: string
-    quote: FamilyPricingQuote
+    /** Só os componentes e o retrato da cotação (o ingresso de oficina monta o seu sem o Catalog). */
+    quote: Pick<FamilyPricingQuote, 'components' | 'snapshot'>
     acceptances: readonly ComponentAcceptance[]
     libraryIds: Readonly<Record<string, string | null>>
     workshops: readonly Readonly<{

@@ -5,8 +5,13 @@ import {
   FamilyAccountSubscribeQuoteRequestSchema,
   type FamilyAccountSubscribeQuoteView,
   FamilyAccountSubscribeStatusRequestSchema,
+  FamilyAccountWorkshopOrderRequestSchema,
+  FamilyAccountWorkshopQuoteRequestSchema,
+  type FamilyAccountWorkshopQuoteView,
+  FamilyAccountWorkshopQuoteViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { FAMILY_PACKAGE_OFFER_CODES } from '@sistemazero/core/family-commerce'
+import { liveTicketPrice } from '@sistemazero/core/live'
 import type {
   CreateFamilyOrderInput,
   FamilyOrderService,
@@ -17,12 +22,21 @@ import {
   FAMILY_PACKAGE_UNAVAILABLE,
   type FamilyAuthority,
   FamilyOrderConflictError,
+  FamilyOrderValidationError,
   type FamilyPackageCatalog,
   OrderDependencyUnavailableError,
   type PixCharges,
+  type WorkshopHolds,
 } from './ports'
+import { OFFICIAL_WORKSHOP_GUARANTEE_DAYS, workshopTicketTerms } from './workshop-ticket'
+
+/** Quanto a vaga fica guardada enquanto a família lê o ingresso e paga (o Pix vence antes). */
+export const WORKSHOP_QUOTE_HOLD_MS = 60 * 60_000
 
 type Component = FamilyAccountSubscribeQuoteView['components'][number]
+
+/** A venda das oficinas segue a chave da venda pela conta (`FAMILY_COMMERCE_ENABLED`). */
+export const WORKSHOP_UNAVAILABLE = 'A venda das oficinas ainda não está aberta.'
 
 /**
  * A assinatura do pacote pela CONTA da sessão do Família (proposta Família: "Um único pacote,
@@ -38,12 +52,18 @@ type Component = FamilyAccountSubscribeQuoteView['components'][number]
  */
 export function createAccountSubscribe(
   deps: Readonly<{
-    family: Pick<FamilyAuthority, 'buyerFamily' | 'coverage'>
+    family: Pick<FamilyAuthority, 'buyerFamily' | 'coverage' | 'canSelectProfiles'>
     catalog: FamilyPackageCatalog
     orders: Pick<
       FamilyOrderService,
-      'courseCreditOptions' | 'createForAccount' | 'status' | 'acceptedAt'
+      | 'courseCreditOptions'
+      | 'createForAccount'
+      | 'createWorkshopForAccount'
+      | 'status'
+      | 'acceptedAt'
     >
+    /** A vaga da oficina oficial no Members (ingresso avulso, Etapa 4). */
+    workshopHolds?: WorkshopHolds
     pix: PixCharges
     /** `FAMILY_COMMERCE_ENABLED`: fechado até os cenários de aceite, como as duas portas. */
     enabled: boolean
@@ -257,6 +277,112 @@ export function createAccountSubscribe(
         if (!winner || winner === acceptedAt) throw error
         return present(await deps.orders.createForAccount(input(winner), account, raw), account)
       }
+    },
+
+    /**
+     * Ingresso da oficina oficial (Etapa 4): reserva a vaga da criança escolhida na turma à venda e
+     * devolve o preço, os encontros e o texto que a família aceita. A mesma operação devolve a
+     * mesma reserva; o preço e os encontros saem do Members, nunca do corpo.
+     */
+    async workshopQuoteForAccount(
+      accountId: string,
+      raw: unknown,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyAccountWorkshopQuoteView> {
+      account.assertAccount(accountId)
+      account.assertFor('workshop-quote', raw)
+      const parsed = FamilyAccountWorkshopQuoteRequestSchema.safeParse(raw)
+      if (!parsed.success) throw new FamilyOrderValidationError('Escolha a turma e a criança.')
+      const body = parsed.data
+      if (!deps.enabled) throw new FamilyOrderConflictError(WORKSHOP_UNAVAILABLE)
+      if (!deps.workshopHolds)
+        throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
+      const authority = await deps.family.buyerFamily(accountId)
+      account.restrictBy(authority)
+      account.assertCurrent()
+      authority.assertCurrent()
+      if (
+        body.profileId !== null &&
+        !(await deps.family.canSelectProfiles(accountId, authority.familyId, [body.profileId]))
+      )
+        throw new FamilyOrderValidationError('Escolha uma criança da sua família.')
+      account.assertCurrent()
+      const hold = await deps.workshopHolds.hold({
+        operationId: body.operationId,
+        cohortId: body.cohortId,
+        accountId,
+        profileId: body.profileId,
+        holdMs: WORKSHOP_QUOTE_HOLD_MS,
+      })
+      account.assertCurrent()
+      if (hold.cohortId !== body.cohortId)
+        throw new OrderDependencyUnavailableError('members', 'Reserva fora do pedido.')
+      if (!hold.current || hold.status !== 'held' || !hold.expiresAt)
+        throw new FamilyOrderConflictError(
+          'A vaga reservada venceu ou mudou. Volte à oficina para reservar de novo.',
+        )
+      const terms = workshopTicketTerms(hold)
+      const price = liveTicketPrice(
+        { occurrencePriceCents: hold.occurrencePriceCents ?? 0 },
+        hold.occurrences,
+        clock().toISOString(),
+        hold.timeZone,
+      )
+      return FamilyAccountWorkshopQuoteViewSchema.parse({
+        operationId: body.operationId,
+        holdId: hold.holdId,
+        cohortId: hold.cohortId,
+        title: hold.title,
+        timeZone: hold.timeZone,
+        expiresAt: hold.expiresAt,
+        occurrences: hold.occurrences.map(({ occurrenceId, startsAt, endsAt }) => ({
+          occurrenceId,
+          startsAt,
+          endsAt,
+        })),
+        occurrencePriceCents: hold.occurrencePriceCents,
+        totalCents: price.totalCents,
+        guaranteeDays: OFFICIAL_WORKSHOP_GUARANTEE_DAYS,
+        terms,
+      })
+    },
+
+    /**
+     * O pedido do ingresso: relê a MESMA reserva, confere o texto aceito e cobra no Pix ou no
+     * cartão, com o e-mail da conta no pagador. O acompanhamento é o `subscribe-status`.
+     */
+    async workshopOrderForAccount(
+      accountId: string,
+      raw: unknown,
+      email: string | null,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyAccountSubscribeOrderView> {
+      account.assertAccount(accountId)
+      account.assertFor('workshop-order', raw)
+      const body = FamilyAccountWorkshopOrderRequestSchema.parse(raw)
+      if (!deps.enabled) throw new FamilyOrderConflictError(WORKSHOP_UNAVAILABLE)
+      if (!email) throw new FamilyOrderConflictError('Entre de novo na sua conta para comprar.')
+      const { payment } = body
+      const order = await deps.orders.createWorkshopForAccount(
+        {
+          accountId,
+          idempotencyKey: body.idempotencyKey,
+          operationId: body.operationId,
+          cohortId: body.cohortId,
+          profileId: body.profileId,
+          termsVersion: body.termsVersion,
+          termsSha256: body.termsSha256,
+          payer: { ...body.payer, email },
+          oneTimeMethod:
+            payment.kind === 'card'
+              ? { kind: 'card', token: payment.token, brand: payment.brand, last4: payment.last4 }
+              : { kind: 'pix' },
+        },
+        account,
+        raw,
+      )
+      account.assertCurrent()
+      return present(order, account)
     },
 
     async statusForAccount(

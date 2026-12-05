@@ -113,3 +113,30 @@ export const LiveSeatHoldCommandSchema = z.strictObject({
 export type LiveSeatHoldCommand = z.infer<typeof LiveSeatHoldCommandSchema>
 
 export const LiveSeatHoldReleaseCommandSchema = z.strictObject({ operationId: IdentityUuidSchema })
+
+/** A reserva como o members devolve (`holdSeat`/`releaseSeatHold`), lida pelo funil. */
+export const LiveSeatHoldViewSchema = z.object({
+  holdId: IdentityUuidSchema,
+  cohortId: IdentityUuidSchema,
+  status: z.enum(['active', 'revoked', 'held', 'released']),
+  /** A vaga ainda está guardada (ou já confirmada). */
+  current: z.boolean(),
+  expiresAt: z.iso.datetime({ offset: true }).nullable(),
+  courseId: IdentityUuidSchema.nullable(),
+  title: z.string(),
+  timeZone: z.string(),
+  deliveryMode: z.string(),
+  occurrencePriceCents: z.number().int().positive().nullable(),
+  occurrences: z
+    .array(
+      z.object({
+        occurrenceId: IdentityUuidSchema,
+        sessionId: IdentityUuidSchema,
+        startsAt: z.iso.datetime({ offset: true }),
+        endsAt: z.iso.datetime({ offset: true }),
+      }),
+    )
+    .min(1)
+    .max(24),
+})
+export type LiveSeatHoldView = z.infer<typeof LiveSeatHoldViewSchema>

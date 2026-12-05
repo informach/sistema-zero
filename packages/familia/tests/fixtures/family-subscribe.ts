@@ -3,6 +3,7 @@ import type {
   FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
+  FamilyAccountWorkshopQuoteView,
 } from '@sistemazero/core/commerce/family-order'
 
 /** Cotação e pedido de exemplo da assinatura pela conta (dados fictícios). */
@@ -158,4 +159,43 @@ export const payer = {
     city: 'São Paulo',
     state: 'SP',
   },
+}
+
+export const cohortId = 'cccccccc-aaaa-4ccc-8ccc-cccccccccccc'
+export const childId = 'dddddddd-aaaa-4ddd-8ddd-dddddddddddd'
+export const workshopOperationId = 'eeeeeeee-aaaa-4eee-8eee-eeeeeeeeeeee'
+
+/** A cotação do ingresso: a vaga da criança reservada, dois encontros e o texto aceito. */
+export function workshopQuoteView(
+  over: Partial<FamilyAccountWorkshopQuoteView> = {},
+): FamilyAccountWorkshopQuoteView {
+  return {
+    operationId: workshopOperationId,
+    holdId: 'ffffffff-aaaa-4fff-8fff-ffffffffffff',
+    cohortId,
+    title: 'Jogos de sábado',
+    timeZone: 'America/Sao_Paulo',
+    expiresAt: '2099-12-05T13:00:00.000Z',
+    occurrences: [
+      {
+        occurrenceId: '11111111-bbbb-4111-8111-111111111111',
+        startsAt: '2099-12-12T17:00:00.000Z',
+        endsAt: '2099-12-12T18:00:00.000Z',
+      },
+      {
+        occurrenceId: '22222222-bbbb-4222-8222-222222222222',
+        startsAt: '2099-12-19T17:00:00.000Z',
+        endsAt: '2099-12-19T18:00:00.000Z',
+      },
+    ],
+    occurrencePriceCents: 8990,
+    totalCents: 17980,
+    guaranteeDays: 7,
+    terms: {
+      version: 'oficina-ingresso-2026-12-v1',
+      sha256: 'b'.repeat(64),
+      text: 'Ingresso da oficina ao vivo "Jogos de sábado": 2 encontro(s), R$ 89,90 cada.',
+    },
+    ...over,
+  }
 }

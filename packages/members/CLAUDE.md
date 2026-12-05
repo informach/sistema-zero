@@ -208,12 +208,40 @@ Decisões preservadas 8, 10 e 21. Régua no Core (`live/seat-hold.ts`). Migratio
   (`cohortsWithExpiredHolds`): `held` vencida vira `released`. Vencida já não ocupava lugar.
 - **Ainda não:**
   - turma exclusiva (`official_workshop_group` = `awaiting_dependency`);
-  - oferta no Catalog, cotação no funil e tela de compra;
   - formação mínima e cancelamento.
 - **Testes:**
   - `tests/unit/live-seat-hold.test.ts`;
   - `tests/db/live-seat-hold.test.ts` (Postgres real; o `prepareLiveTestSchema` aplica a 0261 uma
     vez).
+
+## Venda do ingresso da oficina oficial (proposta Família, Etapa 4, 05/12/2026)
+
+A oferta oficial mora na TURMA (proposta técnica 08, seções 10 e 11), não no Catalog: o Catalog
+não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Sem migration (fica no
+`document` da turma).
+- **Preço:** `cohort.sale = {occurrencePriceCents}` (R$ 1,00 a R$ 10.000,00, `liveCohortSaleIssue`),
+  definido pela equipe no Admin ("Venda às famílias" na criação e nas configurações da turma);
+  `null` tira da venda. Mudar é auditado (`cohort.sale-changed`). Sem tabela inventada.
+- **Ingresso:** `liveTicketPrice` = todos os encontros da turma, rateio igual por encontro,
+  `preparationStartsAt` = a compra, continuar até 30 dias e consultar/exportar até 90 dias depois
+  do último encontro (no fuso da turma). `liveTicketTermsText` é o texto aceito (o hash vai no
+  pedido; mudou o texto, suba `LIVE_TICKET_TERMS_VERSION`). Assinar o pacote não compra vaga (D06).
+- **Reserva:** `holdSeat` recusa turma sem `sale` ("Esta turma não está à venda.") e devolve
+  `timeZone` e `occurrencePriceCents` para o funil montar o pedido.
+- **Vitrine da família:** `catalog(…, 'parents')` devolve `offers` (`LiveCohortOffer`): turmas
+  `open`, com `sale`, curso publicado e algum encontro ainda por começar, com os encontros, o preço
+  e `full` (as reservas em andamento contam). Fica FORA de `sessions`, que é a agenda de quem tem
+  vaga. Aluno e Admin não recebem `offers`.
+- **Testes:** `tests/unit/live-cohort-offers.test.ts`, `live-seat-hold.test.ts` (unit e db) e o
+  Core `live-workshop-sale.test.ts`.
+
+## Evidência por vaga da oficina (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 10 e 18. `liveEnrollmentEvidence` (Core `live/evidence.ts`): por vaga, os
+encontros em que a criança esteve e as partes conduzidas com ela na sala. Vai em `evidence` só na
+vitrine da família (o cartão do encontro mostra "Esteve no encontro"). A conclusão e o XP continuam
+únicos por aula, curso e encontro: duas oficinas do mesmo curso não duplicam. Testes: Core
+`live-evidence.test.ts` e o bloco da evidência em `tests/unit/live.service.test.ts`.
 
 ## Ajuda pedida numa oficina ao vivo (proposta Família, Etapa 4, 05/12/2026)
 

@@ -52,5 +52,9 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     // O pedido e o acompanhamento são o `subscribe-order`/`subscribe-status` acima.
     route('library-offers', 120, { timeoutMs: 20_000 }),
     route('library-quote', 30, { timeoutMs: 20_000 }),
+    // Ingresso da oficina oficial (Etapa 4): a cotação reserva a vaga no Members (Auth antes); o
+    // pedido relê a reserva e cobra no Payments. O estado é o `subscribe-status`.
+    route('workshop-quote', 30, { timeoutMs: 20_000 }),
+    route('workshop-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
   ]
 }

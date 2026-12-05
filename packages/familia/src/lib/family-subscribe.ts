@@ -345,8 +345,26 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
   },
 }
 
-/** O que o pedido compra: o pacote (`/conta/assinar`) ou uma biblioteca avulsa (`/conta/biblioteca`). */
-export type OrderKind = 'subscription' | 'library'
+/**
+ * O que o pedido compra: o pacote (`/conta/assinar`), uma biblioteca avulsa (`/conta/biblioteca`)
+ * ou o ingresso de uma oficina (`/conta/oficina`).
+ */
+export type OrderKind = 'subscription' | 'library' | 'workshop'
+
+const WORKSHOP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos confirmando a vaga da criança na oficina. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Vaga confirmada',
+    text: 'Tudo certo. Os encontros aparecem em Minha família, na aba Oficinas.',
+  },
+  review: {
+    title: 'A equipe está conferindo a sua vaga',
+    text: 'Não pague de novo. Se a turma tiver lotado enquanto o pagamento chegava, a equipe oferece outra turma ou devolve o valor.',
+  },
+}
 
 const LIBRARY_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
   activating: {
@@ -360,7 +378,18 @@ const LIBRARY_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: stri
 }
 
 export function phaseCopy(kind: OrderKind, phase: OrderPhase): { title: string; text: string } {
-  return (kind === 'library' ? LIBRARY_PHASE_COPY[phase] : undefined) ?? PHASE_COPY[phase]
+  const own =
+    kind === 'library'
+      ? LIBRARY_PHASE_COPY[phase]
+      : kind === 'workshop'
+        ? WORKSHOP_PHASE_COPY[phase]
+        : undefined
+  return own ?? PHASE_COPY[phase]
+}
+
+/** A turma escolhida na vitrine das oficinas (`/conta/oficina?turma=`): só navegação. */
+export function readCohortId(raw: unknown): string | null {
+  return readOrderId(raw)
 }
 
 // ── Erros ───────────────────────────────────────────────────────────────────

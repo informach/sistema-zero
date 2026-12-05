@@ -4,6 +4,7 @@ import {
   type ComponentFulfillmentReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
   FamilyAccountSubscribeOrderRequestSchema,
+  FamilyAccountWorkshopOrderRequestSchema,
   FamilyOrderCardSchema,
   type FamilyOrderChargeState,
   FamilyOrderPayerSchema,
@@ -52,6 +53,7 @@ import {
   type MembersDelivery,
   OrderDependencyUnavailableError,
   type PaymentsPort,
+  type WorkshopHolds,
   type WorkshopQuotes,
 } from './family-order/ports'
 import {
@@ -60,6 +62,7 @@ import {
 } from './family-order/referral-basis'
 import { readOrderSnapshot } from './family-order/snapshot'
 import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
+import { buildWorkshopTicket, workshopTicketTerms } from './family-order/workshop-ticket'
 
 const uuid = z.uuid()
 export const CreateFamilyOrderInputSchema = z.strictObject({
@@ -103,6 +106,23 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
   recurringCard: FamilyOrderCardSchema.nullable().default(null),
 })
 export type CreateFamilyOrderInput = z.input<typeof CreateFamilyOrderInputSchema>
+
+/** O ingresso da oficina pela conta: a reserva (operação + turma + perfil) e o texto aceito. */
+export const CreateWorkshopOrderInputSchema = z.strictObject({
+  accountId: uuid,
+  idempotencyKey: uuid,
+  operationId: uuid,
+  cohortId: uuid,
+  profileId: uuid.nullable(),
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  payer: FamilyOrderPayerSchema,
+  oneTimeMethod: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type CreateWorkshopOrderInput = z.input<typeof CreateWorkshopOrderInputSchema>
 type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
 
 export const CourseCreditOptionsInputSchema = z.strictObject({
@@ -183,6 +203,8 @@ export type FamilyOrderDeps = Readonly<{
   family: FamilyAuthority
   libraries: LibraryDirectory
   workshops: WorkshopQuotes
+  /** Reserva da vaga da oficina oficial no Members (ingresso pela conta, Etapa 4). */
+  workshopHolds?: WorkshopHolds
   payments: PaymentsPort
   credits: CreditsPort
   courseCredits: CourseCreditFacts
@@ -842,6 +864,45 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         input.acceptances[0]?.acceptedAt ?? now.toISOString(),
       ),
     })
+    return persistBuiltOrder({
+      input,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId: input.quoteId,
+      creditSourcePaymentId: courseCredit?.sourcePaymentId ?? null,
+      now,
+    })
+  }
+
+  /** O final comum de qualquer pedido já montado: cobranças, financiamentos, gravação e cobrança. */
+  async function persistBuiltOrder(args: {
+    input: ParsedOrderInput
+    account: CurrentFamilyAccountAuthority | undefined
+    built: ReturnType<typeof buildFamilyOrder>
+    orderId: string
+    familyId: string
+    expectedFamilyState: Awaited<ReturnType<FamilyOrderStore['captureFamilyState']>>
+    requestHash: string
+    quoteId: string
+    creditSourcePaymentId: string | null
+    now: Date
+  }): Promise<FamilyOrderView> {
+    const {
+      input,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId,
+      creditSourcePaymentId,
+      now,
+    } = args
     const snapshot = built.snapshot
     const lines = new Map(
       snapshot.pricingQuoteSnapshot.lines.map((line) => [line.componentId, line]),
@@ -928,8 +989,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           requestHash,
           snapshot,
           snapshotSha256: built.sha256,
-          quoteId: input.quoteId,
-          creditSourcePaymentId: courseCredit?.sourcePaymentId ?? null,
+          quoteId,
+          creditSourcePaymentId,
         },
         components: snapshot.components.map((component, position) => ({
           orderId,
@@ -959,6 +1020,93 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       account ?? authority,
     )
     return proceed(order.id, input)
+  }
+
+  /**
+   * Ingresso da oficina oficial pela conta (proposta Família, Etapa 4). Sem cotação do Catalog: a
+   * oferta oficial é da turma. Relê a MESMA reserva no Members (idempotente pela operação), confere
+   * o texto aceito, monta o ingresso e grava pelo mesmo final de qualquer pedido. A reserva vencida
+   * ou fora da venda recusa sem cobrar.
+   */
+  async function createWorkshopOrder(
+    raw: CreateWorkshopOrderInput,
+    account?: CurrentFamilyAccountAuthority,
+  ): Promise<FamilyOrderView> {
+    const input = CreateWorkshopOrderInputSchema.parse(raw)
+    account?.assertAccount(input.accountId)
+    const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
+    const parsed: ParsedOrderInput = {
+      accountId: input.accountId,
+      idempotencyKey: input.idempotencyKey,
+      quoteId: stableUuid(input.operationId, 'workshop-quote'),
+      checkoutContextId: stableUuid(input.operationId, 'workshop-checkout'),
+      acceptances: [],
+      workshopRefs: [],
+      courseCredit: null,
+      payer: input.payer,
+      oneTimeMethod: input.oneTimeMethod,
+      recurringCard: null,
+    }
+    const known = await deps.store.findByIdempotency(input.accountId, input.idempotencyKey, account)
+    account?.assertCurrent()
+    if (known) {
+      if (known.requestHash !== requestHash)
+        throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
+      return proceed(known.id, parsed)
+    }
+    if (!deps.workshopHolds)
+      throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
+    const family = await deps.family.buyerFamily(input.accountId)
+    account?.restrictBy(family)
+    const { familyId } = family
+    if (
+      input.profileId !== null &&
+      !(await deps.family.canSelectProfiles(input.accountId, familyId, [input.profileId]))
+    )
+      throw new FamilyOrderValidationError('Escolha uma criança da sua família.')
+    account?.assertCurrent()
+    const orderId = stableUuid(input.accountId, input.idempotencyKey)
+    const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
+    const hold = await deps.workshopHolds.hold({
+      operationId: input.operationId,
+      cohortId: input.cohortId,
+      accountId: input.accountId,
+      profileId: input.profileId,
+    })
+    account?.assertCurrent()
+    const terms = workshopTicketTerms(hold)
+    if (terms.version !== input.termsVersion || terms.sha256 !== input.termsSha256)
+      throw new FamilyOrderConflictError('O texto do ingresso mudou. Leia de novo antes de pagar.')
+    const now = deps.clock()
+    const acceptedAt = now.toISOString()
+    const ticket = buildWorkshopTicket({
+      hold,
+      orderId,
+      operationId: input.operationId,
+      acceptedAt,
+    })
+    const built = buildFamilyOrder({
+      orderId,
+      accountId: input.accountId,
+      quote: ticket.quote,
+      acceptances: [],
+      libraryIds: {},
+      workshops: [{ component: ticket.component, line: ticket.line }],
+      courseCredit: null,
+      acceptedAt,
+    })
+    return persistBuiltOrder({
+      input: parsed,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId: parsed.quoteId,
+      creditSourcePaymentId: null,
+      now,
+    })
   }
 
   return {
@@ -1036,6 +1184,35 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     create: (rawInput: CreateFamilyOrderInput) => createOrder(rawInput),
 
     /** Aceite próprio atual. Depois do COMMIT o pedido/hash exatos são a operação durável. */
+    /** Ingresso da oficina pela conta da sessão (a conta e o e-mail vêm da borda). */
+    /** O ingresso pela conta: só o comando que a sessão atual autorizou (`workshop-order`). */
+    async createWorkshopForAccount(
+      rawInput: CreateWorkshopOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('workshop-order', rawRequest)
+      const body = FamilyAccountWorkshopOrderRequestSchema.parse(rawRequest)
+      const input = CreateWorkshopOrderInputSchema.parse(rawInput)
+      const { email: _email, ...payer } = input.payer
+      const reconstructed = FamilyAccountWorkshopOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        operationId: input.operationId,
+        cohortId: input.cohortId,
+        profileId: input.profileId,
+        termsVersion: input.termsVersion,
+        termsSha256: input.termsSha256,
+        payer,
+        payment: input.oneTimeMethod,
+      })
+      if (JSON.stringify(body) !== JSON.stringify(reconstructed))
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createWorkshopOrder(input, account)
+    },
+
     async createForAccount(
       rawInput: CreateFamilyOrderInput,
       account: CurrentFamilyAccountAuthority,

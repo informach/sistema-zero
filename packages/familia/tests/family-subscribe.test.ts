@@ -18,6 +18,8 @@ import {
 } from '../src/lib/family-subscribe'
 import { createFamilySubscribeRoutes } from '../src/server/family-subscribe'
 import {
+  childId,
+  cohortId,
   libraryId,
   libraryOffersView,
   libraryQuoteView,
@@ -27,6 +29,8 @@ import {
   quoteView,
   sourcePaymentId,
   viewerId,
+  workshopOperationId,
+  workshopQuoteView,
 } from './fixtures/family-subscribe'
 
 /**
@@ -65,6 +69,12 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const libraryQuote = mock(
     async (_body: unknown) => over.result ?? { status: 200, body: libraryQuoteView() },
   )
+  const workshopQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: workshopQuoteView() },
+  )
+  const workshopOrder = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
+  )
   const routes = createFamilySubscribeRoutes({
     getSession: async () => (over.session === undefined ? adult : over.session),
     quote,
@@ -72,8 +82,19 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     status,
     libraryOffers,
     libraryQuote,
+    workshopQuote,
+    workshopOrder,
   })
-  return { routes, quote, order, status, libraryOffers, libraryQuote }
+  return {
+    routes,
+    quote,
+    order,
+    status,
+    libraryOffers,
+    libraryQuote,
+    workshopQuote,
+    workshopOrder,
+  }
 }
 
 function post(body: unknown, viewer: string | null = viewerId) {
@@ -225,6 +246,69 @@ describe('assinatura pela conta: o BFF', () => {
       expect(
         (await setup({ result: { status: 200, body } }).routes.order.POST(post(orderBody))).status,
       ).toBe(503)
+  })
+})
+
+describe('ingresso da oficina pela conta: o BFF', () => {
+  const quoteBody = { operationId: workshopOperationId, cohortId, profileId: childId }
+  const orderRequest = {
+    idempotencyKey: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    operationId: workshopOperationId,
+    cohortId,
+    profileId: childId,
+    termsVersion: workshopQuoteView().terms.version,
+    termsSha256: workshopQuoteView().terms.sha256,
+    payer,
+    payment: { kind: 'pix' },
+  }
+
+  test('cota e pede na sessão regular própria, com o corpo estrito e a resposta conferida', async () => {
+    const { routes, workshopQuote, workshopOrder } = setup()
+    const quoted = await routes.workshopQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(quoted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await quoted.json()).toEqual(workshopQuoteView())
+    expect(workshopQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+    const ordered = await routes.workshopOrder.POST(post(orderRequest))
+    expect(ordered.status).toBe(200)
+    expect(await ordered.json()).toEqual(orderView())
+    expect(workshopOrder.mock.calls[0]?.[0]).toEqual(orderRequest)
+    // Preço, encontros ou e-mail do pagador nunca vêm do navegador.
+    for (const body of [
+      { ...quoteBody, occurrencePriceCents: 1 },
+      { ...quoteBody, cohortId: 'x' },
+    ])
+      expect((await routes.workshopQuote.POST(post(body))).status).toBe(400)
+    for (const body of [
+      { ...orderRequest, totalCents: 1 },
+      { ...orderRequest, payer: { ...payer, email: 'outro@example.invalid' } },
+    ])
+      expect((await routes.workshopOrder.POST(post(body))).status).toBe(400)
+    expect(workshopQuote).toHaveBeenCalledTimes(1)
+    expect(workshopOrder).toHaveBeenCalledTimes(1)
+  })
+
+  test('outra conta ou suporte não reservam; a recusa do funil chega com a frase', async () => {
+    const support = setup({
+      session: {
+        ...adult,
+        act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
+      },
+    })
+    expect((await support.routes.workshopQuote.POST(post(quoteBody))).status).toBe(403)
+    expect(support.workshopQuote).not.toHaveBeenCalled()
+    const { routes, workshopQuote } = setup()
+    expect((await routes.workshopQuote.POST(post(quoteBody, null))).status).toBe(409)
+    expect(workshopQuote).not.toHaveBeenCalled()
+    const full = setup({
+      result: { status: 409, body: { error: { message: 'Esta turma já está completa.' } } },
+    })
+    const refused = await full.routes.workshopQuote.POST(post(quoteBody))
+    expect(refused.status).toBe(409)
+    expect(await error(refused)).toEqual({
+      code: 'FAMILY_ORDER_CONFLICT',
+      message: 'Esta turma já está completa.',
+    })
   })
 })
 

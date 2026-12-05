@@ -319,6 +319,46 @@ test('ação nova registrada também recebe a mesma sessão atual e a correlaç�
   expect(reached).toBe(1)
 })
 
+describe('porta da conta: ingresso da oficina (Etapa 4)', () => {
+  test('cotação no teto de 2 KiB; pedido com o e-mail da sessão, sem login recente, até 8 KiB', async () => {
+    const seen: unknown[] = []
+    const subscribe: Partial<Subscribe> = {
+      async workshopQuoteForAccount(id, body) {
+        seen.push(['quote', id, body])
+        return {} as never
+      },
+      async workshopOrderForAccount(id, body, email) {
+        seen.push(['order', id, email, (body as { note: string }).note.length])
+        return {} as never
+      },
+    }
+    const quote = await call('workshop-quote', regular(1), {}, { cohortId: 'c' }, {}, subscribe)
+    expect(quote.status).toBe(200)
+    expect(
+      (await call('workshop-quote', regular(), {}, { note: 'x'.repeat(3 * 1024) }, {}, subscribe))
+        .status,
+    ).toBe(413)
+    const note = 'x'.repeat(4 * 1024)
+    const order = await call(
+      'workshop-order',
+      { ...regular(1), 'x-auth-user-email': 'mae@example.com' },
+      {},
+      { note },
+      {},
+      subscribe,
+    )
+    expect(order.status).toBe(200)
+    expect(seen).toEqual([
+      ['quote', accountId, { cohortId: 'c' }],
+      ['order', accountId, 'mae@example.com', note.length],
+    ])
+    expect(
+      (await call('workshop-order', regular(), {}, { note: 'x'.repeat(9 * 1024) }, {}, subscribe))
+        .status,
+    ).toBe(413)
+  })
+})
+
 describe('porta da conta: pedido e estado da assinatura', () => {
   test('o pedido vai com a conta e o e-mail da sessão, sem login recente, até 8 KiB', async () => {
     const seen: unknown[] = []

@@ -1,6 +1,29 @@
 # CLAUDE.md — @sistemazero/familia
 
 
+## Oficinas: o ingresso avulso (proposta Família, Etapa 4, 05/12/2026)
+
+- **Vitrine** (`components/familia/parents/workshop-offers.tsx`): em `/minha-familia/oficinas`, só
+  na sessão regular própria (`isOwnCheckoutSession`), "Turmas abertas" lê `offers` do catálogo dos
+  pais (`/api/familia/live/enrollments`): encontros no fuso da turma, modalidade, preço por
+  encontro e total, e "Comprar o ingresso" (`ingressoDeOficinaHref` → `/conta/oficina?turma=`).
+  Turma cheia fica sem o botão. Sem turma à venda, nada aparece.
+- **Compra** (`app/(app)/conta/oficina/page.tsx` + `WorkshopPurchaseClient`): mesma régua do
+  `/conta/biblioteca` (`readOwnCheckout`, `FamilySubscribeSetup`, `?pedido=` retoma). A família
+  escolhe a criança (diretório da família do member-shell) e "Reservar a vaga" faz a cotação: a
+  vaga fica guardada para aquela criança (o resumo diz até quando). Cada criança tem a própria
+  operação; voltar a ela devolve a MESMA reserva. O texto do ingresso aparece inteiro, com
+  "Li e aceito o ingresso."; reserva vencida no envio é refeita com operação nova e a tela pede
+  para conferir. Pix ou cartão (`tokenize` sem `reuse`). O acompanhamento é o `OrderProgress`
+  com `kind="workshop"` ("Vaga confirmada", "Ver as oficinas").
+- **Envio:** `useCheckoutOrder` aceita `orderPath` (o ingresso pede em
+  `/api/familia/conta/oficinas/pedido`); o estado continua `/api/familia/conta/assinatura/estado`.
+- **BFF:** `POST /api/familia/conta/oficinas/{cotacao,pedido}` (`workshopQuote`/`workshopOrder` de
+  `createFamilySubscribeRoutes`) → `/funnel/internal/family-account/workshop-quote|workshop-order`,
+  com as recusas da assinatura e os corpos estritos do Core (preço, encontros e e-mail nunca vêm do
+  navegador).
+- Testes: `tests/workshop-purchase.test.tsx` e o bloco do ingresso em `tests/family-subscribe.test.ts`.
+
 ## Oficinas: autorização da gravação (proposta Família, Etapa 4, 05/12/2026)
 
 `/minha-familia/oficinas` monta o catálogo de oficinas do responsável (member-shell) com

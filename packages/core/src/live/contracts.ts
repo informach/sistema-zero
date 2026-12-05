@@ -321,6 +321,23 @@ export interface LiveCatalogView {
   enrollments: LiveEnrollment[]
   /** Só na vitrine da família: a evidência de cada vaga dela (`evidence.ts`). */
   evidence?: LiveEnrollmentEvidence[]
+  /**
+   * Só na vitrine da família: as turmas abertas À VENDA (ingresso avulso, Etapa 4), com os encontros
+   * e o preço. Fica fora de `sessions`, que é a agenda de quem já tem vaga.
+   */
+  offers?: LiveCohortOffer[]
+}
+/** Uma turma à venda na vitrine da família. Comprar reserva a vaga na cotação do funil. */
+export interface LiveCohortOffer {
+  cohortId: string
+  title: string
+  courseTitle: string | null
+  timeZone: string
+  deliveryMode: string
+  occurrencePriceCents: number
+  occurrences: { startsAt: string; endsAt: string }[]
+  /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
+  full: boolean
 }
 export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   title: string

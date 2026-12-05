@@ -3,6 +3,7 @@
 import type {
   FamilyAccountSubscribeOrderRequest,
   FamilyAccountSubscribeOrderView,
+  FamilyAccountWorkshopOrderRequest,
 } from '@sistemazero/core/commerce/family-order'
 import type { SubscriptionCardConfigView } from '@sistemazero/member-shell/lib/subscription-card'
 import { Button } from '@sistemazero/ui/button'
@@ -44,6 +45,10 @@ import { OrderStatus } from './order-status'
  * duas telas mandam o pedido para a mesma porta (`/api/familia/conta/assinatura/pedido|estado`).
  */
 export const ORDER_BASE = '/api/familia/conta/assinatura'
+/** Os pedidos pela conta: a assinatura (e a biblioteca) ou o ingresso da oficina. */
+export type CheckoutOrderBody =
+  | FamilyAccountSubscribeOrderRequest
+  | FamilyAccountWorkshopOrderRequest
 const POLL_MS = 5000
 
 export function Section({
@@ -447,18 +452,23 @@ export function TermsAcceptance({
  * funil retoma o pedido, nunca cobra duas vezes. O pedido feito vai para a URL (`?pedido=`) e a
  * tela consulta o estado enquanto a fase anda sozinha.
  */
-export function useCheckoutOrder({
+export function useCheckoutOrder<
+  Body extends CheckoutOrderBody = FamilyAccountSubscribeOrderRequest,
+>({
   viewerId,
   current,
   initialOrderId,
   onRestart,
+  orderPath = `${ORDER_BASE}/pedido`,
 }: {
   viewerId: string
   current: () => boolean
   initialOrderId: string | null
   onRestart: () => void
+  /** Onde o pedido é feito (o ingresso da oficina tem o seu); o estado é sempre o da conta. */
+  orderPath?: string
 }) {
-  const [pending, setPending] = useState<FamilyAccountSubscribeOrderRequest | null>(null)
+  const [pending, setPending] = useState<Body | null>(null)
   const [message, setMessage] = useState('')
   const [orderId, setOrderId] = useState(initialOrderId)
   const [order, setOrder] = useState<FamilyAccountSubscribeOrderView | null>(null)
@@ -520,15 +530,12 @@ export function useCheckoutOrder({
     window.history.replaceState(null, '', url)
   }
 
-  async function send(body: FamilyAccountSubscribeOrderRequest) {
+  async function send(body: Body) {
     if (!current()) return
     try {
-      const view = await apiSend<FamilyAccountSubscribeOrderView>(
-        `${ORDER_BASE}/pedido`,
-        'POST',
-        body,
-        { 'x-sz-viewer': viewerId },
-      )
+      const view = await apiSend<FamilyAccountSubscribeOrderView>(orderPath, 'POST', body, {
+        'x-sz-viewer': viewerId,
+      })
       if (!current()) return
       setPending(null)
       setOrder(view)
@@ -571,7 +578,9 @@ export function OrderProgress({
   checkout,
 }: {
   kind: OrderKind
-  checkout: ReturnType<typeof useCheckoutOrder> & { orderId: string }
+  checkout: Omit<ReturnType<typeof useCheckoutOrder<CheckoutOrderBody>>, 'send' | 'pending'> & {
+    orderId: string
+  }
 }) {
   const { order, phase, orderId, checking, orderError, checkOrder, restart } = checkout
   return order && phase ? (

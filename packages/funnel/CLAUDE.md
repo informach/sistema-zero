@@ -171,6 +171,26 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   adaptador do Pix em `tests/unit/family-account-subscribe.test.ts`, o bloco "pedido e estado da
   assinatura" de `family-account-http.test.ts` e "assinatura pela conta: o aceite gravado…" em
   `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+- **Ingresso da oficina oficial pela conta (proposta Família, Etapa 4, 05/12/2026):** ações
+  `workshop-quote` (2 KiB) e `workshop-order` (8 KiB, sem login recente, como o `subscribe-order`)
+  em `family-order/account-subscribe.ts`; o estado é o `subscribe-status`. Fechadas pelo
+  `FAMILY_COMMERCE_ENABLED` ("A venda das oficinas ainda não está aberta.").
+  - **Cotar** (`{operationId, cohortId, profileId}`): `buyerFamily` + `canSelectProfiles` (criança
+    de outra família = 422) e a reserva no Members (`gatewayWorkshopHolds` →
+    `/members/internal/commerce/workshop-holds`, 60 min). Devolve título, fuso, encontros, preço,
+    total, garantia e o texto do ingresso com o hash (`workshopTicketTerms`). Reserva vencida ou
+    turma fora da venda = 409.
+  - **Pedir:** `createWorkshopForAccount` só aceita o corpo que a sessão autorizou
+    (`assertFor('workshop-order')` + reconstrução, como o `createForAccount`). Confere de novo a
+    criança, relê a MESMA reserva (mesma operação), confere versão e hash do texto ("O texto do
+    ingresso mudou. Leia de novo antes de pagar.") e monta o pedido só do ingresso
+    (`workshop-ticket.ts`: componente `workshop_occurrences` com uma
+    `official_workshop_participation` por encontro, `participantId` = a reserva, rateio e prazos
+    do Core; cotação sintética sem o Catalog). O resto é o `persistBuiltOrder` de sempre: Pix ou
+    cartão, idempotência pela chave, entrega ao Members no pagamento.
+  - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
+    ingresso em `family-account-http.test.ts` e
+    `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
 - **Biblioteca avulsa pela conta (proposta Família: "avulsos para não assinantes", 05/12/2026):**
   ações `library-offers` e `library-quote` da porta da conta (`family-order/account-library.ts`,
   `createAccountLibrary`, composta em `wiring.ts` por `familyAccountLibrary`); sem login recente e

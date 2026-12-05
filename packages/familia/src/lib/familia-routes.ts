@@ -17,9 +17,11 @@ export const FAMILIA_ROUTES = {
   ferramentas: '/criar/ferramentas',
   mural: '/criar/mural',
   minhaFamilia: '/minha-familia',
+  oficinasDaFamilia: '/minha-familia/oficinas',
   conta: '/conta',
   compras: '/conta/compras',
   bibliotecaAvulsa: '/conta/biblioteca',
+  ingressoDeOficina: '/conta/oficina',
   ajuda: '/ajuda',
 } as const
 
@@ -34,6 +36,10 @@ export const etapaHref = (level: string) => `${FAMILIA_ROUTES.jornada}/etapa/${s
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
   `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
+
+/** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
+export const ingressoDeOficinaHref = (cohortId: string) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId })}`
 
 /** Uma área de Maestria. */
 export const maestriaHref = (areaId: string) => `${FAMILIA_ROUTES.maestrias}/${segment(areaId)}`

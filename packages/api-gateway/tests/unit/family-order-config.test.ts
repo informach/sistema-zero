@@ -228,6 +228,25 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     })
     expect(route?.audit).toBeUndefined()
   }
+  // Ingresso da oficina: a cotação reserva a vaga (sem cobrar); o pedido cobra e é auditado.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-quote', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-workshop-quote',
+    maxBodyBytes: 2048,
+    rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 20_000,
+  })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-order', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-workshop-order',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    maxBodyBytes: 8192,
+    rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

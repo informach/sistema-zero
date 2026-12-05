@@ -9,6 +9,7 @@ import {
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
+  type LiveCohortOffer,
   type LiveContentPlanChoice,
   type LiveControl,
   type LiveCourseSummary,
@@ -935,6 +936,38 @@ export class LiveService {
     )
   }
 
+  /** A turma aberta à venda, com encontros ainda por começar; senão, nada. */
+  private cohortOffer(
+    aggregate: LiveCohortAggregate,
+    discoverable: ReadonlySet<string>,
+    now: number,
+  ): LiveCohortOffer[] {
+    const { cohort } = aggregate
+    if (
+      cohort.status !== 'open' ||
+      !cohort.sale ||
+      !cohort.courseId ||
+      !discoverable.has(cohort.courseId) ||
+      !aggregate.sessions.length ||
+      aggregate.sessions.every((session) => validDate(session.startsAt) <= now)
+    )
+      return []
+    return [
+      {
+        cohortId: cohort.id,
+        title: cohort.title,
+        courseTitle: cohort.course?.title ?? null,
+        timeZone: cohort.timeZone,
+        deliveryMode: cohort.deliveryMode ?? 'online_live',
+        occurrencePriceCents: cohort.sale.occurrencePriceCents,
+        occurrences: [...aggregate.sessions]
+          .sort((a, b) => a.order - b.order)
+          .map((session) => ({ startsAt: session.startsAt, endsAt: session.endsAt })),
+        full: liveOccupiedSeats(aggregate.enrollments, now) >= cohort.capacity,
+      },
+    ]
+  }
+
   private holdView(aggregate: LiveCohortAggregate, enrollment: LiveEnrollment) {
     const now = this.clock().getTime()
     return {
@@ -1263,6 +1296,7 @@ export class LiveService {
                   liveEnrollmentEvidence(enrollment, item.sessions, item.occurrences),
                 ),
             ),
+            offers: visible.flatMap((item) => this.cohortOffer(item, discoverable, listedAt)),
           }
         : {}),
     } satisfies LiveCatalogView)

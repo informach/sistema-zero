@@ -21,6 +21,7 @@ import {
   familyOfferSlug,
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
+import { LiveSeatHoldViewSchema } from '@sistemazero/core/live'
 import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
@@ -48,6 +49,7 @@ import {
   type PaymentsPort,
   type PixCharges,
   type RecurringAmounts,
+  type WorkshopHolds,
 } from './ports'
 
 type Dependency = OrderDependencyUnavailableError['dependency']
@@ -198,6 +200,27 @@ export function gatewayLibraryDirectory(gateway: GatewayClient): LibraryDirector
         )
       return parsed.data.libraryId
     },
+  }
+}
+
+/** A reserva da vaga no Members; o motivo da recusa (turma completa, fora da venda) chega à tela. */
+export function gatewayWorkshopHolds(gateway: GatewayClient): WorkshopHolds {
+  const call = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'A vaga desta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveSeatHoldViewSchema)
+  }
+  return {
+    hold: (input) => call('/members/internal/commerce/workshop-holds', input),
+    release: (holdId, operationId) =>
+      call(`/members/internal/commerce/workshop-holds/${holdId}/release`, { operationId }),
   }
 }
 

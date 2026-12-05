@@ -26,6 +26,7 @@ import {
   gatewayPayments,
   gatewayPixCharges,
   gatewayRecurringAmounts,
+  gatewayWorkshopHolds,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
 import { createRecurringRiderStore } from './recurring-rider-store'
@@ -63,6 +64,7 @@ export function familyOrderService(
     courseCredits: gatewayCourseCreditFacts(gateway),
     courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
     members: gatewayMembersDelivery(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
     clock: () => new Date(),
     log,
   })
@@ -130,6 +132,7 @@ export function familyAccountSubscribe(
     catalog: gatewayFamilyPackageCatalog(gateway),
     orders: familyOrderService(db, gateway, log),
     pix: gatewayPixCharges(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
     enabled: options.enabled,
   })
   return accountSubscribe

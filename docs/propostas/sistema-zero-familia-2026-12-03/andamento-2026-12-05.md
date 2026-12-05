@@ -218,3 +218,25 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   - members 6 + 12;
   - Admin 7;
   - Postgres real 7.
+
+## Fase 1, item 11: evidência por vaga (decisões preservadas 10 e 18)
+
+- A família vê, por vaga, os encontros em que a criança esteve e as partes conduzidas com ela.
+- Conclusão e XP continuam únicos por aula, curso e encontro.
+- **Banco:** sem migration.
+
+## Fase 1, itens 3 e 5 (etapa B): a família compra o ingresso
+
+- **Oferta:** o preço por encontro mora na turma, definido pela equipe no Admin (decisão: sem
+  tabela inventada; a proposta técnica 08 põe a oferta oficial na turma). O Catalog não entra.
+- **Vitrine:** Minha família › Oficinas mostra as turmas abertas à venda.
+- **Compra:** `/conta/oficina`. A criança é escolhida antes; a cotação reserva a vaga por 60 min; o
+  pedido relê a mesma reserva e confere o texto aceito; o pagamento confirma a vaga (etapa A).
+- **Banco:** sem migration (o funil grava no pedido de sempre).
+- **Testes:** Core, members (vitrine), funil (unit e Postgres real), Gateway e Família (BFF e tela).
+- **Pendente:**
+  - Desfazer a reserva quando a cobrança fecha sem pagamento. Hoje ela vence sozinha em 60 min,
+    pela varredura do members.
+  - Turma exclusiva (item 4).
+  - Formação mínima e cancelamento da ocorrência.
+  - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
