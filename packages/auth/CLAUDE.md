@@ -32,8 +32,34 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   mesmo adulto devolve o mesmo resultado; outro adulto recebe 409 `SCHOOL_TICKET_USED`.
 - **Tentativas** na `study_attempts` (chaves próprias): crachá errado por TABLET, código de tablet por
   IP, bilhete por conta (10 a cada 10 minutos, só a falha conta); nascimento errado conta no bilhete e
-  trava na 5ª vez. Purga: códigos de tablet vencidos e sessões encerradas saem no ciclo da purga.
-- Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test") e
+  trava na 5ª vez. ⚠️ A vaga é RESERVADA antes de conferir (`reserveAttempt`: INSERT ... ON CONFLICT
+  DO UPDATE ... RETURNING, contar e ler numa instrução só) e devolvida (`releaseAttempt`, na mesma
+  janela) quando a conferência não foi um código errado (`SchoolAccessService.limited`). Ler o total
+  e contar depois, em instruções separadas, deixa 40 pedidos ao mesmo tempo conferirem 40 códigos.
+- **O perfil que veio da escola e o teto do plano (revisão do E5):** assumir o provisório nunca
+  consulta o `maxProfiles` (a família só com a escola, F7, assume com teto 0). Na criação de perfis
+  (`createWithinLimit`) o perfil assumido com a matrícula em curso não conta
+  (`notSchoolSeatedProfile`, `school-seated-profile.ts`: vínculo `take_provisional` com `ended_at`
+  nulo); o perfil da família LIGADO (`link_existing`) segue contando, e o assumido volta a contar
+  quando a matrícula acaba. A admissão dele é só a `profile_admissions` (Jornada no Members, que só
+  grava os postos ganhos): nenhuma intenção nem tentativa da admissão por fonte, então nenhuma
+  alocação da vaga da família. ⚠️ No modelo antigo o Members dá o acesso pago da CONTA a todo perfil
+  selecionável dela: fecha com o acesso por alocação (E6) ou com uma trava por perfil no Members.
+- **Fim da matrícula** (`institution_learner_profiles.ended_at`, migration
+  `0056_e5_revisao_fim_da_matricula`): `revokeLearner` grava o fim e arquiva o provisório ainda sem
+  família; `ensureLearnerProfile`, `issueTickets` e `issueBadges` reabrem (`reopenLearner`: o mesmo
+  perfil volta, sem duplicar). Purga (`deleteExpired(before, learnersEndedBefore, now)`, corte de
+  `SCHOOL_LEARNER_RETENTION_MS`, os 90 dias do core): o provisório que ficou sem conta perde o nome e
+  o nascimento e os bilhetes, crachás e sessões do aluno saem. ⚠️ O perfil e o vínculo NÃO são
+  apagados (o serviço das escolas guarda o `profile_id`); o hash do pedido vira 64 zeros e a próxima
+  ativação devolve o cadastro de agora.
+- **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
+  SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista.
+- **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
+  `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
+  (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.
+- Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test"; inclui as
+  corridas das tentativas, o teto do plano, o arquivamento, a volta e a purga) e
   `tests/unit/school-access.test.ts`.
 
 ## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)

@@ -19,7 +19,12 @@ Sem migration.
   `schoolStudent(headers)` exige `x-auth-kids-context: school`, a sessão, o perfil e
   `x-auth-kids-institution-id` (a escola da claim, nunca da URL) e recusa perfil da família, suporte,
   computador e sessão regular. Na falta da matrícula do perfil (a família ligou o perfil que já
-  tinha), `syncStudentProfile` pergunta ao Auth e corrige a matrícula, uma vez por pedido.
+  tinha), `syncStudentProfile` pergunta ao Auth e corrige a matrícula, uma vez por pedido. Só no 404
+  do serviço: `studentActivities` lança `SchoolNotFoundError` sem matrícula ativa do perfil, e a rota
+  da lista devolve `[]` quando nem a correção acha (revisão do E5).
+- **Imprimir (revisão do E5):** os escolhidos vêm pelo id (`SchoolStudentsFilter.enrollmentIds`, a
+  turma e a situação ativa no banco), não recortados da lista por nome. Os perfis que faltavam vão ao
+  Auth 5 de cada vez; um que não veio, ou mais de 15 segundos, param antes de emitir (502).
 - Provas: `tests/application/institution-school-access.service.test.ts`,
   `tests/integration/school-student-routes.test.ts`, os casos E5 de `gateway-client` e de
   `tests/db/isolation.test.ts`.

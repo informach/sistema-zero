@@ -144,7 +144,9 @@ para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult
 `parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
 headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
 Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
-Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
+Auth. Teste: `src/security/guardian-session-carrier.test.ts`. ⚠️ `gatewayKidsContextFromHeaders`
+também devolve `{kind:'school', institutionId}` (a sessão do crachá, E5): quem recusa um contexto
+Kids recusa o `school` também, nunca o trata como a sessão de um adulto.
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 

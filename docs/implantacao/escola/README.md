@@ -75,7 +75,7 @@ foram geradas de novo depois delas, com `when` posterior.
 
 Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3) e 0021 a 0023 (E4).
 
-Uso no Auth: 0054 (J4b) e 0055 (E5). Uso no Members pelo E5: 0260.
+Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260.
 
 ## Integração e deploy (a partir de 04/12/2026)
 
@@ -1463,3 +1463,51 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
   - ninguém grava ainda a tentativa da escola sem conta no Members (o player da escola é do E6 e do K);
   - `profiles.account_user_id` passou a aceitar NULL: o `typecheck` dos pacotes e as suítes inteiras
     não rodaram aqui. Ficam com o CI.
+- **Revisão** (05/12/2026, por cima da E5c):
+  - tentativas ao mesmo tempo: a vaga da tentativa é reservada no banco antes de conferir o código
+    (`INSERT ... ON CONFLICT DO UPDATE ... RETURNING`, contar e ler numa instrução só). Só o código
+    errado gasta a vaga; o acerto e o que não é código errado a devolvem na mesma janela. Vale para o
+    crachá por tablet, o bilhete por adulto e o código do tablet por IP. Os 5 nascimentos errados
+    já contavam na linha travada do bilhete; agora há prova com 12 adultos ao mesmo tempo;
+  - assumir o provisório não consulta o teto do plano: a família que só tem a escola (F7, teto 0)
+    assume. O perfil que veio da escola (assumido, matrícula em curso) não conta no teto da criação
+    de perfis. O perfil da família ligado à escola segue contando. Encerrada a matrícula, o perfil
+    assumido passa a contar, como um filho da conta (nada é arquivado). A admissão desse perfil só
+    prepara a Jornada no Members (`profile_admissions`): não abre reserva nem alocação da vaga da
+    família;
+  - `gatewayKidsContextFromHeaders` (core) lê `school` como contexto Kids (com a escola da claim).
+    Nas rotas de perfil do Auth a sessão do crachá é recusada (`KIDS_CONTEXT_FORBIDDEN`): listar,
+    criar, editar, arquivar, entrar e sair do perfil. Os outros leitores do cabeçalho (Members, Hub,
+    Helpdesk, Arquipélago e o serviço das escolas) comparam com `student` ou `parent` e já recusavam
+    qualquer outro valor;
+  - o prazo de 2 segundos da guarda vale só em ligar o perfil da família e segue o relógio do
+    serviço, também no fim do SQL;
+  - fim da matrícula: o vínculo guarda `ended_at` (migration gerada `0056_e5_revisao_fim_da_matricula`).
+    O provisório ainda sem família é arquivado. Ativar de novo a mesma matrícula (ou imprimir para
+    ela) devolve o mesmo perfil, sem duplicar. Na purga do Auth, 90 dias depois do fim, o provisório
+    que ficou sem conta perde o nome e o nascimento, e os bilhetes, os crachás e as sessões daquele
+    aluno saem. O perfil e o vínculo ficam, porque o serviço das escolas guarda o `profile_id` nas
+    matrículas. Quem volta depois disso recebe o mesmo perfil com o cadastro de agora;
+  - o tablet vencido aparece como `vencido`, "Precisa preparar de novo", e não como pronto;
+  - imprimir os escolhidos lê as matrículas pelo id (a turma e a situação ativa conferidas no banco),
+    e não mais da primeira página da lista por nome. O aluno do fim do alfabeto de uma turma grande
+    também imprime;
+  - na impressão, os perfis que faltavam vão ao Auth 5 de cada vez. Um perfil que não veio, ou mais
+    de 15 segundos nessa busca, param tudo antes de emitir qualquer código (502);
+  - as rotas do aluno só perguntam ao Auth quando a matrícula do perfil não é achada (o 404 do
+    serviço). A lista vazia de quem está matriculado não custa mais nenhuma consulta;
+  - provas locais (um arquivo por vez, cada banco novo): Auth `tests/db/school-access` (23),
+    `tests/db/repositories` (14), `tests/db/profile-admission.repository` (20),
+    `tests/unit/school-access` (14), `purge-expired` (3), `migration-safety` (3),
+    `migration-archive` (1) e `tests/integration/http-server` (151); core
+    `guardian-session-carrier` (9) e `institution-school-access` (7); institutions
+    `institution-school-access.service` (12), `school-student-routes` (4),
+    `institution-school-activities.service` (18), `institution-school-students.service` (16) e
+    `tests/db/isolation` (61). Cada teste novo falhou antes da correção (a correção desfeita na
+    hora, e depois refeita). O `typecheck` e as suítes inteiras ficam com o CI;
+  - limites: no modelo antigo de acesso (a matrícula da conta), o Members dá o acesso pago da conta a
+    todo perfil selecionável dela, e o teto vale só na criação. Uma família de plano cheio que
+    assume o provisório dá a ele o acesso pago da conta. Fecha com o acesso por alocação (a vaga
+    `institution_contract` do E6) ou com uma trava por perfil no Members. Entre muitos tablets do
+    mesmo IP preparados no mesmo instante, a vaga reservada e ainda não devolvida pode recusar um
+    código certo (429) acima de 10 pedidos simultâneos.
