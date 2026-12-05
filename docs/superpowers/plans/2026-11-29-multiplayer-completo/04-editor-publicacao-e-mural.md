@@ -118,6 +118,8 @@ Complemento de 05/12/2026: o [namespace Python e o backend do SDK comum](../../.
 
 **Composição do Frame em 05/12:** sessão protegida montável incorporada em `797c3bd3e`, com confirmação real, portas internas de retirada única e ciclo de vida da origem. [Qualificação e limites](../../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md). Falta conectar os chamadores reais do editor/supervisor/Worker e provar a composição Multiplayer em Pyodide. A MP-30 permanece aberta.
 
+**Supervisor e Worker em 05/12:** contrato de capacidades e concessão serializada de callbacks incorporado em `02e650164a`, com tipos, portas e kernel reais e preservação individual em Pyodide. [Provas e limites](../../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md). A inicialização real do Frame e a entrada do editor ainda precisam fornecê-lo. A MP-30 permanece aberta.
+
 **Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
 
 **Arquivos:** criar `packages/studio/src/python/blocks/multiplayerCodec.ts`, `multiplayerCodec.test.ts`; modificar `python/blocks/{contract,catalog,apiCallCodec,codecIndex,structuralCodec,syntaxCatalog}.ts`, `python/language/types.ts`, `python/extensions/{catalog,operations}.ts`, `runtime/python/canvasExtensionContract.ts`.

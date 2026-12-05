@@ -178,3 +178,6 @@ Atualização de 05/12: a finalização de MP-30 a MP-38 avançou na dependênci
 ### Continuação da integração Python em 05/12/2026
 
 Composição protegida do Frame Turtle incorporada em `797c3bd3e`: apresentação transitória validada, ponte externa conservada e duas portas internas para um Worker. Tipos completos, regressões nativas e preservação individual em Pyodide conferidos em fontes congeladas. A revisão corrigiu a perda do modelo na troca de tela e a pintura extra no Turtle individual. [Recibo e limites](../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md). Faltam os chamadores reais do bootstrap e o aceite Multiplayer em Pyodide. Nenhuma MP de 30 a 38 foi encerrada por esse componente.
+
+
+Supervisor e módulo Worker Python incorporados em `02e650164a`, com duas capacidades recebidas após boot e uma vez concedida pelo supervisor antes dos callbacks ociosos. A qualificação preservou console, missões e execução individual no Pyodide. [Recibo](../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md). A inicialização real do Frame e a entrada do editor ainda precisam fornecer esse contrato. Todas as MP-30 a MP-38 seguem abertas até seus aceites integrais.

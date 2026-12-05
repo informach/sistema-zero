@@ -125,3 +125,9 @@ Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produçã
 
 - [x] Frame com apresentação transitória validada, ponte externa preservada e duas capacidades internas de retirada única para o Worker. Ciclo de vida oficial do renderizador antes de limpar/fechar a origem e conservação limitada do modelo confirmado, sem referência mutável. Componente `797c3bd3e`; [provas, achados e limites](../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md).
 - [ ] Conectar esse componente aos pontos reais do supervisor, Worker e inicialização do Frame; integrar a entrada admitida do editor e qualificar Multiplayer em quatro instâncias de Pyodide. O componente montável não conclui C nem D integrais.
+
+
+### Recibo do supervisor e módulo Worker Python
+
+- [x] Contrato de retirada/transporte de capacidades após boot, identidade do snapshot, dono anterior ao programa, revogação tipada e concessão de uma vez livre pelo supervisor antes dos callbacks ociosos. O console e as missões não disputam uma entrada do interpretador. Componente `02e650164a`; [qualificação e limites](../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md).
+- [ ] Fornecer esse contrato pela inicialização real do Frame e pela execução da revisão salva no editor; qualificar quatro Pyodide e aprovar o artefato. C e F integrais continuam abertas.
