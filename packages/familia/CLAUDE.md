@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
+
+"Avulsos para não assinantes." Na aba Bibliotecas de atividades, depois das bibliotecas da
+criança, `LibraryOffers` (`components/familia/learn/libraries/library-offers.tsx`, só na sessão
+regular própria, `isOwnCheckoutSession` de `server/own-checkout.ts`) lê a vitrine da conta: um
+cartão por biblioteca com um link por condição à venda (`bibliotecaAvulsaHref` →
+`/conta/biblioteca?biblioteca=&slug=&plano=`). Assinante com o catálogo inteiro vê só "Incluído na
+sua assinatura"; leitura que falha (inclusive a venda fechada, `FAMILY_COMMERCE_ENABLED`) some.
+- **Página** (`app/(app)/conta/biblioteca/page.tsx`): mesma régua de quem compra do `/conta/assinar`
+  (`readOwnCheckout`, que também preenche nome e telefone), `readLibraryPurchase` (UUID, slug pelo
+  `ActivityLibrarySlugSchema`, `mensal|anual`; fora disso, "Escolha a biblioteca"), `?pedido=` retoma
+  e `FamilySubscribeSetup` antes da primeira compra (a frase agora diz "Antes de comprar").
+- **Tela** (`LibraryPurchaseClient`): cotação da escolha, resumo com a garantia, quem paga, Pix ou
+  cartão, "Li e aceito os termos da compra" e "Comprar e pagar R$ X". A recusa da cotação ("Incluído
+  na sua assinatura.", "Esta biblioteca não está à venda nesta condição.") troca o formulário pela
+  frase, "Tentar de novo" e "Voltar às bibliotecas". O pedido vai à MESMA porta da assinatura
+  (`/api/familia/conta/assinatura/pedido|estado`) com `courseCredit: null`; `OrderStatus` com
+  `kind="library"` diz "Biblioteca liberada" e leva às bibliotecas.
+- **Sem duplicar o pagamento:** `components/familia/account/subscribe/checkout.tsx` tem as peças
+  comuns às duas compras (`Section`, `Choice`, `PayerSection`, `PaymentSection`, `TermsAcceptance`,
+  `useEfiCard`, `useCheckoutOrder` com a repetição pela MESMA chave e `OrderProgress`). O
+  `SubscribeClient` só guarda o que é da assinatura (condição, extras, crédito do curso). Nas regras,
+  `acceptancesOf`/`termsDocuments`/`guaranteeText` recebem `CheckoutTerms` (`libraryTerms` adapta a
+  cotação da biblioteca) e `phaseCopy(kind, fase)` substitui o `PHASE_COPY` exportado.
+- **BFF**: `POST /api/familia/conta/bibliotecas/{vitrine,cotacao}` (`libraryOffers`/`libraryQuote`
+  de `createFamilySubscribeRoutes`) → Gateway `/funnel/internal/family-account/library-offers|
+  library-quote`, com as mesmas recusas da assinatura (401, 403, 409 `SESSION_CHANGED`, corpo estrito
+  `{}` e `{libraryId, slug, plano}`, resposta conferida pelo Core).
+- Testes: `tests/library-purchase.test.tsx` (regras, vitrine e compra) e o bloco "biblioteca
+  avulsa" de `tests/family-subscribe.test.ts`.
+
 ## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
 
 - **Catálogo** (`LibrariesClient`): com ficha, a atividade mostra "Nível 2 · referência BNCC: 2º
@@ -51,7 +82,7 @@ sugerir uma atividade sem entrar na conta da criança." `/aprender/bibliotecas`
   como trabalho da criança. Atalhos `api/familia/children/[id]/bibliotecas/demonstracoes/**`
   (`demoOpen`, `demo`, `demoProject`, `demoMaterial`); `guardianLibraries` recebe o
   `privateActivityStorage` (o MESMO `R2_PRIVATE_BUCKET` do Kids).
-- ⚠️ Pendente: a oferta avulsa de biblioteca na própria aba.
+- A oferta avulsa está na própria aba (seção abaixo).
 - Testes: `tests/activity-libraries.test.tsx` (regras, guia e a tela com fetch falso) e
   `tests/demo-client.test.tsx` (a demonstração, com o Estúdio em dublê).
 

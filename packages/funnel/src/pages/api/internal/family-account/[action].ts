@@ -8,6 +8,7 @@ import {
 } from '../../../../server/family-order/account-http'
 import {
   familyAccountCourseCredit,
+  familyAccountLibrary,
   familyAccountSubscribe,
   familyRecurringRiders,
 } from '../../../../server/family-order/wiring'
@@ -24,6 +25,7 @@ export const POST: APIRoute = ({ request, params }) => {
       subscribe: familyAccountSubscribe(getDb(), gateway, log, {
         enabled: env.FAMILY_COMMERCE_ENABLED,
       }),
+      library: familyAccountLibrary(gateway, { enabled: env.FAMILY_COMMERCE_ENABLED }),
     }),
   })
 }

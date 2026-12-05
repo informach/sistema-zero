@@ -18,6 +18,9 @@ import {
 } from '../src/lib/family-subscribe'
 import { createFamilySubscribeRoutes } from '../src/server/family-subscribe'
 import {
+  libraryId,
+  libraryOffersView,
+  libraryQuoteView,
   orderId,
   orderView,
   payer,
@@ -56,13 +59,21 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const quote = mock(async (_body: unknown) => over.result ?? { status: 200, body: quoteView() })
   const order = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
   const status = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
+  const libraryOffers = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: libraryOffersView() },
+  )
+  const libraryQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: libraryQuoteView() },
+  )
   const routes = createFamilySubscribeRoutes({
     getSession: async () => (over.session === undefined ? adult : over.session),
     quote,
     order,
     status,
+    libraryOffers,
+    libraryQuote,
   })
-  return { routes, quote, order, status }
+  return { routes, quote, order, status, libraryOffers, libraryQuote }
 }
 
 function post(body: unknown, viewer: string | null = viewerId) {
@@ -209,6 +220,62 @@ describe('assinatura pela conta: o BFF', () => {
     ])
       expect(
         (await setup({ result: { status: 200, body } }).routes.order.POST(post(orderBody))).status,
+      ).toBe(503)
+  })
+})
+
+describe('biblioteca avulsa pela conta: o BFF', () => {
+  const quoteBody = { libraryId, slug: 'school', plano: 'anual' }
+
+  test('vitrine e cotação na sessão regular própria, privadas e conferidas pelo Core', async () => {
+    const { routes, libraryOffers, libraryQuote } = setup()
+    const offers = await routes.libraryOffers.POST(post({}))
+    expect(offers.status).toBe(200)
+    expect(offers.headers.get('cache-control')).toBe('private, no-store')
+    expect(await offers.json()).toEqual(libraryOffersView())
+    expect(libraryOffers.mock.calls[0]?.[0]).toEqual({})
+    const quoted = await routes.libraryQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(await quoted.json()).toEqual(libraryQuoteView())
+    expect(libraryQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+  })
+
+  test('recusa suporte e outra conta; corpo estrito antes do funil', async () => {
+    const support = setup({
+      session: {
+        ...adult,
+        act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
+      },
+    })
+    const refused = await support.routes.libraryOffers.POST(post({}))
+    expect(refused.status).toBe(403)
+    expect(support.libraryOffers).not.toHaveBeenCalled()
+    const { routes, libraryOffers, libraryQuote } = setup()
+    expect((await routes.libraryOffers.POST(post({}, null))).status).toBe(409)
+    expect((await routes.libraryOffers.POST(post({ familyId: viewerId }))).status).toBe(400)
+    expect(libraryOffers).not.toHaveBeenCalled()
+    for (const body of [
+      { ...quoteBody, plano: 'semestral' },
+      { ...quoteBody, libraryId: 'x' },
+      { ...quoteBody, priceCents: 1 },
+      { libraryId, plano: 'anual' },
+    ])
+      expect((await routes.libraryQuote.POST(post(body))).status).toBe(400)
+    expect(libraryQuote).not.toHaveBeenCalled()
+  })
+
+  test('a recusa do funil chega com a frase; vitrine fora do contrato vira 503', async () => {
+    const included = await setup({
+      result: {
+        status: 422,
+        body: { error: { code: 'X', message: 'Incluído na sua assinatura.' } },
+      },
+    }).routes.libraryQuote.POST(post(quoteBody))
+    expect(included.status).toBe(422)
+    expect((await error(included)).message).toBe('Incluído na sua assinatura.')
+    for (const body of [{ items: [] }, { ...libraryOffersView(), extra: 1 }, null])
+      expect(
+        (await setup({ result: { status: 200, body } }).routes.libraryOffers.POST(post({}))).status,
       ).toBe(503)
   })
 })

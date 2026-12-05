@@ -212,6 +212,22 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     maxBodyBytes: 2048,
     rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   })
+  // Biblioteca avulsa: a vitrine e a cotação, sem auditoria (não cobram nada).
+  for (const [action, max] of [
+    ['library-offers', 120],
+    ['library-quote', 30],
+  ] as const) {
+    const route = registry.resolve('POST', `/funnel/internal/family-account/${action}`, 'v1')?.route
+    expect(route).toMatchObject({
+      id: `funnel-family-account-${action}`,
+      service: 'funnel',
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 2048,
+      rateLimit: { max, windowMs: 60_000, by: 'principal' },
+      timeoutMs: 20_000,
+    })
+    expect(route?.audit).toBeUndefined()
+  }
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

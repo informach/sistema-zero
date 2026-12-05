@@ -255,6 +255,11 @@ export function familyPricingRoutes(deps: {
         ),
       },
     )
+    .get('/catalog/internal/family-prices/libraries', async ({ headers, set }) => {
+      checkout(headers)
+      set.headers['cache-control'] = 'private, no-store'
+      return deps.service.libraryOffers()
+    })
     .post(
       '/catalog/internal/family-prices/quotes',
       ({ headers, body, set }) => {

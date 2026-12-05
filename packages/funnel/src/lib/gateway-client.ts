@@ -366,6 +366,19 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
+    /**
+     * GET /catalog/internal/family-prices/libraries — a vitrine das bibliotecas avulsas (só as
+     * ofertas `family_v2` ativas de cada biblioteca). Leitura interna, sem cache.
+     */
+    async familyLibraryOffers(): Promise<GatewayResult> {
+      const path = '/catalog/internal/family-prices/libraries'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'GET', cache: 'no-store', headers: buildHeaders('GET', path, '') },
+        timeoutMs,
+      )
+    },
+
     /** POST /catalog/offers/:slug/quote — preço autoritativo com cupom opcional. Rota pública. */
     async quoteOffer(slug: string, couponCode?: string): Promise<GatewayResult> {
       const rawBody = JSON.stringify(couponCode ? { couponCode } : {})

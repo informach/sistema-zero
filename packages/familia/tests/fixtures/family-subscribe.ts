@@ -1,4 +1,6 @@
 import type {
+  FamilyAccountLibraryOffersView,
+  FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
 } from '@sistemazero/core/commerce/family-order'
@@ -12,6 +14,53 @@ const terms = {
   version: 'termos-familia-2026-12',
   sha256: 'a'.repeat(64),
   documentUrl: 'https://sistemazero.example/termos/familia',
+}
+
+export const libraryId = 'bbbbbbbb-aaaa-4bbb-8bbb-bbbbbbbbbbbb'
+
+/** A vitrine de bibliotecas avulsas de quem não assina (dados fictícios). */
+export function libraryOffersView(
+  over: Partial<FamilyAccountLibraryOffersView> = {},
+): FamilyAccountLibraryOffersView {
+  return {
+    includedInSubscription: false,
+    items: [
+      {
+        libraryId,
+        slug: 'school',
+        title: 'Atividades escolares',
+        mensal: { priceCents: 2_990 },
+        anual: { priceCents: 19_900 },
+      },
+    ],
+    ...over,
+  }
+}
+
+export function libraryQuoteView(
+  over: Partial<FamilyAccountLibraryQuoteView> = {},
+): FamilyAccountLibraryQuoteView {
+  return {
+    libraryId,
+    plano: 'anual',
+    quoteId: '77777777-bbbb-4777-8777-777777777777',
+    checkoutContextId: '88888888-bbbb-4888-8888-888888888888',
+    expiresAt: '2099-12-04T15:00:00.000Z',
+    component: {
+      componentId: '99999999-bbbb-4999-8999-999999999999',
+      description: 'Biblioteca Atividades escolares por 12 meses',
+      grossCents: 19_900,
+      discountCents: 0,
+      netCents: 19_900,
+      recurring: false,
+      terms,
+      guaranteeDays: 7,
+      paymentMethods: ['pix', 'card'],
+    },
+    totalCents: 19_900,
+    paymentMethods: ['pix', 'card'],
+    ...over,
+  }
 }
 
 export function quoteView(

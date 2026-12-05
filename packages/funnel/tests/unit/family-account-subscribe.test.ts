@@ -144,6 +144,9 @@ function setup(
       },
     },
     catalog: {
+      async libraryOffers() {
+        throw new Error('Vitrine fora desta prova.')
+      },
       async offerId(code) {
         asked.push(['offer', code])
         return code.startsWith('perfil-extra') ? extraOffer : baseOffer
@@ -941,5 +944,40 @@ describe('assinatura pela conta: o pacote no Catalog pelo Gateway', () => {
     )
     expect(other).toBeInstanceOf(FamilyOrderValidationError)
     expect((other as Error).message).toBe('Pedido recusado.')
+  })
+
+  test('a vitrine das bibliotecas: lista conferida; venda desligada, como não disponível', async () => {
+    const libraryId = randomUUID()
+    const list = {
+      items: [
+        {
+          libraryId,
+          slug: 'school',
+          title: 'Atividades escolares',
+          mensal: { priceCents: 1990 },
+          anual: null,
+        },
+      ],
+    }
+    const { adapter, calls } = catalog(() => [200, list])
+    expect(await adapter.libraryOffers()).toEqual(list)
+    expect(calls).toEqual(['http://gateway.test/catalog/internal/family-prices/libraries'])
+    expect(await catalog(() => [200, { items: [] }]).adapter.libraryOffers()).toEqual({ items: [] })
+    for (const errorCode of ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE']) {
+      const closed = await failure(
+        catalog(() => [409, { error: { code: errorCode, message: 'x' } }]).adapter.libraryOffers(),
+      )
+      expect(closed).toBeInstanceOf(FamilyOrderConflictError)
+      expect((closed as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
+    }
+    for (const [status, body] of [
+      [200, { items: [{ ...list.items[0], libraryId: 'x' }] }],
+      [200, { items: [list.items[0], list.items[0]] }],
+      [200, {}],
+      [503, {}],
+    ] as const)
+      expect(await failure(catalog(() => [status, body]).adapter.libraryOffers())).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
   })
 })

@@ -1,9 +1,8 @@
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { SubscribeClient } from '@/components/familia/account/subscribe/subscribe-client'
-import { EMPTY_PAYER, readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
-import { getMeReadonly } from '@/server/auth'
-import { getSession } from '@/server/session'
+import { readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
+import { readOwnCheckout } from '@/server/own-checkout'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Assinar o pacote da família' }
@@ -20,9 +19,7 @@ export default async function SubscribePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const params = await searchParams
-  const session = await getSession()
-  const own =
-    session && !session.act && !session.kids && !session.activeProfile && session.regularSessionId
+  const buyer = await readOwnCheckout()
   const band = (
     <PageBand
       back={{ href: '/conta/compras', label: 'Compras e assinatura' }}
@@ -30,7 +27,7 @@ export default async function SubscribePage({
       lead="Um pacote só, para os adultos e as crianças da casa."
     />
   )
-  if (!session || !own)
+  if (!buyer)
     return (
       <>
         {band}
@@ -44,19 +41,13 @@ export default async function SubscribePage({
         </PageBody>
       </>
     )
-  // O nome e o telefone da conta já preenchem quem paga; o resto a família escreve.
-  const me = await getMeReadonly().catch(() => null)
-  const user = me?.status === 200 ? me.body?.user : null
-  const name = [user?.firstName ?? session.firstName, user?.lastName ?? session.lastName]
-    .filter(Boolean)
-    .join(' ')
   const orderId = readOrderId(params.pedido)
   const client = (
     <SubscribeClient
-      viewerId={session.id}
+      viewerId={buyer.viewerId}
       initialPlan={readSubscribePlan(params.plano)}
       initialOrderId={orderId}
-      initialPayer={{ ...EMPTY_PAYER, name, phone: user?.phone ?? '' }}
+      initialPayer={buyer.initialPayer}
     />
   )
   return (
@@ -66,7 +57,7 @@ export default async function SubscribePage({
         {orderId ? (
           client
         ) : (
-          <FamilySubscribeSetup viewerId={session.id}>{client}</FamilySubscribeSetup>
+          <FamilySubscribeSetup viewerId={buyer.viewerId}>{client}</FamilySubscribeSetup>
         )}
       </PageBody>
     </>

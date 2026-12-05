@@ -13,6 +13,7 @@ import {
   type FamilyAccountSessionAuthority,
 } from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
+import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
@@ -53,7 +54,9 @@ export type AccountSession = Readonly<{ email: string | null }>
  * `course-credit-authorization-revoke` ("Se quem contrata for o outro adulto, o titular autoriza
  * o uso do benefício"). Assinatura do pacote pela conta ("Um único pacote, vendido por duas
  * portas"): `subscribe-quote` (a cotação), `subscribe-order` (o pedido, Pix ou cartão, com o
- * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix).
+ * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix). Biblioteca
+ * avulsa ("avulsos para não assinantes"): `library-offers` (a vitrine) e `library-quote` (a
+ * cotação); o pedido e o estado são os da assinatura.
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -63,6 +66,7 @@ export function familyAccountActions(
       'listForAccount' | 'authorizeForAccount' | 'revokeForAccount'
     >
     subscribe: Pick<AccountSubscribe, 'quoteForAccount' | 'orderForAccount' | 'statusForAccount'>
+    library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
@@ -106,6 +110,13 @@ export function familyAccountActions(
     'subscribe-status': {
       run: (accountId, body, authority) =>
         deps.subscribe.statusForAccount(accountId, body, authority),
+    },
+    'library-offers': {
+      run: (accountId, body, authority) =>
+        deps.library.offersForAccount(accountId, body, authority),
+    },
+    'library-quote': {
+      run: (accountId, body, authority) => deps.library.quoteForAccount(accountId, body, authority),
     },
   }
 }

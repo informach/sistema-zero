@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import {
   calculateSchedulePrice,
   FAMILY_PACKAGE_OFFER_CODES,
+  familyLibraryOfferCodes,
   familyOfferSlug,
 } from '@sistemazero/core/family-commerce'
 import {
@@ -132,6 +133,24 @@ describe('fonte comercial familiar do catálogo', () => {
       expect(library.benefits.freeTools).toBe(false)
       expect(library.benefits.digitalCatalog).toBe(false)
     }
+  })
+
+  test('os códigos da biblioteca avulsa no Core são as ofertas da tabela, por condição', () => {
+    const identity = libraryIdentityFixture(randomUUID(), 'matematica', 'Matemática')
+    const libraries = buildFamilyLibraryPriceDrafts(identity, {
+      scheduleIdForCode: () => randomUUID(),
+      version: 1,
+      validFrom: now,
+    })
+    const codes = familyLibraryOfferCodes(identity.libraryId)
+    const monthly = libraries.find((offer) => offer.code === codes.mensal)
+    const annual = libraries.find((offer) => offer.code === codes.anual)
+    if (!monthly || !annual) throw new Error('Ofertas da biblioteca ausentes.')
+    expect(monthly.accessPolicy).toEqual({ mode: 'billing_cycle' })
+    expect(annual.accessPolicy).toEqual({ mode: 'fixed', months: 12 })
+    expect(familyOfferSlug(codes.anual)).toBe(
+      `family-v2-biblioteca-${identity.libraryId}-12-meses-v2`,
+    )
   })
 
   test('alterar parâmetro move rascunho e cálculo da mesma tabela sem converter preço antigo', () => {

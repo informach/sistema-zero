@@ -2,6 +2,7 @@ import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
+import { type AccountLibrary, createAccountLibrary } from './account-library'
 import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
@@ -38,6 +39,7 @@ let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
+let accountLibrary: AccountLibrary | undefined
 let started = false
 
 /**
@@ -131,6 +133,19 @@ export function familyAccountSubscribe(
     enabled: options.enabled,
   })
   return accountSubscribe
+}
+
+/** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
+export function familyAccountLibrary(
+  gateway: GatewayClient,
+  options: Readonly<{ enabled: boolean }>,
+): AccountLibrary {
+  accountLibrary ??= createAccountLibrary({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    enabled: options.enabled,
+  })
+  return accountLibrary
 }
 
 /**

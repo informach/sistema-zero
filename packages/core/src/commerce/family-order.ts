@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
   CommercialTermsSchema,
@@ -907,6 +908,84 @@ export const FamilyAccountSubscribeOrderViewSchema = z.strictObject({
     .max(10),
 })
 export type FamilyAccountSubscribeOrderView = z.infer<typeof FamilyAccountSubscribeOrderViewSchema>
+
+/**
+ * Catalog → funil: as bibliotecas vendidas avulsas (proposta Família: "avulsos para não
+ * assinantes"). Só ofertas `family_v2` ATIVAS com a biblioteca congelada (`metadata.familyLibrary`);
+ * cada condição traz o preço publicado, ou `null` quando aquela condição não está à venda. O preço
+ * aqui é vitrine: o que se cobra é a cotação.
+ */
+const familyLibraryOfferPrice = z.strictObject({ priceCents: positiveCents }).nullable()
+export const FamilyLibraryOfferItemSchema = z
+  .strictObject({
+    libraryId: id,
+    slug: ActivityLibrarySlugSchema,
+    title: z.string().min(1).max(120),
+    mensal: familyLibraryOfferPrice,
+    anual: familyLibraryOfferPrice,
+  })
+  .refine((item) => item.mensal !== null || item.anual !== null, 'Biblioteca sem condição à venda.')
+export type FamilyLibraryOfferItem = z.infer<typeof FamilyLibraryOfferItemSchema>
+const familyLibraryOfferItems = z
+  .array(FamilyLibraryOfferItemSchema)
+  .max(100)
+  .refine(
+    (items) => new Set(items.map((item) => item.libraryId)).size === items.length,
+    'Biblioteca repetida.',
+  )
+export const FamilyLibraryOfferListSchema = z.strictObject({ items: familyLibraryOfferItems })
+export type FamilyLibraryOfferList = z.infer<typeof FamilyLibraryOfferListSchema>
+
+/**
+ * Família (pela borda) → funil: as bibliotecas avulsas vistas pela CONTA. `includedInSubscription`:
+ * a família já tem o catálogo digital inteiro pela assinatura, e a lista vem vazia (nada se compra
+ * em dobro: "Incluído na sua assinatura").
+ */
+export const FamilyAccountLibraryOffersViewSchema = z.strictObject({
+  includedInSubscription: z.boolean(),
+  items: familyLibraryOfferItems,
+})
+export type FamilyAccountLibraryOffersView = z.infer<typeof FamilyAccountLibraryOffersViewSchema>
+
+/**
+ * Família (pela borda) → funil: cotar UMA biblioteca avulsa numa condição. O funil confere que o
+ * slug é o da biblioteca publicada com aquele id; as ofertas saem de `familyLibraryOfferCodes`.
+ */
+export const FamilyAccountLibraryQuoteRequestSchema = z.strictObject({
+  libraryId: id,
+  slug: ActivityLibrarySlugSchema,
+  plano: z.enum(['mensal', 'anual']),
+})
+export type FamilyAccountLibraryQuoteRequest = z.infer<
+  typeof FamilyAccountLibraryQuoteRequestSchema
+>
+
+/**
+ * A cotação da biblioteca avulsa vista pela conta: um componente com os termos e os meios. O
+ * pedido e o estado são os da assinatura pela conta (`subscribe-order`/`subscribe-status`), com
+ * `courseCredit: null` (o crédito do curso só vale na assinatura familiar).
+ */
+export const FamilyAccountLibraryQuoteViewSchema = z.strictObject({
+  libraryId: id,
+  plano: z.enum(['mensal', 'anual']),
+  quoteId: id,
+  checkoutContextId: id,
+  expiresAt: InstantSchema,
+  component: z.strictObject({
+    componentId: id,
+    description: z.string().min(1).max(500),
+    grossCents: CentsSchema,
+    discountCents: CentsSchema,
+    netCents: CentsSchema,
+    recurring: z.boolean(),
+    terms: CommercialTermsSchema,
+    guaranteeDays: z.number().int().min(0).max(365),
+    paymentMethods: subscribeMethods,
+  }),
+  totalCents: CentsSchema,
+  paymentMethods: subscribeMethods,
+})
+export type FamilyAccountLibraryQuoteView = z.infer<typeof FamilyAccountLibraryQuoteViewSchema>
 
 /**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada

@@ -4,7 +4,10 @@ import { shell } from './shell'
 
 const PATH = '/funnel/internal/family-account'
 
-/** Assinatura do pacote pela conta (`/conta/assinar`), com a sessão e o gateway do shell. */
+/**
+ * Assinatura do pacote (`/conta/assinar`) e biblioteca avulsa (`/conta/biblioteca`) pela conta, com
+ * a sessão e o gateway do shell.
+ */
 export const familySubscribe = createFamilySubscribeRoutes({
   getSession: shell.session.getSession,
   quote: (body) => shell.gateway.gatewayFetch(`${PATH}/subscribe-quote`, { method: 'POST', body }),
@@ -17,4 +20,8 @@ export const familySubscribe = createFamilySubscribeRoutes({
     }),
   status: (body) =>
     shell.gateway.gatewayFetch(`${PATH}/subscribe-status`, { method: 'POST', body }),
+  libraryOffers: (body) =>
+    shell.gateway.gatewayFetch(`${PATH}/library-offers`, { method: 'POST', body }),
+  libraryQuote: (body) =>
+    shell.gateway.gatewayFetch(`${PATH}/library-quote`, { method: 'POST', body }),
 })

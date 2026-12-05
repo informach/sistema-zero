@@ -12,6 +12,7 @@ import {
 import {
   FAMILY_PACKAGE_OFFER_CODES,
   FamilyOfferBenefitsSchema,
+  familyLibraryOfferCodes,
   type PriceSchedule,
   PriceScheduleSchema,
 } from '@sistemazero/core/family-commerce'
@@ -387,20 +388,9 @@ function draftsFromParameters(
       library: library.slug,
       includesNewLibraryPublications: true,
     }
-    add(
-      `biblioteca-${library.libraryId}-mensal-v2`,
-      prices.library.family_monthly_cents,
-      1,
-      'library_family_license',
-      benefits,
-    )
-    add(
-      `biblioteca-${library.libraryId}-12-meses-v2`,
-      prices.library.family_annual_cents,
-      12,
-      'library_family_license',
-      benefits,
-    )
+    const codes = familyLibraryOfferCodes(library.libraryId)
+    add(codes.mensal, prices.library.family_monthly_cents, 1, 'library_family_license', benefits)
+    add(codes.anual, prices.library.family_annual_cents, 12, 'library_family_license', benefits)
     if (new Set(drafts.map((draft) => draft.schedule.id)).size !== drafts.length)
       throw new Error('Cada tabela comercial exige uma identidade distinta.')
     return Object.freeze(drafts)

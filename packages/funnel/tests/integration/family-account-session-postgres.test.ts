@@ -121,6 +121,14 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
             throw new Error('Pedido fora desta prova.')
           },
         },
+        library: {
+          async offersForAccount() {
+            throw new Error('Vitrine fora desta prova.')
+          },
+          async quoteForAccount() {
+            throw new Error('Cotação da biblioteca fora desta prova.')
+          },
+        },
         courseCredit: {
           async listForAccount() {
             counters.credits++

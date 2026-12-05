@@ -43,5 +43,15 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
       maxBodyBytes: 32768,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     })),
+    // A vitrine das bibliotecas avulsas para a conta do Família (só leitura, sem corpo).
+    {
+      id: 'catalog-family-price-libraries',
+      methods: ['GET'],
+      pathPattern: '/catalog/internal/family-prices/libraries',
+      service: 'catalog',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    },
   ]
 }

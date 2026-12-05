@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/catalog
 
+
+## Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
+
+"Avulsos para não assinantes": `GET /catalog/internal/family-prices/libraries` (consumidor de
+checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) devolve
+`FamilyLibraryOfferListSchema` do Core (`{items: [{libraryId, slug, title, mensal, anual}]}`, preço
+por condição ou `null`). Regra pura em `domain/pricing/family-library-offers.ts`
+(`familyLibraryOfferList`): só entra a oferta `family_v2` vendável (`isSellable`, a mesma régua do
+`assertSellable` da cotação) cujo código é EXATAMENTE uma das duas condições da biblioteca congelada
+no produto (`familyLibraryOfferCodes` da identidade com a impressão certa); o resto fica de fora, a
+vitrine nunca adivinha. Ordem pelo título e depois pelo id; teto `FAMILY_LIBRARY_OFFERS_MAX` (100
+bibliotecas, 200 linhas no SQL ordenado pelo código, que mantém as duas condições juntas). A vitrine
+não sabe da família: quem esconde de quem já assina é o funil (cobertura do Members), e a cotação
+continua recusando o que já está incluído. Testes: `tests/family-library-offers.test.ts`,
+`tests/integration/server.test.ts` e `tests/db/family-library-quotes.test.ts`.
+
 ## Renovação do plano de 12 meses na cotação (proposta Família, 04/12/2026)
 
 `family-quote-eligibility.ts` (`renewalIneligibility`): com uma base vigente, o pacote só passa

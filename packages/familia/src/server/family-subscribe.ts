@@ -1,4 +1,7 @@
 import {
+  FamilyAccountLibraryOffersViewSchema,
+  FamilyAccountLibraryQuoteRequestSchema,
+  FamilyAccountLibraryQuoteViewSchema,
   FamilyAccountSubscribeOrderRequestSchema,
   FamilyAccountSubscribeOrderViewSchema,
   FamilyAccountSubscribeQuoteRequestSchema,
@@ -7,7 +10,7 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { NextResponse } from 'next/server'
-import type { ZodType } from 'zod'
+import { type ZodType, z } from 'zod'
 
 /**
  * A assinatura do pacote pela conta (proposta Família: "Um único pacote, vendido por duas portas";
@@ -16,6 +19,10 @@ import type { ZodType } from 'zod'
  * e-mail do pagador é o da conta (a borda repassa). O navegador diz a condição, as extras, o
  * aceite, o crédito escolhido, o pagador e o cartão JÁ tokenizado na Efí (nunca número nem CVV).
  * Só a conta adulta própria com a sessão regular do Família: suporte, perfil e Kids, nunca.
+ *
+ * A biblioteca avulsa usa a mesma porta: a vitrine da conta (`library-offers`, vazia com
+ * "Incluído na sua assinatura" para quem já tem o catálogo inteiro) e a cotação de UMA biblioteca
+ * (`library-quote`); o pedido e o acompanhamento são os mesmos da assinatura, sem crédito do curso.
  *
  * Sem `'server-only'` de propósito: a fábrica é testada com dependências falsas; quem compõe com o
  * shell é `family-subscribe-routes.ts`.
@@ -27,6 +34,9 @@ export type FamilySubscribeDeps = {
   quote: (body: unknown) => Promise<Upstream>
   order: (body: unknown) => Promise<Upstream>
   status: (body: unknown) => Promise<Upstream>
+  /** Biblioteca avulsa (proposta Família: "avulsos para não assinantes"): vitrine e cotação. */
+  libraryOffers: (body: unknown) => Promise<Upstream>
+  libraryQuote: (body: unknown) => Promise<Upstream>
 }
 
 const PRIVATE = { 'cache-control': 'private, no-store' }
@@ -137,6 +147,24 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountSubscribeStatusRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
         deps.status,
+        UNAVAILABLE,
+      ),
+    },
+    libraryOffers: {
+      POST: action(
+        deps,
+        z.strictObject({}),
+        FamilyAccountLibraryOffersViewSchema,
+        deps.libraryOffers,
+        UNAVAILABLE,
+      ),
+    },
+    libraryQuote: {
+      POST: action(
+        deps,
+        FamilyAccountLibraryQuoteRequestSchema,
+        FamilyAccountLibraryQuoteViewSchema,
+        deps.libraryQuote,
         UNAVAILABLE,
       ),
     },

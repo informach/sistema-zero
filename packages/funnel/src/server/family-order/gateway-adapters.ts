@@ -1,6 +1,7 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
+  FamilyLibraryOfferListSchema,
   LicenseEarlyEndReceiptSchema,
   PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
@@ -134,6 +135,18 @@ export function gatewayFamilyPackageCatalog(gateway: GatewayClient): FamilyPacka
       )
         throw new OrderDependencyUnavailableError('catalog', 'Cotação divergente.')
       return quote
+    },
+    async libraryOffers() {
+      const result = await gateway.familyLibraryOffers()
+      const refusal = CatalogRefusalSchema.safeParse(result.body)
+      if (
+        result.status === 409 &&
+        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
+          refusal.data?.error.code ?? '',
+        )
+      )
+        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      return read('catalog', result, FamilyLibraryOfferListSchema)
     },
   }
 }

@@ -6,6 +6,7 @@ import {
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
+import { familyLibraryOfferList } from '../../domain/pricing/family-library-offers'
 import {
   RegisterFamilyPriceApprovalSchema,
   RevokeFamilyPriceApprovalSchema,
@@ -88,5 +89,9 @@ export class FamilyPricingService {
   }
   claim(input: unknown) {
     return this.quotes.claim(input)
+  }
+  /** A vitrine das bibliotecas avulsas para o checkout interno (o funil esconde de quem assina). */
+  async libraryOffers() {
+    return familyLibraryOfferList(await this.repository.libraryOfferRows(this.clock()))
   }
 }

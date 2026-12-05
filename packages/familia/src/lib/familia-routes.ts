@@ -19,6 +19,7 @@ export const FAMILIA_ROUTES = {
   minhaFamilia: '/minha-familia',
   conta: '/conta',
   compras: '/conta/compras',
+  bibliotecaAvulsa: '/conta/biblioteca',
   ajuda: '/ajuda',
 } as const
 
@@ -29,6 +30,10 @@ export const trilhaHref = (track: string) => `${FAMILIA_ROUTES.aprender}/trilhas
 
 /** A página de uma etapa da Jornada do Criador (o `level` estável do posto). */
 export const etapaHref = (level: string) => `${FAMILIA_ROUTES.jornada}/etapa/${segment(level)}`
+
+/** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
+export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
+  `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
 
 /** Uma área de Maestria. */
 export const maestriaHref = (areaId: string) => `${FAMILIA_ROUTES.maestrias}/${segment(areaId)}`

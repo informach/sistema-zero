@@ -47,3 +47,14 @@ test('cotações e reserva usam HMAC exclusivo do funil; não há curinga admini
     ),
   ).toBeUndefined()
 })
+test('vitrine das bibliotecas: GET só do funil por HMAC; sem escrita no mesmo caminho', () => {
+  const route = registry.resolve('GET', '/catalog/internal/family-prices/libraries', 'v1')?.route
+  expect(route).toMatchObject({
+    id: 'catalog-family-price-libraries',
+    service: 'catalog',
+    auth: { required: true, strategies: ['hmac'], allowedConsumers: ['funnel'] },
+  })
+  expect(
+    registry.resolve('POST', '/catalog/internal/family-prices/libraries', 'v1'),
+  ).toBeUndefined()
+})

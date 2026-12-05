@@ -2,30 +2,15 @@
 
 import type {
   FamilyAccountSubscribeOrderRequest,
-  FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
 } from '@sistemazero/core/commerce/family-order'
 import { FAMILY_PACKAGE_BOARD, type FamilyPackagePlan } from '@sistemazero/core/family-commerce'
-import type { SubscriptionCardConfigView } from '@sistemazero/member-shell/lib/subscription-card'
 import { Button } from '@sistemazero/ui/button'
-import {
-  cardLengthFor,
-  cvvLengthFor,
-  isExpiryInFuture,
-  luhnCheck,
-  maskCpf,
-  normalizeBrand,
-  onlyDigits,
-} from '@sistemazero/ui/credit-card'
-import { loadEfi, tokenizeEfiCard } from '@sistemazero/ui/efi-card-token'
-import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { formatTelefone } from '@sistemazero/ui/phone'
 import { Select } from '@sistemazero/ui/select'
-import { Lock } from 'lucide-react'
 import {
   type FormEvent,
-  type ReactNode,
   useCallback,
   useEffect,
   useId,
@@ -33,20 +18,15 @@ import {
   useRef,
   useState,
 } from 'react'
-import { apiGet, apiSend } from '@/lib/api'
-import { cn } from '@/lib/cn'
+import { apiSend } from '@/lib/api'
 import {
   acceptancesOf,
   type CourseCreditOption,
   componentLines,
   firstChargeCents,
   guaranteeText,
-  isUncertainFailure,
   isUsableCredit,
-  keepsPolling,
-  maskZipcode,
   money,
-  orderPhase,
   type PayerField,
   type PayerForm,
   payerIssues,
@@ -54,62 +34,19 @@ import {
   subscribeErrorMessage,
   termsDocuments,
   toPayer,
-  UFS,
 } from '@/lib/family-subscribe'
-import { OrderStatus } from './order-status'
+import {
+  Choice,
+  ORDER_BASE,
+  OrderProgress,
+  PayerSection,
+  PaymentSection,
+  Section,
+  TermsAcceptance,
+  useCheckoutOrder,
+  useEfiCard,
+} from './checkout'
 
-const BASE = '/api/familia/conta/assinatura'
-const POLL_MS = 5000
-const board = FAMILY_PACKAGE_BOARD
-const EXTRA_COUNTS = Array.from({ length: board.extraChildren.max + 1 }, (_, count) => count)
-
-type QuoteState =
-  | { kind: 'loading' }
-  | { kind: 'error'; message: string }
-  | { kind: 'ready'; quote: FamilyAccountSubscribeQuoteView }
-
-type Pending = { body: FamilyAccountSubscribeOrderRequest }
-
-const PLANS: { plan: FamilyPackagePlan; name: string; price: string; note: string }[] = [
-  {
-    plan: 'mensal',
-    name: 'Por mês',
-    price: `${money(board.monthlyCents)} por mês`,
-    note: 'Renova todo mês. Dá para pausar a renovação quando quiser.',
-  },
-  {
-    plan: 'anual',
-    name: 'Por 12 meses',
-    price: `${money(board.annualCents)} por 12 meses`,
-    note: 'Avisamos 30 e 7 dias antes do fim. Para continuar, você aceita de novo.',
-  },
-]
-
-const ADDRESS_FIELDS: { key: PayerField; label: string; autoComplete: string }[] = [
-  { key: 'street', label: 'Rua', autoComplete: 'address-line1' },
-  { key: 'number', label: 'Número', autoComplete: 'off' },
-  { key: 'complement', label: 'Complemento (opcional)', autoComplete: 'address-line2' },
-  { key: 'neighborhood', label: 'Bairro', autoComplete: 'address-level3' },
-  { key: 'city', label: 'Cidade', autoComplete: 'address-level2' },
-]
-
-function readExpiry(value: string): { month: string; year: string } {
-  const digits = onlyDigits(value, 6)
-  return {
-    month: digits.slice(0, 2),
-    year: digits.length === 4 ? `20${digits.slice(2)}` : digits.slice(2),
-  }
-}
-
-/**
- * A tela de assinar o pacote pela conta (`/conta/assinar`): a condição e as crianças extras, a
- * cotação do Catalog (o preço é sempre o dela), o crédito do curso avulso, quem paga, Pix (só no
- * plano de 12 meses) ou cartão tokenizado na Efí, o aceite dos termos e o acompanhamento.
- *
- * Repetir sem certeza do resultado (sem resposta, 5xx) reenvia o MESMO corpo com a MESMA chave:
- * o funil retoma o pedido, nunca cobra duas vezes. O corpo fica só na memória da página (o token
- * do cartão nunca é guardado). O pedido feito vai para a URL (`?pedido=`) para a tela voltar a ele.
- */
 type SubscribeClientProps = {
   viewerId: string
   initialPlan: FamilyPackagePlan
@@ -128,6 +65,39 @@ export function SubscribeClient(props: SubscribeClientProps) {
   )
 }
 
+const board = FAMILY_PACKAGE_BOARD
+const EXTRA_COUNTS = Array.from({ length: board.extraChildren.max + 1 }, (_, count) => count)
+
+type QuoteState =
+  | { kind: 'loading' }
+  | { kind: 'error'; message: string }
+  | { kind: 'ready'; quote: FamilyAccountSubscribeQuoteView }
+
+const PLANS: { plan: FamilyPackagePlan; name: string; price: string; note: string }[] = [
+  {
+    plan: 'mensal',
+    name: 'Por mês',
+    price: `${money(board.monthlyCents)} por mês`,
+    note: 'Renova todo mês. Dá para pausar a renovação quando quiser.',
+  },
+  {
+    plan: 'anual',
+    name: 'Por 12 meses',
+    price: `${money(board.annualCents)} por 12 meses`,
+    note: 'Avisamos 30 e 7 dias antes do fim. Para continuar, você aceita de novo.',
+  },
+]
+
+/**
+ * A tela de assinar o pacote pela conta (`/conta/assinar`): a condição e as crianças extras, a
+ * cotação do Catalog (o preço é sempre o dela), o crédito do curso avulso, quem paga, Pix (só no
+ * plano de 12 meses) ou cartão tokenizado na Efí, o aceite dos termos e o acompanhamento. O
+ * pagamento e o pedido são as peças comuns de `./checkout` (as mesmas da biblioteca avulsa).
+ *
+ * Repetir sem certeza do resultado (sem resposta, 5xx) reenvia o MESMO corpo com a MESMA chave:
+ * o funil retoma o pedido, nunca cobra duas vezes. O corpo fica só na memória da página (o token
+ * do cartão nunca é guardado). O pedido feito vai para a URL (`?pedido=`) para a tela voltar a ele.
+ */
 function AccountSubscribeClient({
   viewerId,
   initialPlan,
@@ -136,7 +106,6 @@ function AccountSubscribeClient({
   isViewerCurrent,
 }: SubscribeClientProps & { isViewerCurrent(): boolean }) {
   const id = useId()
-  const headers = { 'x-sz-viewer': viewerId }
   const [plan, setPlan] = useState(initialPlan)
   const [extras, setExtras] = useState(0)
   const [quoteState, setQuoteState] = useState<QuoteState>({ kind: 'loading' })
@@ -147,21 +116,11 @@ function AccountSubscribeClient({
   })
   const [showIssues, setShowIssues] = useState(false)
   const [method, setMethod] = useState<'pix' | 'card'>('card')
-  const [card, setCard] = useState({ number: '', name: '', expiry: '', cvv: '' })
-  const [cardConfig, setCardConfig] = useState<SubscriptionCardConfigView | null>(null)
   const [acceptedQuoteId, setAcceptedQuoteId] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
-  const [message, setMessage] = useState('')
-  const [pending, setPending] = useState<Pending | null>(null)
-  const [orderId, setOrderId] = useState(initialOrderId)
-  const [order, setOrder] = useState<FamilyAccountSubscribeOrderView | null>(null)
-  const [orderError, setOrderError] = useState('')
-  const [checking, setChecking] = useState(false)
   const quoteSeq = useRef(0)
-  const statusSeq = useRef(0)
   const submitting = useRef(false)
   const active = useRef(true)
-  const [pollRevision, setPollRevision] = useState(0)
   const current = useCallback(() => active.current && isViewerCurrent(), [isViewerCurrent])
   useLayoutEffect(() => {
     active.current = true
@@ -169,6 +128,13 @@ function AccountSubscribeClient({
       active.current = false
     }
   }, [])
+  const checkout = useCheckoutOrder({
+    viewerId,
+    current,
+    initialOrderId,
+    onRestart: () => setAcceptedQuoteId(null),
+  })
+  const { pending, message, setMessage, orderId, send, restart } = checkout
 
   const quote = quoteState.kind === 'ready' ? quoteState.quote : null
   const accepted = quote !== null && acceptedQuoteId === quote.quoteId
@@ -176,6 +142,7 @@ function AccountSubscribeClient({
   const methods = quote?.paymentMethods ?? []
   const chosenMethod: 'pix' | 'card' = methods.includes(method) ? method : (methods[0] ?? 'card')
   const issues = payerIssues(payer, new Date())
+  const efi = useEfiCard(chosenMethod === 'card')
 
   const loadQuote = useCallback(
     async (nextPlan: FamilyPackagePlan, nextExtras: number) => {
@@ -184,7 +151,7 @@ function AccountSubscribeClient({
       setQuoteState({ kind: 'loading' })
       try {
         const view = await apiSend<FamilyAccountSubscribeQuoteView>(
-          `${BASE}/cotacao`,
+          `${ORDER_BASE}/cotacao`,
           'POST',
           { plano: nextPlan, extras: nextExtras },
           { 'x-sz-viewer': viewerId },
@@ -210,138 +177,6 @@ function AccountSubscribeClient({
     if (!orderId) void loadQuote(plan, extras)
   }, [loadQuote, plan, extras, orderId])
 
-  // A configuração da Efí só quando o cartão é o meio (o SDK carrega no envio).
-  useEffect(() => {
-    if (chosenMethod !== 'card' || cardConfig) return
-    apiGet<SubscriptionCardConfigView>('/api/payments/my/card-config')
-      .then(setCardConfig)
-      .catch(() =>
-        setCardConfig({ available: false, accountIdentifier: null, environment: 'production' }),
-      )
-  }, [chosenMethod, cardConfig])
-
-  const checkOrder = useCallback(
-    async (target: string) => {
-      const seq = ++statusSeq.current
-      setChecking(true)
-      try {
-        const view = await apiSend<FamilyAccountSubscribeOrderView>(
-          `${BASE}/estado`,
-          'POST',
-          { orderId: target },
-          { 'x-sz-viewer': viewerId },
-        )
-        if (!current() || seq !== statusSeq.current) return
-        setOrder(view)
-        setOrderError('')
-      } catch (error) {
-        if (current() && seq === statusSeq.current) setOrderError(subscribeErrorMessage(error))
-      } finally {
-        if (current() && seq === statusSeq.current) {
-          setChecking(false)
-          setPollRevision((current) => current + 1)
-        }
-      }
-    },
-    [viewerId, current],
-  )
-
-  const phase = order ? orderPhase(order) : null
-
-  useEffect(() => {
-    if (!orderId) return
-    if (phase && !keepsPolling(phase)) return
-    // Também agenda depois de falhas repetidas; a mesma mensagem de erro não é um relógio.
-    const timer = window.setTimeout(
-      () => void checkOrder(orderId),
-      pollRevision === 0 && !order ? 0 : POLL_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [orderId, order, phase, checkOrder, pollRevision])
-
-  function showOrder(view: FamilyAccountSubscribeOrderView) {
-    if (!current()) return
-    setOrder(view)
-    setOrderId(view.orderId)
-    const url = new URL(window.location.href)
-    url.searchParams.set('pedido', view.orderId)
-    window.history.replaceState(null, '', url)
-  }
-
-  function restart() {
-    statusSeq.current++
-    setPollRevision(0)
-    setOrder(null)
-    setOrderId(null)
-    setOrderError('')
-    setPending(null)
-    setAcceptedQuoteId(null)
-    setMessage('')
-    const url = new URL(window.location.href)
-    url.searchParams.delete('pedido')
-    window.history.replaceState(null, '', url)
-  }
-
-  async function send(body: FamilyAccountSubscribeOrderRequest) {
-    if (!current()) return
-    try {
-      const view = await apiSend<FamilyAccountSubscribeOrderView>(
-        `${BASE}/pedido`,
-        'POST',
-        body,
-        headers,
-      )
-      if (!current()) return
-      setPending(null)
-      showOrder(view)
-    } catch (error) {
-      if (!current()) return
-      if (isUncertainFailure(error)) {
-        setPending({ body })
-        setMessage(
-          'Não tivemos a resposta do pedido. Toque em "Conferir o pedido": se ele já foi feito, mostramos o andamento, sem cobrar de novo.',
-        )
-      } else {
-        setPending(null)
-        setMessage(subscribeErrorMessage(error))
-      }
-    }
-  }
-
-  async function tokenize(recurring: boolean) {
-    if (!cardConfig?.available || !cardConfig.accountIdentifier)
-      throw new Error(
-        'O pagamento por cartão está indisponível. Tente de novo em alguns instantes.',
-      )
-    const number = onlyDigits(card.number, 19)
-    const expiry = readExpiry(card.expiry)
-    const sdk = await loadEfi()
-    const brand = normalizeBrand(await sdk.CreditCard.setCardNumber(number).verifyCardBrand())
-    if (
-      !brand ||
-      !luhnCheck(number) ||
-      number.length !== cardLengthFor(brand) ||
-      card.cvv.length !== cvvLengthFor(brand) ||
-      !isExpiryInFuture(expiry.month, expiry.year, new Date()) ||
-      card.name.trim().length < 3
-    )
-      throw new Error('Confira os dados e a validade do cartão.')
-    const token = await tokenizeEfiCard(
-      { accountIdentifier: cardConfig.accountIdentifier, environment: cardConfig.environment },
-      {
-        brand,
-        number,
-        cvv: card.cvv,
-        expirationMonth: expiry.month,
-        expirationYear: expiry.year,
-        holderName: card.name.trim(),
-        holderDocument: onlyDigits(payer.cpf, 11),
-        reuse: recurring,
-      },
-    )
-    return { token: token.payment_token, brand, last4: number.slice(-4) }
-  }
-
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (submitting.current || sending || !quote) return
@@ -350,7 +185,7 @@ function AccountSubscribeClient({
     setMessage('')
     try {
       if (pending) {
-        await send(pending.body)
+        await send(pending)
         return
       }
       if (Object.keys(issues).length > 0) {
@@ -370,9 +205,9 @@ function AccountSubscribeClient({
       let payment: FamilyAccountSubscribeOrderRequest['payment'] = { kind: 'pix' }
       if (chosenMethod === 'card') {
         const recurring = quote.components.some((component) => component.recurring)
-        const tokenized = await tokenize(recurring)
+        const tokenized = await efi.tokenize(payer.cpf, recurring)
         if (!current()) return
-        setCard({ number: '', name: '', expiry: '', cvv: '' })
+        efi.clear()
         payment = { kind: 'card', ...tokenized }
       }
       const usable = credit && isUsableCredit(credit) ? credit : null
@@ -400,36 +235,7 @@ function AccountSubscribeClient({
     }
   }
 
-  if (orderId)
-    return order && phase ? (
-      <OrderStatus
-        order={order}
-        phase={phase}
-        checking={checking}
-        error={orderError}
-        onCheck={() => void checkOrder(orderId)}
-        onRestart={restart}
-      />
-    ) : (
-      <section className="sz-card flex flex-col gap-3 p-6" aria-live="polite">
-        {orderError ? (
-          <>
-            <p role="alert">{orderError}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                variant="outline"
-                disabled={checking}
-                onClick={() => void checkOrder(orderId)}
-              >
-                Tentar de novo
-              </Button>
-            </div>
-          </>
-        ) : (
-          <p>Conferindo o seu pedido…</p>
-        )}
-      </section>
-    )
+  if (orderId) return <OrderProgress kind="subscription" checkout={{ ...checkout, orderId }} />
 
   // Mudar o pedido depois de uma falha sem resposta: o corpo guardado deixa de valer (um pedido
   // já feito recusa o novo pelo "pedido aberto"; nada é cobrado duas vezes).
@@ -531,235 +337,30 @@ function AccountSubscribeClient({
         </Section>
       ) : null}
 
-      <Section title="Quem paga">
-        <p className="text-muted-foreground">
-          O e-mail é o da sua conta: a compra aparece em Compras. Os dados vão para a cobrança e a
-          nota fiscal.
-        </p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field
-            label="Nome completo"
-            htmlFor={`${id}-name`}
-            error={issue('name')}
-            className="sm:col-span-2"
-          >
-            <Input
-              id={`${id}-name`}
-              autoComplete="name"
-              value={payer.name}
-              disabled={locked}
-              onChange={(event) => setField('name', event.target.value)}
-            />
-          </Field>
-          <Field label="CPF" htmlFor={`${id}-cpf`} error={issue('cpf')}>
-            <Input
-              id={`${id}-cpf`}
-              inputMode="numeric"
-              autoComplete="off"
-              placeholder="000.000.000-00"
-              value={payer.cpf}
-              disabled={locked}
-              onChange={(event) => setField('cpf', maskCpf(event.target.value))}
-            />
-          </Field>
-          <Field label="Data de nascimento" htmlFor={`${id}-birth`} error={issue('birth')}>
-            <Input
-              id={`${id}-birth`}
-              type="date"
-              autoComplete="bday"
-              value={payer.birth}
-              disabled={locked}
-              onChange={(event) => setField('birth', event.target.value)}
-            />
-          </Field>
-          <Field label="Telefone com DDD" htmlFor={`${id}-phone`} error={issue('phone')}>
-            <Input
-              id={`${id}-phone`}
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="(11) 99999-9999"
-              value={payer.phone}
-              disabled={locked}
-              onChange={(event) => setField('phone', formatTelefone(event.target.value))}
-            />
-          </Field>
-          <Field label="CEP" htmlFor={`${id}-zipcode`} error={issue('zipcode')}>
-            <Input
-              id={`${id}-zipcode`}
-              inputMode="numeric"
-              autoComplete="postal-code"
-              placeholder="00000-000"
-              value={payer.zipcode}
-              disabled={locked}
-              onChange={(event) => setField('zipcode', maskZipcode(event.target.value))}
-            />
-          </Field>
-          {ADDRESS_FIELDS.map((field) => (
-            <Field
-              key={field.key}
-              label={field.label}
-              htmlFor={`${id}-${field.key}`}
-              error={issue(field.key)}
-            >
-              <Input
-                id={`${id}-${field.key}`}
-                autoComplete={field.autoComplete}
-                value={payer[field.key]}
-                disabled={locked}
-                onChange={(event) => setField(field.key, event.target.value)}
-              />
-            </Field>
-          ))}
-          <Field label="Estado" htmlFor={`${id}-state`} error={issue('state')}>
-            <Select
-              id={`${id}-state`}
-              autoComplete="address-level1"
-              value={payer.state}
-              disabled={locked}
-              onChange={(event) => setField('state', event.target.value)}
-            >
-              <option value="">Escolha</option>
-              {UFS.map((uf) => (
-                <option key={uf} value={uf}>
-                  {uf}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        </div>
-      </Section>
+      <PayerSection id={id} payer={payer} issue={issue} locked={locked} setField={setField} />
 
       {quote ? (
-        <Section title="Como pagar" id={`${id}-meio`}>
-          {methods.length > 1 ? (
-            <div
-              role="radiogroup"
-              aria-labelledby={`${id}-meio`}
-              className="grid grid-cols-2 gap-3"
-            >
-              <Choice
-                checked={chosenMethod === 'pix'}
-                disabled={locked || sending}
-                onClick={() => setMethod('pix')}
-              >
-                <strong>Pix</strong>
-              </Choice>
-              <Choice
-                checked={chosenMethod === 'card'}
-                disabled={locked || sending}
-                onClick={() => setMethod('card')}
-              >
-                <strong>Cartão de crédito</strong>
-              </Choice>
-            </div>
-          ) : (
-            <p className="text-muted-foreground">
-              {chosenMethod === 'card'
-                ? 'Esta condição é paga no cartão de crédito.'
-                : 'Esta condição é paga no Pix.'}
-            </p>
-          )}
-          {chosenMethod === 'pix' ? (
-            <p className="text-muted-foreground">
-              Depois de confirmar, mostramos o QR Code e o código copia e cola.
-            </p>
-          ) : locked ? (
-            <p className="text-muted-foreground">
-              Os dados do cartão já foram enviados neste pedido.
-            </p>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Número do cartão" htmlFor={`${id}-card`} className="sm:col-span-2">
-                <Input
-                  id={`${id}-card`}
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  value={card.number}
-                  onChange={(event) =>
-                    setCard((current) => ({
-                      ...current,
-                      number: onlyDigits(event.target.value, 19),
-                    }))
-                  }
-                />
-              </Field>
-              <Field
-                label="Nome impresso no cartão"
-                htmlFor={`${id}-card-name`}
-                className="sm:col-span-2"
-              >
-                <Input
-                  id={`${id}-card-name`}
-                  autoComplete="cc-name"
-                  value={card.name}
-                  onChange={(event) =>
-                    setCard((current) => ({ ...current, name: event.target.value }))
-                  }
-                />
-              </Field>
-              <Field label="Validade (MM/AA)" htmlFor={`${id}-card-expiry`}>
-                <Input
-                  id={`${id}-card-expiry`}
-                  inputMode="numeric"
-                  autoComplete="cc-exp"
-                  placeholder="MM/AA"
-                  value={card.expiry}
-                  onChange={(event) => {
-                    const digits = onlyDigits(event.target.value, 4)
-                    setCard((current) => ({
-                      ...current,
-                      expiry:
-                        digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits,
-                    }))
-                  }}
-                />
-              </Field>
-              <Field label="Código de segurança" htmlFor={`${id}-card-cvv`}>
-                <Input
-                  id={`${id}-card-cvv`}
-                  inputMode="numeric"
-                  autoComplete="cc-csc"
-                  value={card.cvv}
-                  onChange={(event) =>
-                    setCard((current) => ({ ...current, cvv: onlyDigits(event.target.value, 4) }))
-                  }
-                />
-              </Field>
-              <p className="flex items-center gap-2 text-muted-foreground text-sm sm:col-span-2">
-                <Lock className="size-4 shrink-0" aria-hidden="true" />
-                Os dados do cartão não ficam com a gente.
-              </p>
-            </div>
-          )}
-        </Section>
+        <PaymentSection
+          id={id}
+          methods={methods}
+          chosen={chosenMethod}
+          onChoose={setMethod}
+          locked={locked}
+          sending={sending}
+          card={efi.card}
+          setCard={efi.setCard}
+        />
       ) : null}
 
       {quote ? (
         <div className="flex flex-col gap-4">
-          <label className="flex items-start gap-3">
-            <input
-              type="checkbox"
-              className="mt-1 size-5 shrink-0"
-              checked={accepted}
-              disabled={locked}
-              onChange={(event) =>
-                setAcceptedQuoteId(event.target.checked && quote ? quote.quoteId : null)
-              }
-            />
-            <span>
-              Li e aceito os termos da assinatura
-              {termsDocuments(quote).map((doc, index, all) => (
-                <span key={doc.url}>
-                  {index === 0 ? ' (' : ', '}
-                  <a className="sz-link" href={doc.url} target="_blank" rel="noopener noreferrer">
-                    {all.length > 1 ? `documento ${index + 1}` : 'ler os termos'}
-                  </a>
-                  {index === all.length - 1 ? ')' : ''}
-                </span>
-              ))}
-              .
-            </span>
-          </label>
+          <TermsAcceptance
+            label="Li e aceito os termos da assinatura"
+            documents={termsDocuments(quote)}
+            accepted={accepted}
+            locked={locked}
+            onChange={(checked) => setAcceptedQuoteId(checked ? quote.quoteId : null)}
+          />
           {message ? (
             <p role="alert" className="font-bold">
               {message}
@@ -791,45 +392,6 @@ function AccountSubscribeClient({
         </div>
       ) : null}
     </form>
-  )
-}
-
-function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
-  return (
-    <section className="sz-card flex flex-col gap-4 p-6 md:p-8">
-      <h2 id={id} className="sz-h3">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
-}
-
-function Choice({
-  checked,
-  disabled,
-  onClick,
-  children,
-}: {
-  checked: boolean
-  disabled?: boolean
-  onClick: () => void
-  children: ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={checked}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        'flex cursor-pointer flex-col items-start gap-1 rounded-2xl border-0 bg-card p-4 text-left text-foreground shadow-[inset_0_0_0_2px_var(--color-border)] disabled:cursor-not-allowed disabled:opacity-60',
-        checked && 'bg-primary/10 shadow-[inset_0_0_0_3px_var(--color-primary)]',
-      )}
-    >
-      {children}
-    </button>
   )
 }
 

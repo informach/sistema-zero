@@ -116,6 +116,13 @@ Pix ou cartão tokenizado), `FamilyAccountSubscribeStatusRequestSchema` (`{order
 pagador e o cartão do pedido familiar são `FamilyOrderPayerSchema` e `FamilyOrderCardSchema` (os
 limites do Payments; o funil usa os mesmos), e `FAMILY_ORDER_CHARGE_STATES` os estados da cobrança.
 `FAMILY_COURSE_CREDIT_REFUSALS` é a lista dos motivos (o tipo `FamilyCourseCreditRefusal` sai dela).
+Biblioteca avulsa (05/12/2026, "avulsos para não assinantes"): `FamilyLibraryOfferListSchema`
+(Catalog → funil, a vitrine `{items}` com `mensal`/`anual` como `{priceCents}` ou `null`),
+`FamilyAccountLibraryOffersViewSchema` (funil → Família, `{includedInSubscription, items}`: com o
+catálogo inteiro pela assinatura a lista vem vazia), `FamilyAccountLibraryQuoteRequestSchema`
+(`{libraryId, slug, plano}`) e `FamilyAccountLibraryQuoteViewSchema` (UMA parte com termos,
+garantia e meios). O pedido e o acompanhamento são os da assinatura pela conta, com
+`courseCredit: null`.
 
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
 

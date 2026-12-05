@@ -20,6 +20,10 @@ import type { FamilyLibraryDirectory } from '../../../domain/ports/family-librar
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../../domain/pricing/family-catalog'
 import { familyLibraryAvailability } from '../../../domain/pricing/family-library-availability'
+import {
+  FAMILY_LIBRARY_OFFERS_MAX,
+  type FamilyLibraryOfferRow,
+} from '../../../domain/pricing/family-library-offers'
 import { selectedFamilyLibrary } from '../../../domain/pricing/family-library-selection'
 import { FamilyLibrarySourceUnavailableError } from '../../../domain/pricing/family-library-source.errors'
 import {
@@ -176,7 +180,15 @@ function assertSellable(
   product: typeof products.$inferSelect,
   now: Date,
 ) {
-  if (
+  if (!isSellable(offer, product, now))
+    unavailable('Esta oferta familiar não está disponível no momento.')
+}
+function isSellable(
+  offer: typeof offers.$inferSelect,
+  product: typeof products.$inferSelect,
+  now: Date,
+) {
+  return !(
     offer.content?.commerceModel !== 'family_v2' ||
     offer.status !== 'active' ||
     product.status !== 'active' ||
@@ -184,7 +196,6 @@ function assertSellable(
     (offer.availableFrom !== null && offer.availableFrom > now) ||
     (offer.availableUntil !== null && offer.availableUntil <= now)
   )
-    unavailable('Esta oferta familiar não está disponível no momento.')
 }
 function assertAligned(offer: typeof offers.$inferSelect, revision: FamilyPriceRevision) {
   const expected = offerPricing(revision)
@@ -846,6 +857,34 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         throw new FamilyLibrarySourceUnavailableError()
       throw error
     }
+  }
+
+  async libraryOfferRows(now: Date): Promise<readonly FamilyLibraryOfferRow[]> {
+    validClock(now)
+    // Duas condições por biblioteca: o teto da vitrine em linhas. A ordem pelo código junta as
+    // duas condições da mesma biblioteca, então o corte nunca separa uma da outra no meio.
+    const rows = await this.db
+      .select({ offer: offers, product: products })
+      .from(offers)
+      .innerJoin(products, eq(products.id, offers.productId))
+      .innerJoin(familyPriceHeads, eq(familyPriceHeads.offerId, offers.id))
+      .where(
+        and(
+          eq(offers.status, 'active'),
+          eq(products.status, 'active'),
+          sql`${offers.content}->>'commerceModel' = 'family_v2'`,
+          sql`${products.metadata}->'familyLibrary' is not null`,
+        ),
+      )
+      .orderBy(asc(offers.code))
+      .limit(FAMILY_LIBRARY_OFFERS_MAX * 2)
+    return rows
+      .filter(({ offer, product }) => isSellable(offer, product, now))
+      .map(({ offer, product }) => ({
+        offerCode: offer.code,
+        priceCents: offer.priceCents,
+        productMetadata: product.metadata,
+      }))
   }
 
   async scope(input: FamilyQuoteScopeRequest) {
