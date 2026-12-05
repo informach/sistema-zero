@@ -448,7 +448,7 @@ jobs:
       - name: Testes DB members (Postgres real)
         run: |
           cd packages/members
-          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts
+          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts tests/integration/activity-guardian-auth-postgres.test.ts
           cd ../member-shell
           bun test tests/canonical-retirement-members.test.ts
         env:

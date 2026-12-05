@@ -2838,3 +2838,19 @@ confirmação de autodeploy nativo desligado: revalidar único LIVE antigo e fil
 esse deployment antes de iniciar a nova versão, confirmar REMOVED. Payments entra antes do novo
 Fiscal pela wavecommercial existente. Não é autorização para emissão, estorno, e-mail, retry
 manual ou limpeza de filas. Outras frentes podem continuar publicando os lotes da proposta.
+
+
+Recebimento88: aa3b84d56 integrado emc4552c3c1, semDDL. Root repetiu12/45 PG de prazo/lista e6/33
+com Auth/Gateway/Members reais em2GUIDs. Password hasher é sintético, contas/grants são explícitos;
+lista real vazia não qualifica títulos preenchidos, que têm prova PG própria com Auth controlado.
+Core50/223 verde. Fonte original/JWT, mesmoexecutor/budget e retorno apósTX protegidos.
+
+CI67d: SQL11/UI2/Authimage/SSH verdes; tipos e ci obrigatório falharam na inferência do teste87.
+Rootcorrigiu eme62bfb641 (tuplefactual, controle DOM guardado, observação booleana), UI9/70 e
+TSC semântico focado0 em5s. Restante do CI reprovado foi cancelado; não há deploy/aceite.
+
+Reserva89: aprendizagem confirmou51duplas abertas criadas porAPI, parent e mine só devolvem50
+semcursor. Implementa páginas20/UTC6/perfil e consumidores reais; sem quotas falsas, mudança de
+banco ou produção. Root reserva os2workflows SQL e inclui o novo probe88 no grupoMembers.
+A worktree local da branch staging tem39commits Jornada/Escola não publicados; ff-only recusou
+sem alterações. Não antecipar esses contratos. Código enviado67d está na worktree da revisão.

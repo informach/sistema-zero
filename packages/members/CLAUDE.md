@@ -5394,3 +5394,15 @@ vinculado ao perfil; não retornar um prefixo de200 como se fosse a lista inteir
 acompanha a varredura bruta, mesmo com página filtrada vazia. Progresso e última tentativa são
 consultados por atividade da página, sem o prefixo global de50 tentativas. Sem nova DDL além da0254
 já recebida. As provas SQL usam Auth controlado e não constituem integração Auth implantada.
+
+
+## Duplas: leitura parental e prova real da fonte (FAM88,05/12/2026)
+
+`SharedLearningService.listForGuardian` recebe a expiração original do Gateway e cria a capacidade
+`read_progress` antes do RPC Auth. Sessões, participantes e títulos são lidos na mesma RR por
+`inGuardianRead`, com Tx/beforeSql repassados, incluindo a verificação após TX. Não descartar
+validUntil nem usar o executor global na projeção. O probe `tests/integration/activity-guardian-auth-postgres.test.ts`
+usa dois GUIDs e Auth/Login/JWT/Gateway/Members reais (password hasher sintético do helper),
+com concessões explícitas e sem R2, pagamento ou Study infantil. Ele usa só as variáveis
+ACCESS_RIGHTS_TEST_DATABASE_URL/ACCESS_RIGHTS_TEST_REQUIRED já existentes e integra os gates SQL.
+O limite50 da lista de duplas está em correção FAM89; não tratá-lo como quota do produto.

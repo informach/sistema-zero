@@ -1,6 +1,6 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T02:59:41.274940+00:00",
+  "capturedAt": "2026-12-05T03:39:35.365805+00:00",
   "reviewHead": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
   "receivedStagingHead": "282ce54753f30c0f2b36e07c0212d2480a279e18",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
@@ -205,6 +205,34 @@
       "assertions": 100,
       "passed": true,
       "boundary": "native components under actual package DOM preload"
+    },
+    {
+      "scope": "FAM88 original guardian read window and pair regression",
+      "tests": 12,
+      "assertions": 45,
+      "passed": true,
+      "boundary": "real Members HTTP/SQL, controlled current Auth decisions; filled pairs and real lock timeout"
+    },
+    {
+      "scope": "FAM88 actual Auth Gateway Members two GUIDs",
+      "tests": 6,
+      "assertions": 33,
+      "passed": true,
+      "boundary": "real guardian service/SQL, login/session/JWT pipeline; synthetic password hasher, grants/accounts, not R2/Study or payment"
+    },
+    {
+      "scope": "Core activity contracts regression after88 composition",
+      "tests": 50,
+      "assertions": 223,
+      "passed": true,
+      "boundary": "pure schemas and authoring contracts, not runtime integration"
+    },
+    {
+      "scope": "FAM87 typed tuple and guarded control fixture",
+      "tests": 9,
+      "assertions": 70,
+      "passed": true,
+      "boundary": "same native UI scenarios, targeted semantic TypeScript exit0 with inherited strict flags and Bun types"
     }
   ],
   "ci": [
@@ -290,6 +318,46 @@
       "status": "four_groups_passed_interfaces_failed_on_known85_test_fixtures_corrected_in93a28ff0f",
       "passedGroups": ["financial", "learning", "identity-community", "operation"],
       "observation": "interfaces still checks the two85 fixtures corrected after this snapshot"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792469,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792396,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792552,
+      "workflow": "Auth image and migration",
+      "status": "success"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792532,
+      "workflow": "SSH diagnostic",
+      "status": "success"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792421,
+      "workflow": "types",
+      "status": "four_groups_passed_interfaces_failed_only87_fixture_inference",
+      "correction": "e62bfb641, targeted semantic TS exit0"
+    },
+    {
+      "sha": "67d01c20b",
+      "runId": 47470792507,
+      "workflow": "global",
+      "status": "typecheck3_and_required_ci_failed_then_obsolete_remainder_cancelled",
+      "correction": "e62bfb641, no product behavior change"
     }
   ],
   "runtime": {
@@ -309,7 +377,7 @@
     "No opening of FAMILY_COMMERCE_ENABLED",
     "No physical tablet proof",
     "Counts are per proof, never summed as unique tests",
-    "Final composed CI and actual staging rollout pending"
+    "FAM89 unpaged50 sibling pairs confirmed, correction in progress; final composed CI/runtime pending"
   ],
   "localTypechecks": {
     "payments": "exit0",

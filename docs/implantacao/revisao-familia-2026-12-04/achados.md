@@ -1110,3 +1110,58 @@ anterior desmontava por RTL/act e só depois entregava o ACK; não provava esse 
 acrescentou uma prova no layout da tela seguinte: antes da correção o sinal continuava ativo;
 com cleanup síncrono por useLayoutEffect ele já está abortado, e nenhum GET novo é disparado.
 A bateria passou9/70. Não foi acrescentado método de teste ao código do produto.
+
+## FAM-88 — leitura parental de duplas conserva a autoridade até a resposta
+
+Código integrado em `c4552c3c1`, a partir de `aa3b84d56`. A lista de duplas agora captura o
+vencimento original do JWT ANTES da consulta Auth, admite somente `read_progress` correlacionado
+ao mesmo ator/SID/perfil e conserva a menor janela. Sessões, participantes e revisões são lidos
+com a mesma transação RR e `beforeSql`; a conferência final também ocorre após o término da TX.
+Não há sessão Study fabricada nem guarda derivada de titular financeiro ou criador histórico.
+
+A coordenação repetiu **18 testes/78 verificações**: PG12/45 em
+`.tmp/fam88-root-guardian-read.log` e probe nativo6/33 em `.tmp/fam88-root-native.log`. O primeiro
+grupo cobre dupla preenchida, JWT vencido, lease Auth/JWT durante espera SQL, projeção final,
+timeout real, ausência de efeitos e expiração entre a TX e a resposta. Nesse harness PG, Auth
+continua sendo dublê explicitamente declarado.
+
+O segundo grupo usa dois bancos GUID, `LoginService`, JWT assinado/verificado, SID persistido,
+fonte de guarda Auth, Gateway e Members/PG reais, com tráfego TCP. O hasher de SENHA é o
+`fakeHasher` de teste da fixture, e a chave de assinatura/issuer/audience são sintéticos: a prova
+não qualifica o algoritmo de senha ou credenciais de produção. A autorização não é um frame Auth
+inventado; lê contas, sessões, permissões e revogação persistidas. O responsável B é distinto do
+criador A. Há casos de leitura/guia/sugerir/repetir/retirar, headers forjados, retirada da permissão,
+SID revogado e indisponibilidade Auth sem novos efeitos.
+
+Limite da composição: a lista de DUPLAS no probe com Auth real está vazia; a projeção de dupla
+preenchida e as esperas SQL estão no grupo PG com Auth dublê. Grants e contas são dados locais
+sintéticos, sem compra, avaliador, R2, operadora, login de criança ou geração histórica
+qualificados por essa prova. A revisão independente somente leitura não encontrou novo defeito
+confirmável no recorte88, nem erro claro de índices opcionais/interop; não substitui CI completo.
+O fechamento88 é de autoridade/prazo, não de inventário completo da lista.
+
+## FAM-89 — duplas e convites ainda cortam o inventário em50
+
+**Em correção, não concluída.** A reprodução da coordenação criou51 duplas abertas pelo fluxo
+real, mas pai e criança receberam somente50, sem cursor. O limite herdado do leitor continuou
+presente após88; a paginação de sugestões78 não cobre duplas/convites. Não tratar a ausência na
+primeira página como inexistência, nem retirar duplas para alcançar as seguintes. Ainda faltam
+o delta e as provas de continuação completas; nenhum fechamento de código ou aceite é atribuído89
+neste registro.
+
+## CI de67d e correção de inferência das fixtures87
+
+No SHA `67d01c20b`, SQL terminou verde nos11 grupos, interfaces nos dois jobs, e os gates de
+imagem Auth e SSH também ficaram verdes, conforme apuração da coordenação. São resultados
+daquele SHA e de cada gate; não qualificam automaticamente as alterações posteriores.
+
+Tipos e CI global falharam na inferência do novo `pairs-current.test.tsx` de87. A correção
+`e62bfb641` tipa as fixtures e os controles de retirada pelo contrato real, sem mudar o produto
+ou reduzir verificações. Repetição local UI9/70 (`.tmp/fam87-fixture-types-green.log`) e TSC focal
+em cerca de5s, com zero erros (`.tmp/fam87-target-types.log`). Isso não é um resultado verde do
+workflow global de tipos. Os jobs restantes do global foram cancelados após a falha confirmada,
+não considerados aprovados nem usados como evidência de execução.
+
+As correções posteriores, inclusive88 e a89 ainda em curso, exigem sua composição e gates
+próprios. Esta atualização não encerra a revisão, não declara deploy concluído e não autoriza
+venda, cobrança ou operação fiscal real.
