@@ -163,6 +163,13 @@ function KidsLiveLessonPlayer({
       lessonDrafts,
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
+      // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).
+      ...(slot.occurrenceId && !slot.teacher
+        ? {
+            helpRouting: true,
+            helpOrigin: { kind: 'workshop_occurrence' as const, occurrenceId: slot.occurrenceId },
+          }
+        : {}),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       videoGateAudioUrl: videoGateVoice.url,
@@ -181,6 +188,8 @@ function KidsLiveLessonPlayer({
       learning.onProgress,
       slot.lesson.courseSlug,
       slot.liveWorkspace,
+      slot.occurrenceId,
+      slot.teacher,
       viewerWatermark,
       viewerId,
       voiceInput,

@@ -15,6 +15,7 @@ const scopeSchema = z
         'mural_publication',
         'lesson_section',
         'pinta_recovery',
+        'workshop_occurrence',
       ])
       .optional(),
     courseId: z.uuid().optional(),

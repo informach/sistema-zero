@@ -957,7 +957,11 @@ function LessonSectionsContent({
           {
             operationId: helpRequest.current.id,
             purpose: 'activity_help',
-            origin: { kind: 'lesson_section', lessonId: lesson.id, sectionId: section.id },
+            origin: player.helpOrigin ?? {
+              kind: 'lesson_section',
+              lessonId: lesson.id,
+              sectionId: section.id,
+            },
             body: help.trim(),
             ...(helpSpoken ? { spoken: true } : {}),
           },

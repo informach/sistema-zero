@@ -1309,8 +1309,11 @@ function LessonRoom({
       liveWorkspace,
       onOutline,
       audience,
+      occurrenceId: mode === 'recording' ? null : (room.occurrence?.id ?? null),
     })
   }, [
+    mode,
+    room.occurrence?.id,
     renderLesson,
     courseId,
     courseSlug,

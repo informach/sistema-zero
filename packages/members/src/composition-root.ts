@@ -1558,6 +1558,8 @@ export async function createApplication(env: Env): Promise<Application> {
       helpOrigin: (actor, subject, lessonId, sectionId) =>
         learningExecution.helpOrigin({ actor, storage: subject.storage }, lessonId, sectionId),
     },
+    // Ajuda de oficina ao vivo: vaga e acesso atuais, para a equipe do encontro (Etapa 4).
+    workshops: liveService,
     activities: activityLibrary.learner,
     guardianAuthority,
     learnerSubject,

@@ -62,6 +62,18 @@ type VerifiedOrigin = Readonly<{
   context: Extract<LearningStorageContext, { kind: 'learner_profile' }> | null
   assertCurrent: (() => unknown) | null
 }>
+/** A oficina ao vivo da criança, conferida pelo serviço das oficinas (vaga e acesso atuais). */
+export type HelpWorkshopOriginReader = {
+  workshopHelpOrigin(
+    learnerId: string,
+    occurrenceId: string,
+  ): Promise<{
+    educatorId: string
+    courseId: string
+    lessonId: string | null
+    title: string
+  } | null>
+}
 export type HelpLessonOriginReader = {
   helpOrigin(
     actor: LearningServiceActor,
@@ -87,6 +99,8 @@ export class HelpRequestService {
       affiliations: ProfileAffiliationDirectory
       writer: HelpConversationWriter
       lessons: HelpLessonOriginReader
+      /** Oficinas ao vivo; ausente = a origem oficina continua indisponível. */
+      workshops?: HelpWorkshopOriginReader
       activities?: ActivityReader
       clock: () => Date
       logger: Logger
@@ -455,9 +469,30 @@ export class HelpRequestService {
         // A P1-11 deve fornecer a inspeção privada qualificada antes de liberar este contexto.
         throw helpErrors.unavailable()
       }
-      case 'workshop_occurrence':
-        // Ocorrência oficial e educador da ocorrência chegam com a P1-15/P1-16.
-        throw helpErrors.workshopUnavailable()
+      case 'workshop_occurrence': {
+        // Oficina oficial: vai à equipe do encontro, conferida agora (vaga e acesso da criança).
+        if (!this.deps.workshops) throw helpErrors.workshopUnavailable()
+        const learner = await this.learner(input)
+        const found = await this.deps.workshops.workshopHelpOrigin(
+          learner.profileId,
+          origin.occurrenceId,
+        )
+        if (!found) throw helpErrors.originInvalid()
+        return {
+          context: null,
+          assertCurrent: null,
+          mediator: { kind: 'platform_educator', educatorId: found.educatorId },
+          delivery: {
+            audience: 'kids',
+            contextType: 'workshop_occurrence',
+            contextRef: origin.occurrenceId,
+            courseId: found.courseId,
+            lessonId: found.lessonId,
+            title: found.title,
+            helpContext: null,
+          },
+        }
+      }
       case 'institution_assignment':
         // Tarefa institucional é da F2: nunca há destinatário institucional na F1.
         throw helpErrors.originInvalid()

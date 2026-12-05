@@ -2097,6 +2097,8 @@ export const teacherThreadContextEnum = members.enum('teacher_thread_context', [
   'lesson_section',
   // Ajuda do Pinta (23/11/2026): o pedido do aviso de recuperação da galeria, sem aula (0176).
   'pinta_recovery',
+  // Ajuda pedida numa oficina ao vivo (05/12/2026): a equipe do encontro responde.
+  'workshop_occurrence',
 ])
 export const teacherMessageRoleEnum = members.enum('teacher_message_role', ['teacher', 'student'])
 export const lessonEvidence = members.table(

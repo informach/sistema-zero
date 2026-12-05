@@ -50,6 +50,33 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Ajuda pedida numa oficina ao vivo (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 20 ("ajuda segue a origem").
+- **Origem `workshop_occurrence`:** sai do `workshopUnavailable` e é conferida por
+  `LiveService.workshopHelpOrigin(perfil, encontro)`, ligado como `workshops` em
+  `createSupportRouting`.
+  - Precisa de turma aberta, vaga ativa da criança e acesso atual ao encontro (grant não revogado
+    e dentro da janela).
+  - O educador é quem conduz o encontro, ou, na falta, a primeira professora da turma.
+  - Sem vaga = `HELP_ORIGIN_INVALID`, sem gravar nada.
+- **Rota:** mediador `platform_educator`, dono `platform`, motivo `origin_owner` e
+  `help_routes.responsible_adult_id` = o educador. A conversa nasce com
+  `contextType = 'workshop_occurrence'` e `contextRef` = o encontro.
+- **Banco:** migration gerada `0260_windy_steve_rogers` (valor novo no enum
+  `teacher_thread_context`). ⚠️ Colide em número com a 0260 da Escola na `staging` local; quem
+  publicou primeiro fica com o número.
+- **Telas:**
+  - Kids: a sala da oficina liga `helpRouting` com `helpOrigin` = o encontro (slot
+    `occurrenceId`, só a criança, fora do replay);
+  - rótulo "Oficina ao vivo" na Caixa da equipe, nos Recados do Kids e do Família e no resumo dos
+    filhos.
+- **Testes:**
+  - `tests/unit/live-workshop-help-origin.test.ts`;
+  - o caso "oficina ao vivo" em `tests/db/support-routing.test.ts`
+    (`ACCESS_RIGHTS_TEST_DATABASE_URL`, Postgres 16 real com todas as migrations);
+  - Kids: `lesson-sections.test.tsx`.
+
 ## Estado único de salvamento na sala (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 12. Régua no Core (`live/save-state.ts`).

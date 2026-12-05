@@ -63,4 +63,9 @@ export interface LiveLessonSlotProps {
   onOutline?(outline: LiveLessonOutline): void
   /** Plataforma do curso (a cópia da aula e a prévia do Admin). */
   audience?: 'adult' | 'kids'
+  /**
+   * O encontro aberto na sala da criança: o "Preciso de ajuda" vai à equipe dele
+   * (origem `workshop_occurrence`), não à ajuda geral da aula.
+   */
+  occurrenceId?: string | null
 }

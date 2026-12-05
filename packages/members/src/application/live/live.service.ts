@@ -1154,6 +1154,43 @@ export class LiveService {
   }
 
   /**
+   * Help asked from a live workshop (proposta Família, Etapa 4; decisão preservada 20): the
+   * origin is valid only for a child with an active seat and a current grant for this encounter,
+   * in an open cohort, and goes to the team of the encounter (who conducts it, else the first
+   * teacher of the cohort). Null = not this child's workshop now: the caller refuses.
+   */
+  async workshopHelpOrigin(learnerId: string, occurrenceId: string) {
+    const aggregate = await this.repository.findByOccurrence(occurrenceId)
+    if (!aggregate?.cohort.courseId || aggregate.cohort.status === 'draft') return null
+    const occurrence = aggregate.occurrences.find((item) => item.id === occurrenceId)
+    if (!occurrence || occurrence.state === 'cancelled') return null
+    const session = aggregate.sessions.find((item) => item.id === occurrence.sessionId)
+    const enrollment = aggregate.enrollments.find(
+      (item) => item.learnerId === learnerId && item.status === 'active',
+    )
+    const now = this.clock().getTime()
+    const grant =
+      session &&
+      enrollment &&
+      aggregate.grants.find(
+        (item) =>
+          item.enrollmentId === enrollment.id &&
+          item.sessionId === session.id &&
+          !item.revokedAt &&
+          validDate(item.startsAt) <= now &&
+          now < validDate(item.endsAt),
+      )
+    const educatorId = occurrence.conductorId ?? aggregate.cohort.teacherIds[0] ?? null
+    if (!session || !grant || !educatorId) return null
+    return {
+      educatorId,
+      courseId: aggregate.cohort.courseId,
+      lessonId: session.lessonId ?? null,
+      title: text(`Oficina · ${aggregate.cohort.title}`, 160),
+    }
+  }
+
+  /**
    * The content plan of an encounter for the team: the pinned plan, the lesson as published now
    * and whether it changed since. Administration or a teacher of the cohort.
    */

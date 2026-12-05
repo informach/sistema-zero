@@ -15,6 +15,7 @@ const CONTEXT_ICON: Record<TeacherThreadContext, { icon: LucideIcon; tile: strin
   mural_publication: { icon: Sparkles, tile: 'bg-(--aviso-tint) text-(--aviso-texto)' },
   general: { icon: Mail, tile: 'bg-muted text-foreground' },
   pinta_recovery: { icon: CircleHelp, tile: 'bg-(--aviso-tint) text-(--aviso-texto)' },
+  workshop_occurrence: { icon: CircleHelp, tile: 'bg-muted text-foreground' },
 }
 
 export const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
@@ -23,6 +24,7 @@ export const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
   mural_publication: 'Comunidade',
   general: 'Recado',
   pinta_recovery: 'Ajuda do Pinta',
+  workshop_occurrence: 'Oficina ao vivo',
 }
 
 const DAY = new Intl.DateTimeFormat('en-CA', {

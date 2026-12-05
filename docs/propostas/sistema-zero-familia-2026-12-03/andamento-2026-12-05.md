@@ -103,3 +103,18 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - Kids 14.
 - **Ordem:** os itens 3 a 5 (vaga, compra e ingresso) estão em levantamento do comércio. Por isso
   este item veio antes.
+
+## Fase 1, item 13: ajuda pela origem (decisão preservada 20)
+
+- **O que muda:** a dúvida pedida dentro da sala da oficina vai à equipe daquele encontro. O
+  servidor confere a vaga e o acesso atuais da criança.
+- **Banco:** ⚠️ migration **Members 0260** (`0260_windy_steve_rogers`), que acrescenta um valor ao
+  enum `teacher_thread_context`.
+  - É o mesmo número da 0260 da Escola na `staging` local (`0260_e5_tentativa_da_escola`).
+  - Pela regra da Escola, a publicada fica com o número, e a frente da Escola gera as dela de novo
+    na junção.
+- **Testes:**
+  - members: unidade 1 e Postgres real 3;
+  - Kids: 62 + 1;
+  - Admin 1;
+  - Família 2.

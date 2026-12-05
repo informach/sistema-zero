@@ -10,7 +10,14 @@ export const SystemTeamConversationInboxQuerySchema = z.strictObject({
   subjects: z.array(LearningSubjectSchema).min(1).max(100).optional(),
   workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']).optional(),
   contextType: z
-    .enum(['studio_submission', 'mural_publication', 'general', 'lesson_section', 'pinta_recovery'])
+    .enum([
+      'studio_submission',
+      'mural_publication',
+      'general',
+      'lesson_section',
+      'pinta_recovery',
+      'workshop_occurrence',
+    ])
     .optional(),
   courseId: IdentityUuidSchema.optional(),
   unreadOnly: z.boolean().default(false),
@@ -30,6 +37,7 @@ export interface SystemTeamConversationSummary {
     | 'general'
     | 'lesson_section'
     | 'pinta_recovery'
+    | 'workshop_occurrence'
   contextRef: string | null
   workflowStatus: 'waiting_teacher' | 'waiting_student' | 'resolved'
   courseId: string | null
