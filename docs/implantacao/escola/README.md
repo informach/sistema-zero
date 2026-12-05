@@ -2131,3 +2131,121 @@ O visual é o do app (a marca Escola e as peças de `globals.css`), com a copy d
     `gestao-telas-3` (10), `escola-leituras` (3) e `gestao-rules` (9);
   - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build`, as provas de
     navegador e as suítes inteiras ficam com o CI.
+
+### A3. App Escola: as telas do professor (commit local)
+
+As nove telas do professor do canvas (P1 a P9) entram no `packages/escola`, no lugar das páginas
+provisórias. Elas seguem o molde da A2: a página do servidor faz o portão e lê, a vista mora em
+`components/screens/` e as ações chamam o BFF `/api/escola/*`. A copy é a do canvas. Onde o dado não
+existe, a tela não inventa: o item fica de fora e está listado nos limites.
+
+- **P1 Minhas turmas** (`/turmas`, o professor). As turmas da professora (`class_teachers`), a
+  atividade aberta de cada uma com quem começou e concluiu e o prazo, "Abrir a turma" e "Começar a
+  aula". "Pede sua atenção" mostra os trabalhos para olhar e os recados de alunos sem ler. "Antes da
+  aula" lembra a aula da Jornada em andamento que a professora ainda não fez. "Sua formação" mostra a
+  trilha em andamento. A gestão e a coordenação seguem no G7, que ganhou "Abrir a turma".
+- **P2 A turma** (`/turmas/[id]`). A atividade atribuída com os primeiros alunos, os rascunhos, as
+  atividades anteriores, o andamento e o recado do "Feita antes". A aba Alunos (`?parte=alunos`)
+  mostra cada matrícula com a situação em texto.
+- **P3 Atividades** (`/atividades`). O catálogo da Biblioteca Escolar com o guia de cada atividade (o
+  que o aluno faz, como saber se praticou, os apoios e a BNCC), o filtro do tempo e "Atribuir". O
+  catálogo só aparece quando alguma turma de quem lê está coberta pelo contrato. Sem turma coberta, a
+  tela diz que a turma sem biblioteca atribui só as aulas da Jornada.
+- **P4 Jornada** (`/jornada`). O currículo publicado, posto por posto, com os nomes de lá. Em cada
+  posto, o curso da trilha 2D, o 3D e a missão, com as aulas numeradas como na execução. Cada aula diz
+  o que a conta da professora já fez e o que as turmas fazem com ela, com "Ver aula" e "Atribuir". O
+  cartão da aula mostra o curso, o tempo, a BNCC e se ela conclui no tablet da escola.
+- **P5 Atribuir atividade** (`/atividades/atribuir?aula=` ou `?atividade=`). A turma (no endereço), a
+  turma toda ou alguns alunos, a instrução, o prazo e "pode continuar em casa". "Salvar rascunho" ou
+  "Atribuir a N alunos". Cada formulário tem um `requestId`, então o clique repetido não cria duas
+  atividades. "Antes de atribuir" confere os alunos, o tablet, o guia, quem ainda não entrou e quem
+  espera o acesso. A atividade da biblioteca só vai para as turmas cobertas.
+- **P6 Em sala** (`/turmas/[id]/aula`). Sem aula aberta: começar, com a duração, a atividade e o Zappy
+  desde o começo (só onde a regra da turma é "quando o professor liga"). Com a aula aberta: o horário,
+  quem concluiu, quem está fazendo, quem não começou, a turma agora, o interruptor do Zappy (desliga
+  sozinho no fim) e "Encerrar a aula" com confirmação.
+- **P7 Resultado da atividade** (`/atividades/[id]`). Os quatro números, a tabela por aluno com o
+  filtro "Para você olhar", os objetivos da aula e os recados novos. A professora muda o prazo e a
+  instrução (versão nova), envia para quem entrou depois, encerra e baixa a planilha. O rascunho
+  mostra "Atribuir agora" e "Descartar o rascunho". A aula que não conclui no tablet diz isso em texto.
+- **P8 Trabalho do aluno** (`/atividades/[id]/alunos/[matricula]`). A situação e os objetivos da aula, a
+  instrução e a versão que o aluno viu, e a conversa da atividade com ele. Abrir a conversa marca os
+  recados novos do aluno como lidos. O recado da professora aparece para o aluno na atividade; a
+  família lê no Família.
+- **P9 Formação** (`/formacao`). As trilhas da formação (cursos publicados com destino `escola`) com o
+  progresso da conta, a próxima aula, os encontros da implantação, a Jornada do professor e os
+  certificados das trilhas para baixar.
+- **Serviço das escolas.**
+  - `GET …/school/my-classes` devolve a vista inteira da turma (`SchoolTeacherClassView` estende
+    `SchoolClassView`): a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula
+    junto, mais o ano letivo.
+  - `GET …/school/implantation` abre ao professor só com os encontros.
+  - Rota nova `GET …/school/classes/:classId/students`: as matrículas abertas da turma. A professora
+    só nas turmas dela; a de outra pessoa é 404.
+- **Members** (`SchoolTeachingService`, só leitura, só a sessão do app Escola com vínculo de equipe,
+  sem contexto Kids e sem suporte; a rota da BNCC da A2 passou a usar a mesma régua):
+  - `GET /members/school/journey?level=`: os postos e o posto pedido, só com o curso canônico da
+    Jornada no ar, as aulas publicadas e as conclusões da própria conta (`adult_account`);
+  - `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula, com
+    `tabletCompletion` pela régua `schoolLessonGated` do E6;
+  - `GET /members/school/library`: a Biblioteca Escolar publicada com o resumo de cada atividade no ar;
+  - `GET /members/school/formation`: os cursos publicados com destino `escola`.
+- **Borda.** `institutions-space-school-class-students` e as quatro leituras
+  `members-school-journey|lessons|library|formation` em `institutions-routes.ts`. O Kids não alcança
+  nenhuma.
+- **BFF.** A tabela da A2 ganhou o `PATCH`, o prazo de cada chamada e as mutações do professor:
+  criar e atribuir, mudar o prazo, a instrução e "em casa", atribuir o rascunho, encerrar, enviar para
+  quem entrou, o recado e o lido, começar a aula, o Zappy e encerrar a aula. Gestão, coordenação e
+  professor chamam; o serviço confere a turma de quem chama. O download do certificado reexporta a
+  rota do member-shell (`api/certificates/[id]/download`).
+- **Provas locais** (um arquivo por vez):
+  - institutions: `institution-school.service` (12), `institution-school-activities.service` (20),
+    `activities-routes` (4) e `school-routes` (7);
+  - members: `tests/integration/school-teaching.test.ts` (5) e `school-curriculum-refs` (4);
+  - gateway: `institutions-config` (42) e `route-registry` (41);
+  - escola: `professor-rules` (13), `professor-bff` (6), `professor-leituras` (6), `professor-telas-1`
+    (8) e `professor-telas-2` (10), mais os da A1 e da A2 que a A3 toca (`escola-bff` 10,
+    `gestao-telas-1` 12, `escola-menu` 7, `escola-leituras` 3, `escola-next` 5, `escola-sidebar` 4);
+  - os nove fixtures de navegador empacotados com o `bun build` (só o pacote, sem navegador);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `next build`, `typecheck`, as suítes inteiras, as nove provas de
+  navegador (`packages/escola/tests/<tela>-browser.mjs`, passo "Telas do professor do app Escola (A3,
+  P1 a P9)") e o SQL real: o caso do `myClasses` em `institutions/tests/db/isolation.test.ts` e
+  `members/tests/db/school-teaching.test.ts` (as conclusões só da conta adulta, com um perfil de mesmo
+  UUID ao lado, e a biblioteca sem a revisão retirada por segurança).
+- **Limites:**
+  - **Sem player de aula no Escola.** O app não abre aula, vídeo nem Estúdio. "Fazer a aula" (P4),
+    "Continuar" (P9) e "Testar como aluno" (P3) não aparecem; "Ver aula" mostra o cartão da aula. A
+    Jornada do professor e a formação mostram o progresso que a conta já tem. Abrir as aulas no Escola
+    é um lote próprio (a CSP do Família, os componentes de aula do member-shell e o Estúdio).
+  - **As trilhas da formação não abrem pela licença.** A licença do professor (`institution_link`)
+    cobre só a Jornada. O curso com destino `escola` ainda pede uma concessão pelo slug, mesmo com um
+    player. A lista mostra as trilhas e o progresso.
+  - **Antes da conversão da J5**, a Jornada do professor lê as conclusões nas aulas canônicas. O que a
+    conta concluiu nas cópias `-adulto` não aparece até a conversão.
+  - **Pedidos de ajuda e mural.** P1, P2 e P6 não têm os pedidos de ajuda, a fila nem o mural da turma
+    (os limites do E6). "Pede sua atenção" mostra só os trabalhos para olhar e os recados sem ler.
+  - **"Chamar a professora" (lote K).** O recado marcado ainda não existe em `SchoolMessageView`. O P8
+    já tem o gancho (`isHelpCall`) e o desenho próprio (`data-kind="ajuda"`, "Chamou a professora").
+  - **P1.** "Próxima aula" não aparece: não existe horário da turma.
+  - **P3.** Os filtros Conteúdo e Ano não têm dado (a atividade não tem matéria nem ano escolar). Só a
+    Biblioteca Escolar existe como biblioteca do contrato. A leitura do catálogo no Members serve
+    qualquer sessão da equipe de uma escola (é conteúdo de autoria, igual para todas); o "só o que a
+    escola contratou" vale na tela e ao atribuir, no serviço das escolas.
+  - **P4.** O mapa mostra a trilha 2D, a 3D e a missão. Os Poderes, os Extras e as Maestrias (a aba
+    Lenda do canvas) não entram. O cartão não tem a ferramenta da aula nem as habilidades.
+  - **P5.** A versão para a turma e o apoio de cada aluno não existem (limite do E4). A mudança do
+    prazo não guarda histórico, então a dica fala só da instrução.
+  - **P6.** "Nos tablets", "Pedem ajuda", "Parados" e a fila de ajuda não têm dado. Os números são os
+    do resultado da atividade da aula.
+  - **P7.** "Onde a turma mais trava", as habilidades, os testes do guia e a coluna de ajuda não
+    existem (limites do E4). A planilha é montada no navegador com a página da tela (até 60 alunos, a
+    turma inteira).
+  - **P8.** "Jogar o projeto" e "Ver os blocos" não aparecem (a escola não lê o projeto do aluno).
+    "O que a aula pede" mostra quantos objetivos foram cumpridos, sem o nome de cada um. "Marcar como
+    concluída" não existe (limite do E4).
+  - **P9.** Os certificados são os da própria conta cujo curso tem o slug de uma trilha.
+  - **Funções.** A gestão e a coordenação também abrem Atividades, Jornada, Formação, a turma, a aula em
+    sala, o resultado e o trabalho do aluno (o serviço deixa). O P1 é só do professor.
+  - **SQL local.** A leitura das credenciais do Postgres local foi recusada pelo classificador de
+    permissões (`docker inspect sz-p103-pg`). Os testes de banco deste lote ficaram para o CI.

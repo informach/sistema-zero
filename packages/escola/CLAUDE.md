@@ -5,6 +5,50 @@ Next.js 16, porta 3018, só no staging por enquanto. Nasceu no lote A1 da frente
 Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão (G1 a G12) chegam
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026).
 
+## As telas do professor (A3, 05/12/2026)
+
+P1 a P9 do canvas, no mesmo molde da A2 (página do servidor com o portão, vista em
+`components/screens/`, ações de cliente que chamam o BFF e `router.refresh()`). Detalhes, provas e
+limites: `docs/implantacao/escola/README.md`, seção A3.
+
+- **Onde mora cada tela.** P1 `/turmas` (o professor; a gestão e a coordenação seguem no G7, que ganhou
+  "Abrir a turma"), P2 `/turmas/[id]` (abas Atividades e `?parte=alunos`), P6 `/turmas/[id]/aula`, P3
+  `/atividades` (`?atividade=`, `?tempo=30|50`, `?turma=`), P5 `/atividades/atribuir` (`?aula=` ou
+  `?atividade=`, mais `?turma=`), P7 `/atividades/[id]` (`?filtro=olhar`), P8
+  `/atividades/[id]/alunos/[matricula]`, P4 `/jornada` (`?posto=`, `?aula=`) e P9 `/formacao`. Só a
+  Ajuda segue provisória.
+- **As turmas de cada função** (`server/teaching-classes.ts`): o professor lê só as dele
+  (`/my-classes`, pelas linhas de `class_teachers`; turma de outra pessoa é 404); a gestão e a
+  coordenação, as ativas do ano em andamento (e qualquer turma pelo id). O serviço das escolas confere
+  de novo em cada leitura e escrita.
+- **Leituras.** Do espaço: `readMyClasses`, `readClassStudents`, `readActivity`, `readResults` (60 por
+  página, a turma inteira), `readThread` e `readClassSession` em `server/school-reads.ts`. Do Members
+  (`server/teaching-reads.ts`, só a sessão do app Escola com vínculo de equipe): `readJourney`,
+  `readLessonCards` (POST, até 20), `readLibrary`, `readFormation` e `readOwnCertificates`. Mesma régua
+  da forma do corpo: corpo torto é `{ok:false, status: 502}` e cartão de erro daquela parte.
+- **Só o que a escola contratou.** O P3 só lê o catálogo da Biblioteca Escolar quando alguma turma de
+  quem lê está coberta (`libraryCovered`); o P5 só oferece as turmas cobertas para a atividade da
+  biblioteca. O serviço das escolas recusa a turma sem biblioteca ao atribuir.
+- **BFF** (`server/space-routes.ts`, a mesma tabela da A2, agora com `PATCH` e `timeoutMs`):
+  `atividades` (criar, `open` atribui, `requestId` por formulário), `atividades/:id` (PATCH do prazo,
+  da instrução e de "em casa"; `dueOn: null` tira o prazo), `/atribuir`, `/encerrar`, `/quem-entrou`,
+  `/recados/:matricula` e `/recados/:matricula/lidos`, `turmas/:id/aula`, `aulas/:id` (PATCH do Zappy)
+  e `aulas/:id/encerrar`. Quem chama: gestão, coordenação e professor (`EQUIPE`).
+- **Regras puras** em `lib/teaching.ts`: os nomes da atividade, as contas do andamento
+  (`progressSummary`, o "Feita antes" conta como concluída), os selos, os números do P7, a planilha
+  (CSV montado no navegador com as linhas da tela), a frase da turma e do Zappy, o uso de cada aula
+  nas turmas, a biblioteca, o que pede atenção, a trilha da formação e o gancho `isHelpCall` do lote K.
+- **A aula que não conclui no tablet** (`tabletCompletion: false`, a régua `SCHOOL_LESSON_GATED` do E6)
+  aparece em texto no P4, no P5 e no P7: abre para ler, a conclusão fica para casa. Não é falha.
+- **Certificado** (P9): `api/certificates/[id]/download` reexporta `certificateOwnExport` do
+  member-shell; o botão usa `downloadCertificateFile`. A lista filtra os certificados pelos slugs das
+  trilhas.
+- **Sem player de aula.** O app não abre aula, vídeo nem Estúdio: "Ver aula" mostra o cartão da aula no
+  P4, e as trilhas da formação mostram o progresso. Abrir as aulas no Escola é um lote próprio (CSP do
+  Família, os componentes de aula do member-shell).
+- **Provas de navegador**: `tests/<tela>-browser.mjs` das nove telas, no passo "Telas do professor do
+  app Escola (A3, P1 a P9)" do CI. O `escola-frame.tsx` aceita `personName`.
+
 ## As telas da gestão (A2, 05/12/2026)
 
 G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A2.
@@ -15,8 +59,8 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   `src/components/screens/<tela>-screen.tsx`. As ações ficam nos componentes de cliente
   `<tela>-actions.tsx` (ou `-form.tsx`), que chamam o BFF e depois `router.refresh()`.
   - G1 `/convite/instituicao?token=` (fora do grupo logado), G2 `/unidade/passos` (e `/unidade` em
-    implantação), G3/G4 `/unidade`, G5 `/contrato`, G6 `/equipe`, G7 `/turmas` (o professor segue com
-    a página provisória até a A3), G8 `/alunos/importar`, G9 `/alunos`, G10 `/alunos/impressos`, G11
+    implantação), G3/G4 `/unidade`, G5 `/contrato`, G6 `/equipe`, G7 `/turmas` (o professor vê o P1 da
+    A3), G8 `/alunos/importar`, G9 `/alunos`, G10 `/alunos/impressos`, G11
     `/tablets`, G12 `/relatorios`.
 - **Regras puras** (testadas sem Next): `lib/unit-overview.ts` (qual tela da unidade, a lista da
   implantação, "Pede sua atenção"), `lib/school-classes.ts` (dica do Zappy, quem dá aula),
@@ -111,8 +155,7 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   `GET /institutions/space/:id/school` (E2) e some quando o serviço não responde.
 - **Páginas provisórias** em `src/app/(escola)/<área>/page.tsx`: título real e uma frase do que vem
   (`EscolaPlaceholder`). Cada página chama `requireEscolaSection('<área>')`, que manda área de outra
-  função para a primeira tela do papel. Desde a A2, só Atividades, Jornada, Formação, Ajuda e as
-  Turmas do professor seguem provisórias (A3).
+  função para a primeira tela do papel. Desde a A3, só a Ajuda segue provisória.
 - **Marca:** `<html data-sz-system="escola" data-sz-palette="blue">`, folha
   `@sistemazero/ui/system-escola.css` (papéis `--sz-escola-*` sobre a paleta, sem cor própria),
   Baloo 2 e Nunito. `public/marca/` e os favicons saem de
@@ -186,6 +229,11 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
   `tests/escola-leituras.test.ts` (a forma do corpo das leituras). `impressos-pdf` ganhou o prazo
   das emissões, a falha do PDF e o bilhete sem QR; `escola-bff`, o convite conferido antes de criar
   a conta; `relatorio-server`, o cursor e o aviso; `gestao-telas-3`, baixar com `fetch` e o aviso.
+- A3: `tests/professor-rules.test.ts` (as regras de `lib/teaching.ts` e as datas novas),
+  `tests/professor-bff.test.ts` (as mutações do professor na tabela, com dublês),
+  `tests/professor-leituras.test.ts` (as leituras do espaço, do Members e as turmas de cada função) e
+  `tests/professor-telas-1/2.test.tsx` (P1 a P9 no happy-dom). Os dados de exemplo ficam em
+  `tests/fixtures/professor-data.ts`.
 
 Contratos fora do pacote: `ui/tests/system-escola.test.ts` (a folha e o atributo),
 `ui/tests/system-brand.test.ts` (marca e favicons do app), `member-shell/tests/session-app-claim.test.ts`

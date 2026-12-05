@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## As telas do professor no app Escola (05/12/2026, lote A3)
+
+- `GET …/school/my-classes` devolve a vista inteira de cada turma (`SchoolTeacherClassView` estende
+  `SchoolClassView`: a regra do Zappy, a Biblioteca Escolar do contrato em vigor e quem dá aula junto),
+  mais `schoolYearLabel`.
+- `GET …/school/implantation` abre ao professor só com os encontros (as contas feitas sobre eles); a
+  gestão e a coordenação seguem lendo tudo.
+- Rota nova `GET …/school/classes/:classId/students` (`activities.classStudents`): as matrículas
+  abertas da turma (nome, situação, se o perfil existe). A professora só nas turmas dela (outra turma é
+  404); a gestão e a coordenação, todas.
+- Testes: `institution-school.service`, `institution-school-activities.service`, `activities-routes`,
+  `school-routes` e o caso do `myClasses` em `tests/db/isolation.test.ts`. Detalhes:
+  `docs/implantacao/escola/README.md`, A3.
+
 ## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
 
 - **Link do convite.** `ESCOLA_URL` (env opcional, sem loopback em produção; vazia ou só com espaços
