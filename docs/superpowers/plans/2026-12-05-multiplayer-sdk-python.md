@@ -113,3 +113,9 @@ Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produçã
 
 - [x] Controlador Python de referências, claim após ACK e poses diretas, com guarda de construtores/atualizações gráficas, troca de aparência e limpeza idempotente de origem retirada. Quinze provas CPython reais e qualificação `47522245526`; [escopo e limites](../../qa/multiplayer/MP-30-turtle-controlador-real-20261205.md).
 - [ ] Instalação no interpretador e bootstrap real, Pyodide, distribuição aprovada e aceite C3/C4 integrados. O controlador ainda não é fornecido ao programa pelo editor.
+
+
+### Recibo da instalação no interpretador
+
+- [x] Entrada privada do interpretador para o dono Turtle confirmado, instalação anterior ao programa e laço de callbacks serializado. Dez provas combinadas CPython, regressões Pyodide em sandbox sem rede e qualificação `47524286173`; [achados corrigidos e limites](../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md).
+- [ ] Bootstrap real do Frame/Worker, quatro participantes com Multiplayer em Pyodide, demais motores e aprovação da release. C2/C3/C4 integrais continuam abertas.

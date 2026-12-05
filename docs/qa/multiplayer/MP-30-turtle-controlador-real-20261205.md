@@ -23,3 +23,8 @@ A revisão também encontrou a necessidade de devolver a capacidade de objetos n
 ## Integração seguinte
 
 Instalar o controlador antes do programa, mantendo a prioridade dos arquivos do autor e recusando um motor sombreado; transferir a capacidade pelo bootstrap real, gerar e qualificar a distribuição com Pyodide e obter a aprovação do runtime. O componente não libera uma segunda extensão por um metadado, não completa o suporte aos demais motores Python e não homologa as MP integrais. Sem banco compartilhado, merge em staging/main ou deploy.
+
+
+## Conferência posterior no interpretador
+
+A composição seguinte encontrou e corrigiu dois limites desta prova isolada: retorno booleano incompatível com o contrato de sincronização e perda da indicação de tela encerrada quando a Screen temporária era coletada. Ver [controles negativos e qualificação combinada](MP-30-turtle-instalacao-interpretador-20261205.md). Os recibos anteriores conservam suas fontes e seu escopo; não representam aceite integrado.
