@@ -96,7 +96,9 @@ export default defineRailway((ctx) => {
         deploy: config.deploy,
         replicas: { 'us-west2': 1 },
         domains: production ? productionDomains[name] : undefined,
-        env: preservedVariables(environment, name),
+        // As variáveis dos portões abertos entram junto (`staging-gates.mjs`): a `ESCOLA_URL` do
+        // institutions só existe no painel depois da ativação do `escola`.
+        env: preservedVariables(environment, name, process.env),
         ...(name === 'live-recorder'
           ? { volumeMounts: { '/data/live-recorder': recorderVolume } }
           : {}),

@@ -21,7 +21,7 @@ import { InstitutionSchoolAdminService } from '../../src/application/institution
 import { InstitutionSchoolStudentsService } from '../../src/application/institution-school-students.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
-import { InvitationConflictError } from '../../src/domain/institution'
+import { InvitationConflictError, StaffActorLeftError } from '../../src/domain/institution'
 import {
   SchoolConflictError,
   SchoolInvalidError,
@@ -778,6 +778,71 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     // Na visão do espaço de B, só o convite de B; nenhuma coluna nova de A aparece.
     expect((await repoB.invitations()).map((i) => i.institutionId)).toEqual([B])
     expect((await repoB.invitations())[0]?.authLinkId).toBeNull()
+  })
+
+  test('revisão da A2: agindo pela gestão, cada transação confere o convite aceito de gestão', async () => {
+    const repoA = new DrizzleTenantInstitutionRepository(connection.db, A)
+    const GESTAO = '77777777-7777-4777-8777-777777777777'
+    const prazo = () => new Date(Date.now() + 86_400_000)
+    const tokenHash = hash()
+    const convite = await repoA.createInvitation({
+      email: 'gestao@escola-a.com',
+      role: 'gestao',
+      tokenHash,
+      invitedBy: ACTOR.id,
+      expiresAt: prazo(),
+    })
+    const aceito = await repoA.markAccepted(convite.id, tokenHash, {
+      userId: GESTAO,
+      name: 'Gestão A',
+      authLinkId: '88888888-8888-4888-8888-888888888888',
+      acceptedAt: new Date(),
+    })
+    expect(aceito?.status).toBe('accepted')
+    const comoGestao = new DrizzleTenantInstitutionRepository(connection.db, A, {
+      userId: GESTAO,
+      roles: ['gestao'],
+    })
+    const novo = await comoGestao.createInvitation({
+      email: 'coordenacao@escola-a.com',
+      role: 'coordenacao',
+      tokenHash: hash(),
+      invitedBy: GESTAO,
+      expiresAt: prazo(),
+    })
+    expect(novo.status).toBe('pending')
+    // O convite aceito de A não vale em B, e o de gestão não vale como outro papel.
+    await expect(
+      new DrizzleTenantInstitutionRepository(connection.db, B, {
+        userId: GESTAO,
+        roles: ['gestao'],
+      }).invitations(),
+    ).rejects.toBeInstanceOf(StaffActorLeftError)
+    await expect(
+      new DrizzleTenantInstitutionRepository(connection.db, A, {
+        userId: GESTAO,
+        roles: ['professor'],
+      }).invitations(),
+    ).rejects.toBeInstanceOf(StaffActorLeftError)
+
+    // Tirada da gestão, nenhuma escrita grava (nem convidar, nem reenviar, nem cancelar).
+    expect((await repoA.markEnded(convite.id, new Date()))?.status).toBe('ended')
+    const antes = (await repoA.invitations()).length
+    await expect(
+      comoGestao.createInvitation({
+        email: 'outra@escola-a.com',
+        role: 'coordenacao',
+        tokenHash: hash(),
+        invitedBy: GESTAO,
+        expiresAt: prazo(),
+      }),
+    ).rejects.toBeInstanceOf(StaffActorLeftError)
+    await expect(comoGestao.renewInvitation(novo.id, hash(), prazo())).rejects.toBeInstanceOf(
+      StaffActorLeftError,
+    )
+    await expect(comoGestao.revokeInvitation(novo.id)).rejects.toBeInstanceOf(StaffActorLeftError)
+    expect((await repoA.invitations()).length).toBe(antes)
+    expect((await repoA.findInvitation(novo.id))?.status).toBe('pending')
   })
 
   test('as regras novas do banco: aceito exige conta e vínculo, data de retirada só no retirado', async () => {

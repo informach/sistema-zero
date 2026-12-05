@@ -29,7 +29,9 @@ import {
   type NewInstitution,
   type NewInvitation,
   type StaffActor,
+  StaffActorLeftError,
   type StaffInstitutionRepository,
+  type TenantActingMember,
   type TenantInstitutionRepository,
 } from '../../src/domain/institution'
 import type {
@@ -216,8 +218,31 @@ export class InMemoryInvitationStore implements InvitationLookupRepository {
     return `00000000-0000-4000-9000-${String(this.seq).padStart(12, '0')}`
   }
 
-  tenant(institutionId: string): TenantInstitutionRepository {
-    return new InMemoryTenantRepository(this, institutionId)
+  /** Com `actingAs`, cada chamada confere antes o convite aceito de quem age (como o banco). */
+  tenant(institutionId: string, actingAs?: TenantActingMember): TenantInstitutionRepository {
+    const repo = new InMemoryTenantRepository(this, institutionId)
+    if (!actingAs) return repo
+    const check = () => {
+      const accepted = this.rows.some(
+        (r) =>
+          r.institutionId === institutionId &&
+          r.status === 'accepted' &&
+          r.acceptedUserId === actingAs.userId &&
+          actingAs.roles.includes(r.role),
+      )
+      if (!accepted) throw new StaffActorLeftError()
+    }
+    // Cada método é uma transação no banco: a conferência vem antes de cada um.
+    return new Proxy(repo, {
+      get(target, key, receiver) {
+        const value = Reflect.get(target, key, receiver)
+        if (typeof value !== 'function') return value
+        return async (...args: unknown[]) => {
+          check()
+          return value.apply(target, args)
+        }
+      },
+    })
   }
 
   byToken(tokenHash: string): StoredInvitation | undefined {

@@ -37,7 +37,11 @@ import {
   EnrollmentNotFoundError,
   EnrollmentUnavailableError,
 } from '../../domain/enrollment'
-import { InstitutionNotFoundError, InstitutionValidationError } from '../../domain/institution'
+import {
+  InstitutionNotFoundError,
+  InstitutionValidationError,
+  StaffActorLeftError,
+} from '../../domain/institution'
 import {
   InstitutionUnavailableError,
   InvitationEmailMismatchError,
@@ -152,6 +156,8 @@ function invitationEnvelope(error: unknown): { status: number; code: string } | 
   if (error instanceof InstitutionUnavailableError)
     return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
   if (error instanceof UpstreamUnavailableError) return { status: 502, code: 'UPSTREAM_ERROR' }
+  // Revisão da A2: quem agia pela gestão saiu no meio do pedido (o convite aceito, na transação).
+  if (error instanceof StaffActorLeftError) return { status: 403, code: 'FORBIDDEN' }
   return null
 }
 

@@ -1,5 +1,9 @@
 import { type InstitutionPersonView, isSchoolStaffRole } from '@sistemazero/core/institutions'
-import { InstitutionValidationError, type StaffActor } from '../domain/institution'
+import {
+  InstitutionValidationError,
+  type StaffActor,
+  type TenantActingMember,
+} from '../domain/institution'
 import { InvitationNotFoundError } from '../domain/invitation'
 import type { SchoolActor } from '../domain/school'
 import type { InstitutionPeopleService } from './institution-people.service'
@@ -21,6 +25,12 @@ export interface SchoolPeopleServiceDeps extends SchoolAccessDeps {
  * mesma porta do espaço da escola (`SchoolAccess`: o convite aceito no banco e, nas escritas, o
  * vínculo em vigor no auth) e depois pelo `InstitutionPeopleService` de sempre, que guarda o limite
  * de professores do plano (409 `TEACHER_LIMIT`), o prazo de 14 dias e o e-mail do convite.
+ *
+ * Revisão da A2: a porta (`manage`) confere o vínculo no auth e o convite aceito de gestão numa
+ * transação; a escrita do serviço de pessoas roda em outras (o e-mail e o auth ficam fora delas).
+ * Por isso cada escrita vai com `actingAs` (a gestão de quem age): cada transação do serviço de
+ * pessoas confere de novo, na mesma transação, o convite aceito de gestão. Quem é tirado da gestão
+ * entre a porta e a escrita não convida, não reenvia e não tira ninguém (403).
  */
 export class InstitutionSchoolPeopleService {
   private readonly access: SchoolAccess
@@ -31,6 +41,11 @@ export class InstitutionSchoolPeopleService {
 
   private staff(actor: SchoolActor): StaffActor {
     return { id: actor.userId, name: actor.name }
+  }
+
+  /** Quem age pela gestão: o convite aceito de gestão, conferido em cada transação da escrita. */
+  private actingAs(actor: SchoolActor): TenantActingMember {
+    return { userId: actor.userId, roles: MANAGEMENT }
   }
 
   /** As pessoas da escola, cada uma com a situação (gestão e coordenação). */
@@ -50,7 +65,7 @@ export class InstitutionSchoolPeopleService {
   ): Promise<{ person: InstitutionPersonView; emailSent: boolean }> {
     if (!isSchoolStaffRole(input.role)) throw new InstitutionValidationError(INVALID_ROLE)
     await this.access.manage(institutionId, actor, async () => null)
-    return this.deps.people.invite(institutionId, input, this.staff(actor))
+    return this.deps.people.invite(institutionId, input, this.staff(actor), this.actingAs(actor))
   }
 
   /** Reenvia o convite que ainda não foi aceito (só a gestão). */
@@ -60,7 +75,12 @@ export class InstitutionSchoolPeopleService {
     actor: SchoolActor,
   ): Promise<{ person: InstitutionPersonView; emailSent: boolean }> {
     await this.access.manage(institutionId, actor, async () => null)
-    return this.deps.people.resend(institutionId, invitationId, this.staff(actor))
+    return this.deps.people.resend(
+      institutionId,
+      invitationId,
+      this.staff(actor),
+      this.actingAs(actor),
+    )
   }
 
   /**
@@ -78,7 +98,12 @@ export class InstitutionSchoolPeopleService {
     if (!person) throw new InvitationNotFoundError()
     if (person.userId && person.userId === actor.userId)
       throw new InstitutionValidationError(SCHOOL_PEOPLE_SELF_REMOVAL)
-    return this.deps.people.revoke(institutionId, invitationId.toLowerCase(), this.staff(actor))
+    return this.deps.people.revoke(
+      institutionId,
+      invitationId.toLowerCase(),
+      this.staff(actor),
+      this.actingAs(actor),
+    )
   }
 }
 

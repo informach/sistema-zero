@@ -23,20 +23,53 @@ const RENATA = '22222222-2222-4222-8222-000000000001'
 const CARLA = '22222222-2222-4222-8222-000000000002'
 const PAULA = '22222222-2222-4222-8222-000000000003'
 
-async function montar() {
+/**
+ * `corrida`: o serviço de pessoas que a equipe da escola usa tira a Renata da gestão no começo da
+ * próxima escrita (depois da conferência do `manage`), quando a corrida está armada.
+ */
+async function montar(opcoes: { corrida?: boolean } = {}) {
   const staff = new InMemoryStaffRepository()
   const store = new InMemoryInvitationStore(staff)
   const world = new InMemorySchoolWorld(staff, store)
   const gateway = new FakeInstitutionsGateway()
   const people = new InstitutionPeopleService({
     identity: inMemoryIdentity(store, gateway),
-    tenant: (id) => store.tenant(id),
+    tenant: (id, actingAs) => store.tenant(id, actingAs),
     lookup: store,
     gateway,
     communityUrl: null,
     escolaUrl: 'https://escola.exemplo.com.br',
     logger: silentLogger,
   })
+  const semente = { A: '' }
+  const gestaoDaRenata = () =>
+    store.rows.find(
+      (r) => r.institutionId === semente.A && r.acceptedUserId === RENATA && r.role === 'gestao',
+    )
+  let armada = false
+  const tirarRenata = () => {
+    if (!armada) return
+    armada = false
+    const row = gestaoDaRenata()
+    if (row) row.status = 'ended'
+  }
+  const pessoasDaEscola = opcoes.corrida
+    ? {
+        people: (id: string) => people.people(id),
+        invite: async (...args: Parameters<InstitutionPeopleService['invite']>) => {
+          tirarRenata()
+          return people.invite(...args)
+        },
+        resend: async (...args: Parameters<InstitutionPeopleService['resend']>) => {
+          tirarRenata()
+          return people.resend(...args)
+        },
+        revoke: async (...args: Parameters<InstitutionPeopleService['revoke']>) => {
+          tirarRenata()
+          return people.revoke(...args)
+        },
+      }
+    : people
   const server = createServer({
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
@@ -46,7 +79,7 @@ async function montar() {
       tenant: (id) => world.tenant(id),
       gateway,
       logger: silentLogger,
-      people,
+      people: pessoasDaEscola,
     }),
     requireAdminEnabled: true,
     internalToken: TOKEN,
@@ -66,6 +99,7 @@ async function montar() {
   }
   const A = await criar('escola-a')
   const B = await criar('escola-b')
+  semente.A = A
   acceptedStaff(store, A, {
     userId: RENATA,
     email: 'renata@a.edu.br',
@@ -84,7 +118,16 @@ async function montar() {
     name: 'Paula',
     role: 'professor',
   })
-  return { server, gateway, store, A, B }
+  const corrida = {
+    /** A Renata volta para a gestão, e a próxima escrita a tira antes de gravar. */
+    armar() {
+      const row = gestaoDaRenata()
+      if (row) row.status = 'accepted'
+      armada = true
+    },
+    emails: () => gateway.emails.length,
+  }
+  return { server, gateway, store, people, A, B, corrida }
 }
 
 type Server = Awaited<ReturnType<typeof montar>>['server']
@@ -268,5 +311,53 @@ describe('A2: a equipe da escola pelo app Escola', () => {
       espaco(RENATA, A, 'gestao'),
     )
     expect([desconhecido.status, code(desconhecido)]).toEqual([404, 'INVITATION_NOT_FOUND'])
+  })
+
+  // Revisão da A2: a conferência da gestão (`manage`) passa, e outra pessoa tira a Renata da gestão
+  // antes de a escrita gravar (aqui, no começo da chamada ao serviço de pessoas). Cada transação do
+  // serviço de pessoas confere de novo o convite aceito de gestão: a escrita é recusada.
+  test('revisão da A2: quem sai da gestão entre a conferência e a escrita não convida, não reenvia e não tira ninguém', async () => {
+    const { server, store, people, A, corrida } = await montar({ corrida: true })
+    const base = `/institutions/space/${A}/school/invitations`
+    // Um convite pendente para reenviar e a professora para tirar, criados antes pela equipe.
+    const pendente = await people.invite(
+      A,
+      { email: 'nova@a.edu.br', role: 'professor' },
+      { id: EQUIPE, name: 'Equipe' },
+    )
+    const paula = store.rows.find((r) => r.institutionId === A && r.acceptedUserId === PAULA)
+    if (!paula) throw new Error('seed')
+    const antes = store.rows.length
+    const tokenAntes = store.rows.find((r) => r.id === pendente.person.invitationId)?.tokenHash
+    const saiu = 'Você não faz mais parte da gestão desta escola.'
+    const gestao = espaco(RENATA, A, 'gestao')
+
+    corrida.armar()
+    const convite = await call(server, 'POST', base, gestao, {
+      email: 'outra@a.edu.br',
+      role: 'professor',
+    })
+    expect([convite.status, code(convite)]).toEqual([403, 'FORBIDDEN'])
+    expect((convite.body?.error as { message?: string })?.message).toBe(saiu)
+    expect(store.rows.length).toBe(antes)
+
+    corrida.armar()
+    const reenvio = await call(
+      server,
+      'POST',
+      `${base}/${pendente.person.invitationId}/resend`,
+      gestao,
+    )
+    expect([reenvio.status, code(reenvio)]).toEqual([403, 'FORBIDDEN'])
+    expect(store.rows.find((r) => r.id === pendente.person.invitationId)?.tokenHash).toBe(
+      tokenAntes,
+    )
+
+    corrida.armar()
+    const tirada = await call(server, 'POST', `${base}/${paula.id}/revoke`, gestao)
+    expect([tirada.status, code(tirada)]).toEqual([403, 'FORBIDDEN'])
+    expect(paula.status).toBe('accepted')
+    // Nenhum e-mail saiu nas três tentativas.
+    expect(corrida.emails()).toBe(1)
   })
 })

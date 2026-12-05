@@ -17,7 +17,9 @@ import {
   type NewInstitution,
   type NewInvitation,
   type StaffActor,
+  StaffActorLeftError,
   type StaffInstitutionRepository,
+  type TenantActingMember,
   type TenantInstitutionRepository,
 } from '../../../domain/institution'
 import type {
@@ -431,10 +433,15 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
   constructor(
     private readonly db: Database,
     readonly institutionId: string,
+    /** Revisão da A2: quem age pela gestão da escola (app Escola), conferido em cada transação. */
+    private readonly actingAs?: TenantActingMember,
   ) {}
 
   private run<T>(fn: (tx: Transaction) => Promise<T>): Promise<T> {
-    return withInstitution(this.db, this.institutionId, fn)
+    return withInstitution(this.db, this.institutionId, async (tx) => {
+      if (this.actingAs) await assertActingMember(tx, this.actingAs)
+      return fn(tx)
+    })
   }
 
   institution(): Promise<InstitutionView | null> {
@@ -637,8 +644,32 @@ export class DrizzleInvitationLookupRepository implements InvitationLookupReposi
   }
 }
 
-/** Fábrica do espaço de cada instituição (uma instância por pedido, presa ao id). */
+/**
+ * Revisão da A2: o convite aceito de quem age pela gestão, NA MESMA transação do trabalho (como o
+ * `acceptedRole` do espaço da escola). Como as outras consultas do espaço, não filtra pela
+ * instituição de propósito: quem filtra é a política de linha do papel do espaço.
+ */
+async function assertActingMember(tx: Transaction, member: TenantActingMember): Promise<void> {
+  if (!member.roles.length) throw new StaffActorLeftError()
+  const [row] = await tx
+    .select({ id: invitations.id })
+    .from(invitations)
+    .where(
+      and(
+        eq(invitations.status, 'accepted'),
+        eq(invitations.acceptedUserId, member.userId),
+        inArray(invitations.role, [...member.roles]),
+      ),
+    )
+    .limit(1)
+  if (!row) throw new StaffActorLeftError()
+}
+
+/**
+ * Fábrica do espaço de cada instituição (uma instância por pedido, presa ao id). Com `actingAs`,
+ * cada transação confere antes o convite aceito de quem age pela gestão.
+ */
 export function tenantRepositoryFactory(db: Database) {
-  return (institutionId: string): TenantInstitutionRepository =>
-    new DrizzleTenantInstitutionRepository(db, institutionId)
+  return (institutionId: string, actingAs?: TenantActingMember): TenantInstitutionRepository =>
+    new DrizzleTenantInstitutionRepository(db, institutionId, actingAs)
 }

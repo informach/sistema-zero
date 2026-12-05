@@ -2,6 +2,8 @@
 export interface StagingGate {
   readonly env: string
   readonly repositoryVariable: string
+  /** As variáveis que outros serviços só têm com este (serviço → nomes). */
+  readonly variables?: Readonly<Record<string, readonly string[]>>
 }
 
 export type StagingGates = Readonly<Record<string, StagingGate>>
@@ -20,6 +22,18 @@ export declare function stagingGateState(
 
 export declare function declaredStagingServices(
   names: readonly string[],
+  env: StagingGateEnv,
+  gates?: StagingGates,
+): string[]
+
+export declare function stagingVariableGate(
+  service: string,
+  variable: string,
+  gates?: StagingGates,
+): string | undefined
+
+export declare function gatedStagingVariables(
+  service: string,
   env: StagingGateEnv,
   gates?: StagingGates,
 ): string[]

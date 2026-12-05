@@ -124,8 +124,28 @@ export interface StaffInstitutionRepository {
 }
 
 /**
+ * A2 do Sistema Zero Escola (revisão, G6 pelo app Escola): quem age em nome da gestão da escola.
+ * Com ele, cada transação do espaço confere ANTES do trabalho, na MESMA transação, o convite aceito
+ * dessa pessoa com um destes papéis; sem ele, lança `StaffActorLeftError`. Tirar da gestão vale na
+ * hora, como nas outras escritas do espaço (`SchoolAccess`).
+ */
+export interface TenantActingMember {
+  userId: string
+  roles: readonly InstitutionStaffRole[]
+}
+
+/** Quem agia pela gestão não tem mais o convite aceito (saiu no meio do pedido): 403. */
+export class StaffActorLeftError extends Error {
+  constructor() {
+    super('Você não faz mais parte da gestão desta escola.')
+    this.name = 'StaffActorLeftError'
+  }
+}
+
+/**
  * A porta do espaço de UMA instituição. Toda chamada roda no papel do banco que só enxerga as
- * linhas dela (`withInstitution`): não existe parâmetro de outra instituição para esquecer.
+ * linhas dela (`withInstitution`): não existe parâmetro de outra instituição para esquecer. Com
+ * `TenantActingMember` (a fábrica recebe), cada chamada confere antes o convite aceito de quem age.
  */
 export interface TenantInstitutionRepository {
   readonly institutionId: string

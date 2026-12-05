@@ -74,9 +74,14 @@ const EnvSchema = z
     /**
      * A2 do Sistema Zero Escola (05/12/2026): a base do app Escola. O convite da equipe de uma escola
      * (gestão, coordenação ou professor) leva a `<ESCOLA_URL>/convite/instituicao?token=`, onde a
-     * pessoa aceita (G1). Sem ela, o link continua na `COMMUNITY_URL`, como antes.
+     * pessoa aceita (G1). Sem ela, o link continua na `COMMUNITY_URL`, como antes. Revisão: vazia (ou
+     * só com espaços) vale como ausente; a variável nasce no painel na ativação do serviço `escola`
+     * (`.railway/staging-gates.mjs`) e um valor vazio não pode derrubar o boot.
      */
-    ESCOLA_URL: z.string().url().optional(),
+    ESCOLA_URL: z.preprocess(
+      (value) => (typeof value === 'string' ? value.trim() || undefined : value),
+      z.string().url().optional(),
+    ),
 
     // ── O mural de cada instituição (lote 17) ────────────────────────────────────────────────
     /**

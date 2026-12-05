@@ -74,6 +74,19 @@ describe('env', () => {
     expect(() => loadEnv(prodEnv({ ESCOLA_URL: 'não é endereço' }))).toThrow(/ESCOLA_URL/)
   })
 
+  test('revisão da A2: a ESCOLA_URL vazia no painel vale como ausente, sem derrubar o boot', () => {
+    // A variável criada vazia (ou só com espaços) antes do domínio do Escola existir: o link do
+    // convite segue na COMMUNITY_URL, como sem ela.
+    for (const vazia of ['', '   ']) {
+      const env = loadEnv(prodEnv({ ESCOLA_URL: vazia }))
+      expect(env.ESCOLA_URL).toBeUndefined()
+    }
+    // Com espaço colado no painel, o endereço vale aparado.
+    expect(loadEnv(prodEnv({ ESCOLA_URL: ' https://escola.exemplo.com.br ' })).ESCOLA_URL).toBe(
+      'https://escola.exemplo.com.br',
+    )
+  })
+
   test('dev sobe sem a borda (o cliente fica nulo)', () => {
     const env = loadEnv({
       NODE_ENV: 'development',
