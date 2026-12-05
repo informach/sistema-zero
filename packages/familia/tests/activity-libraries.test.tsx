@@ -159,7 +159,8 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
         list = [{ ...suggestion, progress: 'not_started' }]
         return Response.json(list[0])
       }
-      if (path === `${base}/sugestoes`) return Response.json({ suggestions: list })
+      if (new URL(path, 'http://familia.test').pathname === `${base}/sugestoes`)
+        return Response.json({ suggestions: list, nextCursor: null, hasMore: false })
       if (path.endsWith('/retirar')) {
         list = []
         return Response.json({ ...suggestion, state: 'withdrawn' })
@@ -276,13 +277,22 @@ for (const kind of ['list', 'withdraw'] as const) {
       async (input: RequestInfo | URL, init?: RequestInit) => {
         const viewer = new Headers(init?.headers).get('x-sz-viewer') ?? VIEWER
         const path = String(input)
-        if (viewer === nextViewer && path.endsWith('/sugestoes'))
-          return Response.json({ suggestions: [] })
-        if (viewer === VIEWER && path.endsWith('/sugestoes') && (init?.method ?? 'GET') === 'GET')
+        if (
+          viewer === nextViewer &&
+          new URL(path, 'http://familia.test').pathname.endsWith('/sugestoes')
+        )
+          return Response.json({ suggestions: [], nextCursor: null, hasMore: false })
+        if (
+          viewer === VIEWER &&
+          new URL(path, 'http://familia.test').pathname.endsWith('/sugestoes') &&
+          (init?.method ?? 'GET') === 'GET'
+        )
           oldReads++
         if (
           viewer === VIEWER &&
-          (kind === 'list' ? path.endsWith('/sugestoes') : path.endsWith('/retirar'))
+          (kind === 'list'
+            ? new URL(path, 'http://familia.test').pathname.endsWith('/sugestoes')
+            : path.endsWith('/retirar'))
         ) {
           return new Promise<Response>((resolve) => {
             release = resolve
@@ -303,7 +313,9 @@ for (const kind of ['list', 'withdraw'] as const) {
     await act(async () =>
       release?.(
         Response.json(
-          kind === 'list' ? { suggestions: [suggestion] } : { ...suggestion, state: 'withdrawn' },
+          kind === 'list'
+            ? { suggestions: [suggestion], nextCursor: null, hasMore: false }
+            : { ...suggestion, state: 'withdrawn' },
         ),
       ),
     )
@@ -313,3 +325,59 @@ for (const kind of ['list', 'withdraw'] as const) {
     expect(oldReads).toBe(before)
   })
 }
+
+test('FAM78: o responsável alcança a201ª sugestão por páginas e conserva o que já leu se a continuação falha', async () => {
+  install({})
+  const baseline = globalThis.fetch
+  const data = Array.from({ length: 201 }, (_, i) => ({
+    ...suggestion,
+    suggestionId: `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+    activityTitle: `Atividade sugerida ${i + 1}`,
+  }))
+  let failNext = false
+  const offsets: number[] = []
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://familia.test')
+      if (url.pathname.endsWith('/sugestoes') && (init?.method ?? 'GET') === 'GET') {
+        expect(new Headers(init?.headers).get('x-sz-viewer')).toBe(VIEWER)
+        if (failNext) {
+          failNext = false
+          return Response.json({ error: {} }, { status: 503 })
+        }
+        const after = url.searchParams.get('after')
+        const offset = after ? Number(JSON.parse(after).id.slice(-12)) : 0
+        offsets.push(offset)
+        const items = data.slice(offset, offset + 20)
+        const hasMore = offset + items.length < data.length
+        return Response.json({
+          suggestions: items,
+          hasMore,
+          nextCursor: hasMore
+            ? {
+                profileId: THEO.id,
+                createdAt: '2026-12-05T12:00:00.000001Z',
+                id: items.at(-1)!.suggestionId,
+              }
+            : null,
+        })
+      }
+      return baseline(input, init)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+  await screen.findByText('Atividade sugerida 20')
+  expect(offsets).toEqual([0])
+  failNext = true
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais sugestões' }))
+  await screen.findByRole('alert')
+  expect(screen.getByText('Atividade sugerida 1').textContent).toBe('Atividade sugerida 1')
+  for (let offset = 20; offset <= 200; offset += 20) {
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mais sugestões' }))
+    await screen.findByText(`Atividade sugerida ${Math.min(offset + 20, 201)}`)
+  }
+  expect(screen.getByText('Atividade sugerida 201').textContent).toBe('Atividade sugerida 201')
+  expect(screen.queryByRole('button', { name: 'Ver mais sugestões' }) === null).toBe(true)
+  expect(offsets).toEqual([0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200])
+})

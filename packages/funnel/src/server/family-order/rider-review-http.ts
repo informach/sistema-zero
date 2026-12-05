@@ -68,7 +68,11 @@ export async function handleRiderReviewAction(
     action !== 'rider-review-end'
   )
     return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
-  const carrier = guardianSessionFromGatewayHeaders(Object.fromEntries(request.headers))
+  const carrierHeaders: Record<string, string> = {}
+  request.headers.forEach((value, key) => {
+    carrierHeaders[key] = value
+  })
+  const carrier = guardianSessionFromGatewayHeaders(carrierHeaders)
   const expiration = InstantSchema.safeParse(request.headers.get(SESSION_EXPIRATION_HEADER))
   if (carrier?.carrier !== 'regular' || !expiration.success)
     return json(

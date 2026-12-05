@@ -1,5 +1,9 @@
 import { z } from 'zod'
-import { ActivityAttemptStateSchema } from '../activity-attempts'
+import {
+  ACTIVITY_CATALOGUE_PAGE_LIMIT,
+  ActivityAttemptStateSchema,
+  ActivityCatalogueQuerySchema,
+} from '../activity-attempts'
 import {
   ActivityDeviceSchema,
   ActivityFormatSchema,
@@ -33,6 +37,16 @@ export const WithdrawActivitySuggestionCommandSchema = z.strictObject({
   operationId: IdentityUuidSchema,
 })
 
+/** Navigation is scoped to the profile; exact PostgreSQL timestamps preserve scan position. */
+export const ActivitySuggestionCursorSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  createdAt: z.iso.datetime({ precision: 6 }),
+  id: IdentityUuidSchema,
+})
+export type ActivitySuggestionCursor = z.infer<typeof ActivitySuggestionCursorSchema>
+export const ActivitySuggestionPageQuerySchema = ActivityCatalogueQuerySchema
+export type ActivitySuggestionPageQuery = z.infer<typeof ActivitySuggestionPageQuerySchema>
+
 export const ACTIVITY_SUGGESTION_STATES = ['open', 'withdrawn'] as const
 export const ActivitySuggestionStateSchema = z.enum(ACTIVITY_SUGGESTION_STATES)
 
@@ -58,9 +72,13 @@ export const GuardianActivitySuggestionSchema = z.strictObject({
   suggestedAt: z.iso.datetime(),
 })
 export type GuardianActivitySuggestion = z.infer<typeof GuardianActivitySuggestionSchema>
-export const GuardianActivitySuggestionListSchema = z.strictObject({
-  suggestions: z.array(GuardianActivitySuggestionSchema).max(200),
-})
+export const GuardianActivitySuggestionListSchema = z
+  .strictObject({
+    suggestions: z.array(GuardianActivitySuggestionSchema).max(ACTIVITY_CATALOGUE_PAGE_LIMIT),
+    nextCursor: ActivitySuggestionCursorSchema.nullable(),
+    hasMore: z.boolean(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inconsistente.')
 
 /**
  * "Para fazer" da criança: só sugestões abertas cuja biblioteca a licença atual ainda cobre,
@@ -80,9 +98,13 @@ export const LearnerActivitySuggestionSchema = z.strictObject({
     .nullable(),
 })
 export type LearnerActivitySuggestion = z.infer<typeof LearnerActivitySuggestionSchema>
-export const LearnerActivitySuggestionListSchema = z.strictObject({
-  suggestions: z.array(LearnerActivitySuggestionSchema).max(200),
-})
+export const LearnerActivitySuggestionListSchema = z
+  .strictObject({
+    suggestions: z.array(LearnerActivitySuggestionSchema).max(ACTIVITY_CATALOGUE_PAGE_LIMIT),
+    nextCursor: ActivitySuggestionCursorSchema.nullable(),
+    hasMore: z.boolean(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inconsistente.')
 
 const text = z.string().max(4_000)
 const texts = z.array(text).max(40)

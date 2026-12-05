@@ -3,37 +3,34 @@
 import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type CataloguePage<T, M = undefined> = {
+export type CataloguePage<T, M = undefined, C = ActivityCatalogueCursor> = {
   items: T[]
-  nextCursor: ActivityCatalogueCursor | null
+  nextCursor: C | null
   hasMore: boolean
   metadata?: M
 }
-export function cataloguePageQuery(cursor: ActivityCatalogueCursor | null) {
+export function cataloguePageQuery(cursor: object | null) {
   const query = new URLSearchParams({ limit: '20' })
   if (cursor) query.set('after', JSON.stringify(cursor))
   return query
 }
 
 /** Navigation only: authority remains server-side. Scope changes discard pages and late ACKs. */
-export function useCataloguePage<T, M = undefined>(
+export function useCataloguePage<T, M = undefined, C = ActivityCatalogueCursor>(
   scope: string,
-  load: (
-    cursor: ActivityCatalogueCursor | null,
-    signal: AbortSignal,
-  ) => Promise<CataloguePage<T, M>>,
+  load: (cursor: C | null, signal: AbortSignal) => Promise<CataloguePage<T, M, C>>,
   idOf: (item: T) => string,
 ) {
   const sequence = useRef(0),
     active = useRef<AbortController | null>(null)
   const [state, setState] = useState<{
     scope: string
-    page: CataloguePage<T, M> | null
+    page: CataloguePage<T, M, C> | null
     loading: boolean
     error: string | null
   }>({ scope, page: null, loading: false, error: null })
   const read = useCallback(
-    async (cursor: ActivityCatalogueCursor | null) => {
+    async (cursor: C | null) => {
       const ticket = ++sequence.current
       active.current?.abort()
       const controller = new AbortController()

@@ -27,6 +27,9 @@ const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )
 const { proxy } = await import('../../src/proxy')
+const { createActivityPlayerApi } = await import(
+  '@sistemazero/member-shell/components/activity-library/activity-player-api'
+)
 const { ACCESS_COOKIE } = await import('../../src/lib/cookies')
 const { PLAYER_IDS: id, playerView } = await import('./activity-player-view')
 const SID_A = '84000000-0000-4000-8000-000000000001',
@@ -118,6 +121,8 @@ beforeAll(async () => {
       if (gate.headers.get('x-middleware-next') !== '1') return gate
       backend++
       // Backend explicitamente sintético; alcançá-lo é o efeito observado.
+      if (url.pathname.includes('/projetos/'))
+        return NativeResponse.json({ revision: 1, sha256: 'a'.repeat(64), text: '{}', project: {} })
       if (url.pathname.endsWith('/para-fazer'))
         return NativeResponse.json({
           suggestions: [suggestion],
@@ -227,4 +232,24 @@ test('84: Continuar também recusa documento A com cookie B, sem segundo acesso 
   expect(trace.at(-1)).toMatchObject({ proof: SID_A, status: 409 })
   expect(backend).toBe(1)
   expect(screen.queryByText('Trabalho privado') === null).toBe(true)
+})
+
+test('86: player salva e le o projeto com prova do documento; troca de estudo para antes do backend', async () => {
+  const api = createActivityPlayerApi('/api/bibliotecas')
+  const saved = await api.saveProject(id.attempt, id.close, 0, {}, id.variant)
+  expect(saved.revision).toBe(1)
+  expect(trace.at(-1)).toMatchObject({
+    proof: SID_A,
+    status: 200,
+    body: { operationId: id.variant, expectedRevision: 0, project: {} },
+  })
+  expect((await api.loadProject(id.attempt, id.close)).revision).toBe(1)
+  expect(backend).toBe(2)
+  cookieToken = tokenB
+  await expect(api.loadProject(id.attempt, id.close)).rejects.toMatchObject({ status: 409 })
+  await expect(api.saveProject(id.attempt, id.close, 1, {}, id.variant)).rejects.toMatchObject({
+    status: 409,
+  })
+  expect(trace.slice(-2).map((item) => item.proof)).toEqual([SID_A, SID_A])
+  expect(backend).toBe(2)
 })

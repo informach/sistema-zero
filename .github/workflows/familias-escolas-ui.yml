@@ -86,6 +86,8 @@ jobs:
         run: node packages/familia/tests/device-handoff-browser.mjs
       - name: Assinatura responsiva, aceite por cotação e recuperação da resposta
         run: node packages/familia/tests/subscribe-browser.mjs
+      - name: Bibliotecas da família, guia e sugestão com sessão do documento em cinco larguras
+        run: node packages/familia/tests/library-browser.mjs
       - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
         run: node packages/familia/tests/welcome-browser.mjs
       - name: Aceite do convite de responsável na identidade visual Kids

@@ -60,6 +60,7 @@ function routesFor(user: SessionUser | null, respond: (call: Call) => unknown, s
 const parentRequest = (url: string, init: RequestInit = {}) => {
   const headers = new Headers(init.headers)
   if (!headers.has('x-sz-viewer')) headers.set('x-sz-viewer', parent.id)
+  if (!headers.has('x-sz-session')) headers.set('x-sz-session', parent.regularSessionId!)
   return new Request(url, { ...init, headers })
 }
 
@@ -149,7 +150,8 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
     expect(asChild.calls).toEqual([])
     const support = routesFor(
       { ...parent, act: { sub: randomUUID(), mode: 'readonly' } },
-      (call) => (call.method === 'GET' ? { suggestions: [view] } : view),
+      (call) =>
+        call.method === 'GET' ? { suggestions: [view], nextCursor: null, hasMore: false } : view,
     )
     const write = await support.routes.suggestions.POST(
       parentRequest('http://fixture', { method: 'POST', body: '{}' }),
@@ -197,14 +199,16 @@ describe('"Para fazer" da criança no BFF', () => {
     const routes = createActivityPlayerRoutes({
       session: { getSession: async () => student },
       storage,
-      gateway: async (path) => {
+      gateway: async (path, options) => {
+        expect(options.body).toBeUndefined()
+        expect(options.query).toEqual({ limit: '20' })
         paths.push(path)
-        return { status: 200, body: { suggestions: [item] } }
+        return { status: 200, body: { suggestions: [item], nextCursor: null, hasMore: false } }
       },
     })
     const response = await routes.suggestions.GET(new Request('http://fixture'))
     expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ suggestions: [item] })
+    expect(await response.json()).toEqual({ suggestions: [item], nextCursor: null, hasMore: false })
     expect(paths).toEqual(['/members/activity-suggestions/mine'])
     const adult = createActivityPlayerRoutes({
       session: { getSession: async () => parent },
@@ -231,4 +235,18 @@ test('FAM75: intenção antiga de outro adulto ou sem viewer não chama o Gatewa
     expect(response.status).toBe(403)
     expect(f.calls).toHaveLength(0)
   }
+})
+
+test('FAM85: mesma conta com outro SID não reaproveita o documento anterior', async () => {
+  const f = routesFor(parent, () => view)
+  const response = await f.routes.suggestions.POST(
+    new Request('http://fixture', {
+      method: 'POST',
+      headers: { 'x-sz-viewer': parent.id, 'x-sz-session': randomUUID() },
+      body: JSON.stringify({ operationId: randomUUID(), revisionId: revision }),
+    }),
+    params({ profileId: profile }),
+  )
+  expect(response.status).toBe(409)
+  expect(f.calls).toHaveLength(0)
 })

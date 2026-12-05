@@ -1,3 +1,4 @@
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import type { z } from 'zod'
 import { libraryErrorMessage } from '@/lib/activity-libraries'
 

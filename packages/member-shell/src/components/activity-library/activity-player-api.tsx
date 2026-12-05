@@ -3,6 +3,8 @@ import {
   ActivityPlayerViewSchema,
 } from '@sistemazero/core/activity-attempts'
 
+import { sessionFetch as fetch } from '../../lib/session-fetch'
+
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
 export class ActivityRequestError extends Error {
   constructor(

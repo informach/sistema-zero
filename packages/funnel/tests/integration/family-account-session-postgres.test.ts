@@ -58,6 +58,9 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           claim: async () => [],
           prepare: async () => null,
           resolve: async () => {},
+          reviewIntent: async () => {
+            throw new Error('Manual reviews outside this probe')
+          },
           reviews: async () => {
             throw new Error('Manual reviews outside this probe')
           },
@@ -86,6 +89,11 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
               leftAt: null,
               leaveRequestedAt: new Date().toISOString(),
             }
+          },
+        },
+        reviewReceipts: {
+          read: async () => {
+            throw new Error('Manual receipt outside this probe')
           },
         },
         payments: {

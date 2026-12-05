@@ -7,6 +7,7 @@ import {
   GuardianCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
+  type ActivitySuggestionCursor,
   type GuardianActivitySuggestion,
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
@@ -16,7 +17,7 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import {
   type LibraryChild,
   libraryChildHref,
@@ -34,6 +35,7 @@ type Library = ActivityCatalogueLibraryPage['items'][number]
 type Activity = ActivityCataloguePage['items'][number]
 const libraryKey = (item: Library) => item.libraryId
 const activityKey = (item: Activity) => item.activityId
+const suggestionKey = (item: GuardianActivitySuggestion) => item.suggestionId
 
 /**
  * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
@@ -67,28 +69,28 @@ function ViewerLibrariesClient({
   const base = `/api/familia/children/${child.id}/bibliotecas`
   const [library, setLibrary] = useState<Library | null>(null)
   const [guideOf, setGuideOf] = useState<string | null>(null)
-  const [suggestions, setSuggestions] = useState<GuardianActivitySuggestion[] | null>(null)
-  const [suggestionsError, setSuggestionsError] = useState<string | null>(null)
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
-  const loadSuggestions = useCallback(async () => {
-    if (!current()) return
-    try {
-      const list = await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionListSchema, {
-        viewerId,
-      })
-      if (!current()) return
-      setSuggestions(list.suggestions)
-      setSuggestionsError(null)
-    } catch (error) {
-      if (!current()) return
-      setSuggestionsError(error instanceof Error ? error.message : String(error))
-    }
-  }, [base, viewerId, current])
-  useEffect(() => {
-    void loadSuggestions()
-  }, [loadSuggestions])
+  const loadSuggestionPage = useCallback(
+    async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
+      const result = await libraryFetch(
+        `${base}/sugestoes?${cataloguePageQuery(cursor)}`,
+        GuardianActivitySuggestionListSchema,
+        { viewerId, signal },
+      )
+      return { items: result.suggestions, hasMore: result.hasMore, nextCursor: result.nextCursor }
+    },
+    [base, viewerId],
+  )
+  const suggestionPage = useCataloguePage<
+    GuardianActivitySuggestion,
+    undefined,
+    ActivitySuggestionCursor
+  >(`${viewerId}:${child.id}`, loadSuggestionPage, suggestionKey)
+  const suggestions = suggestionPage.page?.items ?? null
+  const suggestionsError = suggestionPage.error
+  const loadSuggestions = suggestionPage.reload
 
   const loadLibraries = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -342,7 +344,7 @@ function ViewerLibrariesClient({
           suggestionsError ? null : (
             <p role="status">Lendo as sugestões...</p>
           )
-        ) : suggestions.length === 0 ? (
+        ) : suggestions.length === 0 && !suggestionPage.page?.hasMore ? (
           <p className="text-sm">Nenhuma sugestão aberta.</p>
         ) : (
           <ul className="flex flex-col gap-2">
@@ -371,6 +373,16 @@ function ViewerLibrariesClient({
             ))}
           </ul>
         )}
+        {suggestionPage.page?.hasMore ? (
+          <button
+            type="button"
+            className="sz-btn-outline self-start"
+            disabled={suggestionPage.loading}
+            onClick={() => void suggestionPage.more()}
+          >
+            Ver mais sugestões
+          </button>
+        ) : null}
       </section>
     </div>
   )

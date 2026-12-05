@@ -24,7 +24,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { readParentSession } from '../lib/parent-session'
+import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
@@ -121,16 +121,17 @@ const CommitSchema = z.object({
 })
 
 function pageQuery(request: Request): Record<string, string> | Response {
-  const parsed = ActivityCatalogueQuerySchema.safeParse(
-    Object.fromEntries(new URL(request.url).searchParams),
-  )
-  if (!parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const params = new URL(request.url).searchParams
+  let repeated = false
+  params.forEach((_value, key) => {
+    if (params.getAll(key).length > 1) repeated = true
+  })
+  const parsed = ActivityCatalogueQuerySchema.safeParse(Object.fromEntries(params))
+  if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
   const data = parsed.data
-  return {
-    limit: String(data.limit),
-    ...(data.after === undefined ? {} : { after: data.after }),
-  }
+  return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
 }
+
 function parentPageQuery(request: Request): Record<string, string> | Response {
   const values = Object.fromEntries(new URL(request.url).searchParams)
   delete values.profileIds
@@ -230,6 +231,8 @@ export function createActivityPlayerRoutes(deps: {
       async GET(request: Request) {
         const denied = await child(false)
         if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -238,6 +241,8 @@ export function createActivityPlayerRoutes(deps: {
               '/members/activity-suggestions/mine',
               'GET',
               LearnerActivitySuggestionListSchema,
+              undefined,
+              query,
             ),
           'activity.suggestions_failed',
         )
@@ -585,6 +590,8 @@ function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGatew
       return verdict.reason === 'unauthorized'
         ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
         : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    if (request && !documentMatchesParentSession(request, verdict.parent))
+      return failure('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.', 409)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
@@ -769,6 +776,8 @@ export function createGuardianLibraryRoutes(deps: {
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -777,6 +786,7 @@ export function createGuardianLibraryRoutes(deps: {
               `${child(profileId)}/activity-suggestions`,
               'GET',
               GuardianActivitySuggestionListSchema,
+              { query },
             ),
           'libraries.suggestions_failed',
         )
