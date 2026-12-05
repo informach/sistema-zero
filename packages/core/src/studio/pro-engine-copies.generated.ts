@@ -63,6 +63,7 @@ export const STUDIO_PRO_ENGINE_COPIES: StudioProEngineInventory = {
       '3560e8cf24748d9ccd776349438c1143fb7d6dd99f72cd2e553b0dfc7dd97f1e',
       'e0205c39c3e5509ea2f2247efe0f411f990d65af02819f5e3bb7d0e72b40fd30',
       '995b3fd57e489452853136d7551bdd34b97584eeac200170e77b0d23d23cd763',
+      '7cfe84d839fd8a656d98ae6456c33a929ea00fb1da8638f52fd7954405d5b385',
     ],
     'sem-cenario-pinta': [
       'c359a40c6b02bb98a72ed8173cd3e084954f71440b76e93c1900255e175d2830',
@@ -119,6 +120,7 @@ export const STUDIO_PRO_ENGINE_COPIES: StudioProEngineInventory = {
       'd3770936f6bb10f61c42a9faafff3205e8a820109824a092bde69927b4a104e9',
       'b9ae6b4e552de30e8d4c38829b33c8ce9020d9088748614dcaf7d3887cc8c216',
       '90f5bf353e34a9f6ef76c484cd0e36800ca39221fcff02ca8dfff1e3c066ad59',
+      '62eb55074ed14e67533e8784f8d7d89d0085bb4757c70b35186763a052d505d8',
     ],
     'sem-cenario-pinta': [
       '2a50090c9f289bf3f780f814042ea60bf2681ea0d0f2af76b8a53e943aec8c4d',
