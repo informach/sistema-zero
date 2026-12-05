@@ -1,4 +1,53 @@
 import * as Blockly from 'blockly/core'
+import { decodeProjectStorageValue } from '../../src/state/projectStorageTransport'
+
+const saves: unknown[] = []
+const originalSave = Blockly.serialization.workspaces.save
+Blockly.serialization.workspaces.save = (...args) => {
+  const result = originalSave(...args)
+  const text = JSON.stringify(result)
+  saves.push({
+    renamed: text.includes('memoriaRenomeada'),
+    message: text.includes('Ultima mensagem preservada'),
+  })
+  return result
+}
+export function saving() {
+  return saves
+}
+export async function disk() {
+  const db = await new Promise<IDBDatabase>((ok, no) => {
+    const r = indexedDB.open('sistema-zero-studio')
+    r.onsuccess = () => ok(r.result)
+    r.onerror = () => no(r.error)
+  })
+  try {
+    return await new Promise((ok, no) => {
+      const tx = db.transaction('kv', 'readonly')
+      const store = tx.objectStore('kv')
+      const keys = store.getAllKeys()
+      const values = store.getAll()
+      tx.oncomplete = () =>
+        ok(
+          keys.result
+            .filter((k) => String(k).includes('jardim-exit'))
+            .map((k) => {
+              const v = decodeProjectStorageValue(k, values.result[keys.result.indexOf(k)])
+              const text = JSON.stringify(v)
+              return {
+                key: k,
+                bytes: text?.length,
+                renamed: text?.includes('memoriaRenomeada'),
+                message: text?.includes('Ultima mensagem preservada'),
+              }
+            }),
+        )
+      tx.onabort = () => no(tx.error)
+    })
+  } finally {
+    db.close()
+  }
+}
 
 function canvas() {
   const ws = Blockly.Workspace.getAll().find(

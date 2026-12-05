@@ -56,7 +56,7 @@ test('salvar durante a revisão preserva os blocos ao voltar para compartilhar',
   expect(result.status?.savesAfterDisposal).toBe(0)
 })
 
-for (const delay of [0, 500])
+for (const delay of [0, 500, 2000])
   test(`Jardim 3D preserva animação, mensagem e renomeação ao sair pelo menu: ${delay}ms`, async ({
     page,
   }) => {
@@ -67,11 +67,21 @@ for (const delay of [0, 500])
         timeout: 30000,
       })
       .toBe(1)
+    await expect(page.locator('[data-sz-blocks-loading]')).toHaveCount(0)
     const edited = await page.evaluate(() => window.jardimExit!.edit())
     expect(edited).toEqual({ renamed: true, message: true, animations: 2 })
     if (delay) await page.waitForTimeout(delay)
     await page.getByRole('button', { name: 'Sair da aula', exact: true }).click()
     await expect(page.locator('.blocklyWorkspace')).toHaveCount(0)
+    console.log(
+      'JARDIM_EXIT_BEFORE_OPEN',
+      JSON.stringify(
+        await page.evaluate(async () => ({
+          saves: window.jardimExit!.saving(),
+          disk: await window.jardimExit!.disk(),
+        })),
+      ),
+    )
     await page.getByRole('button', { name: 'Voltar à aula', exact: true }).click()
     await expect
       .poll(() => page.evaluate(() => window.jardimExit?.read()), { timeout: 30000 })

@@ -1,16 +1,16 @@
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import { useState } from 'react'
 import source from '../../../../docs/aulas-interativas/faisca/o-jardim-secreto/jardim-3d.szproject.json'
-import { edit, read } from '../../../studio/e2e/helpers/jardimExit'
+import { disk, edit, read, saving } from '../../../studio/e2e/helpers/jardimExit'
 
 declare global {
   interface Window {
-    jardimExit?: { edit: typeof edit; read: typeof read }
+    jardimExit?: { edit: typeof edit; read: typeof read; disk: typeof disk; saving: typeof saving }
   }
 }
 export function JardimExitFixture() {
   const [open, setOpen] = useState(true)
-  window.jardimExit = { edit, read }
+  window.jardimExit = { edit, read, disk, saving }
   return (
     <>
       <button type="button" onClick={() => setOpen(false)}>
