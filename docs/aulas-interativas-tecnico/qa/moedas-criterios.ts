@@ -35,9 +35,6 @@ const check = (
   rule: { type: 'behavior', steps, expect, ...(points.length ? { checkpoints: points } : {}) },
 })
 const ABERTO_2D = MOEDAS_ASSETS_2D.find((a) => a.name === 'bau-aberto')!.dataUrl.slice(-180)
-const ACESO_2D = MOEDAS_ASSETS_2D.find((a) => a.name === 'farol-listrado-aceso')!.dataUrl.slice(
-  -180,
-)
 
 export function moedasChecks(d: MoedasDimensao, etapa: MoedasEtapa): SectionProjectCheck[] {
   const three = d === '3d'
@@ -184,7 +181,13 @@ export function moedasChecks(d: MoedasDimensao, etapa: MoedasEtapa): SectionProj
         'farol',
         'O farol continua: com a chave, ele acende.',
         [approach('chave', 2500), approach('farol', 3500), { action: 'wait', ms: 300 }],
-        value('farol.image.url', 'contains', ACESO_2D),
+        // Estado semântico do motor, independente dos bytes/estilo do SVG escolhido.
+        value('farol.imageName', 'contains', '-aceso'),
+        [
+          { afterStep: 1, expect: value('temChave', 'equals', true) },
+          { afterStep: 2, expect: value('farol.imageName', 'contains', 'farol-') },
+          { afterStep: 2, expect: value('farol.image.url', 'truthy') },
+        ],
       )
   const lista: (SectionProjectCheck | null)[] = []
   if (n >= 1) lista.push(zero)
