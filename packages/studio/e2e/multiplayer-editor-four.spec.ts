@@ -659,8 +659,10 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
   page,
 }) => {
   test.setTimeout(600_000)
+  const measured = performance.now()
   await open(page)
   for (let cycle = 1; cycle <= 100; cycle++) {
+    const started = performance.now()
     try {
       await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
       await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
@@ -679,9 +681,21 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
         instances: 5,
         sourceSaved: true,
       })
+      if (cycle === 1 || cycle % 10 === 0)
+        console.info(
+          'ROOM_RESTART_PROGRESS',
+          JSON.stringify({
+            cycle,
+            elapsed: performance.now() - measured,
+            lastCycle: performance.now() - started,
+          }),
+        )
     } catch (error) {
       const state = await page.getByLabel('Dados públicos da prova').textContent()
-      console.error('ROOM_RESTART_FAILURE', JSON.stringify({ cycle, state }))
+      console.error(
+        'ROOM_RESTART_FAILURE',
+        JSON.stringify({ cycle, elapsed: performance.now() - measured, state }),
+      )
       throw new Error(`Recomeço ${cycle}: ${String(error).slice(0, 240)}`)
     }
   }
