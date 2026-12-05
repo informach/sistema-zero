@@ -20,6 +20,11 @@ import type { AdultJourneyService } from '../adult-journey/adult-journey.service
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { CourseAccessReason, CourseCurriculumView } from '../mappers/views'
 
+/** O curso específico do Escola (as trilhas da formação, destino `escola`). */
+function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
+  return course.origin === 'app_specific' && course.destination === 'escola'
+}
+
 export interface CourseAccess {
   curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
@@ -128,6 +133,10 @@ export class CheckAccessService {
     if (course?.audience === 'adult' && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
     if (course?.modality === 'live') {
+      // Revisão da A4: o curso ao vivo do Escola passa pela licença do professor ANTES da régua da
+      // vaga (fora dela, a trilha ao vivo pularia o portão do destino). Os outros cursos ao vivo
+      // seguem como sempre; a equipe segue pela régua do ao vivo, como no curso gravado.
+      if (!privileged && isSchoolCourse(course)) await this.assertSchoolLicense(userId, session)
       return this.assertLive(userId, course, privileged, learnerId ?? userId, scope)
     }
     // `published` ou `archived` concedem acesso a quem já tem matrícula; `draft`
@@ -143,10 +152,7 @@ export class CheckAccessService {
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe). O
     // canônico da Jornada, pedido pelo adulto, segue a régua do adulto.
     if (session && !courseServesSession(course, session)) throw new AccessDeniedError()
-    if (course.origin === 'app_specific' && course.destination === 'escola') {
-      if (!session) throw new AccessDeniedError()
-      return this.assertSchoolCourse(userId, course, session)
-    }
+    if (isSchoolCourse(course)) return this.assertSchoolCourse(userId, course, session)
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
       return this.assertSharedJourneyAdult(userId, course, session)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
@@ -291,18 +297,29 @@ export class CheckAccessService {
   private async assertSchoolCourse(
     userId: string,
     course: Course,
-    session: CourseSession,
+    session: CourseSession | undefined,
   ): Promise<CourseAccess> {
+    const now = await this.assertSchoolLicense(userId, session)
+    return { course, entitlement: EntitlementAggregate.virtualSchoolStaff(userId, now) }
+  }
+
+  /**
+   * A licença do professor para o curso do Escola: a sessão do app Escola, da conta adulta, com o
+   * vínculo de equipe atestado e a fonte `institution_link` vigente com o contrato em vigor agora.
+   * Sem a sessão (pedido sem o app atestado), recusa. Devolve o instante da conferência.
+   */
+  private async assertSchoolLicense(userId: string, session?: CourseSession): Promise<Date> {
     const now = this.clock()
-    const institutionIds = session.schoolStaffInstitutionIds ?? []
+    const institutionIds = session?.schoolStaffInstitutionIds ?? []
     if (
-      session.app !== 'escola' ||
+      session?.app !== 'escola' ||
+      session.subjectKind !== 'adult_account' ||
       !session.schoolStaff ||
       institutionIds.length === 0 ||
       !(await this.schoolStaff?.staffJourneyLicensed(userId, institutionIds, now))
     )
       throw new AccessDeniedError()
-    return { course, entitlement: EntitlementAggregate.virtualSchoolStaff(userId, now) }
+    return now
   }
   /**
    * Curso AO VIVO. A equipe passa (o rascunho incluído: é ela que prepara a turma); quem não é

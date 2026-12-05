@@ -15,6 +15,7 @@ import {
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
+import { MAX_INSTITUTION_LINK_CLAIMS } from '@sistemazero/core/institutions'
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
@@ -26,6 +27,7 @@ import {
   MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
 import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
+import { SESSION_APPS } from '@sistemazero/core/security'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
@@ -86,6 +88,25 @@ export const MaterialDownloadBody = t.Object({
   itemId: UUID,
   expectedRevision: t.String({ pattern: '^[0-9a-f]{32}$' }),
   expectedStorageRefHash: t.String({ pattern: '^[0-9a-f]{64}$' }),
+  /**
+   * Revisão da A4: a sessão que o member-shell verificou (o app e os vínculos da claim `inst`),
+   * para a mesma régua de acesso dos caminhos com os cabeçalhos da sessão. Opcional: o BFF anterior
+   * não manda, e vale a régua de antes.
+   */
+  session: t.Optional(
+    t.Object({
+      app: t.Union(SESSION_APPS.map((app) => t.Literal(app))),
+      institutions: t.Array(
+        t.Object({
+          i: UUID,
+          k: t.String({ minLength: 1, maxLength: 32 }),
+          r: t.String({ minLength: 1, maxLength: 32 }),
+          g: t.Optional(t.String({ minLength: 1, maxLength: 8 })),
+        }),
+        { maxItems: MAX_INSTITUTION_LINK_CLAIMS },
+      ),
+    }),
+  ),
 })
 export const EbookResolveParams = t.Object({ slug: SLUG, lessonId: UUID, blockId: UUID })
 export const QuizAttemptParams = t.Object({ lessonId: UUID, blockId: UUID })

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { CheckAccessService } from '../../src/application/access/check-access.service'
 import type { Course } from '../../src/domain/course/course'
+import { LiveLessonClosedError } from '../../src/domain/course/course.errors'
 import type { CourseSession } from '../../src/domain/course/course-distribution'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
@@ -186,5 +187,127 @@ describe('a trilha da formação abre pela licença do professor (A4)', () => {
       'course',
     )
     expect(preview.accessReason).toBe('staff')
+  })
+})
+
+// Revisão da A4: o curso AO VIVO ia direto para a régua da vaga (`assertLive`) antes da régua do
+// destino. O curso ao vivo com destino `escola` passa antes pela licença do professor (app Escola,
+// vínculo atestado e contrato em vigor); os outros cursos ao vivo seguem como sempre.
+describe('o curso ao vivo do Escola passa pela licença antes da vaga (revisão da A4)', () => {
+  const aoVivo = { ...trilha, modality: 'live' } as unknown as Course
+  const aula = '77777777-7777-4777-8777-777777777777'
+
+  function live(options: { licensed: boolean; open?: string[] }) {
+    const seats: string[] = []
+    const licenses: string[][] = []
+    const access = new CheckAccessService(
+      { findCourseById: async () => aoVivo, findCourseBySlug: async () => aoVivo } as never,
+      { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
+      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      () => now,
+      {
+        openLessons: async (input: { courseId: string }) => {
+          seats.push(input.courseId)
+          return (options.open ?? [aula]).map((lessonId) => ({
+            lessonId,
+            endsAt: new Date(now.getTime() + 3_600_000),
+          }))
+        },
+      } as never,
+      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
+      {
+        staffJourneyLicensed: async (user: string, ids: readonly string[]) => {
+          licenses.push([user, ...ids])
+          return options.licensed
+        },
+      },
+    )
+    return { access, seats, licenses }
+  }
+
+  test('no Família, no Kids, sem a sessão ou sem o vínculo: recusa sem procurar a vaga', async () => {
+    const sessions: (CourseSession | undefined)[] = [
+      { ...teacher, app: 'familia' },
+      { ...teacher, app: 'kids' },
+      { ...teacher, subjectKind: 'learner_profile', app: 'kids' },
+      { ...teacher, schoolStaff: false, schoolStaffInstitutionIds: [] },
+      undefined,
+    ]
+    for (const session of sessions) {
+      const f = live({ licensed: true })
+      expect(
+        await refusal(
+          f.access.requireById(teacherId, aoVivo.id, false, teacherId, 'course', session),
+        ),
+      ).toBeInstanceOf(AccessDeniedError)
+      expect(f.seats).toEqual([])
+    }
+  })
+
+  test('no Escola sem o contrato em vigor (licença fechada): recusa sem procurar a vaga', async () => {
+    const f = live({ licensed: false })
+    expect(
+      await refusal(
+        f.access.requireById(teacherId, aoVivo.id, false, teacherId, { lessonId: aula }, teacher),
+      ),
+    ).toBeInstanceOf(AccessDeniedError)
+    expect(f.licenses).toEqual([[teacherId, ESCOLA]])
+    expect(f.seats).toEqual([])
+  })
+
+  test('no Escola com a licença: segue a régua do ao vivo (a vaga da aula decide)', async () => {
+    const f = live({ licensed: true })
+    const opened = await f.access.requireById(
+      teacherId,
+      aoVivo.id,
+      false,
+      teacherId,
+      { lessonId: aula },
+      teacher,
+    )
+    expect(opened.entitlement.toSnapshot().id).toBe('virtual-live-seat')
+    expect(f.seats).toEqual([aoVivo.id])
+    const closed = live({ licensed: true, open: [] })
+    expect(
+      await refusal(
+        closed.access.requireById(teacherId, aoVivo.id, false, teacherId, 'course', teacher),
+      ),
+    ).toBeInstanceOf(LiveLessonClosedError)
+  })
+
+  test('o curso ao vivo de outro destino segue a régua de sempre, sem perguntar a licença', async () => {
+    const familia = { ...aoVivo, destination: 'familia' } as unknown as Course
+    const licenses: string[][] = []
+    const access = new CheckAccessService(
+      { findCourseById: async () => familia, findCourseBySlug: async () => familia } as never,
+      { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
+      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      () => now,
+      {
+        openLessons: async () => [{ lessonId: aula, endsAt: new Date(now.getTime() + 60_000) }],
+      } as never,
+      undefined,
+      undefined,
+      {
+        staffJourneyLicensed: async (user: string) => {
+          licenses.push([user])
+          return false
+        },
+      },
+    )
+    const opened = await access.requireById(teacherId, familia.id, false, teacherId, 'course', {
+      ...teacher,
+      app: 'familia',
+    })
+    expect(opened.entitlement.toSnapshot().id).toBe('virtual-live-seat')
+    expect(licenses).toEqual([])
+  })
+
+  test('a equipe do Sistema Zero segue pela régua do ao vivo', async () => {
+    const f = live({ licensed: false })
+    const staff = await f.access.requireById(teacherId, aoVivo.id, true, teacherId, 'course')
+    expect(staff.course.id).toBe(aoVivo.id)
+    expect(f.licenses).toEqual([])
   })
 })

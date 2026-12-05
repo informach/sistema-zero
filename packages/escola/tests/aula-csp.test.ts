@@ -24,10 +24,15 @@ describe('A4: a CSP e a folha da aula no Escola', () => {
     expect(csp).toContain("object-src 'none'")
     expect(csp).toContain("frame-ancestors 'none'")
     expect(csp).toContain("form-action 'self'")
+  })
+
+  // Revisão da A4: a fala (voz para texto) não funciona no Escola (sem `VOICE_INPUT_ENABLED` e sem
+  // `OPENROUTER_API_KEY`, e o player não liga `voiceInput`). O microfone fica fechado, como na A1.
+  test('o microfone e a câmera ficam fechados no Escola', () => {
     const permissions = rules
       .find((rule) => rule.source === '/:path*')
       ?.headers.find((header) => header.key === 'Permissions-Policy')?.value
-    expect(permissions).toBe('camera=(), microphone=(self), geolocation=()')
+    expect(permissions).toBe('camera=(), microphone=(), geolocation=()')
   })
 
   test('só a casca da prévia do Clássico aceita a própria origem, na última regra', () => {

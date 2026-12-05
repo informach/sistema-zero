@@ -473,6 +473,12 @@ export interface CourseDetailView {
   careerLock?: JourneyCourseLockView
   /** Stable catalog ID; optional while rolling out the Members upgrade. */
   id?: string
+  /**
+   * Jornada única: de onde vem o curso e o app de destino (o Members manda desde a revisão da A4;
+   * opcional para tolerar o anterior). O Escola leva o curso à área certa (Jornada ou Formação).
+   */
+  origin?: import('@sistemazero/core/course/distribution').CourseOrigin | null
+  destination?: import('@sistemazero/core/course/distribution').CourseDestination | null
   /** Permanent course milestones; independent of newly added lessons. */
   milestones?: CourseMilestonesView
   /** Published, unlocked lesson containing the course publication action. */

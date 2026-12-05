@@ -1,5 +1,6 @@
 import 'server-only'
 import type { LessonDetailView, NativeCourseDetailView } from '@sistemazero/member-shell/lib/types'
+import { openLessonIds } from '@/lib/escola-course'
 import { shell } from './shell'
 
 /**
@@ -60,4 +61,16 @@ export function readLesson(slug: string, lessonId: string): Promise<CourseRead<L
     `/members/courses/${encodeURIComponent(slug)}/lessons/${encodeURIComponent(lessonId)}`,
     (body) => typeof body.id === 'string' && Array.isArray(body.blocks),
   )
+}
+
+/**
+ * Revisão da A4: as aulas que abrem para a conta agora, nos cursos pedidos (uma leitura do curso por
+ * slug, a mesma da página do curso, com a trava de cada aula). O P1 e o P4 só levam à aula que está
+ * aqui; o curso que não abre (403, 423) ou não carregou não entra, e o botão leva ao curso.
+ */
+export async function readOpenLessons(slugs: readonly string[]): Promise<string[]> {
+  const reads = await Promise.all(
+    [...new Set(slugs)].filter(isCourseSlug).map((slug) => readCourse(slug)),
+  )
+  return reads.flatMap((read) => (read.status === 200 && read.body ? openLessonIds(read.body) : []))
 }

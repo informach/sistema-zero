@@ -1,4 +1,5 @@
 import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   LessonRequirement,
@@ -776,6 +777,13 @@ export interface CourseDetailView {
   coverImageUrl: string | null
   /** Plataforma do curso (`adult` | `kids`) — o BFF pode validar/redirecionar. */
   audience: string
+  /**
+   * Revisão da A4 (Sistema Zero Escola): de onde vem o curso e o app de destino (Jornada única).
+   * O BFF do Escola leva o curso à área certa (a Jornada ou a Formação). `null` = curso sem a
+   * distribuição conhecida (objeto antigo).
+   */
+  origin: CourseOrigin | null
+  destination: CourseDestination | null
   /** Dificuldade do curso (`iniciante` | `intermediario` | `avancado`). */
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
@@ -842,6 +850,8 @@ export function toCourseDetailViewWithAccess(
     description: course.description,
     coverImageUrl: course.coverImageUrl,
     audience: course.audience,
+    origin: course.origin ?? null,
+    destination: course.destination ?? null,
     level: course.level,
     track: course.track,
     careerSlot: course.careerSlot,

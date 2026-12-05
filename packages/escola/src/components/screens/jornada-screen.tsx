@@ -1,5 +1,5 @@
 import type { SchoolJourneyView, SchoolLessonCardView } from '@sistemazero/core/institutions'
-import { escolaLessonHref } from '@/lib/escola-course'
+import { escolaCourseHref, escolaLessonHref } from '@/lib/escola-course'
 import { journeyCourseTitle, lessonLine, stageProgress } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, Line, PageHead, ProgressBar } from '../escola-ui'
 
@@ -8,7 +8,8 @@ import { Chip, EmptyCard, ErrorCard, Line, PageHead, ProgressBar } from '../esco
  * cada aula, o que a própria conta já fez (a Jornada do professor), o que as turmas fazem com ela e
  * "Atribuir". O cartão ao lado mostra a aula escolhida (pelo título): tempo, BNCC e se conclui no
  * tablet da escola. A4: "Fazer a aula" (ainda não feita) e "Ver aula" (feita) abrem a aula no Escola,
- * com a conta da professora (`/jornada/cursos/<curso>/aulas/<aula>`).
+ * com a conta da professora (`/jornada/cursos/<curso>/aulas/<aula>`). Revisão da A4: só a aula que
+ * abre para a conta leva à aula; a travada (a anterior por fazer) leva ao curso ("Ver o curso").
  */
 export interface JornadaData {
   /** `null` quando a Jornada não carregou. */
@@ -19,6 +20,28 @@ export interface JornadaData {
   use: Record<string, { assigned: string[]; running: string[] }>
   /** A turma de onde a pessoa veio (`?turma=`): segue nos links até o P5 (revisão da A3). */
   classId: string | null
+  /**
+   * Revisão da A4: as aulas que abrem para a conta agora (o curso lido de cada uma diz que ela não
+   * está travada). As outras, ou de curso que não carregou, levam ao curso, não à aula travada.
+   */
+  open: string[]
+}
+
+/** O botão da aula: a aula, quando abre para a conta; senão, o curso (que mostra a ordem). */
+function LessonButton(props: { open: boolean; slug: string; lessonId: string; done: boolean }) {
+  return props.open ? (
+    <a
+      className="escola-btn2"
+      data-size="sm"
+      href={escolaLessonHref('jornada', props.slug, props.lessonId)}
+    >
+      {props.done ? 'Ver aula' : 'Fazer a aula'}
+    </a>
+  ) : (
+    <a className="escola-btn2" data-size="sm" href={escolaCourseHref('jornada', props.slug)}>
+      Ver o curso
+    </a>
+  )
 }
 
 const SUBTITLE =
@@ -46,6 +69,7 @@ export function JornadaView({ data }: { data: JornadaData }) {
   const stage = journey.stage
   const position = journey.stages.findIndex((s) => s.level === stage.level) + 1
   const mine = stageProgress(stage)
+  const open = new Set(data.open)
   const turma = data.classId ? `&turma=${data.classId}` : ''
   const href = (lessonId?: string) =>
     `/jornada?posto=${stage.level}${lessonId ? `&aula=${lessonId}` : ''}${turma}`
@@ -127,13 +151,12 @@ export function JornadaView({ data }: { data: JornadaData }) {
                           </a>
                           <p className="escola-sm escola-sub">{lessonLine(lesson, use)}</p>
                         </div>
-                        <a
-                          className="escola-btn2"
-                          data-size="sm"
-                          href={escolaLessonHref('jornada', course.slug, lesson.lessonId)}
-                        >
-                          {lesson.completedAt ? 'Ver aula' : 'Fazer a aula'}
-                        </a>
+                        <LessonButton
+                          open={open.has(lesson.lessonId)}
+                          slug={course.slug}
+                          lessonId={lesson.lessonId}
+                          done={Boolean(lesson.completedAt)}
+                        />
                         <a
                           className="escola-btn"
                           data-size="sm"
@@ -150,7 +173,9 @@ export function JornadaView({ data }: { data: JornadaData }) {
           )}
         </div>
         <div className="escola-narrow">
-          {data.lesson ? <LessonCard lesson={data.lesson} turma={turma} /> : null}
+          {data.lesson ? (
+            <LessonCard lesson={data.lesson} turma={turma} open={open.has(data.lesson.lessonId)} />
+          ) : null}
           <section className="escola-card" aria-labelledby="p4-minha">
             <h3 id="p4-minha">Sua Jornada do professor</h3>
             <p className="escola-sm escola-sub">
@@ -170,7 +195,15 @@ export function JornadaView({ data }: { data: JornadaData }) {
   )
 }
 
-function LessonCard({ lesson, turma }: { lesson: SchoolLessonCardView; turma: string }) {
+function LessonCard({
+  lesson,
+  turma,
+  open,
+}: {
+  lesson: SchoolLessonCardView
+  turma: string
+  open: boolean
+}) {
   return (
     <section className="escola-card" aria-labelledby="p4-aula">
       <h2 id="p4-aula">{lesson.title}</h2>
@@ -198,13 +231,12 @@ function LessonCard({ lesson, turma }: { lesson: SchoolLessonCardView; turma: st
         </p>
       )}
       <div className="escola-actions">
-        <a
-          className="escola-btn2"
-          data-size="sm"
-          href={escolaLessonHref('jornada', lesson.courseSlug, lesson.lessonId)}
-        >
-          {lesson.completedAt ? 'Ver aula' : 'Fazer a aula'}
-        </a>
+        <LessonButton
+          open={open}
+          slug={lesson.courseSlug}
+          lessonId={lesson.lessonId}
+          done={Boolean(lesson.completedAt)}
+        />
         <a
           className="escola-btn"
           data-size="sm"

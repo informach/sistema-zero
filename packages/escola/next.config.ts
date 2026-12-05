@@ -63,8 +63,10 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  // A entrada por voz do Zappy no Estúdio da aula usa o microfone desta origem (como no Família).
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
+  // Revisão da A4: o microfone fica fechado. A fala (voz para texto) não funciona no Escola: o
+  // player não liga `voiceInput`, e o app não tem `VOICE_INPUT_ENABLED` nem `OPENROUTER_API_KEY`.
+  // Ligar a fala na aula pede essas variáveis, a rota `voice/transcribe` e `microphone=(self)`.
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
   { key: 'Cross-Origin-Resource-Policy', value: 'same-site' },
   // A área da escola é privada: nunca indexável.

@@ -71,16 +71,27 @@ export const CERTIFICATE_LAYOUT_VERSION = 3
  * uma impressão da carga horária e da config do bloco: os certificados antigos mostram a carga
  * ATUAL do curso, e a equipe pode trocar assinaturas e formação no Admin; com a chave só pelo id,
  * o PDF guardado antes da mudança seria servido para sempre.
+ *
+ * Revisão da A4 (05/12/2026): a impressão leva também a base da verificação (o QR,
+ * `<base>/validar/<id>`). O bucket é o mesmo para o Família e o Escola: sem a base na chave, o PDF
+ * montado sem QR (app sem `APP_PUBLIC_URL`) seria servido para sempre a quem tem a base.
  */
 export function certificatePdfKey(
   id: string,
-  content: { workloadHours?: number | null; config?: CertificateConfig | null },
+  content: { workloadHours?: number | null; config?: CertificateConfig | null; verifyBase: string },
 ): string {
   const fingerprint = createHash('sha256')
-    .update(JSON.stringify([content.workloadHours ?? null, content.config ?? null]))
+    .update(
+      JSON.stringify([content.workloadHours ?? null, content.config ?? null, content.verifyBase]),
+    )
     .digest('hex')
     .slice(0, 16)
   return `certificates/${id}.v${CERTIFICATE_LAYOUT_VERSION}.${fingerprint}.pdf`
+}
+
+/** A base pública da verificação (`APP_PUBLIC_URL`, sem a barra do fim); `''` sem a variável. */
+function configuredVerifyBase(): string {
+  return getEnv().APP_PUBLIC_URL?.replace(/\/+$/, '') ?? ''
 }
 
 /**
@@ -140,8 +151,16 @@ export function createCertificateRoutes(deps: {
   session: Pick<SessionModule, 'getSession'>
   storage?: CertificatePdfStorage
   clock?: () => number
+  /** A base da verificação no QR. Padrão: a `APP_PUBLIC_URL`. Injetável só para o teste. */
+  verifyBase?: () => string
 }) {
-  const { members, session, storage = R2_PRIVADO, clock = Date.now } = deps
+  const {
+    members,
+    session,
+    storage = R2_PRIVADO,
+    clock = Date.now,
+    verifyBase: readVerifyBase = configuredVerifyBase,
+  } = deps
 
   const unavailable = () =>
     NextResponse.json(
@@ -210,9 +229,11 @@ export function createCertificateRoutes(deps: {
         { error: { code: 'CERTIFICATE_REVOKED', message: 'Certificado revogado.' } },
         { status: 410 },
       )
-    const key = certificatePdfKey(certificate.id, {
+    const verifyBase = readVerifyBase().replace(/\/+$/, ''),
+      key = certificatePdfKey(certificate.id, {
         workloadHours: certificate.workloadHours,
         config,
+        verifyBase,
       }),
       contents = canonicalJson([certificate, config]),
       headers = {
@@ -225,8 +246,7 @@ export function createCertificateRoutes(deps: {
       first.assertCurrent()
       if (!(await storage.head(key))) {
         // Preparação do artefato privado do sistema. A entrega abaixo exige sua própria autorização atual.
-        const base = getEnv().APP_PUBLIC_URL?.replace(/\/+$/, '') ?? '',
-          verifyUrl = base ? `${base}/validar/${certificate.id}` : '',
+        const verifyUrl = verifyBase ? `${verifyBase}/validar/${certificate.id}` : '',
           bytes = await renderCertificatePdf({ certificate, config: config ?? {}, verifyUrl })
         await storage.put({ key, body: Buffer.from(bytes), contentType: 'application/pdf' })
       }

@@ -64,6 +64,9 @@ mock.module('next/navigation', () => ({
 }))
 
 const { default: JornadaCursoPage } = await import('../src/app/(escola)/jornada/cursos/[slug]/page')
+const { default: FormacaoCursoPage } = await import(
+  '../src/app/(escola)/formacao/cursos/[slug]/page'
+)
 const { default: FormacaoAulaPage } = await import(
   '../src/app/(escola)/formacao/cursos/[slug]/aulas/[lessonId]/page'
 )
@@ -280,5 +283,76 @@ describe('A4: a página da aula', () => {
     expect(
       await thrown(JornadaAulaPage(params({ slug: 'mediador-de-criacao', lessonId: 'nao-uuid' }))),
     ).toBe('NEXT_NOT_FOUND')
+  })
+})
+
+// Revisão da A4: a área do endereço segue o curso lido. O curso da Jornada compartilhada mora na
+// Jornada; o curso com destino `escola`, na Formação; outro curso não abre por nenhuma das duas.
+describe('revisão da A4: a área do curso', () => {
+  const trilha = (slug: string) => ({
+    ...course(slug),
+    origin: 'app_specific',
+    destination: 'escola',
+  })
+  const daJornada = (slug: string) => ({
+    ...course(slug),
+    origin: 'shared_journey',
+    destination: null,
+  })
+
+  test('a trilha pela Jornada vai para a Formação; o curso da Jornada pela Formação vai para a Jornada', async () => {
+    replies = { [coursePath('mediador-de-criacao')]: ok(trilha('mediador-de-criacao')) }
+    expect(await thrown(JornadaCursoPage(params({ slug: 'mediador-de-criacao' })))).toBe(
+      'NEXT_REDIRECT /formacao/cursos/mediador-de-criacao',
+    )
+    const own = (await FormacaoCursoPage(params({ slug: 'mediador-de-criacao' }))) as {
+      props: { data: { state: string; section: string } }
+    }
+    expect(own.props.data).toMatchObject({ state: 'ok', section: 'formacao' })
+    replies = {
+      [coursePath('a-chave')]: ok(daJornada('a-chave')),
+      [lessonPath('a-chave', AULA_1)]: ok(lesson(AULA_1)),
+    }
+    expect(await thrown(FormacaoAulaPage(params({ slug: 'a-chave', lessonId: AULA_1 })))).toBe(
+      `NEXT_REDIRECT /jornada/cursos/a-chave/aulas/${AULA_1}`,
+    )
+    const player = (await JornadaAulaPage(params({ slug: 'a-chave', lessonId: AULA_1 }))) as {
+      props: { children: { props: { courseHref: string } } }
+    }
+    expect(player.props.children.props.courseHref).toBe('/jornada/cursos/a-chave')
+  })
+
+  test('o curso que não é de nenhuma das duas áreas é 404, no curso e na aula', async () => {
+    replies = {
+      [coursePath('pais')]: ok({
+        ...course('pais'),
+        origin: 'app_specific',
+        destination: 'familia',
+      }),
+      [lessonPath('pais', AULA_1)]: ok(lesson(AULA_1)),
+    }
+    expect(await thrown(JornadaCursoPage(params({ slug: 'pais' })))).toBe('NEXT_NOT_FOUND')
+    expect(await thrown(FormacaoAulaPage(params({ slug: 'pais', lessonId: AULA_1 })))).toBe(
+      'NEXT_NOT_FOUND',
+    )
+  })
+
+  test('a trava do curso é da Jornada: pela Formação vai para a Jornada, e o recado diz a área', async () => {
+    const lock = {
+      status: 423,
+      body: { careerLock: { curriculum: { role: 'base3d', level: 'noob' } } },
+    }
+    replies = { [coursePath('trilha')]: lock, [lessonPath('trilha', AULA_1)]: lock }
+    expect(await thrown(FormacaoCursoPage(params({ slug: 'trilha' })))).toBe(
+      'NEXT_REDIRECT /jornada/cursos/trilha',
+    )
+    expect(await thrown(FormacaoAulaPage(params({ slug: 'trilha', lessonId: AULA_1 })))).toBe(
+      `NEXT_REDIRECT /jornada/cursos/trilha/aulas/${AULA_1}`,
+    )
+    const notice = (await JornadaAulaPage(params({ slug: 'trilha', lessonId: AULA_1 }))) as {
+      props: { kicker: string; message: string }
+    }
+    expect(notice.props.kicker).toBe('Jornada do professor')
+    expect(notice.props.message).toBe('Conclua o curso 2D da trilha para começar a versão 3D.')
   })
 })

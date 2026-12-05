@@ -4,12 +4,17 @@ import {
   LearningCourseDeliveryActorSchema,
   type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { ResolveLearnerExecutionService } from './resolve-learner-execution.service'
 
-/** Sessão autenticada do BFF é revalidada no Auth antes da confirmação de material; nenhum UUID substitui o SID. */
+/**
+ * Sessão autenticada do BFF é revalidada no Auth antes da confirmação de material; nenhum UUID
+ * substitui o SID. Revisão da A4: a sessão do curso (o app e o vínculo de equipe que o BFF
+ * verificou) segue no ator, para a autorização do curso decidir onde ele vale.
+ */
 export class ResolveLearningCourseDeliveryActorService {
   constructor(
     private readonly deps: {
@@ -18,7 +23,10 @@ export class ResolveLearningCourseDeliveryActorService {
       clock: () => Date
     },
   ) {}
-  async resolve(input: LearningCourseDeliveryActor): Promise<LearningCourseRequest> {
+  async resolve(
+    input: LearningCourseDeliveryActor,
+    session?: CourseSession,
+  ): Promise<LearningCourseRequest> {
     const actor = LearningCourseDeliveryActorSchema.parse(input),
       started = this.deps.clock().getTime(),
       expiry = Date.parse(actor.sessionExpiresAt),
@@ -71,6 +79,7 @@ export class ResolveLearningCourseDeliveryActorService {
         ...identity,
         sessionExpiresAt: actor.sessionExpiresAt,
         privileged: own.role !== null && isTeamRole(own.role),
+        ...(session ? { session } : {}),
       },
       storage: {
         resolve: async () => {

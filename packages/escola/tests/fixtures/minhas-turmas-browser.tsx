@@ -35,6 +35,7 @@ mountEscolaScreen(
             number: 3,
             courseTitle: 'A Chave do Farol',
             minutes: 40,
+            open: true,
           },
       formation: formationFocus(data.formation),
     }}

@@ -12,7 +12,12 @@ ENV NODE_ENV=production
 # O verificador TypeScript passa pelo grafo inteiro do member-shell (o mesmo do Família): a mesma
 # folga de memória do build do Família.
 ENV NODE_OPTIONS=--max-old-space-size=8192
+# Origens públicas que a CSP do `next.config.ts` grava no routes-manifest durante o build (o Python
+# e o Pro publicado da aula), como no Família. O Railway só encaminha essas variáveis ao Docker
+# quando o estágio declara ARG; no runtime a CSP já está fixa.
 ARG RAILWAY_GIT_COMMIT_SHA
+ARG STUDIO_PYTHON_FRAME_ORIGINS
+ARG STUDIO_PRO_RUNTIME_URL
 # Build PACKAGE-LOCAL com runtime Node (o `--filter` da raiz quebra a resolução do React nos
 # workers de static-export; ver o CLAUDE.md do Família).
 RUN cd packages/escola && npm run build
