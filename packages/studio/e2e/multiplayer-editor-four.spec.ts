@@ -74,6 +74,8 @@ test.afterAll(async () => {
 })
 const proofSchema = z.object({
   tick: z.number(),
+  restarts: z.number(),
+  retiredByRoom: z.number(),
   active: z.number(),
   instances: z.number(),
   players: z.number(),
@@ -488,5 +490,169 @@ test('author prototype hooks cannot capture native bindings and forged proxies a
     expect(await inspect(slot)).toMatchObject({ captures: 0, proxyReads: 0, forgedDenied: true })
   await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
   await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test.describe('native touch surface', () => {
+  test.use({ hasTouch: true })
+  test('trusted taps use the confirmed movement and action path, release and retain other players', async ({
+    page,
+  }) => {
+    await open(page, 'cooperative')
+    const frame = page.frameLocator('iframe[data-player="1"]')
+    const right = frame.getByRole('button', { name: 'Mover para a direita', exact: true })
+    await expect(right).toBeVisible()
+    const before = await author(page, 1)
+    const second = await author(page, 2)
+    await right.tap() // Real browser touch input; no dispatchEvent or synthetic keyboard.
+    await expect(frame.locator('body')).toHaveAttribute('data-toque-real', 'true')
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x)
+    const settleTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(settleTick + 12)
+    const released = await author(page, 1)
+    const releasedTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(releasedTick + 12)
+    expect((await author(page, 1)).x).toBeCloseTo(released.x, 4)
+    expect((await author(page, 2)).x).toBeCloseTo(second.x, 4)
+    await frame.getByRole('button', { name: 'Ação B', exact: true }).tap()
+    for (const slot of [1, 2, 3, 4])
+      await expect
+        .poll(async () => ({
+          score: (await operations(page, slot)).score,
+          counter: (await operations(page, slot)).counter,
+          completed: (await operations(page, slot)).events.completed,
+        }))
+        .toEqual({ score: 2, counter: 1, completed: 1 })
+    // A later tick must not repeat the action from the native click following pointerup.
+    const actionTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(actionTick + 12)
+    expect((await operations(page, 1)).score).toBe(2)
+    const size = await right.boundingBox()
+    expect(size?.width).toBeGreaterThanOrEqual(48)
+    expect(size?.height).toBeGreaterThanOrEqual(48)
+    await page.getByRole('button', { name: 'Conferir partida', exact: true }).click()
+    await expect(page.locator('[data-phase="conferindo"]')).toBeVisible()
+    await page.screenshot({
+      path: test.info().outputPath('controles-kids-toque.png'),
+      fullPage: true,
+    })
+    await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+    await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+    expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+  })
+})
+
+test('each saved document refuses foreign controls, server secrets and parent access while its own controls stay valid', async ({
+  page,
+}) => {
+  await open(page, 'cooperative')
+  const refusedSchema = z.object({
+    foreignControls: z.boolean(),
+    foreignCamera: z.boolean(),
+    serverSecret: z.boolean(),
+    parentDocument: z.boolean(),
+    internalKeys: z.array(z.string()),
+  })
+  for (const slot of [1, 2, 3, 4]) {
+    const refused = refusedSchema.parse(
+      await page
+        .frameLocator(`iframe[data-player="${slot}"]`)
+        .locator('body')
+        .evaluate(() => {
+          const api = Reflect.get(window, 'mp')
+          const engine = Reflect.get(window, 'SZGame2D')
+          const foreign = engine.createSprite({ w: 16, h: 16 })
+          const other = api.myPlayer() === 4 ? 1 : api.myPlayer() + 1
+          api.bindPlayer(foreign, other) // Rendering another player is permitted.
+          const controlPlayer = api.usePlayerControls.bind(api)
+          let foreignControls = false,
+            foreignCamera = false,
+            serverSecret = false,
+            parentDocument = false
+          try {
+            controlPlayer(foreign)
+          } catch {
+            foreignControls = true
+          }
+          try {
+            api.followPlayer(foreign)
+          } catch {
+            foreignCamera = true
+          }
+          try {
+            api.sharedValue('secret-clock')
+          } catch {
+            serverSecret = true
+          }
+          try {
+            void window.parent.document.body
+          } catch {
+            parentDocument = true
+          }
+          engine.destroySprite(foreign)
+          const internalKeys = ['context', 'state', 'connection', 'port', 'sink', 'initial'].filter(
+            (key) => Reflect.has(api, key),
+          )
+          return { foreignControls, foreignCamera, serverSecret, parentDocument, internalKeys }
+        }),
+    )
+    expect(refused).toEqual({
+      foreignControls: true,
+      foreignCamera: true,
+      serverSecret: true,
+      parentDocument: true,
+      internalKeys: [],
+    })
+  }
+  const before = await author(page, 1),
+    other = await author(page, 2)
+  await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
+  await page.keyboard.down('ArrowRight')
+  try {
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+  } finally {
+    await page.keyboard.up('ArrowRight')
+  }
+  expect((await author(page, 2)).x).toBeCloseTo(other.x, 4)
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test('one hundred saved-factory room restarts revoke old transports and retain exactly four native documents', async ({
+  page,
+}) => {
+  test.setTimeout(600_000)
+  await open(page)
+  for (let cycle = 1; cycle <= 100; cycle++) {
+    await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
+    await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('iframe[data-player]')).toHaveCount(4)
+    for (const slot of [1, 2, 3, 4]) {
+      await expect(
+        page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+      ).toHaveAttribute('data-partida', 'pronta')
+      expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
+    }
+    expect(await facts(page)).toMatchObject({
+      restarts: cycle,
+      retiredByRoom: cycle * 4,
+      active: 4,
+      players: 4,
+      instances: 5,
+      sourceSaved: true,
+    })
+  }
+  const before = await author(page, 1)
+  await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
+  await page.keyboard.down('ArrowRight')
+  try {
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+  } finally {
+    await page.keyboard.up('ArrowRight')
+  }
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
 })

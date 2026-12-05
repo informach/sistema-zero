@@ -47,6 +47,14 @@ Arquivos: `preview/bootstrap.ts`, `runtime/javascript/classicDocument.ts`, `comp
 - [ ] Qualificar a prévia real em Chromium, Firefox e WebKit: fonte sem alteração, teclado/toque, privado, recomeços, troca de projeto e ataques a protótipos. Corrigir cada defeito com prova que falhe antes.
 - [ ] Revisar a integração e registrar os aceites efetivamente cumpridos. MP-30 à MP-38 só encerram depois também dos módulos Python e das dependências reais de servidor/publicação.
 
+### Lote de toque e recomeço
+
+- [ ] Oferecer direcional e ações com os tokens Kids, alvos de 48 px, nome acessível e ativação por teclado, ponteiro e tecnologia assistiva. A criança encontra o direcional à esquerda e as ações à direita, como nos kits da plataforma; não depende só de cor.
+- [ ] Entregar intenções pelo mesmo adaptador, sem simular teclado. Liberar ponteiros e teclas na pausa, perda de foco, troca do personagem e descarte; controles só aparecem para um personagem próprio habilitado.
+- [ ] Provar toque confiável no navegador, pulso menor que um tick e ausência de movimento após soltar; conferir as ações no estado decidido pelo kernel.
+- [ ] Recomeçar cem vezes pela mesma fábrica do projeto salvo, com novas execuções e quatro documentos; a sala deve revogar as execuções anteriores antes da limpeza manual, sem retirar as vagas e sem acumular instâncias.
+- [ ] Rodar os três navegadores, regressões, tipos e geradores sobre fontes congeladas; registrar revisão e limites antes do aceite.
+
 ## Revisão do custo do motor
 
 A primeira prova positiva aprovou os 13 casos nativos, mas a regressão recusou o tamanho do motor individual (375.490 bytes contra teto de 369.500). A composição agora oferece uma variante explícita `gameTwoDMultiplayerRuntime`, em `game-2d/multiplayerRuntime.ts`, montada dos mesmos fragmentos e carregada apenas pelo executor Multiplayer. O módulo individual também não importa a implementação dessa porta; ela fica fora do seu chunk. Não se aumenta o orçamento de todos os jogos para acomodar a capacidade privada. Os hooks de criação/destruição também só entram na variante Multiplayer. A variante individual deve conservar exatamente os bytes anteriores, incluindo o motor regional; o teste compara o hash com o motor histórico real. A implementação da porta e seus WeakMaps ficam fora do seu chunk. A guarda de templates deve ler a função de composição inteira, não um marcador que ficou depois dos templates.

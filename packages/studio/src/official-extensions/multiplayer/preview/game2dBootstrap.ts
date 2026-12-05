@@ -11,6 +11,7 @@ import type {
   KeyboardLike,
 } from '../adapters/game2dRuntimeBridge'
 import { receiveMultiplayerFrame } from '../bridge/window'
+import { createGame2dTouchControls } from './game2dTouchControls'
 
 export interface Game2dMultiplayerPreludeData {
   readonly parentOrigin: string
@@ -126,6 +127,7 @@ export function installGame2dMultiplayerBootstrap(
   )
     throw new Error('Confira os botões preparados para esta partida.')
   const document = scope.document
+  const touchControls = createGame2dTouchControls(scope, data.controls)
   const controller = new AbortController()
   const logError = console.error.bind(console)
   const addWindow = scope.addEventListener.bind(scope),
@@ -150,6 +152,7 @@ export function installGame2dMultiplayerBootstrap(
   }[] = []
   const splice = Array.prototype.splice
   const events: Game2dEventTarget = {
+    subscribeControls: touchControls.subscribeControls,
     addEventListener(type, listener) {
       const wrapped: EventListener = (event) => {
         let key: unknown, repeat: unknown
@@ -190,7 +193,11 @@ export function installGame2dMultiplayerBootstrap(
     if (timer !== null) stopInterval(timer)
     timer = null
     controller.abort()
-    owner?.dispose()
+    try {
+      owner?.dispose()
+    } finally {
+      touchControls.dispose()
+    }
   }
   function fail(error: unknown) {
     try {
@@ -259,6 +266,7 @@ export function installGame2dMultiplayerBootstrap(
           descriptor: GAME_2D_PRESENTATION,
           controls: data.controls,
           appearance: data.appearance,
+          onControlsActive: touchControls.setEnabled,
           context() {
             const canvas = canvasById('tela')
             if (!canvas) return null
