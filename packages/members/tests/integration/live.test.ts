@@ -129,6 +129,23 @@ describe('HTTP das oficinas', () => {
       (await f.send(`/members/admin/live/courses/${randomUUID()}/cohorts`, admin, cohortBody))
         .status,
     ).toBe(404)
+    // Proposta Família, Etapa 4: the delivery mode reaches the service; each mode has a ceiling.
+    const onsite = await f.send(path, admin, {
+      ...cohortBody,
+      deliveryMode: 'onsite',
+      capacity: 20,
+    })
+    expect(onsite.status).toBe(201)
+    expect(
+      ((await onsite.json()) as { cohort: { deliveryMode: string } }).cohort.deliveryMode,
+    ).toBe('onsite')
+    expect((await f.send(path, admin, { ...cohortBody, capacity: 9 })).status).toBe(400)
+    expect(
+      (await f.send(path, admin, { ...cohortBody, deliveryMode: 'onsite', capacity: 21 })).status,
+    ).toBeGreaterThanOrEqual(400)
+    expect(
+      (await f.send(path, admin, { ...cohortBody, deliveryMode: 'hybrid' })).status,
+    ).toBeGreaterThanOrEqual(400)
     // The old script routes are gone.
     expect(
       (await f.send('/members/admin/live/programs', admin, { title: 'x', lessons: [] })).status,

@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/members
 
+## Turma ao vivo presencial e capacidade por modalidade (proposta Família, Etapa 4, 05/12/2026)
+
+Sem migration: a modalidade mora no `document` jsonb da turma (`LiveCohort.deliveryMode`, regra no
+Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
+- `createCohort` grava `deliveryMode` (ausente = `online_live`) e confere a capacidade pelo teto da
+  modalidade (`liveCapacityIssue`: online 1–8, presencial 1–20); saiu o 1–8 fixo. O DTO aceita
+  `deliveryMode` opcional e `capacity` até o maior teto; quem decide é o serviço. A modalidade não
+  muda depois (o PATCH não a aceita).
+- **Presencial** (`liveDeliveryUsesMedia` falso): `start` NÃO exige `LIVE_MEDIA_READY`;
+  `mediaAccess` recusa (503 "Encontro presencial não tem transmissão.", vale para join/publish/
+  subscribe da mídia); controles de voz e câmera (`ONSITE_REFUSED_CONTROLS`: speaking-mode, turnos,
+  mãos, mute, travas) = 409; a sala devolve `mediaReady: false` e `canJoinMedia: false` mesmo com a
+  mídia verificada; `OwnRecordingProvider.syncOccurrence` não cria gravação e o `command` de
+  gravação responde 409 `RECORDING_ONSITE`. Partes, chat, admissão e o workspace seguem.
+- Turma antiga sem o campo é online (era a única forma). Online sem mídia verificada continua
+  recusando o início.
+- ⚠️ Ainda não feito: a sala da criança e a da professora no member-shell não têm a versão
+  presencial (incremento seguinte), gravação online desligada por padrão com consentimento,
+  vaga `held → confirmed`, compra e educador por escopo.
+- Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
+  `tests/integration/live.test.ts`.
+
 ## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
 
 `ActivityMeasurementService` (`application/activity-attempts/activity-measurement.service.ts`,

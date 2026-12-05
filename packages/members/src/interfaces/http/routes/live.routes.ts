@@ -1,4 +1,5 @@
 import { ForbiddenError } from '@sistemazero/core/http'
+import { LIVE_CAPACITY_LIMITS } from '@sistemazero/core/live'
 import { Elysia, t } from 'elysia'
 import type { LiveService } from '../../../application/live/live.service'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
@@ -19,6 +20,7 @@ export interface LiveRoutesDeps {
   requireAdminEnabled: boolean
 }
 const uuid = () => t.String({ format: 'uuid' })
+const LIVE_MAX_CAPACITY = Math.max(...Object.values(LIVE_CAPACITY_LIMITS))
 const integer = (minimum: number, maximum: number) => t.Number({ minimum, maximum, multipleOf: 1 })
 const idParams = t.Object({ id: uuid() })
 const audience = t.Union([t.Literal('adult'), t.Literal('kids')])
@@ -298,7 +300,9 @@ export function liveRoutes(deps: LiveRoutesDeps) {
         body: t.Object({
           title: t.String({ minLength: 1, maxLength: 160 }),
           timeZone: t.String({ minLength: 1, maxLength: 100 }),
-          capacity: integer(1, 8),
+          // The ceiling of each delivery mode is the service's (`LIVE_CAPACITY_LIMITS`).
+          capacity: integer(1, LIVE_MAX_CAPACITY),
+          deliveryMode: t.Optional(t.Union([t.Literal('online_live'), t.Literal('onsite')])),
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),

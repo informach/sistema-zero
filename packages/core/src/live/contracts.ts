@@ -1,4 +1,5 @@
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
+import type { WorkshopDeliveryMode } from '../learning-context'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -107,6 +108,11 @@ export interface LiveCohort {
   courseId?: string | null
   /** Resumo do curso para listas e filtros (a plataforma vem do curso). */
   course?: LiveCourseRef | null
+  /**
+   * Online ao vivo ou presencial (`live/delivery.ts`). Ausente = turma de antes da modalidade,
+   * que é online. Fixada na criação: trocar exigiria refazer vagas, mídia e gravação.
+   */
+  deliveryMode?: WorkshopDeliveryMode
 }
 export interface LiveSession {
   id: string
@@ -325,10 +331,13 @@ export interface LiveCreateCohort {
   courseId?: string
   title: string
   timeZone: string
+  /** Dentro do teto da modalidade (`LIVE_CAPACITY_LIMITS`). */
   capacity: number
   accessDays: number
   teacherIds: string[]
   teacherNames?: Record<string, string>
+  /** Ausente = `online_live` (compatível com o Admin antigo). */
+  deliveryMode?: WorkshopDeliveryMode
   /** Um intervalo por AULA PUBLICADA do curso, na ordem do curso. */
   schedule: { startsAt: string; endsAt: string }[]
 }

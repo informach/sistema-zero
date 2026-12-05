@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Oficinas: turma online ou presencial (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" (`oficinas/workshops-admin.tsx`, `CohortCreateDialog`) ganhou "Formato" (Online ao
+vivo / Presencial, `LIVE_DELIVERY_MODES` do Core) antes das vagas; as vagas vão até o teto da
+modalidade (`LIVE_CAPACITY_LIMITS`: 8 e 20; o campo remonta com o teto ao trocar). O pedido leva
+`deliveryMode`. O cartão da turma diz o formato. O members confere tudo de novo. Teste: "turma
+presencial" em `tests/live-workshops-admin.test.tsx`.
+
 ## Medição do Jogo de Treino na autoria (Etapa 3, 05/12/2026)
 
 `MeasurementsPanel` (`app/admin/bibliotecas/measurements-panel.tsx`), embaixo das revisões no

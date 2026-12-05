@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Turma ao vivo online ou presencial (proposta Família, Etapa 4, 05/12/2026)
+
+`live/delivery.ts` (em `@sistemazero/core/live`): `LiveDeliveryMode` = `WorkshopDeliveryMode` de
+`learning-context` (`WORKSHOP_DELIVERY_MODES`/`WorkshopDeliveryModeSchema`, agora a fonte única do
+enum, também usado no `LearningContext` `workshop`). `LiveCohort.deliveryMode?` e
+`LiveCreateCohort.deliveryMode?` (ausente = `online_live`: turma antiga e Admin antigo).
+`liveDeliveryModeOf`, `liveDeliveryUsesMedia` (só online tem transmissão, gravação e verificação
+operacional), `LIVE_CAPACITY_LIMITS` (online 8, presencial 20: referências da decisão preservada 7,
+até a prova de carga; a sala de 40 é do Escola), `liveCapacityIssue` (a frase da recusa) e
+`LIVE_DELIVERY_MODE_LABELS`. Teste: `tests/live-delivery.test.ts`.
+
 ## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
 
 `activity-attempts/measurements.ts` (exportado em `@sistemazero/core/activity-attempts`):

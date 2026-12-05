@@ -262,6 +262,7 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     expect(created?.body).toEqual({
       title: 'Turma nova',
       timeZone: 'America/Manaus',
+      deliveryMode: 'online_live',
       capacity: 8,
       accessDays: 30,
       teacherIds: ['t1', 't2'],
@@ -281,6 +282,33 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     expect(view.querySelector('[role="status"]')?.textContent).toContain(
       'Inscrições abertas na turma Turma nova',
     )
+  })
+
+  test('turma presencial: o formato muda o teto das vagas e vai no pedido', async () => {
+    setPlatform('kids')
+    const requests = server(() => catalogOf([COURSE]))
+    const view = await mount(page())
+    await settle()
+    await act(async () => button(view, 'Nova turma').click())
+    await settle()
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    const input = (name: string) => dialog.querySelector<HTMLInputElement>(`input[name="${name}"]`)!
+    expect(input('capacity').max).toBe('8')
+    await act(async () =>
+      choose(dialog.querySelector<HTMLSelectElement>('select[name="deliveryMode"]')!, 'onsite'),
+    )
+    expect(input('capacity').max).toBe('20')
+    expect(input('capacity').value).toBe('20')
+    expect(dialog.textContent).toContain('Presencial não tem transmissão')
+    await act(async () => type(input('title'), 'Turma no local'))
+    await act(async () => type(input('start-0'), '2026-10-17T15:00'))
+    await act(async () => type(input('end-0'), '2026-10-17T16:30'))
+    await act(async () => type(input('start-1'), '2026-10-24T15:00'))
+    await act(async () => type(input('end-1'), '2026-10-24T16:30'))
+    await act(async () => button(document.body, 'Salvar como rascunho').click())
+    await settle()
+    const created = requests.find((r) => r.path === '/api/admin/live/courses/c1/cohorts')
+    expect(created?.body).toMatchObject({ deliveryMode: 'onsite', capacity: 20 })
   })
 
   test('nova turma salva como rascunho não abre as inscrições', async () => {

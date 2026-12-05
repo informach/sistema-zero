@@ -1,4 +1,9 @@
-import { assistanceRequestExpired, type LiveRecordingState } from '@sistemazero/core/live'
+import {
+  assistanceRequestExpired,
+  type LiveRecordingState,
+  liveDeliveryModeOf,
+  liveDeliveryUsesMedia,
+} from '@sistemazero/core/live'
 import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { LiveService } from '../../application/live/live.service'
 import { LiveConflictError } from '../../domain/live/live.errors'
@@ -167,6 +172,8 @@ export class OwnRecordingProvider {
     const aggregate = await this.repository.findRoom({ occurrenceId })
     const occurrence = aggregate?.occurrences.find((item) => item.id === occurrenceId)
     if (!occurrence || !['live', 'ended', 'cancelled'].includes(occurrence.state)) return
+    // The onsite encounter is never recorded (proposta Família, decisão preservada 1).
+    if (aggregate && !liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort))) return
     const existing = await this.findJob(occurrenceId)
     // An occurrence that never went live (reception closed, cancelled) has nothing to record.
     if (!existing && occurrence.state !== 'live' && !occurrence.conductorId) return
@@ -375,6 +382,8 @@ export class OwnRecordingProvider {
         'Somente a professora desta turma pode controlar a gravação.',
         403,
       )
+    if (!liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort)))
+      throw new LiveMediaError('RECORDING_ONSITE', 'Encontro presencial não tem gravação.', 409)
     if (action === 'pause') return this.confirmPaused(session.occurrenceId)
     if (action === 'resume') {
       const pendingHelp = await this.db

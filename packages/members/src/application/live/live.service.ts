@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   addCalendarDays,
+  isLiveDeliveryMode,
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
@@ -20,6 +21,9 @@ import {
   type LiveSession,
   type LiveUpdateCohort,
   lessonAccess,
+  liveCapacityIssue,
+  liveDeliveryModeOf,
+  liveDeliveryUsesMedia,
   occurrenceIsOpen,
   supervisionStatus,
 } from '@sistemazero/core/live'
@@ -104,6 +108,18 @@ export type LiveMediaPublisherResult =
 export const LIVE_LOBBY_EARLY_MS = 15 * 60_000
 /** State transitions are the only commands that still check the room version. */
 const TRANSITIONS = new Set<LiveControl['kind']>(['start', 'end', 'open-lobby', 'cancel'])
+/** Voice and camera controls: the onsite encounter has no broadcast to control. */
+const ONSITE_REFUSED_CONTROLS = new Set<LiveControl['kind']>([
+  'speaking-mode',
+  'grant-turn',
+  'revoke-turn',
+  'lower-hands',
+  'mute',
+  'lock-microphone',
+  'unlock-microphone',
+  'lock-camera',
+  'unlock-camera',
+])
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0]?.slice(0, 50) || 'Criador'
 /** A recording the child can watch: the platform file or the video already ready on Vimeo. */
@@ -285,8 +301,11 @@ export class LiveService {
       throw new ValidationError('Publique as aulas do curso antes de criar a turma.')
     if (course.lessons.length > 24)
       throw new ValidationError('Uma turma tem até 24 encontros: o curso tem aulas demais.')
-    if (!Number.isInteger(input.capacity) || input.capacity < 1 || input.capacity > 8)
-      throw new ValidationError('A turma pode ter até oito crianças.')
+    const deliveryMode = input.deliveryMode ?? 'online_live'
+    if (!isLiveDeliveryMode(deliveryMode))
+      throw new ValidationError('Escolha se a turma é online ao vivo ou presencial.')
+    const capacityIssue = liveCapacityIssue(deliveryMode, input.capacity)
+    if (capacityIssue) throw new ValidationError(capacityIssue)
     const teacherIds = validTeachers(input.teacherIds)
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
     if (input.schedule.length !== course.lessons.length)
@@ -299,6 +318,7 @@ export class LiveService {
       course: { id: course.id, slug: course.slug, title: course.title, audience: course.audience },
       title: text(input.title, 160),
       timeZone: input.timeZone,
+      deliveryMode,
       capacity: input.capacity,
       accessDays: input.accessDays,
       teacherIds,
@@ -823,6 +843,7 @@ export class LiveService {
       ['lobby', 'live'].includes(occurrence.state) &&
       now.getTime() < validDate(occurrence.hardEndsAt) &&
       participant?.admission !== 'removed'
+    const usesMedia = liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort))
     return {
       session: summary(session, occurrence, aggregate),
       cohort: aggregate.cohort,
@@ -833,7 +854,11 @@ export class LiveService {
         status,
         canOpen,
         canJoinMedia:
-          canOpen && admitted && occurrenceIsOpen(occurrence, now) && supervision === 'present',
+          usesMedia &&
+          canOpen &&
+          admitted &&
+          occurrenceIsOpen(occurrence, now) &&
+          supervision === 'present',
         canWatchRecording: canOpen && recordingPublished(aggregate, session.id),
         canEnterLobby: reception,
       },
@@ -854,7 +879,8 @@ export class LiveService {
       actorId: actor.id,
       supervision,
       serverTime: now.toISOString(),
-      mediaReady: this.options.mediaReady === true,
+      // Onsite: no broadcast at all (the room never offers media).
+      mediaReady: usesMedia && this.options.mediaReady === true,
       ...(presentCount === undefined ? {} : { presentCount }),
     }
   }
@@ -1292,6 +1318,11 @@ export class LiveService {
       this.clock().getTime() >= validDate(occurrence.hardEndsAt)
     )
       throw new LiveConflictError('O horário deste encontro terminou.')
+    if (
+      ONSITE_REFUSED_CONTROLS.has(command.kind) &&
+      !liveDeliveryUsesMedia(liveDeliveryModeOf(context.aggregate.cohort))
+    )
+      throw new LiveConflictError('Encontro presencial não tem microfone nem câmera.')
     switch (command.kind) {
       case 'suggest-step':
         // The old script steps are gone: the teacher conducts the parts (`open-section`).
@@ -1308,7 +1339,11 @@ export class LiveService {
           this.clock().getTime() < validDate(occurrence.startsAt)
         )
           throw new LiveConflictError('O encontro só pode começar no horário agendado.')
-        if (!this.options.mediaReady)
+        // The onsite encounter has no broadcast: it never waits for the media verification.
+        if (
+          liveDeliveryUsesMedia(liveDeliveryModeOf(context.aggregate.cohort)) &&
+          !this.options.mediaReady
+        )
           throw new LiveUnavailableError(
             'A transmissão precisa concluir a verificação operacional antes de iniciar uma turma.',
           )
@@ -1471,6 +1506,8 @@ export class LiveService {
     const context = this.contextFor(actor, aggregate, found.sessionId)
     if (context.occurrence.id !== occurrenceId) throw new LiveAccessError()
     this.operational(context)
+    if (!liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort)))
+      throw new LiveUnavailableError('Encontro presencial não tem transmissão.')
     if (
       !this.options.mediaReady ||
       supervisionStatus(context.occurrence.teachers, this.clock()) !== 'present'

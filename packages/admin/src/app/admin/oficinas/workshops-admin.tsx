@@ -1,11 +1,16 @@
 'use client'
 
-import type {
-  LiveCatalogView,
-  LiveCohort,
-  LiveCourseSummary,
-  LiveCreateCohort,
-  LiveEnrollment,
+import {
+  LIVE_CAPACITY_LIMITS,
+  LIVE_DELIVERY_MODE_LABELS,
+  LIVE_DELIVERY_MODES,
+  type LiveCatalogView,
+  type LiveCohort,
+  type LiveCourseSummary,
+  type LiveCreateCohort,
+  type LiveDeliveryMode,
+  type LiveEnrollment,
+  liveDeliveryModeOf,
 } from '@sistemazero/core/live'
 import { liveDate, liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import { Badge, Button, Dialog, Input } from '@sistemazero/ui'
@@ -255,7 +260,8 @@ export function LiveAdmin({
               </Badge>
             </h3>
             <p className="text-xs text-muted-foreground">
-              Até {item.capacity} vagas · {item.accessDays} dias de acesso por encontro ·{' '}
+              {LIVE_DELIVERY_MODE_LABELS[liveDeliveryModeOf(item)]} · Até {item.capacity} vagas ·{' '}
+              {item.accessDays} dias de acesso por encontro ·{' '}
               {names
                 ? `Quem conduz: ${names}`
                 : item.teacherIds.length === 1
@@ -541,6 +547,7 @@ function CohortCreateDialog({
   const [teacherIds, setTeacherIds] = useState<string[]>(() =>
     currentUser.id ? [currentUser.id] : [],
   )
+  const [deliveryMode, setDeliveryMode] = useState<LiveDeliveryMode>('online_live')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
@@ -601,6 +608,7 @@ function CohortCreateDialog({
     const body: Omit<LiveCreateCohort, 'courseId'> = {
       title: String(data.get('title')),
       timeZone,
+      deliveryMode,
       capacity: Number(data.get('capacity')),
       accessDays: Number(data.get('days')),
       teacherIds: selection.teacherIds,
@@ -756,10 +764,39 @@ function CohortCreateDialog({
             As datas abaixo são lidas neste fuso.
           </span>
         </label>
+        <label className={field}>
+          Formato
+          <select
+            name="deliveryMode"
+            className="min-h-10 rounded-lg border bg-background p-2"
+            value={deliveryMode}
+            disabled={busy}
+            onChange={(event) => setDeliveryMode(event.target.value as LiveDeliveryMode)}
+          >
+            {LIVE_DELIVERY_MODES.map((mode) => (
+              <option key={mode} value={mode}>
+                {LIVE_DELIVERY_MODE_LABELS[mode]}
+              </option>
+            ))}
+          </select>
+          <span className="text-xs font-normal text-muted-foreground">
+            {deliveryMode === 'onsite'
+              ? 'Presencial não tem transmissão, câmera, microfone nem gravação. O encontro começa sem a verificação da transmissão.'
+              : 'Online ao vivo usa a transmissão da sala da oficina.'}
+          </span>
+        </label>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={field}>
-            Vagas
-            <Input name="capacity" type="number" min={1} max={8} defaultValue={8} required />
+            Vagas (até {LIVE_CAPACITY_LIMITS[deliveryMode]})
+            <Input
+              key={deliveryMode}
+              name="capacity"
+              type="number"
+              min={1}
+              max={LIVE_CAPACITY_LIMITS[deliveryMode]}
+              defaultValue={LIVE_CAPACITY_LIMITS[deliveryMode]}
+              required
+            />
           </label>
           <label className={field}>
             Dias de acesso por encontro
