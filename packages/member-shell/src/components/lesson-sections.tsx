@@ -13,6 +13,7 @@ import {
   projectObjectiveView,
   publicInteractiveBlock,
   readVideoCoverage,
+  type SectionProgressView,
   type SectionProjectCheck,
   VIDEO_WATCH_THRESHOLD,
   videoCoverageAnswers,
@@ -440,7 +441,17 @@ function LessonSectionsContent({
         : legacyLessonSections(lesson.id, lesson.title, lesson.blocks),
     [lesson.id, lesson.title, lesson.sections, lesson.blocks, lesson.legacyLayout],
   )
-  const state = lesson.sectionProgress
+  const [confirmedProgress, setConfirmedProgress] = useState<{
+    source: LessonDetailView['sectionProgress']
+    value: SectionProgressView
+  } | null>(null)
+  // A resposta já foi persistida pelo servidor. Uma nova leitura de props volta a ser
+  // autoritativa; o recibo não atravessa perfil/aula (key do contêiner) nem revisão.
+  const state =
+    confirmedProgress?.source === lesson.sectionProgress &&
+    confirmedProgress.value.revision === lesson.sectionProgress?.revision
+      ? confirmedProgress.value
+      : lesson.sectionProgress
   // A equipe não tem progresso de aluno; os objetivos publicados continuam tendo
   // uma revisão autoritativa e podem ser conferidos como ensaio.
   const projectCheckRevision = state?.revision ?? lesson.structureRevision
@@ -1209,6 +1220,16 @@ function LessonSectionsContent({
         player
           ? {
               ...player,
+              onSectionProgress: (progress) => {
+                if (
+                  progress.revision !== projectCheckRevision ||
+                  progress.sections.length !== sections.length ||
+                  !sections.every((item, index) => progress.sections[index]?.id === item.id)
+                )
+                  return
+                setConfirmedProgress({ source: lesson.sectionProgress, value: progress })
+                player.onSectionProgress?.(progress)
+              },
               videoWatchRequiredBlockIds: sections
                 .filter(
                   (s) =>
