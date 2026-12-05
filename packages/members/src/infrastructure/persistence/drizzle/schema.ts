@@ -3629,22 +3629,22 @@ function canonicalCreationOwnerFields() {
   return {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     userId: uuid('subject_id').notNull(),
-    accountId: uuid('creator_account_snapshot_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id'),
     storageOriginKey: storageOriginKeyColumn(),
   }
 }
 
 function creationGenerationForeignKey(
   name: string,
-  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; storageOriginKey: AnyPgColumn },
 ) {
   return foreignKey({
     name,
-    columns: [t.subjectKind, t.userId, t.accountId],
+    columns: [t.subjectKind, t.userId, t.storageOriginKey],
     foreignColumns: [
       creationSubjectGenerations.subjectKind,
       creationSubjectGenerations.subjectId,
-      creationSubjectGenerations.creatorAccountSnapshotId,
+      creationSubjectGenerations.storageOriginKey,
     ],
   })
 }

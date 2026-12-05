@@ -21,7 +21,7 @@ export const learningMoldaObjects = pgSchema('members').table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     userId: uuid('subject_id').notNull(),
-    accountId: uuid('creator_account_snapshot_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id'),
     storageOriginKey: storageOriginKeyColumn(),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     itemId: varchar('item_id', { length: 64 }).notNull(),
@@ -33,11 +33,11 @@ export const learningMoldaObjects = pgSchema('members').table(
   (t) => [
     foreignKey({
       name: 'learning_molda_objects_generation_fk',
-      columns: [t.subjectKind, t.userId, t.accountId],
+      columns: [t.subjectKind, t.userId, t.storageOriginKey],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.creatorAccountSnapshotId,
+        creationSubjectGenerations.storageOriginKey,
       ],
     }),
     uniqueIndex('learning_molda_objects_key_uq').on(t.objectKey),
