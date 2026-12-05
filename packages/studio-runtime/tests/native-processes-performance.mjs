@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { judgeExecutionObservation } from '@sistemazero/core/learning'
+
+assert(process.env.GITHUB_ACTIONS === 'true' && process.platform === 'linux', 'GitHub Linux only')
+const root = resolve(import.meta.dirname, '../../..')
+const scenario = process.argv[2]
+const count = Number(process.argv[3] ?? 2)
+assert(['correto', 'renomeada', 'sem-memoria', 'sem-decisao', 'sem-movimento'].includes(scenario))
+assert(Number.isSafeInteger(count) && count >= 1 && count <= 4)
+const image = process.env.STUDIO_PERFORMANCE_IMAGE
+assert(/^sha256:[a-f0-9]{64}$/.test(image ?? ''))
+const uid = process.getuid(),
+  gid = process.getgid()
+const source = await readFile(
+  resolve(root, 'packages/studio-runtime/runtime/check-objectives.mjs'),
+  'utf8',
+)
+const hash = createHash('sha256').update(source).digest('hex')
+async function command(args) {
+  const child = Bun.spawn(args, { cwd: root, stdout: 'pipe', stderr: 'pipe' })
+  const [exit, stdout, stderr] = await Promise.all([
+    child.exited,
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+  ])
+  return { exit, stdout, stderr }
+}
+const embedded = await command([
+  'docker',
+  'run',
+  '--rm',
+  '--network',
+  'none',
+  '--entrypoint',
+  'sha256sum',
+  image,
+  '/opt/sz-runtime/check-objectives.mjs',
+])
+assert.equal(embedded.exit, 0)
+assert.equal(embedded.stdout.trim().split(/\s+/)[0], hash, 'Baseline must be the published script')
+const prepared = await command([
+  'bun',
+  'docs/aulas-interativas-tecnico/qa/jardim-browser.ts',
+  '3d',
+  scenario,
+  '--prepare-only',
+])
+assert.equal(prepared.exit, 0, prepared.stdout + prepared.stderr)
+const directory = resolve(root, `.cache/jardim-check-3d-${scenario}`)
+const optionsFile = resolve(directory, 'check-options.json')
+const options = JSON.parse(await readFile(optionsFile, 'utf8'))
+options.screenshots = false
+await writeFile(optionsFile, JSON.stringify(options))
+const outputDirectory = resolve(root, '.cache/native-processes')
+await mkdir(outputDirectory, { recursive: true })
+const policies = ['baseline', 'shared3', 'isolated3', 'isolated5']
+function replaceOnce(value, before, after) {
+  assert.equal(value.split(before).length - 1, 1, `Unique anchor: ${before.slice(0, 60)}`)
+  return value.replace(before, after)
+}
+function variant(policy) {
+  if (policy === 'baseline') return source
+  if (policy === 'shared3')
+    return replaceOnce(
+      source,
+      'const concurrency = renders3d ? 1 : CONCURRENCY',
+      'const concurrency = CONCURRENCY',
+    )
+  const size = policy === 'isolated3' ? 3 : 5
+  let result = replaceOnce(source, 'let browser\n', 'const browsers = []\nlet browser\n')
+  const launchStart = result.indexOf('  browser = await chromium.launch({')
+  const launchEnd = result.indexOf('  const queue =', launchStart)
+  assert(launchStart > 0 && launchEnd > launchStart)
+  const launch = result.slice(launchStart, launchEnd)
+  const create = launch.replace('  browser = await ', '    const owned = await ')
+  result =
+    result.slice(0, launchStart) +
+    `  for (let worker = 0; worker < Math.min(${size}, objectives.length); worker++) {\n${create}    browsers.push(owned)\n  }\n` +
+    result.slice(launchEnd)
+  result = replaceOnce(
+    result,
+    'const concurrency = renders3d ? 1 : CONCURRENCY',
+    `const concurrency = renders3d ? ${size} : CONCURRENCY`,
+  )
+  result = replaceOnce(result, '}, async () => {', '}, async (_, worker) => {')
+  result = replaceOnce(
+    result,
+    'runObjective(next.objective, next.index)',
+    'runObjective(next.objective, next.index, browsers[worker])',
+  )
+  result = replaceOnce(
+    result,
+    'if (browser) await browser.close().catch(() => undefined)',
+    'await Promise.all(browsers.map((owned) => owned.close().catch(() => undefined)))',
+  )
+  result = replaceOnce(
+    result,
+    'async function runObjective(objective, index) {',
+    'async function runObjective(objective, index, activeBrowser = browser) {',
+  )
+  result = replaceOnce(
+    result,
+    'const context = await browser.newContext({',
+    'const context = await activeBrowser.newContext({',
+  )
+  return result
+}
+const expected = (id) =>
+  scenario === 'sem-movimento'
+    ? false
+    : scenario === 'sem-memoria'
+      ? !['com-regador', 'uma-vez'].includes(id)
+      : scenario === 'sem-decisao'
+        ? id !== 'sem-regador'
+        : true
+const results = []
+for (let sample = 0; sample < count; sample++) {
+  const order = sample % 2 ? [...policies].reverse() : policies
+  for (const policy of order) {
+    const script = resolve(outputDirectory, `${policy}.mjs`)
+    await writeFile(script, variant(policy))
+    const syntax = await command(['node', '--check', script])
+    assert.equal(syntax.exit, 0, syntax.stderr)
+    for (const file of ['check-result.json', 'memory-peak.txt'])
+      await rm(resolve(directory, file), { force: true })
+    const started = performance.now()
+    const run = await command([
+      'docker',
+      'run',
+      '--rm',
+      '--network',
+      'none',
+      '--user',
+      `${uid}:${gid}`,
+      '--cpus',
+      '4',
+      '--memory',
+      '3g',
+      '--mount',
+      `type=bind,src=${directory},dst=/workspace`,
+      '--mount',
+      `type=bind,src=${script},dst=/opt/sz-runtime/check-objectives.mjs,readonly`,
+      '--workdir',
+      '/workspace',
+      '--entrypoint',
+      'sh',
+      image,
+      '-c',
+      'node /opt/sz-runtime/check-objectives.mjs; status=$?; cat /sys/fs/cgroup/memory.peak > /workspace/memory-peak.txt; exit "$status"',
+    ])
+    const elapsedMs = Math.round(performance.now() - started)
+    const raw = await readFile(resolve(directory, 'check-result.json'), 'utf8').catch(() => 'null')
+    const observations = JSON.parse(raw)?.observations ?? []
+    const memoryPeakBytes = Number(
+      await readFile(resolve(directory, 'memory-peak.txt'), 'utf8').catch(() => '0'),
+    )
+    const verdicts = options.objectives.map((objective) => ({
+      id: objective.id,
+      ...judgeExecutionObservation(
+        objective.rule,
+        observations.find((item) => item.id === objective.id),
+      ),
+    }))
+    const noGenericErrors =
+      observations.length === 5 && observations.every((item) => !item.error && !item.errors?.length)
+    const matchesGolden =
+      run.exit === 0 &&
+      verdicts.length === 5 &&
+      noGenericErrors &&
+      verdicts.every((v) => v.passed === expected(v.id))
+    const result = {
+      scenario,
+      sample,
+      order,
+      policy,
+      elapsedMs,
+      memoryPeakBytes,
+      exit: run.exit,
+      matchesGolden,
+      noGenericErrors,
+      verdicts,
+      observations,
+      ...(run.exit ? { stderr: run.stderr.slice(-4000), stdout: run.stdout.slice(-4000) } : {}),
+    }
+    results.push(result)
+    await writeFile(resolve(outputDirectory, `${scenario}.json`), JSON.stringify(results, null, 2))
+    console.log(
+      JSON.stringify({
+        scenario,
+        sample,
+        policy,
+        elapsedMs,
+        memoryPeakBytes,
+        matchesGolden,
+        exit: run.exit,
+      }),
+    )
+  }
+}
+assert(
+  results.filter((r) => r.policy === 'baseline').every((r) => r.matchesGolden),
+  'Published baseline must pass before drawing conclusions',
+)
+const summary = Object.fromEntries(
+  policies.map((policy) => {
+    const rows = results.filter((r) => r.policy === policy)
+    return [
+      policy,
+      {
+        count: rows.length,
+        allGolden: rows.every((r) => r.matchesGolden),
+        timings: rows.map((r) => r.elapsedMs),
+        memoryPeaks: rows.map((r) => r.memoryPeakBytes),
+      },
+    ]
+  }),
+)
+await writeFile(
+  resolve(outputDirectory, `${scenario}-summary.json`),
+  JSON.stringify({ diagnosticOnly: true, scenario, image, sourceHash: hash, summary }, null, 2),
+)
+console.log(JSON.stringify({ diagnosticOnly: true, scenario, summary }))

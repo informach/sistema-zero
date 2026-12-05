@@ -1,0 +1,52 @@
+name: Native checks — process isolation diagnostic
+on:
+  push:
+    branches: [perf/native-processes-20261205]
+  workflow_dispatch:
+concurrency:
+  group: native-processes-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scenario: [correto, renomeada, sem-memoria, sem-decisao, sem-movimento]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-performance-image-a7c1e20a4049f88c7b7f0e81f9d181afb0dca104
+          run-id: 47565222167
+          github-token: ${{ github.token }}
+          path: .cache/runtime-image
+      - name: Verify and load the published image
+        run: |
+          set -euo pipefail
+          sha256sum --check .cache/runtime-image/SHA256SUMS
+          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+          test "$(docker info --format '{{.CgroupVersion}}')" = "2"
+      - name: Compare fresh independent worlds without changing clocks or criteria
+        run: |
+          export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
+          bun packages/studio-runtime/tests/native-processes-performance.mjs '${{ matrix.scenario }}' 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-processes-${{ matrix.scenario }}
+          include-hidden-files: true
+          path: .cache/native-processes/
