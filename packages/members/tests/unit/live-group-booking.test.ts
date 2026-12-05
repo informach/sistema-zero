@@ -37,7 +37,7 @@ async function setup(options: { groupPrice?: number | null; capacity?: number } 
   const other = randomUUID()
   const guestChild = randomUUID()
   const otherChild = randomUUID()
-  const sessions = new Map([buyer, guest, other].map((id) => [id, randomUUID()]))
+  const sessions = new Map<string, string>([buyer, guest, other].map((id) => [id, randomUUID()]))
   const parentOf = (account: string) => liveParentActor(account, sessions.get(account)!, now)
   const changed: string[] = []
   const live = new LiveService(

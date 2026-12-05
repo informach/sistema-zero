@@ -25,8 +25,19 @@ export function commerceFulfillmentHttpDeps(input: {
     AUTH_BASE_URL?: string
     AUTH_INTERNAL_TOKEN?: string
   }>
-  /** O serviço das oficinas: o ingresso pago confirma a vaga reservada (Etapa 4). */
-  live?: Pick<LiveService, 'confirmPurchasedSeat' | 'holdSeat' | 'releaseSeatHold'>
+  /**
+   * O serviço das oficinas: o ingresso pago confirma a vaga reservada e a turma exclusiva paga
+   * confirma o grupo (Etapa 4).
+   */
+  live?: Pick<
+    LiveService,
+    | 'confirmPurchasedSeat'
+    | 'holdSeat'
+    | 'releaseSeatHold'
+    | 'confirmGroupBooking'
+    | 'holdGroup'
+    | 'releaseGroupHold'
+  >
 }) {
   return {
     commerceFulfillment: {
