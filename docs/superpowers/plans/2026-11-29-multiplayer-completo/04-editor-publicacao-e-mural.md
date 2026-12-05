@@ -114,6 +114,8 @@ Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não n
 
 Complemento de 05/12/2026: o [namespace Python e o backend do SDK comum](../../../qa/multiplayer/MP-30-sdk-python-20261205.md) foram implementados, revisados e qualificados com CPython real, kernel/porta reais, tipos completos e 223 regressões. A composição JavaScript foi preservada nos três navegadores. A instalação no interpretador protegido, as referências dos cinco motores Python, a distribuição aprovada e a prova Pyodide continuam pendentes; esta tarefa permanece aberta.
 
+**Progresso de 05/12:** SDK comum, donos de porta/Frame/Worker, controlador Turtle real e sua entrada privada no interpretador foram incorporados com revisão e qualificações específicas. A composição do interpretador corrigiu dois achados que as provas separadas não capturavam. [Recibo e limites](../../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md). O bootstrap real do editor ainda não fornece essa capacidade; a MP-30 continua aberta até a composição Multiplayer com Pyodide, demais motores e release aprovada.
+
 **Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
 
 **Arquivos:** criar `packages/studio/src/python/blocks/multiplayerCodec.ts`, `multiplayerCodec.test.ts`; modificar `python/blocks/{contract,catalog,apiCallCodec,codecIndex,structuralCodec,syntaxCatalog}.ts`, `python/language/types.ts`, `python/extensions/{catalog,operations}.ts`, `runtime/python/canvasExtensionContract.ts`.
