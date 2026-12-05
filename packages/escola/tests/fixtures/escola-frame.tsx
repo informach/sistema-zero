@@ -27,7 +27,9 @@ const router = {
 
 export function mountEscolaScreen(
   screen: ReactNode,
-  options: { pathname: string; role?: SchoolStaffRole; shell?: boolean } = { pathname: '/' },
+  options: { pathname: string; role?: SchoolStaffRole; shell?: boolean; personName?: string } = {
+    pathname: '/',
+  },
 ) {
   const root = document.getElementById('root')
   if (!root) throw new Error('Raiz da prova ausente.')
@@ -40,7 +42,7 @@ export function mountEscolaScreen(
           <EscolaSidebarView
             staffRole={options.role ?? 'gestao'}
             pathname={options.pathname}
-            personName="Renata"
+            personName={options.personName ?? 'Renata'}
             unit={{ name: 'Escola Ipê Amarelo', unitName: 'Unidade Centro' }}
           />
           <main id="conteudo" className="escola-main">

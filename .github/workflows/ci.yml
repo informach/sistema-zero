@@ -869,6 +869,11 @@ jobs:
           for prova in convite passos unidade so-professores contrato equipe turmas importar alunos impressos tablets relatorios; do
             node "packages/escola/tests/${prova}-browser.mjs"
           done
+      - name: Telas do professor do app Escola (A3, P1 a P9)
+        run: |
+          for prova in minhas-turmas turma atividades jornada atribuir em-sala resultado trabalho formacao; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
