@@ -1,5 +1,5 @@
 import 'server-only'
-import { canonicalJson } from '@sistemazero/core/creations'
+import { type CanonicalCreationViewer, canonicalJson } from '@sistemazero/core/creations'
 import type {
   FreeToolAccessReadReceipt,
   FreeToolSelection,
@@ -179,7 +179,7 @@ function selection(
 ): FreeToolSelection {
   return { resource: { kind: 'free_tool', tool }, catalogAudience: audience, operation }
 }
-type Scope = { userId: string; accountId: string; audience: 'kids' | 'adult'; itemId: string }
+type Scope = CanonicalCreationViewer & { itemId: string }
 function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: string) {
   const identity = receipt.identity
   requireFact(
@@ -192,6 +192,13 @@ function checkScope(scope: Scope, receipt: FreeToolAccessReadReceipt, itemId: st
       scope.audience === (identity.kind === 'learner_profile' ? 'kids' : 'adult') &&
       scope.itemId === itemId,
   )
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
+    requireFact(
+      scope.accountId === null &&
+        'provenance' in scope &&
+        canonicalJson(scope.provenance) === canonicalJson(identity.provenance) &&
+        scope.authCreatedAtUTC6 === receipt.generationCreatedAt,
+    )
 }
 
 /** One factory per trusted BFF request/session. No browser actor, refresh or legacy fallback. */

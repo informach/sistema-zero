@@ -19,6 +19,7 @@ export class OpenLessonStudioService {
 
   async execute(
     input: StudioLessonOwner & {
+      accountId: string
       audience?: 'kids' | 'adult'
       privileged: boolean
       lessonId: string

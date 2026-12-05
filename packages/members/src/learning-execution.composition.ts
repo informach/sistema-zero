@@ -14,11 +14,13 @@ import { LearningExecutionService } from './application/learning/learning-execut
 import { LearningLessonAuthorization } from './application/learning/learning-lesson-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import type { SectionProgressionService } from './application/learning/section-progression.service'
+import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learning-event-delivery-lifecycle.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
+import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
 import type { Database } from './infrastructure/persistence/drizzle/db'
@@ -41,6 +43,7 @@ import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/pe
 export function createLearningExecution(input: {
   db: Database
   clock: () => Date
+  schoolSeats?: SchoolSeatAuthority
   courses: CourseRepository
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
@@ -60,6 +63,9 @@ export function createLearningExecution(input: {
   const facts = new DrizzleLearningSectionFactsReader(db, clock),
     progress = new DrizzleLearningCourseProgressReader(db, clock)
   return new LearningExecutionService({
+    schoolAuthorization: input.schoolSeats
+      ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
+      : undefined,
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

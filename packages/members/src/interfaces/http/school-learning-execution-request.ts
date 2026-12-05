@@ -71,5 +71,13 @@ export function createSchoolLearningExecutionRequest(options: {
       school,
     },
     storage: { resolve },
+    source: {
+      resolve: async () => {
+        await resolve()
+        if (!cached) throw new LearningIdentityUnavailableError()
+        cached.assertCurrent()
+        return cached
+      },
+    },
   }
 }

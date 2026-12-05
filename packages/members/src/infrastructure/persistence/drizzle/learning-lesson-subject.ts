@@ -43,13 +43,20 @@ export async function readLearningLessonSubjects(
     .where(
       and(
         eq(learningLessonSubjects.subjectId, owner.userId),
-        eq(learningLessonSubjects.subjectKind, identity.kind),
         inArray(learningLessonSubjects.lessonId, lessonIds),
       ),
     )
+  const explicitlyBound = new Set(
+    rows.filter((row) => row.subjectKind === identity.kind).map((row) => row.lessonId),
+  )
   for (const row of rows) {
-    if (row.subjectKind !== identity.kind || row.creatorAccountSnapshotId !== owner.accountId)
-      throw new LearningConflictError()
+    if (row.subjectKind !== identity.kind) {
+      // Another namespace is never proof of an empty new learner, especially after catalogue edits.
+      // Both namespaces may coexist only with their own explicit bindings.
+      if (!explicitlyBound.has(row.lessonId)) throw new LearningConflictError()
+      continue
+    }
+    if (row.creatorAccountSnapshotId !== owner.accountId) throw new LearningConflictError()
     bindings.set(row.lessonId, row)
   }
   const missing = lessonIds.filter((id) => !bindings.has(id))
@@ -68,7 +75,7 @@ export async function readLearningLessonSubjects(
   ] as const
   const checks = direct.map(
     (table) =>
-      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${eq(table.subjectKind, identity.kind)} and ${inArray(table.lessonId, missing)}`,
+      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${inArray(table.lessonId, missing)}`,
   )
   checks.push(
     sql`select 1 from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${eq(galleryCopyAttempts.userId, owner.userId)} and ${inArray(lessonBlocks.lessonId, missing)}`,

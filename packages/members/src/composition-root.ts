@@ -1456,6 +1456,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const learningExecution = createLearningExecution({
+    schoolSeats,
     regular: createOwnRegularSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,

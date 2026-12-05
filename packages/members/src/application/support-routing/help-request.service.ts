@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { LearnerProfileActor } from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { AccountSessionLearningStorageContext as LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   type AffiliationFacts,
@@ -436,7 +437,7 @@ export class HelpRequestService {
         if (found.audience !== 'kids' || found.context.kind !== 'learner_profile')
           throw helpErrors.originInvalid()
         return {
-          context: found.context,
+          context: AccountSessionLearningStorageContextSchema.parse(found.context),
           assertCurrent: found.assertCurrent,
           mediator: NO_MEDIATOR,
           delivery: {

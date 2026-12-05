@@ -69,7 +69,7 @@ export class LearnerProjectCheckService {
               accountId: current.context.scope.identity.creatorAccountSnapshotId,
               subjectKind: 'learner_profile' as const,
             }
-    const assertOwner = (selected: { userId: string; accountId?: string }) => {
+    const assertOwner = (selected: { userId: string; accountId?: string | null }) => {
       if (
         selected.userId !== owner.userId ||
         (selected.accountId !== undefined && selected.accountId !== owner.accountId)

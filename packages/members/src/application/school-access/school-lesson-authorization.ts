@@ -25,7 +25,8 @@ export class SchoolLessonAuthorization {
     action: 'read' | 'continue' | 'execute' = 'read',
     expectedCourseSlug?: string,
   ): Promise<AuthorizedLearningLesson> {
-    const scope = SchoolLearningStorageContextSchema.parse(await request.storage.resolve()),
+    const current = await request.source.resolve(),
+      scope = SchoolLearningStorageContextSchema.parse(current.storage),
       window = captureLearningStorageWindow(scope, this.deps.clock),
       source = scope.scope,
       actor = request.actor
@@ -75,6 +76,7 @@ export class SchoolLessonAuthorization {
       return at
     }
     assertCurrent()
+    current.restrictUntil(new Date(end).toISOString())
     return { context, lesson, course, commerceAccessSource: null, privileged: false, assertCurrent }
   }
 }

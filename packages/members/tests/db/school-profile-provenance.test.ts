@@ -35,6 +35,8 @@ import {
   learningMoldaObjects,
   learningSavedCourses,
   lessonNavigation,
+  lessons,
+  modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -174,6 +176,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       expect(accepted).toEqual(value)
     })
     const courseId = randomUUID(),
+      moduleId = randomUUID(),
       lessonId = randomUUID()
     await db().insert(courses).values({
       id: courseId,
@@ -181,6 +184,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       title: 'Curso SQL escolar',
       audience: 'kids',
       status: 'published',
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    await db().insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Unidade SQL',
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    await db().insert(lessons).values({
+      id: lessonId,
+      moduleId,
+      courseId,
+      slug: lessonId,
+      title: 'Aula SQL',
+      isPublished: true,
       createdAt: clock(),
       updatedAt: clock(),
     })
@@ -199,6 +219,26 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
         sectionId: randomUUID(),
         updatedAt: clock(),
       })
+    })
+    const adult = { kind: 'adult_account' as const, accountId: value.profileId }
+    expect(
+      await failure(db().transaction((tx) => readLearningLessonSubject(tx, adult, lessonId))),
+    ).not.toBeNull()
+    // Same physical UUID is valid only after an explicit, independent binding for each subject.
+    await db().insert(learningLessonSubjects).values({
+      subjectKind: 'adult_account',
+      subjectId: value.profileId,
+      lessonId,
+      creatorAccountSnapshotId: value.profileId,
+      createdAt: clock(),
+    })
+    await db().transaction(async (tx) => {
+      expect((await readLearningLessonSubject(tx, adult, lessonId))?.subjectKind).toBe(
+        'adult_account',
+      )
+      expect(
+        (await readLearningLessonSubject(tx, value, lessonId))?.creatorAccountSnapshotId,
+      ).toBeNull()
     })
     const saved = new DrizzleLearningSavedCourseRepository(db(), clock)
     await saved.save(context, courseId)

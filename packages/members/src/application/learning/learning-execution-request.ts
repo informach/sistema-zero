@@ -2,6 +2,7 @@ import type {
   SchoolLearningScopeRequest,
   SchoolLearningStorageContext,
 } from '@sistemazero/core/learning-identity'
+import type { SchoolLearningContext } from '../../domain/learning/school-learning-context'
 import type {
   AuthorizedLearningLesson,
   LearningExecutionActor,
@@ -19,6 +20,7 @@ export interface SchoolLearningExecutionRequest {
     regularSessionId?: never
   }
   storage: { resolve(): Promise<SchoolLearningStorageContext> }
+  source: { resolve(): Promise<SchoolLearningContext> }
 }
 export type NativeLearningExecutionRequest =
   | LearningExecutionRequest

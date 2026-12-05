@@ -323,7 +323,7 @@ export interface RankingLeaderboardView {
 /** Linha interna do ranking, consumida exclusivamente pelo BFF administrativo. */
 export interface AdminRankingEntryView {
   userId: string
-  accountId: string
+  accountId: string | null
   position: number
   xp: number
   lastActivityDate: string | null

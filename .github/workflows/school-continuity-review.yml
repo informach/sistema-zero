@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, auth, members, hub, member-shell, familia, api-gateway]
+        package: [core, auth, members, hub, member-shell, familia, api-gateway, institutions, escola, community-kids]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
     steps:
@@ -140,7 +140,7 @@ jobs:
         run: bun test tests/unit/hub-access-http.gateway.test.ts tests/integration/access-read.test.ts tests/integration/seeded-clubs-access.test.ts tests/integration/showcase-family-tier.test.ts
       - name: Sessão parental e comprovantes no BFF
         working-directory: packages/member-shell
-        run: bun test tests/family-profile-creation-route.test.ts
+        run: bun test tests/family-profile-creation-route.test.ts tests/studio-publication-school-owner.test.ts
       - name: Fonte, vaga e reserva na transação PostgreSQL real
         working-directory: packages/members
         env:
