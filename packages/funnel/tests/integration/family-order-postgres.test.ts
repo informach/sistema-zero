@@ -3044,12 +3044,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     )
     if (!baseOperation || delivered?.receipt?.status !== 'completed')
       throw new Error('Base não entregue.')
+    const source = delivered.receipt.source
     ctx.requote(
       [MONTHLY_EXTRA],
       () =>
         cotermQuote({
-          licenseId: delivered.receipt.source.id,
-          licenseVersion: delivered.receipt.source.version,
+          licenseId: source.id,
+          licenseVersion: source.version,
           periodStart: QUOTED_AT,
           periodEnd: FIRST_PERIOD.endsAt,
         }).quote,
