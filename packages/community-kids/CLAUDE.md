@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
+
+O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,
+Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o que falta na etapa
+("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
+"N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
+Teste: `tests/activity-player-stages.test.tsx`.
+
 ## Atividades: o nível da ficha (Etapa 3, 05/12/2026)
 
 "Na tela da criança o nível aparece com número e cor" (estudo, seção 6): `ActivityLevelBadge`

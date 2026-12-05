@@ -69,7 +69,8 @@ describe('player da atividade', () => {
       'disabled',
       true,
     )
-    expect(screen.getByText('Jogue a versão mais recente do projeto.')).toBeTruthy()
+    // No "Ainda falta" e na faixa do Zappy da etapa.
+    expect(screen.getAllByText('Jogue a versão mais recente do projeto.').length).toBe(2)
     // A etapa de jogar abre a revisão salva pelo BFF.
     fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
     await waitFor(() =>

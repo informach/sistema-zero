@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-library`: frases do Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+O workspace `reflection` ganhou `statements?` (1 a `ACTIVITY_REFLECTION_STATEMENTS_MAX` = 6 frases
+de até `ACTIVITY_REFLECTION_STATEMENT_MAX` = 160 caracteres, sem repetir): os cartões "Escolha o que
+vale para você" do canvas. Ausente = só o texto livre (o conteúdo publicado antes continua igual).
+A projeção da criança leva o workspace inteiro. O relato continua um só (`statement` até
+`PARTICIPATION_STATEMENT_MAX`): o player junta as frases escolhidas e o texto. Teste:
+`tests/activity-reflection-statements.test.ts`.
+
 ## `activity-library`: Estúdio da variante (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `activity-library/studio-config.ts`: `ActivityVariantStudioSchema`, opcional na variante (`studio`),

@@ -630,6 +630,27 @@ function StepEditor({
         </Field>
       ) : null}
 
+      {workspace?.kind === 'reflection' ? (
+        <Field
+          label="Frases para a criança escolher (opcional, uma por linha, até 6)"
+          htmlFor={`${id}-statements`}
+          hint="Aparecem como cartões no Contar, ao lado das palavras da própria criança."
+        >
+          <LinesField
+            id={`${id}-statements`}
+            value={workspace.statements ?? []}
+            disabled={disabled}
+            onChange={(lines) =>
+              onChange((next) => {
+                if (next.workspace?.kind !== 'reflection') return
+                if (lines.length) next.workspace.statements = lines
+                else delete next.workspace.statements
+              })
+            }
+          />
+        </Field>
+      ) : null}
+
       <div className="grid gap-3 sm:grid-cols-2">
         <CheckboxList
           legend="Critérios desta etapa"

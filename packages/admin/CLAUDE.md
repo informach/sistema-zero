@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
+
+Etapa "Reflete" no `variant-editor.tsx`: campo "Frases para a criança escolher" (`LinesField`, uma
+por linha, até 6). Esvaziar tira a chave `statements` (nunca lista vazia, que o core recusa). Teste:
+`tests/activity-reflection-statements-editor.test.tsx`.
+
 ## Bibliotecas: Estúdio desta variante (Jogo de Treino, 05/12/2026)
 
 `VariantStudioFields` (`app/admin/bibliotecas/variant-studio-fields.tsx`), no editor da variante

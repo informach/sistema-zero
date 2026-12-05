@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Player: etapas da criança, faixa do Zappy e Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`activity-player.tsx`, pelo canvas do Jogo de Treino, sem copy nova de promessa:
+- **Alto**: `ACTIVITY_FORMAT_LABELS[format]` e `activityLevelsLabel(levels)` (sem ficha, só o formato).
+- **Etapas**: as cinco `stage` do progresso viram quatro (`PHASE_OF`: explorar e construir são
+  "Construir"; depois Conferir, Jogar, Fechar). Só aparecem as que têm passo; o botão leva ao primeiro
+  passo pendente da etapa. Etapa com um passo só leva o título no nome ("2. Jogar: Jogar o que
+  criou"); com mais de um, a lista "Passos de <etapa>" aparece embaixo.
+- **Faixa do Zappy** (`data-activity-guidance`): o primeiro item de `view.missing` da etapa, com a
+  MESMA frase do "Ainda falta" (`missingText`), ou "Esta etapa já está feita."; "Ouvir" é o
+  `ZappyOuvirButton` (some sem voz). Só com a tentativa aberta.
+- **Contar**: com `workspace.statements`, cartões `aria-pressed` e "Ou conte com as suas palavras";
+  o relato junta as escolhidas NA ORDEM DA AUTORIA e o texto, uma por linha. O texto livre cai para
+  `REFLECTION_TEXT_WITH_STATEMENTS_MAX` para tudo caber no `PARTICIPATION_STATEMENT_MAX`.
+
 ## Partida contada pelo jogo (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `ActivityStudioPlayStage` ouve `sz:round-played` (a prévia manda por `window.__szReportRound`)
