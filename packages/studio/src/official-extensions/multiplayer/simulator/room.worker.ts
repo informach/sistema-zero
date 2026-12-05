@@ -203,7 +203,9 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
 
 self.onmessage = (event: MessageEvent<RoomRequest>) => {
   const request = event.data
+  const receivedAt = performance.now()
   queue = queue.then(async () => {
+    const processingAt = performance.now()
     let response: RoomResponse
     try {
       const value = await handle(request)
@@ -222,5 +224,6 @@ self.onmessage = (event: MessageEvent<RoomRequest>) => {
     const packets = drainConfirmations()
     if (packets.length) response.confirmations = packets
     self.postMessage(response)
+    if(request.method === 'step')console.log('[room-compute]',JSON.stringify({id:request.id,queued:processingAt-receivedAt,worked:performance.now()-processingAt}))
   })
 }
