@@ -1275,3 +1275,16 @@ passaram isoladamente nos prazos originais. O relatório da conferência disting
 limites de máquina das recusas de contrato efetivamente reproduzidas e corrigidas.
 O helper e os wrappers passaram na checagem TypeScript estrita focal (exit 0), e o Biome
 dos nove arquivos passou. A composição final de dez arquivos foi repetida: 39/150 verdes.
+
+## FAM-90 — o Mural da família não permite alcançar o 49º jogo
+
+**Confirmado, em correção.** No código publicado 5c68fae3a, o serviço pede 96 linhas,
+deduplica e devolve no máximo 48; contrato, cliente e aba não têm continuação. Com 49 jogos
+distintos qualificados, o mais antigo não aparece, e recarregar repete a mesma página.
+Muitas republicações ainda podem ocupar a margem e esconder outros jogos distintos.
+
+A correção reservada cobre a mesma aba de ponta a ponta, mantendo o limite por página,
+com deduplicação antes da paginação e identidade/autoridade atuais em cada leitura. Não
+basta ampliar o teto. A revisão não recebe aceite final enquanto esse delta e seus gates
+não estiverem integrados e qualificados. A constatação é por código; as novas provas ainda
+serão executadas, sem alegar reprodução PostgreSQL já realizada.

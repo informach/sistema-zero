@@ -2923,3 +2923,23 @@ bateria e os três focais passaram depois sem relaxamento. Helper/wrappers com T
 Biome dos nove arquivos aprovado; composição final de dez arquivos 39/150 aprovada novamente.
 Próximo passo: publicar o isolamento e obter o CI completo, seguido do deploy e leitura real
 dos serviços. Esses resultados locais não autorizam abrir venda nem qualificam a implantação.
+
+## 05/12 — reserva FAM-90: continuação do Mural da família
+
+A revisão confirmou que a própria aba Da minha família termina em 48 jogos, sem página
+seguinte. Não é uma amostra da home: com 49 jogos distintos e visíveis, o último não pode ser
+alcançado pela lista. A margem de 96 linhas antes da deduplicação também não garante jogos
+distintos quando há muitas republicações. Os objetos e suas URLs públicas não foram perdidos.
+
+A coordenação assumiu a correção, implementada em frente interna isolada na worktree
+`D:/sz-fam90-family-showcase-20261205`, branch `fix/fam90-family-showcase-pagination-20261205`,
+base 5c68fae3a. Reserva: contrato family-showcase do Core, serviço/reader/port/fake/rota do Hub,
+client e BFF específicos do member-shell e página/componente/rota do Mural no Família, com testes.
+Sem schema, migration, preço, variável ou produção. Não sobrepor esses arquivos nesta janela.
+
+O tamanho de página permanece limitado; a continuação usa keyset UTC6 e sentinela, com a
+deduplicação por jogo antes do cursor. Toda página confere novamente a sessão regular própria
+e o roster atual, sem estender a autoridade original. A interface deve descartar respostas
+após troca de viewer/SID ou desmontagem e conservar retry/continuação sem transformar falha
+em lista vazia. A coordenação fará a revisão independente, os ajustes e a integração do delta.
+A base 5c68fae3a continua no CI; não há aceite final da revisão ou da proposta por esses gates.
