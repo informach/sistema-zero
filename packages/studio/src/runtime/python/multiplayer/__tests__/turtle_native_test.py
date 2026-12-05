@@ -251,6 +251,21 @@ class NativeTurtleTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             limited.claim(another)
 
+    def test_costume_change_retires_visual_capture_but_keeps_the_same_claimed_actor_pose(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        self.native.claim(reference)
+        pen.shape('blank')
+        with self.assertRaises(ValueError):
+            self.native.describe(reference)
+        self.native.apply_pose(reference, 80, 90, 0, 1)
+        self.assertEqual(tuple(pen.position()), (80, 90))
+        with self.assertRaisesRegex(RuntimeError, 'ação do Multiplayer'):
+            pen.forward(10)
+        self.native.release(reference)
+        pen.forward(10)
+        self.assertEqual(tuple(pen.position()), (90, 90))
+
     def test_invalid_pose_is_atomic_and_has_no_transport_side_effect(self):
         pen = self.turtle.Turtle()
         reference = self.native.capture(pen)
