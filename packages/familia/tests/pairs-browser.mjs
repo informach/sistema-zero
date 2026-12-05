@@ -64,6 +64,7 @@ await runFamiliaComponentBrowser(
                       title: 'Regra que muda o jogo',
                       publishedAt: '2027-02-01T13:00:00.000Z',
                       variants: [{ id: id.variant, title: 'Construção em casa' }],
+                      levels: null,
                     },
                   ],
                   hasMore: false,
