@@ -379,6 +379,10 @@ o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontr
 Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
 recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
 Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
+Revisão da E6 (Escola): a página do Pensa usa `aiChatAllowed` (pais E escola). Com a escola
+desligando, `KidsPensaAiOff schoolReason` mostra "Combinado da escola" e a frase de
+`SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro. Testes: `tests/kids-pensa-ai-off.test.tsx` e
+`tests/fixtures/pensa-page-support.tsx`.
 
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 

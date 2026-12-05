@@ -1658,4 +1658,54 @@ telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC
   - O pedido das vagas manda até 200 vagas e 200 solturas por chamada; a escola com mais vai em
     várias chamadas.
   - O `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
-
+- **Revisão** (05/12/2026, por cima da E6c):
+  - a regra do Zappy só lê como "sem regra" o 404 com o código do Core `SCHOOL_PROFILE_NOT_IN_CLASS`
+    (o perfil sem matrícula ativa na escola, que o serviço das escolas agora responde). Qualquer
+    outro 404, como o da borda sem as rotas do serviço das escolas, é regra indisponível: o Zappy
+    fica desligado;
+  - a Jornada do professor só existe com um contrato ativo ou em aviso. O aceite sem contrato em
+    vigor não abre. O contrato que entra em vigor abre a equipe de agora (os convites aceitos), e o
+    que acaba sem outro em vigor fecha a equipe inteira numa revisão nova (sem revogar, então reabre
+    com um contrato novo). No Members, `applyStaff` não abre sem contrato em vigor (o pedido de abrir
+    fecha), e a leitura do acesso confere o contrato em vigor agora;
+  - "Feita antes" com a aula refeita: a conclusão continua única, e a passada nova fica em
+    `lesson_completions.last_completed_at` (migration gerada `0262_e6_revisao_ultima_conclusao`,
+    coluna nula). Casa, certificado e tablet usam o mesmo gravador (`recordLessonCompletion`). Só a
+    primeira conclusão devolve verdadeiro, então XP, conquistas e certificado não se repetem, e
+    `completed_at` não muda. Sem a família deixar, a conclusão de antes conta só com uma passada
+    depois de receber, e a escola vê a data dessa passada;
+  - o Pensa do Kids usa `aiChatAllowed` (pais e escola). Com a escola desligando, o recado é
+    "Combinado da escola" com a frase de `SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro, com o
+    recado de sempre. Nenhuma outra porta de IA do Kids, do Família ou do member-shell lia só a
+    chave dos pais;
+  - a retirada da equipe fecha a licença antes de sincronizar com o Auth, lendo os convites direto
+    no repositório. A repetição de uma retirada já gravada fecha de novo (no Members, repetir não
+    muda nada);
+  - antes da conversão da J5, a licença do professor abre só o curso com cópia provada, com a trava
+    e o currículo da cópia (a régua do adulto). Depois da conversão, o canônico;
+  - o `assignedSince` fica no máximo no corte (`until`). O `created_at` vem do relógio do banco, e um
+    instante depois do corte fazia o Members recusar o pedido inteiro;
+  - a regra do Zappy em casa vale só com a vaga na vigência: `seatInstitutions` lê a concessão da
+    revisão de agora, ativa, entre o começo e o fim do contrato;
+  - a fonte do professor normaliza os ids em minúsculas (`schoolStaffSource`): a leitura com o id em
+    maiúsculas acha a mesma fonte da escrita;
+  - o consumo de IA recusado pela escola responde `scope: 'school'` com a frase (`aiChatBlock`). O
+    member-shell devolve o escopo e a frase, e `aiQuotaMessage('school', frase)` diz que foi a
+    escola;
+  - limites da revisão: em casa, a aula já concluída não confere de novo os requisitos (a regra de
+    antes), então a passada nova é a própria conclusão. As conclusões de antes da 0262 não têm a
+    passada guardada até a próxima. O contrato que começa no futuro já abre a licença no aceite, e a
+    leitura só deixa entrar quando ele começa. Cada mudança de contrato manda a equipe inteira de
+    novo (uma chamada por pessoa);
+  - provas locais (um arquivo por vez, cada banco novo): Members `tests/db/school-access` (14),
+    `tests/unit/school-e6` (17), `tests/integration/lesson-evidence` (16),
+    `tests/integration/parent-controls` (14), `parent-controls.service` (8),
+    `studio-ai-usage-parent-controls` (3), `lesson-evidence-build` (12),
+    `shared-journey-adult-access` (5), `migrations-journal` (3) e `ai-usage` (12); core
+    `institution-school-licenses` (8); institutions `institution-school-activities.service` (19),
+    `activities-routes` (3), `institution-people.service` (30), `school-license-sync.service` (8) e
+    o caso do convite aceito de `tests/db/isolation`; member-shell `parent-ai-chat-gates` (5),
+    `ai-quota` (4) e `ai-credits` (5); Kids `kids-pensa-ai-off` (2), `pensa-page-support` (4 no
+    processo próprio), `copy-sem-ia` (3), `copy-sem-travessao` (3) e `copy-vocabulario` (7); Biome
+    nos arquivos mexidos. Cada teste novo falhou antes da correção. O `typecheck` e as suítes
+    inteiras ficam com o CI.

@@ -7,7 +7,8 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).
   do contrato (beneficiária a escola, capacidade = vagas, Jornada Kids); a Biblioteca Escolar é a
   fonte irmã `stableAccessId('school-library', contrato)`; a Jornada do professor é
   `institution_link` com `stableAccessId('school-staff', escola, pessoa)` (capacidade 1, Jornada
-  adulta, nunca em `profile_allocations`). Montagem pura em `domain/school-access/school-license.ts`;
+  adulta, nunca em `profile_allocations`; os dois ids entram normalizados em minúsculas). Montagem
+  pura em `domain/school-access/school-license.ts`;
   gravação em `school-access.repository.ts` (estado desejado sob `lockSource`, revisões por
   `applyAccessSourceInTransaction`). ⚠️ Fonte revogada não volta: a biblioteca tirada e o professor
   que sai NÃO revogam (revisão nova); só o contrato encerrado revoga.
@@ -17,15 +18,24 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).
   `GET|PUT /members/admin/lessons/:id/curriculum-refs` (BNCC).
 - **Professor:** `CheckAccessService` aceita a licença só com `session.app === 'escola'`, vínculo de
   equipe e `schoolStaffInstitutionIds` (de `resolveCourseSession`). Entitlement virtual
-  `virtualSchoolStaff` (não persiste).
+  `virtualSchoolStaff` (não persiste). Revisão: antes da conversão (J5) a licença só abre o curso com
+  cópia provada (`via`, a trava e o currículo da cópia), como o adulto; depois, o canônico. A licença
+  só existe com o contrato da escola em vigor: `applyStaff` não abre sem ele (o pedido de abrir
+  fecha) e `staffJourneyLicensed` confere o contrato em vigor agora (`schoolsWithContractInForce`).
 - **Zappy da escola:** `SchoolZappyService` (vaga → `POST /institutions/internal/class-sessions/status`
-  pela borda, HMAC `members`, 15 s em memória; falha = desligado). Entra em
+  pela borda, HMAC `members`, 15 s em memória; falha = desligado). Só o 404 com o código do Core
+  `SCHOOL_PROFILE_NOT_IN_CLASS` é "sem regra"; qualquer outro 404 é indisponível. A vaga conta só
+  com a concessão da revisão de agora dentro da vigência (`seatInstitutions(perfil, agora)`). Entra em
   `ParentControlsService.aiChatRefusal` (Zappy, Pensa, IA do Estúdio: a frase diz quem desligou) e em
-  `schoolControls` da gamificação. Rota nova que libera IA para criança usa `aiChatRefusal`.
+  `schoolControls` da gamificação. Rota nova que libera IA para criança usa `aiChatRefusal` (ou
+  `aiChatBlock`, que diz quem desligou: o consumo responde `scope:'school'` e a frase).
 - **"Feita antes":** `parent_controls.share_journey_completions_with_school` (0261, padrão false);
   `assignedSince` no pedido das evidências corta o que veio antes para quem não compartilha
   (`hideFactsBeforeAssignment`). ⚠️ Campo novo do fio precisa entrar no DTO do Elysia
-  (`LessonEvidenceBody`), senão some em silêncio.
+  (`LessonEvidenceBody`), senão some em silêncio. Revisão (0262): `lesson_completions.last_completed_at`
+  guarda a passada mais nova (`recordLessonCompletion`, o gravador de casa, do certificado e do
+  tablet; só a primeira devolve `true`). Sem a família deixar, a conclusão de antes conta só com
+  uma passada depois de receber, e a escola vê a data dela.
 - Testes: `tests/db/school-access.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo),
   `tests/unit/school-e6.test.ts`, o caso E6 de `tests/integration/lesson-evidence.test.ts`.
 
@@ -1539,7 +1549,8 @@ limite, a plataforma de antes. `ParentControlsService`:
   `kids_journey_earned` (perfil + conta); perfil de outra família = 404. O perfil-padrão das contas
   antigas (id = conta) também tem chaves.
 - `aiChatAllowed(actor)`: equipe e adulto passam; no Kids lê a chave do perfil. Aplicada em
-  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir), na pergunta
+  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir; revisão da E6:
+  `aiChatBlock` responde `scope:'school'` e `message` quando a escola desligou), na pergunta
   nova ao Zappy (`/internal/zappy/questions`, 403), na reserva/despacho de `studio-ai/usage` (403)
   e no `canGenerate` do Pensa Kids. Frase única `AI_CHAT_OFF_MESSAGE`.
 - `GetGamificationService` (Kids, não equipe) devolve `parentControls` junto e NÃO mexe nas

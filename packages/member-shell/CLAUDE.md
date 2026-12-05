@@ -6,7 +6,9 @@ A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChat
 `parentAllowsAiChat` E `schoolAllowsAiChat` (`lib/kids-journey-access.ts`); `isStudioZappyAllowed` e
 `readKidsCapabilities` usam ela. A escola só desliga. Porta nova de IA usa `aiChatAllowed`, nunca só a
 chave dos pais. O tipo `ParentControls` ganhou `shareJourneyCompletionsWithSchool` ("Feita antes",
-desligado por padrão; o PUT dos controles aceita pela régua do core).
+desligado por padrão; o PUT dos controles aceita pela régua do core). Revisão: o consumo de IA
+recusado pela escola chega com `scope:'school'` e `message` (a frase do Members);
+`consumeAiQuota[Strict]` devolve os dois e `aiQuotaMessage('school', message)` diz que foi a escola.
 
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 

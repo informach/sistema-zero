@@ -12,6 +12,12 @@ encerrar, bibliotecas), matrícula (ativar, encerrar, mudar de turma), perfil li
 equipe (aceite e retirada nas escolas). O cliente da borda ganhou `putSchoolContract`,
 `putSchoolSeats` e `putSchoolStaff` (PUT assinados). O resultado da aula da Jornada manda
 `assignedSince` (quando cada aluno recebeu) e mostra "Feita antes" quando a família deixa.
+Revisão da E6: a Jornada do professor só existe com um contrato ativo ou em aviso (`staffChanged` manda
+fechar sem ele; `contractChanged` chama `resyncStaff`, que abre a equipe de agora com um contrato em
+vigor e fecha sem nenhum; a equipe vem de `activeStaff`, os convites aceitos). A retirada fecha a
+licença antes de sincronizar com o Auth e lendo os convites direto (`staffLeft`); a repetição de uma
+retirada já gravada fecha de novo. O `assignedSince` fica no máximo no corte (`until`): o relógio do
+banco à frente do processo fazia o Members recusar o pedido inteiro.
 
 ## O aluno da escola, o bilhete, o tablet e o crachá (04/12/2026, lote E5)
 
@@ -85,7 +91,8 @@ texto, a janela do Zappy e o fio com o Members em `@sistemazero/core/institution
   (`activities*`, `classes/:classId/session`, `sessions/:sessionId*`), a interna
   `POST /institutions/internal/class-sessions/status` (`requireInternalConsumer(headers, 'members')`) e a
   família `GET /institutions/family/children/:profileId/school-messages`. Erro novo: 409
-  `SCHOOL_CONTENT_UNAVAILABLE`. A borda pelo serviço ganhou `resolveSchoolContent` e `schoolAttempts`
+  `SCHOOL_CONTENT_UNAVAILABLE`. Revisão da E6: o perfil sem matrícula ativa na escola responde 404
+  `SCHOOL_PROFILE_NOT_IN_CLASS` (código no Core; o Members só lê esse 404 como "sem regra"). A borda pelo serviço ganhou `resolveSchoolContent` e `schoolAttempts`
   (`InstitutionsGatewayClient`). Env nova: `CLASS_SESSION_MAX_MINUTES` (120, de 15 a 240; não vai ao
   painel).
 - **Revisão do E4:** o mesmo `requestId` ao mesmo tempo relê numa transação nova a que venceu
