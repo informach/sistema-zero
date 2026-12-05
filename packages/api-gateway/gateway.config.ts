@@ -37,6 +37,7 @@ import {
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
+import { schoolLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-lesson-creations-routes'
 import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
@@ -3512,6 +3513,8 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
       maxBodyBytes: 16384,
     },
+    // C1 (Sistema Zero Escola): os rascunhos da aula do tablet pelo transporte privado do BFF.
+    ...schoolLessonCreationsGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],

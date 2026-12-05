@@ -302,6 +302,7 @@ import { createSchoolLearningExecutionRequest } from './interfaces/http/school-l
 import { createServer } from './interfaces/http/server'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
+import { createSchoolLessonCreations } from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
 export interface Application {
@@ -2061,6 +2062,20 @@ export async function createApplication(env: Env): Promise<Application> {
     schoolAccess: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolAccessService({ repository: schoolAccessRepository, clock, logger }),
+    },
+    // C1 (Sistema Zero Escola): os rascunhos da aula da sessão do crachá pelo escritor canônico,
+    // só pelo transporte privado do BFF (HMAC do member-shell), com a admissão antes da reserva.
+    schoolLessonCreations: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: createSchoolLessonCreations({
+        db,
+        clock,
+        school: schoolLearningAuthority,
+        seats: schoolSeats,
+        courses,
+        lessons: learningExecution,
+        sections: learnerSections,
+      }),
     },
     schoolStudent: {
       internalToken: env.INTERNAL_API_TOKEN,
