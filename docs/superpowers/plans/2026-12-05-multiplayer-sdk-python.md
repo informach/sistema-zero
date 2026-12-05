@@ -73,3 +73,5 @@ A fundação do dono do interpretador, a pausa limitada, o despachante ocioso e 
 - [ ] Composição Frame/Worker, instalação e execução real Pyodide.
 
 A validação canônica da fonte `f17af97df` foi iniciada em `47488215995` com o deploy desabilitado pelo próprio guard da branch. Os dois commits posteriores de referências Turtle ainda exigem cobertura na validação canônica final.
+
+- [x] Trava didática de movimento local para referências Turtle com vínculo confirmado: geração oficial, 67 casos CPython diretos e 78 testes Bun em `47490087557`, tipos Core/Estúdio e checks oficiais aprovados. Ver `docs/qa/multiplayer/MP-30-turtle-movimento-20261205.md`. A trava não substitui a adoção real nem a autoridade do servidor; o controlador continua sem instalação.
