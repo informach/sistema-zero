@@ -104,7 +104,12 @@ test('actual authored turtles bind through protected Frame and Worker, enforce o
     route.fulfill({ status: 200, contentType: 'application/wasm', body: kernel }),
   )
   await page.goto(`http://127.0.0.1:${benchPort}`)
-  await expect.poll(async () => (await proof(page)).status).toBe('ready')
+  await expect
+    .poll(async () => {
+      const current = await proof(page)
+      return current.error ?? current.status
+    })
+    .toBe('ready')
   await page.getByRole('button', { name: 'Começar', exact: true }).click()
   await expect
     .poll(
@@ -154,6 +159,7 @@ test('actual authored turtles bind through protected Frame and Worker, enforce o
     .toBeGreaterThan(before['1']![0] + 0.1)
   await page.keyboard.up('ArrowRight')
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
+  await expect.poll(async () => (await proof(page)).status).toBe('confirmed')
   const settled = await proof(page)
   for (const slot of ['2', '3', '4']) expect(settled.turtles[slot]).toEqual(before[slot])
   // Callback runs on the real Python interpreter after a native graphics checkpoint.

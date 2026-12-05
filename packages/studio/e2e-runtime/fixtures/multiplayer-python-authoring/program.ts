@@ -3,7 +3,7 @@ export const PYTHON_AUTHORING_PROGRAM = `import turtle
 import json
 
 tela = turtle.Screen()
-tela.setup(640, 480)
+tela.setup(1280, 480)
 tela.tracer(0)
 herois = {}
 recusou_outro = False
