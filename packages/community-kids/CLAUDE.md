@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Trilhas editoriais em Cursos (proposta Família, Etapa 3, 05/12/2026)
+
+- **Prateleira "Trilhas"** (`components/kids/editorial-tracks.tsx`, server): depois da entrada das
+  Atividades, nas duas versões da página de Cursos. Lê `listPublishedTracksReadonly()` (público
+  `kids`) e casa cada curso da trilha com o catálogo da criança pelo `courseId`
+  (`lib/editorial-tracks.ts`, `kidsTrackShelves`, a mesma régua do Aprender do Família): curso que
+  o catálogo não mostra fica de fora, trilha vazia some, destacadas primeiro. Falha na leitura só
+  esconde a prateleira.
+- **Página da trilha** `/cursos/trilhas/<id>` (não confundir com `/cursos/trilha/<nível>`, o mapa da
+  Jornada): objetivo e aventuras na ordem da autoria com o `CatalogCourseCard`; trilha inexistente
+  ou vazia = 404.
+- Teste: `tests/editorial-tracks.test.ts`.
+
 ## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
 
 O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,

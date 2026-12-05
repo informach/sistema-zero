@@ -8,6 +8,7 @@ export const {
   listCatalog,
   listParentCourses,
   listParentCatalog,
+  listPublishedTracksReadonly,
   getSaleOfferReadonly,
   checkStudioAccessReadonly,
   checkChallengeAccessReadonly,

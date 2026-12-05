@@ -7,6 +7,7 @@ import {
 import { Sparkles } from 'lucide-react'
 import { CatalogCourseCard } from '@/components/kids/catalog-course-card'
 import { KidsCreatorCatalog } from '@/components/kids/creator-curriculum-page'
+import { KidsEditorialTracks } from '@/components/kids/editorial-tracks'
 import { JourneyMap } from '@/components/kids/journey-map'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
@@ -74,6 +75,7 @@ export default async function CatalogPage() {
           mine={mineRes?.status === 200 ? nativeCourses : []}
         />
         <LibrariesEntry />
+        <KidsEditorialTracks courses={courses} />
       </>
     )
   const completionByLevel = tierCompletionByLevel(courses, journey)
@@ -127,6 +129,7 @@ export default async function CatalogPage() {
           </div>
         </KidsBand>
         <LibrariesEntry />
+        <KidsEditorialTracks courses={courses} />
         {/* O mapa é a tela inteira: faixa azul-céu do começo ao fim, como na
             referência, com a fita e os medalhões por cima dela. */}
         <KidsBand tone={aventuras.length > 0 ? 'ceu' : 'lilas'}>
