@@ -50,6 +50,18 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Estado único de salvamento na sala (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 12. Régua no Core (`live/save-state.ts`).
+- O batimento aceita `saveState` = `not-open | saving | saved | pending | offline | conflict`
+  (`isLiveSaveState`; a rota valida os mesmos valores). Pendente, sem conexão e conflito são
+  distintos e nunca contam como salvo. A transmissão não entra no estado.
+- No member-shell, `live-workspace.tsx` guarda o estado explícito e não compara mais o texto do
+  aviso. O relato vem de `liveReportedSaveState`: recuperação por conexão = `offline`, por troca
+  de autoria = `conflict`. A sala reenvia o rascunho do aparelho ao voltar (`visibilitychange`,
+  `online`, `pageshow`), sem depender de `beforeunload`.
+- O cartão da professora usa `LIVE_SAVE_STATE_TEACHER_LABELS`.
+
 ## Plano de conteúdo por encontro (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 3. Régua no Core (`live/content-plan.ts`). Sem migration: o plano mora no

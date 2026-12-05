@@ -88,3 +88,18 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - member-shell 7;
   - Kids 5;
   - gateway 1 + 64.
+
+## Fase 1, item 7: estado único de salvamento (decisão preservada 12)
+
+- **Estados:** salvando, salvo, pendente, sem conexão e conflito. Ficam no Core e chegam ao cartão
+  da professora sem passar pela transmissão.
+- **Sala:** deixa de deduzir o estado pelo texto do aviso e reenvia o rascunho do aparelho ao
+  voltar do segundo plano ou da falta de conexão.
+- **Banco:** sem migration.
+- **Testes:**
+  - Core 2;
+  - members 15;
+  - member-shell 17;
+  - Kids 14.
+- **Ordem:** os itens 3 a 5 (vaga, compra e ingresso) estão em levantamento do comércio. Por isso
+  este item veio antes.

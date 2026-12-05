@@ -229,7 +229,9 @@ export function liveRoutes(deps: LiveRoutesDeps) {
                 t.Literal('not-open'),
                 t.Literal('saving'),
                 t.Literal('saved'),
+                t.Literal('pending'),
                 t.Literal('offline'),
+                t.Literal('conflict'),
               ]),
               /** The part of the published lesson the child is in. */
               sectionId: t.Optional(t.Union([uuid(), t.Null()])),

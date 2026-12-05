@@ -7,6 +7,7 @@ import type {
   LiveRecordingPolicy,
 } from './recording-policy'
 import type { LiveRecordingPurge } from './recording-purge'
+import type { LiveSaveState } from './save-state'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -176,7 +177,8 @@ export interface LiveParticipation {
 export interface LiveActivityReport {
   /** @deprecated Etapas do roteiro antigo. Use `sectionId`. */
   stepId: string | null
-  saveState: 'not-open' | 'saving' | 'saved' | 'offline'
+  /** O estado único de salvamento (`save-state.ts`), independente da transmissão. */
+  saveState: LiveSaveState
   /** Parte da aula em que a criança está. */
   sectionId?: string | null
   /** Partes que ela já concluiu (o progresso da aula), para os cartões da professora. Até 60. */

@@ -4,6 +4,7 @@ import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import {
   addCalendarDays,
   isLiveDeliveryMode,
+  isLiveSaveState,
   LIVE_RECORDING_TERMS_VERSION,
   type LiveActivityReport,
   type LiveCatalogView,
@@ -1422,7 +1423,7 @@ export class LiveService {
   private activityReport(
     activity: LiveActivityReport,
   ): Omit<LiveActivityReport, 'stepId'> & { stepId: null } {
-    if (!['not-open', 'saving', 'saved', 'offline'].includes(activity.saveState))
+    if (!isLiveSaveState(activity.saveState))
       throw new ValidationError('Estado de salvamento inválido.')
     // The old script steps are gone: a step id is never valid in a course encounter.
     if (activity.stepId) throw new ValidationError('Etapa inválida para este encontro.')

@@ -333,9 +333,25 @@ describe('partes conduzidas pela professora', () => {
       await expect(f.live.heartbeat(bia, f.session.id, biaDevice, activity)).rejects.toBeInstanceOf(
         ValidationError,
       )
+    // Estado único de salvamento: pendente, sem conexão e conflito chegam distintos à professora.
+    for (const saveState of ['pending', 'offline', 'conflict'] as const) {
+      f.setTime(
+        `2026-11-07T17:0${['pending', 'offline', 'conflict'].indexOf(saveState) + 1}:00.000Z`,
+      )
+      await f.live.heartbeat(bia, f.session.id, biaDevice, { stepId: null, saveState })
+      expect(
+        (await f.live.room(ana, f.session.id)).occurrence?.participants[0]?.activity?.saveState,
+      ).toBe(saveState)
+    }
+    await expect(
+      f.live.heartbeat(bia, f.session.id, biaDevice, {
+        stepId: null,
+        saveState: 'enviado' as never,
+      }),
+    ).rejects.toBeInstanceOf(ValidationError)
     // Presence alone (no activity) never reads the lesson.
     const before = f.courses.sectionReads
-    f.setTime('2026-11-07T17:05:00.000Z')
+    f.setTime('2026-11-07T17:05:30.000Z')
     await f.live.heartbeat(bia, f.session.id, biaDevice)
     expect(f.courses.sectionReads).toBe(before)
   })
