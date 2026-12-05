@@ -30,6 +30,9 @@ const expected = (id: string) =>
       : scenario === 'sem-decisao'
         ? id !== 'sem-regador'
         : true
+const uid = process.getuid?.()
+const gid = process.getgid?.()
+assert(typeof uid === 'number' && typeof gid === 'number', 'Linux qualification only')
 const samples = []
 await mkdir(resolve(root, '.cache/runtime-performance'), { recursive: true })
 for (let sample = 0; sample < count; sample++) {
@@ -47,6 +50,8 @@ for (let sample = 0; sample < count; sample++) {
         '--rm',
         '--network',
         'none',
+        '--user',
+        `${uid}:${gid}`,
         '--cpus',
         '4',
         '--mount',
