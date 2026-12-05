@@ -38,6 +38,7 @@ import type { ReviewHistoricalAdmissionService } from '../../application/subscri
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
 import type { ReferralBonusFactsReader } from '../../domain/ports/referral-bonus-facts.port'
+import type { RecurringReviewAuthoritySource } from '../../domain/subscription/current-recurring-review-authority'
 import type { FamilyFundingFactsReader } from '../../domain/subscription-pause/family-funding-facts.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
@@ -81,6 +82,7 @@ export interface HttpDeps {
   recurringAmounts?: RecurringAmountService
   /** Fila da equipe para a mensalidade da família em revisão. */
   recurringAmountReview?: RecurringAmountReviewService
+  recurringReviewAuthority?: RecurringReviewAuthoritySource
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -399,6 +401,7 @@ export function createServer(deps: HttpDeps) {
             requireAdminEnabled: deps.requireAdminEnabled,
             ...(deps.internalToken ? { internalToken: deps.internalToken } : {}),
             review: deps.recurringAmountReview,
+            authority: deps.recurringReviewAuthority,
           })
         : new Elysia(),
     )

@@ -542,7 +542,11 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     )
     const change = changes[index]
     if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
-    if (change.state === input.outcome) return false
+    if (change.state === input.outcome) {
+      if (change.resolvedBy !== input.actorId || change.note !== input.note.trim())
+        throw new RecurringAmountConflictError('Resolução já gravada com outro corpo ou operador.')
+      return false
+    }
     if (change.state !== 'REVIEW')
       throw new RecurringAmountConflictError('Esta mudança não está em revisão.')
     if (
@@ -552,6 +556,14 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       throw new ValidationError('Relógio da resolução anterior à revisão')
     if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
       throw new RecurringAmountConflictError('O valor recorrente mudou por outro caminho.')
+    if (
+      input.outcome === 'TEAM_CONFIRMED'
+        ? change.execution?.outcome !== 'ACKNOWLEDGED'
+        : change.execution?.outcome !== 'NOT_SENT'
+    )
+      throw new RecurringAmountConflictError(
+        'A execução original não tem a prova terminal necessária.',
+      )
     if (input.outcome === 'TEAM_CONFIRMED')
       this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
     const next = [...changes]

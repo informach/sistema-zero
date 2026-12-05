@@ -13,6 +13,10 @@ import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
 import { ConcurrencyConflictError } from '../../src/infrastructure/persistence/drizzle/concurrency.error'
 import { FakePixGateway, InMemorySubscriptionRepository, silentLogger } from '../fakes/in-memory'
+import {
+  memoryReviewRepository,
+  syntheticReviewAuthority,
+} from '../fakes/recurring-review-authority'
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 // A equipe fecha a mudança de mensalidade que o Payments pôs em revisão (proposta Família).
@@ -30,7 +34,7 @@ const errorOf = (promise: Promise<unknown>) =>
   )
 
 /** Uma assinatura com a mudança em REVIEW por chamada incerta (o PUT falhou sem resposta). */
-async function setup() {
+async function setup(proof: 'ACKNOWLEDGED' | 'NOT_SENT' | 'UNKNOWN' = 'NOT_SENT') {
   const subscriptions = new InMemorySubscriptionRepository()
   const gateway = new FakePixGateway()
   gateway.subscriptionPlanIds.set(PROVIDER, 'plan-familia')
@@ -63,18 +67,68 @@ async function setup() {
     silentLogger,
     () => NOW,
   )
-  gateway.failUpdateSubscriptionAmount = true
-  expect((await amounts.request('funnel', subscription.id, join)).state).toBe('review')
-  gateway.failUpdateSubscriptionAmount = false
+  if (proof === 'ACKNOWLEDGED') {
+    const put = gateway.updateSubscriptionAmount.bind(gateway)
+    gateway.updateSubscriptionAmount = async (...args) => {
+      await put(...args)
+      gateway.setSubscriptionCharges(PROVIDER, [
+        { chargeId: 'charge-meio', status: 'PENDING', createdAt: LATER },
+      ])
+    }
+    expect((await amounts.request('funnel', subscription.id, join)).state).toBe('review')
+  } else if (proof === 'UNKNOWN') {
+    gateway.failUpdateSubscriptionAmount = true
+    expect((await amounts.request('funnel', subscription.id, join)).state).toBe('review')
+    gateway.failUpdateSubscriptionAmount = false
+  } else {
+    const get = gateway.getSubscription.bind(gateway)
+    let reads = 0
+    gateway.getSubscription = async (id) => {
+      if (++reads === 2) throw new Error('Preflight unavailable: no PUT sent')
+      return get(id)
+    }
+    expect((await amounts.request('funnel', subscription.id, join)).state).toBe('abandoned')
+    gateway.getSubscription = get
+    const persisted = await subscriptions.findById(subscription.id)
+    if (!persisted) throw new Error('Missing non-send fixture')
+    // Legacy hold fixture preserves the real NOT_SENT receipt; it never invents an ACK.
+    subscriptions.byId.set(
+      subscription.id,
+      SubscriptionAggregate.restore({
+        ...persisted.toSnapshot(),
+        metadata: {
+          ...persisted.toSnapshot().metadata,
+          recurringAmountChanges: persisted.recurringAmountChanges.map((change) => ({
+            ...change,
+            state: 'REVIEW',
+          })),
+        },
+      }),
+    )
+  }
+  gateway.recurringAmounts.set(PROVIDER, 29_700n)
   const query = { listSubscriptionIdsInReview: async () => [subscription.id] }
-  const review = new RecurringAmountReviewService(
-    query,
-    subscriptions,
+  const service = new RecurringAmountReviewService(
+    memoryReviewRepository(subscriptions, () => query.listSubscriptionIdsInReview()),
     gateway,
     silentLogger,
     () => LATER,
   )
-  return { subscriptions, gateway, review, amounts, query, id: subscription.id }
+  // Each invocation captures a fresh nominal, body-bound Auth protocol double.
+  const review = {
+    list: async () =>
+      service.list(await syntheticReviewAuthority(null, 'list', {}, Date.now, ACTOR)),
+    detail: async (id: string) =>
+      service.detail(id, await syntheticReviewAuthority(id, 'detail', {}, Date.now, ACTOR)),
+    resolve: async (actor: string, id: string, body: Parameters<typeof service.resolve>[2]) =>
+      service.resolve(
+        actor,
+        id,
+        body,
+        await syntheticReviewAuthority(id, 'resolve', body, Date.now, actor),
+      ),
+  }
+  return { subscriptions, gateway, review, service, amounts, query, id: subscription.id }
 }
 
 const resolution = (resolution: 'new_amount' | 'previous_amount') => ({
@@ -121,7 +175,7 @@ describe('Fila da equipe: mensalidade em revisão', () => {
     expect(detail.provider?.newCharges.map((charge) => charge.chargeId)).toEqual(['charge-meio'])
     expect(detail).toMatchObject({ canConfirm: false, canRestore: true })
     f.gateway.recurringAmounts.set(PROVIDER, 34_690n)
-    expect(await f.review.detail(f.id)).toMatchObject({ canConfirm: true, canRestore: false })
+    expect(await f.review.detail(f.id)).toMatchObject({ canConfirm: false, canRestore: false })
     f.gateway.recurringAmounts.set(PROVIDER, 50_000n)
     expect(await f.review.detail(f.id)).toMatchObject({ canConfirm: false, canRestore: false })
   })
@@ -142,7 +196,7 @@ describe('Fila da equipe: mensalidade em revisão', () => {
   })
 
   test('confirma o valor novo só quando a Efí já cobra o novo', async () => {
-    const f = await setup()
+    const f = await setup('ACKNOWLEDGED')
     expect(await errorOf(f.review.resolve(ACTOR, f.id, resolution('new_amount')))).toBeInstanceOf(
       RecurringAmountConflictError,
     )
@@ -215,7 +269,7 @@ describe('Fila da equipe: mensalidade em revisão', () => {
   })
 
   test('o valor recorrente mudou por outro caminho depois da leitura: conflito', async () => {
-    const f = await setup()
+    const f = await setup('ACKNOWLEDGED')
     f.gateway.recurringAmounts.set(PROVIDER, 34_690n)
     const get = f.gateway.getSubscription.bind(f.gateway)
     f.gateway.getSubscription = async (id) => {

@@ -1,8 +1,14 @@
-/**
- * Leitura da fila da equipe: assinaturas com uma mudança de valor recorrente em `REVIEW`
- * (proposta Família, extras na mensalidade). Só ids; o serviço carrega cada agregado pelo
- * repositório e confere com o leitor estrito.
- */
-export interface RecurringAmountReviewQuery {
-  listSubscriptionIdsInReview(limit: number): Promise<string[]>
+import type { CurrentRecurringReviewAuthority } from '../subscription/current-recurring-review-authority'
+import type { SubscriptionAggregate } from '../subscription/subscription.aggregate'
+/** Every manual read/write retains the original current-human capability. */
+export interface RecurringAmountReviewRepository {
+  listSubscriptionIdsInReview(
+    limit: number,
+    current: CurrentRecurringReviewAuthority,
+  ): Promise<string[]>
+  findById(
+    id: string,
+    current: CurrentRecurringReviewAuthority,
+  ): Promise<SubscriptionAggregate | null>
+  save(subscription: SubscriptionAggregate, current: CurrentRecurringReviewAuthority): Promise<void>
 }

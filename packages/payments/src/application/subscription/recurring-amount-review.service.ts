@@ -4,9 +4,10 @@ import type {
   RecurringAmountReviewList,
   RecurringAmountTeamResolutionRequest,
 } from '@sistemazero/core/commerce/family-order'
+import { ForbiddenError } from '@sistemazero/core/http'
 import type { PaymentGateway, ProviderSubscription } from '../../domain/ports/payment-gateway.port'
-import type { RecurringAmountReviewQuery } from '../../domain/ports/recurring-amount-review.port'
-import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
+import type { RecurringAmountReviewRepository } from '../../domain/ports/recurring-amount-review.port'
+import type { CurrentRecurringReviewAuthority } from '../../domain/subscription/current-recurring-review-authority'
 import {
   type RecurringAmountChange,
   RecurringAmountConflictError,
@@ -29,30 +30,35 @@ const LIST_LIMIT = 100
  */
 export class RecurringAmountReviewService {
   constructor(
-    private readonly query: RecurringAmountReviewQuery,
-    private readonly subscriptions: SubscriptionRepository,
+    private readonly query: RecurringAmountReviewRepository,
     private readonly gateway: PaymentGateway,
     private readonly logger: Logger,
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async list(): Promise<RecurringAmountReviewList> {
-    const ids = await this.query.listSubscriptionIdsInReview(LIST_LIMIT)
+  async list(current: CurrentRecurringReviewAuthority): Promise<RecurringAmountReviewList> {
+    current.assertFor(null, 'list', {})
+    const ids = await this.query.listSubscriptionIdsInReview(LIST_LIMIT, current)
     const items: RecurringAmountReviewItem[] = []
     for (const id of ids) {
-      const subscription = await this.subscriptions.findById(id)
+      const subscription = await this.query.findById(id, current)
       const change = subscription ? inReview(subscription) : null
       if (subscription && change) items.push(item(subscription, change))
     }
+    current.assertCurrent()
     return { items }
   }
 
-  async detail(subscriptionId: string): Promise<RecurringAmountReviewDetail> {
-    const subscription = await this.load(subscriptionId)
+  async detail(
+    subscriptionId: string,
+    current: CurrentRecurringReviewAuthority,
+  ): Promise<RecurringAmountReviewDetail> {
+    current.assertFor(subscriptionId, 'detail', {})
+    const subscription = await this.load(subscriptionId, current)
     const change = inReview(subscription)
     if (!change)
       throw new RecurringAmountConflictError('Esta assinatura não tem mudança em revisão.')
-    const source = await this.read(subscription)
+    const source = await this.read(subscription, current)
     return detail(subscription, change, source)
   }
 
@@ -60,16 +66,34 @@ export class RecurringAmountReviewService {
     actorId: string,
     subscriptionId: string,
     input: RecurringAmountTeamResolutionRequest,
+    current: CurrentRecurringReviewAuthority,
   ): Promise<RecurringAmountReviewDetail> {
+    current.assertFor(subscriptionId, 'resolve', input)
+    if (current.actorId !== actorId) throw new ForbiddenError('Operador de outra revisão.')
     const outcome = input.resolution === 'new_amount' ? 'TEAM_CONFIRMED' : 'TEAM_RESTORED'
-    const before = await this.load(subscriptionId)
+    const before = await this.load(subscriptionId, current)
     const known = find(before, input.consumerId, input.key)
     if (!known) throw new RecurringAmountConflictError('Mudança de valor desconhecida.')
     // Repetir a mesma resolução devolve o estado, sem ler a Efí de novo.
-    if (known.state === outcome) return detail(before, known, null)
+    if (known.state === outcome) {
+      if (known.resolvedBy !== actorId || known.note !== input.note.trim())
+        throw new RecurringAmountConflictError(
+          'Esta resolução já foi gravada com outro corpo ou operador.',
+        )
+      current.assertCurrent()
+      return detail(before, known, null)
+    }
     if (known.state !== 'REVIEW')
       throw new RecurringAmountConflictError('Esta mudança não está em revisão.')
-    const source = await this.read(before)
+    if (
+      outcome === 'TEAM_CONFIRMED'
+        ? known.execution?.outcome !== 'ACKNOWLEDGED'
+        : known.execution?.outcome !== 'NOT_SENT'
+    )
+      throw new RecurringAmountConflictError(
+        'A execução original ainda não tem prova terminal para esta resolução.',
+      )
+    const source = await this.read(before, current)
     if (!source)
       throw new RecurringAmountUnavailableError(
         'Não foi possível consultar a assinatura na Efí agora. Tente de novo.',
@@ -82,7 +106,18 @@ export class RecurringAmountReviewService {
           : 'A Efí não cobra o valor anterior desta mudança; confira a assinatura na Efí.',
       )
     // Releitura depois da chamada externa: a resolução vale sobre o agregado atual.
-    const fresh = await this.load(subscriptionId)
+    const fresh = await this.load(subscriptionId, current)
+    const freshChange = find(fresh, input.consumerId, input.key)
+    if (
+      !freshChange ||
+      fresh.providerSubscriptionId !== before.providerSubscriptionId ||
+      freshChange.execution?.id !== known.execution?.id
+    )
+      throw new RecurringAmountConflictError('A execução original mudou durante a conferência.')
+    const latest = permitted(fresh, freshChange, source)
+    if (outcome === 'TEAM_CONFIRMED' ? !latest.canConfirm : !latest.canRestore)
+      throw new RecurringAmountConflictError('A assinatura mudou durante a conferência.')
+    current.assertFor(subscriptionId, 'resolve', input)
     const changed = fresh.resolveRecurringAmountByTeam(
       { key: input.key, consumerId: input.consumerId, outcome, actorId, note: input.note },
       this.clock(),
@@ -91,7 +126,7 @@ export class RecurringAmountReviewService {
       if (fresh.providerSubscriptionId !== before.providerSubscriptionId)
         throw new RecurringAmountConflictError('O vínculo da assinatura na Efí mudou. Recarregue.')
       try {
-        await this.subscriptions.save(fresh)
+        await this.query.save(fresh, current)
       } catch (error) {
         if (!(error instanceof ConcurrencyConflictError)) throw error
         throw new RecurringAmountConflictError('A assinatura mudou ao mesmo tempo. Recarregue.')
@@ -103,17 +138,24 @@ export class RecurringAmountReviewService {
         actorId,
       })
     }
+    current.assertCurrent()
     const after = find(fresh, input.consumerId, input.key) ?? known
     return detail(fresh, after, source)
   }
 
-  private async read(subscription: SubscriptionAggregate): Promise<ProviderSubscription | null> {
+  private async read(
+    subscription: SubscriptionAggregate,
+    current: CurrentRecurringReviewAuthority,
+  ): Promise<ProviderSubscription | null> {
     const providerId = subscription.providerSubscriptionId
     if (!providerId) return null
     try {
+      current.assertCurrent()
       const source = await this.gateway.getSubscription(providerId)
+      current.assertCurrent()
       return source.providerSubscriptionId === providerId ? source : null
     } catch {
+      current.assertCurrent()
       this.logger.warn('subscription.recurring_amount.review_read_failed', {
         subscriptionId: subscription.id,
       })
@@ -121,8 +163,11 @@ export class RecurringAmountReviewService {
     }
   }
 
-  private async load(id: string): Promise<SubscriptionAggregate> {
-    const subscription = await this.subscriptions.findById(id)
+  private async load(
+    id: string,
+    current: CurrentRecurringReviewAuthority,
+  ): Promise<SubscriptionAggregate> {
+    const subscription = await this.query.findById(id, current)
     if (!subscription) throw new SubscriptionNotFoundError(id)
     return subscription
   }
@@ -151,8 +196,16 @@ function permitted(
   const open = change.state === 'REVIEW'
   const expectsPrevious = subscription.amount.amountInCents === BigInt(change.fromCents)
   return {
-    canConfirm: open && expectsPrevious && observed === BigInt(change.toCents),
-    canRestore: open && expectsPrevious && observed === BigInt(change.fromCents),
+    canConfirm:
+      open &&
+      expectsPrevious &&
+      change.execution?.outcome === 'ACKNOWLEDGED' &&
+      observed === BigInt(change.toCents),
+    canRestore:
+      open &&
+      expectsPrevious &&
+      change.execution?.outcome === 'NOT_SENT' &&
+      observed === BigInt(change.fromCents),
   }
 }
 
