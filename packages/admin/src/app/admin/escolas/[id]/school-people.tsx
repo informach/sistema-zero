@@ -42,7 +42,7 @@ interface ExistingInvite {
  * a coordenação e os professores, que a gestão convida pelo app Escola), cada um com a situação em
  * texto: convite enviado, vencido, ativa (aceito), retirada ou convite cancelado.
  */
-export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
+export function SchoolPeople({ schoolId, detail, canWrite, onChanged }: SchoolTabProps) {
   const name = detail.institution.name
   const maxTeachers = currentContract(detail.school.contracts)?.maxTeachers ?? SCHOOL_MAX_TEACHERS
   const [people, setPeople] = useState<InstitutionPersonView[] | null>(null)
@@ -75,6 +75,7 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
 
   async function invite(event: React.FormEvent) {
     event.preventDefault()
+    if (!canWrite) return
     setInviteError(null)
     const target = normalizeInvitationEmail(email)
     if (!target) {
@@ -96,6 +97,8 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
         )
       setEmail('')
       void load()
+      // O convite muda as contagens da página (os convites em aberto no topo e no Contrato).
+      void onChanged()
     } catch (err) {
       const error = err as ApiError
       // Convite em aberto para o mesmo e-mail: a saída é reenviar aquele. A lista é lida de novo
@@ -144,6 +147,8 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
           : `Convite de ${person.email} cancelado.`,
       )
       void load()
+      // Cancelar ou retirar muda os professores e os convites contados no topo e no Contrato.
+      void onChanged()
     } catch (error) {
       toast.error(
         schoolErrorMessage(
@@ -213,11 +218,9 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
                     <th scope="col" className="pb-2 font-medium">
                       Situação
                     </th>
-                    {canWrite ? (
-                      <th scope="col" className="pb-2 font-medium">
-                        <span className="sr-only">Ações</span>
-                      </th>
-                    ) : null}
+                    <th scope="col" className="pb-2 font-medium">
+                      <span className="sr-only">Ações</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -235,24 +238,22 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
                           {personStateText(person)}
                         </Badge>
                       </td>
-                      {canWrite ? (
-                        <td className="py-2">
-                          <div className="flex flex-wrap justify-end gap-1.5">
-                            {personActions(person.status).map((action) => (
-                              <Button
-                                key={action}
-                                size="sm"
-                                variant={action === 'resend' ? 'outline' : 'destructive'}
-                                disabled={busy === person.invitationId}
-                                aria-label={`${PERSON_ACTION_LABELS[action]}: ${person.email}`}
-                                onClick={() => act(action, person)}
-                              >
-                                {PERSON_ACTION_LABELS[action]}
-                              </Button>
-                            ))}
-                          </div>
-                        </td>
-                      ) : null}
+                      <td className="py-2">
+                        <div className="flex flex-wrap justify-end gap-1.5">
+                          {personActions(person.status).map((action) => (
+                            <Button
+                              key={action}
+                              size="sm"
+                              variant={action === 'resend' ? 'outline' : 'destructive'}
+                              disabled={!canWrite || busy === person.invitationId}
+                              aria-label={`${PERSON_ACTION_LABELS[action]}: ${person.email}`}
+                              onClick={() => act(action, person)}
+                            >
+                              {PERSON_ACTION_LABELS[action]}
+                            </Button>
+                          ))}
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -260,13 +261,13 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
             </div>
           )}
 
-          {canWrite ? (
-            <form
-              noValidate
-              onSubmit={invite}
-              aria-label="Convidar a gestão"
-              className="space-y-3 border-t pt-4"
-            >
+          <form
+            noValidate
+            onSubmit={invite}
+            aria-label="Convidar a gestão"
+            className="border-t pt-4"
+          >
+            <fieldset disabled={!canWrite} className="min-w-0 space-y-3">
               <h4 className="font-medium text-sm">Convidar a gestão</h4>
               <div className="flex flex-wrap items-start gap-2">
                 <Field
@@ -286,7 +287,7 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
                 </Field>
                 <Button
                   type="submit"
-                  disabled={inviting}
+                  disabled={inviting || !canWrite}
                   aria-busy={inviting || undefined}
                   className="mt-5"
                 >
@@ -316,8 +317,8 @@ export function SchoolPeople({ schoolId, detail, canWrite }: SchoolTabProps) {
                   ) : null}
                 </div>
               ) : null}
-            </form>
-          ) : null}
+            </fieldset>
+          </form>
         </CardContent>
       </Card>
       {confirmDialog}

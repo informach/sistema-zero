@@ -3,13 +3,16 @@
 ## Escolas (Sistema Zero Escola, lote G, 05/12/2026)
 
 `/admin/escolas` (Pessoas, ícone `School`, `roles: TEAM_ROLES` do core): a equipe lê, Admin muda
-(a borda confere com `TEAM_ADMIN_ROLES`). Lista com o resumo de cada escola (o BFF lê a lista
-`kind=escola` e o bloco `/school` de cada escola da página, 20 por página, quatro de cada vez; o
-bloco que falha vira `summary: null`, "Não carregou"). Página da escola em
+(a borda confere com `TEAM_ADMIN_ROLES`). Lista com o resumo de cada escola: o serviço manda o
+resumo (`school`) na própria lista `kind=escola` e o BFF corta a página de 20, com UM pedido à borda
+por página (nunca ler o bloco `/school` de cada escola: esgota o teto de leituras da equipe); sem
+resumo, `summary: null`, "Não carregou". Página da escola em
 `app/admin/escolas/[id]/` com as abas Contrato, Bibliotecas, Cobranças, Implantação, Gestão e
 Encerramento (`?aba=`). O preço do mês sai de `schoolMonthlyPrice` (`@sistemazero/core/school-pricing`)
 com as faixas do contrato; o valor da cobrança é sempre do serviço. A nota fiscal sobe pelo
 `FileUploader` (presign privado) e o serviço guarda a chave sem `r2priv:` (`invoiceKeyFromReference`).
+Só PDF: a tela confere o tipo, e o BFF e o serviço a chave (`schoolInvoiceKeyRefusal` do core).
+Quem só lê vê os botões e os formulários das abas apagados (nunca sumidos), com `ReadOnlyNotice`.
 O convite é sempre da gestão (o BFF força `role: 'gestao'`). BFF `src/server/schools.ts` + 18 rotas
 em `src/app/api/admin/schools/**` (corpos remontados por campo, id torto = 404 sem gateway). Réguas
 puras em `src/lib/schools.ts`. Testes: `tests/schools-bff.test.ts`, `tests/schools-ui.test.tsx` e

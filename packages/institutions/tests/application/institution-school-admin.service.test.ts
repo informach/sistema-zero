@@ -37,8 +37,9 @@ async function montar() {
   const store = new InMemoryInvitationStore(staff)
   const world = new InMemorySchoolWorld(staff, store)
   const clock = { now: new Date('2026-12-04T15:00:00Z') }
+  const repo = world.staffRepository()
   const service = new InstitutionSchoolAdminService({
-    repo: world.staffRepository(),
+    repo,
     logger: silentLogger,
     clock: () => clock.now,
   })
@@ -57,7 +58,7 @@ async function montar() {
   const escola = await criar('escola', 'Escola Ipê Amarelo', 'escola-ipe-amarelo')
   const outra = await criar('escola', 'Colégio Jacarandá', 'colegio-jacaranda')
   const clinica = await criar('clinica', 'Clínica Antiga', 'clinica-antiga')
-  return { staff, store, world, clock, service, escola, outra, clinica }
+  return { staff, store, world, clock, repo, service, escola, outra, clinica }
 }
 
 /** Uma turma gravada direto no banco de mentira (o espaço da escola cria pelo outro serviço). */
@@ -598,6 +599,19 @@ describe('as cobranças da escola', () => {
           service.updateCharge(escola, marco.id, { invoiceStorageKey: key }, ACTOR),
         ),
       ).toBeInstanceOf(SchoolInvalidError)
+    // G (revisão): a nota é um PDF. Outra extensão é recusada com a frase, e a chave gravada fica.
+    for (const key of ['escolas/ipe/notas/2027-03.png', 'escolas/ipe/notas/2027-03.bin']) {
+      const recusa = await falha(() =>
+        service.updateCharge(escola, marco.id, { invoiceStorageKey: key }, ACTOR),
+      )
+      expect([recusa instanceof SchoolInvalidError, (recusa as Error).message]).toEqual([
+        true,
+        'A nota fiscal precisa ser um arquivo PDF.',
+      ])
+    }
+    expect((await service.view(escola)).charges[0]?.invoiceStorageKey).toBe(
+      'escolas/ipe/notas/2027-03.pdf',
+    )
     // A cobrança de A não é alcançada pela outra escola.
     expect(await falha(() => service.markPaid(outra, marco.id, {}, ACTOR))).toBeInstanceOf(
       SchoolNotFoundError,
@@ -837,6 +851,86 @@ describe('a implantação da escola', () => {
       teachers: { active: 1, invited: 0 },
       classes: [],
     })
+  })
+
+  test('G (revisão): o resumo da lista para várias escolas numa leitura só, com o contrato que a página mostra', async () => {
+    const { staff, service, world, clock, repo, escola, outra } = await montar()
+    const vazia = (
+      await staff.createInstitution({
+        kind: 'escola',
+        name: 'Escola Sem Nada',
+        slug: 'escola-sem-nada',
+        contractModes: ['grade'],
+        document: null,
+        createdBy: ACTOR.id,
+      })
+    )?.id
+    if (!vazia) throw new Error('seed')
+    // A escola: o contrato em vigor, um rascunho mais novo, uma cobrança vencida, uma em aberto,
+    // uma paga e uma cancelada, e 12 matrículas ativas.
+    const contrato = await service.createContract(escola, CONTRATO, ACTOR)
+    await service.activate(escola, contrato.id, ACTOR)
+    await service.createContract(escola, { ...CONTRATO, seats: 120 }, ACTOR)
+    const marco = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2027-03' },
+      ACTOR,
+    )
+    await service.createCharge(escola, contrato.id, { kind: 'mensal', month: '2027-04' }, ACTOR)
+    const maio = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2027-05' },
+      ACTOR,
+    )
+    await service.markPaid(escola, maio.id, {}, ACTOR)
+    const junho = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2027-06' },
+      ACTOR,
+    )
+    await service.cancelCharge(escola, junho.id, ACTOR)
+    world.seatsUsed.set(escola, 12)
+    // A outra: só um rascunho (sem vagas contratadas ainda).
+    await service.createContract(outra, { ...CONTRATO, seats: 30 }, ACTOR)
+    clock.now = new Date('2027-03-15T15:00:00Z')
+    const antes = repo.summaryReads
+    const resumo = await service.summaries([escola, outra, vazia])
+    expect(repo.summaryReads - antes).toBe(1)
+    expect([...resumo.keys()]).toEqual([escola, outra, vazia])
+    expect(resumo.get(escola)).toEqual({
+      contractStatus: 'ativo',
+      seats: 88,
+      seatsUsed: 12,
+      openCharges: 2,
+      openChargesCents: 2 * marco.amountCents,
+      overdueCharges: 1,
+    })
+    expect(resumo.get(outra)).toEqual({
+      contractStatus: 'rascunho',
+      seats: null,
+      seatsUsed: 0,
+      openCharges: 0,
+      openChargesCents: 0,
+      overdueCharges: 0,
+    })
+    expect(resumo.get(vazia)).toEqual({
+      contractStatus: null,
+      seats: null,
+      seatsUsed: 0,
+      openCharges: 0,
+      openChargesCents: 0,
+      overdueCharges: 0,
+    })
+    // Encerrado o em vigor, o rascunho mais novo é o que a página mostra (e não há vagas contratadas).
+    await service.end(escola, contrato.id, ACTOR)
+    expect((await service.summaries([escola])).get(escola)).toMatchObject({
+      contractStatus: 'rascunho',
+      seats: null,
+    })
+    expect((await service.summaries([])).size).toBe(0)
   })
 
   test('G: as turmas da própria escola, do ano mais novo para o mais antigo e por nome, com os alunos', async () => {

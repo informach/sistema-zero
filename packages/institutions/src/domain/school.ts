@@ -220,6 +220,25 @@ export interface SchoolTeacherCounts {
   invited: number
 }
 
+/**
+ * G (revisão): os números de uma escola para a lista da equipe no Admin, lidos de uma vez para
+ * várias escolas. O serviço decide o que a lista mostra (as vagas só do contrato em vigor).
+ */
+export interface SchoolSummaryRecord {
+  institutionId: string
+  /**
+   * O contrato que a página da escola mostra: o em vigor; sem ele, o rascunho mais novo; sem
+   * rascunho, o mais novo.
+   */
+  contract: { status: SchoolContractStatus; seats: number } | null
+  /** As matrículas ativas nas turmas. */
+  seatsUsed: number
+  openCharges: number
+  openChargesCents: number
+  /** As em aberto com o vencimento antes de `today`. */
+  overdueCharges: number
+}
+
 // ── Entradas ────────────────────────────────────────────────────────────────────────────────
 
 export interface NewSchoolYear {
@@ -367,6 +386,12 @@ export interface SchoolStaffRepository {
    * novo para o mais antigo e por nome. A equipe escolhe nelas as turmas da Biblioteca Escolar.
    */
   classSummaries(institutionId: string): Promise<SchoolAdminClassView[]>
+  /**
+   * G (revisão): os números de cada escola pedida para a lista do Admin, em leituras de conjunto
+   * (uma por tabela, nunca uma por escola). Uma linha por escola pedida, também a que não tem nada;
+   * `today` (`AAAA-MM-DD`) separa as vencidas.
+   */
+  summaries(institutionIds: readonly string[], today: string): Promise<SchoolSummaryRecord[]>
   createContract(input: NewContract): Promise<ContractRecord>
   /**
    * Trava e relê a linha do contrato; se a situação ainda é uma das esperadas, `plan` decide a

@@ -42,6 +42,7 @@ import {
   type SchoolRun,
   type SchoolStaffPerson,
   type SchoolStaffRepository,
+  type SchoolSummaryRecord,
   type SchoolTeacherCounts,
   type SchoolTenantRepository,
   type SchoolTenantTx,
@@ -477,6 +478,54 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
         rows.map((row) => row.id),
       )
       return rows.map((row) => ({ ...row, students: counts.get(row.id) ?? 0 }))
+    })
+  }
+
+  /**
+   * G (revisão): três leituras de conjunto para as escolas pedidas (o contrato que a página mostra,
+   * as matrículas ativas e as cobranças em aberto), nunca uma leitura por escola.
+   */
+  summaries(institutionIds: readonly string[], today: string): Promise<SchoolSummaryRecord[]> {
+    const ids = [...new Set(institutionIds)]
+    if (!ids.length) return Promise.resolve([])
+    return withStaff(this.db, async (tx) => {
+      // O em vigor primeiro; sem ele, o rascunho; sem rascunho, o resto. Dentro de cada grupo, o
+      // mais novo (a mesma ordem da leitura dos contratos da escola).
+      const rank = sql`case when ${inArray(contracts.status, [...SCHOOL_CONTRACT_IN_FORCE_STATUSES])} then 0 when ${contracts.status} = 'rascunho' then 1 else 2 end`
+      const current = await tx
+        .selectDistinctOn([contracts.institutionId], {
+          institutionId: contracts.institutionId,
+          status: contracts.status,
+          seats: contracts.seats,
+        })
+        .from(contracts)
+        .where(inArray(contracts.institutionId, ids))
+        .orderBy(contracts.institutionId, rank, desc(contracts.createdAt), desc(contracts.id))
+      const seats = await students.seatsUsedByInstitutionOf(tx, ids)
+      const open = await tx
+        .select({
+          institutionId: charges.institutionId,
+          count: sql<number>`count(*)::int`,
+          cents: sql<number>`coalesce(sum(${charges.amountCents}), 0)::bigint`.mapWith(Number),
+          overdue: sql<number>`count(*) filter (where ${charges.dueOn} < ${today}::date)::int`,
+        })
+        .from(charges)
+        .where(and(inArray(charges.institutionId, ids), eq(charges.status, 'aberta')))
+        .groupBy(charges.institutionId)
+      const contractOf = new Map(current.map((row) => [row.institutionId, row]))
+      const chargesOf = new Map(open.map((row) => [row.institutionId, row]))
+      return ids.map((institutionId) => {
+        const contract = contractOf.get(institutionId)
+        const charge = chargesOf.get(institutionId)
+        return {
+          institutionId,
+          contract: contract ? { status: contract.status, seats: contract.seats } : null,
+          seatsUsed: seats.get(institutionId) ?? 0,
+          openCharges: Number(charge?.count ?? 0),
+          openChargesCents: Number(charge?.cents ?? 0),
+          overdueCharges: Number(charge?.overdue ?? 0),
+        }
+      })
     })
   }
 

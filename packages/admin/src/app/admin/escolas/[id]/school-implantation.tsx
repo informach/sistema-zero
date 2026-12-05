@@ -39,10 +39,13 @@ function stepStateText(step: SchoolImplantationStepView): string {
 function NewStepForm({
   schoolId,
   contractId,
+  readOnly,
   onSaved,
 }: {
   schoolId: string
   contractId: string
+  /** Só leitura: o formulário aparece apagado (quem cria passos é Admin). */
+  readOnly: boolean
   onSaved: () => void | Promise<void>
 }) {
   const [kind, setKind] = useState<SchoolImplantationStepKind>('passo')
@@ -54,6 +57,7 @@ function NewStepForm({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (readOnly) return
     const normalized = normalizeSchoolStepTitle(title)
     if (!normalized) return setError('O título do passo precisa ter de 2 a 120 caracteres.')
     const scheduledAt = when ? localDateTimeToSaoPaulo(when) : null
@@ -82,65 +86,67 @@ function NewStepForm({
   return (
     <Card>
       <CardContent className="p-5">
-        <form noValidate onSubmit={submit} aria-label="Novo passo" className="space-y-4">
-          <h3 className="font-semibold text-lg">Novo passo ou encontro</h3>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Field label="Tipo" htmlFor="passo-tipo">
-              <Select
-                id="passo-tipo"
-                value={kind}
-                onChange={(e) => {
-                  if (isSchoolImplantationStepKind(e.target.value)) setKind(e.target.value)
-                }}
+        <form noValidate onSubmit={submit} aria-label="Novo passo">
+          <fieldset disabled={readOnly} className="min-w-0 space-y-4">
+            <h3 className="font-semibold text-lg">Novo passo ou encontro</h3>
+            <div className="grid gap-4 md:grid-cols-3">
+              <Field label="Tipo" htmlFor="passo-tipo">
+                <Select
+                  id="passo-tipo"
+                  value={kind}
+                  onChange={(e) => {
+                    if (isSchoolImplantationStepKind(e.target.value)) setKind(e.target.value)
+                  }}
+                >
+                  {SCHOOL_IMPLANTATION_STEP_KINDS.map((k) => (
+                    <option key={k} value={k}>
+                      {SCHOOL_IMPLANTATION_STEP_KIND_LABELS[k]}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="Título" htmlFor="passo-titulo" className="md:col-span-2">
+                <Input
+                  id="passo-titulo"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Formação da equipe"
+                  maxLength={120}
+                />
+              </Field>
+              <Field
+                label="Explicação"
+                htmlFor="passo-detalhe"
+                hint="Opcional. A linha que a gestão lê embaixo do título."
+                className="md:col-span-2"
               >
-                {SCHOOL_IMPLANTATION_STEP_KINDS.map((k) => (
-                  <option key={k} value={k}>
-                    {SCHOOL_IMPLANTATION_STEP_KIND_LABELS[k]}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="Título" htmlFor="passo-titulo" className="md:col-span-2">
-              <Input
-                id="passo-titulo"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Formação da equipe"
-                maxLength={120}
-              />
-            </Field>
-            <Field
-              label="Explicação"
-              htmlFor="passo-detalhe"
-              hint="Opcional. A linha que a gestão lê embaixo do título."
-              className="md:col-span-2"
-            >
-              <Input
-                id="passo-detalhe"
-                value={detail}
-                onChange={(e) => setDetail(e.target.value)}
-                placeholder="Online, com os professores e a gestão."
-                maxLength={SCHOOL_STEP_DETAIL_MAX}
-              />
-            </Field>
-            <Field label="Dia e hora" htmlFor="passo-quando" hint="Opcional. Hora de Brasília.">
-              <Input
-                id="passo-quando"
-                type="datetime-local"
-                value={when}
-                onChange={(e) => setWhen(e.target.value)}
-              />
-            </Field>
-          </div>
-          {error ? (
-            <p role="alert" className="text-destructive text-sm">
-              {error}
-            </p>
-          ) : null}
-          <Button type="submit" disabled={saving} aria-busy={saving || undefined}>
-            {saving ? <Spinner /> : null}
-            {kind === 'encontro' ? 'Marcar o encontro' : 'Criar o passo'}
-          </Button>
+                <Input
+                  id="passo-detalhe"
+                  value={detail}
+                  onChange={(e) => setDetail(e.target.value)}
+                  placeholder="Online, com os professores e a gestão."
+                  maxLength={SCHOOL_STEP_DETAIL_MAX}
+                />
+              </Field>
+              <Field label="Dia e hora" htmlFor="passo-quando" hint="Opcional. Hora de Brasília.">
+                <Input
+                  id="passo-quando"
+                  type="datetime-local"
+                  value={when}
+                  onChange={(e) => setWhen(e.target.value)}
+                />
+              </Field>
+            </div>
+            {error ? (
+              <p role="alert" className="text-destructive text-sm">
+                {error}
+              </p>
+            ) : null}
+            <Button type="submit" disabled={saving || readOnly} aria-busy={saving || undefined}>
+              {saving ? <Spinner /> : null}
+              {kind === 'encontro' ? 'Marcar o encontro' : 'Criar o passo'}
+            </Button>
+          </fieldset>
         </form>
       </CardContent>
     </Card>
@@ -216,44 +222,42 @@ export function SchoolImplantation({ schoolId, detail, canWrite, onChanged }: Sc
                         {stepStateText(step)}
                       </Badge>
                     </div>
-                    {canWrite ? (
-                      <div className="flex flex-wrap gap-1.5">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={busy === step.id}
-                          aria-label={`${step.doneAt ? 'Desmarcar' : 'Marcar como feito'}: ${step.title}`}
-                          onClick={() =>
-                            void change(
-                              step,
-                              'PATCH',
-                              { done: !step.doneAt },
-                              step.doneAt ? 'Passo desmarcado.' : 'Passo feito.',
-                            )
-                          }
-                        >
-                          {step.doneAt ? 'Desmarcar' : 'Marcar como feito'}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="destructive"
-                          disabled={busy === step.id}
-                          aria-label={`Apagar: ${step.title}`}
-                          onClick={() =>
-                            confirm({
-                              title: 'Apagar o passo?',
-                              message: `"${step.title}" sai da lista da gestão.`,
-                              confirmText: 'Apagar',
-                              cancelText: 'Voltar',
-                              confirmVariant: 'destructive',
-                              onConfirm: () => change(step, 'DELETE', undefined, 'Passo apagado.'),
-                            })
-                          }
-                        >
-                          Apagar
-                        </Button>
-                      </div>
-                    ) : null}
+                    <div className="flex flex-wrap gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={!canWrite || busy === step.id}
+                        aria-label={`${step.doneAt ? 'Desmarcar' : 'Marcar como feito'}: ${step.title}`}
+                        onClick={() =>
+                          void change(
+                            step,
+                            'PATCH',
+                            { done: !step.doneAt },
+                            step.doneAt ? 'Passo desmarcado.' : 'Passo feito.',
+                          )
+                        }
+                      >
+                        {step.doneAt ? 'Desmarcar' : 'Marcar como feito'}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        disabled={!canWrite || busy === step.id}
+                        aria-label={`Apagar: ${step.title}`}
+                        onClick={() =>
+                          confirm({
+                            title: 'Apagar o passo?',
+                            message: `"${step.title}" sai da lista da gestão.`,
+                            confirmText: 'Apagar',
+                            cancelText: 'Voltar',
+                            confirmVariant: 'destructive',
+                            onConfirm: () => change(step, 'DELETE', undefined, 'Passo apagado.'),
+                          })
+                        }
+                      >
+                        Apagar
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               </li>
@@ -262,8 +266,13 @@ export function SchoolImplantation({ schoolId, detail, canWrite, onChanged }: Sc
         )}
       </section>
 
-      {canWrite && contract ? (
-        <NewStepForm schoolId={schoolId} contractId={contract.id} onSaved={onChanged} />
+      {contract ? (
+        <NewStepForm
+          schoolId={schoolId}
+          contractId={contract.id}
+          readOnly={!canWrite}
+          onSaved={onChanged}
+        />
       ) : null}
       {!contract ? (
         <p className="text-muted-foreground text-sm">

@@ -19,6 +19,7 @@ import {
   schoolChargeDefaultDueOn,
   schoolClassZappyRule,
   schoolContractEndAfterNotice,
+  schoolInvoiceKeyRefusal,
   schoolYearTransitionAllowed,
 } from '../src/institutions'
 
@@ -100,6 +101,20 @@ describe('a escola no core (E2)', () => {
     expect(normalizeSchoolStepTitle('  Criar as turmas ')).toBe('Criar as turmas')
     expect(normalizeSchoolStepDetail('   ')).toBeNull()
     expect(normalizeSchoolStepDetail(' 88 alunos  nas 4 turmas ')).toBe('88 alunos nas 4 turmas')
+  })
+
+  test('G (revisão): a chave da nota fiscal é de um PDF e no formato do armazenamento', () => {
+    expect(schoolInvoiceKeyRefusal('admin/attachments/9b1c.pdf')).toBeNull()
+    expect(schoolInvoiceKeyRefusal('escolas/ipe/notas/2027-03.PDF')).toBeNull()
+    for (const key of ['admin/attachments/9b1c.png', 'admin/attachments/9b1c.bin', 'nota'])
+      expect(schoolInvoiceKeyRefusal(key)).toBe('A nota fiscal precisa ser um arquivo PDF.')
+    for (const key of [
+      '../segredo.pdf',
+      '/absoluta.pdf',
+      'com espaco.pdf',
+      `${'a'.repeat(297)}.pdf`,
+    ])
+      expect(schoolInvoiceKeyRefusal(key)).toBe('A chave do arquivo da nota não vale.')
   })
 
   test('o subpath roda no navegador: só tipos do index e do preço, sem zod', () => {

@@ -129,6 +129,29 @@ export async function seatCountsOf(
   return { used: Number(row?.used ?? 0), reserved: Number(row?.reserved ?? 0) }
 }
 
+/**
+ * G (revisão): as vagas usadas (as matrículas ATIVAS, a mesma conta de `seatCountsOf`) de cada escola
+ * pedida, numa leitura só. A escola sem matrícula ativa fica fora do mapa. Papel da equipe: o filtro
+ * pelas escolas pedidas é de AUTORIZAÇÃO.
+ */
+export async function seatsUsedByInstitutionOf(
+  tx: Transaction,
+  institutionIds: readonly string[],
+): Promise<Map<string, number>> {
+  if (!institutionIds.length) return new Map()
+  const rows = await tx
+    .select({ institutionId: classEnrollments.institutionId, n: sql<number>`count(*)::int` })
+    .from(classEnrollments)
+    .where(
+      and(
+        inArray(classEnrollments.institutionId, [...institutionIds]),
+        eq(classEnrollments.status, 'ativa'),
+      ),
+    )
+    .groupBy(classEnrollments.institutionId)
+  return new Map(rows.map((row) => [row.institutionId, Number(row.n)]))
+}
+
 /** Quantas matrículas abertas em cada turma pedida (as que contam no limite da turma). */
 export async function studentsByClassOf(
   tx: Transaction,

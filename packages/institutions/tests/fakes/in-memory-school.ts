@@ -31,6 +31,7 @@ import {
   type SchoolRun,
   type SchoolStaffPerson,
   type SchoolStaffRepository,
+  type SchoolSummaryRecord,
   type SchoolTeacherCounts,
   type SchoolTenantRepository,
   type SchoolTenantTx,
@@ -835,6 +836,9 @@ class InMemorySchoolTenant implements SchoolTenantRepository {
 
 /** A porta da equipe em memória (filtra pela escola pedida, como a do banco). */
 export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
+  /** Quantas vezes a lista pediu os números (uma leitura de conjunto por lista, nunca por escola). */
+  summaryReads = 0
+
   constructor(private readonly world: InMemorySchoolWorld) {}
 
   private get s(): SchoolState {
@@ -920,6 +924,32 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
           a.id.localeCompare(b.id),
       )
       .map(({ startsOn: _, ...view }) => view)
+  }
+
+  async summaries(
+    institutionIds: readonly string[],
+    today: string,
+  ): Promise<SchoolSummaryRecord[]> {
+    this.summaryReads += 1
+    return [...new Set(institutionIds)].map((institutionId) => {
+      const own = this.s.contracts.filter((c) => c.institutionId === institutionId).reverse()
+      const contract =
+        own.find((c) => isSchoolContractInForce(c.status)) ??
+        own.find((c) => c.status === 'rascunho') ??
+        own[0] ??
+        null
+      const open = this.s.charges.filter(
+        (c) => c.institutionId === institutionId && c.status === 'aberta',
+      )
+      return {
+        institutionId,
+        contract: contract ? { status: contract.status, seats: contract.seats } : null,
+        seatsUsed: this.world.seatCounts(institutionId).used,
+        openCharges: open.length,
+        openChargesCents: open.reduce((sum, c) => sum + c.amountCents, 0),
+        overdueCharges: open.filter((c) => c.dueOn < today).length,
+      }
+    })
   }
 
   async createContract(input: NewContract): Promise<ContractRecord> {

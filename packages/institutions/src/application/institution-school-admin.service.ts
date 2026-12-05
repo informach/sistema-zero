@@ -9,9 +9,9 @@ import {
   normalizeSchoolStepDetail,
   normalizeSchoolStepTitle,
   SCHOOL_CONTRACT_STATUS_LABELS,
-  SCHOOL_INVOICE_KEY_MAX,
   SCHOOL_PIX_TEXT_MAX,
   SCHOOL_STEP_DETAIL_MAX,
+  type SchoolAdminSummaryView,
   type SchoolAdminView,
   type SchoolChargeView,
   type SchoolContractModuleView,
@@ -20,6 +20,7 @@ import {
   type SchoolImplantationStepView,
   schoolChargeDefaultDueOn,
   schoolContractEndAfterNotice,
+  schoolInvoiceKeyRefusal,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {
@@ -91,7 +92,6 @@ const MESSAGES = {
   outside: 'Este mês fica fora da vigência do contrato.',
   noImplantation: 'Este contrato não tem implantação a cobrar.',
   pix: `O texto do Pix tem até ${SCHOOL_PIX_TEXT_MAX} caracteres.`,
-  invoice: 'A chave do arquivo da nota não vale.',
   charge_cancelled: 'Esta cobrança foi cancelada e não muda mais.',
   charge_paid_pix: 'O Pix só muda enquanto a cobrança está em aberto.',
   paid_cancel: 'Uma cobrança paga não é cancelada.',
@@ -109,7 +109,6 @@ const MESSAGES = {
 } as const
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-const INVOICE_KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/
 /** Data e hora sempre com o fuso (`Z` ou `±hh:mm`): sem ele, o instante dependeria do servidor. */
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/
 
@@ -223,12 +222,16 @@ function pixOf(value: string | null): string | null {
   return text
 }
 
+/**
+ * A chave do arquivo da nota que se grava: o formato do armazenamento e o PDF (G, revisão). Só a
+ * chave nova é conferida; a já gravada fica como está.
+ */
 function invoiceKeyOf(value: string | null): string | null {
   if (value === null) return null
   const key = value.trim()
   if (!key) return null
-  if (key.length > SCHOOL_INVOICE_KEY_MAX || !INVOICE_KEY.test(key) || key.includes('..'))
-    throw new SchoolInvalidError(MESSAGES.invoice)
+  const refusal = schoolInvoiceKeyRefusal(key)
+  if (refusal) throw new SchoolInvalidError(refusal)
   return key
 }
 
@@ -319,6 +322,32 @@ export class InstitutionSchoolAdminService {
       teachers,
       classes,
     }
+  }
+
+  /**
+   * G (revisão): o resumo de cada escola pedida para a lista do Admin (a situação do contrato, as
+   * vagas em uso das contratadas e as cobranças em aberto e vencidas), em leituras de conjunto pela
+   * porta da equipe. A lista inteira custa um pedido à borda, nunca um por escola. Só escolas: quem
+   * chama já tirou a clínica e a parceira antigas.
+   */
+  async summaries(institutionIds: readonly string[]): Promise<Map<string, SchoolAdminSummaryView>> {
+    const records = await this.deps.repo.summaries(institutionIds, this.today())
+    return new Map(
+      records.map((record) => [
+        record.institutionId,
+        {
+          contractStatus: record.contract?.status ?? null,
+          seats:
+            record.contract && isSchoolContractInForce(record.contract.status)
+              ? record.contract.seats
+              : null,
+          seatsUsed: record.seatsUsed,
+          openCharges: record.openCharges,
+          openChargesCents: record.openChargesCents,
+          overdueCharges: record.overdueCharges,
+        },
+      ]),
+    )
   }
 
   // ── O contrato ────────────────────────────────────────────────────────────────────────────

@@ -14,6 +14,7 @@
 
 import { COURTESY_GRACE_DAYS } from '../family-tier'
 import { saoPauloDayKey } from '../time/sao-paulo'
+import type { SchoolAdminSummaryView } from './school'
 import type { EnrollmentMuralView } from './walls'
 
 export * from './identity-sync'
@@ -201,6 +202,15 @@ export interface InstitutionDetailView extends InstitutionView {
   pendingInvitations: number
   /** As entradas mais recentes da equipe (até 20). */
   staffEntries: InstitutionStaffEntryView[]
+}
+
+/**
+ * Uma linha da lista das instituições da equipe (`GET /institutions/admin/institutions`): o cadastro
+ * e o resumo da escola (G, revisão de 05/12/2026; `null` na clínica e na parceira antigas, que não
+ * são escola).
+ */
+export interface SchoolAdminListItemView extends InstitutionView {
+  school: SchoolAdminSummaryView | null
 }
 
 /** O motivo da entrada da equipe no espaço: aparado, de 10 a 500 caracteres. */

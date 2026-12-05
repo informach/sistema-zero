@@ -3,11 +3,13 @@ import {
   INSTITUTION_CREATABLE_KINDS,
   INSTITUTION_KINDS,
   INSTITUTION_STATUSES,
+  isCreatableInstitutionKind,
 } from '@sistemazero/core/institutions'
 import { Elysia, t } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
 import type { InstitutionAssignmentService } from '../../application/institution-assignment.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
+import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import { assertInternalCaller, requireTeam, staffActor } from './auth'
 
 /** O filtro da lista lê o histórico inteiro (clínica e parceira antigas aparecem no filtro). */
@@ -43,6 +45,11 @@ function needsAdmin(request: Request): boolean {
 export function adminRoutes(deps: {
   service: InstitutionAdminService
   people: InstitutionPeopleService
+  /**
+   * G (revisão): o resumo de cada escola na lista (`school`), calculado de uma vez para a lista
+   * inteira. Sem ele (os testes de antes), a lista vem só com o cadastro.
+   */
+  schoolAdmin?: Pick<InstitutionSchoolAdminService, 'summaries'>
   requireAdminEnabled: boolean
   internalToken?: string
 }) {
@@ -51,9 +58,19 @@ export function adminRoutes(deps: {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       requireTeam(headers, deps.requireAdminEnabled, { admin: needsAdmin(request) })
     })
-    .get('', async ({ query }) => ({ items: await deps.service.list({ kind: query.kind }) }), {
-      query: t.Object({ kind: t.Optional(listedKind) }),
-    })
+    .get(
+      '',
+      async ({ query }) => {
+        const items = await deps.service.list({ kind: query.kind })
+        if (!deps.schoolAdmin) return { items }
+        // A lista do Admin mostra os números de cada escola sem ler o bloco de cada uma (G).
+        const summaries = await deps.schoolAdmin.summaries(
+          items.filter((item) => isCreatableInstitutionKind(item.kind)).map((item) => item.id),
+        )
+        return { items: items.map((item) => ({ ...item, school: summaries.get(item.id) ?? null })) }
+      },
+      { query: t.Object({ kind: t.Optional(listedKind) }) },
+    )
     .post(
       '',
       async ({ body, headers, set }) => {

@@ -8,6 +8,14 @@ antigo e por nome. A leitura é `SchoolStaffRepository.classSummaries`, pela por
 (`withStaff`, filtro pela escola pedida). O Admin escolhe nelas as turmas da Biblioteca Escolar.
 Sem rota nova e sem mudança na borda. Detalhes: `docs/implantacao/escola/README.md`, seção G.
 
+Revisão do G: a lista da equipe (`GET /institutions/admin/institutions`) traz `school` em cada
+escola (`SchoolAdminListItemView`; `null` na clínica e na parceira antigas): a situação do contrato
+que a página mostra, as vagas do em vigor, as matrículas ativas e as cobranças em aberto e vencidas
+(o dia de São Paulo). `InstitutionSchoolAdminService.summaries` chama
+`SchoolStaffRepository.summaries`, três leituras de conjunto pela porta da equipe (nunca uma por
+escola); a rota só monta quando o `schoolAdmin` está ligado no servidor. A chave da nota fiscal
+precisa terminar em `.pdf` (`schoolInvoiceKeyRefusal` do core); a já gravada não é conferida.
+
 ## As vagas e as licenças no Members (05/12/2026, lote E6)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6). `SchoolLicenseSyncService`

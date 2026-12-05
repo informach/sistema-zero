@@ -42,6 +42,7 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
     contract && noticeValid ? schoolContractEndAfterNotice(noticeOn, contract) : null
 
   async function run(path: string, method: 'POST' | 'PATCH', body: unknown, success: string) {
+    if (!canWrite) return
     setBusy(true)
     setError(null)
     try {
@@ -75,34 +76,33 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
                 O aviso para sair é de {SCHOOL_CONTRACT_NOTICE_DAYS} dias: o contrato termina 90
                 dias depois do aviso, ou no fim combinado, se vier antes.
               </p>
-              {canWrite ? (
-                <div className="flex flex-wrap items-end gap-3">
-                  <Field label="Dia do aviso" htmlFor="aviso-dia">
-                    <Input
-                      id="aviso-dia"
-                      type="date"
-                      value={noticeOn}
-                      onChange={(e) => setNoticeOn(e.target.value)}
-                    />
-                  </Field>
-                  <Button
-                    variant="outline"
-                    disabled={busy || !noticeValid}
-                    onClick={() =>
-                      confirm({
-                        title: 'Dar o aviso para sair?',
-                        message: `O contrato fica em aviso e termina em ${formatDay(endPreview)}. Até lá, a escola segue usando tudo.`,
-                        confirmText: 'Dar o aviso',
-                        cancelText: 'Voltar',
-                        onConfirm: () =>
-                          run(`${contractPath}/notice`, 'POST', { noticeOn }, 'Aviso registrado.'),
-                      })
-                    }
-                  >
-                    Dar o aviso
-                  </Button>
-                </div>
-              ) : null}
+              <div className="flex flex-wrap items-end gap-3">
+                <Field label="Dia do aviso" htmlFor="aviso-dia">
+                  <Input
+                    id="aviso-dia"
+                    type="date"
+                    value={noticeOn}
+                    disabled={!canWrite}
+                    onChange={(e) => setNoticeOn(e.target.value)}
+                  />
+                </Field>
+                <Button
+                  variant="outline"
+                  disabled={busy || !noticeValid || !canWrite}
+                  onClick={() =>
+                    confirm({
+                      title: 'Dar o aviso para sair?',
+                      message: `O contrato fica em aviso e termina em ${formatDay(endPreview)}. Até lá, a escola segue usando tudo.`,
+                      confirmText: 'Dar o aviso',
+                      cancelText: 'Voltar',
+                      onConfirm: () =>
+                        run(`${contractPath}/notice`, 'POST', { noticeOn }, 'Aviso registrado.'),
+                    })
+                  }
+                >
+                  Dar o aviso
+                </Button>
+              </div>
               {endPreview ? (
                 <p className="text-muted-foreground text-sm">
                   Com o aviso em {formatDay(noticeOn)}, o contrato termina em{' '}
@@ -112,7 +112,7 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
             </div>
           )}
 
-          {contract && canWrite ? (
+          {contract ? (
             <div className="space-y-2 border-t pt-4">
               <p className="text-sm">
                 Encerrar agora tira as vagas dos alunos e a Biblioteca Escolar do Kids no mesmo dia,
@@ -121,7 +121,7 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
               </p>
               <Button
                 variant="destructive"
-                disabled={busy}
+                disabled={busy || !canWrite}
                 onClick={() =>
                   confirm({
                     title: 'Encerrar o contrato agora?',
@@ -148,40 +148,39 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
             Hoje: {INSTITUTION_STATUS_LABELS[institution.status]}. Pausada ou encerrada, a escola lê
             o que tem, mas não muda as turmas nem recebe convites novos.
           </p>
-          {canWrite ? (
-            <div className="flex flex-wrap items-end gap-3">
-              <Field label="Trocar a situação" htmlFor="escola-situacao">
-                <Select
-                  id="escola-situacao"
-                  value={status}
-                  onChange={(e) => {
-                    if (isInstitutionStatus(e.target.value)) setStatus(e.target.value)
-                  }}
-                  className="w-48"
-                >
-                  {INSTITUTION_STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {INSTITUTION_STATUS_LABELS[s]}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-              <Button
-                variant="outline"
-                disabled={busy || status === institution.status}
-                onClick={() =>
-                  void run(
-                    `/api/admin/schools/${schoolId}`,
-                    'PATCH',
-                    { status },
-                    `Situação: ${INSTITUTION_STATUS_LABELS[status]}.`,
-                  )
-                }
+          <div className="flex flex-wrap items-end gap-3">
+            <Field label="Trocar a situação" htmlFor="escola-situacao">
+              <Select
+                id="escola-situacao"
+                value={status}
+                disabled={!canWrite}
+                onChange={(e) => {
+                  if (isInstitutionStatus(e.target.value)) setStatus(e.target.value)
+                }}
+                className="w-48"
               >
-                Salvar a situação
-              </Button>
-            </div>
-          ) : null}
+                {INSTITUTION_STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {INSTITUTION_STATUS_LABELS[s]}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Button
+              variant="outline"
+              disabled={busy || status === institution.status || !canWrite}
+              onClick={() =>
+                void run(
+                  `/api/admin/schools/${schoolId}`,
+                  'PATCH',
+                  { status },
+                  `Situação: ${INSTITUTION_STATUS_LABELS[status]}.`,
+                )
+              }
+            >
+              Salvar a situação
+            </Button>
+          </div>
         </CardContent>
       </Card>
 

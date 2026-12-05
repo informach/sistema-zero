@@ -7,14 +7,15 @@ import {
   type InstitutionView,
   isSchoolContractInForce,
   SCHOOL_CHARGE_STATUS_LABELS,
-  SCHOOL_INVOICE_KEY_MAX,
   type SchoolAdminClassView,
+  type SchoolAdminSummaryView,
   type SchoolAdminView,
   type SchoolChargeStatus,
   type SchoolChargeView,
   type SchoolContractModuleView,
   type SchoolContractStatus,
   type SchoolContractView,
+  schoolInvoiceKeyRefusal,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_SEATS, SCHOOL_MIN_SEATS } from '@sistemazero/core/school-pricing'
 
@@ -70,7 +71,7 @@ export function isSchoolTab(value: unknown): value is SchoolTab {
   return SCHOOL_TABS.some((tab) => tab.value === value)
 }
 
-/** Quantas escolas por página da lista (cada uma lê o bloco da escola no serviço). */
+/** Quantas escolas por página da lista (o resumo de todas vem na própria lista do serviço). */
 export const SCHOOLS_PAGE_SIZE = 20
 
 /** A página de uma escola: o cadastro e o bloco da escola, lidos juntos pelo BFF. */
@@ -262,16 +263,16 @@ export function openChargesOf(
   }
 }
 
-const INVOICE_KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/
+/** O tipo do arquivo da nota fiscal: só PDF (G, revisão). */
+export const INVOICE_FILE_TYPE = 'application/pdf'
 
 /**
  * A chave do arquivo da nota a partir da referência do upload privado (`r2priv:<chave>`), no
- * formato que o serviço das escolas aceita. Fora disso, `null`.
+ * formato que o serviço das escolas aceita (a régua do core: termina em `.pdf`). Fora disso, `null`.
  */
 export function invoiceKeyFromReference(reference: string): string | null {
   const key = reference.startsWith('r2priv:') ? reference.slice('r2priv:'.length) : ''
-  if (!key || key.length > SCHOOL_INVOICE_KEY_MAX || key.includes('..')) return null
-  return INVOICE_KEY.test(key) ? key : null
+  return key && schoolInvoiceKeyRefusal(key) === null ? key : null
 }
 
 // ── As bibliotecas ──────────────────────────────────────────────────────────────────────────
@@ -360,22 +361,10 @@ export function openInvitationFor(
 
 // ── A lista ─────────────────────────────────────────────────────────────────────────────────
 
-/** O resumo de cada escola na lista (lido do bloco da escola). */
-export interface SchoolListSummary {
-  contractStatus: SchoolContractStatus | null
-  /** As vagas do contrato em vigor (`null` sem contrato em vigor). */
-  seats: number | null
-  /** As matrículas ativas nas turmas. */
-  seatsUsed: number
-  openCharges: number
-  openChargesCents: number
-  overdueCharges: number
-}
-
 export interface SchoolListItem {
   institution: InstitutionView
-  /** `null` quando o bloco da escola não carregou (a linha diz isso, sem inventar número). */
-  summary: SchoolListSummary | null
+  /** `null` quando o resumo não veio (a linha diz "Não carregou", sem inventar número). */
+  summary: SchoolAdminSummaryView | null
 }
 
 export interface SchoolListPage {
@@ -383,20 +372,6 @@ export interface SchoolListPage {
   total: number
   page: number
   pageSize: number
-}
-
-export function schoolListSummary(view: SchoolAdminView, today: string): SchoolListSummary {
-  const inForce = contractInForce(view.contracts)
-  const current = currentContract(view.contracts)
-  const open = openChargesOf(view.charges, today)
-  return {
-    contractStatus: current?.status ?? null,
-    seats: inForce?.seats ?? null,
-    seatsUsed: view.seatsUsed,
-    openCharges: open.count,
-    openChargesCents: open.cents,
-    overdueCharges: open.overdue,
-  }
 }
 
 // ── Os erros ────────────────────────────────────────────────────────────────────────────────

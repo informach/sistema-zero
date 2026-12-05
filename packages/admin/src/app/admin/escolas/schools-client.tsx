@@ -73,12 +73,12 @@ export function SchoolsClient({ currentRole }: { currentRole: string }) {
         description="As escolas do Sistema Zero Escola. A equipe cria a unidade e o contrato, prepara a implantação, registra as cobranças e convida a gestão."
         community={false}
         action={
-          canWrite && !creating ? (
-            <Button onClick={() => setCreating(true)}>
+          creating ? null : (
+            <Button disabled={!canWrite} onClick={() => setCreating(true)}>
               <Plus aria-hidden />
               Nova escola
             </Button>
-          ) : null
+          )
         }
       />
 

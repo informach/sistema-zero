@@ -1,21 +1,17 @@
 import 'server-only'
-import type {
-  InstitutionDetailView,
-  InstitutionPersonView,
-  InstitutionView,
-  SchoolAdminView,
-  SchoolChargeView,
-  SchoolContractModuleView,
-  SchoolContractView,
-  SchoolImplantationStepView,
-} from '@sistemazero/core/institutions'
-import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
-  SCHOOLS_PAGE_SIZE,
-  type SchoolListItem,
-  type SchoolListPage,
-  schoolListSummary,
-} from '@/lib/schools'
+  type InstitutionDetailView,
+  type InstitutionPersonView,
+  type InstitutionView,
+  type SchoolAdminListItemView,
+  type SchoolAdminView,
+  type SchoolChargeView,
+  type SchoolContractModuleView,
+  type SchoolContractView,
+  type SchoolImplantationStepView,
+  schoolInvoiceKeyRefusal,
+} from '@sistemazero/core/institutions'
+import { SCHOOLS_PAGE_SIZE, type SchoolListItem, type SchoolListPage } from '@/lib/schools'
 import { normalizeUpstreamError } from '@/lib/upstream'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 
@@ -65,35 +61,17 @@ const path = (id: string, suffix = '') => `${BASE}/${encodeURIComponent(id)}${su
 
 // ── A lista ─────────────────────────────────────────────────────────────────────────────────
 
-/** Quantos blocos de escola o BFF lê ao mesmo tempo (o teto da borda é 120 leituras por minuto). */
-const SUMMARY_CONCURRENCY = 4
-
-async function mapLimited<T, R>(
-  items: readonly T[],
-  limit: number,
-  fn: (item: T) => Promise<R>,
-): Promise<R[]> {
-  const out: R[] = new Array(items.length)
-  let next = 0
-  async function worker() {
-    while (next < items.length) {
-      const index = next++
-      out[index] = await fn(items[index] as T)
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
-  return out
-}
-
 /**
  * A lista das escolas (só `escola`, a clínica e a parceira antigas ficam de fora), por nome, numa
- * página de 20. Cada linha traz o resumo do bloco da escola (vagas e cobranças em aberto); o bloco
- * que não carrega vira `summary: null`, sem derrubar a lista.
+ * página de 20. O resumo de cada escola (o contrato, as vagas e as cobranças em aberto) vem na
+ * própria lista, calculado pelo serviço para todas de uma vez: a página custa UM pedido à borda
+ * (revisão do G: um pedido por escola esgotava o teto de leituras da equipe). A linha sem resumo
+ * vira `summary: null` ("Não carregou").
  */
 export async function listSchools(
   page: number,
 ): Promise<GatewayResponse<SchoolListPage | ErrorBody>> {
-  const listed = await gatewayFetch<{ items?: InstitutionView[] }>(BASE, {
+  const listed = await gatewayFetch<{ items?: SchoolAdminListItemView[] }>(BASE, {
     query: { kind: 'escola' },
   })
   if (listed.status >= 400)
@@ -101,31 +79,27 @@ export async function listSchools(
   const all = Array.isArray(listed.body?.items) ? listed.body.items : []
   const pages = Math.max(1, Math.ceil(all.length / SCHOOLS_PAGE_SIZE))
   const current = Math.min(Math.max(1, page), pages)
-  const slice = all.slice((current - 1) * SCHOOLS_PAGE_SIZE, current * SCHOOLS_PAGE_SIZE)
-  const today = saoPauloDayKey()
-  const items = await mapLimited(slice, SUMMARY_CONCURRENCY, async (institution) => {
-    const item: SchoolListItem = { institution, summary: null }
-    try {
-      const block = await gatewayFetch<{ school?: SchoolAdminView }>(
-        path(institution.id, '/school'),
-      )
-      if (block.status < 400 && block.body?.school)
-        item.summary = schoolListSummary(block.body.school, today)
-    } catch {
-      // A linha fica sem o resumo ("Não carregou"); a lista continua.
-    }
-    return item
-  })
+  const items: SchoolListItem[] = all
+    .slice((current - 1) * SCHOOLS_PAGE_SIZE, current * SCHOOLS_PAGE_SIZE)
+    .map(({ school, ...institution }) => ({ institution, summary: school ?? null }))
   return {
     status: 200,
     body: { items, total: all.length, page: current, pageSize: SCHOOLS_PAGE_SIZE },
   }
 }
 
+/** O recado quando o `PATCH` da unidade não volta (rede ou tempo esgotado): a escola já existe. */
+const UNIT_NAME_NO_ANSWER = {
+  code: 'UPSTREAM_ERROR',
+  message: 'O serviço não respondeu a tempo.',
+} as const
+
 /**
  * Cria a escola (só `escola`, contratando pela grade) e grava o nome da unidade, que o serviço
- * muda pelo `PATCH` de sempre. Se a escola nasce e o nome da unidade não entra, a resposta é 201
- * com `unitNameError`: a tela abre a escola e avisa para escrever de novo.
+ * muda pelo `PATCH` de sempre. Se a escola nasce e o nome da unidade não entra (recusado, ou o
+ * `PATCH` cai na rede ou no tempo), a resposta é 201 com `unitNameError`: a tela abre a escola e
+ * avisa para escrever de novo. Nunca 500 depois de a escola nascer (a equipe tentaria de novo e
+ * criaria outra).
  */
 export async function createSchool(
   body: unknown,
@@ -149,10 +123,15 @@ export async function createSchool(
   const institution = created.body.institution
   const unitName = typeof input.unitName === 'string' ? input.unitName.trim() : ''
   if (!unitName) return { status: 201, body: { institution } }
-  const named = await gatewayFetch<{ institution: InstitutionView }>(path(institution.id), {
-    method: 'PATCH',
-    body: { unitName },
-  })
+  let named: GatewayResponse<{ institution: InstitutionView }>
+  try {
+    named = await gatewayFetch<{ institution: InstitutionView }>(path(institution.id), {
+      method: 'PATCH',
+      body: { unitName },
+    })
+  } catch {
+    return { status: 201, body: { institution, unitNameError: { ...UNIT_NAME_NO_ANSWER } } }
+  }
   if (named.status >= 400)
     return {
       status: 201,
@@ -333,15 +312,23 @@ export function createSchoolCharge(
   })
 }
 
-/** O texto do Pix, o vencimento e a chave do arquivo da nota. */
-export function updateSchoolCharge(
+/**
+ * O texto do Pix, o vencimento e a chave do arquivo da nota. A nota é um PDF: a chave que não
+ * termina em `.pdf` (ou fora do formato) para aqui com 400, sem ir ao gateway; o serviço confere de
+ * novo. `null` ou vazio apaga a chave.
+ */
+export async function updateSchoolCharge(
   id: string,
   chargeId: string,
   body: unknown,
-): Promise<GatewayResponse<{ charge: SchoolChargeView }>> {
+): Promise<GatewayResponse<{ charge: SchoolChargeView } | ErrorBody>> {
+  const input = pick(body, ['pixText', 'invoiceStorageKey', 'dueOn'])
+  const key = typeof input.invoiceStorageKey === 'string' ? input.invoiceStorageKey.trim() : ''
+  const refusal = key ? schoolInvoiceKeyRefusal(key) : null
+  if (refusal) return { status: 400, body: { error: { code: 'SCHOOL_INVALID', message: refusal } } }
   return gatewayFetch(path(id, `/charges/${encodeURIComponent(chargeId)}`), {
     method: 'PATCH',
-    body: pick(body, ['pixText', 'invoiceStorageKey', 'dueOn']),
+    body: input,
   })
 }
 

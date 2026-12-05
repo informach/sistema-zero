@@ -25,13 +25,14 @@ import { Textarea } from '@sistemazero/ui/textarea'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { useConfirm } from '@/components/admin/use-confirm'
-import { FileUploader } from '@/components/media/file-uploader'
+import { FileUploader, type UploadedFile } from '@/components/media/file-uploader'
 import { apiSend } from '@/lib/api'
 import {
   billableContract,
   CHARGE_STATUS_TONE,
   chargeStateText,
   currentContract,
+  INVOICE_FILE_TYPE,
   invoiceKeyFromReference,
   monthLabel,
   type SchoolTabProps,
@@ -59,10 +60,13 @@ function amountFor(contract: SchoolContractView, kind: SchoolChargeKind): number
 function NewChargeForm({
   schoolId,
   contract,
+  readOnly,
   onSaved,
 }: {
   schoolId: string
   contract: SchoolContractView
+  /** Só leitura: o formulário aparece apagado (quem registra é Admin). */
+  readOnly: boolean
   onSaved: () => void | Promise<void>
 }) {
   const today = saoPauloDayKey()
@@ -76,6 +80,7 @@ function NewChargeForm({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (readOnly) return
     if (kind === 'mensal' && !isSchoolMonth(month)) return setError('Escolha o mês da cobrança.')
     if (dueOn && !isSchoolDay(dueOn))
       return setError('Escolha um dia de verdade para o vencimento.')
@@ -106,76 +111,78 @@ function NewChargeForm({
   return (
     <Card>
       <CardContent className="p-5">
-        <form noValidate onSubmit={submit} aria-label="Nova cobrança" className="space-y-4">
-          <h3 className="font-semibold text-lg">Nova cobrança</h3>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Field label="Tipo" htmlFor="cobranca-tipo">
-              <Select
-                id="cobranca-tipo"
-                value={kind}
-                onChange={(e) => {
-                  if (isSchoolChargeKind(e.target.value)) setKind(e.target.value)
-                }}
+        <form noValidate onSubmit={submit} aria-label="Nova cobrança">
+          <fieldset disabled={readOnly} className="min-w-0 space-y-4">
+            <h3 className="font-semibold text-lg">Nova cobrança</h3>
+            <div className="grid gap-4 md:grid-cols-3">
+              <Field label="Tipo" htmlFor="cobranca-tipo">
+                <Select
+                  id="cobranca-tipo"
+                  value={kind}
+                  onChange={(e) => {
+                    if (isSchoolChargeKind(e.target.value)) setKind(e.target.value)
+                  }}
+                >
+                  {SCHOOL_CHARGE_KINDS.map((k) => (
+                    <option key={k} value={k}>
+                      {SCHOOL_CHARGE_KIND_LABELS[k]}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {kind === 'mensal' ? (
+                <Field label="Mês" htmlFor="cobranca-mes" hint="Dentro da vigência do contrato.">
+                  <Input
+                    id="cobranca-mes"
+                    type="month"
+                    value={month}
+                    onChange={(e) => setMonth(e.target.value)}
+                  />
+                </Field>
+              ) : null}
+              <Field
+                label="Vencimento"
+                htmlFor="cobranca-vencimento"
+                hint={`Sem data, vence no dia ${SCHOOL_CHARGE_DUE_DAY} (ou hoje, se o dia ${SCHOOL_CHARGE_DUE_DAY} já passou).`}
               >
-                {SCHOOL_CHARGE_KINDS.map((k) => (
-                  <option key={k} value={k}>
-                    {SCHOOL_CHARGE_KIND_LABELS[k]}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            {kind === 'mensal' ? (
-              <Field label="Mês" htmlFor="cobranca-mes" hint="Dentro da vigência do contrato.">
                 <Input
-                  id="cobranca-mes"
-                  type="month"
-                  value={month}
-                  onChange={(e) => setMonth(e.target.value)}
+                  id="cobranca-vencimento"
+                  type="date"
+                  value={dueOn}
+                  onChange={(e) => setDueOn(e.target.value)}
                 />
               </Field>
-            ) : null}
+            </div>
             <Field
-              label="Vencimento"
-              htmlFor="cobranca-vencimento"
-              hint={`Sem data, vence no dia ${SCHOOL_CHARGE_DUE_DAY} (ou hoje, se o dia ${SCHOOL_CHARGE_DUE_DAY} já passou).`}
+              label="Texto do Pix (copia e cola)"
+              htmlFor="cobranca-pix"
+              hint="Opcional agora. Dá para colar depois, enquanto a cobrança estiver em aberto."
             >
-              <Input
-                id="cobranca-vencimento"
-                type="date"
-                value={dueOn}
-                onChange={(e) => setDueOn(e.target.value)}
+              <Textarea
+                id="cobranca-pix"
+                value={pixText}
+                onChange={(e) => setPixText(e.target.value)}
+                maxLength={SCHOOL_PIX_TEXT_MAX}
+                rows={3}
               />
             </Field>
-          </div>
-          <Field
-            label="Texto do Pix (copia e cola)"
-            htmlFor="cobranca-pix"
-            hint="Opcional agora. Dá para colar depois, enquanto a cobrança estiver em aberto."
-          >
-            <Textarea
-              id="cobranca-pix"
-              value={pixText}
-              onChange={(e) => setPixText(e.target.value)}
-              maxLength={SCHOOL_PIX_TEXT_MAX}
-              rows={3}
-            />
-          </Field>
-          <p className="rounded-xl bg-muted/40 p-3 text-sm">
-            Valor: <b data-testid="valor-da-cobranca">{formatSchoolCents(amount)}</b>
-            {kind === 'mensal'
-              ? ` (${seatsLabel(contract.seats)}, pelas faixas do contrato)`
-              : ' (a implantação do contrato, cobrada uma vez)'}
-            . O valor sai do contrato na hora de registrar.
-          </p>
-          {error ? (
-            <p role="alert" className="text-destructive text-sm">
-              {error}
+            <p className="rounded-xl bg-muted/40 p-3 text-sm">
+              Valor: <b data-testid="valor-da-cobranca">{formatSchoolCents(amount)}</b>
+              {kind === 'mensal'
+                ? ` (${seatsLabel(contract.seats)}, pelas faixas do contrato)`
+                : ' (a implantação do contrato, cobrada uma vez)'}
+              . O valor sai do contrato na hora de registrar.
             </p>
-          ) : null}
-          <Button type="submit" disabled={saving} aria-busy={saving || undefined}>
-            {saving ? <Spinner /> : null}
-            Registrar a cobrança
-          </Button>
+            {error ? (
+              <p role="alert" className="text-destructive text-sm">
+                {error}
+              </p>
+            ) : null}
+            <Button type="submit" disabled={saving || readOnly} aria-busy={saving || undefined}>
+              {saving ? <Spinner /> : null}
+              Registrar a cobrança
+            </Button>
+          </fieldset>
         </form>
       </CardContent>
     </Card>
@@ -285,11 +292,20 @@ export function SchoolCharges({ schoolId, detail, canWrite, onChanged }: SchoolT
     }
   }
 
-  async function invoiceUploaded(charge: SchoolChargeView, reference: string) {
-    const key = invoiceKeyFromReference(reference)
+  async function invoiceUploaded(charge: SchoolChargeView, file: UploadedFile) {
     setUploadingFor(null)
+    // A nota é um PDF: o seletor só sugere; aqui a escolha é conferida (e o serviço confere a chave).
+    if (file.fileType !== INVOICE_FILE_TYPE) {
+      toast.error(
+        'A nota fiscal precisa ser um arquivo PDF. Escolha o PDF da nota e envie de novo.',
+      )
+      return
+    }
+    const key = invoiceKeyFromReference(file.url)
     if (!key) {
-      toast.error('O arquivo subiu, mas a chave dele não vale para a nota. Envie de novo.')
+      toast.error(
+        'O arquivo subiu, mas a chave dele não vale para a nota. Envie o PDF de novo, com o nome terminando em .pdf.',
+      )
       return
     }
     await send(
@@ -306,8 +322,13 @@ export function SchoolCharges({ schoolId, detail, canWrite, onChanged }: SchoolT
 
   return (
     <div className="space-y-6">
-      {canWrite && billable ? (
-        <NewChargeForm schoolId={schoolId} contract={billable} onSaved={onChanged} />
+      {billable ? (
+        <NewChargeForm
+          schoolId={schoolId}
+          contract={billable}
+          readOnly={!canWrite}
+          onSaved={onChanged}
+        />
       ) : null}
       {!billable ? (
         <Card>
@@ -348,11 +369,9 @@ export function SchoolCharges({ schoolId, detail, canWrite, onChanged }: SchoolT
                   <th scope="col" className="p-3 font-medium">
                     Nota fiscal
                   </th>
-                  {canWrite ? (
-                    <th scope="col" className="p-3 font-medium">
-                      <span className="sr-only">Ações</span>
-                    </th>
-                  ) : null}
+                  <th scope="col" className="p-3 font-medium">
+                    <span className="sr-only">Ações</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -392,7 +411,7 @@ export function SchoolCharges({ schoolId, detail, canWrite, onChanged }: SchoolT
                           <FileUploader
                             accept="application/pdf,.pdf"
                             label="Escolher o PDF da nota"
-                            onUploaded={(file) => void invoiceUploaded(charge, file.url)}
+                            onUploaded={(file) => void invoiceUploaded(charge, file)}
                           />
                           <Button size="sm" variant="outline" onClick={() => setUploadingFor(null)}>
                             Cancelar
@@ -404,82 +423,80 @@ export function SchoolCharges({ schoolId, detail, canWrite, onChanged }: SchoolT
                         'Sem nota'
                       )}
                     </td>
-                    {canWrite ? (
-                      <td className="p-3">
-                        <div className="flex flex-wrap justify-end gap-1.5">
-                          {charge.status === 'aberta' && editingPix !== charge.id ? (
+                    <td className="p-3">
+                      <div className="flex flex-wrap justify-end gap-1.5">
+                        {charge.status === 'aberta' && editingPix !== charge.id ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={!canWrite || busy === charge.id}
+                            onClick={() => setEditingPix(charge.id)}
+                          >
+                            {charge.pixText ? 'Trocar o Pix' : 'Colar o Pix'}
+                          </Button>
+                        ) : null}
+                        {charge.status !== 'cancelada' && uploadingFor !== charge.id ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={!canWrite || busy === charge.id}
+                            onClick={() => setUploadingFor(charge.id)}
+                          >
+                            {charge.invoiceStorageKey ? 'Trocar a nota' : 'Enviar a nota'}
+                          </Button>
+                        ) : null}
+                        {charge.status === 'aberta' ? (
+                          <>
                             <Button
                               size="sm"
-                              variant="outline"
-                              disabled={busy === charge.id}
-                              onClick={() => setEditingPix(charge.id)}
+                              disabled={!canWrite || busy === charge.id}
+                              onClick={() =>
+                                confirm({
+                                  title: 'Marcar como paga?',
+                                  message: `${title(charge)}: ${formatSchoolCents(charge.amountCents)}. A data do pagamento fica a de agora.`,
+                                  confirmText: 'Marcar como paga',
+                                  cancelText: 'Voltar',
+                                  onConfirm: () =>
+                                    send(
+                                      charge,
+                                      '/paid',
+                                      {},
+                                      'Cobrança marcada como paga.',
+                                      'Não foi possível marcar como paga.',
+                                    ),
+                                })
+                              }
                             >
-                              {charge.pixText ? 'Trocar o Pix' : 'Colar o Pix'}
+                              Marcar como paga
                             </Button>
-                          ) : null}
-                          {charge.status !== 'cancelada' && uploadingFor !== charge.id ? (
                             <Button
                               size="sm"
-                              variant="outline"
-                              disabled={busy === charge.id}
-                              onClick={() => setUploadingFor(charge.id)}
+                              variant="destructive"
+                              disabled={!canWrite || busy === charge.id}
+                              onClick={() =>
+                                confirm({
+                                  title: 'Cancelar a cobrança?',
+                                  message: `${title(charge)} deixa de valer. Dá para registrar a do mesmo mês de novo.`,
+                                  confirmText: 'Cancelar a cobrança',
+                                  cancelText: 'Voltar',
+                                  confirmVariant: 'destructive',
+                                  onConfirm: () =>
+                                    send(
+                                      charge,
+                                      '/cancel',
+                                      {},
+                                      'Cobrança cancelada.',
+                                      'Não foi possível cancelar.',
+                                    ),
+                                })
+                              }
                             >
-                              {charge.invoiceStorageKey ? 'Trocar a nota' : 'Enviar a nota'}
+                              Cancelar
                             </Button>
-                          ) : null}
-                          {charge.status === 'aberta' ? (
-                            <>
-                              <Button
-                                size="sm"
-                                disabled={busy === charge.id}
-                                onClick={() =>
-                                  confirm({
-                                    title: 'Marcar como paga?',
-                                    message: `${title(charge)}: ${formatSchoolCents(charge.amountCents)}. A data do pagamento fica a de agora.`,
-                                    confirmText: 'Marcar como paga',
-                                    cancelText: 'Voltar',
-                                    onConfirm: () =>
-                                      send(
-                                        charge,
-                                        '/paid',
-                                        {},
-                                        'Cobrança marcada como paga.',
-                                        'Não foi possível marcar como paga.',
-                                      ),
-                                  })
-                                }
-                              >
-                                Marcar como paga
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                disabled={busy === charge.id}
-                                onClick={() =>
-                                  confirm({
-                                    title: 'Cancelar a cobrança?',
-                                    message: `${title(charge)} deixa de valer. Dá para registrar a do mesmo mês de novo.`,
-                                    confirmText: 'Cancelar a cobrança',
-                                    cancelText: 'Voltar',
-                                    confirmVariant: 'destructive',
-                                    onConfirm: () =>
-                                      send(
-                                        charge,
-                                        '/cancel',
-                                        {},
-                                        'Cobrança cancelada.',
-                                        'Não foi possível cancelar.',
-                                      ),
-                                  })
-                                }
-                              >
-                                Cancelar
-                              </Button>
-                            </>
-                          ) : null}
-                        </div>
-                      </td>
-                    ) : null}
+                          </>
+                        ) : null}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>

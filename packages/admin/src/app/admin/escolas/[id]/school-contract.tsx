@@ -103,12 +103,15 @@ type FormErrors = Partial<Record<'seats' | 'startsOn' | 'endsOn' | 'implantation
 function ContractForm({
   schoolId,
   contract,
+  readOnly = false,
   onCancel,
   onSaved,
 }: {
   schoolId: string
   /** `null` = contrato novo. */
   contract: SchoolContractView | null
+  /** Só leitura: o formulário aparece apagado (quem cria o contrato é Admin). */
+  readOnly?: boolean
   onCancel: (() => void) | null
   onSaved: () => void
 }) {
@@ -133,6 +136,7 @@ function ContractForm({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    if (readOnly) return
     const next: FormErrors = {}
     if (parsedSeats === null)
       next.seats = `O plano vai de ${SCHOOL_MIN_SEATS} a ${SCHOOL_MAX_SEATS.toLocaleString('pt-BR')} vagas.`
@@ -175,111 +179,113 @@ function ContractForm({
   return (
     <Card>
       <CardContent className="p-5">
-        <form noValidate onSubmit={submit} aria-label={title} className="space-y-5">
-          <h3 className="font-semibold text-lg">{title}</h3>
-          <div className="grid gap-4 md:grid-cols-2">
-            <Field
-              label="Vagas de alunos"
-              htmlFor="contrato-vagas"
-              error={errors.seats}
-              hint={`Mínimo de ${SCHOOL_MIN_SEATS} vagas. As vagas nunca ficam abaixo dos alunos já nas turmas.`}
-            >
-              <Input
-                id="contrato-vagas"
-                inputMode="numeric"
-                value={seats}
-                onChange={(e) => setSeats(e.target.value)}
-              />
-            </Field>
-            <Field label="Professores no plano" htmlFor="contrato-professores">
-              <Select
-                id="contrato-professores"
-                value={maxTeachers}
-                onChange={(e) => setMaxTeachers(e.target.value)}
-              >
-                {Array.from({ length: SCHOOL_MAX_TEACHERS }, (_, i) => String(i + 1)).map((n) => (
-                  <option key={n} value={n}>
-                    {n === '1' ? 'Até 1 professor' : `Até ${n} professores`}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            {draft ? (
-              <Field label="Começo" htmlFor="contrato-comeco" error={errors.startsOn}>
-                <Input
-                  id="contrato-comeco"
-                  type="date"
-                  value={startsOn}
-                  onChange={(e) => setStartsOn(e.target.value)}
-                />
-              </Field>
-            ) : null}
-            {noticeGiven ? null : (
+        <form noValidate onSubmit={submit} aria-label={title}>
+          <fieldset disabled={readOnly} className="min-w-0 space-y-5">
+            <h3 className="font-semibold text-lg">{title}</h3>
+            <div className="grid gap-4 md:grid-cols-2">
               <Field
-                label="Fim combinado"
-                htmlFor="contrato-fim"
-                error={errors.endsOn}
-                hint="Opcional. Sem fim, o contrato segue até o aviso."
+                label="Vagas de alunos"
+                htmlFor="contrato-vagas"
+                error={errors.seats}
+                hint={`Mínimo de ${SCHOOL_MIN_SEATS} vagas. As vagas nunca ficam abaixo dos alunos já nas turmas.`}
               >
                 <Input
-                  id="contrato-fim"
-                  type="date"
-                  value={endsOn}
-                  onChange={(e) => setEndsOn(e.target.value)}
+                  id="contrato-vagas"
+                  inputMode="numeric"
+                  value={seats}
+                  onChange={(e) => setSeats(e.target.value)}
                 />
               </Field>
-            )}
-            {draft ? (
-              <Field
-                label="Implantação (R$)"
-                htmlFor="contrato-implantacao"
-                error={errors.implantation}
-                hint="Cobrada uma vez. O padrão é R$ 1.490,00 por unidade."
-              >
-                <Input
-                  id="contrato-implantacao"
-                  inputMode="decimal"
-                  value={implantation}
-                  onChange={(e) => setImplantation(e.target.value)}
-                />
+              <Field label="Professores no plano" htmlFor="contrato-professores">
+                <Select
+                  id="contrato-professores"
+                  value={maxTeachers}
+                  onChange={(e) => setMaxTeachers(e.target.value)}
+                >
+                  {Array.from({ length: SCHOOL_MAX_TEACHERS }, (_, i) => String(i + 1)).map((n) => (
+                    <option key={n} value={n}>
+                      {n === '1' ? 'Até 1 professor' : `Até ${n} professores`}
+                    </option>
+                  ))}
+                </Select>
               </Field>
-            ) : null}
-          </div>
+              {draft ? (
+                <Field label="Começo" htmlFor="contrato-comeco" error={errors.startsOn}>
+                  <Input
+                    id="contrato-comeco"
+                    type="date"
+                    value={startsOn}
+                    onChange={(e) => setStartsOn(e.target.value)}
+                  />
+                </Field>
+              ) : null}
+              {noticeGiven ? null : (
+                <Field
+                  label="Fim combinado"
+                  htmlFor="contrato-fim"
+                  error={errors.endsOn}
+                  hint="Opcional. Sem fim, o contrato segue até o aviso."
+                >
+                  <Input
+                    id="contrato-fim"
+                    type="date"
+                    value={endsOn}
+                    onChange={(e) => setEndsOn(e.target.value)}
+                  />
+                </Field>
+              )}
+              {draft ? (
+                <Field
+                  label="Implantação (R$)"
+                  htmlFor="contrato-implantacao"
+                  error={errors.implantation}
+                  hint="Cobrada uma vez. O padrão é R$ 1.490,00 por unidade."
+                >
+                  <Input
+                    id="contrato-implantacao"
+                    inputMode="decimal"
+                    value={implantation}
+                    onChange={(e) => setImplantation(e.target.value)}
+                  />
+                </Field>
+              ) : null}
+            </div>
 
-          <div className="space-y-2 rounded-xl bg-muted/40 p-4">
-            <p className="font-medium text-sm">
-              {contract ? 'Faixas do contrato' : 'Faixas de hoje (ficam congeladas no contrato)'}
-            </p>
-            <BandsTable bands={bands} />
-            {monthly ? (
-              <PriceLines monthly={monthly} bands={bands} />
-            ) : (
-              <p className="text-muted-foreground text-sm">
-                Digite as vagas para ver o preço do mês.
+            <div className="space-y-2 rounded-xl bg-muted/40 p-4">
+              <p className="font-medium text-sm">
+                {contract ? 'Faixas do contrato' : 'Faixas de hoje (ficam congeladas no contrato)'}
               </p>
-            )}
-          </div>
+              <BandsTable bands={bands} />
+              {monthly ? (
+                <PriceLines monthly={monthly} bands={bands} />
+              ) : (
+                <p className="text-muted-foreground text-sm">
+                  Digite as vagas para ver o preço do mês.
+                </p>
+              )}
+            </div>
 
-          {serverError ? (
-            <p
-              role="alert"
-              className="rounded-xl bg-destructive/10 px-4 py-3 text-destructive text-sm"
-            >
-              {serverError}
-            </p>
-          ) : null}
-
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" disabled={saving} aria-busy={saving || undefined}>
-              {saving ? <Spinner /> : null}
-              {contract ? 'Salvar o contrato' : 'Criar o rascunho'}
-            </Button>
-            {onCancel ? (
-              <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
-                Cancelar
-              </Button>
+            {serverError ? (
+              <p
+                role="alert"
+                className="rounded-xl bg-destructive/10 px-4 py-3 text-destructive text-sm"
+              >
+                {serverError}
+              </p>
             ) : null}
-          </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" disabled={saving || readOnly} aria-busy={saving || undefined}>
+                {saving ? <Spinner /> : null}
+                {contract ? 'Salvar o contrato' : 'Criar o rascunho'}
+              </Button>
+              {onCancel ? (
+                <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>
+                  Cancelar
+                </Button>
+              ) : null}
+            </div>
+          </fieldset>
         </form>
       </CardContent>
     </Card>
@@ -312,7 +318,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
   const [busy, setBusy] = useState(false)
   const { confirm, confirmDialog } = useConfirm()
   const others = school.contracts.filter((c) => c.id !== contract?.id)
-  const canCreate = canWrite && (contract === null || contract.status === 'encerrado')
+  const canCreate = contract === null || contract.status === 'encerrado'
 
   async function act(
     method: 'POST' | 'DELETE',
@@ -320,7 +326,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
     success: string,
     fallback: string,
   ): Promise<void> {
-    if (!contract) return
+    if (!contract || !canWrite) return
     setBusy(true)
     try {
       await apiSend(
@@ -409,9 +415,13 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
               <p className="text-muted-foreground text-xs">No Pix, com nota fiscal.</p>
             </div>
             <p className="text-sm">{effectNote(contract)}</p>
-            {canWrite && contract.status !== 'encerrado' && !editing ? (
+            {contract.status !== 'encerrado' && !editing ? (
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" disabled={busy} onClick={() => setEditing(true)}>
+                <Button
+                  variant="outline"
+                  disabled={busy || !canWrite}
+                  onClick={() => setEditing(true)}
+                >
                   {contract.status === 'rascunho'
                     ? 'Mudar o rascunho'
                     : contract.status === 'em_aviso'
@@ -421,7 +431,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
                 {contract.status === 'rascunho' ? (
                   <>
                     <Button
-                      disabled={busy}
+                      disabled={busy || !canWrite}
                       onClick={() =>
                         confirm({
                           title: 'Ativar o contrato?',
@@ -442,7 +452,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
                     </Button>
                     <Button
                       variant="destructive"
-                      disabled={busy}
+                      disabled={busy || !canWrite}
                       onClick={() =>
                         confirm({
                           title: 'Descartar o rascunho?',
@@ -494,6 +504,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
         <ContractForm
           schoolId={schoolId}
           contract={null}
+          readOnly={!canWrite}
           onCancel={null}
           onSaved={() => void onChanged()}
         />

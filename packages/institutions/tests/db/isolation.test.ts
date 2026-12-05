@@ -2693,6 +2693,32 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       [medio.id, '1ª série A', '2027', 0],
       [quinto.id, '5º A', '2027', 0],
     ])
+    // G (revisão): o resumo da lista do Admin, em leituras de conjunto pela porta da equipe. Cada
+    // escola com os números dela (o contrato, a matrícula e a cobrança de A não entram em C, e o
+    // rascunho de C não passa na frente do em vigor) e só as escolas pedidas (B fica de fora).
+    const naLista = new InstitutionSchoolAdminService({
+      repo: new DrizzleSchoolStaffRepository(connection.db),
+      logger: silentLogger,
+      clock: () => new Date('2027-03-11T15:00:00Z'),
+    })
+    const resumo = await naLista.summaries([C, A])
+    expect([...resumo.keys()]).toEqual([C, A])
+    expect(resumo.get(C)).toEqual({
+      contractStatus: 'ativo',
+      seats: 88,
+      seatsUsed: 0,
+      openCharges: 1,
+      openChargesCents: marco.amountCents,
+      overdueCharges: 1,
+    })
+    expect(resumo.get(A)).toEqual({
+      contractStatus: 'ativo',
+      seats: 20,
+      seatsUsed: 1,
+      openCharges: 1,
+      openChargesCents: 298_000,
+      overdueCharges: 1,
+    })
     const turmas = (await schools.classes(C, gestao)).classes
     expect(turmas.map((t) => [t.name, t.libraryCovered, t.teachers.map((p) => p.name)])).toEqual([
       ['1ª série A', false, ['Júlia Martins']],

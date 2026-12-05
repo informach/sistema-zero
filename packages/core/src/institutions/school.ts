@@ -244,6 +244,24 @@ export const SCHOOL_CHARGE_DUE_DAY = 10
 export const SCHOOL_PIX_TEXT_MAX = 1000
 /** A chave do arquivo da nota fiscal no armazenamento (o envio do arquivo é do Admin). */
 export const SCHOOL_INVOICE_KEY_MAX = 300
+/** A nota fiscal é um PDF: a chave do arquivo termina em `.pdf` (G, revisão de 05/12/2026). */
+export const SCHOOL_INVOICE_EXTENSION = '.pdf'
+
+const INVOICE_KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/
+
+/**
+ * Por que a chave do arquivo da nota não vale (a frase da regra), ou `null` quando vale: até 300
+ * caracteres de letras, números, `.`, `_`, `/` e `-`, começando por letra ou número, sem `..` e
+ * terminando em `.pdf`. O Admin confere antes de mandar e o serviço confere de novo ao gravar; a
+ * chave já gravada não é conferida de novo.
+ */
+export function schoolInvoiceKeyRefusal(key: string): string | null {
+  if (key.length > SCHOOL_INVOICE_KEY_MAX || !INVOICE_KEY.test(key) || key.includes('..'))
+    return 'A chave do arquivo da nota não vale.'
+  if (!key.toLowerCase().endsWith(SCHOOL_INVOICE_EXTENSION))
+    return 'A nota fiscal precisa ser um arquivo PDF.'
+  return null
+}
 
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
 
@@ -498,4 +516,24 @@ export interface SchoolAdminView {
   teachers: { active: number; invited: number }
   /** As turmas da escola, do ano letivo mais novo para o mais antigo e por nome (G). */
   classes: SchoolAdminClassView[]
+}
+
+/**
+ * O resumo de uma escola na lista da equipe no Admin (G, revisão de 05/12/2026). O serviço calcula
+ * para a lista inteira de uma vez, sem a lista ler o bloco de cada escola.
+ */
+export interface SchoolAdminSummaryView {
+  /**
+   * A situação do contrato que a página da escola mostra: o em vigor; sem ele, o rascunho mais
+   * novo; sem rascunho, o mais novo. `null` sem contrato.
+   */
+  contractStatus: SchoolContractStatus | null
+  /** As vagas do contrato em vigor (`null` sem contrato em vigor). */
+  seats: number | null
+  /** As matrículas ativas nas turmas. */
+  seatsUsed: number
+  openCharges: number
+  openChargesCents: number
+  /** As em aberto com o vencimento antes de hoje (o dia de São Paulo). */
+  overdueCharges: number
 }

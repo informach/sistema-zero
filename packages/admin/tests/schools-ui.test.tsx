@@ -1,10 +1,12 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type {
   InstitutionPersonView,
+  SchoolAdminClassView,
   SchoolAdminView,
   SchoolChargeView,
   SchoolContractView,
+  SchoolImplantationStepView,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_PRICE_BANDS, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
 
@@ -12,6 +14,7 @@ if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 
 const pushed: string[] = []
+const replaced: string[] = []
 const nextNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...nextNavigation,
@@ -21,12 +24,34 @@ mock.module('next/navigation', () => ({
     prefetch: () => {},
     push: (href: string) => pushed.push(href),
     refresh: () => {},
-    replace: () => {},
+    replace: (href: string) => replaced.push(href),
   }),
 }))
 
+// O envio da nota: o seletor de arquivo de verdade sobe no R2 (XHR); aqui um botão entrega o
+// arquivo que o teste escolheu, como o `FileUploader` entrega depois do upload.
+type Uploaded = { url: string; fileType: string; sizeBytes: number; filename: string }
+let nextUpload: Uploaded | null = null
+const originalUploader = { ...(await import('../src/components/media/file-uploader')) }
+mock.module('../src/components/media/file-uploader', () => ({
+  ...originalUploader,
+  FileUploader: ({
+    onUploaded,
+    label,
+  }: {
+    onUploaded: (file: Uploaded) => void
+    label?: string
+  }) => (
+    <button type="button" onClick={() => nextUpload && onUploaded(nextUpload)}>
+      {label}
+    </button>
+  ),
+}))
+afterAll(() => mock.module('../src/components/media/file-uploader', () => originalUploader))
+
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
+const { toast } = await import('sonner')
 const { SchoolsClient } = await import('../src/app/admin/escolas/schools-client')
 const { SchoolDetailClient } = await import('../src/app/admin/escolas/[id]/school-detail-client')
 
@@ -157,9 +182,16 @@ const submit = async (form: Element | null) => {
 }
 const posts = (suffix: string) =>
   calls.filter((c) => c.method !== 'GET' && c.url.endsWith(suffix)).map((c) => c.body)
+/** Os botões com este texto, cada um apagado ou não (o botão de só leitura aparece apagado). */
+const disabledOf = (label: string) =>
+  byText('button', label).map((el) => (el as HTMLButtonElement).disabled)
+const detailReads = () =>
+  calls.filter((c) => c.method === 'GET' && c.url === `/api/admin/schools/${ID}`).length
 
 beforeEach(() => {
   pushed.length = 0
+  replaced.length = 0
+  nextUpload = null
 })
 afterEach(() => {
   globalThis.fetch = originalFetch
@@ -229,7 +261,10 @@ describe('Escolas: a lista', () => {
     })
     const staff = await mount(<SchoolsClient currentRole="staff" />)
     expect(text()).toContain('Só leitura.')
-    expect(byText('button', 'Nova escola').length).toBe(0)
+    // Revisão do G: o botão fica apagado, não some (a faixa explica quem muda).
+    expect(byText('button', 'Nova escola').map((b) => (b as HTMLButtonElement).disabled)).toEqual([
+      true,
+    ])
     expect(text()).toContain('Nenhuma escola ainda')
     await act(async () => staff.root.unmount())
     document.body.innerHTML = ''
@@ -357,7 +392,8 @@ describe('Escolas: o contrato', () => {
       expect(text()).toContain('01/02/2030 a 31/12/2030')
       expect(text()).toContain('90 dias')
       expect(text()).toContain('12.345.678/0001-90')
-      expect(byText('button', 'Mudar vagas, professores e fim').length).toBe(0)
+      expect(disabledOf('Mudar vagas, professores e fim')).toEqual([true])
+      expect(disabledOf('Mudar nome e unidade')).toEqual([true])
       await click(byText('[role="tab"]', 'Bibliotecas')[0])
       expect(text()).toContain('Contratada')
       expect(text()).toContain('44 alunos do 5º A e do 5º B')
@@ -559,6 +595,384 @@ describe('Escolas: a gestão', () => {
       expect(rows[1]).toContain('Retirada, em 06/12/2026')
       expect(rows[2]).toContain('Convite cancelado')
       expect(byText('button', 'Reenviar').length).toBe(0)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+})
+
+describe('Escolas: revisão do G', () => {
+  const openCharge: SchoolChargeView = {
+    id: '5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e',
+    contractId: CONTRACT,
+    kind: 'mensal',
+    month: '2030-02',
+    seats: 88,
+    amountCents: MES_88,
+    dueOn: '2030-02-10',
+    status: 'aberta',
+    pixText: null,
+    invoiceStorageKey: null,
+    paidAt: null,
+    createdBy: 'u1',
+    createdAt: '2026-12-05T12:00:00.000Z',
+    updatedAt: '2026-12-05T12:00:00.000Z',
+  }
+  const step: SchoolImplantationStepView = {
+    id: '6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f',
+    contractId: CONTRACT,
+    kind: 'passo',
+    title: 'Criar as turmas',
+    detail: null,
+    scheduledAt: null,
+    doneAt: null,
+    sort: 0,
+  }
+  const turma = (
+    id: string,
+    name: string,
+    over: Partial<SchoolAdminClassView> = {},
+  ): SchoolAdminClassView => ({
+    id,
+    schoolYearId: 'y30',
+    schoolYearLabel: '2030',
+    schoolYearStatus: 'ativo',
+    name,
+    grade: 'ef5',
+    status: 'ativa',
+    students: 20,
+    ...over,
+  })
+  const person = (over: Partial<InstitutionPersonView>): InstitutionPersonView => ({
+    invitationId: INV,
+    email: 'renata.souza@ipeamarelo.edu.br',
+    role: 'gestao',
+    status: 'active',
+    userId: 'u2',
+    name: 'Renata Souza',
+    invitedAt: '2026-12-04T12:00:00.000Z',
+    expiresAt: '2026-12-18T12:00:00.000Z',
+    acceptedAt: '2026-12-05T12:00:00.000Z',
+    endedAt: null,
+    ...over,
+  })
+
+  test('a nota fiscal só PDF: outro tipo é recusado com a frase e nada vai à cobrança', async () => {
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({
+          institution: institution(),
+          school: school({ contracts: [contractView()], charges: [openCharge] }),
+        })
+      if (call.url === `/api/admin/schools/${ID}/charges/${openCharge.id}`)
+        return Response.json({ charge: openCharge })
+      return undefined
+    })
+    const errors: string[] = []
+    const originalError = toast.error
+    toast.error = ((message: string) => {
+      errors.push(message)
+      return 0
+    }) as typeof toast.error
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="cobrancas" />,
+    )
+    try {
+      await click(byText('button', 'Enviar a nota')[0])
+      nextUpload = {
+        url: 'r2priv:admin/attachments/nota.png',
+        fileType: 'image/png',
+        sizeBytes: 10,
+        filename: 'nota.png',
+      }
+      await click(byText('button', 'Escolher o PDF da nota')[0])
+      expect(errors).toEqual([
+        'A nota fiscal precisa ser um arquivo PDF. Escolha o PDF da nota e envie de novo.',
+      ])
+      expect(posts(`/charges/${openCharge.id}`)).toEqual([])
+      // O PDF de verdade vai para a cobrança com a chave sem o `r2priv:`.
+      await click(byText('button', 'Enviar a nota')[0])
+      nextUpload = {
+        url: 'r2priv:admin/attachments/nota.pdf',
+        fileType: 'application/pdf',
+        sizeBytes: 10,
+        filename: 'nota.pdf',
+      }
+      await click(byText('button', 'Escolher o PDF da nota')[0])
+      expect(posts(`/charges/${openCharge.id}`)).toEqual([
+        { invoiceStorageKey: 'admin/attachments/nota.pdf' },
+      ])
+      expect(errors.length).toBe(1)
+    } finally {
+      toast.error = originalError
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('as turmas escondidas (encerrada ou de ano encerrado) não ficam na escolha nem voltam ao salvar', async () => {
+    const quintoA = '0a1b2c3d-0000-4000-8000-00000000000a'
+    const quintoB = '0a1b2c3d-0000-4000-8000-00000000000b'
+    const quartoA = '0a1b2c3d-0000-4000-8000-00000000000c'
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({
+          institution: institution(),
+          school: school({
+            contracts: [
+              contractView({
+                modules: [
+                  {
+                    module: 'biblioteca_escolar',
+                    allClasses: false,
+                    classIds: [quintoA, quintoB, quartoA],
+                  },
+                ],
+              }),
+            ],
+            classes: [
+              turma(quintoA, '5º A'),
+              turma(quintoB, '5º B', { status: 'encerrada' }),
+              turma(quartoA, '4º A', {
+                schoolYearId: 'y29',
+                schoolYearLabel: '2029',
+                schoolYearStatus: 'encerrado',
+              }),
+            ],
+          }),
+        })
+      if (call.url.endsWith(`/contracts/${CONTRACT}/modules`)) return Response.json({ modules: [] })
+      return undefined
+    })
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="bibliotecas" />,
+    )
+    try {
+      await click(byText('button', 'Mudar as bibliotecas')[0])
+      const boxes = () => [...document.querySelectorAll('input[type="checkbox"]')]
+      expect(boxes().map((b) => b.parentElement?.textContent?.trim())).toEqual(['5º A (20 alunos)'])
+      expect(boxes().map((b) => (b as HTMLInputElement).checked)).toEqual([true])
+      // Desmarcar a única visível deixa a escolha vazia: as escondidas não contam nem passam.
+      await click(boxes()[0])
+      const form = () => document.querySelector('form[aria-label="Bibliotecas do contrato"]')
+      await submit(form())
+      expect(text()).toContain('Escolha pelo menos uma turma, ou marque todas as turmas.')
+      expect(posts('/modules')).toEqual([])
+      await click(boxes()[0])
+      await submit(form())
+      expect(posts(`/contracts/${CONTRACT}/modules`)).toEqual([
+        { modules: [{ module: 'biblioteca_escolar', allClasses: false, classIds: [quintoA] }] },
+      ])
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('Cancelar não deixa sobra: o formulário abre de novo com o que está salvo', async () => {
+    const quintoA = '0a1b2c3d-0000-4000-8000-00000000000a'
+    mockFetch((call) =>
+      call.url === `/api/admin/schools/${ID}` && call.method === 'GET'
+        ? Response.json({
+            institution: institution(),
+            school: school({
+              contracts: [
+                contractView({
+                  modules: [
+                    { module: 'biblioteca_escolar', allClasses: false, classIds: [quintoA] },
+                  ],
+                }),
+              ],
+              classes: [turma(quintoA, '5º A')],
+            }),
+          })
+        : undefined,
+    )
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="bibliotecas" />,
+    )
+    try {
+      const radio = (value: string) =>
+        document.querySelector(`input[name="biblioteca"][value="${value}"]`) as HTMLInputElement
+      await click(byText('button', 'Mudar as bibliotecas')[0])
+      expect(radio('some').checked).toBe(true)
+      await click(radio('none'))
+      expect(radio('none').checked).toBe(true)
+      await click(byText('button', 'Cancelar')[0])
+      await click(byText('button', 'Mudar as bibliotecas')[0])
+      expect([radio('some').checked, radio('none').checked]).toEqual([true, false])
+      const box = document.querySelector('input[type="checkbox"]') as HTMLInputElement | null
+      expect(box?.checked).toBe(true)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('a leitura que falha depois de uma mudança aparece na tela, com o carregar de novo', async () => {
+    let fail = false
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return fail
+          ? Response.json({ error: { code: 'UPSTREAM_ERROR', message: 'fora' } }, { status: 503 })
+          : Response.json({
+              institution: institution(),
+              school: school({ contracts: [contractView()], steps: [step] }),
+            })
+      if (call.url === `/api/admin/schools/${ID}/steps/${step.id}`) {
+        fail = true
+        return Response.json({ step: { ...step, doneAt: '2026-12-05T12:00:00.000Z' } })
+      }
+      return undefined
+    })
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="implantacao" />,
+    )
+    try {
+      expect(document.querySelector('[role="alert"]') === null).toBe(true)
+      await click(byText('button', 'Marcar como feito')[0])
+      const alert = document.querySelector('[role="alert"]')?.textContent ?? ''
+      expect(alert).toContain('A escola não carregou de novo depois da mudança')
+      expect(alert).toContain('O serviço não respondeu agora.')
+      // A página continua com o que tinha (sem trocar pela tela de erro inteira).
+      expect(text()).toContain('Passos e encontros')
+      fail = false
+      await click(byText('button', 'Carregar de novo')[0])
+      expect(document.querySelector('[role="alert"]') === null).toBe(true)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('convidar e retirar leem a escola de novo (as contagens do topo e do Contrato)', async () => {
+    let people: InstitutionPersonView[] = [person({})]
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({ institution: institution(), school: school() })
+      if (call.url === `/api/admin/schools/${ID}/people`) return Response.json({ people })
+      if (call.url === `/api/admin/schools/${ID}/invitations`) {
+        const invited = person({
+          invitationId: 'x9',
+          email: 'nova@ipe.edu.br',
+          status: 'pending',
+          userId: null,
+          name: null,
+          acceptedAt: null,
+        })
+        people = [...people, invited]
+        return Response.json({ person: invited, emailSent: true }, { status: 201 })
+      }
+      if (call.url === `/api/admin/schools/${ID}/invitations/${INV}/revoke`) {
+        people = people.map((p) => (p.invitationId === INV ? { ...p, status: 'ended' } : p))
+        return Response.json({ person: people[0] })
+      }
+      return undefined
+    })
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="gestao" />,
+    )
+    try {
+      expect(detailReads()).toBe(1)
+      await setValue(document.querySelector('#escola-convite-email'), 'nova@ipe.edu.br')
+      await submit(document.querySelector('form[aria-label="Convidar a gestão"]'))
+      expect(posts('/invitations').length).toBe(1)
+      expect(detailReads()).toBe(2)
+      await click(byText('button', 'Retirar')[0])
+      const confirmar = [...document.querySelectorAll('[role="dialog"] button')].find(
+        (b) => b.textContent?.trim() === 'Retirar',
+      )
+      await click(confirmar)
+      expect(posts(`/invitations/${INV}/revoke`).length).toBe(1)
+      expect(detailReads()).toBe(3)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('trocar de aba escreve ?aba= no endereço e guarda os outros parâmetros', async () => {
+    const happy = (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM
+    const before = window.location.href
+    happy.setURL(`http://localhost/admin/escolas/${ID}?origem=lista`)
+    mockFetch((call) =>
+      call.url === `/api/admin/schools/${ID}` && call.method === 'GET'
+        ? Response.json({ institution: institution(), school: school() })
+        : undefined,
+    )
+    const { root } = await mount(<SchoolDetailClient schoolId={ID} currentRole="admin" />)
+    try {
+      await click(byText('[role="tab"]', 'Gestão')[0])
+      await click(byText('[role="tab"]', 'Cobranças')[0])
+      expect(replaced).toEqual([
+        `/admin/escolas/${ID}?origem=lista&aba=gestao`,
+        `/admin/escolas/${ID}?origem=lista&aba=cobrancas`,
+      ])
+      expect(text()).toContain('Esta escola ainda não tem contrato para cobrar.')
+    } finally {
+      await act(async () => root.unmount())
+      happy.setURL(before)
+    }
+  })
+
+  test('só leitura: os botões de cada aba ficam apagados, não somem', async () => {
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({
+          institution: institution(),
+          school: school({
+            contracts: [contractView({ status: 'rascunho' })],
+            charges: [],
+            steps: [step],
+          }),
+        })
+      if (call.url === `/api/admin/schools/${ID}/people`)
+        return Response.json({ people: [person({})] })
+      return undefined
+    })
+    const { root } = await mount(<SchoolDetailClient schoolId={ID} currentRole="staff" />)
+    try {
+      expect(text()).toContain('Só leitura.')
+      expect(disabledOf('Mudar nome e unidade')).toEqual([true])
+      expect(disabledOf('Mudar o rascunho')).toEqual([true])
+      expect(disabledOf('Ativar o contrato')).toEqual([true])
+      expect(disabledOf('Descartar o rascunho')).toEqual([true])
+      await click(byText('[role="tab"]', 'Bibliotecas')[0])
+      expect(disabledOf('Mudar as bibliotecas')).toEqual([true])
+      await click(byText('[role="tab"]', 'Implantação')[0])
+      expect(disabledOf('Marcar como feito')).toEqual([true])
+      expect(disabledOf('Apagar')).toEqual([true])
+      const stepForm = document.querySelector('form[aria-label="Novo passo"] fieldset')
+      expect((stepForm as HTMLFieldSetElement | null)?.disabled).toBe(true)
+      await click(byText('[role="tab"]', 'Gestão')[0])
+      expect(disabledOf('Retirar')).toEqual([true])
+      const inviteForm = document.querySelector('form[aria-label="Convidar a gestão"] fieldset')
+      expect((inviteForm as HTMLFieldSetElement | null)?.disabled).toBe(true)
+      await click(byText('[role="tab"]', 'Encerramento')[0])
+      expect(disabledOf('Salvar a situação')).toEqual([true])
+      expect(calls.filter((c) => c.method !== 'GET').length).toBe(0)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('só leitura: o contrato em vigor mostra as ações apagadas, também nas cobranças e no encerramento', async () => {
+    mockFetch((call) =>
+      call.url === `/api/admin/schools/${ID}` && call.method === 'GET'
+        ? Response.json({
+            institution: institution(),
+            school: school({ contracts: [contractView()], charges: [openCharge] }),
+          })
+        : undefined,
+    )
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="staff" initialTab="cobrancas" />,
+    )
+    try {
+      const chargeForm = document.querySelector('form[aria-label="Nova cobrança"] fieldset')
+      expect((chargeForm as HTMLFieldSetElement | null)?.disabled).toBe(true)
+      expect(disabledOf('Colar o Pix')).toEqual([true])
+      expect(disabledOf('Enviar a nota')).toEqual([true])
+      expect(disabledOf('Marcar como paga')).toEqual([true])
+      expect(disabledOf('Cancelar')).toEqual([true])
+      await click(byText('[role="tab"]', 'Encerramento')[0])
+      expect(disabledOf('Dar o aviso')).toEqual([true])
+      expect(disabledOf('Encerrar o contrato')).toEqual([true])
     } finally {
       await act(async () => root.unmount())
     }

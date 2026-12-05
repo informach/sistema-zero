@@ -304,6 +304,7 @@ export function createServer(deps: HttpDeps) {
       adminRoutes({
         service: deps.service,
         people: deps.people,
+        schoolAdmin: deps.schoolAdmin,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),

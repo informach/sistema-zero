@@ -152,60 +152,76 @@ beforeEach(() => {
 })
 
 describe('BFF das escolas: a lista', () => {
-  test('lê só as escolas e junta o resumo de cada uma; o bloco que falha vira "não carregou"', async () => {
+  // Revisão do G: a lista lia o bloco `/school` de cada escola da página (até 21 pedidos no mesmo
+  // teto de 120 leituras por minuto da equipe). Agora o resumo vem na lista do serviço: UM pedido.
+  const RESUMO = {
+    contractStatus: 'ativo',
+    seats: 88,
+    seatsUsed: 12,
+    openCharges: 1,
+    openChargesCents: schoolMonthlyPrice(88).totalCents,
+    overdueCharges: 0,
+  }
+
+  test('lê só as escolas com o resumo que o serviço calculou, num pedido só; sem resumo vira "não carregou"', async () => {
     const A = '11111111-1111-4111-8111-111111111111'
     const B = '22222222-2222-4222-8222-222222222222'
-    handler = (call) => {
-      if (call.path === BASE)
-        return {
-          status: 200,
-          body: { items: [institution(A, 'Escola Ipê'), institution(B, 'Colégio Jacarandá')] },
-        }
-      if (call.path === `${BASE}/${A}/school`)
-        return { status: 200, body: { school: schoolView() } }
-      return { status: 503, body: { error: { code: 'UPSTREAM_ERROR', message: 'fora' } } }
-    }
+    handler = (call) =>
+      call.path === BASE
+        ? {
+            status: 200,
+            body: {
+              items: [
+                { ...institution(A, 'Escola Ipê'), school: RESUMO },
+                institution(B, 'Colégio Jacarandá'),
+              ],
+            },
+          }
+        : { status: 200, body: { school: schoolView() } }
     const res = await list.GET(req('/api/admin/schools'))
     expect(res.status).toBe(200)
     const body = (await res.json()) as {
-      items: { institution: { id: string }; summary: unknown }[]
+      items: { institution: Record<string, unknown>; summary: unknown }[]
       total: number
       page: number
     }
-    expect(calls.map((c) => [c.path, c.query])).toEqual([
-      [BASE, { kind: 'escola' }],
-      [`${BASE}/${A}/school`, undefined],
-      [`${BASE}/${B}/school`, undefined],
-    ])
+    expect(calls.map((c) => [c.path, c.query])).toEqual([[BASE, { kind: 'escola' }]])
     expect([body.total, body.page]).toEqual([2, 1])
     expect(body.items.map((item) => [item.institution.id, item.summary])).toEqual([
-      [
-        A,
-        {
-          contractStatus: 'ativo',
-          seats: 88,
-          seatsUsed: 12,
-          openCharges: 1,
-          openChargesCents: schoolMonthlyPrice(88).totalCents,
-          overdueCharges: 0,
-        },
-      ],
+      [A, RESUMO],
       [B, null],
     ])
+    // O resumo não fica repetido dentro do cadastro.
+    expect('school' in (body.items[0]?.institution ?? {})).toBe(false)
   })
 
-  test('20 por página: a página 2 lê só o bloco das escolas dela; página torta vira 1', async () => {
-    const items = Array.from({ length: 23 }, (_, i) =>
-      institution(`00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, `Escola ${i}`),
-    )
+  test('20 por página: cada página é um pedido só à borda; página torta vira 1', async () => {
+    const items = Array.from({ length: 23 }, (_, i) => ({
+      ...institution(`00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, `Escola ${i}`),
+      school: RESUMO,
+    }))
     handler = (call) =>
       call.path === BASE
         ? { status: 200, body: { items } }
         : { status: 200, body: { school: schoolView() } }
     const res = await list.GET(req('/api/admin/schools?page=2'))
-    const body = (await res.json()) as { items: unknown[]; page: number; pageSize: number }
+    const body = (await res.json()) as {
+      items: { institution: { name: string }; summary: unknown }[]
+      page: number
+      pageSize: number
+    }
     expect([body.items.length, body.page, body.pageSize]).toEqual([3, 2, 20])
-    expect(calls).toHaveLength(4)
+    expect(body.items.map((item) => item.institution.name)).toEqual([
+      'Escola 20',
+      'Escola 21',
+      'Escola 22',
+    ])
+    expect(calls).toHaveLength(1)
+    calls.length = 0
+    const primeira = (await (await list.GET(req('/api/admin/schools'))).json()) as {
+      items: unknown[]
+    }
+    expect([primeira.items.length, calls.length]).toEqual([20, 1])
     calls.length = 0
     const torta = (await (await list.GET(req('/api/admin/schools?page=abc'))).json()) as {
       page: number
@@ -271,6 +287,27 @@ describe('BFF das escolas: criar e ler', () => {
     handler = () => ({ status: 201, body: { institution: institution(ID, 'Escola Ipê') } })
     await list.POST(req('/x', 'POST', { name: 'Escola Ipê', unitName: '   ' }))
     expect(calls.map((c) => c.method)).toEqual(['POST'])
+  })
+
+  test('a escola nasce e o PATCH da unidade cai (rede ou tempo): 201 com o recado, nunca 500', async () => {
+    handler = (call) => {
+      if (call.method === 'POST')
+        return { status: 201, body: { institution: institution(ID, 'Escola Ipê') } }
+      throw new DOMException('The operation timed out.', 'TimeoutError')
+    }
+    const res = await list.POST(
+      req('/x', 'POST', { name: 'Escola Ipê', unitName: 'Unidade Centro' }),
+    )
+    expect(res.status).toBe(201)
+    const body = (await res.json()) as {
+      institution: { id: string }
+      unitNameError: { code: string; message: string }
+    }
+    expect([body.institution.id, body.unitNameError]).toEqual([
+      ID,
+      { code: 'UPSTREAM_ERROR', message: 'O serviço não respondeu a tempo.' },
+    ])
+    expect(calls.map((c) => c.method)).toEqual(['POST', 'PATCH'])
   })
 
   test('o detalhe junta o cadastro e o bloco da escola; o erro de um dos dois chega como veio', async () => {
@@ -420,6 +457,34 @@ describe('BFF das escolas: gestão, contrato, cobranças e implantação', () =>
     ])
   })
 
+  test('a nota é um PDF: a chave que não termina em .pdf para no BFF com 400; apagar passa', async () => {
+    for (const key of ['admin/attachments/a.png', 'admin/attachments/a.bin', '../a.pdf']) {
+      const res = await charge.PATCH(
+        req('/x', 'PATCH', { invoiceStorageKey: key }),
+        sub('chargeId', ID, SUB),
+      )
+      expect(res.status).toBe(400)
+      expect(((await res.json()) as { error: { code: string } }).error.code).toBe('SCHOOL_INVALID')
+    }
+    const png = await charge.PATCH(
+      req('/x', 'PATCH', { invoiceStorageKey: 'admin/attachments/a.png' }),
+      sub('chargeId', ID, SUB),
+    )
+    expect(await png.json()).toEqual({
+      error: { code: 'SCHOOL_INVALID', message: 'A nota fiscal precisa ser um arquivo PDF.' },
+    })
+    expect(calls).toHaveLength(0)
+    await charge.PATCH(req('/x', 'PATCH', { invoiceStorageKey: null }), sub('chargeId', ID, SUB))
+    await charge.PATCH(
+      req('/x', 'PATCH', { invoiceStorageKey: ' admin/attachments/a.PDF ' }),
+      sub('chargeId', ID, SUB),
+    )
+    expect(calls.map((c) => c.body)).toEqual([
+      { invoiceStorageKey: null },
+      { invoiceStorageKey: ' admin/attachments/a.PDF ' },
+    ])
+  })
+
   test('id fora do formato para no BFF com 404, sem ir ao gateway', async () => {
     const responses = [
       await one.GET(req('/x'), ctx('../../auth')),
@@ -494,6 +559,9 @@ describe('réguas da tela de escolas', () => {
     expect(lib.invoiceKeyFromReference('r2priv:../segredo.pdf')).toBeNull()
     expect(lib.invoiceKeyFromReference('r2priv:a b.pdf')).toBeNull()
     expect(lib.invoiceKeyFromReference(`r2priv:${'a'.repeat(301)}`)).toBeNull()
+    // G (revisão): só PDF. O upload guarda a extensão do nome do arquivo (sem ela, `.bin`).
+    expect(lib.invoiceKeyFromReference('r2priv:admin/attachments/9b1c.png')).toBeNull()
+    expect(lib.invoiceKeyFromReference('r2priv:admin/attachments/9b1c.bin')).toBeNull()
   })
 
   test('as vagas, os reais e o instante de São Paulo', () => {

@@ -17,6 +17,7 @@ import { Spinner } from '@sistemazero/ui/spinner'
 import { Tabs } from '@sistemazero/ui/tabs'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
@@ -25,6 +26,7 @@ import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import {
   contractInForce,
+  isSchoolTab,
   openChargesOf,
   SCHOOL_STATUS_TONE,
   SCHOOL_TABS,
@@ -150,6 +152,7 @@ export function SchoolDetailClient({
   initialTab?: SchoolTab
 }) {
   const canWrite = canWriteRole(currentRole)
+  const router = useRouter()
   const [detail, setDetail] = useState<SchoolDetail | null>(null)
   const [loadError, setLoadError] = useState<ApiError | null>(null)
   const [tab, setTab] = useState<SchoolTab>(initialTab)
@@ -167,6 +170,14 @@ export function SchoolDetailClient({
   useEffect(() => {
     void load()
   }, [load])
+
+  /** Troca a aba e escreve `?aba=` no endereço (os outros parâmetros ficam), para voltar nela. */
+  function chooseTab(next: SchoolTab) {
+    setTab(next)
+    const params = new URLSearchParams(window.location.search)
+    params.set('aba', next)
+    router.replace(`${window.location.pathname}?${params.toString()}`, { scroll: false })
+  }
 
   const back = (
     <Link
@@ -223,8 +234,13 @@ export function SchoolDetailClient({
               <Badge variant={SCHOOL_STATUS_TONE[institution.status]}>
                 {INSTITUTION_STATUS_LABELS[institution.status]}
               </Badge>
-              {canWrite && !editingName ? (
-                <Button size="sm" variant="outline" onClick={() => setEditingName(true)}>
+              {!editingName ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!canWrite}
+                  onClick={() => setEditingName(true)}
+                >
                   Mudar nome e unidade
                 </Button>
               ) : null}
@@ -234,6 +250,21 @@ export function SchoolDetailClient({
       </div>
 
       {canWrite ? null : <ReadOnlyNotice />}
+
+      {loadError ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-3 rounded-xl bg-destructive/10 px-4 py-3 text-destructive text-sm"
+        >
+          <span>
+            A escola não carregou de novo depois da mudança, e o que aparece aqui pode estar
+            desatualizado. {schoolErrorMessage(loadError)}
+          </span>
+          <Button size="sm" variant="outline" onClick={() => void load()}>
+            Carregar de novo
+          </Button>
+        </div>
+      ) : null}
 
       {editingName ? (
         <IdentityForm
@@ -275,7 +306,9 @@ export function SchoolDetailClient({
 
       <Tabs
         value={tab}
-        onChange={(value) => setTab(value as SchoolTab)}
+        onChange={(value) => {
+          if (isSchoolTab(value)) chooseTab(value)
+        }}
         items={SCHOOL_TABS.map((item) => ({ value: item.value, label: item.label }))}
       />
 

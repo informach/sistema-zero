@@ -48,13 +48,22 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
   const contract = currentContract(school.contracts)
   const library = libraryOf(contract)
   const [editing, setEditing] = useState(false)
-  const [choice, setChoice] = useState<Choice>(
-    library ? (library.allClasses ? 'all' : 'some') : 'none',
-  )
-  const [picked, setPicked] = useState<string[]>(library?.classIds ?? [])
+  const [choice, setChoice] = useState<Choice>('none')
+  const [picked, setPicked] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const groups = selectableByYear(school.classes)
+  // Só as turmas que aparecem para marcar contam: a turma encerrada ou de ano encerrado que estava
+  // na biblioteca não fica escondida na escolha (não daria para desmarcar e seria mandada de novo).
+  const selectable = new Set(groups.flatMap(([, group]) => group.classes.map((c) => c.id)))
+
+  /** Abre o formulário com o que está salvo agora (o Cancelar de antes não deixa sobra). */
+  function startEditing() {
+    setChoice(library ? (library.allClasses ? 'all' : 'some') : 'none')
+    setPicked((library?.classIds ?? []).filter((id) => selectable.has(id)))
+    setError(null)
+    setEditing(true)
+  }
 
   if (!contract) {
     return (
@@ -66,12 +75,13 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
     )
   }
 
-  const editable = canWrite && contract.status !== 'encerrado'
+  const editable = contract.status !== 'encerrado'
 
   async function save(event: React.FormEvent) {
     event.preventDefault()
-    if (!contract) return
-    if (choice === 'some' && picked.length === 0)
+    if (!contract || !canWrite) return
+    const chosen = picked.filter((id) => selectable.has(id))
+    if (choice === 'some' && chosen.length === 0)
       return setError('Escolha pelo menos uma turma, ou marque todas as turmas.')
     setError(null)
     setSaving(true)
@@ -84,7 +94,7 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
                 {
                   module: 'biblioteca_escolar',
                   allClasses: choice === 'all',
-                  classIds: choice === 'all' ? [] : picked,
+                  classIds: choice === 'all' ? [] : chosen,
                 },
               ],
       })
@@ -135,7 +145,7 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
             Jornada.
           </p>
           {editable && !editing ? (
-            <Button variant="outline" onClick={() => setEditing(true)}>
+            <Button variant="outline" disabled={!canWrite} onClick={startEditing}>
               Mudar as bibliotecas
             </Button>
           ) : null}

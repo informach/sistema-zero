@@ -26,6 +26,7 @@ async function montar() {
   const world = new InMemorySchoolWorld(staff, store)
   const gateway = new FakeInstitutionsGateway()
   const clock = () => new Date('2026-12-04T15:00:00Z')
+  const schoolStaff = world.staffRepository()
   const server = createServer({
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
@@ -45,7 +46,7 @@ async function montar() {
       clock,
     }),
     schoolAdmin: new InstitutionSchoolAdminService({
-      repo: world.staffRepository(),
+      repo: schoolStaff,
       logger: silentLogger,
       clock,
     }),
@@ -79,7 +80,7 @@ async function montar() {
     name: 'Paula',
     role: 'professor',
   })
-  return { server, staff, store, world, gateway, A, B }
+  return { server, staff, store, world, gateway, schoolStaff, A, B }
 }
 
 type Server = Awaited<ReturnType<typeof montar>>['server']
@@ -245,6 +246,15 @@ describe('rotas da equipe para a escola (Admin)', () => {
       pixText: 'PIX',
       invoiceStorageKey: 'notas/a/2027-03.pdf',
     })
+    // G (revisão): a nota é um PDF; outra extensão dá 400 com a frase.
+    const naoPdf = await call(server, 'PATCH', `${base}/charges/${chargeId}`, admin, {
+      invoiceStorageKey: 'notas/a/2027-03.png',
+    })
+    expect([
+      naoPdf.status,
+      code(naoPdf),
+      (naoPdf.body?.error as { message: string }).message,
+    ]).toEqual([400, 'SCHOOL_INVALID', 'A nota fiscal precisa ser um arquivo PDF.'])
     const paga = await call(server, 'POST', `${base}/charges/${chargeId}/paid`, admin)
     expect((paga.body?.charge as { status: string }).status).toBe('paga')
     const cancelar = await call(server, 'POST', `${base}/charges/${chargeId}/cancel`, admin)
@@ -268,6 +278,64 @@ describe('rotas da equipe para a escola (Admin)', () => {
     expect((unidade.body?.institution as { unitName: string }).unitName).toBe('Unidade Centro')
     const curto = await call(server, 'PATCH', base, admin, { unitName: 'X' })
     expect(code(curto)).toBe('INSTITUTION_INVALID')
+  })
+
+  test('G (revisão): a lista da equipe traz o resumo de cada escola numa leitura só', async () => {
+    const { server, staff, schoolStaff, A, B } = await montar()
+    const antiga = await staff.createInstitution({
+      kind: 'clinica',
+      name: 'Clínica Antiga',
+      slug: 'clinica-antiga',
+      contractModes: ['codigo'],
+      document: null,
+      createdBy: EQUIPE,
+    })
+    if (!antiga) throw new Error('seed')
+    const base = `/institutions/admin/institutions/${A}`
+    const criado = await call(server, 'POST', `${base}/contracts`, equipe('admin'), {
+      seats: 20,
+      startsOn: '2027-02-01',
+    })
+    const id = (criado.body?.contract as { id: string }).id
+    await call(server, 'POST', `${base}/contracts/${id}/activate`, equipe('admin'))
+    await call(server, 'POST', `${base}/contracts/${id}/charges`, equipe('admin'), {
+      kind: 'mensal',
+      month: '2027-03',
+    })
+    const antes = schoolStaff.summaryReads
+    const lista = await call(server, 'GET', '/institutions/admin/institutions', equipe('staff'))
+    expect(lista.status).toBe(200)
+    expect(schoolStaff.summaryReads - antes).toBe(1)
+    const items = lista.body?.items as { id: string; kind: string; school: unknown }[]
+    const resumo = new Map(items.map((item) => [item.id, item.school]))
+    expect(resumo.get(A)).toEqual({
+      contractStatus: 'ativo',
+      seats: 20,
+      seatsUsed: 0,
+      openCharges: 1,
+      openChargesCents: 20 * 14_900,
+      overdueCharges: 0,
+    })
+    expect(resumo.get(B)).toEqual({
+      contractStatus: null,
+      seats: null,
+      seatsUsed: 0,
+      openCharges: 0,
+      openChargesCents: 0,
+      overdueCharges: 0,
+    })
+    // A clínica antiga fica na lista (o filtro lê o histórico), sem resumo de escola.
+    expect(resumo.get(antiga.id)).toBeNull()
+    const escolas = await call(
+      server,
+      'GET',
+      '/institutions/admin/institutions?kind=escola',
+      equipe('staff'),
+    )
+    expect((escolas.body?.items as { id: string }[]).map((item) => item.id).sort()).toEqual(
+      [A, B].sort(),
+    )
+    expect(schoolStaff.summaryReads - antes).toBe(2)
   })
 
   test('o convite do quinto professor dá 409 TEACHER_LIMIT', async () => {
