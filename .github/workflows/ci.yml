@@ -108,7 +108,7 @@ jobs:
 
   ci:
     name: ci
-    needs: [typecheck]
+    needs: [typecheck, multiplayer-kernel]
     # A failed/skipped predecessor must produce a failing required `ci` check, not a skip.
     if: ${{ always() }}
     # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
@@ -158,6 +158,11 @@ jobs:
         env:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
         run: test "$TYPECHECK_RESULT" = success
+
+      - name: Exigir kernel certificado antes de preparar a suíte
+        env:
+          KERNEL_RESULT: ${{ needs.multiplayer-kernel.result }}
+        run: test "$KERNEL_RESULT" = success
 
       - uses: actions/checkout@v5
 
@@ -353,7 +358,15 @@ jobs:
           python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
           node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
 
+      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
+      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
       - name: Multiplayer (toolchain, transporte real e contratos)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
         run: bun --no-env-file scripts/multiplayer/test-foundation.ts
 
       # O compilador usa a gramática exata do runtime do aluno, sem executar a fonte.
