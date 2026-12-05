@@ -77,12 +77,21 @@ em hardware real continuam sob medição; não declarar toda a lentidão resolvi
 O cache original incluía a data do salvamento. O teste `47560652532` mostrou documento de execução
 idêntico com duas chamadas ao executor depois de mudar somente essa data. A candidata prepara e
 valida o documento antes da consulta ao cache e usa esse executável, os objetivos e o perfil para
-a identidade. Só o nonce imprevisível do leitor é canonizado para o hash; os bytes executados
-continuam usando o nonce próprio da requisição. Não há lista de campos de projeto ignorados.
+a identidade. A impressão é calculada antes da instrumentação do leitor, pelo mesmo compilador
+e com os mesmos recursos e opções. A execução recebe a mesma cópia capturada e seu escopo
+imprevisível próprio. Nenhum módulo codificado é alterado para o hash; não há lista de campos
+de projeto ignorados.
 
 O cache continua com TTL de dez minutos, teto de 200 entradas e sem capturas. Falhas continuam
 fora do cache. Alteração de executável/regra, estado inválido ou outro perfil não recebem o
 resultado anterior; verificações equivalentes em voo compartilham apenas a execução. Critérios
 estáticos, autorização, revisão e persistência de evidência são conferidos para cada pedido.
-`47561328528`: 23 testes aprovados, incluindo a equivalência exata dos documentos, invalidação
-por código/regra e recusa de estado inválido. A latência após publicar ainda precisa ser medida.
+A suíte cobre equivalência exata dos documentos simples e 3D oficiais, invalidação por código/regra,
+recusa de estado inválido e identidade/execução da mesma cópia mesmo se o chamador editar durante
+o preparo. A prova compara o documento com o compilador real e o escopo recebido pelo executor,
+sem procurar texto dentro de módulos codificados. A rodada final e a latência após publicar ainda
+precisam ser confirmadas.
+
+Baseline de produção às 20:01 UTC: o mesmo projeto preservado, alterando somente `updatedAt`,
+levou **55.811 ms** e **50.242 ms**, com 6/6 objetivos nas duas chamadas. Rota normal publicada com
+ator administrativo privilegiado: sem gravação de progresso, recompensas ou projeto da criança.
