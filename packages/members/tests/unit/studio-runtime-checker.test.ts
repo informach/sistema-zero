@@ -40,7 +40,7 @@ function setup(reply: (body: Record<string, unknown>) => Response | Promise<Resp
       objectives: [objective],
       ...(screenshots ? { screenshots } : {}),
     })
-  return { run, bodies, advance: (ms: number) => (clock += ms) }
+  return { checker, run, bodies, advance: (ms: number) => (clock += ms) }
 }
 const ok = (passed = true) =>
   Response.json({ ok: true, results: [{ id: 'anda', passed, detail: 'viu' }] })
@@ -266,4 +266,52 @@ test('o salvamento não apaga mudanças de código da identidade da verificaçã
     files: { ...project.files, 'script.js': 'console.log("Mudou de verdade")' },
   })
   expect(ctx.bodies).toHaveLength(2)
+})
+
+test('datas diferentes do mesmo programa em voo compartilham apenas a execução, não o estado do aluno', async () => {
+  const entered = Promise.withResolvers<void>()
+  const released = Promise.withResolvers<Response>()
+  const ctx = setup(() => {
+    entered.resolve()
+    return released.promise
+  })
+  const first = ctx.run()
+  await entered.promise
+  const second = ctx.run(false, { ...project, updatedAt: project.updatedAt + 1000 })
+  released.resolve(ok())
+  expect(await first).toEqual(await second)
+  expect(ctx.bodies).toHaveLength(1)
+})
+
+test('a data de salvamento não faz a verificação ignorar regras novas', async () => {
+  const ctx = setup(() => ok())
+  await ctx.run()
+  await ctx.checker.check({
+    requester: 'u1',
+    kind: 'classic',
+    project: { ...project, updatedAt: project.updatedAt + 1000 },
+    objectives: [
+      {
+        ...objective,
+        rule: {
+          ...objective.rule,
+          expect: { target: { kind: 'text' }, compare: 'contains', value: 'Outra condição' },
+        },
+      },
+    ],
+  })
+  expect(ctx.bodies).toHaveLength(2)
+})
+
+test('um estado de blocos diferente não é servido pelo resultado anterior', async () => {
+  const ctx = setup(() => ok())
+  await ctx.run()
+  // A semântica do IR ainda será conferida pelo preparador; nunca removê-lo da impressão.
+  const changed = {
+    ...project,
+    updatedAt: project.updatedAt + 1000,
+    blocksState: { changed: true },
+  }
+  await ctx.run(false, changed)
+  expect(ctx.bodies.length === 2).toBe(true)
 })

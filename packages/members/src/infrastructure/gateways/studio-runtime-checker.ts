@@ -54,6 +54,29 @@ interface CacheEntry {
  * - Executor fora do ar, lento ou com resposta estranha: `ProjectCheckUnavailableError`. Nunca
  *   aprova por falha.
  */
+/** Saved-at is not an execution input. Retain every other field, including IR,
+ * files, materials, extension configuration and project identity. Invalid or legacy
+ * timestamp shapes keep their full identity and validation behavior. */
+function classicExecutionIdentity(project: unknown): unknown {
+  if (
+    typeof project !== 'object' ||
+    project === null ||
+    Array.isArray(project) ||
+    !('createdAt' in project) ||
+    !('updatedAt' in project) ||
+    typeof project.createdAt !== 'number' ||
+    typeof project.updatedAt !== 'number' ||
+    !Number.isFinite(project.createdAt) ||
+    !Number.isFinite(project.updatedAt) ||
+    project.createdAt < 0 ||
+    project.updatedAt < project.createdAt ||
+    project.updatedAt > 8.64e15
+  )
+    return project
+  const { updatedAt: _savedAt, ...identity } = project
+  return identity
+}
+
 export function createStudioRuntimeChecker(
   opts: StudioRuntimeCheckerOptions,
 ): ProjectExecutionChecker {
@@ -209,7 +232,8 @@ export function createStudioRuntimeChecker(
             kind: input.kind,
             templateId: input.templateId ?? null,
             objectives: input.objectives,
-            project: input.project,
+            project:
+              input.kind === 'classic' ? classicExecutionIdentity(input.project) : input.project,
           }),
         )
         .digest('hex')
