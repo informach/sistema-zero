@@ -12,6 +12,16 @@ jobs:
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -38,6 +48,12 @@ jobs:
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: bun test tests/unit/learner-legacy-recorded-access.test.ts
+      - name: Fonte, vaga e reserva na transação PostgreSQL real
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: bun test tests/db/free-tool-reservation-policy.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

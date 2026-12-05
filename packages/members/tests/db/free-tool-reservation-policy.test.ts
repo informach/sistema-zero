@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { eq, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import {
@@ -76,14 +77,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       })
     return id
   }
-  function subject() {
-    const source = freeToolActorFixture({ clock })
-    if (source.kind !== 'learner_profile' || !source.financialOrigin.accountId)
-      throw new Error('Perfil/C obrigatório.')
+  function subject(allocationRequired = false) {
+    const payer = randomUUID()
+    const source = freeToolActorFixture({ clock, payer, allocationRequired })
+    if (source.kind !== 'learner_profile') throw new Error('Perfil/C obrigatório.')
     return {
       source,
       context: LearningCreationContext.capture(source, clock),
-      payer: source.financialOrigin.accountId,
+      payer,
       id: source.identity.profileId,
     }
   }
@@ -102,6 +103,61 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       ).length === 0
     )
   }
+  test('uma vaga familiar não vaza para o perfil assumido e só muda por alocação explícita', async () => {
+    const a = subject(true),
+      b = subject(true),
+      rights = new DrizzleAccessRightsRepository(db())
+    const sourceId = randomUUID(),
+      familyId = randomUUID(),
+      grantId = randomUUID()
+    const source = { kind: 'purchase' as const, id: sourceId, version: 1 }
+    await grant(b.payer)
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        state: 'confirmed',
+        beneficiary: { kind: 'family', familyId },
+        profileCapacity: 1,
+        grants: [
+          {
+            id: grantId,
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: selection.resource,
+            actions: ['start'],
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    const allocationId = randomUUID()
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId, source, profileId: a.id },
+      clock(),
+    )
+    expect(await failure(reserve(a))).toBeNull()
+    expect(await failure(reserve(b))).toBeInstanceOf(AccessDeniedError)
+    const denied = await failure(
+      rights.allocate(
+        { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: b.id },
+        clock(),
+      ),
+    )
+    expect(denied === null).toBe(false)
+    await rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, clock())
+    await rights.allocate(
+      { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: b.id },
+      clock(),
+    )
+    expect(await failure(reserve(b))).toBeNull()
+    expect(await failure(reserve(a))).toBeInstanceOf(AccessDeniedError)
+  })
   async function waitBlocked(pid: number) {
     const end = Date.now() + 1000
     do {
