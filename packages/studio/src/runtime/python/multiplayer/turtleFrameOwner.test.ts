@@ -349,3 +349,26 @@ test('a local capture registry is bounded, cleanup frees capacity, and no token 
     f.close()
   }
 })
+
+test('native preparation waits for the actual renderer and refuses an ended execution', async () => {
+  const f = await setup(true)
+  try {
+    let completed = false
+    const pending = f.owner.handle({ op: 'prepare' }, f.signal.signal).then((result) => {
+      completed = true
+      return result
+    })
+    await Promise.resolve()
+    expect(completed).toBe(false)
+    f.resume()
+    expect(await pending).toEqual({ ok: true, token: null })
+    expect(f.renderer.missionPose(100)).not.toBeNull()
+    f.owner.endExecution()
+    expect(await f.owner.handle({ op: 'prepare' }, f.signal.signal)).toEqual({
+      ok: false,
+      reason: 'unavailable',
+    })
+  } finally {
+    f.close()
+  }
+})

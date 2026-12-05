@@ -566,3 +566,33 @@ test('descarte revoga antes dos observadores e notifica uma única vez com reent
   expect(bridge.counts().replicas).toBe(0)
   expect(port.listeners()).toBe(0)
 })
+
+test('native authoring heading is confirmed rotation, independent of motion or coalesced states', async () => {
+  for (const native of [false, true]) {
+    const port = fakeTarget()
+    const bridge = createPythonTurtleRuntimeBridge({
+      target: port.target,
+      definitions: TURTLE_DEFINITIONS,
+      appearance: TURTLE_APPEARANCE,
+      palette: TURTLE_PALETTE,
+      descriptor: PYTHON_TURTLE_PRESENTATION,
+      controls,
+      drawingBudget: TURTLE_DRAWING_BUDGET,
+      authoringControls: native,
+    })
+    try {
+      const handle = bridge.createReplica(turtleView(1, 1, [0, 0], true))
+      await bridge.flush()
+      port.batches.length = 0
+      bridge.applyReplica(handle, turtleView(1, 1, [0, 2], true))
+      await bridge.flush()
+      const sprites = port.batches
+        .flatMap((batch) => batch.operations)
+        .filter((operation) => operation.op === 'sprite')
+      expect(sprites).toHaveLength(1)
+      expect(sprites[0]).toMatchObject({ heading: native ? 0 : 90, x: 0, y: -40 })
+    } finally {
+      bridge.dispose()
+    }
+  }
+})
