@@ -90,6 +90,7 @@ describe.skipIf(!databaseUrl)('Gravação com estados finais no PostgreSQL', () 
       capacity: 2,
       accessDays: 30,
       teacherIds: [ana.id, bruna.id],
+      recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
       schedule: [{ startsAt: '2026-11-07T17:00:00Z', endsAt: '2026-11-07T18:00:00Z' }],
     })
     await repository.transaction(cohort.id, (aggregate) => {

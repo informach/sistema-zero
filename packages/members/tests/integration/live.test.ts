@@ -414,6 +414,57 @@ test('S4: sessão de suporte lê a sala, mas não age nela em nenhuma rota de es
   expect((await f.send(`${base}/join`, child, join)).status).toBe(200)
 })
 
+test('Etapa 4: a política de gravação entra pelo Admin e a família autoriza pela rota dos pais', async () => {
+  const f = app()
+  const path = `/members/admin/live/courses/${f.course.id}/cohorts`
+  const recordingPolicy = { purpose: 'cohort_replay', retentionDays: 30 }
+  expect(
+    (
+      await f.send(path, admin, {
+        ...cohortBody,
+        recordingPolicy: { ...recordingPolicy, retentionDays: 91 },
+      })
+    ).status,
+  ).toBe(400)
+  expect(
+    (
+      await f.send(path, admin, {
+        ...cohortBody,
+        deliveryMode: 'onsite',
+        recordingPolicy,
+      })
+    ).status,
+  ).toBe(400)
+  const created = await f.send(path, admin, { ...cohortBody, recordingPolicy })
+  expect(created.status).toBe(201)
+  const { cohort } = (await created.json()) as { cohort: { id: string } }
+  await f.live.updateCohort({ ...actor, admin: true }, cohort.id, { status: 'open' })
+  const childId = randomUUID(),
+    parentId = randomUUID()
+  const enrollment = await f.live.enroll(actor, cohort.id, {
+    learnerId: childId,
+    accountId: parentId,
+    learnerName: 'Criança',
+  })
+  const route = `/members/parents/live/enrollments/${enrollment.id}/recording-consent`
+  const parent = {
+    'x-internal-token': admin['x-internal-token'],
+    'x-auth-user-id': parentId,
+    'x-auth-account-id': parentId,
+  }
+  const body = { granted: true, termsVersion: 'gravacao-encontro-2026-12-v1' }
+  // The child's own session and the support session never decide for the family.
+  expect((await f.send(route, { ...parent, 'x-auth-user-id': childId }, body)).status).toBe(404)
+  expect(
+    (await f.send(route, { ...parent, 'x-auth-impersonator-id': randomUUID() }, body)).status,
+  ).toBe(403)
+  expect((await f.send(route, parent, { ...body, granted: 'sim' })).status).toBe(400)
+  expect((await f.send(route, parent, { ...body, termsVersion: 'antiga' })).status).toBe(409)
+  const granted = await f.send(route, parent, body)
+  expect(granted.status).toBe(200)
+  expect(await granted.json()).toMatchObject({ recordingConsent: { granted: true } })
+})
+
 function send(f: ReturnType<typeof app>, path: string, headers: Record<string, string>) {
   return f.send(path, headers, cohortBody)
 }

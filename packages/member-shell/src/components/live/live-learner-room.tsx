@@ -7,6 +7,7 @@ import type {
   LiveRoomView,
   LiveSessionSummary,
 } from '@sistemazero/core/live'
+import { liveRecordingPolicyOf } from '@sistemazero/core/live'
 import { Button, Dialog } from '@sistemazero/ui'
 import {
   ArrowLeft,
@@ -478,7 +479,34 @@ function FutureMeeting({ room, teacherName }: { room: LiveRoomView; teacherName:
         </section>
       </div>
       {liveRoomIsOnsite(room) ? <OnsitePrepare room={room} /> : <DeviceChecklist room={room} />}
+      <RecordingNotice room={room} />
     </div>
+  )
+}
+
+/**
+ * A turma que grava avisa antes do encontro (proposta Família, Etapa 4). A gravação só acontece
+ * com a autorização de todas as famílias; quem decide é o Members, a tela só conta.
+ */
+function RecordingNotice({ room }: { room: LiveRoomView }) {
+  const policy = liveRecordingPolicyOf(room.cohort)
+  if (!policy) return null
+  const { card } = skin(room)
+  const days = `${policy.retentionDays} ${policy.retentionDays === 1 ? 'dia' : 'dias'}`
+  return (
+    <section
+      className={`${card} space-y-2 p-6`}
+      aria-labelledby="live-recording-notice"
+      data-live-recording-notice
+    >
+      <h2 id="live-recording-notice" className="sz-display text-xl">
+        Este encontro pode ser gravado
+      </h2>
+      <p className="font-medium text-muted-foreground">
+        Se todas as famílias da turma autorizarem, o encontro fica gravado para a turma rever por{' '}
+        {days}. A gravação é só da turma e não aparece em nenhum outro lugar.
+      </p>
+    </section>
   )
 }
 

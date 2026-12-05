@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/admin
 
+
+## Oficinas: gravação dos encontros online (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" e "Editar turma" (`oficinas/workshops-admin.tsx`, `RecordingPolicyFields`) ganharam
+"Gravar os encontros", DESLIGADO por padrão e escondido no presencial. Ligado: a finalidade ("Rever
+o encontro, só a turma") e os dias guardados (1 a 90, padrão 30), conferidos por
+`liveRecordingPolicyIssue` antes de sair. A criação só manda `recordingPolicy` quando ligado; a
+edição passa a política (ou `null`) a `cohortPatch` (`lib/live-teachers.ts`), que só põe o campo no
+PATCH quando ele muda. Editar avisa que mudar pede de novo a autorização de todas as famílias.
+Testes: os três casos de gravação em `tests/live-workshops-admin.test.tsx` e
+`tests/live-teachers.test.ts`.
+
 ## Oficinas: turma online ou presencial (proposta Família, Etapa 4, 05/12/2026)
 
 "Nova turma" (`oficinas/workshops-admin.tsx`, `CohortCreateDialog`) ganhou "Formato" (Online ao

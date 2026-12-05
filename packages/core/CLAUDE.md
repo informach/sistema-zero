@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+
+## Gravação do encontro online (proposta Família, Etapa 4, 05/12/2026)
+
+`live/recording-policy.ts` (em `@sistemazero/core/live`): `LiveRecordingPolicy {purpose,
+retentionDays}` (finalidade única `cohort_replay`, "Rever o encontro, só a turma"; prazo
+`LIVE_RECORDING_RETENTION_DAYS_MIN..MAX` = 1..90), `liveRecordingPolicyIssue` (a frase da recusa ou
+`null`), `liveRecordingPolicyOf` (null no presencial ou sem política), `sameLiveRecordingPolicy`
+(false se um lado é null), `LIVE_RECORDING_TERMS_VERSION` + `liveRecordingConsentText` (o texto
+que a família lê; mudar o texto = subir a versão, e as autorizações antigas deixam de valer),
+`liveRecordingConsentValid` (decisão concedida, na versão atual e na MESMA política),
+`liveRecordingGate` (`off | onsite | missing-consent {missing} | allowed`) e
+`liveRecordingRetainUntil`. Contratos: `LiveCohort.recordingPolicy?`, `LiveEnrollment.recordingConsent?`,
+`LiveRoomView.recordingGate?` (só professora) e `recording.retainUntil?`. Teste:
+`tests/live-recording-policy.test.ts`.
+
 ## Turma ao vivo online ou presencial (proposta Família, Etapa 4, 05/12/2026)
 
 `live/delivery.ts` (em `@sistemazero/core/live`): `LiveDeliveryMode` = `WorkshopDeliveryMode` de

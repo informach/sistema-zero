@@ -23,6 +23,17 @@ const uuid = () => t.String({ format: 'uuid' })
 const LIVE_MAX_CAPACITY = Math.max(...Object.values(LIVE_CAPACITY_LIMITS))
 const integer = (minimum: number, maximum: number) => t.Number({ minimum, maximum, multipleOf: 1 })
 const idParams = t.Object({ id: uuid() })
+/** The service checks the policy with `liveRecordingPolicyIssue` (Core); null turns it off. */
+const recordingPolicy = t.Union([
+  t.Object(
+    {
+      purpose: t.Literal('cohort_replay'),
+      retentionDays: t.Integer({ minimum: 1, maximum: 90 }),
+    },
+    { additionalProperties: false },
+  ),
+  t.Null(),
+])
 const audience = t.Union([t.Literal('adult'), t.Literal('kids')])
 const catalogQuery = t.Object({
   cursor: t.Optional(uuid()),
@@ -269,6 +280,18 @@ export function liveRoutes(deps: LiveRoutesDeps) {
         deps.live.assignLearner(resolveLiveActor(headers), params.id, body.learnerId),
       { params: idParams, body: t.Object({ learnerId: uuid() }) },
     )
+    .post(
+      '/enrollments/:id/recording-consent',
+      ({ headers, params, body }) =>
+        deps.live.decideRecordingConsent(resolveLiveActor(headers), params.id, body),
+      {
+        params: idParams,
+        body: t.Object(
+          { granted: t.Boolean(), termsVersion: t.String({ minLength: 1, maxLength: 80 }) },
+          { additionalProperties: false },
+        ),
+      },
+    )
 
   const admin = new Elysia({ prefix: '/members/admin/live' })
     .onTransform(guard)
@@ -303,6 +326,7 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           // The ceiling of each delivery mode is the service's (`LIVE_CAPACITY_LIMITS`).
           capacity: integer(1, LIVE_MAX_CAPACITY),
           deliveryMode: t.Optional(t.Union([t.Literal('online_live'), t.Literal('onsite')])),
+          recordingPolicy: t.Optional(recordingPolicy),
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),
@@ -327,6 +351,7 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           status: t.Optional(status),
           teacherIds: t.Optional(teacherIds),
           teacherNames: t.Optional(teacherNames),
+          recordingPolicy: t.Optional(recordingPolicy),
         }),
       },
     )

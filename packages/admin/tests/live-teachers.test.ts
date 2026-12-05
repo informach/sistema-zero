@@ -87,6 +87,30 @@ describe('escolha das professoras da turma', () => {
     expect(cohortPatch(reordered, { status: 'open', selection: both })).toBeNull()
   })
 
+  test('a gravação só vai no PATCH quando a política muda', () => {
+    const same = teacherSelectionPayload(['ana'], [ana])
+    if (!same.ok) throw new Error('seleção inválida')
+    const policy = { purpose: 'cohort_replay', retentionDays: 30 } as const
+    const off = { status: 'open' as const, teacherIds: ['ana'] }
+    const on = { ...off, recordingPolicy: policy }
+    // Sem o campo, a tela não mexe na gravação.
+    expect(cohortPatch(on, { status: 'open', selection: same })).toBeNull()
+    expect(cohortPatch(off, { status: 'open', selection: same, recordingPolicy: null })).toBeNull()
+    expect(
+      cohortPatch(on, { status: 'open', selection: same, recordingPolicy: { ...policy } }),
+    ).toBeNull()
+    expect(cohortPatch(off, { status: 'open', selection: same, recordingPolicy: policy })).toEqual({
+      recordingPolicy: policy,
+    })
+    expect(cohortPatch(on, { status: 'open', selection: same, recordingPolicy: null })).toEqual({
+      recordingPolicy: null,
+    })
+    const longer = { ...policy, retentionDays: 60 }
+    expect(cohortPatch(on, { status: 'open', selection: same, recordingPolicy: longer })).toEqual({
+      recordingPolicy: longer,
+    })
+  })
+
   test('a família na lista de inscrições', () => {
     expect(familyLabel({ id: '1', name: 'Rita Alves', email: 'rita@x.com' })).toBe(
       'Rita Alves · rita@x.com',

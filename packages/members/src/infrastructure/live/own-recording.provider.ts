@@ -1,8 +1,10 @@
 import {
   assistanceRequestExpired,
+  type LiveRecordingGate,
   type LiveRecordingState,
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
+  liveRecordingGate,
 } from '@sistemazero/core/live'
 import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { LiveService } from '../../application/live/live.service'
@@ -52,6 +54,22 @@ const RETRY_MAX_MS = 10 * 60_000
 const MAX_ATTEMPTS = 8
 const SYNC_CONCURRENCY = 4
 const CAPTURING: LiveRecordingState[] = ['starting', 'recording', 'processing', 'failed']
+
+/** Why the online encounter may not record now (proposta Família, decisão preservada 14). */
+function recordingRefusal(gate: LiveRecordingGate): LiveMediaError | null {
+  if (gate.status === 'allowed') return null
+  if (gate.status === 'onsite')
+    return new LiveMediaError('RECORDING_ONSITE', 'Encontro presencial não tem gravação.', 409)
+  if (gate.status === 'off')
+    return new LiveMediaError('RECORDING_OFF', 'A gravação desta turma está desligada.', 409)
+  return new LiveMediaError(
+    'RECORDING_OFF',
+    gate.missing === 1
+      ? 'Falta a autorização de uma família para gravar este encontro.'
+      : `Falta a autorização de ${gate.missing} famílias para gravar este encontro.`,
+    409,
+  )
+}
 
 /** Members owns desired state. Only authenticated receiver evidence advances confirmed state. */
 export class OwnRecordingProvider {
@@ -174,7 +192,11 @@ export class OwnRecordingProvider {
     if (!occurrence || !['live', 'ended', 'cancelled'].includes(occurrence.state)) return
     // The onsite encounter is never recorded (proposta Família, decisão preservada 1).
     if (aggregate && !liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort))) return
+    // Off by default: a policy and every active seat's valid consent, or nothing is captured.
+    const allowed =
+      !!aggregate && liveRecordingGate(aggregate.cohort, aggregate.enrollments).status === 'allowed'
     const existing = await this.findJob(occurrenceId)
+    if (!existing && !allowed) return
     // An occurrence that never went live (reception closed, cancelled) has nothing to record.
     if (!existing && occurrence.state !== 'live' && !occurrence.conductorId) return
     if (existing?.finishedAt || existing?.confirmedState === 'review') return
@@ -183,7 +205,8 @@ export class OwnRecordingProvider {
       (await this.ensureJob(occurrenceId, occurrence.state === 'live' ? 'recording' : 'stopped'))
     if (job.finishedAt || job.confirmedState === 'review') return
     const live = occurrence.state === 'live'
-    if (!live) await this.setDesired(occurrenceId, 'stopped')
+    // A withdrawn consent or a policy turned off stops the capture of a running encounter.
+    if (!live || !allowed) await this.setDesired(occurrenceId, 'stopped')
     let result: SendResult
     try {
       result = await this.send(occurrenceId)
@@ -386,6 +409,8 @@ export class OwnRecordingProvider {
       throw new LiveMediaError('RECORDING_ONSITE', 'Encontro presencial não tem gravação.', 409)
     if (action === 'pause') return this.confirmPaused(session.occurrenceId)
     if (action === 'resume') {
+      const refusal = recordingRefusal(liveRecordingGate(aggregate.cohort, aggregate.enrollments))
+      if (refusal) throw refusal
       const pendingHelp = await this.db
         .select({ assistance: liveWorkspaces.assistance })
         .from(liveWorkspaces)

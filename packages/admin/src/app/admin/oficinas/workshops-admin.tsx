@@ -4,13 +4,19 @@ import {
   LIVE_CAPACITY_LIMITS,
   LIVE_DELIVERY_MODE_LABELS,
   LIVE_DELIVERY_MODES,
+  LIVE_RECORDING_PURPOSE_LABELS,
+  LIVE_RECORDING_RETENTION_DAYS_MAX,
+  LIVE_RECORDING_RETENTION_DAYS_MIN,
   type LiveCatalogView,
   type LiveCohort,
   type LiveCourseSummary,
   type LiveCreateCohort,
   type LiveDeliveryMode,
   type LiveEnrollment,
+  type LiveRecordingPolicy,
   liveDeliveryModeOf,
+  liveRecordingPolicyIssue,
+  liveRecordingPolicyOf,
 } from '@sistemazero/core/live'
 import { liveDate, liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import { Badge, Button, Dialog, Input } from '@sistemazero/ui'
@@ -548,6 +554,8 @@ function CohortCreateDialog({
     currentUser.id ? [currentUser.id] : [],
   )
   const [deliveryMode, setDeliveryMode] = useState<LiveDeliveryMode>('online_live')
+  const [recording, setRecording] = useState(false)
+  const [retentionDays, setRetentionDays] = useState(String(DEFAULT_RETENTION_DAYS))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
@@ -604,6 +612,12 @@ function CohortCreateDialog({
       setError(schedule.error)
       return
     }
+    const recordingPolicy =
+      recording && deliveryMode !== 'onsite' ? recordingPolicyOf(retentionDays) : null
+    if (recordingPolicy && !recordingPolicy.ok) {
+      setError(recordingPolicy.error)
+      return
+    }
     // Corpo `LiveCreateCohort` SEM `courseId`: o curso vai na rota.
     const body: Omit<LiveCreateCohort, 'courseId'> = {
       title: String(data.get('title')),
@@ -614,6 +628,7 @@ function CohortCreateDialog({
       teacherIds: selection.teacherIds,
       teacherNames: selection.teacherNames,
       schedule: schedule.schedule,
+      ...(recordingPolicy ? { recordingPolicy: recordingPolicy.policy } : {}),
     }
     setBusy(true)
     setError(null)
@@ -810,6 +825,15 @@ function CohortCreateDialog({
           currentUserId={currentUser.id}
           disabled={busy}
         />
+        {deliveryMode === 'onsite' ? null : (
+          <RecordingPolicyFields
+            enabled={recording}
+            days={retentionDays}
+            disabled={busy}
+            onEnabled={setRecording}
+            onDays={setRetentionDays}
+          />
+        )}
         {course.lessons.map((lesson, index) => (
           <fieldset
             key={lesson.id}
@@ -834,6 +858,77 @@ function CohortCreateDialog({
   )
 }
 
+const DEFAULT_RETENTION_DAYS = 30
+
+/** A política que a tela manda, conferida pela régua do Core antes de sair. */
+function recordingPolicyOf(
+  days: string,
+): { ok: true; policy: LiveRecordingPolicy } | { ok: false; error: string } {
+  const policy = { purpose: 'cohort_replay', retentionDays: Number(days) } as const
+  const issue = liveRecordingPolicyIssue(policy)
+  return issue ? { ok: false, error: issue } : { ok: true, policy }
+}
+
+/**
+ * Gravação dos encontros online (proposta Família, Etapa 4): desligada por padrão. Ligada, a turma
+ * só grava com a autorização de cada família, no prazo escolhido aqui; quem confere é o members.
+ */
+function RecordingPolicyFields({
+  enabled,
+  days,
+  disabled,
+  onEnabled,
+  onDays,
+  note,
+}: {
+  enabled: boolean
+  days: string
+  disabled: boolean
+  onEnabled(value: boolean): void
+  onDays(value: string): void
+  note?: string
+}) {
+  return (
+    <fieldset className="min-w-0 space-y-3 rounded-lg border p-3" disabled={disabled}>
+      <legend className="px-2 text-sm font-medium">Gravação dos encontros</legend>
+      <label className="flex min-h-10 items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="size-4 accent-primary"
+          checked={enabled}
+          data-recording-toggle
+          onChange={(event) => onEnabled(event.target.checked)}
+        />
+        Gravar os encontros
+      </label>
+      {enabled ? (
+        <>
+          <p className="text-sm">Finalidade: {LIVE_RECORDING_PURPOSE_LABELS.cohort_replay}</p>
+          <label className={field}>
+            Dias que a gravação fica guardada
+            <Input
+              name="recordingDays"
+              type="number"
+              min={LIVE_RECORDING_RETENTION_DAYS_MIN}
+              max={LIVE_RECORDING_RETENTION_DAYS_MAX}
+              value={days}
+              onChange={(event) => onDays(event.target.value)}
+              required
+            />
+          </label>
+          <p className="text-xs text-muted-foreground">
+            Cada família autoriza no Família. Enquanto faltar uma autorização, os encontros não são
+            gravados.
+          </p>
+        </>
+      ) : (
+        <p className="text-xs text-muted-foreground">Sem gravação: ninguém revê os encontros.</p>
+      )}
+      {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
+    </fieldset>
+  )
+}
+
 function CohortSettingsDialog({
   cohort,
   currentUser,
@@ -851,6 +946,12 @@ function CohortSettingsDialog({
   const formId = useId()
   const [status, setStatus] = useState<LiveCohort['status']>(cohort.status)
   const [teacherIds, setTeacherIds] = useState<string[]>(() => [...cohort.teacherIds])
+  const onsite = liveDeliveryModeOf(cohort) === 'onsite'
+  const currentPolicy = liveRecordingPolicyOf(cohort)
+  const [recording, setRecording] = useState(currentPolicy !== null)
+  const [retentionDays, setRetentionDays] = useState(
+    String(currentPolicy?.retentionDays ?? DEFAULT_RETENTION_DAYS),
+  )
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const { confirm, confirmDialog } = useConfirm()
@@ -864,7 +965,17 @@ function CohortSettingsDialog({
       setError(selection.error)
       return
     }
-    const body = cohortPatch(cohort, { status, selection })
+    // Presencial não grava: a tela nem mexe no campo (o members recusaria a política).
+    let recordingPolicy: LiveRecordingPolicy | null | undefined
+    if (!onsite) {
+      const policy = recording ? recordingPolicyOf(retentionDays) : null
+      if (policy && !policy.ok) {
+        setError(policy.error)
+        return
+      }
+      recordingPolicy = policy ? policy.policy : null
+    }
+    const body = cohortPatch(cohort, { status, selection, recordingPolicy })
     if (!body) {
       onClose()
       return
@@ -951,6 +1062,16 @@ function CohortSettingsDialog({
           currentUserId={currentUser.id}
           disabled={busy}
         />
+        {onsite ? null : (
+          <RecordingPolicyFields
+            enabled={recording}
+            days={retentionDays}
+            disabled={busy || archived}
+            onEnabled={setRecording}
+            onDays={setRetentionDays}
+            note="Mudar o prazo ou ligar a gravação pede de novo a autorização de todas as famílias: até elas autorizarem, os encontros não são gravados."
+          />
+        )}
       </form>
       {confirmDialog}
     </Dialog>

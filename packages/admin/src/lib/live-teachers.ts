@@ -1,4 +1,9 @@
-import type { LiveCohort, LiveUpdateCohort } from '@sistemazero/core/live'
+import {
+  type LiveCohort,
+  type LiveRecordingPolicy,
+  type LiveUpdateCohort,
+  sameLiveRecordingPolicy,
+} from '@sistemazero/core/live'
 
 /** Quem pode conduzir uma turma: a equipe do painel. */
 export const TEACHER_ROLES = ['superadmin', 'admin', 'staff'] as const
@@ -71,11 +76,24 @@ export function teacherSelectionPayload(
 
 /** Só o que mudou vai no PATCH. `null` = nada para salvar. */
 export function cohortPatch(
-  cohort: Pick<LiveCohort, 'status' | 'teacherIds'>,
-  next: { status: LiveCohort['status']; selection: Extract<TeacherSelection, { ok: true }> },
+  cohort: Pick<LiveCohort, 'status' | 'teacherIds' | 'recordingPolicy'>,
+  next: {
+    status: LiveCohort['status']
+    selection: Extract<TeacherSelection, { ok: true }>
+    /** Ausente = a tela não mexe na gravação; `null` desliga. */
+    recordingPolicy?: LiveRecordingPolicy | null
+  },
 ): LiveUpdateCohort | null {
   const body: LiveUpdateCohort = {}
   if (next.status !== cohort.status) body.status = next.status
+  if (next.recordingPolicy !== undefined) {
+    const before = cohort.recordingPolicy ?? null
+    const unchanged =
+      next.recordingPolicy === null
+        ? before === null
+        : sameLiveRecordingPolicy(next.recordingPolicy, before)
+    if (!unchanged) body.recordingPolicy = next.recordingPolicy
+  }
   const sameTeachers =
     next.selection.teacherIds.length === cohort.teacherIds.length &&
     next.selection.teacherIds.every((id) => cohort.teacherIds.includes(id))

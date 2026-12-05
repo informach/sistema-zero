@@ -1,5 +1,10 @@
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
+import type {
+  LiveRecordingConsent,
+  LiveRecordingGate,
+  LiveRecordingPolicy,
+} from './recording-policy'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -113,6 +118,11 @@ export interface LiveCohort {
    * que é online. Fixada na criação: trocar exigiria refazer vagas, mídia e gravação.
    */
   deliveryMode?: WorkshopDeliveryMode
+  /**
+   * Gravação dos encontros (`live/recording-policy.ts`). Ausente ou `null` = não grava (o padrão).
+   * Só na turma online; com ela, cada família ainda precisa autorizar.
+   */
+  recordingPolicy?: LiveRecordingPolicy | null
 }
 export interface LiveSession {
   id: string
@@ -136,6 +146,8 @@ export interface LiveEnrollment {
   status: 'active' | 'revoked'
   source: 'manual' | 'purchase'
   createdAt: string
+  /** A decisão da família sobre a gravação. Ausente = ainda não decidiu (não grava). */
+  recordingConsent?: LiveRecordingConsent | null
 }
 export interface LiveParticipation {
   learnerId: string
@@ -206,6 +218,8 @@ export interface LiveOccurrence {
     vimeo?: LiveRecordingVimeo | null
     /** Capítulos por parte, em segundos da gravação (as pausas já descontadas). */
     chapters?: LiveRecordingChapter[]
+    /** Até quando o replay fica disponível (o prazo da política). Ausente = gravação de antes. */
+    retainUntil?: string | null
   }
 }
 export interface LiveSectionControl {
@@ -301,6 +315,8 @@ export interface LiveRoomView {
    * quem (os outros participantes não chegam ao navegador da criança).
    */
   presentCount?: number
+  /** Só na sala da equipe: se a gravação pode ligar e, se não, por quê. */
+  recordingGate?: LiveRecordingGate
 }
 export type LiveControl =
   /** Professora, só com o encontro `live`: abre a parte e a torna atual (marca o capítulo). */
@@ -338,6 +354,8 @@ export interface LiveCreateCohort {
   teacherNames?: Record<string, string>
   /** Ausente = `online_live` (compatível com o Admin antigo). */
   deliveryMode?: WorkshopDeliveryMode
+  /** Ausente ou `null` = não grava. Recusada na turma presencial. */
+  recordingPolicy?: LiveRecordingPolicy | null
   /** Um intervalo por AULA PUBLICADA do curso, na ordem do curso. */
   schedule: { startsAt: string; endsAt: string }[]
 }
@@ -351,6 +369,8 @@ export interface LiveUpdateCohort {
   status?: LiveCohort['status']
   teacherIds?: string[]
   teacherNames?: Record<string, string>
+  /** `null` desliga a gravação; uma política nova pede nova autorização a cada família. */
+  recordingPolicy?: LiveRecordingPolicy | null
 }
 export interface LiveJoinRequest {
   deviceId: string

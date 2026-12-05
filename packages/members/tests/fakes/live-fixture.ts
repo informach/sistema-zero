@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { LiveService, type LiveServiceOptions } from '../../src/application/live/live.service'
 import type { LiveRepository } from '../../src/domain/ports/live-repository.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from './live-in-memory'
@@ -33,6 +34,8 @@ export async function liveFixture(
     capacity: 8,
     accessDays: 30,
     teacherIds: [teacher.id],
+    // A gravação só liga com política e autorização de cada família (Etapa 4).
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
     schedule: [
       {
         startsAt: new Date(now.getTime() - 60_000).toISOString(),
@@ -41,11 +44,16 @@ export async function liveFixture(
     ],
   })
   await live.updateCohort({ ...teacher, admin: true }, cohort.id, { status: 'open' })
-  await live.enroll(teacher, cohort.id, {
+  const enrollment = await live.enroll(teacher, cohort.id, {
     accountId: child.accountId,
     learnerId: child.id,
     learnerName: child.name,
   })
+  await live.decideRecordingConsent(
+    { id: child.accountId, accountId: child.accountId, name: 'Responsável', staff: false },
+    enrollment.id,
+    { granted: true, termsVersion: LIVE_RECORDING_TERMS_VERSION },
+  )
   async function control(command: Parameters<LiveService['control']>[3]) {
     const room = await live.room(teacher, session!.id)
     return live.control(teacher, session!.id, room.occurrence!.version, command)

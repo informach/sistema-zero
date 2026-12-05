@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/familia
 
+
+## Oficinas: autorização da gravação (proposta Família, Etapa 4, 05/12/2026)
+
+`/minha-familia/oficinas` monta o catálogo de oficinas do responsável (member-shell) com
+`skin="adult"` e o cartão `LiveRecordingConsents`: a família autoriza ou retira a gravação assento
+por assento, pelo BFF `/api/familia/live/[...path]` (já existente). Corrige também dois restos
+da mudança do 1.6: o catálogo pedia `/api/parents/live/enrollments` (rota que só existia no Kids)
+e era montado com a pele do Kids.
+
 ## Cursos para pais no Família (proposta Família #32, 05/12/2026)
 
 Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sessão adulta própria.

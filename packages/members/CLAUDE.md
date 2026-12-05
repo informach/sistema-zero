@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 14 da proposta. Sem migration: a política mora no `document` da turma
+(`LiveCohort.recordingPolicy`) e a decisão no da inscrição (`LiveEnrollment.recordingConsent`).
+A régua é do Core (`live/recording-policy.ts`).
+- **Desligada por padrão.** `createCohort` só grava `recordingPolicy` quando a equipe escolhe;
+  turma presencial com política = 400 "Encontro presencial não tem gravação."; prazo fora de 1 a
+  90 dias = 400 (`liveRecordingPolicyIssue`). O PATCH aceita `recordingPolicy` (`null` desliga);
+  mudar a finalidade ou o prazo invalida as autorizações (a decisão guarda a política que
+  autorizou) e chama `onPermissionsChanged` de cada ocorrência.
+- **Quem decide é a conta do assento**: `POST /members/parents/live/enrollments/:id/recording-consent`
+  `{granted, termsVersion}` → `decideRecordingConsent`. Equipe, perfil da criança e outra conta =
+  404; texto antigo (`termsVersion` ≠ `LIVE_RECORDING_TERMS_VERSION`) = 409; turma sem política =
+  409. Auditado (`enrollment.recording-consent-granted|withdrawn`). Retirar com o encontro no ar
+  chama `onPermissionsChanged`.
+- **Portão** (`liveRecordingGate`): `off`, `onsite`, `missing-consent {missing}` ou `allowed`
+  (todos os assentos ativos com a autorização válida). `OwnRecordingProvider.syncOccurrence` não
+  cria gravação sem `allowed` e para a captura em andamento quando o portão fecha; `resume` recusa
+  com 409 `RECORDING_OFF` dizendo quantas famílias faltam. A sala só leva `recordingGate` para a
+  PROFESSORA (nunca quem falta).
+- **Prazo**: ao ir para `review`, a gravação ganha `retainUntil` (fim do encontro + dias da
+  política, fixado uma vez). Depois dele a gravação some da sala, do resumo
+  (`recordingPublished`) e do `recording()` para todos. ⚠️ Apagar o ARQUIVO depois do prazo ainda
+  não existe (job pendente): hoje só a leitura recusa.
+- Testes: `tests/unit/live-recording-consent.test.ts` e o caso no fim de
+  `tests/integration/live.test.ts`.
+
 ## Turma ao vivo presencial e capacidade por modalidade (proposta Família, Etapa 4, 05/12/2026)
 
 Sem migration: a modalidade mora no `document` jsonb da turma (`LiveCohort.deliveryMode`, regra no
@@ -18,8 +46,8 @@ Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
   recusando o início.
 - As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
   "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
-- ⚠️ Ainda não feito: gravação online desligada por padrão com consentimento, vaga
-  `held → confirmed`, compra e educador por escopo.
+- ⚠️ Ainda não feito: vaga `held → confirmed`, compra e educador por escopo. (A gravação com
+  autorização das famílias está na seção acima.)
 - Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
   `tests/integration/live.test.ts`.
 

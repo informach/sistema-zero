@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+
+## Gravação do encontro: autorização da família e o motivo para a professora (Etapa 4, 05/12/2026)
+
+- **Família**: `LiveRecordingConsents` (`components/live/live-recording-consent.tsx`) mostra um
+  cartão por assento ativo de turma online com política (`recordingConsentItems`), o texto do Core
+  (`liveRecordingConsentText`) e "Autorizar a gravação" / "Retirar a autorização"; manda
+  `{granted, termsVersion}` a `parentLiveEnrollmentPath(id, 'recording-consent')`
+  (`lib/live/parent-endpoints.ts`, BFF `/api/familia/live/*`). Autorização de outro prazo ou texto
+  volta a pedir. Quem decide de verdade é o Members. A escolha da criança
+  (`live-parent-reservations.tsx`) também usa os endereços do Família.
+- **BFF** (`lib/live-route-policy.ts`): `POST enrollments/:id/recording-consent` só no escopo
+  `parent` (GET e outros escopos = `null`).
+- **Professora**: `LiveRecordingStatus` troca "A gravação ainda não começou." pelo motivo
+  (`recordingGateText`: turma sem gravação, presencial, ou quantas famílias faltam); a criança segue
+  vendo a frase de sempre.
+- Testes: `tests/live-parent-recording.test.tsx` (com a fixture
+  `tests/fixtures/live-parent-recording.fixture.tsx`, 4 casos em processo próprio) e
+  `tests/live-route-policy.test.ts`.
+
 ## Sala ao vivo presencial (proposta Família, Etapa 4, 05/12/2026)
 
 A régua é `liveRoomIsOnsite(room)` (`lib/live/onsite.ts`, sobre `liveDeliveryUsesMedia` do Core;

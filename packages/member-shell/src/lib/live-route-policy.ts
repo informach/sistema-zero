@@ -23,7 +23,8 @@ export function liveUpstreamPath(
     return `/members/${path}`
   if (scope === 'parent')
     return (method === 'GET' && path === 'enrollments') ||
-      (method === 'POST' && new RegExp(`^enrollments/${UUID}/assign$`).test(path))
+      (method === 'POST' &&
+        new RegExp(`^enrollments/${UUID}/(?:assign|recording-consent)$`).test(path))
       ? `/members/parents/live/${path}`
       : null
   if (scope === 'admin') {
