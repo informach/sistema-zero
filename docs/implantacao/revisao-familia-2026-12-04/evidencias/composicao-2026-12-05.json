@@ -1,8 +1,8 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T01:21:55.301887+00:00",
-  "reviewHead": "08f2546d0b4180e6f4694edd0b1be14d34013d22",
-  "receivedStagingHead": "7ed8be17f2873b184b9c5718db874b653ca30f0e",
+  "capturedAt": "2026-12-05T02:46:33.747899+00:00",
+  "reviewHead": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
+  "receivedStagingHead": "282ce54753f30c0f2b36e07c0212d2480a279e18",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
   "local": [
     {
@@ -107,6 +107,76 @@
       "assertions": 68,
       "passed": true,
       "boundary": "real components with controlled backend sources"
+    },
+    {
+      "scope": "Funnel full orders and current family sources after65–68",
+      "tests": 109,
+      "assertions": 920,
+      "passed": true,
+      "boundary": "owned GUID PostgreSQL, includes actual Auth/Gateway probe; provider controlled"
+    },
+    {
+      "scope": "Members76/77/78/81 SQL and actual publication/suggestions/attempts",
+      "tests": 20,
+      "assertions": 297,
+      "passed": true,
+      "boundary": "owned GUID databases, current Auth protocol controlled; not deployed Auth"
+    },
+    {
+      "scope": "Parent libraries75/78/85 UI",
+      "tests": 12,
+      "assertions": 71,
+      "passed": true,
+      "boundary": "native components, controlled transport;201 suggestions reached explicitly"
+    },
+    {
+      "scope": "Library BFF and document transport85",
+      "tests": 8,
+      "assertions": 30,
+      "passed": true,
+      "boundary": "native BFF/sessionFetch; controlled Gateway; same account changed SID rejected"
+    },
+    {
+      "scope": "Kids78–84 UI with actual package DOM preload",
+      "tests": 40,
+      "assertions": 143,
+      "passed": true,
+      "boundary": "native components; controlled transport and network scheduling"
+    },
+    {
+      "scope": "Kids preferred variant82 SSR",
+      "tests": 2,
+      "assertions": 5,
+      "passed": true,
+      "boundary": "native SSR with isolated session/navigation doubles"
+    },
+    {
+      "scope": "Kids document84/shared player86 actual HTTP/proxy",
+      "tests": 4,
+      "assertions": 23,
+      "passed": true,
+      "boundary": "actual proxy over TCP with synthetic signed JWT and controlled backend; not actual Auth"
+    },
+    {
+      "scope": "Kids isolated wrapper regression with root cwd",
+      "tests": 2,
+      "assertions": 2,
+      "passed": true,
+      "boundary": "isolated subprocesses; not additional unique functional coverage"
+    },
+    {
+      "scope": "Funnel68 typed RowList comparison regression",
+      "tests": 7,
+      "assertions": 45,
+      "passed": true,
+      "boundary": "same factual rows, original SQL and scenarios preserved"
+    },
+    {
+      "scope": "Members78/81 typed factual first attempt regression",
+      "tests": 4,
+      "assertions": 202,
+      "passed": true,
+      "boundary": "owned GUID SQL; missing factual attempt now fails explicitly instead of undefined expected value"
     }
   ],
   "ci": [
@@ -151,6 +221,47 @@
       "workflow": "types",
       "status": "financial_failed_then_obsolete_run_cancelled",
       "cause": "fake49 method names corrected locally"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971590,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971602,
+      "workflow": "interfaces",
+      "status": "success",
+      "artifacts": [15910427679, 15909623411],
+      "visualInspection": [
+        "bibliotecas-familia/guia-768.png",
+        "bibliotecas-familia/catalogo-390.png"
+      ],
+      "boundary": "real components CSS and fonts; controlled transport, not physical tablet"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971564,
+      "workflow": "global CI",
+      "status": "typecheck3_failed_then_obsolete_run_cancelled",
+      "cause": "typed test expectations: optional SID, Headers union, postgres RowList; corrected without changing product behavior"
+    },
+    {
+      "sha": "6904a4691",
+      "runId": 47467971987,
+      "workflow": "types",
+      "status": "members_and_financial_failed_then_obsolete_run_cancelled",
+      "cause": "test fixture inference; original SQL and assertions preserved"
+    },
+    {
+      "sha": "65ded5510",
+      "runId": 47468715936,
+      "workflow": "types",
+      "status": "in_progress",
+      "passedGroups": ["financial", "learning", "identity-community", "operation"],
+      "observation": "interfaces still checks the two85 fixtures corrected after this snapshot"
     }
   ],
   "runtime": {
@@ -159,18 +270,32 @@
     "paymentsDeployment": "1a321bd6-4457-4a1a-86a8-1c40c322bf4a",
     "authLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
     "authLatestFailure": "25544076-0695-4908-b357-5118226ee211",
-    "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed"
+    "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed",
+    "fiscalLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490"
   },
   "limits": [
     "No production changes",
     "No real charge, refund, invoice or email",
     "No opening of FAMILY_COMMERCE_ENABLED",
     "No physical tablet proof",
-    "No final acceptance while65-68 and70-72 remain open",
-    "Counts are per proof, never summed as unique tests"
+    "Counts are per proof, never summed as unique tests",
+    "Final composed CI,87 pair document binding and actual staging rollout pending"
   ],
   "localTypechecks": {
     "payments": "exit0",
-    "fiscal": "exit0"
+    "fiscal": "exit0",
+    "funnel": "exit0 after RowList assertion correction; astro565files20hints"
+  },
+  "cloudCurrent": {
+    "headSha": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
+    "status": "sql_and_interfaces_passed_type_fixture_corrections_integrated_global_pending_repeat",
+    "runs": {
+      "global": 47467971564,
+      "types": 47467971987,
+      "sql": 47467971590,
+      "interfaces": 47467971602
+    },
+    "deploymentApproved": false
   }
 }

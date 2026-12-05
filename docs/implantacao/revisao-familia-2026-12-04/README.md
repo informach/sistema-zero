@@ -36,7 +36,7 @@ registrados e conferidos antes da integração final.
 | D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Separação comercial preservada; oficinas completas não recebem aceite nesta revisão |
 | D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Avulso preservado; duplicidade e crédito corrigidos, migração produtiva ainda pendente |
 | D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Player/editorial parciais; fontes e segurança corrigidas, variantes não suportadas sem aceite |
-| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | FAM-18 qualificada e FAM-27 Admin paginado; experiência parental de guias/demonstração ainda incompleta |
+| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | Catálogo/guia/sugestão parentais e Para fazer Kids recebidos; paginação e isolamento corrigidos75–86; demonstração adulta parcial |
 | D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Autoridade atual e guardas qualificadas; gestão financeira pelo segundo adulto ainda parcial |
 | D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | FAM-01/02 corrigidas; nomes privados e moderação qualificados |
 | D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | FAM-05 corrigida; fonte Auth/Hub reais e recusa de prazo qualificados |
@@ -48,7 +48,7 @@ registrados e conferidos antes da integração final.
 | D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Revisão Admin referenciada; capacidade observada não equivale a aceite da equipe |
 | D19 | Autoria, revisão e continuidade da equipe | 54–56 | Autoria e revisão conferidas no Admin; acordos de equipe/conteúdo fora do aceite de código |
 | D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Correções FAM-11/12/13/15/16/19/21/22/25 qualificadas; recorrência zero parcial |
-| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/âncora/retorno FAM-24 corrigidos; saída anual sob revisão33–40/41 |
+| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/saída e recuperação corrigidos24/33–74; provedores e abertura mantêm gates próprios |
 | D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 corrigidas; início atômico e30/90 por fonte qualificados |
 | D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola não iniciada |
 | D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Avulsos e filtros conferidos na revisão Admin; migração real ainda não executada |
@@ -112,22 +112,43 @@ checkout usa componentes, fontes e CSS reais com transporte controlado e está i
 Nenhum desses resultados é teste físico de tablet ou prova de pagamento na operadora.
 
 
-## Estado atual da composição em05/12
+## Estado atual da composição em 05/12
 
-Recebidos até7ed8be17f. Branch de revisão remota08f2546d0 inclui setup56/61, retomada63,
-proteções62/64, fechamento59/60, consulta readonly66 e lote de trilhas editoriais. Referrals69
-preserva as migrations remotas e usa a conciliação única por componente;71/433 SQL locais verdes.
-Interface do checkout em768px foi inspecionada visualmente com CSS/fontes reais, sem overflow;
-a prova automatizada cobre cinco larguras. Transportes controlados não equivalem a operadora.
+Recebidos até `282ce5475` (Bibliotecas no Família e Atividades no Kids). A revisão publicada em
+`6904a4691` compõe as correções financeiras65–74 e as correções de bibliotecas75–86. A orientação
+continua sendo incorporar os próximos lotes, sem exigir que a outra sessão pare de publicar.
 
-Permanecem em correção65–68 (fila de extras, autoridade, prova de encerramento, comando/paginação)
-e70–72 (DPS assinada imutável, DTO financeiro estrito e substituição só pelo ajuste comprovado).
-O CI08f confirmou SQL de Referrals/Payments/Funnel, mas tipos encontraram quatro erros em fixtures:
-JSON unknown no teste Auth e retornos booleanos de métodos opcionais de revisão. Corrigidos com
-validação de recibo e contratos corretos, sem casts de fuga; repetição cloud pendente.
+A coordenação repetiu as provas locais: Funnel109 testes/920 verificações (inclui a fonte atual
+pelo Auth/Gateway reais), Members20/297 (SQL real, Auth controlado), Família12/71, Kids40/143,
+BFF8/30 e provas isoladas SSR2/5 e HTTP4/23. Os números descrevem baterias com sobreposição e
+não devem ser somados como cobertura única. Os bancos são privados e descartáveis; nenhuma
+cobrança, nota, mensagem ou alteração de cliente foi feita.
 
-A inspeção Railway somente leitura confirmou Payments ainda no SHA d7b33ee (03/12), anterior ao
-produtor de conciliação manual. Auth também continua nessa versão, com falha posterior de healthcheck.
-Push da branch de revisão não implantou esses serviços. O fechamento inclui CI composto e confirmação
-do ambiente; enquanto isso, esta revisão continua em andamento. Evidência detalhada e limites em
+O SHA6904 está em quatro verificações remotas: CI completo47467971564, tipos47467971987,
+SQL47467971590 e interfaces47467971602. Estão em execução; ainda não qualificam a versão final.
+O novo navegador das bibliotecas exercita componentes, CSS e fontes reais em cinco larguras,
+com transporte controlado. Não equivale a teste físico de tablet nem a integração com o Auth.
+
+A última inspeção Railway somente leitura ainda encontrou Auth e Payments no SHA d7b33ee de03/12.
+A correção de readiness do Auth precisa chegar ao ambiente por CI/deploy aprovado. O fechamento
+inclui composição com o remoto atualizado, gates completos e confirmação dos SHAs/saúde da staging.
+A variável de venda continua desligada; produção e abertura comercial não recebem aceite nesta
+revisão. Os módulos ainda não implementados e os aceites humanos mantêm seus próprios gates.
+
+Detalhes em [achados.md](achados.md) e
 [evidencias/composicao-2026-12-05.json](evidencias/composicao-2026-12-05.json).
+
+
+Atualização dos gates: SQL47467971590 terminou **verde nos11 grupos** e interfaces47467971602
+terminou **verde nos dois jobs**, incluindo o navegador das novas bibliotecas. A coordenação
+inspecionou guia768px e catálogo390px: identidade preservada, sem rolagem horizontal da página.
+As abas usam sua navegação horizontal própria em telas estreitas. Isso não prova tablet físico.
+
+Tipos identificaram inferência de testes (RowList e primeira tentativa opcional), corrigida em
+65ded5510 sem mudar o comportamento do produto ou enfraquecer as verificações. Repetições SQL7/45
+e4/202 verdes, typecheck Funnel limpo. O CI global6904 também identificou SID opcional e Headers
+opcionais em fixtures85; corrigidos, BFF8/30 verde. Os runs antigos já reprovados foram cancelados
+para evitar continuar uma versão obsoleta, não tratados como aprovação. A composição final ainda
+será qualificada. FAM87 está em correção na dupla parental legada: mesma proteção de documento e
+isolamento dos retornos. O roteiro fiscal mantém a parada dos writers antigos antes da nova versão;
+nenhuma operação fiscal real foi autorizada por estas provas.

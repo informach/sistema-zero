@@ -224,7 +224,8 @@ describe('"Para fazer" da criança no BFF', () => {
 test('FAM75: intenção antiga de outro adulto ou sem viewer não chama o Gateway', async () => {
   for (const viewer of [null, randomUUID()]) {
     const f = routesFor(parent, () => view)
-    const headers = viewer ? { 'x-sz-viewer': viewer } : {}
+    const headers = new Headers()
+    if (viewer) headers.set('x-sz-viewer', viewer)
     const request = () =>
       new Request('http://fixture', {
         method: 'POST',

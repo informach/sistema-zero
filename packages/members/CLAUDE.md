@@ -5383,3 +5383,14 @@ Guia: `docs/implantacao/fase-1/bolsas.md`. Módulo próprio: `domain/scholarship
   `tests/scholarship-family-directory-contract.test.ts` (rota real do Auth).
 - `tests/db/journal-historical-lineage.test.ts` deriva a cadeia pendente do journal: migration nova
   não quebra mais essa prova.
+
+
+## Complemento da revisão das sugestões — FAM76/77/78/81 (05/12/2026)
+
+Leituras parentais conservam o JWT e o orçamento originais até a guarda final, na mesma transação
+RR. Writers verificam constraints diferidas antes dessa guarda; uma recusa final reverte também
+sugestão e ledger. Listas de sugestões são paginadas20 por padrão, cursor `(created_at,id)` UTC6
+vinculado ao perfil; não retornar um prefixo de200 como se fosse a lista inteira. A continuação
+acompanha a varredura bruta, mesmo com página filtrada vazia. Progresso e última tentativa são
+consultados por atividade da página, sem o prefixo global de50 tentativas. Sem nova DDL além da0254
+já recebida. As provas SQL usam Auth controlado e não constituem integração Auth implantada.

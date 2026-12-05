@@ -6,6 +6,7 @@ GlobalRegistrator.register({ url: 'http://familia.test/aprender/bibliotecas' })
 mock.module('server-only', () => ({}))
 const { createGuardianLibraryRoutes } = await import('../../src/routes/activity-player')
 const { sessionFetch } = await import('../../src/lib/session-fetch')
+const originalSid = crypto.randomUUID()
 const actor: SessionUser = {
   id: crypto.randomUUID(),
   email: 'synthetic@example.invalid',
@@ -13,14 +14,13 @@ const actor: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  regularSessionId: crypto.randomUUID(),
+  regularSessionId: originalSid,
 }
-const originalSid = actor.regularSessionId
 const profileId = crypto.randomUUID(),
   revisionId = crypto.randomUUID()
 const meta = document.createElement('meta')
 meta.name = 'sz-session'
-meta.content = originalSid ?? ''
+meta.content = originalSid
 document.head.append(meta)
 let writes = 0,
   signaled = 0

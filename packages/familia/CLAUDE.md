@@ -1602,3 +1602,14 @@ As rotas GET /api/arquipelago/minijogos e /:id usam o mesmo repasse do member-sh
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas parentais — revisão de composição (05/12/2026)
+
+`/aprender/bibliotecas` tem layout próprio com `sz-session` e `FamilySessionBoundary`, além do
+isolamento por adulto+filho no cliente. Usar `libraryFetch`/`sessionFetch`, com `x-sz-viewer`.
+O BFF compara viewer e SID com a sessão parental atual, e o Members continua decidindo guarda,
+permissão e cobertura. Sugestões são paginadas pelo contrato Core, com botão para continuar e
+preservação da lista se uma página falhar. Não voltar ao prefixo fixo de200 nem usar cookie novo
+para intenção de uma página antiga. Prova visual `tests/library-browser.mjs` usa CSS/fontes reais
+com API controlada; não prova o serviço Auth nem o pagamento.

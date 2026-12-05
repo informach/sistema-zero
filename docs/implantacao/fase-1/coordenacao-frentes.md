@@ -2782,3 +2782,43 @@ Financeiro assumiu Members76/77 em worktree isolada: leiturascomJWToriginal/guar
 econstraintsdiferidasantesdaguardafinal. Nãoaltera0254nemCore. RootdetémFamília/member-shell/Gateway.
 Aprendizagemcongelou65–68/Admin74emb24ed84a1; coordenaçãofarácherrydoDELTAapós5525, semcherry7e.
 Funnel0039/0040oficiais, nãoenvolvemMembers0254. Nenhumprovedorreal/produção/aberturadevenda.
+
+
+## 05/12 — composição da revisão e repasses encerrados em código
+
+Mantida a orientação da direção de incorporar os próximos lotes sem pausar a frente externa.
+Recebidos9eca4a796 e282ce5475, incluindo Members0254. Branch de revisão remota:
+`review/familia-proposta-completa-20261204`, código6904a4691. Ainda sem aceite ou deploy.
+
+- Aprendizagem entregou65–68 e consumidor Admin74 em b24ed84a1; integrado5a84ff1a2.
+  Funnel0039/0040 preservadas. Execução financeira única, recibo de aceite append-only, autoridade
+  atual do operador e encerramento só com prova positiva do Payments. Os comandos antigos não
+  são reconstruídos por inferência. Root repetiu Funnel109/920, mais provas focadas e Admin.
+- Financeiro entregou Members76/77/78/81 em376e70596; integrado4d48da6da. JWT/orçamento originais,
+  constraints antes da guarda final, paginação de sugestões e progresso por atividade da página.
+  Root compôs o contrato Core78 e repetiu20/297 em SQL real (fonte Auth controlada).
+- Aprendizagem entregou o delta Kids34ee81d5f; integrado1fc93ac53. Não integrar881b5ec4d, que
+  contém apenas preparação local. Retornos antigos, validação pendente, variante e transporte
+  foram corrigidos. Root qualificou40/143 UI,2/5 SSR e4/23 HTTP/proxy, em processos separados.
+- Coordenação assumiu75/85/86: isolamento adulto+filho, layout e prova da sessão na biblioteca
+  parental, transporte canônico do player compartilhado. Root12/71 Família e8/30 BFF verdes.
+  Corrigiu também os wrappers Kids para não herdar preload DOM duplicado.
+
+Novos gates do código6904: CI47467971564, tipos47467971987, SQL47467971590 e interfaces47467971602.
+Todos em execução no registro. A frente financeira só atualiza achados.md; a aprendizagem faz
+revisão independente somente leitura dos deltas75/78/85. Sem sobreposição de implementações.
+Não há produção, abertura da venda, fornecedor financeiro ou envio real nesta rodada.
+
+
+Complemento: SQL6904 passou nos11 grupos, UI nos2 jobs; guia768/catálogo390 inspecionados.
+65ded5510 corrige inferência dos testes Funnel/Members; SQL7/45 e4/202 repetidos, tiposFunnel0.
+Tipos65ded já aprovaram financeiro/aprendizagem/identidade/operação; interfaces pendente no registro.
+CIglobal6904 e tipos6904 já reprovados foram cancelados como obsoletos. Root corrigiu as outras
+2fixtures85 (SID factual obrigatório, Headers nativo), BFF8/30 verde. Não são novos direitos de acesso.
+
+Repasse87: aprendizagem implementa a proteção da sessão nas duplas parentais, retorno de UI e
+estado de erro, em sua worktree sobre6904; semSQL/migrations. Bibliotecas não perdem a guarda85.
+A coordenação integra o delta e qualifica a composição. Financeiro só escreve o roteiro de rollout
+Fiscal, sem mutações: Payments deve entrar antes e Fiscal antigo deve parar antes do writer novo.
+O Fiscal atual da staging também continua emd7b33ee, deployment09ed55bd... SUCCESS; não presumir
+certificado vencido pelo texto de uma implantação histórica. Venda segue desligada e produção intocada.

@@ -4289,3 +4289,14 @@ Contrato e intérprete em `arquipelago-contracts/src/rotina-*.ts`; plano `docs/p
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Atividades — sessão, variantes e paginação (05/12/2026)
+
+Para fazer e as ações Continuar/dupla/Começar usam `sessionFetch`, assim como o player compartilhado.
+O documento mantém sua prova original após a troca de cookie. O scope do sujeito invalida retornos
+antigos inclusive A→B→A. A seleção de outra variante bloqueia Começar até a nova ficha confirmar;
+o parâmetro de preferência é validado no servidor e não concede acesso. Trabalho aguardando
+validação aparece como tal, sem anunciar conclusão. Sugestões paginadas conservam o cursor mesmo
+quando a página filtrada fica vazia. Wrappers SSR/HTTP isolados usam cwd da raiz: a fixture HTTP
+precisa guardar Response/fetch nativos antes de instalar seu próprio DOM, sem herdar o preload Kids.

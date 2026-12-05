@@ -5174,3 +5174,17 @@ Assim a API não manda campos novos para um jogo ou uma página antiga com schem
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas e sessão do documento — revisão Família (05/12/2026)
+
+- O player compartilhado usa `sessionFetch`: salvamento e leitura levam a prova da sessão
+  que abriu o documento. Não trocar por `fetch` global; o proxy Kids recusa os comandos sem ela.
+- As rotas NOVAS de bibliotecas parentais exigem `x-sz-viewer` e a sessão original do documento,
+  comparadas ao responsável autenticado. Esses campos não concedem guarda nem licença.
+- Sugestões usam paginação Core (`limit`/`after`, cursor UTC6 por perfil). Encaminhar a consulta
+  também na rota infantil; no port infantil a consulta é o sexto argumento, depois do body ausente.
+- `useCataloguePage<T, M, C>` compartilha cancelamento/epoch e conserva os itens se a continuação
+  falha. Não descartar uma página vazia com `hasMore`: a varredura pode ter filtrado todos os itens.
+- As provas HTTP com DOM rodam em processos isolados a partir da raiz, para não herdar o preload
+  de outro app nem misturar mocks de navegação. Backend controlado não representa Auth implantado.
