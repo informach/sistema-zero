@@ -1,17 +1,27 @@
-import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { describe, expect, mock, spyOn, test } from 'bun:test'
 import {
   analyzeKidsJourneyReadiness,
   initialKidsJourneyPolicy,
   KIDS_CREATOR_CAPABILITIES,
 } from '@sistemazero/core/journey'
 import { z } from 'zod'
+import {
+  aiAttempt,
+  aiFailure,
+  aiJson,
+  aiRequestBody,
+  aiSuccess,
+  fetchDouble,
+  isAiCall,
+} from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
 
-const { completePensaJson } = await import('../src/server/pensa-llm')
+const { completePensaJson, pensaLlmAvailable, PensaLlmError } = await import(
+  '../src/server/pensa-llm'
+)
 const { answerStudioZappy } = await import('../src/server/zappy-ai')
 const { kidsStudioTier } = await import('../src/server/studio-unlocks')
 const policy = initialKidsJourneyPolicy()
@@ -28,50 +38,72 @@ const staffTier = kidsStudioTier(
   [],
 )
 
-describe('completePensaJson', () => {
-  const previousApiKey = process.env.OPENROUTER_API_KEY
-  const previousJwtSecret = process.env.JWT_HS256_SECRET
+const okOptions = {
+  system: 'system',
+  user: 'user',
+  schema: z.object({ ok: z.boolean() }),
+  jsonSchema: {
+    type: 'object',
+    properties: { ok: { type: 'boolean' } },
+    required: ['ok'],
+    additionalProperties: false,
+  },
+  schemaName: 'plano_teste',
+}
 
-  afterEach(() => {
-    process.env.OPENROUTER_API_KEY = previousApiKey
-    process.env.JWT_HS256_SECRET = previousJwtSecret
+describe('completePensaJson', () => {
+  test('a IA fica disponível com o segredo do gateway (sem chave de fornecedor no BFF)', () => {
+    expect(pensaLlmAvailable()).toBe(true)
   })
 
-  function fetchDouble(response: () => Response): typeof fetch {
-    return Object.assign(async (..._args: Parameters<typeof fetch>) => response(), {
-      preconnect: globalThis.fetch.preconnect,
-    })
-  }
+  test('pede ao serviço de IA um JSON com schema, uso pensa e prazo derivado do corpo', async () => {
+    const sent: { url: string; body: ReturnType<typeof aiRequestBody> }[] = []
+    const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
+      fetchDouble((input, init) => {
+        sent.push({ url: String(input), body: aiRequestBody(init) })
+        return aiJson(aiSuccess('```json\n{"ok":true}\n```'))
+      }),
+    )
+    try {
+      await expect(completePensaJson({ ...okOptions, bodyTimeoutMs: 120_000 })).resolves.toEqual({
+        ok: true,
+      })
+      await expect(completePensaJson(okOptions)).resolves.toEqual({ ok: true })
+      expect(sent).toHaveLength(2)
+      expect(isAiCall(sent[0]?.url, '/ai/internal/complete')).toBe(true)
+      expect(sent[0]?.body).toMatchObject({
+        use: 'pensa',
+        messages: [
+          { role: 'system', content: 'system' },
+          { role: 'user', content: 'user' },
+        ],
+        output: { type: 'json', name: 'plano_teste', schema: okOptions.jsonSchema },
+        maxOutputTokens: 1600,
+        temperature: 0.3,
+        // Sínteses longas ganham folga: conexão (30s) + corpo pedido.
+        timeoutMs: 150_000,
+      })
+      // Prazo padrão do corpo (30s) + conexão.
+      expect(sent[1]?.body.timeoutMs).toBe(60_000)
+      // O BFF não escolhe fornecedor nem manda chave: isso é do serviço de IA.
+      expect(sent[0]?.body).not.toHaveProperty('credential')
+      expect(sent[0]?.body).not.toHaveProperty('model')
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
 
   test('respeita maxAttempts=1 para fluxos com cardinalidade estrita', async () => {
-    process.env.OPENROUTER_API_KEY = 'test-openrouter-key'
-    process.env.JWT_HS256_SECRET = 'test-jwt-secret-with-32-characters'
     let calls = 0
     const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
       fetchDouble(() => {
         calls += 1
-        return new Response(
-          JSON.stringify({ choices: [{ message: { content: '{json-invalido' } }] }),
-          { status: 200, headers: { 'content-type': 'application/json' } },
-        )
+        return aiJson(aiSuccess('{json-invalido'))
       }),
     )
-
     try {
       await expect(
-        completePensaJson({
-          system: 'system',
-          user: 'user',
-          schema: z.object({ ok: z.boolean() }),
-          jsonSchema: {
-            type: 'object',
-            properties: { ok: { type: 'boolean' } },
-            required: ['ok'],
-            additionalProperties: false,
-          },
-          schemaName: 'single_attempt',
-          maxAttempts: 1,
-        }),
+        completePensaJson({ ...okOptions, schemaName: 'single_attempt', maxAttempts: 1 }),
       ).rejects.toBeInstanceOf(Error)
       expect(calls).toBe(1)
     } finally {
@@ -79,98 +111,122 @@ describe('completePensaJson', () => {
     }
   })
 
-  test('bodyTimeoutMs dá folga a sínteses longas e o timeout de corpo NÃO re-tenta', async () => {
-    process.env.OPENROUTER_API_KEY = 'test-openrouter-key'
-    process.env.JWT_HS256_SECRET = 'test-jwt-secret-with-32-characters'
-    const slowBody = (delayMs: number) => {
-      const response = new Response(null, { status: 200 })
-      Object.defineProperty(response, 'json', {
-        value: () =>
-          new Promise((resolve) => {
-            setTimeout(
-              () => resolve({ choices: [{ message: { content: '{"ok":true}' } }] }),
-              delayMs,
-            )
-          }),
-      })
-      return response
+  test('JSON inválido ganha UM reparo com aviso e o segundo pedido resolve', async () => {
+    const bodies: ReturnType<typeof aiRequestBody>[] = []
+    const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
+      fetchDouble((_input, init) => {
+        bodies.push(aiRequestBody(init))
+        return aiJson(aiSuccess(bodies.length === 1 ? '{"ok":' : '{"ok":true}'))
+      }),
+    )
+    try {
+      await expect(completePensaJson(okOptions)).resolves.toEqual({ ok: true })
+      expect(bodies).toHaveLength(2)
+      expect(bodies[0]?.messages).toHaveLength(2)
+      expect(bodies[1]?.messages).toHaveLength(3)
+      expect(bodies[1]?.messages.at(-1)?.content).toContain('JSON VÁLIDO')
+    } finally {
+      fetchSpy.mockRestore()
     }
-    const opts = {
-      system: 'system',
-      user: 'user',
-      schema: z.object({ ok: z.boolean() }),
-      jsonSchema: {
-        type: 'object',
-        properties: { ok: { type: 'boolean' } },
-        required: ['ok'],
-        additionalProperties: false,
-      },
-      schemaName: 'slow_plan',
-    }
+  })
 
+  test('falha do serviço (tempo esgotado no fornecedor) NÃO re-tenta nem vaza o motivo', async () => {
     let calls = 0
     const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
       fetchDouble(() => {
         calls += 1
-        return slowBody(60)
+        return aiJson(
+          aiFailure('unavailable', {
+            message: 'detalhe-secreto-do-fornecedor',
+            certainty: 'uncertain',
+            attempts: [aiAttempt({ outcome: 'failed', reason: 'timeout', certainty: 'uncertain' })],
+          }),
+        )
       }),
     )
     try {
-      // Corpo lento + prazo generoso → sucesso (o caso real do task_plan).
-      await expect(completePensaJson({ ...opts, bodyTimeoutMs: 2_000 })).resolves.toEqual({
-        ok: true,
-      })
-      // Prazo estourado → falha 'pendurou' SEM segunda tentativa (não faz a
-      // criança esperar o relógio duas vezes).
-      calls = 0
-      await expect(completePensaJson({ ...opts, bodyTimeoutMs: 10 })).rejects.toThrow(
-        'pendurou o corpo',
-      )
+      const error = await completePensaJson(okOptions).catch((cause: unknown) => cause)
+      expect(error).toBeInstanceOf(PensaLlmError)
+      expect((error as InstanceType<typeof PensaLlmError>).status).toBe(502)
+      expect((error as Error).message).not.toContain('detalhe-secreto')
+      // A fila de reserva já rodou dentro do serviço: repetir aqui faria a criança esperar duas vezes.
       expect(calls).toBe(1)
     } finally {
       fetchSpy.mockRestore()
     }
   })
 
-  test('timeout de corpo ABORTA o socket do fetch (não fica pendurado)', async () => {
-    process.env.OPENROUTER_API_KEY = 'test-openrouter-key'
-    process.env.JWT_HS256_SECRET = 'test-jwt-secret-with-32-characters'
-    let capturedSignal: AbortSignal | null | undefined
-    const hangingBody = () => {
-      const response = new Response(null, { status: 200 })
-      Object.defineProperty(response, 'json', {
-        // Corpo que NUNCA chega — o pior caso do provider pendurar a resposta.
-        value: () => new Promise(() => {}),
-      })
-      return response
+  test('serviço sem configuração (resposta, ou 404 da borda sem rota /ai) vira 503 sem re-tentar', async () => {
+    for (const respond of [
+      () => aiJson(aiFailure('not_configured')),
+      () => aiJson({ error: 'corpo-secreto-da-borda' }, 404),
+    ]) {
+      let calls = 0
+      const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
+        fetchDouble(() => {
+          calls += 1
+          return respond()
+        }),
+      )
+      try {
+        const error = await completePensaJson(okOptions).catch((cause: unknown) => cause)
+        expect(error).toBeInstanceOf(PensaLlmError)
+        expect((error as InstanceType<typeof PensaLlmError>).status).toBe(503)
+        expect((error as Error).message).toBe('IA não configurada')
+        expect(calls).toBe(1)
+      } finally {
+        fetchSpy.mockRestore()
+      }
     }
+  })
+
+  test('erro de rede ou HTTP da borda vira indisponível sem embutir o corpo recebido', async () => {
+    for (const respond of [
+      () => aiJson({ error: 'corpo-secreto-da-borda' }, 500),
+      () => {
+        throw new Error('rede-secreta')
+      },
+    ]) {
+      let calls = 0
+      const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
+        fetchDouble(() => {
+          calls += 1
+          return respond()
+        }),
+      )
+      try {
+        const error = await completePensaJson(okOptions).catch((cause: unknown) => cause)
+        expect(error).toBeInstanceOf(PensaLlmError)
+        expect((error as Error).message).toBe('Provedor de IA indisponível')
+        expect((error as Error).message).not.toContain('secreto')
+        expect(calls).toBe(1)
+      } finally {
+        fetchSpy.mockRestore()
+      }
+    }
+  })
+
+  test('abortar o pedido derruba o socket do fetch (não fica pendurado)', async () => {
+    let capturedSignal: AbortSignal | null | undefined
+    const controller = new AbortController()
     const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
-      Object.assign(
-        async (...args: Parameters<typeof fetch>) => {
-          capturedSignal = (args[1] as RequestInit | undefined)?.signal
-          return hangingBody()
-        },
-        { preconnect: globalThis.fetch.preconnect },
+      fetchDouble(
+        (_input, init) =>
+          new Promise<Response>((_resolve, reject) => {
+            capturedSignal = init?.signal
+            // Resposta que NUNCA chega: só o cancelamento solta a promessa.
+            init?.signal?.addEventListener('abort', () =>
+              reject(new DOMException('Abortado', 'AbortError')),
+            )
+            queueMicrotask(() => controller.abort())
+          }),
       ),
     )
     try {
       await expect(
-        completePensaJson({
-          system: 'system',
-          user: 'user',
-          schema: z.object({ ok: z.boolean() }),
-          jsonSchema: {
-            type: 'object',
-            properties: { ok: { type: 'boolean' } },
-            required: ['ok'],
-            additionalProperties: false,
-          },
-          schemaName: 'hung_body',
-          bodyTimeoutMs: 10,
-        }),
-      ).rejects.toThrow('pendurou o corpo')
-      // O relógio de corpo derruba o socket junto — sem isto a conexão seguia
-      // viva consumindo o pool mesmo após a rejeição.
+        completePensaJson({ ...okOptions, schemaName: 'hung_body', signal: controller.signal }),
+      ).rejects.toThrow('Operação abortada')
+      // O cancelamento derruba a conexão junto: sem isto ela seguia viva consumindo o pool.
       expect(capturedSignal?.aborted).toBe(true)
     } finally {
       fetchSpy.mockRestore()
@@ -178,29 +234,20 @@ describe('completePensaJson', () => {
   })
 
   test('saída imprópria ganha UMA chamada de reparo e depois cai no fallback local', async () => {
-    process.env.OPENROUTER_API_KEY = 'test-openrouter-key'
-    process.env.JWT_HS256_SECRET = 'test-jwt-secret-with-32-characters'
-    let calls = 0
+    const uses: unknown[] = []
     const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
-      fetchDouble(() => {
-        calls += 1
-        return new Response(
-          JSON.stringify({
-            choices: [
-              {
-                message: {
-                  content: JSON.stringify({
-                    text: 'Aqui está conteúdo sexual impróprio.',
-                    scope: 'concept',
-                    blockReferences: [],
-                    lessonReferences: [],
-                    suggestions: [],
-                  }),
-                },
-              },
-            ],
-          }),
-          { status: 200, headers: { 'content-type': 'application/json' } },
+      fetchDouble((_input, init) => {
+        uses.push(aiRequestBody(init).use)
+        return aiJson(
+          aiSuccess(
+            JSON.stringify({
+              text: 'Aqui está conteúdo sexual impróprio.',
+              scope: 'concept',
+              blockReferences: [],
+              lessonReferences: [],
+              suggestions: [],
+            }),
+          ),
         )
       }),
     )
@@ -225,7 +272,7 @@ describe('completePensaJson', () => {
       expect(response.text).not.toContain('sexual')
       // 1ª tentativa reprovada pela validação → 1 chamada de REPARO com o
       // motivo (desejado desde 08/2026); reprovou de novo → fallback gentil.
-      expect(calls).toBe(2)
+      expect(uses).toEqual(['zappy', 'zappy'])
     } finally {
       fetchSpy.mockRestore()
     }

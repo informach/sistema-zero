@@ -1095,7 +1095,7 @@ export function createMembersClient(
     /**
      * Consome 1 crédito de IA da CONTA (quota diária + mensal, keyada no members
      * pelos headers confiáveis — irmãos da mesma conta kids dividem o teto).
-     * Chamado ANTES de cada ida ao OpenRouter (Pensa chat/sínteses, describe do
+     * Chamado ANTES de cada ida ao serviço de IA (Pensa chat/sínteses, describe do
      * Mural). Recusa é DOMÍNIO (200 + `allowed:false`), não erro de transporte.
      */
     aiUsageConsume(feature: string): Promise<GatewayResponse<AiUsageConsumeView>> {

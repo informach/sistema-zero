@@ -20,12 +20,12 @@ import { getEnv } from '../lib/env'
 import { kidsJourneyAccess } from '../lib/kids-journey-access'
 import { learnerIdentity } from '../lib/learner-identity'
 import { isPrivilegedRole } from '../lib/studio-tier'
+import { STUDIO_AI_RUN_MODEL } from '../server/ai'
 import type { MembersClient } from '../server/clients'
 import {
   assertFreeStudioLanguageAccess,
   FreeStudioLanguageAccessError,
 } from '../server/free-studio-language-access'
-import { pensaSynthesisModel } from '../server/pensa-llm'
 import type { SessionModule } from '../server/session'
 import {
   StudioAssistanceContextError,
@@ -452,7 +452,7 @@ export function createStudioBuilderRoutes(deps: {
               operation: 'create',
               id: input.id,
               objective,
-              model: env.OPENROUTER_STUDIO_BUILDER_MODEL || pensaSynthesisModel(),
+              model: STUDIO_AI_RUN_MODEL.builder,
               base,
               binaries: input.binaries,
               request: assistance,

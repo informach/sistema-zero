@@ -1,6 +1,6 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
 import { journeyLockReason, KidsLockedCourse } from '@/components/kids/kids-locked-course'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'

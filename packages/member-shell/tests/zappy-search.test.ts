@@ -3,7 +3,6 @@ import { describe, expect, it, mock } from 'bun:test'
 mock.module('server-only', () => ({}))
 
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
 
 const { SERVER_BLOCK_CATALOG } = await import('@sistemazero/studio/server-catalog')
 const { expandedTerms, scoreTokens, searchTerms, tokenizeSearchable } = await import(

@@ -18,7 +18,9 @@ import {
   AUTOMATION_MAX_CLARIFICATIONS,
   AUTOMATION_MAX_RESPONSES,
   commandHash,
+  type ModelSource,
   pilotEvaluationValid,
+  resolveModel,
 } from '../../../domain/ticket/automation'
 import type { Ticket } from '../../../domain/ticket/ticket'
 import { automationDiagnostics } from './automation-diagnostics'
@@ -57,9 +59,12 @@ export class DrizzleAutomationRepository implements AutomationRepository {
   }
   constructor(
     private readonly db: Database,
-    private readonly model: string | null,
+    private readonly modelSource: ModelSource,
   ) {}
 
+  private currentModel(): string | null {
+    return resolveModel(this.modelSource)
+  }
   private async policyReady(
     tx: HelpdeskTx,
     policy: typeof automationPolicy.$inferSelect,
@@ -71,7 +76,7 @@ export class DrizzleAutomationRepository implements AutomationRepository {
       .select()
       .from(automationEvaluations)
       .where(eq(automationEvaluations.id, policy.policy.evaluationId))
-    return pilotEvaluationValid(evaluation?.detail, this.model, at, policy.policy)
+    return pilotEvaluationValid(evaluation?.detail, this.currentModel(), at, policy.policy)
   }
   async policy(at: Date): Promise<AutomationPolicyView> {
     const [row] = await this.db

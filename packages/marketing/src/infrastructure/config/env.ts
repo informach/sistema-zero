@@ -123,12 +123,8 @@ const EnvSchema = z.object({
   // Idade mínima do conteúdo PUBLICADO p/ a mídia sair do R2 (dias).
   MEDIA_ARCHIVE_AFTER_DAYS: z.coerce.number().int().positive().default(30),
 
-  // ── IA da copy (F5, OpenRouter) — grupo fail-soft: sem chave, botões ocultos ─
-  OPENROUTER_API_KEY: z.string().optional(),
-  OPENROUTER_MODEL: z.string().min(1).default('openai/gpt-4o-mini'),
-  // Modelo PREFERIDO da copy (mais capaz) — o service usa este ?? o genérico.
-  OPENROUTER_MARKETING_MODEL: z.string().optional(),
-  OPENROUTER_REFERER: z.string().url().optional(),
+  // ── IA da copy (F5) — pelo serviço de IA (@sistemazero/ai), via gateway com o HMAC do
+  // marketing. Fornecedor e modelo ficam no serviço de IA (página IA do Admin), não aqui.
   AI_COPY_MAX_TOKENS: z.coerce.number().int().positive().default(1200),
   AI_COPY_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
   // Clamp do material que entra no prompt (roteiro grande não estoura o custo).
@@ -289,23 +285,21 @@ export function tiktokConfig(env: Env): { clientKey: string; clientSecret: strin
   return { clientKey: env.TIKTOK_CLIENT_KEY, clientSecret: env.TIKTOK_CLIENT_SECRET }
 }
 
-/** Config da IA da copy ou null (feature desligada — botões ocultos, rota 503). */
+/** Config da IA da copy ou null (sem HMAC do marketing: botões ocultos, rota 503). */
 export function aiCopyConfig(env: Env): {
-  apiKey: string
-  model: string
-  referer: string | null
+  gatewayUrl: string
+  consumerId: string
+  hmacSecret: string
   maxTokens: number
   timeoutMs: number
-  maxInputChars: number
 } | null {
-  if (!env.OPENROUTER_API_KEY) return null
+  if (!env.MARKETING_HMAC_SECRET) return null
   return {
-    apiKey: env.OPENROUTER_API_KEY,
-    model: env.OPENROUTER_MARKETING_MODEL ?? env.OPENROUTER_MODEL,
-    referer: env.OPENROUTER_REFERER ?? null,
+    gatewayUrl: env.GATEWAY_URL.replace(/\/$/, ''),
+    consumerId: env.MARKETING_CONSUMER_ID,
+    hmacSecret: env.MARKETING_HMAC_SECRET,
     maxTokens: env.AI_COPY_MAX_TOKENS,
     timeoutMs: env.AI_COPY_TIMEOUT_MS,
-    maxInputChars: env.AI_COPY_MAX_INPUT_CHARS,
   }
 }
 
