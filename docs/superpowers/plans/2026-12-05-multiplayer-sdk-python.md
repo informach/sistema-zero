@@ -69,7 +69,7 @@ A fundação do dono do interpretador, a pausa limitada, o despachante ocioso e 
 
 - [x] Fundação do dono do interpretador, captura de metadados e filas/pausa, com os limites do recibo `47485780748`. Não equivale à conexão real C1/C2/C4.
 - [x] Componente Turtle de identidade e pose nativas: onze testes com CPython 3.14.2 e Turtle real, controles negativos e revisão de funções capturadas. Ver `docs/qa/multiplayer/MP-30-turtle-referencias-20261205.md`.
-- [ ] Adoção dos itens Turtle no renderizador e confirmação do vínculo, registro por geração, câmera e controles.
+- [x] Componente de adoção dos itens Turtle, confirmação de entidade/geração no dono do Frame e concessões privadas de câmera/controles. A ligação ao controlador e ao bootstrap ainda pertence a C2/C4; ver o recibo de 05/12 abaixo.
 - [ ] Composição Frame/Worker, instalação e execução real Pyodide.
 
 A validação canônica da fonte `f17af97df` foi iniciada em `47488215995` com o deploy desabilitado pelo próprio guard da branch. Os dois commits posteriores de referências Turtle ainda exigem cobertura na validação canônica final.
@@ -94,3 +94,10 @@ Não adicionar um `ready()` vazio, abrir a trava da segunda extensão por um met
 - [ ] Compor o componente com a autorização do SDK, referências por geração, o controlador, Worker/Frame e controles/câmera. O item C3/D integral permanece aberto.
 
 O novo gate do job canônico Python foi qualificado com os três navegadores e deve ser aplicado pela integração. Esta aprovação não declara instalada uma ponte Python nem um controlador `ready()`.
+
+### Recibo do dono nativo do Frame
+
+- [x] Codec e transporte de porta local, dono protegido com entidade/geração/vaga/época conferidas após o flush, concessões nativas de câmera e controles, retirada terminal e sincronização do dono do interpretador depois de esperas. Ver [revisão, fontes e limites](../../qa/multiplayer/MP-30-turtle-dono-frame-20261205.md).
+- [ ] Transferir a capacidade pelo bootstrap real, instalar o controlador de referências/poses Python e comprovar esse caminho na distribuição Pyodide aprovada. Não equivale a habilitar a segunda extensão.
+
+Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produção: 47 casos do grupo SDK/portas/dono e 136 regressões Turtle, zero falhas ou pulos; a rodada final acrescenta duas negativas ao dono, chegando a nove casos/41 asserções nesse arquivo. Doze casos visuais nos três navegadores, seis verificações oficiais, tipos completos e Biome aprovados. Quatro provas do interpretador e a troca de geração de admissão da vaga têm controle negativo documentado. C1 a C5 e as MP inteiras permanecem abertas. Não houve deploy ou banco compartilhado.

@@ -56,6 +56,7 @@ class Native:
         self.during_checkpoint = None
         self.fail_revoke = False
         self.loop_ready = False
+        self.during_synchronize = None
         self.handle = object()
 
     def ready(self):
@@ -73,6 +74,11 @@ class Native:
         self.log.append('native')
         if self.during_checkpoint:
             self.during_checkpoint()
+
+    def synchronize(self):
+        self.log.append('sync')
+        if self.during_synchronize:
+            self.during_synchronize()
 
     def revoke(self):
         self.revoked += 1
@@ -129,6 +135,50 @@ class Contract(unittest.TestCase):
         self.owner._multiplayer_native = self.native
         self.owner.install_multiplayer(SOURCE, self.backend, json.dumps(LIMITS), self.close)
         return self.owner._main.__dict__['sz']
+
+    def test_native_status_and_pose_are_synchronized_after_wait_before_resuming_callback(self):
+        self.install()
+        self.owner._main.__dict__['hero'] = self.native.handle
+        self.owner._main.__dict__['pose'] = 'old'
+        self.native.during_synchronize = lambda: self.owner._main.__dict__.__setitem__('pose', 'confirmed')
+        self.program('observed = []\n@sz.when_started()\ndef started():\n    sz.bind_player(hero, 2)\n    observed.append(pose)')
+        result = json.loads(self.owner.execute())
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(self.owner._main.observed, ['confirmed'])
+        self.assertEqual(self.log, ['native', 'sync'])
+        # This request happened inside the outer checkpoint. Pure synchronization must not
+        # dispatch another callback or recursively invoke the graphics checkpoint.
+        self.assertFalse(self.owner._multiplayer_checkpointing)
+
+    def test_revocation_while_waiting_never_returns_to_author_or_synchronizes_stale_objects(self):
+        self.install()
+        self.backend.during_wait = lambda: setattr(self.native, 'prepared', False)
+        self.program('observed = []\nsz.request_action("move", [1, 0])\nobserved.append("stale")')
+        result = json.loads(self.owner.execute())
+        self.assertFalse(result['ok'])
+        self.assertEqual(self.owner._main.observed, [])
+        self.assertNotIn('sync', self.log)
+        self.assertEqual((self.closes, self.native.revoked), (1, 1))
+
+    def test_normal_engine_bye_revokes_without_running_end_of_module_callbacks(self):
+        self.install()
+        self.owner._main.__dict__['bye'] = lambda: setattr(self.native, 'prepared', False)
+        self.program('observed = []\n@sz.when_started()\ndef started():\n    observed.append("closed")\nbye()')
+        result = json.loads(self.owner.execute())
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(self.owner._main.observed, [])
+        self.assertEqual((self.closes, self.native.revoked), (1, 1))
+
+    def test_engine_closing_during_checkpoint_keeps_pedagogy_but_skips_author_dispatch(self):
+        self.install()
+        self.native.during_checkpoint = lambda: setattr(self.native, 'prepared', False)
+        self.owner._mission = Pedagogy(self.log, 'mission')
+        self.program('observed = []\n@sz.when_started()\ndef started():\n    observed.append("closed")')
+        result = json.loads(self.owner.execute())
+        self.assertTrue(result['ok'], result)
+        self.assertEqual(self.owner._main.observed, [])
+        self.assertEqual(self.log, ['native', 'mission'])
+        self.assertEqual(self.closes, 1)
 
     def test_request_alone_is_inert_and_does_not_register_an_importable_module(self):
         self.owner.prepare_multiplayer()
