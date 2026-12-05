@@ -3179,3 +3179,101 @@ institucional, sem conta inventada.
     Nenhuma rota do player do crachá manda hoje os detalhes permitidos: o contrato fica igual ao da
     família para quando mandar. O `typecheck`, o `next build`, as suítes inteiras e as provas de
     navegador ficam com o CI.
+
+### C2b. Python e entrega do Pinta no tablet (commit local)
+
+Fecha as duas lacunas do C2 que travavam o aceite do C5: o Python não rodava no tablet, e a entrega
+do desenho do Pinta e da galeria não abriam ao crachá. Não é decisão nova de produto: é o item 2 da
+passagem ("quiz, partes, projetos do Estúdio, do Pinta e do Molda, objetivos, entregas e conclusão
+para a sessão do crachá com os mesmos gravadores e critérios").
+
+- **Python: o projeto pela sessão do crachá.** A página do tablet nunca recebe o perfil (C2). O
+  editor guarda o projeto da aula como `lessonStudioProjectId(bloco, sessão)`. O Members compara o
+  projeto pela sessão da fonte atual do Auth (`lessonProjectViewerId`) no ambiente, na entrega Python
+  e nos objetivos Python. O dono dos fatos e dos arquivos continua o perfil.
+- **Python: o ambiente.** `POST .../blocks/:blockId/studio-runtime` já despachava o crachá
+  (`nativeLearningExecutionRequest`). A decisão sai do Members com o ator escolar completo (perfil,
+  escola e sessão), presa à aula, ao bloco, ao vínculo e ao projeto. Pedir o ambiente nunca admite.
+  - O BFF confere a decisão inteira contra a sessão de agora e troca o ator pela vista do tablet
+    (`school_tablet_session_v1`, só a sessão). Qualquer diferença é 502. O core ganhou esse terceiro
+    ator, que o Members nunca emite. O perfil de validação do studio-runtime foi regenerado.
+  - O aquecimento dos objetivos (`project-check/warm`) também abriu. Ele só liga o executor.
+  - A análise da linguagem: `/api/escola/python-language*` no Kids, com a prova da página, só o
+    contexto da aula, a decisão pela borda do crachá e conferida contra o ator escolar. O contêiner
+    usa uma chave da escola, do perfil e da sessão. O `sessionFetch` do tablet desvia para lá. No
+    Members, a sessão do crachá com outro contexto (Estúdio livre, autoria, ao vivo) é recusada.
+- **Pinta: a entrega do desenho da aula.** Serviço novo `SchoolLessonDeliveryService` e transporte
+  privado `POST /members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId/prepare`
+  e `/commit` (só o HMAC do member-shell, como o C1).
+  - A fonte é só o objeto canônico confirmado do C1 (o mesmo bloco, a revisão pedida, formato 8, a
+    chave rederivada do sujeito e da geração). Nunca um recibo da ferramenta livre, ator de
+    responsável ou permissão de outra operação.
+  - Primeiro autoriza sem gravar (aula, vaga, trava e parte final) e lê o objeto. Depois admite e só
+    então reserva a cópia. O BFF confere o plano, deriva ele mesmo a origem, copia, assina e confirma.
+    O Members relê os bytes, confere a impressão com a do objeto confirmado e grava pelo gravador
+    canônico (`LearningExecutionService.submit`, com a admissão). No SQL, o perfil de origem
+    institucional é conferido em `learning_creations`, nunca na fonte antiga.
+  - A leitura do desenho entregue no tablet (`pinta-submission`, `pinta-carryover` e `art-slots`):
+    o BFF confere que a cópia é do perfil do crachá, lê os bytes, confere o documento e devolve o
+    desenho no lugar da referência. A página continua sem o perfil.
+- **O que segue fechado, com recusa explícita.**
+  - A galeria: ela escolhe trabalhos da galeria de casa (ferramenta livre), que o crachá não tem. O
+    Members recusa (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e o BFF responde 403 sem sair dele. O tablet
+    mostra "Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.".
+  - A publicação: mural, galeria pública, Hub, remix e links de jogar. A origem da publicação no
+    Members recusa o crachá (`SCHOOL_PUBLICATION_CLOSED`). O bloco do Estúdio no tablet não monta o
+    "Compartilhar" e diz "No tablet da escola o jogo não vai para o mural.". O mural da escola, com a
+    aprovação da professora, é o C4.
+- **Concluir no tablet.** `schoolTabletCompletion` (core), o `tabletCompletion` da leitura da aula
+  do crachá e o do cartão da professora: o Python e o Pinta da aula não fecham mais. O Pinta de
+  experimento ou de arte para o Estúdio nunca fecha. Só fecham a galeria obrigatória (não é
+  experimento e está no critério de uma parte; sem como saber, fecha), o certificado, o "em breve",
+  a ação na plataforma e o material. O texto do app Escola não cita mais o desenho do Pinta.
+- **Provas locais** (um arquivo por vez):
+  - members no Postgres local, banco novo: `tests/db/school-lesson-c2b.test.ts` (3 de 3). O
+    ambiente Python preso ao perfil e à sessão; o projeto do perfil ou de outra sessão recusado; a
+    entrega Python pela mesma regra; outro aluno e sem vaga recusados. O desenho entregue do objeto
+    do C1; a conclusão aceita depois; repetir devolve o mesmo recibo; nenhum recibo de publicação e a
+    origem do mural recusada. O desenho mudado depois da cópia, os bytes de outra revisão, outro
+    aluno e sem vaga recusados, sem gravar. Falhou sem a mudança no Members (patch revertido). Também
+    `school-lesson-player` (5 de 5);
+  - members: `school-lesson-deliveries-routes` (5), `school-e6` (18), `studio-python-analysis` (3),
+    `studio-runtime` (7), `learning-execution-window` (6), `python-section-project` (21),
+    `python-activity-submission` (6) e `studio-context` (6);
+  - core: `institution-school-tablet-completion` (4) e `runtime-school-actor` (2);
+  - gateway: `school-licenses-routes` (11), `school-lesson-creations-routes` (6),
+    `kids-access-policy` (24), `config` (64), `route-registry` (41), `school-session` (7) e
+    `kids-access-consertos` (8);
+  - member-shell: `school-learning-c2b-bff` (10), `school-learning-bff` (6),
+    `session-fetch-lesson-api` (3), `studio-python-language` (8), `school-lesson-draft-transport`
+    (13), `studio-publication-school-owner` (1), `studio-zappy-python` (13), `school-tablet-bff`
+    (13) e `kids-bff-policy` (8);
+  - Kids: `school-lesson-player` (4) e os de copy; escola: `professor-telas-1` (14) e
+    `professor-telas-2` (16);
+  - studio-runtime: `check:validation-profile` depois de regenerar; o fixture do tablet empacotado
+    com o mesmo `bun build` da prova; Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de
+  navegador. `escola-aula-browser.mjs` ganhou o passo da aula com Python: o ambiente pedido ao BFF do
+  crachá com a prova da sessão, o bloco pronto sem o "Não foi possível preparar o ambiente Python",
+  sem o "Compartilhar" e com os textos do mural e da galeria.
+- **Limites:**
+  - **A galeria segue fechada.** A entrega pela galeria escolhe trabalhos da ferramenta livre. O
+    formato da galeria (itens da galeria de casa, lidos pela professora e pela família) não tem o
+    corte para o objeto canônico da aula. Escolher entre os desenhos da própria aula pede decidir o
+    formato e os leitores. A aula com galeria obrigatória não conclui no tablet.
+  - **O projeto Python é por sessão.** A cada sessão nova do crachá o projeto local tem outra
+    identidade. O rascunho da nuvem (C1) leva o trabalho, e a entrega e os objetivos comparam pela
+    sessão daquele pedido. Uma entrega Python guarda o id do projeto da sessão em que foi feita.
+  - **A prova de navegador da entrega do Pinta não entrou.** O clique "Enviar" no tablet depende de
+    emular o protocolo dos rascunhos do C1 com bytes reais do Pinta. A entrega está provada no BFF
+    e no Members (SQL real); o componente prova a galeria fechada. No passo do Python, a página responde a aula, o vínculo e
+    a decisão (dependem dos bytes do catálogo); o servidor da prova só grava as chamadas.
+  - **Objetivos que rodam o jogo e o executor Python.** O caminho é o mesmo, mas o `/v1/check` e o
+    contêiner da linguagem não rodam aqui. Ficam para o CI e a staging.
+  - **Studio-runtime.** Só o arquivo do perfil de validação mudou (a impressão). Vale no próximo
+    deploy do Worker; nenhum deploy aqui.
+  - **A leitura do desenho entregue passa pelo BFF.** O desenho vem inteiro na resposta (até o teto
+    do documento do Pinta), em vez de um endereço assinado.
+  - Os limites do C1 e do C2 continuam (partes do Estúdio com o gzip do aparelho, sem lista de
+    rascunhos, retirada dos objetos antigos sem o trabalhador, a fonte do Auth a cada pedido).
+  - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.

@@ -6,6 +6,11 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## Concluir no tablet (lote C2b, 05/12/2026)
+
+O texto da aula que não conclui no tablet (P-Jornada e P7) não cita mais o envio do desenho do Pinta:
+fica a galeria, o certificado, o material e a ação na plataforma (`schoolTabletCompletion`, core).
+
 ## O chamado do tablet (lote K, 05/12/2026)
 
 `SchoolMessageView.kind` (`recado` ou `ajuda`) chega do serviço das escolas: `isHelpCall` lê o campo

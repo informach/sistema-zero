@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
+
+`school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a
+galeria segue com o texto; `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
+Estúdio. Atalhos novos: `/api/escola/python-language`, `/[id]` e `/[id]/start`
+(`shell.routes.schoolPythonLanguage*`). A prova de navegador `escola-aula-browser.mjs` tem o passo da
+aula com Python (o ambiente pronto pelo BFF do crachá); o fixture responde na página a aula, o
+vínculo e a decisão do ambiente, que dependem dos bytes do catálogo.
+
 ## A aula do tablet no player comum (05/12/2026, lote C2)
 
 `/escola/aula/[lessonId]` abre só pela atividade recebida (`?atividade=`) e monta

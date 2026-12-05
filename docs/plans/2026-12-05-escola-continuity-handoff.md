@@ -120,6 +120,8 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    - **C2 (05/12):** o player do tablet monta o cliente dos rascunhos. A entrega do desenho do Pinta
      e a entrega pela galeria do crachá **continuam em aberto** (a entrega privada só aceita ator de
      conta; a fonte escolar tem de ser o objeto canônico do C1). Ver o limite na seção C2.
+   - **C2b (05/12):** a entrega do desenho do Pinta do crachá fechou, do objeto canônico do C1 (ver
+     o item 2). A entrega pela galeria **continua fechada** ao crachá, com recusa explícita.
 2. **Completar a entrada e o player do crachá.** Auth já dispõe de tablet/crachá/entrada/
    renovação/saída. Faltam cookies HttpOnly, renovação específica da sessão escolar, BFF,
    isolamento da navegação e uso do player comum com sua autoridade real. Sessão escolar não
@@ -144,6 +146,21 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      certificado, mural, ajuda da aula, ação na plataforma e downloads continuam fechados ao crachá.
      Os gravadores canônicos dão XP, moedas e conquistas ao perfil da escola (origem
      institucional); alinhar as telas do Família que dizem o contrário (C3).
+   - **C2b (frente Escola, 05/12):** fechados o Python e a entrega do desenho do Pinta do crachá.
+     O ambiente Python (`studio-runtime`), o aquecimento (`project-check/warm`) e a análise da
+     linguagem abriram na borda e no BFF, caminho por caminho; a decisão sai do Members presa ao
+     perfil e à sessão, e a página recebe só a sessão (`school_tablet_session_v1`). O projeto da aula
+     no tablet é guardado pela sessão do crachá (`lessonProjectViewerId`). A entrega do Pinta vai
+     pelo transporte privado `POST /members/internal/school-student/lesson-deliveries/pinta/...`,
+     só do objeto canônico confirmado do C1, com a admissão antes da cópia e o gravador canônico.
+     A régua `schoolTabletCompletion` não fecha mais por Python nem pelo Pinta da aula. Prova SQL
+     real em `members/tests/db/school-lesson-c2b.test.ts`. Detalhes e limites na seção C2b de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C2b):** a entrega pela galeria (o formato da galeria
+     não tem o corte para o objeto canônico da aula); certificado, mural e qualquer publicação,
+     ajuda da aula, ação na plataforma e downloads seguem fechados ao crachá, com recusa explícita
+     na publicação e na galeria. O C5 faz a prova JS e Python ponta a ponta; a prova de navegador
+     do clique "Enviar" do Pinta no tablet não entrou no C2b.
 3. **Concluir admissão após o resgate e consumidores do S01.** O resgate deve manter perfil,
    nascimento, origem, geração dos arquivos e progresso, sem herdar assinatura de conta cheia.
    A origem comercial por perfil, a escolha idempotente de vaga e provas de capacidade já

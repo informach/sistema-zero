@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Python e entrega do Pinta do crachá (05/12/2026, Sistema Zero Escola C2b)
+
+O ramo `school` do `kidsMayAccess` abre `POST .../blocks/:blockId/studio-runtime`,
+`POST .../sections/:sectionId/project-check/warm` e `POST /members/studio/python-analysis` (as rotas
+de sempre, JWT, limite por principal, que no crachá é o perfil). A entrega do desenho do Pinta usa
+`members-internal-school-lesson-delivery-pinta-{prepare,commit}` (`school-lesson-creations-routes.ts`):
+só HMAC do `member-shell`, limite por `actor.school.profileId`; nenhuma sessão do Kids alcança. A
+galeria e a publicação seguem fora. Testes: `school-licenses-routes` e `school-lesson-creations-routes`.
+
 ## O player comum para a sessão do crachá (05/12/2026, Sistema Zero Escola C2)
 
 O ramo `school` do `kidsMayAccess` abre os caminhos NATIVOS do player, um a um

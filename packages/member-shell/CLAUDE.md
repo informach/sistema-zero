@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Python e entrega do Pinta no tablet da escola (05/12/2026, lote C2b)
+
+- `routes/school-learning.ts` ganhou `POST .../blocks/:blockId/studio-runtime` e
+  `POST .../sections/:sectionId/project-check/warm`. A decisão do ambiente é conferida contra a
+  sessão do crachá (perfil, escola, sessão, aula, bloco e o projeto guardado pela sessão) e vai à
+  página com o ator `school_tablet_session_v1` (só a sessão; o core tem o tipo). Diferença é 502.
+- `POST .../pinta-document-delivery` vai ao `server/school-pinta-delivery.ts`: prepara pelo HMAC,
+  confere o plano, deriva a origem com `schoolLessonObjectKey`, copia, assina e confirma. As leituras
+  do Pinta (`pinta-submission`, `pinta-carryover`, `art-slots`) trocam a cópia entregue do perfil pelo
+  desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
+  professora nunca traz entrega.
+- `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
+- `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
+  (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
+  `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia
+  `/api/studio/python-language*` para lá quando o documento é do tablet.
+- Contexto do player: `publicationUnavailable` (o Estúdio não monta o "Compartilhar" e mostra o
+  texto). O remoto do Pinta do crachá diz `pintaLessonStorage` selado (o C1 sela antes de confirmar).
+- Testes: `school-learning-c2b-bff.test.ts`, `school-learning-bff`, `session-fetch-lesson-api`.
+
 ## O player comum no tablet da escola (05/12/2026, lote C2)
 
 `routes/school-learning.ts` (`shell.routes.schoolLearning`, no Kids `/api/escola/membros/*`): só os

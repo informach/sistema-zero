@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/members
 
+## Python e a entrega do Pinta do crachá (05/12/2026, lote C2b)
+
+- **Projeto da aula pela sessão do crachá.** O editor do tablet guarda o projeto do Estúdio como
+  `lessonStudioProjectId(blockId, sessionId)` (a página nunca recebe o perfil).
+  `domain/learning/lesson-project-viewer.ts` (`lessonProjectViewerId`) diz quem o servidor compara:
+  a conta, o perfil da família ou, no crachá, a sessão da fonte atual do Auth. Vale no ambiente
+  (`AuthorizeLessonRuntimeService`), na entrega Python (`LearnerSubmissionService`) e nos objetivos
+  Python (`checkProject`, `lessonProjectViewerId`). O dono dos fatos e dos arquivos segue o perfil.
+  A decisão do ambiente sai com o ator escolar completo (perfil, escola e sessão).
+- **Entrega do Pinta do crachá.** `application/school-access/school-lesson-delivery.service.ts`
+  (`createSchoolLessonDeliveries` em `school-lesson-creations.composition.ts`), rotas privadas
+  `POST /members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`
+  (só HMAC do member-shell, como o C1). A fonte é só o objeto canônico confirmado do C1
+  (`SchoolLessonCreationsService.download`, a chave rederivada). A admissão vem antes da reserva da
+  cópia; a entrega vai pelo gravador canônico (`LearningExecutionService.submit`). No SQL,
+  `assertLearningSubmissionSource` confere o perfil de origem institucional em `learning_creations`
+  (nunca na fonte V1).
+- **Fechado ao crachá, com recusa explícita:** a publicação (`showcase`/`showcaseSource`,
+  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria (`gallery-prepare`, `SCHOOL_GALLERY_DELIVERY_CLOSED`,
+  403) e a análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
+- `schoolTabletCompletion` (core): o Python e o Pinta da aula concluem no tablet; só a galeria
+  obrigatória fecha. Testes: `tests/db/school-lesson-c2b.test.ts`,
+  `tests/integration/school-lesson-deliveries-routes.test.ts`, `school-e6` e `studio-python-analysis`.
+
 ## A aula do crachá pelos gravadores nativos (05/12/2026, lote C2)
 
 `LearningExecutionService` admite a sessão do crachá (`schoolAdmission`, o
