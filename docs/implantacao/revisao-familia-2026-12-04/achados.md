@@ -1825,3 +1825,22 @@ Correções em andamento, sem aceite. A enumeração de guardas precisa do trans
 privado correto, reutilizando o Auth existente; não forjar headers de Gateway.
 GC físico de gravações ainda é trabalho declarado da frente, separado desses bugs
 e obrigatório no aceite operacional. Nenhuma gravação ou mensagem real foi criada.
+
+## FAM119 — diferença de relógio amplia uma autorização curta entre serviços
+
+Reprodução isolada RED0/2 no Core e no BFF: fonte com checkedAt um segundo à frente,
+validade factual100ms e resposta observada1050ms depois do início era aceita. Comparar
+apenas o vencimento absoluto com o relógio do consumidor ampliava a autorização.
+
+CurrentLearningActor agora prende também o tempo monotônico antes do primeiro RPC,
+reduz o orçamento pela duração de cada fonte e pelo JWT e projeta esse limite no
+deadline local usado pelos consumidores SQL. Recapturar não renova a operação;
+expiração e recuo de relógio a encerram definitivamente. A leitura privada de aula
+aplica a mesma duração factual antes/depois da assinatura. checkedAt do contexto
+continua sendo início local, sem se apresentar como carimbo factual do Auth.
+
+Core8/20 verdes (cinco cenários novos e três de contrato); wrapper BFF1/1 com três
+cenários internos verdes. Relógios são controlados nestas provas determinísticas;
+não equivalem a Auth/Postgres/R2 integrados. Regressões de transporte, SQL, CI e
+implantação ainda devem qualificar a composição. O mesmo caso foi comunicado à
+frente117 para o recibo privado de replay e a janela original da gravação.
