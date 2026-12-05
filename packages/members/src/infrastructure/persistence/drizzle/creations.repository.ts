@@ -1,5 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import {
+  type CanonicalCreationViewer,
+  CanonicalCreationViewerSchema,
   canonicalJson,
   creationStorageKey,
   PINTA_INVENTORY_READER_VERSION,
@@ -16,7 +18,6 @@ import {
   type NumberedCreationProof,
   NumberedCreationProofSchema,
 } from '@sistemazero/core/creations/numbered-intent'
-import type { PintaCausalViewer } from '@sistemazero/core/creations/pinta-causal'
 import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
@@ -165,7 +166,6 @@ import {
   proveStudioSealedParts,
   publishStudioGeneration,
   requireLegacyStudioWriter,
-  type StudioSealOwner,
   studioGeneration,
   studioHead,
 } from './studio-sealed-write-state'
@@ -197,7 +197,7 @@ async function inventoryFloor(
 
 export async function raiseInventoryFloor(
   db: Pick<Database, 'insert'>,
-  input: { userId: string; accountId: string; tool: CreationTool },
+  input: { userId: string; accountId: string | null; tool: CreationTool },
   audience: CourseAudience,
   version: number,
   selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
@@ -219,7 +219,7 @@ export async function raiseInventoryFloor(
   })
 }
 
-type Row = typeof creations.$inferSelect
+type Row = Omit<typeof creations.$inferSelect, 'accountId'> & { accountId: string | null }
 
 function reservedReader(row: Row): number | undefined {
   const receipt = row.pendingInventoryReader
@@ -557,10 +557,13 @@ class CreationSqlStore implements CreationsRepository {
 
   private coordinates(
     userId: string,
-    accountId?: string,
+    accountId?: string | null,
     audience: CourseAudience = this.audience,
   ) {
-    if (this.scope.kind === 'legacy') return
+    if (this.scope.kind === 'legacy') {
+      if (accountId === null) throw new LearningConflictError()
+      return
+    }
     const identity =
       this.scope.context.kind === 'adult_account'
         ? { kind: 'adult_account' as const, accountId: this.scope.context.accountId }
@@ -572,6 +575,23 @@ class CreationSqlStore implements CreationsRepository {
       learningAudience(identity.kind) !== audience
     )
       throw new LearningConflictError()
+  }
+  private storageViewer(userId: string, accountId: string | null): CanonicalCreationViewer {
+    this.coordinates(userId, accountId)
+    if (accountId !== null)
+      return CanonicalCreationViewerSchema.parse({ userId, accountId, audience: this.audience })
+    const scope = this.scope
+    if (scope.kind !== 'subject' || !scope.canonical) throw new LearningConflictError()
+    const identity = scope.qualified.identity
+    if (identity.kind !== 'learner_profile' || identity.creatorAccountSnapshotId !== null)
+      throw new LearningConflictError()
+    return CanonicalCreationViewerSchema.parse({
+      userId,
+      accountId: null,
+      audience: this.audience,
+      provenance: identity.provenance,
+      authCreatedAtUTC6: scope.qualified.authCreatedAtUTC6,
+    })
   }
 
   private numbered(tool: CreationTool, itemId: string) {
@@ -739,11 +759,12 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async accountClosed(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ): Promise<boolean> {
     await budget()
     if (this.scope.kind === 'legacy') {
+      if (accountId === null) throw new LearningConflictError()
       const [row] = await tx
         .select({ id: accountDeletionFences.accountId })
         .from(accountDeletionFences)
@@ -766,7 +787,7 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async paletteAccount(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ) {
     if (await this.accountClosed(tx, accountId, budget))
@@ -774,7 +795,7 @@ class CreationSqlStore implements CreationsRepository {
   }
   private async studioAccount(
     tx: CreationTransaction,
-    accountId: string,
+    accountId: string | null,
     budget: LearningStorageSqlBudget,
   ) {
     if (await this.accountClosed(tx, accountId, budget))
@@ -968,7 +989,11 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  async getPaletteHead(actor: PintaCausalViewer) {
+  async getPaletteHead(actor: {
+    userId: string
+    accountId: string | null
+    audience: CourseAudience
+  }) {
     this.coordinates(actor.userId, actor.accountId, actor.audience)
     return this.inspect(async (tx, budget) => {
       await budget()
@@ -1002,7 +1027,7 @@ class CreationSqlStore implements CreationsRepository {
   }
 
   private readStudioState<T>(
-    owner: StudioSealOwner,
+    owner: { userId: string; accountId: string | null; audience: CourseAudience; itemId: string },
     read: (row: Row | undefined, generation: string | null) => T,
   ): Promise<T> {
     this.coordinates(owner.userId, owner.accountId, owner.audience)
@@ -1025,13 +1050,23 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  getStudioSealHead(owner: StudioSealOwner) {
+  getStudioSealHead(owner: {
+    userId: string
+    accountId: string | null
+    audience: CourseAudience
+    itemId: string
+  }) {
     return this.readStudioState(owner, (row, generation) => ({
       studioHead: studioHead(row, generation),
     }))
   }
 
-  getStudioSealTicket(owner: StudioSealOwner, nonce: string, revision: number, now: Date) {
+  getStudioSealTicket(
+    owner: { userId: string; accountId: string | null; audience: CourseAudience; itemId: string },
+    nonce: string,
+    revision: number,
+    now: Date,
+  ) {
     return this.readStudioState(owner, (row, generation) => {
       if (!row) throw new StudioSealedWriteError('ticket-invalid')
       const head = studioHead(row, generation)
@@ -1065,7 +1100,12 @@ class CreationSqlStore implements CreationsRepository {
     })
   }
 
-  async getPaletteTicket(actor: PintaCausalViewer, nonce: string, revision: number, now: Date) {
+  async getPaletteTicket(
+    actor: { userId: string; accountId: string | null; audience: CourseAudience },
+    nonce: string,
+    revision: number,
+    now: Date,
+  ) {
     this.coordinates(actor.userId, actor.accountId, actor.audience)
     return this.inspect(async (tx, budget) => {
       await budget()
@@ -1320,7 +1360,7 @@ class CreationSqlStore implements CreationsRepository {
           .limit(1)
           .for('update')
 
-        const actor = { userId: input.userId, accountId: input.accountId, audience: this.audience }
+        const actor = this.storageViewer(input.userId, input.accountId)
         const studioOwner = { ...actor, itemId: input.itemId }
         const studioAuthority =
           input.tool === 'studio'
@@ -1652,7 +1692,7 @@ class CreationSqlStore implements CreationsRepository {
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
     numberedProof?: NumberedCreationProof
-    paletteProof?: PintaPaletteCommitProof & { accountId: string }
+    paletteProof?: PintaPaletteCommitProof & { accountId: string | null }
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
@@ -1778,7 +1818,10 @@ class CreationSqlStore implements CreationsRepository {
       const studioProof = input.studioProof
       const studioScope = { ...owner, itemId: input.itemId }
       const studioOwner = studioProof
-        ? { ...studioScope, accountId: studioProof.ticket.scope.accountId }
+        ? {
+            ...this.storageViewer(input.userId, studioProof.ticket.scope.accountId),
+            itemId: input.itemId,
+          }
         : undefined
       const studioAuthority =
         input.tool === 'studio'
@@ -2246,8 +2289,8 @@ class CreationSqlStore implements CreationsRepository {
     baseRevision: number,
     now: Date,
     maxFormatVersion = 1,
-    paletteWrite?: PintaPaletteBase & { accountId: string },
-    studioSeal?: StudioSealedBase & { accountId: string },
+    paletteWrite?: PintaPaletteBase & { accountId: string | null },
+    studioSeal?: StudioSealedBase & { accountId: string | null },
   ): ReturnType<CreationsRepository['softDelete']> {
     this.assertCanonicalTool(tool, itemId)
     const lessonOrigin = this.lessonOrigin()
@@ -2290,7 +2333,7 @@ class CreationSqlStore implements CreationsRepository {
       const owner = { userId, audience: this.audience } as const
       const studioScope = { ...owner, itemId }
       const studioOwner = studioSeal
-        ? { ...studioScope, accountId: studioSeal.accountId }
+        ? { ...this.storageViewer(userId, studioSeal.accountId), itemId }
         : undefined
       const studioAuthority =
         tool === 'studio'

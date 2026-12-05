@@ -118,11 +118,23 @@ export const studioHeadConflict = (selection: CreationSqlStoreSelection) =>
       ]
 
 type Inserter = Pick<Database, 'insert'>
+type CreatorRow<Row extends { accountId: string }> = Omit<Row, 'accountId'> & {
+  accountId: string | null
+}
+
+/** The legacy store has no institutional origin. Never insert NULL there or invent an account. */
+function legacyCreatorRow<Row extends { accountId: string | null }>(row: Row) {
+  if (row.accountId === null) throw new LearningConflictError()
+  return { ...row, accountId: row.accountId }
+}
 export function assertCreationStoreOwner(
   selection: CreationSqlStoreSelection,
-  row: { userId: string; accountId: string; audience?: string },
+  row: { userId: string; accountId: string | null; audience?: string },
 ) {
-  if (selection.kind === 'legacy') return
+  if (selection.kind === 'legacy') {
+    if (row.accountId === null) throw new LearningConflictError()
+    return
+  }
   const owner = learningSubjectCoordinates(selection.identity)
   if (
     row.userId !== owner.userId ||
@@ -135,66 +147,66 @@ export function assertCreationStoreOwner(
 export function insertCreation(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  row: typeof creations.$inferInsert,
+  row: CreatorRow<typeof creations.$inferInsert>,
 ) {
   assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx.insert(selection.tables.creations).values({ ...row, subjectKind: selection.identity.kind })
-    : tx.insert(selection.tables.creations).values(row)
+    : tx.insert(selection.tables.creations).values(legacyCreatorRow(row))
 }
 export function insertCreationFloor(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  row: typeof creationInventoryFloors.$inferInsert,
+  row: CreatorRow<typeof creationInventoryFloors.$inferInsert>,
 ) {
   assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx.insert(selection.tables.floors).values({ ...row, subjectKind: selection.identity.kind })
-    : tx.insert(selection.tables.floors).values(row)
+    : tx.insert(selection.tables.floors).values(legacyCreatorRow(row))
 }
 export function insertStudioHead(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  row: typeof studioSealedHeads.$inferInsert,
+  row: CreatorRow<typeof studioSealedHeads.$inferInsert>,
 ) {
   assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx
         .insert(selection.tables.studioHeads)
         .values({ ...row, subjectKind: selection.identity.kind })
-    : tx.insert(selection.tables.studioHeads).values(row)
+    : tx.insert(selection.tables.studioHeads).values(legacyCreatorRow(row))
 }
 export function insertStudioObjects(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  rows: (typeof studioSealedObjects.$inferInsert)[],
+  rows: CreatorRow<typeof studioSealedObjects.$inferInsert>[],
 ) {
   for (const row of rows) assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx
         .insert(selection.tables.studioObjects)
         .values(rows.map((row) => ({ ...row, subjectKind: selection.identity.kind })))
-    : tx.insert(selection.tables.studioObjects).values(rows)
+    : tx.insert(selection.tables.studioObjects).values(rows.map(legacyCreatorRow))
 }
 export function insertPintaObjects(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  rows: (typeof pintaCausalObjects.$inferInsert)[],
+  rows: CreatorRow<typeof pintaCausalObjects.$inferInsert>[],
 ) {
   for (const row of rows) assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx
         .insert(selection.tables.objects)
         .values(rows.map((row) => ({ ...row, subjectKind: selection.identity.kind })))
-    : tx.insert(selection.tables.objects).values(rows)
+    : tx.insert(selection.tables.objects).values(rows.map(legacyCreatorRow))
 }
 export function insertPintaUnit(
   tx: Inserter,
   selection: CreationSqlStoreSelection,
-  row: typeof pintaCausalUnits.$inferInsert,
+  row: CreatorRow<typeof pintaCausalUnits.$inferInsert>,
 ) {
   assertCreationStoreOwner(selection, row)
   return selection.kind === 'canonical'
     ? tx.insert(selection.tables.units).values({ ...row, subjectKind: selection.identity.kind })
-    : tx.insert(selection.tables.units).values(row)
+    : tx.insert(selection.tables.units).values(legacyCreatorRow(row))
 }

@@ -25,6 +25,7 @@ export interface PintaSqlRuntime {
 
 /** Algoritmo legado preservado até o corte; não é a autoridade de um perfil canônico. */
 export async function lockLegacyPinta(tx: PintaSqlTransaction, a: PintaCausalActor) {
+  if (a.accountId === null) throw new LearningIdentityUnavailableError()
   await tx.execute(
     sql`select pg_advisory_xact_lock_shared(hashtextextended(${`members-account:${a.accountId}`},0))`,
   )

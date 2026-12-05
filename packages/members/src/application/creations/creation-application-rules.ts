@@ -502,7 +502,7 @@ export function projectCreationDownload(
   tool: CreationTool,
   itemId: string,
   location: CreationProjectionLocation,
-  studioRead?: { reader: string; accountId: string },
+  studioRead?: { reader: string; accountId: string | null },
 ): CreationDownloadTicket {
   if (!record || record.deletedAt !== null || !record.storageRef) {
     throw new CreationNotFoundError()

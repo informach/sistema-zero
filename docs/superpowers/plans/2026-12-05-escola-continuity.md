@@ -127,3 +127,11 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
 - S02: identidade escolar nominal ligada ao contexto canônico sem VerifiedActor parental
   fictício; produtores familiares em adaptação para preservar a mesma proveniência no resgate.
   Expansão de gerações/intents em duas fases; ver o detalhamento. Ainda sem abertura do player.
+- `83fcffa5f`: [rodada 47516210740](https://github.com/informach/sistema-zero/actions/runs/47516210740)
+  verde nos contratos, navegador, regressões legadas e nas sete suítes SQL. A expansão oficial
+  0264/0265 aplicou em banco descartável; os cinco testes da origem passaram, incluindo escrita
+  institucional sem conta, FK efetiva com NULL e geração mantida. Tipos ainda pendentes nos
+  consumidores da origem ampliada. Artefato corrigido da 0265: runner 47516003096, por CLI oficial;
+  journal completo até 0264 e cadeia de snapshots conferidos antes da cópia literal.
+- Staging remoto consultado novamente: `e41845948`; seus avanços estão preservados. Ainda é
+  necessário consolidar a divergência de migrations da base Escola antes da integração.

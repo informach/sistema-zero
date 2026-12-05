@@ -33,6 +33,7 @@ import {
   insertPintaUnit,
 } from './creation-sql-store'
 import { raiseInventoryFloor, usageWith } from './creations.repository'
+import { creatorAccountMatches } from './creator-account-matches'
 import { clearPending, expirePintaUnits as expire } from './pinta-causal-leases'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
 import { bumpPintaEpoch } from './pinta-causal-scope'
@@ -62,7 +63,7 @@ const byScope = (a: Actor, selection: CreationSqlStoreSelection) => {
   return and(
     creationStoreSubject(selection, 'units'),
     eq(u.userId, a.userId),
-    eq(u.accountId, a.accountId),
+    creatorAccountMatches(u.accountId, a.accountId),
     eq(u.audience, a.audience),
   )
 }

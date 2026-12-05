@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance]
+        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal]
     services:
       postgres:
         image: postgres:16
@@ -124,7 +124,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |
