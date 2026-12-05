@@ -9,8 +9,6 @@ import {
   HubActorIdentityUnavailableError,
 } from '../../../hub/src/domain/identity/hub-actor-identity'
 import { createHubAccessHttpGateway } from '../../../hub/src/infrastructure/gateways/hub-access-http.gateway'
-import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
-import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import * as membersSchema from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import {
   familyAccounts,
@@ -18,6 +16,7 @@ import {
   profiles,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantP102FinancialResource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl()
@@ -42,40 +41,30 @@ describe.skipIf(!configured)('P1-02: consulta de acesso Hub com Auth e Members r
     })
   const expiry = () => new Date(Date.now() + 60_000).toISOString()
   async function grant(accountId: string, ref: string, expiresAt: Date | null = null) {
-    const at = new Date(),
+    // A finite receipt must come from a finite original purchase. Keep the precise deadline
+    // by purchasing a one-day term whose original start is one day before that deadline.
+    const at = expiresAt ? new Date(expiresAt.getTime() - 86_400_000) : new Date(),
       offerId = randomUUID(),
       productId = randomUUID()
-    return new DrizzleEntitlementRepository(
-      drizzle(context().membersSql, { schema: membersSchema }),
-    ).save(
-      EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId: accountId,
+    return grantP102FinancialResource(drizzle(context().membersSql, { schema: membersSchema }), {
+      accountId,
+      purchasedAt: at,
+      snapshot: {
         productId,
-        productKind: 'course',
+        offerId,
+        offerSlug: ref,
+        sku: ref,
+        name: 'Compra histórica sintética',
+        kind: 'course',
         accessType: 'course',
         courseRef: ref,
-        offerId,
-        snapshot: {
-          productId,
-          offerId,
-          offerSlug: ref,
-          sku: ref,
-          name: 'Compra histórica sintética',
-          kind: 'course',
-          accessType: 'course',
-          courseRef: ref,
-          fulfillment: null,
-          resolvedAt: at.toISOString(),
-          accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
-        },
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: at,
-        expiresAt,
-        idempotencyKey: randomUUID(),
-      }),
-    )
+        fulfillment: null,
+        resolvedAt: at.toISOString(),
+        accessPolicy: expiresAt
+          ? { mode: 'fixed', durationValue: 1, durationUnit: 'days' }
+          : { mode: 'lifetime', durationValue: null, durationUnit: null },
+      },
+    })
   }
   test('P/A/B/C diferentes: lê licença C e controle P, preserva criança após excluir A; Cnull não usa B', async () => {
     const s = context(),

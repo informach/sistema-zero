@@ -5,11 +5,9 @@ import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { AccessDeniedError } from '../../../members/src/domain/entitlement/entitlement.errors'
-import {
-  entitlements,
-  schema as membersSchema,
-} from '../../../members/src/infrastructure/persistence/drizzle/schema'
+import { schema as membersSchema } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { createNativeFreeCreations } from '../../../members/src/native-free-creations.composition'
+import { grantProvedIndependentResource } from '../../../members/tests/fixtures/proved-independent-course'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -19,6 +17,7 @@ import {
   refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { revokeP102Resource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl()
@@ -85,31 +84,15 @@ describe.skipIf(!configured)('aplicação livre nativa — Auth HTTP e SQL reais
         version: sql`${familyAccounts.version}+1`,
       })
       .where(eq(familyAccounts.id, home.familyId))
-    await db.insert(entitlements).values({
-      id,
+    const entitlement = await grantProvedIndependentResource(db, {
       userId: payer,
       productId,
-      productKind: 'content',
       accessType: 'community',
       courseRef: 'molda',
-      sourceKind: 'manual',
       sourceId: id,
-      idempotencyKey: id,
-      snapshot: {
-        offerId: id,
-        offerSlug: 'fixture',
-        productId,
-        sku: 'molda',
-        name: 'Molda QA',
-        kind: 'content',
-        accessType: 'community',
-        courseRef: 'molda',
-        fulfillment: null,
-        resolvedAt: at.toISOString(),
-      },
+      sku: 'molda',
       grantedAt: at,
-      createdAt: at,
-      updatedAt: at,
+      asOf: at,
     })
     // Exclusão só nas fixtures: não representa execução operacional V2.
     await s.db.delete(users).where(inArray(users.id, [home.principalId, payer]))
@@ -117,10 +100,9 @@ describe.skipIf(!configured)('aplicação livre nativa — Auth HTTP e SQL reais
     expect(ticket.result.storageKey).toContain(
       `subject-creations/v1/learner_profile/creations/${profileId}/molda/`,
     )
-    await db
-      .update(entitlements)
-      .set({ status: 'revoked', revokedAt: new Date(), updatedAt: new Date() })
-      .where(eq(entitlements.id, id))
+    expect(await revokeP102Resource(db, entitlement.id, new Date())).toMatchObject({
+      status: 'revoked',
+    })
     const failure = (work: Promise<unknown>) =>
       work.then(
         () => null,

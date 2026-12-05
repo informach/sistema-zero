@@ -15,9 +15,7 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
-import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import { localDateSaoPaulo } from '../../../members/src/domain/gamification/gamification'
-import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import {
   courses,
   gamificationProfiles,
@@ -33,6 +31,7 @@ import {
   refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantP102FinancialResource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl(),
@@ -141,34 +140,24 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     // A fonte positiva da admissão não substitui V1 durante a sombra.
     expect((await s.membersRequest(chest, { method: 'POST', headers, body: {} })).status).toBe(403)
     const snapshot = {
-        offerId: randomUUID(),
-        offerSlug: 'curso-g3',
-        productId: randomUUID(),
-        sku: 'curso-g3',
-        name: 'Curso G3',
-        kind: 'course' as const,
-        accessType: 'course' as const,
-        courseRef: slug,
-        fulfillment: null,
-        resolvedAt: now.toISOString(),
-        accessPolicy: { mode: 'fixed' as const, durationValue: 1, durationUnit: 'days' as const },
-      },
-      entitlement = EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId: financial,
-        productId: snapshot.productId,
-        productKind: 'course',
-        accessType: 'course',
-        courseRef: slug,
-        snapshot,
-        offerId: snapshot.offerId,
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: now,
-        expiresAt: new Date(now.getTime() + 86400000),
-        idempotencyKey: randomUUID(),
-      })
-    expect(await new DrizzleEntitlementRepository(db).save(entitlement)).toBe(true)
+      offerId: randomUUID(),
+      offerSlug: 'curso-g3',
+      productId: randomUUID(),
+      sku: 'curso-g3',
+      name: 'Curso G3',
+      kind: 'course' as const,
+      accessType: 'course' as const,
+      courseRef: slug,
+      fulfillment: null,
+      resolvedAt: now.toISOString(),
+      accessPolicy: { mode: 'fixed' as const, durationValue: 1, durationUnit: 'days' as const },
+    }
+    const entitlement = await grantP102FinancialResource(db, {
+      accountId: financial,
+      snapshot,
+      purchasedAt: now,
+    })
+    expect(entitlement.toSnapshot().sourceKind).toBe('payment')
     await s.db
       .update(familyAccounts)
       .set({
