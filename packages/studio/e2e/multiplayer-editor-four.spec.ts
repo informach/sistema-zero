@@ -665,12 +665,15 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
       await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
       await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
       await expect(page.locator('iframe[data-player]')).toHaveCount(4)
-      for (const slot of [1, 2, 3, 4]) {
-        await expect(
-          page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
-        ).toHaveAttribute('data-partida', 'pronta')
-        expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
-      }
+      // Independent reads of mounted documents; all checks finish before the next reset.
+      await Promise.all(
+        [1, 2, 3, 4].map(async (slot) => {
+          await expect(
+            page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+          ).toHaveAttribute('data-partida', 'pronta')
+          expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
+        }),
+      )
       expect(await facts(page)).toMatchObject({
         restarts: cycle,
         retiredByRoom: cycle * 4,
