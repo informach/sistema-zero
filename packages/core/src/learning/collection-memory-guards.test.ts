@@ -84,6 +84,17 @@ for (const dimension of ['2d', '3d'] as const)
         evaluatesCollectionMemory(rule, project([guard()], [se(bool(false), [reaction])])),
       ).toBe(true)
     })
+    test('não aceita uma segunda guarda que depende da própria memória', () => {
+      expect(evaluatesCollectionMemory(rule, project([guard([reaction], variable('pegou'))]))).toBe(
+        false,
+      )
+      expect(
+        evaluatesCollectionMemory(
+          rule,
+          project([guard([reaction], { type: 'logicalNot', value: variable('pegou') })]),
+        ),
+      ).toBe(false)
+    })
     test('recusa outro objeto e recusa profundidade excessiva', () => {
       const wrong =
         dimension === '2d' ? { ...reaction, spriteVar: 'outro' } : { ...reaction, objVar: 'outro' }
