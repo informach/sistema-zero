@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { ValidationError } from '@sistemazero/core/errors'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { prepareClassicCheckDocument } from '@sistemazero/studio/server-check'
+import { generateProjectFiles } from '../../../studio/src/generators/project'
+import { rotatingCubeExample } from '../../../studio/src/official-extensions/game-3d/examples'
+import { gameThreeDManifest } from '../../../studio/src/official-extensions/game-3d/manifest'
 import {
   ProjectCheckBusyError,
   ProjectCheckRejectedError,
@@ -70,14 +73,16 @@ describe('o adaptador do studio-runtime', () => {
 
   test('dois pedidos iguais ao mesmo tempo dividem uma ida', async () => {
     let release: (() => void) | undefined
+    const entered = Promise.withResolvers<void>()
     const ctx = setup(
       () =>
         new Promise<Response>((resolve) => {
           release = () => resolve(ok())
+          entered.resolve()
         }),
     )
     const both = Promise.all([ctx.run(), ctx.run()])
-    await Bun.sleep(5)
+    await entered.promise
     release?.()
     await both
     expect(ctx.bodies).toHaveLength(1)
@@ -326,5 +331,45 @@ test('o programa equivalente de outro perfil tem sua própria execução', async
     project,
     objectives: [objective],
   })
+  expect(ctx.bodies).toHaveLength(2)
+})
+
+test('o documento 3D oficial também é idêntico após somente salvar novamente', async () => {
+  const cube = createEmptyProject('cache-3d', 'Cubo')
+  cube.ir = rotatingCubeExample.ir
+  cube.files = generateProjectFiles({ ir: rotatingCubeExample.ir, projectName: 'Cubo' })
+  cube.installedExtensions = [
+    { id: gameThreeDManifest.id, version: gameThreeDManifest.version, installedAt: 0 },
+  ]
+  const later = { ...cube, updatedAt: cube.updatedAt + 1000 }
+  const scope = '__sz0123456789abcdef01234567'
+  expect(await prepareClassicCheckDocument(later, scope)).toBe(
+    await prepareClassicCheckDocument(cube, scope),
+  )
+  const ctx = setup(() => ok())
+  await ctx.run(false, cube)
+  await ctx.run(false, later)
+  expect(ctx.bodies).toHaveLength(1)
+  expect(String(ctx.bodies[0]?.document)).toContain('SZGame3D')
+})
+
+test('a impressão e a execução usam a mesma cópia mesmo se o chamador editar durante o preparo', async () => {
+  const current = createEmptyProject('captured-program', 'Jogo')
+  current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_ORIGINAL_20261205")'
+  const preserved = { ...current, files: { ...current.files } }
+  const ctx = setup(() => ok())
+  const run = (value: unknown) =>
+    ctx.checker.check({ requester: 'u1', kind: 'classic', project: value, objectives: [objective] })
+  const pending = run(current)
+  current.files['script.js'] = 'console.log("CACHE_SNAPSHOT_EDITED_20261205")'
+  await pending
+  expect(ctx.bodies[0]?.document).toBe(
+    await prepareClassicCheckDocument(preserved, String(ctx.bodies[0]?.scope)),
+  )
+  await run(current)
+  expect(ctx.bodies[1]?.document).toBe(
+    await prepareClassicCheckDocument(current, String(ctx.bodies[1]?.scope)),
+  )
+  await run(preserved)
   expect(ctx.bodies).toHaveLength(2)
 })
