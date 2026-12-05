@@ -65,6 +65,7 @@ const demo = (revisionCurrent = true) => ({
     devices: ['desktop'],
     format: 'complete',
     estimatedMinutes: 20,
+    levels: null,
     startingInstructions: 'Abra o Estúdio.',
     objectives: [{ id: OBJECTIVE, observableResult: 'O jogo conta ponto.' }],
     criteria: [{ id: CRITERION, statement: 'A regra muda o jogo.' }],

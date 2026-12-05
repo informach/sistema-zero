@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas: ficha da atividade (Etapa 3, 05/12/2026)
+
+`ActivityRecordEditor` (`app/admin/bibliotecas/activity-record-editor.tsx`), o cartão "Ficha" do
+editor do rascunho, logo depois de "Geral": "Esta atividade tem ficha" liga/desliga
+(`newActivityRecord` em `lib/activity-library.ts`: nível 0, sem idade, sem área); nível inicial e
+final (0–9 com a referência BNCC, o final nunca antes do inicial), idade sugerida opcional (3–17),
+área principal (agrupada por disciplina) e até 2 secundárias (a principal sai da lista). Cada
+referência curricular ganhou "Onde se pratica" (`PRACTICE_LABELS`). Os caminhos das faltas da
+prévia têm rótulo (`PATH_LABELS`: ficha, níveis, área principal...). Teste:
+`tests/activity-record-editor.test.tsx`.
+
+
 ## Bibliotecas: objetivos do Estúdio da variante (P1-11 F3, 05/12/2026)
 
 No editor da variante (`bibliotecas/variant-editor.tsx`), "Objetivos do Estúdio (conferência

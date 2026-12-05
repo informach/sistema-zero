@@ -55,6 +55,7 @@ export function playerView(change: Partial<ActivityPlayerView> = {}): ActivityPl
       devices: ['desktop', 'tablet'],
       format: 'complete',
       estimatedMinutes: 25,
+      levels: null,
       startingInstructions: 'Abra o projeto base e crie a sua regra.',
       objectives: [{ id: id.objective, observableResult: 'O projeto responde à sua regra.' }],
       criteria: [{ id: id.criterion, statement: 'A regra muda uma ação do jogo.' }],

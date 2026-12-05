@@ -247,6 +247,7 @@ test('activity pages continue independently and a failed next page preserves ear
     title: 'Atividade 201',
     publishedAt: '2026-12-04T00:00:00.000Z',
     variants: [{ id: PLAYER_IDS.variant, title: 'Em casa' }],
+    levels: null,
   }
   replaceFetch(async () =>
     ++calls === 1
@@ -322,6 +323,7 @@ test('guardian navigates library then activity pages and changing the pair clear
           title: 'Atividade 201',
           publishedAt: '2026-12-04T00:00:00Z',
           variants: [{ id: PLAYER_IDS.variant, title: 'Em casa' }],
+          levels: null,
         },
       ]),
     })

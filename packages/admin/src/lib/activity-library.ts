@@ -149,6 +149,14 @@ const PATH_LABELS: Record<string, string> = {
   learnerDocument: 'documento da criança',
   workspace: 'espaço de trabalho',
   assets: 'materiais da etapa',
+  record: 'ficha',
+  levels: 'níveis',
+  suggestedAges: 'idade sugerida',
+  primaryArea: 'área principal',
+  secondaryAreas: 'área secundária',
+  practice: 'onde se pratica',
+  from: 'início',
+  to: 'fim',
 }
 
 /** `['variants', 0, 'steps', 1, 'learnerDocument']` → "variante 1 › etapa 2 › documento da criança". */
@@ -211,6 +219,22 @@ export type EditableVariant = EditableDraft['variants'][number]
 export type EditableStep = EditableVariant['steps'][number]
 
 export const newRequestId = (): string => crypto.randomUUID()
+
+export type EditableRecord = NonNullable<EditableDraft['record']>
+
+/**
+ * Ficha nova: nível 0, sem idade e sem área. A área principal fica para a equipe escolher (a
+ * prévia aponta a falta); nível e idade nunca travam nada para a criança.
+ */
+export function newActivityRecord(): EditableRecord {
+  return { levels: { from: 0, to: 0 }, suggestedAges: null, primaryArea: null, secondaryAreas: [] }
+}
+
+/** Onde o código curricular é exercitado (estudo, seção 6). */
+export const PRACTICE_LABELS = {
+  playing: 'Praticado ao jogar',
+  building: 'Exercitado ao construir',
+} as const
 
 export function editableDraft(content: ActivityDraftContent): EditableDraft {
   return structuredClone(content) as EditableDraft

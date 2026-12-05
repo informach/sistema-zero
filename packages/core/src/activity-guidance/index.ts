@@ -5,11 +5,14 @@ import {
   ActivityCatalogueQuerySchema,
 } from '../activity-attempts'
 import {
+  ActivityCurricularPracticeSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
   ActivityPublicationContentSchema,
+  ActivityRecordViewSchema,
   ActivityToolSchema,
   LearnerActivityContentSchema,
+  toActivityRecordView,
 } from '../activity-library'
 import { IdentityUuidSchema } from '../identity'
 
@@ -130,8 +133,17 @@ export const ActivityMediationGuideSchema = z.strictObject({
     }),
   ),
   curricularReferences: z
-    .array(z.strictObject({ framework: z.string().max(200), code: z.string().max(200) }))
+    .array(
+      z.strictObject({
+        framework: z.string().max(200),
+        code: z.string().max(200),
+        /** Praticado ao jogar ou exercitado ao construir; `null` na revisão sem a marcação. */
+        practice: ActivityCurricularPracticeSchema.nullable(),
+      }),
+    )
     .max(40),
+  /** Ficha para o adulto: nível com a referência BNCC, idade como sugestão e áreas. */
+  record: ActivityRecordViewSchema.nullable(),
   startingInstructions: text,
   playtestProcedure: texts,
   /** Existe um guia em documento para a família (o arquivo em si é servido à parte). */
@@ -186,10 +198,12 @@ export function toActivityMediationGuide(
       scope,
       requiresAuthorialChange,
     })),
-    curricularReferences: content.curricularReferences.map(({ framework, code }) => ({
+    curricularReferences: content.curricularReferences.map(({ framework, code, practice }) => ({
       framework,
       code,
+      practice: practice ?? null,
     })),
+    record: content.record ? toActivityRecordView(content.record) : null,
     startingInstructions: content.startingInstructions,
     playtestProcedure: content.playtestProcedure,
     hasHomeGuideDocument: content.homeGuide !== null,

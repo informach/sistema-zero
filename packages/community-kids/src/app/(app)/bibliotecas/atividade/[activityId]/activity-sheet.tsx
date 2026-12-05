@@ -9,6 +9,7 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ActivityLevelBadge } from '@/components/kids/activity-level-badge'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 
 type Sheet = {
@@ -202,6 +203,7 @@ export function ActivitySheet(props: {
 
   return (
     <article className="flex flex-col gap-4">
+      {content.levels ? <ActivityLevelBadge levels={content.levels} /> : null}
       <h2 className="text-2xl font-semibold">{content.title}</h2>
       {sheet.withdrawn ? (
         <p role="status" className="rounded-2xl border border-border p-3 text-sm">

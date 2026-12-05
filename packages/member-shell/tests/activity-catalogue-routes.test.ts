@@ -132,6 +132,7 @@ describe('FAM-18: catalogue BFF transport (gateway doubles)', () => {
             current: true,
             withdrawn: false,
             variants: [{ id: variant, title: 'Casa' }],
+            levels: null,
             content: playerView().content,
           },
         }

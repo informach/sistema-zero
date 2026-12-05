@@ -311,6 +311,7 @@ const demo = {
     devices: ['desktop'],
     format: 'complete',
     estimatedMinutes: 25,
+    levels: null,
     startingInstructions: 'Abra o projeto base e crie a sua regra.',
     objectives: [{ id: randomUUID(), observableResult: 'O projeto responde à regra.' }],
     criteria: [{ id: criterion, statement: 'A regra muda uma ação do jogo.' }],

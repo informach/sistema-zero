@@ -12,6 +12,7 @@ import {
   LearnerDocumentRefSchema,
   ProfessionalActivityGuideRefSchema,
 } from './materials'
+import { ActivityCurricularPracticeSchema, ActivityRecordSchema } from './record'
 import { ActivityStudioObjectivesSchema } from './studio-objectives'
 
 const title = z.string().trim().min(1).max(160)
@@ -224,6 +225,8 @@ export const ActivityPublicationContentSchema = z
             framework: ContentRefSchema,
             code: ContentRefSchema,
             sourceDocument: ContentRefSchema,
+            /** Ao jogar ou ao construir; ausente nas revisões anteriores à ficha. */
+            practice: ActivityCurricularPracticeSchema.optional(),
           })
           .readonly(),
       )
@@ -234,6 +237,8 @@ export const ActivityPublicationContentSchema = z
     homeGuide: HomeActivityGuideRefSchema.nullable(),
     professionalGuide: ProfessionalActivityGuideRefSchema.nullable(),
     variants: z.array(ActivityVariantSchema).min(1).max(24).readonly(),
+    /** Ficha: nível, idade sugerida e áreas. Opcional (revisões anteriores não têm). */
+    record: ActivityRecordSchema.optional(),
   })
   .superRefine((content, ctx) => {
     const authorialCriteria = content.criteria.filter(

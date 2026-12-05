@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-library`: ficha da atividade (nível 0–9, idade sugerida e áreas; Etapa 3, 05/12/2026)
+
+`activity-library/record.ts` (estudo "Jogos que a criança constrói", seção 6; proposta: "a autoria
+permite níveis, faixas etárias sugeridas… Idade não é diagnóstico nem bloqueio automático").
+- **Nível preso à BNCC, não à idade**: `ACTIVITY_LEVELS` (0 = Educação Infantil, 1–9 = 1º a 9º
+  ano), `ActivityLevelRangeSchema` (`{from,to}`, um nível ou faixa contínua como "0–1"). Idade
+  sugerida 3–17 (`ActivitySuggestedAgesSchema`, opcional na ficha).
+- **Áreas**: `ACTIVITY_AREAS` (8 de Pensamento Computacional, 10 de Matemática); `primaryArea` e até
+  2 `secondaryAreas` de qualquer disciplina, sem repetir. ⚠️ Revisões publicadas guardam os ids: o
+  catálogo só CRESCE, nunca retira nem renomeia id (a revisão antiga deixaria de ser lida).
+- `content.record` é OPCIONAL (`ActivityRecordSchema`): revisões de antes continuam válidas, sem
+  nível. No rascunho (`ActivityDraftRecordSchema`) a área principal pode ser `null`; a prévia
+  (`publication-readiness`) aponta `SCHEMA_INVALID` em `['record','primaryArea']`.
+- Referência curricular ganhou `practice?: 'playing' | 'building'` ("praticado ao jogar" ×
+  "exercitado ao construir").
+- **Projeções**: a criança (`toLearnerActivityContent`) e o catálogo (`ActivityCatalogueItemSchema`)
+  recebem SÓ `levels` (ou `null`): nunca idade nem áreas. O guia de mediação recebe
+  `record: ActivityRecordViewSchema | null` (`toActivityRecordView`: rótulo do nível, referência
+  BNCC, idade como sugestão, áreas com nome e disciplina) e `practice` (ou `null`) em cada
+  referência. Rótulos: `activityLevelsLabel` ("Nível 2", "Níveis 0 a 1"),
+  `activityLevelsReference` ("2º ano"), `activitySuggestedAgesLabel`.
+- Nada aqui decide acesso, licença ou começo: nenhum nível trava.
+- Teste: `tests/activity-record.test.ts`.
+
+
 ## `activity-library`: conferência automática por objetivo do Estúdio (P1-11 F3, 05/12/2026)
 
 `activity-library/studio-objectives.ts`: o critério `native_check` aponta, pelo `ruleRef`

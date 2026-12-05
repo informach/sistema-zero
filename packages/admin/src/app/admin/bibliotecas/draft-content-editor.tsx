@@ -14,12 +14,14 @@ import {
   type EditableDraft,
   editDraft,
   newVariant,
+  PRACTICE_LABELS,
   removeCriterion,
   SCOPE_LABELS,
   SLOT_AUDIENCE,
   VERIFICATION_LABELS,
 } from '@/lib/activity-library'
 import { CheckboxList, checkboxClass, LinesField, MaterialRefSelect } from './activity-fields'
+import { ActivityRecordEditor } from './activity-record-editor'
 import { VariantEditor } from './variant-editor'
 
 /** O conteúdo do rascunho em seções. Controlado: quem guarda e salva é o `DraftWorkspace`. */
@@ -128,13 +130,14 @@ export function DraftContentEditor({
             <p className="text-sm text-muted-foreground">
               {curriculumFramework
                 ? `Esta biblioteca pede referências do ${curriculumFramework}.`
-                : 'Esta biblioteca não pede referência curricular.'}
+                : 'Esta biblioteca não pede referência curricular.'}{' '}
+              Diga se cada código é praticado ao jogar ou exercitado ao construir o jogo.
             </p>
             {content.curricularReferences.map((reference, index) => (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: as referências não têm id próprio.
                 key={index}
-                className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_1fr_2fr_auto]"
+                className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_1fr_2fr_1.5fr_auto]"
               >
                 <Input
                   aria-label={`Referência ${index + 1}: currículo`}
@@ -172,6 +175,27 @@ export function DraftContentEditor({
                     })
                   }
                 />
+                <Select
+                  aria-label={`Referência ${index + 1}: onde se pratica`}
+                  value={reference.practice ?? ''}
+                  disabled={disabled}
+                  onChange={(event) =>
+                    edit((next) => {
+                      const item = next.curricularReferences[index]
+                      if (!item) return
+                      const practice = event.target.value as keyof typeof PRACTICE_LABELS | ''
+                      if (practice) item.practice = practice
+                      else delete item.practice
+                    })
+                  }
+                >
+                  <option value="">Onde se pratica</option>
+                  {Object.entries(PRACTICE_LABELS).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </Select>
                 <Button
                   type="button"
                   variant="ghost"
@@ -204,6 +228,17 @@ export function DraftContentEditor({
           </div>
         </CardContent>
       </Card>
+
+      <ActivityRecordEditor
+        record={content.record}
+        disabled={disabled}
+        onChange={(record) =>
+          edit((next) => {
+            if (record) next.record = record
+            else delete next.record
+          })
+        }
+      />
 
       <Card>
         <CardHeader>

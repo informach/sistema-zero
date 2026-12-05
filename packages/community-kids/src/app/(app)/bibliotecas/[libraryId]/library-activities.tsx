@@ -13,6 +13,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback } from 'react'
+import { ActivityLevelBadge } from '@/components/kids/activity-level-badge'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 
@@ -58,6 +59,7 @@ export function LibraryActivities({
                 href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
+                {item.levels ? <ActivityLevelBadge levels={item.levels} /> : null}
                 <span className="font-semibold">{item.title}</span>
                 <span className="text-sm">Ver a atividade</span>
               </Link>

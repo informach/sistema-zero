@@ -133,6 +133,14 @@ export function diagnoseActivityDraft(
         `Esta biblioteca exige ao menos uma referência ${framework} verificável.`,
       ),
     )
+  if (draft.record && draft.record.primaryArea === null)
+    issues.push(
+      issue(
+        'SCHEMA_INVALID',
+        ['record', 'primaryArea'],
+        'Escolha a área principal da ficha (ou retire a ficha).',
+      ),
+    )
   for (const association of studioObjectiveAssociationIssues(draft))
     issues.push(issue('RULE_REF_UNRESOLVED', association.path, association.message))
   const parsed = ActivityPublicationContentSchema.safeParse(draft)

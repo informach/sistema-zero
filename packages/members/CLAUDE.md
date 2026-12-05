@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/members
 
+## Ficha da atividade no catálogo (Etapa 3, 05/12/2026)
+
+Sem migration: a ficha mora no `content` jsonb da revisão (regra no Core, `activity-library/record.ts`).
+O leitor do catálogo (`activity-catalogue.reader.ts`, `activities`) seleciona
+`r.content->'record'->'levels'` e devolve `levels` (ou `null` na revisão sem ficha) em cada item;
+o conteúdo da criança e o guia vêm das projeções do Core sem mudança no serviço. Nenhuma regra de
+acesso lê o nível: ele só orienta a escolha.
+
+
 ## "Experimentar como adulto": a demonstração do responsável (proposta Família, Etapa 3, 05/12/2026)
 
 O responsável abre e guarda a SUA demonstração de uma atividade da biblioteca de um filho

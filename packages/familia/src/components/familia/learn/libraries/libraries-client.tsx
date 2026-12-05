@@ -12,6 +12,7 @@ import {
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
+import { activityLevelsLabel, activityLevelsReference } from '@sistemazero/core/activity-library'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -277,6 +278,12 @@ function ViewerLibrariesClient({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
                       <span className="sz-kicker">Atividade {activity.number}</span>
+                      {activity.levels ? (
+                        <span className="text-sm font-bold">
+                          {activityLevelsLabel(activity.levels)} · referência BNCC:{' '}
+                          {activityLevelsReference(activity.levels)}
+                        </span>
+                      ) : null}
                       <h3 className="sz-h4">{activity.title}</h3>
                       <p className="text-muted-foreground text-sm">
                         {open

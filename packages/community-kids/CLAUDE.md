@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Atividades: o nível da ficha (Etapa 3, 05/12/2026)
+
+"Na tela da criança o nível aparece com número e cor" (estudo, seção 6): `ActivityLevelBadge`
+(`components/kids/activity-level-badge.tsx`, `ACTIVITY_LEVEL_COLORS` só com tokens do tema e texto
+branco) no cartão da atividade da biblioteca e na ficha (`activity-sheet.tsx`). Só o número escrito
+("Nível 2", "Níveis 0 a 1"), nunca a referência BNCC, a idade ou as áreas (a projeção da criança
+nem as tem). Revisão sem ficha (`levels: null`) não mostra nada. Teste:
+`tests/activity-level-badge.test.tsx`.
+
+
 ## Atividades: Minhas bibliotecas, Para fazer e Continuar (proposta Família, Etapa 3, 05/12/2026)
 
 A proposta diz "No Kids → Atividades: Minhas bibliotecas, Para fazer, Continuar". A página

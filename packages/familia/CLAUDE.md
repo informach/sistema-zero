@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
+
+- **Catálogo** (`LibrariesClient`): com ficha, a atividade mostra "Nível 2 · referência BNCC: 2º
+  ano" (`activityLevelsLabel`/`activityLevelsReference` do Core).
+- **Guia** (`GuideContent`): o bloco "Ficha da atividade" (nível com a referência BNCC, "Idade
+  sugerida: 5 a 7 anos" com "Idade é sugestão: o nível não trava nada, a criança pode avançar ou
+  voltar." e as áreas com a disciplina e a principal marcada) e as referências separadas em
+  "Praticado ao jogar", "Exercitado ao construir" e "Referências" (sem `practice`). Sem ficha, nada
+  disso aparece.
+- Testes: `tests/activity-libraries.test.tsx`.
+
+
 ## Aprender › Bibliotecas de atividades (proposta Família, Etapa 3, 05/12/2026)
 
 "Em cada biblioteca incluída ou comprada: escolher o filho com direito, consultar o catálogo e
