@@ -2,6 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { creatorCurriculumFixture } from '../../core/tests/fixtures/creator-curriculum'
 import { creatorJourneyPath, creatorJourneyTab } from '../src/lib/creator-journey-path'
+import { DEFAULT_PLATFORM } from '../src/lib/platform'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
@@ -80,7 +81,7 @@ describe('editor único da Jornada (J6)', () => {
     try {
       await act(async () =>
         root.render(
-          <PlatformProvider>
+          <PlatformProvider initialPlatform={DEFAULT_PLATFORM}>
             <CreatorJourneyWorkspace initialTab="previas" />
           </PlatformProvider>,
         ),

@@ -134,6 +134,9 @@ function montar(
   return { service, routes, asked, seatsAsked, written }
 }
 
+/** O teste só entrega pedidos ao app: não depende dos tipos das rotas montadas. */
+type Handles = Pick<Elysia, 'handle'>
+
 const cracha = {
   'x-internal-token': TOKEN,
   'x-auth-user-id': PERFIL,
@@ -143,7 +146,7 @@ const cracha = {
   'x-auth-kids-institution-id': ESCOLA,
 }
 
-async function start(routes: Elysia, headers: Record<string, string> = cracha) {
+async function start(routes: Handles, headers: Record<string, string> = cracha) {
   const res = await routes.handle(
     new Request(`http://local/members/school-student/activities/${TAREFA}/attempt`, {
       method: 'POST',

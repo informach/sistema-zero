@@ -109,7 +109,9 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
       return { denied: error('SESSION_CHANGED', 409) } as const
     return { session } as const
   }
-  async function deviceOr409() {
+  async function deviceOr409(): Promise<
+    { deviceToken: string } | { denied: ReturnType<typeof error> }
+  > {
     const deviceToken = await tablet.getDeviceToken()
     return deviceToken ? { deviceToken } : { denied: error('SCHOOL_DEVICE_REQUIRED', 409) }
   }
