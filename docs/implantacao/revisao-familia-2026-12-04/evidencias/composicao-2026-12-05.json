@@ -1,8 +1,8 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T03:39:35.365805+00:00",
-  "reviewHead": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
-  "receivedStagingHead": "282ce54753f30c0f2b36e07c0212d2480a279e18",
+  "capturedAt": "2026-12-05T04:19:08.950298+00:00",
+  "reviewHead": "761f9c67f7df121c05acd2a248f97b4132c37332",
+  "receivedStagingHead": "67d01c20b9481c884219ae5a89bbe337ebc2f633",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
   "local": [
     {
@@ -233,6 +233,54 @@
       "assertions": 70,
       "passed": true,
       "boundary": "same native UI scenarios, targeted semantic TypeScript exit0 with inherited strict flags and Bun types"
+    },
+    {
+      "scope": "FAM89 pair paging,88 read and pair/native regressions",
+      "tests": 22,
+      "assertions": 114,
+      "passed": true,
+      "boundary": "four real SQL files including native Auth Gateway probe; controlled Auth in page/lock cases"
+    },
+    {
+      "scope": "Study authorization regression after89",
+      "tests": 9,
+      "assertions": 47,
+      "passed": true,
+      "boundary": "real SQL/operations with controlled Study source/evaluator; no provider"
+    },
+    {
+      "scope": "Family pairs89 and SSR wrapper",
+      "tests": 17,
+      "assertions": 94,
+      "passed": true,
+      "boundary": "native components, controlled transport; wrapper counted once"
+    },
+    {
+      "scope": "Kids89 and isolated document/SSR wrappers",
+      "tests": 50,
+      "assertions": 180,
+      "passed": true,
+      "boundary": "native components and real proxy wrapper with controlled upstream; not native Study login"
+    },
+    {
+      "scope": "BFF89 and document regressions",
+      "tests": 17,
+      "assertions": 62,
+      "passed": true,
+      "boundary": "native routes and wrappers, controlled Gateway"
+    },
+    {
+      "scope": "Core pagination89 and actual Gateway policy/registry",
+      "tests": 3,
+      "assertions": 16,
+      "passed": true,
+      "boundary": "pure contract + actual leaf policy/registry, not deployed Gateway"
+    },
+    {
+      "scope": "Pair UI semantic TypeScript under inherited strict flags",
+      "passed": true,
+      "exitCode": 0,
+      "boundary": "single changed file/dependencies, Bun types explicit, heap cap1GB; not package/global typecheck"
     }
   ],
   "ci": [
@@ -358,6 +406,14 @@
       "workflow": "global",
       "status": "typecheck3_and_required_ci_failed_then_obsolete_remainder_cancelled",
       "correction": "e62bfb641, no product behavior change"
+    },
+    {
+      "sha": "325d9e252",
+      "runId": 47474470324,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5,
+      "boundary": "before89; no deployment"
     }
   ],
   "runtime": {
@@ -369,7 +425,9 @@
     "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed",
     "fiscalLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
     "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490",
-    "readOnlyFinancialCounts": "staging-fiscal-filas-2026-12-05.json"
+    "readOnlyFinancialCounts": "staging-fiscal-filas-2026-12-05.json",
+    "r2Protocol": "r2-protocolo-2026-12-05.json",
+    "adminGatewayKeyProof": "admin-gateway-chave-2026-12-05.json"
   },
   "limits": [
     "No production changes",
@@ -377,7 +435,7 @@
     "No opening of FAMILY_COMMERCE_ENABLED",
     "No physical tablet proof",
     "Counts are per proof, never summed as unique tests",
-    "FAM89 unpaged50 sibling pairs confirmed, correction in progress; final composed CI/runtime pending"
+    "Final composed CI and staging deployment not yet approved"
   ],
   "localTypechecks": {
     "payments": "exit0",
@@ -385,14 +443,9 @@
     "funnel": "exit0 after RowList assertion correction; astro565files20hints"
   },
   "cloudCurrent": {
-    "headSha": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
-    "status": "sql_and_interfaces_passed_type_fixture_corrections_integrated_global_pending_repeat",
-    "runs": {
-      "global": 47467971564,
-      "types": 47467971987,
-      "sql": 47467971590,
-      "interfaces": 47467971602
-    },
+    "codeHead": "761f9c67f7df121c05acd2a248f97b4132c37332",
+    "status": "awaiting_final_composed_gates",
     "deploymentApproved": false
-  }
+  },
+  "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"
 }

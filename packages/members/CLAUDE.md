@@ -5406,3 +5406,12 @@ usa dois GUIDs e Auth/Login/JWT/Gateway/Members reais (password hasher sintétic
 com concessões explícitas e sem R2, pagamento ou Study infantil. Ele usa só as variáveis
 ACCESS_RIGHTS_TEST_DATABASE_URL/ACCESS_RIGHTS_TEST_REQUIRED já existentes e integra os gates SQL.
 O limite50 da lista de duplas está em correção FAM89; não tratá-lo como quota do produto.
+
+
+## Duplas paginadas (FAM89,05/12/2026)
+
+Os readers sharedSessionsForProfile/sharedSessionsOf devolvem páginas limitadas20+sentinela,
+com UTC6 direto do SQL e desempate porID. Finalidade e perfil são conferidos antes da leitura.
+Pai mantém todo histórico; criança conserva filtro de participação atual. Não repor o prefixo50
+nem hidratar por executor global: mesmaTX/beforeSql/cap original88. Home não transmite outro
+array cru de duplas; mine é a lista própria. As provas51 são criadas pelaAPI em banco GUID.

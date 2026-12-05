@@ -1165,3 +1165,48 @@ não considerados aprovados nem usados como evidência de execução.
 As correções posteriores, inclusive88 e a89 ainda em curso, exigem sua composição e gates
 próprios. Esta atualização não encerra a revisão, não declara deploy concluído e não autoriza
 venda, cobrança ou operação fiscal real.
+
+
+## FAM-89 — duplas abertas não desaparecem depois do prefixo50
+
+51 duplas ABERTAS foram criadas pela API, com operações diferentes; não havia quota que
+justificasse limitar o inventário. Pai e criança recebiam50, sem cursor, escondendo a primeira
+atividade ainda acessível. O RED0/2 foi qualificado em PostgreSQL real antes de alterar o código.
+
+Delta3f1b0f62c integrado em761f9c67f,20arquivos e nenhumaDDL. Há páginas20+sentinela, timestamp UTC6
+lido diretamente do SQL e desempate porID. Cursor prende perfil e finalidade; continua sendo
+navegação, nunca autorização. Pais conservam todo o histórico; a criança conserva o filtro
+original de convites/participações atuais. Hidratação e títulos usam a mesma RR/budget, preservando
+88 e a identidade Study original. Perfil/finalidade trocados e consultas estranhas são recusados.
+
+O histórico no Família tem filtro explícito por qualquer filho do diretório, título/vazio dessa
+criança e botão de continuação. Criar continua escolhendo duas crianças. Troca do filtro invalida
+retornos inclusive A→B→A, sem recarregar um histórico antigo pelo ACK. No Kids, catálogo e convites
+têm consultas/cursores independentes, com sessionFetch e prova do documento; o agregado home não
+transporta outro inventário cru de duplas. Lookup de licença/join não depende da primeira página.
+
+Revisão independente somente leitura não confirmou outro defeito. Repetições Root: SQL22/114
+em quatro arquivos (paginação, guarda88, regressão das duplas e Auth/Gateway/Members real),
+Study9/47, Família17/94, Kids50/180, BFF17/62 e Core/Gateway3/16. Wrappers/subprocessos estão
+identificados nos logs, sem soma artificial como cobertura única. A checagem TypeScript focada
+na fixture Família, com flags estritas herdadas e tipos Bun, terminou exit0 com heap limitado1GB.
+Os bancos e processos locais foram encerrados; nenhuma migration ou dado de cliente foi alterado.
+
+A inclusão explícita do probe88 nas duas matrizes SQL já está na composição325d9e252; o novo
+PG89 entra pelo globtests/db existente. O navegador das duplas percorre51 itens por cliques;
+está preparado para o próximo CI, sem alegar execução antes dele. Tipos325d9e252 terminaram
+verdes nos cinco grupos, antes do delta89. CI global e runtime da composição final seguem pendentes.
+
+## Integração de materiais: R2 e configuração reais, sem novo achado de protocolo
+
+A leitura da documentação oficial não confirmou incompatibilidade do checksum SHA256 do B5.
+A coordenação fez também uma prova real, isolada, no buckettestes-privado: PUT correto200,
+bytes alterados com a mesma assinatura400/BadDigest, conteúdo original preservado, DELETE e
+HEAD404 confirmando limpeza. O preflight da origem real do Admin staging retornou204 e permitiu
+PUT/cabeçalhos. CORS não precisou mudar; bucket de produção não foi alvo. A comparação derivada
+entre Admin/Gateway confirmou a mesma chave HMAC sem exportar os segredos ou registrar os tags.
+
+Protocolo, fonte e limites estão em[protocolo-r2.md](protocolo-r2.md) e nas evidências sanitizadas.
+Não é login/Admin completo nem teste de arquivos grandes; não amplia os resultados de dublês
+para toda integração. Não foram inventadas proteções alternativas nem alterados pagamentos,
+notas, mensagens, variáveis ou produção.

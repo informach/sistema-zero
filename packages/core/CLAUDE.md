@@ -1890,3 +1890,11 @@ impressões digitais no GitHub; não excluir entradas da assinatura nem trocar i
 ### Identidade institucional versionada (revisão 001, 29/11/2026)
 
 `institutions/identity-sync.ts` exporta os schemas `InstitutionIdentityCommand`, `InstitutionIdentityReceipt` e a prévia `EnrollmentChildAuthorizationPreview`. Referência estável identifica origem e sujeito; versões positivas de inteiro PostgreSQL controlam `prepared|active|ended`. Preparação não significa autorização; tombstone vence versões antigas. Auth possui o ledger e a projeção; Institutions possui a confirmação canônica e sua fila de entregas. Não derivar autoridade de um convite pendente ou da mera criação de perfil.
+
+
+## Paginação das duplas (FAM89,05/12/2026)
+
+`SharedLearningSessionListSchema` é o envelope canônico: sessions(limit20), nextCursor e hasMore.
+Cursor UTC6 tem perfil e finalidade guardian_sessions/learner_sessions. Não reduzir timestamp
+para Date/milissegundos nem aceitar array legado como página. Continuação não concede licença
+ou guarda; a fonte atual continua obrigatória em cada leitura.

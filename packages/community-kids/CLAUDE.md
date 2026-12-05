@@ -4300,3 +4300,11 @@ o parâmetro de preferência é validado no servidor e não concede acesso. Trab
 validação aparece como tal, sem anunciar conclusão. Sugestões paginadas conservam o cursor mesmo
 quando a página filtrada fica vazia. Wrappers SSR/HTTP isolados usam cwd da raiz: a fixture HTTP
 precisa guardar Response/fetch nativos antes de instalar seu próprio DOM, sem herdar o preload Kids.
+
+
+## Convites de duplas (FAM89,05/12/2026)
+
+LibrariesHome usa listas independentes para catálogo e duplas; cada uma tem cursor e botão de
+continuação. /api/bibliotecas/duplas conserva sessionFetch/SID e vida por sujeito. Home não
+reintroduz pairs cru nem quota50. Join usa lookup pontual da licença e o writer atual, sem
+assumir que uma biblioteca está na primeira página. Gateway existente/políticaKids têm teste.

@@ -1613,3 +1613,11 @@ permissão e cobertura. Sugestões são paginadas pelo contrato Core, com botão
 preservação da lista se uma página falhar. Não voltar ao prefixo fixo de200 nem usar cookie novo
 para intenção de uma página antiga. Prova visual `tests/library-browser.mjs` usa CSS/fontes reais
 com API controlada; não prova o serviço Auth nem o pagamento.
+
+
+## Histórico das duplas (FAM89,05/12/2026)
+
+O histórico tem filtro explícito por filho e paginação20; o vazio é dessa criança. A criação
+continua escolhendo duas. Viewer/roster/filtro definem vidas distintas: trocar A→B→A cancela a
+operação visual antiga e não permite um ACK recarregar o filtro anterior. O cleanup ocorre no
+commit(useLayoutEffect), sem esperar efeito passivo. Preservar sessionFetch/prova do documento.

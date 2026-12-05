@@ -5188,3 +5188,11 @@ Assim a API não manda campos novos para um jogo ou uma página antiga com schem
   falha. Não descartar uma página vazia com `hasMore`: a varredura pode ter filtrado todos os itens.
 - As provas HTTP com DOM rodam em processos isolados a partir da raiz, para não herdar o preload
   de outro app nem misturar mocks de navegação. Backend controlado não representa Auth implantado.
+
+
+## Duplas paginadas no BFF (FAM89,05/12/2026)
+
+A lista parental exige viewer e SID do documento e repassa apenas limit/after estritos.
+A folha infantil pairs usa a própria sessão Study e o envelope SharedLearningSessionListSchema;
+home não carrega outro inventário de convites. Não reconstruir fonte/licença a partir do cursor
+nem usar o primeiro catálogo como lookup para join.

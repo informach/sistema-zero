@@ -2854,3 +2854,23 @@ semcursor. Implementa páginas20/UTC6/perfil e consumidores reais; sem quotas fa
 banco ou produção. Root reserva os2workflows SQL e inclui o novo probe88 no grupoMembers.
 A worktree local da branch staging tem39commits Jornada/Escola não publicados; ff-only recusou
 sem alterações. Não antecipar esses contratos. Código enviado67d está na worktree da revisão.
+
+
+## 05/12 — fechamento da composição89 e protocolo de materiais
+
+89 congelada3f1b0f62c, integrada761f9c67f, semDDL. Revisão independente não confirmou outro bug.
+Root repetiu SQL22/114+Study9/47, Família17/94, Kids50/180, BFF17/62 e Core/Gateway3/16. Tipos
+semânticos do teste parental terminaram0, heaplimitado1GB. Tipos325d9e252 passaram nos5grupos,
+ainda antes89; haverá gate completo da composição publicada. Não publicar frames internos
+c014e2578/881b5ec4d nem integrar39commits locais Jornada/Escola retidos na outra worktree.
+
+Materiais: protocolo R2 real testado exclusivamente emtestes-privado, pelo runtimeAdmin validado.
+PUT correto200, mesma assinatura combytesdiferentes400/BadDigest, hashoriginalmantido, objeto
+apagado eHEAD404. Preflight daorigemAdminstaging204 comorigem/PUT/headerscorretos. CORSjáestava
+configurado epermaneceumesmofingerprint. ChavesADMIN_HMAC_SECRET Admin/Gatewayconferidas por
+provaHMACderivada, semexportarvaloresnemregistrartags. Tudoemevidências sanitizadas; sembucketprod.
+
+A próxima etapa da coordenação é enviar a composição e acompanhar CI+deploy. A venda continua
+fechada. Troca do Fiscal exige reconferir únicoLIVE/filas e remover o writer antigo na onda
+apósosgates, antesdo novo. Nenhuma parada/emissão/enviodemensagem foi feita naqualificação.
+Outrasfrentescontinuampublicando; coordenação incorpora novoslotesremotos sem pausar a frente.
