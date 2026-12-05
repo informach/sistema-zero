@@ -4,6 +4,7 @@ import type {
   GuardianActivitySuggestion,
 } from '@sistemazero/core/activity-guidance'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act } from 'react'
 import { GuideContent } from '../src/components/familia/learn/libraries/guide-panel'
 import { LibrariesClient } from '../src/components/familia/learn/libraries/libraries-client'
 import {
@@ -20,6 +21,7 @@ import {
  * Aprender › Bibliotecas de atividades (proposta Família, Etapa 3): escolher o filho, consultar o
  * catálogo, ler o guia de mediação e sugerir uma atividade sem entrar na conta da criança.
  */
+const VIEWER = '99999999-aaaa-4999-8999-999999999999'
 const THEO = { id: '11111111-aaaa-4111-8111-111111111111', name: 'Theo' }
 const LIA = { id: '22222222-aaaa-4222-8222-222222222222', name: 'Lia' }
 const LIBRARY = '33333333-aaaa-4333-8333-333333333333'
@@ -209,7 +211,7 @@ afterEach(() => {
 describe('a aba das bibliotecas de um filho', () => {
   test('abre a biblioteca, lê o guia e sugere sem escolher a variante', async () => {
     install({})
-    render(<LibrariesClient kids={[THEO]} child={THEO} />)
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
     fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Guia de mediação' }))
     expect(await screen.findByText('A regra do ponto')).toBeTruthy()
@@ -230,7 +232,7 @@ describe('a aba das bibliotecas de um filho', () => {
 
   test('a sugestão aberta mostra o andamento e pode ser retirada', async () => {
     install({ suggestions: [suggestion] })
-    render(<LibrariesClient kids={[THEO]} child={THEO} />)
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
     expect(await screen.findByText(/Começou · Você sugeriu em/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Retirar sugestão' }))
     expect(await screen.findByText('Sugestão retirada.')).toBeTruthy()
@@ -244,7 +246,7 @@ describe('a aba das bibliotecas de um filho', () => {
 
   test('sem biblioteca liberada, explica e leva ao pacote', async () => {
     install({ libraries: false })
-    render(<LibrariesClient kids={[THEO]} child={THEO} />)
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
     expect(
       await screen.findByText('Nenhuma biblioteca de atividades liberada para Theo agora.'),
     ).toBeTruthy()
@@ -253,7 +255,7 @@ describe('a aba das bibliotecas de um filho', () => {
 
   test('com mais de uma criança, a escolha é um link com a atual marcada', async () => {
     install({})
-    render(<LibrariesClient kids={[THEO, LIA]} child={THEO} />)
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO, LIA]} child={THEO} />)
     const theo = screen.getByRole('link', { name: 'Theo' })
     expect(theo.getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('link', { name: 'Lia' }).getAttribute('href')).toBe(
@@ -262,3 +264,52 @@ describe('a aba das bibliotecas de um filho', () => {
     await screen.findByRole('button', { name: /Jogos de treino/ })
   })
 })
+
+for (const kind of ['list', 'withdraw'] as const) {
+  test(`FAM75: resposta ${kind} do adulto anterior não atravessa o mesmo filho na troca de conta`, async () => {
+    install({ suggestions: kind === 'withdraw' ? [suggestion] : [] })
+    const baseline = globalThis.fetch
+    const nextViewer = '88888888-aaaa-4888-8888-888888888888'
+    let release: ((value: Response) => void) | undefined
+    let oldReads = 0
+    globalThis.fetch = Object.assign(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const viewer = new Headers(init?.headers).get('x-sz-viewer') ?? VIEWER
+        const path = String(input)
+        if (viewer === nextViewer && path.endsWith('/sugestoes'))
+          return Response.json({ suggestions: [] })
+        if (viewer === VIEWER && path.endsWith('/sugestoes') && (init?.method ?? 'GET') === 'GET')
+          oldReads++
+        if (
+          viewer === VIEWER &&
+          (kind === 'list' ? path.endsWith('/sugestoes') : path.endsWith('/retirar'))
+        ) {
+          return new Promise<Response>((resolve) => {
+            release = resolve
+          })
+        }
+        return baseline(input, init)
+      },
+      { preconnect: originalFetch.preconnect },
+    )
+    const mounted = render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    if (kind === 'withdraw') {
+      await screen.findByText(/Começou · Você sugeriu em/)
+      fireEvent.click(screen.getByRole('button', { name: 'Retirar sugestão' }))
+    }
+    await waitFor(() => expect(typeof release).toBe('function'))
+    mounted.rerender(<LibrariesClient viewerId={nextViewer} kids={[THEO]} child={THEO} />)
+    const before = oldReads
+    await act(async () =>
+      release?.(
+        Response.json(
+          kind === 'list' ? { suggestions: [suggestion] } : { ...suggestion, state: 'withdrawn' },
+        ),
+      ),
+    )
+    await screen.findByText('Nenhuma sugestão aberta.')
+    expect(screen.queryByText(/Você sugeriu em/) === null).toBe(true)
+    expect(screen.queryByText('Sugestão retirada.') === null).toBe(true)
+    expect(oldReads).toBe(before)
+  })
+}

@@ -931,3 +931,24 @@ Após ci obrigatório e typecheck-3 falharem, o restante desse run obsoleto foi 
 execução saudável nem qualifica o SHA final. O run tipos08f terminou com os mesmos erros das
 fixtures; run tipos671 também já tinha financeiro reprovado e foi cancelado. Não se cancelou
 CI verde/saudável para publicar código. A composição final terá um novo gate completo.
+
+
+## Recebimento contínuo9eca4a796/282ce5475 — bibliotecas e Atividades
+
+Novo lote9eca foi integrado em9bb24d75d: catálogo parental, guia, sugestões, Members0254 gerada.
+Kids282ce5475 chegou depois, com Para fazer; será incorporado e conferido sem duplicar a frente.
+A revisão acompanha os novos lotes por orientação explícita da direção, sem transformar suas
+publicações em aceite automático. Backend Members76/77 em correção: fonte original e constraints.
+
+## FAM-75 — bibliotecas isolam também o adulto que fez o pedido
+
+O novo BFF aceitava sugestão sem qualquer vínculo com o adulto que originou a tela; depois da
+troca da conta, uma intenção antiga podia usar os cookies novos. RED sem viewer/de outro adulto
+retornava200 e alcançava o Gateway. Agora as rotas novas exigem x-sz-viewer igual ao usuário regular
+lido no servidor; é apenas cerca de intenção, nunca autorização ou substituto de Auth/licença.
+
+A tela é isolada por adulto+filho, com invalidação síncrona de epoch e retornos após desmontagem;
+lista/retirada antiga não atravessam a nova conta nem fazem consulta posterior nela. Guia respeita
+o cancelamento também no retorno bem-sucedido. Testes reproduziram os dois retornos na interface
+anterior, e a composição atual passou11/54 no Família e6/25 no BFF. Fontes de rede controladas;
+backend atual da guarda/licença continua obrigatório e está sendo requalificado76/77.

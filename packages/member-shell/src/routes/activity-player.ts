@@ -575,9 +575,11 @@ export function createActivityPlayerRoutes(deps: {
  * lê) e a resposta do Members remontada pelo contrato. Comum à dupla e às bibliotecas.
  */
 function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGateway }) {
-  async function parent(write: boolean) {
+  async function parent(write: boolean, request?: Request) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+    if (request && request.headers.get('x-sz-viewer') !== user.id)
+      return failure('VIEWER_CHANGED', 'A conta mudou. Atualize a página antes de continuar.', 403)
     const verdict = readParentSession(user, { allowSupport: true })
     if (!verdict.ok)
       return verdict.reason === 'unauthorized'
@@ -719,7 +721,7 @@ export function createGuardianLibraryRoutes(deps: {
   return {
     catalogue: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -744,7 +746,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; libraryId: string; activityId: string }>,
       ) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId, libraryId, activityId } = await params
         if (![profileId, libraryId, activityId].every(uuid)) return notFound()
@@ -763,7 +765,7 @@ export function createGuardianLibraryRoutes(deps: {
     },
     suggestions: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -780,7 +782,7 @@ export function createGuardianLibraryRoutes(deps: {
         )
       },
       async POST(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return notFound()
@@ -805,7 +807,7 @@ export function createGuardianLibraryRoutes(deps: {
         request: Request,
         { params }: Params<{ profileId: string; suggestionId: string }>,
       ) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { profileId, suggestionId } = await params
         if (!uuid(profileId) || !uuid(suggestionId)) return notFound()

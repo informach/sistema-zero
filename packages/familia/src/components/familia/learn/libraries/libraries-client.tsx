@@ -16,7 +16,7 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   type LibraryChild,
   libraryChildHref,
@@ -41,7 +41,29 @@ const activityKey = (item: Activity) => item.activityId
  * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
  * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
  */
-export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: LibraryChild }) {
+type Props = { viewerId: string; kids: LibraryChild[]; child: LibraryChild }
+export function LibrariesClient(props: Props) {
+  const scope = `${props.viewerId}:${props.child.id}`
+  const epoch = useRef({ scope })
+  if (epoch.current.scope !== scope) epoch.current = { scope }
+  const captured = epoch.current
+  const isCurrent = useCallback(() => epoch.current === captured, [captured])
+  return <ViewerLibrariesClient key={scope} {...props} isCurrent={isCurrent} />
+}
+function ViewerLibrariesClient({
+  viewerId,
+  kids,
+  child,
+  isCurrent,
+}: Props & { isCurrent(): boolean }) {
+  const active = useRef(true)
+  const current = useCallback(() => active.current && isCurrent(), [isCurrent])
+  useLayoutEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
   const base = `/api/familia/children/${child.id}/bibliotecas`
   const [library, setLibrary] = useState<Library | null>(null)
   const [guideOf, setGuideOf] = useState<string | null>(null)
@@ -51,14 +73,19 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
   const [busy, setBusy] = useState<string | null>(null)
 
   const loadSuggestions = useCallback(async () => {
+    if (!current()) return
     try {
-      const list = await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionListSchema)
+      const list = await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionListSchema, {
+        viewerId,
+      })
+      if (!current()) return
       setSuggestions(list.suggestions)
       setSuggestionsError(null)
     } catch (error) {
+      if (!current()) return
       setSuggestionsError(error instanceof Error ? error.message : String(error))
     }
-  }, [base])
+  }, [base, viewerId, current])
   useEffect(() => {
     void loadSuggestions()
   }, [loadSuggestions])
@@ -68,12 +95,12 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
       const result = await libraryFetch(
         `${base}?${cataloguePageQuery(cursor)}`,
         GuardianCataloguePageSchema,
-        { signal },
+        { signal, viewerId },
       )
       if (result.kind !== 'libraries') throw new Error('Não deu para ler as bibliotecas agora.')
       return result.page
     },
-    [base],
+    [base, viewerId],
   )
   const libraries = useCataloguePage<Library>(child.id, loadLibraries, libraryKey)
 
@@ -85,12 +112,13 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
       query.set('libraryId', libraryId)
       const result = await libraryFetch(`${base}?${query}`, GuardianCataloguePageSchema, {
         signal,
+        viewerId,
       })
       if (result.kind !== 'activities' || result.libraryId !== libraryId)
         throw new Error('Não deu para ler as atividades agora.')
       return result.page
     },
-    [base, libraryId],
+    [base, libraryId, viewerId],
   )
   const activities = useCataloguePage<Activity>(
     `${child.id}:${libraryId}`,
@@ -99,40 +127,47 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
   )
 
   async function suggest(activity: Activity) {
+    if (!current()) return
     setBusy(activity.activityId)
     setMessage(null)
     try {
       await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionSchema, {
         method: 'POST',
+        viewerId,
         body: { operationId: crypto.randomUUID(), revisionId: activity.revisionId },
       })
+      if (!current()) return
       setMessage({
         tone: 'info',
         text: `Sugerida. ${child.name} encontra a atividade no Kids, em Atividades › Para fazer.`,
       })
       await loadSuggestions()
     } catch (error) {
+      if (!current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
     } finally {
-      setBusy(null)
+      if (current()) setBusy(null)
     }
   }
 
   async function withdraw(suggestion: GuardianActivitySuggestion) {
+    if (!current()) return
     setBusy(suggestion.suggestionId)
     setMessage(null)
     try {
       await libraryFetch(
         `${base}/sugestoes/${suggestion.suggestionId}/retirar`,
         GuardianActivitySuggestionSchema,
-        { method: 'POST', body: { operationId: crypto.randomUUID() } },
+        { method: 'POST', viewerId, body: { operationId: crypto.randomUUID() } },
       )
+      if (!current()) return
       setMessage({ tone: 'info', text: 'Sugestão retirada.' })
       await loadSuggestions()
     } catch (error) {
+      if (!current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
     } finally {
-      setBusy(null)
+      if (current()) setBusy(null)
     }
   }
 
@@ -268,6 +303,7 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
                   </div>
                   {guideOpen ? (
                     <GuidePanel
+                      viewerId={viewerId}
                       childId={child.id}
                       libraryId={library.libraryId}
                       activityId={activity.activityId}

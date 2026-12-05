@@ -2774,3 +2774,11 @@ CI global47461384716: depois da falha de typecheck-3 e ci obrigatório, restante
 liberar fila. Tipos671financeiro também falhou por fake49já corrigido, cancelado; tipos08f tinha
 terminado falho por fixturesActClaimsem mode. Rootcorrigiu modo tipado sem casts e repetiu11/106.
 SQL08f e UI08f continuam verdes, mas não são aceite dos deltas seguintes nem do runtime.
+
+
+Recebidos9eca4a796(bibliotecasFamília+Members0254) e282ce5475(KidsAtividades), conformecontinuidade
+publicadaautorizadapeladireção. Rootmergou9ecaem9bb24d75d, corrige75(viewerBFF/UI), revisaráKids.
+Financeiro assumiu Members76/77 em worktree isolada: leiturascomJWToriginal/guardatual, orçamentoSQL
+econstraintsdiferidasantesdaguardafinal. Nãoaltera0254nemCore. RootdetémFamília/member-shell/Gateway.
+Aprendizagemcongelou65–68/Admin74emb24ed84a1; coordenaçãofarácherrydoDELTAapós5525, semcherry7e.
+Funnel0039/0040oficiais, nãoenvolvemMembers0254. Nenhumprovedorreal/produção/aberturadevenda.
