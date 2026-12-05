@@ -60,6 +60,61 @@ class NativeTurtleTest(unittest.TestCase):
         if not self.screen._closed:
             self.screen.bye()
 
+    def test_engine_definition_is_captured_before_a_real_screen_exists(self):
+        spec = importlib.util.spec_from_file_location('_native_late_turtle', DIRECTORY / 'turtle.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertIsNone(module.Turtle._screen)
+        prepared = native.TurtleNativeEngine(module, coordinate_limit=20000, binding_limit=128)
+        self.assertIsNone(module.Turtle._screen)
+        screen = module.Screen()
+        registry = None
+        try:
+            screen.tracer(0)
+            pen = module.Turtle()
+            # These names are mutable Python bindings. A later author write cannot swap the
+            # engine classes or pure helpers used by the already-prepared execution owner.
+            class Fake:
+                pass
+            def forbidden(*args, **kwargs):
+                raise AssertionError('late learner helper must not be called')
+            module.RawTurtle = module.TurtleScreen = module.Vec2D = Fake
+            module.Shape = module.BrowserImage = Fake
+            module._native_shape_polygon = module._native_shape_pose = module._native_shape_color = forbidden
+            registry = prepared.references(screen)
+            reference = registry.capture(pen)
+            registry.claim(reference)
+            registry.apply_pose(reference, 20, 30, 0, 1)
+            self.assertEqual(tuple(pen.position()), (20, 30))
+            self.assertEqual(registry.describe(reference)['actorId'], id(pen))
+            model = registry.appearance(reference, point_limit=4096, part_limit=128)
+            self.assertEqual(model['actorId'], id(pen))
+            self.assertTrue(model['parts'])
+        finally:
+            if registry is not None:
+                registry.revoke()
+            screen.bye()
+
+    def test_prepared_definition_does_not_share_claims_or_revocation_between_registries(self):
+        prepared = native.TurtleNativeEngine(self.turtle, coordinate_limit=20000, binding_limit=128)
+        first = prepared.references(self.screen)
+        second = prepared.references(self.screen)
+        try:
+            pen = self.turtle.Turtle()
+            a, b = first.capture(pen), second.capture(pen)
+            first.claim(a)
+            first.revoke()
+            second.apply_pose(b, 10, 15, 0, 1)
+            self.assertEqual(tuple(pen.position()), (10, 15))
+            with self.assertRaises(ValueError):
+                first.capture(pen)
+            with self.assertRaises(ValueError):
+                second.claim(a)
+            second.claim(b)
+        finally:
+            first.revoke()
+            second.revoke()
+
     def test_empty_compound_costume_keeps_the_same_real_actor_and_confirmed_pose(self):
         pen = self.turtle.Turtle()
         reference = self.native.capture(pen)
