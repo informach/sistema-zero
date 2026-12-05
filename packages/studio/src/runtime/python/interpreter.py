@@ -451,7 +451,7 @@ class _StudioExecution:
             if (self._main is None or not self._multiplayer_requested or native is None or
                     not callable(native.ready) or native.ready() is not True or
                     not callable(native.token_for) or not callable(native.can_dispatch) or
-                    not callable(native.checkpoint) or
+                    not callable(native.checkpoint) or not callable(native.synchronize) or
                     not callable(native.revoke)):
                 raise RuntimeError('O motor não forneceu as referências reais desta partida.')
             if type(source) is not str or type(limits_json) is not str or len(limits_json) > 16384:
@@ -461,7 +461,7 @@ class _StudioExecution:
             methods = {name: getattr(backend, name) for name in
                        ('query', 'rule', 'request', 'subscribe', 'poll', 'failed')}
             runtime = namespace['create_multiplayer'](
-                methods, run_sync, native.token_for, json.loads(limits_json))
+                methods, self._wait_multiplayer, native.token_for, json.loads(limits_json))
             self._multiplayer = runtime
             self._multiplayer_installed = True
             self._main.__dict__['sz'] = runtime.namespace
@@ -471,6 +471,27 @@ class _StudioExecution:
             except BaseException:
                 pass
             raise
+
+    def _native_multiplayer_live(self, native):
+        ready = native.ready()
+        if type(ready) is not bool:
+            raise RuntimeError('O motor não confirmou o estado desta partida.')
+        return ready
+
+    def _wait_multiplayer(self, awaitable):
+        # JSPI may yield inside an author callback while the outer checkpoint is guarded.
+        # On return update only native pose/claim status, never dispatch callbacks or reenter
+        # the graphical checkpoint. A revocation during the wait cannot revive old objects.
+        native, runtime = self._multiplayer_native, self._multiplayer
+        result = run_sync(awaitable)
+        if (native is None or native is not self._multiplayer_native or
+                runtime is None or runtime is not self._multiplayer or
+                not self._native_multiplayer_live(native)):
+            raise RuntimeError('A partida desta execução não está disponível.')
+        synchronized = native.synchronize()
+        if synchronized is not None:
+            raise RuntimeError('O motor não confirmou as referências atuais da partida.')
+        return result
 
     def release_multiplayer(self):
         runtime, native, close = self._multiplayer, self._multiplayer_native, self._multiplayer_close
@@ -502,7 +523,13 @@ class _StudioExecution:
             return self._pedagogical_checkpoint()
         self._multiplayer_checkpointing = True
         try:
+            if not self._native_multiplayer_live(native):
+                self.release_multiplayer()
+                return self._pedagogical_checkpoint()
             native.checkpoint()
+            if not self._native_multiplayer_live(native):
+                self.release_multiplayer()
+                return self._pedagogical_checkpoint()
             # A constructor may draw before the assignment in the author's module completes.
             # Dispatch after module setup, or at an actual engine run-loop safe point.
             can_dispatch = native.can_dispatch()

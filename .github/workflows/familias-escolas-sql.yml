@@ -1,198 +1,65 @@
-# Retorno SQL antecipado, somente no GitHub. Não substitui o CI global obrigatório.
-# Contratos de comando/URLs: .github/workflows/ci.yml; PostgreSQL16 descartável por job.
-# Não há deploy, cancelamento de execuções anteriores, typecheck ou build nesta bateria.
-# Auth: marketing_review_tests é exigido por browser/desktop. O harness cria sozinho
-# kids_journey_auth_admission_ci, que precisa ser NOVO; não pré-criar esse banco.
-# Members: os harnesses criam seus kids_journey_*/pensa_*/studio_test_*/cenarios_*.
-# Só os opt-ins já declarados no CI canônico são habilitados. A pasta completa não
-# significa cobertura dos opt-ins legados ainda ausentes daquele contrato.
-# Hub usa a pasta SQL completa: TEST_DATABASE_URL cobre os adapters; a variável própria
-# HUB_MODERATION_TEST_DATABASE_URL habilita moderation-wall-races.test.ts.
-name: Famílias e Escolas — SQL
-'on':
-  push:
-    branches:
-    - staging
-    paths:
-    - packages/auth/**
-    - packages/institutions/**
-    - packages/hub/**
-    - packages/members/**
-    - packages/payments/**
-    - packages/funnel/**
-    - packages/catalog/**
-    - packages/helpdesk/**
-    - packages/messaging/**
-    - packages/core/**
-    - .github/workflows/familias-escolas-sql.yml
+name: Multiplayer Turtle native owner integration
+on:
   workflow_dispatch: {}
 permissions:
   contents: read
-concurrency:
-  group: familias-escolas-sql-${{ github.sha }}
-  cancel-in-progress: false
+  actions: read
 jobs:
-  sql:
-    name: SQL / ${{ matrix.service }}
+  qualification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        - service: Auth
-          package: packages/auth
-          port: '15439'
-          databases: marketing_review_tests
-          command: |-
-            bun run db:migrate
-            bun test tests/db
-            bun test tests/proposta/p1-02-admin-history.test.ts tests/proposta/p1-02-children-stats-native.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-02-help-native.test.ts tests/proposta/p1-02-hub-access.test.ts tests/proposta/p1-02-hub-general.test.ts tests/proposta/p1-02-hub-identity.test.ts tests/proposta/p1-02-hub-moderation-delivery.test.ts tests/proposta/p1-02-hub-subject-report.test.ts tests/proposta/p1-02-learning-showcase-source.test.ts tests/proposta/p1-02-lesson-creation-access.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts tests/proposta/p1-02-native-free-creations.test.ts tests/proposta/p1-02-materialization-v2.test.ts tests/proposta/p1-02-own-persona.test.ts tests/proposta/p1-02-own-gamification.test.ts tests/proposta/p1-02-parent-report-preferences.test.ts tests/proposta/p1-02-parent-report-delivery.test.ts tests/proposta/p1-02-parent-report-acceptance.test.ts tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/service-port-reservation.test.ts
-            bun test --cwd ../member-shell tests/proposta/p1-02-native-free-files.test.ts
-          database_env:
-            DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-            MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-            PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
-            FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-            FAMILY_IDENTITY_TEST_REQUIRED: '1'
-            P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-            P102_TEST_REQUIRED: '1'
-        - service: Institutions
-          package: packages/institutions
-          port: '55432'
-          databases: institutions_ci
-          command: bun test tests/db
-          database_env:
-            INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
-            INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
-        - service: Hub
-          package: packages/hub
-          port: '55432'
-          databases: hub_review_ci
-          command: bun test tests/db
-          database_env:
-            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
-            HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
-            HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
-        - service: Messaging
-          package: packages/messaging
-          port: '55432'
-          databases: messaging_recovery_ci_test
-          command: bun test tests/db
-          database_env:
-            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/messaging_recovery_ci_test
-            MESSAGING_PARENT_REPORT_TEST_REQUIRED: '1'
-        - service: Members
-          package: packages/members
-          port: '55432'
-          databases: sz_aulas_qa_ci studio_pro_review studio_test_zappy_135
-          command: |-
-            bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts
-            cd ../member-shell
-            bun test tests/canonical-retirement-members.test.ts
-          database_env:
-            ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-            ACCESS_RIGHTS_TEST_REQUIRED: '1'
-            TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-            PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
-            LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
-            PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
-            STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
-            STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
-            ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
-            KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
-            ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
-            KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
-            CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
-            CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
-            MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
-            MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
-            MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
-            PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
-            PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
-            PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
-            PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
-            PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
-            STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
-            COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
-            CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
-        - service: Payments
-          package: packages/payments
-          port: '55432'
-          databases: payments_financial_ci payments_audience_test
-          command: bun test tests/db
-          database_env:
-            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_financial_ci
-            BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
-        - service: Funnel
-          package: packages/funnel
-          port: '55432'
-          databases: funnel_extra_review_ci
-          command: bun test tests/integration/extra-profile-slots-postgres.test.ts tests/integration/family-order-postgres.test.ts tests/proposta/p1-05.test.ts
-          database_env:
-            MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
-            FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
-            ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-            FAMILY_ORDERS_TEST_REQUIRED: '1'
-        # P1-14: casos protegidos e canais próprios do Atendimento (banco novo por bateria a
-        # partir do helpdesk_test; migrations oficiais).
-        - service: Helpdesk
-          package: packages/helpdesk
-          port: '55432'
-          databases: helpdesk_test
-          command: |-
-            bun run db:migrate
-            bun test tests/integration/drizzle-protected-tickets.test.ts tests/integration/drizzle-protected-hub-reports.test.ts tests/proposta/p1-14.test.ts
-            bun test tests/integration/drizzle-team.repository.test.ts
-            bun test tests/integration/family-requester-email-review.test.ts
-            bun test tests/integration/team-hours-capacity-db.test.ts
-            bun test tests/integration/team-protected-authority-db.test.ts
-          database_env:
-            DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
-            HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
-            HELPDESK_TEST_REQUIRED: '1'
-            TEAM_AUTHORITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
-            TEAM_AUTHORITY_TEST_REQUIRED: '1'
-        - service: Catalog
-          package: packages/catalog
-          port: '55432'
-          databases: ''
-          command: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/db/family-library-quotes.test.ts tests/db/family-pricing-state.test.ts tests/proposta/p1-04.test.ts
-          database_env:
-            FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
-            FAMILY_PRICING_TEST_REQUIRED: '1'
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: sistemazero
-        ports:
-        - ${{ matrix.port }}:5432
-        options: --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval 10s --health-timeout 5s --health-retries 5
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
-    - uses: actions/checkout@v5
-    - uses: oven-sh/setup-bun@v2
-      with:
-        bun-version: 1.3.11
-    - uses: actions/setup-node@v4
-      with:
-        node-version: '24'
-    - name: Instalar dependências com lockfile congelado
-      timeout-minutes: 8
-      run: bun install --frozen-lockfile
-    - name: Criar bancos descartáveis dos contratos canônicos
-      env:
-        PGPASSWORD: postgres
-        SQL_PORT: ${{ matrix.port }}
-        SQL_DATABASES: ${{ matrix.databases }}
-      run: |-
-        for database_name in $SQL_DATABASES; do
-          psql -h 127.0.0.1 -p "$SQL_PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 \
-            -c "CREATE DATABASE \"$database_name\""
-        done
-    - name: Executar uma suíte SQL no PostgreSQL real
-      working-directory: ${{ matrix.package }}
-      env: ${{ matrix.database_env }}
-      run: ${{ matrix.command }}
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: '47502077173'
+          name: multiplayer-kernel-e433334b612debafe0a120ab63edd3d1683a0677
+          path: .cache/multiplayer-sim
+      - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+      - name: Actual native ports and Python SDK boundaries, one process per file
+        working-directory: packages/studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in src/runtime/python/multiplayer/*.test.ts; do
+            bun --no-env-file test "./$file"
+          done
+      - name: Real Turtle renderer and bridge regressions
+        working-directory: packages/studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in src/runtime/python/turtle/*.test.ts src/official-extensions/multiplayer/adapters/pythonTurtle*.test.ts; do
+            bun --no-env-file test "./$file"
+          done
+      - name: Official generated contracts remain current
+        run: |
+          bun --no-env-file run --cwd packages/studio check:multiplayer-bootstrap
+          bun --no-env-file run --cwd packages/studio check:scene3d-runtime
+          bun --no-env-file run --cwd packages/studio check:pro-engine-copies
+          bun --no-env-file run --cwd packages/studio check:project-run-context
+          bun --no-env-file run --cwd packages/studio check:python-text-sources
+          bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Install signed browser dependencies
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+      - name: Native Turtle visual ownership in all browsers
+        working-directory: packages/studio
+        timeout-minutes: 4
+        run: bunx playwright test --config=playwright.python-native-turtle.config.ts
+      - run: bun --no-env-file run --cwd packages/studio typecheck
+      - run: bun run ci --diagnostic-level=error --max-diagnostics=none
