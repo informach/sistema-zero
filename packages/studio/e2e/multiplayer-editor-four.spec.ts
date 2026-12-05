@@ -666,16 +666,27 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
   await open(page)
   for (let cycle = 1; cycle <= 100; cycle++) {
     const started = performance.now()
+    const timings: Record<string, number> = {}
+    let segment = started
+    function mark(name: string) {
+      const current = performance.now()
+      timings[name] = current - segment
+      segment = current
+    }
     try {
       await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
+      mark('click')
       await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
+      mark('roomReady')
       await expect(page.locator('iframe[data-player]')).toHaveCount(4)
+      mark('frameCount')
       for (const slot of [1, 2, 3, 4]) {
         await expect(
           page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
         ).toHaveAttribute('data-partida', 'pronta')
         expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
       }
+      mark('fourFrameReads')
       expect(await facts(page)).toMatchObject({
         restarts: cycle,
         retiredByRoom: cycle * 4,
@@ -684,16 +695,28 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
         instances: 5,
         sourceSaved: true,
       })
-      if (cycle === 1 || cycle % 10 === 0)
+      mark('facts')
+      let webkitRssKiB = 0, webkitProcesses = 0
+      if (cycle === 1 || cycle % 10 === 0) {
+        const rows = execFileSync('/bin/ps', ['-axo', 'pid=,ppid=,rss=,comm='], { encoding: 'utf8' }).split('\n')
+        for (const row of rows) {
+          const match = row.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/)
+          if (match && /webkit|playwright|minibrowser/i.test(match[4] ?? '')) {
+            webkitRssKiB += Number(match[3])
+            webkitProcesses++
+          }
+        }
         console.info(
           'ROOM_RESTART_PROGRESS',
           JSON.stringify({
             cycle,
             elapsed: performance.now() - measured,
-            lastCycle: performance.now() - started,
+            lastCycle: performance.now() - started, timings, webkitRssKiB, webkitProcesses, nodeRssKiB: process.memoryUsage().rss / 1024,
           }),
         )
+      }
     } catch (error) {
+      console.error('ROOM_RESTART_FAILURE_MARKER', JSON.stringify({ cycle, timings, elapsed: performance.now() - measured }))
       const state = await page.getByLabel('Dados públicos da prova').textContent()
       console.error(
         'ROOM_RESTART_FAILURE',
