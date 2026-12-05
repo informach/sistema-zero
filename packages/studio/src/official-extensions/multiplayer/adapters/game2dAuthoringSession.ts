@@ -1,5 +1,5 @@
 /** Official execution composition. Only api is installed in the authored document. */
-import { validateRules } from '@sistemazero/core/multiplayer'
+import { multiplayerActionChannel, validateRules } from '@sistemazero/core/multiplayer'
 import {
   AuthoringStateError,
   type PreparedAuthoringSessionOptions,
@@ -120,6 +120,7 @@ function composeGame2dAuthoringSession(
       }
     }
     closePresentation = dispose
+    const sendAction = session.api.requestAction
     return {
       api: session.api,
       ready: session.ready,
@@ -130,8 +131,18 @@ function composeGame2dAuthoringSession(
       },
       /** Called by the trusted tick owner, never exposed as an author verb. */
       flushInput(tick: number) {
-        for (const input of adapter.collectInput(tick))
-          session.sendInput({ action: input.action, values: input.values })
+        for (const input of adapter.collectInput(tick)) {
+          const definition = checked.value.actions.find((action) => action.id === input.action)
+          if (definition && multiplayerActionChannel(definition) === 'command') {
+            void observeBridgePromise(
+              sendAction(input.action, input.values),
+              () => {},
+              (error) => {
+                reportPreparationFailure(options, error)
+              },
+            )
+          } else session.sendInput({ action: input.action, values: input.values })
+        }
       },
       stop: native.runtime.stop,
       resume: native.runtime.resume,
