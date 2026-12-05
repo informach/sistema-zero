@@ -16,6 +16,21 @@ export const MULTIPLAYER_ENGINE_LANGUAGES = {
 } as const
 
 export type EngineId = keyof typeof MULTIPLAYER_ENGINE_LANGUAGES
+
+/**
+ * Extensões principais do catálogo oficial que ainda não têm adaptador Multiplayer. Contam como a
+ * única extensão principal do projeto; pedir Multiplayer nelas é recusado com o projeto preservado.
+ */
+export const PRIMARY_ONLY_EXTENSION_LANGUAGES = {
+  'jogo-de-treino': 'javascript',
+} as const
+
+export type PrimaryOnlyExtensionId = keyof typeof PRIMARY_ONLY_EXTENSION_LANGUAGES
+export type PrimaryExtensionId = EngineId | PrimaryOnlyExtensionId
+
+export const PRIMARY_EXTENSION_LANGUAGES: Readonly<
+  Record<PrimaryExtensionId, 'javascript' | 'python'>
+> = { ...MULTIPLAYER_ENGINE_LANGUAGES, ...PRIMARY_ONLY_EXTENSION_LANGUAGES }
 export type MultiplayerLanguage = 'javascript' | 'python'
 export type CompositionErrorCode = 'COMPOSITION_CONFLICT' | 'ADAPTER_UNSUPPORTED'
 
@@ -64,7 +79,7 @@ export type CompositionResult =
   | { ok: false; diagnostics: CompositionDiagnostic[] }
 
 export type ExtensionRoleInspection =
-  | { ok: true; primaryId: EngineId | null; multiplayer: boolean }
+  | { ok: true; primaryId: PrimaryExtensionId | null; multiplayer: boolean }
   | { ok: false; diagnostics: CompositionDiagnostic[] }
 
 export type MultiplayerMode = 'cooperative' | 'turn-based' | 'competitive-action'

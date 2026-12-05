@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { validateComposition } from './composition'
+import { inspectExtensionRoles, validateComposition } from './composition'
 import type { CompositionInput } from './types'
 
 function fixture(
@@ -119,5 +119,34 @@ describe('composição oficial sem concessão implícita de execução', () => {
       { id: 'multiplayer', version: '0.1.0' },
     ]
     expect(validateComposition(input).ok).toBe(false)
+  })
+})
+
+describe('extensão principal sem adaptador Multiplayer', () => {
+  test('o Jogo de Treino é a extensão principal de um projeto individual', () => {
+    expect(inspectExtensionRoles(['jogo-de-treino'])).toEqual({
+      ok: true,
+      primaryId: 'jogo-de-treino',
+      multiplayer: false,
+    })
+  })
+
+  test('continua contando como a única extensão principal', () => {
+    const roles = inspectExtensionRoles(['jogo-de-treino', 'game-2d'])
+    expect(roles.ok).toBe(false)
+    if (!roles.ok)
+      expect(roles.diagnostics.map((item) => item.code)).toContain('COMPOSITION_CONFLICT')
+  })
+
+  test('pedir Multiplayer nele é recusado com o projeto preservado', () => {
+    const roles = inspectExtensionRoles(['jogo-de-treino', 'multiplayer'])
+    expect(roles.ok).toBe(false)
+    if (!roles.ok)
+      expect(roles.diagnostics).toContainEqual({
+        code: 'ADAPTER_UNSUPPORTED',
+        path: '$.extensions',
+        message:
+          'Esta extensão principal ainda não aceita Multiplayer. Seu projeto foi preservado.',
+      })
   })
 })

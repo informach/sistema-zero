@@ -8,6 +8,9 @@ import {
   type EngineSelection,
   type ExtensionRoleInspection,
   MULTIPLAYER_ENGINE_LANGUAGES,
+  PRIMARY_ONLY_EXTENSION_LANGUAGES,
+  type PrimaryExtensionId,
+  type PrimaryOnlyExtensionId,
 } from './types'
 
 const language = z.enum(['javascript', 'python'])
@@ -49,11 +52,15 @@ export function isMultiplayerEngineId(id: string): id is EngineId {
   return Object.hasOwn(MULTIPLAYER_ENGINE_LANGUAGES, id)
 }
 
+function isPrimaryOnlyExtensionId(id: string): id is PrimaryOnlyExtensionId {
+  return Object.hasOwn(PRIMARY_ONLY_EXTENSION_LANGUAGES, id)
+}
+
 /** Política de papéis. Não depende de interface, consentimento ou nome de biblioteca npm. */
 export function inspectExtensionRoles(ids: readonly string[]): ExtensionRoleInspection {
   const diagnostics: CompositionDiagnostic[] = []
   const seen = new Set<string>()
-  const primaries: EngineId[] = []
+  const primaries: PrimaryExtensionId[] = []
   let multiplayer = false
   for (const [index, id] of ids.entries()) {
     if (seen.has(id))
@@ -65,7 +72,7 @@ export function inspectExtensionRoles(ids: readonly string[]): ExtensionRoleInsp
       })
     seen.add(id)
     if (id === 'multiplayer') multiplayer = true
-    else if (isMultiplayerEngineId(id)) primaries.push(id)
+    else if (isMultiplayerEngineId(id) || isPrimaryOnlyExtensionId(id)) primaries.push(id)
     else
       diagnostics.push({
         code: 'ADAPTER_UNSUPPORTED',
@@ -86,6 +93,12 @@ export function inspectExtensionRoles(ids: readonly string[]): ExtensionRoleInsp
       code: 'COMPOSITION_CONFLICT',
       path: '$.extensions',
       message: 'Escolha uma extensão principal compatível antes de usar Multiplayer.',
+    })
+  if (multiplayer && primaries.some(isPrimaryOnlyExtensionId))
+    diagnostics.push({
+      code: 'ADAPTER_UNSUPPORTED',
+      path: '$.extensions',
+      message: 'Esta extensão principal ainda não aceita Multiplayer. Seu projeto foi preservado.',
     })
   if (diagnostics.length) return { ok: false, diagnostics }
   return { ok: true, primaryId: primaries[0] ?? null, multiplayer }
@@ -144,7 +157,7 @@ export function validateComposition(input: CompositionInput): CompositionResult 
       })
   }
   let primary: EngineSelection | null = null
-  if (roles.ok && roles.primaryId) {
+  if (roles.ok && roles.primaryId && isMultiplayerEngineId(roles.primaryId)) {
     const engineId = roles.primaryId
     const declared = data.extensions.find((extension) => extension.id === engineId)
     const version = declared?.version ?? data.proEngine?.engineVersion

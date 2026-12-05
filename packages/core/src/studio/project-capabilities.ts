@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { inspectExtensionRoles } from '../multiplayer/composition'
-import { MULTIPLAYER_ENGINE_LANGUAGES } from '../multiplayer/types'
+import { PRIMARY_EXTENSION_LANGUAGES } from '../multiplayer/types'
 import {
   StudioCatalogIdSchema,
   StudioExactVersionSchema,
@@ -186,7 +186,7 @@ export function resolveStudioProjectCapabilities(
       )
   } else if (
     composition.primaryId &&
-    MULTIPLAYER_ENGINE_LANGUAGES[composition.primaryId] !== project.programmingLanguage
+    PRIMARY_EXTENSION_LANGUAGES[composition.primaryId] !== project.programmingLanguage
   ) {
     issue(
       'COMPOSITION_CONFLICT',
