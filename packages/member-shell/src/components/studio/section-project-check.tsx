@@ -4,6 +4,7 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import type {
   ProjectObjectiveResult,
   ProjectObjectiveView,
+  SectionProgressView,
   SectionProjectLiveContext,
 } from '@sistemazero/core/learning'
 import type { StudioHandle } from '@sistemazero/studio'
@@ -60,6 +61,7 @@ export function SectionProjectCheck({
 }
 
 type CheckResponse = {
+  sectionProgress?: SectionProgressView
   passed: boolean
   results: ProjectObjectiveResult[]
   gamification?: GamificationDelta | null
@@ -266,7 +268,11 @@ function ObjectivesCard({
       // muda nada na aula, e cada atualização da página custava o modo ampliado (com build novo no
       // servidor ela vira recarregamento) e refazia a página inteira no servidor. O resultado de
       // cada objetivo já veio na resposta e fica nesta tela.
-      if (result.passed) player.refreshAfterLearning?.()
+      if (result.passed) {
+        if (result.sectionProgress?.revision === check.revision)
+          player.onSectionProgress?.(result.sectionProgress)
+        player.refreshAfterLearning?.()
+      }
     } catch (error) {
       if (
         !mounted.current ||
