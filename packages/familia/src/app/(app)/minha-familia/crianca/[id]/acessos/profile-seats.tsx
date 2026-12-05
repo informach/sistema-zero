@@ -1,0 +1,394 @@
+'use client'
+
+import type { GrantSource, ResourceRef } from '@sistemazero/core/access-rights'
+import {
+  type FamilyProfileAllocationChoice,
+  FamilyProfileAllocationPageSchema,
+  FamilyProfileAllocationReceiptSchema,
+  type FamilyProfileAllocationRelease,
+  type FamilyProfileSourceView,
+} from '@sistemazero/core/profile-admission'
+import type { FamilyProfileCreationFamily } from '@sistemazero/core/profile-admission/families'
+import Link from 'next/link'
+import { useEffect, useId, useRef, useState } from 'react'
+import { apiGet, apiSend } from '@/lib/api'
+import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../../_components/parent-actions'
+import { ParentShell } from '../../../_components/parent-shell'
+import { ParentPageTitle, ParentSection } from '../../../_components/parent-ui'
+import { collectCreationFamilies } from '../../../criancas/nova/family-profile-recovery'
+import { collectFamilyProfileSources } from '../../../criancas/nova/family-profile-sources'
+import { childHref } from '../../../parent-routes'
+
+type Allocation = ReturnType<typeof FamilyProfileAllocationPageSchema.parse>['allocations'][number]
+type Command =
+  | { kind: 'allocate'; value: FamilyProfileAllocationChoice }
+  | { kind: 'release'; value: FamilyProfileAllocationRelease }
+const keyOf = (source: GrantSource) => `${source.kind}:${source.id}`
+const SOURCE_NAMES: Record<GrantSource['kind'], string> = {
+  purchase: 'Compra da família',
+  scholarship: 'Bolsa',
+  manual: 'Liberação da equipe',
+  legacy: 'Acesso anterior',
+  work_continuity: 'Continuidade',
+  institution_contract: 'Contrato escolar',
+  institution_link: 'Vínculo escolar',
+}
+const TOOL_NAMES = { studio: 'Estúdio', pinta: 'Pinta', pensa: 'Pensa', molda: 'Molda' }
+function resourceName(resource: ResourceRef) {
+  if (resource.kind === 'free_tool') return TOOL_NAMES[resource.tool]
+  if (resource.kind === 'journey')
+    return resource.audience === 'kids' ? 'Jornada da criança' : 'Jornada do adulto'
+  if (resource.kind === 'course') return 'Curso avulso'
+  if (resource.kind === 'activity_library') return 'Biblioteca de atividades'
+  if (resource.kind === 'community') return 'Comunidade'
+  return 'Atividades e recursos incluídos'
+}
+
+async function readAllocations(familyId: string, profileId: string, signal: AbortSignal) {
+  const rows = new Map<string, Allocation>(),
+    cursors = new Set<string>()
+  let cursor: string | null = null
+  do {
+    const query = new URLSearchParams({ profileId, ...(cursor ? { cursor } : {}) })
+    const page = FamilyProfileAllocationPageSchema.parse(
+      await apiGet<unknown>(`/api/familia/familias/${familyId}/vagas?${query}`, undefined, {
+        signal,
+      }),
+    )
+    signal.throwIfAborted()
+    if (page.familyId !== familyId || page.profileId !== profileId)
+      throw new Error('Resposta inconsistente.')
+    for (const row of page.allocations) {
+      if (rows.has(row.id)) throw new Error('Vaga repetida na consulta.')
+      rows.set(row.id, row)
+    }
+    cursor = page.page.nextCursor
+    if (cursor && cursors.has(cursor)) throw new Error('A consulta não avançou.')
+    if (cursor) cursors.add(cursor)
+  } while (cursor)
+  return [...rows.values()]
+}
+
+/** The directory is informational; every write rechecks management, guardianship and capacity. */
+export function ProfileSeats({
+  profileId,
+  parentName,
+  label,
+}: {
+  profileId: string
+  parentName?: string
+  label: string
+}) {
+  const [families, setFamilies] = useState<FamilyProfileCreationFamily[] | null>(null)
+  const [familyId, setFamilyId] = useState('')
+  const [sources, setSources] = useState<FamilyProfileSourceView[]>([])
+  const [allocations, setAllocations] = useState<Allocation[]>([])
+  const [selected, setSelected] = useState('')
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [busy, setBusy] = useState(false),
+    [pending, setPending] = useState<Command | null>(null)
+  const [confirmation, setConfirmation] = useState<string | null>(null)
+  const [message, setMessage] = useState(''),
+    [revision, setRevision] = useState(0)
+  const sending = useRef(false),
+    selectId = useId()
+  useEffect(() => {
+    const controller = new AbortController()
+    collectCreationFamilies(
+      (cursor) =>
+        apiGet<unknown>(
+          `/api/familia/familias/criacao${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
+          undefined,
+          { signal: controller.signal },
+        ),
+      controller.signal,
+    )
+      .then((items) => {
+        if (controller.signal.aborted) return
+        setFamilies(items)
+        setFamilyId(items.length === 1 ? (items[0]?.familyId ?? '') : '')
+        setState('ready')
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setState('error')
+      })
+    return () => controller.abort()
+  }, [])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: A confirmed command or explicit retry must reload the inventory even when its identifiers are unchanged.
+  useEffect(() => {
+    if (!familyId) return
+    const controller = new AbortController(),
+      signal = controller.signal
+    setState('loading')
+    setSources([])
+    setAllocations([])
+    setSelected('')
+    setConfirmation(null)
+    Promise.all([
+      collectFamilyProfileSources(
+        familyId,
+        (cursor) =>
+          apiGet<unknown>(
+            `/api/familia/familias/${familyId}/fontes${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
+            undefined,
+            { signal },
+          ),
+        signal,
+      ),
+      readAllocations(familyId, profileId, signal),
+    ])
+      .then(([available, assigned]) => {
+        if (signal.aborted) return
+        setSources(available)
+        setAllocations(assigned)
+        setState('ready')
+      })
+      .catch(() => {
+        if (!signal.aborted) setState('error')
+      })
+    return () => controller.abort()
+  }, [familyId, profileId, revision])
+
+  async function send(command: Command) {
+    if (sending.current) return
+    sending.current = true
+    setBusy(true)
+    setPending(command)
+    setMessage('')
+    try {
+      const result = FamilyProfileAllocationReceiptSchema.parse(
+        await apiSend<unknown>(
+          `/api/familia/familias/${familyId}/vagas${command.kind === 'release' ? '/liberar' : ''}`,
+          'POST',
+          command.value,
+        ),
+      )
+      const expectedId =
+        command.kind === 'allocate' ? command.value.operationId : command.value.allocationId
+      if (
+        result.operationId !== command.value.operationId ||
+        result.allocationId !== expectedId ||
+        result.state !== (command.kind === 'allocate' ? 'active' : 'ended')
+      )
+        throw new Error('Resposta inconsistente.')
+      setPending(null)
+      setConfirmation(null)
+      setState('loading')
+      setMessage(
+        command.kind === 'allocate'
+          ? 'Vaga atribuída. Atualizando os acessos.'
+          : 'Vaga liberada. O trabalho da criança foi preservado.',
+      )
+      setRevision((value) => value + 1)
+    } catch (error) {
+      const status =
+        typeof error === 'object' && error !== null && 'status' in error ? error.status : undefined
+      if (typeof status === 'number' && status >= 400 && status < 500 && status !== 408) {
+        setPending(null)
+        setConfirmation(null)
+        setState('loading')
+        setRevision((value) => value + 1)
+        setMessage(
+          status === 409
+            ? 'A vaga ou a fonte mudou. Confira a lista atual antes de tentar novamente.'
+            : 'A alteração não foi autorizada. Confira seu acesso à família e à criança.',
+        )
+      } else
+        setMessage(
+          'Não foi possível confirmar a alteração. Use “Conferir o mesmo pedido” para tentar novamente sem duplicá-lo.',
+        )
+    } finally {
+      sending.current = false
+      setBusy(false)
+    }
+  }
+  const disabled = state !== 'ready' || busy || pending !== null
+  return (
+    <ParentShell active="familia" activeChildId={profileId} parentName={parentName}>
+      <Link href={childHref(profileId)} className={SECONDARY_ACTION}>
+        Voltar para {label}
+      </Link>
+      <ParentPageTitle
+        title={`Acessos de ${label}`}
+        text="Escolha as vagas da família destinadas a esta criança. Cada vaga libera somente os recursos que inclui."
+      />
+      <p className="sz-card p-5 text-sm">
+        Assumir ou acompanhar um perfil não atribui automaticamente uma vaga paga. Os acessos da
+        escola e de outras fontes continuam seguindo suas próprias regras.
+      </p>
+      {message && (
+        <p role="status" className="sz-card p-5">
+          {message}
+        </p>
+      )}
+      {families && families.length === 0 && (
+        <p>Você não tem uma família disponível para gerenciar vagas.</p>
+      )}
+      {families && families.length > 0 && (
+        <div className="flex max-w-xl flex-col gap-2">
+          <label htmlFor={selectId} className="font-bold">
+            Família que fornece a vaga
+          </label>
+          <select
+            id={selectId}
+            value={familyId}
+            disabled={busy || pending !== null}
+            className="min-h-11 rounded-xl border bg-card px-3"
+            onChange={(event) => {
+              setFamilyId(event.target.value)
+              setMessage('')
+            }}
+          >
+            <option value="">Escolher família</option>
+            {families.map((family) => (
+              <option key={family.familyId} value={family.familyId}>
+                {family.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      {state === 'loading' && <p role="status">Consultando as vagas atuais…</p>}
+      {state === 'error' && (
+        <div role="alert" className="sz-card flex flex-col items-start gap-3 p-5">
+          <p>
+            Não foi possível consultar as vagas. Nenhuma lista parcial será usada para alterar o
+            acesso.
+          </p>
+          <button
+            type="button"
+            className={SECONDARY_ACTION}
+            onClick={() => {
+              if (!families) window.location.reload()
+              else setRevision((value) => value + 1)
+            }}
+          >
+            Tentar de novo
+          </button>
+        </div>
+      )}
+      {pending && !busy && (
+        <button type="button" className={PRIMARY_ACTION} onClick={() => void send(pending)}>
+          Conferir o mesmo pedido
+        </button>
+      )}
+      {familyId && state === 'ready' && (
+        <>
+          <ParentSection title="Vagas atribuídas nesta família">
+            {allocations.length === 0 && (
+              <p>Nenhuma vaga desta família está atribuída a este perfil.</p>
+            )}
+            {allocations.map((item, index) => (
+              <div key={item.id} className="sz-card flex flex-col items-start gap-3 p-5">
+                <h3 className="font-bold">
+                  {SOURCE_NAMES[item.source.kind]} · vaga {index + 1}
+                </h3>
+                {confirmation === item.id ? (
+                  <>
+                    <p>
+                      Liberar esta vaga encerra o acesso que ela fornece. As criações e o progresso
+                      permanecem guardados; outras fontes de acesso continuam valendo.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        className={PRIMARY_ACTION}
+                        disabled={disabled}
+                        onClick={() =>
+                          void send({
+                            kind: 'release',
+                            value: {
+                              operationId: crypto.randomUUID(),
+                              allocationId: item.id,
+                              expectedVersion: item.version,
+                            },
+                          })
+                        }
+                      >
+                        Confirmar liberação
+                      </button>
+                      <button
+                        type="button"
+                        className={SECONDARY_ACTION}
+                        disabled={disabled}
+                        onClick={() => setConfirmation(null)}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className={SECONDARY_ACTION}
+                    disabled={disabled}
+                    onClick={() => setConfirmation(item.id)}
+                  >
+                    Liberar esta vaga
+                  </button>
+                )}
+              </div>
+            ))}
+          </ParentSection>
+          <ParentSection title="Atribuir uma vaga">
+            <fieldset disabled={disabled} className="flex flex-col gap-3">
+              <legend className="mb-3 text-sm">
+                Escolha uma fonte com vaga livre. A disponibilidade será conferida novamente ao
+                confirmar.
+              </legend>
+              {sources.length === 0 && <p>Não há fontes de acesso disponíveis nesta família.</p>}
+              {sources.map((item, index) => {
+                const free = Math.max(0, item.profileCapacity - item.allocated)
+                const assigned = allocations.some((row) => keyOf(row.source) === keyOf(item.source))
+                return (
+                  <label key={keyOf(item.source)} className="sz-card flex items-start gap-3 p-5">
+                    <input
+                      type="radio"
+                      name="source"
+                      value={keyOf(item.source)}
+                      checked={selected === keyOf(item.source)}
+                      disabled={free === 0 || assigned}
+                      onChange={(event) => setSelected(event.target.value)}
+                      className="mt-1"
+                    />
+                    <span className="flex flex-col gap-2">
+                      <span className="font-bold">
+                        {SOURCE_NAMES[item.source.kind]} · opção {index + 1}
+                      </span>
+                      <span>{[...new Set(item.resources.map(resourceName))].join(' · ')}</span>
+                      <span className="text-muted-foreground text-sm">
+                        {free} de {item.profileCapacity} vagas livres
+                        {assigned ? ' · já atribuída a este perfil' : ''}
+                        {item.endsAt
+                          ? ` · até ${new Date(item.endsAt).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
+                          : ''}
+                      </span>
+                    </span>
+                  </label>
+                )
+              })}
+            </fieldset>
+            <button
+              type="button"
+              className={`${PRIMARY_ACTION} self-start`}
+              disabled={disabled || !selected}
+              onClick={() => {
+                const source = sources.find((item) => keyOf(item.source) === selected)?.source
+                if (source)
+                  void send({
+                    kind: 'allocate',
+                    value: { operationId: crypto.randomUUID(), profileId, source },
+                  })
+              }}
+            >
+              Atribuir a {label}
+            </button>
+            <p className="text-muted-foreground text-sm">
+              Esta escolha usa uma vaga existente. Não altera seu plano nem gera cobrança.
+            </p>
+          </ParentSection>
+        </>
+      )}
+    </ParentShell>
+  )
+}

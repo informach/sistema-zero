@@ -26,7 +26,7 @@ describe('o contrato e as vagas no Members', () => {
   const contract = {
     institutionId: ESCOLA,
     contractId: CONTRATO,
-    state: 'in_force',
+    state: 'in_force' as const,
     seats: 40,
     startsOn: '2027-02-01',
     endsOn: null,

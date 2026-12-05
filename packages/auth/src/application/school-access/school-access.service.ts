@@ -476,9 +476,11 @@ export class SchoolAccessService {
               now,
             })
           : ({ outcome: 'invalid' } as const)
-      if (checked.outcome === 'locked') throw new SchoolTicketLockedError()
-      if (checked.outcome === 'invalid') throw new SchoolTicketInvalidError()
-      if (checked.outcome === 'used') throw new SchoolTicketUsedError()
+      if (checked.outcome !== 'ok' && checked.outcome !== 'redeemed') {
+        if (checked.outcome === 'locked') throw new SchoolTicketLockedError()
+        if (checked.outcome === 'used') throw new SchoolTicketUsedError()
+        throw new SchoolTicketInvalidError()
+      }
       return checked
     })
     if (result.outcome === 'redeemed')

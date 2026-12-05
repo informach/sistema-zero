@@ -222,7 +222,6 @@ export class LearningService {
       helpContext: origin.helpContext,
       userId: actor.userId,
       accountId: actor.accountId,
-      privileged: actor.privileged,
       // Jornada única (J4c): no canônico da Jornada (Kids com criança), quem pede ajuda por aqui é
       // o adulto; o curso para pais segue no público Kids, como antes.
       audience: origin.sharedJourney ? 'adult' : origin.audience,

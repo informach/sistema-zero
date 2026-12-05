@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+export * from './allocations'
 export * from './commercial-origin'
 
 import { GrantSourceSchema, ResourceRefSchema } from '../access-rights'

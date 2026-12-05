@@ -117,6 +117,7 @@ import { SendCurrentParentReportsService } from './application/parent-report/sen
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
 import { PensaProjectService } from './application/pensa/project.service'
 import { PensaTeamService } from './application/pensa/team.service'
+import { FamilyProfileAllocationsService } from './application/profile-admission/family-profile-allocations.service'
 import { FamilyProfileSourcesService } from './application/profile-admission/family-profile-sources.service'
 import { GetProfileAllowanceService } from './application/profile-allowance/get-profile-allowance.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
@@ -226,6 +227,7 @@ import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/d
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleFamilyProfileAllocationsRepository } from './infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
@@ -1620,17 +1622,25 @@ export async function createApplication(env: Env): Promise<Application> {
     learnerSubject,
   })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
-  const familyProfileSources = new FamilyProfileSourcesService(
+  const familyAccessAuthority =
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
       ? createFamilyAuthorityHttpGateway({
           baseUrl: env.AUTH_BASE_URL,
           internalToken: env.AUTH_INTERNAL_TOKEN,
           clock,
         })
-      : undefined,
+      : undefined
+  const familyProfileSources = new FamilyProfileSourcesService(
+    familyAccessAuthority,
     new DrizzleFamilyProfileSourcesReader(db),
     clock,
   )
+  const familyProfileAllocations = new FamilyProfileAllocationsService({
+    family: familyAccessAuthority,
+    guardian: guardianAuthority,
+    repository: new DrizzleFamilyProfileAllocationsRepository(db),
+    clock,
+  })
   // P1-02/A6: par Members da remoção adulta V2. Sem Auth configurado a rota não existe.
   const adultRemovalPeer =
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
@@ -1649,7 +1659,11 @@ export async function createApplication(env: Env): Promise<Application> {
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
-    familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
+    familyProfileSources: {
+      service: familyProfileSources,
+      allocations: familyProfileAllocations,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     parentReportAcceptance: {
       service: parentReportAcceptanceSource,
       internalToken: env.INTERNAL_API_TOKEN,

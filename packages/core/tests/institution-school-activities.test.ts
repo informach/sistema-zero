@@ -130,7 +130,7 @@ describe('a atividade da escola no core (E4)', () => {
 
   test('o fio com o Members: o pedido e a resposta do conteúdo e das tentativas', () => {
     expect(parseSchoolContentRef({ kind: 'jornada_aula', lessonId: id(1).toUpperCase() })).toEqual({
-      kind: 'jornada_aula',
+      kind: 'jornada_aula' as const,
       lessonId: id(1),
     })
     expect(parseSchoolContentRef({ kind: 'biblioteca_atividade', activityId: id(2) })).toEqual({
@@ -140,7 +140,7 @@ describe('a atividade da escola no core (E4)', () => {
     expect(parseSchoolContentRef({ kind: 'jornada_aula', activityId: id(2) })).toBeNull()
     expect(parseSchoolContentRef({ kind: 'curso', lessonId: id(1) })).toBeNull()
     const content = {
-      kind: 'jornada_aula',
+      kind: 'jornada_aula' as const,
       id: id(1),
       revisionId: id(3),
       title: '  A luz   do farol ',
@@ -179,8 +179,8 @@ describe('a atividade da escola no core (E4)', () => {
       profileId: id(7),
       attemptId: id(8),
       revisionId: id(9),
-      state: 'completed',
-      completionMode: 'with_support',
+      state: 'completed' as const,
+      completionMode: 'with_support' as const,
       startedAt: '2027-03-09T13:00:00.000Z',
       updatedAt: '2027-03-09T14:00:00-03:00',
       completedAt: '2027-03-09T14:00:00.000Z',

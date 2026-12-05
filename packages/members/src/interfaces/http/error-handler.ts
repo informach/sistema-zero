@@ -256,6 +256,7 @@ export function buildErrorResponse(input: {
 }): {
   status: number
   body: ErrorEnvelope & {
+    moved?: { courseSlug: string; lessonId?: string }
     reason?: string
     itemId?: string
     retryAvailableAt?: string
