@@ -42,3 +42,11 @@ A primeira supervisão aprovou 103 arquivos e 2.336 testes, mas a execução `47
 Somente as fontes de diagnóstico conservaram o calculador por até 500 ms depois da revogação original para colher uma resposta tardia. Nenhuma resposta tardia foi aplicada. A implementação não contém essa espera e a evidência não conta como aprovação de prazo.
 
 O CI geral antigo `47461039624` reprovou nos casos antigos do navegador e em dez fixtures SQL do Auth/P1-02. Ele não qualifica este candidato. Os módulos Python, autoria nativa nos demais motores, servidor, publicação, inventário aprovado e homologação continuam pendentes nas MP-30 a MP-38.
+
+## Conferência posterior do CI completo
+
+O CI `47474445831`, fonte `343f97f7b`, detectou duas expectativas antigas de navegador. No teste do palco privado, `stageSize()` ainda era comparado com `null`, apesar do canvas já presente no DOM pronto. A expectativa agora é o tamanho real de 320 × 240; as provas de pixels, pausa e desenho continuam intactas. No simulador, a contagem antiga admitia um Worker, mas agora há supervisor e calculador. O teste exige de um a dois Workers observáveis por painel, três instâncias reais para a fixture de duas pessoas e nenhuma fila retida. Os dez encerramentos ainda precisam chegar a zero Workers; o teto de memória não mudou.
+
+As correções passaram na [qualificação posterior](https://github.com/informach/sistema-zero/actions/runs/47478759495) em Chromium, Firefox e WebKit, junto com os testes nativos de quatro participantes. Foram 66 casos aprovados no conjunto e um caso antigo de toque não executado no Firefox. Os cem recomeços e dez encerramentos passaram nos três navegadores, sem retry. A rodada tem falha global no job de tipos de uma fixture do SDK, corrigida na [qualificação final](https://github.com/informach/sistema-zero/actions/runs/47479195376), que aprovou tipos completos, Biome e regressões. O [recibo do SDK](MP-30-sdk-python-20261205.md) distingue os escopos e compara os blobs do runtime e do bootstrap executados.
+
+Nenhum código de produção ou orçamento foi alterado para ajustar essas expectativas. Esta conferência específica não transforma o CI geral anterior em verde e não conclui a MP-32 nem a homologação online.

@@ -308,7 +308,7 @@ test('private presentation paints after authored clear and keeps rendering durin
     }
   }, engine)
   expect(result).toEqual({
-    before: null,
+    before: { width: 320, height: 240 },
     blue: [0, 0, 255, 255],
     red: [255, 0, 0, 255],
     paused: { childUnchanged: true, presentationContinued: true },
