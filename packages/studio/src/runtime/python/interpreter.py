@@ -398,6 +398,15 @@ class _StudioExecution:
         self._after_main = None
         self._mission = None
         self._root = None
+        self._started = False
+        self._multiplayer_requested = False
+        self._multiplayer_module_ready = False
+        self._multiplayer_installed = False
+        self._multiplayer_closed = False
+        self._multiplayer = None
+        self._multiplayer_native = None
+        self._multiplayer_close = None
+        self._multiplayer_checkpointing = False
 
     def prepare(self, root, entrypoint, request_line):
         if self._main is not None:
@@ -417,11 +426,109 @@ class _StudioExecution:
         self._entrypoint = absolute
         self._root = str(Path(root).resolve())
 
-    def _checkpoint(self):
+    def prepare_multiplayer(self):
+        # Called only after the host admits a transient capability, before installing the engine.
+        # This does not open a connection, load an author module, or make sz visible.
+        if (self._main is None or self._started or self._multiplayer_requested or
+                self._multiplayer_closed):
+            raise RuntimeError('A partida não pode ser preparada nesta execução.')
+        self._multiplayer_requested = True
+
+    def install_multiplayer(self, source, backend, limits_json, close):
+        # The engine installer must supply its real Python reference/pose controller first.
+        # JS sees strings and primitives only; no author object or callback becomes a PyProxy.
+        if not callable(close):
+            raise TypeError('O executor não forneceu o encerramento da partida.')
+        if self._started or self._multiplayer_installed or self._multiplayer_closed:
+            try:
+                close()
+            except BaseException:
+                pass
+            raise RuntimeError('A partida não pode ser substituída nesta execução.')
+        self._multiplayer_close = close
+        try:
+            native = self._multiplayer_native
+            if (self._main is None or not self._multiplayer_requested or native is None or
+                    not callable(native.ready) or native.ready() is not True or
+                    not callable(native.token_for) or not callable(native.can_dispatch) or
+                    not callable(native.checkpoint) or
+                    not callable(native.revoke)):
+                raise RuntimeError('O motor não forneceu as referências reais desta partida.')
+            if type(source) is not str or type(limits_json) is not str or len(limits_json) > 16384:
+                raise TypeError('O executor não forneceu o módulo completo da partida.')
+            namespace = {'__name__': '_sz_multiplayer_execution'}
+            exec(compile(source, '<multiplayer do Estúdio>', 'exec', dont_inherit=True), namespace)
+            methods = {name: getattr(backend, name) for name in
+                       ('query', 'rule', 'request', 'subscribe', 'poll', 'failed')}
+            runtime = namespace['create_multiplayer'](
+                methods, run_sync, native.token_for, json.loads(limits_json))
+            self._multiplayer = runtime
+            self._multiplayer_installed = True
+            self._main.__dict__['sz'] = runtime.namespace
+        except BaseException:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
+            raise
+
+    def release_multiplayer(self):
+        runtime, native, close = self._multiplayer, self._multiplayer_native, self._multiplayer_close
+        self._multiplayer = self._multiplayer_native = self._multiplayer_close = None
+        if self._multiplayer_requested or close is not None:
+            self._multiplayer_closed = True
+        try:
+            if runtime is not None:
+                runtime.revoke()
+        finally:
+            try:
+                if native is not None:
+                    native.revoke()
+            finally:
+                if close is not None:
+                    close()
+
+    def _pedagogical_checkpoint(self):
         if self._grader is not None:
             self._grader.checkpoint()
         if self._mission is not None:
             self._mission.checkpoint()
+
+    def _checkpoint(self):
+        if self._multiplayer_checkpointing:
+            return
+        runtime, native = self._multiplayer, self._multiplayer_native
+        if runtime is None:
+            return self._pedagogical_checkpoint()
+        self._multiplayer_checkpointing = True
+        try:
+            native.checkpoint()
+            # A constructor may draw before the assignment in the author's module completes.
+            # Dispatch after module setup, or at an actual engine run-loop safe point.
+            can_dispatch = native.can_dispatch()
+            if type(can_dispatch) is not bool:
+                raise RuntimeError('O motor não confirmou o ponto seguro desta partida.')
+            if self._multiplayer_module_ready or can_dispatch:
+                runtime.checkpoint()
+            self._pedagogical_checkpoint()
+        except BaseException:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
+            raise
+        finally:
+            self._multiplayer_checkpointing = False
+
+    def poll_multiplayer(self):
+        try:
+            if not self._started or self._multiplayer is None:
+                raise RuntimeError('A partida desta execução não está disponível.')
+            self._checkpoint()
+            result = {'ok': True, 'text': ''}
+        except BaseException as error:
+            result = self._failure(error)
+        return self._finish(result)
 
     def install_mission(self, source, requested, publish):
         if self._main is None or self._mission is not None:
@@ -486,7 +593,7 @@ class _StudioExecution:
         sys.modules[spec.name] = backend
         spec.loader.exec_module(backend)
         backend.configure(graphics, str(Path.cwd()),
-                          self._checkpoint if self._grader is not None or self._mission is not None else None,
+                          self._checkpoint if self._grader is not None or self._mission is not None or self._multiplayer_requested else None,
                           mission=self._mission is not None)
 
     def install_pgzero(self, directory, exchange, decode):
@@ -513,7 +620,7 @@ class _StudioExecution:
             return run_sync(decode(path)).to_bytes()
 
         _sz.configure(transport, decoder, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
         runner.prepare_mod(self._main)
         self._after_main = lambda: runner.run_mod(self._main)
 
@@ -533,7 +640,7 @@ class _StudioExecution:
             return str(reply[0]), reply[1].to_bytes()
 
         _sz.configure(transport, None, str(Path.cwd()),
-                      checkpoint=self._checkpoint if self._mission is not None else None)
+                      checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
         own = Path(sys.path[0])
         if (own / 'pygame.py').is_file() or (own / 'pygame' / '__init__.py').is_file():
             return
@@ -562,7 +669,7 @@ class _StudioExecution:
             return run_sync(decode(path)).to_bytes()
 
         _szraylib.configure(transport, decoder, str(Path.cwd()), mode,
-                           checkpoint=self._checkpoint if self._mission is not None else None)
+                           checkpoint=self._checkpoint if self._mission is not None or self._multiplayer_requested else None)
 
     def install_audio(self, directory, exchange):
         # Author modules keep precedence. This adds media, not an unofficial turtle method.
@@ -597,13 +704,21 @@ class _StudioExecution:
         self._grader.checkpoint()
 
     def execute(self):
+        self._started = True
         try:
             source = Path(self._entrypoint).read_bytes()
             exec(compile(source, self._entrypoint, "exec", dont_inherit=True), self._main.__dict__)
+            self._multiplayer_module_ready = True
+            if self._multiplayer is not None:
+                self._checkpoint()
             if self._after_main is not None:
                 self._after_main()
             result = {"ok": True, "text": ""}
         except SystemExit as error:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
             # Like CPython: sys.exit() ends the program without a traceback. A number is only
             # the exit status; any other value is printed to stderr first.
             if error.code is not None and not isinstance(error.code, int):
@@ -619,9 +734,13 @@ class _StudioExecution:
 
     def evaluate(self, source):
         try:
+            if self._multiplayer is not None:
+                self._checkpoint()
             result = run_sync(eval_code_async(
                 source, self._main.__dict__, filename="<console>", dedent=False,
             ))
+            if self._multiplayer is not None:
+                self._checkpoint()
             result = {"ok": True, "text": "" if result is None else _bounded_text(repr(result), 8000)}
         except BaseException as error:
             result = self._failure(error)
@@ -635,8 +754,9 @@ class _StudioExecution:
         if backend is not None:
             try:
                 backend.present_pending()
-            except Exception:
-                pass
+            except Exception as error:
+                if self._multiplayer_requested and result["ok"]:
+                    result = self._failure(error)
         # Draining the JS ring cannot flush CPython's TextIOWrapper. Deliver
         # partial prints before success/error/REPL completion, without adding LF.
         for stream in (sys.stdout, sys.stderr):
@@ -646,6 +766,11 @@ class _StudioExecution:
             except BaseException as error:
                 if result["ok"]:
                     result = self._failure(error)
+        if not result["ok"]:
+            try:
+                self.release_multiplayer()
+            except BaseException:
+                pass
         return json.dumps(result)
 
     @staticmethod

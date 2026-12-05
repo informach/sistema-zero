@@ -28,6 +28,8 @@ export interface PythonAuthoringSessionOptions<Handle>
   extends PreparedAuthoringSessionOptions<Handle> {
   /** Engine-owned registry: only a live handle of this execution and generation is returned. */
   readonly resolveHandle: (token: string) => Handle
+  /** Owner schedules an idle safe point. It must never reenter active Python here. */
+  readonly onEventsPending?: () => void
 }
 
 type Subscription = { readonly operation: string; readonly stop: () => void }
@@ -67,10 +69,12 @@ export function preparePythonAuthoringSession<Handle>(
 ) {
   const controller = new AbortController()
   const report = options.onError
+  const notifyPending = options.onEventsPending
   let resolveHandle: ((token: string) => Handle) | null = options.resolveHandle
   let session: ReturnType<typeof prepareAuthoringSession<Handle>> | null = null
   let closed = false
   let started = false
+  let eventDispatchPaused = false
   let pending: number[] = []
   const subscriptions = new Map<number, Subscription>()
   function dispose() {
@@ -102,7 +106,10 @@ export function preparePythonAuthoringSession<Handle>(
     dispose()
     throw error
   }
-  if (typeof resolveHandle !== 'function') {
+  if (
+    typeof resolveHandle !== 'function' ||
+    (notifyPending !== undefined && typeof notifyPending !== 'function')
+  ) {
     dispose()
     throw new TypeError('O motor não forneceu as referências desta execução da partida.')
   }
@@ -241,7 +248,16 @@ export function preparePythonAuthoringSession<Handle>(
       fail(new Error('A partida recebeu mais eventos do que este programa consegue acompanhar.'))
       return
     }
+    const wasEmpty = pending.length === 0
     pending.push(id)
+    if (wasEmpty && !eventDispatchPaused) notifyOwner()
+  }
+  function notifyOwner() {
+    try {
+      notifyPending?.()
+    } catch (error) {
+      fail(error)
+    }
   }
   function subscribe(operation: unknown, subject: unknown, id: unknown): string {
     if (closed) return unavailable
@@ -293,6 +309,9 @@ export function preparePythonAuthoringSession<Handle>(
       subscribe,
       poll() {
         if (closed) return unavailable
+        // Investigate may hold Python while the room and its presentation stay current.
+        // Retain bounded notifications until the owner resumes author callbacks.
+        if (eventDispatchPaused) return success({ events: [], connected: true })
         const events = pending
         pending = []
         return success({ events, connected: true })
@@ -326,6 +345,14 @@ export function preparePythonAuthoringSession<Handle>(
       if (started) return
       started = true
       for (const [id, entry] of subscriptions) if (entry.operation === 'when_started') enqueue(id)
+    },
+    /** Execution owner only, never added to the six-method Python backend. */
+    setEventDispatchPaused(paused: boolean) {
+      if (closed) throw new Error('A partida desta execução não está disponível.')
+      if (typeof paused !== 'boolean') throw new TypeError('Estado de pausa da execução inválido.')
+      if (eventDispatchPaused === paused) return
+      eventDispatchPaused = paused
+      if (!paused && pending.length > 0) notifyOwner()
     },
     sendInput: prepared.sendInput,
     dispose,

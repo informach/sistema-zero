@@ -427,3 +427,79 @@ test('native presentation requests wait for their actual owner acknowledgement a
     }
   }
 })
+
+test('owner pause retains confirmed events while queries stay current; resume delivers each event once', async () => {
+  const data = await fixture()
+  try {
+    value(data.backend.subscribe('when_started', null, 1))
+    value(data.backend.subscribe('when_shared_changed', 'counter', 2))
+    data.owner.setEventDispatchPaused(true)
+    data.owner.start()
+    value(await data.backend.request('request_action', '["update",[8,1]]'))
+    await data.confirm()
+    expect(value(data.backend.query('shared_value', '["counter"]'))).toBe(8)
+    expect(value(data.backend.poll()).events).toEqual([])
+    expect(value(data.backend.poll()).events).toEqual([])
+    data.owner.setEventDispatchPaused(false)
+    expect(value(data.backend.poll()).events).toEqual([1, 2])
+    data.owner.setEventDispatchPaused(false)
+    expect(value(data.backend.poll()).events).toEqual([])
+    expect(Object.keys(data.backend)).not.toContain('setEventDispatchPaused')
+    expect(data.errors).toEqual([])
+  } finally {
+    await data.close()
+  }
+})
+
+test('discard while author callbacks are paused clears retained notifications and refuses old resume', async () => {
+  const data = await fixture()
+  try {
+    value(data.backend.subscribe('when_started', null, 1))
+    data.owner.setEventDispatchPaused(true)
+    data.owner.start()
+    data.owner.dispose()
+    error(data.backend.poll(), 'unavailable')
+    expect(() => data.owner.setEventDispatchPaused(false)).toThrow()
+    expect(() => data.owner.start()).toThrow()
+    expect(await data.host.closed).toBe('disposed')
+  } finally {
+    await data.close()
+  }
+})
+
+test('owner idle notification coalesces a batch, wakes on resume and never exposes the scheduler to Python', async () => {
+  const data = await authoringSessionFixture()
+  let notifications = 0
+  const owner = preparePythonAuthoringSession({
+    ...data.options,
+    connection: Promise.resolve(data.connection),
+    resolveHandle: () => 12,
+    onEventsPending() {
+      notifications++
+    },
+  })
+  try {
+    await owner.ready
+    for (let id = 1; id <= 3; id++) value(owner.backend.subscribe('when_started', null, id))
+    owner.start()
+    expect(notifications).toBe(1)
+    expect(value(owner.backend.poll()).events).toEqual([1, 2, 3])
+    owner.setEventDispatchPaused(true)
+    value(owner.backend.subscribe('when_started', null, 4))
+    value(owner.backend.subscribe('when_started', null, 5))
+    expect(notifications).toBe(1)
+    expect(value(owner.backend.poll()).events).toEqual([])
+    owner.setEventDispatchPaused(false)
+    expect(notifications).toBe(2)
+    owner.setEventDispatchPaused(false)
+    expect(notifications).toBe(2)
+    expect(value(owner.backend.poll()).events).toEqual([4, 5])
+    expect(Object.keys(owner.backend)).not.toContain('onEventsPending')
+    owner.dispose()
+    error(owner.backend.subscribe('when_started', null, 6), 'unavailable')
+    expect(notifications).toBe(2)
+  } finally {
+    owner.dispose()
+    await data.close()
+  }
+})
