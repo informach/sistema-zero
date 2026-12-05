@@ -13,9 +13,9 @@ import { shell } from './shell'
 
 /**
  * O que as telas do professor (A3) leem do Members, de Server Component (`gatewayFetchReadonly`, sem
- * renovar o token: o proxy jÃ¡ renovou). O Members sÃ³ responde Ã  sessÃ£o do app Escola com vÃ­nculo de
- * equipe (`/members/school/*`). Mesma rÃ©gua das leituras do espaÃ§o: o corpo precisa ter a parte que
- * a tela usa; senÃ£o, `{ok:false, status: 502}` e a pÃ¡gina mostra o cartÃ£o de erro daquela parte.
+ * renovar o token: o proxy já renovou). O Members só responde à sessão do app Escola com vínculo de
+ * equipe (`/members/school/*`). Mesma régua das leituras do espaço: o corpo precisa ter a parte que
+ * a tela usa; senão, `{ok:false, status: 502}` e a página mostra o cartão de erro daquela parte.
  */
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -49,7 +49,7 @@ export const readJourney = cache((level?: string) =>
   ),
 )
 
-/** O cartÃ£o de atÃ© 20 aulas da Jornada (P1, P4 e P7). Sem aula pedida, a lista vazia. */
+/** O cartão de até 20 aulas da Jornada (P1, P4 e P7). Sem aula pedida, a lista vazia. */
 export async function readLessonCards(
   lessonIds: readonly string[],
 ): Promise<SchoolRead<{ lessons: SchoolLessonCardView[] }>> {
@@ -72,14 +72,14 @@ export const readLibrary = cache(() =>
   ),
 )
 
-/** As trilhas da formaÃ§Ã£o, com as aulas e o progresso da prÃ³pria conta (P9). */
+/** As trilhas da formação, com as aulas e o progresso da própria conta (P9). */
 export const readFormation = cache(() =>
   readMembers<SchoolFormationView>('/members/school/formation', (body) =>
     Array.isArray(body.courses),
   ),
 )
 
-/** Quantas pÃ¡ginas de certificados a P9 lÃª no mÃ¡ximo (o Members manda 100 por pÃ¡gina). */
+/** Quantas páginas de certificados a P9 lê no máximo (o Members manda 100 por página). */
 export const CERTIFICATE_PAGES = 5
 
 type CertificateCursor = { issuedAt: string; id: string }
@@ -88,9 +88,9 @@ const isCursor = (value: unknown): value is CertificateCursor =>
   isObject(value) && typeof value.issuedAt === 'string' && typeof value.id === 'string'
 
 /**
- * Os certificados da prÃ³pria conta, para os da formaÃ§Ã£o (P9). RevisÃ£o da A3: segue o `nextCursor` do
- * Members atÃ© `CERTIFICATE_PAGES` pÃ¡ginas (a trilha certificada pode estar depois da primeira). Uma
- * pÃ¡gina que falha faz a leitura inteira falhar: a lista pela metade esconderia um certificado.
+ * Os certificados da própria conta, para os da formação (P9). Revisão da A3: segue o `nextCursor` do
+ * Members até `CERTIFICATE_PAGES` páginas (a trilha certificada pode estar depois da primeira). Uma
+ * página que falha faz a leitura inteira falhar: a lista pela metade esconderia um certificado.
  */
 export const readOwnCertificates = cache(
   async (): Promise<SchoolRead<{ certificates: CertificateView[] }>> => {

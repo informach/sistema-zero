@@ -14,7 +14,7 @@ const rejected = (work: PromiseLike<unknown>) =>
     () => true,
   )
 
-describe.skipIf(!accessRightsDatabaseUrl)('cerca fÃ­sica dos seis gravadores V1', () => {
+describe.skipIf(!accessRightsDatabaseUrl)('cerca física dos seis gravadores V1', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
@@ -76,7 +76,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('cerca fÃ­sica dos seis gravadores V
       .sql`select origin from members.creation_profile_origins where profile_id=${id}`
     expect(rows[0]?.origin).toBe('institutional')
   })
-  test('histÃ³rico V1 impede admitir a mesma identidade como escolar e o marcador nÃ£o pode ser apagado', async () => {
+  test('histórico V1 impede admitir a mesma identidade como escolar e o marcador não pode ser apagado', async () => {
     const id = randomUUID()
     await database.connection
       .sql`insert into members.creation_inventory_floors(user_id,account_id,audience,tool,required_version) values(${id},${randomUUID()},'kids','studio',1)`
@@ -97,22 +97,24 @@ describe.skipIf(!accessRightsDatabaseUrl)('cerca fÃ­sica dos seis gravadores V
       .sql`select profile_id from members.canonical_learner_profiles where profile_id=${id}`
     expect(rows.length).toBe(0)
   })
-  test('snapshot REPEATABLE READ anterior Ã  admissÃ£o nÃ£o permite um escritor V1 atrasado', async () => {
+  test('snapshot REPEATABLE READ anterior à admissão não permite um escritor V1 atrasado', async () => {
     const id = randomUUID()
     const oldWriter = postgres(database.url, { max: 1, onnotice() {} })
     try {
-      await oldWriter.begin('isolation level repeatable read', async (tx) => {
-        // Establish an actual old snapshot; admission commits on the independent connection.
-        const before =
-          await tx`select profile_id from members.creation_profile_origins where profile_id=${id}`
-        expect(before.length).toBe(0)
-        await admit(id)
-        expect(
-          await rejected(
-            tx`insert into members.creation_inventory_floors(user_id,account_id,audience,tool,required_version) values(${id},${randomUUID()},'kids','studio',1)`,
-          ),
-        ).toBe(true)
-      })
+      let failure: unknown
+      try {
+        await oldWriter.begin('isolation level repeatable read', async (tx) => {
+          // Establish an actual old snapshot; admission commits on the independent connection.
+          const before =
+            await tx`select profile_id from members.creation_profile_origins where profile_id=${id}`
+          expect(before.length).toBe(0)
+          await admit(id)
+          await tx`insert into members.creation_inventory_floors(user_id,account_id,audience,tool,required_version) values(${id},${randomUUID()},'kids','studio',1)`
+        })
+      } catch (error) {
+        failure = error
+      }
+      expect(failure).toMatchObject({ code: '40001' })
     } finally {
       await oldWriter.end({ timeout: 2 })
     }
