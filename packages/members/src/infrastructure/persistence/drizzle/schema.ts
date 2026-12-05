@@ -1916,7 +1916,11 @@ export const certificatesIssued = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
@@ -1933,6 +1937,11 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'certificates_issued',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     uniqueIndex('certificates_issued_native_subject_course_uq')
       .on(t.subjectKind, t.userId, t.courseId)
       .where(isNotNull(t.subjectKind)),
@@ -2535,7 +2544,11 @@ export const learningConversations = members.table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     scopeKey: varchar('scope_key', { length: 200 }).notNull(),
     contextType: teacherThreadContextEnum('context_type').notNull(),
@@ -2555,6 +2568,11 @@ export const learningConversations = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_conversations',
+      { ...t, subjectId: t.subjectId, creatorAccountSnapshotId: t.creatorAccountSnapshotId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     check(
       'learning_conversations_subject_check',
       sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.subjectId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids')`,
@@ -6699,6 +6717,10 @@ export const activityAttempts = members.table(
      * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
      */
     creatorAccountId: uuid('creator_account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_id is null and origin_kind <> 'institution_assignment' then profile_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     familyId: uuid('family_id'),
     libraryId: uuid('library_id').notNull(),
     activityId: uuid('activity_id').notNull(),
@@ -6724,6 +6746,21 @@ export const activityAttempts = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    foreignKey({
+      name: 'activity_attempts_institution_origin_fk',
+      columns: [t.institutionProfileId, t.institutionOriginSha256],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+      ],
+    }),
+    check(
+      'activity_attempts_institution_origin_ck',
+      sql`(
+      ((${t.originKind}='institution_assignment' or ${t.creatorAccountId} is not null) and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
+      or (${t.originKind}<>'institution_assignment' and ${t.creatorAccountId} is null and ${t.institutionProfileId}=${t.profileId} and ${t.institutionOriginSha256} is not null)
+    ) is true`,
+    ),
     check(
       'activity_attempts_state_check',
       sql`${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review', 'completed', 'closed_pending_validation', 'abandoned', 'blocked_by_policy')`,
@@ -6738,7 +6775,7 @@ export const activityAttempts = members.table(
     ),
     check(
       'activity_attempts_owner_check',
-      sql`${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and ${t.creatorAccountId} is not null)`,
+      sql`(${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))) is true`,
     ),
     check(
       'activity_attempts_closed_check',

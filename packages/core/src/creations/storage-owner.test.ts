@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { InstitutionalLearnerStorageIdentitySchema } from '../learning-identity/institutional-provenance'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { canonicalJson } from './content-fingerprint'
 import { PintaCausalViewerSchema } from './pinta-causal'
-import { CanonicalCreationViewerSchema } from './storage-owner'
+import { CanonicalCreationViewerSchema, canonicalCreationViewerForIdentity } from './storage-owner'
 import { StudioSealedTicketSchema } from './studio-sealed-writer'
 
 test('o dono canônico sem conta exige proveniência institucional e geração exata', () => {
@@ -15,6 +16,14 @@ test('o dono canônico sem conta exige proveniência institucional e geração e
     authCreatedAtUTC6: '2026-12-05T12:00:00.123456Z',
   }
   expect(canonicalJson(CanonicalCreationViewerSchema.parse(school))).toBe(canonicalJson(school))
+  const identity = InstitutionalLearnerStorageIdentitySchema.parse({
+    kind: 'learner_profile',
+    profileId: school.userId,
+    creatorAccountSnapshotId: null,
+    provenance: school.provenance,
+  })
+  expect(canonicalCreationViewerForIdentity(identity, school.authCreatedAtUTC6)).toEqual(school)
+  expect(() => canonicalCreationViewerForIdentity(identity)).toThrow()
   expect(PintaCausalViewerSchema.safeParse(school).success).toBe(false)
   for (const changed of [
     { ...school, provenance: undefined },

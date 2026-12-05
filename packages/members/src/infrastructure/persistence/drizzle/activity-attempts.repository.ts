@@ -7,6 +7,7 @@ import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import {
   activityAttemptOperations,
   activityAttempts,
@@ -275,6 +276,9 @@ export class DrizzleActivityAttemptRepository {
       .insert(activityAttempts)
       .values({
         ...attempt,
+        ...(attempt.origin.kind !== 'institution_assignment'
+          ? await institutionalProfileOriginOn(tx, attempt.profileId, attempt.creatorAccountId)
+          : {}),
         originKind: attempt.origin.kind,
         origin: attempt.origin as unknown as Record<string, unknown>,
         policy: attempt.policy as unknown as Record<string, unknown>,
