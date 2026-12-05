@@ -350,4 +350,39 @@ describe('turma exclusiva: convites e lugares', () => {
       await rejection(f.live.previewGroupInvitation(f.parentOf(f.guest), fresh.token)),
     ).toBeInstanceOf(LiveNotFoundError)
   })
+
+  test('o grupo e a compra nunca saem para as famílias; a reserva não paga não se renova logo', async () => {
+    const f = await setup()
+    await f.bought()
+    const [group] = (await f.live.groupsOfBuyer(f.parentOf(f.buyer))).groups
+    const invite = await f.live.inviteToGroupSlot(
+      f.parentOf(f.buyer),
+      f.cohortId,
+      group!.slots[0]!.slotId,
+    )
+    await f.live.acceptGroupInvitation(f.parentOf(f.guest), invite.token, f.guestChild)
+    const seen = JSON.stringify(await f.live.catalog(f.parentOf(f.guest), 'parents'))
+    expect(seen).not.toContain(f.buyer)
+    expect(seen).not.toContain('secretSha256')
+    expect(seen).not.toContain('orderId')
+
+    const g = await setup()
+    await g.live.holdGroup({ operationId: randomUUID(), cohortId: g.cohortId, accountId: g.buyer })
+    g.setTime('2026-11-07T13:00:00.000Z')
+    expect(
+      await rejection(
+        g.live.holdGroup({ operationId: randomUUID(), cohortId: g.cohortId, accountId: g.buyer }),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    // Outra conta pode reservar a turma liberada.
+    expect(
+      (
+        await g.live.holdGroup({
+          operationId: randomUUID(),
+          cohortId: g.cohortId,
+          accountId: g.other,
+        })
+      ).status,
+    ).toBe('held')
+  })
 })

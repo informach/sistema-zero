@@ -315,6 +315,26 @@ function teacherNamesFor(
 }
 
 /** Commercial lesson grants and operational calls are independent state machines. */
+/** Quem reservou a turma inteira e não pagou espera isto para reservá-la de novo. */
+const GROUP_HOLD_COOLDOWN_MS = 24 * 60 * 60_000
+
+/**
+ * A turma como famílias, crianças e educadoras a veem: sem o grupo da turma exclusiva (a conta de
+ * quem comprou, o pedido, os convites e os lugares são só do comprador e da equipe).
+ */
+export function publicLiveCohort(cohort: LiveCohort): LiveCohort {
+  if (!cohort.group) return cohort
+  const { group: _group, ...rest } = cohort
+  return rest
+}
+
+/** A vaga como a família a vê: sem os dados internos da compra (pedido e componente). */
+export function publicLiveEnrollment(enrollment: LiveEnrollment): LiveEnrollment {
+  if (!enrollment.purchase) return enrollment
+  const { purchase: _purchase, ...rest } = enrollment
+  return rest
+}
+
 export class LiveService {
   constructor(
     private readonly repository: LiveRepository,
@@ -1071,6 +1091,17 @@ export class LiveService {
         throw new LiveConflictError('Esta turma não está aberta para inscrições.')
       if (!cohort.sale?.groupOccurrencePriceCents)
         throw new LiveConflictError('Esta turma não é vendida inteira.')
+      // Quem reservou a turma inteira e não pagou não a tira da venda de novo por 24 h: a reserva
+      // vencida não vira um bloqueio renovável da venda por vaga.
+      if (
+        cohort.group &&
+        cohort.group.status !== 'confirmed' &&
+        cohort.group.accountId === input.accountId &&
+        now - validDate(cohort.group.expiresAt) < GROUP_HOLD_COOLDOWN_MS
+      )
+        throw new LiveConflictError(
+          'Você reservou esta turma há pouco e não concluiu o pagamento. Ela voltou para a venda por vaga.',
+        )
       if (this.occupiedSeats(aggregate, now) > 0)
         throw new LiveConflictError(
           'Esta turma já tem lugares tomados e não pode ser comprada inteira.',
@@ -1127,6 +1158,11 @@ export class LiveService {
         return {
           kind: 'review' as const,
           reason: 'A turma reservada desta compra não foi encontrada.',
+        }
+      if (aggregate.cohort.status !== 'open' && group.status !== 'confirmed')
+        return {
+          kind: 'review' as const,
+          reason: 'A turma foi fechada pela equipe: escolha outra turma ou devolva.',
         }
       const all = new Set(aggregate.sessions.map((session) => session.occurrenceId))
       if (
@@ -1241,6 +1277,17 @@ export class LiveService {
         enrollment.status = 'revoked'
         for (const grant of aggregate.grants.filter((item) => item.enrollmentId === enrollment.id))
           grant.revokedAt ??= new Date(now).toISOString()
+        for (const occurrence of aggregate.occurrences) {
+          const participant = occurrence.participants.find(
+            (item) => item.learnerId === enrollment.learnerId,
+          )
+          if (participant) {
+            participant.admission = 'removed'
+            participant.turnGranted = false
+            participant.muteEpoch++
+            occurrence.version++
+          }
+        }
       }
       slot.enrollmentId = null
       this.audit(aggregate, actor, 'group.slot-released', slot.id)
@@ -1300,9 +1347,10 @@ export class LiveService {
     if (adult && learnerId !== actor.id)
       throw new ValidationError('Nesta turma, o lugar é da própria conta do participante adulto.')
     await authority.session(actor, window, adult)
+    // A autoridade ATUAL do responsável sobre o perfil decide (o segundo responsável também aceita);
+    // o nome público vem das identidades na leitura, nunca daqui.
     if (!adult && !(await authority.profile(actor, learnerId, window)))
       throw new LiveNotFoundError()
-    const identity = await this.profiles.assertOwnership(actor.accountId, adult ? null : learnerId)
     const result = await this.repository.transaction(
       parsed.cohortId,
       (aggregate) => {
@@ -1318,6 +1366,8 @@ export class LiveService {
           validDate(slot.invitation.expiresAt) <= now
         )
           throw new LiveNotFoundError()
+        if (aggregate.cohort.status !== 'open')
+          throw new LiveConflictError('Esta turma não está aberta.')
         if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
           throw new LiveConflictError('Os encontros já começaram: o convite não vale mais.')
         if (
@@ -1331,7 +1381,7 @@ export class LiveService {
           cohortId: aggregate.cohort.id,
           accountId: actor.accountId,
           learnerId,
-          learnerName: adult ? '' : identity.name,
+          learnerName: '',
           status: 'active',
           source: 'group',
           groupSlotId: slot.id,
@@ -1650,7 +1700,7 @@ export class LiveService {
       nextCursor,
       courses: courses.map(courseSummary),
       programs: [],
-      cohorts: visible.map(cohortOf),
+      cohorts: visible.map((item) => publicLiveCohort(cohortOf(item))),
       // Discovery can include public offers; the personal agenda requires a seat
       // or an assigned teacher. Expired grants remain visible as lesson history.
       sessions: visible
@@ -1663,7 +1713,9 @@ export class LiveService {
               )),
         )
         .flatMap(summaries),
-      enrollments: visible.flatMap((item) => item.enrollments.filter(own)),
+      enrollments: visible.flatMap((item) =>
+        item.enrollments.filter(own).map(publicLiveEnrollment),
+      ),
       // A família vê a evidência de cada vaga dela: encontros em que a criança esteve e partes
       // conduzidas com ela na sala (a conclusão e o XP continuam únicos, por aula e curso).
       ...(mode === 'parents'
@@ -1811,7 +1863,7 @@ export class LiveService {
     const usesMedia = liveDeliveryUsesMedia(liveDeliveryModeOf(aggregate.cohort))
     return {
       session: summary(session, now.getTime(), occurrence, aggregate),
-      cohort: aggregate.cohort,
+      cohort: publicLiveCohort(aggregate.cohort),
       lesson,
       access: {
         startsAt: grant?.startsAt ?? session.startsAt,
@@ -2631,7 +2683,7 @@ export class LiveService {
       roomVersion: context.occurrence.version,
       participation,
       occurrence: context.occurrence,
-      cohort: aggregate.cohort,
+      cohort: publicLiveCohort(aggregate.cohort),
       displayName:
         participation?.displayName ??
         aggregate.cohort.teacherNames?.[actor.id] ??

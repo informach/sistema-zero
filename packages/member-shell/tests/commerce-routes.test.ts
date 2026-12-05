@@ -240,6 +240,22 @@ describe('curso para pais vendido no Família (#32)', () => {
       ).toMatchObject({ audience: 'kids', userId: accountId })
   })
 
+  test('o curso para pais não troca para a oferta irmã do alternador', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer({ ...course, content: { altOffer: { slug: 'vilao-mensal' } } })
+    q.addOffer({ ...course, id: '40000000-0000-4000-8000-000000000010', slug: 'vilao-mensal' })
+    q.setProduct(200, course.slug)
+    q.setParentRefs([course.slug])
+    expect(
+      (
+        await q.routes.commerce.POST(
+          request({ action: 'inspect', origin: fromPage, offerRef: 'vilao-mensal' }),
+        )
+      ).status,
+    ).toBe(404)
+  })
+
   test('outra oferta do Kids continua fora do app adulto', async () => {
     const q = setup()
     q.setAudience('adult')

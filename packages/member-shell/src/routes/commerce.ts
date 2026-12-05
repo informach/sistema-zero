@@ -529,6 +529,9 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const base = await offer(config.offerRef, buyer.audience)
       if (!base) return failure('Não foi possível consultar esta oferta.')
       let target = base
+      // O curso para pais vende SÓ a oferta da origem (o `salesOfferRef`), sem trocar de plano.
+      if (parentOffer && input.offerRef && input.offerRef !== base.slug)
+        return failure('Este plano não está disponível aqui.', 404)
       if (input.offerRef && input.offerRef !== base.slug) {
         // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público. Na tela
         // Planos cada alvo é uma origem própria: nunca troca aqui.

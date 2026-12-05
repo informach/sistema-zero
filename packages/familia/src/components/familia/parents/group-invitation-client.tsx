@@ -39,7 +39,12 @@ const INVALID =
 
 /** O convite do link: o fragmento sem o `#`. */
 export function invitationTokenOf(hash: string): string | null {
-  const raw = decodeURIComponent(hash.replace(/^#/, '')).trim()
+  let raw: string
+  try {
+    raw = decodeURIComponent(hash.replace(/^#/, '')).trim()
+  } catch {
+    return null
+  }
   return raw.length >= 70 && raw.length <= 160 ? raw : null
 }
 
@@ -63,10 +68,13 @@ export function GroupInvitationClient({ viewerId }: { viewerId: string }) {
       setState({ kind: 'invalid' })
       return
     }
-    // O convite sai da barra de endereço: quem olhar a tela depois não copia o link.
-    window.history.replaceState(null, '', window.location.pathname)
     liveRequest<Preview>(`${PARENT_LIVE_BASE}/invitations/preview`, { token })
-      .then((preview) => setState({ kind: 'ready', token, preview }))
+      .then((preview) => {
+        // O convite sai da barra depois de conferido: quem olhar a tela não copia o link, e uma
+        // falha passageira ainda deixa recarregar.
+        window.history.replaceState(null, '', window.location.pathname)
+        setState({ kind: 'ready', token, preview })
+      })
       .catch(() => setState({ kind: 'invalid' }))
   }, [])
 

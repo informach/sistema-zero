@@ -80,6 +80,16 @@ function WorkshopGroupPurchase({
   const [sending, setSending] = useState(false)
   const operation = useRef<string | null>(null)
   const quoteSeq = useRef(0)
+  // Uma chave de pedido por reserva: pagar de novo (resposta perdida, duas abas) retoma o MESMO
+  // pedido no funil, nunca cobra duas vezes a mesma vaga.
+  const orderKeys = useRef(new Map<string, string>())
+  const keyFor = (reservation: string) => {
+    const known = orderKeys.current.get(reservation)
+    if (known) return known
+    const fresh = crypto.randomUUID()
+    orderKeys.current.set(reservation, fresh)
+    return fresh
+  }
   const submitting = useRef(false)
   const active = useRef(true)
   const current = useCallback(() => active.current && isViewerCurrent(), [isViewerCurrent])
@@ -159,7 +169,7 @@ function WorkshopGroupPurchase({
         payment = { kind: 'card', ...tokenized }
       }
       await send({
-        idempotencyKey: crypto.randomUUID(),
+        idempotencyKey: keyFor(quote.groupBookingId),
         operationId: quote.operationId,
         cohortId: quote.cohortId,
         termsVersion: quote.terms.version,
