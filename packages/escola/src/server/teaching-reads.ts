@@ -100,11 +100,12 @@ export const readOwnCertificates = cache(
       const query: Record<string, string> | undefined = after
         ? { afterIssuedAt: after.issuedAt, afterId: after.id }
         : undefined
-      const read = await readMembers<{ certificates: CertificateView[]; nextCursor?: unknown }>(
-        '/members/certificates',
-        (body) => Array.isArray(body.certificates),
-        query ? { query } : {},
-      )
+      const read: SchoolRead<{ certificates: CertificateView[]; nextCursor?: unknown }> =
+        await readMembers<{ certificates: CertificateView[]; nextCursor?: unknown }>(
+          '/members/certificates',
+          (body) => Array.isArray(body.certificates),
+          query ? { query } : {},
+        )
       if (!read.ok) return read
       certificates.push(...read.data.certificates)
       if (!isCursor(read.data.nextCursor)) break

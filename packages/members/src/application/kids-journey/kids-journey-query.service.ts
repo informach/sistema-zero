@@ -81,7 +81,7 @@ export class KidsJourneyQueryService {
   async get(owner: KidsJourneyOwner): Promise<KidsJourneyView> {
     const captured = {
       userId: IdentityUuidSchema.parse(owner.userId),
-      accountId: IdentityUuidSchema.parse(owner.accountId),
+      accountId: IdentityUuidSchema.nullable().parse(owner.accountId),
     }
     const views = await this.getMany([captured])
     const view = views.get(captured.userId)
@@ -102,7 +102,7 @@ export class KidsJourneyQueryService {
   ): Promise<ReadonlyMap<string, KidsJourneyProfileState>> {
     const owners = inputOwners.map((owner) => ({
       userId: IdentityUuidSchema.parse(owner.userId),
-      accountId: IdentityUuidSchema.parse(owner.accountId),
+      accountId: IdentityUuidSchema.nullable().parse(owner.accountId),
     }))
     const snapshot = await this.journey.readSnapshot(owners)
     assertPublished(snapshot.policy)

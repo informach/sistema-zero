@@ -39,7 +39,7 @@ export class SetVacationService {
 
   async execute(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,

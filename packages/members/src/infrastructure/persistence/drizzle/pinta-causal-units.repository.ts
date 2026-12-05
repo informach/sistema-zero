@@ -33,6 +33,7 @@ import {
   insertPintaUnit,
 } from './creation-sql-store'
 import { raiseInventoryFloor, usageWith } from './creations.repository'
+import { creatorAccountMatches } from './creator-account-matches'
 import { clearPending, expirePintaUnits as expire } from './pinta-causal-leases'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
 import { bumpPintaEpoch } from './pinta-causal-scope'
@@ -49,9 +50,13 @@ import {
   wherePersonal,
   whereUnit,
 } from './pinta-causal-store'
-import type { creations as c, pintaCausalUnits as u } from './schema'
+import type {
+  creations as c,
+  learningPintaCausalUnits as canonicalUnits,
+  pintaCausalUnits as u,
+} from './schema'
 
-type Unit = typeof u.$inferSelect
+type Unit = typeof u.$inferSelect | typeof canonicalUnits.$inferSelect
 type Row = typeof c.$inferSelect
 const LEASE_MS = 600_000
 const MAX_ACTIVE = 8
@@ -62,7 +67,7 @@ const byScope = (a: Actor, selection: CreationSqlStoreSelection) => {
   return and(
     creationStoreSubject(selection, 'units'),
     eq(u.userId, a.userId),
-    eq(u.accountId, a.accountId),
+    creatorAccountMatches(u.accountId, a.accountId),
     eq(u.audience, a.audience),
   )
 }

@@ -29,4 +29,4 @@ export function learningSubjectCoordinates(identity: LearningStorageIdentity) {
 export type { LessonFactOwner }
 
 /** Coordinates of a native learning write: owner, provenance account and subject kind. */
-export type LearningFactCoordinates = LessonFactOwner & { accountId: string }
+export type LearningFactCoordinates = LessonFactOwner & { accountId: string | null }

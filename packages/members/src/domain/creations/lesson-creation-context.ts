@@ -1,4 +1,4 @@
-import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import { NativeLearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 import { AccessDeniedError } from '../entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
@@ -25,8 +25,12 @@ export const LessonCreationSelectionSchema = z
 export const LessonCreationAccessRequestSchema = z
   .strictObject({
     purpose: z.literal('lesson_creation_access_v1'),
-    actor: z.union([LearningDeliveryActorSchema, OwnParentLessonActorSchema]),
+    actor: z.union([NativeLearningDeliveryActorSchema, OwnParentLessonActorSchema]),
     selection: LessonCreationSelectionSchema,
+  })
+  .superRefine((request, ctx) => {
+    if (request.actor.kind === 'school_student' && request.selection.lessonId === undefined)
+      ctx.addIssue({ code: 'custom', message: 'O rascunho escolar exige a aula de origem.' })
   })
   .readonly()
 export type LessonCreationAccessRequest = z.infer<typeof LessonCreationAccessRequestSchema>

@@ -87,7 +87,6 @@ import {
   resolveAdultLearnerId,
   resolveCourseSession,
   resolveDeliveryCourseSession,
-  resolveKidsStaffPreviewActor,
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
@@ -143,7 +142,11 @@ import {
   ZappyQuestionParams,
 } from '../dtos'
 import type { LearnerSubjectFactory } from '../learner-subject'
-import { learningExecutionRequest } from '../learning-execution-request'
+import {
+  learningExecutionRequest,
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
 import { ownPersonaActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
 
@@ -161,6 +164,7 @@ export interface MembersRoutesDeps {
   persona?: NativeOwnPersonaService
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
   learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   execution: Pick<
     LearningExecutionService,
     | 'open'
@@ -301,10 +305,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
     return actor
   }
   const learningRequest = (headers: Record<string, string | undefined>) =>
-    learningExecutionRequest(headers, deps.learnerSubject)
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
   const courseRequest = (headers: Record<string, string | undefined>): LearningCourseRequest => {
     // A identidade vem primeiro: pedido sem `x-auth-user-id` é 401, não indisponibilidade (503).
-    const request = learningRequest(headers)
+    const request = learningExecutionRequest(headers, deps.learnerSubject)
     const expires = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
     if (!expires.success) throw new LearningIdentityUnavailableError()
     return {
@@ -337,7 +341,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
     }
     if (isPrivilegedActor(headers)) return
-    const access = await deps.accessCheck.execute(resolveAccountId(headers), ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      resolveAccountId(headers),
+      ['estudio-completo'],
+      headers['x-auth-kids-context'] === 'student' ? resolveUserId(headers) : undefined,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -389,7 +397,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   }) => {
     if (actor.audience === 'adult') return assertAdultCreativeAccess(deps, actor, 'studio')
     if (actor.privileged) return
-    const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      actor.accountId,
+      ['estudio-completo'],
+      actor.userId,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -485,6 +497,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           const result = await deps.accessCheck.execute(
             resolveAccountId(headers),
             valid.map((ref) => creativeToolAccessRef(ref, audience)),
+            audience === 'kids' && headers['x-auth-kids-context'] === 'student'
+              ? resolveUserId(headers)
+              : undefined,
           )
           const validSet = new Set(valid)
           const access: Record<string, boolean> = {}

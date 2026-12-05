@@ -6,7 +6,7 @@ import type {
   SchoolStaffRole,
   SchoolZappyRule,
 } from '@sistemazero/core/institutions'
-import type { GatewayResult } from '../../src/domain/invitation'
+import type { GatewayResult, LessonEvidenceCall } from '../../src/domain/invitation'
 import {
   type ContractRecord,
   type SchoolClassRecord,
@@ -897,9 +897,7 @@ export class FakeActivitiesGateway {
   /** As aulas que o Members recusa com 409 (curso que não é das crianças, gravado). */
   readonly refused = new Set<string>()
   attempts: Record<string, unknown>[] = []
-  evidence:
-    | ((body: { lessonIds: readonly string[]; profileIds: readonly string[] }) => unknown)
-    | null = null
+  evidence: ((body: LessonEvidenceCall) => unknown) | null = null
   down = false
   readonly calls: string[] = []
 
@@ -948,12 +946,7 @@ export class FakeActivitiesGateway {
     }
   }
 
-  async lessonEvidence(input: {
-    institutionId: string
-    lessonIds: readonly string[]
-    profileIds: readonly string[]
-    until: string
-  }): Promise<GatewayResult> {
+  async lessonEvidence(input: LessonEvidenceCall): Promise<GatewayResult> {
     this.calls.push('evidence')
     if (this.down || !this.evidence) return { status: 502, body: null }
     return { status: 200, body: this.evidence(input) }

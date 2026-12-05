@@ -25,6 +25,7 @@ import type { LearningConversationRepository } from '../../../domain/ports/learn
 import { stableJson } from '../../../domain/shared/stable-json'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -266,6 +267,7 @@ export async function postLearningConversationInTransaction(
           subjectKind: identity.kind,
           subjectId: coordinates.userId,
           creatorAccountSnapshotId: coordinates.accountId,
+          ...(await institutionalSubjectOriginOn(tx, identity)),
           ...scope,
           ...metadata,
           contextType: target.contextType,

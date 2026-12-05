@@ -98,7 +98,8 @@ describe('A3: P5 Atribuir atividade', () => {
     await flush()
     const sent = posts[0]?.body as Record<string, unknown>
     expect(posts[0]?.url).toBe('/api/escola/atividades')
-    expect({ ...sent, requestId: typeof sent.requestId }).toEqual({
+    const submitted: Record<string, unknown> = { ...sent, requestId: typeof sent.requestId }
+    expect(submitted).toEqual({
       requestId: 'string',
       classId: data.T5B,
       content: { kind: 'jornada_aula', lessonId: data.AULA_3 },
@@ -143,8 +144,10 @@ describe('A3: P5 Atribuir atividade', () => {
     ]
     fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 1 aluno' }))
     await flush()
+    const selectedEnrollment = data.roster[1]?.enrollmentId
+    if (!selectedEnrollment) throw new Error('Fixture requires the selected enrollment')
     expect((posts[0]?.body as { enrollmentIds: string[] }).enrollmentIds).toEqual([
-      data.roster[1]?.enrollmentId,
+      selectedEnrollment,
     ])
     expect(screen.getByRole('alert').textContent).toBe('Esta aula saiu do ar. Escolha outra.')
     expect(pushes).toEqual([])

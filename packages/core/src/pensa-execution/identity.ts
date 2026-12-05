@@ -1,5 +1,8 @@
 import { z } from 'zod'
-import { LearningStorageIdentitySchema } from '../learning-identity/storage-identity'
+import {
+  LearningStorageIdentitySchema,
+  sameLearningStorageIdentity,
+} from '../learning-identity/storage-identity'
 
 /** Factual identity snapshot, never a current session, project grant or license. */
 export const PensaSubjectSnapshotSchema = z
@@ -17,9 +20,7 @@ export function samePensaSubject(left: PensaSubjectSnapshot, right: PensaSubject
   return (
     pensaSubjectKey(left) === pensaSubjectKey(right) &&
     left.generationCreatedAt === right.generationCreatedAt &&
-    (left.identity.kind === 'adult_account' ||
-      (right.identity.kind === 'learner_profile' &&
-        left.identity.creatorAccountSnapshotId === right.identity.creatorAccountSnapshotId))
+    sameLearningStorageIdentity(left.identity, right.identity)
   )
 }
 export const PensaExecutionActionSchema = z.enum([

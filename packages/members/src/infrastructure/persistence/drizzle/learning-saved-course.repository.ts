@@ -12,7 +12,9 @@ import type {
   LearningSavedCourse,
   LearningSavedCourseRepository,
 } from '../../../domain/ports/learning-saved-course-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { courses, learningSavedCourses as saved } from './schema'
@@ -68,6 +70,7 @@ export class DrizzleLearningSavedCourseRepository implements LearningSavedCourse
       await tx
         .insert(saved)
         .values({
+          ...(await institutionalSubjectOriginOn(tx, identity)),
           subjectKind: identity.kind,
           subjectId: coordinates.userId,
           creatorAccountSnapshotId: coordinates.accountId,
@@ -93,7 +96,10 @@ export class DrizzleLearningSavedCourseRepository implements LearningSavedCourse
           and(
             owner(identity),
             eq(saved.courseId, courseId),
-            eq(saved.creatorAccountSnapshotId, learningSubjectCoordinates(identity).accountId),
+            creatorAccountMatches(
+              saved.creatorAccountSnapshotId,
+              learningSubjectCoordinates(identity).accountId,
+            ),
           ),
         )
     })

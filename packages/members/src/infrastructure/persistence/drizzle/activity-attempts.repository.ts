@@ -5,8 +5,12 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
   activityAttempts,
@@ -275,6 +279,9 @@ export class DrizzleActivityAttemptRepository {
       .insert(activityAttempts)
       .values({
         ...attempt,
+        ...(attempt.origin.kind !== 'institution_assignment'
+          ? await institutionalProfileOriginOn(tx, attempt.profileId, attempt.creatorAccountId)
+          : {}),
         originKind: attempt.origin.kind,
         origin: attempt.origin as unknown as Record<string, unknown>,
         policy: attempt.policy as unknown as Record<string, unknown>,
@@ -688,24 +695,42 @@ export class DrizzleActivityAttemptRepository {
   // ── Jornada ──────────────────────────────────────────────────────────────────────────────
 
   /** Idempotente: a execução própria é uma por perfil e curso; a primeira fixa o manifesto. */
-  async resolveJourney(row: JourneyExecutionRecord & Readonly<{ originKind: string }>) {
-    await this.db
-      .insert(journeyExecutions)
-      .values({ ...row, manifest: [...row.manifest] })
-      .onConflictDoNothing()
-    const [stored] = await this.db
-      .select()
-      .from(journeyExecutions)
-      .where(
-        and(
-          eq(journeyExecutions.profileId, row.profileId),
-          eq(journeyExecutions.courseId, row.courseId),
-          eq(journeyExecutions.originKind, row.originKind),
-        ),
-      )
-      .limit(1)
-    if (!stored) throw attemptErrors.journeyNotFound()
-    return this.toJourney(stored)
+  async resolveJourney(
+    row: JourneyExecutionRecord & Readonly<{ originKind: string }>,
+    authority: JourneyCourseLease,
+  ) {
+    authority.assertCurrent()
+    if (row.profileId !== authority.context.scope.identity.profileId)
+      throw attemptErrors.journeyNotFound()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(
+        this.db,
+        authority.context,
+        () => new Date(authority.assertCurrent()),
+        async (tx, _identity, _at, budget) => {
+          await budget()
+          await tx
+            .insert(journeyExecutions)
+            .values({ ...row, manifest: [...row.manifest] })
+            .onConflictDoNothing()
+          await budget()
+          const [stored] = await tx
+            .select()
+            .from(journeyExecutions)
+            .where(
+              and(
+                eq(journeyExecutions.profileId, row.profileId),
+                eq(journeyExecutions.courseId, row.courseId),
+                eq(journeyExecutions.originKind, row.originKind),
+              ),
+            )
+            .limit(1)
+          if (!stored) throw attemptErrors.journeyNotFound()
+          authority.assertCurrent()
+          return this.toJourney(stored)
+        },
+      ),
+    )
   }
 
   async findJourney(id: string): Promise<JourneyExecutionRecord | null> {

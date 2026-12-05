@@ -569,7 +569,7 @@ describe('o resultado (E4, P7)', () => {
     clock.now = new Date(Math.min(...recebidos.map((r) => Date.parse(r.addedAt))) - 500)
     const calls: { until: string; assignedSince?: Record<string, string> }[] = []
     gateway.evidence = (body) => {
-      calls.push(body as (typeof calls)[number])
+      calls.push(body)
       return { until: body.until, lessons: [], profiles: [] }
     }
     await service.results(A, activity.id, paula)

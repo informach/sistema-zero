@@ -324,7 +324,7 @@ export interface RankingLeaderboardView {
 /** Linha interna do ranking, consumida exclusivamente pelo BFF administrativo. */
 export interface AdminRankingEntryView {
   userId: string
-  accountId: string
+  accountId: string | null
   position: number
   xp: number
   lastActivityDate: string | null
@@ -537,7 +537,7 @@ export interface MyCourseView {
 
 export function toMyCourseView(
   course: Course,
-  entitlement: EntitlementAggregate,
+  entitlement: EntitlementAggregate | AccessView,
   progress: CourseProgress,
   continueLessonId: string | null,
   careerLock: JourneyCourseLockView = { locked: false },
@@ -556,7 +556,7 @@ export function toMyCourseView(
     journeyRole: course.journeyRole,
     careerLock,
     milestones,
-    access: toAccessView(entitlement),
+    access: 'toSnapshot' in entitlement ? toAccessView(entitlement) : entitlement,
     progress,
     continueLessonId,
   }
@@ -659,6 +659,7 @@ export interface JourneyCourseLockView {
 
 export type CourseAccessReason =
   | 'journey'
+  | 'profile-license'
   | 'direct-purchase'
   | 'gift'
   | 'manual-grant'

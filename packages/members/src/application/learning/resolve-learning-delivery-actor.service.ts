@@ -3,8 +3,8 @@ import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'

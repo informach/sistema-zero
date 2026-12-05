@@ -27,6 +27,7 @@ import type { Database } from './db'
 import type { readActiveEntitlements } from './entitlement.repository'
 import { readMasteryJourneyFacts } from './mastery-journey-facts'
 import { readParentControls } from './parent-controls.repository'
+import { readProfileLicenseEvidenceOn } from './profile-license-evidence'
 import { readUsageSecondsOn } from './usage-time.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -67,9 +68,28 @@ export async function readFreeToolAccessFactsOn(
           () => new Date(window.assertCurrent()),
         ).executeQualified(payer, [ref])
   window.assertCurrent()
-  const licenseOwned =
+  let licenseOwned =
     access !== null &&
     (access.access.grants.includes(ref) || access.access.communities.includes(ref))
+  let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
+  let grantIds: readonly string[] = []
+  const byProfile = context.requiresProfileAllocation
+  if (byProfile && context.identity.kind === 'learner_profile') {
+    const coverage = await readProfileLicenseEvidenceOn(
+      tx,
+      { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
+      () => window.assertCurrent(),
+      budget,
+      selection.operation === 'reserve',
+    )
+    if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
+    licenseOwned = coverage.state === 'covered'
+    if (coverage.state === 'covered') {
+      grantIds = coverage.sourceGrantIds
+      nextChangeAt =
+        coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString()
+    }
+  }
   let dailyLimitReached = false
   if (context.identity.kind === 'learner_profile') {
     await budget()
@@ -93,7 +113,7 @@ export async function readFreeToolAccessFactsOn(
     licenseOwned,
     journeyAllowed,
     dailyLimitReached,
-    nextChangeAt: access?.nextChangeAt?.toISOString() ?? null,
+    nextChangeAt,
     familyTier:
       access?.access.familyTier === undefined
         ? null
@@ -103,7 +123,8 @@ export async function readFreeToolAccessFactsOn(
           },
     observationHash: sha256Hex(
       canonicalJson({
-        source: 'free-tool-v1-observation',
+        source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',
+        ...(byProfile ? { grantIds } : {}),
         frameHash: context.sourceFrameSha256,
         selection,
         payer,

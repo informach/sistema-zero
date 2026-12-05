@@ -14,12 +14,14 @@ import { LearningCourseAuthorization } from './application/learning/learning-cou
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import type { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { ResolveLearningCourseDeliveryActorService } from './application/learning/resolve-learning-course-delivery-actor.service'
+import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { AccessRightsRepository } from './domain/ports/access-rights-repository.port'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { EntitlementRepository } from './domain/ports/entitlement-repository.port'
 import type { LearnerCertificateIdentityAuthority } from './domain/ports/learner-certificate-identity-authority.port'
 import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
+import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
@@ -33,6 +35,7 @@ import { DrizzleLearningLiveLessonReader } from './infrastructure/persistence/dr
 import { DrizzleLearningSavedCourseRepository } from './infrastructure/persistence/drizzle/learning-saved-course.repository'
 
 export function createLearningCourseExecution(input: {
+  schoolSeats?: SchoolSeatAuthority
   db: Database
   clock: () => Date
   courses: CourseRepository
@@ -83,6 +86,9 @@ export function createLearningCourseExecution(input: {
       clock,
     }),
     courses: new LearnerCourseService({
+      schoolAuthorization: input.schoolSeats
+        ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
+        : undefined,
       authorization,
       catalogue: input.courses,
       state: new DrizzleLearningCourseStateReader(db, clock),

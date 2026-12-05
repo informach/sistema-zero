@@ -227,6 +227,8 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect(caught).toBeInstanceOf(Error)
   }
   async function purge(subject: KidsJourneyOwner) {
+    if (subject.accountId === null)
+      throw new Error('A prova de exclusão de conta exige conta real.')
     await new DrizzleUserDataPurgeRepository(conn.db).purgeForUser({
       userIds: [subject.accountId, subject.userId],
       accountId: subject.accountId,

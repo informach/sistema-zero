@@ -10,6 +10,7 @@ import { StudyDeviceManager } from '@/components/familia/parents/study-device-ma
 import { cn } from '@/lib/cn'
 import { ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
+import { SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentShell } from '../../_components/parent-shell'
 import { ProfileEditor } from '../../_components/profile-editor'
 import { type ChildTab, familyHref } from '../../parent-routes'
@@ -101,6 +102,14 @@ export function GuardedChildClient({
             {profile.admission === 'pending' ? ' · entrada em preparação' : ''}
           </p>
         </div>
+        {organizes && (
+          <Link
+            href={`/minha-familia/crianca/${encodeURIComponent(profile.profileId)}/acessos`}
+            className={SECONDARY_ACTION}
+          >
+            Gerenciar vagas
+          </Link>
+        )}
       </section>
       <div
         role="tablist"

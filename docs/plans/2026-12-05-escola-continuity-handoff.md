@@ -1,0 +1,164 @@
+# Continuidade da Escola — passagem para outra frente
+
+## Escopo do encerramento
+
+Em 05/12, Helena pediu encerrar o lote técnico em andamento, atualizar a documentação,
+integrá-lo à **staging local** e parar para outra frente continuar. Este registro é a referência
+atual; os relatos anteriores nos planos são histórico. Não há autorização de implantação neste
+encerramento. A abertura completa do tablet e do mural **não está concluída**.
+
+- Candidata: `feat/escola-continuity-20261205`, em `D:/sz-escola-continuity-20261205`.
+- Destino local: `staging`, em `C:/Users/tocha/projects/sistema-zero-fase1-20261129`.
+- Base da outra frente preservada: A4 `5700a4a6f7`, incorporada por `62dda75603`, sem conflitos.
+- A worktree principal `C:/Users/tocha/projects/sistema-zero` contém alterações de outras frentes;
+  não é o destino deste merge. Não descartar arquivos nem trocar sua branch.
+- Estado do merge e evidência final: registrar no fechamento abaixo depois do aceite do CI.
+- Não houve alteração de dados de clientes, R2 ou implantação de ambiente neste lote.
+
+## Lote técnico fechado
+
+### Origem, armazenamento e exclusão dos escritores antigos
+
+O perfil escolar continua sendo o mesmo `learner_profile`. A origem institucional exige escola,
+matrícula e nascimento original do perfil; conta criadora nula não vira conta da professora, da
+escola, do responsável ou do próprio perfil. Perfis familiares anteriores conservam sua origem.
+Os contratos de conta anteriores mantêm os bytes e hashes originais.
+
+Registro canônico, geração dos arquivos, bindings de aula, fatos de aprendizagem, currículo,
+gamificação, opiniões, Minha lista, persona, casa e filas de descarte receberam o ramo de origem
+institucional e as verificações/FKs correspondentes. A expansão do esquema não equivale a ligar
+todos os consumidores: alguns continuam propositalmente contidos, descritos adiante.
+
+O marcador permanente `members.creation_profile_origins` impede que os seis gravadores V1
+ocupem o namespace Kids de um perfil institucional. Abrange `creations`,
+`creation_inventory_floors`, `studio_sealed_heads`, `studio_sealed_objects`,
+`pinta_causal_units` e `pinta_causal_objects`. O namespace adulto com o mesmo UUID permanece
+separado. Um histórico V1 existente impede a admissão escolar; não há adoção automática de
+arquivos nem reconstrução de identidade por conteúdo.
+
+A cerca usa conflito na chave única, inclusive quando uma transação antiga possui snapshot
+REPEATABLE READ anterior à admissão. A prova usa duas conexões PostgreSQL reais e exige erro
+`40001`, rollback e ausência da escrita indevida. O marcador não pode ser editado ou apagado.
+
+### Publicação e efeitos duráveis
+
+O Hub grava o fato assinado de publicação junto com o tópico e a fila de entrega. O Members
+confere a identidade/origem/geração e o lifecycle atual no Auth, exige perfil já admitido e grava
+o marco `course_showcased` e seu recibo na mesma transação. Reenvio não duplica o marco;
+reaproveitar o tópico com outro fato conflita; falha no recibo reverte o marco. A notificação não
+fabrica perfil, sessão de estudo ou licença. A notificação antiga com conta concreta continua
+com seu contrato; enviar apenas uma conta nula não ativa o contrato novo.
+
+Bindings e operações de autoria, reação, leitura e moderação do Hub com origem institucional
+comparam a proveniência completa. Dois valores NULL não significam a mesma origem. Isso também
+**não reabre** o mural escolar.
+
+### Fronteiras nativas da aula
+
+`createSchoolLearningExecutionRequest` captura a fonte privada atual do Auth para o crachá.
+O dispatcher `nativeLearningExecutionRequest` escolhe esse ramo antes de consultar qualquer
+leitor de conta. Falta de produtor, cabeçalho de conta/suporte ou alteração da revisão da fonte
+fecha a requisição. As janelas curtas e seus budgets não são renovados depois de espera ou erro.
+
+`SchoolLessonAuthorization` atende autorização de curso e aula sobre catálogo atual, vaga
+atual e o mesmo contexto de armazenamento. Aceita apenas curso publicado da Jornada
+compartilhada, Kids, gravado e para a criança. A projeção `LearnerCourseService.schoolDetail`
+reutiliza o leitor SQL e a projeção de curso existentes, com fonte `institution_contract`, sem
+matrícula fictícia ou consulta de direito da conta. A prova SQL cobre projeção e revogação da vaga.
+
+O dispatcher está composto nos consumidores nativos de aula/progresso/quiz/runtime Python.
+O Gateway ainda não abre esses caminhos para o crachá. A admissão explícita
+`SchoolLearningAdmissionService` e o escritor `NativeLessonCreationsService` permanecem
+preparados, sem nova rota pública/BFF. O transporte privado de entrega de galeria/Pinta continua
+restrito ao ator de conta até receber seu corte completo.
+
+As três rotas E6 já existentes (`/members/school-student/lessons/:id`, posição e conclusão)
+**conservam sua implementação anterior**. Não foram trocadas pelo escritor nativo antes de
+existir entrada, admissão e arquivos completos. Isso evita quebrar o percurso atualmente exposto.
+Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o gravador antigo.
+
+## Migrations e cuidados para a próxima frente
+
+- Members `0263` a `0274` e Hub `0033`/`0034`: expansões oficiais já incluídas, com origem da
+  geração registrada nos planos. Não regenerar o histórico ou editar snapshots/journal.
+- Members `0274_school_storage_origin`: marcador dos gravadores, gerado oficialmente no run
+  [47538007035](https://github.com/informach/sistema-zero/actions/runs/47538007035), base
+  `1694b3d0c1e5eb8d3130c25a2d5433e52c15ee66`.
+- Members `0275_school_legacy_creation_fence`: scaffold **custom** criado pelo mesmo gerador;
+  apenas seu SQL customizado foi preenchido. Journal e ambos os snapshots foram copiados
+  literalmente do artefato. Prefixo do journal, ordem de timestamps e `prevId` foram conferidos.
+- `0275` usa `LOCK ... NOWAIT`: se houver gravador ativo, a futura migração deve falhar e ser
+  refeita quando as escritas drenarem. Não retirar essa proteção para um deploy passar.
+  Também recusa origem institucional com histórico V1 misturado; investigar a origem dos dados,
+  sem apagar arquivos nem classificá-los como escolares por conveniência.
+- A cópia de autoria do SQL em `docs/plans/sql/2026-12-05-school-legacy-creation-fence.sql` é
+  referência de revisão, **não um comando para executar à parte**.
+- Nenhuma migration foi aplicada a staging remota ou produção por esta sessão. As provas usam
+  bancos descartáveis nos workflows.
+
+## Trabalho restante, em ordem de retomada
+
+1. **Completar arquivos e admissão do S02.** Compor `LessonCreationAccessService` e
+   `NativeLessonCreationsService` com transporte privado de propósito específico. Conferir bytes,
+   gzip, formato, fingerprint, partes e intenção imutável no BFF; assinar apenas endereços
+   derivados da fonte e confirmar com uma fonte atual nova após o trabalho de arquivos.
+   Não reutilizar recibo de ferramenta livre, ator de pai ou permissão de outra operação.
+   Ligar leitura e escrita nos três clientes de rascunho de aula e na entrega de galeria/Pinta.
+2. **Completar a entrada e o player do crachá.** Auth já dispõe de tablet/crachá/entrada/
+   renovação/saída. Faltam cookies HttpOnly, renovação específica da sessão escolar, BFF,
+   isolamento da navegação e uso do player comum com sua autoridade real. Sessão escolar não
+   possui refresh token de conta nem pai fictício. Ligar a admissão explicitamente antes da
+   primeira escrita; não materializar o perfil por um GET. Abrir apenas os caminhos exatos no
+   Gateway depois que todas as dependências funcionarem.
+3. **Concluir admissão após o resgate e consumidores do S01.** O resgate deve manter perfil,
+   nascimento, origem, geração dos arquivos e progresso, sem herdar assinatura de conta cheia.
+   A origem comercial por perfil, a escolha idempotente de vaga e provas de capacidade já
+   existem. Ainda conferir o corte de todos os consumidores e a admissão familiar da origem
+   institucional. Preservar avulsos, bolsas e contrato escolar em seus próprios recursos/ações.
+   Não marcar admissão como pronta sem a materialização correspondente.
+4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
+   professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
+   projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;
+   edição invalida a aprovação. Filtrar lista, detalhe, busca, contagens, comentários, reações,
+   notificações, anexos, links de execução e moderação. Revogação deve valer também nos arquivos.
+   Clínicas/parceiros permanecem fechados. A autorização de reabertura já foi dada por Helena;
+   falta implementação e prova, não uma nova decisão de produto.
+5. **Aceite conjunto.** Criar → salvar → reabrir em outra sessão → quiz → concluir → resgatar
+   na família → continuar nos mesmos ids e arquivos, em JS e Python. Incluir troca de aluno no
+   tablet, licença/sessão vencida, origem divergente, concorrência e regressões Família/adulto.
+   Só então retirar as contenções e o gravador E6 antigo. Não anunciar a preparação como
+   funcionalidade já disponível às crianças.
+
+## Onde continuar
+
+| Assunto | Entrada no código |
+|---|---|
+| Plano e desenho | `docs/superpowers/plans/2026-12-05-escola-continuity.md`, `docs/plans/2026-12-05-escola-continuity-design.md` |
+| Matriz de armazenamento | `docs/plans/2026-12-05-escola-storage-expansion.md` |
+| Fonte do crachá | Members `interfaces/http/school-learning-execution-request.ts`, `domain/learning/school-learning-context.ts` |
+| Curso/aula nativos | Members `application/school-access/school-lesson-authorization.ts`, `application/learning/learner-course.service.ts`, `learning-execution.composition.ts` |
+| Admissão | Members `application/school-access/school-learning-admission.service.ts`, `infrastructure/persistence/drizzle/school-learning-admission.repository.ts` |
+| Arquivos | Members `application/creations/lesson-creation-access.service.ts`, `native-lesson-creations.service.ts`, `learning-lesson-creations.repository.ts`; Core `creations/lesson-creation-intent.ts` |
+| Clientes/BFF | member-shell `server/session.ts`, `routes/creations.ts`, `routes/learning.ts`, `lib/lesson-draft-transport.ts`; Kids `src/proxy.ts` e player em `cursos/[slug]/aulas/[lessonId]` |
+| Resgate | Auth `school-access.repository.ts`, admissão/learner-storage; Members fontes/alocações e seus consumidores |
+| Mural | Hub `application/access/access-resolution.service.ts`, `application/institution-walls/institution-wall.service.ts`; Institutions serviço de mural e matrícula/turma/equipe |
+
+## Verificação e fechamento
+
+Processos pesados são exclusivamente remotos: `.github/workflows/school-continuity-review.yml`
+executa tipos em dez pacotes, contratos, regressões legadas, navegador de vagas, quinze suítes
+Members/PostgreSQL, duas Hub/PostgreSQL e regressão Institutions/RLS. Os workflows de geração
+Members e Hub produzem artefatos oficiais e não implantam ambientes. Não executar testes,
+builds, Postgres, instalação ou navegador pesado nesta máquina.
+
+O witness vermelho intencional do contrato de herança é seguido pela prova corrigida; ele não
+é falha da versão final. Uma rodada anterior verde não prova o commit seguinte. Registrar o SHA
+e o resultado final abaixo, conferir staging limpa antes do merge e preservar qualquer avanço
+da outra frente. Não fazer push da staging nem deploy no encerramento desta sessão.
+
+**CI aprovado:** [47540763550](https://github.com/informach/sistema-zero/actions/runs/47540763550),
+**31/31 jobs com sucesso**, código `da635fcd7d899f0d8bd25201e7c0fcbc2e2fbfd0`.
+[Registro dos jobs](../qa/2026-12-05-escola-continuity-ci.json). O complemento local posterior
+contém documentação/evidência e reparo de UTF-8 em nove linhas de comentários; todas as linhas
+executáveis foram comparadas e permanecem idênticas ao SHA qualificado. Biome restrito e
+`git diff --check` passaram. O merge local será registrado na cópia deste documento na staging.

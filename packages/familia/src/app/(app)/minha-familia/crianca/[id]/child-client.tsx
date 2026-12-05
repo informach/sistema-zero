@@ -186,6 +186,12 @@ export function ChildClient({
         <button type="button" onClick={() => choose('perfil')} className={SECONDARY_ACTION}>
           <Pencil className="size-4" aria-hidden="true" /> Editar perfil
         </button>
+        <Link
+          href={`/minha-familia/crianca/${encodeURIComponent(profile.id)}/acessos`}
+          className={SECONDARY_ACTION}
+        >
+          Gerenciar vagas
+        </Link>
       </section>
       {age !== null && age >= 18 ? (
         // O perfil Kids não é cortado aos 18 (regra aprovada): ele segue funcionando, e a área

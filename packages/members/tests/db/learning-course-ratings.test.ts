@@ -82,6 +82,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: opinião do curso por sujeito'
       repo = new DrizzleLearningCourseRatingRepository(db, clock),
       oldId = randomUUID()
     await db.insert(courseRatings).values({
+      subjectKind: 'learner_profile',
       id: oldId,
       userId: sharedId,
       courseId,
@@ -96,6 +97,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: opinião do curso por sujeito'
     const fresh = randomUUID(),
       unknown: LearningStorageContext = { kind: 'adult_account', accountId: fresh }
     await db.insert(courseRatings).values({
+      subjectKind: 'adult_account',
       id: randomUUID(),
       userId: fresh,
       courseId,

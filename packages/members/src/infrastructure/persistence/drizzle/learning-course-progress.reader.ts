@@ -4,7 +4,7 @@ import type {
   LearningStorageContext,
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { courseInLearningSpace } from '../../../domain/learning/learning-space'
@@ -98,7 +98,7 @@ export async function readQualifiedLearningCourseProgressCollection(
       and(
         eq(lessonBlockProgress.subjectKind, owner.subjectKind),
         eq(lessonBlockProgress.userId, owner.userId),
-        eq(lessonBlockProgress.accountId, owner.accountId),
+        sql`${lessonBlockProgress.accountId} is not distinct from ${owner.accountId}::uuid`,
         inArray(lessonBlockProgress.lessonId, lessonIds),
       ),
     )
@@ -110,7 +110,7 @@ export async function readQualifiedLearningCourseProgressCollection(
       and(
         eq(lessonNavigation.subjectKind, owner.subjectKind),
         eq(lessonNavigation.userId, owner.userId),
-        eq(lessonNavigation.accountId, owner.accountId),
+        sql`${lessonNavigation.accountId} is not distinct from ${owner.accountId}::uuid`,
         inArray(lessonNavigation.lessonId, lessonIds),
       ),
     )

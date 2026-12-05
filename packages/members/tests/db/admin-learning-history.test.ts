@@ -85,6 +85,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('histórico administrativo nativo por 
       },
     ])
     await f.db.insert(courseRatings).values({
+      subjectKind: 'learner_profile',
       id: randomUUID(),
       userId: f.profileId,
       courseId: f.courseId,

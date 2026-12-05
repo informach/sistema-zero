@@ -15,7 +15,7 @@ import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query
 
 /** Metadados e pedagogia compartilhados; active é V1 real e owner continua A, nunca C. */
 export async function readMissionCatalogue(input: {
-  owner: { userId: string; accountId: string }
+  owner: { userId: string; accountId: string | null }
   audience: CourseAudience
   privileged: boolean
   active: readonly EntitlementAggregate[]

@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, isNotNull, isNull, lt, lte, or } from 'drizzle-orm'
+import { and, asc, eq, gt, isNotNull, isNull, lt, lte, or, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
 import type {
@@ -28,7 +28,7 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
       .where(
         and(
           eq(galleryCopyAttempts.generation, attempt.generation),
-          eq(galleryCopyAttempts.accountId, attempt.accountId),
+          sql`${galleryCopyAttempts.accountId} is not distinct from ${attempt.accountId}::uuid`,
           eq(galleryCopyAttempts.subjectKind, attempt.subjectKind),
           eq(galleryCopyAttempts.userId, attempt.userId),
           eq(galleryCopyAttempts.blockId, attempt.blockId),

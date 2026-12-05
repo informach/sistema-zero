@@ -19,7 +19,7 @@ import type { CreationsRepository } from '../../domain/ports/creations-repositor
 import type { LearningActor } from '../learning/learning.service'
 
 /** Jornada única (J7): com a sessão atestada, o app dela também decide o curso do rascunho. */
-type DraftActor = LearningActor & { session?: CourseSession }
+type DraftActor = LearningActor & { accountId: string; session?: CourseSession }
 
 import type { CommitCreationUploadService, CreationCommitOutcome } from './creations.service'
 import type { LessonDraftAccessService } from './lesson-draft-access.service'

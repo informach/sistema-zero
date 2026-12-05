@@ -5,15 +5,17 @@
 export const CREATION_CLEANUP_SCOPES = ['pensa', 'gallery', 'pinta', 'studio-seal'] as const
 export type CreationCleanupScope = (typeof CREATION_CLEANUP_SCOPES)[number]
 
-export interface CreationCleanupJob {
-  scope?: CreationCleanupScope
+interface CreationCleanupFields {
   id: string
-  accountId: string
   userIds: string[]
   prefixes: string[]
   objectKeys?: string[]
   attempts: number
 }
+
+/** An institutional copy can never be interpreted as deletion of an account. */
+export type CreationCleanupJob = CreationCleanupFields &
+  ({ scope?: CreationCleanupScope; accountId: string } | { scope: 'gallery'; accountId: null })
 
 /** Fila durável da limpeza R2 posterior ao vencimento das URLs pré-assinadas. */
 export interface CreationCleanupRepository {

@@ -99,6 +99,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U2: limpeza canônica com recib
   }
   test('claim exclusivo e ACK/repetição retiram só fila canônica, mesmoUUID em fila antiga permanece', async () => {
     const f = await seed()
+    if (f.origin === null) throw new Error('A linha legada da fixture exige conta.')
     await db()
       .insert(legacyPinta)
       .values({

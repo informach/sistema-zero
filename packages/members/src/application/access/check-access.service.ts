@@ -16,6 +16,7 @@ import { KidsJourneyUnavailableError } from '../../domain/kids-journey/kids-jour
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LiveLessonAccessPort } from '../../domain/ports/live-lesson-access.port'
+import type { ProfileScopedAccessService } from '../access-check/profile-scoped-access.service'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { CourseAccessReason, CourseCurriculumView } from '../mappers/views'
@@ -93,6 +94,7 @@ export class CheckAccessService {
     private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
     private readonly adultCopies?: AdultJourneyCopies,
     private readonly schoolStaff?: SchoolStaffJourneyLicenses,
+    private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
   ) {}
 
   async requireBySlug(
@@ -161,6 +163,10 @@ export class CheckAccessService {
     const parentsCourse = isParentsCourse(course)
     if (parentsCourse && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
+    if (course.audience === 'kids' && !parentsCourse && learnerId && this.profiles) {
+      const scoped = await this.profiles.read(learnerId, [course.slug])
+      if (scoped && !scoped.access.grants.includes(course.slug)) throw new AccessDeniedError()
+    }
     // Chave-mestra da AUDIÊNCIA do curso: `all_courses` cobre só `adult`,
     // `all_kids_courses` só `kids`. A do outro tipo não entra no OR.
     const entitlement = await this.entitlements.findActiveForCourse(

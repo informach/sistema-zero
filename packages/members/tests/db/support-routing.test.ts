@@ -5,10 +5,10 @@ import {
   type GuardianAuthorizationRequest,
 } from '@sistemazero/core/family-identity'
 import {
+  AccountSessionLearningStorageContextSchema,
   type ConversationDeliveryLifecycleRequest,
   ConversationDeliveryLifecycleSchema,
   canonicalConversationDeliveryLifecycle,
-  LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -246,11 +246,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       storage: {
         resolve: async () =>
           kind === 'adult'
-            ? LearningStorageContextSchema.parse({
+            ? AccountSessionLearningStorageContextSchema.parse({
                 kind: 'adult_account',
                 accountId: who.accountId,
               })
-            : LearningStorageContextSchema.parse({
+            : AccountSessionLearningStorageContextSchema.parse({
                 kind: 'learner_profile',
                 scope: {
                   state: 'resolved',
@@ -339,7 +339,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             if (lessonId !== LESSON || sectionId !== SECTION) throw new LessonNotFoundError()
             const original = await subject.storage.resolve()
             if (original.kind !== 'learner_profile') throw new Error('Contexto infantil esperado')
-            const context = LearningStorageContextSchema.parse({
+            const context = AccountSessionLearningStorageContextSchema.parse({
                 ...original,
                 scope: {
                   ...original.scope,

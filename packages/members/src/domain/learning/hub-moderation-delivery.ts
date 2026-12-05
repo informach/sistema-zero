@@ -7,8 +7,13 @@ import {
   HubModerationDeliveryPurposeSchema,
   type HubModerationDeliveryRequest,
   HubModerationDeliveryRequestSchema,
+  hubSubjectStorageIdentity,
 } from '@sistemazero/core/hub-moderation-delivery'
-import type { LearningEventDeliveryLifecycle } from '@sistemazero/core/learning-identity'
+import {
+  LearnerStorageIdentitySchema,
+  type LearningEventDeliveryLifecycle,
+  sameLearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { captureLearningEventLifecycle } from './learning-event-lifecycle'
 
@@ -97,16 +102,29 @@ export class AcceptedHubModerationScope {
       lifecycle = captureLearningEventLifecycle(input.lifecycle, expected, input.clock),
       record = lifecycle.facts.records[0]
     if (record?.kind !== 'learner_profile') throw new HubModerationDeliveryUnavailableError()
+    const sourceIdentity = hubSubjectStorageIdentity(subject)
+    const currentIdentity = record.profile
+      ? LearnerStorageIdentitySchema.parse({
+          kind: 'learner_profile',
+          profileId: record.profileId,
+          creatorAccountSnapshotId: record.profile.creatorAccountSnapshotId,
+          ...(record.profile.creatorAccountSnapshotId === null
+            ? { provenance: record.profile.provenance }
+            : {}),
+        })
+      : null
+    const sameOrigin =
+      currentIdentity !== null && sameLearningStorageIdentity(sourceIdentity, currentIdentity)
     if (
       record.profile?.status === 'active' &&
       record.profile.admissionState !== 'ready' &&
-      record.profile.creatorAccountSnapshotId === subject.creatorAccountSnapshotId &&
+      sameOrigin &&
       record.profile.createdAt === subject.subjectCreatedAt
     )
       throw new HubModerationDeliveryUnavailableError()
     const ended =
         record.profile?.status !== 'active' ||
-        record.profile.creatorAccountSnapshotId !== subject.creatorAccountSnapshotId ||
+        !sameOrigin ||
         record.profile.createdAt !== subject.subjectCreatedAt,
       scope = new AcceptedHubModerationScope(
         source,
@@ -124,12 +142,11 @@ export class AcceptedHubModerationScope {
     return scope
   }
   get identity() {
-    return {
-      kind: 'learner_profile' as const,
-      profileId: this.source.effect.subject.subjectId,
-      creatorAccountSnapshotId: this.source.effect.subject.creatorAccountSnapshotId,
-    }
+    const identity = hubSubjectStorageIdentity(this.source.effect.subject)
+    if (identity.kind !== 'learner_profile') throw new HubModerationDeliveryUnavailableError()
+    return identity
   }
+
   readonly assertCurrent = () => {
     try {
       const now = this.clock().getTime()

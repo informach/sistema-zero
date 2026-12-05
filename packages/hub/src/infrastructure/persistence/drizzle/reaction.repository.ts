@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { and, count, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { and, count, eq, inArray, sql } from 'drizzle-orm'
 import { ThreadNotFoundError } from '../../../domain/hub-errors'
 import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
 import {
@@ -17,6 +17,11 @@ import type { Database } from './db'
 import { assertGeneralTargetVisible } from './general-content-visibility'
 import { assertGeneralParticipation } from './general-participation'
 import { withGeneralHubOperation } from './general-subject-context'
+import {
+  hubSubjectOriginPredicate,
+  hubSubjectStorageFields,
+  sameStoredHubSubjectOrigin,
+} from './hub-subject-storage'
 import { reactions } from './schema'
 
 export class DrizzleReactionRepository implements ReactionRepository {
@@ -50,9 +55,7 @@ export class DrizzleReactionRepository implements ReactionRepository {
           userId,
           emoji,
           createdAt: now,
-          subjectKind: subject.subjectKind,
-          creatorAccountSnapshotId: subject.creatorAccountSnapshotId,
-          subjectCreatedAt: subject.subjectCreatedAt,
+          ...hubSubjectStorageFields(subject),
         })
         .onConflictDoNothing()
       const [stored] = await tx
@@ -67,11 +70,7 @@ export class DrizzleReactionRepository implements ReactionRepository {
             eq(reactions.emoji, emoji),
           ),
         )
-      if (
-        !stored ||
-        stored.creatorAccountSnapshotId !== subject.creatorAccountSnapshotId ||
-        stored.subjectCreatedAt !== subject.subjectCreatedAt
-      )
+      if (!stored || !sameStoredHubSubjectOrigin(stored, subject))
         throw new HubSubjectClassificationRequiredError()
     })
   }
@@ -99,10 +98,7 @@ export class DrizzleReactionRepository implements ReactionRepository {
             eq(reactions.targetId, targetId),
             eq(reactions.userId, userId),
             eq(reactions.subjectKind, subject.subjectKind),
-            eq(reactions.creatorAccountSnapshotId, subject.creatorAccountSnapshotId),
-            subject.subjectCreatedAt === null
-              ? isNull(reactions.subjectCreatedAt)
-              : eq(reactions.subjectCreatedAt, subject.subjectCreatedAt),
+            hubSubjectOriginPredicate(reactions, subject),
             eq(reactions.emoji, emoji),
           ),
         )

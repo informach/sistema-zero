@@ -224,7 +224,9 @@ describe('A2: G5, G6 e G7', () => {
     expect(screen.getByText(/44 alunos das turmas 5º A e 5º B/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Copiar o Pix' }))
     await flush()
-    expect(copied).toEqual([data.charges[0]?.pixText])
+    const pix = data.charges[0]?.pixText
+    if (typeof pix !== 'string') throw new Error('Fixture requires a Pix charge')
+    expect(copied).toEqual([pix])
     expect(screen.getByRole('button', { name: 'Pix copiado' })).toBeTruthy()
   })
 

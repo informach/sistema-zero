@@ -1,5 +1,11 @@
 # Jornada única + Sistema Zero Escola (implantação)
 
+> **Continuidade, 05/12 — transferência de frente:** o lote técnico de origem/armazenamento,
+> publicação durável e fronteiras nativas está sendo encerrado para integração apenas local,
+> por pedido de Helena. [Estado, CI, merge e retomada](../../plans/2026-12-05-escola-continuity-handoff.md).
+> O tablet completo e o mural ainda não estão liberados. Os relatos dos lotes abaixo são histórico;
+> a pendência de implementação não exige uma nova decisão da coordenação.
+
 Frente aberta em 04/12/2026 pela direção (Helena). Duas fontes:
 
 - **Jornada compartilhada.** Diretriz e aceites em
@@ -1625,8 +1631,9 @@ telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC
   - **A aula no tablet sem conta é parcial.** As partes, os quizzes, as entregas, a navegação e o
     vínculo do sujeito guardam a conta criadora (`account_id`, `creator_account_snapshot_id`), que o
     perfil provisório não tem. No tablet só a posição e a conclusão das aulas sem trava são gravadas.
-    Abrir o resto pede uma decisão de modelo (a conta da custódia da escola nos fatos ou a aula da
-    escola só pelo perfil ligado à família), com a coordenação.
+    Atualização de 05/12: o modelo foi decidido — o mesmo perfil, com proveniência institucional
+    real e sem conta fictícia. O esquema e as fronteiras estão preparados; faltam arquivos,
+    admissão e player completos antes de retirar a contenção. Ver a passagem de trabalho acima.
   - **A tentativa da biblioteca sem conta** (`activity_attempts` com família e conta nulas, Members
     0260) ainda não tem gravador: falta a rota interna do serviço das escolas que confirma quem
     recebeu a atividade (matrícula, `recipientId` e a revisão presa) e a variante padrão da revisão.
@@ -1639,8 +1646,9 @@ telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC
     P8). Abrir o pedido de ajuda pede a coluna da conta opcional nessa origem e a leitura pela escola.
   - **Mural da escola.** O mural de instituição do Hub está contido desde 03/12 (coordenação:
     `wallAccess` responde 503 sem a autoridade institucional atual). Reabrir com a aprovação pela
-    professora pede essa autoridade (o vínculo conferido no Auth a cada pedido) e é decisão da
-    coordenação. A sessão do crachá também não publica jogo (sem conta não há projeto do Estúdio).
+    professora pede essa autoridade (o vínculo conferido no Auth a cada pedido). Helena autorizou
+    a implementação em 05/12; falta a fonte atual por turma e a aprovação vinculada à revisão/hash.
+    A sessão do crachá ainda não publica jogo; o fluxo de projetos sem conta está em preparação.
     A borda continua fechando o Hub para o crachá.
   - **A regra do Zappy vem da turma, não do claim `inst`.** O crachá não leva `inst`, e os alunos do
     E3 e do E5 não têm vínculo de aluno no Auth. O ano e a regra vêm do serviço das escolas pela

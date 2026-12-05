@@ -28,6 +28,7 @@ import {
   creationSourceImportObjects,
 } from './creation-source-cut.schema'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
 export {
@@ -137,7 +138,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNotNull, isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, type SQL, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
@@ -184,6 +185,37 @@ import type { RoomState } from '../../../domain/room/room-catalog'
 // Sem FK cross-schema: `user_id`/`product_id`/`offer_id`/`subscription_id` são
 // snapshots de outros serviços (auth/catalog/payments).
 export const members = pgSchema('members')
+
+/** Only a registry-backed institutional origin permits an absent creator. */
+export function institutionalSubjectConstraints(
+  name: string,
+  t: {
+    subjectId: AnyPgColumn
+    creatorAccountSnapshotId: AnyPgColumn
+    institutionProfileId: AnyPgColumn
+    institutionOriginSha256: AnyPgColumn
+  },
+  learner: SQL,
+) {
+  return [
+    foreignKey({
+      name: `${name}_institution_origin_fk`,
+      columns: [t.institutionProfileId, t.institutionOriginSha256],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+      ],
+    }).onDelete('restrict'),
+    check(
+      `${name}_institution_origin_ck`,
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
+      or (${learner} and ${t.creatorAccountSnapshotId} is null and
+        ${t.institutionProfileId}=${t.subjectId} and ${t.institutionOriginSha256} is not null)
+    ) is true`,
+    ),
+  ]
+}
 
 /** Profile and adult account IDs may coincide; their settings must remain independent. */
 export const learningPreferences = members.table(
@@ -697,7 +729,7 @@ export const lessonNavigation = members.table(
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -705,6 +737,10 @@ export const lessonNavigation = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    check(
+      'lesson_navigation_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'lesson_navigation_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -835,11 +871,20 @@ export const learningLessonSubjects = members.table(
     /** Historical snapshot: evidence/attempts/completions survive catalogue deletion. */
     lessonId: uuid('lesson_id').notNull(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    primaryKey({ columns: [t.subjectId, t.lessonId] }),
+    ...institutionalSubjectConstraints(
+      'learning_lesson_subjects',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.lessonId] }),
     check(
       'learning_lesson_subjects_kind_ck',
       sql`${t.subjectKind} in ('adult_account','learner_profile')`,
@@ -859,7 +904,7 @@ export const lessonSectionProgress = members.table(
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -875,6 +920,10 @@ export const lessonSectionProgress = members.table(
     objectiveResults: jsonb('objective_results').$type<ProjectObjectiveResult[]>(),
   },
   (t) => [
+    check(
+      'lesson_section_progress_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'lesson_section_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -896,7 +945,7 @@ export const lessonBlockProgress = members.table(
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -912,6 +961,10 @@ export const lessonBlockProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    check(
+      'lesson_block_progress_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'lesson_block_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -935,7 +988,7 @@ export const learningAttempts = members.table(
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     lessonId: uuid('lesson_id').notNull(),
     blockId: uuid('block_id').notNull(),
     revision: varchar('revision', { length: 32 }).notNull(),
@@ -945,6 +998,10 @@ export const learningAttempts = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    check(
+      'learning_attempts_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'learning_attempts_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1241,7 +1298,7 @@ export const studioLessonBindings = members.table(
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     blockId: uuid('block_id')
       .notNull()
       .references(() => lessonBlocks.id, { onDelete: 'cascade' }),
@@ -1252,6 +1309,10 @@ export const studioLessonBindings = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    check(
+      'studio_lesson_bindings_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'studio_lesson_bindings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1304,7 +1365,11 @@ export const learningCourseRatings = members.table(
     id: uuid('id').notNull(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
@@ -1315,6 +1380,11 @@ export const learningCourseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_course_ratings',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     uniqueIndex('learning_course_ratings_id_uq').on(t.id),
     check(
@@ -1338,13 +1408,22 @@ export const learningSavedCourses = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
     savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_saved_courses',
+      t,
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
     index('learning_saved_courses_subject_saved_idx').on(
       t.subjectKind,
@@ -1465,7 +1544,11 @@ export const gamificationProfiles = members.table(
     // conta É o id). IMUTÁVEL por perfil: gravado SÓ no INSERT do award (nunca no
     // update), backfilled = user_id nas linhas legadas (migration 0014). NOT NULL
     // (migration 0015): um `account_id` nulo derrubaria o perfil da própria coorte.
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Vitrine da atividade (audiência do CURSO que gerou o award).
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     xp: integer('xp').notNull().default(0),
@@ -1498,6 +1581,11 @@ export const gamificationProfiles = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'gamification_profiles',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('gamification_profiles_user_audience_uq').on(t.userId, t.audience),
     // Ranking (página de perfil): a coorte filtra por audiência + `privileged=false`
     // e ordena/conta por `xp` — sem este índice cada cálculo varria a tabela inteira
@@ -1607,7 +1695,11 @@ export const avatarConfigs = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     equipped: jsonb('equipped').$type<AvatarConfig>().notNull(),
     // URL pública do snapshot 3D (a "foto" do avatar, mostrada em todo o app). NULL até
@@ -1616,7 +1708,14 @@ export const avatarConfigs = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'avatar_configs',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('avatar_configs_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const avatarInventory = members.table(
@@ -1742,13 +1841,24 @@ export const roomState = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     state: jsonb('state').$type<RoomState>().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'room_state',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('room_state_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 /** Documento canônico independente do acesso ao jogo. Escrita por revisão (CAS). */
@@ -1757,14 +1867,25 @@ export const moradaHouses = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     house: jsonb('house').$type<MoradaHouse>().notNull(),
     revision: integer('revision').notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience)],
+  (t) => [
+    ...institutionalSubjectConstraints(
+      'morada_houses',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
+    uniqueIndex('morada_houses_user_audience_uq').on(t.userId, t.audience),
+  ],
 )
 
 export const roomInventory = members.table(
@@ -1795,7 +1916,11 @@ export const certificatesIssued = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
@@ -1812,6 +1937,11 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'certificates_issued',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     uniqueIndex('certificates_issued_native_subject_course_uq')
       .on(t.subjectKind, t.userId, t.courseId)
       .where(isNotNull(t.subjectKind)),
@@ -2178,7 +2308,11 @@ export const masterySubmissions = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2197,6 +2331,11 @@ export const masterySubmissions = members.table(
     submittedAt: timestamp('submitted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_submissions',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     uniqueIndex('mastery_submission_evidence_uq').on(
       t.userId,
       t.audience,
@@ -2232,7 +2371,11 @@ export const masteryAwards = members.table(
   'mastery_awards',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     masteryId: text('mastery_id').$type<CreatorMasteryId>().notNull(),
     level: integer('level').$type<1 | 2 | 3>().notNull(),
@@ -2246,6 +2389,11 @@ export const masteryAwards = members.table(
     awardedAt: timestamp('awarded_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'mastery_awards',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.masteryId, t.level] }),
     check('mastery_award_level_check', sql`${t.level} between 1 and 3`),
   ],
@@ -2396,7 +2544,11 @@ export const learningConversations = members.table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_snapshot_id is null then subject_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: courseAudienceEnum('audience').notNull(),
     scopeKey: varchar('scope_key', { length: 200 }).notNull(),
     contextType: teacherThreadContextEnum('context_type').notNull(),
@@ -2416,6 +2568,11 @@ export const learningConversations = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'learning_conversations',
+      { ...t, subjectId: t.subjectId, creatorAccountSnapshotId: t.creatorAccountSnapshotId },
+      sql`${t.subjectKind}='learner_profile'`,
+    ),
     check(
       'learning_conversations_subject_check',
       sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.subjectId}) and (${t.subjectKind}<>'learner_profile' or ${t.audience}='kids')`,
@@ -3628,21 +3785,22 @@ function canonicalCreationOwnerFields() {
   return {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     userId: uuid('subject_id').notNull(),
-    accountId: uuid('creator_account_snapshot_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
   }
 }
 
 function creationGenerationForeignKey(
   name: string,
-  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; storageOriginKey: AnyPgColumn },
 ) {
   return foreignKey({
     name,
-    columns: [t.subjectKind, t.userId, t.accountId],
+    columns: [t.subjectKind, t.userId, t.storageOriginKey],
     foreignColumns: [
       creationSubjectGenerations.subjectKind,
       creationSubjectGenerations.subjectId,
-      creationSubjectGenerations.creatorAccountSnapshotId,
+      creationSubjectGenerations.storageOriginKey,
     ],
   })
 }
@@ -3780,7 +3938,7 @@ export const galleryCopyAttempts = members.table(
   'gallery_copy_attempts',
   {
     generation: uuid('generation').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
     userId: uuid('user_id').notNull(),
     // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
@@ -3800,6 +3958,10 @@ export const galleryCopyAttempts = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'gallery_copy_attempts_adult_creator_ck',
+      sql`${t.subjectKind}<>'adult_account' or ${t.accountId} is not null`,
+    ),
     check(
       'gallery_copy_attempts_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -4638,7 +4800,11 @@ export const kidsJourneyEarned = members.table(
   'kids_journey_earned',
   {
     userId: uuid('user_id').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     level: text('level').$type<JourneyLevelSlug>().notNull(),
     capabilities: jsonb('capabilities').$type<readonly KidsCreatorCapability[]>().notNull(),
     entryTiers: text('entry_tiers')
@@ -4660,6 +4826,11 @@ export const kidsJourneyEarned = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'kids_journey_earned',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`true`,
+    ),
     index('kids_journey_earned_account_idx').on(t.accountId),
     check(
       'kids_journey_earned_level_check',
@@ -4682,7 +4853,11 @@ export const creatorJourneyCourseGrants = members.table(
   'creator_journey_course_grants',
   {
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when account_id is null then user_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     audience: text('audience').$type<'kids' | 'adult'>().notNull(),
     // No cascade to mutable course content: preserve an earned right through editorial changes.
     courseId: uuid('course_id').notNull(),
@@ -4690,6 +4865,11 @@ export const creatorJourneyCourseGrants = members.table(
     grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    ...institutionalSubjectConstraints(
+      'creator_journey_course_grants',
+      { ...t, subjectId: t.userId, creatorAccountSnapshotId: t.accountId },
+      sql`${t.audience}='kids'`,
+    ),
     primaryKey({ columns: [t.userId, t.audience, t.courseId] }),
     index('creator_journey_course_grants_account_idx').on(t.accountId),
     check('creator_journey_course_grants_audience_check', sql`${t.audience} in ('kids', 'adult')`),
@@ -5386,12 +5566,42 @@ export const canonicalLearnerProfiles = members.table(
   'canonical_learner_profiles',
   {
     profileId: uuid('profile_id').primaryKey(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    originInstitutionId: uuid('origin_institution_id'),
+    originRegistrationId: uuid('origin_registration_id'),
+    originAuthCreatedAt: timestamp('origin_auth_created_at', {
+      withTimezone: true,
+      precision: 6,
+      mode: 'string',
+    }),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
   (t) => [
     index('canonical_learner_profiles_creator_idx').on(t.creatorAccountSnapshotId),
+    unique('canonical_learner_profiles_institution_origin_uq').on(
+      t.profileId,
+      t.institutionOriginSha256,
+    ),
+    unique('canonical_learner_profiles_institution_generation_uq').on(
+      t.profileId,
+      t.institutionOriginSha256,
+      t.originAuthCreatedAt,
+    ),
+    check(
+      'canonical_learner_profiles_provenance_ck',
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.originInstitutionId} is null and
+        ${t.originRegistrationId} is null and ${t.originAuthCreatedAt} is null and ${t.institutionOriginSha256} is null)
+      or (${t.creatorAccountSnapshotId} is null and ${t.originInstitutionId} is not null and
+        ${t.originRegistrationId} is not null and ${t.originAuthCreatedAt} is not null and
+        isfinite(${t.originAuthCreatedAt}) and ${t.originAuthCreatedAt}<=${t.createdAt} and
+        ${t.institutionOriginSha256}=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',
+          ${t.originInstitutionId}::text,${t.originRegistrationId}::text,
+          to_char(${t.originAuthCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')),'UTF8')),'hex'))
+    ) is true`,
+    ),
     check(
       'canonical_learner_profiles_dates_ck',
       sql`${t.deletedAt} is null or ${t.deletedAt} >= ${t.createdAt}`,
@@ -6507,6 +6717,10 @@ export const activityAttempts = members.table(
      * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
      */
     creatorAccountId: uuid('creator_account_id'),
+    institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
+      sql`case when creator_account_id is null and origin_kind <> 'institution_assignment' then profile_id else null end`,
+    ),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     familyId: uuid('family_id'),
     libraryId: uuid('library_id').notNull(),
     activityId: uuid('activity_id').notNull(),
@@ -6532,6 +6746,21 @@ export const activityAttempts = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    foreignKey({
+      name: 'activity_attempts_institution_origin_fk',
+      columns: [t.institutionProfileId, t.institutionOriginSha256],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+      ],
+    }),
+    check(
+      'activity_attempts_institution_origin_ck',
+      sql`(
+      ((${t.originKind}='institution_assignment' or ${t.creatorAccountId} is not null) and ${t.institutionProfileId} is null and ${t.institutionOriginSha256} is null)
+      or (${t.originKind}<>'institution_assignment' and ${t.creatorAccountId} is null and ${t.institutionProfileId}=${t.profileId} and ${t.institutionOriginSha256} is not null)
+    ) is true`,
+    ),
     check(
       'activity_attempts_state_check',
       sql`${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review', 'completed', 'closed_pending_validation', 'abandoned', 'blocked_by_policy')`,
@@ -6546,7 +6775,7 @@ export const activityAttempts = members.table(
     ),
     check(
       'activity_attempts_owner_check',
-      sql`${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and ${t.creatorAccountId} is not null)`,
+      sql`(${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))) is true`,
     ),
     check(
       'activity_attempts_closed_check',
@@ -7425,3 +7654,6 @@ export const creatorJourneyAdultSyncs = members.table(
     ),
   ],
 )
+
+export { creationProfileOrigins } from './creation-profile-origin.schema'
+export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'

@@ -75,6 +75,55 @@ const admission = {
   failureCode: null,
 }
 
+test('escolha de vaga usa sessão parental, origem e comprovante da mesma operação', async () => {
+  const choice = { operationId: randomUUID(), profileId, source }
+  const receipt = {
+    operationId: choice.operationId,
+    allocationId: choice.operationId,
+    version: 1,
+    state: 'active',
+  }
+  const h = fixture(parent, receipt)
+  const response = await h.routes.allocations.POST(request('POST', choice), context())
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(h.calls[0]?.path).toBe(`/members/parents/families/${familyId}/profile-allocations`)
+  expect(h.calls[0]?.options.body).toEqual(choice)
+  const swapped = fixture(parent, { ...receipt, allocationId: randomUUID() })
+  expect((await swapped.routes.allocations.POST(request('POST', choice), context())).status).toBe(
+    503,
+  )
+  const crossOrigin = fixture(parent, receipt)
+  expect(
+    (
+      await crossOrigin.routes.allocations.POST(
+        request('POST', choice, {
+          origin: 'https://outro.test',
+          'sec-fetch-site': 'cross-site',
+        }),
+        context(),
+      )
+    ).status,
+  ).toBe(403)
+  expect(crossOrigin.calls).toEqual([])
+})
+
+test('inventário de vagas não aceita resposta de outra família ou perfil', async () => {
+  const result = { familyId, profileId, allocations: [], page: { limit: 20, nextCursor: null } }
+  const query = new Request(`https://kids.test/api/parents/familias?profileId=${profileId}`, {
+    headers: { 'x-sz-session': sessionId },
+  })
+  const valid = fixture(parent, result)
+  expect((await valid.routes.allocations.GET(query, context())).status).toBe(200)
+  for (const bad of [
+    { ...result, familyId: randomUUID() },
+    { ...result, profileId: randomUUID() },
+  ]) {
+    const h = fixture(parent, bad)
+    expect((await h.routes.allocations.GET(query, context())).status).toBe(503)
+  }
+})
+
 test('criação repassa só o comando estrito, com a família do caminho, e aceita 202', async () => {
   const f = fixture(
     parent,

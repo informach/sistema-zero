@@ -47,7 +47,11 @@ export function studioAiUsageRoutes(deps: {
           !actor.privileged &&
           actor.audience !== 'adult'
         ) {
-          const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+          const access = await deps.accessCheck.execute(
+            actor.accountId,
+            ['estudio-completo'],
+            actor.userId,
+          )
           if (
             !access.grants.includes('estudio-completo') &&
             !access.communities.includes('estudio-completo')

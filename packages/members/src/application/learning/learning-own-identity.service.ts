@@ -5,8 +5,8 @@ import {
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema, type UserRole } from '@sistemazero/core/identity'
 import {
+  AccountSessionLearningStorageContextSchema,
   LearningOwnReadAuthoritySchema,
-  LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -49,7 +49,7 @@ export class LearningOwnIdentityService {
     }
     assertCurrent()
     const original = captureLearningStorageWindow(await request.storage.resolve(), this.deps.clock),
-      context = original.context
+      context = AccountSessionLearningStorageContextSchema.parse(original.context)
     deadline = Math.min(deadline, original.deadline)
     assertCurrent()
     let sessionKind: 'regular' | 'parent' | 'study',
@@ -117,7 +117,7 @@ export class LearningOwnIdentityService {
             jwtExpiresAt: actor.sessionExpiresAt,
           })
         : null,
-      context: LearningStorageContextSchema.parse({
+      context: AccountSessionLearningStorageContextSchema.parse({
         ...context,
         executionWindow: {
           checkedAt: new Date(started).toISOString(),

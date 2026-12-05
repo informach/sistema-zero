@@ -39,9 +39,11 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import { publishCreatorJourneyCurriculum } from './creator-journey-curriculum-store'
 import type { Database } from './db'
+import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
 import { type KidsJourneyEventFact, kidsMilestonesFromEvents } from './kids-journey-facts'
 import { materializeLearnerV2 } from './learner-materialization-v2'
@@ -65,7 +67,10 @@ import {
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type PreparationRow = typeof kidsJourneyPreparations.$inferSelect
-const OwnerSchema = z.strictObject({ userId: IdentityUuidSchema, accountId: IdentityUuidSchema })
+const OwnerSchema = z.strictObject({
+  userId: IdentityUuidSchema,
+  accountId: IdentityUuidSchema.nullable(),
+})
 const captureUuid = IdentityUuidSchema
 const AuthCaptureSchema = z
   .strictObject({ upperBound: captureUuid.nullable(), cursor: captureUuid.nullable() })
@@ -240,7 +245,7 @@ async function readOwnedEarned(
     const binding = bindingById.get(owner.userId)
     const earned = earnedById.get(owner.userId)
     if (
-      (binding && binding !== owner.accountId) ||
+      (bindingById.has(owner.userId) && binding !== owner.accountId) ||
       (earned && earned.accountId !== owner.accountId)
     )
       throw new Error('Kids journey profile belongs to another account')
@@ -352,6 +357,7 @@ async function saveEarned(
   await tx
     .insert(kidsJourneyEarned)
     .values({
+      ...(await institutionalProfileOriginOn(tx, owner.userId, owner.accountId)),
       ...owner,
       level: earned.level,
       capabilities: earned.capabilities,
@@ -372,7 +378,7 @@ async function saveEarned(
         policyVersion: sql`greatest(${kidsJourneyEarned.policyVersion}, excluded.policy_version)`,
         updatedAt: sql`greatest(${kidsJourneyEarned.updatedAt}, excluded.updated_at)`,
       },
-      setWhere: eq(kidsJourneyEarned.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(kidsJourneyEarned.accountId, owner.accountId),
     })
   await saveCreatorCourseGrants(
     tx,
@@ -590,6 +596,22 @@ export async function beginLockedKidsJourneyMilestone(
   return () => reconcileProfile(tx, owner, policy)
 }
 
+/** Qualified admission: the caller holds subject/generation locks; never initializes policy. */
+export async function initializeQualifiedKidsProfileOn(
+  tx: Transaction,
+  owner: KidsJourneyOwner,
+  beforeSql: () => Promise<void>,
+) {
+  await beforeSql()
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`},0))`,
+  )
+  await lockPolicy(tx, false, beforeSql)
+  const policy = await readPolicy(tx, false, beforeSql)
+  await reconcileProfile(tx, OwnerSchema.parse(owner), policy, beforeSql)
+  return policy.version
+}
+
 export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
   constructor(
     private readonly db: Database,
@@ -681,7 +703,7 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
     const parsedOwner = OwnerSchema.parse(input.owner)
     const owner = {
       userId: parsedOwner.userId.toLowerCase(),
-      accountId: parsedOwner.accountId.toLowerCase(),
+      accountId: parsedOwner.accountId === null ? null : parsedOwner.accountId.toLowerCase(),
     }
     return this.db.transaction(async (tx) => {
       let deleted = false

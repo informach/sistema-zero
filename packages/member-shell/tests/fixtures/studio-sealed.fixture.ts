@@ -62,6 +62,9 @@ export async function studioSealedFixture(
     parts: parts.map((part) => ({ source: 'upload', hash: part.hash, bytes: part.bytes.length })),
   })
   const objects = new Map<string, Uint8Array>()
+  // This fixture models an account-created profile; institutional scopes have separate cases.
+  if (ticket.scope.accountId === null) throw new Error('Expected account-created fixture.')
+  const accountTicket = { ...ticket, scope: { ...ticket.scope, accountId: ticket.scope.accountId } }
   const staged = studioSealedBlobKey(scope, ticket.nonce, 'upload')
   objects.set(staged, manifest)
   for (const part of parts)
@@ -90,9 +93,13 @@ export async function studioSealedFixture(
       return true
     },
   }
-  const optionsForProof = () => ({ ticket, storage, signal: new AbortController().signal })
+  const optionsForProof = () => ({
+    ticket: accountTicket,
+    storage,
+    signal: new AbortController().signal,
+  })
   return {
-    ticket,
+    ticket: accountTicket,
     project,
     json,
     manifest,

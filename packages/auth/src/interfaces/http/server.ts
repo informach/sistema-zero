@@ -51,6 +51,7 @@ import type { ReadPensaParticipantFactsService } from '../../application/interna
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
+import type { ReadSchoolLearningScopeService } from '../../application/internal/read-school-learning-scope.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
@@ -136,6 +137,7 @@ import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { schoolAccessRoutes } from './routes/school-access.routes'
+import { schoolLearningScopeRoutes } from './routes/school-learning-scope.routes'
 import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
@@ -159,6 +161,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  schoolLearningScope?: ReadSchoolLearningScopeService
   profileAffiliations?: ReadProfileAffiliationsService
   learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
   learnerLegacyAccessOriginV2?: ReadLearnerLegacyAccessOriginV2Service
@@ -635,6 +638,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerStorageRoutes({
         service: deps.learnerStorage,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.schoolLearningScope)
+    app.use(
+      schoolLearningScopeRoutes({
+        service: deps.schoolLearningScope,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

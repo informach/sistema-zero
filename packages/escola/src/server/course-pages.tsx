@@ -117,7 +117,7 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
     )
   const course = courseRead.body
   // Revisão da A4: a aula mora na área do tipo do curso (a Jornada ou a Formação).
-  const owner = courseSectionOf(course)
+  const owner = isStudy(course) ? courseSectionOf(course) : undefined
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaLessonHref(owner, slug, lessonId))
   // A trava sequencial (423 do Members): recado gentil, não erro.

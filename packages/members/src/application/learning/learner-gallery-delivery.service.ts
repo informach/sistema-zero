@@ -1,3 +1,8 @@
+import { canonicalJson } from '@sistemazero/core/creations'
+import {
+  type CanonicalCreationViewer,
+  canonicalCreationViewerForIdentity,
+} from '@sistemazero/core/creations/storage-owner'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
   type GalleryDeliveryInput,
@@ -7,8 +12,8 @@ import {
   type PintaLessonDeliveryInput,
   type PintaLessonDeliveryPlan,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
 import { submissionNote } from '../../domain/learning/submission-document'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { GalleryCopyAttempt } from '../../domain/ports/gallery-copy-repository.port'
@@ -30,17 +35,7 @@ import type { StudioGallerySourceService } from './studio-gallery-source.service
 
 type Request = GalleryDeliveryInput & { messageSpoken?: boolean }
 type AnyInput = Request | PintaLessonDeliveryInput
-const identityKey = (context: LearningStorageContext) =>
-  JSON.stringify(
-    context.kind === 'adult_account'
-      ? { kind: context.kind, accountId: context.accountId }
-      : {
-          identity: context.scope.identity,
-          actor: context.scope.actor,
-          version: context.scope.authorizationVersion,
-          familyId: context.scope.verifiedActor.familyId,
-        },
-  )
+const identityKey = learningStoragePrincipalKey
 
 /** Reutiliza o protocolo de arquivos; todas as portas de autoridade, persistência e origem são nativas. */
 export class LearnerGalleryDeliveryService {
@@ -69,6 +64,19 @@ export class LearnerGalleryDeliveryService {
     let scope = await authorize()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não entrega trabalho de aluno.')
+    const storage = scope.context,
+      creationViewer =
+        storage.kind === 'adult_account'
+          ? canonicalCreationViewerForIdentity({
+              kind: 'adult_account',
+              accountId: storage.accountId,
+            })
+          : canonicalCreationViewerForIdentity(
+              storage.scope.identity,
+              'generationCreatedAt' in storage.scope
+                ? storage.scope.generationCreatedAt
+                : storage.scope.authCreatedAtUTC6,
+            )
     const originalKey = identityKey(scope.context),
       courseId = scope.course.id,
       owner =
@@ -78,12 +86,14 @@ export class LearnerGalleryDeliveryService {
               accountId: scope.context.accountId,
               subjectKind: 'adult_account' as const,
               privileged: false,
+              creationViewer,
             }
           : {
               userId: scope.context.scope.identity.profileId,
               accountId: scope.context.scope.identity.creatorAccountSnapshotId,
               subjectKind: 'learner_profile' as const,
               privileged: false,
+              creationViewer,
             },
       currentKind = pinta
         ? 'pinta'
@@ -142,13 +152,13 @@ export class LearnerGalleryDeliveryService {
     if (previous) return { completed: previous, gallery: null, pinta: null, owner }
     const kind = currentKind
     if (kind !== 'studio' && kind !== 'pinta') throw new LearningConflictError()
-    const checkOwner = (userId: string, accountId?: string) => {
+    const checkOwner = (userId: string, accountId?: string | null) => {
       if (userId !== owner.userId || (accountId !== undefined && accountId !== owner.accountId))
         throw new LearningConflictError()
     }
     const access = {
         requireById: async (
-          accountId: string,
+          accountId: string | null,
           selectedCourseId: string,
           _preview?: boolean,
           userId?: string,
@@ -167,7 +177,7 @@ export class LearnerGalleryDeliveryService {
       },
       sections = {
         assertBlock: async (
-          selected: { userId: string; accountId: string },
+          selected: { userId: string; accountId: string | null },
           _lesson: unknown,
           selectedBlock: string,
         ) => {
@@ -253,10 +263,12 @@ export class LearnerGalleryDeliveryService {
       },
       heads = {
         galleryItem: async (
-          selected: { userId: string; accountId: string; audience: string },
+          selected: CanonicalCreationViewer,
           item: { itemId: string; revision: number },
         ) => {
           checkOwner(selected.userId, selected.accountId)
+          if (canonicalJson(selected) !== canonicalJson(creationViewer))
+            throw new LearningConflictError()
           if (selected.audience !== (scope.context.kind === 'learner_profile' ? 'kids' : 'adult'))
             throw new LearningConflictError()
           return this.deps.creations.pintaHead(scope.context, item)

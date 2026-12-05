@@ -104,7 +104,7 @@ export interface AwardXpEventInput extends Omit<XpEventInput, 'sourceType'> {
 export interface GamificationProfileRecord {
   userId: string
   /** CONTA dona do perfil (elo da coorte do ranking) — usada p/ ranquear o perfil público. */
-  accountId: string
+  accountId: string | null
   xp: number
   streakCurrent: number
   streakBest: number
@@ -161,7 +161,7 @@ export interface AwardInput {
    * CONTA do responsável (sessão de perfil estilo Netflix). Em sessão normal = o
    * próprio `userId`. Snapshot no perfil — usado SÓ pela coorte do ranking.
    */
-  accountId: string
+  accountId: string | null
   /**
    * Vitrine da ação (audiência do CURSO que gerou o award) — TODA a
    * gamificação é segregada por audiência: perfil/streak/badges/contagens.
@@ -205,7 +205,7 @@ export interface GamificationRanking {
 /** Linha interna do ranking geral — ids ficam restritos ao Members/Admin. */
 export interface GamificationRankingEntry {
   userId: string
-  accountId: string
+  accountId: string | null
   /** Competition ranking: empates dividem a posição. */
   position: number
   xp: number
@@ -454,7 +454,7 @@ export interface GamificationRepository {
   /** Define (ou limpa, com `from=to=null`) a janela de férias do perfil. */
   setVacation(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     from: string | null,
     to: string | null,

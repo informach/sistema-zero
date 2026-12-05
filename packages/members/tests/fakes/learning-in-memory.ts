@@ -293,7 +293,7 @@ export class InMemoryLearningRepository implements LearningRepository {
       ...new Set(
         this.weeklyTopicRows
           .filter((r) => r.audience === audience && r.updatedAt >= since && r.updatedAt <= until)
-          .map((r) => r.accountId),
+          .flatMap((r) => (r.accountId === null ? [] : [r.accountId])),
       ),
     ]
   }

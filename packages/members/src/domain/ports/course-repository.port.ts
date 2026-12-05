@@ -109,7 +109,7 @@ export interface CourseRepository {
     chain: string,
     kind: 'studio' | 'pinta',
     /** Studio continuity uses this learner's already-bound chain before current authoring. */
-    owner?: { userId: string; accountId: string },
+    owner?: { userId: string; accountId: string | null },
   ): Promise<{ blockId: string; lessonId: string } | null>
   /**
    * O desenho (ou modelo 3D) de cada vaga de arte: o bloco de Pinta ou de Molda, em aula

@@ -464,7 +464,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     lessonId: string,
     chain: string,
     kind: 'studio' | 'pinta',
-    owner?: { userId: string; accountId: string },
+    owner?: { userId: string; accountId: string | null },
   ): Promise<{ blockId: string; lessonId: string } | null> {
     // Posição da aula atual no curso: (module.sortOrder, lesson.sortOrder).
     const [cur] = await this.db

@@ -2,6 +2,7 @@ import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
 import {
   check,
+  foreignKey,
   pgSchema,
   primaryKey,
   text,
@@ -10,6 +11,8 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+import { canonicalLearnerProfiles } from './schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')
 
@@ -19,7 +22,9 @@ export const creationSubjectGenerations = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
+    institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -31,6 +36,33 @@ export const creationSubjectGenerations = members.table(
   },
   (t) => [
     primaryKey({ name: 'creation_subject_generations_pk', columns: [t.subjectKind, t.subjectId] }),
+    unique('creation_subject_generations_storage_origin_uq').on(
+      t.subjectKind,
+      t.subjectId,
+      t.storageOriginKey,
+    ),
+    unique('creation_subject_generations_storage_generation_uq').on(
+      t.subjectKind,
+      t.subjectId,
+      t.storageOriginKey,
+      t.authCreatedAt,
+    ),
+    foreignKey({
+      name: 'creation_subject_generations_institution_origin_fk',
+      columns: [t.subjectId, t.institutionOriginSha256, t.authCreatedAt],
+      foreignColumns: [
+        canonicalLearnerProfiles.profileId,
+        canonicalLearnerProfiles.institutionOriginSha256,
+        canonicalLearnerProfiles.originAuthCreatedAt,
+      ],
+    }),
+    check(
+      'creation_subject_generations_origin_ck',
+      sql`(
+      (${t.creatorAccountSnapshotId} is not null and ${t.institutionOriginSha256} is null)
+      or (${t.subjectKind}='learner_profile' and ${t.creatorAccountSnapshotId} is null and ${t.institutionOriginSha256} ~ '^[0-9a-f]{64}$')
+    ) is true`,
+    ),
     unique('creation_subject_generations_origin_uq').on(
       t.subjectKind,
       t.subjectId,
@@ -48,10 +80,13 @@ export const creationSubjectGenerations = members.table(
     ),
     check(
       'creation_subject_generations_hash_check',
-      sql`(${t.generationHash}=encode(sha256(convert_to(jsonb_build_array(
+      sql`(${t.generationHash}=encode(sha256(convert_to(case when ${t.creatorAccountSnapshotId} is null then jsonb_build_array(
+      'creation-subject-generation-institution-v1',${t.subjectKind},${t.subjectId},${t.institutionOriginSha256},
+      to_char(${t.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
+      ) else jsonb_build_array(
       'creation-subject-generation-v1',${t.subjectKind},${t.subjectId},${t.creatorAccountSnapshotId},
       to_char(${t.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
-    )::text,'UTF8')),'hex') and ${t.sourceFrameSha256} ~ '^[0-9a-f]{64}$') is true`,
+    ) end::text,'UTF8')),'hex') and ${t.sourceFrameSha256} ~ '^[0-9a-f]{64}$') is true`,
     ),
   ],
 )

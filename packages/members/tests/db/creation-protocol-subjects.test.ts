@@ -52,12 +52,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       subjectKind: 'learner_profile' | 'adult_account',
       tool: 'pinta' | 'studio',
       itemId: string,
-    ): typeof learningCreations.$inferInsert => ({
+    ) => ({
       id: randomUUID(),
       userId: subjectId,
       accountId: creatorId,
       subjectKind,
-      audience: subjectKind === 'learner_profile' ? 'kids' : 'adult',
+      audience: subjectKind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
       tool,
       itemId,
       name: 'Obra de prova SQL',
@@ -160,7 +160,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             subjectKind,
             userId: shared,
             accountId: shared,
-            audience: subjectKind === 'learner_profile' ? 'kids' : 'adult',
+            audience: subjectKind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
             tool: 'pinta',
             requiredVersion: 1,
             paletteGeneration: generation,
@@ -173,7 +173,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             subjectKind,
             userId: shared,
             accountId: shared,
-            audience: subjectKind === 'learner_profile' ? 'kids' : 'adult',
+            audience: subjectKind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
             itemId: studioItem,
             generation,
           })

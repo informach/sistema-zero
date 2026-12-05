@@ -11,6 +11,7 @@ import type {
   RecordLearningMaterialDownload,
   SaveLearningActivityProgress,
 } from '../../../domain/ports/learning-activity-repository.port'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import {
   learningAttempts,
@@ -24,14 +25,14 @@ import { assertLearningBlockRevision } from './section-progress-store'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Coordinates = {
   userId: string
-  accountId: string
+  accountId: string | null
   subjectKind: 'learner_profile' | 'adult_account'
 }
 const owned = (owner: Coordinates) =>
   and(
     eq(lessonBlockProgress.subjectKind, owner.subjectKind),
     eq(lessonBlockProgress.userId, owner.userId),
-    eq(lessonBlockProgress.accountId, owner.accountId),
+    creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
   )
 function progressView(row: typeof lessonBlockProgress.$inferSelect): LearningBlockProgress {
   return {
@@ -70,7 +71,7 @@ export async function readLearningProgress(
         and(
           eq(lessonNavigation.subjectKind, owner.subjectKind),
           eq(lessonNavigation.userId, owner.userId),
-          eq(lessonNavigation.accountId, owner.accountId),
+          creatorAccountMatches(lessonNavigation.accountId, owner.accountId),
           eq(lessonNavigation.lessonId, lessonId),
         ),
       )
@@ -120,7 +121,7 @@ export async function writeLearningNavigation(
           : sectionId,
         updatedAt: at,
       },
-      setWhere: eq(lessonNavigation.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(lessonNavigation.accountId, owner.accountId),
     })
 }
 export async function writeLearningProgress(
@@ -173,7 +174,7 @@ export async function writeLearningProgress(
         result: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.result} else null end`,
         attemptsCount: sql`case when ${lessonBlockProgress.revision} = ${p.revision} then ${lessonBlockProgress.attemptsCount} else 0 end`,
       },
-      setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
     })
     .returning()
   if (!row) throw new LessonNotFoundError()
@@ -222,7 +223,7 @@ export async function writeLearningMaterialDownload(
         updatedAt: input.at,
         result: current?.revision === input.revision ? current?.result : null,
       },
-      setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
     })
     .returning()
   if (!row) throw new LessonNotFoundError()
@@ -250,7 +251,7 @@ export async function writeLearningAttempt(
           eq(learningAttempts.lessonId, lessonId),
           eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
-          eq(learningAttempts.accountId, owner.accountId),
+          creatorAccountMatches(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.blockId, attempt.blockId),
         ),
       )
@@ -302,7 +303,7 @@ export async function writeLearningAttempt(
         result: sql`case when ${lessonBlockProgress.revision} = ${attempt.revision} and ${lessonBlockProgress.result}->>'passed' = 'true' then ${lessonBlockProgress.result} else ${JSON.stringify(attempt.result)}::jsonb end`,
         updatedAt: new Date(attempt.createdAt),
       },
-      setWhere: eq(lessonBlockProgress.accountId, owner.accountId),
+      setWhere: creatorAccountMatches(lessonBlockProgress.accountId, owner.accountId),
     })
     .returning()
   if (!row) throw new LessonNotFoundError()
@@ -321,7 +322,7 @@ export async function readLearningAttempts(
         and(
           eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
-          eq(learningAttempts.accountId, owner.accountId),
+          creatorAccountMatches(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.lessonId, lessonId),
         ),
       )
@@ -343,7 +344,7 @@ export async function readLearningAttempt(
         eq(learningAttempts.id, id),
         eq(learningAttempts.subjectKind, owner.subjectKind),
         eq(learningAttempts.userId, owner.userId),
-        eq(learningAttempts.accountId, owner.accountId),
+        creatorAccountMatches(learningAttempts.accountId, owner.accountId),
         eq(learningAttempts.lessonId, lessonId),
       ),
     )

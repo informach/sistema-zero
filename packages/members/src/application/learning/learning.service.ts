@@ -45,8 +45,9 @@ export interface LearningActor extends LearningOwner {
  * que as rotas tiram de `resolveLearnerSubjectKind`); o curso canônico serve adulto e criança.
  * Sem ele (chamada direta, sem sessão), vale a regra antiga do curso.
  */
-export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'> &
-  Partial<Pick<LearningActor, 'subjectKind'>> & {
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'privileged'> & {
+  accountId: string
+} & Partial<Pick<LearningActor, 'subjectKind'>> & {
     /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
     session?: CourseSession
   }
@@ -222,7 +223,6 @@ export class LearningService {
       helpContext: origin.helpContext,
       userId: actor.userId,
       accountId: actor.accountId,
-      privileged: actor.privileged,
       // Jornada única (J4c): no canônico da Jornada (Kids com criança), quem pede ajuda por aqui é
       // o adulto; o curso para pais segue no público Kids, como antes.
       audience: origin.sharedJourney ? 'adult' : origin.audience,

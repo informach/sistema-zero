@@ -1,19 +1,19 @@
 import {
+  type AccountSessionLearningStorageContext,
   canonicalLearningEventDeliveryLifecycle,
   type LearningEventDeliveryLifecycle,
   LearningEventDeliveryLifecycleSchema,
-  type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { LearningEventDeliveryLifecycleSource } from '../../src/domain/ports/learning-event-delivery-lifecycle.port'
 
 /** Dublê de protocolo: só conhece sujeitos observados no contexto explícito da fixture. */
 export class LearningEventLifecycleFixture implements LearningEventDeliveryLifecycleSource {
-  readonly contexts = new Map<string, LearningStorageContext>()
+  readonly contexts = new Map<string, AccountSessionLearningStorageContext>()
   readonly createdAt = '2020-01-01T00:00:00.123456Z'
   constructor(private readonly clock: () => Date) {}
 
-  observe(context: LearningStorageContext) {
+  observe(context: AccountSessionLearningStorageContext) {
     this.contexts.set(
       context.kind === 'adult_account'
         ? `${context.kind}:${context.accountId}`

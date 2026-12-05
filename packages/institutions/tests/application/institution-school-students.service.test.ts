@@ -364,6 +364,7 @@ describe('a planilha da secretaria (G8)', () => {
     for (const aluno of antes) await students.end(A, aluno.enrollment?.id ?? '', gestao)
     const theo = antes.find((s) => s.fullName === 'Theo Almeida Costa')
     const ana = antes.find((s) => s.fullName === 'Ana Lima')
+    if (!theo || !ana) throw new Error('A importação inicial precisa criar os dois alunos.')
     // Dois números diferentes para o Theo (cadastrado sem número): os dois achariam o mesmo cadastro
     // pelo nome. A Ana pelo número (com outro nome) e pelo nome (sem número): o mesmo cadastro.
     const { batch } = await students.preview(
@@ -380,10 +381,10 @@ describe('a planilha da secretaria (G8)', () => {
       gestao,
     )
     expect(batch.rows.map((r) => [r.line, r.outcome, r.registrationId])).toEqual([
-      [2, 'ok', theo?.registrationId],
-      [3, 'duplicada', theo?.registrationId],
-      [4, 'ok', ana?.registrationId],
-      [5, 'duplicada', ana?.registrationId],
+      [2, 'ok', theo.registrationId],
+      [3, 'duplicada', theo.registrationId],
+      [4, 'ok', ana.registrationId],
+      [5, 'duplicada', ana.registrationId],
     ])
     expect(batch.rows[1]?.message).toBe(
       'É o mesmo aluno da linha 2, que já está cadastrado na escola. Confira o nome, o nascimento e a matrícula das duas linhas.',
@@ -395,7 +396,7 @@ describe('a planilha da secretaria (G8)', () => {
     expect(salvo.summary).toMatchObject({ ok: 2, duplicada: 2 })
     expect(
       world.state.enrollments.filter((e) => e.status === 'solicitada').map((e) => e.registrationId),
-    ).toEqual([theo?.registrationId, ana?.registrationId])
+    ).toEqual([theo.registrationId, ana.registrationId])
     expect(world.state.registrations.map((r) => r.stableKey)).toEqual(['ra:101', 'ra:5'])
   })
 

@@ -67,6 +67,7 @@ type Projection = CommonProjection &
           state: 'known'
           accountId: string | null
           familyId: string | null
+          allocationRequired?: true
         }>
         authorizationVersion: number
         currentUserVersion: null
@@ -264,6 +265,9 @@ export function beginCurrentLearningActor(
           return fail(true)
         if (
           profile.creatorAccountSnapshotId !== study.identity.creatorAccountSnapshotId ||
+          (study.identity.creatorAccountSnapshotId === null &&
+            (canonicalJson(profile.provenance) !== canonicalJson(study.identity.provenance) ||
+              study.authCreatedAtUTC6 !== profile.createdAt)) ||
           (profile.custody?.kind === 'family_account' ? profile.custody.familyId : null) !==
             familyId
         )
@@ -273,6 +277,12 @@ export function beginCurrentLearningActor(
         // As fontes paralelas precisam atestar o mesmo registro e sua modalidade de custódia.
         if (origin.financialOrigin.kind === 'legacy_private') {
           if (profile.registrationKind !== 'legacy_private' || profile.custody !== null)
+            return fail()
+        } else if (origin.financialOrigin.kind === 'profile_allocation') {
+          if (
+            origin.financialOrigin.familyId !== familyId ||
+            (profile.registrationKind === 'custody' && profile.custody?.kind !== 'family_account')
+          )
             return fail()
         } else if (
           profile.registrationKind !== 'custody' ||
@@ -290,6 +300,9 @@ export function beginCurrentLearningActor(
             state: 'known',
             accountId: origin.financialOrigin.accountId,
             familyId: origin.family?.familyId ?? null,
+            ...(origin.financialOrigin.kind === 'profile_allocation'
+              ? { allocationRequired: true as const }
+              : {}),
           },
           authorizationVersion: study.authorizationVersion,
           currentUserVersion: null,

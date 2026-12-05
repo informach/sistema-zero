@@ -1,5 +1,6 @@
 import { eq, sql } from 'drizzle-orm'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
+import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { LessonCreationStoreOrigin } from '../../../domain/creations/lesson-creation-protocol'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { readCreationSourceState } from './creation-source-control'
@@ -16,6 +17,7 @@ export async function assertLessonCreationSource(
   tx: Tx,
   beforeSql: () => Promise<void>,
   write = false,
+  context?: LearningCreationContext,
 ) {
   // History contexts receive a transaction argument; a storage budget receives an optional deadline.
   const state = await readCreationSourceState(
@@ -23,7 +25,15 @@ export async function assertLessonCreationSource(
     { beforeSql: () => beforeSql() },
     write ? 'share' : 'snapshot',
   )
-  if (state.mode !== 'canonical') throw new CreationHistoryUnavailableError()
+  if (state.mode === 'canonical') return
+  // New institutional profiles have no V1 owner or source to migrate. Their sole store is
+  // canonical, anchored before facts are accepted. Global freeze still closes their writers.
+  if (state.mode === 'legacy' && context instanceof LearningCreationContext) {
+    context.assertCurrent()
+    const identity = context.identity
+    if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null) return
+  }
+  throw new CreationHistoryUnavailableError()
 }
 /** After owner/profile/quota/generation; same publication lock order as the existing curriculum. */
 export async function assertLessonCreationSqlContext(
@@ -36,7 +46,12 @@ export async function assertLessonCreationSqlContext(
   await tx.execute(
     sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
   )
-  await assertLessonCreationSource(tx, beforeSql, true)
+  await assertLessonCreationSource(
+    tx,
+    beforeSql,
+    true,
+    origin.context.creationContext(origin.context.selection.operation),
+  )
   const curriculum = origin.context.curriculum
   if (curriculum) {
     const course = await lockLessonCourse(tx, curriculum.lessonId, beforeSql)

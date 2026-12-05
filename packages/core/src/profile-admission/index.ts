@@ -1,4 +1,8 @@
 import { z } from 'zod'
+
+export * from './allocations'
+export * from './commercial-origin'
+
 import { GrantSourceSchema, ResourceRefSchema } from '../access-rights'
 import { InitialProfileAgeDeclarationSchema } from '../assurance'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
@@ -215,6 +219,11 @@ export const FamilyProfileSourceViewSchema = z
     allocated: z.number().int().min(0).max(100_000),
     endsAt: InstantSchema.nullable(),
     resources: z.array(ResourceRefSchema).max(50).readonly(),
+    /** Presentation only; the license is still exclusively the resource reference. */
+    courseTitles: z
+      .array(z.strictObject({ courseId: IdentityUuidSchema, title: z.string().min(1).max(1000) }))
+      .max(50)
+      .optional(),
   })
   .readonly()
 export type FamilyProfileSourceView = z.infer<typeof FamilyProfileSourceViewSchema>

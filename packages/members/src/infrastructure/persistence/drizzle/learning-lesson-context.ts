@@ -55,6 +55,7 @@ export async function lockLessonCourse(
       id: courses.id,
       audience: courses.audience,
       learner: courses.learner,
+      origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
     })

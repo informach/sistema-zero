@@ -9,7 +9,7 @@ import {
   lessonStudioProjectExampleIssues,
   validateLessonSections,
 } from '@sistemazero/core/learning'
-import { and, eq, gte, lte } from 'drizzle-orm'
+import { and, eq, gte, lte, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { RecordLearningMaterialDownload } from '../../../domain/ports/learning-activity-repository.port'
@@ -175,7 +175,7 @@ export class DrizzleLearningRepository implements LearningRepository {
           eq(learningAttempts.id, id),
           eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
-          eq(learningAttempts.accountId, owner.accountId),
+          sql`${learningAttempts.accountId} is not distinct from ${owner.accountId}::uuid`,
         ),
       )
     return row ? attemptView(row) : null
@@ -201,7 +201,8 @@ export class DrizzleLearningRepository implements LearningRepository {
           lte(lessonBlockProgress.updatedAt, until),
         ),
       )
-    return rows.map((row) => row.accountId)
+    // This feed addresses real adult accounts; school-only subjects have no account inbox.
+    return rows.flatMap((row) => (row.accountId === null ? [] : [row.accountId]))
   }
   skillFacts(
     accountId: string,

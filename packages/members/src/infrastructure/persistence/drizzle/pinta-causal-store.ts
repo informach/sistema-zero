@@ -24,6 +24,7 @@ import {
   creationStoreSubject,
   LEGACY_CREATION_STORE,
 } from './creation-sql-store'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
@@ -46,7 +47,7 @@ export function wherePersonal(
   return and(
     creationStoreSubject(selection, 'creations'),
     eq(c.userId, a.userId),
-    eq(c.accountId, a.accountId),
+    creatorAccountMatches(c.accountId, a.accountId),
     eq(c.audience, a.audience),
     eq(c.tool, 'pinta'),
     ne(c.itemId, PALETTE_LIBRARY_ITEM_ID),
@@ -61,7 +62,7 @@ export function whereUnit(
   return and(
     creationStoreSubject(selection, 'units'),
     eq(units.userId, a.userId),
-    eq(units.accountId, a.accountId),
+    creatorAccountMatches(units.accountId, a.accountId),
     eq(units.audience, a.audience),
     eq(units.opId, opId),
   )

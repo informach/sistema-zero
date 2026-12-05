@@ -53,7 +53,13 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
           let financialOrigin:
             | Extract<LearnerLegacyAccessOriginV2Scope, { state: 'resolved' }>['financialOrigin']
             | null = null
-          if (facts?.family)
+          if (facts?.requiresProfileAllocation)
+            financialOrigin = {
+              kind: 'profile_allocation',
+              accountId: null,
+              familyId: facts.family?.familyId ?? null,
+            }
+          else if (facts?.family)
             financialOrigin = {
               kind: 'family_legacy',
               accountId: facts.family.legacyAccountId,

@@ -1,10 +1,13 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { canonicalJson } from '../src/creations/content-fingerprint'
 import {
   canonicalHubModerationDeliverySource,
   HubModerationDeliveryPurposeSchema,
   HubModerationDeliveryRequestSchema,
   HubSubjectSnapshotSchema,
+  hubSubjectSnapshotForIdentity,
+  hubSubjectStorageIdentity,
 } from '../src/hub-moderation-delivery'
 
 function fixture() {
@@ -97,4 +100,55 @@ test('janela de consulta não altera intenção aceita nem confunde uma geraçã
       acceptedAt: '2027-01-01T00:00:02.000001Z',
     }).success,
   ).toBe(false)
+})
+
+test('snapshot do Hub conserva bytes antigos e exige a origem institucional inteira no ramo sem conta', () => {
+  const birth = '2026-11-01T12:00:00.123456Z',
+    profileId = randomUUID(),
+    accountId = randomUUID()
+  const old = {
+    subjectKind: 'learner_profile',
+    subjectId: profileId,
+    creatorAccountSnapshotId: accountId,
+    subjectCreatedAt: birth,
+  }
+  expect(
+    canonicalJson(
+      hubSubjectSnapshotForIdentity(
+        { kind: 'learner_profile', profileId, creatorAccountSnapshotId: accountId },
+        birth,
+      ),
+    ),
+  ).toBe(canonicalJson(old))
+  const identity = {
+    kind: 'learner_profile' as const,
+    profileId,
+    creatorAccountSnapshotId: null,
+    provenance: {
+      kind: 'institution' as const,
+      institutionId: randomUUID(),
+      registrationId: randomUUID(),
+    },
+  }
+  const subject = hubSubjectSnapshotForIdentity(identity, birth)
+  expect(canonicalJson(hubSubjectStorageIdentity(subject))).toBe(canonicalJson(identity))
+  const { provenance: _provenance, ...incomplete } = { ...subject, provenance: identity.provenance }
+  expect(HubSubjectSnapshotSchema.safeParse(incomplete).success).toBe(false)
+  expect(HubSubjectSnapshotSchema.safeParse({ ...subject, subjectCreatedAt: null }).success).toBe(
+    false,
+  )
+  expect(
+    HubSubjectSnapshotSchema.safeParse({ ...subject, creatorAccountSnapshotId: accountId }).success,
+  ).toBe(false)
+  expect(
+    HubSubjectSnapshotSchema.safeParse({ ...subject, subjectKind: 'adult_account' }).success,
+  ).toBe(false)
+  expect(
+    canonicalJson(
+      hubSubjectSnapshotForIdentity(
+        { ...identity, provenance: { ...identity.provenance, registrationId: randomUUID() } },
+        birth,
+      ),
+    ),
+  ).not.toBe(canonicalJson(subject))
 })

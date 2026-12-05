@@ -2,6 +2,7 @@ import type { LearnerStorageScopeRequest } from '@sistemazero/core/learning-iden
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
 import { readLearnerCreationIntent, readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
+import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -33,12 +34,17 @@ export async function readLearnerLegacyOriginContext(
   const family = await readLearnerFamilyOrigin(tx, scope.profile.familyId, beforeRead)
   if (scope.profile.familyId && (!family || !['active', 'recovery_pending'].includes(family.state)))
     throw new StudyAuthorityUnavailableError()
+  await beforeRead(scope.validUntil)
+  const provenance = await readLearnerStorageProvenance(
+    tx,
+    scope.profile.id,
+    intent?.creator ?? scope.profile.accountUserId,
+    () => beforeRead(scope.validUntil),
+  )
   return {
-    identity: {
-      kind: 'learner_profile' as const,
-      profileId: scope.profile.id,
-      creatorAccountSnapshotId: intent?.creator ?? scope.profile.accountUserId,
-    },
+    requiresProfileAllocation: provenance.identity.creatorAccountSnapshotId === null,
+    identity: provenance.identity,
+    authCreatedAtUTC6: provenance.authCreatedAtUTC6,
     authorizationVersion: scope.authorizationVersion,
     validUntil: scope.validUntil,
     family: family ? { familyId: family.familyId, legacyAccountId: family.legacyAccountId } : null,

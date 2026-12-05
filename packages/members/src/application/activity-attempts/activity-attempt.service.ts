@@ -122,7 +122,7 @@ export type ActivityLearnerInput = Readonly<{
 }>
 export type ActivityLearner = Readonly<{
   profileId: string
-  accountId: string
+  accountId: string | null
   familyId: string | null
   actor: Actor
 }>

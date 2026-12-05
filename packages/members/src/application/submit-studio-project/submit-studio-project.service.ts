@@ -62,7 +62,7 @@ export interface SubmitStudioProjectOptions {
   messageSpoken?: boolean
   privileged?: boolean
   /** Conta responsável (sessão de perfil); ausente = a própria conta é o `userId`. */
-  accountId?: string
+  accountId?: string | null
   /** Nome de EXIBIÇÃO do aluno (header confiável do gateway) p/ o turno na conversa. */
   authorName?: string | null
   /** Bloco que esta entrega atende. Default `studio` — zero regressão no caminho existente. */
@@ -128,6 +128,8 @@ export class SubmitStudioProjectService {
     rawProject: unknown,
     options: SubmitStudioProjectOptions = {},
   ): Promise<StudioSubmissionResultView> {
+    if (options.accountId === null)
+      throw new ValidationError('Abra esta entrega pelo contexto atual da aula.')
     // The lifetime starts before any authorization/read. A withdrawn request
     // cannot wait indefinitely on a non-cooperative port or dispatch the next phase.
     const signal = AbortSignal.any([

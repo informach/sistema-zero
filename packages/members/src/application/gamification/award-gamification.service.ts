@@ -145,7 +145,7 @@ export class AwardGamificationService {
    */
   async awardSectionObjectives(input: {
     userId: string
-    accountId: string
+    accountId: string | null
     lessonId: string
     sectionId: string
     /** Bloco Estúdio da parte; sem ele, os obrigatórios não pagam `studio_passed`. */
@@ -521,7 +521,7 @@ export class AwardGamificationService {
    */
   private async award(
     userId: string,
-    accountId: string,
+    accountId: string | null,
     audience: CourseAudience,
     events: AwardXpEventInput[],
     privileged: boolean,

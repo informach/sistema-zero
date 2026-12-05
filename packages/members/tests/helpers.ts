@@ -420,7 +420,7 @@ export function buildApp(
     adultJourney,
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
-  const accessCheck = new AccessCheckService(entitlements, clock)
+  const accessCheck = new AccessCheckService(entitlements, clock, parentControls)
   const grant = new GrantEntitlementService({
     catalog,
     entitlements,
@@ -1018,7 +1018,7 @@ export function buildApp(
     courses,
     progress,
     studioSubmissions,
-    new AccessCheckService(entitlements, clock),
+    new AccessCheckService(entitlements, clock, parentControls),
     learningRepository,
     clock,
     kidsJourneyProfiles,
@@ -1133,7 +1133,7 @@ export function buildApp(
         kidsJourneyQuery,
         adultJourney,
       ),
-      accessCheck: new AccessCheckService(entitlements, clock),
+      accessCheck: new AccessCheckService(entitlements, clock, parentControls),
       ...courseHttpServices,
       courseExecution: courseHttpExecution,
 
@@ -1359,7 +1359,7 @@ export function buildApp(
         list: new ListCreationsService(adultCreations),
         reserveUpload: new ReserveCreationUploadService(
           adultCreations,
-          new AccessCheckService(entitlements, clock),
+          new AccessCheckService(entitlements, clock, parentControls),
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression, () =>
             clock().getTime(),
@@ -1373,7 +1373,7 @@ export function buildApp(
       list: new ListCreationsService(creations),
       reserveUpload: new ReserveCreationUploadService(
         creations,
-        new AccessCheckService(entitlements, clock),
+        new AccessCheckService(entitlements, clock, parentControls),
         clock,
         lessonDraftAccess,
       ),

@@ -12,6 +12,29 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  */
 export function accessRightsGatewayRoutes(transforms: Route['transforms']): Route[] {
   return [
+    ...(['GET', 'POST'] as const).map<Route>((method) => ({
+      id: `members-parents-family-profile-allocations-${method.toLowerCase()}`,
+      methods: [method],
+      pathPattern: '/members/parents/families/:familyId/profile-allocations',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+      ...(method === 'POST' ? { maxBodyBytes: 8192, audit: {} } : {}),
+    })),
+    {
+      id: 'members-parents-family-profile-allocation-release',
+      methods: ['POST'],
+      pathPattern: '/members/parents/families/:familyId/profile-allocations/release',
+      maxBodyBytes: 8192,
+      audit: {},
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 60, windowMs: 60000, by: 'principal' },
+    },
     ...[
       ['profile', 'GET', 'profiles/:profileId', 120],
       ['coverage', 'POST', 'coverage', 60],

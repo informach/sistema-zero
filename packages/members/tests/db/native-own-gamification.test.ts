@@ -2,6 +2,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { CurrentLearningActorUnavailableError } from '@sistemazero/core/learning-identity/current-actor'
 import { and, eq, sql } from 'drizzle-orm'
 import type { AuthorizedLearningCourse } from '../../src/application/learning/learning-course-authorization'
@@ -210,12 +211,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         createdAt: clock(),
       })
       const authorized = (context: ReturnType<typeof s.context>): AuthorizedLearningCourse => {
-        const window = context.storage.executionWindow
+        const storage = AccountSessionLearningStorageContextSchema.parse(context.storage)
+        const window = storage.executionWindow
         if (!window) throw new Error('Janela da fixture ausente.')
         // Dublê explícito do port de autorização de curso; licença/consumo/recompensa abaixo são SQL reais.
         return {
           mode: 'study',
-          context: context.storage,
+          context: storage,
           course,
           access: { accessType: 'course', expiresAt: null },
           period: null,

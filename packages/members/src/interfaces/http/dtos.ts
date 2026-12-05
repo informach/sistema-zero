@@ -648,12 +648,16 @@ export const SubscriptionWebhookBody = t.Object({
  * "qualificado" p/ o NÍVEL DO ALUNO. `accountId` vem do hub (a conta dona do perfil,
  * usada só se o perfil de gamificação ainda não existir — o marco é amount 0).
  */
-export const ShowcaseWebhookBody = t.Object({
-  userId: UUID,
-  accountId: UUID,
-  courseId: UUID,
-  audience: AUDIENCE,
-})
+export const ShowcaseWebhookBody = t.Union([
+  t.Object({ userId: UUID, accountId: UUID, courseId: UUID, audience: AUDIENCE }),
+  t.Object({
+    userId: UUID,
+    accountId: t.Union([UUID, t.Null()]),
+    courseId: UUID,
+    audience: AUDIENCE,
+    publication: t.Unknown(),
+  }),
+])
 
 /**
  * Corpo de `POST /members/webhooks/challenge` — o HUB avisa que o aluno publicou no

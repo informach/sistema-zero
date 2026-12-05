@@ -4,6 +4,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
   galleryCopyAttempts,
@@ -45,9 +46,17 @@ export async function readLearningLessonSubjects(
         inArray(learningLessonSubjects.lessonId, lessonIds),
       ),
     )
+  const explicitlyBound = new Set(
+    rows.filter((row) => row.subjectKind === identity.kind).map((row) => row.lessonId),
+  )
   for (const row of rows) {
-    if (row.subjectKind !== identity.kind || row.creatorAccountSnapshotId !== owner.accountId)
-      throw new LearningConflictError()
+    if (row.subjectKind !== identity.kind) {
+      // Another namespace is never proof of an empty new learner, especially after catalogue edits.
+      // Both namespaces may coexist only with their own explicit bindings.
+      if (!explicitlyBound.has(row.lessonId)) throw new LearningConflictError()
+      continue
+    }
+    if (row.creatorAccountSnapshotId !== owner.accountId) throw new LearningConflictError()
     bindings.set(row.lessonId, row)
   }
   const missing = lessonIds.filter((id) => !bindings.has(id))
@@ -111,6 +120,7 @@ export async function bindLearningLessonSubject(
     lessonId,
     subjectKind: identity.kind,
     creatorAccountSnapshotId: owner.accountId,
+    ...(await institutionalSubjectOriginOn(tx, identity)),
     createdAt: at,
   })
 }

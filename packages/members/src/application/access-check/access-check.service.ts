@@ -6,6 +6,7 @@ import {
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import type { ProfileScopedAccessService } from './profile-scoped-access.service'
 
 /** Quem lê as chaves dos pais da criança (lote 17: a chave `clube`). */
 export type AccessCheckParentControls = Pick<ParentControlsService, 'forChild'>
@@ -52,6 +53,7 @@ export class AccessCheckService {
      * Estúdio livre), que nunca passa `profileId`; a rota S2S recebe sempre.
      */
     private readonly parentControls?: AccessCheckParentControls,
+    private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
   ) {}
 
   async commerceAccess(userId: string) {
@@ -98,6 +100,14 @@ export class AccessCheckService {
   /** Same V1 decision, with the next real entitlement boundary for a short private lease. */
   async executeQualified(userId: string, courseRefs: string[], profileId?: string) {
     const clube = profileId === undefined ? undefined : await this.clubeOf(profileId)
+    if (profileId && this.profiles) {
+      const scoped = await this.profiles.read(profileId, courseRefs)
+      if (scoped)
+        return {
+          ...scoped,
+          access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
+        }
+    }
     const at = this.clock()
     const active = await this.entitlements.listActiveByUser(userId, at)
     const hasMaster = active.some((e) => e.accessType === 'all_courses')

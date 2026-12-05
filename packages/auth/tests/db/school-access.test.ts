@@ -3,11 +3,14 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { TooManyRequestsError } from '@sistemazero/core/http'
 import { normalizeSchoolTicketCode } from '@sistemazero/core/institutions'
+import { SchoolLearningScopeSchema } from '@sistemazero/core/learning-identity'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { decodeJwt } from 'jose'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadSchoolLearningScopeService } from '../../src/application/internal/read-school-learning-scope.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
@@ -26,10 +29,13 @@ import {
 import { schoolAttemptKey, schoolSecretHash } from '../../src/domain/school-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { readLearnerProfileLifecycleFacts } from '../../src/infrastructure/persistence/drizzle/learner-profile-lifecycle'
+import { readLearnerStorageProvenance } from '../../src/infrastructure/persistence/drizzle/learner-storage-provenance'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import {
   institutionAccessTickets,
@@ -43,10 +49,14 @@ import {
   studyAttempts,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
+import { DrizzleSchoolLearningScopeRepository } from '../../src/infrastructure/persistence/drizzle/school-learning-scope.repository'
+import { readSubjectFinancialFactsOn } from '../../src/infrastructure/persistence/drizzle/subject-financial-facts.reader'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
+import { schoolLearningScopeRoutes } from '../../src/interfaces/http/routes/school-learning-scope.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
@@ -59,6 +69,13 @@ import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 const databaseUrl = process.env.TEST_DATABASE_URL
 const INTERNAL_TOKEN = 'internal-token-for-school-tests'
 const STAFF = '33333333-3333-4333-8333-333333333333'
+
+const privateHttpApp = () =>
+  new Elysia().onError({ as: 'global' }, ({ code, error, set }) => {
+    const result = buildErrorResponse({ code, error, logger: silentLogger })
+    set.status = result.status
+    return result.body
+  })
 
 /** A falha de uma promessa (o `expect().rejects` do Bun trava com o postgres.js nesta suíte). */
 const failure = (promise: PromiseLike<unknown>) =>
@@ -922,6 +939,198 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       name: 'Filha da família',
       birthDate: '2017-08-01',
     })
+
+  test('a origem comercial permanece escolar depois do resgate e do fim da matrícula; a ligação não reclassifica filho antigo', async () => {
+    const origin = new DrizzleAccessIdentityRepository(conn.db, {
+      validateSession: async () => false,
+    })
+    const school = await learner()
+    expect((await origin.commercialProfile(school.profileId, new Date())).model).toBe(
+      'profile_allocation',
+    )
+    const code = await ticket(school.registrationId)
+    await service().redeemTicket(claimsOf(adult), {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: school.registrationId,
+    })
+    expect((await origin.commercialProfile(school.profileId, new Date())).model).toBe(
+      'profile_allocation',
+    )
+    const existing = await createOwn(10, otherAdult),
+      second = await learner()
+    await conn.db
+      .update(profiles)
+      .set({ admissionState: 'ready' })
+      .where(eq(profiles.id, existing.id))
+    await service().redeemTicket(claimsOf(otherAdult), {
+      code: await ticket(second.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: existing.id,
+    })
+    expect((await origin.commercialProfile(existing.id, new Date())).model).toBe('legacy_account')
+    expect((await origin.commercialProfile(second.profileId, new Date())).model).toBe(
+      'unavailable_profile',
+    )
+    const app = privateHttpApp().use(
+      accessIdentityRoutes({
+        service: new ReadAccessIdentityService(origin, () => new Date()),
+        internalToken: INTERNAL_TOKEN,
+      }),
+    )
+    const read = (headers: Record<string, string>) =>
+      app.handle(
+        new Request('http://local/auth/internal/profile-commercial-origin', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body: JSON.stringify({
+            purpose: 'profile_commercial_origin',
+            profileId: school.profileId,
+          }),
+        }),
+      )
+    const response = await read({ 'x-internal-token': INTERNAL_TOKEN })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      profileId: school.profileId,
+      model: 'profile_allocation',
+    })
+    expect((await read({})).status).toBe(401)
+    expect(
+      (await read({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
+    ).toBe(401)
+  })
+
+  test('prova escolar conserva a origem sem conta no resgate e recusa escola, aluno e sessão diferentes', async () => {
+    const student = await learner(),
+      issued = await badge(student.registrationId),
+      deviceToken = await tablet()
+    const reader = new DrizzleSchoolLearningScopeRepository(conn.db, () => new Date())
+    const enter = async () => {
+      const session = await service().enter({ deviceToken, code: issued.code })
+      const claims = await issuer().verifyAccessToken(session.tokens.accessToken)
+      const school = parseKidsSessionClaim(claims?.kids)
+      if (school?.kind !== 'school') throw new Error('Sessão escolar de prova ausente.')
+      return {
+        purpose: 'school_learning_scope_v1' as const,
+        profileId: student.profileId,
+        institutionId: SCHOOL_A,
+        sessionId: school.sessionId,
+      }
+    }
+    const request = await enter(),
+      before = await reader.read(request)
+    if (before.state !== 'resolved') throw new Error('Identidade escolar não resolvida.')
+    expect(before.identity).toEqual({
+      kind: 'learner_profile',
+      profileId: student.profileId,
+      creatorAccountSnapshotId: null,
+      provenance: {
+        kind: 'institution',
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+      },
+    })
+    expect(before.principal).toEqual({ kind: 'learner_profile', profileId: student.profileId })
+    for (const wrong of [
+      { ...request, profileId: randomUUID() },
+      { ...request, institutionId: SCHOOL_B },
+      { ...request, sessionId: randomUUID() },
+    ])
+      expect((await reader.read(wrong)).state).toBe('denied')
+    const app = privateHttpApp().use(
+      schoolLearningScopeRoutes({
+        service: new ReadSchoolLearningScopeService(reader, () => new Date()),
+        internalToken: INTERNAL_TOKEN,
+      }),
+    )
+    const readHttp = (headers: Record<string, string>) =>
+      app.handle(
+        new Request('http://local/auth/internal/school-learning-scope', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body: JSON.stringify(request),
+        }),
+      )
+    const response = await readHttp({ 'x-internal-token': INTERNAL_TOKEN })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const received = SchoolLearningScopeSchema.parse(await response.json())
+    if (received.state !== 'resolved') throw new Error('Prova HTTP não resolvida.')
+    expect(received.identity).toEqual(before.identity)
+    expect((await readHttp({})).status).toBe(401)
+    expect(
+      (await readHttp({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
+    ).toBe(401)
+    await service().redeemTicket(claimsOf(adult), {
+      code: await ticket(student.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    const next = await enter(),
+      after = await reader.read(next)
+    if (after.state !== 'resolved')
+      throw new Error('A escola perdeu a identidade depois do resgate.')
+    expect(after.identity).toEqual(before.identity)
+    expect(after.generationCreatedAt).toBe(before.generationCreatedAt)
+    const retained = await readLearnerStorageProvenance(
+      conn.db,
+      student.profileId,
+      adult.id,
+      async () => {},
+    )
+    expect(retained.identity).toEqual(before.identity)
+    expect(retained.authCreatedAtUTC6).toBe(before.generationCreatedAt)
+    const [lifecycle] = await readLearnerProfileLifecycleFacts(conn.db, [student.profileId])
+    expect(lifecycle?.profile).toMatchObject({
+      creatorAccountSnapshotId: null,
+      createdAt: before.generationCreatedAt,
+      provenance: {
+        kind: 'institution',
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+      },
+    })
+    const [claimed] = await conn.db
+      .select({ owner: profiles.accountUserId })
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    // This fixture claims through the legacy account flow, without fabricating a family row.
+    expect(claimed?.owner).toBe(adult.id)
+    const target = { identity: retained.identity, generationCreatedAt: retained.authCreatedAtUTC6 }
+    const financial = await conn.db.transaction((tx) =>
+      readSubjectFinancialFactsOn(tx, target, async () => {}),
+    )
+    expect(financial.state).toBe('observed')
+    if (financial.state !== 'observed') throw new Error('Expected original school facts')
+    expect(financial.financialOrigin).toEqual({
+      state: 'unqualified',
+      reason: 'financial_source_unproven',
+    })
+    if (retained.identity.creatorAccountSnapshotId !== null)
+      throw new Error('Expected institutional origin')
+    const forged = {
+      ...target,
+      identity: {
+        ...retained.identity,
+        provenance: { ...retained.identity.provenance, registrationId: randomUUID() },
+      },
+    }
+    expect(
+      await conn.db.transaction((tx) => readSubjectFinancialFactsOn(tx, forged, async () => {})),
+    ).toEqual({ state: 'not_current', reason: 'origin_changed' })
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+    })
+    expect((await reader.read(next)).state).toBe('denied')
+  })
 
   test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {
     // Sem compra do Kids o teto é 0: criar perfil próprio é recusado...

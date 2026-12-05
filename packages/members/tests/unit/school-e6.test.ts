@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
-import { Elysia } from 'elysia'
+import { type AnyElysia, Elysia } from 'elysia'
 import { CheckAccessService } from '../../src/application/access/check-access.service'
 import {
   AI_CHAT_OFF_MESSAGE,
@@ -37,7 +37,7 @@ const PERFIL = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
 const CONTRATO = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
 const AULA = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
 
-function app(plugin: Elysia) {
+function app(plugin: AnyElysia) {
   return new Elysia()
     .onError(({ code, error, set }) => {
       const { status, body } = buildErrorResponse({ code, error, logger: silentLogger })

@@ -4,8 +4,9 @@ import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
+  type LearningStorageContext as NativeLearningStorageContext,
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
@@ -35,13 +36,16 @@ export interface LearningExecutionActor {
 }
 
 export interface AuthorizedLearningLesson {
-  context: LearningStorageContext
+  context: NativeLearningStorageContext
   lesson: LessonWithContent
   course: Course
   privileged: boolean
   /** Existing enrollment reference only; a positive grant is never a fictional enrollment. */
   commerceAccessSource: CommerceAccessSource | null
   assertCurrent(): number
+}
+export type AuthorizedAccountLearningLesson = Omit<AuthorizedLearningLesson, 'context'> & {
+  context: LearningStorageContext
 }
 
 /** Commercial authority and storage provenance remain separate even when A paid and B authorized. */
@@ -66,7 +70,7 @@ export class LearningLessonAuthorization {
     lessonInput: string,
     action: AccessAction = 'read',
     expectedCourseSlug?: string,
-  ): Promise<AuthorizedLearningLesson> {
+  ): Promise<AuthorizedAccountLearningLesson> {
     const actor = {
         ...actorInput,
         userId: IdentityUuidSchema.parse(actorInput.userId),
@@ -157,15 +161,17 @@ export class LearningLessonAuthorization {
       if (course.modality === 'recorded') {
         // A regra vigente é V1 com comparação em sombra. A origem vem do Auth,
         // separada do criador histórico e do responsável que autorizou esta Study.
-        const access = await this.deps.recorded.read(context, course, action),
-          source = access.entitlement.toSnapshot()
+        const access = await this.deps.recorded.read(context, course, action)
         access.assertCurrent()
         grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
+        if (access.entitlement) {
+          const source = access.entitlement.toSnapshot()
+          commerceAccessSource = {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          }
         }
       } else {
         const decision: AccessDecision = await this.deps.decisions.decide(

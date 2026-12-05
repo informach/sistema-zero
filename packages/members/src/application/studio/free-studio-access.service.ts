@@ -64,7 +64,7 @@ export class FreeStudioAccessService {
           : ['blocks' as const],
       }
     }
-    const owned = await this.access.execute(actor.accountId, ['estudio-completo'])
+    const owned = await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
     if (
       !owned.grants.includes('estudio-completo') &&
       !owned.communities.includes('estudio-completo')
