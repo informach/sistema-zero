@@ -143,7 +143,14 @@ async function runObjective(objective, index) {
     viewport: { width: 1024, height: 640 },
     // Keep CSS geometry, camera and keyboard behavior; rasterize fewer pixels
     // for software WebGL. No learner state or game timing is modified.
-    deviceScaleFactor: renders3d ? 0.5 : 1,
+    // Classrooms inspect state, not a screenshot: retain CSS geometry and native
+    // simulation clocks while rasterizing fewer software-WebGL pixels. Authoring
+    // screenshots and arbitrary Pro renderers retain their existing density.
+    deviceScaleFactor: renders3d
+      ? mode === 'classic' && options.screenshots !== true
+        ? 0.15
+        : 0.5
+      : 1,
     acceptDownloads: false,
     serviceWorkers: 'block',
   })
