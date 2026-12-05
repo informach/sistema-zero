@@ -46,7 +46,11 @@ import {
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
 import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
-import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import type {
+  AccessResolutionService,
+  AccountCommunityAccess,
+  Actor,
+} from '../access/access-resolution.service'
 import { AdultAuthorNames } from '../adult-author-names'
 import { type ThreadView, toThreadView } from '../mappers/thread-views'
 import { PublicAuthorIdentities } from '../public-author-identities'
@@ -656,23 +660,29 @@ export class ShowcaseService {
    */
   private async assertNotVisitorOnly(
     actor: Actor,
+    space: Space,
     audience: 'adult' | 'kids' = 'kids',
   ): Promise<void> {
     if (audience === 'adult') return
     if (actor.privileged) return
-    let access: Awaited<ReturnType<MembersGateway['checkAccess']>>
+    let access: AccountCommunityAccess
     try {
-      access = await this.members.checkAccess(
-        actor.accountId,
-        [],
+      access = await this.access.accountCommunityAccess(
+        await this.accessActor(actor),
         [MURAL_VISITOR_REF, MURAL_FULL_REF],
+        space,
       )
     } catch {
       throw new AccessUnavailableError()
     }
+    if (access.allocationRequired) {
+      if (access.profileSpaceAccess?.publishRefs.has(MURAL_FULL_REF) !== true)
+        throw new PostingNotAllowedError('O acesso deste perfil não permite publicar neste mural')
+      return
+    }
     if (
-      access.communities.includes(MURAL_VISITOR_REF) &&
-      !access.communities.includes(MURAL_FULL_REF) &&
+      access.communities.has(MURAL_VISITOR_REF) &&
+      !access.communities.has(MURAL_FULL_REF) &&
       !access.hasMasterKids
     )
       throw new PostingNotAllowedError(
@@ -746,7 +756,7 @@ export class ShowcaseService {
     if (space.audience !== audience)
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
     if (space.wallKind === 'criadores') {
-      if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, audience)
+      if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, space, audience)
       await this.assertPublicationConsent(actor)
       return {
         space,

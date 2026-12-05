@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal]
+        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
     services:
       postgres:
         image: postgres:16
@@ -124,7 +124,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts tests/hub-access.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |
@@ -133,6 +133,10 @@ jobs:
           bun test tests/unit/profile-scoped-access.test.ts
           bun test tests/unit/family-profile-allocations.test.ts
           bun test tests/unit/school-learning-context.test.ts
+          bun test tests/unit/profile-hub-access.test.ts
+      - name: Permissões e publicação do Hub
+        working-directory: packages/hub
+        run: bun test tests/unit/hub-access-http.gateway.test.ts tests/integration/access-read.test.ts tests/integration/seeded-clubs-access.test.ts tests/integration/showcase-family-tier.test.ts
       - name: Sessão parental e comprovantes no BFF
         working-directory: packages/member-shell
         run: bun test tests/family-profile-creation-route.test.ts

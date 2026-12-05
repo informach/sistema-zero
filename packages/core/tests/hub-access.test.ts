@@ -10,6 +10,35 @@ const a = '11111111-1111-4111-8111-111111111111',
   b = '33333333-3333-4333-8333-333333333333',
   sid = '44444444-4444-4444-8444-444444444444',
   familyId = '55555555-5555-4555-8555-555555555555'
+
+test('a projeção por perfil não herda master e não transfere referências entre espaços', () => {
+  const base = fixture(),
+    target = { spaceId: a, readRefs: ['clube'], publishRefs: [] }
+  const frame = {
+    ...base,
+    request: { ...base.request, communityTargets: [target] },
+    financialOrigin: { ...base.financialOrigin, allocationRequired: true },
+    access: { ...base.access, communities: [], fullPlan: false, profileSpaces: [target] },
+  }
+  expect(ResolvedHubAccessCheckSchema.safeParse(frame).success).toBe(true)
+  for (const changed of [
+    { ...frame, access: { ...frame.access, hasMasterKids: true } },
+    { ...frame, access: { ...frame.access, fullPlan: true } },
+    { ...frame, access: { ...frame.access, communities: ['clube'] } },
+    { ...frame, access: { ...frame.access, profileSpaces: [{ ...target, spaceId: p }] } },
+    {
+      ...frame,
+      access: { ...frame.access, profileSpaces: [{ ...target, publishRefs: ['clube'] }] },
+    },
+    { ...frame, financialOrigin: { ...frame.financialOrigin, accountId: b } },
+    { ...frame, financialOrigin: { ...base.financialOrigin } },
+  ])
+    expect(ResolvedHubAccessCheckSchema.safeParse(changed).success).toBe(false)
+  expect(
+    HubAccessCheckRequestSchema.safeParse({ ...frame.request, communityTargets: [target, target] })
+      .success,
+  ).toBe(false)
+})
 function fixture() {
   const request = HubAccessCheckRequestSchema.parse({
     purpose: 'hub_access_check_v1',

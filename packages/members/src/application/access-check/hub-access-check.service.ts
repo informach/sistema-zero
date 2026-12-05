@@ -7,6 +7,7 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubAccessReadPort } from './hub-access-read.port'
+import { readProfileHubAccess } from './profile-hub-access'
 
 /** Identity and billing are resolved here; the Hub cannot nominate a payer or a profile. */
 export class HubAccessCheckService {
@@ -48,7 +49,22 @@ export class HubAccessCheckService {
     } else {
       access = await this.deps.reader.read(
         { validUntil: context.validUntil, assertCurrent },
-        async ({ access: accessReader, controls: controlReader }) => {
+        async (session) => {
+          const { access: accessReader, controls: controlReader } = session
+          if (
+            context.kind === 'learner_profile' &&
+            context.financialOrigin.allocationRequired === true
+          ) {
+            const result = await readProfileHubAccess(
+              context.identity.profileId,
+              request,
+              session,
+              assertCurrent,
+            )
+            deadline = Math.min(deadline, result.validUntil)
+            assertCurrent()
+            return result.access
+          }
           const payer = context.financialOrigin.accountId
           if (payer === null) {
             const controls = profileId ? await controlReader.forChild(profileId) : null

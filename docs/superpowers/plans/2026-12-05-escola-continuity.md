@@ -135,3 +135,13 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   journal completo até 0264 e cadeia de snapshots conferidos antes da cópia literal.
 - Staging remoto consultado novamente: `e41845948`; seus avanços estão preservados. Ainda é
   necessário consolidar a divergência de migrations da base Escola antes da integração.
+- `89f072027`: rodada 47517222519 verde nas dez suítes SQL, contratos, navegador e regressões
+  legadas. Tipos de Core e consumidores ainda exigem ajustes; não é aceite de integração.
+- S01/Hub: projeção positiva por id real do espaço e por ação, sem transformar uma concessão em
+  master da conta. O guard de publicação dos Criadores deixou de consultar a conta diretamente.
+  Acrescentadas provas de chave de comunidade repetida, leitura sem publicação e transferência
+  da vaga em PostgreSQL real. Aguardam qualificação da próxima rodada.
+- S02: o gravador canônico preparado ainda exige a promoção global da fonte de criações e não
+  está ligado ao runtime. Essa dependência foi explicitada à direção para alinhar a frente
+  responsável; não alterar controles globais nem declarar a aula escolar completa por causa
+  das provas isoladas de armazenamento. S03 permanece contido.

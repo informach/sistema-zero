@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
+import { canonicalJson } from './content-fingerprint'
 import { PintaCausalViewerSchema } from './pinta-causal'
 import { CanonicalCreationViewerSchema } from './storage-owner'
 import { StudioSealedTicketSchema } from './studio-sealed-writer'
@@ -13,7 +14,7 @@ test('o dono canônico sem conta exige proveniência institucional e geração e
     provenance: { kind: 'institution', institutionId: randomUUID(), registrationId: randomUUID() },
     authCreatedAtUTC6: '2026-12-05T12:00:00.123456Z',
   }
-  expect(CanonicalCreationViewerSchema.parse(school)).toEqual(school)
+  expect(canonicalJson(CanonicalCreationViewerSchema.parse(school))).toBe(canonicalJson(school))
   expect(PintaCausalViewerSchema.safeParse(school).success).toBe(false)
   for (const changed of [
     { ...school, provenance: undefined },
@@ -24,7 +25,7 @@ test('o dono canônico sem conta exige proveniência institucional e geração e
   ])
     expect(CanonicalCreationViewerSchema.safeParse(changed).success).toBe(false)
   const old = { userId: randomUUID(), accountId: randomUUID(), audience: 'kids' }
-  expect(CanonicalCreationViewerSchema.parse(old)).toEqual(old)
+  expect(canonicalJson(CanonicalCreationViewerSchema.parse(old))).toBe(canonicalJson(old))
 })
 
 test('o ticket selado conserva o formato antigo e inclui a origem somente quando não existe conta criadora', () => {
@@ -53,16 +54,16 @@ test('o ticket selado conserva o formato antigo e inclui a origem somente quando
     },
     parts: [],
   }
-  expect(StudioSealedTicketSchema.parse(ticket)).toEqual(ticket)
+  expect(canonicalJson(StudioSealedTicketSchema.parse(ticket))).toBe(canonicalJson(ticket))
   const schoolScope = {
     ...scope,
     accountId: null,
     provenance: { kind: 'institution', institutionId: randomUUID(), registrationId: randomUUID() },
     authCreatedAtUTC6: '2026-12-05T12:00:00.123456Z',
   }
-  expect(StudioSealedTicketSchema.parse({ ...ticket, scope: schoolScope }).scope).toEqual(
-    schoolScope,
-  )
+  expect(
+    canonicalJson(StudioSealedTicketSchema.parse({ ...ticket, scope: schoolScope }).scope),
+  ).toBe(canonicalJson(schoolScope))
   expect(
     StudioSealedTicketSchema.safeParse({ ...ticket, scope: { ...scope, accountId: null } }).success,
   ).toBe(false)
