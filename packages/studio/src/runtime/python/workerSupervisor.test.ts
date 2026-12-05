@@ -981,3 +981,42 @@ test('pause and revocation refuse late idle requests and never reopen an ended c
     f.close()
   }
 })
+
+test('an idle callback can wait for input and retains its own completion correlation', async () => {
+  const f = await startMultiplayerIdle()
+  try {
+    f.transport.emit({ type: 'multiplayer-idle-request', requestId: 'events-1' })
+    f.transport.emit({ type: 'input-request', requestId: 'question' })
+    expect(f.supervisor.phase).toBe('waiting-input')
+    f.supervisor.provideInput('question', { kind: 'line', text: 'sim' })
+    expect(f.transport.commands.at(-1)).toEqual({
+      type: 'input',
+      requestId: 'question',
+      response: { kind: 'line', text: 'sim' },
+    })
+    f.transport.emit({ type: 'result', requestId: 'events-1', ok: true, text: '' })
+    expect(f.supervisor.phase).toBe('completed')
+    expect(f.events.some((event) => event.type === 'repl-result')).toBe(false)
+  } finally {
+    f.close()
+  }
+})
+
+test('pause before boot is retained and reaches the Worker after its prepare packet', async () => {
+  const f = await pendingMultiplayerSession()
+  try {
+    f.supervisor.pauseMultiplayer(true)
+    expect(f.transport.commands).toEqual([])
+    f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+    f.confirm()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.transport.commands.map((command) => command.type)).toEqual([
+      'prepare',
+      'multiplayer-pause',
+    ])
+    expect(f.transport.commands[1]).toEqual({ type: 'multiplayer-pause', paused: true })
+  } finally {
+    f.close()
+  }
+})

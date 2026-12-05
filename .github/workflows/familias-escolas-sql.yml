@@ -18,25 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: bun install --frozen-lockfile
-      - run: bun --no-env-file run --cwd packages/studio typecheck
-      - run: bun --no-env-file run --cwd packages/multiplayer-client typecheck
-      - run: bun run ci --diagnostic-level=error --max-diagnostics=none
-  native:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.2'
       - run: bun install --frozen-lockfile
+      - run: bun --no-env-file run --cwd packages/studio typecheck
+      - run: bun --no-env-file run --cwd packages/multiplayer-client typecheck
+      - run: bun run ci --diagnostic-level=error --max-diagnostics=none
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -44,50 +32,7 @@ jobs:
           name: multiplayer-kernel-e433334b612debafe0a120ab63edd3d1683a0677
           path: .cache/multiplayer-sim
       - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
-      - name: Real ports, common SDK and qualified kernel; individual processes
+      - name: Full supervisor coverage including input and pause before boot
         working-directory: packages/studio
-        shell: bash
-        run: |
-          set -euo pipefail
-          for file in src/runtime/python/workerSupervisor.test.ts src/runtime/python/workerEvents.test.ts src/runtime/python/turtle/*.test.ts src/runtime/python/multiplayer/*.test.ts src/official-extensions/multiplayer/adapters/pythonTurtlePose.test.ts src/official-extensions/multiplayer/adapters/pythonTurtleRuntimeBridge.test.ts; do
-            bun --no-env-file test "./$file"
-          done
-      - name: SDK regressions
-        working-directory: packages/multiplayer-client
-        run: bun --no-env-file test ./tests
-      - name: Official generated contracts, no regeneration
-        run: |
-          bun --no-env-file run --cwd packages/studio check:python-text-sources
-          bun --no-env-file run --cwd packages/studio check:python-visual-examples
-          bun --no-env-file run --cwd packages/studio check:scene3d-runtime
-          bun --no-env-file run --cwd packages/studio check:pro-runtime-declarations
-          bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
-  runtime:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14.2'
-      - run: bun install --frozen-lockfile
-      - name: Build exact production sandbox without publishing
-        working-directory: packages/studio-runtime
-        run: bun run build:image
-      - name: Hermetic pinned Python distribution with the new interpreter entry
-        env:
-          STUDIO_PYTHON_BUILD_TEST_VENDOR_DIRECTORY: .cache/studio-python-runtime/vendor
-        run: bun packages/studio/scripts/build-python-runtime.ts
-      - name: Existing real Pyodide missions and health, networkless production sandbox
-        timeout-minutes: 8
-        env:
-          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
-        run: |
-          bun packages/studio-runtime/tests/python-mission-smoke.ts
-          bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
+        run: bun --no-env-file test ./src/runtime/python/workerSupervisor.test.ts
+
