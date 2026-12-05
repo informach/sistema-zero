@@ -1089,3 +1089,24 @@ Componentes/SSR/BFF e o roundtrip HTTP foram executados; fontes Gateway/backend,
 teste e parte do router são controlados conforme cada fixture. O proxy real não transforma esses
 cenários em login Auth real ou teste de browser/aparelho em produção. Os fechamentos acima são
 locais e limitados ao código integrado; não declaram CI aprovado, deploy ou autorização de venda.
+
+
+## FAM-87 — duplas parentais conservam o documento e a vida da tela
+
+A revisão independente encontrou o caminho legado das duplas sem a prova da sessão. Reprodução
+HTTP real pelo BFF: as quatro rotas chegavam ao Gateway controlado com cookie de outro SID.
+O factory agora exige Request, viewer e SID em opção/criação/lista/retirada, sem alterar a fonte
+da guarda no Members. O portador parental legado e a leitura de suporte continuam tratados
+explicitamente; suporte não recebe permissão de criar/retirar. No Família, o viewer vem da SSR,
+`sessionFetch` leva a prova original e cada vida da tela cancela e descarta leituras e ACKs antigos.
+Falha de leitura não aparece como lista vazia. O convite aponta corretamente para Kids > Atividades.
+
+Delta eb29515b4 integrado em53236770f. A coordenação repetiu UI8/68, SSR via wrapper1/1,
+BFF14/48 (inclui regressões das bibliotecas), HTTP interno4/44 e Kids27/100. As provas de upstream
+são controladas; HTTP/TCP/BFF/carriers assinados são reais, não Auth/guarda implantados.
+
+Uma segunda revisão identificou a desmontagem total entre commit e cleanup passivo. O teste
+anterior desmontava por RTL/act e só depois entregava o ACK; não provava esse intervalo. Root
+acrescentou uma prova no layout da tela seguinte: antes da correção o sinal continuava ativo;
+com cleanup síncrono por useLayoutEffect ele já está abortado, e nenhum GET novo é disparado.
+A bateria passou9/70. Não foi acrescentado método de teste ao código do produto.

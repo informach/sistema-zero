@@ -1,6 +1,6 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T02:46:33.747899+00:00",
+  "capturedAt": "2026-12-05T02:59:41.274940+00:00",
   "reviewHead": "6904a46917273069e0c0ef9ed44ee029cbae21fc",
   "receivedStagingHead": "282ce54753f30c0f2b36e07c0212d2480a279e18",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
@@ -177,6 +177,34 @@
       "assertions": 202,
       "passed": true,
       "boundary": "owned GUID SQL; missing factual attempt now fails explicitly instead of undefined expected value"
+    },
+    {
+      "scope": "Family pairs87 UI after independent commit-window fix",
+      "tests": 9,
+      "assertions": 70,
+      "passed": true,
+      "boundary": "native components; controlled network, synchronous abort asserted in next layout before passive cleanup"
+    },
+    {
+      "scope": "Pairs87 BFF plus library/catalogue regressions",
+      "tests": 14,
+      "assertions": 48,
+      "passed": true,
+      "boundary": "native routes and isolated TCP wrapper, controlled Gateway"
+    },
+    {
+      "scope": "Pairs87 HTTP native BFF document carriers",
+      "tests": 4,
+      "assertions": 44,
+      "passed": true,
+      "boundary": "TCP with signed synthetic carriers and upstream double, not real Auth"
+    },
+    {
+      "scope": "Kids player and catalogue regression after87",
+      "tests": 27,
+      "assertions": 100,
+      "passed": true,
+      "boundary": "native components under actual package DOM preload"
     }
   ],
   "ci": [
@@ -259,7 +287,7 @@
       "sha": "65ded5510",
       "runId": 47468715936,
       "workflow": "types",
-      "status": "in_progress",
+      "status": "four_groups_passed_interfaces_failed_on_known85_test_fixtures_corrected_in93a28ff0f",
       "passedGroups": ["financial", "learning", "identity-community", "operation"],
       "observation": "interfaces still checks the two85 fixtures corrected after this snapshot"
     }
@@ -272,7 +300,8 @@
     "authLatestFailure": "25544076-0695-4908-b357-5118226ee211",
     "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed",
     "fiscalLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
-    "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490"
+    "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490",
+    "readOnlyFinancialCounts": "staging-fiscal-filas-2026-12-05.json"
   },
   "limits": [
     "No production changes",
@@ -280,7 +309,7 @@
     "No opening of FAMILY_COMMERCE_ENABLED",
     "No physical tablet proof",
     "Counts are per proof, never summed as unique tests",
-    "Final composed CI,87 pair document binding and actual staging rollout pending"
+    "Final composed CI and actual staging rollout pending"
   ],
   "localTypechecks": {
     "payments": "exit0",

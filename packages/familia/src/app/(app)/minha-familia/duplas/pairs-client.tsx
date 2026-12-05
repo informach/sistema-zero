@@ -14,7 +14,7 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 
 export type PairChild = { id: string; name: string }
@@ -101,7 +101,7 @@ function CurrentPairsClient({
       finish: () => controllers.current.delete(controller),
     }
   }, [isCurrent])
-  useEffect(() => {
+  useLayoutEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
@@ -230,7 +230,7 @@ function CurrentPairsClient({
       if (!operation.current()) return
       setMessage({
         tone: 'info',
-        text: 'Dupla criada. Cada criança encontra o convite em Cursos, na página das bibliotecas.',
+        text: 'Dupla criada. Cada criança encontra o convite no Kids, em Atividades.',
       })
       setSearched(null)
       setLibrary(null)

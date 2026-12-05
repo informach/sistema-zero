@@ -2822,3 +2822,19 @@ A coordenação integra o delta e qualifica a composição. Financeiro só escre
 Fiscal, sem mutações: Payments deve entrar antes e Fiscal antigo deve parar antes do writer novo.
 O Fiscal atual da staging também continua emd7b33ee, deployment09ed55bd... SUCCESS; não presumir
 certificado vencido pelo texto de uma implantação histórica. Venda segue desligada e produção intocada.
+
+
+FAM87 recebidaeb29515b4, integrada53236770f. Root repetiu BFF14/48, HTTP4/44, UI8/68 e Kids27/100.
+Segunda revisão confirmou cleanup passivo na desmontagem total; REDno layout da tela seguinte,
+fixuseLayoutEffect e9/70 verdes. Copy do convite aponta para Atividades. SemSQL/migrations.
+
+Preparação operacional Fiscal: Root validou identidades dos dois runtimes e consultou somente
+contagens RR readonly; todos os contadores Fiscal0 e nenhuma entrega/outbox fiscal PENDING/DEAD
+no Payments. Evidência versionada staging-fiscal-filas-2026-12-05.json, sem dados de compradores.
+Roteiro em implantacao-financeira.md. Não houve parada ou deploy por essa leitura.
+
+Coordenação reserva a troca operacional do Fiscal na onda da staging, depois dos gates e da
+confirmação de autodeploy nativo desligado: revalidar único LIVE antigo e filas, parar somente
+esse deployment antes de iniciar a nova versão, confirmar REMOVED. Payments entra antes do novo
+Fiscal pela wavecommercial existente. Não é autorização para emissão, estorno, e-mail, retry
+manual ou limpeza de filas. Outras frentes podem continuar publicando os lotes da proposta.

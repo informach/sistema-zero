@@ -203,3 +203,42 @@ for (const action of ['create', 'withdraw'] as const) {
     })
   }
 }
+
+function VisiblePairs({ visible, afterCommit }: { visible: boolean; afterCommit?: () => void }) {
+  useLayoutEffect(() => {
+    if (!visible) afterCommit?.()
+  }, [visible, afterCommit])
+  return visible ? <PairsClient viewerId="A" kids={kids} /> : <p>Outra tela</p>
+}
+
+test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da tela seguinte', async () => {
+  const late = deferred()
+  let reads = 0
+  let signal: AbortSignal | null | undefined
+  let abortedAtCommit: boolean | null = null
+  transport(async (_url, init) => {
+    if (init?.method === 'POST') {
+      signal = init.signal
+      return late.promise
+    }
+    reads++
+    return Response.json([pair])
+  })
+  const view = render(<VisiblePairs visible />)
+  await screen.findByText('Dupla antiga')
+  fireEvent.click(screen.getAllByRole('button', { name: 'Tirar da dupla' })[0])
+  view.rerender(
+    <VisiblePairs
+      visible={false}
+      afterCommit={() => {
+        abortedAtCommit = signal?.aborted ?? false
+        late.resolve(Response.json(pair))
+      }}
+    />,
+  )
+  await act(async () => {
+    await late.promise
+  })
+  expect(abortedAtCommit).toBe(true)
+  expect(reads).toBe(2)
+})
