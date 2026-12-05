@@ -18,6 +18,7 @@ async function lockCanonicalLearnerState(
   tx: Transaction,
   input: LearnerProvenance,
   beforeSql: () => Promise<void> = async () => {},
+  options: { allowDeleted?: boolean } = {},
 ) {
   await lockCanonicalSubject(tx, { kind: 'learner_profile', ...input }, beforeSql)
   const institutional =
@@ -44,7 +45,7 @@ async function lockCanonicalLearnerState(
     .from(kidsJourneyEarned)
     .where(eq(kidsJourneyEarned.userId, input.profileId))
   if (
-    existing?.deletedAt ||
+    (existing?.deletedAt && !options.allowDeleted) ||
     (existing && existing.creatorAccountSnapshotId !== input.creatorAccountSnapshotId) ||
     (existing &&
       existing.institutionOriginSha256 !== (institutional?.institutionOriginSha256 ?? null)) ||
@@ -89,8 +90,9 @@ export async function lockCanonicalLearnerProfile(
 export async function lockExistingCanonicalLearnerProfile(
   tx: Transaction,
   input: LearnerProvenance,
+  options: { allowDeleted?: boolean } = {},
 ) {
-  const existing = await lockCanonicalLearnerState(tx, input)
+  const existing = await lockCanonicalLearnerState(tx, input, undefined, options)
   if (!existing) throw new LearnerProfileConflictError()
   return existing
 }

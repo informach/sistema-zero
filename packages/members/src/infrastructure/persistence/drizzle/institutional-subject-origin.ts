@@ -53,6 +53,7 @@ export async function institutionalProfileOriginOn(
 export async function lockInstitutionalSubjectOn(
   tx: Parameters<Parameters<Database['transaction']>[0]>[0],
   profileId: string,
+  options: { allowDeleted?: boolean } = {},
 ) {
   const [row] = await tx
     .select({
@@ -76,5 +77,9 @@ export async function lockInstitutionalSubjectOn(
       registrationId: row.registrationId,
     },
   })
-  await lockExistingCanonicalLearnerProfile(tx, { ...identity, authCreatedAtUTC6: row.birth })
+  await lockExistingCanonicalLearnerProfile(
+    tx,
+    { ...identity, authCreatedAtUTC6: row.birth },
+    options,
+  )
 }

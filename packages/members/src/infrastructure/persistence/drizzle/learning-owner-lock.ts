@@ -14,7 +14,7 @@ export async function lockLearningOwner(
   options: { allowDeleted?: boolean } = {},
 ): Promise<void> {
   if (owner.accountId === null) {
-    await lockInstitutionalSubjectOn(tx, owner.userId)
+    await lockInstitutionalSubjectOn(tx, owner.userId, options)
     return
   }
   // Covers a profile created after the deletion job enumerated the account's children.
