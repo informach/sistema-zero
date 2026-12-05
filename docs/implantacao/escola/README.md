@@ -73,7 +73,7 @@ A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na
 Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
 foram geradas de novo depois delas, com `when` posterior.
 
-Uso no Institutions: 0014 a 0016 (E1) e 0017 e 0018 (E2).
+Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2) e 0019 e 0020 (E3).
 
 ## Integração e deploy (a partir de 04/12/2026)
 
@@ -968,3 +968,147 @@ do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
     segue professora entra como professora, sem o 403 de quem saiu;
   - nenhuma migration. Provas: os testes de serviço, rotas, core e gateway, um arquivo por vez, e a
     bateria do Postgres com as corridas de verdade (42 de 42).
+
+### E3. Matrícula na turma e importação de alunos (commit local)
+
+A escola põe os alunos nas turmas pela planilha da secretaria, vê a lista dos alunos, abre o acesso,
+encerra a matrícula, muda o aluno de turma e fecha o ano. As telas que isso serve são as do canvas:
+G7 Turmas, G8 Importar alunos e G9 Alunos e famílias. Nenhuma tela entra neste lote.
+
+- **Decisão: tabela nova para a matrícula.** A `enrollments` antiga é a inscrição da família pelo
+  código: a conta, a criança e o texto da autorização são obrigatórios, e as tarefas antigas apontam
+  para ela. A matrícula do aluno na turma mora em `class_enrollments`. A `enrollments` fica como
+  histórico e não conta mais nas vagas.
+- **Core** (`@sistemazero/core/institutions`, roda no navegador, sem zod):
+  - `school-students.ts`: as situações da matrícula (`solicitada`, `ativa`, `encerrada`), os
+    motivos do fim (`saiu_da_escola`, `mudou_de_turma`, `fim_do_ano`, `equipe`), os 90 dias
+    (`schoolRecordsDeleteAfter`), as situações do cadastro (`nova`, `matriculada`, `arquivada`) e
+    da planilha (`previa`, `aplicada`, `descartada`), os resultados de cada linha e as vistas
+    (`SchoolSeatsView`, `SchoolStudentView`, `SchoolImportBatchView`);
+  - `school-import.ts`: a leitura da planilha (`parseSchoolImportCsv`), a chave estável, o nome da
+    turma comparado sem acento (`schoolClassMatchKey`) e a planilha que a escola baixa
+    (`formatSchoolCsv`, que neutraliza fórmula).
+- **A planilha que vale:** CSV em UTF-8, separado por `;` ou `,`, com a linha dos títulos. Colunas:
+  nome, turma e nascimento (obrigatórias), e-mail do responsável e matrícula (opcionais). Os títulos
+  aceitam variações ("Nome do aluno", "Data de nascimento", "E-mail"). As outras colunas são
+  ignoradas e a prévia diz quais. O nascimento é `dd/mm/aaaa` (também com hora zerada ou
+  `aaaa-mm-dd`), com a idade entre 2 e 25 anos. Até 500 alunos e 200 mil caracteres por planilha.
+  Aspas, aspas dobradas, quebra de linha dentro das aspas, BOM e CRLF são lidos.
+- **A chave estável:** o número de matrícula da secretaria quando a planilha traz (`ra:12345`, sem
+  zeros à esquerda); sem ele, o nome sem acento e o nascimento (`nome:ana clara|2016-03-14`). A
+  turma fica fora da chave de propósito: o aluno que muda de turma ou de ano continua o mesmo. O
+  cadastro guarda também a chave do nome (`name_key`): a planilha com o número acha o aluno
+  cadastrado antes sem ele e, quando o aluno volta para uma turma por essa planilha, o cadastro passa
+  a usar o número. Dois números diferentes com o mesmo nome e nascimento são dois alunos.
+- **Migrations do Institutions** (gerador oficial):
+  - `0019_e3_matricula_importacao` (gerada): as tabelas `import_batches`, `learner_registrations` e
+    `class_enrollments`;
+  - `0020_e3_matricula_rls` (custom): FORCE e as duas políticas em cada tabela. A escola lê e grava
+    as três (`SELECT, INSERT, UPDATE`), só as linhas dela. Nunca apaga.
+- **As tabelas e as regras do banco:**
+  - `import_batches`: o ano letivo da mesma escola (FK composta), a situação, o nome do arquivo, até
+    500 linhas, `rows` (jsonb com a linha, o resultado e a frase) e `applied_at` só na salva;
+  - `learner_registrations`: um cadastro por chave estável em cada escola (único), nome de 3 a 120
+    caracteres, nascimento, a turma como veio e a achada (FK composta), o e-mail em minúsculas, a
+    planilha de onde veio (FK composta) e a situação;
+  - `class_enrollments`: a turma e o cadastro da mesma escola (FKs compostas), `profile_id` (fica
+    nulo até o E5), a situação, `started_at`, `activated_at` (obrigatório na ativa), `ended_at` e
+    `ended_reason` só na encerrada (cada um conferido sozinho) e `delete_after` só na encerrada. No
+    máximo uma matrícula aberta por aluno (único parcial).
+- **As vagas:**
+  - a vaga é de um aluno com matrícula ativa (G5): `seatsUsed` conta as ativas;
+  - a solicitada guarda o lugar: matricular (salvar a planilha) cabe só se ativas mais solicitadas
+    ficam dentro das vagas; ativar cabe só se as ativas ficam dentro das vagas;
+  - encerrar libera a vaga na hora;
+  - a unidade e o contrato do G5 mostram `used`, `reserved` e `free`; o Admin mostra as ativas;
+  - o contrato nunca baixa para menos que as ativas (regra do E2, agora com a conta de verdade e a
+    trava das vagas).
+- **A turma:** até quantos alunos cabem conta as matrículas abertas. Baixar o limite da turma passa
+  pela trava das vagas. A turma com matrícula aberta não se encerra (os alunos mudam de turma ou
+  saem antes; no fim do ano, encerrar o ano encerra tudo).
+- **A planilha (G8):**
+  - enviar grava a prévia: cada linha com o resultado (`ok`, `erro`, `duplicada`, `ja_existe`,
+    `turma_nao_existe`, `turma_cheia`, `sem_vaga`), a frase e as vagas depois de salvar. Nada entra
+    ainda. Sem dizer o ano, vale o em andamento;
+  - a turma é achada pelo nome exato; senão sem acento, sem `º` e sem "ano" ("5º B" acha "5º ano
+    B"). Duas turmas que empatam dão erro na linha;
+  - salvar decide cada linha de novo com o banco de agora, com as travas, e para cada linha que entra
+    cria o cadastro (ou volta o que já existia) e a matrícula `solicitada`. A turma criada depois da
+    prévia já vale;
+  - salvar de novo devolve a mesma planilha. A mesma planilha enviada de novo diz "já está na
+    escola". Nada duplica;
+  - descartar não grava nada. Salvar e descartar tiram das linhas o nome, a turma, o nascimento e o
+    e-mail (ficam a linha, o resultado e os ids).
+- **Os alunos e a matrícula (G9 e G7):**
+  - a lista mostra cada aluno com a matrícula de agora (a aberta ou, sem ela, a última) e a turma,
+    com o filtro da turma e da situação, e as contagens;
+  - ativar abre o acesso da solicitada (até o E5, quem ativa é a gestão ou a coordenação);
+  - encerrar marca `saiu_da_escola`, libera a vaga e arquiva o cadastro sem outra matrícula aberta;
+  - mudar de turma encerra a matrícula de agora com `mudou_de_turma` e abre outra na turma nova com
+    a mesma situação (a ativa continua com a vaga). Vale também para uma turma do ano seguinte, na
+    virada;
+  - toda matrícula encerrada ganha `delete_after` 90 dias depois do dia do fim (dia de São Paulo);
+  - encerrar o ano letivo encerra as turmas e as matrículas abertas delas com `fim_do_ano` e arquiva
+    os cadastros sem matrícula aberta;
+  - a planilha das turmas do ano (CSV) é uma leitura: a escola baixa antes de encerrar o ano e, nos
+    90 dias, também depois.
+- **As travas** (para as corridas não passarem dos limites e não se travarem):
+  - uma trava de transação por escola para as vagas (`institutions:seats:<id>`): salvar a planilha,
+    ativar, mudar de turma e baixar o limite da turma. A mudança do contrato pega a dos professores e
+    depois a das vagas;
+  - salvar trava a planilha (`for update`), o ano (`for share`) e as turmas ativas do ano (`for
+    share`): encerrar a turma ou o ano ao mesmo tempo espera;
+  - mudar de turma trava a turma nova antes da matrícula, na mesma ordem de encerrar o ano (turmas
+    antes das matrículas). Na ordem contrária, as duas se travavam (prova na bateria);
+  - encerrar a turma trava a linha dela (`for update`) antes de contar os alunos.
+- **Rotas do serviço** (espaço, prefixo `/institutions/space/:institutionId/school`, só a gestão e a
+  coordenação):
+  - `POST /imports` `{fileName?, csv, schoolYearId?}` (201), `GET /imports/:batchId`,
+    `POST /imports/:batchId/apply` e `/discard`;
+  - `GET /students?classId=&status=`;
+  - `POST /enrollments/:enrollmentId/activate`, `/end` e `/move` `{classId}`;
+  - `GET /years/:yearId/export` (CSV, `attachment`);
+  - erros novos: 409 `SEATS_FULL` (as vagas do contrato) e 409 `CLASS_FULL` (a turma). Os outros são
+    os do E2 (`SCHOOL_INVALID`, `SCHOOL_NOT_FOUND`, `SCHOOL_CONFLICT`, `INSTITUTION_UNAVAILABLE`);
+  - o teto do corpo do serviço passou de 16 KB para 512 KB (`MAX_REQUEST_BODY_BYTES`), por causa da
+    planilha.
+- **Borda:** as 9 rotas entram no `institutions-routes.ts` com o molde do espaço (conta ativa, sem
+  papel na borda, trilha nas escritas). A prévia aceita até 512 KB e 20 s; salvar tem 30 s. As duas
+  têm 10 pedidos por minuto. O Kids não alcança nenhuma.
+- **Costuras para o E5 e o E6 (sem código novo):**
+  - E5: o perfil provisório da escola chega pelo Auth com a matrícula como chave. Quando ele existir,
+    o serviço grava `profile_id` e ativa a matrícula pelo mesmo caminho de `activate` (a trava das
+    vagas e a conta são as mesmas). O bilhete, o crachá e a "família que já usa" (G8) são do E5;
+  - E6: a vaga no Members (`profile_allocations`) acompanha ativar, encerrar e mudar de turma. A
+    regra da vaga já está toda aqui; o E6 só espelha.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `institution-school-import` (13) e `institution-school` (6);
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-students.service`
+    (11) e `students-routes` (3), mais os casos novos do journal e do E2;
+  - `tests/db/isolation.test.ts` em bancos novos do Postgres local: 51 de 51. As três tabelas estão
+    na `TABLES` e na semente. B não lê, não grava e não muda nada de A, nem pelo repositório; o espaço
+    não apaga; os CHECKs, os únicos e as FKs compostas; o fluxo inteiro no SQL de verdade; as
+    corridas com a trava de verdade (salvar duas vezes, o último lugar da turma, a última vaga do
+    contrato, baixar as vagas no meio de uma ativação, salvar enquanto o ano é encerrado, mudar de
+    turma enquanto o ano é encerrado) e a prova por mutação das matrículas;
+  - provas por mutação feitas à mão e desfeitas: sem a trava das vagas na mudança do contrato, o
+    caso de baixar as vagas reprova; com a ordem antiga de mudar de turma, o banco acusa a trava
+    mútua (deadlock);
+  - gateway: `institutions-config` (37) e `route-registry` (41);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - só CSV. O `.xlsx` não é lido neste lote: a secretaria salva como "CSV UTF-8";
+  - o apagar em 90 dias só marca (`delete_after`). Nenhum ciclo apaga ainda; ele vem quando houver
+    os registros da turma (tarefas e resultados, E4). A planilha das turmas ainda não leva tarefas
+    nem resultados;
+  - a prévia que ninguém salva nem descarta guarda as linhas com os nomes até ser descartada (falta
+    um ciclo de limpeza);
+  - a lista dos alunos devolve até 5.000 por vez, sem paginação;
+  - "já está na escola" não muda o cadastro (o e-mail novo de uma linha que já existe não entra). O
+    aluno que volta pela planilha ganha o e-mail novo, quando a linha traz;
+  - o cadastro `nova` existe no vocabulário, mas a planilha sempre cria o cadastro já matriculado (a
+    linha que não cabe fica de fora e entra quando a escola mandar a planilha de novo);
+  - a "família que já usa o Sistema Zero", os irmãos na mesma família, o bilhete e o crachá do G8 e
+    do G9 são do E5;
+  - o cadastro avulso de um aluno (sem planilha) não existe neste lote;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.

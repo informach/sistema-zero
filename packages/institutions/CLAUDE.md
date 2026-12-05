@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A matrícula na turma e a planilha da secretaria (04/12/2026, lote E3)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E3). Vocabulário, vistas, a leitura
+do CSV e a chave estável em `@sistemazero/core/institutions` (`school-students.ts` e
+`school-import.ts`, puros, rodam no navegador).
+- **Banco:** `0019_e3_matricula_importacao` (gerada: `import_batches`, `learner_registrations`,
+  `class_enrollments`) e `0020_e3_matricula_rls` (custom; o espaço tem `SELECT, INSERT, UPDATE` nas
+  três, nunca apaga). ⚠️ A matrícula na turma é `class_enrollments`, NÃO a `enrollments` antiga (a
+  inscrição da família pelo código, histórico; não conta mais nas vagas). Um cadastro por
+  `stable_key` (`ra:<número>` ou `nome:<nome sem acento>|<nascimento>`) e uma matrícula aberta por
+  aluno (únicos); FKs compostas para a turma, o cadastro, a planilha e o ano da MESMA escola.
+- **Vagas:** `used` = matrículas ativas (a vaga do G5), `reserved` = solicitadas (guardam o lugar).
+  Salvar a planilha cabe se ativas + solicitadas ficam dentro das vagas; ativar, se as ativas ficam.
+  Encerrar libera na hora. Tudo que muda vagas ou lugares de turma pega `lockSeats()` (trava de
+  transação por escola, `school-students.repository.ts`), também a mudança do contrato (depois da
+  trava dos professores). `studentsByClass` conta as abertas (o limite da turma).
+- **Serviço:** `InstitutionSchoolStudentsService` (prévia, salvar, descartar, alunos, ativar,
+  encerrar, mudar de turma, exportar o ano em CSV). O acesso ao espaço (convite aceito no banco,
+  vínculo no auth nas escritas) saiu do `InstitutionSchoolService` para `SchoolAccess`
+  (`application/school-access.ts`), usado pelos dois. Encerrar o ano (`updateYear`) encerra também
+  as matrículas abertas (`fim_do_ano`, `delete_after` = hoje + 90); a turma com matrícula aberta não
+  se encerra.
+- **Ordem das travas:** vagas → planilha (`update`) → ano (`share`) → turmas do ano (`share`) no
+  salvar; vagas → turma nova (`share`) → matrícula (`update`) no mudar de turma (turmas antes das
+  matrículas, como encerrar o ano: a ordem contrária dá deadlock, provado na bateria).
+- **Rotas** (`students.routes.ts`, prefixo `/institutions/space/:institutionId/school`): `imports*`,
+  `students`, `enrollments/:id/activate|end|move`, `years/:yearId/export`. Erros novos 409
+  `SEATS_FULL` e `CLASS_FULL`. `MAX_REQUEST_BODY_BYTES` padrão agora 512 KB (a planilha).
+- **Não existe ainda:** o ciclo que apaga depois de `delete_after`, o `.xlsx`, o perfil provisório,
+  o bilhete e o crachá (E5) e a vaga no Members (E6). Até o E5, ativar é da gestão ou coordenação.
+
 ## A escola: unidade, ano letivo, turmas, contrato, cobranças e implantação (04/12/2026, lote E2)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E2). O vocabulário e as vistas moram
@@ -34,8 +65,8 @@ em `@sistemazero/core/institutions` (`school.ts`); o preço, em `@sistemazero/co
 - **Limite de professores:** o convite de professor (`createInvitation` do espaço) e o professor novo
   nas turmas contam com `lockSchoolTeachers` (trava de transação por escola) contra o
   `max_teachers` do contrato em vigor (sem contrato, 4): 409 `TEACHER_LIMIT`.
-- **Costura do E3:** `seatsUsed` conta as inscrições confirmadas e `studentsByClass` devolve vazio
-  até a matrícula na turma existir.
+- **Costura do E3 (fechada no E3):** `seatsUsed` conta as matrículas ativas e `studentsByClass` as
+  matrículas abertas de `class_enrollments`.
 
 ## O serviço das escolas (04/12/2026, Sistema Zero Escola, lote E1)
 
