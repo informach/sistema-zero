@@ -43,7 +43,12 @@ export class DrizzleProfileAdultNoticeRepository implements ProfileAdultNoticeRe
       )
       .orderBy(asc(profiles.birthDate), asc(profiles.id))
       .limit(input.limit)
-    return rows.flatMap((row) => (row.birthDate ? [{ ...row, birthDate: row.birthDate }] : []))
+    // A junção com a conta já tira o perfil provisório da escola (sem conta); o filtro só estreita.
+    return rows.flatMap((row) =>
+      row.birthDate && row.accountUserId
+        ? [{ ...row, birthDate: row.birthDate, accountUserId: row.accountUserId }]
+        : [],
+    )
   }
 
   async markNotified(input: {

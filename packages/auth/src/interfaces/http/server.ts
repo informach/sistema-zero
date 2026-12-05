@@ -71,6 +71,7 @@ import type { FamilyProfileCreationService } from '../../application/profiles/fa
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
+import type { SchoolAccessService } from '../../application/school-access/school-access.service'
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
@@ -134,6 +135,7 @@ import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
+import { schoolAccessRoutes } from './routes/school-access.routes'
 import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
@@ -208,6 +210,8 @@ export interface HttpDeps {
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
   studyAccess?: StudyAccessService
+  /** E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá. */
+  schoolAccess?: SchoolAccessService
   learnerProfileDetails: LearnerProfileDetailsService
   /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
   institutionLinks?: InstitutionLinksService
@@ -452,6 +456,16 @@ export function createServer(deps: HttpDeps) {
       studyAccessRoutes({
         service: deps.studyAccess,
         tokenIssuer: deps.tokenIssuer,
+        trustProxy: deps.env.TRUST_PROXY,
+        trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+      }),
+    )
+  if (deps.schoolAccess)
+    app.use(
+      schoolAccessRoutes({
+        service: deps.schoolAccess,
+        tokenIssuer: deps.tokenIssuer,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         trustProxy: deps.env.TRUST_PROXY,
         trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
       }),

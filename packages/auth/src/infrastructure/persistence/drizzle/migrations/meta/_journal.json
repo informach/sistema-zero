@@ -386,6 +386,13 @@
       "when": 1796396297744,
       "tag": "0054_refresh_family_app",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796440064778,
+      "tag": "0055_e5_escola_acesso",
+      "breakpoints": true
     }
   ]
 }

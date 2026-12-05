@@ -1821,6 +1821,13 @@
       "when": 1796408283598,
       "tag": "0259_journey_history_curriculum_switch",
       "breakpoints": true
+    },
+    {
+      "idx": 260,
+      "version": "7",
+      "when": 1796438565669,
+      "tag": "0260_e5_tentativa_da_escola",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,312 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { ValidationError } from '@sistemazero/core/errors'
+import { ForbiddenError, TooManyRequestsError } from '@sistemazero/core/http'
+import type { SchoolSessionClaim } from '@sistemazero/core/security'
+import { SignJWT } from 'jose'
+import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
+import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
+import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import {
+  SchoolBadgeInvalidError,
+  SchoolDeviceRequiredError,
+  SchoolTicketInvalidError,
+} from '../../src/domain/school-access/errors'
+import {
+  createSchoolCode,
+  schoolBadgeValidUntil,
+  schoolLearnerRequestHash,
+  schoolSecretHash,
+} from '../../src/domain/school-access/policy'
+import { ParentReauthenticationRequiredError } from '../../src/domain/study-access/errors'
+import { UserAggregate } from '../../src/domain/user/user.aggregate'
+import { Email } from '../../src/domain/value-objects/email'
+import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
+import { hs256Signing, TEST_AUDIENCE, TEST_HS256_SECRET, TEST_ISSUER } from '../helpers'
+
+const school = (): SchoolSessionClaim => ({
+  kind: 'school',
+  sessionId: randomUUID(),
+  deviceId: randomUUID(),
+  institutionId: randomUUID(),
+  badgeId: randomUUID(),
+})
+
+const issuer = (valid = true) =>
+  createJoseTokenIssuer({
+    signing: hs256Signing(),
+    issuer: TEST_ISSUER,
+    audience: TEST_AUDIENCE,
+    accessTtlSeconds: 900,
+    validateKidsSession: async () => valid,
+  })
+
+async function signed(claims: Record<string, unknown>, subject: string) {
+  const now = Math.floor(Date.now() / 1000)
+  return new SignJWT({ typ: 'access', role: 'customer', status: 'active', ...claims })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(subject)
+    .setIssuer(TEST_ISSUER)
+    .setAudience(TEST_AUDIENCE)
+    .setIssuedAt(now)
+    .setExpirationTime(now + 600)
+    .sign(new TextEncoder().encode(TEST_HS256_SECRET))
+}
+
+describe('token da sessão do crachá (E5)', () => {
+  test('só o mínimo: o perfil no sub, a claim school, sem e-mail, pfl, inst ou app', async () => {
+    const profileId = randomUUID()
+    const kids = school()
+    const { token, expiresInSeconds } = await issuer().issueSchoolAccessToken({
+      profileId,
+      kids,
+      expiresInSeconds: 600,
+    })
+    expect(expiresInSeconds).toBe(600)
+    const claims = await issuer().verifyAccessToken(token)
+    expect(claims).toMatchObject({ sub: profileId, kids, role: 'customer', status: 'active' })
+    expect(claims?.email).toBe('')
+    expect(claims?.pfl).toBeUndefined()
+    expect(claims?.inst).toBeUndefined()
+    expect(claims?.app).toBeUndefined()
+    // O prazo nunca passa do access token de sempre.
+    const short = createJoseTokenIssuer({
+      signing: hs256Signing(),
+      issuer: TEST_ISSUER,
+      audience: TEST_AUDIENCE,
+      accessTtlSeconds: 300,
+    })
+    expect(
+      (await short.issueSchoolAccessToken({ profileId, kids, expiresInSeconds: 600 }))
+        .expiresInSeconds,
+    ).toBe(300)
+  })
+
+  test('sessão encerrada no Auth: o token deixa de valer', async () => {
+    const { token } = await issuer().issueSchoolAccessToken({
+      profileId: randomUUID(),
+      kids: school(),
+      expiresInSeconds: 600,
+    })
+    expect(await issuer(false).verifyAccessToken(token)).toBeNull()
+  })
+
+  test('o emissor da conta recusa a claim school; a claim school com pfl, inst ou act não vale', async () => {
+    const user = UserAggregate.register({
+      id: randomUUID(),
+      email: Email.create('ana@example.com'),
+      passwordHash: 'x',
+      firstName: 'Ana',
+      lastName: 'Lima',
+    })
+    expect(
+      await issuer()
+        .issueAccessToken(user, { kids: school() })
+        .then(
+          () => 'emitiu',
+          () => 'recusou',
+        ),
+    ).toBe('recusou')
+    const profileId = randomUUID()
+    const kids = school()
+    for (const extra of [
+      { pfl: { accountId: randomUUID() } },
+      { inst: [{ i: randomUUID(), k: 'escola', r: 'aluno' }] },
+      { act: { sub: randomUUID() } },
+    ])
+      expect(
+        await issuer().verifyAccessToken(await signed({ kids, ...extra }, profileId)),
+      ).toBeNull()
+    expect(await issuer().verifyAccessToken(await signed({ kids }, 'nao-e-uuid'))).toBeNull()
+    expect(await issuer().verifyAccessToken(await signed({ kids }, profileId))).not.toBeNull()
+    expect(
+      await issuer()
+        .issueSchoolAccessToken({ profileId: 'x', kids, expiresInSeconds: 600 })
+        .then(
+          () => 'emitiu',
+          () => 'recusou',
+        ),
+    ).toBe('recusou')
+  })
+})
+
+describe('régua do acesso da escola (E5)', () => {
+  test('os códigos usam só o alfabeto da escola e os hashes separam os tipos', () => {
+    for (const length of [6, 7, 8, 32])
+      expect(createSchoolCode(length)).toMatch(/^[A-HJ-NP-Z2-9]+$/)
+    expect(schoolSecretHash('ticket', 'ABC')).not.toBe(schoolSecretHash('badge', 'ABC'))
+    expect(schoolLearnerRequestHash(' Theo  Costa ', '2016-03-14')).toBe(
+      schoolLearnerRequestHash('Theo Costa', '2016-03-14'),
+    )
+  })
+
+  test('o crachá vale até o fim do último dia do ano letivo em São Paulo', () => {
+    expect(schoolBadgeValidUntil('2027-12-20').toISOString()).toBe('2027-12-21T03:00:00.000Z')
+  })
+})
+
+describe('SchoolAccessService sem banco (E5)', () => {
+  function stub(overrides: Partial<SchoolAccessRepository> = {}) {
+    const calls: string[] = []
+    const repository = new Proxy({} as SchoolAccessRepository, {
+      get(_target, property: string) {
+        if (property in overrides) return overrides[property as keyof SchoolAccessRepository]
+        return async () => {
+          calls.push(property)
+          if (property === 'attemptsExhausted') return false
+          if (property === 'takeAttempt') return true
+          return null
+        }
+      },
+    })
+    const service = new SchoolAccessService({
+      repository,
+      tokens: issuer(),
+      guardians: {
+        resolveParentSession: async (userId, sessionId) => ({
+          actor: { actorId: userId, sessionId },
+          recentAuthentication: false,
+        }),
+      },
+      guardianAuthority: {
+        authorize: async () => {
+          throw new Error('não deveria autorizar')
+        },
+      },
+    })
+    return { service, calls }
+  }
+  const adult = (extra: Partial<AccessTokenClaims> = {}): AccessTokenClaims => ({
+    sub: randomUUID(),
+    sid: randomUUID(),
+    authTime: Math.floor(Date.now() / 1000),
+    email: 'mae@example.com',
+    firstName: 'Mariana',
+    lastName: 'Costa',
+    role: 'customer',
+    status: 'active',
+    ...extra,
+  })
+  const failure = (promise: Promise<unknown>) =>
+    promise.then(
+      () => null,
+      (error: unknown) => error,
+    )
+
+  test('o pedido do perfil usa o cadastro como chave e confere o nascimento', async () => {
+    const { service } = stub()
+    const registrationId = randomUUID()
+    const base = {
+      requestId: registrationId,
+      institutionId: randomUUID(),
+      registrationId,
+      fullName: 'Theo Costa',
+      birthDate: '2016-03-14',
+    }
+    expect(
+      await failure(service.ensureLearnerProfile({ ...base, requestId: randomUUID() })),
+    ).toBeInstanceOf(ValidationError)
+    expect(
+      await failure(service.ensureLearnerProfile({ ...base, birthDate: '2999-01-01' })),
+    ).toBeInstanceOf(ValidationError)
+    expect(await failure(service.ensureLearnerProfile({ ...base, fullName: 'Ab' }))).toBeInstanceOf(
+      ValidationError,
+    )
+  })
+
+  test('crachá de ano letivo que já acabou e lote com aluno repetido são recusados', async () => {
+    const { service } = stub()
+    const registrationId = randomUUID()
+    const base = {
+      institutionId: randomUUID(),
+      institutionName: 'Escola Ipê Amarelo',
+      issuedBy: randomUUID(),
+    }
+    expect(
+      await failure(
+        service.issueBadges({
+          ...base,
+          validThrough: '2020-12-20',
+          items: [{ registrationId, className: '5º B', fullName: 'Theo Costa' }],
+        }),
+      ),
+    ).toBeInstanceOf(ValidationError)
+    expect(
+      await failure(
+        service.issueTickets({
+          ...base,
+          items: [
+            { registrationId, className: '5º B' },
+            { registrationId, className: '5º B' },
+          ],
+        }),
+      ),
+    ).toBeInstanceOf(ValidationError)
+  })
+
+  test('o bilhete é do Família: Kids adulto, Escola e perfil não passam; resgatar pede login recente', async () => {
+    const { service, calls } = stub()
+    const kidsParent = adult({
+      sid: undefined,
+      kids: { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 10 },
+    })
+    for (const claims of [
+      kidsParent,
+      adult({ app: 'escola' }),
+      adult({ sid: undefined, pfl: { accountId: randomUUID() } }),
+    ])
+      expect(
+        await failure(service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })),
+      ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await failure(
+        service.redeemTicket(adult(), {
+          code: 'K7QM-4P2X',
+          birthDate: '2016-03-14',
+          mode: 'take_provisional',
+        }),
+      ),
+    ).toBeInstanceOf(ParentReauthenticationRequiredError)
+    expect(calls).not.toContain('redeemTicket')
+  })
+
+  test('código fora do formato conta como tentativa e não vai ao banco do bilhete', async () => {
+    const { service, calls } = stub()
+    expect(
+      await failure(service.checkTicket(adult(), { code: 'curto', birthDate: '2016-03-14' })),
+    ).toBeInstanceOf(SchoolTicketInvalidError)
+    expect(calls).toEqual(['attemptsExhausted', 'takeAttempt'])
+  })
+
+  test('tentativas esgotadas: 429 antes de qualquer conferência', async () => {
+    const { service, calls } = stub({ attemptsExhausted: async () => true })
+    expect(
+      await failure(service.checkTicket(adult(), { code: 'K7QM-4P2X', birthDate: '2016-03-14' })),
+    ).toBeInstanceOf(TooManyRequestsError)
+    expect(calls).not.toContain('checkTicket')
+  })
+
+  test('o tablet sem token válido não chega ao crachá; crachá errado conta no tablet', async () => {
+    const device = {
+      id: randomUUID(),
+      institutionId: randomUUID(),
+      institutionName: 'Escola',
+      label: 'Tablet 07',
+      location: null,
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 86_400_000),
+      lastEntryAt: null,
+      lastClassName: null,
+      revokedAt: null,
+    }
+    const { service, calls } = stub({ findDevice: async () => device })
+    expect(await failure(service.enter({ deviceToken: 'curto', code: 'QM74P2' }))).toBeInstanceOf(
+      SchoolDeviceRequiredError,
+    )
+    const token = 'a'.repeat(43)
+    expect(await failure(service.enter({ deviceToken: token, code: 'QM74P' }))).toBeInstanceOf(
+      SchoolBadgeInvalidError,
+    )
+    expect(calls).toEqual(['attemptsExhausted', 'takeAttempt'])
+  })
+})

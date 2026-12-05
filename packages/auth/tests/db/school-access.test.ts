@@ -1,0 +1,783 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { TooManyRequestsError } from '@sistemazero/core/http'
+import { normalizeSchoolTicketCode } from '@sistemazero/core/institutions'
+import { parseKidsSessionClaim } from '@sistemazero/core/security'
+import { eq, sql } from 'drizzle-orm'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
+import { decodeJwt } from 'jose'
+import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
+import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import {
+  SchoolBadgeInvalidError,
+  SchoolDeviceCodeInvalidError,
+  SchoolDeviceRequiredError,
+  SchoolLinkConflictError,
+  SchoolProfileConflictError,
+  SchoolSessionInvalidError,
+  SchoolTicketInvalidError,
+  SchoolTicketLockedError,
+  SchoolTicketUsedError,
+} from '../../src/domain/school-access/errors'
+import { schoolSecretHash } from '../../src/domain/school-access/policy'
+import { UserAggregate } from '../../src/domain/user/user.aggregate'
+import { Email } from '../../src/domain/value-objects/email'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import {
+  institutionAccessTickets,
+  institutionBadges,
+  institutionLearnerProfiles,
+  institutionSchoolSessions,
+  profileAdmissions,
+  profiles,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
+import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
+import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
+import { silentLogger } from '../fakes/in-memory'
+import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
+
+/**
+ * E5 (Sistema Zero Escola) no PostgreSQL real: o perfil provisório sem conta (CHECK), a
+ * idempotência pela matrícula, o bilhete de uso único com reemissão e trava, o resgate nos dois
+ * modos (atômico e repetível), o tablet, o crachá e a sessão conferida a cada pedido. Banco próprio
+ * de teste (`TEST_DATABASE_URL`, com "test" no nome); sem ele a suíte se pula.
+ */
+const databaseUrl = process.env.TEST_DATABASE_URL
+const INTERNAL_TOKEN = 'internal-token-for-school-tests'
+const STAFF = '33333333-3333-4333-8333-333333333333'
+
+/** A falha de uma promessa (o `expect().rejects` do Bun trava com o postgres.js nesta suíte). */
+const failure = (promise: PromiseLike<unknown>) =>
+  Promise.resolve(promise).then(
+    () => null,
+    (error: unknown) => error,
+  )
+
+describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => {
+  let conn: DbConnection
+  let repository: DrizzleSchoolAccessRepository
+  let users: DrizzleUserRepository
+  let adult: UserAggregate
+  let otherAdult: UserAggregate
+  let allowLink = true
+  // Cada teste com as suas escolas: o banco é compartilhado entre os testes, sem truncar.
+  let SCHOOL_A = randomUUID()
+  let SCHOOL_B = randomUUID()
+  const issuer = () =>
+    createJoseTokenIssuer({
+      signing: hs256Signing(),
+      issuer: TEST_ISSUER,
+      audience: TEST_AUDIENCE,
+      accessTtlSeconds: 900,
+      validateKidsSession: (claims) =>
+        claims.kids?.kind === 'school'
+          ? repository.validateSession(claims.kids, claims.sub, new Date())
+          : Promise.resolve(false),
+    })
+  const service = () =>
+    new SchoolAccessService({
+      repository,
+      tokens: issuer(),
+      guardians: {
+        resolveParentSession: async (userId, sessionId) => ({
+          actor: { actorId: userId, sessionId },
+          recentAuthentication: true,
+        }),
+      },
+      guardianAuthority: {
+        authorize: async (request) => ({
+          actor: request.actor,
+          profileId: request.profileId,
+          permission: request.permission,
+          allowed: allowLink,
+          authorizationVersion: allowLink ? 1 : null,
+          validUntil: new Date(Date.now() + 1500).toISOString(),
+        }),
+      },
+    })
+
+  beforeAll(async () => {
+    if (!databaseUrl) throw new Error('TEST_DATABASE_URL é obrigatório para esta suíte')
+    if (!new URL(databaseUrl).pathname.includes('test'))
+      throw new Error('Use banco dedicado de teste')
+    conn = createDbConnection(databaseUrl, { max: 8 })
+    await conn.sql`set client_min_messages = warning`
+    await migrate(conn.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'auth_migrations',
+      migrationsSchema: 'drizzle',
+    })
+    repository = new DrizzleSchoolAccessRepository(conn.db)
+    users = new DrizzleUserRepository(conn.db)
+  })
+  afterAll(async () => {
+    await conn?.close()
+  })
+  beforeEach(async () => {
+    allowLink = true
+    SCHOOL_A = randomUUID()
+    SCHOOL_B = randomUUID()
+    adult = UserAggregate.register({
+      id: randomUUID(),
+      email: Email.create(`familia-${randomUUID()}@example.com`),
+      passwordHash: 'unused-test-hash',
+      firstName: 'Mariana',
+      lastName: 'Costa',
+      role: 'customer',
+    })
+    otherAdult = UserAggregate.register({
+      id: randomUUID(),
+      email: Email.create(`outra-${randomUUID()}@example.com`),
+      passwordHash: 'unused-test-hash',
+      firstName: 'Outra',
+      lastName: 'Pessoa',
+      role: 'customer',
+    })
+    await users.create(adult)
+    await users.create(otherAdult)
+  })
+
+  function claimsOf(user: UserAggregate): AccessTokenClaims {
+    return {
+      sub: user.id,
+      sid: randomUUID(),
+      authTime: Math.floor(Date.now() / 1000),
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      role: user.role,
+      status: user.status,
+      app: 'familia',
+    }
+  }
+
+  async function learner(registrationId = randomUUID(), institutionId = SCHOOL_A) {
+    const receipt = await service().ensureLearnerProfile({
+      requestId: registrationId,
+      institutionId,
+      registrationId,
+      fullName: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    return { registrationId, institutionId, profileId: receipt.profileId }
+  }
+
+  async function ticket(registrationId: string, institutionId = SCHOOL_A) {
+    const { tickets } = await service().issueTickets({
+      institutionId,
+      institutionName: 'Escola Ipê Amarelo',
+      issuedBy: STAFF,
+      items: [{ registrationId, className: '5º ano B' }],
+    })
+    const issued = tickets[0]
+    if (issued?.outcome !== 'issued') throw new Error('Bilhete não saiu')
+    return issued.code
+  }
+
+  async function badge(registrationId: string, institutionId = SCHOOL_A) {
+    const { badges } = await service().issueBadges({
+      institutionId,
+      institutionName: 'Escola Ipê Amarelo',
+      issuedBy: STAFF,
+      validThrough: '2099-12-20',
+      items: [{ registrationId, className: '5º ano B', fullName: 'Theo Almeida Costa' }],
+    })
+    const issued = badges[0]
+    if (issued?.outcome !== 'issued') throw new Error('Crachá não saiu')
+    return issued
+  }
+
+  async function tablet(institutionId = SCHOOL_A) {
+    const { code } = await service().createDeviceCode({
+      institutionId,
+      institutionName: 'Escola Ipê Amarelo',
+      createdBy: STAFF,
+      label: 'Tablet 07',
+      location: 'Sala de informática',
+    })
+    return (await service().registerDevice({ code, ip: '10.0.0.1' })).deviceToken
+  }
+
+  async function legacyChild(owner: UserAggregate) {
+    const id = randomUUID()
+    const now = new Date()
+    await conn.db.insert(profiles).values({
+      id,
+      accountUserId: owner.id,
+      name: 'Theo da família',
+      publicNickname: 'Raio Azul',
+      birthDate: '2016-03-14',
+      admissionState: 'ready',
+      createdAt: now,
+      updatedAt: now,
+    })
+    return id
+  }
+
+  test('o perfil sem conta só existe com a guarda provisória da escola (CHECK)', async () => {
+    const now = new Date()
+    const insert = (values: Partial<typeof profiles.$inferInsert>) =>
+      Promise.resolve(
+        conn.db.insert(profiles).values({
+          id: randomUUID(),
+          accountUserId: null,
+          name: 'Sem conta',
+          createdAt: now,
+          updatedAt: now,
+          ...values,
+        }),
+      )
+    expect(await failure(insert({}))).toBeInstanceOf(Error)
+    expect(
+      await failure(insert({ custodyKind: 'recovery_pending', recoveryCaseId: randomUUID() })),
+    ).toBeInstanceOf(Error)
+    await insert({
+      custodyKind: 'institutional_provisional',
+      custodyInstitutionId: SCHOOL_A,
+      custodyRegistrationId: randomUUID(),
+    })
+    // O leitor de perfil da família não enxerga o provisório.
+    const created = await learner()
+    expect(await new DrizzleProfileRepository(conn.db).findById(created.profileId)).toBeNull()
+  })
+
+  test('a matrícula é a chave: repetir devolve o mesmo perfil, outros dados é conflito', async () => {
+    const registrationId = randomUUID()
+    const input = {
+      requestId: registrationId,
+      institutionId: SCHOOL_A,
+      registrationId,
+      fullName: 'Theo  Almeida Costa',
+      birthDate: '2016-03-14',
+    }
+    const [first, second] = await Promise.all([
+      service().ensureLearnerProfile(input),
+      service().ensureLearnerProfile(input),
+    ])
+    expect(first.profileId).toBe(second.profileId)
+    expect([first.created, second.created].sort()).toEqual([false, true])
+    expect(first.provisional).toBe(true)
+    expect(
+      await failure(service().ensureLearnerProfile({ ...input, birthDate: '2016-03-15' })),
+    ).toBeInstanceOf(SchoolProfileConflictError)
+    const [row] = await conn.db.select().from(profiles).where(eq(profiles.id, first.profileId))
+    expect(row).toMatchObject({
+      accountUserId: null,
+      custodyKind: 'institutional_provisional',
+      custodyInstitutionId: SCHOOL_A,
+      custodyRegistrationId: registrationId,
+      name: 'Theo Almeida Costa',
+      admissionState: 'ready',
+      publicProfileEnabled: false,
+      voiceInputEnabled: false,
+    })
+  })
+
+  test('o bilhete guarda só o hash, reemitir troca o anterior e o banco segura um aberto por aluno', async () => {
+    const student = await learner()
+    const first = await ticket(student.registrationId)
+    const second = await ticket(student.registrationId)
+    expect(first).not.toBe(second)
+    const rows = await conn.db
+      .select()
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, student.registrationId))
+    expect(rows.map((row) => [row.generation, row.state]).sort()).toEqual([
+      [1, 'replaced'],
+      [2, 'pending'],
+    ])
+    expect(JSON.stringify(rows)).not.toContain(normalizeSchoolTicketCode(first) ?? '#')
+    const claims = claimsOf(adult)
+    expect(
+      await failure(service().checkTicket(claims, { code: first, birthDate: '2016-03-14' })),
+    ).toBeInstanceOf(SchoolTicketInvalidError)
+    expect(
+      await service().checkTicket(claims, { code: second, birthDate: '2016-03-14' }),
+    ).toMatchObject({
+      status: 'ok',
+      student: {
+        name: 'Theo Almeida Costa',
+        className: '5º ano B',
+        institutionName: 'Escola Ipê Amarelo',
+      },
+    })
+    const pending = rows.find((row) => row.state === 'pending')
+    expect(
+      await failure(
+        Promise.resolve(
+          conn.db.insert(institutionAccessTickets).values({
+            ...(pending as typeof institutionAccessTickets.$inferInsert),
+            id: randomUUID(),
+            generation: 3,
+            codeHash: schoolSecretHash('ticket', 'OUTROCOD'),
+          }),
+        ),
+      ),
+    ).toBeInstanceOf(Error)
+  })
+
+  test('nascimento errado conta no bilhete e na 5ª vez trava; a escola emite outro', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const claims = claimsOf(adult)
+    for (let i = 1; i <= 4; i++)
+      expect(
+        await failure(service().checkTicket(claims, { code, birthDate: '2016-03-15' })),
+      ).toBeInstanceOf(SchoolTicketInvalidError)
+    expect(
+      await failure(
+        service().redeemTicket(claims, { code, birthDate: '2016-03-15', mode: 'take_provisional' }),
+      ),
+    ).toBeInstanceOf(SchoolTicketLockedError)
+    expect(
+      await failure(
+        service().redeemTicket(claims, { code, birthDate: '2016-03-14', mode: 'take_provisional' }),
+      ),
+    ).toBeInstanceOf(SchoolTicketLockedError)
+    const [row] = await conn.db
+      .select()
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, student.registrationId))
+    expect(row?.failedAttempts).toBe(5)
+    expect(row?.lockedAt).not.toBeNull()
+    const fresh = await ticket(student.registrationId)
+    expect(
+      (await service().checkTicket(claimsOf(otherAdult), { code: fresh, birthDate: '2016-03-14' }))
+        .status,
+    ).toBe('ok')
+  })
+
+  test('o adulto que erra o bilhete 10 vezes em 10 minutos espera, mesmo com o código certo', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const claims = claimsOf(adult)
+    for (let i = 0; i < 10; i++)
+      expect(
+        await failure(
+          service().checkTicket(claims, { code: 'ZZZZ-ZZZZ', birthDate: '2016-03-14' }),
+        ),
+      ).toBeInstanceOf(SchoolTicketInvalidError)
+    expect(
+      await failure(service().checkTicket(claims, { code, birthDate: '2016-03-14' })),
+    ).toBeInstanceOf(TooManyRequestsError)
+  })
+
+  test('assumir o provisório: vira filho da conta com admissão, uso único e repetição igual', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const claims = claimsOf(adult)
+    const first = await service().redeemTicket(claims, {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    expect(first).toEqual({ mode: 'take_provisional', profileId: student.profileId, replay: false })
+    const replay = await service().redeemTicket(claims, {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: randomUUID(),
+    })
+    expect(replay).toEqual({ mode: 'take_provisional', profileId: student.profileId, replay: true })
+    expect(
+      await failure(
+        service().redeemTicket(claimsOf(otherAdult), {
+          code,
+          birthDate: '2016-03-14',
+          mode: 'take_provisional',
+        }),
+      ),
+    ).toBeInstanceOf(SchoolTicketUsedError)
+    const [profile] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect(profile).toMatchObject({
+      accountUserId: adult.id,
+      custodyKind: null,
+      custodyInstitutionId: null,
+      custodyRegistrationId: null,
+      admissionState: 'pending',
+      status: 'active',
+    })
+    const [admission] = await conn.db
+      .select()
+      .from(profileAdmissions)
+      .where(eq(profileAdmissions.profileId, student.profileId))
+    expect(admission).toMatchObject({ accountUserId: adult.id, status: 'pending' })
+    const [link] = await conn.db
+      .select()
+      .from(institutionLearnerProfiles)
+      .where(eq(institutionLearnerProfiles.registrationId, student.registrationId))
+    expect(link).toMatchObject({ profileId: student.profileId, linkMode: 'take_provisional' })
+    // Depois do primeiro acesso, a escola não imprime outro bilhete do aluno.
+    const again = await service().issueTickets({
+      institutionId: SCHOOL_A,
+      institutionName: 'Escola Ipê Amarelo',
+      issuedBy: STAFF,
+      items: [{ registrationId: student.registrationId, className: '5º ano B' }],
+    })
+    expect(again.tickets[0]?.outcome).toBe('redeemed')
+  })
+
+  test('ligar o perfil da família: a matrícula passa, o provisório arquiva, o crachá segue e a sessão acaba', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    const entered = await service().enter({ deviceToken: device, code: issued.code })
+    const target = await legacyChild(adult)
+    const result = await service().redeemTicket(claimsOf(adult), {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: target,
+    })
+    expect(result).toEqual({ mode: 'link_existing', profileId: target, replay: false })
+    const [provisional] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect(provisional?.status).toBe('archived')
+    expect(provisional?.accountUserId).toBeNull()
+    expect(
+      (
+        await service().resolve({
+          institutionId: SCHOOL_A,
+          registrationIds: [student.registrationId],
+        })
+      ).links,
+    ).toEqual([
+      {
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+        profileId: target,
+        provisional: false,
+      },
+    ])
+    const [moved] = await conn.db
+      .select()
+      .from(institutionBadges)
+      .where(eq(institutionBadges.id, issued.badgeId))
+    expect(moved?.profileId).toBe(target)
+    // A sessão aberta do provisório acabou; o mesmo crachá entra agora com o perfil da família.
+    const claim = decodeJwt(entered.tokens.accessToken)
+    expect(await issuer().verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(claim.sub).toBe(student.profileId)
+    const again = await service().enter({ deviceToken: device, code: issued.code })
+    expect(again.profile).toEqual({ id: target, nickname: 'Raio Azul' })
+    // O mesmo perfil não representa outro aluno da mesma escola.
+    const sibling = await learner()
+    const siblingCode = await ticket(sibling.registrationId)
+    expect(
+      await failure(
+        service().redeemTicket(claimsOf(adult), {
+          code: siblingCode,
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: target,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolLinkConflictError)
+    // Sem autoridade sobre o perfil escolhido, nada muda.
+    allowLink = false
+    const stranger = await legacyChild(otherAdult)
+    expect(
+      await failure(
+        service().redeemTicket(claimsOf(adult), {
+          code: siblingCode,
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: stranger,
+        }),
+      ),
+    ).toBeInstanceOf(Error)
+    const [siblingTicket] = await conn.db
+      .select({ state: institutionAccessTickets.state })
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, sibling.registrationId))
+    expect(siblingTicket?.state).toBe('pending')
+  })
+
+  test('dois resgates ao mesmo tempo: um vence, o outro vê o bilhete usado', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const results = await Promise.allSettled([
+      service().redeemTicket(claimsOf(adult), {
+        code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+      service().redeemTicket(claimsOf(otherAdult), {
+        code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    expect((failed as PromiseRejectedResult).reason).toBeInstanceOf(SchoolTicketUsedError)
+  })
+
+  test('o tablet: código de uso único, crachá só da escola dele e sessão conferida a cada pedido', async () => {
+    const student = await learner()
+    const issued = await badge(student.registrationId)
+    const { code } = await service().createDeviceCode({
+      institutionId: SCHOOL_A,
+      institutionName: 'Escola Ipê Amarelo',
+      createdBy: STAFF,
+      label: 'Tablet 07',
+      location: null,
+    })
+    const registered = await service().registerDevice({ code, ip: '10.0.0.2' })
+    expect(await failure(service().registerDevice({ code, ip: '10.0.0.2' }))).toBeInstanceOf(
+      SchoolDeviceCodeInvalidError,
+    )
+    expect((await service().recognizeDevice(registered.deviceToken)).device).toEqual({
+      label: 'Tablet 07',
+      location: null,
+      institutionName: 'Escola Ipê Amarelo',
+    })
+    expect(
+      (await service().previewBadge({ deviceToken: registered.deviceToken, code: issued.code }))
+        .badge,
+    ).toEqual({ nickname: 'Theo C.', className: '5º ano B', institutionName: 'Escola Ipê Amarelo' })
+    const entered = await service().enter({ deviceToken: registered.deviceToken, qr: issued.qr })
+    const claims = await issuer().verifyAccessToken(entered.tokens.accessToken)
+    expect(claims?.sub).toBe(student.profileId)
+    expect(claims?.kids).toMatchObject({ kind: 'school', institutionId: SCHOOL_A })
+    expect(claims?.pfl).toBeUndefined()
+    expect(entered.tokens.expiresIn).toBeLessThanOrEqual(600)
+    // O crachá da escola A não abre no tablet da escola B.
+    const otherSchool = await tablet(SCHOOL_B)
+    expect(
+      await failure(service().enter({ deviceToken: otherSchool, code: issued.code })),
+    ).toBeInstanceOf(SchoolBadgeInvalidError)
+    // A claim com outro tablet não vale, nem a renovação com o token de outro tablet.
+    const parsed = parseKidsSessionClaim(claims?.kids)
+    if (parsed?.kind !== 'school') throw new Error('claim')
+    expect(
+      await repository.validateSession(
+        { ...parsed, deviceId: randomUUID() },
+        student.profileId,
+        new Date(),
+      ),
+    ).toBe(false)
+    if (!claims) throw new Error('claims')
+    expect(await failure(service().renew(claims, otherSchool))).toBeInstanceOf(
+      SchoolSessionInvalidError,
+    )
+    const renewed = await service().renew(claims, registered.deviceToken)
+    expect(renewed.tokens.accessToken).toBeString()
+    // Sair encerra a sessão: o token deixa de valer na hora.
+    await service().exit(registered.deviceToken)
+    expect(await issuer().verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(await issuer().verifyAccessToken(renewed.tokens.accessToken)).toBeNull()
+  })
+
+  test('parado 10 minutos, reimpresso, tablet desligado ou matrícula encerrada: a sessão acaba', async () => {
+    const student = await learner()
+    let issued = await badge(student.registrationId)
+    const device = await tablet()
+    const open = async () => {
+      const entered = await service().enter({ deviceToken: device, code: issued.code })
+      return entered.tokens.accessToken
+    }
+    let token = await open()
+    await conn.db
+      .update(institutionSchoolSessions)
+      .set({ idleExpiresAt: sql`created_at + interval '1 second'` })
+      .where(eq(institutionSchoolSessions.institutionId, SCHOOL_A))
+    await Bun.sleep(1100)
+    expect(await issuer().verifyAccessToken(token)).toBeNull()
+
+    token = await open()
+    const old = issued
+    issued = await badge(student.registrationId)
+    expect(await issuer().verifyAccessToken(token)).toBeNull()
+    expect(await failure(service().enter({ deviceToken: device, code: old.code }))).toBeInstanceOf(
+      SchoolBadgeInvalidError,
+    )
+
+    token = await open()
+    const [row] = await service()
+      .listDevices(SCHOOL_A)
+      .then((list) => list.devices)
+    expect(row).toMatchObject({ status: 'pronto', lastClassName: '5º ano B' })
+    await service().revokeDevice({
+      institutionId: SCHOOL_B,
+      deviceId: row?.id ?? '',
+      revokedBy: STAFF,
+    })
+    expect(await issuer().verifyAccessToken(token)).not.toBeNull()
+    await service().revokeDevice({
+      institutionId: SCHOOL_A,
+      deviceId: row?.id ?? '',
+      revokedBy: STAFF,
+    })
+    expect(await issuer().verifyAccessToken(token)).toBeNull()
+    expect(await failure(service().recognizeDevice(device))).toBeInstanceOf(
+      SchoolDeviceRequiredError,
+    )
+    expect((await service().listDevices(SCHOOL_A)).devices[0]?.status).toBe('desligado')
+
+    const fresh = await tablet()
+    const entered = await service().enter({ deviceToken: fresh, code: issued.code })
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: student.registrationId,
+    })
+    expect(await issuer().verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(
+      await failure(service().enter({ deviceToken: fresh, code: issued.code })),
+    ).toBeInstanceOf(SchoolBadgeInvalidError)
+  })
+
+  test('um aluno por tablet e um tablet por aluno', async () => {
+    const ana = await learner()
+    const bia = await learner()
+    const anaBadge = await badge(ana.registrationId)
+    const biaBadge = await badge(bia.registrationId)
+    const first = await tablet()
+    const second = await tablet()
+    const anaFirst = await service().enter({ deviceToken: first, code: anaBadge.code })
+    const biaFirst = await service().enter({ deviceToken: first, code: biaBadge.code })
+    expect(await issuer().verifyAccessToken(anaFirst.tokens.accessToken)).toBeNull()
+    const biaSecond = await service().enter({ deviceToken: second, code: biaBadge.code })
+    expect(await issuer().verifyAccessToken(biaFirst.tokens.accessToken)).toBeNull()
+    expect(await issuer().verifyAccessToken(biaSecond.tokens.accessToken)).not.toBeNull()
+    const open = await conn.db
+      .select()
+      .from(institutionSchoolSessions)
+      .where(
+        sql`${institutionSchoolSessions.endedAt} is null and ${institutionSchoolSessions.institutionId} = ${SCHOOL_A}`,
+      )
+    expect(open).toHaveLength(1)
+    expect(
+      await failure(
+        conn.db.insert(institutionSchoolSessions).values({
+          ...(open[0] as typeof institutionSchoolSessions.$inferInsert),
+          id: randomUUID(),
+        }),
+      ),
+    ).toBeInstanceOf(Error)
+  })
+
+  test('10 crachás errados em 10 minutos travam o tablet, não a escola', async () => {
+    const student = await learner()
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    const other = await tablet()
+    for (let i = 0; i < 10; i++)
+      expect(
+        await failure(service().previewBadge({ deviceToken: device, code: 'ZZZ ZZZ' })),
+      ).toBeInstanceOf(SchoolBadgeInvalidError)
+    expect(
+      await failure(service().enter({ deviceToken: device, code: issued.code })),
+    ).toBeInstanceOf(TooManyRequestsError)
+    expect((await service().enter({ deviceToken: other, code: issued.code })).profile.id).toBe(
+      student.profileId,
+    )
+  })
+
+  test('na borda HTTP: interna só do consumidor institutions, renovar sem Bearer é sessão inválida', async () => {
+    const app = new Elysia()
+      .onError(({ code, error, set }) => {
+        const response = buildErrorResponse({ code, error, logger: silentLogger })
+        set.status = response.status
+        return response.body
+      })
+      .use(
+        schoolAccessRoutes({
+          service: service(),
+          tokenIssuer: issuer(),
+          internalToken: INTERNAL_TOKEN,
+          trustProxy: false,
+          trustedProxyHops: 1,
+        }),
+      )
+      .compile()
+    const registrationId = randomUUID()
+    const body = JSON.stringify({
+      requestId: registrationId,
+      institutionId: SCHOOL_A,
+      registrationId,
+      fullName: 'Bruno Tavares',
+      birthDate: '2016-05-10',
+    })
+    const post = (route: string, headers: Record<string, string>, payload = body) =>
+      app.handle(
+        new Request(`http://localhost${route}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body: payload,
+        }),
+      )
+    expect((await post('/auth/internal/school/profiles', {})).status).toBe(401)
+    expect(
+      (await post('/auth/internal/school/profiles', { 'x-internal-token': INTERNAL_TOKEN })).status,
+    ).toBe(403)
+    expect(
+      (
+        await post('/auth/internal/school/profiles', {
+          'x-internal-token': INTERNAL_TOKEN,
+          'x-consumer-id': 'members',
+        })
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await post('/auth/internal/school/profiles', {
+          'x-internal-token': INTERNAL_TOKEN,
+          'x-consumer-id': 'institutions',
+          'x-auth-user-id': adult.id,
+        })
+      ).status,
+    ).toBe(401)
+    const created = await post('/auth/internal/school/profiles', {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-consumer-id': 'institutions',
+    })
+    expect(created.status).toBe(201)
+    expect(created.headers.get('cache-control')).toBe('private, no-store')
+    const repeated = await post('/auth/internal/school/profiles', {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-consumer-id': 'institutions',
+    })
+    expect(repeated.status).toBe(200)
+    const device = await tablet()
+    const renew = await post(
+      '/auth/school/session/renew',
+      {},
+      JSON.stringify({ deviceToken: device }),
+    )
+    expect(renew.status).toBe(401)
+    expect(((await renew.json()) as { error: { code: string } }).error.code).toBe(
+      'SCHOOL_SESSION_INVALID',
+    )
+    const noDevice = await post(
+      '/auth/school/device',
+      {},
+      JSON.stringify({ deviceToken: 'x'.repeat(43) }),
+    )
+    expect(noDevice.status).toBe(401)
+    // A sessão regular do Escola não resgata bilhete; a do Família sim.
+    const school = { ...claimsOf(adult), app: 'escola' as const }
+    const refused = await failure(
+      service().checkTicket(school, { code: 'AAAA-AAAA', birthDate: '2016-03-14' }),
+    )
+    expect((refused as Error).message).toContain('Família')
+  })
+})

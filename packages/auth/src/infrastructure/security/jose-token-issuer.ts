@@ -13,6 +13,7 @@ import type {
   ActClaim,
   IssueAccessTokenOptions,
   ProfileClaim,
+  SchoolAccessTokenInput,
   TokenIssuer,
 } from '../../domain/ports/token-issuer.port'
 import type { UserAggregate } from '../../domain/user/user.aggregate'
@@ -71,6 +72,8 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
         if (user.signupSource) claims.signupSource = user.signupSource
       }
       if (opts?.kids) {
+        // E5: a sessão do crachá da escola não tem conta e sai só pelo emissor próprio.
+        if (opts.kids.kind === 'school') throw new Error('A sessão da escola tem emissor próprio')
         if (opts.act || (opts.kids.kind === 'student') !== Boolean(opts.profile))
           throw new Error('Contexto Kids incompatível com o perfil')
         claims.kids = opts.kids
@@ -130,6 +133,29 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
       return { token, expiresInSeconds: accessTtlSeconds }
     },
 
+    async issueSchoolAccessToken(input: SchoolAccessTokenInput) {
+      const kids = parseKidsSessionClaim(input.kids)
+      if (kids?.kind !== 'school' || !UUID.test(input.profileId))
+        throw new Error('Sessão da escola inválida')
+      if (!Number.isSafeInteger(input.expiresInSeconds) || input.expiresInSeconds <= 0)
+        throw new Error('Prazo da sessão da escola inválido')
+      const ttl = Math.min(input.expiresInSeconds, accessTtlSeconds)
+      const nowSeconds = Math.floor(Date.now() / 1000)
+      const header: { alg: string; kid?: string } = { alg: signing.alg }
+      if (signing.kid) header.kid = signing.kid
+      // O mínimo: o perfil no `sub`, a sessão da escola e o papel de cliente. Sem e-mail, nome,
+      // telefone, `pfl`, `inst` ou `app` (o JWT fica no tablet da escola).
+      const token = await new SignJWT({ role: 'customer', status: 'active', typ: 'access', kids })
+        .setProtectedHeader(header)
+        .setSubject(input.profileId.toLowerCase())
+        .setIssuer(issuer)
+        .setAudience(audience)
+        .setIssuedAt(nowSeconds)
+        .setExpirationTime(nowSeconds + ttl)
+        .sign(signing.signKey)
+      return { token, expiresInSeconds: ttl }
+    },
+
     async verifyAccessToken(token: string): Promise<AccessTokenClaims | null> {
       let claims: AccessTokenClaims | null
       try {
@@ -154,6 +180,8 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
     },
   }
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 function asString(value: unknown): string | undefined {
   return typeof value === 'string' && value.length > 0 ? value : undefined
@@ -194,9 +222,18 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   // Fora do formato some (o gateway deduz o app pelo contexto); nunca derruba o token.
   const app = parseSessionApp(payload.app)
   if (kids && ((kids.kind === 'student') !== Boolean(pfl) || payload.act)) return null
-  // O aluno não traz a identidade do responsável (ver `issueAccessToken`): os campos ficam
-  // vazios aqui e ninguém no Auth os lê numa sessão de aluno.
-  const student = kids?.kind === 'student'
+  // E5: a sessão do crachá da escola não tem conta: nunca `pfl`, `act` nem `inst`, e o `sub` é o
+  // perfil (um uuid).
+  if (
+    kids?.kind === 'school' &&
+    (payload.pfl !== undefined ||
+      payload.inst !== undefined ||
+      !UUID.test(typeof payload.sub === 'string' ? payload.sub : ''))
+  )
+    return null
+  // O aluno (da família ou da escola) não traz a identidade do responsável (ver `issueAccessToken`):
+  // os campos ficam vazios aqui e ninguém no Auth os lê numa sessão de aluno.
+  const student = kids?.kind === 'student' || kids?.kind === 'school'
   if (!sub || !role || !status || (!student && (!email || !firstName || !lastName))) return null
 
   return {

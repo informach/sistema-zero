@@ -6451,9 +6451,13 @@ export const activityAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
-    /** Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). */
-    creatorAccountId: uuid('creator_account_id').notNull(),
-    familyId: uuid('family_id').notNull(),
+    /**
+     * Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). E5 (Sistema Zero
+     * Escola): o aluno da escola entra pelo crachá, sem conta nem família, então os dois ficam
+     * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
+     */
+    creatorAccountId: uuid('creator_account_id'),
+    familyId: uuid('family_id'),
     libraryId: uuid('library_id').notNull(),
     activityId: uuid('activity_id').notNull(),
     revisionId: uuid('revision_id').notNull(),
@@ -6489,6 +6493,10 @@ export const activityAttempts = members.table(
     check(
       'activity_attempts_origin_check',
       sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+    ),
+    check(
+      'activity_attempts_owner_check',
+      sql`${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and ${t.creatorAccountId} is not null)`,
     ),
     check(
       'activity_attempts_closed_check',

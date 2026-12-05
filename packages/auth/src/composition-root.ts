@@ -94,6 +94,7 @@ import { SelectProfileService } from './application/profiles/select-profile.serv
 import { UpdateProfileDetailsService } from './application/profiles/update-profile.service'
 import { RefreshService } from './application/refresh/refresh.service'
 import { RegisterService } from './application/register/register.service'
+import { SchoolAccessService } from './application/school-access/school-access.service'
 import { SessionStepUpService } from './application/session/session-step-up.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
@@ -169,6 +170,7 @@ import { DrizzleProfileCreationTermsRepository } from './infrastructure/persiste
 import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persistence/drizzle/regular-session-step-up.repository'
+import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
@@ -235,6 +237,8 @@ export async function createApplication(env: Env): Promise<Application> {
   // Adapters
   const users = new DrizzleUserRepository(db)
   const studyAccessRepository = new DrizzleStudyAccessRepository(db)
+  // E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá.
+  const schoolAccessRepository = new DrizzleSchoolAccessRepository(db)
   const desktopSessionRepository = new DrizzleDesktopSessionRepository(db)
   const refreshTokens = new DrizzleRefreshTokenRepository(db)
   const passwordResetTokens = new DrizzlePasswordResetTokenRepository(db)
@@ -272,14 +276,17 @@ export async function createApplication(env: Env): Promise<Application> {
         ? desktopSessionRepository.validate(claims.desktop, claims.sub, new Date())
         : Promise.resolve(false),
     validateKidsSession: (claims) =>
-      claims.kids
-        ? studyAccessRepository.validateSession(
-            claims.kids,
-            claims.pfl?.accountId ?? claims.sub,
-            claims.pfl ? claims.sub : null,
-            new Date(),
-          )
-        : Promise.resolve(false),
+      !claims.kids
+        ? Promise.resolve(false)
+        : claims.kids.kind === 'school'
+          ? // E5: a sessão do crachá da escola tem leitor próprio (tablet, crachá e perfil de agora).
+            schoolAccessRepository.validateSession(claims.kids, claims.sub, new Date())
+          : studyAccessRepository.validateSession(
+              claims.kids,
+              claims.pfl?.accountId ?? claims.sub,
+              claims.pfl ? claims.sub : null,
+              new Date(),
+            ),
     signing,
     issuer: env.JWT_ISSUER,
     audience: env.JWT_AUDIENCE,
@@ -489,6 +496,12 @@ export async function createApplication(env: Env): Promise<Application> {
     new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
     () => new Date(),
   )
+  const schoolAccess = new SchoolAccessService({
+    repository: schoolAccessRepository,
+    tokens: tokenIssuer,
+    guardians: familyGuardians,
+    guardianAuthority: new DrizzleGuardianAuthorizationRepository(connection.db),
+  })
   const familyMembership = new FamilyMembershipService(
     new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),
     messaging,
@@ -684,6 +697,7 @@ export async function createApplication(env: Env): Promise<Application> {
     browserSessions,
     desktopSessions,
     studyAccess,
+    schoolAccess,
     learnerProfileDetails: new LearnerProfileDetailsService(
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
     ),
@@ -844,6 +858,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await purgeExpiredRecords({
         logger,
         study: studyAccessRepository,
+        schoolAccess: schoolAccessRepository,
         refreshTokens,
         passwordResetTokens,
         otpCodes,

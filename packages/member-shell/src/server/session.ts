@@ -119,7 +119,10 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
   user.institutions = parseInstitutionLinkClaims(payload.inst)
   if (payload.kids !== undefined) {
     const kids = parseKidsSessionClaim(payload.kids)
-    if (!kids || act || (kids.kind === 'student') !== Boolean(pfl)) return null
+    // E5: a sessão do crachá da escola ainda não tem casa nos apps (a entrada do tablet chega com o
+    // Kids da escola); até lá ela não vira sessão aqui. A borda já a prende às rotas do aluno.
+    if (!kids || kids.kind === 'school' || act || (kids.kind === 'student') !== Boolean(pfl))
+      return null
     user.kids = kids
   }
   return user

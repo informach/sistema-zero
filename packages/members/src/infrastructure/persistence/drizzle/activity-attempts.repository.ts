@@ -34,8 +34,9 @@ const EVIDENCE_LIMIT = 2_000
 export type AttemptRecord = Readonly<{
   id: string
   profileId: string
-  creatorAccountId: string
-  familyId: string
+  /** E5: nulos só na tentativa da escola (`institution_assignment`), feita pelo crachá. */
+  creatorAccountId: string | null
+  familyId: string | null
   libraryId: string
   activityId: string
   revisionId: string

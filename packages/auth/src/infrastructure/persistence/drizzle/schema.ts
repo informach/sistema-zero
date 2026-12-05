@@ -30,6 +30,15 @@ import {
   INSTITUTION_KINDS,
   INSTITUTION_LINK_ROLES,
   INSTITUTION_LINK_STATUSES,
+  SCHOOL_BADGE_NICKNAME_MAX,
+  SCHOOL_DEVICE_CODE_TTL_MINUTES,
+  SCHOOL_DEVICE_LABEL_MAX,
+  SCHOOL_DEVICE_LABEL_MIN,
+  SCHOOL_DEVICE_LOCATION_MAX,
+  SCHOOL_SESSION_MAX_HOURS,
+  SCHOOL_TICKET_MAX_BIRTH_DATE_FAILURES,
+  SCHOOL_TICKET_REDEMPTION_MODES,
+  SCHOOL_TICKET_VALID_DAYS,
 } from '@sistemazero/core/institutions'
 import type {
   DesktopSessionClaim,
@@ -495,8 +504,13 @@ export const profiles = auth.table(
   'profiles',
   {
     id: uuid('id').primaryKey(),
-    /** Responsável dono do perfil (`auth.users.id`). */
-    accountUserId: uuid('account_user_id').notNull(),
+    /**
+     * Responsável dono do perfil (`auth.users.id`). E5 (Sistema Zero Escola): NULL só no perfil
+     * provisório da escola (`custody_kind = 'institutional_provisional'`, CHECK
+     * `profiles_owner_custody_ck`), que nasce sem conta. Os leitores de perfil por conta não o
+     * enxergam; quem o lê é o acesso da escola (`school-access.repository.ts`).
+     */
+    accountUserId: uuid('account_user_id'),
     /** Expansão P1: somente o backfill e a nova criação preenchem a custódia explícita. */
     familyId: uuid('family_id').references(() => familyAccounts.id, { onDelete: 'restrict' }),
     custodyKind: text('custody_kind', {
@@ -556,6 +570,10 @@ export const profiles = auth.table(
       or (${t.custodyKind} = 'recovery_pending' and ${t.familyId} is null and ${t.custodyInstitutionId} is null and ${t.custodyRegistrationId} is null and ${t.recoveryCaseId} is not null)
       ))
     `,
+    ),
+    check(
+      'profiles_owner_custody_ck',
+      sql`${t.accountUserId} is not null or (${t.custodyKind} is not null and ${t.custodyKind} = 'institutional_provisional')`,
     ),
     index('profiles_account_idx').on(t.accountUserId, t.sortOrder),
     index('profiles_name_trgm_idx').using('gin', t.name.op('gin_trgm_ops')),
@@ -2231,6 +2249,355 @@ export const closedProfileRequests = auth.table(
   ],
 )
 
+// ── E5 (Sistema Zero Escola): o aluno da escola, o bilhete, o tablet e o crachá ───────────────────
+
+/** Estados do bilhete: aberto, resgatado, trocado por um novo ou cancelado (matrícula encerrada). */
+export const SCHOOL_TICKET_STATES = ['pending', 'redeemed', 'replaced', 'cancelled'] as const
+/** Estados do crachá: em uso, trocado por um novo (reimpressão) ou cancelado. */
+export const SCHOOL_BADGE_STATES = ['active', 'replaced', 'revoked'] as const
+/** Quem desligou o tablet: a equipe da escola ou o próprio tablet ("Desligar este tablet"). */
+export const SCHOOL_DEVICE_REVOKE_REASONS = ['equipe', 'tablet'] as const
+/** Por que a sessão do crachá acabou. */
+export const SCHOOL_SESSION_END_REASONS = [
+  'saiu',
+  'outro_aluno',
+  'outro_tablet',
+  'tablet_desligado',
+  'cracha_cancelado',
+  'perfil_ligado',
+  'matricula_encerrada',
+] as const
+
+/**
+ * O perfil de cada aluno da escola, pela matrícula (o cadastro do serviço das escolas). É a chave
+ * de idempotência da criação do perfil provisório e a fonte de qual perfil representa o aluno hoje:
+ * nasce apontando o provisório; quando a família resgata o bilhete ligando o perfil que já tem,
+ * passa a apontar esse perfil (o provisório fica arquivado, sem somar). O serviço das escolas lê
+ * daqui o `profile_id` de cada matrícula. Nunca é apagada (o perfil da escola é histórico).
+ */
+export const institutionLearnerProfiles = auth.table(
+  'institution_learner_profiles',
+  {
+    institutionId: uuid('institution_id').notNull(),
+    registrationId: uuid('registration_id').notNull(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    provisionalProfileId: uuid('provisional_profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    /** sha256 do nome e do nascimento normalizados: o mesmo pedido com outros dados é conflito. */
+    requestHash: text('request_hash').notNull(),
+    linkMode: text('link_mode', { enum: SCHOOL_TICKET_REDEMPTION_MODES }),
+    linkedBy: uuid('linked_by'),
+    linkedAt: timestamp('linked_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'institution_learner_profiles_pk',
+      columns: [t.institutionId, t.registrationId],
+    }),
+    uniqueIndex('institution_learner_profiles_provisional_uq').on(t.provisionalProfileId),
+    // Um perfil representa um aluno só em cada escola.
+    uniqueIndex('institution_learner_profiles_profile_uq').on(t.institutionId, t.profileId),
+    index('institution_learner_profiles_profile_idx').on(t.profileId),
+    index('institution_learner_profiles_updated_idx').on(t.updatedAt),
+    check('institution_learner_profiles_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'institution_learner_profiles_link_ck',
+      sql`
+      (${t.linkMode} is null and ${t.linkedBy} is null and ${t.linkedAt} is null and ${t.profileId} = ${t.provisionalProfileId})
+      or (${t.linkMode} is not null and ${t.linkMode} = 'take_provisional' and ${t.linkedBy} is not null and ${t.linkedAt} is not null and ${t.profileId} = ${t.provisionalProfileId})
+      or (${t.linkMode} is not null and ${t.linkMode} = 'link_existing' and ${t.linkedBy} is not null and ${t.linkedAt} is not null and ${t.profileId} <> ${t.provisionalProfileId})
+    `,
+    ),
+    check('institution_learner_profiles_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+  ],
+)
+
+/**
+ * O bilhete que vai para casa: o primeiro acesso da família ao aluno da escola. Só o hash do código;
+ * o nascimento é conferido contra `profiles.birth_date` do perfil provisório. Vale 30 dias e uma
+ * vez só. Reemitir troca o anterior (`replaced`), como em `guardian_invitations`. Na 5ª data de
+ * nascimento errada o bilhete trava (`locked_at`) e a escola emite outro.
+ */
+export const institutionAccessTickets = auth.table(
+  'institution_access_tickets',
+  {
+    id: uuid('id').primaryKey(),
+    institutionId: uuid('institution_id').notNull(),
+    registrationId: uuid('registration_id').notNull(),
+    /** O perfil provisório da escola quando o bilhete saiu. */
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    codeHash: text('code_hash').notNull(),
+    /** A escola e a turma do papel: a família vê depois que o código e o nascimento conferem. */
+    institutionName: text('institution_name').notNull(),
+    className: text('class_name').notNull(),
+    generation: integer('generation').notNull(),
+    state: text('state', { enum: SCHOOL_TICKET_STATES }).notNull(),
+    failedAttempts: integer('failed_attempts').notNull().default(0),
+    lockedAt: timestamp('locked_at', { withTimezone: true }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    issuedBy: uuid('issued_by').notNull(),
+    redeemedBy: uuid('redeemed_by'),
+    redeemedAt: timestamp('redeemed_at', { withTimezone: true }),
+    redeemedProfileId: uuid('redeemed_profile_id').references(() => profiles.id, {
+      onDelete: 'restrict',
+    }),
+    redemptionMode: text('redemption_mode', { enum: SCHOOL_TICKET_REDEMPTION_MODES }),
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'institution_access_tickets_learner_fk',
+      columns: [t.institutionId, t.registrationId],
+      foreignColumns: [
+        institutionLearnerProfiles.institutionId,
+        institutionLearnerProfiles.registrationId,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('institution_access_tickets_code_uq').on(t.codeHash),
+    uniqueIndex('institution_access_tickets_generation_uq').on(
+      t.institutionId,
+      t.registrationId,
+      t.generation,
+    ),
+    // No máximo um bilhete aberto por aluno: reemitir troca o anterior na mesma transação.
+    uniqueIndex('institution_access_tickets_pending_uq')
+      .on(t.institutionId, t.registrationId)
+      .where(sql`${t.state} = 'pending'`),
+    check('institution_access_tickets_hash_ck', sql`${t.codeHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'institution_access_tickets_state_ck',
+      sql`${t.state} in ('pending','redeemed','replaced','cancelled')`,
+    ),
+    check('institution_access_tickets_generation_ck', sql`${t.generation} > 0`),
+    check(
+      'institution_access_tickets_text_ck',
+      sql`char_length(${t.institutionName}) between 1 and 160 and char_length(${t.className}) between 1 and 40`,
+    ),
+    check(
+      'institution_access_tickets_attempts_ck',
+      sql`${t.failedAttempts} between 0 and ${sql.raw(String(SCHOOL_TICKET_MAX_BIRTH_DATE_FAILURES))} and (${t.lockedAt} is not null) = (${t.failedAttempts} >= ${sql.raw(String(SCHOOL_TICKET_MAX_BIRTH_DATE_FAILURES))})`,
+    ),
+    check(
+      'institution_access_tickets_redeemed_ck',
+      sql`
+      (${t.state} = 'redeemed' and ${t.redeemedBy} is not null and ${t.redeemedAt} is not null and ${t.redeemedProfileId} is not null and ${t.redemptionMode} is not null and ${t.redemptionMode} in ('link_existing','take_provisional'))
+      or (${t.state} <> 'redeemed' and ${t.redeemedBy} is null and ${t.redeemedAt} is null and ${t.redeemedProfileId} is null and ${t.redemptionMode} is null)
+    `,
+    ),
+    check(
+      'institution_access_tickets_ended_ck',
+      sql`(${t.state} in ('replaced','cancelled')) = (${t.endedAt} is not null)`,
+    ),
+    check(
+      'institution_access_tickets_dates_ck',
+      sql`${t.expiresAt} > ${t.createdAt} and ${t.expiresAt} <= ${t.createdAt} + interval '${sql.raw(String(SCHOOL_TICKET_VALID_DAYS))} days'`,
+    ),
+  ],
+)
+
+/**
+ * O tablet da escola. A credencial é só o hash do token do aparelho (o tablet guarda o token);
+ * desligar (pela equipe ou pelo próprio tablet) apaga o hash e encerra a sessão aberta nele. O nome
+ * da escola fica copiado para o tablet mostrar no topo ("Tablet da escola · Escola Ipê Amarelo").
+ */
+export const institutionDevices = auth.table(
+  'institution_devices',
+  {
+    id: uuid('id').primaryKey(),
+    institutionId: uuid('institution_id').notNull(),
+    institutionName: text('institution_name').notNull(),
+    label: text('label').notNull(),
+    location: text('location'),
+    tokenHash: text('token_hash'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    lastEntryAt: timestamp('last_entry_at', { withTimezone: true }),
+    lastClassName: text('last_class_name'),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    revokedBy: uuid('revoked_by'),
+    revokeReason: text('revoke_reason', { enum: SCHOOL_DEVICE_REVOKE_REASONS }),
+  },
+  (t) => [
+    uniqueIndex('institution_devices_token_uq').on(t.tokenHash),
+    index('institution_devices_institution_idx').on(t.institutionId, t.createdAt),
+    check(
+      'institution_devices_credential_ck',
+      sql`
+      (${t.tokenHash} is not null and ${t.tokenHash} ~ '^[0-9a-f]{64}$' and ${t.revokedAt} is null and ${t.revokedBy} is null and ${t.revokeReason} is null)
+      or (${t.tokenHash} is null and ${t.revokedAt} is not null and ${t.revokeReason} is not null and ((${t.revokeReason} = 'equipe' and ${t.revokedBy} is not null) or (${t.revokeReason} = 'tablet' and ${t.revokedBy} is null)))
+    `,
+    ),
+    check(
+      'institution_devices_text_ck',
+      sql`char_length(${t.label}) between ${sql.raw(String(SCHOOL_DEVICE_LABEL_MIN))} and ${sql.raw(String(SCHOOL_DEVICE_LABEL_MAX))} and (${t.location} is null or char_length(${t.location}) between 1 and ${sql.raw(String(SCHOOL_DEVICE_LOCATION_MAX))}) and char_length(${t.institutionName}) between 1 and 160 and (${t.lastClassName} is null or char_length(${t.lastClassName}) between 1 and 40)`,
+    ),
+    check('institution_devices_dates_ck', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * O código de 10 minutos para preparar um tablet, emitido por quem trabalha na escola (o serviço das
+ * escolas confere o vínculo). Uso único; gerar outro código cancela o anterior da mesma pessoa.
+ */
+export const institutionDeviceCodes = auth.table(
+  'institution_device_codes',
+  {
+    id: uuid('id').primaryKey(),
+    institutionId: uuid('institution_id').notNull(),
+    institutionName: text('institution_name').notNull(),
+    codeHash: text('code_hash').notNull(),
+    label: text('label').notNull(),
+    location: text('location'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    consumedAt: timestamp('consumed_at', { withTimezone: true }),
+    consumedDeviceId: uuid('consumed_device_id').references(() => institutionDevices.id, {
+      onDelete: 'restrict',
+    }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('institution_device_codes_code_uq').on(t.codeHash),
+    index('institution_device_codes_open_idx')
+      .on(t.institutionId, t.createdBy)
+      .where(sql`${t.consumedAt} is null and ${t.revokedAt} is null`),
+    index('institution_device_codes_expires_idx').on(t.expiresAt),
+    check('institution_device_codes_hash_ck', sql`${t.codeHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'institution_device_codes_consumed_ck',
+      sql`(${t.consumedAt} is null) = (${t.consumedDeviceId} is null) and (${t.consumedAt} is null or ${t.revokedAt} is null)`,
+    ),
+    check(
+      'institution_device_codes_text_ck',
+      sql`char_length(${t.label}) between ${sql.raw(String(SCHOOL_DEVICE_LABEL_MIN))} and ${sql.raw(String(SCHOOL_DEVICE_LABEL_MAX))} and (${t.location} is null or char_length(${t.location}) between 1 and ${sql.raw(String(SCHOOL_DEVICE_LOCATION_MAX))}) and char_length(${t.institutionName}) between 1 and 160`,
+    ),
+    check(
+      'institution_device_codes_dates_ck',
+      sql`${t.expiresAt} > ${t.createdAt} and ${t.expiresAt} <= ${t.createdAt} + interval '${sql.raw(String(SCHOOL_DEVICE_CODE_TTL_MINUTES))} minutes'`,
+    ),
+  ],
+)
+
+/**
+ * O crachá do aluno: o código curto e o QR (só os hashes), o apelido impresso (nunca o nome
+ * completo), a turma e a escola do papel. Vale até o fim do ano letivo. Reimprimir troca o anterior
+ * (`replaced`), que para de funcionar na hora. Quando a família liga o perfil que já tem, o crachá
+ * passa para esse perfil (o papel continua o mesmo).
+ */
+export const institutionBadges = auth.table(
+  'institution_badges',
+  {
+    id: uuid('id').primaryKey(),
+    institutionId: uuid('institution_id').notNull(),
+    registrationId: uuid('registration_id').notNull(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    codeHash: text('code_hash').notNull(),
+    qrHash: text('qr_hash').notNull(),
+    nickname: text('nickname').notNull(),
+    className: text('class_name').notNull(),
+    institutionName: text('institution_name').notNull(),
+    generation: integer('generation').notNull(),
+    state: text('state', { enum: SCHOOL_BADGE_STATES }).notNull(),
+    validUntil: timestamp('valid_until', { withTimezone: true }).notNull(),
+    issuedBy: uuid('issued_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'institution_badges_learner_fk',
+      columns: [t.institutionId, t.registrationId],
+      foreignColumns: [
+        institutionLearnerProfiles.institutionId,
+        institutionLearnerProfiles.registrationId,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('institution_badges_code_uq').on(t.codeHash),
+    uniqueIndex('institution_badges_qr_uq').on(t.qrHash),
+    uniqueIndex('institution_badges_generation_uq').on(
+      t.institutionId,
+      t.registrationId,
+      t.generation,
+    ),
+    // Um crachá em uso por aluno: reimprimir troca o anterior na mesma transação.
+    uniqueIndex('institution_badges_active_uq')
+      .on(t.institutionId, t.registrationId)
+      .where(sql`${t.state} = 'active'`),
+    index('institution_badges_profile_idx').on(t.profileId),
+    check(
+      'institution_badges_hash_ck',
+      sql`${t.codeHash} ~ '^[0-9a-f]{64}$' and ${t.qrHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check('institution_badges_state_ck', sql`${t.state} in ('active','replaced','revoked')`),
+    check('institution_badges_ended_ck', sql`(${t.state} = 'active') = (${t.endedAt} is null)`),
+    check('institution_badges_generation_ck', sql`${t.generation} > 0`),
+    check(
+      'institution_badges_text_ck',
+      sql`char_length(${t.nickname}) between 1 and ${sql.raw(String(SCHOOL_BADGE_NICKNAME_MAX))} and char_length(${t.className}) between 1 and 40 and char_length(${t.institutionName}) between 1 and 160`,
+    ),
+    check('institution_badges_dates_ck', sql`${t.validUntil} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * A sessão do crachá num tablet (`KidsSessionClaim` `school`). O Gateway confere a cada pedido:
+ * aberta, dentro dos 10 minutos parados e das 4 horas, com o tablet, o crachá e o perfil de agora.
+ * Uma sessão aberta por tablet: o próximo crachá encerra a anterior.
+ */
+export const institutionSchoolSessions = auth.table(
+  'institution_school_sessions',
+  {
+    id: uuid('id').primaryKey(),
+    institutionId: uuid('institution_id').notNull(),
+    deviceId: uuid('device_id')
+      .notNull()
+      .references(() => institutionDevices.id, { onDelete: 'restrict' }),
+    badgeId: uuid('badge_id')
+      .notNull()
+      .references(() => institutionBadges.id, { onDelete: 'restrict' }),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    idleExpiresAt: timestamp('idle_expires_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+    endReason: text('end_reason', { enum: SCHOOL_SESSION_END_REASONS }),
+  },
+  (t) => [
+    uniqueIndex('institution_school_sessions_open_device_uq')
+      .on(t.deviceId)
+      .where(sql`${t.endedAt} is null`),
+    index('institution_school_sessions_open_badge_idx')
+      .on(t.badgeId)
+      .where(sql`${t.endedAt} is null`),
+    index('institution_school_sessions_open_profile_idx')
+      .on(t.profileId)
+      .where(sql`${t.endedAt} is null`),
+    index('institution_school_sessions_expires_idx').on(t.expiresAt),
+    check(
+      'institution_school_sessions_end_ck',
+      sql`(${t.endedAt} is null) = (${t.endReason} is null) and (${t.endReason} is null or ${t.endReason} in ('saiu','outro_aluno','outro_tablet','tablet_desligado','cracha_cancelado','perfil_ligado','matricula_encerrada'))`,
+    ),
+    check(
+      'institution_school_sessions_dates_ck',
+      sql`${t.idleExpiresAt} > ${t.createdAt} and ${t.idleExpiresAt} <= ${t.expiresAt} and ${t.expiresAt} <= ${t.createdAt} + interval '${sql.raw(String(SCHOOL_SESSION_MAX_HOURS))} hours'`,
+    ),
+  ],
+)
+
 export const schema = {
   closedProfileRequests,
   profileAdmissionAttempts,
@@ -2285,4 +2652,10 @@ export const schema = {
   auditLogs,
   institutionLinks,
   institutionLinkSources,
+  institutionLearnerProfiles,
+  institutionAccessTickets,
+  institutionDevices,
+  institutionDeviceCodes,
+  institutionBadges,
+  institutionSchoolSessions,
 }

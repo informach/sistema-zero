@@ -82,6 +82,24 @@ async function parent() {
   requestHeaders.set('x-sz-session', parentSession)
 }
 
+describe('sessão do crachá da escola (E5)', () => {
+  test('não vira sessão nos apps: nem no Kids nem no Família', async () => {
+    const access = await token(
+      {
+        kind: 'school',
+        sessionId: parentSession,
+        deviceId,
+        institutionId: grantId,
+        badgeId: '66666666-6666-4666-8666-666666666666',
+      },
+      false,
+      { email: undefined, firstName: undefined, lastName: undefined },
+    )
+    expect((await shell.session.verifyAccessTokenLocally(access)).ok).toBe(false)
+    expect((await adultShell.session.verifyAccessTokenLocally(access)).ok).toBe(false)
+  })
+})
+
 describe('isolamento da identidade adulta', () => {
   test('conta ativa entra sem perfil e sem consultar autorização familiar', async () => {
     const access = await token()

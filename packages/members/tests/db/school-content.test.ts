@@ -243,4 +243,35 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
       ).map((r) => r.profileId),
     ).toEqual([bia])
   })
+
+  test('E5: a tentativa sem conta nem família só existe com a origem da escola (CHECK)', async () => {
+    const { sql } = database.connection
+    const insert = (originKind: string, origin: Record<string, unknown>) =>
+      sql`insert into members.activity_attempts (id, profile_id, creator_account_id, family_id,
+          library_id, activity_id, revision_id, variant_id, origin_kind, origin, library_license_id,
+          policy, state, version, started_at, updated_at)
+        values (${randomUUID()}, ${randomUUID()}, null, null, ${BIBLIOTECA}, ${ATIVIDADE},
+          ${REVISAO}, ${randomUUID()}, ${originKind}, ${JSON.stringify(origin)}::jsonb,
+          ${randomUUID()}, '{}'::jsonb, 'in_progress', 1, now(), now())`.then(
+        () => 'ok',
+        (error: { constraint_name?: string }) => error.constraint_name ?? 'erro',
+      )
+    expect(
+      await insert('institution_assignment', {
+        kind: 'institution_assignment',
+        institutionId: ESCOLA,
+        enrollmentId: randomUUID(),
+        assignmentId: TAREFA,
+        recipientId: randomUUID(),
+      }),
+    ).toBe('ok')
+    expect(
+      await insert('family_library', {
+        kind: 'family_library',
+        familyId: randomUUID(),
+        libraryLicenseId: randomUUID(),
+      }),
+    ).toBe('activity_attempts_owner_check')
+    expect(await insert('workshop', { kind: 'workshop' })).toBe('activity_attempts_owner_check')
+  })
 })
