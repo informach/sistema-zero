@@ -62,6 +62,12 @@ Corte privado das demonstrações, template e prova de worker após deploy perma
 pendentes. Não executar corte com os writers antigos ativos. Preservam-se os gates
 comerciais e de histórico descritos abaixo. A revisão completa não está concluída.
 
+Merge de encerramento485f7a3737: snapshot e prazo de consentimento117 preservados
+junto com limpeza recebida no remoto; três conflitos conciliados. Focais18/47Members
+e12/63Core verdes, com fontes e HTTP externos simulados. Fixtures novas usam a
+admissão real antes do ACK. SQL dessa limpeza, tipos e navegador da composição final
+continuam pendentes. Nada dessa integração altera a branch staging local.
+
 ## Correções qualificadas no código recebido
 
 | Área | Resultado |

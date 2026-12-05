@@ -3261,10 +3261,17 @@ As duas frentes encerraram suas reservas; nenhuma tarefa seguinte foi iniciada.
 12serviços, incluindo3casos Auth/Members115. Tipos/interface falharam e foram
 ajustados no código, exigindo nova execução. A repetição local Auth115 morreu no
 boot do Hub aos120s antes dos casos; não foi marcada verde nem teve prazo ampliado.
-Runtime conjunto continua61c; não houve deploy novo pela coordenação nesta rodada.
+Último runtime conjunto verificado:61c; sem nova implantação manual pela coordenação.
 
 Integração remota de encerramento recebe também c02a3e6e46 e ancestrais (limpeza das
 gravações/navegação) para preservar o remoto. Não constitui fullreview desses lotes.
 Revisão remanescente da etapa2AI/financeiro/Marketing, CI completo, desempenho,
 aceite operacional e os cortes privados devem ser retomados expressamente depois.
 Relatório e ponto de retomada:docs/implantacao/revisao-familia-2026-12-04/README.md.
+
+Integração de encerramento485f7a3737 preserva policySnapshot e guard de replay117
+junto com purge recebido no remoto. Os três conflitos foram conciliados; fixtures
+novas declaram admissão real antes do ACK e fonte de papel controlada, sem fallback.
+Provas focais18/47Members e12/63Core passaram; SQL da limpeza e CI completos seguem
+pendentes. A branch staging local não foi movida, renomeada, resetada ou mesclada
+pela coordenação. Outras frentes continuam trabalhando nessa branch separadamente.
