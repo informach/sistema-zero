@@ -11,7 +11,7 @@ import {
   parsePublicStateShape,
   validateRules,
 } from '@sistemazero/core/multiplayer'
-import { instantiateKernelArtifact, releaseKernelInstance } from './abi'
+import { instantiateKernelArtifact } from './abi'
 import {
   captureKernelSupervision,
   type KernelSupervision,
@@ -131,10 +131,7 @@ class Driver implements PublicPrediction {
     this.#instance = undefined
     this.#last = new Uint8Array()
     const fn = instance?.exports.sz_dispose
-    if (!instance || typeof fn !== 'function') return
-    runKernelInvocation(this.#supervision, 'sz_dispose', () => fn())
-    // Só o encerramento normal devolve a instância; a memória é restaurada antes do reuso.
-    releaseKernelInstance(instance)
+    if (typeof fn === 'function') runKernelInvocation(this.#supervision, 'sz_dispose', () => fn())
   }
 }
 export async function createPublicPrediction(
