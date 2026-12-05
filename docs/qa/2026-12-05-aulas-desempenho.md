@@ -4,8 +4,8 @@
 
 Objetivos de Jeffrey e Gamerzinho já publicados. Esta candidata acelera a continuidade após
 verificação, reduz o custo gráfico da verificação 3D e o custo das texturas do livro inline.
-Não muda conteúdo, mídias, critérios publicados, permissões ou projetos das crianças. Salvamento
-foi adiado pela dona. A lentidão relatada ocorreu em outra máquina; limpeza local não é a correção.
+Não muda conteúdo, mídias, critérios publicados, permissões ou projetos das crianças. A investigação do salvamento
+foi adiada por decisão da Helena. A lentidão relatada ocorreu em outra máquina; limpeza local não é a correção.
 
 ## Navegação
 
@@ -19,16 +19,19 @@ esperada; correção `47558162588`, 56/56. Testes e browser somente no GitHub.
 
 ## Executor
 
-Mesmos passos, relógios e viewport CSS, uma cena por vez. Só o Jogo 3D clássico sem captura
-rasteriza com menor densidade. Capturas, Pro e 2D conservam a densidade anterior. A tentativa de
-concorrência foi recusada por alterar veredictos. Perfil inicial: ~54 s antes, ~46 s depois;
-qualificação definitiva usa as duas imagens intercaladas no mesmo executor Linux.
+Mesmos passos, relógios e viewport CSS; uma cena por vez no Jogo 3D. Só o clássico sem captura
+rasteriza com menor densidade. Capturas, Pro e 2D conservam a densidade anterior. As tentativas
+com dois/três mundos concorrentes foram recusadas por alterar veredictos.
 
-Imagem e cenários: `47557821430`, fonte `7d9ffdaff7579d23ae6e58f0bd59876664cb2b04`.
-O run foi aprovado: contratos reais Linux/Three, 20 execuções corretas, três com variável
-renomeada e nove controles negativos. Mediana na mesma máquina: **53.123 → 49.327 ms**;
-p95 das 20 candidatas: 49.844 ms. Os valores preliminares acima não são o resultado final da imagem. O caso `sem-guarda` mostrou uma limitação prévia do critério
-`uma-vez` e não foi tratado como regressão introduzida pela otimização.
+Qualificação final: [47565222167](https://github.com/informach/sistema-zero/actions/runs/47565222167),
+fonte `a7c1e20a4049f88c7b7f0e81f9d181afb0dca104`. Imagem aprovada nos contratos Linux/Three,
+20 programas corretos, três com variável renomeada e nove controles negativos. A ordem dos
+primeiros quatro pares foi alternada; os demais casos corretos são repetições da candidata.
+
+- Quatro pares, mesma máquina remota: mediana anterior **48.028 ms**, candidata **44.851 ms**.
+- Vinte candidatas corretas: mediana **44.654,5 ms**, p95 por posto **45.619 ms**, máximo **45.655 ms**.
+- O caso `sem-guarda` passa também no executor anterior: limitação prévia do critério `uma-vez`,
+  não uma regressão atribuída à otimização. Não alterar silenciosamente a régua.
 
 ## Livro
 
@@ -36,17 +39,21 @@ Densidade inline 1024 px, até 1536 em retina; a alta resolução da leitura em 
 Estimativa geométrica: 56% menos pixels base em tela comum e 44% em retina. Não equivale a essa
 mesma redução de memória total ou de tempo da página.
 
-`47557903093`: 18 leituras completas ao todo: seis por cenário, intercalando baseline e candidata
-no mesmo computador remoto. Virada, páginas e tela cheia aprovadas nas três larguras/densidades simuladas.
+[47565736087](https://github.com/informach/sistema-zero/actions/runs/47565736087): 18 leituras
+completas, seis por cenário (três por política), com ordem intercalada na mesma máquina remota.
+Virada, leitor e tela cheia aprovados. A captura aguarda eventos novos das duas páginas visíveis
+na largura exata de alta resolução; em retina são 3072 px. O orçamento global inclui capturas
+na GPU por software; os limites de espera de primeira textura e alta resolução não foram ampliados.
 
 | Cenário simulado | Mediana primeira textura anterior | Candidata |
 | --- | ---: | ---: |
-| 390 px / 1x | 6.318 ms | 5.828 ms |
-| 1280 px / 1x | 9.553 ms | 9.592 ms |
-| 1280 px / 2x | 6.155 ms | 6.178 ms |
+| 390 px / 1x | 6.397 ms | 5.892 ms |
+| 1280 px / 1x | 6.299 ms | 5.788 ms |
+| 1280 px / 2x | 10.388 ms | 9.449 ms |
 
-Melhora observada no cenário estreito; desktop e retina sem ganho significativo de abertura.
-Não são testes em aparelhos físicos, de rede das famílias ou percentis de toda a população.
+As diferenças são desta amostra pequena; não estimam p95 nem comprovam o tempo de abertura em
+aparelhos físicos ou na rede das famílias. A evidência principal de custo é a redução de pixels;
+a leitura ampliada manteve sua resolução e foi inspecionada visualmente.
 
 ## Publicação e preservação operacional
 
@@ -65,12 +72,32 @@ recibo/versões/imagens reais antes de retomar. Aquecer os executores 2D/3D e re
 privilegiados sem gravação de progresso após cada ambiente; healthcheck sozinho não é aceite.
 A credencial temporária de publicação é inserida somente para a operação e removida ao terminar.
 
-## Pendências explícitas
+## Publicação concluída e limites abertos
 
-CI completo da candidata final, integração do runtime/livro nas duas stagings, publicação,
-recibos dos artefatos ativos e ensaios posteriores ainda precisam ser concluídos. Mesmo a redução
-observada não atinge a meta de 15 s para verificação completa. Abertura do Estúdio e desempenho
-em hardware real continuam sob medição; não declarar toda a lentidão resolvida por esta entrega.
+- [PR 331](https://github.com/informach/sistema-zero/pull/331), main
+  `c2daf84abfe12b1d2a76958e01c0cf344b55c596`; CI completo do head final
+  [47565720937](https://github.com/informach/sistema-zero/actions/runs/47565720937) e plano aprovados.
+- Onda de produção [47571187667](https://github.com/informach/sistema-zero/actions/runs/47571187667):
+  Members/Auth/Admin/Kids/Comunidade no mesmo SHA; predecessores retirados pelo controlador.
+- Executor staging [47571208371](https://github.com/informach/sistema-zero/actions/runs/47571208371),
+  versão `ff652ccd-33a5-46de-8ee2-cfb80636fe50`; produção
+  [47572211744](https://github.com/informach/sistema-zero/actions/runs/47572211744), versão
+  `1de71143-7c11-49ae-bca9-9b457274abd5`. Rollout verificado nas duas classes dos dois ambientes,
+  configurações/bindings preservados; mesma imagem imutável `sha256:ae2920e65e0308b6e58d37371fab4b337186cdaaba6e9fb0718da58ded0205c7`.
+- Credencial temporária do GitHub removida e ausência conferida. Recibos completos permanecem privados.
+- Gamerzinho: rota normal publicada, com ator administrativo sem persistência, **6/6** nas duas
+  chamadas. Jeffrey: mesma rota normal, **9/9**, 29.214 ms. Nenhum progresso/recompensa foi gravado
+  pelos ensaios; projetos preservados não foram substituídos.
+- Código integrado às stagings local e remota, preservando outras frentes. O backend de aplicativos
+  ativo em staging ainda é `61c448e4…`: o ensaio privilegiado pela rota da aula respondeu 500
+  (`ZodError`, string ausente) antes de executar. Conferência separada do componente, com o projeto
+  preservado e as regras nativas publicadas de staging: **5/5**, 72.579 ms. Isso não equivale a aceite
+  integral do novo leitor/frontend naquele ambiente; seu avanço depende do CI da staging.
+
+A primeira verificação 3D publicada ainda levou **50.705 ms**, acima da meta de 15 s. Abertura do
+Estúdio, timings de interação reais e desempenho em aparelhos das famílias continuam pendentes.
+Esta entrega resolve a repetição indevida e publica reduções de custo; não declara toda a lentidão
+resolvida. A investigação da perda de edições permanece adiada, sem causa atribuída à lentidão.
 
 ## Verificações repetidas do mesmo programa
 
@@ -89,9 +116,16 @@ estáticos, autorização, revisão e persistência de evidência são conferido
 A suíte cobre equivalência exata dos documentos simples e 3D oficiais, invalidação por código/regra,
 recusa de estado inválido e identidade/execução da mesma cópia mesmo se o chamador editar durante
 o preparo. A prova compara o documento com o compilador real e o escopo recebido pelo executor,
-sem procurar texto dentro de módulos codificados. A rodada final e a latência após publicar ainda
-precisam ser confirmadas.
+sem procurar texto dentro de módulos codificados. A suíte específica [47563923507](https://github.com/informach/sistema-zero/actions/runs/47563923507)
+passou **25/25**; o CI completo aprovou novamente a fonte final.
 
 Baseline de produção às 20:01 UTC: o mesmo projeto preservado, alterando somente `updatedAt`,
 levou **55.811 ms** e **50.242 ms**, com 6/6 objetivos nas duas chamadas. Rota normal publicada com
 ator administrativo privilegiado: sem gravação de progresso, recompensas ou projeto da criança.
+
+Após a publicação, às 21:46 UTC, o mesmo projeto e as mesmas regras deram **6/6** em **50.705 ms**
+e **185 ms**, alterando apenas `updatedAt` na segunda chamada. Antes: **55.811 ms** e **50.242 ms**.
+São duas medições privilegiadas sem escrita de progresso, não percentis de alunos nem SLA de aparelhos.
+O cache conserva TTL de dez minutos, teto de 200 resultados, isolamento por perfil e invalidação
+por executável/regras; uma edição real ainda exige nova execução. A navegação usa a confirmação
+persistida sem aguardar uma segunda leitura da página.
