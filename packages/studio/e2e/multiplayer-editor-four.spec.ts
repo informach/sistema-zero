@@ -659,6 +659,10 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
   page,
 }) => {
   test.setTimeout(600_000)
+  page.on('console', (message) => {
+    if (message.text().startsWith('ROOM_KERNEL_DIAGNOSTIC')) console.info(message.text())
+  })
+  const measured = performance.now()
   await open(page)
   for (let cycle = 1; cycle <= 100; cycle++) {
     try {
@@ -674,6 +678,8 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
           expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
         }),
       )
+      if (cycle === 1 || cycle % 10 === 0)
+        console.info('ROOM_RESTART_PROGRESS', JSON.stringify({ cycle, elapsed: performance.now() - measured }))
       expect(await facts(page)).toMatchObject({
         restarts: cycle,
         retiredByRoom: cycle * 4,

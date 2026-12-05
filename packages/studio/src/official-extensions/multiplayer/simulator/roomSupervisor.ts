@@ -33,7 +33,13 @@ export function createRoomSupervisor(
 ) {
   const pending: RoomRequest[] = []
   let active: { request: RoomRequest; cancel(): void } | null = null
-  let kernel: { callId: number; cancel(): void } | null = null
+  let kernel: {
+    callId: number
+    receivedAt: number
+    operation: string | null
+    cancel(): void
+  } | null = null
+  let lastDuration: number | null = null
   let ended = false,
     lastId = 0,
     lastKernelId = 0
@@ -49,10 +55,19 @@ export function createRoomSupervisor(
     worker.onerror = null
     worker.terminate()
   }
-  function fail(reason: RoomWorkerFailure['reason']) {
+  function fail(reason: RoomWorkerFailure['reason'], trigger = 'protocol') {
     if (ended) return
+    const diagnostics = {
+      trigger,
+      method: active?.request.method ?? null,
+      callId: kernel?.callId ?? null,
+      operation: kernel?.operation ?? null,
+      waitingMs: kernel ? performance.now() - kernel.receivedAt : null,
+      durationMs: lastDuration,
+      queued: pending.length,
+    }
     dispose()
-    emit({ type: 'room-worker-failed', reason })
+    emit({ type: 'room-worker-failed', reason, diagnostics })
   }
   function dispatch() {
     if (ended || active) return
@@ -64,7 +79,8 @@ export function createRoomSupervisor(
     const entry = { request, cancel() {} }
     active = entry
     entry.cancel = scheduler.after(duration, () => {
-      if (active === entry) fail(kernel ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE')
+      if (active === entry)
+        fail(kernel ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE', 'request-deadline')
     })
     try {
       worker.postMessage(request)
@@ -86,10 +102,16 @@ export function createRoomSupervisor(
           return
         }
         lastKernelId = message.callId
-        const entry = { callId: message.callId, cancel() {} }
+        const entry = {
+          callId: message.callId,
+          receivedAt: performance.now(),
+          operation: message.operation ?? null,
+          cancel() {},
+        }
+        lastDuration = null
         kernel = entry
         entry.cancel = scheduler.after(MULTIPLAYER_LIMITS_V1.kernelDeadlineMs, () => {
-          if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED')
+          if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED', 'abi-watchdog')
         })
       } else if (message.type === 'room-kernel-finished') {
         if (
@@ -101,8 +123,9 @@ export function createRoomSupervisor(
           fail('SERVICE_UNAVAILABLE')
           return
         }
+        lastDuration = message.durationMs
         if (message.durationMs > MULTIPLAYER_LIMITS_V1.kernelDeadlineMs) {
-          fail('RUNTIME_BUDGET_EXCEEDED')
+          fail('RUNTIME_BUDGET_EXCEEDED', 'abi-duration')
           return
         }
         kernel.cancel()
