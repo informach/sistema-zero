@@ -1874,7 +1874,10 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
      existir antes do primeiro deploy (passo 9). Revisão da A4: `APP_PUBLIC_URL` com a URL pública do
      Família (a do `community`, que serve `/validar`), a base do QR do certificado. Não criar
      `ELEVENLABS_*` nem `STUDIO_EXAMPLES_ORIGIN` (saíram na revisão da A4; criadas no painel e fora da
-     declaração, o plano as mostraria como exclusão).
+     declaração, o plano as mostraria como exclusão). Lote F: `FAMILIA_URL` com a URL pública do
+     Família (a do `community`, `https://…`, sem barra no fim), a base do QR e do endereço impresso
+     do bilhete (`<FAMILIA_URL>/bilhete#codigo=…`). Sem ela, o bilhete sai sem QR, com o caminho da
+     Conta em texto.
   4. Deixar build e deploy iguais a `.railway/staging-services/escola.json`: construtor
      Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
      `/api/healthz` e até 3 reinícios.
@@ -2660,3 +2663,148 @@ as do canvas: K1 a K7. O Kids de casa ganha a parte Atividades (K7).
     mexidos. O `copy-jornada` estava vermelho desde o K7 (o menu de casa ganhou "Atividades" e a
     lista do teste não): a lista foi acertada. **No CI:** `typecheck`, as suítes inteiras e as
     provas de navegador.
+
+### F. Família com escola: o bilhete, a aba Escola, a fonte Escola e a família só com a escola (commit local)
+
+A família faz o primeiro acesso com o bilhete da escola e acompanha o filho na escola pelo Família.
+As telas são as do canvas: F1 a F7. A Conta e os Planos continuam no Kids, como a frente Família
+deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/conta` do Kids).
+
+- **F1 a F3, o bilhete** (`/bilhete` no Família, fora do `(app)` e dos prefixos do proxy).
+  - O QR do papel abre `/bilhete#codigo=…`. O código depois de `#` não chega ao servidor; a página o
+    lê no navegador e o tira do endereço na hora. A família digita o nascimento do filho.
+  - Sem sessão, a página pede para entrar e guarda o código só nesta aba (`sessionStorage`). O login
+    do Família leva sempre ao Início; a família volta por Conta e "Tenho um código".
+  - Conferir (`POST /api/familia/bilhete/conferir` → `/auth/school/tickets/check`): só depois de o
+    código e o nascimento conferirem aparecem o nome, a turma e a escola.
+  - Qual perfil segue: os perfis que o adulto organiza, com o mesmo nascimento primeiro (marcado só
+    quando é um só). "Nenhum destes é <nome>" assume o perfil da escola, que passa a contar entre os
+    filhos da conta (regra da revisão do E5). Nada se junta sozinho.
+  - Resgatar (`POST /api/familia/bilhete/resgatar` → `/auth/school/tickets/redeem`): o "entre de
+    novo" (`PARENT_REAUTH_REQUIRED`, login de até 15 minutos) abre a confirmação na própria página
+    (senha ou código no e-mail, o `ConfirmIdentityForm` com `onConfirmed`) e refaz o pedido sem perder
+    o que foi digitado.
+  - Pronto: o que a escola vê e não vê, os combinados com a escola e "Ir para Minha família" (a aba
+    Escola do filho). O mesmo adulto que abre um bilhete já usado vê "Este bilhete já foi usado por
+    você".
+  - "Tenho um código" na Conta do Família (`/conta`), só na própria conta do responsável.
+- **A correção da matrícula depois do bilhete.** Ligar o perfil que a família já tinha muda o perfil
+  no Auth, mas a matrícula do serviço das escolas ainda apontava o provisório (limite do E5). O BFF
+  chama `POST /institutions/family/children/:id/school-sync` logo depois do resgate: o serviço
+  confere a conta no Auth, pergunta ao Auth os vínculos do perfil em todas as escolas e grava o
+  perfil nas matrículas abertas, com as vagas do E6 (`syncProfileLinks`). A falha não desfaz o
+  resgate: a tela diz que a escola ainda vai atualizar.
+- **F4, Minha família.**
+  - O selo da escola ("Escola Ipê Amarelo · 5º ano B") nos cartões das crianças e na página do filho.
+  - A aba Escola só para o filho com matrícula ativa (`ChildTab` `escola`).
+  - O filtro Em casa e Na escola no Progresso. As habilidades contam o que o filho faz em casa (o
+    tablet da escola não grava habilidade nem XP); "Na escola" diz isso e leva à aba Escola.
+  - Os tablets da escola em Aparelhos: "Com o crachá, só na escola", selo "Da escola".
+  - Em Limites, a conversa com o Zappy "Desligada pela escola", com a frase de quem desligou (os
+    mesmos motivos de `SCHOOL_AI_CHAT_REASON_LABELS`, ditos ao adulto) e "Você pode desligar mais
+    coisas, nunca ligar o que a escola desligou". A chave dos pais continua valendo para desligar.
+- **F5, a aba Escola.** A escola, a turma, quem dá aula e desde quando; as atividades que o filho
+  recebeu (aberta com o prazo e "pode continuar em casa", encerrada com a data); os recados da
+  professora só para ler; os combinados ("Feita antes", a chave `shareJourneyCompletionsWithSchool`,
+  desligada até a família ligar; o Zappy pela regra da escola); o que a escola vê e não vê; "Se
+  <nome> sair da escola".
+- **F6, a fonte Escola** (Kids, `/pais/conta`). A vaga é POR PERFIL: a concessão efetiva do perfil na
+  fonte `institution_contract`, lida no Members, nunca deduzida da conta. O filho com vaga ganha o
+  selo "Escola" e "A escola paga a vaga de <nome> nas atividades da escola"; com o plano da família
+  ativo, "As duas fontes somam". "Se algo mudar" ganha a escola: a escola deixar de pagar não muda a
+  assinatura; a assinatura terminar não tira as atividades da escola na escola; a escola nunca cobra
+  da família.
+- **F7, a família só com a escola.** Filho com matrícula ativa, nenhum curso e o plano da família lido
+  como `none`: o Início mostra a semana de cada filho na escola (a atividade aberta, o que praticou
+  e o recado mais novo da professora), o que ele tem pela escola e o cartão comum do Sistema Zero
+  Família. O cartão é o mesmo para qualquer adulto sem assinatura e não recebe nada do filho nem da
+  escola. Plano que não deu para ler não vira "sem plano".
+- **Serviço das escolas.** `GET /institutions/family/children/:profileId/school` (a escola do filho:
+  as matrículas ativas, quem dá aula pelo convite aceito e as atividades abertas e encerradas que ele
+  recebeu, até 20 por matrícula; nada do rascunho, dos colegas nem do resultado) e o `school-sync`
+  acima. Os dois conferem no Auth que o perfil é da conta (`assertFamilyChild`, o mesmo dos recados
+  do E4). Nenhuma migration.
+- **Members.** As chaves dos pais (`GET /members/parents/children/:id/controls`) ganham `school`
+  (`{aiChat, reason}`) quando o filho tem vaga numa escola, lido depois da autorização dos pais
+  (`SchoolZappyService.parentView`). Sem vaga, a resposta é a de antes. Nenhuma migration.
+- **Core.** `SchoolFamilyChildView` e `parseSchoolFamilyChild` (`school-activities.ts`);
+  `ParentChildSchoolView` e `parseParentChildSchool` (`school-licenses.ts`).
+- **Borda.** `institutions-family-school` (GET, conta ativa, sem trilha) e
+  `institutions-family-school-sync` (POST, conta ativa, com trilha, corpo de até 1 KB) em
+  `institutions-routes.ts`. O Kids não alcança nenhuma das duas.
+- **O bilhete impresso volta a ter o QR.** `FAMILIA_URL` entrou na lista do `escola` em
+  `.railway/variables.ts`. O `escola` só entra na IaC com o portão (`staging-gates.mjs`), então a
+  variável entra com a ativação: passo 3 da ordem da A1 (a URL pública do Família, a do
+  `community`). Sem ela, o bilhete continua sem QR, com o caminho da Conta em texto.
+- **Arquivos da frente Família que este lote tocou** (só o necessário, sem mudar a estrutura):
+  - Família: `app/(app)/conta/page.tsx` (o botão "Tenho um código"), `app/(app)/page.tsx` (o ramo do
+    Início só com a escola), `minha-familia/parent-routes.ts` (a aba `escola`),
+    `minha-familia/crianca/[id]/page.tsx`, `child-client.tsx` e `guarded-child-client.tsx` (a aba, o
+    selo, o filtro e os tablets), `minha-familia/criancas/page.tsx` e `family-client.tsx` (o selo),
+    `minha-familia/_components/child-card.tsx`, `guarded-child-card.tsx` e `child-limits.tsx` (o selo
+    e a regra do Zappy), `minha-familia/confirmar/confirm-form.tsx` (`onConfirmed`, opcional) e
+    `tests/parent-courses.test.tsx` (a lista das abas);
+  - Kids: `app/pais/conta/page.tsx`, `account-client.tsx`, `_components/children-access.tsx` e
+    `_components/if-something-changes.tsx`, mais `tests/conta-planos.test.tsx` e o
+    `tests/fixtures/conta-planos-guard.fixture.tsx` (o dublê do leitor novo);
+  - o que é novo mora em arquivos próprios: `components/familia/school/*`, `lib/child-school.ts`,
+    `lib/school-ticket.ts`, `server/child-school.ts`, `server/school-ticket.ts`,
+    `server/school-routes.ts`, `app/bilhete/` e `app/api/familia/{bilhete,children/[id]/escola}/` no
+    Família; `server/child-school-seats.ts` no Kids.
+- **Provas locais** (um arquivo por vez):
+  - core: `institution-school-family` (3);
+  - members: `tests/integration/parent-controls` (16) e `tests/unit/school-e6` (18);
+  - institutions: `institution-school-activities.service` (22), `activities-routes` (7),
+    `institution-school-access.service` (13) e `tests/db/isolation.test.ts` num banco novo (65 de 65,
+    com o caso F);
+  - gateway: `institutions-config` (42);
+  - Família: `school-ticket` (10), `child-school` (7), `school-screens` (6), `parent-courses` (3),
+    `child-limits` (7), `parents-area` (14), `guarded-parent-area` (8), `child-consents` (6),
+    `clube-parent-off` (2), `parent-streak` (2), `usage-time` (3) e `familia-routes` (5);
+  - Kids: `conta-planos` (27, com o processo próprio da Conta);
+  - escola: `impressos-pdf` (12) e `gestao-telas-3` (10); CI: `railway-config` (53);
+  - os cinco fixtures das telas empacotados com o `bun build`; Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as cinco provas de
+  navegador (passo "Família com escola", capturas em 1440 e 390 px em `.cache/fase1-familias/`):
+  `familia/tests/bilhete`, `minha-familia-escola`, `escola-do-filho`, `familia-so-escola` e
+  `community-kids/tests/conta-escola` (`*-browser.mjs`).
+- **Limites:**
+  - **Bilhete pendente.** O sistema não liga um bilhete a uma família antes do resgate (a família
+    achada pelo e-mail não existe, limite do E3). Por isso "Bilhete da escola esperando você" (F4) e
+    "Bilhete pendente" (F6) não aparecem, e "Fazer o bilhete da Sofia" virou "Fazer outro bilhete".
+  - **Família sem conta.** O resgate pede a sessão regular do Família, e o Família não tem cadastro
+    aberto. A família que só tem a escola e ainda não tem conta não cria uma pelo bilhete. A entrada
+    é da frente Família.
+  - **Usar em casa.** A continuação em casa (o "Da escola" no Kids de casa) é dependência da frente
+    Família (limite do K), e a admissão depois do resgate e os consumidores do S01 continuam na
+    passagem da continuidade (item 3). Por isso saíram "Pode deixar ele continuar em casa" (F1),
+    "Deixar o Bruno usar em casa" e "Na escola e em casa, no aparelho que você autorizar" (F7). O
+    bilhete impresso do A2 ainda diz "pode deixar usar em casa": fica para quem cuida do Escola.
+  - **O que o filho fez.** A aba Escola mostra a situação da atividade (aberta ou encerrada), não a do
+    filho ("parte 3 de 5", "Concluída"): a família não lê as evidências da escola. As habilidades não
+    separam casa e escola, e "2 aulas na escola esta semana" não aparece.
+  - **F7.** "Mural da escola, avatar e quarto" saiu (o mural está contido e o tablet não mostra o
+    avatar). O preço do cartão do Família não aparece: não há leitura do catálogo para ele aqui, e
+    preço não se escreve à mão. Mostrar o cartão a todo adulto sem assinatura é decisão da frente
+    Família; aqui ele aparece só no Início da família com escola.
+  - **"Se algo mudar".** "Projetos guardados e exportáveis por 90 dias depois do fim da última fonte"
+    não entrou: o sistema não garante isso hoje.
+  - **Responsável acompanhante.** A escola do filho confere a dona do perfil (como os recados do E4).
+    Quem acompanha um perfil sob guarda sem ser o dono não vê a aba nem o selo. No Kids, a Conta
+    mostra "Escola" sem o nome (a sessão dos pais do Kids não alcança o serviço das escolas).
+  - **Combinados logo depois de assumir o perfil.** As chaves dos pais pedem o perfil admitido no
+    Members. Enquanto a admissão do perfil assumido não termina, a tela diz que não deu para abrir os
+    combinados.
+  - **A correção da matrícula** roda só no resgate que liga o perfil da família. Se ela falha, a
+    matrícula é corrigida quando o aluno entra no tablet com o perfil ou quando a escola ativa de
+    novo (como no E5). Nenhum ciclo periódico concilia.
+  - **Leituras.** Crianças, a página do filho e o Início fazem uma leitura da escola por filho (com a
+    conferência da conta no Auth em cada uma).
+  - O passo do bilhete fica no corpo da página, não na barra do topo (a barra é a pública do
+    Família).
+  - Na primeira rodada da bateria de isolamento num banco novo, dois casos que não são deste lote
+    falharam com a corrida da equipe ("Você não faz mais parte da equipe desta escola"); a rodada
+    seguinte, noutro banco novo, passou 65 de 65.
+  - O `copy-sem-ia` do Família passou do prazo de 5 s aqui (a varredura dos arquivos no Windows); os
+    arquivos novos não têm "IA" nem travessão (conferido com `grep`). Fica com o CI.
+  - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.

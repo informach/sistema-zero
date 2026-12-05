@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
+
+`/pais/conta` (ainda no Kids): "De onde vem o acesso de cada filho" ganha a fonte Escola POR PERFIL
+(`ChildAccess.school`, lida por `server/child-school-seats.ts` no campo `school` de
+`GET /members/parents/children/:id/controls`, a concessão efetiva do perfil na fonte
+`institution_contract`). Leitura que falha não vira "sem escola". "Se algo mudar" ganha as frases da
+escola (`schoolChanges`). Testes: `conta-planos.test.tsx` e `conta-escola-browser.mjs`.
+
 ## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
 
 Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.

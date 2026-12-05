@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## A vaga da escola nas chaves dos pais (05/12/2026, lote F)
+
+`GET /members/parents/children/:profileId/controls` responde `{controls, school}` quando o filho tem
+vaga numa escola (`ParentControlsService.readWithSchool` → `SchoolZappyService.parentView`: a
+concessão efetiva do perfil na fonte `institution_contract` e a regra do Zappy de agora). Sem vaga, só
+`{controls}`. A vaga é lida depois da autorização dos pais; a falha da leitura não derruba as chaves.
+Provas: `tests/integration/parent-controls.test.ts` e `tests/unit/school-e6.test.ts`.
+
 ## A tentativa da escola no tablet (05/12/2026, lote K)
 
 `SchoolStudentActivityService` (`application/school-access/school-student-activity.service.ts`) e a

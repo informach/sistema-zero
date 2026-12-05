@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A escola do filho para a família (05/12/2026, lote F)
+
+- `GET /institutions/family/children/:profileId/school` (`familySchool`): as matrículas ATIVAS do
+  perfil, com a escola, a turma, quem dá aula e as atividades que ele recebeu (sem o rascunho, sem
+  os colegas, sem o resultado). O Auth confere antes que o perfil é da conta (`assertFamilyChild`,
+  o mesmo dos recados do E4).
+- `POST /institutions/family/children/:profileId/school-sync`: depois do resgate do bilhete, as
+  matrículas passam a apontar o perfil que o Auth diz ser o de agora (`syncProfileLinks`, todas as
+  escolas, com as vagas do E6). Só a conta dona; a sessão de suporte é recusada.
+- Provas: `institution-school-activities.service`, `activities-routes`,
+  `institution-school-access.service` e o caso F de `tests/db/isolation.test.ts`.
+
 ## O tablet da escola (05/12/2026, lote K)
 
 - `assignment_messages.kind` (`recado` | `ajuda`, migration gerada `0024_k_recado_ajuda`): o
