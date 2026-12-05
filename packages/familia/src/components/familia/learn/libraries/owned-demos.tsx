@@ -53,7 +53,7 @@ function CurrentOwnedDemos({ viewerId, child }: { viewerId: string; child: Libra
     return <p role="status">A sessão mudou. Reabra esta página para ver seus experimentos.</p>
   if (page.page && page.page.items.length === 0 && !page.page.hasMore && !page.error) return null
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="meus-experimentos">
+    <section className="flex min-w-0 flex-col gap-3" aria-labelledby="meus-experimentos">
       <h2 id="meus-experimentos" className="sz-h3">
         Meus experimentos
       </h2>
@@ -82,8 +82,8 @@ function CurrentOwnedDemos({ viewerId, child }: { viewerId: string; child: Libra
       {page.page ? (
         <ul className="grid gap-3 md:grid-cols-2">
           {page.page.items.map((item) => (
-            <li key={item.demoId} className="sz-card flex flex-col items-start gap-2 p-5">
-              <h3 className="sz-h4 break-words">{item.title}</h3>
+            <li key={item.demoId} className="sz-card flex min-w-0 flex-col items-start gap-2 p-5">
+              <h3 className="sz-h4 max-w-full wrap-anywhere">{item.title}</h3>
               <p className="text-muted-foreground text-sm">
                 Começado em{' '}
                 {new Intl.DateTimeFormat('pt-BR', {

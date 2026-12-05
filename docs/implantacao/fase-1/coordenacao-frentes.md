@@ -3071,3 +3071,14 @@ do novo deploy. Nenhuma mudança na produção, venda ou envio real.
 Trinta e nove commits locais da Jornada/Escola e árvores originais da direção
 continuam preservados, fora deste envio. Revisão não assume aceite da Escola,
 conteúdo comercial, domínio/migração produtiva ou tablet físico.
+
+
+### Gates da composição3a4b4f2cb
+
+SQL Catalog/Funnel/Payments/Hub/Helpdesk/Fiscal/Messaging/Referrals/Institutions
+passaram. Tipos encontraram o parâmetro Drizzle readOnly e três expectativas
+de fixture, corrigidos localmente; sem aceite global ainda. O global59ca foi
+relançado por outra frente (attempt2) e a coordenação o cancelou antes de
+qualquer job deploy: ele não contém as cercas privadas nem as correções103.
+Não relançar59ca para implantação; qualificar a composição atual da revisão.
+Os novos envios de lotes continuam permitidos, conforme decisão da direção.

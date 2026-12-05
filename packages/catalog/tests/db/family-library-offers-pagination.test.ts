@@ -27,7 +27,7 @@ import { libraryIdentityFixture } from '../support/family-library-fixture'
 
 const configured = process.env.FAMILY_PRICING_TEST_DATABASE_URL
 if (process.env.FAMILY_PRICING_TEST_REQUIRED === '1' && !configured)
-  throw new Error('FAMILY_PRICING_TEST_DATABASE_URL obrigatória.')
+  throw new Error('FAMILY_PRICING_TEST_DATABASE_URL obrigatÃ³ria.')
 
 /** Real Catalog PG/read service. Published fixture rows use canonical price drafts, no provider/charge. */
 describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
@@ -225,7 +225,9 @@ describe.skipIf(!configured)('dynamic standalone library offer pages', () => {
     ).rejects.toThrow('busca')
     await expect(service.libraryOffers({ limit: 1, after: 'not-json' })).rejects.toThrow('busca')
     const filtered = await service.libraryOffers({ limit: 1, q: 'Biblioteca 103' })
-    expect(filtered.items.map((item) => item.libraryId)).toEqual([libraries[102]?.libraryId])
+    expect(filtered.items.map((item) => item.libraryId)).toEqual([
+      '00000000-0000-4000-8000-000000000103',
+    ])
     expect(filtered.hasMore).toBe(false)
   })
 

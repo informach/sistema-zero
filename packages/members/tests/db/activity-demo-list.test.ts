@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { OwnedActivityDemoPageSchema } from '@sistemazero/core/activity-demos-list'
 import { GuardianActivityDemoSchema } from '@sistemazero/core/activity-guidance'
+import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { activityGuardianDemos } from '../../src/infrastructure/persistence/drizzle/schema'
 import {
@@ -29,7 +30,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const variants = await Promise.all(
         Array.from({ length: 21 }, () => h.authoring.variant('home', criterion.id)),
       )
-      const approved = await h.authoring.approvedPreview(library, { ...base, variants })
+      const approved = await h.authoring.approvedPreview(
+        library,
+        ActivityPublicationContentSchema.parse({ ...base, variants }),
+      )
       const revision = await h.libraryRepo.publish(h.author, {
         requestId: randomUUID(),
         draftId: approved.draft.id,

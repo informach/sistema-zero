@@ -11,6 +11,25 @@ const profileId = '11111111-aaaa-4111-8111-111111111111',
 const sessionId = randomUUID(),
   writes = []
 let suggested = false
+const demoCursor = {
+  purpose: 'activity_demo_owned_v1',
+  scopeHash: 'a'.repeat(64),
+  createdAt: '2026-12-05T12:00:00.123456Z',
+  id: '00000002-aaaa-4000-8000-000000000002',
+}
+const ownedDemo = (n) => ({
+  demoId: `${String(n).padStart(8, '0')}-aaaa-4000-8000-${String(n).padStart(12, '0')}`,
+  libraryId,
+  activityId,
+  revisionId,
+  variantId,
+  title:
+    n === 21
+      ? `Meu experimento com uma regra de pontuação ${'MuitoLongo'.repeat(20)}`
+      : `Experimento guardado ${n}`,
+  createdAt: '2026-12-05T12:00:00.123456Z',
+  originState: 'recorded',
+})
 const suggestion = {
   suggestionId: randomUUID(),
   profileId,
@@ -32,8 +51,19 @@ await runFamiliaComponentBrowser(
     async api(request, url, send) {
       assert.equal(request.headers['x-sz-viewer'], '99999999-aaaa-4999-8999-999999999999')
       assert.equal(request.headers['x-sz-session'], sessionId)
-      if (url.pathname.endsWith('/bibliotecas/demonstracoes') && request.method === 'GET')
-        return send({ items: [], nextCursor: null, hasMore: false })
+      if (url.pathname.endsWith('/bibliotecas/demonstracoes') && request.method === 'GET') {
+        if (url.searchParams.has('after')) {
+          assert.deepEqual(JSON.parse(url.searchParams.get('after')), demoCursor)
+          return send({ items: [ownedDemo(1)], nextCursor: null, hasMore: false })
+        }
+        return send({
+          items: Array.from({ length: 20 }, (_, i) => ownedDemo(21 - i)),
+          nextCursor: demoCursor,
+          hasMore: true,
+        })
+      }
+      if (url.pathname.endsWith('/bibliotecas/vitrine'))
+        return send({ includedInSubscription: true, items: [], nextCursor: null, hasMore: false })
       if (url.pathname.endsWith('/sugestoes') && request.method === 'GET')
         return send({
           suggestions: suggested ? [suggestion] : [],
@@ -126,6 +156,13 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.goto(`${origin}/aprender/bibliotecas`)
     await page.getByRole('button', { name: /Matemática em jogos/ }).waitFor()
+    await page.getByRole('heading', { name: 'Meus experimentos', exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Ver mais experimentos', exact: true }).click()
+    await page.getByRole('heading', { name: 'Experimento guardado 1', exact: true }).waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Abrir meu experimento', exact: true }).count(),
+      21,
+    )
     await assertFonts()
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 })

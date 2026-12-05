@@ -1544,3 +1544,22 @@ RED16/1; GREEN17/154. Corpo e chave de idempotência financeira não mudaram.
 Código e provas dirigidas locais concluídos; tipos amplos, CI completo, nova
 implantação, corte explícito e operação da fila nova ainda são gates pendentes.
 A base61c implantada não qualifica automaticamente as mudanças posteriores.
+
+
+## FAM-104 — imagem operacional e responsividade da lista própria
+
+O Dockerfile do Members não copiava o inicializador e seu validador de contexto,
+impedindo executar o corte pelo caminho documentado. Ambos agora integram a
+imagem como entradas operacionais, sem executar no build ou no boot. O CI também
+identificou a opção Drizzle readOnly inexistente no leitor do aviso; foi trocada
+por accessMode read only, com nova prova Auth PostgreSQL5/22. Fixtures Catalog
+e Members foram corrigidas por tipos concretos/parse do contrato, sem casts de
+objetos nem alteração de regra.
+
+A nova prova de navegador preencheu 21 experimentos e reproduziu overflow320
+com título longo. A grade/cartão agora permite encolhimento e quebra em qualquer
+ponto; Chromium com CSS/fontes reais passou em320/390/768/1024/1440, incluindo
+continuação exata para o item21. Captura768 inspecionada. Transporte controlado,
+sem reivindicar login real ou tablet físico. Node executa o harness nativo; uma
+tentativa pelo Bun ficou sem progresso no PostCSS e foi interrompida, sem ser
+contada como aprovação.

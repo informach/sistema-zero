@@ -11,7 +11,7 @@ import { userDeletionReceipts, users } from './schema'
 
 export class ActivityDemoNoticeRecipientUnavailableError extends Error {
   constructor() {
-    super('Destinatário indisponível.')
+    super('DestinatÃ¡rio indisponÃ­vel.')
   }
 }
 
@@ -62,7 +62,7 @@ export class DrizzleActivityDemoNoticeRecipientReader implements ActivityDemoNot
         remaining()
         return row
       },
-      { isolationLevel: 'repeatable read', readOnly: true },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
     remaining()
     if (!found) return ActivityDemoNoticeRecipientSchema.parse({ state: 'denied', request })
@@ -71,7 +71,7 @@ export class DrizzleActivityDemoNoticeRecipientReader implements ActivityDemoNot
       request,
       accountCreatedAt: found.createdAt,
       userVersion: found.version,
-      recipient: { email: found.email, name: found.firstName.trim().slice(0, 200) || 'Família' },
+      recipient: { email: found.email, name: found.firstName.trim().slice(0, 200) || 'FamÃ­lia' },
       checkedAt: new Date(startedAt).toISOString(),
       validUntil: new Date(until).toISOString(),
     })

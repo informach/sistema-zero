@@ -76,6 +76,9 @@ COPY packages/members/scripts/bootstrap-kids-journey.ts \
      packages/members/scripts/swap-morada.ts \
      packages/members/scripts/conceder-morada.ts \
      packages/members/scripts/avatar-swap-bank.json ./packages/members/scripts/
+# Corte explícito das demos: executado pelo operador somente após os gates.
+COPY packages/members/scripts/initialize-activity-demo-private.ts \
+     packages/members/scripts/activity-demo-private-context.ts ./packages/members/scripts/
 COPY packages/members/scripts/publish-course.ts ./packages/members/scripts/
 COPY packages/members/scripts/journal-preflight.ts packages/members/scripts/journal-state.ts \
      packages/members/scripts/journal-historical-lineage.ts packages/members/scripts/journal-historical-facts.ts ./packages/members/scripts/

@@ -1,7 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { LearnerLibraryPageSchema } from '@sistemazero/core/activity-attempts'
-import { DEMO_RETENTION_NOTICE_PURPOSE } from '@sistemazero/core/activity-demo-notice'
+import {
+  type ActivityDemoNoticeRequest,
+  DEMO_RETENTION_NOTICE_PURPOSE,
+} from '@sistemazero/core/activity-demo-notice'
 import { GuardianActivityDemoSchema } from '@sistemazero/core/activity-guidance'
 import { and, eq, sql } from 'drizzle-orm'
 import { projectWorkContinuity } from '../../src/application/access-rights/work-continuity.service'
@@ -84,7 +87,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('adult demo ledgers are selectively er
     if (!candidate || !childCandidate)
       throw new Error('Missing actual native continuity candidates')
     await operations.issueContinuity(projectWorkContinuity(childCandidate, h.now()), h.now())
-    const request = {
+    const request: ActivityDemoNoticeRequest = {
       purpose: DEMO_RETENTION_NOTICE_PURPOSE,
       accountId: parent.userId,
       demoId: demo.demoId,
