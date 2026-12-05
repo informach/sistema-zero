@@ -36,6 +36,7 @@ export async function disk() {
               const text = JSON.stringify(v)
               return {
                 key: k,
+                ...(String(k).includes('project-meta') ? { meta: v } : {}),
                 bytes: text?.length,
                 renamed: text?.includes('memoriaRenomeada'),
                 message: text?.includes('Ultima mensagem preservada'),

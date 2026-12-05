@@ -61,6 +61,9 @@ for (const delay of [0, 500, 2000])
     page,
   }) => {
     test.setTimeout(90000)
+    page.on('console', (message) => {
+      if (message.text().startsWith('JARDIM_')) console.log(message.text())
+    })
     await page.goto('/?workspace-lifetime=exit')
     await expect
       .poll(() => page.evaluate(() => window.jardimExit?.read().animations ?? 0), {
