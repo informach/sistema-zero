@@ -55,3 +55,52 @@ test('salvar durante a revisão preserva os blocos ao voltar para compartilhar',
   expect(result.project?.hasBlocks).toBe(true)
   expect(result.status?.savesAfterDisposal).toBe(0)
 })
+
+for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
+  test(`Livro 3D: primeira página, leitura e tela cheia ${sample}`, async ({ browser }, info) => {
+    test.skip(!process.env.BOOK_PERFORMANCE, 'Timings require the dedicated remote instrumentation')
+    test.setTimeout(90000)
+    const context = await browser.newContext({
+      viewport: { width: Number(process.env.BOOK_VIEWPORT ?? 1280), height: 800 },
+      deviceScaleFactor: Number(process.env.BOOK_DPR ?? 1),
+    })
+    try {
+      const page = await context.newPage()
+      const textures: Array<{ num: number; width: number; elapsedMs: number }> = []
+      page.on('console', (m) => {
+        if (m.text().startsWith('BOOK_TEXTURE:')) textures.push(JSON.parse(m.text().slice(13)))
+      })
+      const started = Date.now()
+      await page.goto(`${info.project.use.baseURL}/?workspace-lifetime=book`)
+      await expect.poll(() => textures.some((t) => t.num === 1), { timeout: 60000 }).toBe(true)
+      const firstTextureMs = Date.now() - started
+      await expect.poll(() => textures.length, { timeout: 30000 }).toBeGreaterThanOrEqual(4)
+      await page.getByRole('button', { name: 'Próxima página', exact: true }).click()
+      await expect(page.getByText(/^2–3 de/)).toBeVisible()
+      await page.waitForTimeout(700) // Virada física de 600 ms, somente para a captura visual.
+      await page.screenshot({ path: info.outputPath('inline.png') })
+      await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
+      await expect
+        .poll(() => textures.filter((t) => t.width >= 2048).length, { timeout: 30000 })
+        .toBeGreaterThanOrEqual(2)
+      await page.screenshot({ path: info.outputPath('fullscreen.png') })
+      await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
+      await page.getByRole('button', { name: 'Ler por páginas', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Livro 3D', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      )
+      const result = {
+        sample,
+        policy: process.env.BOOK_POLICY,
+        firstTextureMs,
+        textures,
+        dpr: process.env.BOOK_DPR,
+        viewport: process.env.BOOK_VIEWPORT,
+      }
+      await writeFile(info.outputPath('book.json'), JSON.stringify(result))
+      console.log('BOOK_RESULT', JSON.stringify(result))
+    } finally {
+      await context.close()
+    }
+  })

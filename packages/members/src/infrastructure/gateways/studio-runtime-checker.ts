@@ -7,6 +7,7 @@ import {
   createCheckScope,
   isProCheckProject,
   prepareClassicCheckDocument,
+  prepareClassicExecutionIdentity,
   proCheckBinaries,
   proCheckSourceFiles,
 } from '@sistemazero/studio/server-check'
@@ -203,13 +204,26 @@ export function createStudioRuntimeChecker(
       // A captura é só da equipe e pesa até 3 MB: esse pedido vai sempre ao executor e não entra no
       // cache, que guarda só os resultados da verificação da criança.
       if (input.screenshots) return run(input)
+      let identity: unknown = input.project
+      let capturedInput = input
+      if (input.kind === 'classic') {
+        try {
+          // Validate and capture before the lookup. Saved-at and Blockly layout
+          // do not change the executable, while code, resources and rules do.
+          const prepared = await prepareClassicExecutionIdentity(input.project)
+          capturedInput = { ...input, project: prepared.project }
+          identity = { requester: input.requester, executable: prepared.fingerprint }
+        } catch {
+          throw new ValidationError('Não consegui abrir este projeto para testar.')
+        }
+      }
       const key = createHash('sha256')
         .update(
           stableJson({
             kind: input.kind,
             templateId: input.templateId ?? null,
             objectives: input.objectives,
-            project: input.project,
+            project: identity,
           }),
         )
         .digest('hex')
@@ -217,7 +231,7 @@ export function createStudioRuntimeChecker(
       if (cached && now() - cached.at < ttl) return cached.value
       const pending = inFlight.get(key)
       if (pending) return pending
-      const task = run(input)
+      const task = run(capturedInput)
         .then((value) => {
           cache.delete(key)
           cache.set(key, { at: now(), value })
