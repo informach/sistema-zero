@@ -1,6 +1,6 @@
 # Plano de implantação financeira70/71/API72 no staging
 
-**Parada e implantação ainda não executadas.** O levantamento inicial usou repositório e ajuda
+**Fiscal antigo retirado em 05/12 às11:00UTC; implantação nova em andamento.** O levantamento inicial usou repositório e ajuda
 do CLI local Railway 5.62.1. As leituras remotas realizadas posteriormente estão registradas
 no fim deste documento e nas evidências. Nenhuma delas alterou configuração ou dados de aplicação.
 A autorização de atualizar o staging não equivale a emitir/cancelar nota fiscal real.
@@ -218,3 +218,17 @@ com identidade de projeto/ambiente/serviço/deployment/SHA validada antes da lei
 e sua chave permaneceram em memória no servidor; só os indicadores de validade foram
 retornados. Não houve chamada Sefin nem emissão. Evidência:
 [fiscal-configuracao-2026-12-05.json](evidencias/fiscal-configuracao-2026-12-05.json).
+
+
+## Retirada efetivamente conferida em 05/12
+
+O CI completo47505615964 passou nos gates do SHA61c448e45 e entrou no deploy.
+Antes da onda comercial foram conferidos novamente identidade completa, uma só réplica
+Fiscal09ed55bd…, ausência de outro deployment Fiscal pendente, configuração de uma região
+e todos os contadores Fiscal/Payments zerados. O CLI oficial `down --yes`, com projeto,
+ambiente e serviço explícitos, retirou exclusivamente esse processo de staging.
+Railway confirmou REMOVED em2026-12-05T11:00:19Z, zero deployments ativos.
+A leitura posterior via conexão Payments readonly confirmou novamente todos os contadores
+Fiscal zerados. Não houve chamada ao provedor nem alteração de filas/numeração/cobrança.
+A nova versão Fiscal ainda precisa ter SHA, saúde e ausência de processo antigo confirmados.
+Recibo: [fiscal-retirada-2026-12-05.json](evidencias/fiscal-retirada-2026-12-05.json).

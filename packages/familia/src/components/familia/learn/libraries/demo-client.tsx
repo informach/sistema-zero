@@ -11,7 +11,8 @@ import {
   ActivityStudioEditor,
   ActivityStudioPlayStage,
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryChild } from '@/lib/activity-libraries'
 import { cn } from '@/lib/cn'
 
@@ -48,19 +49,20 @@ export function materialFileName(title: string, mime: string) {
  * real; cada salvamento guarda a revisão dele. Não há conferência, jogada registrada, conclusão
  * nem progresso: nada aqui conta como trabalho da criança. O servidor decide tudo.
  */
-export function DemoClient({
-  viewerId,
-  child,
-  revisionId,
-  variantId,
-  backHref,
-}: Readonly<{
+type DemoProps = Readonly<{
   viewerId: string
   child: LibraryChild
   revisionId: string
   variantId: string | null
   backHref: string
-}>) {
+}>
+
+export function DemoClient(props: DemoProps) {
+  const scope = `${props.viewerId}:${props.child.id}:${props.revisionId}:${props.variantId ?? ''}`
+  return <CurrentDemoClient key={scope} {...props} />
+}
+
+function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }: DemoProps) {
   const api = useMemo(
     () => createGuardianDemoApi(`/api/familia/children/${child.id}/bibliotecas`, viewerId),
     [child.id, viewerId],
@@ -71,24 +73,52 @@ export function DemoClient({
   const [saved, setSaved] = useState<Record<string, SavedProject>>({})
   const [conflict, setConflict] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  const [closed, setClosed] = useState(false)
+  const closedSession = useRef(false)
+  const [playProject, setPlayProject] = useState<{ target: object; saved: SavedProject } | null>(
+    null,
+  )
+  const [playFailure, setPlayFailure] = useState<string | null>(null)
+  const [playRetry, setPlayRetry] = useState(0)
+  const captureRequest = useLearningRequestInstance(
+    `${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`,
+    () => {
+      closedSession.current = true
+      setClosed(true)
+      setDemo(null)
+      setSaved({})
+      setPlayProject(null)
+      setPlayFailure(null)
+      setMessage(null)
+      setFailure(null)
+    },
+    'sz:familia:session-change',
+  )
 
   const open = useCallback(async () => {
+    const currentRequest = captureRequest()
+    if (closed || !currentRequest()) return
     setFailure(null)
     try {
       const opened = await api.open(revisionId, variantId)
+      if (!currentRequest()) return
       setDemo(opened)
       setCurrent((value) => value ?? opened.content.steps[0]?.id ?? null)
     } catch (error) {
-      setFailure(errorText(error))
+      if (currentRequest()) setFailure(errorText(error))
     }
-  }, [api, revisionId, variantId])
+  }, [api, revisionId, variantId, closed, captureRequest])
   useEffect(() => {
     void open()
   }, [open])
 
-  const onRevision = useCallback((stepId: string, revision: SavedProject) => {
-    setSaved((all) => ({ ...all, [stepId]: revision }))
-  }, [])
+  const onRevision = useCallback(
+    (stepId: string, revision: SavedProject) => {
+      if (!closedSession.current && captureRequest()())
+        setSaved((all) => ({ ...all, [stepId]: revision }))
+    },
+    [captureRequest],
+  )
 
   const step = demo?.content.steps.find((item) => item.id === current)
   const workspace = step?.workspace
@@ -99,37 +129,53 @@ export function DemoClient({
       : workspace?.kind === 'playtest'
         ? workspace.projectStepId
         : null
-  const latest = projectStepId ? saved[projectStepId] : undefined
-  // Abrir direto em "Jogar": busca a revisão salva do projeto jogado.
   const playtestStepId = workspace?.kind === 'playtest' ? workspace.projectStepId : null
-  const needsPlayProject = playtestStepId !== null && !saved[playtestStepId]
+  const playTarget = useMemo(
+    () => ({ demoId, projectStepId: playtestStepId, stepId: current, retry: playRetry }),
+    [demoId, playtestStepId, current, playRetry],
+  )
+  const currentPlay = playProject?.target === playTarget ? playProject.saved : null
+  const savedProject = projectStepId ? saved[projectStepId] : undefined
+  const latest =
+    currentPlay && savedProject && savedProject.revision > currentPlay.revision
+      ? savedProject
+      : currentPlay
+  // Every play-step entry and retry reads the committed project afresh.
   useEffect(() => {
-    if (!demoId || !playtestStepId || !needsPlayProject) return
+    if (!playTarget.demoId || !playTarget.projectStepId || closed) return
+    setPlayProject(null)
+    setPlayFailure(null)
     let alive = true
+    const currentRequest = captureRequest()
     api
-      .loadProject(demoId, playtestStepId)
+      .loadProject(playTarget.demoId, playTarget.projectStepId)
       .then((loaded) => {
-        if (alive)
-          onRevision(playtestStepId, { revision: loaded.revision, sha256: '', text: loaded.text })
+        if (alive && currentRequest())
+          setPlayProject({
+            target: playTarget,
+            saved: { revision: loaded.revision, sha256: '', text: loaded.text },
+          })
       })
       .catch((error) => {
-        if (alive) setMessage(errorText(error))
+        if (alive && currentRequest()) setPlayFailure(errorText(error))
       })
     return () => {
       alive = false
     }
-  }, [api, demoId, playtestStepId, needsPlayProject, onRevision])
+  }, [api, playTarget, closed, captureRequest])
 
   // O material pede o cabeçalho da conta, então vem por fetch e é BAIXADO (`download`): aberto
   // como página da mesma origem, um documento HTML rodaria fora da caixa de areia do BFF.
   const [downloading, setDownloading] = useState(false)
   const downloadMaterial = useCallback(
     async (materialId: string, title: string) => {
-      if (!demoId) return
+      const currentRequest = captureRequest()
+      if (!demoId || closed || !currentRequest()) return
       setDownloading(true)
       setMessage(null)
       try {
         const blob = await api.material(demoId, materialId)
+        if (!currentRequest()) return
         const url = URL.createObjectURL(blob)
         const link = document.createElement('a')
         link.href = url
@@ -140,12 +186,12 @@ export function DemoClient({
         link.remove()
         setTimeout(() => URL.revokeObjectURL(url), 60_000)
       } catch (error) {
-        setMessage(errorText(error))
+        if (currentRequest()) setMessage(errorText(error))
       } finally {
-        setDownloading(false)
+        if (currentRequest()) setDownloading(false)
       }
     },
-    [api, demoId],
+    [api, demoId, closed, captureRequest],
   )
 
   const stepId = workspace?.kind === 'project' ? (step?.id ?? null) : null
@@ -162,6 +208,15 @@ export function DemoClient({
     [api, demoId, stepId],
   )
 
+  if (closed)
+    return (
+      <section role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
+        <p>A sessão mudou. Abra a atividade de novo para continuar.</p>
+        <a href={backHref} className="sz-btn-outline">
+          Voltar para as bibliotecas
+        </a>
+      </section>
+    )
   if (failure)
     return (
       <section role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
@@ -221,6 +276,10 @@ export function DemoClient({
                 aria-current={item.id === current ? 'step' : undefined}
                 className={cn('sz-chip min-h-11 px-4', item.id === current && 'sz-chip-acao')}
                 onClick={() => {
+                  if (item.id !== current) {
+                    setPlayProject(null)
+                    setPlayFailure(null)
+                  }
                   setCurrent(item.id)
                   setMessage(null)
                 }}
@@ -262,7 +321,22 @@ export function DemoClient({
           ) : null}
 
           {workspace?.kind === 'playtest' ? (
-            latest && latest.revision > 0 ? (
+            playFailure ? (
+              <div role="alert" className="flex flex-col items-start gap-2">
+                <p>{playFailure}</p>
+                <button
+                  type="button"
+                  className="sz-btn-outline"
+                  onClick={() => setPlayRetry((value) => value + 1)}
+                >
+                  Tentar abrir o jogo de novo
+                </button>
+              </div>
+            ) : !currentPlay ? (
+              <p role="status" aria-busy="true" className="text-sm">
+                Carregando a revisão salva...
+              </p>
+            ) : latest && latest.revision > 0 ? (
               <ActivityStudioPlayStage
                 project={JSON.parse(latest.text)}
                 title={demo.content.title}

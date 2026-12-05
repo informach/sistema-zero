@@ -1418,3 +1418,45 @@ parada Fiscal ou mudança de produção foi realizada.
 
 Revisão independente estática confirmou o oráculo independente e os30pares reais,
 sem alteração produtiva nem relaxamento das assertions anteriores.
+
+
+## FAM-94 — isolamento do editor e vida da demonstração adulta (937af931d)
+
+**Confirmado; correção de interface local qualificada, integração completa pendente.**
+O adapter de persistência retido pelo Estúdio consultava uma referência mutável à
+fonte seguinte: um salvamento do projeto A podia atingir B, inclusive antes de B
+carregar; ACK de A podia confirmar B. A transição para somente leitura também
+precisava cercar adapters já emitidos. Cada editor agora captura sua própria fonte,
+revisão e operação, com instância por alvo e permissão atual daquele alvo. O flush
+final que o Estúdio executa ao sair continua salvando exclusivamente A.
+
+A tela também ignorava sua saída/troca de sessão depois de JSON ou Blob, permitindo
+reabrir informação privada ou iniciar download atrasado. A instância e a sessão
+agora cercam essas continuações. Entrar em Jogar consulta a revisão salva atual;
+o cache da edição não dispensa a leitura do projeto que outra aba pode ter salvo.
+
+Provas: host real do editor com runtime pesado explicitamente simulado, quatro
+casos no processo isolado; fonte antiga RED1/3 e fonte corrigida GREEN4/0.
+Interface da demonstração: fonte antiga937, com DTO da composição atual, RED5/4;
+fonte corrigida GREEN9/0,39assertions. Estúdio/player são dublês nesta prova.
+Nenhuma dessas provas declara R2, login real ou navegador físico qualificados.
+
+## FAM-95 — cerca de exclusão e prazo das leituras da demo (937af931d)
+
+**Confirmado; correção local qualificada, continuidade/limpeza em fechamento.**
+A demo adulta não participava da cerca de remoção da conta; um novo início após
+a classificação podia reintroduzir dados. O writer passou a tomar a trava da conta
+e a cerca adulta antes das travas da biblioteca. Leituras find/latest agora usam
+a transação original e seu orçamento SQL. Sugestão para criança não é bloqueada
+pela cerca que se refere somente ao namespace do adulto. PostgreSQL real:10casos,
+48assertions; provas negativas de purge e locks reproduziram os defeitos antigos.
+
+## FAM-96 — continuidade e remoção privada da obra adulta
+
+**Confirmado; implementação em andamento, sem aceite.**
+O acesso da demo exigia sempre início coberto na biblioteca da criança, mesmo para
+o próprio trabalho já salvo após fim comercial. Não havia origem factual para
+a continuidade30/90 nem integração com limpeza privada/retention12meses.
+Reservadas Members0256/0257, com owner adulto separado do beneficiário infantil,
+fontes revalidadas atomicamente, ledger de chaves emitidas e limpeza confirmada
+antes do recibo de exclusão. Não inventar início retroativo nem apagar por createdAt.

@@ -3025,3 +3025,29 @@ de produção alterada. Todos os outros gruposStudio, serviços e16jobs passaram
 O Clássico10mil blocos47501422013 passou. O global47continua reprovado, deploy
 foi bloqueado e Fiscal antigo segue ligado. Coordenação assumiu publicar a prova
 corrigida, repetir os gates obrigatórios e implantar com a barreira financeira.
+
+
+## 05/12 — lotes novos e fechamento da demonstração adulta
+
+A coordenação incorporou 937af931d, 4866cdc75 e 8b4d81d6e. Os novos envios continuam
+permitidos, conforme orientação expressa da direção; incorporar e revisar cada delta.
+Nenhum desses lotes recebe aceite por publicação ou por testes isolados.
+
+Reservas Members: **0256** para origem e continuidade nativa da demonstração adulta;
+**0257** para autorização de upload e limpeza do armazenamento privado. A frente
+Comércio tem exclusividade do schema/journal até gerar 0256 e liberar a frente
+Aprendizagem. Não reutilizar nem reescrever a 0255 já publicada. Ambas trabalham
+na worktree da coordenação, sem push independente; a coordenação assume revisão,
+integração, ajustes e implantação. Members permanece sem credenciais R2.
+
+Achados confirmados em 937: fonte antiga do editor podia salvar no destino seguinte;
+ACK antigo podia confirmar outro destino; adapter retido podia escrever após modo
+somente leitura; respostas após troca de sessão podiam reabrir a demonstração ou
+iniciar download. Correções locais preservam o flush final exclusivamente da obra
+original. Ainda em fechamento: origem comercial factual, continuidade 30/90 do
+trabalho adulto, retenção após o último fim aplicável e limpeza privada confirmada.
+A intenção enfileirada não comprova remoção dos bytes. Não fabricar histórico.
+
+CI global47505615964: todos os testes obrigatórios passaram no SHA61c448e45;
+implantação iniciou com gates, antes dos lotes de demonstração. A barreira Fiscal
+é executada somente em staging, sem cobrança, nota, mensagem ou produção.
