@@ -85,6 +85,7 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
   const turned = number < page
   const turnedAtRef = useRef(0)
   const lastTurnedRef = useRef(turned)
+  const lastPageRef = useRef(page)
 
   // Materiais frente/verso ficam estáveis; só o `map` muda quando a textura chega.
   const { frontMat, backMat } = useMemo(
@@ -145,7 +146,9 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
     const turnBump = Math.sin(t * Math.PI)
     let moving = t < 1
     // The first frame after a long idle must not jump directly to the end.
-    const frameDelta = Math.min(delta, 0.05)
+    const pageChanged = lastPageRef.current !== page
+    lastPageRef.current = page
+    const frameDelta = pageChanged ? Math.min(delta, 1 / 60) : delta
 
     const bookClosed = page === 0 || page === totalSheets
     // Ângulo-alvo da folha inteira, DE FRENTE pro leitor: não virada = 0 (página
@@ -242,9 +245,13 @@ export function Book3D({ pdf, page, onFlip }: Book3DProps) {
   const bookClosed = page === 0 || page === totalSheets
   const xTarget = bookClosed ? (page === 0 ? -PAGE_WIDTH / 2 : PAGE_WIDTH / 2) : 0
   const innerRef = useRef<THREE.Group>(null)
+  const lastTargetRef = useRef(xTarget)
   useFrame((state, delta) => {
     if (!innerRef.current) return
-    innerRef.current.position.x = damp(innerRef.current.position.x, xTarget, Math.min(delta, 0.05))
+    const targetChanged = lastTargetRef.current !== xTarget
+    lastTargetRef.current = xTarget
+    const frameDelta = targetChanged ? Math.min(delta, 1 / 60) : delta
+    innerRef.current.position.x = damp(innerRef.current.position.x, xTarget, frameDelta)
     if (Math.abs(innerRef.current.position.x - xTarget) > REST_EPSILON) state.invalidate()
     else innerRef.current.position.x = xTarget
   })
