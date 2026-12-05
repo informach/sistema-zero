@@ -1,0 +1,34 @@
+name: Jardim — memória e preservação
+on:
+  push:
+    branches: [fix/jardim-memoria-guardas-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Provar a falha no verificador anterior
+        shell: bash
+        run: |
+          cp packages/core/src/learning/collection-memory.ts /tmp/memory-fixed.ts
+          git show 72caa91db8:packages/core/src/learning/collection-memory.ts > packages/core/src/learning/collection-memory.ts
+          set +e
+          bun test packages/core/src/learning/collection-memory-guards.test.ts -t 'aceita animar uma vez' > /tmp/memory-red.log 2>&1
+          status=$?
+          set -e
+          cp /tmp/memory-fixed.ts packages/core/src/learning/collection-memory.ts
+          cat /tmp/memory-red.log
+          test "$status" -ne 0
+          grep -q 'Received: false' /tmp/memory-red.log
+      - name: Critérios atuais e controles negativos
+        run: bun test packages/core/src/learning/collection-memory.test.ts packages/core/src/learning/collection-memory-guards.test.ts docs/aulas-interativas-tecnico/qa/jardim-secreto.test.ts
