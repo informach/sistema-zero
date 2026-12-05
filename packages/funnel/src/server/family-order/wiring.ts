@@ -29,6 +29,7 @@ import {
 import { pendingWorkshopQuotes } from './ports'
 import { createRecurringRiderStore } from './recurring-rider-store'
 import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
+import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
 
 const CYCLE_MS = 30_000
@@ -94,6 +95,7 @@ export function familyRecurringRiders(
   recurringRiders ??= createRecurringRiders({
     store: createRecurringRiderStore(db),
     payments: gatewayRecurringAmounts(gateway),
+    reviewReceipts: gatewayRiderReviewReceipts(gateway),
     family: gatewayFamilyAuthority(gateway),
     clock: () => new Date(),
     log,

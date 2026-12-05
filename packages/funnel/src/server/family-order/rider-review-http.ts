@@ -1,18 +1,44 @@
-import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
-import { json, jsonError } from '../../lib/http'
+import {
+  FamilyRiderReviewEndRequestSchema,
+  FamilyRiderReviewPageRequestSchema,
+  FamilyRiderReviewRetryRequestSchema,
+} from '@sistemazero/core/commerce/family-order'
+import { InstantSchema } from '@sistemazero/core/contracts'
+import {
+  InvalidJsonBodyError,
+  RequestBodyTooLargeError,
+  readJsonBodyWithLimit,
+} from '@sistemazero/core/http'
+import {
+  guardianSessionFromGatewayHeaders,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
+import { jsonError as httpJsonError, json } from '../../lib/http'
 import { safeEqual } from '../../lib/safe-equal'
+import {
+  FamilyAccountAuthorityDeniedError,
+  FamilyAccountAuthorityUnavailableError,
+} from './account-authority'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
+import {
+  type RiderReviewAuthoritySource,
+  RiderReviewRoleDeniedError,
+} from './rider-review-authority'
 
-const READ_ROLES: ReadonlySet<string> = new Set(TEAM_ROLES)
-const WRITE_ROLES: ReadonlySet<string> = new Set(TEAM_ADMIN_ROLES)
 const MAX_BODY_BYTES = 2048
+const PRIVATE = { 'cache-control': 'private, no-store' }
+function jsonError(...args: Parameters<typeof httpJsonError>) {
+  const response = httpJsonError(...args)
+  response.headers.set('cache-control', 'private, no-store')
+  return response
+}
 
 /**
  * POST /api/internal/family-rider-reviews/:action — a criança extra em conferência, pela equipe
- * (proposta Família, extra acompanhando a mensalidade). Só pela borda: o Gateway confere o JWT e
- * o papel, injeta o token interno e a identidade; aqui a mesma régua de novo (defesa em
- * profundidade). Sessão de suporte e acesso assistido nunca mexem na mensalidade. Ações:
+ * (proposta Família, extra acompanhando a mensalidade). A borda injeta a sessão/exp original;
+ * o Auth relê SID e papel, e a capacidade nominal fecha a mesma janela até a TX.
+ * Sessão de suporte e acesso assistido nunca mexem na mensalidade. Ações:
  * `rider-reviews` (lista, equipe), `rider-review-retry` e `rider-review-end` (administração).
  */
 export async function handleRiderReviewAction(
@@ -21,48 +47,76 @@ export async function handleRiderReviewAction(
   deps: Readonly<{
     internalToken: string
     riders: Pick<RecurringRiders, 'reviews' | 'retryReview' | 'endReview'>
+    authority: RiderReviewAuthoritySource
   }>,
 ): Promise<Response> {
   const token = request.headers.get('x-internal-token')
   if (!token || !safeEqual(token, deps.internalToken))
     return jsonError('Não autorizado.', 401, 'UNAUTHORIZED')
   const actorId = request.headers.get('x-auth-user-id')?.trim() ?? ''
-  const role = request.headers.get('x-auth-user-role') ?? ''
   const status = request.headers.get('x-auth-user-status')
-  if (!actorId || !role || !status)
-    return jsonError('Autenticação necessária.', 401, 'UNAUTHORIZED')
+  if (!actorId || !status) return jsonError('Autenticação necessária.', 401, 'UNAUTHORIZED')
   if (
     status !== 'active' ||
     request.headers.has('x-auth-impersonator-id') ||
     request.headers.has('x-auth-account-id')
   )
     return jsonError('Permissão insuficiente.', 403, 'FORBIDDEN')
-  const run =
-    action === 'rider-reviews'
-      ? () => deps.riders.reviews()
-      : action === 'rider-review-retry'
-        ? (body: unknown) => deps.riders.retryReview(body, actorId)
-        : action === 'rider-review-end'
-          ? (body: unknown) => deps.riders.endReview(body, actorId)
-          : null
-  if (!run) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
-  const write = action !== 'rider-reviews'
-  if (!(write ? WRITE_ROLES : READ_ROLES).has(role))
-    return jsonError('Permissão insuficiente.', 403, 'FORBIDDEN')
+  if (
+    action !== 'rider-reviews' &&
+    action !== 'rider-review-retry' &&
+    action !== 'rider-review-end'
+  )
+    return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
+  const carrier = guardianSessionFromGatewayHeaders(Object.fromEntries(request.headers))
+  const expiration = InstantSchema.safeParse(request.headers.get(SESSION_EXPIRATION_HEADER))
+  if (carrier?.carrier !== 'regular' || !expiration.success)
+    return json(
+      { error: { code: 'UNAUTHENTICATED', message: 'Use sua sessão regular atual.' } },
+      401,
+      PRIVATE,
+    )
   let body: unknown = {}
   try {
-    const raw = await request.text()
-    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES)
+    body = await readJsonBodyWithLimit(request, MAX_BODY_BYTES, request.signal)
+  } catch (error) {
+    if (error instanceof RequestBodyTooLargeError)
       return jsonError('Pedido grande demais.', 413, 'PAYLOAD_TOO_LARGE')
-    body = raw ? JSON.parse(raw) : {}
-  } catch {
+    if (!(error instanceof InvalidJsonBodyError)) throw error
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
   try {
-    return json(await run(body), 200, { 'cache-control': 'private, no-store' })
+    const command =
+      action === 'rider-reviews'
+        ? FamilyRiderReviewPageRequestSchema.parse(body)
+        : action === 'rider-review-retry'
+          ? FamilyRiderReviewRetryRequestSchema.parse(body)
+          : FamilyRiderReviewEndRequestSchema.parse(body)
+    const authority = await deps.authority.capture(
+      { userId: actorId, sessionId: carrier.sessionId, sessionExpiresAt: expiration.data },
+      action,
+      command,
+    )
+    const result =
+      action === 'rider-reviews'
+        ? await deps.riders.reviews(command, authority)
+        : action === 'rider-review-retry'
+          ? await deps.riders.retryReview(command, authority)
+          : await deps.riders.endReview(command, authority)
+    authority.assertCurrent()
+    return json(result, 200, PRIVATE)
   } catch (error) {
+    if (error instanceof RiderReviewRoleDeniedError)
+      return json({ error: { code: error.code, message: error.message } }, 403, PRIVATE)
+    if (error instanceof FamilyAccountAuthorityDeniedError)
+      return json({ error: { code: 'UNAUTHENTICATED', message: error.message } }, 401, PRIVATE)
+    if (error instanceof FamilyAccountAuthorityUnavailableError)
+      return json({ error: { code: error.code, message: error.message } }, 503, PRIVATE)
     const response = familyOrderErrorResponse(error)
-    if (response) return response
+    if (response) {
+      response.headers.set('cache-control', 'private, no-store')
+      return response
+    }
     throw error
   }
 }

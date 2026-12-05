@@ -7,6 +7,8 @@ import {
   type FamilyEarlyExitLine,
   type FamilyEarlyExitState,
   type FamilyOrderState,
+  type FamilyRiderReviewEndRequest,
+  type FamilyRiderReviewRetryRequest,
   FULFILLMENT_OPERATION_STATES,
   type FulfillmentOperationState,
   RECURRING_RIDER_STATES,
@@ -938,12 +940,63 @@ export const recurringRiders = funil.table(
     check('recurring_riders_ended_check', sql`(${t.state} = 'ended') = (${t.leftAt} is not null)`),
     check(
       'recurring_riders_pending_check',
-      sql`${t.pendingChange} is null or (${t.state} in ('joining', 'leaving') and jsonb_typeof(${t.pendingChange}) = 'object')`,
+      sql`${t.pendingChange} is null or (${t.state} in ('joining', 'leaving', 'review') and jsonb_typeof(${t.pendingChange}) = 'object')`,
+    ),
+  ],
+)
+
+/** Aceites financeiros INSERT-only (0040); retidos com a extra, sem fila ou executor paralelo. */
+export const riderReviewAcceptances = funil.table(
+  'rider_review_acceptances',
+  {
+    id: uuid('id').primaryKey(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    changeKey: text('change_key').notNull(),
+    action: text('action').$type<'rider-review-retry' | 'rider-review-end'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    actorRole: text('actor_role').$type<'admin' | 'superadmin'>().notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
+    command: jsonb('command')
+      .$type<FamilyRiderReviewRetryRequest | FamilyRiderReviewEndRequest>()
+      .notNull(),
+    financialCommand: jsonb('financial_command')
+      .$type<{
+        key: string
+        direction: 'join' | 'leave'
+        amountCents: number
+        previousCents: number
+        itemName: string
+      }>()
+      .notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'rider_review_acceptances_rider_fk',
+      columns: [t.orderId, t.componentId],
+      foreignColumns: [recurringRiders.orderId, recurringRiders.componentId],
+    }),
+    index('rider_review_acceptances_lookup_idx').on(
+      t.orderId,
+      t.componentId,
+      t.action,
+      t.acceptedAt,
+      t.id,
+    ),
+    check('rider_review_acceptances_role_check', sql`${t.actorRole} in ('admin','superadmin')`),
+    check(
+      'rider_review_acceptances_action_check',
+      sql`${t.action} in ('rider-review-retry','rider-review-end')`,
+    ),
+    check(
+      'rider_review_acceptances_command_check',
+      sql`jsonb_typeof(${t.command})='object' and (${t.command}->>'orderId') is not distinct from ${t.orderId}::text and (${t.command}->>'componentId') is not distinct from ${t.componentId}::text and (${t.command}->>'key') is not distinct from ${t.changeKey} and (${t.financialCommand}->>'key') is not distinct from ${t.changeKey}`,
     ),
   ],
 )
 
 export const schema = {
+  riderReviewAcceptances,
   familyOrders,
   componentEarlyExits,
   recurringRiders,

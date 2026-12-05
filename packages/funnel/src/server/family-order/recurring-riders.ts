@@ -5,10 +5,12 @@ import {
   FamilyRecurringRidersRequestSchema,
   type FamilyRecurringRiderView,
   FamilyRiderReviewEndRequestSchema,
-  type FamilyRiderReviewItem,
   type FamilyRiderReviewList,
   type FamilyRiderReviewOutcome,
+  type FamilyRiderReviewPageRequest,
+  FamilyRiderReviewPageRequestSchema,
   FamilyRiderReviewRetryRequestSchema,
+  type RecurringAmountLookupView,
   type RecurringAmountReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
@@ -21,6 +23,11 @@ import {
   type RecurringAmounts,
 } from './ports'
 import { CurrentRiderFamilyAuthority } from './recurring-rider-authority'
+import type { CurrentRiderReviewAuthority } from './rider-review-authority'
+import {
+  type RiderReviewReceiptSource,
+  readRiderReviewReceipt,
+} from './rider-review-receipt.gateway'
 
 /**
  * Criança extra numa base MENSAL acompanhando a mensalidade (proposta Família: "No mensal, o
@@ -112,14 +119,22 @@ export interface RecurringRiderStore {
     authority: CurrentRiderFamilyAuthority,
   ): Promise<readonly FamilyRecurringRiderView[]>
   /** Equipe: as extras em conferência, as mais antigas primeiro (até 100). */
-  reviews(): Promise<readonly FamilyRiderReviewItem[]>
+  reviews(
+    page: FamilyRiderReviewPageRequest,
+    authority: CurrentRiderReviewAuthority,
+  ): Promise<FamilyRiderReviewList>
   /**
    * Equipe, sob a trava da família: devolve a extra em conferência ao relógio com a MESMA mudança
    * (mesma chave e mesmo valor) já gravada como pendente. `null` = extra inexistente. Recusa
    * (conflito) a extra que já não está em conferência, a chave que não é a da tela, a base sem
    * assinatura e outra extra da assinatura com mudança no meio.
    */
-  reopenReview(ref: RiderRef, key: string, now: Date): Promise<PreparedRiderChange | null>
+  reopenReview(
+    ref: RiderRef,
+    key: string,
+    now: Date,
+    authority: CurrentRiderReviewAuthority,
+  ): Promise<PreparedRiderChange | null>
   /**
    * Equipe, sob a trava da família: encerra a extra em conferência que nunca entrou na
    * mensalidade (`join`). `null` = extra inexistente.
@@ -128,9 +143,20 @@ export interface RecurringRiderStore {
     ref: RiderRef,
     input: Readonly<{ key: string; note: string }>,
     now: Date,
+    authority: CurrentRiderReviewAuthority,
+    expected: PreparedRiderChange,
+    lookup: RecurringAmountLookupView,
   ): Promise<FamilyRiderReviewOutcome | null>
+  reviewIntent(
+    input: Readonly<{ orderId: string; componentId: string; key: string; note: string }>,
+    authority: CurrentRiderReviewAuthority,
+  ): Promise<(PreparedRiderChange & { acceptedOutcome?: FamilyRiderReviewOutcome }) | null>
   /** Como a extra está agora (para a resposta da ação da equipe). */
-  outcome(ref: RiderRef): Promise<FamilyRiderReviewOutcome | null>
+  outcome(
+    ref: RiderRef,
+    authority: CurrentRiderReviewAuthority,
+    command: unknown,
+  ): Promise<FamilyRiderReviewOutcome | null>
   /** `null` quando a extra não é desta família. */
   requestLeave(
     input: Readonly<{ familyId: string; orderId: string; componentId: string; now: Date }>,
@@ -182,6 +208,7 @@ export function createRecurringRiders(
   deps: Readonly<{
     store: RecurringRiderStore
     payments: RecurringAmounts
+    reviewReceipts: RiderReviewReceiptSource
     family: Pick<FamilyAuthority, 'buyerFamily'>
     clock: () => Date
     log: (message: string, meta?: Record<string, unknown>) => void
@@ -308,8 +335,15 @@ export function createRecurringRiders(
     },
 
     /** Equipe: as extras em conferência (a mensalidade não se confirmou sozinha). */
-    async reviews(): Promise<FamilyRiderReviewList> {
-      return { items: [...(await store.reviews())] }
+    async reviews(
+      raw: unknown,
+      authority: CurrentRiderReviewAuthority,
+    ): Promise<FamilyRiderReviewList> {
+      const page = FamilyRiderReviewPageRequestSchema.parse(raw)
+      authority.assertFor('rider-reviews', page)
+      const result = await store.reviews(page, authority)
+      authority.assertCurrent()
+      return result
     },
 
     /**
@@ -317,14 +351,22 @@ export function createRecurringRiders(
      * para a chave (inclusive o fechado pela equipe na fila da mensalidade em revisão) e a extra
      * segue o fluxo normal; nada de valor novo. Responde como a extra ficou.
      */
-    async retryReview(raw: unknown, actorId: string): Promise<FamilyRiderReviewOutcome> {
+    async retryReview(
+      raw: unknown,
+      authority: CurrentRiderReviewAuthority,
+    ): Promise<FamilyRiderReviewOutcome> {
       const input = FamilyRiderReviewRetryRequestSchema.parse(raw)
+      authority.assertFor('rider-review-retry', input)
       const ref = { orderId: input.orderId, componentId: input.componentId }
-      const prepared = await store.reopenReview(ref, input.key, clock())
+      const prepared = await store.reopenReview(ref, input.key, clock(), authority)
       if (!prepared) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
-      log('family_order.recurring_rider_review_reopened', { ...ref, key: input.key, actorId })
-      await process(ref.orderId, ref.componentId)
-      const outcome = await store.outcome(ref)
+      log('family_order.recurring_rider_review_reopened', {
+        ...ref,
+        key: input.key,
+        actorId: authority.actorId,
+      })
+      // O comando aceito fica durável para o worker existente; a request não aguarda rede financeira.
+      const outcome = await store.outcome(ref, authority, input)
       if (!outcome) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
       return outcome
     },
@@ -333,12 +375,44 @@ export function createRecurringRiders(
      * Equipe: encerrar a extra em conferência que nunca entrou na mensalidade (não renova; o
      * período pago continua). A que já está na mensalidade sai pela conferência.
      */
-    async endReview(raw: unknown, actorId: string): Promise<FamilyRiderReviewOutcome> {
+    async endReview(
+      raw: unknown,
+      authority: CurrentRiderReviewAuthority,
+    ): Promise<FamilyRiderReviewOutcome> {
       const input = FamilyRiderReviewEndRequestSchema.parse(raw)
+      authority.assertFor('rider-review-end', input)
       const ref = { orderId: input.orderId, componentId: input.componentId }
-      const outcome = await store.endReview(ref, { key: input.key, note: input.note }, clock())
+      const expected = await store.reviewIntent(input, authority)
+      if (!expected) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+      if (expected.acceptedOutcome) {
+        authority.assertCurrent()
+        return expected.acceptedOutcome
+      }
+      const lookup = await readRiderReviewReceipt(
+        deps.reviewReceipts,
+        expected.subscriptionId,
+        {
+          key: expected.change.key,
+          amountCents: expected.change.amountCents,
+          itemName: expected.change.itemName,
+        },
+        authority,
+      )
+      authority.assertCurrent()
+      const outcome = await store.endReview(
+        ref,
+        { key: input.key, note: input.note },
+        clock(),
+        authority,
+        expected,
+        lookup,
+      )
       if (!outcome) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
-      log('family_order.recurring_rider_review_ended', { ...ref, key: input.key, actorId })
+      log('family_order.recurring_rider_review_ended', {
+        ...ref,
+        key: input.key,
+        actorId: authority.actorId,
+      })
       return outcome
     },
   }

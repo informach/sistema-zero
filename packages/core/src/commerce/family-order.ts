@@ -633,8 +633,20 @@ export const FamilyRiderReviewItemSchema = z.strictObject({
   updatedAt: InstantSchema,
 })
 export type FamilyRiderReviewItem = z.infer<typeof FamilyRiderReviewItemSchema>
+export const FamilyRiderReviewCursorSchema = z.strictObject({
+  updatedAt: InstantSchema,
+  orderId: id,
+  componentId: id,
+})
+export type FamilyRiderReviewCursor = z.infer<typeof FamilyRiderReviewCursorSchema>
+export const FamilyRiderReviewPageRequestSchema = z.strictObject({
+  limit: z.number().int().min(1).max(100).default(25),
+  after: FamilyRiderReviewCursorSchema.nullable().default(null),
+})
+export type FamilyRiderReviewPageRequest = z.infer<typeof FamilyRiderReviewPageRequestSchema>
 export const FamilyRiderReviewListSchema = z.strictObject({
   items: z.array(FamilyRiderReviewItemSchema).max(100),
+  nextCursor: FamilyRiderReviewCursorSchema.nullable(),
 })
 export type FamilyRiderReviewList = z.infer<typeof FamilyRiderReviewListSchema>
 

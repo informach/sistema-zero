@@ -274,6 +274,20 @@
       "when": 1796422495712,
       "tag": "0038_abnormal_nebula",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796435021092,
+      "tag": "0039_rider_review_intent",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796435050891,
+      "tag": "0040_rider_review_acceptance_immutability",
+      "breakpoints": true
     }
   ]
 }

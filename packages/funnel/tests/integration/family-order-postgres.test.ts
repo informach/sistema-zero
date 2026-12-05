@@ -82,6 +82,10 @@ import {
   recordingPayments,
   verifiedPeriod,
 } from '../fixtures/family-order'
+import {
+  syntheticRiderReviewAuthority,
+  unusedRiderReviewReceipts,
+} from '../fixtures/rider-review-authority'
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
@@ -102,7 +106,6 @@ const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
 const JANUARY = verifiedPeriod('2027-01-01T12:00:00.000Z', '2027-02-01T12:00:00.000Z')
 const FEBRUARY = verifiedPeriod('2027-02-01T12:00:00.000Z', '2027-03-01T12:00:00.000Z')
 /** Bun 1.3.11 trava em `expect(promise).rejects` sobre transação do Drizzle. */
-const ACTOR = '00000000-0000-4000-8000-0000000000aa'
 const failure = (promise: Promise<unknown>) =>
   promise.then(
     () => null,
@@ -2896,9 +2899,35 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     /** Valor que o Payments diz que as próximas cobranças levam. */
     let current = baseCharge.amountCents
     let mode: 'confirm' | 'requested' | 'conflict' = 'confirm'
+    let receiptAbandoned = false
     const sent: { subscriptionId: string; key: string; amountCents: number; itemName: string }[] =
       []
     const riders = createRecurringRiders({
+      reviewReceipts: {
+        async read(subscriptionId, command) {
+          return {
+            request: { subscriptionId, command },
+            checkedAt: now.toISOString(),
+            validUntil: new Date(+now + 2000).toISOString(),
+            result: receiptAbandoned
+              ? {
+                  state: 'found',
+                  executionOutcome: 'NOT_SENT',
+                  receipt: {
+                    subscriptionId,
+                    key: command.key,
+                    previousCents: current,
+                    amountCents: command.amountCents,
+                    state: 'abandoned',
+                    requestedAt: now.toISOString(),
+                    resolvedAt: now.toISOString(),
+                    currentCents: current,
+                  },
+                }
+              : { state: 'missing' },
+          }
+        },
+      },
       store: createRecurringRiderStore(db),
       payments: {
         async change(subscriptionId, command): Promise<RecurringAmountResult> {
@@ -2951,6 +2980,26 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       rider,
       leave,
       later,
+      reviewList: async () => {
+        const query = { limit: 100, after: null }
+        return riders.reviews(
+          query,
+          await syntheticRiderReviewAuthority('rider-reviews', query, () => now),
+        )
+      },
+      retry: async (body: { orderId: string; componentId: string; key: string }) =>
+        riders.retryReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-retry', body, () => now),
+        ),
+      end: async (body: { orderId: string; componentId: string; key: string; note: string }) =>
+        riders.endReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-end', body, () => now),
+        ),
+      allowAbandonedReceipt: () => {
+        receiptAbandoned = true
+      },
       setMode: (value: typeof mode) => {
         mode = value
       },
@@ -2982,6 +3031,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const sent: { amountCents: number; key: string }[] = []
       const total = MONTHLY_PLAN.cents + extraCount * MONTHLY_EXTRA.cents
       const riders = createRecurringRiders({
+        reviewReceipts: unusedRiderReviewReceipts,
         store: createRecurringRiderStore(db),
         family: ctx.stages.family,
         clock: () => now,
@@ -3078,7 +3128,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       200,
     )
     const sent: { amountCents: number }[] = []
+    let confirmed = false
     const riders = createRecurringRiders({
+      reviewReceipts: unusedRiderReviewReceipts,
       store: createRecurringRiderStore(db),
       family: ctx.stages.family,
       clock: () => now,
@@ -3086,6 +3138,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       payments: {
         async change(subscriptionId, command) {
           sent.push(command)
+          if (!confirmed)
+            return { kind: 'conflict', message: 'Conferir o valor atual antes de repetir.' }
           return {
             kind: 'receipt',
             receipt: {
@@ -3104,114 +3158,93 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     })
     expect(await riders.cycle()).toBe(1)
     expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + 3 * MONTHLY_EXTRA.cents)
+    const componentId = extra.components[0]?.componentId
+    if (!componentId) throw new Error('Componente extra ausente')
+    const command = {
+      orderId: extra.orderId,
+      componentId,
+      key: recurringRiderKey(extra.orderId, componentId, 'join', 0),
+    }
+    confirmed = true
+    expect(
+      await riders.retryReview(
+        command,
+        await syntheticRiderReviewAuthority('rider-review-retry', command, () => now),
+      ),
+    ).toMatchObject({ state: 'joining' })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent).toHaveLength(2)
+    expect(sent[1]).toEqual(sent[0])
     const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
     expect(listed.riders).toHaveLength(3)
     expect(listed.riders.every((item) => item.state === 'active')).toBe(true)
   })
+
   test('proposta Família: a equipe confere de novo ou encerra a extra em conferência', async () => {
-    const family = await riderFamily(2)
-    const [first, second] = family.orders
-    if (!first || !second) throw new Error('Extras ausentes.')
-    const ref = (extra: typeof first) => ({
-      orderId: extra.orderId,
-      componentId: extra.componentId,
-    })
-    // O Payments recusa a entrada da primeira: ela vai para a conferência, a segunda espera.
+    const family = await riderFamily(1),
+      [first] = family.orders
+    if (!first) throw new Error('Extra ausente')
     family.setMode('conflict')
     await family.riders.cycle()
-    expect(await family.rider(first)).toMatchObject({ state: 'review', pendingChange: null })
-    const joinKey = recurringRiderKey(first.orderId, first.componentId, 'join', 0)
-    const { items } = await family.riders.reviews()
-    expect(items).toEqual([
-      expect.objectContaining({
-        ...ref(first),
-        direction: 'join',
-        key: joinKey,
-        subscriptionId: family.baseCharge.subscriptionId,
-        monthlyCents: (await family.rider(first)).monthlyCents,
-      }),
-    ])
-    expect(FamilyRiderReviewListSchema.safeParse({ items }).success).toBe(true)
-    // Tela velha (outra chave) e extra fora da conferência: conflito, nada muda.
+    const initial = await family.rider(first),
+      key = recurringRiderKey(first.orderId, first.componentId, 'join', 0)
+    expect(initial).toMatchObject({ state: 'review', pendingChange: { key } })
+    const page = await family.reviewList()
+    expect(page.items).toContainEqual(expect.objectContaining({ ...first, key, direction: 'join' }))
+    expect(FamilyRiderReviewListSchema.safeParse(page).success).toBe(true)
+    expect(await failure(family.retry({ ...first, key: 'old-key' }))).toBeInstanceOf(
+      FamilyOrderConflictError,
+    )
     expect(
-      await failure(family.riders.retryReview({ ...ref(first), key: 'rider:velha' }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-    expect(
-      await failure(family.riders.retryReview({ ...ref(second), key: joinKey }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-    expect(
-      await failure(
-        family.riders.retryReview(
-          { orderId: randomUUID(), componentId: randomUUID(), key: joinKey },
-          ACTOR,
-        ),
-      ),
+      await failure(family.retry({ orderId: randomUUID(), componentId: randomUUID(), key })),
     ).toBeInstanceOf(FamilyOrderNotFoundError)
-    // Conferir de novo pede a MESMA chave e o MESMO valor; confirmado, a extra entra.
     family.setMode('confirm')
-    const before = family.sent.length
     family.later(10)
-    expect(await family.riders.retryReview({ ...ref(first), key: joinKey }, ACTOR)).toEqual({
-      ...ref(first),
-      state: 'active',
-      note: null,
+    const before = family.sent.length
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'joining' })
+    expect(family.sent).toHaveLength(before)
+    await family.riders.cycle()
+    expect(await family.rider(first)).toMatchObject({ state: 'active' })
+    expect(family.sent.at(-1)).toMatchObject({
+      key,
+      amountCents: initial.pendingChange?.amountCents,
+      itemName: initial.pendingChange?.itemName,
     })
-    expect(family.sent.slice(before)).toEqual([
-      expect.objectContaining({
-        key: joinKey,
-        amountCents: family.sent[0]?.amountCents,
-        itemName: family.sent[0]?.itemName,
-      }),
-    ])
-    expect((await family.riders.reviews()).items).toEqual([])
-
-    // Saída recusada: a extra já está na mensalidade, a equipe não encerra por fora.
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'active' })
     await family.leave(first)
     family.setMode('conflict')
     family.later(10)
     await family.riders.cycle()
-    const leaving = await family.rider(first)
-    expect(leaving).toMatchObject({ state: 'review' })
     const leaveKey = recurringRiderKey(first.orderId, first.componentId, 'leave', 1)
-    expect((await family.riders.reviews()).items[0]).toMatchObject({
-      direction: 'leave',
-      key: leaveKey,
-    })
     expect(
       await failure(
-        family.riders.endReview(
-          { ...ref(first), key: leaveKey, note: 'A família pediu para encerrar.' },
-          ACTOR,
-        ),
+        family.end({ ...first, key: leaveKey, note: 'A família pediu para encerrar.' }),
       ),
     ).toBeInstanceOf(FamilyOrderConflictError)
     family.setMode('confirm')
     family.later(10)
-    expect(await family.riders.retryReview({ ...ref(first), key: leaveKey }, ACTOR)).toMatchObject({
-      state: 'ended',
-    })
-
-    // A segunda, que nunca entrou, pode ser encerrada pela equipe com a nota.
-    family.setMode('conflict')
-    family.later(10)
+    expect(await family.retry({ ...first, key: leaveKey })).toMatchObject({ state: 'leaving' })
     await family.riders.cycle()
-    expect(await family.rider(second)).toMatchObject({ state: 'review', joinedAt: null })
-    const secondKey = recurringRiderKey(second.orderId, second.componentId, 'join', 0)
-    const ended = await family.riders.endReview(
-      { ...ref(second), key: secondKey, note: 'Conferido com a família: não quer a extra.' },
-      ACTOR,
-    )
-    expect(ended).toEqual({
-      ...ref(second),
-      state: 'ended',
-      note: 'Encerrada pela equipe: Conferido com a família: não quer a extra.',
-    })
-    expect(await family.rider(second)).toMatchObject({ state: 'ended', joinedAt: null })
-    expect((await family.rider(second)).leftAt).not.toBeNull()
-    expect(
-      await failure(family.riders.retryReview({ ...ref(second), key: secondKey }, ACTOR)),
-    ).toBeInstanceOf(FamilyOrderConflictError)
-  }, 90_000)
+    expect(await family.rider(first)).toMatchObject({ state: 'ended' })
+    const other = await riderFamily(1),
+      [second] = other.orders
+    if (!second) throw new Error('Segunda extra ausente')
+    other.setMode('conflict')
+    await other.riders.cycle()
+    const body = {
+      ...second,
+      key: recurringRiderKey(second.orderId, second.componentId, 'join', 0),
+      note: 'Fonte financeira comprovou abandono sem execução.',
+    }
+    const paidBefore = await operationsOf(second.orderId)
+    expect(paidBefore.length).toBeGreaterThan(0)
+    expect(await failure(other.end(body))).toBeInstanceOf(FamilyOrderConflictError)
+    expect(await other.rider(second)).toMatchObject({ state: 'review', joinedAt: null })
+    other.allowAbandonedReceipt()
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await operationsOf(second.orderId)).toEqual(paidBefore)
+  }, 90000)
 
   test('proposta Família: base encerrada também termina a extra em conferência', async () => {
     const family = await riderFamily(1)
@@ -3226,7 +3259,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await family.ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER')),
     ).toBe(200)
     expect(await family.rider(extra)).toMatchObject({ state: 'ended' })
-    expect((await family.riders.reviews()).items).toEqual([])
+    expect((await family.reviewList()).items).toEqual([])
   }, 90_000)
 
   test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {

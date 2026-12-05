@@ -61,11 +61,15 @@ const requests: { path: string; method: string; body: unknown }[] = []
 let amounts: RecurringAmountReviewItem[]
 let riders: FamilyRiderReviewItem[]
 let failRiders: boolean
+let paginated = false
+let failMore = false
 beforeEach(() => {
   requests.length = 0
   amounts = [amount]
   riders = [rider()]
   failRiders = false
+  paginated = false
+  failMore = false
   globalThis.fetch = Object.assign(
     async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const path = String(input)
@@ -76,11 +80,49 @@ beforeEach(() => {
         body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
       })
       const base = '/api/payments/mensalidade-familia'
-      if (path === `${base}/payments`) return Response.json({ items: amounts })
-      if (path === `${base}/extras`)
-        return failRiders
-          ? Response.json({ error: { message: 'O funil não respondeu QA' } }, { status: 502 })
-          : Response.json({ items: riders })
+      const url = new URL(path, 'https://admin.invalid')
+      if (url.pathname === `${base}/payments`) {
+        const cursor = url.searchParams.get('cursor')
+        if (cursor && failMore)
+          return Response.json(
+            { error: { message: 'Página financeira indisponível QA' } },
+            { status: 503 },
+          )
+
+        const offset = cursor ? Number(cursor.slice(1)) : 0
+        const all = Array.from({ length: 101 }, (_, i) => ({
+          ...amount,
+          key: i === 100 ? 'last-101' : `page-${i}`,
+        }))
+        return Response.json({
+          items: paginated ? all.slice(offset, offset + 50) : amounts,
+          nextCursor: paginated && offset + 50 < all.length ? `c${offset + 50}` : null,
+        })
+      }
+      if (url.pathname === `${base}/extras`) {
+        if (failRiders)
+          return Response.json({ error: { message: 'O funil não respondeu QA' } }, { status: 502 })
+        const cursor = url.searchParams.get('after')
+        const offset = cursor ? Number(JSON.parse(cursor).componentId.slice(-12)) + 1 : 0
+        const all = Array.from({ length: 101 }, (_, i) =>
+          rider({
+            key: i === 100 ? 'last-101' : `page-${i}`,
+            componentId: `22222222-2222-4222-8222-${String(i).padStart(12, '0')}`,
+          }),
+        )
+        const last = all[offset + 24]
+        return Response.json({
+          items: paginated ? all.slice(offset, offset + 25) : riders,
+          nextCursor:
+            paginated && offset + 25 < all.length && last
+              ? {
+                  updatedAt: '2026-12-04T12:00:00.000001Z',
+                  orderId: last.orderId,
+                  componentId: last.componentId,
+                }
+              : null,
+        })
+      }
       if (path === `${base}/payments/${SUBSCRIPTION}`) return Response.json(detail)
       if (path === `${base}/payments/${SUBSCRIPTION}/resolve`) {
         amounts = []
@@ -90,7 +132,7 @@ beforeEach(() => {
         return Response.json({
           orderId: riders[0]!.orderId,
           componentId: riders[0]!.componentId,
-          state: 'active',
+          state: 'joining',
           note: null,
         })
       if (path === `${base}/extras/end`)
@@ -202,7 +244,7 @@ test('extra presa na revisão da Efí espera; conferir de novo manda a mesma cha
       body: { orderId: riders[0]!.orderId, componentId: riders[0]!.componentId, key: amount.key },
     },
   ])
-  expect(element.textContent).toContain('A criança extra está na mensalidade.')
+  expect(element.textContent).toContain('A criança extra vai entrar na mensalidade')
 })
 
 test('encerrar só aparece para a extra que nunca entrou e pede a nota', async () => {
@@ -242,4 +284,24 @@ test('fila que não carrega diz o motivo, sem fingir que está vazia', async () 
   const element = await mount()
   expect(element.textContent).toContain('O funil não respondeu QA')
   expect(element.textContent?.includes('Nenhuma criança extra em conferência.')).toBe(false)
+})
+
+test('continuação explícita nas duas filas, sem fetch-all; erro mantém página anterior', async () => {
+  paginated = true
+  const element = await mount(false)
+  expect(requests.filter((r) => r.method === 'GET')).toHaveLength(2)
+  expect(element.textContent).not.toContain('last-101')
+  failMore = true
+  await click(button(element, 'Carregar mais mensalidades'))
+  expect(element.textContent).toContain('Página financeira indisponível QA')
+  expect(element.textContent).toContain('page-0')
+  failMore = false
+  await click(button(element, 'Carregar mais mensalidades'))
+  expect(element.textContent).not.toContain('last-101')
+  await click(button(element, 'Carregar mais mensalidades'))
+  for (let i = 0; i < 4; i++) await click(button(element, 'Carregar mais extras'))
+  expect(requests.some((r) => r.path.includes('cursor=c50'))).toBe(true)
+  expect(requests.some((r) => r.path.includes('after='))).toBe(true)
+  expect(element.textContent).toContain('last-101')
+  expect(buttons(element, 'Carregar mais').length).toBe(0)
 })

@@ -4,7 +4,10 @@ import type { CallOpts } from '../../src/server/gateway'
 
 mock.module('server-only', () => ({}))
 let allowed = true
-let upstream: { status: number; body: unknown } = { status: 200, body: { items: [] } }
+let upstream: { status: number; body: unknown } = {
+  status: 200,
+  body: { items: [], nextCursor: null },
+}
 const guards: boolean[] = []
 const calls: { path: string; options: CallOpts }[] = []
 mock.module('../../src/server/local-admin-session', () => ({
@@ -49,7 +52,7 @@ const action = (value: string) => ({ params: Promise.resolve({ action: value }) 
 
 beforeEach(() => {
   allowed = true
-  upstream = { status: 200, body: { items: [] } }
+  upstream = { status: 200, body: { items: [], nextCursor: null } }
   guards.length = 0
   calls.length = 0
 })
@@ -65,11 +68,11 @@ test('as leituras são da equipe, fixas e sem cache', async () => {
   }
   expect(guards).toEqual([true, true, true])
   expect(calls).toEqual([
-    { path: '/payments/admin/recurring-amount-review', options: {} },
+    { path: '/payments/admin/recurring-amount-review?limit=50', options: {} },
     { path: `/payments/admin/recurring-amount-review/${SUBSCRIPTION}`, options: {} },
     {
       path: '/funnel/internal/family-rider-reviews/rider-reviews',
-      options: { method: 'POST', body: {} },
+      options: { method: 'POST', body: { limit: 25, after: null } },
     },
   ])
 })
@@ -98,6 +101,10 @@ test('fechar a revisão do Payments: só administração, corpo estrito do core'
 })
 
 test('extras: conferir de novo e encerrar levam só a referência, a chave e a nota', async () => {
+  upstream = {
+    status: 200,
+    body: { orderId: ORDER, componentId: COMPONENT, state: 'joining', note: null },
+  }
   const ref = { orderId: ORDER, componentId: COMPONENT, key: 'rider:o:c:join:1' }
   expect((await ridersAction.POST(post(JSON.stringify(ref)), action('retry'))).status).toBe(200)
   const end = { ...ref, note: ' A Efí nunca cobrou esta extra. ' }
@@ -158,4 +165,33 @@ test('sem permissão: recusa antes da borda; erro do serviço sai normalizado', 
   expect(await response.json()).toEqual({
     error: { code: 'FAMILY_ORDER_CONFLICT', message: 'A conferência mudou.' },
   })
+})
+
+test('as duas listas encaminham cursores limitados e recusam query ou resposta inválidas', async () => {
+  const after = { updatedAt: '2026-12-04T12:00:00.000001Z', orderId: ORDER, componentId: COMPONENT }
+  expect(
+    (
+      await ridersList.GET(
+        new Request(
+          'https://admin.invalid/api?' +
+            new URLSearchParams({ limit: '2', after: JSON.stringify(after) }),
+        ),
+      )
+    ).status,
+  ).toBe(200)
+  expect(calls.at(-1)?.options.body).toEqual({ limit: 2, after })
+  expect(
+    (await paymentsList.GET(new Request('https://admin.invalid/api?limit=1&cursor=Y3Vyc29y')))
+      .status,
+  ).toBe(200)
+  expect(calls.at(-1)?.path).toBe('/payments/admin/recurring-amount-review?limit=1&cursor=Y3Vyc29y')
+  const count = calls.length
+  for (const query of ['limit=101', 'limit=2&limit=3', 'cursor=bad!', 'role=admin'])
+    expect((await paymentsList.GET(new Request(`https://admin.invalid/api?${query}`))).status).toBe(
+      400,
+    )
+  expect(calls).toHaveLength(count)
+  upstream = { status: 200, body: { items: [] } }
+  expect((await paymentsList.GET(get())).status).toBe(503)
+  expect((await ridersList.GET(get())).status).toBe(503)
 })

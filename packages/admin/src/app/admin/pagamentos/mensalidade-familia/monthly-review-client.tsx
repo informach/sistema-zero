@@ -8,6 +8,10 @@ import type {
   RecurringAmountReviewItem,
   RecurringAmountReviewList,
 } from '@sistemazero/core/commerce/family-order'
+import {
+  FamilyRiderReviewListSchema,
+  RecurringAmountReviewListSchema,
+} from '@sistemazero/core/commerce/family-order'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Textarea } from '@sistemazero/ui/textarea'
@@ -35,32 +39,150 @@ const riderStates: Record<FamilyRiderReviewOutcome['state'], string> = {
 
 type Load<T> = { data: T | null; error: string; loading: boolean }
 
-function useQueue<T>(path: string) {
-  const [state, setState] = useState<Load<T>>({ data: null, error: '', loading: true })
-  const ref = useRef<AbortController | null>(null)
-  const load = useCallback(() => {
-    ref.current?.abort()
-    const controller = new AbortController()
-    ref.current = controller
-    setState({ data: null, error: '', loading: true })
-    void apiGet<T>(path, { signal: controller.signal })
-      .then((data) => {
-        if (!controller.signal.aborted) setState({ data, error: '', loading: false })
+function useAmountQueue() {
+  const [state, setState] = useState<Load<RecurringAmountReviewList>>({
+    data: null,
+    error: '',
+    loading: true,
+  })
+  const [moreLoading, setMoreLoading] = useState(false),
+    [moreError, setMoreError] = useState('')
+  const data = useRef<RecurringAmountReviewList | null>(null),
+    request = useRef<AbortController | null>(null),
+    active = useRef(true),
+    generation = useRef(0)
+  const read = useCallback((reset: boolean) => {
+    if (!reset && (request.current || !data.current?.nextCursor)) return
+    request.current?.abort()
+    const controller = new AbortController(),
+      epoch = reset ? ++generation.current : generation.current
+    request.current = controller
+    const cursor = reset ? null : (data.current?.nextCursor ?? null)
+    if (reset) {
+      data.current = null
+      setState({ data: null, error: '', loading: true })
+    }
+    setMoreError('')
+    setMoreLoading(!reset)
+    const query = new URLSearchParams({ limit: '50', ...(cursor ? { cursor } : {}) })
+    void apiGet<unknown>(`${BASE}/payments?${query}`, { signal: controller.signal })
+      .then((raw) => {
+        const page = RecurringAmountReviewListSchema.parse(raw)
+        if (!active.current || controller.signal.aborted || epoch !== generation.current) return
+        const merged = new Map(
+          (reset ? [] : (data.current?.items ?? [])).map((item) => [
+            `${item.subscriptionId}:${item.consumerId}:${item.key}`,
+            item,
+          ]),
+        )
+        for (const item of page.items)
+          merged.set(`${item.subscriptionId}:${item.consumerId}:${item.key}`, item)
+        const next = { items: [...merged.values()], nextCursor: page.nextCursor }
+        data.current = next
+        setState({ data: next, error: '', loading: false })
       })
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted)
+      .catch((error) => {
+        if (!active.current || controller.signal.aborted || epoch !== generation.current) return
+        if (reset)
           setState({
             data: null,
             error: message(error, 'A lista não carregou. Tente de novo.'),
             loading: false,
           })
+        else setMoreError(message(error, 'A próxima página não carregou. Tente de novo.'))
       })
-  }, [path])
+      .finally(() => {
+        if (request.current === controller) {
+          request.current = null
+          if (active.current) setMoreLoading(false)
+        }
+      })
+  }, [])
+  const load = useCallback(() => read(true), [read]),
+    loadMore = useCallback(() => read(false), [read])
   useEffect(() => {
+    active.current = true
     load()
-    return () => ref.current?.abort()
+    return () => {
+      active.current = false
+      request.current?.abort()
+    }
   }, [load])
-  return { ...state, load }
+  return { ...state, load, loadMore, moreLoading, moreError }
+}
+
+function useRiderQueue() {
+  const [state, setState] = useState<Load<FamilyRiderReviewList>>({
+    data: null,
+    error: '',
+    loading: true,
+  })
+  const [moreLoading, setMoreLoading] = useState(false),
+    [moreError, setMoreError] = useState('')
+  const data = useRef<FamilyRiderReviewList | null>(null),
+    request = useRef<AbortController | null>(null),
+    active = useRef(true),
+    generation = useRef(0)
+  const read = useCallback((reset: boolean) => {
+    if (!reset && (request.current || !data.current?.nextCursor)) return
+    request.current?.abort()
+    const controller = new AbortController(),
+      epoch = reset ? ++generation.current : generation.current
+    request.current = controller
+    const after = reset ? null : (data.current?.nextCursor ?? null)
+    if (reset) {
+      data.current = null
+      setState({ data: null, error: '', loading: true })
+    }
+    setMoreError('')
+    setMoreLoading(!reset)
+    const query = new URLSearchParams({
+      limit: '25',
+      ...(after ? { after: JSON.stringify(after) } : {}),
+    })
+    void apiGet<unknown>(`${BASE}/extras?${query}`, { signal: controller.signal })
+      .then((raw) => {
+        const page = FamilyRiderReviewListSchema.parse(raw)
+        if (!active.current || controller.signal.aborted || epoch !== generation.current) return
+        const merged = new Map(
+          (reset ? [] : (data.current?.items ?? [])).map((item) => [
+            `${item.orderId}:${item.componentId}`,
+            item,
+          ]),
+        )
+        for (const item of page.items) merged.set(`${item.orderId}:${item.componentId}`, item)
+        const next = { items: [...merged.values()], nextCursor: page.nextCursor }
+        data.current = next
+        setState({ data: next, error: '', loading: false })
+      })
+      .catch((error) => {
+        if (!active.current || controller.signal.aborted || epoch !== generation.current) return
+        if (reset)
+          setState({
+            data: null,
+            error: message(error, 'A lista não carregou. Tente de novo.'),
+            loading: false,
+          })
+        else setMoreError(message(error, 'A próxima página não carregou. Tente de novo.'))
+      })
+      .finally(() => {
+        if (request.current === controller) {
+          request.current = null
+          if (active.current) setMoreLoading(false)
+        }
+      })
+  }, [])
+  const load = useCallback(() => read(true), [read]),
+    loadMore = useCallback(() => read(false), [read])
+  useEffect(() => {
+    active.current = true
+    load()
+    return () => {
+      active.current = false
+      request.current?.abort()
+    }
+  }, [load])
+  return { ...state, load, loadMore, moreLoading, moreError }
 }
 
 /**
@@ -69,8 +191,8 @@ function useQueue<T>(path: string) {
  * Payments primeiro: a extra conferida de novo lê o desfecho pela mesma chave.
  */
 export function MonthlyReviewClient({ canWrite }: { canWrite: boolean }) {
-  const amounts = useQueue<RecurringAmountReviewList>(`${BASE}/payments`)
-  const riders = useQueue<FamilyRiderReviewList>(`${BASE}/extras`)
+  const amounts = useAmountQueue()
+  const riders = useRiderQueue()
   const openKeys = new Set((amounts.data?.items ?? []).map((item) => item.key))
   const reloadAll = () => {
     amounts.load()
@@ -112,6 +234,20 @@ export function MonthlyReviewClient({ canWrite }: { canWrite: boolean }) {
             ))
           }
         />
+        {amounts.moreError && (
+          <p role="alert" className="text-sm text-destructive">
+            {amounts.moreError}
+          </p>
+        )}
+        {amounts.data?.nextCursor && (
+          <Button
+            variant="outline"
+            disabled={amounts.loading || amounts.moreLoading}
+            onClick={amounts.loadMore}
+          >
+            {amounts.moreLoading ? 'Carregando…' : 'Carregar mais mensalidades'}
+          </Button>
+        )}
       </Card>
       <Card className="space-y-5 p-5 md:p-6" aria-busy={riders.loading}>
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -142,6 +278,20 @@ export function MonthlyReviewClient({ canWrite }: { canWrite: boolean }) {
             ))
           }
         />
+        {riders.moreError && (
+          <p role="alert" className="text-sm text-destructive">
+            {riders.moreError}
+          </p>
+        )}
+        {riders.data?.nextCursor && (
+          <Button
+            variant="outline"
+            disabled={riders.loading || riders.moreLoading}
+            onClick={riders.loadMore}
+          >
+            {riders.moreLoading ? 'Carregando…' : 'Carregar mais extras'}
+          </Button>
+        )}
       </Card>
     </div>
   )
@@ -180,7 +330,8 @@ function useAction() {
     setPending(true)
     setNotice('')
     try {
-      return await work(controller.signal)
+      const result = await work(controller.signal)
+      return controller.signal.aborted ? null : result
     } catch (error) {
       if (!controller.signal.aborted) setNotice(message(error, fallback))
       return null
@@ -442,7 +593,11 @@ function RiderItem({
             Conferir de novo
           </Button>
           {join && !ending && (
-            <Button variant="outline" disabled={action.pending} onClick={() => setEnding(true)}>
+            <Button
+              variant="outline"
+              disabled={action.pending || inPayments}
+              onClick={() => setEnding(true)}
+            >
               Encerrar a extra
             </Button>
           )}
@@ -451,8 +606,9 @@ function RiderItem({
       {canWrite && join && ending && (
         <div className="space-y-2 rounded-lg bg-muted/40 p-3">
           <p className="text-sm">
-            A extra não entra na mensalidade e não renova; o período pago continua. Use só quando a
-            Efí não cobra a extra.
+            O encerramento só será confirmado se a origem financeira comprovar que a mudança foi
+            abandonada sem execução. Enquanto houver incerteza, a extra continua em conferência. O
+            período já pago permanece disponível.
           </p>
           <NoteField
             id={noteId}

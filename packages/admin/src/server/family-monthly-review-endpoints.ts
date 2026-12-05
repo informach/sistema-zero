@@ -1,7 +1,9 @@
 import 'server-only'
 import {
   FamilyRiderReviewEndRequestSchema,
+  FamilyRiderReviewPageRequestSchema,
   FamilyRiderReviewRetryRequestSchema,
+  RecurringAmountReviewListQuerySchema,
   RecurringAmountTeamResolutionRequestSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
@@ -77,7 +79,16 @@ async function write(request: Request) {
 export async function listRecurringAmountReviews(request: Request) {
   const session = await read(request)
   if (session instanceof NextResponse) return session
-  return forward(await getRecurringAmountReviews(request.signal))
+  const query = new URL(request.url).searchParams
+  if (
+    [...query.keys()].some((key) => key !== 'limit' && key !== 'cursor') ||
+    query.getAll('limit').length > 1 ||
+    query.getAll('cursor').length > 1
+  )
+    return invalid()
+  const parsed = RecurringAmountReviewListQuerySchema.safeParse(Object.fromEntries(query))
+  if (!parsed.success) return invalid()
+  return forward(await getRecurringAmountReviews(parsed.data, request.signal))
 }
 
 export async function recurringAmountReviewDetail(request: Request, id: string) {
@@ -99,7 +110,26 @@ export async function resolveRecurringAmount(request: Request, id: string) {
 export async function listFamilyRiderReviews(request: Request) {
   const session = await read(request)
   if (session instanceof NextResponse) return session
-  return forward(await getFamilyRiderReviews(request.signal))
+  const query = new URL(request.url).searchParams
+  if (
+    [...query.keys()].some((key) => key !== 'limit' && key !== 'after') ||
+    query.getAll('limit').length > 1 ||
+    query.getAll('after').length > 1 ||
+    (query.get('after')?.length ?? 0) > 1024
+  )
+    return invalid()
+  let after: unknown = null
+  try {
+    if (query.has('after')) after = JSON.parse(query.get('after') ?? '')
+  } catch {
+    return invalid()
+  }
+  const parsed = FamilyRiderReviewPageRequestSchema.safeParse({
+    ...(query.has('limit') ? { limit: Number(query.get('limit')) } : {}),
+    after,
+  })
+  if (!parsed.success) return invalid()
+  return forward(await getFamilyRiderReviews(parsed.data, request.signal))
 }
 
 export async function familyRiderReviewAction(request: Request, action: string) {
