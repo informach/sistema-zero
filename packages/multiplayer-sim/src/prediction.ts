@@ -12,6 +12,11 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { instantiateKernelArtifact } from './abi'
+import {
+  captureKernelSupervision,
+  type KernelSupervision,
+  runKernelInvocation,
+} from './kernelSupervision'
 import { SimulationError } from './session'
 
 export interface PublicPredictionConfig {
@@ -37,13 +42,16 @@ async function sha(bytes: Uint8Array) {
   ).join('')
 }
 class Driver implements PublicPrediction {
+  #supervision: KernelSupervision | undefined
   #last: Uint8Array = new Uint8Array()
   #instance: WebAssembly.Instance | undefined
   constructor(
     instance: WebAssembly.Instance,
     readonly rulesHash: string,
     init: unknown,
+    supervision?: KernelSupervision,
   ) {
+    this.#supervision = supervision
     this.#instance = instance
     try {
       this.#call('sz_prediction_init', init)
@@ -71,26 +79,28 @@ class Driver implements PublicPrediction {
       return result
     }
     try {
-      const memory = instance.exports.memory
-      if (!(memory instanceof WebAssembly.Memory)) throw new SimulationError('PROTOCOL_MISMATCH')
-      const input = number('sz_buffer_ptr')
-      if (input + bytes.length > memory.buffer.byteLength)
-        throw new SimulationError('PROTOCOL_MISMATCH')
-      new Uint8Array(memory.buffer, input, bytes.length).set(bytes)
-      const status = number(name, [bytes.length])
-      if (status !== KERNEL_STATUS.OK) {
-        this.#instance = undefined
-        if (status === KERNEL_STATUS.RUNTIME_BUDGET_EXCEEDED) {
+      const output = runKernelInvocation(this.#supervision, name, () => {
+        const memory = instance.exports.memory
+        if (!(memory instanceof WebAssembly.Memory)) throw new SimulationError('PROTOCOL_MISMATCH')
+        const input = number('sz_buffer_ptr')
+        if (input + bytes.length > memory.buffer.byteLength)
+          throw new SimulationError('PROTOCOL_MISMATCH')
+        new Uint8Array(memory.buffer, input, bytes.length).set(bytes)
+        const status = number(name, [bytes.length])
+        if (status !== KERNEL_STATUS.OK) {
           this.#instance = undefined
-          throw new SimulationError('RUNTIME_BUDGET_EXCEEDED')
+          if (status === KERNEL_STATUS.RUNTIME_BUDGET_EXCEEDED) {
+            this.#instance = undefined
+            throw new SimulationError('RUNTIME_BUDGET_EXCEEDED')
+          }
+          throw new SimulationError('RULES_INVALID')
         }
-        throw new SimulationError('RULES_INVALID')
-      }
-      const length = number('sz_output_len'),
-        pointer = number('sz_output_ptr')
-      if (length > KERNEL_ABI.bufferBytes || pointer + length > memory.buffer.byteLength)
-        throw new SimulationError('PROTOCOL_MISMATCH')
-      const output = new Uint8Array(memory.buffer, pointer, length).slice()
+        const length = number('sz_output_len'),
+          pointer = number('sz_output_ptr')
+        if (length > KERNEL_ABI.bufferBytes || pointer + length > memory.buffer.byteLength)
+          throw new SimulationError('PROTOCOL_MISMATCH')
+        return new Uint8Array(memory.buffer, pointer, length).slice()
+      })
       const parsed = parsePredictionRenderShape(JSON.parse(decoder.decode(output)))
       if (!parsed.ok) throw new SimulationError('PROTOCOL_MISMATCH')
       this.#last = output
@@ -121,12 +131,14 @@ class Driver implements PublicPrediction {
     this.#instance = undefined
     this.#last = new Uint8Array()
     const fn = instance?.exports.sz_dispose
-    if (typeof fn === 'function') fn()
+    if (typeof fn === 'function') runKernelInvocation(this.#supervision, 'sz_dispose', () => fn())
   }
 }
 export async function createPublicPrediction(
   config: PublicPredictionConfig,
+  observer?: KernelSupervision,
 ): Promise<PublicPrediction> {
+  const supervision = captureKernelSupervision(observer)
   const rules = validateRules(config.rules)
   if (!rules.ok) throw new SimulationError('RULES_INVALID')
   const kernel = Uint8Array.from(config.kernelBytes),
@@ -143,8 +155,13 @@ export async function createPublicPrediction(
   if (!init.ok) throw new SimulationError('RULES_INVALID')
   if ((await sha(kernel)) !== init.value.kernelHash) throw new SimulationError('PROTOCOL_MISMATCH')
   const rulesHash = await sha(canonical)
-  return new Driver(await instantiateKernelArtifact(kernel), rulesHash, {
-    ...init.value,
+  return new Driver(
+    await instantiateKernelArtifact(kernel, supervision),
     rulesHash,
-  })
+    {
+      ...init.value,
+      rulesHash,
+    },
+    supervision,
+  )
 }

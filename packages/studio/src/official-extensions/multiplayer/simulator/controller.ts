@@ -29,6 +29,10 @@ import {
   type SimulationSession,
   type SimulationStepResult,
 } from '@sistemazero/multiplayer-sim/session'
+import {
+  captureKernelSupervision,
+  type KernelSupervision,
+} from '@sistemazero/multiplayer-sim/supervision'
 import { createVirtualNetwork, type UplinkCommand, type VirtualNetwork } from './transport'
 import {
   CONFIRMATION_SUBSCRIBER_LIMIT,
@@ -145,7 +149,11 @@ interface Seat {
   connecting: boolean
 }
 
-export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoomController> {
+export async function createLocalRoom(
+  config: LocalRoomConfig,
+  observer?: KernelSupervision,
+): Promise<LocalRoomController> {
+  const supervision = captureKernelSupervision(observer)
   const rules = validateRules(config.rules)
   if (!rules.ok)
     throw new LocalRoomError('INVALID_INPUT', 'As regras não passaram na conferência do kernel.')
@@ -328,15 +336,18 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   }
 
   async function connect(seat: Seat, first: ConfirmedSnapshot, gen: number) {
-    const prediction = await createPredictionSession({
-      rules: config.rules,
-      kernelBytes: config.kernel.bytes,
-      kernelHash: config.kernel.hash,
-      simulationId,
-      playerSlot: seat.slot,
-      seatEpoch: seat.seatEpoch,
-      initial: first,
-    })
+    const prediction = await createPredictionSession(
+      {
+        rules: config.rules,
+        kernelBytes: config.kernel.bytes,
+        kernelHash: config.kernel.hash,
+        simulationId,
+        playerSlot: seat.slot,
+        seatEpoch: seat.seatEpoch,
+        initial: first,
+      },
+      supervision,
+    )
     if (gen !== generation || seats.get(seat.slot) !== seat) {
       prediction.dispose()
       return
@@ -900,15 +911,18 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           )
         const players = [...roster].sort()
         try {
-          sim = await createSimulation({
-            rules: config.rules,
-            kernelHash: config.kernel.hash,
-            kernelBytes: config.kernel.bytes,
-            seed,
-            simulationId,
-            players,
-            hostSlot: players[0]!,
-          })
+          sim = await createSimulation(
+            {
+              rules: config.rules,
+              kernelHash: config.kernel.hash,
+              kernelBytes: config.kernel.bytes,
+              seed,
+              simulationId,
+              players,
+              hostSlot: players[0]!,
+            },
+            supervision,
+          )
           if (gen !== generation) {
             sim.dispose()
             sim = null

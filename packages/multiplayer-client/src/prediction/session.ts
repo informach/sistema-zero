@@ -10,6 +10,10 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { createPublicPrediction } from '@sistemazero/multiplayer-sim/prediction'
+import {
+  captureKernelSupervision,
+  type KernelSupervision,
+} from '@sistemazero/multiplayer-sim/supervision'
 import { planConfirmedEffects } from './effects'
 import { PredictionError } from './error'
 import { HISTORY_TICKS, PredictionHistory } from './history'
@@ -58,7 +62,9 @@ function render(state: PublicState): PredictionRender {
 }
 export async function createPredictionSession(
   config: PredictionConfig,
+  observer?: KernelSupervision,
 ): Promise<PredictionSession> {
+  const supervision = captureKernelSupervision(observer)
   const rules = validateRules(config.rules)
   if (!rules.ok) throw new PredictionError('RULES_INVALID')
   // Capture owned copies before the first await. A caller cannot mutate identity mid-initialization.
@@ -75,14 +81,17 @@ export async function createPredictionSession(
     s.rulesHash === rulesHash &&
     s.privateState.playerSlot === identity.playerSlot &&
     s.privateState.seatEpoch === identity.seatEpoch
-  const driver = await createPublicPrediction({
-    rules: rules.value,
-    kernelBytes: config.kernelBytes,
-    kernelHash: identity.kernelHash,
-    playerSlot: identity.playerSlot,
-    seatEpoch: identity.seatEpoch,
-    snapshot: first.publicState,
-  })
+  const driver = await createPublicPrediction(
+    {
+      rules: rules.value,
+      kernelBytes: config.kernelBytes,
+      kernelHash: identity.kernelHash,
+      playerSlot: identity.playerSlot,
+      seatEpoch: identity.seatEpoch,
+      snapshot: first.publicState,
+    },
+    supervision,
+  )
   if (!matches(first, driver.rulesHash)) {
     driver.dispose()
     throw new PredictionError('PROTOCOL_MISMATCH')

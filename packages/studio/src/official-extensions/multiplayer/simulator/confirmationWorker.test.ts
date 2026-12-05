@@ -3,6 +3,7 @@ import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import race from '../../../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import { roomConfig, SCENARIOS } from './__tests__/scenarios'
 import { ROOM_CONTROL_DEADLINE_MS, ROOM_SETUP_DEADLINE_MS } from './roomClient'
+import type { RoomKernelEvent } from './roomDeadlines'
 import type { RoomRequestBody, RoomResponse } from './roomProtocol'
 
 /** Test driver only: every response comes from the actual Worker and qualified kernel. */
@@ -17,7 +18,8 @@ function workerRpc() {
       timer: ReturnType<typeof setTimeout>
     }
   >()
-  worker.onmessage = (event: MessageEvent<RoomResponse>) => {
+  worker.onmessage = (event: MessageEvent<RoomResponse | RoomKernelEvent>) => {
+    if ('type' in event.data) return
     const entry = waiting.get(event.data.id)
     if (!entry) return
     waiting.delete(event.data.id)

@@ -66,7 +66,9 @@ export type RoomConfirmationPacket =
       reason: ConfirmationCloseReason
     }
 
-export type RoomResponse = { confirmations?: readonly RoomConfirmationPacket[] } & (
+export type RoomResponse = {
+  confirmations?: readonly RoomConfirmationPacket[]
+} & (
   | { id: number; ok: true; value?: string; snapshot: RoomSnapshot | null }
   | {
       id: number

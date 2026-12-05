@@ -4,6 +4,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { coalesceConfirmedSnapshots } from '@sistemazero/multiplayer-client/bridge'
+import type { KernelSupervision } from '@sistemazero/multiplayer-sim/supervision'
 import { createLocalRoom } from './controller'
 import type {
   RoomConfirmationPacket,
@@ -21,13 +22,21 @@ import {
 
 /**
  * O Worker da sala local: a autoridade, a rede simulada e as previsões rodam aqui, longe da
- * página. O contrato do Multiplayer pede o kernel num Worker supervisionado no navegador
- * (`kernelDeadlineMs`): se um passo travar, a página encerra este Worker inteiro.
+ * página. No caminho normal, outro Worker supervisiona este calculador com o prazo
+ * `kernelDeadlineMs` e o encerra inteiro se um passo travar. A página possui o supervisor.
  *
  * Depois de cada operação, a página recebe as vistas e um lote limitado por destinatário.
  * Não há stream paralelo: confirmações completas só saem na resposta do RPC supervisionado.
  */
 
+let kernelCallId = 0
+const kernelSupervision: KernelSupervision = {
+  begin() {
+    const callId = ++kernelCallId
+    self.postMessage({ type: 'room-kernel-started', callId })
+    return (durationMs) => self.postMessage({ type: 'room-kernel-finished', callId, durationMs })
+  },
+}
 let room: LocalRoomController | null = null
 let queue: Promise<unknown> = Promise.resolve()
 let rules: RulesArtifact | null = null
@@ -163,7 +172,7 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
     const checked = validateRules(request.config.rules)
     if (!checked.ok)
       throw new LocalRoomError('INVALID_INPUT', 'As regras não passaram na conferência do kernel.')
-    room = await createLocalRoom(request.config)
+    room = await createLocalRoom(request.config, kernelSupervision)
     rules = checked.value
     return
   }
