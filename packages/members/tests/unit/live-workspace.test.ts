@@ -453,6 +453,25 @@ function setup(
   }
 }
 
+describe('escopo da educadora no projeto (Etapa 4, decisão 11)', () => {
+  test('quem só conduz não pede para ajudar; com a ação "ajudar", pede', async () => {
+    const { service, child, teacher, context } = setup()
+    const opened = await service.openForBlock(child, ids.session, ids.block, ids.child)
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'professor', actions: ['conduct'], validUntil: null },
+    }
+    await expect(service.requestAssistance(teacher, opened.id)).rejects.toBeInstanceOf(
+      LiveAccessError,
+    )
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'monitor', actions: ['assist'], validUntil: null },
+    }
+    expect((await service.requestAssistance(teacher, opened.id)).assistance?.status).toBe(
+      'requested',
+    )
+  })
+})
+
 describe('live project writer ownership', () => {
   test('declining a pending request preserves the child writer and pending commit epoch', async () => {
     const { service, child, teacher } = setup()

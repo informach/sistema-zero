@@ -131,6 +131,8 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
     name: resolveStudentName(headers),
     staff: isPrivilegedActor(headers),
     admin: isPrivilegedActor(headers) && ADMIN_ROLES.has(headers['x-auth-user-role'] ?? ''),
+    // A professora fora da equipe interna (papel `professor`): só o escopo de cada turma vale.
+    educator: !isPrivilegedActor(headers) && headers['x-auth-user-role'] === 'professor',
     subjectKind:
       headers['x-auth-kids-context'] === 'parent'
         ? 'adult_account'
@@ -392,6 +394,27 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           teacherIds: t.Optional(teacherIds),
           teacherNames: t.Optional(teacherNames),
           recordingPolicy: t.Optional(recordingPolicy),
+          // As ações de cada pessoa da equipe; a régua completa é do Core.
+          educatorScopes: t.Optional(
+            t.Union([
+              t.Null(),
+              t.Record(
+                uuid(),
+                t.Object({
+                  role: t.Union([t.Literal('professor'), t.Literal('tutor'), t.Literal('monitor')]),
+                  actions: t.Array(
+                    t.Union([
+                      t.Literal('conduct'),
+                      t.Literal('assist'),
+                      t.Literal('review_recording'),
+                    ]),
+                    { minItems: 1, maxItems: 3 },
+                  ),
+                  validUntil: t.Union([t.Null(), t.String({ format: 'date-time' })]),
+                }),
+              ),
+            ]),
+          ),
         }),
       },
     )

@@ -87,6 +87,28 @@ describe('escolha das professoras da turma', () => {
     expect(cohortPatch(reordered, { status: 'open', selection: both })).toBeNull()
   })
 
+  test('o escopo de cada pessoa só vai no PATCH quando muda, e só de quem fica na turma', () => {
+    const same = teacherSelectionPayload(['ana'], [ana])
+    if (!same.ok) throw new Error('seleção inválida')
+    const cohort = { status: 'open' as const, teacherIds: ['ana'] }
+    const monitor = { role: 'monitor' as const, actions: ['assist' as const], validUntil: null }
+    expect(cohortPatch(cohort, { status: 'open', selection: same, educatorScopes: {} })).toBeNull()
+    expect(
+      cohortPatch(cohort, {
+        status: 'open',
+        selection: same,
+        educatorScopes: { ana: monitor, bia: monitor },
+      }),
+    ).toEqual({ educatorScopes: { ana: monitor } })
+    // Voltar ao padrão (sem escopo) manda `null`.
+    expect(
+      cohortPatch(
+        { ...cohort, educatorScopes: { ana: monitor } },
+        { status: 'open', selection: same, educatorScopes: {} },
+      ),
+    ).toEqual({ educatorScopes: null })
+  })
+
   test('a gravação só vai no PATCH quando a política muda', () => {
     const same = teacherSelectionPayload(['ana'], [ana])
     if (!same.ok) throw new Error('seleção inválida')

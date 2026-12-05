@@ -1,12 +1,16 @@
 import {
   type LiveCohort,
+  type LiveEducatorScope,
   type LiveRecordingPolicy,
   type LiveUpdateCohort,
   sameLiveRecordingPolicy,
 } from '@sistemazero/core/live'
 
-/** Quem pode conduzir uma turma: a equipe do painel. */
-export const TEACHER_ROLES = ['superadmin', 'admin', 'staff'] as const
+/**
+ * Quem pode conduzir uma turma: a equipe do painel e a professora (papel `professor`, fora da
+ * equipe interna), que só age pelas ações do escopo de cada turma (proposta Família, Etapa 4).
+ */
+export const TEACHER_ROLES = ['superadmin', 'admin', 'staff', 'professor'] as const
 export const MAX_TEACHERS = 4
 
 export interface StaffUser {
@@ -76,16 +80,25 @@ export function teacherSelectionPayload(
 
 /** Só o que mudou vai no PATCH. `null` = nada para salvar. */
 export function cohortPatch(
-  cohort: Pick<LiveCohort, 'status' | 'teacherIds' | 'recordingPolicy'>,
+  cohort: Pick<LiveCohort, 'status' | 'teacherIds' | 'recordingPolicy' | 'educatorScopes'>,
   next: {
     status: LiveCohort['status']
     selection: Extract<TeacherSelection, { ok: true }>
     /** Ausente = a tela não mexe na gravação; `null` desliga. */
     recordingPolicy?: LiveRecordingPolicy | null
+    /** As ações de cada pessoa da equipe (só de quem fica na turma). */
+    educatorScopes?: Record<string, LiveEducatorScope>
   },
 ): LiveUpdateCohort | null {
   const body: LiveUpdateCohort = {}
   if (next.status !== cohort.status) body.status = next.status
+  if (next.educatorScopes !== undefined) {
+    const kept = Object.fromEntries(
+      Object.entries(next.educatorScopes).filter(([id]) => next.selection.teacherIds.includes(id)),
+    )
+    if (JSON.stringify(kept) !== JSON.stringify(cohort.educatorScopes ?? {}))
+      body.educatorScopes = Object.keys(kept).length ? kept : null
+  }
   if (next.recordingPolicy !== undefined) {
     const before = cohort.recordingPolicy ?? null
     const unchanged =

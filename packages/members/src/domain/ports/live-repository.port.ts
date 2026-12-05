@@ -14,6 +14,11 @@ export interface LiveActor {
   staff: boolean
   /** superadmin/admin (not plain staff): cohort edits, access extensions, every cohort's roster. */
   admin?: boolean
+  /**
+   * Educadora sem papel de equipe interna (papel `professor`): conduz, ajuda ou revisa SÓ as turmas
+   * em que está, pelas ações do escopo (`educatorScopes`). Nunca vira `staff`.
+   */
+  educator?: boolean
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string

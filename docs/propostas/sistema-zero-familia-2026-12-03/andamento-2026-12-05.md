@@ -138,3 +138,20 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - oferta de oficina no Catalog;
   - cotação real no funil (`WorkshopQuotes`, hoje o stub P1-16);
   - tela de compra no Família.
+
+## Fase 1, item 6: educadora com escopo por oficina (decisões preservadas 11 e 13)
+
+- **Ações por pessoa e turma:** conduzir, ajudar no projeto e revisar a gravação, com vigência.
+- **A professora sem papel de equipe interna** (papel `professor`) conduz só as turmas em que
+  está.
+- **Revogação:** mudar o escopo corta as permissões da sala na hora.
+- **Banco:** sem migration.
+- **Testes:**
+  - members 37 + 4;
+  - Core 3;
+  - Admin 22 + 9;
+  - gateway 64.
+- **Etapa B do item 3 (cotação e compra do ingresso) em levantamento:**
+  - todo pedido familiar hoje exige uma cotação do Catalog, e o Catalog não cota ingresso;
+  - os preços de oficina no Catalog são hipóteses `prepared_unpublished`;
+  - a venda precisa de um preço definido por turma, sem tabela inventada.

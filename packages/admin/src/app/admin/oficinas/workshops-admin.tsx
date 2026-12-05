@@ -12,6 +12,7 @@ import {
   type LiveCourseSummary,
   type LiveCreateCohort,
   type LiveDeliveryMode,
+  type LiveEducatorScope,
   type LiveEnrollment,
   type LiveRecordingPolicy,
   liveDeliveryModeOf,
@@ -48,6 +49,7 @@ import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
 import type { CourseView } from '@/lib/types'
 import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
 import { ContentPlanDialog } from './content-plan-dialog'
+import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
@@ -972,6 +974,9 @@ function CohortSettingsDialog({
   const formId = useId()
   const [status, setStatus] = useState<LiveCohort['status']>(cohort.status)
   const [teacherIds, setTeacherIds] = useState<string[]>(() => [...cohort.teacherIds])
+  const [scopes, setScopes] = useState<Record<string, LiveEducatorScope>>(() => ({
+    ...(cohort.educatorScopes ?? {}),
+  }))
   const onsite = liveDeliveryModeOf(cohort) === 'onsite'
   const currentPolicy = liveRecordingPolicyOf(cohort)
   const [recording, setRecording] = useState(currentPolicy !== null)
@@ -1001,7 +1006,12 @@ function CohortSettingsDialog({
       }
       recordingPolicy = policy ? policy.policy : null
     }
-    const body = cohortPatch(cohort, { status, selection, recordingPolicy })
+    const body = cohortPatch(cohort, {
+      status,
+      selection,
+      recordingPolicy,
+      educatorScopes: scopes,
+    })
     if (!body) {
       onClose()
       return
@@ -1087,6 +1097,17 @@ function CohortSettingsDialog({
           staff={staff}
           currentUserId={currentUser.id}
           disabled={busy}
+        />
+        <EducatorScopesFields
+          teacherIds={teacherIds}
+          names={{
+            ...cohort.teacherNames,
+            [currentUser.id]: currentUser.name,
+            ...Object.fromEntries(staff.users.map((user) => [user.id, teacherDisplayName(user)])),
+          }}
+          value={scopes}
+          onChange={setScopes}
+          disabled={busy || archived}
         />
         {onsite ? null : (
           <RecordingPolicyFields

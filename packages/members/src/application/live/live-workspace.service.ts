@@ -7,6 +7,8 @@ import {
   type LiveWorkspaceCommitRequest,
   type LiveWorkspaceView,
   lessonAccess,
+  liveEducatorCan,
+  liveEducatorScope,
   occurrenceIsOpen,
   supervisionStatus,
 } from '@sistemazero/core/live'
@@ -68,6 +70,9 @@ type TransactionAccess = (
   options?: { deviceId?: string; requireRoom?: boolean },
 ) => Promise<Access>
 type PollMemo = Map<string, { until: number; readOnly: boolean; contextSessionId?: string }>
+
+/** Equipe interna ou educadora com escopo na turma (Etapa 4): o escopo decide o resto. */
+const isTeam = (actor: LiveActor) => actor.staff || actor.educator === true
 
 export class LiveWorkspaceService {
   constructor(
@@ -232,15 +237,16 @@ export class LiveWorkspaceService {
     cohort: () => Promise<Cohort> = () => this.live.cohortForSession(workspace.sessionId),
   ) {
     if (
-      !actor.staff &&
+      !isTeam(actor) &&
       !this.contextSessionId &&
       actor.id === workspace.learnerId &&
       actor.accountId === workspace.accountId
     )
       return true
-    if (!actor.staff) return false
+    if (!isTeam(actor)) return false
     const aggregate = await cohort()
-    if (!aggregate?.cohort.teacherIds.includes(actor.id)) return false
+    if (!aggregate || !liveEducatorScope(aggregate.cohort, actor.id, this.clock().getTime()))
+      return false
     return (
       !this.contextSessionId ||
       linkedSessions(aggregate, workspace).some((session) => session.id === this.contextSessionId)
@@ -453,7 +459,9 @@ export class LiveWorkspaceService {
         Date.parse(workspace.leaseExpiresAt ?? '') > this.clock().getTime()
       if (
         context.sessionId === null &&
-        (actor.staff || actor.id !== workspace.learnerId || actor.accountId !== workspace.accountId)
+        (isTeam(actor) ||
+          actor.id !== workspace.learnerId ||
+          actor.accountId !== workspace.accountId)
       )
         throw new LiveAccessError(
           'A biblioteca pertence ao criador do projeto. Abra a ajuda pelo bloco da aula.',
@@ -534,7 +542,14 @@ export class LiveWorkspaceService {
     const workspace = await this.repository.find(id)
     if (!workspace) throw new LiveNotFoundError()
     const now = this.clock()
-    const key = [actor.id, actor.accountId, actor.staff, id, this.contextSessionId ?? ''].join('|')
+    const key = [
+      actor.id,
+      actor.accountId,
+      actor.staff,
+      actor.educator === true,
+      id,
+      this.contextSessionId ?? '',
+    ].join('|')
     const memo = this.pollMemo.get(key)
     if (
       memo &&
@@ -566,7 +581,7 @@ export class LiveWorkspaceService {
   }
 
   async listOwned(actor: LiveActor) {
-    if (actor.staff) return { workspaces: [] }
+    if (isTeam(actor)) return { workspaces: [] }
     const records = await this.repository.listOwned(actor.accountId, actor.id)
     const workspaces = await Promise.all(
       records.map(async (workspace) => {
@@ -604,7 +619,7 @@ export class LiveWorkspaceService {
       !workspace ||
       workspace.learnerId !== actor.id ||
       workspace.accountId !== actor.accountId ||
-      actor.staff
+      isTeam(actor)
     )
       throw new LiveNotFoundError()
     await this.existingAccess(actor, workspace)
@@ -769,6 +784,9 @@ export class LiveWorkspaceService {
     return this.transaction(actor, id, async ({ workspace }, access) => {
       const context = await access(workspace, { requireRoom: true })
       if (context?.role !== 'teacher') throw new LiveAccessError()
+      // Ajudar no projeto da criança é uma ação do escopo (a monitora pode; quem só conduz, não).
+      if (!liveEducatorCan(context.aggregate.cohort, actor.id, 'assist', this.clock().getTime()))
+        throw new LiveAccessError('Esta pessoa da equipe não ajuda nos projetos desta turma.')
       if (workspace.assistance)
         throw new LiveConflictError('Já existe um pedido de ajuda para este projeto.')
       workspace.assistance = {
@@ -880,7 +898,8 @@ export class LiveWorkspaceService {
 
   async cancelAssistance(actor: LiveActor, id: string, requestId: string) {
     return this.transaction(actor, id, async ({ workspace }) => {
-      if (!actor.staff || workspace.assistance?.teacherId !== actor.id) throw new LiveAccessError()
+      if (!isTeam(actor) || workspace.assistance?.teacherId !== actor.id)
+        throw new LiveAccessError()
       if (workspace.assistance.id !== requestId)
         throw new LiveConflictError('Este pedido de ajuda já mudou. Atualize antes de cancelar.')
       if (workspace.assistance.status !== 'requested') {

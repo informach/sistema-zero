@@ -1,6 +1,7 @@
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
 import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
+import type { LiveEducatorScope } from './educator-scope'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -113,6 +114,11 @@ export interface LiveCohort {
   teacherIds: string[]
   /** Display name per assigned teacher id (e.g. "Ana"); only ids present in `teacherIds`. */
   teacherNames?: Record<string, string>
+  /**
+   * As ações de cada pessoa da equipe nesta turma (`educator-scope.ts`). Ausente para alguém da
+   * turma = tudo (turma de antes do escopo).
+   */
+  educatorScopes?: Record<string, LiveEducatorScope>
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
   /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
@@ -409,6 +415,8 @@ export interface LiveUpdateCohort {
   teacherNames?: Record<string, string>
   /** `null` desliga a gravação; uma política nova pede nova autorização a cada família. */
   recordingPolicy?: LiveRecordingPolicy | null
+  /** As ações de cada pessoa da equipe; `null` volta ao padrão (todas para quem está na turma). */
+  educatorScopes?: Record<string, LiveEducatorScope> | null
 }
 export interface LiveJoinRequest {
   deviceId: string

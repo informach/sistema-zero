@@ -36,6 +36,9 @@ import {
   liveContentPlanStale,
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
+  liveEducatorCan,
+  liveEducatorScope,
+  liveEducatorScopesIssue,
   liveOccupiedSeats,
   liveRecordingGate,
   liveRecordingPolicyIssue,
@@ -172,6 +175,8 @@ const COMMERCE_ACTOR: LiveActor = {
   name: 'Compra',
   staff: false,
 }
+/** Pessoa da equipe interna, ou educadora com escopo por turma (Etapa 4, decisão 11). */
+const isLiveTeam = (actor: LiveActor) => actor.staff || actor.educator === true
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
   aggregate.occurrences.some(
     (item) =>
@@ -304,6 +309,10 @@ export class LiveService {
 
   private requireStaff(actor: LiveActor) {
     if (!actor.staff) throw new LiveAccessError('Acesso da equipe necessário.')
+  }
+  /** Equipe interna ou educadora (sem papel global): o que vale é o escopo da turma. */
+  private requireTeam(actor: LiveActor) {
+    if (!isLiveTeam(actor)) throw new LiveAccessError('Acesso da equipe necessário.')
   }
   private requireAdmin(actor: LiveActor) {
     if (!actor.staff || actor.admin !== true)
@@ -528,7 +537,8 @@ export class LiveService {
       patch.status === undefined &&
       patch.teacherIds === undefined &&
       patch.teacherNames === undefined &&
-      patch.recordingPolicy === undefined
+      patch.recordingPolicy === undefined &&
+      patch.educatorScopes === undefined
     )
       throw new ValidationError('Informe o que muda na turma.')
     if (patch.recordingPolicy) {
@@ -564,6 +574,25 @@ export class LiveService {
             for (const teacher of removed) delete occurrence.teachers[teacher]
             if (Object.keys(occurrence.teachers).length !== before) occurrence.version++
           }
+        }
+      }
+      if (patch.educatorScopes !== undefined || teacherIds) {
+        // Escopo por pessoa da equipe: só de quem está na turma; tirar uma ação corta na hora.
+        const next =
+          patch.educatorScopes === undefined
+            ? Object.fromEntries(
+                Object.entries(cohort.educatorScopes ?? {}).filter(([teacher]) =>
+                  cohort.teacherIds.includes(teacher),
+                ),
+              )
+            : (patch.educatorScopes ?? {})
+        const issue = liveEducatorScopesIssue(cohort.teacherIds, next)
+        if (issue) throw new ValidationError(issue)
+        if (JSON.stringify(next) !== JSON.stringify(cohort.educatorScopes ?? {})) {
+          if (Object.keys(next).length) cohort.educatorScopes = structuredClone(next)
+          else delete cohort.educatorScopes
+          removedTeachers = true
+          this.audit(aggregate, actor, 'cohort.educator-scopes-changed', id)
         }
       }
       if (patch.recordingPolicy !== undefined) {
@@ -1021,11 +1050,14 @@ export class LiveService {
 
   /** Children's names and family accounts: admins, or the teachers assigned to this cohort. */
   private seesRoster(actor: LiveActor, cohort: LiveCohort) {
-    return actor.staff && (actor.admin === true || cohort.teacherIds.includes(actor.id))
+    return (
+      isLiveTeam(actor) &&
+      (actor.admin === true || !!liveEducatorScope(cohort, actor.id, this.clock().getTime()))
+    )
   }
 
   async enrollments(actor: LiveActor, cohortId: string) {
-    this.requireStaff(actor)
+    this.requireTeam(actor)
     const aggregate = await this.repository.findCohort(cohortId)
     if (!aggregate || !this.seesRoster(actor, aggregate.cohort)) throw new LiveNotFoundError()
     return { enrollments: aggregate.enrollments }
@@ -1183,7 +1215,8 @@ export class LiveService {
     const occurrence = aggregate.occurrences.find((item) => item.id === session?.occurrenceId)
     // An old script cohort (no live course) was archived by 0114 and is ignored everywhere.
     if (!session || !occurrence || !aggregate.cohort.courseId) throw new LiveNotFoundError()
-    if (actor.staff && aggregate.cohort.teacherIds.includes(actor.id))
+    // Quem é da equipe da turma, com o escopo vigente (conduzir ou ajudar), entra como professora.
+    if (isLiveTeam(actor) && liveEducatorScope(aggregate.cohort, actor.id, this.clock().getTime()))
       return { aggregate, session, occurrence, enrollment: null, grant: null, role: 'teacher' }
     const enrollment = aggregate.enrollments.find(
       (item) =>
@@ -1411,11 +1444,10 @@ export class LiveService {
    * and whether it changed since. Administration or a teacher of the cohort.
    */
   async contentPlan(actor: LiveActor, sessionId: string) {
-    this.requireStaff(actor)
+    this.requireTeam(actor)
     const aggregate = await this.repository.findBySession(sessionId)
-    if (!aggregate) throw new LiveNotFoundError()
-    // The same team check as the recording: administration or a teacher of this cohort.
-    this.assertRecordingManager(actor, aggregate)
+    if (!aggregate?.cohort.courseId || !this.seesRoster(actor, aggregate.cohort))
+      throw new LiveNotFoundError()
     const session = aggregate.sessions.find((item) => item.id === sessionId)
     if (!session?.lessonId) throw new LiveNotFoundError()
     const published = await this.publishedLesson(session.lessonId, true)
@@ -1794,6 +1826,8 @@ export class LiveService {
     const room = await this.mutateRoomView(actor, sessionId, (context) => {
       if (context.role !== 'teacher')
         throw new LiveAccessError('Somente a professora desta turma pode conduzir a sala.')
+      if (!liveEducatorCan(context.aggregate.cohort, actor.id, 'conduct', this.clock().getTime()))
+        throw new LiveAccessError('Esta pessoa da equipe não conduz a sala desta turma.')
       // A pinned content plan wins over the publication of now (the encounter gives its plan).
       const parts = context.session.contentPlan
         ? liveContentPlanSectionIds(context.session.contentPlan)
@@ -2402,8 +2436,11 @@ export class LiveService {
   private assertRecordingManager(actor: LiveActor, aggregate: LiveCohortAggregate) {
     if (
       !aggregate.cohort.courseId ||
-      !actor.staff ||
-      !(actor.admin === true || aggregate.cohort.teacherIds.includes(actor.id))
+      !isLiveTeam(actor) ||
+      !(
+        actor.admin === true ||
+        liveEducatorCan(aggregate.cohort, actor.id, 'review_recording', this.clock().getTime())
+      )
     )
       throw new LiveNotFoundError()
   }

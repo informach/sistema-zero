@@ -1,6 +1,7 @@
 export * from './content-plan'
 export * from './contracts'
 export * from './delivery'
+export * from './educator-scope'
 export * from './media'
 export * from './policy'
 export * from './recording-policy'

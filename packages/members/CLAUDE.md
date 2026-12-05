@@ -50,6 +50,40 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Educadora com escopo por oficina (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 11 e 13. Régua no Core (`live/educator-scope.ts`). Sem migration: o escopo
+mora no `document` da turma (`LiveCohort.educatorScopes`).
+- **Ações e vigência:** cada pessoa da turma tem `conduct`, `assist` e/ou `review_recording` e
+  `validUntil`. Professora, tutora e monitora são só rótulos. Quem está na turma sem escopo faz tudo
+  (turma de antes).
+- **Educadora fora da equipe interna:** `LiveActor.educator` (papel `professor`, sem `staff`).
+  - Entra na sala da turma como professora quando tem escopo vigente (`contextFor`).
+  - O roster, o plano e as inscrições seguem `seesRoster`.
+  - Nunca vira `staff` nem edita curso.
+- **Cada ação confere o escopo:**
+  - `control` exige `conduct`;
+  - o pedido de ajuda no projeto (`LiveWorkspaceService.requestAssistance`) exige `assist`;
+  - a gravação (`assertRecordingManager`) exige `review_recording`, ou administração.
+- **Mudança:** `PATCH /members/admin/live/cohorts/:id {educatorScopes|null}`, só da administração.
+  - Validada por `liveEducatorScopesIssue`: só quem está na turma, ao menos uma ação e alguém que
+    conduza.
+  - Auditada como `cohort.educator-scopes-changed`.
+  - Chama `onPermissionsChanged` de cada encontro: a revogação corta a mídia na hora.
+  - `null` volta ao padrão.
+- **Gateway:** as rotas de ajuda, cursor, gravação e reposição aceitam também o papel
+  `professor`, porque o members confere o escopo. `/members/live/*` já era de qualquer conta ativa.
+- **Admin:**
+  - `TEACHER_ROLES` inclui `professor`;
+  - Editar turma › "O que cada pessoa faz nesta turma" (`educator-scopes-fields.tsx`);
+  - os BFFs `/api/live` e `/api/admin/live` aceitam a professora.
+- **Testes:**
+  - `tests/unit/live-educator-scope.test.ts`;
+  - o bloco "escopo da educadora" em `tests/unit/live-workspace.test.ts`;
+  - Core `live-educator-scope.test.ts`;
+  - Admin `live-teachers.test.ts`;
+  - gateway `config.test.ts`.
+
 ## Vaga da oficina vendida: reservada na compra, confirmada no pagamento (Etapa 4, 05/12/2026)
 
 Decisões preservadas 8, 10 e 21. Régua no Core (`live/seat-hold.ts`). Migration gerada
@@ -183,8 +217,8 @@ Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
   recusando o início.
 - As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
   "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
-- ⚠️ Ainda não feito: oferta, cotação e tela de compra do ingresso, turma exclusiva e educador por
-  escopo (a vaga `held → active` está na seção acima). (A gravação com
+- ⚠️ Ainda não feito: oferta, cotação e tela de compra do ingresso e turma exclusiva (a vaga
+  `held → active` e o educador por escopo estão nas seções acima). (A gravação com
   autorização das famílias e o plano de conteúdo por encontro estão nas seções acima.)
 - Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
   `tests/integration/live.test.ts`.
