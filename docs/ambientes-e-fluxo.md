@@ -296,14 +296,19 @@ Institutions:
   `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET`, `NODE_ENV` e `PORT`
   (3018).
 - Origem literal em `.railway/staging-sources.ts`, a mesma do Institutions.
-- Ordem:
-  1. Criar o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz),
-     com as variáveis listadas.
-  2. Desligar o autodeploy nativo dele e gerar o domínio público.
-  3. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
-  4. Só então integrar o commit que o declara. O gate do staging recusa criar serviço, e o CI
-     exige o autodeploy nativo desligado em todo serviço do mapa.
-- Com a variável de repositório vazia, o CI não faz deploy do app.
+- Portão em `.railway/staging-gates.mjs`: a IaC só declara o `escola` com o id do serviço em
+  `RAILWAY_ESCOLA_SERVICE_ID`. Com a variável vazia, o app fica fora da IaC e da onda, e o código
+  pode chegar ao staging antes do serviço existir.
+- Ordem (detalhe em `docs/implantacao/escola/README.md`, A1):
+  1. Criar o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz,
+     `us-west2`) e desligar o autodeploy nativo dele.
+  2. Criar as variáveis listadas, deixar build e deploy iguais ao `escola.json` e gerar o domínio
+     público.
+  3. Conferir `ESCOLA_SERVICE_ID=<id> railway config plan`: nenhuma mudança do `escola`.
+  4. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  5. Disparar o CI na `staging` com `services=escola` para o primeiro deploy.
+- Entre o passo 1 e o passo 4 a onda do staging para com o aviso do passo que falta: fazer a
+  ativação de uma vez.
 - O login pede ao Auth uma sessão do Escola (`app=escola`), que só abre para quem tem vínculo de
   equipe ativo com uma escola.
 

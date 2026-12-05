@@ -1842,19 +1842,46 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
     `test:escola`) e `scripts/dev.ts`.
   - `.railway/staging-services/escola.json`, `.railway/variables.ts` (`escola`, só staging) e
     `.railway/staging-sources.ts` (origem literal, a do Institutions).
+  - Portão da IaC (revisão): `.railway/staging-gates.mjs`. O `railway.ts` só declara o `escola`
+    com o id em `ESCOLA_SERVICE_ID`. Vazia, o serviço fica fora da IaC e o plano não pede criação.
   - `scripts/ci/railway-config.mjs` aceita atualizar build e deploy do `escola`, nunca criar.
   - `ci.yml`: `ESCOLA_SERVICE_ID` vem de `vars.RAILWAY_ESCOLA_SERVICE_ID`. Vazia, o app fica fora
-    da onda. Com ela, o app entra no mapa, nos caminhos (o pacote e as bibliotecas que o
-    member-shell compila) e na guarda do autodeploy nativo.
+    da IaC e da onda. Com ela, o app entra na IaC, no mapa, nos caminhos (o pacote e as bibliotecas
+    que o member-shell compila) e na guarda do autodeploy nativo.
   - README (portas), `CLAUDE.md` da raiz e `docs/ambientes-e-fluxo.md` ("App Escola").
-- **Falta no Railway (staging, feito por quem coordena o deploy).**
-  - Criar o serviço `escola` a partir do repositório, na branch `staging`, sem diretório raiz.
-  - Criar as variáveis com os valores do `community` do staging: `GATEWAY_URL`, `JWT_AUDIENCE`,
-    `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET`, `NODE_ENV`. `PORT` fica 3018.
-  - Desligar o autodeploy nativo do serviço e gerar o domínio público.
-  - Conferir com `railway config plan` no staging que o plano só muda build e deploy do `escola`.
-- **Falta na coordenação.** A variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do
-  serviço, criada antes do push que declara o app.
+- **Antes da ativação.** O código pode chegar ao staging sem o serviço e sem a variável. O
+  `escola` fica fora da IaC e da onda, e o deploy do staging segue verde.
+- **Ativar o app no staging (quem coordena o deploy), nesta ordem.** Fazer tudo de uma vez: entre
+  o passo 1 e o passo 7, a onda do staging para (sem apply e sem deploy) e precisa ser repetida.
+  1. Criar o serviço `escola` no painel do staging, a partir do repositório, na branch `staging`,
+     sem diretório raiz, na região `us-west2` com 1 réplica.
+  2. Desligar o autodeploy nativo do serviço logo em seguida. A guarda do CI exige `enabled=false`.
+  3. Criar as variáveis do serviço com os valores do `community` do staging: `GATEWAY_URL`,
+     `JWT_AUDIENCE`, `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET` e `NODE_ENV`. `PORT`
+     fica 3018.
+  4. Deixar build e deploy iguais a `.railway/staging-services/escola.json`: construtor
+     Dockerfile, `packages/escola/Dockerfile`, os caminhos vigiados do arquivo, healthcheck
+     `/api/healthz` e até 3 reinícios.
+  5. Gerar o domínio público, na porta 3018.
+  6. Conferir à mão, com o staging vinculado: `ESCOLA_SERVICE_ID=<id> railway config plan`. O
+     plano não pode ter mudança do `escola`. O CI recusa criar o serviço e o `check-plan` recusa
+     build, deploy e origem do `escola` no apply, como nos outros apps do member-shell. O que
+     sobrar se acerta no painel até o plano ficar sem o `escola`.
+  7. Criar a variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do serviço.
+  8. Disparar o CI na `staging` (`workflow_dispatch`) com `services=escola` para o primeiro deploy.
+- **O que o CI faz depois do passo 7.**
+  - A guarda lê o autodeploy nativo do `escola` (antes da configuração e antes da onda).
+  - O `railway-config.mjs` confere o id e o repassa à CLI. O `railway.ts` declara o `escola`. O
+    gate geral aceitaria atualizar build e deploy dele, mas o `check-plan` recusa: o plano precisa
+    chegar sem mudança do `escola` (passo 6). Mudança futura no `escola.json` pede a mesma onda
+    operacional dos outros apps do member-shell.
+  - A onda publica o `escola` quando mudam o pacote ou as bibliotecas que ele compila.
+- **Se a ordem sair errada, o CI para e diz o passo.**
+  - Serviço criado e variável vazia: "O serviço escola existe no staging, mas
+    RAILWAY_ESCOLA_SERVICE_ID está vazia".
+  - Variável preenchida e serviço ausente: "o serviço escola não existe no staging".
+  - Variável com valor que não é id: o CI recusa antes da CLI e a guarda falha com
+    `escola-invalido`.
 - **Provas locais** (um arquivo por vez):
   - escola: `tests/escola-menu.test.ts` (7), `tests/escola-session.test.ts` (6) e
     `tests/escola-sidebar.test.tsx` (4);
@@ -1873,5 +1900,40 @@ entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 
   - o e-mail do código de entrar sai com o contexto adulto do member-shell, sem marca do Escola;
   - o convite da gestão ainda leva ao endereço do Família (`COMMUNITY_URL` do serviço das escolas).
     O aceite pelo Escola (G1) é da A2;
-  - o push e o deploy ficam com quem coordena: o serviço precisa existir antes do push, porque o
-    gate do staging recusa criar serviço.
+  - o push e o deploy ficam com quem coordena. O push pode vir antes do serviço: a IaC só declara
+    o `escola` com a variável.
+- **Revisão** (correções da revisão de código do A1):
+  1. A IaC segue o portão da onda: `.railway/staging-gates.mjs` só deixa o `railway.ts` declarar o
+     `escola` com o id em `ESCOLA_SERVICE_ID`. O `railway-config.mjs` confere o id, repassa à CLI e
+     para com o passo que falta. Sem a variável, o plano não tem o `escola` e passa. Teste:
+     `scripts/ci/railway-config.test.ts`.
+  2. A guarda do autodeploy segue a IaC: com o `escola` na IaC, o id é obrigatório
+     (`escola-ausente`). Atrás do portão e com a variável vazia, ele fica fora. Teste:
+     `scripts/ci/staging-native-autodeploy-guard.test.ts`.
+  3. O `check-plan` da jornada Kids recusa build, deploy e origem do `escola` no apply, como no
+     Família, no Kids e no Admin. Teste: `scripts/ci/kids-journey-railway.test.ts`.
+  4. O portão do app lê a sessão pela verificação estrita (`verifyAccessTokenLocally`). Access
+     vencido sem renovação mostra "Não foi possível confirmar o seu acesso agora", com Tentar de
+     novo e Sair, sem ir ao login. Teste: `packages/escola/tests/escola-session.test.ts`.
+  5. `PASSWORD_NOT_SET` e o modo senha levam a "Criar ou recuperar senha" (`/senha`), pelas rotas
+     do member-shell que o Família usa (`otp/request` com `password_reset` e `password/reset-otp`).
+     A copy fala com a equipe da escola. Teste: `packages/escola/tests/escola-login.test.tsx`.
+  6. O `boot-check` do member-shell recebe o app em `--app=`. O Família passa o próprio nome (a
+     saída não muda) e o Escola passa `@sistemazero/escola`. Teste:
+     `packages/member-shell/tests/boot-check.test.ts`.
+  7. O link para uma área volta depois do login. O proxy do member-shell ganhou `loginNext` (o
+     Escola liga), as páginas mandam a própria área e o login confere o `next` em
+     `safeEscolaNext`: uma barra só, sem barra invertida nem controle, e só as áreas do Escola.
+     Testes: `packages/escola/tests/escola-next.test.ts`, `escola-login.test.tsx` e
+     `packages/member-shell/tests/proxy-login-next.test.ts`.
+  8. `packages/ui/CLAUDE.md` diz que a Escola tem app e ganhou a seção do `system-escola.css`.
+- **Provas da revisão** (um arquivo por vez; cada correção tem teste que falhou sem ela):
+  - CI: `railway-config.test.ts` (48), `staging-native-autodeploy-guard.test.ts` (17),
+    `kids-journey-railway.test.ts` (47), `staging-build-paths.test.ts` (14) e
+    `staging-deploy-workflow.test.ts` (22);
+  - escola: `escola-session.test.ts` (10), `escola-next.test.ts` (5), `escola-login.test.tsx` (5),
+    `escola-menu.test.ts` (7) e `escola-sidebar.test.tsx` (4);
+  - member-shell: `boot-check.test.ts` (3), `proxy-login-next.test.ts` (2),
+    `kids-proxy-entrada.test.ts` (9), `proxy-palette.test.ts` (7) e `session-app-claim.test.ts` (3);
+  - Biome nos arquivos mexidos. `typecheck` (inclusive o da IaC), `next build` e suítes inteiras
+    ficam com o CI.
