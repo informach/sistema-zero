@@ -259,6 +259,9 @@ export const parentControls = members.table(
     ranking: boolean('ranking').notNull().default(true),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
+    // Oficinas ao vivo (05/12/2026): microfone e chat da criança, conferidos no servidor da sala.
+    liveVoice: boolean('live_voice').notNull().default(true),
+    liveChat: boolean('live_chat').notNull().default(true),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),

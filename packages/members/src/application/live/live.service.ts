@@ -54,6 +54,7 @@ import {
   sameLiveRecordingPolicy,
   supervisionStatus,
 } from '@sistemazero/core/live'
+import { LIVE_CHAT_OFF_BY_PARENT_MESSAGE } from '@sistemazero/core/parent-controls'
 import {
   LiveAccessError,
   LiveConflictError,
@@ -104,6 +105,13 @@ export interface LiveServiceOptions {
   onPermissionsChanged?: (occurrenceId: string) => Promise<void>
   /** The live courses (cohorts, catalog, the published lesson parts). Without it: no cohorts. */
   courses?: LiveCoursePort
+  /**
+   * As chaves dos pais da criança nas oficinas (voz e chat; proposta Família, Etapa 4, decisão
+   * preservada 19). Ausente = sem restrição (a equipe e o adulto nunca consultam).
+   */
+  parentControls?: {
+    liveControls(learnerId: string): Promise<{ voice: boolean; chat: boolean }>
+  }
   /**
    * Achievements and missions when a child is received in a `live` encounter. Best effort,
    * outside the transaction: a failure never undoes nor fails the teacher's command.
@@ -1599,6 +1607,11 @@ export class LiveService {
   }
 
   async join(actor: LiveActor, sessionId: string, request: LiveJoinRequest) {
+    // As chaves dos pais são lidas fora da trava da turma (outra tabela, outra consulta).
+    const controls =
+      !isLiveTeam(actor) && this.options.parentControls
+        ? await this.options.parentControls.liveControls(actor.id)
+        : null
     const room = await this.mutateRoomView(actor, sessionId, (context) => {
       this.operational(context, true)
       const { occurrence, role } = context
@@ -1638,6 +1651,18 @@ export class LiveService {
         if (context.aggregate.cohort.course?.audience !== 'adult')
           participant.displayName = actor.name.trim() || 'Criador(a)'
         participant.seenAt = this.clock().toISOString()
+        // Voz desligada pelo responsável: microfone trancado, sem vez de falar (a cada entrada).
+        if (controls && !controls.voice) {
+          participant.parentVoiceOff = true
+          participant.microphoneLocked = true
+          if (participant.turnGranted) {
+            participant.turnGranted = false
+            participant.muteEpoch++
+          }
+        } else if (controls && participant.parentVoiceOff) {
+          participant.parentVoiceOff = false
+          participant.microphoneLocked = false
+        }
       }
       occurrence.version++
       return this.view(actor, context)
@@ -1766,6 +1791,13 @@ export class LiveService {
     const message = text(raw, 500)
     if (/(?:https?:\/\/|www\.|(?:^|\s)[a-z0-9-]+\.(?:com|net|org|br)(?:[\s/]|$))/i.test(message))
       throw new ValidationError('Use o espaço de materiais para compartilhar links e arquivos.')
+    // Chave dos pais, conferida a cada mensagem da criança (vale na hora em que muda).
+    if (
+      !isLiveTeam(actor) &&
+      this.options.parentControls &&
+      !(await this.options.parentControls.liveControls(actor.id)).chat
+    )
+      throw new LiveAccessError(LIVE_CHAT_OFF_BY_PARENT_MESSAGE)
     return this.mutateRoomView(actor, sessionId, (context) => {
       this.operational(context)
       const { occurrence } = context
@@ -2051,6 +2083,10 @@ export class LiveService {
               participant.muteEpoch++
               break
             case 'grant-turn':
+              if (participant.parentVoiceOff)
+                throw new LiveAccessError(
+                  'O responsável desta criança desligou a voz nas oficinas.',
+                )
               if (participant.admission === 'admitted') participant.turnGranted = true
               break
             case 'revoke-turn':
@@ -2075,6 +2111,10 @@ export class LiveService {
               participant.muteEpoch++
               break
             case 'unlock-microphone':
+              if (participant.parentVoiceOff)
+                throw new LiveAccessError(
+                  'O responsável desta criança desligou a voz nas oficinas.',
+                )
               participant.microphoneLocked = false
               break
             case 'lock-camera':

@@ -889,6 +889,8 @@ export async function createApplication(env: Env): Promise<Application> {
   // As recompensas dos encontros dependem da gamificação, montada mais abaixo: o LiveService
   // recebe um delegado que passa a valer quando ela existe (antes disso, nada a premiar).
   let liveRewardsImpl: LiveRewardsPort | undefined
+  // As chaves dos pais nas oficinas: o serviço de controles é montado mais abaixo.
+  let liveParentControls: ParentControlsService | undefined
   const liveService = new LiveService(
     liveRepository,
     clock,
@@ -924,6 +926,12 @@ export async function createApplication(env: Env): Promise<Application> {
       },
       onRewardsError(error) {
         logger.warn('live.rewards_failed', { error: serializeError(error) })
+      },
+      parentControls: {
+        liveControls: async (learnerId) => {
+          if (!liveParentControls) throw new Error('Controles dos pais ainda não montados.')
+          return liveParentControls.liveControls(learnerId)
+        },
       },
     },
   )
@@ -1022,6 +1030,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     guardianAuthority,
   )
+  liveParentControls = parentControls
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).

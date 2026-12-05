@@ -10,6 +10,7 @@ import {
   HeartHandshake,
   MessageCircle,
   MessagesSquare,
+  Mic,
   Trophy,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
@@ -235,6 +236,28 @@ function ChildControlSettings({
           on={controls.clube}
           busy={saving !== null}
           onChange={(on) => void save({ clube: on }, 'clube')}
+        />
+      </section>
+
+      <section aria-labelledby="limites-oficinas" className="flex flex-col gap-3">
+        <h2 id="limites-oficinas" className="sz-display font-extrabold text-lg">
+          Oficinas ao vivo
+        </h2>
+        <LimitSwitch
+          icon={<Mic className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} falar no microfone nas oficinas`}
+          hint={`Desligada, o microfone de ${name} fica trancado na sala e a professora não consegue liberar nem dar a vez de falar. ${name} continua vendo, ouvindo e criando.`}
+          on={controls.liveVoice}
+          busy={saving !== null}
+          onChange={(on) => void save({ liveVoice: on }, 'liveVoice')}
+        />
+        <LimitSwitch
+          icon={<MessageCircle className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} escrever no chat das oficinas`}
+          hint={`Desligada, ${name} lê o chat da turma, mas não envia mensagens. Vale na hora, sem precisar sair da sala.`}
+          on={controls.liveChat}
+          busy={saving !== null}
+          onChange={(on) => void save({ liveChat: on }, 'liveChat')}
         />
       </section>
 

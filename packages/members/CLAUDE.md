@@ -50,6 +50,27 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Voz e chat da criança nas oficinas: chaves dos pais no servidor (Etapa 4, 05/12/2026)
+
+Decisão preservada 19.
+- **As chaves:** `ParentControls` ganhou `liveVoice` e `liveChat` (padrão ligadas). Colunas
+  `parent_controls.live_voice`/`live_chat`, migration gerada `0263_salty_magik`. A tela é Família ›
+  Minha família › limites › "Oficinas ao vivo".
+- **Leitura pela sala:** `LiveServiceOptions.parentControls.liveControls(perfil)` (delegado para
+  `ParentControlsService.liveControls`). A equipe e a educadora nunca são consultadas.
+- **Voz desligada:** no `join`, o participante ganha `parentVoiceOff` e `microphoneLocked`.
+  - A professora recebe `LiveAccessError` ao destrancar o microfone (`unlock-microphone`) ou dar a
+    vez (`grant-turn`).
+  - Ligar de novo tira a trava do responsável na próxima entrada.
+- **Chat desligado:** conferido a cada mensagem da criança, vale na hora.
+- **Já existiam:**
+  - a publicação no Mural depende da autorização `social_publication`;
+  - o tempo por dia (`dailyLimitMinutes`) encerra a sessão de estudo da criança no Kids.
+- **Testes:**
+  - `tests/unit/live-parent-controls.test.ts`;
+  - `tests/db/parent-controls.repository.test.ts` (aplica a 0263; Postgres real);
+  - Core `parent-controls`.
+
 ## Instrução mediada no encontro ao vivo (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 4.

@@ -191,3 +191,18 @@ da direção, esta frente corrigiu só os tipos, sem mudar o comportamento:
   (`d7f8fd73`): o `kind` do bloco Estúdio na fixture e a comparação da sessão.
 
 Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
+
+## Fase 1, item 12: controles dos pais no servidor da oficina (decisão preservada 19)
+
+- **Voz:** desligada pelo responsável, o microfone da criança fica trancado e a professora não
+  libera nem dá a vez.
+- **Chat:** desligado, vale a cada mensagem.
+- **Tela:** Família › limites › "Oficinas ao vivo".
+- **Já valiam:** a publicação, pela autorização social, e o tempo por dia, pela sessão de estudo.
+- **Banco:** ⚠️ migration **Members 0263** (`0263_salty_magik`): duas colunas em `parent_controls`.
+  Colide com a 0263 da Escola local.
+- **Testes:**
+  - members 3 + 82;
+  - Core 5;
+  - Família 15;
+  - Postgres real 6.

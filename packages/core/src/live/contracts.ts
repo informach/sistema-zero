@@ -184,6 +184,11 @@ export interface LiveParticipation {
   handAt: string | null
   helpAt: string | null
   microphoneLocked: boolean
+  /**
+   * O responsável desligou a voz nas oficinas (chave `liveVoice`): o microfone fica trancado e a
+   * professora não destranca nem dá a vez de falar.
+   */
+  parentVoiceOff?: boolean
   cameraLocked: boolean
   turnGranted: boolean
   muteEpoch: number
