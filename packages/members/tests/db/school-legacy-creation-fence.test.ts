@@ -51,8 +51,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('cerca fÃ­sica dos seis gravadores V
       database.connection
         .sql`insert into members.creation_inventory_floors(user_id,account_id,audience,tool,required_version) values(${id},${randomUUID()},${audience},'studio',1)`,
     (id: string, audience: string) =>
-      database.connection
-        .sql`insert into members.studio_sealed_heads(user_id,account_id,audience,item_id,generation) values(${id},${randomUUID()},${audience},${randomUUID()},${randomUUID()})`,
+      database.connection.sql.begin(async (tx) => {
+        await tx`select set_config('members.studio_sealed_writer','studio-sealed-v1',true)`
+        return tx`insert into members.studio_sealed_heads(user_id,account_id,audience,item_id,generation) values(${id},${randomUUID()},${audience},${randomUUID()},${randomUUID()})`
+      }),
     (id: string, audience: string) =>
       database.connection
         .sql`insert into members.studio_sealed_objects(id,user_id,account_id,audience,item_id,object_key,not_before) values(${randomUUID()},${id},${randomUUID()},${audience},${randomUUID()},${randomUUID()},now())`,

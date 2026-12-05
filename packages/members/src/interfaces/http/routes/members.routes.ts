@@ -87,7 +87,6 @@ import {
   resolveAdultLearnerId,
   resolveCourseSession,
   resolveDeliveryCourseSession,
-  resolveKidsStaffPreviewActor,
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
@@ -143,7 +142,11 @@ import {
   ZappyQuestionParams,
 } from '../dtos'
 import type { LearnerSubjectFactory } from '../learner-subject'
-import { learningExecutionRequest } from '../learning-execution-request'
+import {
+  learningExecutionRequest,
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
 import { ownPersonaActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
 
@@ -161,6 +164,7 @@ export interface MembersRoutesDeps {
   persona?: NativeOwnPersonaService
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
   learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   execution: Pick<
     LearningExecutionService,
     | 'open'
@@ -301,10 +305,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
     return actor
   }
   const learningRequest = (headers: Record<string, string | undefined>) =>
-    learningExecutionRequest(headers, deps.learnerSubject)
+    nativeLearningExecutionRequest(headers, deps.learnerSubject, deps.schoolLearningRequest)
   const courseRequest = (headers: Record<string, string | undefined>): LearningCourseRequest => {
     // A identidade vem primeiro: pedido sem `x-auth-user-id` é 401, não indisponibilidade (503).
-    const request = learningRequest(headers)
+    const request = learningExecutionRequest(headers, deps.learnerSubject)
     const expires = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
     if (!expires.success) throw new LearningIdentityUnavailableError()
     return {

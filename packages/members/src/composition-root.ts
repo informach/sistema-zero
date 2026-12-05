@@ -136,10 +136,8 @@ import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
-import {
-  SchoolSeatAccess,
-  SchoolStudentLessonService,
-} from './application/school-access/school-student.service'
+import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
+import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
 import { SchoolTeachingService } from './application/school-teaching/school-teaching.service'
@@ -195,6 +193,7 @@ import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
+import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
@@ -273,7 +272,7 @@ import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/d
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
-import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
+import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
@@ -293,6 +292,7 @@ import { EncryptedRankingCursorCodec } from './infrastructure/security/ranking-c
 import { studioAiVaultConfig } from './infrastructure/security/studio-ai-vault-config'
 import { parsePublicationSource } from './interfaces/http/course-publication-source.dtos'
 import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
+import { createSchoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 import { createServer } from './interfaces/http/server'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
@@ -1458,6 +1458,18 @@ export async function createApplication(env: Env): Promise<Application> {
     shadow: accessRights.shadow,
     clock,
   })
+  const schoolLearningAuthority = createSchoolLearningScopeHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+    clock,
+  })
+  const schoolLearningRequest = (headers: Record<string, string | undefined>) =>
+    createSchoolLearningExecutionRequest({
+      headers,
+      internalToken: env.INTERNAL_API_TOKEN,
+      authority: schoolLearningAuthority,
+      clock,
+    })
   const learningExecution = createLearningExecution({
     schoolSeats,
     regular: createOwnRegularSessionHttpGateway({
@@ -1523,6 +1535,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const courseExecution = createLearningCourseExecution({
+    schoolSeats,
     db,
     clock,
     courses,
@@ -1784,6 +1797,7 @@ export async function createApplication(env: Env): Promise<Application> {
     liveMedia,
     liveRecording,
     learning: {
+      schoolLearningRequest,
       execution: learningExecution,
       ...learningDeliveries,
       preferences,
@@ -1811,6 +1825,7 @@ export async function createApplication(env: Env): Promise<Application> {
     members: {
       // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
+      schoolLearningRequest,
       learnerSubject,
       // Prepared joint cut: ranking callers remain a release gate until the factual cohort is wired.
       ownGamification: createNativeOwnGamification({
@@ -2043,13 +2058,16 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     schoolStudent: {
       internalToken: env.INTERNAL_API_TOKEN,
-      lessons: new SchoolStudentLessonService({
-        courses,
-        content: learningRepository,
-        seats: schoolSeats,
-        facts: new DrizzleSchoolStudentLessonFacts(db),
-        clock,
-      }),
+      native: {
+        request: schoolLearningRequest,
+        admission: new SchoolLearningAdmissionService({
+          seats: schoolSeats,
+          store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+        }),
+        courses: courseExecution.courses,
+        catalogue: courses,
+        execution: learningExecution,
+      },
     },
     // E6: as referências da BNCC de cada aula (editor de curso do Admin).
     lessonCurriculumRefs: {

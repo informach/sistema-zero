@@ -13,12 +13,16 @@ import {
 } from '../auth'
 import { AudienceQuery } from '../dtos'
 import type { LearnerSubjectFactory } from '../learner-subject'
-import { learningExecutionRequest } from '../learning-execution-request'
+import {
+  nativeLearningExecutionRequest,
+  type SchoolLearningRequestFactory,
+} from '../learning-execution-request'
 
 export function studioPythonAnalysisRoutes(deps: {
   service?: AuthorizePythonAnalysisService
   lesson: Pick<LearningExecutionService, 'lessonRuntime'>
   learnerSubject: LearnerSubjectFactory
+  schoolLearningRequest?: SchoolLearningRequestFactory
   internalToken?: string
 }) {
   return new Elysia({ name: 'studio-python-analysis' })
@@ -32,7 +36,11 @@ export function studioPythonAnalysisRoutes(deps: {
         if (body.context.kind === 'lesson') {
           const { context, ...candidate } = body
           return deps.lesson.lessonRuntime(
-            learningExecutionRequest(headers, deps.learnerSubject),
+            nativeLearningExecutionRequest(
+              headers,
+              deps.learnerSubject,
+              deps.schoolLearningRequest,
+            ),
             context.lessonId,
             context.blockId,
             query.audience ?? 'kids',

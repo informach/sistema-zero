@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { nativeLearningExecutionRequest } from '../../src/interfaces/http/learning-execution-request'
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture as fixture } from '../support/school-execution-request-fixture'
 
@@ -43,4 +44,27 @@ test('cabeçalho de conta ou sessão regular na entrada escolar é recusado ante
       }),
     ).toThrow()
   expect(f.calls()).toBe(0)
+})
+
+test('o dispatcher nativo escolhe a fonte escolar antes de qualquer leitor de conta', async () => {
+  const f = fixture()
+  const account = () => {
+    throw new Error('Account resolver must not run for a badge')
+  }
+  const request = nativeLearningExecutionRequest(f.options.headers, account, (headers) =>
+    createSchoolLearningExecutionRequest({ ...f.options, headers }),
+  )
+  expect(request.actor.accountId).toBeNull()
+  const scope = await request.storage.resolve()
+  expect(scope.kind).toBe('learner_profile')
+  expect(() => nativeLearningExecutionRequest(f.options.headers, account)).toThrow(
+    LearningIdentityUnavailableError,
+  )
+  expect(() =>
+    nativeLearningExecutionRequest(
+      { ...f.options.headers, 'x-auth-account-id': randomUUID() },
+      account,
+      (headers) => createSchoolLearningExecutionRequest({ ...f.options, headers }),
+    ),
+  ).toThrow()
 })

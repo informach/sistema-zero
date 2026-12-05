@@ -467,6 +467,7 @@ export function createServer(deps: HttpDeps) {
       service: deps.pythonAnalysis,
       lesson: deps.members.execution,
       learnerSubject: deps.members.learnerSubject,
+      schoolLearningRequest: deps.members.schoolLearningRequest,
       internalToken: deps.env.INTERNAL_API_TOKEN,
     }),
   )

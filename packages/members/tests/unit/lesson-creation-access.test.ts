@@ -428,3 +428,20 @@ test('arquivo escolar exige a aula, preserva a trava e recusa expiração', asyn
   school.advance(2000)
   expect(() => context.assertCurrent()).toThrow()
 })
+
+test('a autoridade escolar recusa catálogo adulto, curso particular e aula ao vivo', async () => {
+  for (const patch of [
+    { audience: 'adult' as const },
+    { origin: 'app_specific' as const },
+    { modality: 'live' as const },
+    { learner: 'parents' as const },
+  ]) {
+    const school = schoolExecutionRequestFixture(),
+      f = fixture(school)
+    Object.assign(f.course, patch)
+    await expect(
+      f.service.authorize(f.request('reserve', 'lesson-studio', f.ids[0])),
+    ).rejects.toBeInstanceOf(Error)
+    expect(f.calls().writes).toBe(0)
+  }
+})

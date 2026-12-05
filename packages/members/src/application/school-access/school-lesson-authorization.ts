@@ -1,6 +1,6 @@
 import { SchoolLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { isCourseAccessible } from '../../domain/course/course'
-import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { CourseNotFoundError, LessonNotFoundError } from '../../domain/course/course.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -25,6 +25,28 @@ export class SchoolLessonAuthorization {
     action: 'read' | 'continue' | 'execute' = 'read',
     expectedCourseSlug?: string,
   ): Promise<AuthorizedLearningLesson> {
+    const lesson = await this.deps.courses.findLessonWithContent(lessonId)
+    if (!lesson?.isPublished) throw new LessonNotFoundError()
+    const scope = await this.course(request, lesson.courseId, action)
+    if (expectedCourseSlug !== undefined && expectedCourseSlug !== scope.course.slug)
+      throw new LessonNotFoundError()
+    scope.assertCurrent()
+    return {
+      context: scope.context,
+      course: scope.course,
+      lesson,
+      commerceAccessSource: null,
+      privileged: false,
+      assertCurrent: scope.assertCurrent,
+    }
+  }
+
+  /** Reads the actual catalogue again under the same short Auth/seat window; no arbitrary lesson grants course authority. */
+  async course(
+    request: SchoolLearningExecutionRequest,
+    courseId: string,
+    action: 'read' | 'continue' | 'execute' = 'read',
+  ) {
     const current = await request.source.resolve(),
       scope = SchoolLearningStorageContextSchema.parse(current.storage),
       window = captureLearningStorageWindow(scope, this.deps.clock),
@@ -40,20 +62,17 @@ export class SchoolLessonAuthorization {
       actor.school.institutionId !== source.request.institutionId
     )
       throw new LearningIdentityUnavailableError()
-    const lesson = await this.deps.courses.findLessonWithContent(lessonId)
-    window.assertCurrent()
-    if (!lesson?.isPublished) throw new LessonNotFoundError()
-    const course = await this.deps.courses.findCourseById(lesson.courseId)
+    const course = await this.deps.courses.findCourseById(courseId)
     window.assertCurrent()
     if (
       !course ||
       !isCourseAccessible(course.status) ||
       course.origin !== 'shared_journey' ||
+      course.audience !== 'kids' ||
       course.learner !== 'child' ||
-      course.modality !== 'recorded' ||
-      (expectedCourseSlug !== undefined && expectedCourseSlug !== course.slug)
+      course.modality !== 'recorded'
     )
-      throw new LessonNotFoundError()
+      throw new CourseNotFoundError()
     const seat = await this.deps.seats.covers({
       profileId: actor.userId,
       institutionId: actor.school.institutionId,
@@ -77,6 +96,19 @@ export class SchoolLessonAuthorization {
     }
     assertCurrent()
     current.restrictUntil(new Date(end).toISOString())
-    return { context, lesson, course, commerceAccessSource: null, privileged: false, assertCurrent }
+    return {
+      mode: 'study' as const,
+      context,
+      course,
+      access: {
+        accessType: 'institution_contract',
+        expiresAt: seat.validUntil?.toISOString() ?? null,
+      },
+      period: null,
+      liveLessonIds: null,
+      commerceAccessSource: null,
+      privileged: false,
+      assertCurrent,
+    }
   }
 }
