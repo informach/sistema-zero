@@ -587,6 +587,7 @@ describe('aula por seções', () => {
     'other-sections',
     'new-server',
     'other-viewer',
+    'teacher',
   ] as const)
     test(`navegação usa o progresso confirmado imediatamente: ${variant}`, () => {
       const initial = progression()
