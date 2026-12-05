@@ -1,3 +1,4 @@
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   BookOpen,
   CalendarCheck,
@@ -15,6 +16,7 @@ import {
   MessageSquareText,
   Package,
   Route,
+  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -134,6 +136,14 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/admin/familias',
         icon: Users,
         alsoMatch: ['/admin/membros', '/admin/usuarios', '/admin/bolsas'],
+      },
+      {
+        // Sistema Zero Escola (lote G): a equipe cria a escola, o contrato, as bibliotecas, as
+        // cobranças e a implantação, e convida a gestão. A equipe lê; Admin muda (a borda confere).
+        label: 'Escolas',
+        href: '/admin/escolas',
+        icon: School,
+        roles: TEAM_ROLES,
       },
     ],
   },

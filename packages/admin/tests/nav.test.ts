@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { Library } from 'lucide-react'
+import { Library, School } from 'lucide-react'
 import {
   activeHref,
   CURSOS_TABS,
@@ -49,7 +49,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
       ['Hoje', 'Caixa', 'Revisão da semana', 'Indicadores'],
-      ['Famílias'],
+      ['Famílias', 'Escolas'],
       [
         'Publicação',
         'Cursos e trilhas',
@@ -86,6 +86,8 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/usuarios', '/admin/familias'],
       ['/admin/usuarios/remocao/u-1', '/admin/familias'],
       ['/admin/bolsas', '/admin/familias'],
+      ['/admin/escolas', '/admin/escolas'],
+      ['/admin/escolas/e-1', '/admin/escolas'],
       ['/admin/membros/cursos', '/admin/membros/cursos'],
       ['/admin/membros/cursos/c-1/aulas/a-1', '/admin/membros/cursos'],
       ['/admin/membros/analises', '/admin/membros/cursos'],
@@ -121,6 +123,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
   test('sectionForPath: cada tela cai na parte do item dono', () => {
     expect(sectionForPath('/admin/professor/recados')).toBe('dia')
     expect(sectionForPath('/admin/membros/u-123')).toBe('pessoas')
+    expect(sectionForPath('/admin/escolas/e-1')).toBe('pessoas')
     expect(sectionForPath('/admin/membros/cursos/c-1')).toBe('conteudo')
     expect(sectionForPath('/admin/comunidade/moderacao')).toBe('conteudo')
     expect(sectionForPath('/admin/notas-fiscais')).toBe('negocio')
@@ -299,6 +302,20 @@ describe('nav — conteúdo', () => {
     const hrefs = NAV_GROUPS.flatMap((group) => group.items.map((i) => i.href))
     expect(hrefs.some((href) => href.startsWith('/admin/instituicoes'))).toBe(false)
     expect(sectionForPath('/admin/instituicoes')).toBeNull()
+  })
+
+  test('Escolas (Sistema Zero Escola, lote G) mora em Pessoas: a equipe vê, o professor não', () => {
+    expect(item('Escolas').icon).toBe(School)
+    expect(item('Escolas').roles).toEqual(['superadmin', 'admin', 'staff'])
+    for (const role of ['superadmin', 'admin', 'staff']) {
+      const labels = visibleGroups(role).flatMap((group) => group.items.map((i) => i.label))
+      expect([role, labels.includes('Escolas')]).toEqual([role, true])
+      expect([role, canAccessSection(role, '/admin/escolas/e-1')]).toEqual([role, true])
+    }
+    const professor = visibleGroups('professor').flatMap((g) => g.items.map((i) => i.label))
+    expect(professor).not.toContain('Escolas')
+    expect(canAccessSection('professor', '/admin/escolas')).toBe(false)
+    expect(canAccessSection('customer', '/admin/escolas')).toBe(false)
   })
 })
 

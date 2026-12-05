@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Escolas (Sistema Zero Escola, lote G, 05/12/2026)
+
+`/admin/escolas` (Pessoas, ícone `School`, `roles: TEAM_ROLES` do core): a equipe lê, Admin muda
+(a borda confere com `TEAM_ADMIN_ROLES`). Lista com o resumo de cada escola (o BFF lê a lista
+`kind=escola` e o bloco `/school` de cada escola da página, 20 por página, quatro de cada vez; o
+bloco que falha vira `summary: null`, "Não carregou"). Página da escola em
+`app/admin/escolas/[id]/` com as abas Contrato, Bibliotecas, Cobranças, Implantação, Gestão e
+Encerramento (`?aba=`). O preço do mês sai de `schoolMonthlyPrice` (`@sistemazero/core/school-pricing`)
+com as faixas do contrato; o valor da cobrança é sempre do serviço. A nota fiscal sobe pelo
+`FileUploader` (presign privado) e o serviço guarda a chave sem `r2priv:` (`invoiceKeyFromReference`).
+O convite é sempre da gestão (o BFF força `role: 'gestao'`). BFF `src/server/schools.ts` + 18 rotas
+em `src/app/api/admin/schools/**` (corpos remontados por campo, id torto = 404 sem gateway). Réguas
+puras em `src/lib/schools.ts`. Testes: `tests/schools-bff.test.ts`, `tests/schools-ui.test.tsx` e
+`tests/nav.test.ts`. Detalhes e limites: `docs/implantacao/escola/README.md`, seção G.
+
 ## Referências da BNCC no editor de aula (05/12/2026, Sistema Zero Escola E6)
 
 `components/editor/lesson-curriculum-refs.tsx`, no painel Dados do editor de aula: o código e o texto
@@ -72,11 +87,10 @@ sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-202
 
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
-A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
-é etapa futura, com projeto próprio. O grupo "Instituições" do menu, as telas
-`/admin/instituicoes`, o BFF `api/admin/institutions` e os testes deles saíram. O serviço
-`packages/institutions`, os contratos do core e as rotas do gateway continuam parados, só na
-staging, como base do Escola. Não recrie telas de instituição aqui.
+A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições. O grupo
+"Instituições" do menu, as telas `/admin/instituicoes`, o BFF `api/admin/institutions` e os testes
+deles saíram. Não recrie a clínica, a parceira, o código nem a cortesia: a parte das escolas voltou
+como "Escolas" (lote G, seção acima), só para escola.
 
 ## Hold do histórico de denúncias (03/12/2026)
 
