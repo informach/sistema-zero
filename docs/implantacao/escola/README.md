@@ -1806,3 +1806,72 @@ entra neste lote.
     Contrato ficam certas. Reenviar não muda as contagens;
   - trocar de aba escreve `?aba=` no endereço e guarda os outros parâmetros;
   - para quem só lê, os botões e os formulários das abas ficam apagados, com a faixa "Só leitura".
+
+### A1. App Escola: esqueleto (commit local)
+
+O app da gestão e dos professores nasce vazio de telas, mas inteiro por fora: pacote, marca,
+entrada, menu por função e registros. As telas chegam na A2 (gestão) e na A3 (professor).
+
+- **Pacote.** `packages/escola` (`@sistemazero/escola`), Next.js 16, porta 3018. É o BFF do
+  member-shell, no molde do Família: `createShell({ cookieBase: 'sz_escola', audience: 'adult',
+  app: 'escola' })`, cookies `sz_escola_*`, proxy `createMemberProxy` e Dockerfile com o build do
+  próprio pacote e o `boot-check` do member-shell. Guia do pacote: `packages/escola/CLAUDE.md`.
+- **Entrada.** O login (senha ou código no e-mail) pede ao Auth a sessão do Escola, como a J4b
+  preparou. Sem vínculo de equipe ativo com uma escola, o Auth recusa com
+  `SCHOOL_STAFF_REQUIRED`, e a tela diz para pedir o convite à gestão.
+- **Portão do app.** O member-shell passou a expor o app da sessão (`SessionUser.app`, pela régua
+  `resolveSessionApp` do core). O app só abre com sessão do Escola e vínculo de equipe com escola
+  na claim `inst`. Sessão de suporte, de perfil ou do Kids não entra. Quem tem sessão e não pode
+  entrar vê o motivo e o Sair.
+- **Menu por função.** Vale o vínculo de maior alcance (gestão, coordenação, professor).
+  - Gestão: Visão da unidade, Turmas, Alunos e famílias, Atividades, Jornada, Formação e o grupo
+    UNIDADE (Equipe, Tablets e crachás, Contrato e vagas, Relatórios).
+  - Coordenação: o mesmo, menos Equipe e Contrato e vagas, como na tabela do canvas.
+  - Professor: Turmas, Atividades, Jornada e Formação.
+  - Ajuda no pé, para todos. A primeira tela é a unidade (gestão e coordenação) ou as turmas
+    (professor). Área de outra função volta para a primeira tela.
+  - Cada área tem uma página com o título real e uma frase do que vem.
+  - O cartão da unidade lê `GET /institutions/space/:id/school` (E2) e some se o serviço não
+    responder.
+- **Marca.** `data-sz-system="escola"` com a paleta azul fixa, a folha
+  `packages/ui/src/styles/system-escola.css` (só papéis, sem cor própria) e o teste dela. A marca e
+  os favicons saem de `bun scripts/marca/gerar-icones.ts escola`. O gerador ganhou o filtro por
+  área.
+- **Registros.**
+  - Scripts da raiz (`dev:escola`, `build:escola`, `start:escola`, `typecheck:escola`,
+    `test:escola`) e `scripts/dev.ts`.
+  - `.railway/staging-services/escola.json`, `.railway/variables.ts` (`escola`, só staging) e
+    `.railway/staging-sources.ts` (origem literal, a do Institutions).
+  - `scripts/ci/railway-config.mjs` aceita atualizar build e deploy do `escola`, nunca criar.
+  - `ci.yml`: `ESCOLA_SERVICE_ID` vem de `vars.RAILWAY_ESCOLA_SERVICE_ID`. Vazia, o app fica fora
+    da onda. Com ela, o app entra no mapa, nos caminhos (o pacote e as bibliotecas que o
+    member-shell compila) e na guarda do autodeploy nativo.
+  - README (portas), `CLAUDE.md` da raiz e `docs/ambientes-e-fluxo.md` ("App Escola").
+- **Falta no Railway (staging, feito por quem coordena o deploy).**
+  - Criar o serviço `escola` a partir do repositório, na branch `staging`, sem diretório raiz.
+  - Criar as variáveis com os valores do `community` do staging: `GATEWAY_URL`, `JWT_AUDIENCE`,
+    `JWT_ISSUER`, `JWT_JWKS_URL`, `MEMBER_SHELL_HMAC_SECRET`, `NODE_ENV`. `PORT` fica 3018.
+  - Desligar o autodeploy nativo do serviço e gerar o domínio público.
+  - Conferir com `railway config plan` no staging que o plano só muda build e deploy do `escola`.
+- **Falta na coordenação.** A variável de repositório `RAILWAY_ESCOLA_SERVICE_ID` com o id do
+  serviço, criada antes do push que declara o app.
+- **Provas locais** (um arquivo por vez):
+  - escola: `tests/escola-menu.test.ts` (7), `tests/escola-session.test.ts` (6) e
+    `tests/escola-sidebar.test.tsx` (4);
+  - ui: `tests/system-escola.test.ts` (4) e `tests/system-brand.test.ts` (5);
+  - member-shell: `tests/session-app-claim.test.ts` (3);
+  - CI: `scripts/ci/railway-config.test.ts` (39), `staging-native-autodeploy-guard.test.ts` (16),
+    `staging-deploy-backlog.test.ts` (1) e `staging-deploy-workflow.test.ts` (22);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - o `next build`, o `typecheck` e as suítes inteiras não rodaram aqui. Ficam com o CI e com o
+    build do Railway;
+  - o `createShell` monta todas as rotas do member-shell, então o build e o `tsc` do Escola passam
+    pelo mesmo grafo do Família (Estúdio, Pinta, Molda);
+  - quem trabalha em mais de uma escola entra na do vínculo de maior alcance. A troca de escola fica
+    para depois;
+  - o e-mail do código de entrar sai com o contexto adulto do member-shell, sem marca do Escola;
+  - o convite da gestão ainda leva ao endereço do Família (`COMMUNITY_URL` do serviço das escolas).
+    O aceite pelo Escola (G1) é da A2;
+  - o push e o deploy ficam com quem coordena: o serviço precisa existir antes do push, porque o
+    gate do staging recusa criar serviço.

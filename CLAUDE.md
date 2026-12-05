@@ -88,6 +88,7 @@ bun run --cwd packages/pinta check:region-phaser
 - **Arquipélago:** o jogo 3D é um pacote compilado à parte (`arquipelago`), carregado pela página
   da plataforma; a única dependência que a plataforma pode importar dele é
   `arquipelago-contracts`.
+- **App Escola** (`packages/escola`, porta 3018, só no staging): BFF Next.js do member-shell para a equipe da escola (login `app=escola`, menu por função); ver o `CLAUDE.md` do pacote.
 
 ## Ambientes e entrega
 
