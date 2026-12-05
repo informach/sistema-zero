@@ -452,7 +452,8 @@ function LessonSectionsContent({
   // A resposta já foi persistida pelo servidor. Uma nova leitura de props volta a ser
   // autoritativa; o recibo não atravessa perfil/aula (key do contêiner) nem revisão.
   const state =
-    confirmedProgress?.source === lesson.sectionProgress &&
+    confirmedProgress !== null &&
+    confirmedProgress.source === lesson.sectionProgress &&
     confirmedProgress.value.revision === lesson.sectionProgress?.revision
       ? confirmedProgress.value
       : lesson.sectionProgress
