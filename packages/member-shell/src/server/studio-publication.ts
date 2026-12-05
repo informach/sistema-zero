@@ -372,7 +372,10 @@ export async function publishStudioPythonRevision(options: {
     studioPublicationOwner(
       decision.actor.userId,
       decision.actor.accountId,
-      'school' in decision.actor ? decision.actor.school : undefined,
+      // C2b: a vista do tablet (só a sessão) nunca publica; sem o perfil, a conferência recusa.
+      'school' in decision.actor && decision.actor.school.purpose === 'school_learning_scope_v1'
+        ? decision.actor.school
+        : undefined,
     ) !== options.owner ||
     decision.operation !== 'execute' ||
     decision.projectId !== project.id ||

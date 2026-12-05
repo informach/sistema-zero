@@ -119,10 +119,16 @@ export interface LessonPlayerContextValue {
   onLearnerActivity?: () => void
   /**
    * C2 (tablet da escola): a entrega que esta sessão não alcança. O bloco mostra o texto no lugar do
-   * botão de enviar (o desenho do Pinta e a entrega pela galeria ainda só valem na conta). Ausente =
-   * as entregas de sempre.
+   * botão de enviar. C2b: o desenho do Pinta abriu ao crachá; a entrega pela galeria ainda só vale
+   * na conta. Ausente = as entregas de sempre.
    */
   deliveryUnavailable?: { pinta?: string; gallery?: string }
+  /**
+   * C2b (tablet da escola): a publicação além da entrega da aula (mural, galeria pública, links de
+   * jogar) não abre a esta sessão. O bloco do Estúdio não monta o "Compartilhar" e mostra o texto
+   * onde ele estaria. Ausente = a publicação de sempre.
+   */
+  publicationUnavailable?: string
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */

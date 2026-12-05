@@ -1,4 +1,5 @@
 import { CREATION_LIMITS, canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import type { CloudPart, FetchLike } from './creations-cloud'
@@ -224,6 +225,9 @@ function canalEscola(
     return {
       revision: item.revision,
       ...(item.formatVersion !== undefined ? { formatVersion: item.formatVersion } : {}),
+      // C2b: o desenho da aula do crachá só é confirmado selado (o BFF sela antes de o Members
+      // confirmar, no C1); é a mesma forma que a entrega do desenho confere antes de enviar.
+      ...(ferramenta === 'pinta' ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
       syncedAt: Date.parse(item.syncedAt),
       fingerprint: item.contentFingerprint ?? null,
       serverNow,

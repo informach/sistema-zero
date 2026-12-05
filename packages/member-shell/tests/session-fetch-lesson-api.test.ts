@@ -78,3 +78,31 @@ describe('C2: o player do tablet fala com o BFF do crachá', () => {
     ])
   })
 })
+
+describe('C2b: a análise Python do editor no tablet', () => {
+  test('com a meta do tablet, /api/studio/python-language vai ao BFF do crachá; sem ela, nada muda', async () => {
+    metas.set('sz-lesson-api', '/api/escola/membros')
+    await sessionFetch('/api/studio/python-language', { method: 'POST' })
+    await sessionFetch('/api/studio/python-language/0123456789abcdef0123456789abcdef/start', {
+      method: 'POST',
+    })
+    await sessionFetch('/api/studio/python-language/0123456789abcdef0123456789abcdef', {
+      method: 'DELETE',
+    })
+    await sessionFetch('/api/studio/python-languagex', { method: 'POST' })
+    await sessionFetch('/api/studio/free-runtime', { method: 'POST' })
+    metas.delete('sz-lesson-api')
+    await sessionFetch('/api/studio/python-language', { method: 'POST' })
+    expect(
+      sent.map(({ url, method }) => [new URL(url, 'http://kids.test').pathname, method]),
+    ).toEqual([
+      ['/api/escola/python-language', 'POST'],
+      ['/api/escola/python-language/0123456789abcdef0123456789abcdef/start', 'POST'],
+      ['/api/escola/python-language/0123456789abcdef0123456789abcdef', 'DELETE'],
+      ['/api/studio/python-languagex', 'POST'],
+      ['/api/studio/free-runtime', 'POST'],
+      ['/api/studio/python-language', 'POST'],
+    ])
+    expect(sent.every((call) => call.session === SESSION)).toBe(true)
+  })
+})

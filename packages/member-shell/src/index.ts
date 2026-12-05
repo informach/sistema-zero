@@ -30,7 +30,10 @@ import { createStudioAiReconcileRoutes } from './routes/studio-ai-reconcile'
 import { createStudioBuilderRoutes } from './routes/studio-builder'
 import { createStudioBuilderExecutorRoutes } from './routes/studio-builder-executor'
 import { createStudioOpenRouterRoutes } from './routes/studio-openrouter'
-import { createStudioPythonLanguageRoutes } from './routes/studio-python-language'
+import {
+  createSchoolPythonLanguageRoutes,
+  createStudioPythonLanguageRoutes,
+} from './routes/studio-python-language'
 import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
@@ -117,7 +120,10 @@ export function createShell(cfg: ShellConfig) {
     // C1: os rascunhos da aula da sessão do crachá (transporte privado até o Members).
     ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
     // C2: o player comum da aula no tablet, pelos caminhos nativos que a borda abre ao crachá.
-    ...createSchoolLearningRoutes({ tablet: schoolTablet }),
+    // C2b: com o transporte privado da entrega do desenho do Pinta (HMAC).
+    ...createSchoolLearningRoutes({ tablet: schoolTablet, gateway }),
+    // C2b: a análise da linguagem Python da aula no tablet (só o contexto da aula).
+    ...createSchoolPythonLanguageRoutes({ tablet: schoolTablet }),
     ...createShellRoutes({
       session,
       gateway,

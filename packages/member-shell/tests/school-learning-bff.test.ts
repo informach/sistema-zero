@@ -221,10 +221,12 @@ describe('C2: o player comum do tablet pelo BFF do crachá', () => {
       [`lessons/${AULA}/blocks/${BLOCO}/showcase-payload`, 'GET'],
       [`lessons/${AULA}/section-help`, 'POST'],
       [`lessons/${AULA}/sections/${PARTE}/action-check`, 'POST'],
-      [`lessons/${AULA}/sections/${PARTE}/project-check/warm`, 'POST'],
-      [`lessons/${AULA}/blocks/${BLOCO}/studio-runtime`, 'POST'],
-      [`lessons/${AULA}/blocks/${BLOCO}/pinta-document-delivery`, 'POST'],
-      [`lessons/${AULA}/blocks/${BLOCO}/gallery-delivery`, 'POST'],
+      // C2b: o Python, a entrega do Pinta e a galeria fechada têm prova própria
+      // (`school-learning-c2b-bff`); aqui só as formas que continuam fora.
+      [`lessons/${AULA}/sections/${PARTE}/project-check/warm`, 'GET'],
+      [`lessons/${AULA}/blocks/${BLOCO}/studio-runtime`, 'GET'],
+      [`lessons/${AULA}/blocks/${BLOCO}/pinta-document-prepare`, 'POST'],
+      [`lessons/${AULA}/blocks/${BLOCO}/gallery-prepare`, 'POST'],
       [`lessons/${AULA}/blocks/${BLOCO}/pinta-submission`, 'POST'],
       [`lessons/${AULA}/blocks/${BLOCO}/pinta-model`, 'POST'],
       [`courses/${SLUG}`, 'GET'],

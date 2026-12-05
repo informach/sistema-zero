@@ -83,10 +83,9 @@ export function ResultadoView({ data }: { data: ResultadoData }) {
       ) : null}
       {data.lesson && !data.lesson.tabletCompletion ? (
         <Tip tone="wait">
-          No tablet da escola esta aula não é concluída: ela pede o que o tablet ainda não faz (o
-          envio do desenho do Pinta, a entrega pela galeria, o certificado, um material para baixar
-          ou uma ação na plataforma). Quem concluir em casa, no perfil da família, aparece aqui como
-          concluiu.
+          No tablet da escola esta aula não é concluída: ela pede o que o tablet ainda não faz (a
+          entrega pela galeria, o certificado, um material para baixar ou uma ação na plataforma).
+          Quem concluir em casa, no perfil da família, aparece aqui como concluiu.
         </Tip>
       ) : null}
       {draft ? null : results ? (

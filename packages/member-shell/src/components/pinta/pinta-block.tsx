@@ -575,7 +575,8 @@ export function PintaBlockView({
           {expanded ? 'Reduzir' : 'Expandir'}
         </Button>
         {content.purpose !== 'experiment' &&
-          // C2: no tablet da escola o envio do desenho ainda não abre (o texto vai no rodapé).
+          // C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
+          // escola envia desde o C2b, pelo BFF do crachá).
           !player?.deliveryUnavailable?.pinta &&
           (!player?.submissionAllowedBlockIds ||
             player.submissionAllowedBlockIds.includes(blockId)) && (

@@ -1,8 +1,15 @@
 import 'server-only'
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
+import {
+  StudioLessonRuntimeDecisionSchema,
+  StudioLessonRuntimeRequestSchema,
+} from '@sistemazero/core/studio/runtime-authorization'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
+import { createSchoolPintaDelivery } from '../server/school-pinta-delivery'
 import type { SchoolTabletModule } from '../server/school-tablet'
+import type { SchoolTabletClaims } from '../server/session'
 import { type LearningBodyEndpoint, learningSchemas } from './learning'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
@@ -22,10 +29,15 @@ interface Route {
   pattern: RegExp
   /** O método na borda (as escritas de progresso e navegação são PUT no Members). */
   upstream: Upstream
-  body?: LearningBodyEndpoint | 'studio-context' | 'none'
+  body?: LearningBodyEndpoint | 'studio-context' | 'studio-runtime' | 'none'
   timeoutMs?: number
-  /** As leituras do Pinta: um documento entregue precisaria de assinatura por perfil; recusa. */
-  pintaRead?: boolean
+  /**
+   * As leituras do Pinta. C2b: a cópia entregue pelo crachá volta como o desenho que ela guarda
+   * (`own`, `chain`, `art`), conferida e lida aqui; o modelo da professora nunca traz entrega.
+   */
+  pintaRead?: 'own' | 'chain' | 'art' | 'model'
+  /** C2b: a decisão do ambiente Python, conferida contra o crachá e entregue sem o perfil. */
+  runtime?: true
 }
 
 /**
@@ -103,15 +115,60 @@ const ROUTES: readonly Route[] = [
   },
   {
     method: 'GET',
-    pattern: new RegExp(
-      `^lessons/${UUID}/blocks/${UUID}/(pinta-submission|pinta-carryover|pinta-model|art-slots)$`,
-    ),
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/pinta-submission$`),
     upstream: 'GET',
-    pintaRead: true,
+    pintaRead: 'own',
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/pinta-carryover$`),
+    upstream: 'GET',
+    pintaRead: 'chain',
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/art-slots$`),
+    upstream: 'GET',
+    pintaRead: 'art',
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/pinta-model$`),
+    upstream: 'GET',
+    pintaRead: 'model',
+  },
+  // C2b: o Python do bloco do Estúdio. A decisão do ambiente (presa ao perfil e à sessão no
+  // Members) e o aquecimento dos objetivos.
+  {
+    method: 'POST',
+    pattern: new RegExp(`^lessons/${UUID}/blocks/${UUID}/studio-runtime$`),
+    upstream: 'POST',
+    body: 'studio-runtime',
+    runtime: true,
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^lessons/${UUID}/sections/${UUID}/project-check/warm$`),
+    upstream: 'POST',
+    body: 'project-check-warm',
   },
 ]
+/** C2b: a entrega do desenho do Pinta (transporte privado) e a galeria (fechada ao crachá). */
+const PINTA_DELIVERY = new RegExp(`^lessons/(${UUID})/blocks/(${UUID})/pinta-document-delivery$`)
+const GALLERY_DELIVERY = new RegExp(`^lessons/${UUID}/blocks/${UUID}/gallery-delivery$`)
+const RUNTIME_PATH = new RegExp(`^lessons/(${UUID})/blocks/(${UUID})/studio-runtime$`)
 const SMALL = 64_000
 const LARGE = 2 * 1024 * 1024
+/**
+ * Os códigos de 403 que a página do tablet lê: a fonte do crachá negada, a vaga e (C2b) o que segue
+ * fechado ao crachá. Outro 403 é defeito de configuração da borda (502).
+ */
+const SCHOOL_403: ReadonlySet<string> = new Set([
+  'ACCESS_DENIED',
+  'SCHOOL_SEAT_REQUIRED',
+  'SCHOOL_PUBLICATION_CLOSED',
+  'SCHOOL_GALLERY_DELIVERY_CLOSED',
+])
 const SHA256 = /^[a-f0-9]{64}$/
 const DETAIL_HASHES_MAX = 64
 
@@ -164,6 +221,7 @@ function respond(response: GatewayResponse<unknown>, route: Route) {
   }
   if (response.status >= 200 && response.status < 300) {
     if (response.body == null) return error(502, 'UPSTREAM_ERROR')
+    // A cópia entregue já foi trocada pelo desenho (`handle`); sobrou referência, recusa.
     if (route.pintaRead && hasPintaDelivery(response.body)) return error(502, 'UPSTREAM_ERROR')
     return NextResponse.json(response.body, { status: response.status, headers })
   }
@@ -175,8 +233,7 @@ function respond(response: GatewayResponse<unknown>, route: Route) {
   } | null
   const raw = envelope?.error?.code,
     code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
-  if (response.status === 403 && code !== 'ACCESS_DENIED' && code !== 'SCHOOL_SEAT_REQUIRED')
-    return error(502, 'UPSTREAM_ERROR')
+  if (response.status === 403 && !SCHOOL_403.has(code)) return error(502, 'UPSTREAM_ERROR')
   const message = envelope?.error?.message,
     details = playerDetails(envelope?.error?.details)
   return NextResponse.json(
@@ -196,6 +253,47 @@ function respond(response: GatewayResponse<unknown>, route: Route) {
 }
 
 /**
+ * C2b: a decisão do ambiente Python que o Members deu ao crachá vai à página sem o perfil nem a
+ * escola. Aqui ela é conferida inteira contra a sessão de agora (o perfil, a escola e a sessão do
+ * ator, a aula, o bloco e o projeto guardado pela sessão, como o editor do tablet o guarda) e só
+ * então troca o ator pela vista do tablet (`school_tablet_session_v1`, só a sessão da página).
+ * Qualquer diferença é 502: a página nunca recebe uma decisão que não é a dela.
+ */
+function schoolRuntimeDecision(
+  raw: unknown,
+  session: SchoolTabletClaims,
+  lessonId: string,
+  blockId: string,
+): unknown | null {
+  const parsed = StudioLessonRuntimeDecisionSchema.safeParse(raw)
+  if (!parsed.success) return null
+  const decision = parsed.data,
+    actor = decision.actor
+  if (
+    actor.accountId !== null ||
+    !('school' in actor) ||
+    actor.school.purpose !== 'school_learning_scope_v1' ||
+    actor.userId !== session.profileId ||
+    actor.school.profileId !== session.profileId ||
+    actor.school.institutionId !== session.institutionId ||
+    actor.school.sessionId !== session.sessionId ||
+    decision.context.lessonId !== lessonId ||
+    decision.context.blockId !== blockId ||
+    decision.projectId !== lessonStudioProjectId(blockId, session.sessionId)
+  )
+    return null
+  const view = StudioLessonRuntimeDecisionSchema.safeParse({
+    ...decision,
+    actor: {
+      userId: session.sessionId,
+      accountId: null,
+      school: { purpose: 'school_tablet_session_v1', sessionId: session.sessionId },
+    },
+  })
+  return view.success ? view.data : null
+}
+
+/**
  * C2 (Sistema Zero Escola): o BFF do player comum da aula no tablet (`/api/escola/membros/*`). O
  * player chama os mesmos caminhos da família com outro prefixo (`apiBase`), e este módulo leva cada
  * um à borda com o Bearer da sessão do crachá. Nada da sessão do Kids é lido ou escrito aqui.
@@ -208,9 +306,15 @@ function respond(response: GatewayResponse<unknown>, route: Route) {
  */
 export function createSchoolLearningRoutes({
   tablet,
+  gateway,
+  delivery: injected,
 }: {
   tablet: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
+  /** C2b: o transporte privado da entrega do Pinta (HMAC do member-shell). */
+  gateway?: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
+  delivery?: ReturnType<typeof createSchoolPintaDelivery>
 }) {
+  const delivery = injected ?? (gateway ? createSchoolPintaDelivery({ gateway }) : null)
   async function handle(req: Request, ctx: { params: Promise<{ path?: string[] }> }) {
     const session = await tablet.readSession()
     if (!session) return error(401, 'SCHOOL_SESSION_REQUIRED')
@@ -223,6 +327,19 @@ export function createSchoolLearningRoutes({
     if (!segments.length || segments.some((segment) => !segment || segment.includes('/')))
       return error(404, 'NOT_FOUND')
     const path = segments.join('/')
+    // C2b: a galeria escolhe trabalhos da ferramenta livre, que o crachá não tem. Fica fechada, com
+    // a recusa explícita (o tablet mostra o texto no lugar do envio).
+    if (req.method === 'POST' && GALLERY_DELIVERY.test(path))
+      return error(
+        403,
+        'SCHOOL_GALLERY_DELIVERY_CLOSED',
+        'Esta entrega usa a galeria de casa e não abre no tablet da escola.',
+      )
+    const pinta = req.method === 'POST' ? PINTA_DELIVERY.exec(path) : null
+    if (pinta?.[1] && pinta[2]) {
+      if (!delivery) return error(503, 'PINTA_DELIVERY_FAILED')
+      return delivery.deliver(req, session, pinta[1].toLowerCase(), pinta[2].toLowerCase())
+    }
     const route = ROUTES.find((item) => item.method === req.method && item.pattern.test(path))
     if (!route) return error(404, 'NOT_FOUND')
     const opts: CallOpts = { method: route.upstream, signal: req.signal }
@@ -231,7 +348,11 @@ export function createSchoolLearningRoutes({
       const raw = await req.text().catch(() => null)
       if (raw === null) return error(400, 'VALIDATION_ERROR')
       const limit =
-        route.body === 'project-check' || route.body.endsWith('-submission') ? LARGE : SMALL
+        route.body === 'project-check' ||
+        route.body === 'studio-runtime' ||
+        route.body.endsWith('-submission')
+          ? LARGE
+          : SMALL
       if (new TextEncoder().encode(raw).length > limit) return error(413, 'PAYLOAD_TOO_LARGE')
       let input: unknown
       try {
@@ -242,11 +363,51 @@ export function createSchoolLearningRoutes({
       const parsed =
         route.body === 'studio-context'
           ? StudioContextBody.safeParse(input)
-          : learningSchemas[route.body].safeParse(input)
+          : route.body === 'studio-runtime'
+            ? StudioLessonRuntimeRequestSchema.safeParse(input)
+            : learningSchemas[route.body].safeParse(input)
       if (!parsed.success) return error(400, 'VALIDATION_ERROR')
       opts.body = parsed.data
     }
-    return respond(await tablet.gatewayFetch(`/members/${path}`, opts), route)
+    const response = await tablet.gatewayFetch(`/members/${path}`, opts)
+    if (response.status >= 200 && response.status < 300 && response.body != null) {
+      if (route.runtime) {
+        const ids = RUNTIME_PATH.exec(path)
+        const view =
+          ids?.[1] && ids[2]
+            ? schoolRuntimeDecision(
+                response.body,
+                session,
+                ids[1].toLowerCase(),
+                ids[2].toLowerCase(),
+              )
+            : null
+        if (!view) return error(502, 'UPSTREAM_ERROR')
+        return respond({ ...response, body: view }, route)
+      }
+      if (
+        route.pintaRead &&
+        route.pintaRead !== 'model' &&
+        hasPintaDelivery(response.body) &&
+        delivery
+      ) {
+        const blockId = segments[3]?.toLowerCase() ?? ''
+        try {
+          const signal = AbortSignal.any([req.signal, AbortSignal.timeout(50_000)])
+          const body = await delivery.inline(
+            route.pintaRead,
+            response.body,
+            session,
+            blockId,
+            signal,
+          )
+          return respond({ ...response, body }, route)
+        } catch {
+          return error(502, 'UPSTREAM_ERROR')
+        }
+      }
+    }
+    return respond(response, route)
   }
   return { schoolLearning: { GET: handle, POST: handle } }
 }

@@ -65,6 +65,7 @@ const lesson: LessonDetailView = {
 
 type Call = { url: string; method: string; body: unknown; session: string | null }
 const calls: Call[] = []
+let current: LessonDetailView = lesson
 let complete: () => Response = () =>
   Response.json({ completedLessons: 1, totalLessons: 3, percent: 33, lastCompletedAt: null })
 const originalFetch = globalThis.fetch
@@ -81,7 +82,7 @@ beforeEach(() => {
         session: new Headers(init?.headers).get('x-sz-session'),
       })
       if (url.pathname === `/api/escola/membros/courses/${course.slug}/lessons/${AULA}`)
-        return Response.json(lesson)
+        return Response.json(current)
       if (url.pathname === `/api/escola/membros/lessons/${AULA}/complete`) return complete()
       if (url.pathname.endsWith('/ajuda')) return Response.json({ id: 'm1' }, { status: 201 })
       return Response.json({ error: { code: 'NOT_IN_FIXTURE' } }, { status: 404 })
@@ -93,7 +94,8 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-function mount() {
+function mount(view: LessonDetailView = lesson) {
+  current = view
   const router = {
     back() {},
     forward() {},
@@ -111,7 +113,7 @@ function mount() {
         >
           <SchoolLessonPlayer
             course={course}
-            lesson={lesson}
+            lesson={view}
             activityId={ATIVIDADE}
             sessionId={SESSAO}
           />
@@ -175,4 +177,30 @@ test('"Chamar a professora" manda o recado da atividade, com a prova da sessão'
   const help = calls.find((call) => call.url === `/api/escola/atividades/${ATIVIDADE}/ajuda`)
   expect(help?.method).toBe('POST')
   expect(help?.session).toBe(SESSAO)
+})
+
+test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do envio', async () => {
+  mount({
+    ...lesson,
+    blocks: [
+      {
+        id: 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
+        kind: 'pinta',
+        sortOrder: 1,
+        blockRevision: 'g'.repeat(32),
+        content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
+      },
+    ],
+  } as unknown as LessonDetailView)
+  await waitFor(() =>
+    expect(
+      screen.queryAllByText(
+        'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+      ).length > 0,
+    ).toBe(true),
+  )
+  // Nenhum seletor da galeria de casa, e o texto antigo do Pinta (o envio fechado) sumiu.
+  expect(screen.queryAllByRole('button', { name: /Escolher no/ }).length).toBe(0)
+  expect(screen.queryAllByText(/O envio do desenho ainda não abre/).length).toBe(0)
+  expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
 })

@@ -17,6 +17,12 @@ export const SCHOOL_LESSON_API_BASE = '/api/escola/membros'
 const LESSON_API_BASES: ReadonlySet<string> = new Set([SCHOOL_LESSON_API_BASE])
 const LESSON_API_PATH = /^\/api\/members\/(lessons|courses)\//
 /**
+ * C2b: a análise da linguagem Python do editor (`/api/studio/python-language*`). No tablet ela vai
+ * ao BFF do crachá (`/api/escola/python-language*`), que só atende o contexto da aula.
+ */
+const PYTHON_LANGUAGE_PATH = /^\/api\/studio\/python-language(\/|$)/
+const SCHOOL_PYTHON_LANGUAGE_BASE = '/api/escola/python-language'
+/**
  * C2 (Sistema Zero Escola): o documento do tablet declara onde moram as rotas da aula
  * (`<meta name="sz-lesson-api">`). O player comum chama os caminhos de sempre
  * (`/api/members/lessons/...` e `/api/members/courses/...`), e só eles vão para o BFF da sessão do
@@ -30,7 +36,14 @@ export function pageLessonApiBase(): string | null {
 }
 function lessonApiTarget(url: URL): URL | null {
   const base = pageLessonApiBase()
-  if (!base || !LESSON_API_PATH.test(url.pathname)) return null
+  if (!base) return null
+  if (base === SCHOOL_LESSON_API_BASE && PYTHON_LANGUAGE_PATH.test(url.pathname)) {
+    const target = new URL(url.href)
+    target.pathname =
+      SCHOOL_PYTHON_LANGUAGE_BASE + url.pathname.slice('/api/studio/python-language'.length)
+    return target
+  }
+  if (!LESSON_API_PATH.test(url.pathname)) return null
   const target = new URL(url.href)
   target.pathname = base + url.pathname.slice('/api/members'.length)
   return target

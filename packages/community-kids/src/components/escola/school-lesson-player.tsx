@@ -31,11 +31,15 @@ import { registerSchoolFlush, trackSchoolWork } from '@/lib/school-tablet-work'
 import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
-/** O que o tablet ainda não envia: o texto aparece no lugar do botão de enviar. */
+/**
+ * O que o tablet ainda não envia: o texto aparece no lugar do botão de enviar. C2b: o desenho do
+ * Pinta feito na aula já vai para a professora; a galeria de casa continua fora do tablet.
+ */
 const DELIVERY_UNAVAILABLE = {
-  pinta: 'O envio do desenho ainda não abre no tablet. O seu desenho fica guardado.',
   gallery: 'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
 }
+/** C2b: no tablet nada vai para o mural (o envio para a professora continua). */
+const PUBLICATION_UNAVAILABLE = 'No tablet da escola o jogo não vai para o mural.'
 
 type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
 
@@ -46,7 +50,8 @@ type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
  * fala com `/api/escola/membros/*` e com os rascunhos do C1, nunca com a sessão do Kids. O Members
  * decide pela vaga da escola e pela regra real da aula; o que falta continua recusado, com o recado
  * de sempre. Fora do tablet: certificado, mural, ajuda da aula ("Chamar a professora" é o recado da
- * atividade), Zappy e as entregas que ainda só valem na conta.
+ * atividade), Zappy e a entrega pela galeria. C2b: o Python do Estúdio e o envio do desenho do Pinta
+ * abriram; publicar (mural, galeria pública, links de jogar) segue fechado, com o texto no bloco.
  */
 export function SchoolLessonPlayer(props: {
   course: CourseDetailView
@@ -175,6 +180,7 @@ function ResumedSchoolLessonPlayer({
       lessonDrafts,
       onLearnerActivity: markActivity,
       deliveryUnavailable: DELIVERY_UNAVAILABLE,
+      publicationUnavailable: PUBLICATION_UNAVAILABLE,
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       renderInstruction: (text, pose = 'speaking', speech) => (
         <DialogueBlockView
@@ -257,7 +263,7 @@ function ResumedSchoolLessonPlayer({
           completionAction={completionAction}
           completionMessage={completionMessage}
           onSectionChange={aoTrocarSecao}
-          renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
+          renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} enableStudioShare={false} />}
         />
       </div>
     </LessonPlayerProvider>

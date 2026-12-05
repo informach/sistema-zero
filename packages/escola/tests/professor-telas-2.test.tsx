@@ -310,6 +310,9 @@ describe('A3: P7 Resultado da atividade', () => {
     expect(has('Jornada · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
     expect(has('fizeram antes, em casa')).toBe(true)
     expect(has(/No tablet da escola esta aula não é concluída/)).toBe(true)
+    // C2b: o envio do desenho do Pinta abriu no tablet; a galeria segue fora.
+    expect(has(/a entrega pela galeria, o certificado/)).toBe(true)
+    expect(has(/desenho do Pinta/)).toBe(false)
     expect(screen.getByRole('link', { name: 'Para você olhar · 1' }).getAttribute('href')).toBe(
       `/atividades/${data.ATIVIDADE_5B}?filtro=olhar`,
     )
