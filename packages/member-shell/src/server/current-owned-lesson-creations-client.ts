@@ -118,10 +118,11 @@ export function createCurrentOwnedLessonCreationsClient(
   options: { signal?: AbortSignal; clock?: () => number; monotonic?: () => number } = {},
 ) {
   const snapshot = structuredClone(user),
-    actor = learningDeliveryActor(snapshot)
-  if (actor?.kind !== 'adult_account')
+    resolvedActor = learningDeliveryActor(snapshot)
+  if (resolvedActor?.kind !== 'adult_account')
     throw new CurrentOwnedLessonClientError(403, 'OWN_REGULAR_SESSION_REQUIRED')
-  const clock = options.clock ?? Date.now,
+  const actor = resolvedActor,
+    clock = options.clock ?? Date.now,
     monotonic = options.monotonic ?? (() => performance.now()),
     requestSignal = options.signal
   let last = clock(),

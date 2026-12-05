@@ -443,11 +443,12 @@ test('mismatched echo, hash or storage owner fails before returning a file capab
 
 test('document SID/viewer must match before any private RPC; missing private client never falls back', async () => {
   const f = fixture()
-  for (const headers of [
+  const cases: Record<string, string>[] = [
     { 'x-sz-session': randomUUID() },
     { 'x-sz-viewer': randomUUID() },
     { 'x-sz-session': '' },
-  ]) {
+  ]
+  for (const headers of cases) {
     const response = await f.routes.creationsDownloadUrl.GET(
       f.request('GET', undefined, headers),
       f.context,

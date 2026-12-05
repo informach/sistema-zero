@@ -190,36 +190,105 @@ export type CurrentOwnedLessonResult<O extends CurrentOwnedLessonOperation> = z.
   (typeof CurrentOwnedLessonResultSchemas)[O]
 >
 
-export function currentOwnedLessonReplySchema<O extends CurrentOwnedLessonOperation>(operation: O) {
-  return z
-    .strictObject({
-      operation: z.literal(operation),
-      request: CurrentOwnedLessonRequestSchemas[operation],
-      receipt: LearningOwnReadReceiptSchema,
-      generationCreatedAt: z.iso.datetime({ precision: 6 }),
-      result: CurrentOwnedLessonResultSchemas[operation],
-      resultHash: sha,
-    })
-    .superRefine((value, ctx) => {
-      const actor = value.request.actor,
-        authority = value.receipt.authority
-      if (
-        authority.sessionKind !== 'regular' ||
-        authority.subject.kind !== 'adult_account' ||
-        authority.subject.accountId !== actor.accountId ||
-        authority.actor.userId !== actor.accountId ||
-        authority.actor.sessionId !== actor.sessionId ||
-        authority.jwtExpiresAt !== actor.sessionExpiresAt
-      )
-        ctx.addIssue({
-          code: 'custom',
-          message: 'A resposta não corresponde à sessão adulta original.',
-        })
+export type CurrentOwnedLessonReply<O extends CurrentOwnedLessonOperation> = {
+  operation: O
+  request: CurrentOwnedLessonRequest<O>
+  receipt: z.infer<typeof LearningOwnReadReceiptSchema>
+  generationCreatedAt: string
+  result: CurrentOwnedLessonResult<O>
+  resultHash: string
+}
+const replyEnvelope = z.strictObject({
+  receipt: LearningOwnReadReceiptSchema,
+  generationCreatedAt: z.iso.datetime({ precision: 6 }),
+  resultHash: sha,
+})
+function correlateReplyActor(
+  value: {
+    request: { actor: CurrentOwnedLessonActor }
+    receipt: z.infer<typeof LearningOwnReadReceiptSchema>
+  },
+  ctx: z.RefinementCtx,
+) {
+  const actor = value.request.actor,
+    authority = value.receipt.authority
+  if (
+    authority.sessionKind !== 'regular' ||
+    authority.subject.kind !== 'adult_account' ||
+    authority.subject.accountId !== actor.accountId ||
+    authority.actor.userId !== actor.accountId ||
+    authority.actor.sessionId !== actor.sessionId ||
+    authority.jwtExpiresAt !== actor.sessionExpiresAt
+  )
+    ctx.addIssue({
+      code: 'custom',
+      message: 'A resposta não corresponde à sessão adulta original.',
     })
 }
-export type CurrentOwnedLessonReply<O extends CurrentOwnedLessonOperation> = z.infer<
-  ReturnType<typeof currentOwnedLessonReplySchema<O>>
->
+// Concrete schemas preserve each operation/result relationship across Zod versions.
+// The mapped port is checked per key, without asserting a generic parser's output.
+const replySchemas: { [O in CurrentOwnedLessonOperation]: z.ZodType<CurrentOwnedLessonReply<O>> } =
+  {
+    list: replyEnvelope
+      .extend({
+        operation: z.literal('list'),
+        request: CurrentOwnedLessonRequestSchemas.list,
+        result: CurrentOwnedLessonResultSchemas.list,
+      })
+      .superRefine(correlateReplyActor),
+    download: replyEnvelope
+      .extend({
+        operation: z.literal('download'),
+        request: CurrentOwnedLessonRequestSchemas.download,
+        result: CurrentOwnedLessonResultSchemas.download,
+      })
+      .superRefine(correlateReplyActor),
+    reserve: replyEnvelope
+      .extend({
+        operation: z.literal('reserve'),
+        request: CurrentOwnedLessonRequestSchemas.reserve,
+        result: CurrentOwnedLessonResultSchemas.reserve,
+      })
+      .superRefine(correlateReplyActor),
+    'confirm-prepare': replyEnvelope
+      .extend({
+        operation: z.literal('confirm-prepare'),
+        request: CurrentOwnedLessonRequestSchemas['confirm-prepare'],
+        result: CurrentOwnedLessonResultSchemas['confirm-prepare'],
+      })
+      .superRefine(correlateReplyActor),
+    confirm: replyEnvelope
+      .extend({
+        operation: z.literal('confirm'),
+        request: CurrentOwnedLessonRequestSchemas.confirm,
+        result: CurrentOwnedLessonResultSchemas.confirm,
+      })
+      .superRefine(correlateReplyActor),
+    remove: replyEnvelope
+      .extend({
+        operation: z.literal('remove'),
+        request: CurrentOwnedLessonRequestSchemas.remove,
+        result: CurrentOwnedLessonResultSchemas.remove,
+      })
+      .superRefine(correlateReplyActor),
+    'pinta-seal-prepare': replyEnvelope
+      .extend({
+        operation: z.literal('pinta-seal-prepare'),
+        request: CurrentOwnedLessonRequestSchemas['pinta-seal-prepare'],
+        result: CurrentOwnedLessonResultSchemas['pinta-seal-prepare'],
+      })
+      .superRefine(correlateReplyActor),
+    'pinta-seal-confirm': replyEnvelope
+      .extend({
+        operation: z.literal('pinta-seal-confirm'),
+        request: CurrentOwnedLessonRequestSchemas['pinta-seal-confirm'],
+        result: CurrentOwnedLessonResultSchemas['pinta-seal-confirm'],
+      })
+      .superRefine(correlateReplyActor),
+  }
+export function currentOwnedLessonReplySchema<O extends CurrentOwnedLessonOperation>(operation: O) {
+  return replySchemas[operation]
+}
 /** Hash on the server; this leaf deliberately contains no server crypto import. */
 export function canonicalCurrentOwnedLessonResult(value: unknown): string {
   return canonicalJson(value)

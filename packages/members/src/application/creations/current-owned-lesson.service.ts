@@ -216,7 +216,12 @@ export class CurrentOwnedLessonService {
     const c = CurrentOwnedLessonRequestSchemas['pinta-seal-prepare'].parse(raw)
     return this.run('pinta-seal-prepare', c, (store, authority) =>
       this.pinta(store, authority).prepare(
-        { userId: c.actor.accountId, accountId: c.actor.accountId, privileged: false },
+        {
+          userId: c.actor.accountId,
+          accountId: c.actor.accountId,
+          subjectKind: 'adult_account',
+          privileged: false,
+        },
         c.input.itemId,
         c.input.revision,
         new AbortController().signal,
@@ -227,7 +232,12 @@ export class CurrentOwnedLessonService {
     const c = CurrentOwnedLessonRequestSchemas['pinta-seal-confirm'].parse(raw)
     return this.run('pinta-seal-confirm', c, (store, authority) =>
       this.pinta(store, authority).commit(
-        { userId: c.actor.accountId, accountId: c.actor.accountId, privileged: false },
+        {
+          userId: c.actor.accountId,
+          accountId: c.actor.accountId,
+          subjectKind: 'adult_account',
+          privileged: false,
+        },
         c.input.itemId,
         c.input.proof,
         new AbortController().signal,
