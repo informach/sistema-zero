@@ -12,8 +12,6 @@ type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Demonstrações do responsável ("Experimentar como adulto"). Ver `ActivityDemoStore`. */
 export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
-  constructor(private readonly db: Database) {}
-
   async open(tx: Tx, demo: ActivityDemoRecord, beforeSql: () => Promise<void>) {
     await beforeSql()
     await tx.insert(activityGuardianDemos).values(demo).onConflictDoNothing()
@@ -33,8 +31,9 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
     return row
   }
 
-  async find(id: string) {
-    const [row] = await this.db
+  async find(tx: Tx, id: string, beforeSql: () => Promise<void>) {
+    await beforeSql()
+    const [row] = await tx
       .select()
       .from(activityGuardianDemos)
       .where(eq(activityGuardianDemos.id, id))
@@ -42,8 +41,13 @@ export class DrizzleActivityDemoRepository implements ActivityDemoStore<Tx> {
     return row ?? null
   }
 
-  async latest(demoId: string): Promise<ActivityDemoRevisionRecord[]> {
-    return this.db
+  async latest(
+    tx: Tx,
+    demoId: string,
+    beforeSql: () => Promise<void>,
+  ): Promise<ActivityDemoRevisionRecord[]> {
+    await beforeSql()
+    return tx
       .selectDistinctOn([activityGuardianDemoRevisions.stepId])
       .from(activityGuardianDemoRevisions)
       .where(eq(activityGuardianDemoRevisions.demoId, demoId))
