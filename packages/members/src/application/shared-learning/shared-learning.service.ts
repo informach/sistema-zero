@@ -1,10 +1,4 @@
-import type {
-  GuardianCoverageRequest,
-  GuardianCoverageResponse,
-} from '@sistemazero/core/access-rights'
-import { GuardianCoverageResponseSchema } from '@sistemazero/core/access-rights'
 import {
-  ActivityCatalogueLibraryPageSchema,
   AttemptVersionCommandSchema,
   CreateSharedSessionCommandSchema,
   type GuardianCataloguePage,
@@ -27,7 +21,6 @@ import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
 } from '../../domain/activity-library/errors'
-import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
 import type {
@@ -39,7 +32,11 @@ import type {
   ActivityAttemptService,
   ActivityLearnerInput,
 } from '../activity-attempts/activity-attempt.service'
-import { qualifyCataloguePage } from '../activity-attempts/catalogue-page'
+import {
+  type GuardianCoverageSource,
+  guardianCataloguePage,
+  guardianLibraryCovered,
+} from '../activity-attempts/guardian-catalogue'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 
 type Repository = Pick<
@@ -78,7 +75,7 @@ export class SharedLearningService {
       catalogue: ActivityCatalogueReader
       attempts: Attempts
       guardian: GuardianAuthorizationAuthority | undefined
-      coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
+      coverage: GuardianCoverageSource
       clock: () => Date
       logger: Logger
     },
@@ -105,38 +102,13 @@ export class SharedLearningService {
   }
 
   /** Cobertura da licença para os dois (P1-03). Recusa ou queda nunca vira "coberto". */
-  private async coveredForBoth(
+  private coveredForBoth(
     actor: ParentProfileActor,
     profileIds: readonly string[],
     libraryId: string,
     current?: CurrentActivityGuardian,
   ) {
-    const parsed = GuardianCoverageResponseSchema.safeParse(
-      await this.deps.coverage.coverage({
-        actor,
-        profileIds: [...profileIds],
-        resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-        action: 'start',
-      }),
-    )
-    if (!parsed.success) throw new ParentAuthorityUnavailableError()
-    const response = parsed.data
-    current?.assertCurrent()
-    if (
-      response.profiles.length !== profileIds.length ||
-      new Set(response.profiles.map((item) => item.profileId)).size !== profileIds.length ||
-      response.profiles.some((item) => !profileIds.includes(item.profileId))
-    )
-      throw new ParentAuthorityUnavailableError()
-    for (const profile of response.profiles)
-      if (profile.state === 'covered' && profile.validUntil !== null)
-        current?.shorten(profile.validUntil)
-    if (response.profiles.some((profile) => profile.state === 'unavailable'))
-      throw new ParentAuthorityUnavailableError()
-    return (
-      response.profiles.length === profileIds.length &&
-      response.profiles.every((profile) => profile.state === 'covered')
-    )
+    return guardianLibraryCovered(this.deps.coverage, actor, profileIds, libraryId, current)
   }
 
   /** Current guardian + both coverages for each bounded metadata page. */
@@ -152,30 +124,7 @@ export class SharedLearningService {
     if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
     const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
     await this.organize(current.actor, profileIds, current)
-    const { libraryId, ...query } = parsed.data
-    if (libraryId) {
-      if (!(await this.coveredForBoth(current.actor, profileIds, libraryId, current)))
-        throw new ActivityAccessDeniedError()
-      const library = await this.deps.catalogue.library(current, libraryId)
-      if (!library) throw attemptErrors.notFound()
-      const page = await this.deps.catalogue.activities(current, libraryId, query)
-      current.assertCurrent()
-      return { kind: 'activities', libraryId, page }
-    }
-    const page = await this.deps.catalogue.libraries(current, query)
-    const allowed = await qualifyCataloguePage(page.items, async (library) =>
-      (await this.coveredForBoth(current.actor, profileIds, library.libraryId, current))
-        ? library
-        : null,
-    )
-    current.assertCurrent()
-    return {
-      kind: 'libraries',
-      page: ActivityCatalogueLibraryPageSchema.parse({
-        ...page,
-        items: allowed.filter((item) => item !== null),
-      }),
-    }
+    return guardianCataloguePage(this.deps, current, profileIds, parsed.data)
   }
 
   async create(

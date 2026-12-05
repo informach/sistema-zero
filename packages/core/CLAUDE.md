@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-guidance`: guia de mediação e sugestões (proposta Família, Etapa 3, 05/12/2026)
+
+Subpath novo `@sistemazero/core/activity-guidance`: `SuggestActivityCommandSchema`
+(`{operationId, revisionId, variantId?}`, a variante `null` por padrão: a criança escolhe),
+`WithdrawActivitySuggestionCommandSchema`, `GuardianActivitySuggestion[List]Schema` (com `mine` e
+o andamento), `LearnerActivitySuggestion[List]Schema` (o "Para fazer", sem quem sugeriu),
+`ActivityMediationGuideSchema` e `toActivityMediationGuide` (projeção pura do conteúdo publicado:
+só variantes `home`, sem solução, projeto base nem regra). `ACTIVITY_ATTEMPT_ERROR_STATUS` ganhou
+`ACTIVITY_SUGGESTION_NOT_FOUND` (404). `activity-library/materials.ts` passou a ser a fonte dos
+rótulos `ACTIVITY_TOOL_LABELS`, `ACTIVITY_DEVICE_LABELS` e `ACTIVITY_FORMAT_LABELS` (Admin e
+Família).
+
+
 ## Mensalidade em revisão: a fila da equipe (proposta Família, 04/12/2026)
 
 `commerce/family-order.ts`, Payments (admin) ↔ equipe, todos estritos:

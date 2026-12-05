@@ -13,6 +13,12 @@ import {
   LearnerLibraryPageSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityMediationGuideSchema,
+  GuardianActivitySuggestionListSchema,
+  GuardianActivitySuggestionSchema,
+  LearnerActivitySuggestionListSchema,
+} from '@sistemazero/core/activity-guidance'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
@@ -216,6 +222,24 @@ export function createActivityPlayerRoutes(deps: {
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
           'activity.home_failed',
+        )
+      },
+    },
+    /** "Para fazer": o que os responsáveis sugeriram e a licença atual ainda cobre. */
+    suggestions: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/activity-suggestions/mine',
+              'GET',
+              LearnerActivitySuggestionListSchema,
+            ),
+          'activity.suggestions_failed',
         )
       },
     },
@@ -546,11 +570,11 @@ export function createActivityPlayerRoutes(deps: {
   }
 }
 
-/** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
-export function createGuardianPairRoutes(deps: {
-  session: ActivitySession
-  gateway: ActivityGateway
-}) {
+/**
+ * Acesso do responsável no BFF: a própria sessão do responsável (nunca a de um perfil; suporte só
+ * lê) e a resposta do Members remontada pelo contrato. Comum à dupla e às bibliotecas.
+ */
+function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGateway }) {
   async function parent(write: boolean) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
@@ -581,6 +605,15 @@ export function createGuardianPairRoutes(deps: {
     const parsed = schema.safeParse(result.body)
     return parsed.success ? reply(parsed.data) : UNAVAILABLE()
   }
+  return { parent, forward }
+}
+
+/** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
+export function createGuardianPairRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+}) {
+  const { parent, forward } = guardianAccess(deps)
   return {
     options: {
       async GET(request: Request) {
@@ -666,6 +699,129 @@ export function createGuardianPairRoutes(deps: {
               { body },
             ),
           'pair.withdraw_failed',
+        )
+      },
+    },
+  }
+}
+
+/**
+ * Bibliotecas de atividades no Família (Etapa 3): o catálogo de um filho, o guia de mediação e as
+ * sugestões. O perfil vai na rota e o Members confere no Auth a permissão atual do responsável.
+ */
+export function createGuardianLibraryRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+}) {
+  const { parent, forward } = guardianAccess(deps)
+  const child = (profileId: string) => `/members/parents/children/${profileId}`
+  const notFound = () => failure('NOT_FOUND', 'Não encontramos esta página.', 404)
+  return {
+    catalogue: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const query = parentPageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-libraries`,
+              'GET',
+              GuardianCataloguePageSchema,
+              { query },
+            ),
+          'libraries.catalogue_failed',
+        )
+      },
+    },
+    guide: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; libraryId: string; activityId: string }>,
+      ) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId, libraryId, activityId } = await params
+        if (![profileId, libraryId, activityId].every(uuid)) return notFound()
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-libraries/${libraryId}/activities/${activityId}/guide`,
+              'GET',
+              ActivityMediationGuideSchema,
+            ),
+          'libraries.guide_failed',
+        )
+      },
+    },
+    suggestions: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions`,
+              'GET',
+              GuardianActivitySuggestionListSchema,
+            ),
+          'libraries.suggestions_failed',
+        )
+      },
+      async POST(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions`,
+              'POST',
+              GuardianActivitySuggestionSchema,
+              { body },
+            ),
+          'libraries.suggest_failed',
+        )
+      },
+    },
+    withdraw: {
+      async POST(
+        request: Request,
+        { params }: Params<{ profileId: string; suggestionId: string }>,
+      ) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const { profileId, suggestionId } = await params
+        if (!uuid(profileId) || !uuid(suggestionId)) return notFound()
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions/${suggestionId}/withdraw`,
+              'POST',
+              GuardianActivitySuggestionSchema,
+              { body },
+            ),
+          'libraries.withdraw_failed',
         )
       },
     },

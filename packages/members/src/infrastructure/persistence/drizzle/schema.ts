@@ -6641,6 +6641,48 @@ export const activityAttemptOperations = members.table(
 )
 
 /**
+ * Bibliotecas no Família (proposta Família, Etapa 3): a atividade que um responsável SUGERE a um
+ * filho. Não é licença, tentativa nem tarefa obrigatória: a criança vê em "Para fazer" e o
+ * começo passa pela conferência do player. Uma sugestão aberta por criança e atividade (a
+ * segunda, de qualquer responsável, devolve a que já existe). O andamento vem das tentativas,
+ * nunca daqui. `authorizationVersion` é a versão da autorização `organize_activities` do Auth.
+ */
+export const activitySuggestions = members.table(
+  'activity_suggestions',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id'),
+    suggestedByAccountId: uuid('suggested_by_account_id').notNull(),
+    authorizationVersion: integer('authorization_version').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    state: text('state').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+    withdrawnByAccountId: uuid('withdrawn_by_account_id'),
+  },
+  (t) => [
+    unique('activity_suggestions_operation_uq').on(t.suggestedByAccountId, t.operationId),
+    check(
+      'activity_suggestions_state_check',
+      sql`${t.state} in ('open', 'withdrawn') and (${t.state} = 'withdrawn') = (${t.withdrawnAt} is not null) and (${t.withdrawnAt} is null) = (${t.withdrawnByAccountId} is null)`,
+    ),
+    check(
+      'activity_suggestions_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.authorizationVersion} >= 1`,
+    ),
+    uniqueIndex('activity_suggestions_open_uq')
+      .on(t.profileId, t.activityId)
+      .where(sql`${t.state} = 'open'`),
+    index('activity_suggestions_profile_idx').on(t.profileId, t.state, t.createdAt),
+  ],
+)
+
+/**
  * P1-11: execução canônica de um curso por perfil e origem. Na F1 só há estudo próprio, que é o
  * adaptador do contexto antigo (o progresso segue nas tabelas atuais). O manifesto fixa a
  * revisão de estrutura de cada aula no início; o id de publicação é derivado dele, porque o

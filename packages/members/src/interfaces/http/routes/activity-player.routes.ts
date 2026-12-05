@@ -29,7 +29,10 @@ const Uuid = t.String({ format: 'uuid' })
 const Body = t.Unknown()
 const Sha = t.String({ pattern: '^[0-9a-f]{64}$' })
 
-function learnerInput(headers: Headers, subject: LearnerSubjectFactory): ActivityLearnerInput {
+export function learnerInput(
+  headers: Headers,
+  subject: LearnerSubjectFactory,
+): ActivityLearnerInput {
   return {
     subject: subject(headers),
     actor: {

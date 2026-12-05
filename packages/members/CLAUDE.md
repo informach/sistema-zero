@@ -1,5 +1,35 @@
 # CLAUDE.md — @sistemazero/members
 
+## Bibliotecas no Família: catálogo, guia e sugestões (proposta Família, Etapa 3, 05/12/2026)
+
+`ActivityGuidanceService` (`application/activity-guidance/`), composto no
+`activity-player.composition.ts`; rotas em `interfaces/http/routes/activity-guidance.routes.ts`.
+- **Responsável** (`resolveParentActor`, os dois portadores): `GET
+  /members/parents/children/:profileId/activity-libraries` (`?libraryId=` = as atividades; a página
+  da dupla com um perfil só, `guardian-catalogue.ts` extraído do `SharedLearningService`), `GET
+  …/activity-libraries/:libraryId/activities/:activityId/guide` (`toActivityMediationGuide` do Core:
+  só variantes `home`, nunca solução, projeto base nem regra), `GET|POST …/activity-suggestions` e
+  `POST …/activity-suggestions/:suggestionId/withdraw`. Catálogo, guia e sugestão conferem
+  `organize_activities` no Auth e a cobertura atual da licença (P1-03); a lista confere
+  `read_progress`. Sem biblioteca coberta = recusa; sem versão para casa = recusa.
+- **Sugerir**: só a revisão VIGENTE, não retirada, com versão `home` (e a variante pedida, se
+  houver). Uma aberta por criança e atividade (índice único parcial): sugerir de novo devolve a que
+  existe. Escrita pela operação do responsável da dupla (`inGuardianOperation`, ampliada para o
+  ledger `suggestion.create|withdraw`): mesmo `operationId` repete; outro pedido com ele = 409.
+  Retirar vale para qualquer responsável do filho e repetir não muda nada; sugestão de outro perfil
+  = 404 `ACTIVITY_SUGGESTION_NOT_FOUND`. O andamento (`not_started|in_progress|completed`) é lido
+  das tentativas da criança, nunca gravado; `mine` separa quem sugeriu sem expor o outro adulto.
+- **Criança**: `GET /members/activity-suggestions/mine` ("Para fazer"): só abertas cuja biblioteca
+  a licença atual cobre (`readLicense`, extraído do `ActivityAttemptService`), apontando para a
+  revisão vigente; atividade retirada some; sem quem sugeriu.
+- **Banco**: migration gerada `0254_giant_expediter` (só `activity_suggestions`, CHECKs, índice
+  único parcial `(profile_id, activity_id) where state = 'open'` e índice por perfil). ⚠️ É nova:
+  precisa do `db:migrate` no preDeploy antes das telas.
+- Testes: `tests/db/activity-suggestions.test.ts` (Postgres real,
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`; rodado em 05/12/2026) e o harness
+  `tests/support/activity-player-harness.ts`.
+
+
 ## Criança extra na mensalidade: renova com a base (proposta Família, 04/12/2026)
 
 Sem rota nova: a cada período novo da base mensal que a família paga com a extra na mensalidade,

@@ -356,11 +356,11 @@ export class DrizzleActivityAttemptRepository {
     operation: Readonly<{
       actorId: string
       operationId: string
-      kind: 'shared.create' | 'shared.withdraw'
+      kind: 'shared.create' | 'shared.withdraw' | 'suggestion.create' | 'suggestion.withdraw'
       requestHash: string
     }>,
     now: Date,
-    work: (tx: Tx) => Promise<T>,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
   ) {
     guardian.assertProfiles(target.profileIds)
     if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
@@ -379,13 +379,15 @@ export class DrizzleActivityAttemptRepository {
           this.budgets.set(tx, beforeSql)
           try {
             const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
-            if (operation.kind === 'shared.create') {
+            if (operation.kind === 'shared.create' || operation.kind === 'suggestion.create') {
               if (pinned.revision.withdrawal?.blocksExecution)
                 throw new ActivityRevisionWithdrawnError()
               if (!pinned.revision.current || pinned.revision.withdrawal)
                 throw new ActivityAccessDeniedError()
             }
-            const result = await this.operationInTransaction(tx, operation, now, work)
+            const result = await this.operationInTransaction(tx, operation, now, (inner) =>
+              work(inner, beforeSql),
+            )
             await beforeSql()
             return result
           } finally {

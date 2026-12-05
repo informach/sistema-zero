@@ -49,6 +49,7 @@ test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora
     ['GET', `/members/journey-executions/${ID}`, 'members-journey-execution'],
     ['GET', '/members/shared-learning-sessions/mine', 'members-shared-learning-mine'],
     ['POST', `/members/shared-learning-sessions/${ID}/join`, 'members-shared-learning-join'],
+    ['GET', '/members/activity-suggestions/mine', 'members-activity-suggestions-mine'],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect(route?.id).toBe(id)
@@ -80,4 +81,47 @@ test('dupla: o responsável monta e retira com auditoria; a criança não alcan�
     expect(kidsMayAccess(parent(), bare, method, ID)).toBe(true)
     expect(kidsMayAccess(student(), bare, method, ID)).toBe(false)
   }
+})
+
+test('bibliotecas no Família: catálogo, guia e sugestões do responsável; a criança não alcança', () => {
+  for (const [method, path, id] of [
+    [
+      'GET',
+      `/members/parents/children/${ID}/activity-libraries`,
+      'members-parents-child-activity-libraries',
+    ],
+    [
+      'GET',
+      `/members/parents/children/${ID}/activity-libraries/${OTHER}/activities/${ID}/guide`,
+      'members-parents-child-activity-guide',
+    ],
+    [
+      'GET',
+      `/members/parents/children/${ID}/activity-suggestions`,
+      'members-parents-child-activity-suggestions',
+    ],
+    [
+      'POST',
+      `/members/parents/children/${ID}/activity-suggestions`,
+      'members-parents-child-activity-suggest',
+    ],
+    [
+      'POST',
+      `/members/parents/children/${ID}/activity-suggestions/${OTHER}/withdraw`,
+      'members-parents-child-activity-suggestion-withdraw',
+    ],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(id)
+    expect(route?.service).toBe('members')
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    if (method === 'POST') {
+      expect(route?.audit).toBeDefined()
+      expect(route?.maxBodyBytes).toBeLessThanOrEqual(8 * 1024)
+    }
+    expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
+  }
+  expect(
+    registry.resolve('DELETE', `/members/parents/children/${ID}/activity-suggestions`, 'v1'),
+  ).toBeUndefined()
 })

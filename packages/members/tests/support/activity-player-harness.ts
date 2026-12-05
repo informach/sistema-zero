@@ -31,6 +31,7 @@ import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { createLearnerSubjectFactory } from '../../src/interfaces/http/learner-subject'
 import { accessRightsInternalRoutes } from '../../src/interfaces/http/routes/access-rights-internal.routes'
+import { activityGuidanceRoutes } from '../../src/interfaces/http/routes/activity-guidance.routes'
 import { activityPlayerRoutes } from '../../src/interfaces/http/routes/activity-player.routes'
 import { openAccessRightsDatabase } from '../db/access-rights-database'
 import { activityLibraryFixture } from './activity-library-fixture'
@@ -258,6 +259,7 @@ export async function openActivityPlayerHarness(
       return body
     })
     .use(activityPlayerRoutes(player.httpDeps.activityPlayer))
+    .use(activityGuidanceRoutes(player.httpDeps.activityGuidance))
 
   /** Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. */
   async function grantLibrary(libraryId: string, profileId: string, endsInDays = 30) {

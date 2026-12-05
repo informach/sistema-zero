@@ -13,6 +13,7 @@ import {
   type ActivityRuleSource,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
 import { SharedLearningService } from './application/shared-learning/shared-learning.service'
@@ -22,8 +23,10 @@ import type { LearningRepository } from './domain/ports/learning-repository.port
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
+import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
+import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activity-guidance.routes'
 import type { ActivityPlayerRoutesDeps } from './interfaces/http/routes/activity-player.routes'
 
 /**
@@ -55,7 +58,13 @@ export function createActivityPlayer(input: {
   courseAccess: Pick<CheckAccessService, 'requireById'>
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
-}): { attempts: ActivityAttemptService; httpDeps: { activityPlayer: ActivityPlayerRoutesDeps } } {
+}): {
+  attempts: ActivityAttemptService
+  httpDeps: {
+    activityPlayer: ActivityPlayerRoutesDeps
+    activityGuidance: ActivityGuidanceRoutesDeps
+  }
+} {
   const repository = new DrizzleActivityAttemptRepository(input.db, input.clock)
   // A leitura publicada da P1-10 (sem estado): uma instância própria evita editar a composição dela.
   const library = new DrizzleActivityLibraryRepository(input.db, input.clock)
@@ -90,9 +99,25 @@ export function createActivityPlayer(input: {
     clock: input.clock,
     logger: input.logger,
   })
+  // Bibliotecas no Família (Etapa 3): mesma operação do responsável, catálogo e cobertura da dupla.
+  const guidance = new ActivityGuidanceService({
+    suggestions: new DrizzleActivitySuggestionRepository(input.db),
+    repository,
+    library,
+    catalogue,
+    attempts,
+    guardian: input.guardianAuthority,
+    coverage: input.coverage,
+    clock: input.clock,
+  })
   return {
     attempts,
     httpDeps: {
+      activityGuidance: {
+        guidance,
+        learnerSubject: input.learnerSubject,
+        internalToken: input.env.INTERNAL_API_TOKEN,
+      },
       activityPlayer: {
         attempts,
         reader: input.reader,

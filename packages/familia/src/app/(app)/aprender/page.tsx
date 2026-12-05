@@ -4,6 +4,7 @@ import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnCatalog } from '@/components/familia/learn/learn-catalog'
+import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { editorialShelves, type LearnCourse, type SavedCourseRef } from '@/lib/learn-shelves'
 import type { CourseProgress } from '@/lib/types'
@@ -61,7 +62,9 @@ export default async function CatalogPage() {
             Meus certificados
           </Link>
         }
-      />
+      >
+        <LearnTabs current="cursos" />
+      </PageBand>
       <PageBody>
         {!catalogAvailable ? (
           <section

@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Aprender › Bibliotecas de atividades (proposta Família, Etapa 3, 05/12/2026)
+
+"Em cada biblioteca incluída ou comprada: escolher o filho com direito, consultar o catálogo e
+sugerir uma atividade sem entrar na conta da criança." `/aprender/bibliotecas`
+(`FAMILIA_ROUTES.bibliotecas`), segunda aba de Aprender (`LearnTabs`: "Cursos e trilhas" |
+"Bibliotecas de atividades"; as abas de página agora são o `PageTabs` genérico, que o
+`CriarTabs` também usa).
+- **Página** (`app/(app)/aprender/bibliotecas/page.tsx`, servidor): só `canViewParentArea`; as
+  crianças vêm do diretório da guarda (`readParentLearnerDirectory`, o mesmo mapeamento da página
+  de duplas); `?crianca=` é só navegação (`chosenLibraryChild`: perfil fora da lista = a
+  primeira). Diretório fora = alerta com "Tentar novamente"; sem criança = "Cadastrar uma criança".
+- **Tela** (`components/familia/learn/libraries/`): `LibrariesClient` (escolha da criança por
+  links com `aria-current`, bibliotecas e atividades pelo `useCataloguePage` do member-shell com o
+  `GuardianCataloguePageSchema`, "Guia de mediação" inline e "Sugerir para <nome>", lista
+  "Sugestões para <nome>" com andamento, autoria e "Retirar sugestão"); `GuidePanel`/`GuideContent`
+  (lido só quando aberto: objetivo, versões para casa com formato, ferramenta, minutos e aparelhos,
+  como acompanhar, o que mostra que foi feito, referências); `libraryFetch` (resposta conferida
+  pelo contrato do Core; recusa vira a frase de `libraryErrorMessage`). Sem biblioteca liberada:
+  explica pacote e avulso e leva a `/pacote`.
+- **Sugerir manda `variantId` ausente (= `null`)**: a criança escolhe a versão no Kids. A
+  sugestão não concede licença, não começa tentativa e não é tarefa obrigatória (a tela diz).
+- **Regras puras** em `lib/activity-libraries.ts`; rótulos de ferramenta, aparelho e formato
+  vêm do Core (`ACTIVITY_*_LABELS`).
+- **BFF**: atalhos em `app/api/familia/children/[id]/bibliotecas/**` sobre
+  `guardianLibraries` (`server/activity-player.ts`, `createGuardianLibraryRoutes` do member-shell):
+  `GET …/bibliotecas` (`?libraryId=` para as atividades), `GET
+  …/bibliotecas/<biblioteca>/atividades/<atividade>/guia`, `GET|POST …/bibliotecas/sugestoes` e
+  `POST …/bibliotecas/sugestoes/<sugestão>/retirar`.
+- ⚠️ Pendente: "Experimentar como adulto" (sem concluir pelo filho) e a oferta avulsa de
+  biblioteca na própria aba.
+- Teste: `tests/activity-libraries.test.tsx` (regras, guia e a tela com fetch falso).
+
+
 ## O cadeado que mostra valor: `/pacote` e "Mural do meu curso" (proposta Família, 04/12/2026)
 
 "Cadeado só aparece para recurso realmente não adquirido"; "Para o comprador avulso, o cadeado

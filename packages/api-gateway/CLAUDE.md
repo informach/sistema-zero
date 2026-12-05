@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Bibliotecas do responsável e "Para fazer" (proposta Família, Etapa 3, 05/12/2026)
+
+Em `activity-player-routes.ts`: leituras `members-parents-child-activity-libraries` e
+`-activity-guide` (60/min), `-activity-suggestions`, escritas auditadas
+`members-parents-child-activity-suggest` e `-activity-suggestion-withdraw` (30/min, corpo do
+comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
+`tests/unit/activity-player-routes-config.test.ts`.
+
+
 ## Extra em conferência pela equipe (proposta Família, 04/12/2026)
 
 `family-rider-review-routes.ts` (`familyRiderReviewGatewayRoutes`, logo depois de
