@@ -20,16 +20,18 @@ export function JardimExitFixture() {
         Voltar à aula
       </button>
       {open && (
-        <StudioBlockView
-          blockId="jardim-exit"
-          content={{
-            kind: 'studio',
-            purpose: 'experiment',
-            initialProject: source,
-            level: 'intermediario',
-          }}
-          studioState={null}
-        />
+        <div data-jardim-exit-editor>
+          <StudioBlockView
+            blockId="jardim-exit"
+            content={{
+              kind: 'studio',
+              purpose: 'experiment',
+              initialProject: source,
+              level: 'intermediario',
+            }}
+            studioState={null}
+          />
+        </div>
       )}
     </>
   )

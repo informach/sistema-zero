@@ -55,6 +55,8 @@ function canvas() {
     (w) =>
       w instanceof Blockly.WorkspaceSvg &&
       w.getParentSvg()?.isConnected &&
+      w.getParentSvg()?.closest('[data-jardim-exit-editor]') &&
+      w.getParentSvg()?.getBoundingClientRect().width > 0 &&
       !w.isFlyout &&
       w.getAllBlocks(false).some((b) => b.type === 'sz_frame_start'),
   )
