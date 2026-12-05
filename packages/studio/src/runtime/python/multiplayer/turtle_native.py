@@ -301,6 +301,22 @@ class TurtleNativeReferences:
             raise ValueError(_APPEARANCE) from None
         return model
 
+    def present(self, reference):
+        """Settle the real source frame without calling subclass getters or event handlers.
+
+        Safe to call before the Frame asks to adopt: this is only graphics publication. The
+        reference remains unclaimed until the owner receives the actual native adoption ACK.
+        """
+        obj, data, items, position, _ = self._resolve(reference)
+        screen = self._screen()
+        if screen is None:
+            raise ValueError(_STALE)
+        state = self._screen_storage(screen, type(screen))
+        shown = data.get('_shown')
+        if type(shown) not in (bool, int, float) or shown not in (False, True):
+            raise ValueError(_APPEARANCE)
+        self._present_native(state, id(obj), position, items, bool(shown))
+
     def apply_pose(self, reference, x, y, qz, qw):
         """Apply a validated native 2D pose without animation, drawing, pen or undo effects.
 
@@ -358,6 +374,7 @@ class TurtleNativeEngine:
         self._shape_color = module._native_shape_color
         self._graphics_error = module.TurtleGraphicsError
         provided_backend = sys.modules[module.TurtleScreenBase.__module__]
+        self._present_native = provided_backend._present_native_turtle
         self._color = provided_backend.color
         self._max_source_points = provided_backend.LIMITS['points']
         self._max_source_parts = provided_backend.LIMITS['operations']
