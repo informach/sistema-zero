@@ -9,6 +9,24 @@ on:
 permissions:
   contents: read
 jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - run: node tests/profile-seats-browser.mjs
+        working-directory: packages/familia
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: escola-vagas-browser
+          path: .cache/fase1-familias/vagas-por-perfil
   types:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -36,10 +54,10 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: sistemazero_school_test
+          POSTGRES_DB: sistemazero
         ports: ['55432:5432']
         options: >-
-          --health-cmd "pg_isready -U postgres -d sistemazero_school_test"
+          --health-cmd "pg_isready -U postgres -d sistemazero"
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
@@ -77,9 +95,11 @@ jobs:
       - name: Fonte, vaga e reserva na transação PostgreSQL real
         working-directory: packages/members
         env:
-          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
         run: bun test tests/db/free-tool-reservation-policy.test.ts
+      - name: Criar banco isolado do resgate Auth
+        run: docker exec ${{ job.services.postgres.id }} psql -U postgres -c 'create database sistemazero_school_test'
       - name: Resgate escolar e classificação privada em Auth real
         working-directory: packages/auth
         env:
