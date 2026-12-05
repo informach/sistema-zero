@@ -29,7 +29,11 @@ import {
   liveRecordingGate,
   liveRecordingPolicyIssue,
   liveRecordingPolicyOf,
+  liveRecordingPurgeComplete,
+  liveRecordingPurgeFailure,
+  liveRecordingPurgeStart,
   liveRecordingRetainUntil,
+  liveRecordingRetentionEnded,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
   supervisionStatus,
@@ -133,11 +137,11 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0]?.slice(0, 50) ||
 const watchable = (recording: LiveOccurrence['recording']) =>
   recording.storageKey !== null || recording.vimeo?.status === 'ready'
 /**
- * Past the retention of the cohort's recording policy, the replay is gone for everyone (the
- * file removal is a separate job). A recording without `retainUntil` predates the policy.
+ * Past the retention of the cohort's recording policy, the replay is gone for everyone; the files
+ * are then deleted by the purge cycle of `OwnRecordingProvider` (`recordRecordingPurge`). A
+ * recording without `retainUntil` predates the policy.
  */
-const recordingExpired = (recording: LiveOccurrence['recording'], now: number) =>
-  typeof recording.retainUntil === 'string' && Date.parse(recording.retainUntil) <= now
+const recordingExpired = liveRecordingRetentionEnded
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
   aggregate.occurrences.some(
     (item) =>
@@ -1725,12 +1729,14 @@ export class LiveService {
   /** Internal-only: the coordinator must verify its durable job generation before calling. */
   async setRecordingState(
     occurrenceId: string,
-    update: { state: Exclude<LiveRecordingState, 'ready'>; storageKey?: string | null },
+    update: { state: Exclude<LiveRecordingState, 'ready' | 'purged'>; storageKey?: string | null },
   ) {
     return this.repository.roomTransaction({ occurrenceId }, (aggregate) => {
       const occurrence = aggregate.occurrences.find((item) => item.id === occurrenceId)
       if (!occurrence) throw new LiveNotFoundError()
       const recording = occurrence.recording
+      // Deleted after the retention: a late recorder event never brings the footage back.
+      if (recording.state === 'purged') return { ...recording }
       // The same state again (a recorder event replayed, a re-sync): nothing changes, no new
       // version (the children's replay positions are tied to it).
       if (
@@ -1764,6 +1770,55 @@ export class LiveService {
             .filter((item) => item.sessionId === occurrence.sessionId)
             .map((item) => item.recording.version),
         ) + 1
+      return { ...recording }
+    })
+  }
+
+  /**
+   * Internal-only (the purge coordinator, after the retention): records what was deleted from the
+   * private storage and from Vimeo. Both done = `purged` (nothing left to watch or to delete); a
+   * failure only spaces the next attempt, it never gives up. Idempotent: a recording that is not
+   * past its retention, or already purged, is left as it is.
+   */
+  async recordRecordingPurge(
+    occurrenceId: string,
+    outcome: { storageDeleted: boolean; vimeoDeleted: boolean; error: string | null },
+  ) {
+    return this.repository.roomTransaction({ occurrenceId }, (aggregate) => {
+      const occurrence = aggregate.occurrences.find((item) => item.id === occurrenceId)
+      if (!occurrence) throw new LiveNotFoundError()
+      const recording = occurrence.recording
+      const now = this.clock().getTime()
+      if (!liveRecordingRetentionEnded(recording, now) || recording.state === 'purged')
+        return { ...recording }
+      const purge = { ...liveRecordingPurgeStart(recording) }
+      if (outcome.storageDeleted) {
+        purge.storage = 'done'
+        recording.storageKey = null
+      }
+      if (outcome.vimeoDeleted && purge.vimeo === 'pending') {
+        purge.vimeo = 'done'
+        recording.vimeo = null
+      }
+      if (liveRecordingPurgeComplete(purge)) {
+        recording.state = 'purged'
+        recording.published = false
+        recording.storageKey = null
+        recording.vimeo = null
+        delete recording.chapters
+        recording.purge = {
+          ...purge,
+          nextAttemptAt: null,
+          lastError: null,
+          purgedAt: new Date(now).toISOString(),
+        }
+        return { ...recording }
+      }
+      recording.purge = liveRecordingPurgeFailure(
+        purge,
+        outcome.error ?? 'A remoção ficou incompleta.',
+        now,
+      )
       return { ...recording }
     })
   }

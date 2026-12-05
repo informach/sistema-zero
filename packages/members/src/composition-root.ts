@@ -187,6 +187,7 @@ import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-run
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
+import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
@@ -939,6 +940,7 @@ export async function createApplication(env: Env): Promise<Application> {
     liveRecording = new OwnRecordingProvider(db, liveRepository, liveService, {
       url: env.LIVE_RECORDER_URL!,
       token: env.LIVE_RECORDER_TOKEN!,
+      ...(env.VIMEO_ACCESS_TOKEN ? { vimeo: createVimeoVideoDeleter(env.VIMEO_ACCESS_TOKEN) } : {}),
     })
   }
   const liveWorkspace = new LiveWorkspaceService(

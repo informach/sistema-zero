@@ -1,0 +1,64 @@
+# Andamento da implantação do Sistema Zero Família (a partir de 05/12/2026)
+
+Continua o [repasse de 05/12](repasse-2026-12-05.md). Esta frente registra aqui. O documento de
+coordenação (`docs/implantacao/fase-1/coordenacao-frentes.md`) é escrito pela coordenação.
+
+## Decisões da direção nesta etapa (05/12)
+
+- **Oficinas da escola entram nesta frente.**
+  - A Escola em si é de outra sessão.
+  - Vão sobre a `staging` local, que tem o serviço das escolas: merge ff-only, sem push.
+  - Entram como **módulo do contrato** da escola, com o preço do contrato.
+- **CI vermelho causado por commit de outra frente:** esta frente corrige e avisa aqui.
+- **Ramo de responsável do Kids (#32):** construir no Família o que falta e cortar já.
+- **Hub:** corrigir os defeitos levantados. Busca por tema e "seguir" ficam como ideia futura.
+
+Plano completo: Fase 0 (CI), Fase 1 (Etapa 4, oficinas oficiais), Fase 2 (resto da Etapa 3),
+Fase 3 (Hub) e Fase 4 (oficinas da escola).
+
+## Avisos para a coordenação
+
+- **Colisão de migrations entre a `origin/staging` e a `staging` local (Escola).**
+  - Members 0254–0259 e Hub 0033 existem nas duas, com conteúdos diferentes.
+  - Pela regra da frente da Escola, quem publicou primeiro fica com o número.
+  - Toda migration Members que esta frente publicar a partir da 0260 também colide com as
+    0260–0275 da Escola local. Esta frente evita migration quando o `document` jsonb basta e
+    registra aqui cada número.
+- **Mural de instituição no Hub** (achado 4 do repasse): fica com a frente da Escola, no lote S03
+  "mural com aprovação", que reabre o mural escolar.
+
+## Fase 0: CI da staging (`ad9c8d4e`, depois `4589159f`)
+
+- **`member-shell` typecheck** (`tests/lesson-pro-runtime-course-scope.test.ts:49`, a fixture
+  Pro404 que devolve `body: null`): a outra frente já publicou a correção em `77545c2d`, com a
+  mesma porta. Nada a fazer aqui.
+- **14 testes de `members/tests/integration/python-gallery-delivery.test.ts`**, quebrados pelo
+  `1f0585101c`.
+  - O serviço passou a ler o trabalho no espaço de quem entrega
+    (`lessonFactAudience(actor.subjectKind)`): a conta adulta guarda no espaço adulto mesmo em curso
+    infantil. A regra é a certa.
+  - O dublê `tests/fakes/python-gallery.ts` ainda gravava no espaço infantil. Agora grava pelo
+    repositório adulto, nas mesmas linhas, como o `parent-gallery-lesson.ts`. O serviço não mudou.
+  - Teste do arquivo: 14/14.
+- **e2e Phaser de toque** (`studio-e2e-chromium-1`, `phaser-scenes.flow.ts:299`): a conferir no
+  próximo CI.
+
+## Fase 1, item 1: gravação apagada depois do prazo (pendência do 4C)
+
+- **Onde:** Core `live/recording-purge.ts`, members `OwnRecordingProvider.runPurgeCycle` +
+  `LiveService.recordRecordingPurge`, gravador `DELETE /occurrences/:id/recordings`, porta do Vimeo.
+- **Banco:** sem migration. O estado fica em `recording.purge` do `document` da ocorrência.
+- **Regras:**
+  - a remoção nunca desiste, só espaça as tentativas;
+  - evento atrasado do gravador não ressuscita a gravação;
+  - sem `VIMEO_ACCESS_TOKEN` no members, o Vimeo fica pendente, com o motivo para a equipe.
+- **Testes:**
+  - Core 5;
+  - gravador 5;
+  - members: unidade 5 + 4 e Postgres 16 real 3;
+  - regressões de gravação: banco 9 e integração 6;
+  - Admin 5.
+- **Operação pendente:**
+  - criar `VIMEO_ACCESS_TOKEN` no serviço members (referência à do Admin) e incluí-la em
+    `.railway/variables.ts`;
+  - conferir que a credencial R2 do gravador pode apagar no bucket dele.
