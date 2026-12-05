@@ -575,6 +575,42 @@ describe('Rotas admin (/fiscal/admin/*)', () => {
     })
   })
 
+  test('FAM72: explicit adjustToNetPaid can substitute only the amount without a fake customer correction', async () => {
+    const { app, invoices, payments } = buildAdmin()
+    const original = await seedInvoice(invoices, 'EMITTED')
+    payments.set(paidSnapshot({ id: original.paymentId, partialRefundedInCents: 1200n }))
+    const response = await app.handle(
+      new Request(`http://localhost/fiscal/admin/invoices/${original.id}/substitute`, {
+        method: 'POST',
+        headers: { ...ADMIN, 'content-type': 'application/json' },
+        body: JSON.stringify({ adjustToNetPaid: true }),
+      }),
+    )
+    expect(response.status).toBe(201)
+    const value = (await response.json()) as { id: string }
+    expect((await invoices.findById(value.id))?.amountInCents).toBe(2500n)
+  })
+
+  test('FAM72: explicit net adjustment without a lower qualified amount refuses before scheduling', async () => {
+    for (const alreadyNet of [false, true]) {
+      const { app, invoices, payments } = buildAdmin(),
+        original = await seedInvoice(invoices, 'EMITTED')
+      if (alreadyNet) original.amountInCents = 2500n
+      payments.set(
+        paidSnapshot({ id: original.paymentId, partialRefundedInCents: alreadyNet ? 1200n : 0n }),
+      )
+      const response = await app.handle(
+        new Request(`http://localhost/fiscal/admin/invoices/${original.id}/substitute`, {
+          method: 'POST',
+          headers: { ...ADMIN, 'content-type': 'application/json' },
+          body: JSON.stringify({ adjustToNetPaid: true }),
+        }),
+      )
+      expect(response.status).toBe(409)
+      expect(await invoices.findActiveSubstituteFor(original.id)).toBeNull()
+    }
+  })
+
   test('substitute de pagamento estornado → 409 (re-verifica o pagamento)', async () => {
     const { app, invoices, payments } = buildAdmin()
     const original = await seedInvoice(invoices, 'EMITTED')

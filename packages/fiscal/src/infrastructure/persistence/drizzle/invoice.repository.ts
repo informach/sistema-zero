@@ -3,6 +3,7 @@ import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import type { InvoiceStatus, SkipReason } from '../../../domain/invoice/invoice.status'
 import type {
   Invoice,
+  InvoiceEmissionData,
   InvoiceRepository,
   ScheduleInvoiceInput,
 } from '../../../domain/ports/invoice-repository.port'
@@ -187,6 +188,9 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
         and(
           eq(invoices.id, id),
           eq(invoices.status, 'SCHEDULED'),
+          isNull(invoices.dpsNumber),
+          isNull(invoices.dpsId),
+          isNull(invoices.dpsXml),
           gt(invoices.amountInCents, amountInCents),
           claimToken ? eq(invoices.claimToken, claimToken) : isNull(invoices.claimToken),
         ),
@@ -343,52 +347,99 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
     })
   }
 
-  async markEmitted(
+  async freezeDpsPayload(
     id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    xml: string,
+    competenceDate: string,
     claimToken: string,
   ): Promise<boolean> {
+    if (!xml) return false
+    const guard = and(
+      eq(invoices.id, id),
+      eq(invoices.status, 'SCHEDULED'),
+      eq(invoices.claimToken, claimToken),
+      sql`${invoices.dpsId} is not null`,
+    )
     const rows = await this.db
       .update(invoices)
       .set({
-        status: 'EMITTED',
-        dpsXml: data.dpsXml,
-        nfseXml: data.nfseXml,
-        accessKey: data.accessKey,
-        competenceDate: data.competenceDate,
-        pdfToken: data.pdfToken,
-        emittedAt: new Date(),
-        lastError: null,
-        nextAttemptAt: null,
-        version: sql`${invoices.version} + 1`,
+        dpsXml: xml,
+        competenceDate,
+        version: sql`${invoices.version}+1`,
         updatedAt: new Date(),
       })
-      .where(
-        and(
-          eq(invoices.id, id),
-          eq(invoices.status, 'SCHEDULED'),
-          eq(invoices.claimToken, claimToken),
-        ),
-      )
+      .where(and(guard, isNull(invoices.dpsXml)))
       .returning({ id: invoices.id })
-    return rows.length > 0
+    if (rows.length) return true
+    const [same] = await this.db
+      .select({ xml: invoices.dpsXml, date: invoices.competenceDate })
+      .from(invoices)
+      .where(guard)
+    return same?.xml === xml && same.date === competenceDate
+  }
+
+  private async recordEmissionReconciliation(
+    tx: Pick<Database, 'insert'>,
+    id: string,
+    data: InvoiceEmissionData,
+  ) {
+    if (data.partialReconciliation)
+      await tx.insert(invoiceEvents).values({
+        invoiceId: id,
+        type: 'PARTIAL_REFUND_RECONCILIATION_REQUIRED',
+        actor: 'system:partial-refund',
+        detail: data.partialReconciliation,
+      })
+    if (!data.dpsXml || !data.competenceDate)
+      await tx.insert(invoiceEvents).values({
+        invoiceId: id,
+        type: 'DPS_PAYLOAD_RECONCILIATION_REQUIRED',
+        actor: 'system',
+        detail: {
+          reason:
+            'Legacy DPS authorized before signed payload was persisted; automatic delivery held',
+        },
+      })
+  }
+
+  async markEmitted(id: string, data: InvoiceEmissionData, claimToken: string): Promise<boolean> {
+    return this.db.transaction(async (tx) => {
+      const rows = await tx
+        .update(invoices)
+        .set({
+          status: 'EMITTED',
+          dpsXml: data.dpsXml,
+          nfseXml: data.nfseXml,
+          accessKey: data.accessKey,
+          competenceDate: data.competenceDate,
+          pdfToken: data.pdfToken,
+          emittedAt: new Date(),
+          lastError:
+            !data.dpsXml || !data.competenceDate
+              ? 'DPS_PAYLOAD_RECONCILIATION_REQUIRED'
+              : data.partialReconciliation
+                ? 'PARTIAL_REFUND_RECONCILIATION_REQUIRED'
+                : null,
+          nextAttemptAt: null,
+          version: sql`${invoices.version} + 1`,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(invoices.id, id),
+            eq(invoices.status, 'SCHEDULED'),
+            eq(invoices.claimToken, claimToken),
+          ),
+        )
+        .returning({ id: invoices.id })
+      if (rows.length) await this.recordEmissionReconciliation(tx, id, data)
+      return rows.length > 0
+    })
   }
 
   async forceCancelAfterRacedEmission(
     id: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     cancelReason: string,
   ): Promise<void> {
     // A NFS-e foi autorizada na Sefin, mas um estorno marcou SKIPPED antes do
@@ -570,13 +621,7 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
    */
   async markEmittedAsSubstitute(
     substituteId: string,
-    data: {
-      dpsXml: string
-      nfseXml: string
-      accessKey: string
-      competenceDate: string
-      pdfToken: string
-    },
+    data: InvoiceEmissionData,
     originalId: string,
     claimToken: string,
   ): Promise<{
@@ -596,7 +641,12 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
           competenceDate: data.competenceDate,
           pdfToken: data.pdfToken,
           emittedAt: now,
-          lastError: null,
+          lastError:
+            !data.dpsXml || !data.competenceDate
+              ? 'DPS_PAYLOAD_RECONCILIATION_REQUIRED'
+              : data.partialReconciliation
+                ? 'PARTIAL_REFUND_RECONCILIATION_REQUIRED'
+                : null,
           nextAttemptAt: null,
           version: sql`${invoices.version} + 1`,
           updatedAt: now,
@@ -612,6 +662,8 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
       if (sub.length === 0) {
         return { recorded: false, originalSubstituted: false, substituteCancelPending: false }
       }
+
+      await this.recordEmissionReconciliation(tx, substituteId, data)
 
       const orig = await tx
         .update(invoices)
