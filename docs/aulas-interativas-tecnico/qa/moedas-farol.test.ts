@@ -17,40 +17,44 @@ function image(name: string) {
   if (!asset) throw new Error(`Arte de teste ausente: ${name}`)
   return asset.dataUrl
 }
-/** Execute the authored predicate; browser tests separately prove navigation and the actual motor. */
-function grade(url: unknown) {
+/** Real grader over primitive motor observations; the browser suite proves navigation and capture. */
+function grade(name: string | undefined, hasKey = true) {
   const rule = objective()
-  if (rule.type === 'behavior')
-    return judgeExecutionObservation(rule, {
-      id: 'farol',
-      type: 'behavior',
-      final: { found: true, value: url },
-    }).passed
-  if (rule.type !== 'script') throw new Error('O farol precisa de uma regra de execução')
-  const verdict: unknown = new Function('jogo', 'texto', 'console', rule.code)(
-    { farol: { image: { url } } },
-    '',
-    [],
-  )
+  if (rule.type !== 'behavior') throw new Error('O farol precisa observar o estado do motor')
+  const read = (target: typeof rule.expect.target) => {
+    if (target.kind !== 'value') throw new Error('O farol precisa de uma observação de valor')
+    let value: unknown
+    if (target.path === 'farol.imageName') value = name
+    else if (target.path === 'farol.image.url')
+      value = MOEDAS_ASSETS_2D.find((item) => item.name === name)?.dataUrl
+    else if (target.path === 'temChave') value = hasKey
+    else throw new Error(`Observação desconhecida: ${target.path}`)
+    return { found: value !== undefined, value }
+  }
   return judgeExecutionObservation(rule, {
     id: 'farol',
-    type: 'script',
-    verdict: verdict === true,
-    returned: String(verdict),
+    type: 'behavior',
+    final: read(rule.expect.target),
+    checkpoints: rule.checkpoints?.map((point) => ({ final: read(point.expect.target) })),
   }).passed
 }
 
 for (const style of ['listrado', 'de-pedra', 'de-madeira', 'colorido']) {
   test(`o farol ${style} aceso satisfaz o mesmo objetivo`, () => {
-    expect(grade(image(`farol-${style}-aceso`))).toBe(true)
+    image(`farol-${style}-aceso`)
+    expect(grade(`farol-${style}-aceso`)).toBe(true)
   })
   test(`o farol ${style} apagado continua reprovando`, () => {
-    expect(grade(image(`farol-${style}-apagado`))).toBe(false)
+    image(`farol-${style}-apagado`)
+    expect(grade(`farol-${style}-apagado`)).toBe(false)
   })
 }
 test('uma imagem diferente, vazia ou ausente não comprova farol aceso', () => {
-  for (const url of [image('bau-aberto'), image('chave-dourada'), '', undefined, null])
-    expect(grade(url)).toBe(false)
+  for (const name of ['bau-aberto', 'chave-dourada', 'farol-inventado-aceso', '', undefined])
+    expect(grade(name)).toBe(false)
+})
+test('farol já aceso não dispensa pegar a chave', () => {
+  expect(grade('farol-de-madeira-aceso', false)).toBe(false)
 })
 test('o manifesto e o gerador publicam a mesma regra, mantendo o percurso e a lista de objetivos', () => {
   const manifest = JSON.parse(

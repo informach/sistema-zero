@@ -18904,7 +18904,7 @@
             "id": "farol",
             "label": "O farol continua: com a chave, ele acende.",
             "rule": {
-              "type": "script",
+              "type": "behavior",
               "steps": [
                 {
                   "action": "approachSprite",
@@ -18923,7 +18923,48 @@
                   "ms": 300
                 }
               ],
-              "code": "const url = jogo.farol?.image?.url;\nreturn typeof url === \"string\" && [\"IiB0cmFuc2Zvcm09InJvdGF0ZSgwLjggNzguNjM2MyAxMzguMjEzKSIvPgogICAgCiAgPGVsbGlwc2UgY3g9Ijc1LjA5NzUiIGN5PSIyLjUxNzUiIHJ4PSIyLjQxMDYyIiByeT0iMi40NDYyNSIgZmlsbD0iI2NmM2YzNiIvPgo8L3N2Zz4=\",\"IDc5Ljg4MzEyIDE1MC43NTMxMyBDIDc5Ljk5IDE0My40MTQzOCA3OS45NDI1IDEzNC4zNzc1IDc5Ljk5IDEzMC4xOTc1IFoiIGZpbGw9IiM0NjUzNmUiIHRyYW5zZm9ybT0icm90YXRlKDAuOCA3OC42MzYzIDEzOC4yMTMpIi8+PC9zdmc+\"].some((suffix) => url.endsWith(suffix));"
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "farol.imageName"
+                },
+                "compare": "contains",
+                "value": "-aceso"
+              },
+              "checkpoints": [
+                {
+                  "afterStep": 1,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "temChave"
+                    },
+                    "compare": "equals",
+                    "value": true
+                  }
+                },
+                {
+                  "afterStep": 2,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "farol.imageName"
+                    },
+                    "compare": "contains",
+                    "value": "farol-"
+                  }
+                },
+                {
+                  "afterStep": 2,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "farol.image.url"
+                    },
+                    "compare": "truthy"
+                  }
+                }
+              ]
             }
           }
         ],
