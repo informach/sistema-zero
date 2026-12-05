@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { and, desc, eq, inArray, isNull, lte, or, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import type { InvoiceStatus, SkipReason } from '../../../domain/invoice/invoice.status'
 import type {
   Invoice,
@@ -171,6 +171,28 @@ export class DrizzleInvoiceRepository implements InvoiceRepository {
       }
       throw error
     }
+  }
+
+  async reduceScheduledAmount(
+    id: string,
+    amountInCents: bigint,
+    claimToken?: string,
+  ): Promise<boolean> {
+    if (amountInCents <= 0n) return false
+    // Não passa por `transition`: aquela solta o claim, e a réplica que emite segue com ele.
+    const rows = await this.db
+      .update(invoices)
+      .set({ amountInCents, version: sql`${invoices.version} + 1`, updatedAt: new Date() })
+      .where(
+        and(
+          eq(invoices.id, id),
+          eq(invoices.status, 'SCHEDULED'),
+          gt(invoices.amountInCents, amountInCents),
+          claimToken ? eq(invoices.claimToken, claimToken) : isNull(invoices.claimToken),
+        ),
+      )
+      .returning({ id: invoices.id })
+    return rows.length > 0
   }
 
   async skip(

@@ -18,6 +18,22 @@ O funil grava na cobrança que leva a base da família a base do bônus
   e `conversions_subscriber_uq` são os de sempre (renovação não converte).
 - Teste: `tests/application/family-bonus.test.ts`.
 
+## Devolução parcial e conciliação financeira (05/12/2026)
+
+Os eventos `payment.partially_refunded` (liquidação) e `payment.partial_refund_updated`
+(atualização de estado) entram na mesma `BonusReconciliationService`. O payload apenas aponta
+pagamento; a fonte qualificada Payments confirma alocação, base, extras e executor. Não escalar
+o bônus pelo valor bruto de uma cobrança que agrega extras. A devolução de um extra não reduz
+o bônus da base; devolução da base altera o valor efetivo cumulativo. Original e pago são imutáveis;
+conciliações entram no ledger, inclusive depois da elegibilidade/pagamento. Sem débito automático.
+
+A migration remota0017 foi preservada integralmente. A coluna `bonus_before_refund_cents` fica
+histórica e não alimenta o domínio atual. A expansão/guard da revisão, ainda não implantada,
+foi regenerada oficialmente após ela como0018/0019, sem editar a migration já publicada nem
+carimbar `when` à mão. Não executar os antigos0017/0018 da branch de revisão em ambiente.
+Teste integrado: `tests/db/bonus-reconciliation.test.ts`, evento real da aplicação e ledger SQL,
+com fonte financeira controlada; não é operação na Efí.
+
 ## Presente com prazo em meses (27/11/2026)
 
 Decisão da dona: cada curso avulso tem uma oferta só, de 6 meses, e o presente é essa mesma

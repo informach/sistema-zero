@@ -127,3 +127,30 @@ export class PaymentRefundedEvent extends DomainEvent {
     return { paymentId: this.aggregateId, ...this.data }
   }
 }
+
+/**
+ * Devolução PARCIAL liquidada (o provedor confirmou pelo id da devolução). Uma por devolução:
+ * `partialRefundId` distingue as várias do mesmo pagamento (a entrega deduplica por ela).
+ * `settledRefundedInCents` é o total já devolvido do pagamento, contando esta.
+ */
+export class PaymentPartiallyRefundedEvent extends DomainEvent {
+  readonly eventName = 'payment.partially_refunded'
+
+  constructor(
+    aggregateId: string,
+    private readonly data: {
+      consumerId: string
+      partialRefundId: string
+      amountInCents: string
+      settledRefundedInCents: string
+      paidAmountInCents: string
+      completedAt: string
+    },
+  ) {
+    super(aggregateId)
+  }
+
+  toPayload(): Record<string, unknown> {
+    return { paymentId: this.aggregateId, ...this.data }
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "referrals"."conversions" ADD COLUMN "bonus_before_refund_cents" integer;

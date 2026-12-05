@@ -370,6 +370,8 @@ export const conversions = referralsSchema.table(
     amountCents: bigint({ mode: 'bigint' }).notNull(),
     /** Snapshot do bônus no momento (env BONUS_AMOUNT_CENTS; 0 em self_blocked). */
     bonusCents: integer().notNull(),
+    /** Published legacy column; current financial coordinates use the immutable ledger. */
+    bonusBeforeRefundCents: integer(),
     /** Original financial coordinates, frozen at the first qualified observation. */
     bonusBasisContext: jsonb().$type<BonusBasisContext>(),
     /** Manual payout recorded after the new qualified check; legacy markers remain null. */

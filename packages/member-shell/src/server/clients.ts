@@ -6,6 +6,7 @@ import type {
   CommunityAgreementState,
 } from '@sistemazero/core/community-agreements'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import { type PublishedTrack, publishedTrackListSchema } from '@sistemazero/core/editorial'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
@@ -586,6 +587,18 @@ export function createMembersClient(
     /** Catálogo "Todos os cursos" (published da vitrine + flag hasAccess do aluno). */
     listCatalog(): Promise<GatewayResponse<{ courses: CatalogCourseView[] }>> {
       return gw.gatewayFetch('/members/catalog', { query: { audience } })
+    },
+
+    /**
+     * Trilhas editoriais da vitrine deste app (proposta Família: "Trilhas referenciam cursos"):
+     * só trilhas ativas, cada uma com os cursos publicados na ordem sugerida. A resposta passa
+     * pelo contrato do Core; qualquer falha devolve `null` (a página segue sem as trilhas).
+     */
+    async listPublishedTracksReadonly(): Promise<PublishedTrack[] | null> {
+      const result = await gw.gatewayFetchReadonly('/members/tracks', { query: { audience } })
+      if (result.status !== 200) return null
+      const parsed = publishedTrackListSchema.safeParse(result.body)
+      return parsed.success ? parsed.data.tracks : null
     },
 
     /**

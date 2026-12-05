@@ -42,6 +42,7 @@ import {
   PartialRefundConflictError,
   PartialRefundNotSupportedError,
   partialRefundCommittedCents,
+  partialRefundSettledCents,
   partialRefundTerminal,
   readPartialRefunds,
 } from './partial-refund'
@@ -50,6 +51,7 @@ import {
   PaymentExpiredEvent,
   PaymentFailedEvent,
   PaymentPaidEvent,
+  PaymentPartiallyRefundedEvent,
   PaymentPartialRefundUpdatedEvent,
   PaymentRefundedEvent,
   PaymentSubscriptionPeriodConfirmedEvent,
@@ -814,7 +816,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
           }
         : item,
     )
-    this.state.metadata = { ...this.state.metadata, partialRefunds: readPartialRefunds(next) }
+    const stored = readPartialRefunds(next)
+    this.state.metadata = { ...this.state.metadata, partialRefunds: stored }
     this.state.updatedAt = new Date(now)
     this.addEvent(
       new PaymentPartialRefundUpdatedEvent(this.id, {
@@ -822,6 +825,19 @@ export class PaymentAggregate extends AggregateRoot<string> {
         partialRefundId: current.id,
       }),
     )
+    // Só a liquidação provada vira evento: bônus e nota fiscal se ajustam pelo dinheiro que saiu.
+    if (state === 'SUCCEEDED') {
+      this.addEvent(
+        new PaymentPartiallyRefundedEvent(this.id, {
+          consumerId: this.state.consumerId,
+          partialRefundId: current.id,
+          amountInCents: current.amountInCents,
+          settledRefundedInCents: partialRefundSettledCents(stored).toString(),
+          paidAmountInCents: this.state.amount.amountInCents.toString(),
+          completedAt: now.toISOString(),
+        }),
+      )
+    }
     return true
   }
 

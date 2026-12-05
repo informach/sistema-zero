@@ -105,6 +105,13 @@ export interface InvoiceRepository {
    */
   scheduleIfAbsent(input: ScheduleInvoiceInput): Promise<Invoice | null>
 
+  /**
+   * Devolução parcial antes da emissão: a nota SCHEDULED passa a ter o valor líquido (só para
+   * baixo). Sem `claimToken`, só se nenhuma réplica a reivindicou (quem emite relê o pagamento);
+   * com ele, só a dona do claim, que segue com o claim. false = corrida perdida.
+   */
+  reduceScheduledAmount(id: string, amountInCents: bigint, claimToken?: string): Promise<boolean>
+
   /** SCHEDULED → SKIPPED (refund antes da emissão / não-PAID na re-verificação). */
   skip(id: string, reason: SkipReason, detail?: string, claimToken?: string): Promise<boolean>
 

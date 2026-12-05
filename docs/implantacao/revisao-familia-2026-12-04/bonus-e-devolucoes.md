@@ -60,3 +60,6 @@ Parcial automática de cobrança recorrente ou cartão continua sem aceite. Chec
 cartão e saída antecipada não devem ser liberados comercialmente sem resolver esse fluxo e a
 conciliação do provedor/Fiscal. Um documento de revisão não é autorização de cobrança ou estorno.
 Nenhuma NFS-e, pagamento, Pix, mensagem ou variável real foi alterada nesta rodada.
+
+
+Atualização de composição697: a migration remota0017_sad_sinister_six foi preservada; expansão e guard da revisão foram regeneradas oficialmente como0018/0019, após a0017. A coluna histórica não substitui as coordenadas/ledger imutáveis. Eventos novos de liquidação usam a mesma conciliação qualificada.

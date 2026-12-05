@@ -23,6 +23,14 @@ Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /h
 (`gatewayFetchReadonly`, Server Components; o corpo é conferido pela tela com o
 `FamilyShowcaseViewSchema`). Só o Família usa.
 
+## Trilhas editoriais publicadas (proposta Família, Etapa 3, 05/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `listPublishedTracksReadonly()` →
+`GET /members/tracks?audience=<público do app>` (`gatewayFetchReadonly`, Server Components). O
+corpo é conferido com `publishedTrackListSchema` (`@sistemazero/core/editorial`); status diferente
+de 200 ou corpo fora do contrato = `null` (a tela esconde as trilhas e segue). O público vem da
+configuração do app, nunca do navegador. Hoje só o Família lê; o Kids ainda não mostra trilhas.
+
 ## Minha lista (proposta Família 1.8, 04/12/2026)
 
 Cliente do members (`src/server/clients.ts`): `listSavedCoursesReadonly()` (Server Components, sem

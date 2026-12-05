@@ -1,10 +1,13 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from 'bun:test'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { BonusReconciliationService } from '../../src/application/conversions/bonus-reconciliation.service'
+import { RecordConversionService } from '../../src/application/conversions/record-conversion.service'
 import { SweepConversionsService } from '../../src/application/conversions/sweep-conversions.service'
 import { DrizzleBonusReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/bonus-reconciliation.repository'
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
-import { FakeReferralsGateway, silentLogger } from '../fakes/in-memory'
+import { InMemoryAcquisitionRepository } from '../fakes/acquisitions'
+import { InMemoryCampaignRepository } from '../fakes/campaigns'
+import { FakeReferralsGateway, InMemoryReferralRepository, silentLogger } from '../fakes/in-memory'
 import { bonusDeferredBarrier } from '../support/bonus-deferred-barrier'
 import {
   act,
@@ -498,3 +501,47 @@ for (const mode of ['partial', 'mature'] as const) {
     },
   )
 }
+
+run(
+  'FAM69: settled event reconciles immutable base; refunding only an extra never reduces the bonus',
+  async () => {
+    if (!pg) return
+    sourceFact = {
+      ...sourceFact,
+      version: 2,
+      partialRefunds: [refund(sourceFact, { component: 'extra', amount: '26950' })],
+    }
+    const memory = new InMemoryReferralRepository()
+    const forbidden = async (): Promise<never> => {
+      throw new Error('Aggregate-only source must not price a native bonus')
+    }
+    const consumer = new RecordConversionService(
+      memory,
+      new InMemoryAcquisitionRepository(memory),
+      new InMemoryCampaignRepository(memory),
+      {
+        getPayment: forbidden,
+        getSubscriptionCreatedAt: forbidden,
+        readPaidHistory: forbidden,
+      },
+      { getOfferById: forbidden },
+      { conversionOfferSlugs: [], bonusAmountCents: 26000, matureHours: 180 },
+      silentLogger,
+      undefined,
+      service,
+    )
+    const delivery = {
+      deliveryId: crypto.randomUUID(),
+      eventName: 'payment.partially_refunded',
+      payload: { paymentId, partialRefundId: uuid('9') },
+    }
+    expect(await consumer.execute(delivery)).toEqual({ kind: 'ok' })
+    expect((await service.refresh(id))?.effectiveBonusCents).toBe(26000)
+    expect((await service.refresh(id))?.originalBonusCents).toBe(26000)
+    expect(await consumer.execute(delivery)).toEqual({ kind: 'ok' })
+    const stored =
+      await pg.sql`select bonus_cents, bonus_before_refund_cents from referrals.conversions where id=${id}`
+    expect(stored[0]?.bonus_cents).toBe(26000)
+    expect(stored[0]?.bonus_before_refund_cents).toBeNull()
+  },
+)

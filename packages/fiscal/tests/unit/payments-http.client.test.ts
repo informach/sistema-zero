@@ -37,3 +37,35 @@ test('PaymentsHttpClient recusa amountInCents numérico para não arredondar big
     )
   })
 })
+
+test('PaymentsHttpClient lê a devolução parcial liquidada (ausente = 0, compatível)', async () => {
+  const body = {
+    id: 'pay_1',
+    status: 'PAID',
+    amountInCents: '3700',
+    customer: null,
+    metadata: {},
+    paidAt: '2026-07-24T12:00:00.000Z',
+    refundedAt: null,
+  }
+  const client = new PaymentsHttpClient({ baseUrl: 'http://payments.test', timeoutMs: 1000 })
+
+  await withFetchMock(
+    async () => Response.json({ ...body, partialRefundedAmountInCents: '1200' }),
+    async () => {
+      expect((await client.getPayment('pay_1'))?.partialRefundedInCents).toBe(1200n)
+    },
+  )
+  await withFetchMock(
+    async () => Response.json(body),
+    async () => {
+      expect((await client.getPayment('pay_1'))?.partialRefundedInCents).toBe(0n)
+    },
+  )
+  await withFetchMock(
+    async () => Response.json({ ...body, partialRefundedAmountInCents: 1200 }),
+    async () => {
+      await expect(client.getPayment('pay_1')).rejects.toThrow('partialRefundedAmountInCents')
+    },
+  )
+})

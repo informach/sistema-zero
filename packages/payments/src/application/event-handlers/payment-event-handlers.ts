@@ -13,7 +13,8 @@ import type { Logger } from '../../infrastructure/logging/logger'
  *
  * FAN-OUT: além do dono, o evento é entregue a todo consumer INSCRITO no nome
  * do evento (`consumers.subscribed_events` — ex.: o serviço fiscal assina
- * `payment.paid`/`payment.refunded` para emitir/cancelar NFS-e). A unique
+ * `payment.paid`/`payment.refunded` para emitir/cancelar NFS-e). A devolução
+ * parcial (`payment.partially_refunded`) vai também a quem assina `payment.refunded`. A unique
  * `(consumer_id, event_name, dedup_key)` de `webhook_deliveries` torna a
  * republicação do outbox idempotente POR consumer, então o fan-out é seguro
  * sob entrega ≥1 vez. Falha ao resolver subscribers mantém o outbox pendente; a entrega ao
@@ -25,22 +26,32 @@ export function registerPaymentEventHandlers(
   consumers: ConsumerRepository,
   logger: Logger,
 ): EventPublisher {
-  const enqueueDelivery = async (message: OutboxMessage) => {
+  const enqueueDelivery = async (
+    message: OutboxMessage,
+    options: { dedupKey?: string; alsoSubscribedTo?: string } = {},
+  ) => {
+    // O aggregateId (paymentId) torna a entrega idempotente por evento; eventos que se repetem
+    // no mesmo pagamento (a devolução parcial) dizem a própria chave.
+    const dedupKey = options.dedupKey ?? message.aggregateId
     const ownerId =
       typeof message.payload.consumerId === 'string' ? message.payload.consumerId : null
     if (ownerId) {
       await deliveries.enqueue({
         consumerId: ownerId,
         eventName: message.eventName,
-        // O aggregateId (paymentId) torna a entrega idempotente por evento.
-        dedupKey: message.aggregateId,
+        dedupKey,
         payload: message.payload,
       })
     }
 
     let subscribers: Awaited<ReturnType<ConsumerRepository['findSubscribers']>>
     try {
-      subscribers = await consumers.findSubscribers(message.eventName)
+      const names = [
+        message.eventName,
+        ...(options.alsoSubscribedTo ? [options.alsoSubscribedTo] : []),
+      ]
+      const found = (await Promise.all(names.map((name) => consumers.findSubscribers(name)))).flat()
+      subscribers = [...new Map(found.map((consumer) => [consumer.id, consumer])).values()]
     } catch (error) {
       logger.error('webhook.fanout_lookup_failed', {
         eventName: message.eventName,
@@ -55,7 +66,7 @@ export function registerPaymentEventHandlers(
       await deliveries.enqueue({
         consumerId: subscriber.id,
         eventName: message.eventName,
-        dedupKey: message.aggregateId,
+        dedupKey,
         payload: message.payload,
       })
     }
@@ -97,6 +108,21 @@ export function registerPaymentEventHandlers(
     .on('payment.refunded', async (message) => {
       logger.info('handler.payment_refunded', { aggregateId: message.aggregateId })
       await enqueueDelivery(message)
+    })
+    // Devolução parcial liquidada: uma entrega por devolução (várias no mesmo pagamento). Quem
+    // assina o estorno integral recebe também a parcial (bônus e nota fiscal tratam as duas),
+    // sem trocar o cadastro do consumidor nem o segredo dele.
+    .on('payment.partially_refunded', async (message) => {
+      const refundId = message.payload.partialRefundId
+      if (typeof refundId !== 'string' || refundId.length === 0) {
+        logger.error('handler.partial_refund_without_id', { aggregateId: message.aggregateId })
+        return
+      }
+      logger.info('handler.payment_partially_refunded', { aggregateId: message.aggregateId })
+      await enqueueDelivery(message, {
+        dedupKey: `${message.aggregateId}:partial:${refundId}`,
+        alsoSubscribedTo: 'payment.refunded',
+      })
     })
     // Eventos de ciclo de vida da assinatura. A cobrança de DINHEIRO de cada ciclo
     // já é notificada pelo `payment.paid` do pagamento-ciclo, então NÃO enfileiramos

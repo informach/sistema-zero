@@ -30,6 +30,27 @@ Runtime: **Bun**. Plano completo: `~/.claude/plans/agora-precisamos-come-ar-a-de
 > (env) e o FAKE só em dev/teste sem cert (RECUSA `producao`). **47 testes.**
 > **EM PRODUÇÃO (série 2)** — serviço Railway + seeds + envs feitos; deploy staging + produção concluídos.
 
+## Devolução parcial: nota pelo valor líquido (proposta Família, 05/12/2026)
+
+Regra da proposta: "conciliar tributos, taxas, bônus e pedidos ligados, sem duplicar devolução".
+A NFS-e não se cancela em parte. O valor líquido é `netPaidCents` (`domain/money.ts`): pago menos
+`partialRefundedInCents`, a soma liquidada lida no Payments (ausente vale 0).
+- `payment.paid` agenda pelo líquido. Líquido 0: não agenda (`fiscal.paid_fully_refunded_in_parts`).
+- `payment.partially_refunded` (o Payments entrega a quem assina `payment.refunded`):
+  - nota SCHEDULED livre: `reduceScheduledAmount` (UPDATE guardado: SCHEDULED, só para baixo,
+    claim nulo ou o próprio) + evento `AMOUNT_REDUCED` (ator `system:partial-refund`);
+  - nota reivindicada por outra réplica: retryable;
+  - nota EMITTED: não muda. Evento `PARTIAL_REFUND_RECONCILIATION_REQUIRED` + ERROR
+    `fiscal.partial_refund_after_emission`. A equipe decide com a contabilidade; a substituição
+    do Admin já usa o líquido;
+  - tudo devolvido: regra do estorno integral.
+- `EmitInvoiceService` relê o pagamento ao emitir. Com parcial liquidada e líquido menor: reduz
+  sob o próprio claim e emite pelo líquido. Líquido 0: SKIPPED.
+- Substituição e criação manual (`admin.routes.ts`) usam o líquido. Líquido 0: 409
+  `PAYMENT_NOT_PAID`.
+- Testes: `tests/application/handle-payment-webhook.test.ts` e `emit-invoice.test.ts` ("devolução
+  parcial"), `tests/unit/payments-http.client.test.ts`, `tests/db/invoice-repository.test.ts`.
+
 ## Endurecimentos do 2º full review (13/06) — **102 testes** (incl. `tests/db/` real)
 
 Achados implementados (correção/fiscal/segurança/concorrência):

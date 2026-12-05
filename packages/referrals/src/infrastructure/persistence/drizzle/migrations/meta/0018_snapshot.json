@@ -1,6 +1,6 @@
 {
-  "id": "e4fbd68c-523e-4601-be70-cb218f863caa",
-  "prevId": "da4cede0-c22c-40c9-a7f3-09995eba5ee8",
+  "id": "633d5b87-4942-4403-b2a9-3cfba0400aa0",
+  "prevId": "eeba7b52-4413-4359-8b7e-b5ecdc166f94",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -158,10 +158,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "payment_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "acquisitions_redemption_uq": {
           "name": "acquisitions_redemption_uq",
@@ -174,10 +174,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "redemption_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "acquisitions_email_audience_idx": {
           "name": "acquisitions_email_audience_idx",
@@ -202,9 +202,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "acquisitions_account_idx": {
           "name": "acquisitions_account_idx",
@@ -217,10 +217,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "account_user_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "acquisitions_campaign_idx": {
           "name": "acquisitions_campaign_idx",
@@ -233,9 +233,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "acquisitions_ambassador_idx": {
           "name": "acquisitions_ambassador_idx",
@@ -248,9 +248,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "acquisitions_acquired_idx": {
           "name": "acquisitions_acquired_idx",
@@ -263,67 +263,67 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "acquisitions_redemption_id_scholarship_redemptions_id_fk": {
           "name": "acquisitions_redemption_id_scholarship_redemptions_id_fk",
           "tableFrom": "acquisitions",
+          "tableTo": "scholarship_redemptions",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "redemption_id"
           ],
-          "tableTo": "scholarship_redemptions",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "acquisitions_code_id_codes_id_fk": {
           "name": "acquisitions_code_id_codes_id_fk",
           "tableFrom": "acquisitions",
+          "tableTo": "codes",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "code_id"
           ],
-          "tableTo": "codes",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "acquisitions_campaign_id_campaigns_id_fk": {
           "name": "acquisitions_campaign_id_campaigns_id_fk",
           "tableFrom": "acquisitions",
+          "tableTo": "campaigns",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "campaign_id"
           ],
-          "tableTo": "campaigns",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "acquisitions_ambassador_id_ambassadors_id_fk": {
           "name": "acquisitions_ambassador_id_ambassadors_id_fk",
           "tableFrom": "acquisitions",
+          "tableTo": "ambassadors",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "ambassador_id"
           ],
-          "tableTo": "ambassadors",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -434,9 +434,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -543,9 +543,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "ambassadors_page_token_uq": {
           "name": "ambassadors_page_token_uq",
@@ -558,9 +558,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "ambassadors_account_uq": {
           "name": "ambassadors_account_uq",
@@ -573,10 +573,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "account_user_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -647,25 +647,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "campaign_history_campaign_id_campaigns_id_fk": {
           "name": "campaign_history_campaign_id_campaigns_id_fk",
           "tableFrom": "campaign_history",
+          "tableTo": "campaigns",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "campaign_id"
           ],
-          "tableTo": "campaigns",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -851,9 +851,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "campaigns_redirect_path_uq": {
           "name": "campaigns_redirect_path_uq",
@@ -866,26 +866,26 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "redirect_path is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "campaigns_ambassador_id_ambassadors_id_fk": {
           "name": "campaigns_ambassador_id_ambassadors_id_fk",
           "tableFrom": "campaigns",
+          "tableTo": "ambassadors",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "ambassador_id"
           ],
-          "tableTo": "ambassadors",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1034,9 +1034,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "codes_ambassador_audience_uq": {
           "name": "codes_ambassador_audience_uq",
@@ -1055,10 +1055,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "ambassador_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "codes_account_uq": {
           "name": "codes_account_uq",
@@ -1071,10 +1071,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "account_user_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "codes_campaign_uq": {
           "name": "codes_campaign_uq",
@@ -1087,10 +1087,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "campaign_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "codes_benefit_uq": {
           "name": "codes_benefit_uq",
@@ -1103,54 +1103,54 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "benefit_id is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "codes_ambassador_id_ambassadors_id_fk": {
           "name": "codes_ambassador_id_ambassadors_id_fk",
           "tableFrom": "codes",
+          "tableTo": "ambassadors",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "ambassador_id"
           ],
-          "tableTo": "ambassadors",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "codes_campaign_id_campaigns_id_fk": {
           "name": "codes_campaign_id_campaigns_id_fk",
           "tableFrom": "codes",
+          "tableTo": "campaigns",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "campaign_id"
           ],
-          "tableTo": "campaigns",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "codes_benefit_id_course_benefits_id_fk": {
           "name": "codes_benefit_id_course_benefits_id_fk",
           "tableFrom": "codes",
+          "tableTo": "course_benefits",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "benefit_id"
           ],
-          "tableTo": "course_benefits",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1234,9 +1234,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "conversion_bonus_operation_uq": {
           "name": "conversion_bonus_operation_uq",
@@ -1249,9 +1249,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "conversion_bonus_entries_conversion_idx": {
           "name": "conversion_bonus_entries_conversion_idx",
@@ -1270,25 +1270,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "conversion_bonus_reconciliation_entries_conversion_id_conversions_id_fk": {
           "name": "conversion_bonus_reconciliation_entries_conversion_id_conversions_id_fk",
           "tableFrom": "conversion_bonus_reconciliation_entries",
+          "tableTo": "conversions",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "conversion_id"
           ],
-          "tableTo": "conversions",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1373,6 +1373,12 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true
+        },
+        "bonus_before_refund_cents": {
+          "name": "bonus_before_refund_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
         },
         "bonus_basis_context": {
           "name": "bonus_basis_context",
@@ -1462,10 +1468,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "status not in ('canceled', 'superseded')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "conversions_payment_uq": {
           "name": "conversions_payment_uq",
@@ -1478,9 +1484,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "conversions_subscriber_uq": {
           "name": "conversions_subscriber_uq",
@@ -1499,10 +1505,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "subscriber_email is not null and status not in ('canceled', 'superseded')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "conversions_status_matures_idx": {
           "name": "conversions_status_matures_idx",
@@ -1521,9 +1527,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "conversions_ambassador_status_idx": {
           "name": "conversions_ambassador_status_idx",
@@ -1542,9 +1548,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "conversions_code_idx": {
           "name": "conversions_code_idx",
@@ -1557,67 +1563,67 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "conversions_redemption_id_scholarship_redemptions_id_fk": {
           "name": "conversions_redemption_id_scholarship_redemptions_id_fk",
           "tableFrom": "conversions",
+          "tableTo": "scholarship_redemptions",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "redemption_id"
           ],
-          "tableTo": "scholarship_redemptions",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "conversions_acquisition_id_acquisitions_id_fk": {
           "name": "conversions_acquisition_id_acquisitions_id_fk",
           "tableFrom": "conversions",
+          "tableTo": "acquisitions",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "acquisition_id"
           ],
-          "tableTo": "acquisitions",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "conversions_code_id_codes_id_fk": {
           "name": "conversions_code_id_codes_id_fk",
           "tableFrom": "conversions",
+          "tableTo": "codes",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "code_id"
           ],
-          "tableTo": "codes",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "conversions_ambassador_id_ambassadors_id_fk": {
           "name": "conversions_ambassador_id_ambassadors_id_fk",
           "tableFrom": "conversions",
+          "tableTo": "ambassadors",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "ambassador_id"
           ],
-          "tableTo": "ambassadors",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1713,9 +1719,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1815,9 +1821,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "invites_ambassador_created_idx": {
           "name": "invites_ambassador_created_idx",
@@ -1836,39 +1842,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "invites_ambassador_id_ambassadors_id_fk": {
           "name": "invites_ambassador_id_ambassadors_id_fk",
           "tableFrom": "invites",
+          "tableTo": "ambassadors",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "ambassador_id"
           ],
-          "tableTo": "ambassadors",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "invites_code_id_codes_id_fk": {
           "name": "invites_code_id_codes_id_fk",
           "tableFrom": "invites",
+          "tableTo": "codes",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "code_id"
           ],
-          "tableTo": "codes",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1930,9 +1936,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "referrals_pw_processing_at_idx": {
           "name": "referrals_pw_processing_at_idx",
@@ -1945,10 +1951,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "processed_at is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2186,9 +2192,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "scholarship_redemptions_code_status_idx": {
           "name": "scholarship_redemptions_code_status_idx",
@@ -2207,9 +2213,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "scholarship_redemptions_user_audience_idx": {
           "name": "scholarship_redemptions_user_audience_idx",
@@ -2228,25 +2234,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "scholarship_redemptions_code_id_codes_id_fk": {
           "name": "scholarship_redemptions_code_id_codes_id_fk",
           "tableFrom": "scholarship_redemptions",
+          "tableTo": "codes",
+          "schemaTo": "referrals",
           "columnsFrom": [
             "code_id"
           ],
-          "tableTo": "codes",
-          "schemaTo": "referrals",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2269,10 +2275,10 @@
   "schemas": {
     "referrals": "referrals"
   },
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

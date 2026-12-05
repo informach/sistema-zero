@@ -32,6 +32,7 @@ import {
   familyPauseGatewayRoutes,
 } from './src/infrastructure/config/family-pause-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
+import { familyRiderReviewGatewayRoutes } from './src/infrastructure/config/family-rider-review-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
@@ -1847,6 +1848,7 @@ const config: GatewayConfigInput = {
     ...editorialGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
+    ...familyRiderReviewGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...familyAccountGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...businessMetricsGatewayRoutes({
       payments: paymentsInternalTransforms,

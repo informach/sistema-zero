@@ -829,3 +829,21 @@ Recebidos7e65689fa (fila de extras),697c34e56/5ce038a95 (devolução parcial/fis
 comando original e paginação. A devolução parcial e trilhas permanecem sob revisão da coordenação;
 a migration Referrals0017 remota colide com a sequência0017/0018 da revisão e requer conciliação
 oficial antes da implantação. Não há aceite desses lotes nem abertura de venda.
+
+
+## FAM-69 — um único cálculo de bônus por componente e migrations ordenadas
+
+Remoto697c34e56 introduziu cálculo pelo total bruto e mutação de bonus_cents. Isso reduz o bônus
+ao devolver só extras, e conflita com a imutabilidade/ledger38. A composição mantém um único
+domínio financeiro qualificado: o novo evento payment.partially_refunded chama a mesma
+BonusReconciliationService, que relê base/alocação/execução na fonte Payments. Não se reduz o
+original, não se inventa estorno integral e nenhuma devolução real foi executada. Os eventos de
+estado38 e liquidação remota coexistem; idempotência continua no ledger/recibo.
+
+Migration0017_sad_sinister_six remota e snapshot foram preservados. As migrations de revisão,
+ainda não implantadas, foram regeneradas oficialmente como0018_bonus_reconciliation e0019_guard,
+com carimbos reais crescentes após a0017; SQL custom guard preservado. Não editar timestamps nem
+aplicar a sequência antiga da branch review em ambiente. A coluna remota histórica permanece
+inerte; a fonte atual usa coordenadas imutáveis/ledger. FullReferrals70/427 verde após a composição;
+prova adicional do novo evento com ledger real em andamento. Payments34/129 e Fiscal46/117 verdes
+na composição; Fiscal sob revisão independente de concorrência antes de qualquer aceite.

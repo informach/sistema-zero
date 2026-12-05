@@ -195,19 +195,34 @@ Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/apren
   sem a trava da Jornada), "Minha lista" (`savedShelf`, na ordem da lista, casada por `courseId`;
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
   `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
-  uma prateleira por nível. ⚠️ Nada de duração, professor ou trilha temática: o catálogo ainda não
-  tem (as trilhas editoriais chegam na Etapa 3). Não inventar.
+  uma prateleira por nível. ⚠️ Nada de duração ou professor: o catálogo ainda não tem. Não inventar.
+- **Trilhas editoriais (Etapa 3, 05/12/2026)**: a página lê também `listPublishedTracksReadonly()`
+  (member-shell, `GET /members/tracks?audience=adult`, corpo conferido com
+  `publishedTrackListSchema` de `@sistemazero/core/editorial`; falha = `null` = as prateleiras
+  editoriais somem e o resto segue). `editorialShelves` (`lib/learn-shelves.ts`) casa cada curso da
+  trilha com o catálogo por `courseId` NA ORDEM DA TRILHA, descarta o que o catálogo não mostra e
+  a trilha que fica vazia, e põe as em destaque (`featured`) primeiro, sem mudar a ordem entre elas.
+  Na aba de todas, elas entram depois de "Minha lista" e antes das trilhas 2D/3D, com "Ver trilha"
+  → `/aprender/trilhas/<uuid>`. As trilhas 2D/3D (campo `track` do curso, a escada de níveis da
+  criação de jogos) continuam como estavam; não confundir as duas coisas.
+- **Página da trilha editorial**: `app/(app)/aprender/trilhas/[track]/page.tsx` aceita `2d`/`3d`
+  (como antes) ou um UUID (`EditorialTrackPage`, `components/familia/learn/editorial-track-page.tsx`);
+  qualquer outra coisa é 404, e trilha que não está publicada para o adulto também. Mostra nome,
+  objetivo, "Cursos concluídos X de Y" e a "Sequência sugerida" (lista numerada, sem calendário: a
+  ordem é sugestão). Em prévia de conteúdo vira `CourseCollectionPreview` com os cursos da trilha.
+  Leitura indisponível = aviso "Trilha indisponível agora", nunca 404.
 - **`ShelfCourseCard`**: capa com o título por cima e o estado embaixo (`shelfCourseState`). O botão
   `SaveCourseButton` fica SOBRE a capa mas é irmão do link (botão dentro de link não vale). Curso
-  fora do acesso abre a oferta (`lockedCourseLink`) em outra aba, com o aviso; travado pela Jornada
+  fora do acesso leva à página do pacote na mesma aba (`lockedCourseLink` → `/pacote?curso=`), com o aviso; travado pela Jornada
   leva ao que falta (`creatorCourseLockPresentation`).
 - **`SaveCourseButton`**: `PUT`/`DELETE /api/members/courses/:slug/saved` (atalhos para
   `shell.routes.savedCourse`; a lista é `shell.routes.savedCourses`). Muda na hora e volta atrás na
   recusa, com a frase no `role="status"`. Guardar é PRIVADO: não matricula nem libera nada.
 - A lista que não pôde ser lida vira `saved: null`: só a lista some (aviso na aba), o resto segue.
 - Saíram `CourseCatalogClient` e `TrackCard` (sem uso depois das prateleiras).
-- Testes: `tests/learn-shelves.test.tsx` (réguas e o botão) e `tests/learn-browser.mjs` (fixture
-  `tests/fixtures/learn-browser.tsx` com roteador de prova; abas, guardar, busca, 1280 e 390 px).
+- Testes: `tests/learn-shelves.test.tsx` (réguas, trilhas editoriais e o botão) e
+  `tests/learn-browser.mjs` (fixture `tests/fixtures/learn-browser.tsx` com roteador de prova; abas,
+  guardar, busca, prateleira editorial, 1280 e 390 px).
 
 ## Início com "A semana de <filho>" (proposta Família 1.8, 04/12/2026)
 

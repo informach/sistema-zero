@@ -3,7 +3,7 @@ import type { Logger } from '@sistemazero/core/logging'
 import { dCompetBRT } from '../../domain/dps/dps-builder'
 import { SkipReason } from '../../domain/invoice/invoice.status'
 import { redactDocuments, redactSensitiveText } from '../../domain/invoice/redact-documents'
-import { centsToReais, formatBrl } from '../../domain/money'
+import { centsToReais, formatBrl, netPaidCents } from '../../domain/money'
 import type { PaymentsClient } from '../../domain/ports/clients.port'
 import type { DanfseProvider } from '../../domain/ports/danfse-provider.port'
 import type { Invoice, InvoiceRepository } from '../../domain/ports/invoice-repository.port'
@@ -46,7 +46,9 @@ export class EmitInvoiceService {
     private readonly logger: Logger,
   ) {}
 
-  async execute(invoice: Invoice, claimToken: string): Promise<void> {
+  async execute(claimed: Invoice, claimToken: string): Promise<void> {
+    // O valor pode descer pela devolução parcial conferida abaixo; o resto da nota é o claim.
+    let invoice = claimed
     // 1. Re-verificação fail-closed.
     let snapshot: Awaited<ReturnType<PaymentsClient['getPayment']>>
     try {
@@ -76,6 +78,33 @@ export class EmitInvoiceService {
         status: snapshot?.status,
       })
       return
+    }
+    // Devolução parcial liquidada depois do agendamento: a nota sai pelo valor líquido (a
+    // entrega do evento pode ainda não ter chegado). Tudo devolvido em partes = não fatura.
+    const net = netPaidCents(snapshot)
+    if (net <= 0n) {
+      const skipped = await this.invoices.skip(
+        invoice.id,
+        SkipReason.PAYMENT_NOT_PAID_AT_EMISSION,
+        'devolvido em partes',
+        claimToken,
+      )
+      if (skipped)
+        await this.invoices.appendEvent(invoice.id, 'SKIPPED', 'system', {
+          reason: SkipReason.PAYMENT_NOT_PAID_AT_EMISSION,
+          status: 'PARTIALLY_REFUNDED_IN_FULL',
+        })
+      return
+    }
+    if (snapshot.partialRefundedInCents > 0n && net < invoice.amountInCents) {
+      const fromCents = invoice.amountInCents
+      if (!(await this.invoices.reduceScheduledAmount(invoice.id, net, claimToken))) return
+      await this.invoices.appendEvent(invoice.id, 'AMOUNT_REDUCED', 'system:partial-refund', {
+        paymentId: invoice.paymentId,
+        fromCents: fromCents.toString(),
+        toCents: net.toString(),
+      })
+      invoice = { ...invoice, amountInCents: net }
     }
 
     // 2. Numeração (alocada uma vez; reuso no retry).

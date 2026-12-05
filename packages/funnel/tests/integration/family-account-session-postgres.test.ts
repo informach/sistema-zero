@@ -57,6 +57,10 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           claim: async () => [],
           prepare: async () => null,
           resolve: async () => {},
+          listReviews: async () => [],
+          reviewById: async () => null,
+          reopenReview: async () => false,
+          endReview: async () => false,
           async list() {
             counters.list++
             return []

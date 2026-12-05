@@ -2745,3 +2745,10 @@ Financeiro detém produtor Payments de consulta SOMENTE leitura do recibo recorr
 Gateway Funnel HMAC; change/request não serve como consulta. Não há RPC sob trava SQL. Coordenação
 revisa697c34e56 (inclusive colisão Referrals0017) e7ed8be17f e fará a composição/CI/deploy final.
 Nenhuma produção, cobrança, estorno, mensagem real ou variável foi alterada.
+
+
+Composição7ed: migração Referrals remota0017 preservada; review0018/19 regeneradas pelo CLI oficial
+após ela (schema + customguard), porque revisão ainda não foi implantada em staging. FAM69 remove
+cálculo paralelo sobre bruto e conecta evento novo ao ledger38. Aprendizagem gerou Funnel0039
+rider_review_intent: último era0038, não0042 (0042 é Payments). Financeiro entregou706d5710c:
+produtor readonly66; fará revisão independente readonly de Fiscal697. Nenhum provider acessado.

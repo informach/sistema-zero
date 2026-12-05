@@ -113,6 +113,7 @@ export class RecordConversionService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partially_refunded':
       case 'payment.partial_refund_updated':
         return this.reconcileBonus(paymentId)
       default:

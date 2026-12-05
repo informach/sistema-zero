@@ -11,6 +11,7 @@ mock.module('@/server/members', () => ({
   listCatalog: async () => ({ status: 200, body: { courses: fixture.catalog.slice(0, 8) } }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
+  listPublishedTracksReadonly: async () => [],
 }))
 mock.module('@/server/shell', () => ({
   shell: { members: { getGamificationReadonly: async () => ({ status: 200, body: { journey } }) } },

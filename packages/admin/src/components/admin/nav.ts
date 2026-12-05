@@ -322,6 +322,7 @@ export const VENDAS_TABS: readonly SectionTab[] = [
   { label: 'Vendas', href: '/admin/pagamentos/transacoes' },
   { label: 'Assinaturas', href: '/admin/pagamentos/assinaturas' },
   { label: 'Regularização', href: '/admin/pagamentos/regularizacao' },
+  { label: 'Mensalidade da família', href: '/admin/pagamentos/mensalidade-familia' },
   { label: 'Saúde dos pagamentos', href: '/admin/pagamentos/operacoes' },
   { label: 'Notas fiscais', href: '/admin/notas-fiscais' },
 ]

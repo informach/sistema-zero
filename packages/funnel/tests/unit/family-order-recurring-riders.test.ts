@@ -25,6 +25,7 @@ import {
   riderRetryDelay,
 } from '../../src/server/family-order/recurring-riders'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
+import { handleRiderReviewAction } from '../../src/server/family-order/rider-review-http'
 
 const subscriptionId = randomUUID()
 const change: PendingRiderChange = {
@@ -123,6 +124,18 @@ function fakeStore(
       return []
     },
     async requestLeave() {
+      return null
+    },
+    async reviews() {
+      return []
+    },
+    async reopenReview() {
+      return null
+    },
+    async endReview() {
+      return null
+    },
+    async outcome() {
       return null
     },
     ...extra,
@@ -568,5 +581,171 @@ describe('criança extra na mensalidade: a porta da conta (Família)', () => {
           (e) => e,
         ),
     ).toBeInstanceOf(OrderDependencyUnavailableError)
+  })
+})
+
+describe('criança extra em conferência: a equipe', () => {
+  const ACTOR = randomUUID()
+  const ref = { orderId: randomUUID(), componentId: randomUUID() }
+  const reviewKey = recurringRiderKey(ref.orderId, ref.componentId, 'join', 0)
+
+  test('conferir de novo pede a mesma mudança ao Payments e responde como a extra ficou', async () => {
+    const reopened: string[] = []
+    const { store, resolved } = fakeStore(
+      {},
+      {
+        async reopenReview(target, key) {
+          reopened.push(key)
+          return { ...target, subscriptionId, change: { ...change, key } }
+        },
+        async prepare(orderId, componentId) {
+          return { orderId, componentId, subscriptionId, change: { ...change, key: reviewKey } }
+        },
+        async outcome(target) {
+          return { ...target, state: 'active', note: null }
+        },
+      },
+    )
+    const { riders, sent, logs } = service(store, async () => ok({ key: reviewKey }))
+    expect(await riders.retryReview({ ...ref, key: reviewKey }, ACTOR)).toEqual({
+      ...ref,
+      state: 'active',
+      note: null,
+    })
+    expect(reopened).toEqual([reviewKey])
+    expect(sent).toEqual([{ subscriptionId, key: reviewKey }])
+    expect(resolved[0]?.outcome.kind).toBe('confirmed')
+    expect(logs[0]).toEqual({
+      message: 'family_order.recurring_rider_review_reopened',
+      meta: { ...ref, key: reviewKey, actorId: ACTOR },
+    })
+  })
+
+  test('extra inexistente é 404; corpo fora do contrato é recusado antes do store', async () => {
+    let touched = false
+    const { store } = fakeStore(
+      {},
+      {
+        async reopenReview() {
+          touched = true
+          return null
+        },
+      },
+    )
+    const { riders } = service(store, async () => ok())
+    expect(
+      await riders.retryReview({ ...ref, key: reviewKey }, ACTOR).then(
+        () => null,
+        (error: unknown) => error,
+      ),
+    ).toBeInstanceOf(FamilyOrderNotFoundError)
+    touched = false
+    const invalid = await riders.retryReview({ ...ref, key: reviewKey, extra: 1 }, ACTOR).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(invalid).toBeInstanceOf(Error)
+    expect(touched).toBe(false)
+    expect(
+      await riders.endReview({ ...ref, key: reviewKey, note: 'curta' }, ACTOR).then(
+        () => null,
+        (error: unknown) => error,
+      ),
+    ).toBeInstanceOf(Error)
+  })
+
+  test('encerrar grava a nota e registra quem encerrou', async () => {
+    const ended: { key: string; note: string }[] = []
+    const { store } = fakeStore(
+      {},
+      {
+        async endReview(target, input) {
+          ended.push(input)
+          return { ...target, state: 'ended', note: `Encerrada pela equipe: ${input.note}` }
+        },
+      },
+    )
+    const { riders, logs, sent } = service(store, async () => ok())
+    const note = '  Conferido com a família: não quer a extra.  '
+    expect(await riders.endReview({ ...ref, key: reviewKey, note }, ACTOR)).toMatchObject({
+      state: 'ended',
+    })
+    expect(ended).toEqual([{ key: reviewKey, note: note.trim() }])
+    expect(sent).toEqual([])
+    expect(logs.map((item) => item.meta?.actorId)).toEqual([ACTOR])
+  })
+
+  describe('a porta HTTP', () => {
+    const TOKEN = 'token-do-funil'
+    const team = (role: string, extra: Record<string, string> = {}) => ({
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': ACTOR,
+      'x-auth-user-role': role,
+      'x-auth-user-status': 'active',
+      ...extra,
+    })
+    const calls: string[] = []
+    const riders = {
+      async reviews() {
+        calls.push('reviews')
+        return { items: [] }
+      },
+      async retryReview(_body: unknown, actorId: string) {
+        calls.push(`retry:${actorId}`)
+        return { ...ref, state: 'active' as const, note: null }
+      },
+      async endReview(body: unknown) {
+        if ((body as { note?: string }).note === 'conflito')
+          throw new FamilyOrderConflictError('Esta criança extra não está mais em conferência.')
+        calls.push('end')
+        return { ...ref, state: 'ended' as const, note: 'x' }
+      },
+    }
+    const call = (action: string, headers: Record<string, string>, body = '{}') =>
+      handleRiderReviewAction(
+        new Request(`http://funil/api/internal/family-rider-reviews/${action}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body,
+        }),
+        action,
+        { internalToken: TOKEN, riders },
+      )
+
+    test('a equipe lê; só a administração confere de novo ou encerra', async () => {
+      const read = await call('rider-reviews', team('staff'))
+      expect(read.status).toBe(200)
+      expect(read.headers.get('cache-control')).toBe('private, no-store')
+      expect((await call('rider-review-retry', team('staff'))).status).toBe(403)
+      expect((await call('rider-review-end', team('staff'))).status).toBe(403)
+      expect((await call('rider-review-retry', team('admin'))).status).toBe(200)
+      expect(calls).toEqual(['reviews', `retry:${ACTOR}`])
+    })
+
+    test('token, sessão assistida, conta inativa, ação, tamanho e JSON', async () => {
+      expect(
+        (await call('rider-reviews', { ...team('admin'), 'x-internal-token': 'x' })).status,
+      ).toBe(401)
+      expect((await call('rider-reviews', { 'x-internal-token': TOKEN })).status).toBe(401)
+      expect(
+        (await call('rider-review-end', team('admin', { 'x-auth-impersonator-id': randomUUID() })))
+          .status,
+      ).toBe(403)
+      expect(
+        (await call('rider-review-end', team('admin', { 'x-auth-account-id': randomUUID() })))
+          .status,
+      ).toBe(403)
+      expect(
+        (await call('rider-reviews', { ...team('admin'), 'x-auth-user-status': 'blocked' })).status,
+      ).toBe(403)
+      expect((await call('outra', team('admin'))).status).toBe(404)
+      expect((await call('rider-review-end', team('admin'), 'x'.repeat(3000))).status).toBe(413)
+      expect((await call('rider-review-end', team('admin'), '{')).status).toBe(400)
+      const conflict = await call('rider-review-end', team('admin'), '{"note":"conflito"}')
+      expect(conflict.status).toBe(409)
+      expect(((await conflict.json()) as { error: { code: string } }).error.code).toBe(
+        'FAMILY_ORDER_CONFLICT',
+      )
+    })
   })
 })

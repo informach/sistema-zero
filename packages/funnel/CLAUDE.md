@@ -74,11 +74,33 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   enviado é o início do período (coterminal começa no `fundedAt`, contrato do Core; o Members foi
   provado assim). Sem a entrega da base conferida → revisão.
 - **Fim:** assinatura da base encerrada (`handleClosed`, evento de assinatura numa cobrança de
-  assinatura) → `endRecurringRiders` termina as extras da cobrança. Retirar (ação
+  assinatura) → `endRecurringRiders` termina as extras da cobrança, inclusive as em `review` (sem a
+  assinatura da base não há mensalidade a conferir). Retirar (ação
   `recurring-rider-leave`): `active` → `leaving`; `joining` com mudança pendente continua `joining`
   com `leave_requested_at` (entra e sai em seguida); `joining` sem mudança → `ended` na hora;
   `review` → 409. Listar: ação `recurring-riders`. As duas só para quem cuida da cobrança da
   família (`buyerFamily` + `assertCurrent`; outra família = 404).
+- **Extra em conferência: a equipe (tela "Mensalidade da família" do Admin):**
+  `POST /api/internal/family-rider-reviews/:action` (`family-order/rider-review-http.ts`, página
+  `pages/api/internal/family-rider-reviews/[action].ts`), token interno + identidade da borda
+  (`x-auth-user-id|role|status`; inativo, impersonação e sessão de perfil = 403). `rider-reviews`
+  (equipe) lista até 100 extras em `review` com a direção derivada (com `joined_at` = saída, sem =
+  entrada) e a chave da mudança. `rider-review-retry` (administração, corpo `{orderId, componentId,
+  key}`) recalcula a MESMA mudança (mesma seq, mesmo valor: as irmãs ficam seguradas enquanto uma
+  está em review) e volta para `joining`/`leaving`; chave diferente da atual = 409 "A conferência
+  desta criança extra mudou…"; base sem assinatura ou irmã com mudança pendente = 409. Depois roda
+  a fila daquela extra e devolve o desfecho (`FamilyRiderReviewOutcomeSchema`); o Payments responde
+  pela chave (replay: confirmada vira `active`, restaurada vira `abandoned`; valor diferente =
+  conflito e volta para `review` com o motivo). `rider-review-end` (administração, `+ note` de 10 a
+  500) encerra SÓ a extra que nunca entrou na mensalidade (direção `join`): grava
+  `"Encerrada pela equipe: <nota>"`, `ended` e `left_at`; a que já está na mensalidade sai pela
+  conferência de novo (a Efí precisa parar de cobrar). O ator fica no log
+  (`family_order.recurring_rider_review_reopened|ended`) e na auditoria da borda; sem migration.
+  Fechar a revisão do Payments primeiro: a tela segura "Conferir de novo" enquanto a mesma chave
+  está lá. Testes: o bloco "criança extra em conferência: a equipe" em
+  `tests/unit/family-order-recurring-riders.test.ts` e "a equipe confere de novo ou encerra a extra
+  em conferência" e "base encerrada também termina a extra em conferência" em
+  `tests/integration/family-order-postgres.test.ts`.
 - **Porta da conta (a tela da Conta do Família):** `POST /api/internal/family-account/:action`
   (`family-order/account-http.ts`, tabela `familyAccountActions`; página
   `pages/api/internal/family-account/[action].ts`), ações `recurring-riders` e
@@ -149,6 +171,12 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   e os dois cenários "proposta Família" da mensalidade em
   `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodados num
   Postgres local em 04/12/2026).
+- **O dinheiro do ciclo com extras (decisão de 05/12/2026):** a cobrança da renovação traz a base
+  e as extras juntas. O pedido guarda a parte de cada extra (`monthly_cents` da linha). O bônus do
+  embaixador não muda: renovação não converte (referrals) e a primeira cobrança da base nunca leva
+  extra, porque a extra só entra depois da cobrança proporcional dela. O Fiscal emite uma nota pelo
+  total pago no ciclo, com a descrição do pacote: é o mesmo serviço. Devolução de parte do ciclo
+  passa por `payment.partially_refunded` (Payments), que reduz bônus pendente e nota agendada.
 
 ## Saída antecipada do anual com devolução por componente (proposta Família, 04/12/2026)
 

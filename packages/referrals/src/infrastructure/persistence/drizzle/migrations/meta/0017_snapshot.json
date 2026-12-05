@@ -1,5 +1,5 @@
 {
-  "id": "da4cede0-c22c-40c9-a7f3-09995eba5ee8",
+  "id": "eeba7b52-4413-4359-8b7e-b5ecdc166f94",
   "prevId": "78a382a3-3cd9-4845-ba18-2c241daf9727",
   "version": "7",
   "dialect": "postgresql",
@@ -1168,135 +1168,6 @@
       },
       "isRLSEnabled": false
     },
-    "referrals.conversion_bonus_reconciliation_entries": {
-      "name": "conversion_bonus_reconciliation_entries",
-      "schema": "referrals",
-      "columns": {
-        "sequence": {
-          "name": "sequence",
-          "type": "bigserial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "conversion_id": {
-          "name": "conversion_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "entry_key": {
-          "name": "entry_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "operation_id": {
-          "name": "operation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt": {
-          "name": "receipt",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "conversion_bonus_entry_key_uq": {
-          "name": "conversion_bonus_entry_key_uq",
-          "columns": [
-            {
-              "expression": "conversion_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "entry_key",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "conversion_bonus_operation_uq": {
-          "name": "conversion_bonus_operation_uq",
-          "columns": [
-            {
-              "expression": "operation_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "conversion_bonus_entries_conversion_idx": {
-          "name": "conversion_bonus_entries_conversion_idx",
-          "columns": [
-            {
-              "expression": "conversion_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "sequence",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "conversion_bonus_reconciliation_entries_conversion_id_conversions_id_fk": {
-          "name": "conversion_bonus_reconciliation_entries_conversion_id_conversions_id_fk",
-          "tableFrom": "conversion_bonus_reconciliation_entries",
-          "tableTo": "conversions",
-          "schemaTo": "referrals",
-          "columnsFrom": [
-            "conversion_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "referrals.conversions": {
       "name": "conversions",
       "schema": "referrals",
@@ -1374,14 +1245,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "bonus_basis_context": {
-          "name": "bonus_basis_context",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "paid_bonus_cents": {
-          "name": "paid_bonus_cents",
+        "bonus_before_refund_cents": {
+          "name": "bonus_before_refund_cents",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
