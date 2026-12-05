@@ -900,6 +900,63 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
       )
     expect((await service.studentActivities(A, perfil(1))).map((a) => a.id)).toEqual([daAna.id])
   })
+
+  test('revisão do lote F: quem acompanha o perfil lê com read_progress e corrige com organize_activities, pela guarda de agora no Auth', async () => {
+    const { service, gateway, clock, quinto } = montar()
+    gateway.guardianNow = () => clock.now
+    await service.create(A, { classId: quinto, content: jornada, open: true }, paula)
+    const AVO = pessoa(9)
+    const SESSAO = '55555555-5555-4555-8555-555555555555'
+    const guarda = `${AVO}:${SESSAO}:${perfil(1)}`
+    const perguntas = () => gateway.calls.filter((c) => c.startsWith('guardian:'))
+    // A dona continua como antes: o Auth confirma a dona e a guarda nem é perguntada.
+    gateway.owners.set(perfil(1), FAMILIA)
+    expect((await service.familySchool(FAMILIA, perfil(1), SESSAO)).enrollments).toHaveLength(1)
+    expect(perguntas()).toEqual([])
+    // Quem acompanha, com read_progress na guarda de agora: lê a escola e os recados.
+    gateway.guardians.set(guarda, ['read_progress'])
+    expect((await service.familySchool(AVO, perfil(1), SESSAO)).enrollments).toHaveLength(1)
+    expect(Array.isArray(await service.familyThreads(AVO, perfil(1), SESSAO))).toBe(true)
+    expect(perguntas()).toEqual(['guardian:read_progress', 'guardian:read_progress'])
+    // A correção pede organize_activities (a mesma permissão que o Auth confere no resgate).
+    expect(
+      await falha(() =>
+        service.assertFamilyChild(AVO, perfil(1), {
+          permission: 'organize_activities',
+          guardianSessionId: SESSAO,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    gateway.guardians.set(guarda, ['organize_activities'])
+    await service.assertFamilyChild(AVO, perfil(1), {
+      permission: 'organize_activities',
+      guardianSessionId: SESSAO,
+    })
+    // Sem read_progress, sem a sessão de responsável (suporte, por exemplo) ou ex-responsável: 404.
+    expect(await falha(() => service.familySchool(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.guardians.set(guarda, ['read_progress'])
+    expect(await falha(() => service.familySchool(AVO, perfil(1)))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.guardians.delete(guarda)
+    expect(await falha(() => service.familyThreads(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // A resposta do Auth de outra sessão, vencida ou fora da forma: indisponível, nunca liberada.
+    gateway.guardians.set(guarda, ['read_progress'])
+    for (const answer of [
+      (body: Record<string, unknown>) => ({ ...body, actor: { userId: AVO, sessionId: FAMILIA } }),
+      (body: Record<string, unknown>) => ({ ...body, validUntil: clock.now.toISOString() }),
+      () => ({ allowed: true }),
+    ]) {
+      gateway.guardianAnswer = answer
+      expect(await falha(() => service.familySchool(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+        UpstreamUnavailableError,
+      )
+    }
+  })
 })
 
 describe('a aula em sala e a janela do Zappy (E4, P6)', () => {

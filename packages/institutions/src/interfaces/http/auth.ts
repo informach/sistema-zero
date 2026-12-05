@@ -10,7 +10,11 @@ import {
   parseInstitutionLinksHeader,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
-import { KIDS_IDENTITY_HEADERS, safeEqual } from '@sistemazero/core/security'
+import {
+  guardianSessionFromGatewayHeaders,
+  KIDS_IDENTITY_HEADERS,
+  safeEqual,
+} from '@sistemazero/core/security'
 import { ASSIGNMENT_FORBIDDEN_MESSAGES, type AssignmentActor } from '../../domain/assignment'
 import type { StaffActor } from '../../domain/institution'
 import type { MuralManager } from '../../domain/mural'
@@ -127,6 +131,16 @@ export function familyAccount(
     throw new ForbiddenError('A sessão de suporte não faz a inscrição pela família.')
   }
   return { userId: userId.toLowerCase() }
+}
+
+/**
+ * Revisão do lote F: a sessão de RESPONSÁVEL que a borda declarou (a regular própria do Família ou a
+ * adulta do Kids; nunca perfil, aluno, suporte ou desktop: `guardianSessionFromGatewayHeaders`, a
+ * mesma regra do Auth e do Members), ou `null`. Só identifica a sessão: quem decide a guarda é o
+ * Auth, a cada pedido.
+ */
+export function familyGuardianSession(headers: Headers): string | null {
+  return guardianSessionFromGatewayHeaders(headers)?.sessionId ?? null
 }
 
 /**

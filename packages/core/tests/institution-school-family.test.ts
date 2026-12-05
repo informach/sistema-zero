@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  PARENT_CHILD_SCHOOL_UNAVAILABLE,
   parseParentChildSchool,
   parseSchoolFamilyChild,
   SCHOOL_FAMILY_ACTIVITIES_MAX,
@@ -83,5 +84,31 @@ describe('a vaga da escola nas chaves dos pais', () => {
     expect(parseParentChildSchool(undefined)).toBeNull()
     expect(parseParentChildSchool({ aiChat: 'nao', reason: null })).toBeNull()
     expect(parseParentChildSchool({ aiChat: false, reason: 'outra' })).toBeNull()
+  })
+
+  test('revisão: a vaga que não deu para ler é um estado próprio, desligado, nunca "sem escola"', () => {
+    expect(PARENT_CHILD_SCHOOL_UNAVAILABLE).toEqual({
+      aiChat: false,
+      reason: 'indisponivel',
+      seatUnavailable: true,
+    })
+    expect(parseParentChildSchool({ ...PARENT_CHILD_SCHOOL_UNAVAILABLE })).toEqual({
+      aiChat: false,
+      reason: 'indisponivel',
+      seatUnavailable: true,
+    })
+    // A vaga lida com a regra indisponível continua sendo uma vaga (sem o campo).
+    expect(parseParentChildSchool({ aiChat: false, reason: 'indisponivel' })).toEqual({
+      aiChat: false,
+      reason: 'indisponivel',
+    })
+    // A vaga não lida nunca libera a conversa nem diz outro motivo.
+    expect(parseParentChildSchool({ aiChat: true, reason: null, seatUnavailable: true })).toBeNull()
+    expect(
+      parseParentChildSchool({ aiChat: false, reason: 'ano', seatUnavailable: true }),
+    ).toBeNull()
+    expect(
+      parseParentChildSchool({ aiChat: false, reason: 'indisponivel', seatUnavailable: 'sim' }),
+    ).toBeNull()
   })
 })

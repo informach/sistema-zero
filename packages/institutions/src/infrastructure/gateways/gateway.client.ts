@@ -1,7 +1,7 @@
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 import type { SchoolAccessGateway } from '../../domain/school-access'
-import type { SchoolContentGateway } from '../../domain/school-activities'
+import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
 
 /**
@@ -10,6 +10,7 @@ import type { SchoolLicenseGateway } from '../../domain/school-licenses'
  */
 export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolContentGateway &
+  FamilyGuardianGateway &
   SchoolAccessGateway &
   SchoolLicenseGateway
 
@@ -160,6 +161,15 @@ export function createInstitutionsGatewayClient(
       return post('/auth/internal/profiles/ownership', {
         accountId: input.accountId,
         profileId: input.profileId,
+      })
+    },
+
+    // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho no Família).
+    guardianAuthorization(input) {
+      return post('/auth/internal/guardian-authorization', {
+        actor: { userId: input.actor.userId, sessionId: input.actor.sessionId },
+        profileId: input.profileId,
+        permission: input.permission,
       })
     },
 
@@ -352,6 +362,7 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     applyIdentitySource: async () => unavailable,
     sendEmail: async () => unavailable,
     profileOwnership: async () => unavailable,
+    guardianAuthorization: async () => unavailable,
     checkStaffLink: async () => unavailable,
     syncInstitutionWall: async () => unavailable,
     lessonSets: async () => unavailable,

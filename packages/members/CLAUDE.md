@@ -5,7 +5,10 @@
 `GET /members/parents/children/:profileId/controls` responde `{controls, school}` quando o filho tem
 vaga numa escola (`ParentControlsService.readWithSchool` → `SchoolZappyService.parentView`: a
 concessão efetiva do perfil na fonte `institution_contract` e a regra do Zappy de agora). Sem vaga, só
-`{controls}`. A vaga é lida depois da autorização dos pais; a falha da leitura não derruba as chaves.
+`{controls}`. A vaga é lida depois da autorização dos pais; a falha da leitura não derruba as chaves
+e nunca vira "sem escola" (revisão): vem `school: PARENT_CHILD_SCHOOL_UNAVAILABLE` do core
+(`{aiChat: false, reason: 'indisponivel', seatUnavailable: true}`), como a porta do Zappy, que falha
+fechada.
 Provas: `tests/integration/parent-controls.test.ts` e `tests/unit/school-e6.test.ts`.
 
 ## A tentativa da escola no tablet (05/12/2026, lote K)

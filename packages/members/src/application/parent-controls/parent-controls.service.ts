@@ -4,6 +4,7 @@ import type {
   ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
 import {
+  PARENT_CHILD_SCHOOL_UNAVAILABLE,
   type ParentChildSchoolView,
   SCHOOL_AI_CHAT_REASON_LABELS,
 } from '@sistemazero/core/institutions'
@@ -60,7 +61,9 @@ export class ParentControlsService {
   /**
    * Lote F (Família com escola): as chaves e a vaga da escola do filho numa leitura só. A vaga só é
    * lida depois de a autorização dos pais passar (a mesma de `read`); sem vaga, `school` é `null`.
-   * Falha ao ler a vaga não derruba as chaves: a tela dos pais fica sem a parte da escola.
+   * Falha ao ler a vaga não derruba as chaves e nunca vira "sem escola" (revisão do lote F): vira
+   * `PARENT_CHILD_SCHOOL_UNAVAILABLE` (desligada, `indisponivel`, `seatUnavailable`), como a porta do
+   * Zappy, que falha fechada.
    */
   async readWithSchool(
     actor: ParentProfileActor,
@@ -70,7 +73,9 @@ export class ParentControlsService {
     const controls = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
     this.assertCurrent(request)
     const school = this.school?.parentView
-      ? await this.school.parentView(request.profileId).catch(() => null)
+      ? await this.school
+          .parentView(request.profileId)
+          .catch((): ParentChildSchoolView => ({ ...PARENT_CHILD_SCHOOL_UNAVAILABLE }))
       : null
     return { controls, school }
   }

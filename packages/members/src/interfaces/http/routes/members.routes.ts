@@ -1099,7 +1099,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         { query: ChildrenStatsQuery },
       )
       // Controles por criança: sessão parental atual e manage_consents revalidados no Auth. Lote F:
-      // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga).
+      // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga; a
+      // vaga que não deu para ler vem como `seatUnavailable`, nunca ausente).
       .get(
         '/parents/children/:profileId/controls',
         async ({ headers, params, set }) => {

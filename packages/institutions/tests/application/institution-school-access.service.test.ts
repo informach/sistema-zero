@@ -391,6 +391,25 @@ describe('o perfil do aluno no Auth (E5)', () => {
       UpstreamUnavailableError,
     )
   })
+
+  test('revisão do lote F: a segunda correção (o bilhete já usado, aberto de novo) não muda nada', async () => {
+    const { students, auth, access, world, A, theo } = await montar()
+    await students.activate(A, theo.enrollment?.id ?? '', gestao)
+    const familia = perfil(52)
+    auth.links.set(theo.registrationId, {
+      institutionId: A,
+      registrationId: theo.registrationId,
+      profileId: familia,
+      provisional: false,
+    })
+    expect(await access.syncProfileLinks(familia)).toBe(1)
+    const depoisDaPrimeira = JSON.stringify(world.state.enrollments)
+    const chamadas = auth.calls.length
+    // De novo, logo depois: o Auth é lido outra vez, e nenhuma matrícula muda.
+    expect(await access.syncProfileLinks(familia)).toBe(0)
+    expect(JSON.stringify(world.state.enrollments)).toBe(depoisDaPrimeira)
+    expect(auth.calls.slice(chamadas)).toEqual(['resolve'])
+  })
 })
 
 describe('bilhetes e crachás (G10)', () => {

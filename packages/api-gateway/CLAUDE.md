@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A escola do filho para a família (05/12/2026, Sistema Zero Escola F)
+
+- `institutions-family-school` (GET, conta ativa, sem trilha) e `institutions-family-school-sync`
+  (POST, conta ativa, com trilha, 1 KB) em `institutions-routes.ts`; o Kids não alcança.
+- Revisão: `auth-internal-guardian-authorization` (POST `/auth/internal/guardian-authorization`, só o
+  HMAC do `institutions`, `authTransforms`, 4 KB, 300/min) na lista
+  `INSTITUTIONS_CONSUMER_ROUTE_IDS`: a guarda de agora de quem acompanha o perfil sem ser o dono. O
+  HMAC não injeta `x-auth-*` (a rota do auth recusa qualquer um). Teste: `institutions-config`.
+
 ## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
 
 O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:

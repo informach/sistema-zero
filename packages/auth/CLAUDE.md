@@ -56,6 +56,10 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
 - **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
   SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
   de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
+- **Quem o resgate aceita** em `link_existing`: o adulto com `organize_activities` na guarda de agora
+  (`guardianAuthority.authorize`, a ponte do dono antigo incluída). O Família oferece no bilhete os
+  perfis sob guarda com essa permissão, e o serviço das escolas segue a mesma regra na correção da
+  matrícula, perguntando a `/auth/internal/guardian-authorization` pela borda (lote F, revisão).
 - **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
   `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
   (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.

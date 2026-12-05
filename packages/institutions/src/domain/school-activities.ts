@@ -1,3 +1,4 @@
+import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
 import {
   type AssignmentEndReason,
   type AssignmentStatus,
@@ -501,6 +502,16 @@ export interface SchoolContentGateway {
   resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult>
   /** `POST /members/internal/school-content/attempts`: 200 `{attempts}`. */
   schoolAttempts(input: SchoolAttemptsRequest): Promise<GatewayResult>
+}
+
+/**
+ * Revisão do lote F: a guarda de agora no Auth (`POST /auth/internal/guardian-authorization`, a
+ * mesma consulta do Members e do resgate do bilhete): o adulto, com a sessão de responsável de
+ * agora, tem a guarda do perfil com aquela permissão? 200 com a decisão do core
+ * (`GuardianAuthorizationDecisionSchema`).
+ */
+export interface FamilyGuardianGateway {
+  guardianAuthorization(input: GuardianAuthorizationRequest): Promise<GatewayResult>
 }
 
 // ── Vistas ──────────────────────────────────────────────────────────────────────────────────

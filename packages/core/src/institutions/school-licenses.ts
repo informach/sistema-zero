@@ -182,19 +182,37 @@ export interface SchoolAiChatControl {
  * (`GET /members/parents/children/:profileId/controls`, campo `school`, ausente sem vaga). É a
  * concessão efetiva do perfil na fonte `institution_contract`, não uma conta feita pela conta da
  * família. `aiChat` e `reason` são a regra do Zappy da escola de agora (os pais só desligam além dela).
+ *
+ * Revisão do lote F: `seatUnavailable` (só `true`, como o `progressUnavailable` das atividades) diz
+ * que não deu para ler a vaga agora. O filho pode ter escola ou não; a conversa fica desligada com o
+ * motivo `indisponivel` (a mesma porta do Zappy falha fechada) e quem lê nunca conclui "sem escola"
+ * nem "com escola".
  */
 export interface ParentChildSchoolView {
   aiChat: boolean
   reason: SchoolAiChatReason | null
+  seatUnavailable?: true
 }
+
+/** A vaga que não deu para ler (revisão do lote F): desligada, `indisponivel`, sem dizer se há escola. */
+export const PARENT_CHILD_SCHOOL_UNAVAILABLE: Readonly<ParentChildSchoolView> = Object.freeze({
+  aiChat: false,
+  reason: 'indisponivel',
+  seatUnavailable: true,
+})
 
 /** Lê o campo `school` das chaves dos pais; ausente ou fora da forma, `null` (sem vaga ou sem leitura). */
 export function parseParentChildSchool(input: unknown): ParentChildSchoolView | null {
   if (!isRecord(input)) return null
-  const { aiChat, reason } = input
+  const { aiChat, reason, seatUnavailable } = input
   if (typeof aiChat !== 'boolean') return null
   if (reason !== null && !(SCHOOL_AI_CHAT_REASONS as readonly unknown[]).includes(reason))
     return null
+  if (seatUnavailable !== undefined) {
+    // A vaga não lida só vale desligada e com o motivo de indisponível.
+    if (seatUnavailable !== true || aiChat || reason !== 'indisponivel') return null
+    return { aiChat: false, reason: 'indisponivel', seatUnavailable: true }
+  }
   return { aiChat, reason: reason as SchoolAiChatReason | null }
 }
 

@@ -56,6 +56,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-school-devices-revoke',
   // E6: as vagas e as licenças da escola no Members (contrato, vagas e Jornada do professor).
   ...SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
+  // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho e a correção
+  // depois do bilhete), a mesma consulta do Members e do resgate no Auth.
+  'auth-internal-guardian-authorization',
 ] as const
 
 /**
@@ -394,6 +397,17 @@ export function institutionsGateway(opts: {
         id: 'auth-internal-profiles-ownership',
         methods: ['POST'],
         pathPattern: '/auth/internal/profiles/ownership',
+        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      },
+      // Revisão do lote F: quem acompanha um perfil sem ser a dona lê a escola do filho com
+      // `read_progress` e corrige a matrícula com `organize_activities`, pela guarda de agora no auth
+      // (a sessão de responsável vem dos `x-auth-*` da família; aqui o HMAC não injeta identidade, e
+      // a rota do auth recusa qualquer `x-auth-*`). Só o consumidor `institutions`.
+      {
+        ...vinculoNoAuth,
+        id: 'auth-internal-guardian-authorization',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/guardian-authorization',
         rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
       // ── O mural de cada instituição (lote 17) ──────────────────────────────────────────────

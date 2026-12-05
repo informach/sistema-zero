@@ -168,21 +168,39 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(asked).toEqual([profileId])
   })
 
-  test('lote F: sem vaga (ou a leitura da vaga falhou), a resposta fica só com as chaves', async () => {
-    const views = [async () => null, async () => Promise.reject(new Error('fora'))]
-    for (const parentView of views) {
-      const ctx = buildApp({
-        internalToken: TOKEN,
-        schoolZappy: { control: async () => null, parentView },
-      })
-      const { accountId, profileId } = ids()
-      ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
-      const res = await ctx.app.handle(
-        new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
-      )
-      expect(res.status).toBe(200)
-      expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
-    }
+  test('lote F: sem vaga, a resposta fica só com as chaves', async () => {
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      schoolZappy: { control: async () => null, parentView: async () => null },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const res = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+    )
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+  })
+
+  test('revisão do lote F: a leitura da vaga que falha vira o estado indisponível, nunca "sem escola"', async () => {
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      schoolZappy: {
+        control: async () => null,
+        parentView: async () => Promise.reject(new Error('fora')),
+      },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const res = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+    )
+    expect(res.status).toBe(200)
+    // As chaves continuam; a parte da escola diz que não deu para conferir (desligada, como a porta).
+    expect(await res.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
+    })
   })
 
   test('pedido vazio, chave desconhecida ou limite fora da régua é recusado', async () => {

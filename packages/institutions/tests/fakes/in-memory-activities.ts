@@ -1,3 +1,4 @@
+import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
 import type {
   AssignmentStatus,
   InstitutionGrade,
@@ -1003,6 +1004,30 @@ export class FakeActivitiesGateway {
     this.calls.push('ownership')
     if (this.down) return { status: 502, body: null }
     return { status: 200, body: { valid: this.owners.get(input.profileId) === input.accountId } }
+  }
+
+  /**
+   * Revisão do lote F: a guarda de agora no Auth, por `userId:sessionId:profileId` → as permissões.
+   * `guardianNow` é o relógio da decisão (vale 1 s); `guardianAnswer` troca a resposta (o Auth torto).
+   */
+  readonly guardians = new Map<string, readonly string[]>()
+  guardianNow: () => Date = () => new Date()
+  guardianAnswer: ((body: Record<string, unknown>) => unknown) | null = null
+
+  async guardianAuthorization(input: GuardianAuthorizationRequest): Promise<GatewayResult> {
+    this.calls.push(`guardian:${input.permission}`)
+    if (this.down) return { status: 502, body: null }
+    const key = `${input.actor.userId}:${input.actor.sessionId}:${input.profileId}`
+    const allowed = (this.guardians.get(key) ?? []).includes(input.permission)
+    const body = {
+      actor: { userId: input.actor.userId, sessionId: input.actor.sessionId },
+      profileId: input.profileId,
+      permission: input.permission,
+      allowed,
+      authorizationVersion: allowed ? 1 : null,
+      validUntil: new Date(this.guardianNow().getTime() + 1_000).toISOString(),
+    }
+    return { status: 200, body: this.guardianAnswer ? this.guardianAnswer(body) : body }
   }
 
   async resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult> {

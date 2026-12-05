@@ -134,6 +134,23 @@ describe('protocolo de identidade versionado pela borda', () => {
     expect('createChildProfile' in client).toBe(false)
   })
 
+  test('revisão do lote F: a guarda de quem acompanha vai ao Auth assinada, só com o pedido do core', async () => {
+    const { client, pedidos } = cliente()
+    const sessionId = '55555555-5555-4555-8555-555555555555'
+    await client.guardianAuthorization({
+      actor: { userId: USER, sessionId },
+      profileId: INSTITUTION,
+      permission: 'read_progress',
+    })
+    expect(new URL(pedidos[0]!.url).pathname).toBe('/auth/internal/guardian-authorization')
+    expect(JSON.parse(pedidos[0]!.body)).toEqual({
+      actor: { userId: USER, sessionId },
+      profileId: INSTITUTION,
+      permission: 'read_progress',
+    })
+    expect(assinaturaValida(pedidos[0]!)).toBe(true)
+  })
+
   test('e-mail mantém chave de idempotência dentro da assinatura', async () => {
     const { client, pedidos } = cliente()
     await client.sendEmail(

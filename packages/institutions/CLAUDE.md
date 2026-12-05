@@ -4,11 +4,18 @@
 
 - `GET /institutions/family/children/:profileId/school` (`familySchool`): as matrículas ATIVAS do
   perfil, com a escola, a turma, quem dá aula e as atividades que ele recebeu (sem o rascunho, sem
-  os colegas, sem o resultado). O Auth confere antes que o perfil é da conta (`assertFamilyChild`,
-  o mesmo dos recados do E4).
+  os colegas, sem o resultado). O Auth decide antes (`assertFamilyChild`, também nos recados do E4):
+  a dona do perfil (`profileOwnership`) ou, revisão do lote F, quem acompanha com a sessão de
+  responsável de agora (`familyGuardianSession`, o `guardianSessionFromGatewayHeaders` do core) e
+  `read_progress` na guarda de agora (`guardianAuthorization` →
+  `/auth/internal/guardian-authorization`, rota da borda `auth-internal-guardian-authorization`, só
+  do consumidor `institutions`). A decisão é conferida contra o pedido (usuário, sessão, perfil,
+  permissão, validade de até 2 s); fora disso, 502. Sem a sessão de responsável (suporte), só a dona.
 - `POST /institutions/family/children/:profileId/school-sync`: depois do resgate do bilhete, as
   matrículas passam a apontar o perfil que o Auth diz ser o de agora (`syncProfileLinks`, todas as
-  escolas, com as vagas do E6). Só a conta dona; a sessão de suporte é recusada.
+  escolas, com as vagas do E6; repetir não muda nada). A dona ou quem acompanha com
+  `organize_activities` (a mesma permissão que o Auth confere no resgate); a sessão de suporte é
+  recusada.
 - Provas: `institution-school-activities.service`, `activities-routes`,
   `institution-school-access.service` e o caso F de `tests/db/isolation.test.ts`.
 
