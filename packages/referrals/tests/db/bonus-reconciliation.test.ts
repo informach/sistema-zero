@@ -263,24 +263,33 @@ run(
     expect((await pg.sql`select status from referrals.conversions where id=${id}`)[0]?.status).toBe(
       'pending',
     )
-    const ready = evidence(sourceFact)
-    const deadline = new Date(Date.now() + 200).toISOString()
     let inserted = false
+    let pending: Promise<boolean> | undefined
     await pg.sql.unsafe(
       `create function referrals.test_wait_bonus_commit() returns trigger language plpgsql as $$ begin if new.data->>'kind'='source' then perform pg_advisory_xact_lock(738001); end if; return null; end $$; create trigger test_wait_bonus_commit after insert on referrals.conversion_bonus_reconciliation_entries for each row execute function referrals.test_wait_bonus_commit()`,
     )
     const locker = await pg.sql.reserve()
     try {
       await locker`select pg_advisory_lock(738001)`
-      const pending = repo.apply(paymentId, {
-        ...ready,
-        validUntil: deadline,
-        assertCurrent() {
-          const now = ready.assertCurrent()
-          if (now >= Date.parse(deadline)) throw new Error('clipped window closed')
-          return now
-        },
-      })
+      // Start the same 200 ms lease after fixture DDL/lock setup, not before it.
+      const ready = evidence(sourceFact)
+      const deadline = new Date(Date.now() + 200).toISOString()
+      // Observe rejection immediately: statement_timeout can fire while this test polls locks.
+      // Always settle before teardown so no work reaches the next test's freshly seeded row.
+      pending = repo
+        .apply(paymentId, {
+          ...ready,
+          validUntil: deadline,
+          assertCurrent() {
+            const now = ready.assertCurrent()
+            if (now >= Date.parse(deadline)) throw new Error('clipped window closed')
+            return now
+          },
+        })
+        .then(
+          () => false,
+          () => true,
+        )
       for (let attempt = 0; attempt < 500; attempt++) {
         const waiting =
           await pg.sql`select 1 from pg_locks where locktype='advisory' and objid=738001 and granted=false`
@@ -293,13 +302,7 @@ run(
       // SQL server observes its own clock. The lock is released only after the original deadline.
       while (Date.now() <= Date.parse(deadline)) await pg.sql`select 1`
       await locker`select pg_advisory_unlock(738001)`
-      let commitRefused = false
-      try {
-        await pending
-      } catch {
-        commitRefused = true
-      }
-      expect(commitRefused).toBe(true)
+      expect(await pending).toBe(true)
       expect((await repo.history(id)).length).toBe(0)
       expect(
         (await pg.sql`select bonus_basis_context from referrals.conversions where id=${id}`)[0]
@@ -307,6 +310,7 @@ run(
       ).toBeNull()
     } finally {
       await locker`select pg_advisory_unlock_all()`
+      await pending
       locker.release()
       await pg.sql.unsafe(
         'drop trigger test_wait_bonus_commit on referrals.conversion_bonus_reconciliation_entries; drop function referrals.test_wait_bonus_commit()',

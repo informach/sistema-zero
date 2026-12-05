@@ -1329,3 +1329,19 @@ aprovados; revisão independente somente leitura não confirmou defeito no delta
 O CI global 47485685375 permanece reprovado, sem deploy. A rodada documental b0da0a686 foi
 cancelada por repetir o mesmo teste obsoleto. A próxima composição inclui esta correção e
 a FAM-90, ainda sujeita ao CI completo e à confirmação da implantação.
+
+
+## CI final — isolamento do teste SQL de prazo do bônus
+
+No SQL47492851323, a operação podia rejeitar por `statement_timeout` enquanto o teste
+observava o lock do INSERT, antes do `await pending`. O runner encerrava o caso por
+rejeição não tratada e a continuação encontrava a fixture seguinte já truncada.
+A correção anexa o tratamento imediatamente e sempre aguarda o término após liberar
+o lock, antes do teardown. Os mesmos200ms passam a começar depois do DDL/lock da
+fixture. O witness do INSERT, o prazo original, a rejeição, o ledger vazio e a base
+nula continuam obrigatórios; nenhum guard ou fonte financeira foi alterado.
+
+RED: GitHub69b6b9115, job145589293477:70/1 e1erro entre testes. GREEN local:
+71/433 em8arquivos, PostgreSQL descartável próprio limpo, sem erro entre testes.
+Biome1arquivo verde. Revisão independente estática confirmou o isolamento e a
+preservação das assertions, sem executar testes ou modificar arquivos.

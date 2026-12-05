@@ -2970,3 +2970,15 @@ prova regular local não consulta o Mural. Revisão independente readonly confir
 não foi alegado bypass Auth real nem houve afrouxamento de guards. As quatro memórias dos
 pacotes foram atualizadas, substituindo o texto antigo de 48/96 jogos e SQL só em memória.
 Próximo: publicar a composição incluindo o teste fiscal 1398f68e6, CI completo e implantação.
+
+
+## 05/12 — composição69 e correção de isolamento SQL do bônus
+
+69b6b9115 está em staging remoto: FAM-90, teste fiscal e ajuste final do seed SSR.
+Tipos47492851493 (5/5) e interfaces47492851291 (2/2) passaram. SQL47492851323
+falhou no teste de prazo do bônus: rejeição observada tarde deixava a continuação
+atravessar a fixture seguinte. Coordenação corrigiu exclusivamente o teste com
+handler imediato e settle no finally; mesmo prazo200ms depois da preparação e
+mesmas assertions financeiras. PostgreSQL local71/433 verde, GUID próprio limpo;
+Biome e revisão estática independente verdes. Nenhuma regra financeira alterada.
+O CI global69 segue acompanhado; nenhuma implantação nova ou parada Fiscal feita.
