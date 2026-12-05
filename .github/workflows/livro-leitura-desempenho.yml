@@ -69,4 +69,6 @@ jobs:
         with:
           name: livro-paired-${{ matrix.device }}
           include-hidden-files: true
-          path: ${{ runner.temp }}/book-paired/
+          path: |
+            ${{ runner.temp }}/book-paired/
+            packages/community-kids/.cache/lesson-layout-results/
