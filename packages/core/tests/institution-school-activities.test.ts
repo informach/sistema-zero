@@ -78,6 +78,23 @@ describe('a atividade da escola no core (E4)', () => {
       }),
     ).toBe('concluiu')
     expect(schoolLessonProgress({ ...base, available: false, opened: true })).toBe('fora_do_ar')
+    // E6 ("Feita antes"): a conclusão de antes de receber (só chega quando a família deixa).
+    expect(
+      schoolLessonProgress({
+        ...base,
+        completedAt: '2027-03-01T15:00:00.000Z',
+        assignedAt: '2027-03-09T12:00:00.000Z',
+      }),
+    ).toBe('feita_antes')
+    expect(
+      schoolLessonProgress({
+        ...base,
+        completedAt: '2027-03-09T15:00:00.000Z',
+        objectivesPassed: 2,
+        assignedAt: '2027-03-09T12:00:00.000Z',
+      }),
+    ).toBe('concluiu')
+    expect(SCHOOL_ACTIVITY_PROGRESS_LABELS.feita_antes).toBe('Feita antes')
     expect(schoolAttemptProgress(null)).toBe('nao_comecou')
     expect(schoolAttemptProgress({ state: 'in_progress', completionMode: null })).toBe(
       'em_andamento',

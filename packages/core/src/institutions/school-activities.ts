@@ -203,6 +203,7 @@ export const SCHOOL_ACTIVITY_PROGRESS = [
   'concluiu',
   'concluiu_sem_apoio',
   'concluiu_com_apoio',
+  'feita_antes',
   'fora_do_ar',
 ] as const
 export type SchoolActivityProgress = (typeof SCHOOL_ACTIVITY_PROGRESS)[number]
@@ -216,6 +217,7 @@ export const SCHOOL_ACTIVITY_PROGRESS_LABELS: Readonly<Record<SchoolActivityProg
   concluiu: 'Concluiu',
   concluiu_sem_apoio: 'Concluiu sem apoio',
   concluiu_com_apoio: 'Concluiu com apoio',
+  feita_antes: 'Feita antes',
   fora_do_ar: 'Fora do ar',
 }
 
@@ -288,8 +290,19 @@ export function schoolLessonProgress(input: {
   objectivesTotal: number
   objectivesPassed: number
   verifications: number
+  /**
+   * E6 ("Feita antes"): quando o aluno recebeu a atividade. A conclusão de antes só chega à escola
+   * quando a família deixou (o Members tira o resto), e aparece como "Feita antes".
+   */
+  assignedAt?: string | null
 }): SchoolActivityProgress {
   if (!input.available) return 'fora_do_ar'
+  if (
+    input.completedAt !== null &&
+    input.assignedAt &&
+    Date.parse(input.completedAt) < Date.parse(input.assignedAt)
+  )
+    return 'feita_antes'
   if (input.completedAt !== null && input.objectivesPassed >= input.objectivesTotal)
     return 'concluiu'
   if (

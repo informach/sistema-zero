@@ -70,6 +70,44 @@ export interface LessonEvidenceFacts {
 }
 
 /**
+ * Sistema Zero Escola, E6 ("Feita antes"): tira dos fatos o que cada perfil fez antes de receber a
+ * atividade da escola (`hidden`: perfil → instante em que recebeu), para quem a família NÃO deixou
+ * compartilhar. É conservador: o que não tem data (a navegação, o quiz sem aprovação) só fica se o
+ * perfil tem outro fato da aula depois de receber, e a verificação fica só quando a última veio
+ * depois (a contagem dela pode incluir as de antes, já que o banco devolve o total agregado).
+ */
+export function hideFactsBeforeAssignment(
+  facts: LessonEvidenceFacts,
+  hidden: ReadonlyMap<string, Date>,
+  quizLessons: ReadonlyMap<string, string>,
+): LessonEvidenceFacts {
+  if (hidden.size === 0) return facts
+  const after = (profileId: string, at: Date) => {
+    const since = hidden.get(profileId)
+    return since === undefined || at.getTime() >= since.getTime()
+  }
+  const completions = facts.completions.filter((row) => after(row.profileId, row.completedAt))
+  const verifications = facts.verifications.filter((row) => after(row.profileId, row.lastAt))
+  const passes = facts.passes.filter((row) => after(row.profileId, row.passedAt))
+  const quizzes = facts.quizzes.filter(
+    (row) =>
+      !hidden.has(row.profileId) ||
+      (row.firstPassedAt !== null && after(row.profileId, row.firstPassedAt)),
+  )
+  const touched = new Set<string>()
+  for (const row of [...completions, ...verifications, ...passes])
+    touched.add(`${row.profileId}:${row.lessonId}`)
+  for (const row of quizzes) {
+    const lessonId = quizLessons.get(row.blockId)
+    if (lessonId) touched.add(`${row.profileId}:${lessonId}`)
+  }
+  const opened = facts.opened.filter(
+    (row) => !hidden.has(row.profileId) || touched.has(`${row.profileId}:${row.lessonId}`),
+  )
+  return { completions, verifications, passes, quizzes, opened }
+}
+
+/**
  * Lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, seção 6.2): um registro da
  * linha do tempo como o leitor o devolve. Só a data, a aula, o tipo e um booleano: a verificação
  * passou inteira (`bool_and` dos resultados), o quiz foi aprovado, a conclusão é sempre `true`.

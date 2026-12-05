@@ -727,4 +727,44 @@ describe('POST /members/internal/lesson-evidence', () => {
       new Date(day(8, 0).getTime() + 204 * 60_000).toISOString(),
     )
   })
+
+  test('E6 "Feita antes": a conclusão de antes de receber só chega quando a família deixa', async () => {
+    const { reader, lessons } = ctx
+    reader.completions.push({ userId: ana, lessonId: lessons.l1, completedAt: day(3) })
+    reader.completions.push({ userId: bia, lessonId: lessons.l1, completedAt: day(3) })
+    reader.navigation.push({ userId: ana, lessonId: lessons.l1 })
+    reader.navigation.push({ userId: bia, lessonId: lessons.l1 })
+    // A família da Bia deixou compartilhar; a da Ana não.
+    reader.sharing.add(bia)
+    const received = day(5).toISOString()
+    const res = await post(ctx, {
+      institutionId,
+      lessonIds: [lessons.l1],
+      profileIds: [ana, bia],
+      assignedSince: { [ana]: received, [bia]: received },
+    })
+    expect(res.status).toBe(200)
+    const body = res.json as LessonEvidenceResponse
+    const lesson = (profileId: string) =>
+      body.profiles.find((p) => p.profileId === profileId)?.lessons[0]
+    expect(lesson(ana)).toMatchObject({ completedAt: null, opened: false })
+    expect(lesson(bia)).toMatchObject({ completedAt: day(3).toISOString(), opened: true })
+    // Sem o campo (a tarefa antiga do lote 18), nada muda.
+    const old = await post(ctx, { institutionId, lessonIds: [lessons.l1], profileIds: [ana] })
+    expect((old.json as LessonEvidenceResponse).profiles[0]?.lessons[0]?.completedAt).toBe(
+      day(3).toISOString(),
+    )
+    // O perfil que não foi pedido ou o instante depois do corte recusam o pedido.
+    for (const assignedSince of [{ [caio]: received }, { [ana]: '2099-01-01T00:00:00.000Z' }])
+      expect(
+        (
+          await post(ctx, {
+            institutionId,
+            lessonIds: [lessons.l1],
+            profileIds: [ana],
+            assignedSince,
+          })
+        ).status,
+      ).toBe(400)
+  })
 })

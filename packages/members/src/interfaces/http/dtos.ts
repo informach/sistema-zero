@@ -539,6 +539,8 @@ export const ParentControlsBody = t.Object(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),
     limitWarning: t.Optional(t.Boolean()),
+    /** E6 (Sistema Zero Escola): "Feita antes", desligado por padrão. */
+    shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -1984,4 +1986,6 @@ export const LessonEvidenceBody = t.Object({
   until: t.Optional(t.Unknown()),
   timelineSince: t.Optional(t.Unknown()),
   skillsSince: t.Optional(t.Unknown()),
+  // E6 ("Feita antes"): quando cada aluno recebeu a atividade da escola.
+  assignedSince: t.Optional(t.Unknown()),
 })

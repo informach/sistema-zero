@@ -7,10 +7,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
-import {
-  AI_CHAT_OFF_MESSAGE,
-  type ParentControlsService,
-} from '../../../application/parent-controls/parent-controls.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { PensaProjectService } from '../../../application/pensa/project.service'
 import type { PensaTeamService } from '../../../application/pensa/team.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -57,7 +54,7 @@ export interface PensaRoutesDeps {
   credits: GetAiCreditsService
   adultJourney?: AdultJourneyService
   /** Chaves dos pais: com a conversa desligada, o Pensa da criança não gera nada. */
-  parentControls?: Pick<ParentControlsService, 'aiChatAllowed'>
+  parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
   internalToken?: string
 }
 
@@ -97,15 +94,15 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
         throw new AccessDeniedError('O Pensa não está liberado para esta conta.')
       return
     }
-    if (
-      deps.parentControls &&
-      !(await deps.parentControls.aiChatAllowed({
-        userId: who.profileId,
-        accountId: who.accountId,
-        privileged: who.privileged,
-      }))
-    )
-      pensaError('RESOURCES_UNAVAILABLE', AI_CHAT_OFF_MESSAGE)
+    // Os pais e, para a criança com vaga numa escola, a regra do Zappy da escola (E6).
+    const refusal = deps.parentControls
+      ? await deps.parentControls.aiChatRefusal({
+          userId: who.profileId,
+          accountId: who.accountId,
+          privileged: who.privileged,
+        })
+      : null
+    if (refusal) pensaError('RESOURCES_UNAVAILABLE', refusal)
     const [access, progress] = await Promise.all([
       deps.accessCheck.execute(who.accountId, ['pensa']),
       deps.getGamification.execute(who.profileId, who.accountId, {

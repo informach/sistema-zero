@@ -48,10 +48,7 @@ import type { LearningCourseRequest } from '../../../application/learning/learni
 import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
-import {
-  AI_CHAT_OFF_MESSAGE,
-  type ParentControlsService,
-} from '../../../application/parent-controls/parent-controls.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { ParentReportPrefsService } from '../../../application/parent-report/report-prefs.service'
 import type { NativeOwnPersonaService } from '../../../application/persona/native-own-persona.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
@@ -618,8 +615,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           assertMemberShellConsumer(headers['x-consumer-id'])
           await zappyActorAccess(body.actor)
           // Pergunta nova só com a conversa liberada pelos pais (completar a já aceita segue).
-          if (deps.parentControls && !(await deps.parentControls.aiChatAllowed(body.actor)))
-            throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
+          const refusal = deps.parentControls
+            ? await deps.parentControls.aiChatRefusal(body.actor)
+            : null
+          if (refusal) throw new AccessDeniedError(refusal)
           return zappy().reserve({
             userId: body.actor.userId,
             accountId: body.actor.accountId,

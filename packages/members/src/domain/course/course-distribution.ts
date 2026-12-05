@@ -80,11 +80,14 @@ export function courseMatchesAudience(
  * - `app`: o app da sessão (`x-auth-app`); `null` em token anterior à J4b.
  * - `subjectKind`: perfil (criança) ou conta adulta (`resolveLearnerSubjectKind`).
  * - `schoolStaff`: vínculo de equipe ativo com uma escola (claim `inst`, relida a cada emissão).
+ * - `schoolStaffInstitutionIds` (E6): as escolas desse vínculo, para a Jornada do professor (a fonte
+ *   `institution_link` de cada escola). Ausente = nenhuma.
  */
 export interface CourseSession {
   app: SessionApp | null
   subjectKind: 'learner_profile' | 'adult_account'
   schoolStaff: boolean
+  schoolStaffInstitutionIds?: readonly string[]
 }
 
 /**

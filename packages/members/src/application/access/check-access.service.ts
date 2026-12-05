@@ -48,6 +48,18 @@ export interface AdultJourneyCopies {
 }
 
 /**
+ * E6 (Sistema Zero Escola): a Jornada do professor. A pessoa da equipe com o vínculo aceito numa
+ * escola tem a fonte `institution_link` dessa escola, com a Jornada no público adulto.
+ */
+export interface SchoolStaffJourneyLicenses {
+  staffJourneyLicensed(
+    userId: string,
+    institutionIds: readonly string[],
+    now: Date,
+  ): Promise<boolean>
+}
+
+/**
  * Centraliza a trinca repetida nos endpoints de conteúdo: resolve o curso →
  * exige publicado (senão 404) → exige matrícula ATIVA do aluno (senão 403).
  * A checagem de acesso é leitura LOCAL (status + validade), sem chamar ninguém.
@@ -74,6 +86,7 @@ export class CheckAccessService {
     private readonly live: LiveLessonAccessPort,
     private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
     private readonly adultCopies?: AdultJourneyCopies,
+    private readonly schoolStaff?: SchoolStaffJourneyLicenses,
   ) {}
 
   async requireBySlug(
@@ -132,7 +145,7 @@ export class CheckAccessService {
     if (!session && course.origin === 'app_specific' && course.destination === 'escola')
       throw new AccessDeniedError()
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
-      return this.assertSharedJourneyAdult(userId, course)
+      return this.assertSharedJourneyAdult(userId, course, session)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
     // uma criança não o abre. (O curso da criança pedido pela conta segue a régua de sempre:
     // a Jornada não acha o perfil e recusa.)
@@ -196,8 +209,16 @@ export class CheckAccessService {
    * conversão, sem cópia provada o curso ainda não está na Jornada adulta e o adulto não o abre;
    * depois dela (J7), a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o curso
    * novo da Jornada já nasce sem cópia).
+   *
+   * E6: no app Escola, quem é da equipe de uma escola tem a Jornada do professor (a fonte
+   * `institution_link` vigente daquela escola). O progresso é o da conta adulta, o mesmo do
+   * Família; a licença só vale na sessão do Escola com o vínculo de equipe atestado.
    */
-  private async assertSharedJourneyAdult(userId: string, course: Course): Promise<CourseAccess> {
+  private async assertSharedJourneyAdult(
+    userId: string,
+    course: Course,
+    session: CourseSession,
+  ): Promise<CourseAccess> {
     const now = this.clock()
     const copies = (await this.adultCopies?.adultCopiesOf(course.id)) ?? []
     let entitlement: Awaited<ReturnType<EntitlementRepository['findActiveForCourse']>> = null
@@ -215,6 +236,14 @@ export class CheckAccessService {
     if (!entitlement && (await this.adultCopies?.adultJourneyConverted())) {
       entitlement = active.find((item) => item.accessType === 'all_courses') ?? null
     }
+    if (
+      !entitlement &&
+      session.app === 'escola' &&
+      session.schoolStaff &&
+      session.schoolStaffInstitutionIds?.length &&
+      (await this.schoolStaff?.staffJourneyLicensed(userId, session.schoolStaffInstitutionIds, now))
+    )
+      entitlement = EntitlementAggregate.virtualSchoolStaff(userId, now)
     if (!entitlement) throw new AccessDeniedError()
     const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null
     const ids = via ? [via.id, course.id] : [course.id]

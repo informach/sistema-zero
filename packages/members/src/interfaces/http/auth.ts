@@ -215,12 +215,17 @@ export function resolveLearnerSubjectKind(
  * relido pelo Auth a cada emissão).
  */
 export function resolveCourseSession(headers: Record<string, string | undefined>): CourseSession {
+  const staff = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).filter(
+    (link) => link.k === 'escola' && link.r !== 'aluno',
+  )
   return {
     app: parseSessionApp(headers[SESSION_APP_HEADER]),
     subjectKind: resolveLearnerSubjectKind(headers),
-    schoolStaff: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).some(
-      (link) => link.k === 'escola' && link.r !== 'aluno',
-    ),
+    schoolStaff: staff.length > 0,
+    // E6: as escolas do vínculo de equipe (a Jornada do professor é a licença de cada uma).
+    ...(staff.length > 0
+      ? { schoolStaffInstitutionIds: [...new Set(staff.map((link) => link.i))] }
+      : {}),
   }
 }
 

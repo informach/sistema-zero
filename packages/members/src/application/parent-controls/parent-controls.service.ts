@@ -3,6 +3,7 @@ import type {
   ParentProfileActor,
   ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import { SCHOOL_AI_CHAT_REASON_LABELS } from '@sistemazero/core/institutions'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
@@ -16,6 +17,7 @@ import type {
 } from '../../domain/ports/parent-controls-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
+import type { SchoolZappyService } from '../school-access/school-zappy.service'
 
 /** Quem pede uma conversa com IA, como as portas de IA o conhecem. */
 export interface AiChatActor {
@@ -36,6 +38,8 @@ export class ParentControlsService {
     private readonly repository: ParentControlsRepository,
     private readonly clock: () => Date,
     private readonly authority?: GuardianAuthorizationAuthority,
+    /** E6: a regra do Zappy da escola (a criança com vaga numa escola). Sem ela, só os pais. */
+    private readonly school?: Pick<SchoolZappyService, 'control'>,
   ) {}
 
   /** Leitura exige autorização para os controles, independente de quem paga. */
@@ -77,8 +81,20 @@ export class ParentControlsService {
    * contas antigas, e os pais dele também podem desligar.
    */
   async aiChatAllowed(actor: AiChatActor): Promise<boolean> {
-    if (actor.privileged || actor.audience === 'adult') return true
-    return (await this.forChild(actor.userId)).aiChat
+    return (await this.aiChatRefusal(actor)) === null
+  }
+
+  /**
+   * A frase da recusa da conversa com IA, ou `null` quando vale. Primeiro os pais, depois a regra da
+   * escola (E6): a escola só desliga, e os pais nunca ligam além dela. Falha ao ler a regra da escola
+   * vira recusa com a frase de indisponível.
+   */
+  async aiChatRefusal(actor: AiChatActor): Promise<string | null> {
+    if (actor.privileged || actor.audience === 'adult') return null
+    if (!(await this.forChild(actor.userId)).aiChat) return AI_CHAT_OFF_MESSAGE
+    const school = this.school ? await this.school.control(actor.userId) : null
+    if (!school || school.aiChat) return null
+    return SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel']
   }
 
   /** Cada operação consulta Auth novamente; não há reserva por progresso ou cache de guarda. */

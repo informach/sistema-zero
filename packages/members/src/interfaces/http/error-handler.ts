@@ -138,6 +138,12 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_CONTENT_INVALID: 400,
   // Revisão do E4: a aula de curso sem as evidências da aula (não é Kids, das crianças, gravado).
   SCHOOL_CONTENT_UNAVAILABLE: 409,
+  // Sistema Zero Escola, lote E6: as vagas, as licenças e o aluno no tablet da escola.
+  SCHOOL_ACCESS_INVALID: 400,
+  SCHOOL_SEAT_REQUIRED: 403,
+  SCHOOL_LESSON_GATED: 409,
+  SCHOOL_ACCESS_UNAVAILABLE: 503,
+  LESSON_CURRICULUM_REFS_INVALID: 400,
   LESSON_LOCKED: 423,
   COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,

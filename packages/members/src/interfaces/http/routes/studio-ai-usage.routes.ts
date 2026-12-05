@@ -3,10 +3,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
 import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { StudioAiUsageService } from '../../../application/ai-usage/studio-ai-usage.service'
-import {
-  AI_CHAT_OFF_MESSAGE,
-  type ParentControlsService,
-} from '../../../application/parent-controls/parent-controls.service'
+import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
@@ -20,7 +17,7 @@ export function studioAiUsageRoutes(deps: {
   accessCheck: AccessCheckService
   adultJourney?: AdultJourneyService
   /** Chaves dos pais: a conversa desligada recusa reservas novas da criança. */
-  parentControls?: Pick<ParentControlsService, 'aiChatAllowed'>
+  parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
 }) {
   return new Elysia({ prefix: '/members/internal/studio-ai' })
     .onTransform(({ headers }) => {
@@ -59,10 +56,12 @@ export function studioAiUsageRoutes(deps: {
         }
         if (
           (action.operation === 'reserve' || action.operation === 'dispatch') &&
-          deps.parentControls &&
-          !(await deps.parentControls.aiChatAllowed(actor))
-        )
-          throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
+          deps.parentControls
+        ) {
+          // Os pais e a regra do Zappy da escola (E6): a frase diz quem desligou.
+          const refusal = await deps.parentControls.aiChatRefusal(actor)
+          if (refusal) throw new AccessDeniedError(refusal)
+        }
         const context = actor.audience === 'adult' ? { audience: 'adult' as const } : {}
         switch (action.operation) {
           case 'reserve':

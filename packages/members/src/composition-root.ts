@@ -94,6 +94,7 @@ import { PintaLessonModelAuthoringService } from './application/learning/pinta-l
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
+import { LessonCurriculumRefsService } from './application/lesson-curriculum/lesson-curriculum-refs.service'
 import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
 import { LessonSetAdminService } from './application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from './application/lesson-sets/lesson-set-catalog.service'
@@ -130,6 +131,12 @@ import { GetRoomService } from './application/room/get-room.service'
 import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
+import { SchoolAccessService } from './application/school-access/school-access.service'
+import {
+  SchoolSeatAccess,
+  SchoolStudentLessonService,
+} from './application/school-access/school-student.service'
+import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
 import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
@@ -181,12 +188,14 @@ import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oau
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
+import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
@@ -225,6 +234,7 @@ import {
 } from './infrastructure/persistence/drizzle/help.repository'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
+import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
@@ -254,7 +264,9 @@ import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
+import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
+import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
@@ -479,6 +491,25 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     randomUUID,
   )
+  // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
+  // Jornada do professor).
+  const schoolAccessRepository = new DrizzleSchoolAccessRepository(db)
+  const schoolSeats = new SchoolSeatAccess({ grants: new DrizzleAccessRightsRepository(db), clock })
+  // A regra do Zappy da escola: o estado da turma vem do serviço das escolas pela borda (HMAC do
+  // consumidor `members`). Sem a borda configurada, a criança com vaga fica com o Zappy desligado
+  // (`indisponivel`); quem não tem vaga não é afetado.
+  const schoolZappy = new SchoolZappyService({
+    seats: schoolAccessRepository,
+    classes:
+      env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+        ? createSchoolClassSessionHttpGateway({
+            gatewayUrl: env.GATEWAY_URL,
+            hmacSecret: env.MEMBERS_HMAC_SECRET,
+          })
+        : undefined,
+    clock,
+    logger,
+  })
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
@@ -488,6 +519,8 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     // Jornada única (J4c): a compra da cópia `-adulto` vale no curso canônico.
     new DrizzleCourseEquivalenceRepository(db),
+    // E6: a Jornada do professor no app Escola (fonte `institution_link` vigente).
+    schoolAccessRepository,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
@@ -1013,6 +1046,8 @@ export async function createApplication(env: Env): Promise<Application> {
     new DrizzleParentControlsRepository(db, clock),
     clock,
     guardianAuthority,
+    // E6: a escola só desliga o Zappy; os pais nunca ligam além da regra da escola.
+    schoolZappy,
   )
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
@@ -1097,6 +1132,8 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     parentControls,
     accessCheck,
+    // E6: `schoolControls` junto das chaves dos pais (o Kids fecha o Zappy pela regra da escola).
+    schoolZappy,
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
   const getAvatarsByProfiles = new GetAvatarsByProfilesService(
@@ -1941,6 +1978,31 @@ export async function createApplication(env: Env): Promise<Application> {
       admin: new LessonSetAdminService(lessonSetRepository, clock, () => randomUUID()),
       catalog: new LessonSetCatalogService(lessonSetRepository),
       evidence: new LessonEvidenceService(new DrizzleLessonEvidenceRepository(db), clock, logger),
+    },
+    // Sistema Zero Escola, lote E6: as vagas e as licenças que o serviço das escolas grava, e a aula
+    // da Jornada no tablet da escola (sessão do crachá, pela vaga da escola da sessão).
+    schoolAccess: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new SchoolAccessService({ repository: schoolAccessRepository, clock, logger }),
+    },
+    schoolStudent: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      lessons: new SchoolStudentLessonService({
+        courses,
+        content: learningRepository,
+        seats: schoolSeats,
+        facts: new DrizzleSchoolStudentLessonFacts(db),
+        clock,
+      }),
+    },
+    // E6: as referências da BNCC de cada aula (editor de curso do Admin).
+    lessonCurriculumRefs: {
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new LessonCurriculumRefsService({
+        repository: new DrizzleLessonCurriculumRefsRepository(db),
+        clock,
+      }),
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.

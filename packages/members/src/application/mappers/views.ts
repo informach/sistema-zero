@@ -233,6 +233,8 @@ export interface GamificationMeView {
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
+  /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). */
+  schoolControls?: import('@sistemazero/core/institutions').SchoolAiChatControl
   xp: number
   /** Revisão curta das ferramentas do Estúdio; presente na vitrine kids. */
   studioUnlockRevision?: string

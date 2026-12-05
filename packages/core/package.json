@@ -126,6 +126,7 @@
     "./morada": "./src/morada/index.ts",
     "./morada/schema": "./src/morada/schema.ts",
     "./learning/pinta-lesson-model": "./src/learning/pinta-lesson-model.ts",
+    "./learning/curriculum-refs": "./src/learning/curriculum-refs.ts",
     "./http/gzip-file": "./src/http/gzip-file.ts",
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts"
   },

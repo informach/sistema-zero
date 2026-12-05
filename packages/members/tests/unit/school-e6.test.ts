@@ -1,0 +1,382 @@
+import { describe, expect, test } from 'bun:test'
+import { Elysia } from 'elysia'
+import { CheckAccessService } from '../../src/application/access/check-access.service'
+import {
+  AI_CHAT_OFF_MESSAGE,
+  ParentControlsService,
+} from '../../src/application/parent-controls/parent-controls.service'
+import { SchoolZappyService } from '../../src/application/school-access/school-zappy.service'
+import type { Course } from '../../src/domain/course/course'
+import type { CourseSession } from '../../src/domain/course/course-distribution'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import {
+  hideFactsBeforeAssignment,
+  type LessonEvidenceFacts,
+} from '../../src/domain/lesson-sets/lesson-evidence'
+import { schoolLessonGated } from '../../src/domain/school-access/school-lesson'
+import {
+  schoolContractWindow,
+  schoolSourceCapacity,
+} from '../../src/domain/school-access/school-license'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
+import { schoolStudentRoutes } from '../../src/interfaces/http/routes/school-student.routes'
+import { silentLogger } from '../fakes/in-memory'
+import { InMemoryParentControlsRepository } from '../fakes/parent-controls-in-memory'
+
+// Sistema Zero Escola, lote E6: as réguas puras, a Jornada do professor, a regra do Zappy da escola,
+// o "Feita antes" e as guardas das rotas novas (o consumidor das vagas e a sessão do crachá).
+
+const TOKEN = 'internal-token-16-chars!!'
+const ESCOLA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+const PERFIL = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+const CONTRATO = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+const AULA = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+
+function app(plugin: Elysia) {
+  return new Elysia()
+    .onError(({ code, error, set }) => {
+      const { status, body } = buildErrorResponse({ code, error, logger: silentLogger })
+      set.status = status
+      return body
+    })
+    .use(plugin)
+}
+
+describe('as réguas puras do E6', () => {
+  test('a vigência do contrato vai do começo do primeiro dia ao fim do último dia de São Paulo', () => {
+    const window = schoolContractWindow({ startsOn: '2027-02-01', endsOn: '2027-06-30' })
+    expect(window.startsAt.toISOString()).toBe('2027-02-01T03:00:00.000Z')
+    expect(window.endsAt?.toISOString()).toBe('2027-07-01T03:00:00.000Z')
+    expect(schoolContractWindow({ startsOn: '2027-02-01', endsOn: null }).endsAt).toBeNull()
+  })
+
+  test('a capacidade nunca fica abaixo das vagas já alocadas', () => {
+    expect(schoolSourceCapacity(20, 3)).toBe(20)
+    expect(schoolSourceCapacity(20, 25)).toBe(25)
+  })
+
+  test('a aula travada no tablet: blocos que só a conta guarda ou parte com critério', () => {
+    const block = (kind: string) => ({ content: { kind } }) as never
+    expect(schoolLessonGated({ blocks: [block('video'), block('text')] }, [])).toBe(false)
+    expect(schoolLessonGated({ blocks: [block('quiz')] }, [])).toBe(true)
+    expect(schoolLessonGated({ blocks: [block('studio')] }, [])).toBe(true)
+    expect(
+      schoolLessonGated({ blocks: [block('video')] }, [{ completion: { blockIds: ['v'] } }]),
+    ).toBe(true)
+    expect(
+      schoolLessonGated({ blocks: [block('video')] }, [{ completion: { blockIds: [] } }]),
+    ).toBe(false)
+  })
+
+  test('"Feita antes": sem a família deixar, some o que o aluno fez antes de receber', () => {
+    const before = new Date('2027-03-01T10:00:00.000Z')
+    const after = new Date('2027-03-12T10:00:00.000Z')
+    const facts: LessonEvidenceFacts = {
+      completions: [
+        { profileId: 'p1', lessonId: AULA, completedAt: before },
+        { profileId: 'p2', lessonId: AULA, completedAt: before },
+      ],
+      verifications: [
+        { profileId: 'p1', lessonId: AULA, sectionId: 's', count: 2, lastAt: before },
+        { profileId: 'p3', lessonId: AULA, sectionId: 's', count: 1, lastAt: after },
+      ],
+      passes: [
+        {
+          profileId: 'p1',
+          lessonId: AULA,
+          sectionId: 's',
+          checkId: 'c',
+          passedAt: before,
+          tries: 1,
+        },
+      ],
+      quizzes: [
+        {
+          profileId: 'p1',
+          blockId: 'q',
+          best: 100,
+          passed: true,
+          firstPassedAt: before,
+          attempts: 1,
+        },
+      ],
+      opened: [
+        { profileId: 'p1', lessonId: AULA },
+        { profileId: 'p3', lessonId: AULA },
+      ],
+    }
+    const hidden = new Map([
+      ['p1', new Date('2027-03-10T00:00:00.000Z')],
+      ['p3', new Date('2027-03-10T00:00:00.000Z')],
+    ])
+    const visible = hideFactsBeforeAssignment(facts, hidden, new Map([['q', AULA]]))
+    // p1 (sem permissão) perde tudo de antes, inclusive a navegação; p2 (fora do mapa) fica igual;
+    // p3 continua com a verificação de depois e com a navegação.
+    expect(visible.completions.map((row) => row.profileId)).toEqual(['p2'])
+    expect(visible.verifications.map((row) => row.profileId)).toEqual(['p3'])
+    expect(visible.passes).toEqual([])
+    expect(visible.quizzes).toEqual([])
+    expect(visible.opened.map((row) => row.profileId)).toEqual(['p3'])
+    expect(hideFactsBeforeAssignment(facts, new Map(), new Map())).toBe(facts)
+  })
+})
+
+describe('a Jornada do professor no app Escola (fonte institution_link)', () => {
+  const now = new Date('2027-03-10T12:00:00.000Z')
+  const teacherId = '11111111-1111-4111-8111-111111111111'
+  const canonical = {
+    id: '22222222-2222-4222-8222-222222222222',
+    slug: 'jornada-cade',
+    status: 'published',
+    audience: 'kids',
+    learner: 'child',
+    modality: 'recorded',
+    origin: 'shared_journey',
+    destination: null,
+  } as unknown as Course
+  function access(licensed: boolean, calls: string[][] = []) {
+    return new CheckAccessService(
+      { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
+      { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
+      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      () => now,
+      {} as never,
+      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
+      {
+        staffJourneyLicensed: async (_user: string, ids: readonly string[]) => {
+          calls.push([...ids])
+          return licensed
+        },
+      },
+    )
+  }
+  const teacher: CourseSession = {
+    app: 'escola',
+    subjectKind: 'adult_account',
+    schoolStaff: true,
+    schoolStaffInstitutionIds: [ESCOLA],
+  }
+
+  test('com a licença vigente, a professora abre a Jornada no Escola', async () => {
+    const calls: string[][] = []
+    const result = await access(true, calls).requireById(
+      teacherId,
+      canonical.id,
+      false,
+      teacherId,
+      'course',
+      teacher,
+    )
+    expect(result.entitlement.toSnapshot().sourceId).toBe('school-staff')
+    expect(calls).toEqual([[ESCOLA]])
+  })
+
+  test('sem a licença, no Família ou sem o vínculo, a licença da escola não vale', async () => {
+    for (const [licensed, session] of [
+      [false, teacher],
+      [true, { ...teacher, app: 'familia' }],
+      [true, { ...teacher, schoolStaff: false, schoolStaffInstitutionIds: [] }],
+    ] as const) {
+      const denied = await access(licensed)
+        .requireById(teacherId, canonical.id, false, teacherId, 'course', session as CourseSession)
+        .then(
+          () => null,
+          (reason: unknown) => reason,
+        )
+      expect(denied).toBeInstanceOf(AccessDeniedError)
+    }
+  })
+})
+
+describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
+  const status = (grade: string, zappy: string, zappyOn: boolean) => ({
+    institutionId: ESCOLA,
+    classId: CONTRATO,
+    grade,
+    zappy,
+    open: zappyOn,
+    sessionId: null,
+    closesAt: null,
+    zappyWindow: zappyOn,
+    zappyOn,
+  })
+  function zappy(seat: boolean, answer: unknown, calls = { n: 0 }) {
+    return new SchoolZappyService({
+      seats: { seatInstitutions: async () => (seat ? [ESCOLA] : []) },
+      classes: {
+        status: async () => {
+          calls.n++
+          return answer as never
+        },
+      },
+      clock: () => new Date('2027-03-10T12:00:00.000Z'),
+      logger: silentLogger,
+    })
+  }
+
+  test('sem vaga numa escola, nada muda (nem pergunta à escola)', async () => {
+    const calls = { n: 0 }
+    expect(await zappy(false, null, calls).control(PERFIL)).toBeNull()
+    expect(calls.n).toBe(0)
+  })
+
+  test('até o 5º ano, desligado; do 6º ao 9º, só com a aula aberta; no médio, pela turma', async () => {
+    expect(await zappy(true, status('ef4', 'desligado', false)).control(PERFIL)).toEqual({
+      aiChat: false,
+      rule: 'desligado',
+      reason: 'ano',
+    })
+    expect(await zappy(true, status('ef7', 'em_aula', false)).control(PERFIL)).toEqual({
+      aiChat: false,
+      rule: 'em_aula',
+      reason: 'aula',
+    })
+    expect((await zappy(true, status('ef7', 'em_aula', true)).control(PERFIL))?.aiChat).toBe(true)
+    expect(await zappy(true, status('em2', 'desligado', false)).control(PERFIL)).toMatchObject({
+      aiChat: false,
+      reason: 'turma',
+    })
+    expect((await zappy(true, status('em2', 'livre', true)).control(PERFIL))?.aiChat).toBe(true)
+  })
+
+  test('sem conseguir ler a regra, desligado; fora de uma turma da escola, sem regra', async () => {
+    expect(await zappy(true, null).control(PERFIL)).toMatchObject({
+      aiChat: false,
+      reason: 'indisponivel',
+    })
+    expect(await zappy(true, 'none').control(PERFIL)).toBeNull()
+  })
+
+  test('a leitura fica 15 s no processo (a falha não fica presa)', async () => {
+    const calls = { n: 0 }
+    const service = zappy(true, status('ef7', 'em_aula', true), calls)
+    await service.control(PERFIL)
+    await service.control(PERFIL)
+    expect(calls.n).toBe(1)
+    const failing = { n: 0 }
+    const down = zappy(true, null, failing)
+    await down.control(PERFIL)
+    await down.control(PERFIL)
+    expect(failing.n).toBe(2)
+  })
+
+  test('os pais desligam primeiro; a escola desliga depois; ninguém liga além da escola', async () => {
+    const repo = new InMemoryParentControlsRepository()
+    const clock = () => new Date('2027-03-10T12:00:00.000Z')
+    const actor = { userId: PERFIL, accountId: PERFIL, privileged: false }
+    const school = zappy(true, status('ef4', 'desligado', false))
+    const parents = new ParentControlsService(repo, clock, undefined, school)
+    expect(await parents.aiChatRefusal(actor)).toBe(
+      'A escola deixa o Zappy desligado até o 5º ano.',
+    )
+    expect(await parents.aiChatAllowed(actor)).toBe(false)
+    repo.rows.set(PERFIL, {
+      aiChat: false,
+      streak: true,
+      clube: true,
+      ranking: true,
+      dailyLimitMinutes: null,
+      limitWarning: true,
+      shareJourneyCompletionsWithSchool: false,
+      updatedBy: PERFIL,
+      updatedAt: clock(),
+    })
+    expect(await parents.aiChatRefusal(actor)).toBe(AI_CHAT_OFF_MESSAGE)
+    // A equipe e o adulto passam sem consulta.
+    expect(await parents.aiChatRefusal({ ...actor, privileged: true })).toBeNull()
+    expect(await parents.aiChatRefusal({ ...actor, audience: 'adult' })).toBeNull()
+  })
+})
+
+describe('as guardas das rotas novas do Members', () => {
+  const service = {
+    contract: async () => ({ journey: 'created', library: 'unchanged', libraryMissing: false }),
+    seats: async () => ({ allocated: 1, released: 0, unchanged: 0 }),
+    staff: async () => ({ change: 'created' }),
+  } as never
+  const put = (path: string, body: unknown, headers: Record<string, string>) =>
+    new Request(`http://local${path}`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+    })
+
+  test('as vagas: só o consumidor institutions com o token interno; o contrato do corpo é o do caminho', async () => {
+    const routes = app(schoolAccessRoutes({ internalToken: TOKEN, service }))
+    const ok = { 'x-internal-token': TOKEN, 'x-consumer-id': 'institutions' }
+    expect((await routes.handle(put('/members/internal/school-access/seats', {}, ok))).status).toBe(
+      200,
+    )
+    expect(
+      (
+        await routes.handle(
+          put('/members/internal/school-access/seats', {}, { ...ok, 'x-consumer-id': 'members' }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await routes.handle(
+          put('/members/internal/school-access/seats', {}, { 'x-consumer-id': 'institutions' }),
+        )
+      ).status,
+    ).toBe(401)
+    expect(
+      (
+        await routes.handle(
+          put(
+            `/members/internal/school-access/contracts/${CONTRATO}`,
+            { contractId: CONTRATO },
+            ok,
+          ),
+        )
+      ).status,
+    ).toBe(200)
+    expect(
+      (
+        await routes.handle(
+          put(`/members/internal/school-access/contracts/${CONTRATO}`, { contractId: AULA }, ok),
+        )
+      ).status,
+    ).toBe(400)
+  })
+
+  test('a aula no tablet: só a sessão do crachá, com a escola da claim', async () => {
+    const reads: unknown[] = []
+    const routes = app(
+      schoolStudentRoutes({
+        internalToken: TOKEN,
+        lessons: {
+          read: async (student: unknown) => {
+            reads.push(student)
+            return { ok: true }
+          },
+          savePosition: async () => ({ ok: true }),
+          complete: async () => ({ ok: true }),
+        } as never,
+      }),
+    )
+    const school = {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': PERFIL,
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'school',
+      'x-auth-kids-session-id': CONTRATO,
+      'x-auth-kids-institution-id': ESCOLA,
+    }
+    const get = (headers: Record<string, string>) =>
+      routes.handle(new Request(`http://local/members/school-student/lessons/${AULA}`, { headers }))
+    expect((await get(school)).status).toBe(200)
+    expect(reads).toEqual([{ profileId: PERFIL, institutionId: ESCOLA }])
+    // A criança da família (sessão de estudo), o responsável e a sessão sem a escola: recusados.
+    expect((await get({ ...school, 'x-auth-kids-context': 'student' })).status).toBe(403)
+    expect((await get({ ...school, 'x-auth-kids-context': 'parent' })).status).toBe(403)
+    const { 'x-auth-kids-institution-id': _drop, ...noInstitution } = school
+    expect((await get(noInstitution)).status).toBe(401)
+    expect((await get({ ...school, 'x-auth-account-id': PERFIL })).status).toBe(403)
+    expect((await get({ ...school, 'x-auth-impersonator-id': PERFIL })).status).toBe(403)
+    expect(reads).toHaveLength(1)
+  })
+})

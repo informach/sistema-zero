@@ -84,6 +84,10 @@ import {
   LEARNING_HISTORY_DECISIONS_PATH,
   learningHistoryAdminRoutes,
 } from './routes/learning-history-admin.routes'
+import {
+  type LessonCurriculumRefsRoutesDeps,
+  lessonCurriculumRefsRoutes,
+} from './routes/lesson-curriculum-refs.routes'
 import { lessonQuestionRoutes } from './routes/lesson-questions.routes'
 import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
 import { type LiveRoutesDeps, liveRoutes } from './routes/live.routes'
@@ -100,7 +104,9 @@ import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
+import { type SchoolAccessRoutesDeps, schoolAccessRoutes } from './routes/school-access.routes'
 import { type SchoolContentRoutesDeps, schoolContentRoutes } from './routes/school-content.routes'
+import { type SchoolStudentRoutesDeps, schoolStudentRoutes } from './routes/school-student.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -184,6 +190,14 @@ export interface HttpDeps {
    * para o serviço das escolas. Sem ele, as rotas respondem 424 (com as mesmas guardas).
    */
   schoolContent?: SchoolContentRoutesDeps
+  /**
+   * Sistema Zero Escola, lote E6: as vagas e as licenças que o serviço das escolas grava, e a aula
+   * da Jornada no tablet da escola. Sem eles, as rotas respondem 424 (com as mesmas guardas).
+   */
+  schoolAccess?: SchoolAccessRoutesDeps
+  schoolStudent?: SchoolStudentRoutesDeps
+  /** E6: as referências da BNCC de cada aula (editor de curso do Admin). */
+  lessonCurriculumRefs?: LessonCurriculumRefsRoutesDeps
   content: ContentRoutesDeps
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
@@ -485,6 +499,13 @@ export function createServer(deps: HttpDeps) {
     ),
   )
   app.use(schoolContentRoutes(deps.schoolContent ?? { internalToken: deps.admin.internalToken }))
+  app.use(schoolAccessRoutes(deps.schoolAccess ?? { internalToken: deps.admin.internalToken }))
+  app.use(schoolStudentRoutes(deps.schoolStudent ?? { internalToken: deps.admin.internalToken }))
+  app.use(
+    deps.lessonCurriculumRefs
+      ? lessonCurriculumRefsRoutes(deps.lessonCurriculumRefs)
+      : new Elysia(),
+  )
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))

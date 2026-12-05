@@ -1828,6 +1828,13 @@
       "when": 1796438565669,
       "tag": "0260_e5_tentativa_da_escola",
       "breakpoints": true
+    },
+    {
+      "idx": 261,
+      "version": "7",
+      "when": 1796446774906,
+      "tag": "0261_e6_bncc_e_feita_antes",
+      "breakpoints": true
     }
   ]
 }

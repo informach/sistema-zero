@@ -45,4 +45,9 @@ export interface LessonEvidenceReader {
     since: Date
     until: Date
   }): Promise<SkillFacts>
+  /**
+   * E6 ("Feita antes"): os perfis cuja família ligou `shareJourneyCompletionsWithSchool`. Sem linha
+   * nas chaves dos pais, o perfil não compartilha (o padrão é desligado).
+   */
+  sharingWithSchool(profileIds: readonly string[]): Promise<Set<string>>
 }

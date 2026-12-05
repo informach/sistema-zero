@@ -17,6 +17,7 @@ import {
   lessonStructures,
   lessons,
   modules,
+  parentControls,
   quizAttempts,
 } from './schema'
 
@@ -44,6 +45,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  */
 export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
   constructor(private readonly db: Database) {}
+
+  /** E6 ("Feita antes"): só quem a família deixou compartilhar com a escola. */
+  async sharingWithSchool(profileIds: readonly string[]): Promise<Set<string>> {
+    if (profileIds.length === 0) return new Set()
+    const rows = await this.db
+      .select({ userId: parentControls.userId })
+      .from(parentControls)
+      .where(
+        and(
+          inArray(parentControls.userId, [...profileIds]),
+          eq(parentControls.shareJourneyCompletionsWithSchool, true),
+        ),
+      )
+    return new Set(rows.map((row) => row.userId))
+  }
 
   /**
    * Lote 19 (`timelineSince`): três leituras de UM perfil, cada uma com os `limit + 1` mais novos

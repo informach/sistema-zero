@@ -249,6 +249,13 @@ export const parentControls = members.table(
     ranking: boolean('ranking').notNull().default(true),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
+    /**
+     * E6 (Sistema Zero Escola), "Feita antes": a escola vê as aulas da Jornada feitas antes da
+     * atividade. Desligada por padrão; só a família liga.
+     */
+    shareJourneyCompletionsWithSchool: boolean('share_journey_completions_with_school')
+      .notNull()
+      .default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -709,6 +716,45 @@ export const lessonNavigation = members.table(
       columns: [t.userId, t.subjectKind, t.lessonId],
     }),
     index('lesson_navigation_account_idx').on(t.accountId),
+  ],
+)
+
+// ── Referências da BNCC de cada aula (Sistema Zero Escola, lote E6) ─────────
+/**
+ * As habilidades da BNCC que uma aula trabalha (o código oficial e o texto), cadastradas pela
+ * equipe no editor de curso do Admin. Servem os relatórios da escola (G12) e o mapa do currículo do
+ * professor (P4). Sem dado de criança: a exclusão de conta não muda. A régua do código e dos tetos
+ * mora no core (`@sistemazero/core/learning/curriculum-refs`) e é repetida aqui em CHECK.
+ */
+export const lessonCurriculumRefs = members.table(
+  'lesson_curriculum_refs',
+  {
+    id: uuid('id').primaryKey(),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    /** O código da habilidade (ex.: `EF05MA01`, `EM13MAT101`, `EI03ET01`). */
+    code: varchar('code', { length: 16 }).notNull(),
+    /** O texto da habilidade, como a equipe cadastrou. */
+    text: varchar('text', { length: 600 }).notNull(),
+    /** A ordem na aula (0 em diante). */
+    position: smallint('position').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('lesson_curriculum_refs_lesson_code_uq').on(t.lessonId, t.code),
+    uniqueIndex('lesson_curriculum_refs_lesson_position_uq').on(t.lessonId, t.position),
+    check(
+      'lesson_curriculum_refs_code_check',
+      sql`${t.code} ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'`,
+    ),
+    check(
+      'lesson_curriculum_refs_text_check',
+      sql`char_length(btrim(${t.text})) between 3 and 600`,
+    ),
+    check('lesson_curriculum_refs_position_check', sql`${t.position} between 0 and 19`),
   ],
 )
 
@@ -6788,6 +6834,7 @@ export const schema = {
   lessonAttachments,
   lessonStructures,
   lessonNavigation,
+  lessonCurriculumRefs,
   lessonSets,
   lessonSetItems,
   lessonSectionProgress,

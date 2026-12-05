@@ -168,6 +168,46 @@ export class EntitlementAggregate {
     })
   }
 
+  /**
+   * E6 (Sistema Zero Escola): a Jornada do professor vista pelos fluxos de leitura. Nunca é
+   * persistida: quem decide é a fonte `institution_link` vigente da escola (a licença do professor),
+   * relida a cada pedido. Cobre só o curso da Jornada compartilhada que pediu a checagem.
+   */
+  static virtualSchoolStaff(userId: string, now: Date): EntitlementAggregate {
+    return new EntitlementAggregate({
+      id: 'virtual-school-staff',
+      version: 0,
+      userId,
+      productId: 'virtual',
+      productKind: 'internal',
+      accessType: 'all_courses',
+      courseRef: null,
+      offerId: null,
+      snapshot: {
+        offerId: 'virtual',
+        offerSlug: 'virtual',
+        productId: 'virtual',
+        sku: 'virtual',
+        name: 'Jornada do professor (escola)',
+        kind: 'internal',
+        accessType: 'all_courses',
+        courseRef: null,
+        fulfillment: null,
+        resolvedAt: now.toISOString(),
+      },
+      status: 'active',
+      sourceKind: 'manual',
+      sourceId: 'school-staff',
+      subscriptionId: null,
+      grantedAt: now,
+      expiresAt: null,
+      revokedAt: null,
+      idempotencyKey: `virtual-school-staff:${userId}`,
+      createdAt: now,
+      updatedAt: now,
+    })
+  }
+
   /** Acesso liberado? `active` E (vitalício OU dentro da validade). Leitura pura. */
   isActiveAt(now: Date): boolean {
     if (this.state.status !== 'active') return false

@@ -296,8 +296,14 @@ export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
   }[] = []
   /** Quantas vezes cada leitura rodou (o serviço não lê fatos sem aula no ar). */
   readonly calls = { lessons: 0, facts: 0, timeline: 0, skillFacts: 0 }
+  /** E6 ("Feita antes"): os perfis cuja família deixou compartilhar com a escola. */
+  readonly sharing = new Set<string>()
 
   constructor(readonly content: LessonSetsContent) {}
+
+  async sharingWithSchool(profileIds: readonly string[]): Promise<Set<string>> {
+    return new Set(profileIds.filter((id) => this.sharing.has(id)))
+  }
 
   /** Lote 19: as três leituras da linha do tempo, cada uma com os `limit + 1` mais novos. */
   async timeline(input: {
