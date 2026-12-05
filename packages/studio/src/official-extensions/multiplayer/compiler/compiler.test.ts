@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test'
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import {
@@ -15,6 +14,7 @@ import hybrid from '../../../../../multiplayer-sim/tests/fixtures/3d-hybrid.json
 import { load2dFixture } from '../../../../../multiplayer-sim/tests/fixtures/replay-2d'
 import cards from '../../../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import voxel from '../../../../../multiplayer-sim/tests/fixtures/voxel-coop.json'
+import { multiplayerPythonExecutable } from '../../../../tests/pythonToolchain'
 import { createServerPythonParser } from '../../../python/language/server'
 import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMap'
 import { flatWorld3dMap } from '../__tests__/world3dMap'
@@ -23,26 +23,7 @@ import { lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
 
-function compilerPython(): string {
-  const configured = process.env.STUDIO_MULTIPLAYER_PYTHON
-  for (const candidate of configured ? [configured] : ['python3', 'python']) {
-    try {
-      return execFileSync(
-        candidate,
-        ['-I', '-c', 'import sys; assert sys.version_info[:3] == (3,14,2); print(sys.executable)'],
-        { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] },
-      ).trim()
-    } catch {
-      if (configured)
-        throw new Error('STUDIO_MULTIPLAYER_PYTHON precisa apontar para CPython 3.14.2.')
-    }
-  }
-  return execFileSync('uv', ['python', 'find', '3.14.2'], {
-    encoding: 'utf8',
-    windowsHide: true,
-  }).trim()
-}
-const pythonExecutable = compilerPython()
+const pythonExecutable = multiplayerPythonExecutable()
 const pythonParser = createServerPythonParser({ executable: pythonExecutable })
 function project(language: 'javascript' | 'python', source: string) {
   const common = {

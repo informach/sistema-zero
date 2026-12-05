@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
   canonicalRulesBytes,
@@ -7,6 +7,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import * as Blockly from 'blockly/core'
+import { multiplayerPythonExecutable } from '../../../../../tests/pythonToolchain'
 import { compileMultiplayerProject } from '../../../../official-extensions/multiplayer/compiler'
 import { PYTHON_VERSION } from '../../../../runtime/python/versions'
 import { orderPythonAuthoringCodecs } from '../../../blocks/authoring'
@@ -46,27 +47,7 @@ export type PythonEngine = Extract<
   'python-turtle' | 'python-pgzero' | 'python-pygame' | 'python-raylib-2d' | 'python-raylib-3d'
 >
 
-function compilerPython(): string {
-  const configured = process.env.STUDIO_MULTIPLAYER_PYTHON
-  if (configured) return configured
-  for (const candidate of ['python3', 'python']) {
-    try {
-      return execFileSync(
-        candidate,
-        ['-I', '-c', 'import sys; assert sys.version_info[:3] == (3,14,2); print(sys.executable)'],
-        { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] },
-      ).trim()
-    } catch {
-      // tenta o próximo
-    }
-  }
-  return execFileSync('uv', ['python', 'find', '3.14.2'], {
-    encoding: 'utf8',
-    windowsHide: true,
-  }).trim()
-}
-
-export const PYTHON_EXECUTABLE = compilerPython()
+export const PYTHON_EXECUTABLE = multiplayerPythonExecutable()
 export const pythonParser = createServerPythonParser({ executable: PYTHON_EXECUTABLE })
 
 const ANALYZER = fileURLToPath(new URL('../../../language/analyzer.py', import.meta.url))
