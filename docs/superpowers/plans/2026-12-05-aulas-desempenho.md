@@ -101,7 +101,8 @@ carregamento. Preservação de dados e funcionalidade continua sendo condição 
 - Objetivos em produção: Gamerzinho **6/6** duas vezes pela rota normal; Jeffrey **9/9**. Ensaios
   administrativos não persistentes, sem substituir projetos ou conceder progresso/recompensas.
 - Cache: apenas salvar novamente causava outra execução. Antes, **55.811/50.242 ms**; depois,
-  **50.705/185 ms**, 6/6 em ambas. Compilação validada e cópia capturada determinam a identidade;
+  **50.705/185 ms**, 6/6 em ambas. No projeto 2D de Jeffrey, **29.214/328 ms**, 9/9 em ambas.
+  Compilação validada e cópia capturada determinam a identidade;
   código/regras/perfil continuam invalidando o resultado. Prazo de dez minutos, até 200 resultados.
 - Executor: uma cena por vez. Comparação final alternada, quatro pares: **48.028 → 44.851 ms**.
   Vinte candidatas corretas: mediana **44.654,5 ms**, p95 **45.619 ms**. Concorrência de mundos foi
@@ -119,7 +120,8 @@ carregamento. Preservação de dados e funcionalidade continua sendo condição 
 
 ## Próximas pendências de desempenho
 
-1. Reduzir a primeira verificação 3D: **50,7 s em produção** ainda não atende à meta de 15 s.
+1. Reduzir as primeiras verificações: **50,7 s no 3D** ainda não atende à meta de 15 s;
+   a primeira conferência 2D de Moedas também custou **29,2 s**. Reaproveitamento não resolve esse custo.
 2. Medir e otimizar abertura utilizável do Estúdio, livro e interações com condições de rede/CPU
    identificadas. Metas de 5/2 s e feedback de 150/300 ms ainda não estão comprovadas integralmente.
 3. Acompanhar p95 e falhas reais; manter a exigência de desempenho a cada promoção. Não extrapolar

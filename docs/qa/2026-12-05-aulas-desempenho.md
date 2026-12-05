@@ -129,3 +129,8 @@ São duas medições privilegiadas sem escrita de progresso, não percentis de a
 O cache conserva TTL de dez minutos, teto de 200 resultados, isolamento por perfil e invalidação
 por executável/regras; uma edição real ainda exige nova execução. A navegação usa a confirmação
 persistida sem aguardar uma segunda leitura da página.
+
+A repetição equivalente do projeto do Jeffrey também foi conferida às 21:51 UTC: **328 ms**, **9/9**,
+com a mesma evidência e alteração apenas de `updatedAt`. A primeira chamada 2D foi **29.214 ms**;
+esta primeira execução também continua cara. O ganho de reaproveitamento foi medido nas duas
+crianças, sem equivaler a um limite universal de resposta da plataforma.
