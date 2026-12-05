@@ -7,6 +7,7 @@ import { loadEnv } from '../../../api-gateway/src/infrastructure/config/env'
 import { familyAccountGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/family-account-routes'
 import { earlyExitAuthServer } from '../../../auth/tests/support/early-exit-authority-fixture'
 import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
+import { RecurringReviewAuthorityClient } from '../../../payments/src/infrastructure/gateways/recurring-review-authority.client'
 import { BonusAdminAuthorityClient } from '../../../referrals/src/infrastructure/gateways/bonus-admin-authority.client'
 import { createGatewayClient } from '../../src/lib/gateway-client'
 import { gatewayFamilyAccountAuthority } from '../../src/server/family-order/account-authority.gateway'
@@ -59,8 +60,8 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           resolve: async () => {},
           listReviews: async () => [],
           reviewById: async () => null,
-          reopenReview: async () => false,
-          endReview: async () => false,
+          reopenReview: async () => null,
+          endReview: async () => null,
           async list() {
             counters.list++
             return []
@@ -219,6 +220,17 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           hmacSecret: SECRET,
           fetchImpl: proxyFetch,
         })
+        const recurringReview = new RecurringReviewAuthorityClient({
+          baseUrl: gatewayUrl,
+          hmacSecret: SECRET,
+          fetchImpl: proxyFetch,
+        })
+        const subscriptionId = randomUUID()
+        const reviewCommand = {
+          key: 'original-operation',
+          resolution: 'keep_review',
+          note: 'Conferência da equipe',
+        }
         const conversionId = randomUUID()
         const bonusActor = {
           userId: actor.userId,
@@ -230,7 +242,22 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         expect(() =>
           bonusAuthority.assertFor(actor.userId, conversionId, 'refresh', {}),
         ).not.toThrow()
+        const recurringAuthority = await recurringReview.capture(
+          bonusActor,
+          subscriptionId,
+          'resolve',
+          reviewCommand,
+        )
+        expect(() =>
+          recurringAuthority.assertFor(subscriptionId, 'resolve', reviewCommand),
+        ).not.toThrow()
         await auth.connection.sql`update auth.users set role='customer' where id=${actor.userId}`
+        expect(
+          await recurringReview.capture(bonusActor, subscriptionId, 'resolve', reviewCommand).then(
+            () => null,
+            (error: unknown) => error,
+          ),
+        ).toBeInstanceOf(ForbiddenError)
         expect(
           await bonus.capture(bonusActor, conversionId, 'refresh', {}).then(
             () => null,
@@ -293,6 +320,12 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         )
         expect(referralDenied.status).toBe(200)
         expect(referralDenied.body).toMatchObject({ state: 'denied' })
+        expect(
+          await recurringReview.capture(bonusActor, subscriptionId, 'resolve', reviewCommand).then(
+            () => null,
+            (error: unknown) => error,
+          ),
+        ).toBeInstanceOf(ForbiddenError)
         const paymentDenied = await clientFor('payments').postSigned(
           '/auth/internal/own-regular-session',
           ownRequest,

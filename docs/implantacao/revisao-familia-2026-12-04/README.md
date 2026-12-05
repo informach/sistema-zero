@@ -110,3 +110,24 @@ aguardam repetição. As duas páginas de oferta tiveram build Astro real e chec
 artefatos pais390/Kids1440 foram inspecionados visualmente pela coordenação. Novo browser do
 checkout usa componentes, fontes e CSS reais com transporte controlado e está incluído no gate.
 Nenhum desses resultados é teste físico de tablet ou prova de pagamento na operadora.
+
+
+## Estado atual da composição em05/12
+
+Recebidos até7ed8be17f. Branch de revisão remota08f2546d0 inclui setup56/61, retomada63,
+proteções62/64, fechamento59/60, consulta readonly66 e lote de trilhas editoriais. Referrals69
+preserva as migrations remotas e usa a conciliação única por componente;71/433 SQL locais verdes.
+Interface do checkout em768px foi inspecionada visualmente com CSS/fontes reais, sem overflow;
+a prova automatizada cobre cinco larguras. Transportes controlados não equivalem a operadora.
+
+Permanecem em correção65–68 (fila de extras, autoridade, prova de encerramento, comando/paginação)
+e70–72 (DPS assinada imutável, DTO financeiro estrito e substituição só pelo ajuste comprovado).
+O CI08f confirmou SQL de Referrals/Payments/Funnel, mas tipos encontraram quatro erros em fixtures:
+JSON unknown no teste Auth e retornos booleanos de métodos opcionais de revisão. Corrigidos com
+validação de recibo e contratos corretos, sem casts de fuga; repetição cloud pendente.
+
+A inspeção Railway somente leitura confirmou Payments ainda no SHA d7b33ee (03/12), anterior ao
+produtor de conciliação manual. Auth também continua nessa versão, com falha posterior de healthcheck.
+Push da branch de revisão não implantou esses serviços. O fechamento inclui CI composto e confirmação
+do ambiente; enquanto isso, esta revisão continua em andamento. Evidência detalhada e limites em
+[evidencias/composicao-2026-12-05.json](evidencias/composicao-2026-12-05.json).

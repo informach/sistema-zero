@@ -1,0 +1,116 @@
+{
+  "status": "em_revisao",
+  "capturedAt": "2026-12-05T01:21:55.301887+00:00",
+  "reviewHead": "08f2546d0b4180e6f4694edd0b1be14d34013d22",
+  "receivedStagingHead": "7ed8be17f2873b184b9c5718db874b653ca30f0e",
+  "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
+  "local": [
+    {
+      "scope": "Referrals full PostgreSQL after official migration composition",
+      "command": "bun --no-env-file run packages/referrals/.tmp/review-db.ts",
+      "tests": 71,
+      "assertions": 433,
+      "passed": true,
+      "boundary": "isolated GUID databases, synthetic financial source; no provider"
+    },
+    {
+      "scope": "Auth initial family real Auth/Gateway/PostgreSQL",
+      "command": "bun --no-env-file test tests/proposta/p1-02-family-initial.test.ts",
+      "tests": 10,
+      "assertions": 39,
+      "passed": true,
+      "boundary": "real local session, login, Gateway and SQL; no customer data"
+    },
+    {
+      "scope": "Current Payments review client via real Auth/Gateway",
+      "command": "bun --no-env-file test tests/integration/family-account-session-postgres.test.ts",
+      "tests": 2,
+      "assertions": 74,
+      "passed": true,
+      "boundary": "real current-authority sources; no ledger/provider in this probe"
+    },
+    {
+      "scope": "Payments readonly recurring lookup PostgreSQL",
+      "command": "bun --no-env-file test tests/db/recurring-amount-lookup.test.ts",
+      "tests": 7,
+      "assertions": 29,
+      "passed": true,
+      "boundary": "real database and HMAC HTTP, synthetic consumer registry; no provider"
+    },
+    {
+      "scope": "Payments review current authority PostgreSQL",
+      "command": "bun --no-env-file test tests/db/recurring-amount-review-current.test.ts",
+      "tests": 6,
+      "assertions": 26,
+      "passed": true,
+      "boundary": "real PostgreSQL, controlled Auth/provider protocol sources"
+    },
+    {
+      "scope": "Checkout and setup composed UI/BFF/SSR",
+      "tests": 39,
+      "assertions": 394,
+      "passed": true,
+      "boundary": "native components, controlled transport; not full Next app/provider"
+    },
+    {
+      "scope": "Payments partial/refund/current review focused",
+      "tests": 34,
+      "assertions": 129,
+      "passed": true,
+      "boundary": "application/domain over in-memory ports"
+    },
+    {
+      "scope": "Fiscal newly received tests before independent corrections70/71",
+      "tests": 46,
+      "assertions": 117,
+      "passed": true,
+      "boundary": "original tests do not cover confirmed retry/DTO findings"
+    }
+  ],
+  "ci": [
+    {
+      "sha": "08f2546d0",
+      "runId": 47460137272,
+      "workflow": "types",
+      "status": "two_test_fixture_errors_corrected_locally_repeat_pending"
+    },
+    {
+      "sha": "08f2546d0",
+      "runId": 47460141618,
+      "workflow": "sql",
+      "status": "in_progress_at_capture",
+      "confirmedPassed": [
+        "Referrals",
+        "Payments",
+        "Funnel",
+        "Catalog",
+        "Institutions",
+        "Messaging",
+        "Hub",
+        "Helpdesk"
+      ]
+    },
+    {
+      "sha": "08f2546d0",
+      "runId": 47460147256,
+      "workflow": "interfaces",
+      "status": "offer_passed_catalog_in_progress"
+    }
+  ],
+  "runtime": {
+    "environment": "staging",
+    "paymentsLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "paymentsDeployment": "1a321bd6-4457-4a1a-86a8-1c40c322bf4a",
+    "authLiveSha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+    "authLatestFailure": "25544076-0695-4908-b357-5118226ee211",
+    "observation": "read only Railway; new manual recurring review producer not in live Payments SHA; no database census performed"
+  },
+  "limits": [
+    "No production changes",
+    "No real charge, refund, invoice or email",
+    "No opening of FAMILY_COMMERCE_ENABLED",
+    "No physical tablet proof",
+    "No final acceptance while65-68 and70-72 remain open",
+    "Counts are per proof, never summed as unique tests"
+  ]
+}

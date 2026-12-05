@@ -5,6 +5,7 @@ import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/
 import { sql } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { decodeJwt, SignJWT } from 'jose'
+import { z } from 'zod'
 import { createApplication } from '../../../api-gateway/src/composition-root'
 import { loadEnv } from '../../../api-gateway/src/infrastructure/config/env'
 import { familyIdentityGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/family-identity-routes'
@@ -178,7 +179,8 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
       ids.map((id) => call(actor.tokens.accessToken, '/auth/families/initial', id)),
     )
     expect(responses.map((r) => r.status).sort()).toEqual([200, 201])
-    const receipts = await Promise.all(responses.map((r) => r.json()))
+    const shape = z.object({ requestId: z.uuid(), family: z.object({ id: z.uuid() }) })
+    const receipts = await Promise.all(responses.map(async (r) => shape.parse(await r.json())))
     expect(new Set(receipts.map((r) => r.family.id)).size).toBe(1)
     expect(receipts.map((r) => r.requestId)).toEqual(ids)
     const rows = await f.connection
