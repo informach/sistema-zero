@@ -9,6 +9,7 @@ import {
   readStudioPythonMissionProbe,
   type StudioPythonMissionFrameObservation,
 } from '@sistemazero/core/studio/python-mission-observation'
+import { observeBridgePromise } from '@sistemazero/multiplayer-client/bridge'
 import { executionKeyEvent, readExecutionKey } from '../../studentTests/keyEvent'
 import type { StudioRuntimeImage } from '../types'
 import { type PythonCanvasExtension, pythonCanvasExtension } from './canvasExtension'
@@ -21,6 +22,9 @@ import {
   readPythonExecutionIdentity,
   samePythonExecutionIdentity,
 } from './frameProtocol'
+import { readPythonTurtleFrameData } from './multiplayer/frameBootstrap'
+import { prepareTurtleFrameSession } from './multiplayer/turtleFrameSession'
+import { closePythonBootstrapPorts } from './multiplayer/workerBootstrap'
 import { createPgzeroAudioQueue } from './pgzero/audioQueue'
 import {
   type PgzeroPresentationInput,
@@ -44,10 +48,12 @@ async function initialize(event: MessageEvent<unknown>) {
   if (
     initialized ||
     event.source !== parent ||
-    event.ports.length !== 2 ||
+    (event.ports.length !== 2 && event.ports.length !== 3) ||
     !isPythonChallenge(challenge)
-  )
+  ) {
+    closePythonBootstrapPorts(event.ports)
     return
+  }
   const value = event.data
   if (
     !value ||
@@ -62,14 +68,34 @@ async function initialize(event: MessageEvent<unknown>) {
     value.bootResources !== 1 ||
     !('identity' in value) ||
     !('snapshot' in value)
-  )
+  ) {
+    closePythonBootstrapPorts(event.ports)
     return
+  }
   const identity = readPythonExecutionIdentity(value.identity)
-  if (!identity) return
+  if (!identity) {
+    closePythonBootstrapPorts(event.ports)
+    return
+  }
   initialized = true
   removeEventListener('message', initialize)
   const port = event.ports[0]!
   const resources = event.ports[1]!
+  const roomPort = event.ports[2]
+  const roomScope = new AbortController()
+  let multiplayer: ReturnType<typeof prepareTurtleFrameSession> | undefined
+  let resolveNative: (session: ReturnType<typeof prepareTurtleFrameSession>) => void = () => {}
+  let rejectNative: (error: unknown) => void = () => {}
+  const nativeReady = new Promise<ReturnType<typeof prepareTurtleFrameSession>>(
+    (resolve, reject) => {
+      resolveNative = resolve
+      rejectNative = reject
+    },
+  )
+  // Renderer loading may fail before the Worker asks for this private capability.
+  void observeBridgePromise(nativeReady, null, (error) => {
+    if (!closed) fail(error instanceof Error ? error.message : 'Não foi possível iniciar o jogo.')
+  })
   let sequence = 0
   let commandSequence = 0
   let closed = false
@@ -214,6 +240,10 @@ async function initialize(event: MessageEvent<unknown>) {
   function close() {
     if (closed) return
     closed = true
+    rejectNative(new Error('Esta execução do jogo foi encerrada.'))
+    roomScope.abort()
+    multiplayer?.dispose()
+    roomPort?.close()
     stopPerf()
     pause.dispose()
     pendingAudio?.reject(new DOMException('Execução encerrada.', 'AbortError'))
@@ -309,12 +339,15 @@ async function initialize(event: MessageEvent<unknown>) {
         else stopPerf()
       } else if (command.type === 'pause' && 'on' in command && typeof command.on === 'boolean') {
         if (!pausable) throw new Error('Este programa ainda não pausa pelo Estúdio.')
+        multiplayer?.pause(command.on)
+        supervisor.pauseMultiplayer(command.on)
         pause.set(command.on)
         if (command.on) wakeTurtle()
       } else if (command.type === 'step') {
         if (!pause.step()) throw new Error('O programa não está pausado.')
         wakeTurtle()
       } else if (command.type === 'turtle-presentation') {
+        if (roomPort) throw new Error('A apresentação desta partida já tem um dono.')
         // A partida compartilhada (MP-39): o lote é validado de novo aqui e vai direto à camada
         // do renderizador, no ciclo principal do quadro. O Python não recebe nada dele.
         // O motor decide, não a forma do renderizador: o Pygame Zero também tem uma camada.
@@ -455,6 +488,12 @@ async function initialize(event: MessageEvent<unknown>) {
       snapshot.configuration.runtime.manifestSha256 !== identity.runtimeManifestSha256
     )
       throw new Error('O snapshot pertence a outra execução.')
+    const multiplayerData = readPythonTurtleFrameData(
+      'multiplayer' in value ? value.multiplayer : undefined,
+      event.ports.length,
+      identity,
+      snapshot,
+    )
     const canvas = pythonCanvasExtension(snapshot.configuration.extensions)
     canvasEngine = canvas
     const pintaRegional = canvas === 'python-pgzero' || canvas === 'python-raylib-2d'
@@ -487,9 +526,25 @@ async function initialize(event: MessageEvent<unknown>) {
           })
           renderer = turtle
           // As teclas da partida voltam ao anfitrião; o renderizador só as solta com a camada viva.
-          turtle.presentation.subscribeKeys((key, down) =>
-            send({ type: 'turtle-presentation-key', key, down }),
-          )
+          if (multiplayerData) {
+            if (!roomPort) throw new Error('Não foi possível abrir os controles desta partida.')
+            multiplayer = prepareTurtleFrameSession({
+              initialization: multiplayerData.initialization,
+              presentation: multiplayerData.presentation,
+              identity,
+              outerPort: roomPort,
+              renderer: turtle,
+              signal: roomScope.signal,
+              onError: rendererFailed,
+              onExecutionEnded() {
+                supervisor?.endMultiplayer()
+              },
+            })
+            resolveNative(multiplayer)
+          } else
+            turtle.presentation.subscribeKeys((key, down) =>
+              send({ type: 'turtle-presentation-key', key, down }),
+            )
           ready()
         })
         .catch(rendererFailed)
@@ -544,6 +599,17 @@ async function initialize(event: MessageEvent<unknown>) {
     supervisor = createPythonWorkerSupervisor({
       worker: bootstrap.worker,
       snapshot,
+      ...(multiplayerData
+        ? {
+            async createMultiplayerBootstrap() {
+              const session = await nativeReady
+              return session.takeWorkerBootstrap()
+            },
+            onMultiplayerEnded() {
+              multiplayer?.endExecution()
+            },
+          }
+        : {}),
       ...('mission' in value && value.mission === true
         ? {
             mission: true as const,
@@ -588,6 +654,9 @@ async function initialize(event: MessageEvent<unknown>) {
         announcePrepared()
       },
       onRelease() {
+        rejectNative(new Error('Esta execução do jogo foi encerrada.'))
+        roomScope.abort()
+        multiplayer?.dispose()
         bootstrap?.release()
         playerBridge.abort()
         disposeRenderer()
@@ -615,7 +684,11 @@ async function initialize(event: MessageEvent<unknown>) {
                 return current.exchange(request, images)
               return pause.exchange(
                 request,
-                () => current.exchange(request, images),
+                async () => {
+                  const reply = await current.exchange(request, images)
+                  multiplayer?.graphicsSettled()
+                  return reply
+                },
                 () => current.paintedFrames(),
                 pauseOnAnyReply,
               )
