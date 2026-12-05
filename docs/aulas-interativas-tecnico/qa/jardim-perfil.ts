@@ -3,9 +3,16 @@ import { resolve } from 'node:path'
 import { judgeExecutionObservation } from '../../../packages/core/src/learning/project-execution'
 
 const root = resolve(import.meta.dirname, '../../..')
-const dir = resolve(root, '.cache/jardim-check-3d-correto')
+const scenario = process.argv.find((a) => a.startsWith('--scenario='))?.slice(11) ?? 'correto'
+if (
+  !['correto', 'sem-movimento', 'sem-memoria', 'sem-decisao', 'sem-guarda', 'renomeada'].includes(
+    scenario,
+  )
+)
+  throw Error('Cenário inválido')
+const dir = resolve(root, `.cache/jardim-check-3d-${scenario}`)
 const prepare = Bun.spawn(
-  ['bun', 'docs/aulas-interativas-tecnico/qa/jardim-browser.ts', '3d', 'correto', '--prepare-only'],
+  ['bun', 'docs/aulas-interativas-tecnico/qa/jardim-browser.ts', '3d', scenario, '--prepare-only'],
   { cwd: root, stdout: 'inherit', stderr: 'inherit' },
 )
 if (await prepare.exited) throw Error('Preparação do projeto oficial falhou')
@@ -66,7 +73,7 @@ const options = JSON.parse(readFileSync(resolve(dir, 'check-options.json'), 'utf
 options.screenshots = false
 writeFileSync(resolve(dir, 'check-options.json'), JSON.stringify(options))
 const runs = []
-for (let sample = 0; sample < 3; sample++) {
+for (let sample = 0; sample < (scenario === 'correto' ? 3 : 1); sample++) {
   const started = performance.now()
   const child = Bun.spawn(['node', file], {
     cwd: dir,
@@ -88,7 +95,13 @@ for (let sample = 0; sample < 3; sample++) {
       output.observations.find((x) => x.id === o.id),
     ),
   }))
-  const result = { sample, elapsedMs: Math.round(performance.now() - started), phases, verdicts }
+  const result = {
+    scenario,
+    sample,
+    elapsedMs: Math.round(performance.now() - started),
+    phases,
+    verdicts,
+  }
   runs.push(result)
   writeFileSync(
     resolve(
@@ -100,6 +113,16 @@ for (let sample = 0; sample < 3; sample++) {
     JSON.stringify(runs, null, 2),
   )
   console.log(JSON.stringify(result))
-  if (verdicts.some((v) => !v.passed))
+  const expected = (id: string) =>
+    scenario === 'sem-movimento'
+      ? false
+      : scenario === 'sem-memoria'
+        ? !['com-regador', 'uma-vez'].includes(id)
+        : scenario === 'sem-decisao'
+          ? id !== 'sem-regador'
+          : scenario === 'sem-guarda'
+            ? id !== 'uma-vez'
+            : true
+  if (verdicts.some((v) => v.passed !== expected(v.id)))
     throw Error('Perfil não qualifica: projeto oficial reprovado')
 }
