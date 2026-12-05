@@ -1,5 +1,8 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import {
+  LearningOwnReadReceiptSchema,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
@@ -125,6 +128,24 @@ export class LearningCreationContext {
       kind: 'adult_account',
       accountId: this.#source.identity.accountId,
       executionWindow,
+    })
+  }
+  /** Private cross-service correlation only; the original source still guards every SQL effect. */
+  adultOwnReadReceipt() {
+    this.assertCurrent()
+    const source = this.#source
+    if (source instanceof OwnParentLessonCreationOrigin || source.actor.kind !== 'adult_account')
+      throw new LearningIdentityUnavailableError()
+    const actor = source.actor
+    return LearningOwnReadReceiptSchema.parse({
+      authority: {
+        actor: { userId: actor.accountId, sessionId: actor.sessionId },
+        subject: { kind: 'adult_account', accountId: actor.accountId },
+        sessionKind: 'regular',
+        jwtExpiresAt: actor.sessionExpiresAt,
+      },
+      checkedAt: source.checkedAt,
+      validUntil: this.validUntil,
     })
   }
 }

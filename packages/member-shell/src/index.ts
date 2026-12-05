@@ -12,6 +12,7 @@ import { createCenariosRoutes } from './routes/cenarios'
 import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
+import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
 import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
@@ -99,6 +100,7 @@ export function createShell(cfg: ShellConfig) {
     ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
     ...createFamilyPlanAccountReads({ gateway }),
   }
+  const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
     ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
@@ -134,7 +136,12 @@ export function createShell(cfg: ShellConfig) {
       members,
       session,
       palette: createPintaPaletteWrites({ gateway, session }),
-      pintaLessonDraftCommit: createPintaLessonDraftCommit({ gateway, session }),
+      currentOwnedLesson,
+      pintaLessonDraftCommit: createPintaLessonDraftCommit({
+        gateway,
+        session,
+        currentOwnedLesson,
+      }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
     ...createStudioSealedWrites({ gateway, session }),

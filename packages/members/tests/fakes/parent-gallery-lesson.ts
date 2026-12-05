@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { creationStorageKey } from '@sistemazero/core/creations'
 import { CREATION_LIMITS } from '../../src/domain/creations/creation'
 import { grantLifetime, LEARNING_TEST_INTERNAL_TOKEN } from '../helpers'
+import { currentOwnedLessonCompatibilityHttp } from '../support/current-owned-lesson-compatibility-http'
 import { InMemoryCreationsRepository } from './creations-in-memory'
 import { galleryLesson } from './gallery-lesson'
 
@@ -30,12 +31,21 @@ export function parentGalleryLesson(
   }
   grantLifetime(env.entitlements, { userId: accountId, courseRef: course.slug })
   const creations = new InMemoryCreationsRepository('adult', env.creations.rows)
-  const request = (
+  const request = async (
     path: string,
     body?: unknown,
     extra: Record<string, string> = {},
     userId = accountId,
   ) => {
+    const current = await currentOwnedLessonCompatibilityHttp(
+      env,
+      path,
+      body === undefined ? 'GET' : 'POST',
+      body,
+      userId,
+      extra,
+    )
+    if (current) return current
     const query = path.startsWith('/creations/')
       ? `${path.includes('?') ? '&' : '?'}audience=adult`
       : ''

@@ -1494,6 +1494,14 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
   })
+  const currentOwnedLesson = createCurrentOwnedLesson({
+    db,
+    env,
+    clock,
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
+  })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
   const scholarships = createScholarships({
     db,
@@ -1859,6 +1867,7 @@ export async function createApplication(env: Env): Promise<Application> {
       publicacoes: publicacoesDeCenarios,
       internalToken: env.INTERNAL_API_TOKEN,
     },
+    currentOwnedLesson,
     creations: {
       pintaLessonSeal: {
         kids: new PintaLessonDraftService(
@@ -2274,3 +2283,5 @@ import { createLearningGalleryExecution } from './learning-gallery.composition'
 import { createLearningHistory } from './learning-history.composition'
 import { createScholarships } from './scholarships.composition'
 import { createSupportRouting } from './support-routing.composition'
+
+import { createCurrentOwnedLesson } from './current-owned-lesson.composition'

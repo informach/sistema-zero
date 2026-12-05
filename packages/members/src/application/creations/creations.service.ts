@@ -355,6 +355,6 @@ export class DeleteCreationService {
   }
 }
 
-function legacyCreationLocation(userId: string, audience: 'kids' | 'adult' = 'kids') {
+export function legacyCreationLocation(userId: string, audience: 'kids' | 'adult' = 'kids') {
   return { userId, audience, physicalKey: (key: string) => key }
 }
