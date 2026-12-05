@@ -120,6 +120,10 @@ export function studioAiUsageRoutes(deps: {
                 ),
                 promptTokens: Tokens,
                 completionTokens: Tokens,
+                provider: t.Optional(
+                  t.Union([t.Literal('openai'), t.Literal('anthropic'), t.Literal('openrouter')]),
+                ),
+                model: t.Optional(t.String({ pattern: '^[a-zA-Z0-9_.:/~-]{1,160}$' })),
               }),
             }),
             t.Object({ operation: t.Literal('finish'), runId: Id }),

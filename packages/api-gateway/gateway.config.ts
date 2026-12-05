@@ -9,6 +9,7 @@ import {
 import { accessRightsGatewayRoutes } from './src/infrastructure/config/access-rights-routes'
 import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activity-library-routes'
 import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activity-player-routes'
+import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
@@ -6229,6 +6230,16 @@ if (institutions) {
   config.services.institutions = institutions.service
   config.routes.push(...institutions.routes)
   if (institutions.consumer) config.consumers?.push(institutions.consumer)
+}
+
+// Serviço de IA (@sistemazero/ai): o único que chama OpenAI, Anthropic e OpenRouter. SEM default:
+// sem AI_URL o serviço e as rotas não existem e a config segue idêntica (rollout à parte). O token
+// interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Consumidores: helpdesk, marketing e
+// member-shell (HMAC); a página IA do Admin lê com JWT da equipe e grava só com admin.
+const ai = aiGatewayFromEnv(process.env, sharedResilience, console.warn)
+if (ai) {
+  config.services.ai = ai.service
+  config.routes.push(...ai.routes)
 }
 
 // O Helpdesk compartilha suporte e casos de privacidade/segurança nas mesmas rotas.

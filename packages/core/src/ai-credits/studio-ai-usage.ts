@@ -40,7 +40,14 @@ export interface StudioAiSettlement {
   generationId?: string
   promptTokens?: number
   completionTokens?: number
+  /** Fornecedor que de fato respondeu (o serviço de IA escolhe na fila do uso). */
+  provider?: StudioAiProvider
+  /** Modelo com o nome usado por esse fornecedor (ex.: `gpt-4.1`, `openai/gpt-4.1`). */
+  model?: string
 }
+/** Fornecedores que o serviço de IA usa (OpenAI e Anthropic diretos, OpenRouter). */
+export const STUDIO_AI_PROVIDERS = ['openai', 'anthropic', 'openrouter'] as const
+export type StudioAiProvider = (typeof STUDIO_AI_PROVIDERS)[number]
 export type StudioAiUsageAction =
   | { operation: 'reserve'; request: StudioAiRunRequest }
   | { operation: 'dispatch'; runId: string; attempt: number }
