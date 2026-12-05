@@ -42,6 +42,7 @@ import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inGuardianOperation'
+  | 'inGuardianRead'
   | 'inLearnerOperation'
   | 'insertSharedSession'
   | 'findSharedSession'
@@ -56,6 +57,7 @@ type Repository = Pick<
   | 'findAttempt'
 >
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
+type ReadTx = Parameters<Parameters<Repository['inGuardianRead']>[2]>[0]
 type Attempts = Pick<
   ActivityAttemptService,
   'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'prepareStart' | 'view'
@@ -184,14 +186,27 @@ export class SharedLearningService {
     return view
   }
 
-  async listForGuardian(actor: ParentProfileActor, profileId: string) {
-    await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
+  async listForGuardian(actor: ParentProfileActor, profileId: string, sessionExpiresAt?: string) {
+    const current = new CurrentActivityGuardian(
       actor,
+      sessionExpiresAt,
+      this.deps.clock,
+      'read_progress',
+    )
+    const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
+      actor: current.actor,
       profileId,
       permission: 'read_progress',
     })
-    const sessions = await this.deps.repository.sharedSessionsForProfile(profileId)
-    return Promise.all(sessions.map((session) => this.toView(session)))
+    current.admit(authorized)
+    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
+      const sessions = await this.deps.repository.sharedSessionsForProfile(profileId, tx, beforeSql)
+      const views = await Promise.all(
+        sessions.map((session) => this.toView(session, tx, beforeSql)),
+      )
+      current.assertCurrent()
+      return views
+    })
   }
 
   /** Retira uma criança da dupla; a tentativa dela fica preservada como encerrada. */
@@ -344,8 +359,12 @@ export class SharedLearningService {
     return attempt
   }
 
-  private async toView(session: SharedSessionRecord): Promise<SharedLearningSessionView> {
-    const pinned = await this.deps.library.pinnedRevision(session.revisionId)
+  private async toView(
+    session: SharedSessionRecord,
+    tx?: ReadTx,
+    beforeSql?: () => Promise<void>,
+  ): Promise<SharedLearningSessionView> {
+    const pinned = await this.deps.library.pinnedRevision(session.revisionId, tx, beforeSql)
     if (!pinned) throw new ActivityAccessUnavailableError()
     const [first, second] = session.participants
     if (!first || !second) throw attemptErrors.sharedNotFound()

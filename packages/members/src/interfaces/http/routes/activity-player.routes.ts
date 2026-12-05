@@ -262,7 +262,11 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       .get(
         '/members/parents/children/:profileId/shared-learning-sessions',
         ({ headers, params }) =>
-          deps.shared.listForGuardian(resolveParentActor(headers), params.profileId),
+          deps.shared.listForGuardian(
+            resolveParentActor(headers),
+            params.profileId,
+            headers['x-auth-session-expires-at'],
+          ),
         { params: t.Object({ profileId: Uuid }) },
       )
   )

@@ -891,7 +891,9 @@ export class DrizzleActivityAttemptRepository {
   async findSharedSession(
     id: string,
     tx: Tx | Database = this.db,
+    beforeSql?: () => Promise<void>,
   ): Promise<SharedSessionRecord | null> {
+    await beforeSql?.()
     await this.beforeSql(tx)
     const [session] = await tx
       .select()
@@ -899,6 +901,7 @@ export class DrizzleActivityAttemptRepository {
       .where(eq(sharedLearningSessions.id, id))
       .limit(1)
     if (!session) return null
+    await beforeSql?.()
     await this.beforeSql(tx)
     const participants = await tx
       .select()
@@ -1023,8 +1026,13 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Todas as duplas (abertas ou não) de um perfil que o responsável acompanha. */
-  async sharedSessionsForProfile(profileId: string): Promise<readonly SharedSessionRecord[]> {
-    const rows = await this.db
+  async sharedSessionsForProfile(
+    profileId: string,
+    tx: Tx | Database = this.db,
+    beforeSql?: () => Promise<void>,
+  ): Promise<readonly SharedSessionRecord[]> {
+    await beforeSql?.()
+    const rows = await tx
       .select({ sessionId: sharedLearningParticipants.sessionId })
       .from(sharedLearningParticipants)
       .innerJoin(
@@ -1034,7 +1042,9 @@ export class DrizzleActivityAttemptRepository {
       .where(eq(sharedLearningParticipants.profileId, profileId))
       .orderBy(desc(sharedLearningSessions.createdAt))
       .limit(LIST_LIMIT)
-    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
+    const sessions = await Promise.all(
+      rows.map((row) => this.findSharedSession(row.sessionId, tx, beforeSql)),
+    )
     return sessions.filter((session): session is SharedSessionRecord => session !== null)
   }
 
