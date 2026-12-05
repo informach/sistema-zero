@@ -3,11 +3,12 @@ import type {
   ActivityCompletionPolicy,
   CompletionMode,
 } from '@sistemazero/core/activity-attempts'
+import { ActivityAttemptStateSchema } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
-import type { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
+import { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import {
@@ -315,6 +316,32 @@ export class DrizzleActivityAttemptRepository {
     )
   }
 
+  async inLearnerRead<T>(
+    learner: CurrentActivityLearner,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    learner.assertCurrent()
+    const result = await withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          const beforeSql = async () => {
+            learner.assertCurrent()
+            await budget(learner.validUntil)
+            learner.assertCurrent()
+          }
+          const response = await work(tx, beforeSql)
+          await beforeSql()
+          return response
+        },
+      ),
+    )
+    learner.assertCurrent()
+    return result
+  }
+
   async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
     learner.assertCurrent()
     if (
@@ -349,6 +376,46 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
+  private guardianBudget(tx: Tx, guardian: CurrentActivityGuardian) {
+    return async () => {
+      const remaining = Math.max(
+        1,
+        Math.floor(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
+      )
+      await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
+        set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+      guardian.assertCurrent()
+    }
+  }
+
+  async inGuardianRead<T>(
+    guardian: CurrentActivityGuardian,
+    profileId: string,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ): Promise<T> {
+    if (!(guardian instanceof CurrentActivityGuardian)) throw new ParentAuthorityUnavailableError()
+    guardian.assertProfiles([profileId])
+    return withPrivateLearningStorage(async () => {
+      try {
+        const result = await this.db.transaction(
+          async (tx) => {
+            const beforeSql = this.guardianBudget(tx, guardian)
+            await beforeSql()
+            const response = await work(tx, beforeSql)
+            await beforeSql()
+            return response
+          },
+          { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        )
+        guardian.assertCurrent()
+        return result
+      } catch (cause) {
+        if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+        throw cause
+      }
+    })
+  }
+
   async inGuardianOperation<T extends Record<string, unknown>>(
     guardian: CurrentActivityGuardian,
     library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
@@ -367,15 +434,7 @@ export class DrizzleActivityAttemptRepository {
     return withPrivateLearningStorage(() =>
       this.db
         .transaction(async (tx) => {
-          const beforeSql = async () => {
-            const remaining = Math.max(
-              1,
-              Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
-            )
-            await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
-          set_config('lock_timeout', ${`${remaining}ms`}, true)`)
-            guardian.assertCurrent()
-          }
+          const beforeSql = this.guardianBudget(tx, guardian)
           this.budgets.set(tx, beforeSql)
           try {
             const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
@@ -389,10 +448,16 @@ export class DrizzleActivityAttemptRepository {
               work(inner, beforeSql),
             )
             await beforeSql()
+            await tx.execute(sql`set constraints all immediate`)
+            await beforeSql()
             return result
           } finally {
             this.budgets.delete(tx)
           }
+        })
+        .then((result) => {
+          guardian.assertCurrent()
+          return result
         })
         .catch((cause: unknown) => {
           if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
@@ -494,6 +559,67 @@ export class DrizzleActivityAttemptRepository {
       )
       .limit(1)
     return row ? toAttempt(row) : null
+  }
+
+  async suggestionAttemptFacts(
+    profileId: string,
+    activityIds: readonly string[],
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    if (activityIds.length > 20) throw attemptErrors.operation()
+    const ids = [...new Set(activityIds)]
+    if (ids.length === 0)
+      return new Map<
+        string,
+        {
+          states: ActivityAttemptState[]
+          latest: { attemptId: string; state: ActivityAttemptState }
+        }
+      >()
+    const selection = and(
+      eq(activityAttempts.profileId, profileId),
+      inArray(activityAttempts.activityId, ids),
+    )
+    await beforeSql()
+    const states = await tx
+      .select({
+        activityId: activityAttempts.activityId,
+        states: sql<string[]>`array_agg(distinct ${activityAttempts.state})`,
+      })
+      .from(activityAttempts)
+      .where(selection)
+      .groupBy(activityAttempts.activityId)
+    await beforeSql()
+    const latest = await tx
+      .selectDistinctOn([activityAttempts.activityId], {
+        activityId: activityAttempts.activityId,
+        attemptId: activityAttempts.id,
+        state: activityAttempts.state,
+      })
+      .from(activityAttempts)
+      .where(selection)
+      .orderBy(
+        activityAttempts.activityId,
+        desc(activityAttempts.updatedAt),
+        asc(activityAttempts.id),
+      )
+    return new Map(
+      states.map((row) => {
+        const last = latest.find((item) => item.activityId === row.activityId)
+        if (!last) throw attemptErrors.version()
+        return [
+          row.activityId,
+          {
+            states: row.states.map((state) => ActivityAttemptStateSchema.parse(state)),
+            latest: {
+              attemptId: last.attemptId,
+              state: ActivityAttemptStateSchema.parse(last.state),
+            },
+          },
+        ] as const
+      }),
+    )
   }
 
   async listAttempts(profileId: string): Promise<readonly AttemptRecord[]> {

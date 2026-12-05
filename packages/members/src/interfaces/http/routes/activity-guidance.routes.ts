@@ -1,3 +1,4 @@
+import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
@@ -17,7 +18,23 @@ type Headers = Record<string, string | undefined>
 const Uuid = t.String({ format: 'uuid' })
 /** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
 const Body = t.Unknown()
+const PageQuery = t.Object(
+  {
+    after: t.Optional(t.String({ maxLength: 600 })),
+    limit: t.Optional(t.String()),
+  },
+  { additionalProperties: false },
+)
 const child = '/members/parents/children/:profileId'
+
+/** Keep raw keys strict even when framework normalization strips additional properties. */
+function suggestionPageQuery(request: Request) {
+  const params = new URL(request.url).searchParams
+  for (const key of params.keys())
+    if (params.getAll(key).length !== 1)
+      throw new ValidationError('Página inválida. Abra a lista novamente.')
+  return Object.fromEntries(params)
+}
 
 /**
  * Bibliotecas de atividades no Família (Etapa 3): catálogo da criança, guia de mediação e
@@ -74,9 +91,14 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
     )
     .get(
       `${child}/activity-suggestions`,
-      ({ headers, params }) =>
-        deps.guidance.listForGuardian(resolveParentActor(headers), params.profileId),
-      { params: t.Object({ profileId: Uuid }) },
+      ({ headers, params, request }) =>
+        deps.guidance.listForGuardian(
+          resolveParentActor(headers),
+          params.profileId,
+          expires(headers),
+          suggestionPageQuery(request),
+        ),
+      { params: t.Object({ profileId: Uuid }), query: PageQuery },
     )
     .post(
       `${child}/activity-suggestions`,
@@ -101,7 +123,13 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
         ),
       { params: t.Object({ profileId: Uuid, suggestionId: Uuid }), body: Body },
     )
-    .get('/members/activity-suggestions/mine', ({ headers }) =>
-      deps.guidance.mine(learnerInput(headers, deps.learnerSubject)),
+    .get(
+      '/members/activity-suggestions/mine',
+      ({ headers, request }) =>
+        deps.guidance.mine(
+          learnerInput(headers, deps.learnerSubject),
+          suggestionPageQuery(request),
+        ),
+      { query: PageQuery },
     )
 }

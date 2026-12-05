@@ -18,7 +18,12 @@ export class CurrentActivityGuardian {
   #last: number
   #closed = false
 
-  constructor(actor: ParentProfileActor, sessionExpiresAt: string | undefined, clock: () => Date) {
+  constructor(
+    actor: ParentProfileActor,
+    sessionExpiresAt: string | undefined,
+    clock: () => Date,
+    private readonly permission: 'organize_activities' | 'read_progress' = 'organize_activities',
+  ) {
     this.#actor = ParentProfileActorSchema.parse(actor)
     this.#clock = clock
     this.#last = clock().getTime()
@@ -55,7 +60,7 @@ export class CurrentActivityGuardian {
     this.assertCurrent()
     const proof = GuardianActionAuthorizationSchema.parse(input)
     if (
-      proof.permission !== 'organize_activities' ||
+      proof.permission !== this.permission ||
       proof.actor.userId !== this.#actor.userId ||
       proof.actor.sessionId !== this.#actor.sessionId
     ) {
