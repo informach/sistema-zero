@@ -2856,3 +2856,102 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
     (2), `child-limits` (8) e `child-school` (7); Kids `child-school-seat` (2). Os cinco fixtures das
     telas empacotados com o `bun build`; Biome nos arquivos mexidos. Sem SQL novo, sem bateria de
     banco. O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador ficam com o CI.
+
+### C1. Arquivos e admissão do S02 (commit local)
+
+Primeiro item da passagem da continuidade (`docs/plans/2026-12-05-escola-continuity-handoff.md`). Os
+rascunhos do Estúdio, do Pinta e do Molda dentro da aula passam a ter um caminho completo para a
+sessão do crachá, pelo escritor canônico do perfil da escola. É o mesmo `learner_profile`, com a
+origem institucional, sem conta inventada. Nenhuma tela entra neste lote: o player do tablet é do
+C2.
+
+- **Members: o serviço do crachá** (`application/school-access/school-lesson-creations.service.ts`).
+  - Compõe `LessonCreationAccessService`, `NativeLessonCreationsService` e
+    `SchoolLearningAdmissionService` (`school-lesson-creations.composition.ts`). A composição só tem
+    a autoridade do crachá: a de conta, a de responsável e o ciclo de vida da conta recusam.
+  - Cada operação monta o próprio pedido (`lesson_creation_access_v1`, a aula de origem obrigatória)
+    e resolve uma fonte atual nova no Auth. Nada fica guardado entre operações.
+  - A admissão explícita vem antes da reserva (a primeira escrita), com a vaga da escola de agora.
+    Ler e baixar nunca admitem: o perfil sem admissão responde vazio, sem criar perfil canônico,
+    âncora, recibo ou intenção.
+  - Só a revisão confirmada conta como guardada. A reserva sozinha não aparece na leitura.
+  - `schoolLearningExecutionRequest` monta o pedido escolar a partir das claims que o BFF
+    conferiu. A versão dos cabeçalhos da borda passou a usar a mesma função.
+- **Members: o transporte privado** (`interfaces/http/routes/school-lesson-creations.routes.ts`).
+  - `POST /members/internal/school-student/lesson-creations/:tool/:blockId/` com `read`,
+    `download`, `reserve`, `intent`, `confirm` e `remove`.
+  - Só o HMAC do consumidor `member-shell`, com o token interno. Recusa `authorization` e qualquer
+    cabeçalho `x-auth-*`. O corpo só aceita o ator `school_student`.
+  - `download` devolve a revisão e a fonte privada (sujeito e geração) para o BFF derivar o que
+    assina. Sem o serviço montado, 424.
+- **Dois defeitos do escritor preparado**, achados pela primeira prova positiva em banco real:
+  - `assertLessonCreationObjectsPromotable` usava `FOR UPDATE OF` com a tabela qualificada pelo
+    schema, que o PostgreSQL recusa. Agora trava só as linhas dos objetos, na ordem das chaves,
+    antes da leitura com a intenção;
+  - `retireLessonCreationReferences` mandava um `Date` cru num `sql` do postgres.js. Agora vai o
+    instante ISO com `::timestamptz`.
+- **Borda** (`api-gateway/src/infrastructure/config/school-lesson-creations-routes.ts`). As 18 rotas
+  exatas: cada ferramenta no seu caminho literal, seis operações, só `POST`, só o HMAC do
+  member-shell, limite por perfil do crachá (`actor.school.profileId`). A política do Kids não
+  alcança nenhuma delas.
+- **member-shell: o BFF** (`routes/school-lesson-creations.ts` e
+  `server/school-lesson-creation-files.ts`). No Kids,
+  `/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId` (ler e apagar), `/baixar`, `/reservar` e
+  `/confirmar`.
+  - Toda chamada pede a sessão do crachá de agora e a prova da página (`x-sz-session` igual),
+    inclusive as leituras. A página do colega anterior não lê nem grava nada.
+  - O Members recebe só as claims conferidas do crachá. A recusa dele volta só com o status e o
+    código.
+  - Reservar: o BFF hasheia o pedido e confere o tíquete (perfil, hash do pedido, gzip, formato,
+    partes e endereços derivados do sujeito, da geração, da ferramenta, do bloco e da revisão).
+    Só então assina os PUTs, criados uma vez, com o tamanho e o SHA-256 do gzip assinados.
+  - Confirmar: relê a intenção imutável, confere o pedido completo de novo e lê os bytes. O
+    Estúdio confere o manifesto selado, cada parte, os materiais, o programa e a impressão digital.
+    O Pinta confere o documento completo e o sela do endereço de envio para o definitivo. O Molda
+    confere a cena e a impressão digital. A prova vai ao Members, que confirma com uma fonte atual
+    nova. A intenção já confirmada (resposta perdida) devolve o mesmo ACK, conferido contra o
+    pedido.
+  - Baixar assina só o endereço derivado da fonte do perfil do crachá. Nada incerto é apagado.
+- **member-shell: o cliente** (`lib/school-lesson-draft-transport.ts`).
+  `createSchoolLessonDraftCloud` implementa o contrato `LessonDraftCloud` dos três blocos sobre
+  esse BFF.
+  - Estúdio no envelope selado (versão 2), com o nome do índice e os requisitos do programa. Pinta
+    só no documento da aula (formato 8). Molda na cena (formato 2).
+  - Conflito pela regra de sempre do bloco. Rede espera e tenta de novo. Recusa do servidor ou
+    outro aluno no tablet param sem laço.
+  - `schoolLessonDraftCloudFor` guarda uma nuvem por sessão do crachá e aula.
+- **Provas locais** (um arquivo por vez):
+  - members: `tests/unit/school-lesson-creations.service.test.ts` (4),
+    `tests/integration/school-lesson-creations-routes.test.ts` (4),
+    `tests/unit/school-learning-execution-request.test.ts` (5) e
+    `tests/unit/lesson-creation-access.test.ts` (11);
+  - members no Postgres local, banco novo: `tests/db/school-lesson-creations.test.ts` (4 de 4: ler
+    antes da admissão sem materializar nada, a vaga recusada sem gravar, reservar com a admissão,
+    confirmar, repetir a confirmação, ler, baixar, base vencida e apagar, e o colega que não alcança
+    o rascunho) e `tests/db/learning-lesson-creations.test.ts` (3). Os dois defeitos acima fizeram a
+    prova nova falhar antes da correção;
+  - gateway: `school-lesson-creations-routes` (3), `config` (64), `route-registry` (41),
+    `school-licenses-routes` (9) e `assurance-config` (2);
+  - member-shell: `school-lesson-creations-bff` (9), `school-lesson-draft-transport` (6),
+    `school-tablet-bff` (13) e `kids-bff-policy` (8);
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras. Nenhuma tela nova,
+  então nenhuma prova de navegador nova.
+- **Limites:**
+  - **O player do tablet ainda não monta o cliente.** O K3 continua dizendo que o editor fica com a
+    professora. O C2 passa `schoolLessonDraftCloudFor` ao player comum.
+  - **Entrega de galeria e do Pinta.** Não foi ligada ao crachá neste lote. Depende do player e das
+    entregas do C2, e a fonte da entrega escolar passa a ser o objeto canônico confirmado aqui. O
+    transporte privado de entrega continua só com ator de conta e recusa o crachá pelo esquema.
+  - **Partes do Estúdio já guardadas.** O tíquete usa o SHA-256 e o tamanho do gzip que o pedido
+    declara, também para as partes que o servidor já tem. O cliente recomprime cada parte com o
+    mesmo `CompressionStream` e guarda o que já comprimiu ou baixou na página. Um aparelho que
+    comprima diferente recebe recusa (409) e o trabalho fica no aparelho, sem perda. Corrigir pede
+    o tíquete com os dados guardados de cada parte no Members.
+  - **Retirada dos objetos antigos.** A confirmação e o apagar marcam os objetos antigos para
+    retirada no Members, mas o trabalhador que apaga os objetos canônicos ainda não foi ligado (já
+    era assim). O BFF nunca apaga: o temporário do Pinta e as revisões anteriores ficam guardados.
+  - **Sem lista.** O crachá não lista os rascunhos de outros blocos; só lê o bloco da aula aberta.
+  - `tests/unit/lesson-creation-protocol.test.ts` falha sozinho já no `b1b98d6433` (erro de
+    inicialização do `schema.ts` ao carregar o arquivo isolado). Não é deste lote; fica com o CI.
+  - O `typecheck`, o `next build` e as suítes inteiras não rodaram aqui.

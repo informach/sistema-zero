@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Rascunhos da aula no tablet da escola (05/12/2026, lote C1)
+
+BFF `routes/school-lesson-creations.ts` (`shell.routes.schoolLessonDraft*`; no Kids,
+`/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId` e `/baixar`, `/reservar`, `/confirmar`): sessão
+do crachá e `x-sz-session` em TODA chamada (leituras também); o Members recebe só as claims do crachá
+pelo HMAC. `server/school-lesson-creation-files.ts` hasheia o pedido, confere o tíquete
+(`lesson-creation-intent-v1`) contra o perfil, assina só endereços derivados da fonte (PUT criado uma
+vez com tamanho e SHA-256 do gzip), lê os bytes antes de confirmar (Estúdio: manifesto selado e
+partes; Pinta: documento completo selado do envio para o definitivo; Molda: cena) e confere a
+impressão digital. Nunca apaga arquivo incerto. Cliente: `lib/school-lesson-draft-transport.ts`
+(`createSchoolLessonDraftCloud`, `schoolLessonDraftCloudFor`), o mesmo contrato `LessonDraftCloud`
+dos blocos; o player do tablet (C2) o monta. Testes: `tests/school-lesson-creations-bff.test.ts` e
+`tests/school-lesson-draft-transport.test.ts`.
+
+
 ## O tablet da escola (05/12/2026, Sistema Zero Escola K)
 
 - `verifySchoolAccessToken` (`server/session.ts`) é a ÚNICA porta que aceita a claim `school` (o

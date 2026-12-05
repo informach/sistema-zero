@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Rascunhos da aula do crachá pelo escritor canônico (05/12/2026, lote C1)
+
+`SchoolLessonCreationsService` (`application/school-access/school-lesson-creations.service.ts`,
+composto em `school-lesson-creations.composition.ts`) liga `LessonCreationAccessService`,
+`NativeLessonCreationsService` e `SchoolLearningAdmissionService` só para o ator `school_student`
+(a composição recusa ator de conta, de responsável e o ciclo de vida da conta). Rotas privadas
+`POST /members/internal/school-student/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`
+(`school-lesson-creations.routes.ts`): só HMAC do `member-shell`, sem `authorization` nem `x-auth-*`.
+A admissão explícita vem antes da reserva; ler e baixar nunca admitem (perfil sem admissão = vazio,
+sem materializar). Só revisão confirmada conta como guardada. `schoolLearningExecutionRequest`
+monta o pedido escolar a partir das claims que o BFF conferiu.
+⚠️ A primeira prova positiva achou dois defeitos do escritor preparado: `FOR UPDATE OF` com tabela
+de `pgSchema` (o Drizzle qualifica, o PostgreSQL recusa: trave a tabela sozinha antes do join) e
+`Date` cru em `sql` (mande `toISOString()` com `::timestamptz`). Prova: `tests/db/school-lesson-creations.test.ts`.
+
+
 ## A vaga da escola nas chaves dos pais (05/12/2026, lote F)
 
 `GET /members/parents/children/:profileId/controls` responde `{controls, school}` quando o filho tem

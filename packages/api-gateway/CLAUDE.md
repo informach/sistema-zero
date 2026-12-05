@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
+
+`src/infrastructure/config/school-lesson-creations-routes.ts`: 18 rotas exatas
+`POST /members/internal/school-student/lesson-creations/<lesson-studio|lesson-pinta|lesson-molda>/:blockId/<read|download|reserve|intent|confirm|remove>`,
+só HMAC do `member-shell`, limite por `actor.school.profileId` do corpo. Nenhuma abre por JWT nem pela
+política do Kids. Teste: `tests/unit/school-lesson-creations-routes.test.ts`.
+
+
 ## A escola do filho para a família (05/12/2026, Sistema Zero Escola F)
 
 - `institutions-family-school` (GET, conta ativa, sem trilha) e `institutions-family-school-sync`

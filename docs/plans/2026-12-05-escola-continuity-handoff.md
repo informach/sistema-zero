@@ -105,6 +105,18 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    derivados da fonte e confirmar com uma fonte atual nova após o trabalho de arquivos.
    Não reutilizar recibo de ferramenta livre, ator de pai ou permissão de outra operação.
    Ligar leitura e escrita nos três clientes de rascunho de aula e na entrega de galeria/Pinta.
+   - **C1 (frente Escola, 05/12):** fechado o caminho dos rascunhos da aula do crachá. Serviço
+     `SchoolLessonCreationsService` com admissão explícita antes da reserva e leituras sem
+     materializar; transporte privado `POST /members/internal/school-student/lesson-creations/`
+     (HMAC do member-shell, 18 rotas exatas na borda); BFF do Kids
+     `/api/escola/aulas/:lessonId/rascunhos/...` com tíquete, assinatura derivada da fonte, byte
+     proof e confirmação com fonte nova; cliente `createSchoolLessonDraftCloud` dos três blocos.
+     Corrigidos dois defeitos do escritor preparado (FOR UPDATE OF qualificado e `Date` cru).
+     Prova SQL real em `members/tests/db/school-lesson-creations.test.ts`. Detalhes e limites na
+     seção C1 de `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item:** a entrega de galeria/Pinta do crachá (vai com as entregas do
+     C2) e o player do tablet montar o cliente (C2). As partes do Estúdio já guardadas dependem do
+     gzip declarado pelo aparelho (limite registrado no C1).
 2. **Completar a entrada e o player do crachá.** Auth já dispõe de tablet/crachá/entrada/
    renovação/saída. Faltam cookies HttpOnly, renovação específica da sessão escolar, BFF,
    isolamento da navegação e uso do player comum com sua autoridade real. Sessão escolar não
