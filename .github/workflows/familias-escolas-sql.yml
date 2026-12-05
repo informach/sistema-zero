@@ -20,6 +20,7 @@ name: Famílias e Escolas — SQL
     - packages/members/**
     - packages/payments/**
     - packages/referrals/**
+    - packages/fiscal/**
     - packages/funnel/**
     - packages/catalog/**
     - packages/helpdesk/**
@@ -127,6 +128,14 @@ jobs:
           database_env:
             TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_financial_ci
             BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
+        - service: Fiscal
+          package: packages/fiscal
+          port: '55432'
+          databases: fiscal_invoice_ci
+          command: test -n "$TEST_DATABASE_URL" && bun --no-env-file test tests/db
+          database_env:
+            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/fiscal_invoice_ci
+            FISCAL_TEST_REQUIRED: '1'
         - service: Referrals
           package: packages/referrals
           port: '55432'

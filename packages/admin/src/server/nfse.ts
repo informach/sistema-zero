@@ -65,12 +65,13 @@ export function cancelInvoice(id: string, reason: string): Promise<GatewayRespon
 }
 
 export interface SubstituteInvoiceBody {
+  adjustToNetPaid?: boolean
   customerName?: string
   customerDocument?: string
   serviceDescription?: string
 }
 
-/** Emite a nota SUBSTITUTA (≥1 campo corrigido; a original é cancelada por substituição). */
+/** Nota substituta: campos corrigidos ou ajuste financeiro conferido pelo Fiscal. */
 export function substituteInvoice(
   id: string,
   body: SubstituteInvoiceBody,

@@ -65,6 +65,48 @@
       "assertions": 117,
       "passed": true,
       "boundary": "original tests do not cover confirmed retry/DTO findings"
+    },
+    {
+      "scope": "Fiscal70/71/API72 real local application/HTTP/crypto",
+      "tests": 88,
+      "assertions": 247,
+      "passed": true,
+      "boundary": "real signing adapter, controlled network transport; no real invoice"
+    },
+    {
+      "scope": "Fiscal PostgreSQL private owned GUID",
+      "tests": 16,
+      "assertions": 75,
+      "passed": true,
+      "boundary": "real SQL, official migrations, rollback and immutable payload"
+    },
+    {
+      "scope": "Admin72 BFF/UI/legacy NFSe",
+      "tests": 38,
+      "assertions": 110,
+      "passed": true,
+      "boundary": "native BFF, server client and components; Gateway transport controlled"
+    },
+    {
+      "scope": "Payments74 paging101 unknown reviews",
+      "tests": 2,
+      "assertions": 9,
+      "passed": true,
+      "boundary": "real SQL, synthetic current-auth protocol, no provider call"
+    },
+    {
+      "scope": "Payments74 application/HTTP",
+      "tests": 111,
+      "assertions": 480,
+      "passed": true,
+      "boundary": "HTTP and services with declared in-memory domain ports"
+    },
+    {
+      "scope": "Family73 editorial SSR/related cards",
+      "tests": 20,
+      "assertions": 68,
+      "passed": true,
+      "boundary": "real components with controlled backend sources"
     }
   ],
   "ci": [
@@ -78,7 +120,7 @@
       "sha": "08f2546d0",
       "runId": 47460141618,
       "workflow": "sql",
-      "status": "in_progress_at_capture",
+      "status": "success",
       "confirmedPassed": [
         "Referrals",
         "Payments",
@@ -94,7 +136,21 @@
       "sha": "08f2546d0",
       "runId": 47460147256,
       "workflow": "interfaces",
-      "status": "offer_passed_catalog_in_progress"
+      "status": "success"
+    },
+    {
+      "sha": "67162c886",
+      "runId": 47461384716,
+      "workflow": "global CI",
+      "status": "required_ci_and_typecheck3_failed_then_obsolete_run_cancelled",
+      "cause": "two ActClaim fixture modes and mismatched fake49 method names; corrected locally"
+    },
+    {
+      "sha": "67162c886",
+      "runId": 47461388215,
+      "workflow": "types",
+      "status": "financial_failed_then_obsolete_run_cancelled",
+      "cause": "fake49 method names corrected locally"
     }
   ],
   "runtime": {
@@ -112,5 +168,9 @@
     "No physical tablet proof",
     "No final acceptance while65-68 and70-72 remain open",
     "Counts are per proof, never summed as unique tests"
-  ]
+  ],
+  "localTypechecks": {
+    "payments": "exit0",
+    "fiscal": "exit0"
+  }
 }

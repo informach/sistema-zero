@@ -82,7 +82,10 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
   const denied: (SessionUser | null)[] = [
     null,
     { ...adult, regularSessionId: undefined },
-    { ...adult, act: { sub: orderId, email: 'team@example.invalid', name: 'Equipe' } },
+    {
+      ...adult,
+      act: { sub: orderId, email: 'team@example.invalid', name: 'Equipe', mode: 'readonly' },
+    },
     {
       ...adult,
       kids: {

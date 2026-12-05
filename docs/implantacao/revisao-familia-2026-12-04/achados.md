@@ -897,3 +897,37 @@ torto antes de consultar dados. Sem aumentar limite ou fechar desconhecidos para
 Prova nativa2/9:101 assinaturas UNKNOWN permanecem Review, todas alcançadas50+50+1, timestamps
 no mesmo milissegundo; autorização de limite50 não vale para1. HTTP/motor111/480 verdes. Admin/BFF
 paginados em composição pela frente de aprendizagem; tipos e CI compostos ainda pendentes.
+
+
+## FAM-70/71/API72 integradas e repetidas pela coordenação
+
+ac8f014c integrado em b0d828a84. A coordenação repetiu88 testes/247 verificações de aplicação,
+HTTP real Fiscal e adaptador de assinatura XML (chamadas de rede controladas),16/75 no PostgreSQL
+privado, typecheck Fiscal limpo. A prova não enviou nota à prefeitura nem alterou pagamento real.
+XML assinado é persistido antes do POST; retry preserva bytes/competência/valor. DPS legada sem
+payload é recuperada por leitura ou fica para conferência; nenhum PDF/e-mail fictício é gerado.
+Auditoria da parcial e confirmação da emissão são atômicas, também na substituta; falha forçada
+reverte ambas. Fonte financeira não aceita campo ausente nem devolução acima do total como zero.
+
+BFF72 também descartava o novo flag e retornava400 (RED qualificado). Rota e cliente Fiscal do
+Admin foram corrigidos: passam apenas adjustToNetPaid:true, nunca valor/consumer arbitrários;
+string/false/ausência não acionam ajuste. Composição Admin38/110 verdes; fixturesBFF/UI isoladas,
+transporte de Gateway controlado. A APIFiscal88/247 cobre a validação financeira real desse pedido.
+
+Fiscal entra no retorno antecipado SQL com banco próprio e modo obrigatório; o CI global já tinha
+a pasta inteira e agora também recusa pular a prova se o banco exigido estiver indisponível.
+O rollout deve concluir Payments (DTO explícito) antes do Fiscal e encerrar os workers antigos
+antes da troca de versão; a versão antiga não conhece a guarda de payload alocado. Operação
+produtiva, valores de clientes e prefeitura continuam fora deste aceite.
+
+## Revisão independente74 e tipos da composição
+
+Revisão independente do produtor74 não confirmou outro defeito: RR única, cursor com microssegundos,
+mesma autoridade nominal da consulta e orçamento original. Identificou a continuação ausente
+no Admin, já reservada à aprendizagem. Payments typecheck local passou; dois casos SQL2/9 e HTTP111/480.
+CI global47461384716 encontrou ActClaim sem mode em duas fixtures Família, além do nome errado
+em fake49. Foram corrigidos pelo contrato real, cobrindo suporte readonly/write,11/106 verdes.
+Após ci obrigatório e typecheck-3 falharem, o restante desse run obsoleto foi cancelado; não era
+execução saudável nem qualifica o SHA final. O run tipos08f terminou com os mesmos erros das
+fixtures; run tipos671 também já tinha financeiro reprovado e foi cancelado. Não se cancelou
+CI verde/saudável para publicar código. A composição final terá um novo gate completo.

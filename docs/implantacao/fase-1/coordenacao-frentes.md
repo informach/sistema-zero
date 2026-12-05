@@ -2761,3 +2761,16 @@ body explícito adjustToNetPaid:true, sem valor do navegador; FiscalAPI72/70/71 
 Root73 corrigiu retomada da trilha editorial,20/68 verdes. Aprendizagem65–68 mantém reserva e
 0039_rider_review_intent; reviewReceipts será dependência obrigatória separada de change().
 Continua valendo incorporar os próximos lotes remotos; último recebido7ed8be17f, sem nova pausa.
+
+
+05/12: Fiscal70/71/API72 entrou em b0d828a84 (ac8f014c); Rootqualificou88/247 unidades/API/crypto,
+16/75 PG e tipos0. BFF72corrigido (flag era descartado), Admin38/110. Root74produtor emd211716aa,
+revisão independente sem novo defeito além do consumer reservado. Aprendizagem pode regenerar
+0039 (ainda não aplicada) com aceites manuais append-only e0040customguard; eventos na mesmaTX,
+semnovoexecutor/fila, worker não apaga histórico. TRUNCATE só permitido em tabela vazia (nenhum
+fato perdido), semflagsdebypass. Prova nova6/43 Auth+Funnel privados verde, regressões emfechamento.
+
+CI global47461384716: depois da falha de typecheck-3 e ci obrigatório, restante cancelado para
+liberar fila. Tipos671financeiro também falhou por fake49já corrigido, cancelado; tipos08f tinha
+terminado falho por fixturesActClaimsem mode. Rootcorrigiu modo tipado sem casts e repetiu11/106.
+SQL08f e UI08f continuam verdes, mas não são aceite dos deltas seguintes nem do runtime.

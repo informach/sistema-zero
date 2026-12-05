@@ -56,6 +56,8 @@ async function prepareTestDatabase(): Promise<string | null> {
 }
 
 const testDatabaseUrl = await prepareTestDatabase()
+if (!testDatabaseUrl && process.env.FISCAL_TEST_REQUIRED === '1')
+  throw new Error('Fiscal PostgreSQL required but unavailable; SQL proof cannot be skipped.')
 if (!testDatabaseUrl) {
   console.warn('[tests/db] Postgres indisponível — testes de concorrência do fiscal PULADOS.')
 }

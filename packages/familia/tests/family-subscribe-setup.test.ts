@@ -128,11 +128,16 @@ describe('FAM56 setup da assinatura: BFF com transportes dublês explícitos', (
     expect(s.gateway.mock.calls).toHaveLength(0)
   })
   test('sem sessão/SID e suporte não chamam fonte; conflito e indisponível são distintos', async () => {
-    for (const session of [
+    const denied: (SessionUser | null)[] = [
       null,
       { ...user, regularSessionId: undefined },
-      { ...user, act: { sub: id, email: 'team@example.invalid', name: 'Equipe' } },
-    ]) {
+      {
+        ...user,
+        act: { sub: id, email: 'team@example.invalid', name: 'Equipe', mode: 'readonly' },
+      },
+      { ...user, act: { sub: id, email: 'team@example.invalid', name: 'Equipe', mode: 'write' } },
+    ]
+    for (const session of denied) {
       const s = setup({}, 200, session)
       expect((await s.GET(request())).status).toBe(session === null ? 401 : 403)
       expect(s.gateway.mock.calls).toHaveLength(0)
