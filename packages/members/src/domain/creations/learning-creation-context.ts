@@ -89,6 +89,14 @@ export class LearningCreationContext {
   get financialOrigin() {
     return this.#source.financialOrigin
   }
+  get requiresProfileAllocation() {
+    const origin = this.#source.financialOrigin
+    return (
+      this.#source.identity.kind === 'learner_profile' &&
+      'allocationRequired' in origin &&
+      origin.allocationRequired === true
+    )
+  }
   get currentRole() {
     return this.#source.currentRole
   }

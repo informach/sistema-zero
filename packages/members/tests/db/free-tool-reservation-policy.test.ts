@@ -8,6 +8,7 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleFamilyProfileAllocationsRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { assertNativeRecordedCourseRewardOn } from '../../src/infrastructure/persistence/drizzle/native-own-course-reward-license'
 import {
   accessRightsOperations,
   canonicalLearnerProfiles,
@@ -113,6 +114,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     const sourceId = randomUUID(),
       familyId = randomUUID(),
       grantId = randomUUID()
+    const course = {
+      id: randomUUID(),
+      slug: 'desafio-primeiro-jogo',
+      origin: 'shared_journey' as const,
+    }
+    const rewardLicense = (f: ReturnType<typeof subject>) =>
+      withLearningStorageWrite(db(), f.context.storage, clock, (tx, _identity, _at, budget) =>
+        assertNativeRecordedCourseRewardOn(tx, f.context, course, budget),
+      )
     const source = { kind: 'purchase' as const, id: sourceId, version: 1 }
     await grant(b.payer)
     await rights.applySource(
@@ -135,6 +145,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
             policyVersion: 'family-v1',
             status: 'active',
           },
+          {
+            id: randomUUID(),
+            source,
+            beneficiary: { kind: 'family', familyId },
+            resource: { kind: 'course', courseId: course.id },
+            actions: ['read'],
+            startsAt: clock().toISOString(),
+            endsAt: null,
+            policyVersion: 'family-v1',
+            status: 'active',
+          },
         ],
       },
       clock(),
@@ -146,6 +167,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     )
     expect(await failure(reserve(a))).toBeNull()
     expect(await failure(reserve(b))).toBeInstanceOf(AccessDeniedError)
+    expect((await rewardLicense(a)).independent).toBe(true)
+    expect(await failure(rewardLicense(b))).toBeInstanceOf(AccessDeniedError)
     const denied = await failure(
       rights.allocate(
         { operationId: randomUUID(), allocationId: randomUUID(), source, profileId: b.id },
@@ -160,6 +183,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
     )
     expect(await failure(reserve(b))).toBeNull()
     expect(await failure(reserve(a))).toBeInstanceOf(AccessDeniedError)
+    expect((await rewardLicense(b)).independent).toBe(true)
+    expect(await failure(rewardLicense(a))).toBeInstanceOf(AccessDeniedError)
   })
   test('escolha parental serializa a última vaga, repete o recibo e registra autoria atomicamente', async () => {
     const rights = new DrizzleAccessRightsRepository(db()),

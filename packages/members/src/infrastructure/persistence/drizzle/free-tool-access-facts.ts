@@ -73,10 +73,7 @@ export async function readFreeToolAccessFactsOn(
     (access.access.grants.includes(ref) || access.access.communities.includes(ref))
   let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
   let grantIds: readonly string[] = []
-  const byProfile =
-    context.identity.kind === 'learner_profile' &&
-    'allocationRequired' in context.financialOrigin &&
-    context.financialOrigin.allocationRequired === true
+  const byProfile = context.requiresProfileAllocation
   if (byProfile && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
       tx,
