@@ -1,10 +1,10 @@
 import { afterEach, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { act, useLayoutEffect } from 'react'
-import { PairsClient } from '../src/app/(app)/minha-familia/duplas/pairs-client'
+import { type PairChild, PairsClient } from '../src/app/(app)/minha-familia/duplas/pairs-client'
 
 // HTTP doubles: exercitam o cliente real, não atestam guarda/licença/Auth.
-const kids = [
+const kids: [PairChild, PairChild] = [
   { id: '87000000-0000-4000-8000-000000000004', name: 'Lua' },
   { id: '87000000-0000-4000-8000-000000000005', name: 'Teo' },
 ]
@@ -26,6 +26,11 @@ afterEach(() => {
   cleanup()
   globalThis.fetch = originalFetch
 })
+function firstWithdrawButton() {
+  const [button] = screen.getAllByRole('button', { name: 'Tirar da dupla' })
+  if (!button) throw new Error('Botão de retirada ausente')
+  return button
+}
 function deferred() {
   let resolve!: (response: Response) => void
   const promise = new Promise<Response>((done) => {
@@ -76,7 +81,7 @@ test('87: retirada tardia A→B→A não refaz lista nem publica erro antigo', a
   })
   const view = render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   await screen.findByText('Dupla antiga')
-  fireEvent.click(screen.getAllByRole('button', { name: 'Tirar da dupla' })[0])
+  fireEvent.click(firstWithdrawButton())
   view.rerender(
     <PairsClient
       viewerId="87000000-0000-4000-8000-000000000001"
@@ -106,7 +111,7 @@ test('87: ACK depois de desmontar não dispara nova leitura', async () => {
   })
   const view = render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   await screen.findByText('Dupla antiga')
-  fireEvent.click(screen.getAllByRole('button', { name: 'Tirar da dupla' })[0])
+  fireEvent.click(firstWithdrawButton())
   view.unmount()
   await act(async () => late.resolve(Response.json(pair)))
   expect(reads).toBe(2)
@@ -172,7 +177,7 @@ for (const action of ['create', 'withdraw'] as const) {
         fireEvent.click(await screen.findByRole('button', { name: 'Biblioteca' }))
         fireEvent.click(await screen.findByRole('radio', { name: 'Atividade (Casa)' }))
         fireEvent.click(screen.getByRole('button', { name: 'Criar a dupla' }))
-      } else fireEvent.click(screen.getAllByRole('button', { name: 'Tirar da dupla' })[0])
+      } else fireEvent.click(firstWithdrawButton())
       let beforeNextRead = false
       view.rerender(
         <PairScreen
@@ -215,7 +220,7 @@ test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da 
   const late = deferred()
   let reads = 0
   let signal: AbortSignal | null | undefined
-  let abortedAtCommit: boolean | null = null
+  const observation = { abortedAtCommit: false }
   transport(async (_url, init) => {
     if (init?.method === 'POST') {
       signal = init.signal
@@ -226,12 +231,12 @@ test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da 
   })
   const view = render(<VisiblePairs visible />)
   await screen.findByText('Dupla antiga')
-  fireEvent.click(screen.getAllByRole('button', { name: 'Tirar da dupla' })[0])
+  fireEvent.click(firstWithdrawButton())
   view.rerender(
     <VisiblePairs
       visible={false}
       afterCommit={() => {
-        abortedAtCommit = signal?.aborted ?? false
+        observation.abortedAtCommit = signal?.aborted ?? false
         late.resolve(Response.json(pair))
       }}
     />,
@@ -239,6 +244,6 @@ test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da 
   await act(async () => {
     await late.promise
   })
-  expect(abortedAtCommit).toBe(true)
+  expect(observation.abortedAtCommit).toBe(true)
   expect(reads).toBe(2)
 })
