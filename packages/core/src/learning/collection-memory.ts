@@ -181,6 +181,8 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
     body.filter(active).some((s) => {
       if (reaction(s)) return true
       if (s.type !== 'if') return false
+      // A guarda adicional deve ser independente da memória que está sendo comprovada.
+      if (![...collected].every((name) => condition(s.cond, name, true) === undefined)) return false
       const fixed = condition(s.cond, '', false, constants)
       if (fixed === true) return reacts(s.then, depth + 1)
       if (fixed === false) return reacts(s.else, depth + 1)
