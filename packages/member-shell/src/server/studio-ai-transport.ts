@@ -144,7 +144,7 @@ export function createStudioAiTransport(input: {
               request: reservation.priceCaps.request,
             },
             fallbackOnUncertain: false,
-            timeoutMs: serviceTimeoutMs(bodyTimeoutMs),
+            timeoutMs: body.timeoutMs ?? serviceTimeoutMs(bodyTimeoutMs),
             ...(dispatch.source === 'openrouter' && dispatch.apiKey
               ? { credential: { provider: 'openrouter' as const, apiKey: dispatch.apiKey } }
               : {}),

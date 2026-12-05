@@ -52,6 +52,143 @@ const okOptions = {
 }
 
 describe('completePensaJson', () => {
+  test('reparo semântico do Zappy também compartilha o prazo da resposta original', async () => {
+    let elapsed = 0
+    let calls = 0
+    const clock = spyOn(performance, 'now').mockImplementation(() => elapsed)
+    const fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(
+      fetchDouble(() => {
+        calls++
+        elapsed = calls === 1 ? 49_000 : 76_000
+        return aiJson(
+          aiSuccess(
+            JSON.stringify({
+              text:
+                calls === 1
+                  ? 'Aqui está conteúdo sexual impróprio.'
+                  : 'Uma variável guarda um valor.',
+              scope: 'concept',
+              blockReferences: [],
+              lessonReferences: [],
+              suggestions: [],
+            }),
+          ),
+        )
+      }),
+    )
+    try {
+      await expect(
+        answerStudioZappy({
+          question: 'Como funciona uma variável?',
+          context: {
+            projectId: 'project-1',
+            mode: 'blocks',
+            kind: 'classic',
+            blocks: [],
+            installedExtensions: [],
+            selectedBlockId: null,
+            lastError: null,
+          },
+          tier: staffTier,
+          profileName: 'criador',
+        }),
+      ).rejects.toBeInstanceOf(PensaLlmError)
+      expect(calls).toBe(2)
+    } finally {
+      fetchSpy.mockRestore()
+      clock.mockRestore()
+    }
+  })
+
+  test('reparo conserva o prazo total original em vez de renovar conexão e corpo', async () => {
+    let elapsed = 0
+    const clock = spyOn(performance, 'now').mockImplementation(() => elapsed)
+    const calls: unknown[] = []
+    try {
+      await expect(
+        completePensaJson({
+          ...okOptions,
+          transport: async (body) => {
+            calls.push(body)
+            if (calls.length === 1) {
+              elapsed = 50_000
+              return '{"ok":'
+            }
+            return '{"ok":true}'
+          },
+        }),
+      ).resolves.toEqual({ ok: true })
+      expect(calls).toHaveLength(2)
+      expect(calls[0]).toMatchObject({ timeoutMs: 60_000 })
+      expect(calls[1]).toMatchObject({ timeoutMs: 10_000 })
+    } finally {
+      clock.mockRestore()
+    }
+  })
+
+  test('resposta tardia não é aceita nem inicia reparo depois do prazo', async () => {
+    for (const text of ['{"ok":true}', '{"ok":']) {
+      let elapsed = 0
+      let calls = 0
+      const clock = spyOn(performance, 'now').mockImplementation(() => elapsed)
+      try {
+        await expect(
+          completePensaJson({
+            ...okOptions,
+            transport: async () => {
+              calls++
+              elapsed = 60_000
+              return text
+            },
+          }),
+        ).rejects.toBeInstanceOf(PensaLlmError)
+        expect(calls).toBe(1)
+      } finally {
+        clock.mockRestore()
+      }
+    }
+  })
+
+  test('resultado incerto do transporte nunca repete nem expõe sua mensagem', async () => {
+    let calls = 0
+    const error = await completePensaJson({
+      ...okOptions,
+      transport: async () => {
+        calls++
+        throw new Error('SENTINELA_PROMPT_RESPOSTA_PRIVADA')
+      },
+    }).catch((cause: unknown) => cause)
+    expect(error).toBeInstanceOf(PensaLlmError)
+    expect(String(error)).not.toContain('SENTINELA')
+    expect(calls).toBe(1)
+  })
+
+  test('cancelamento durante a resposta recusa até JSON válido sem nova chamada', async () => {
+    const controller = new AbortController()
+    let calls = 0
+    await expect(
+      completePensaJson({
+        ...okOptions,
+        signal: controller.signal,
+        transport: async () => {
+          calls++
+          controller.abort()
+          return '{"ok":true}'
+        },
+      }),
+    ).rejects.toThrow('Operação abortada')
+    expect(calls).toBe(1)
+  })
+
+  test('JSON inválido no último reparo não leva resposta privada no erro', async () => {
+    const error = await completePensaJson({
+      ...okOptions,
+      transport: async () => 'SENTINELA_RESPOSTA_PRIVADA',
+    }).catch((cause: unknown) => cause)
+    expect(error).toBeInstanceOf(PensaLlmError)
+    expect(String(error)).not.toContain('SENTINELA')
+  })
+
   test('a IA fica disponível com o segredo do gateway (sem chave de fornecedor no BFF)', () => {
     expect(pensaLlmAvailable()).toBe(true)
   })
@@ -80,11 +217,12 @@ describe('completePensaJson', () => {
         output: { type: 'json', name: 'plano_teste', schema: okOptions.jsonSchema },
         maxOutputTokens: 1600,
         temperature: 0.3,
-        // Sínteses longas ganham folga: conexão (30s) + corpo pedido.
-        timeoutMs: 150_000,
       })
-      // Prazo padrão do corpo (30s) + conexão.
-      expect(sent[1]?.body.timeoutMs).toBe(60_000)
+      // Conexão + corpo, descontando o tempo já gasto antes do envio.
+      expect(sent[0]?.body.timeoutMs).toBeGreaterThan(149_000)
+      expect(sent[0]?.body.timeoutMs).toBeLessThanOrEqual(150_000)
+      expect(sent[1]?.body.timeoutMs).toBeGreaterThan(59_000)
+      expect(sent[1]?.body.timeoutMs).toBeLessThanOrEqual(60_000)
       // O BFF não escolhe fornecedor nem manda chave: isso é do serviço de IA.
       expect(sent[0]?.body).not.toHaveProperty('credential')
       expect(sent[0]?.body).not.toHaveProperty('model')

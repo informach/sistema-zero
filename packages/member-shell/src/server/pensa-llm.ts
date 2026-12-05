@@ -44,6 +44,8 @@ export interface PensaCompletionBody {
   temperature: number
   maxOutputTokens: number
   output: AiOutput
+  /** Restante TOTAL da operação original, incluindo os reparos. */
+  timeoutMs?: number
 }
 
 /** Executa uma geração e devolve o texto do modelo. */
@@ -56,6 +58,49 @@ export type PensaJsonTransport = (
 /** Prazo total do pedido ao serviço de IA (conexão + corpo), dentro do teto da rota do gateway. */
 export function serviceTimeoutMs(bodyTimeoutMs: number): number {
   return Math.min(180_000, Math.max(5_000, CONNECT_TIMEOUT_MS + bodyTimeoutMs))
+}
+
+/** Relógio de uma operação e seus reparos; não representa autorização ou licença. */
+export function createPensaLlmBudget(timeoutMs: number, caller?: AbortSignal) {
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 180_000)
+    throw new PensaLlmError('Prazo da resposta de IA encerrado', 502, false)
+  const startedAt = performance.now()
+  let previous = startedAt
+  let closed = false
+  const controller = new AbortController()
+  const onAbort = () => controller.abort()
+  caller?.addEventListener('abort', onAbort, { once: true })
+  if (caller?.aborted) controller.abort()
+  const timer = setTimeout(onAbort, timeoutMs)
+  return {
+    signal: controller.signal,
+    remainingMs() {
+      const now = performance.now()
+      const remaining = Math.floor(timeoutMs - (now - startedAt))
+      if (
+        closed ||
+        controller.signal.aborted ||
+        !Number.isFinite(now) ||
+        now < previous ||
+        remaining <= 0
+      ) {
+        closed = true
+        controller.abort()
+        throw new PensaLlmError(
+          caller?.aborted ? 'Operação abortada' : 'Prazo da resposta de IA encerrado',
+          undefined,
+          false,
+        )
+      }
+      previous = now
+      return remaining
+    },
+    dispose() {
+      closed = true
+      clearTimeout(timer)
+      caller?.removeEventListener('abort', onAbort)
+    },
+  }
 }
 
 /**
@@ -75,7 +120,7 @@ export const serviceTransport: PensaJsonTransport = async (body, bodyTimeoutMs, 
         output: body.output,
         maxOutputTokens: body.maxOutputTokens,
         temperature: body.temperature,
-        timeoutMs: serviceTimeoutMs(bodyTimeoutMs),
+        timeoutMs: body.timeoutMs ?? serviceTimeoutMs(bodyTimeoutMs),
       },
       signal,
     )
@@ -122,49 +167,74 @@ export async function completePensaJson<T>(opts: {
    * só ao FIM da geração — sínteses longas (planos com maxTokens 8000) precisam de folga maior.
    */
   bodyTimeoutMs?: number
+  /** Prazo total já estreitado pelo chamador, quando há mais de um laço de reparo. */
+  timeoutMs?: number
   transport?: PensaJsonTransport
   signal?: AbortSignal
 }): Promise<T> {
   const use = opts.use ?? 'pensa'
   const transport = opts.transport ?? serviceTransport
+  const bodyTimeoutMs = opts.bodyTimeoutMs ?? DEFAULT_BODY_TIMEOUT_MS
+  const budget = createPensaLlmBudget(
+    opts.timeoutMs ?? serviceTimeoutMs(bodyTimeoutMs),
+    opts.signal,
+  )
   const baseMessages: PensaWireMessage[] = [
     { role: 'system', content: opts.system },
     { role: 'user', content: opts.user },
   ]
-  let lastError: unknown
+  let lastError = new PensaLlmError('IA devolveu JSON fora do contrato')
   const maxAttempts = opts.maxAttempts ?? 2
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    // 2ª tentativa: o 1º erro de um plano grande costuma ser JSON CORTADO (estourou os tokens)
-    // ou fora do schema. Pede um JSON válido e mais enxuto em vez de repetir o mesmo pedido.
-    const messages =
-      attempt === 0
-        ? baseMessages
-        : [...baseMessages, { role: 'user' as const, content: JSON_REPAIR_NUDGE }]
-    try {
-      if (opts.signal?.aborted) throw new PensaLlmError('Operação abortada', undefined, false)
-      const text = await transport(
-        {
-          model: opts.model ?? `ai:${use}`,
-          use,
-          messages,
-          temperature: opts.temperature ?? 0.3,
-          maxOutputTokens: opts.maxTokens ?? 1600,
-          output: { type: 'json', name: opts.schemaName, schema: opts.jsonSchema },
-        },
-        opts.bodyTimeoutMs ?? DEFAULT_BODY_TIMEOUT_MS,
-        opts.signal,
-      )
-      if (!text.trim()) throw new PensaLlmError('IA devolveu resposta vazia')
-      const parsed = opts.schema.safeParse(JSON.parse(stripCodeFences(text)))
-      if (!parsed.success) throw new PensaLlmError('IA devolveu JSON fora do contrato')
-      return parsed.data
-    } catch (err) {
-      lastError = err
-      // Falha do serviço/fornecedor, chave ou relógio não melhora com reparo; só o JSON ruim.
-      if (err instanceof PensaLlmError && !err.retryable) throw err
-      if (err instanceof PensaLlmError && err.status && err.status < 500 && err.status !== 429)
-        throw err
+  try {
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      // 2ª tentativa: o 1º erro de um plano grande costuma ser JSON CORTADO (estourou os tokens)
+      // ou fora do schema. Pede um JSON válido e mais enxuto em vez de repetir o mesmo pedido.
+      const messages =
+        attempt === 0
+          ? baseMessages
+          : [...baseMessages, { role: 'user' as const, content: JSON_REPAIR_NUDGE }]
+      const remaining = budget.remainingMs()
+      if (remaining < 1000)
+        throw new PensaLlmError('Prazo da resposta de IA encerrado', undefined, false)
+      let text: string
+      try {
+        text = await transport(
+          {
+            model: opts.model ?? `ai:${use}`,
+            use,
+            messages,
+            temperature: opts.temperature ?? 0.3,
+            maxOutputTokens: opts.maxTokens ?? 1600,
+            output: { type: 'json', name: opts.schemaName, schema: opts.jsonSchema },
+            timeoutMs: remaining,
+          },
+          bodyTimeoutMs,
+          budget.signal,
+        )
+      } catch (err) {
+        budget.remainingMs()
+        // Sem resposta recebida não há prova de que outra inferência seja segura.
+        if (err instanceof PensaLlmError) throw err
+        throw new PensaLlmError('Provedor de IA indisponível', 502, false)
+      }
+      budget.remainingMs()
+      if (!text.trim()) {
+        lastError = new PensaLlmError('IA devolveu resposta vazia')
+        continue
+      }
+      let candidate: unknown
+      try {
+        candidate = JSON.parse(stripCodeFences(text))
+      } catch {
+        // SyntaxError pode conter o texto privado do modelo.
+        continue
+      }
+      const parsed = opts.schema.safeParse(candidate)
+      budget.remainingMs()
+      if (parsed.success) return parsed.data
     }
+    throw lastError
+  } finally {
+    budget.dispose()
   }
-  throw lastError instanceof Error ? lastError : new PensaLlmError('IA indisponível')
 }
