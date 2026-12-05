@@ -17,6 +17,14 @@ describe('o retorno depois de entrar', () => {
       '/conta/assinar?plano=mensal&porta=pais',
     )
     expect(safeLoginNext('/conta/assinar?plano=semestral&porta=x&cupom=1')).toBe('/conta/assinar')
+    // O aceite do convite de outro responsável volta sem parâmetros (#32).
+    expect(safeLoginNext('/minha-familia/responsaveis/convite')).toBe(
+      '/minha-familia/responsaveis/convite',
+    )
+    expect(safeLoginNext('/minha-familia/responsaveis/convite?token=x')).toBe(
+      '/minha-familia/responsaveis/convite',
+    )
+    expect(safeLoginNext('/minha-familia/responsaveis')).toBeNull()
     for (const bad of [
       '//evil.example/conta/assinar',
       'https://evil.example/conta/assinar',

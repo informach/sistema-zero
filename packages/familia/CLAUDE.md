@@ -55,6 +55,23 @@ por assento, pelo BFF `/api/familia/live/[...path]` (já existente). Corrige tam
 da mudança do 1.6: o catálogo pedia `/api/parents/live/enrollments` (rota que só existia no Kids)
 e era montado com a pele do Kids.
 
+## Convite de outro responsável no Família (proposta Família #32, 05/12/2026)
+
+- **O link** (`guardianInvitationLink` do member-shell) agora aponta para a origem DESTE app: o
+  painel de responsáveis (`guardian-management-panel.tsx`) usa `window.location.origin`, não mais a
+  origem do Kids.
+- **Entrada pública** `/convite/responsavel` (grupo `(auth)`, `GuardianInvitationEntry`): guarda o
+  segredo do fragmento só na aba (`captureGuardianInvitation`, até 1 h), tira o fragmento da barra
+  e oferece "Continuar com a minha conta" (`/login?next=`) e "Criar a minha conta"
+  (`/criar-conta?next=`, o cadastro de adulto do Família). Nenhum dos dois aceita nada.
+- **Aceite** `/minha-familia/responsaveis/convite` (`GuardianInvitationAcceptCard`, portado do
+  Kids): prévia (quem convidou, a criança, as permissões, o prazo), a confirmação explícita e o
+  aceite; no fim, o convite é esquecido e "Ver meu acesso" leva aos responsáveis. O retorno do
+  login aceita esse caminho (`GUARDIAN_INVITATION_ACCEPT` em `lib/login-next.ts` e
+  `loginReturnPaths` do proxy), sem parâmetros.
+- **BFF:** `POST /api/familia/guardian-invitations/{preview,accept}` (`guardianManagement`).
+- Testes: `tests/guardian-invitation-familia.test.tsx` e o retorno em `tests/account-signup.test.ts`.
+
 ## Cursos para pais no Família (proposta Família #32, 05/12/2026)
 
 Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sessão adulta própria.
