@@ -1,10 +1,17 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
-import { PYTHON_BACKGROUND_FOCUS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
+import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
 import type { StudioRuntimeSession } from '../types'
 import type { PythonFrameCommand, PythonFrameInitialization } from './frameProtocol'
+import type { PythonMultiplayerAdmission } from './multiplayer/admission'
 import { PGZERO_EXTENSION } from './pgzero/contract'
 import { PYGAME_EXTENSION } from './pygame/contract'
 import {
@@ -41,6 +48,8 @@ async function fixture(
   requirePintaScenes = false,
   turtle = false,
   pgzero = false,
+  multiplayerRequest?: PythonMultiplayerAdmission,
+  supportsMultiplayer = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture('classic')
   const original = environment.catalog.releases[0]
@@ -51,7 +60,10 @@ async function fixture(
     version: 1,
     pythonVersion: '3.14.2',
     pyodideVersion: '314.0.7',
-    features: supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : [],
+    features: [
+      ...(supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : []),
+      ...(supportsMultiplayer ? [PYTHON_MULTIPLAYER_TURTLE_FEATURE] : []),
+    ],
     providedModules: [],
     previewHostAudioVersion: 1,
     files: [
@@ -77,6 +89,11 @@ async function fixture(
   if (requirePintaScenes) snapshot.configuration.extensions = [PYGAME_EXTENSION]
   if (turtle) snapshot.configuration.extensions = [TURTLE_EXTENSION]
   if (pgzero) snapshot.configuration.extensions = [PGZERO_EXTENSION]
+  if (multiplayerRequest)
+    snapshot.configuration.extensions = [
+      TURTLE_EXTENSION,
+      { id: 'multiplayer', version: MULTIPLAYER_AUTHORING_VERSION },
+    ]
   snapshot.configuration.runtime = {
     profileId: release.profileId,
     releaseId: release.releaseId,
@@ -168,6 +185,7 @@ async function fixture(
     identity,
     snapshot,
     signal: scope.signal,
+    ...(multiplayerRequest ? { multiplayer: multiplayerRequest } : {}),
   }).then(
     (session) => {
       settled = true
@@ -718,4 +736,147 @@ test('an admitted Pinta world never hands a snapshot to a release without its mo
   })
   expect(probe.transfers).toEqual([])
   expect(probe.opens()).toBe(0)
+})
+
+async function admissionFixture() {
+  const kernel = await authoringFixture(),
+    scope = new AbortController(),
+    executionScope = new AbortController()
+  let called = 0,
+    attached = 0,
+    ended = false
+  let beforePrepare = async () => {}
+  let finish: () => void = () => {}
+  const closed = new Promise<'disposed'>((resolve) => {
+    finish = () => resolve('disposed')
+  })
+  let host: Parameters<LocalMultiplayerExecution['attach']>[0] | undefined
+  const execution: LocalMultiplayerExecution = {
+    context: kernel.context,
+    rules: kernel.rules,
+    initial: kernel.initial,
+    signal: executionScope.signal,
+    sink: { sendInput() {}, async sendAction() {}, async leave() {} },
+    closed,
+    attach(bridge) {
+      attached++
+      host = bridge
+      bridge.pushState(kernel.initial)
+    },
+    async close() {
+      if (ended) return
+      ended = true
+      executionScope.abort()
+      await host?.close()
+      finish()
+    },
+  }
+  const request: PythonMultiplayerAdmission = {
+    signal: scope.signal,
+    async prepare(snapshot, identity, _signal) {
+      called++
+      await beforePrepare()
+      // This fixture can deliberately return after revocation, like a noncooperative transport.
+      expect(identity.projectId).toBe(snapshot.projectId)
+      expect(identity.revision).toBe(snapshot.revision)
+      return {
+        execution,
+        declarationRules: kernel.rules,
+        presentation: JSON.stringify({
+          version: 1,
+          appearance: kernel.rules.entities.map((entity) =>
+            entity.id === 'hero'
+              ? { role: 'turtle', size: 10, colorField: null }
+              : { role: 'marker', shape: 'circle', size: 4, color: '#010203' },
+          ),
+          palette: ['#010203'],
+          drawingBudget: 0,
+          controls: { movement: null, buttons: [], keys: {} },
+        }),
+      }
+    },
+  }
+  return {
+    request,
+    scope,
+    called: () => called,
+    attached: () => attached,
+    ended: () => ended,
+    waitClosed: () => closed,
+    beforePrepare: (callback: () => Promise<void>) => {
+      beforePrepare = callback
+    },
+    async close() {
+      scope.abort()
+      await execution.close()
+      kernel.dispose()
+    },
+  }
+}
+
+test('an old verified runtime never invokes a Multiplayer admission factory or transfers its ports', async () => {
+  const admission = await admissionFixture()
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, false)
+    f.complete()
+    f.hello()
+    const result = await f.preparation
+    expect(result.error).toBeInstanceOf(Error)
+    expect(admission.called()).toBe(0)
+    expect(f.transfers).toEqual([])
+  } finally {
+    await admission.close()
+  }
+})
+
+test('a parent admission is invoked after the verified hello and adds exactly one separate room port', async () => {
+  const admission = await admissionFixture()
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, true)
+    f.complete()
+    expect(admission.called()).toBe(0)
+    f.hello()
+    await f.admitted()
+    expect(admission.called()).toBe(1)
+    expect(admission.attached()).toBe(1)
+    const transfer = f.transfers[0]
+    if (!transfer) throw new Error('Missing frame admission')
+    expect(transfer.ports).toHaveLength(3)
+    const data: unknown = transfer.data
+    expect(data).toHaveProperty('multiplayer.initialization.engineId', 'python-turtle')
+    expect(data).not.toHaveProperty('snapshot.multiplayer')
+    const session = await f.prepared()
+    expect(pythonTurtlePresentation(session)).toBeNull() // Never two presentation owners.
+    await session.dispose()
+  } finally {
+    await admission.close()
+  }
+})
+
+test('a room preparation returned after Stop is closed without transferring or attaching a capability', async () => {
+  const admission = await admissionFixture(),
+    entered = Promise.withResolvers<void>(),
+    gate = Promise.withResolvers<void>()
+  admission.beforePrepare(async () => {
+    entered.resolve()
+    await gate.promise
+  })
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, true)
+    f.complete()
+    f.hello()
+    await entered.promise
+    f.scope.abort()
+    gate.resolve()
+    const result = await f.preparation
+    expect(result.error).toBeInstanceOf(Error)
+    // Observe the actual late callback, rather than sleeping for a guessed network delay.
+    await admission.waitClosed()
+    expect(admission.ended()).toBe(true)
+    expect(admission.attached()).toBe(0)
+    expect(f.transfers).toEqual([])
+  } finally {
+    gate.resolve()
+    await admission.close()
+  }
 })
