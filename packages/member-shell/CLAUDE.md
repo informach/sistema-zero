@@ -8,6 +8,18 @@ sessão do Kids e a de perfil são `kids`; a regular é `escola` com a claim `ap
 (`packages/escola`) recusa a sessão que não for `escola`. É só para a tela: quem decide os dados
 segue sendo a borda (`x-auth-app`). Teste: `tests/session-app-claim.test.ts`.
 
+Revisão da A1 (05/12/2026):
+
+- `createMemberProxy({ loginNext: true })`: fora do Kids, a página protegida sem sessão vai ao
+  `/login?next=<caminho e busca>` pelo mesmo `loginRedirect` do Kids (a raiz não vira `next`). O
+  Escola liga; o Família segue no `/login` puro. Quem lê o `next` confere de novo (no Escola,
+  `safeEscolaNext`). Teste: `tests/proxy-login-next.test.ts`.
+- `scripts/boot-check.mjs` recebe o app em `--app=@sistemazero/<app>` (o CMD do Dockerfile) e o
+  usa na recusa da env. Sem o argumento, ou fora do formato, vale `@sistemazero/familia` (o Kids
+  ainda não passa o seu). Teste: `tests/boot-check.test.ts`.
+- O portão do Escola lê a sessão por `session.verifyAccessTokenLocally` (exp incluso), não pelo
+  `getSession`, que aceita o token vencido para exibição.
+
 ## Regra do Zappy da escola (05/12/2026, Sistema Zero Escola E6)
 
 A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChatAllowed(body)` =

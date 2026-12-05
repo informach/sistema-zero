@@ -2,26 +2,27 @@ import 'server-only'
 import type { SchoolUnitView } from '@sistemazero/core/institutions'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
-import { type EscolaSection, escolaHome, sectionAllowed } from '@/lib/escola-menu'
-import { type EscolaAccess, escolaAccessOf } from '@/lib/escola-session'
+import type { EscolaSection } from '@/lib/escola-menu'
+import { type EscolaAccess, readEscolaAccessFrom, sectionGate } from '@/lib/escola-session'
 import { shell } from './shell'
 
-/** Quem está no app neste pedido (deduplicado entre o layout e a página pelo React). */
+/**
+ * Quem está no app neste pedido (deduplicado entre o layout e a página pelo React), pela
+ * verificação ESTRITA do access: token vencido não decide o portão (`readEscolaAccessFrom`).
+ */
 export const readEscolaAccess = cache(
-  async (): Promise<EscolaAccess> => escolaAccessOf(await shell.session.getSession()),
+  async (): Promise<EscolaAccess> => readEscolaAccessFrom(shell.session),
 )
 
 /**
- * A régua de cada página: sem sessão vai para o login; sessão recusada devolve `null` (o layout
- * já mostra a tela de quem não tem acesso); área de outra função volta para a primeira tela do
- * papel.
+ * A régua de cada página (`sectionGate`): sem sessão vai para o login com a área em `next`;
+ * sessão recusada ou não confirmada devolve `null` (o layout já mostra a tela com o motivo); área
+ * de outra função volta para a primeira tela do papel.
  */
 export async function requireEscolaSection(section: EscolaSection) {
-  const access = await readEscolaAccess()
-  if (access.state === 'anonymous') redirect('/login')
-  if (access.state === 'denied') return null
-  if (!sectionAllowed(access.link.role, section)) redirect(escolaHome(access.link.role))
-  return access
+  const gate = sectionGate(await readEscolaAccess(), section)
+  if (gate.kind === 'redirect') redirect(gate.to)
+  return gate.kind === 'ok' ? gate.access : null
 }
 
 /**

@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic'
 export default async function EscolaHomePage() {
   const access = await readEscolaAccess()
   if (access.state === 'anonymous') redirect('/login')
-  if (access.state === 'denied') return null
+  // Recusada ou não confirmada: o layout já mostra a tela com o motivo.
+  if (access.state !== 'ok') return null
   redirect(escolaHome(access.link.role))
 }

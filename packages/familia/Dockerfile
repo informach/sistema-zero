@@ -45,4 +45,4 @@ RUN mkdir -p packages/familia/.next/cache && chown -R node:node packages/familia
 COPY --from=build /app/scripts/release/start.mjs ./scripts/release/start.mjs
 USER node
 EXPOSE 3007
-CMD ["node","scripts/release/start.mjs","packages/familia/boot-check.mjs"]
+CMD ["node","scripts/release/start.mjs","packages/familia/boot-check.mjs","--app=@sistemazero/familia"]

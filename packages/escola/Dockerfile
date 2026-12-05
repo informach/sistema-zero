@@ -37,4 +37,4 @@ RUN mkdir -p packages/escola/.next/cache && chown -R node:node packages/escola/.
 COPY --from=build /app/scripts/release/start.mjs ./scripts/release/start.mjs
 USER node
 EXPOSE 3018
-CMD ["node","scripts/release/start.mjs","packages/escola/boot-check.mjs"]
+CMD ["node","scripts/release/start.mjs","packages/escola/boot-check.mjs","--app=@sistemazero/escola"]

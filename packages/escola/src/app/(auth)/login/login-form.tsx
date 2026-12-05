@@ -1,9 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
+import { safeEscolaNext } from '@/lib/escola-next'
+
+/** Criar a primeira senha ou trocar a esquecida, pelo código no e-mail (`/senha`). */
+const PASSWORD_HELP_HREF = '/senha'
 
 /** As recusas do servidor, ditas para quem está entrando, com o próximo passo. */
-const SERVER_MESSAGES: Record<string, string> = {
+const SERVER_MESSAGES: Record<string, ReactNode> = {
   INVALID_CREDENTIALS:
     'E-mail ou senha incorretos. Confira e tente de novo, ou entre com o código no e-mail.',
   INVALID_OTP: 'Código errado ou vencido. Confira os 6 números ou peça outro código.',
@@ -11,12 +15,19 @@ const SERVER_MESSAGES: Record<string, string> = {
   SCHOOL_STAFF_REQUIRED:
     'Esta conta não faz parte da equipe de uma escola. Peça o convite para a gestão da sua escola.',
   INACTIVE: 'Esta conta está inativa. Fale com a equipe do Sistema Zero.',
-  PASSWORD_NOT_SET:
-    'Você ainda não criou a sua senha. Contas da equipe do Sistema Zero precisam de senha para receber o código.',
+  // O Auth exige senha de algumas contas para mandar o código de entrar.
+  PASSWORD_NOT_SET: (
+    <>
+      Esta conta precisa de uma senha para receber o código, e ela ainda não foi criada.{' '}
+      <a href={PASSWORD_HELP_HREF} className="escola-link">
+        Criar ou recuperar senha
+      </a>
+    </>
+  ),
   TOO_MANY_ATTEMPTS: 'Muitas tentativas seguidas. Espere um minuto e tente de novo.',
   SERVICE_UNAVAILABLE: 'O acesso está fora do ar agora. Tente de novo em alguns instantes.',
-  INVALID_INPUT: 'Confira o e-mail digitado.',
 }
+const EMAIL_INPUT_ERROR = 'Confira o e-mail digitado.'
 const NETWORK_ERROR =
   'Não foi possível falar com o Escola agora. Confira a internet e tente de novo.'
 
@@ -42,8 +53,9 @@ async function errorCodeOf(res: Response): Promise<string> {
 /**
  * Entrar no Escola: pelo código no e-mail (padrão: a senha é opcional) ou pela senha. O BFF pede ao
  * Auth uma sessão do Escola (`app: 'escola'`); a recusa vira um aviso escrito acima do botão.
+ * Depois de entrar, vai para `next` (a página pedida antes do login), conferido de novo aqui.
  */
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string | null }) {
   const [mode, setMode] = useState<Mode>('otp')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -51,13 +63,13 @@ export function LoginForm() {
   const [codeSent, setCodeSent] = useState(false)
   const [emailError, setEmailError] = useState<string | null>(null)
   const [fieldError, setFieldError] = useState<string | null>(null)
-  const [serverError, setServerError] = useState<string | null>(null)
+  const [serverError, setServerError] = useState<ReactNode>(null)
   const [loading, setLoading] = useState(false)
 
   function goHome() {
     // Navegação de DOCUMENTO: o login muda cookies HttpOnly e o full load garante que o servidor
     // veja a sessão nova; `replace` tira o /login do histórico.
-    window.location.replace('/')
+    window.location.replace(safeEscolaNext(next) ?? '/')
   }
 
   async function run(fn: () => Promise<void>) {
@@ -74,7 +86,7 @@ export function LoginForm() {
 
   async function refuse(res: Response, fallback: string) {
     const errorCode = await errorCodeOf(res)
-    if (errorCode === 'INVALID_INPUT') return setEmailError(SERVER_MESSAGES.INVALID_INPUT ?? null)
+    if (errorCode === 'INVALID_INPUT') return setEmailError(EMAIL_INPUT_ERROR)
     setServerError(SERVER_MESSAGES[errorCode] ?? fallback)
   }
 
@@ -201,6 +213,9 @@ export function LoginForm() {
                 {fieldError}
               </p>
             ) : null}
+            <a href={PASSWORD_HELP_HREF} className="escola-link">
+              Criar ou recuperar senha
+            </a>
           </div>
         ) : null}
 

@@ -1,0 +1,62 @@
+import { describe, expect, test } from 'bun:test'
+import { escolaLoginHref, safeEscolaNext } from '../src/lib/escola-next'
+import { type EscolaAccess, sectionGate } from '../src/lib/escola-session'
+
+describe('o destino depois de entrar (next)', () => {
+  test('aceita a raiz e as áreas do Escola, com a busca', () => {
+    expect(safeEscolaNext('/')).toBe('/')
+    expect(safeEscolaNext('/turmas')).toBe('/turmas')
+    expect(safeEscolaNext('/turmas?aba=alunos&ano=2026')).toBe('/turmas?aba=alunos&ano=2026')
+    expect(safeEscolaNext('/equipe/convites')).toBe('/equipe/convites')
+  })
+
+  test('recusa endereço de fora, barra dupla, barra invertida e caractere de controle', () => {
+    for (const raw of [
+      'https://exemplo.com/turmas',
+      '//exemplo.com/turmas',
+      '/\\exemplo.com',
+      '/turmas\\..\\x',
+      'javascript:alert(1)',
+      'turmas',
+      ' /turmas',
+      '/turmas\n',
+      '/turmas\t',
+      `/${'a'.repeat(600)}`,
+      null,
+      undefined,
+      '',
+    ])
+      expect(safeEscolaNext(raw)).toBeNull()
+  })
+
+  test('recusa caminho fora das áreas do menu, inclusive depois de normalizado', () => {
+    for (const raw of ['/login', '/api/auth/login', '/senha', '/turmasx', '/turmas/../../login'])
+      expect(safeEscolaNext(raw)).toBeNull()
+    // O ponto-ponto que volta para outra área do Escola vale como a área normalizada.
+    expect(safeEscolaNext('/turmas/../equipe')).toBe('/equipe')
+  })
+
+  test('o login leva o destino codificado; a raiz e o destino recusado não viram next', () => {
+    expect(escolaLoginHref('/turmas?aba=alunos')).toBe('/login?next=%2Fturmas%3Faba%3Dalunos')
+    expect(escolaLoginHref('/')).toBe('/login')
+    expect(escolaLoginHref('//exemplo.com')).toBe('/login')
+    expect(escolaLoginHref(null)).toBe('/login')
+  })
+
+  test('a página sem sessão manda ao login com a própria área em next', () => {
+    const anonymous: EscolaAccess = { state: 'anonymous' }
+    expect(sectionGate(anonymous, 'turmas')).toEqual({
+      kind: 'redirect',
+      to: '/login?next=%2Fturmas',
+    })
+    expect(sectionGate(anonymous, 'relatorios')).toEqual({
+      kind: 'redirect',
+      to: '/login?next=%2Frelatorios',
+    })
+    // Recusada ou não confirmada fica na tela do layout, sem ir ao login.
+    expect(sectionGate({ state: 'unavailable' }, 'turmas')).toEqual({ kind: 'blocked' })
+    expect(sectionGate({ state: 'denied', reason: 'sem-vinculo' }, 'turmas')).toEqual({
+      kind: 'blocked',
+    })
+  })
+})

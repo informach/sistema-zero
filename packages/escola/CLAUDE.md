@@ -20,6 +20,18 @@ na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola
   com escola na claim `inst`. Sessão de suporte, de perfil ou do Kids nunca entra. Vale o vínculo
   de maior alcance (gestão, coordenação, professor). Sem sessão, o login; sessão recusada, a tela
   `EscolaNoAccess` com o motivo e o Sair (nunca redireciona ao login, que voltaria para cá).
+  - A sessão é lida pela verificação ESTRITA (`readEscolaAccessFrom(shell.session)`, com
+    `verifyAccessTokenLocally`). Nunca use o `getSession` aqui: ele aceita o token vencido, e o
+    portão decidiria por claims velhas quando o proxy não renova. Access vencido vira
+    `unavailable`: "Não foi possível confirmar o seu acesso agora", com Tentar de novo e Sair.
+- **Login com destino.** O proxy roda com `loginNext: true`: sem sessão, o `/login` recebe a página
+  pedida em `next`. As páginas mandam a própria área (`sectionGate`). O login confere o `next` em
+  `src/lib/escola-next.ts` (`safeEscolaNext`: uma barra só, sem barra invertida nem caractere de
+  controle, e só a raiz ou as áreas do menu) e volta para ele depois de entrar.
+- **Senha.** `/senha` ("Criar ou recuperar senha") pede o código de `password_reset` e grava a
+  senha nova pelas rotas do member-shell que o Família usa (`/api/auth/otp/request` e
+  `/api/auth/password/reset-otp`). O login leva até lá no modo senha e no aviso de
+  `PASSWORD_NOT_SET`.
 - **Menu por função** (`src/lib/escola-menu.ts`, puro, fonte única do menu, do proxy e das
   páginas):
   - gestão: Visão da unidade, Turmas, Alunos e famílias, Atividades, Jornada, Formação e o grupo
@@ -73,12 +85,17 @@ na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola
 - Railway (só staging): `.railway/staging-services/escola.json`, `.railway/variables.ts`
   (`escola`), `.railway/staging-sources.ts` (origem literal, como o Institutions) e
   `scripts/ci/railway-config.mjs` (o gate aceita atualizar build/deploy, nunca criar o serviço).
+- Portão da IaC: `.railway/staging-gates.mjs`. O `railway.ts` só declara o `escola` com o id em
+  `ESCOLA_SERVICE_ID`; sem ele o serviço fica fora da IaC e o plano não pede criação.
 - CI (`ci.yml`): `ESCOLA_SERVICE_ID` vem de `vars.RAILWAY_ESCOLA_SERVICE_ID`; vazia, o app fica
-  fora da onda. Com ela, entra no mapa, no `add_escola` dos caminhos (o próprio pacote e as libs
-  que o member-shell compila) e na guarda do autodeploy nativo
-  (`scripts/ci/staging-native-autodeploy-guard.mjs`). Typecheck e testes entram sozinhos (todo
-  pacote com os scripts `typecheck` e `test`).
-- Ordem de criação do serviço: `docs/ambientes-e-fluxo.md`, "App Escola".
+  fora da IaC e da onda. Com ela, entra na IaC, no mapa, no `add_escola` dos caminhos (o próprio
+  pacote e as libs que o member-shell compila) e na guarda do autodeploy nativo
+  (`scripts/ci/staging-native-autodeploy-guard.mjs`). O `check-plan` da jornada Kids recusa
+  build, deploy e origem do `escola` no apply. Typecheck e testes entram sozinhos (todo pacote com
+  os scripts `typecheck` e `test`).
+- O Dockerfile passa `--app=@sistemazero/escola` ao `boot-check` do member-shell.
+- Ordem de ativação do serviço: `docs/implantacao/escola/README.md` (A1) e
+  `docs/ambientes-e-fluxo.md`, "App Escola".
 
 ## Testes
 
@@ -86,10 +103,17 @@ na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola
 
 - `tests/escola-menu.test.ts`: menu por função, áreas fechadas, primeira tela, área aberta e uma
   página por área.
-- `tests/escola-session.test.ts`: vínculo escolhido e quem entra (app, suporte, perfil, sem
-  vínculo).
+- `tests/escola-session.test.ts`: vínculo escolhido, quem entra (app, suporte, perfil, sem
+  vínculo) e a leitura estrita do access (vencido vira acesso não confirmado).
+- `tests/escola-next.test.ts`: o `next` do login (o que vale e o que cai) e a página sem sessão
+  mandando a própria área.
+- `tests/escola-login.test.tsx`: o caminho para criar ou recuperar a senha, o aviso de
+  `PASSWORD_NOT_SET`, a volta ao `next` depois de entrar e os dois passos da `/senha`.
 - `tests/escola-sidebar.test.tsx`: o menu lateral da gestão, da coordenação e do professor.
 
 Contratos fora do pacote: `ui/tests/system-escola.test.ts` (a folha e o atributo),
 `ui/tests/system-brand.test.ts` (marca e favicons do app), `member-shell/tests/session-app-claim.test.ts`
-(a claim `app` na sessão) e `scripts/ci/railway-config.test.ts` (Railway do staging).
+(a claim `app` na sessão), `member-shell/tests/proxy-login-next.test.ts` (o `next` do proxy),
+`member-shell/tests/boot-check.test.ts` (o nome do app na recusa da env),
+`scripts/ci/railway-config.test.ts` (Railway do staging e o portão da IaC) e
+`scripts/ci/staging-native-autodeploy-guard.test.ts` (a guarda do autodeploy).

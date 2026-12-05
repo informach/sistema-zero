@@ -13,6 +13,8 @@ export const proxy = createMemberProxy({
   cookies: { accessCookie: ACCESS_COOKIE, refreshCookie: REFRESH_COOKIE },
   protectedPrefixes: [...ESCOLA_PROTECTED_PREFIXES],
   isRootProtected: true,
+  // Sem sessão, o `/login` recebe a página pedida em `next` (validada de novo em `safeEscolaNext`).
+  loginNext: true,
 })
 
 export const config = {

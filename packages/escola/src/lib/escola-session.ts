@@ -4,6 +4,9 @@ import {
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import type { AccessVerdict } from '@sistemazero/member-shell/server/session'
+import { type EscolaSection, escolaHome, sectionAllowed, sectionHref } from './escola-menu'
+import { escolaLoginHref } from './escola-next'
 
 /**
  * Quem pode usar o app Escola (A1). Puro: o layout, as páginas e o login decidem por aqui.
@@ -45,6 +48,7 @@ export type EscolaDeniedReason = 'outro-app' | 'sem-vinculo'
 
 export type EscolaAccess =
   | { state: 'anonymous' }
+  | { state: 'unavailable' }
   | { state: 'denied'; reason: EscolaDeniedReason }
   | { state: 'ok'; user: SessionUser; link: EscolaLink }
 
@@ -54,4 +58,46 @@ export function escolaAccessOf(user: SessionUser | null): EscolaAccess {
     return { state: 'denied', reason: 'outro-app' }
   const link = escolaLinkOf(user.institutions)
   return link ? { state: 'ok', user, link } : { state: 'denied', reason: 'sem-vinculo' }
+}
+
+/** O que o portão lê da sessão: os cookies e a verificação ESTRITA do access. */
+export interface EscolaSessionReader {
+  getAccessToken(): Promise<string | null>
+  getRefreshToken(): Promise<string | null>
+  verifyAccessTokenLocally(token: string): Promise<AccessVerdict>
+}
+
+/**
+ * Quem está no app, pela verificação ESTRITA do access (assinatura e validade). O `getSession` do
+ * member-shell aceita o token vencido para exibição, e o portão decidiria pelas claims velhas
+ * (`app`, `inst`) quando o proxy não consegue renovar (Auth fora do ar). Token vencido aqui vira
+ * `unavailable`: a tela diz, em texto, que o acesso não pôde ser confirmado, sem mandar ao login
+ * (que voltaria para cá). Token que não confere é como não ter sessão.
+ */
+export async function readEscolaAccessFrom(session: EscolaSessionReader): Promise<EscolaAccess> {
+  const access = await session.getAccessToken()
+  const refresh = await session.getRefreshToken()
+  if (!access || !refresh) return { state: 'anonymous' }
+  const verdict = await session.verifyAccessTokenLocally(access)
+  if (verdict.ok) return escolaAccessOf(verdict.user)
+  return verdict.expired || verdict.unavailable ? { state: 'unavailable' } : { state: 'anonymous' }
+}
+
+export type EscolaSectionGate =
+  | { kind: 'redirect'; to: string }
+  | { kind: 'blocked' }
+  | { kind: 'ok'; access: Extract<EscolaAccess, { state: 'ok' }> }
+
+/**
+ * A régua de cada página: sem sessão, o login com a área em `next` (volta para cá depois de
+ * entrar); sessão recusada ou não confirmada fica na tela do layout; área de outra função volta
+ * para a primeira tela do papel.
+ */
+export function sectionGate(access: EscolaAccess, section: EscolaSection): EscolaSectionGate {
+  if (access.state === 'anonymous')
+    return { kind: 'redirect', to: escolaLoginHref(sectionHref(section)) }
+  if (access.state !== 'ok') return { kind: 'blocked' }
+  if (!sectionAllowed(access.link.role, section))
+    return { kind: 'redirect', to: escolaHome(access.link.role) }
+  return { kind: 'ok', access }
 }

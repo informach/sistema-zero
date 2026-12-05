@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import { escolaAccessOf, escolaLinkOf } from '../src/lib/escola-session'
+import type { AccessVerdict } from '@sistemazero/member-shell/server/session'
+import {
+  type EscolaSessionReader,
+  escolaAccessOf,
+  escolaLinkOf,
+  readEscolaAccessFrom,
+  sectionGate,
+} from '../src/lib/escola-session'
 
 const ESCOLA_A = '11111111-1111-4111-8111-111111111111'
 const ESCOLA_B = '22222222-2222-4222-8222-222222222222'
@@ -93,5 +101,62 @@ describe('quem entra no Escola', () => {
         reason: 'sem-vinculo',
       })
     }
+  })
+})
+
+/**
+ * O portão lê a sessão pela verificação ESTRITA (assinatura e validade). O `getSession` do
+ * member-shell aceitava o token vencido e o portão decidia pelas claims velhas quando o proxy não
+ * conseguia renovar.
+ */
+describe('o portão confere o access de verdade', () => {
+  function reader(verdict: AccessVerdict, cookies = { access: 'access', refresh: 'refresh' }) {
+    const verified: string[] = []
+    const session: EscolaSessionReader = {
+      getAccessToken: async () => cookies.access || null,
+      getRefreshToken: async () => cookies.refresh || null,
+      verifyAccessTokenLocally: async (token) => {
+        verified.push(token)
+        return verdict
+      },
+    }
+    return { session, verified }
+  }
+
+  test('access vencido (renovação fora do ar) não entra nem vai ao login: acesso não confirmado', async () => {
+    const { session, verified } = reader({ ok: false, expired: true })
+    const access = await readEscolaAccessFrom(session)
+    expect(access).toEqual({ state: 'unavailable' })
+    expect(verified).toEqual(['access'])
+    expect(sectionGate(access, 'turmas')).toEqual({ kind: 'blocked' })
+  })
+
+  test('access que não confere é como não ter sessão; sem cookies nem confere', async () => {
+    expect(await readEscolaAccessFrom(reader({ ok: false, expired: false }).session)).toEqual({
+      state: 'anonymous',
+    })
+    for (const cookies of [
+      { access: '', refresh: 'refresh' },
+      { access: 'access', refresh: '' },
+    ]) {
+      const { session, verified } = reader({ ok: true, user: user() }, cookies)
+      expect(await readEscolaAccessFrom(session)).toEqual({ state: 'anonymous' })
+      expect(verified).toEqual([])
+    }
+  })
+
+  test('access válido decide pela régua do Escola', async () => {
+    const ok = await readEscolaAccessFrom(reader({ ok: true, user: user() }).session)
+    expect(ok.state).toBe('ok')
+    const other = await readEscolaAccessFrom(
+      reader({ ok: true, user: user({ app: 'familia' }) }).session,
+    )
+    expect(other).toEqual({ state: 'denied', reason: 'outro-app' })
+  })
+
+  test('o servidor do Escola lê a sessão pela régua estrita, nunca pelo getSession', () => {
+    const server = readFileSync(new URL('../src/server/escola.ts', import.meta.url), 'utf8')
+    expect(server).toContain('readEscolaAccessFrom(shell.session)')
+    expect(server.includes('getSession')).toBe(false)
   })
 })
