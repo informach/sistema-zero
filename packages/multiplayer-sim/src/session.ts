@@ -18,7 +18,7 @@ import {
   parsePublicStateShape,
   validateRules,
 } from '@sistemazero/core/multiplayer'
-import { instantiateKernelArtifact } from './abi'
+import { instantiateKernelArtifact, releaseKernelInstance } from './abi'
 import {
   captureKernelSupervision,
   type KernelSupervision,
@@ -246,11 +246,16 @@ class WasmSimulation implements SimulationSession {
     this.#host = result.value.hostSlot ?? this.#host
   }
   dispose(): void {
-    if (!this.#instance) return
+    const instance = this.#instance
+    if (!instance) return
+    let clean = false
     try {
       runKernelInvocation(this.#supervision, 'sz_dispose', () => this.#number('sz_dispose'))
+      clean = true
     } finally {
       this.#retire()
+      // Só o encerramento normal devolve a instância; a memória é restaurada antes do reuso.
+      if (clean) releaseKernelInstance(instance)
     }
   }
 }
