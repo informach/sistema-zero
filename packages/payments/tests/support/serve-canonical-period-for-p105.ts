@@ -12,6 +12,7 @@ import {
   parseCardDetailCharge,
   parseSubscriptionDetail,
 } from '../../src/infrastructure/gateways/efi/efi-cobrancas.mapper'
+import { parseCreatedCharge } from '../../src/infrastructure/gateways/efi/efi-creation-observation'
 import { parseSubscriptionBillingSource } from '../../src/infrastructure/gateways/efi/subscription-billing-source'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/drizzle/idempotency.store'
@@ -52,12 +53,14 @@ try {
     available = false
     renewed = false
     amount = 9700
+    createdReference: string | null = null
     override async createPlan() {
       return { planId: '2758' }
     }
     override async createCardSubscription(input: CreateCardSubscriptionInput) {
       this.subscriptionCreatedCount++
       this.amount = Number(input.amount.amountInCents)
+      this.createdReference = input.subscriptionId
       return {
         providerSubscriptionId: '25328',
         status: 'ACTIVE' as const,
@@ -65,18 +68,35 @@ try {
         firstChargeStatus: 'PENDING' as const,
       }
     }
-    override async getCardCharge(id: string) {
-      return parseCardDetailCharge(
-        {
-          data: {
-            charge_id: Number(id),
-            total: this.amount,
-            status: 'paid',
-            paid_at: id === '511842' ? '2026-12-02T12:00:00.000Z' : '2027-01-02T12:00:00.000Z',
-          },
+    private chargeDetail(id: string) {
+      if (!this.createdReference || !(id === '511842' || (id === '511843' && this.renewed)))
+        throw new Error('Unknown charge in the synthetic provider')
+      return {
+        data: {
+          charge_id: Number(id),
+          custom_id: this.createdReference,
+          currency: 'BRL',
+          items: [{ value: this.amount, amount: 1 }],
+          payment: { method: 'credit_card' },
+          total: this.amount,
+          status: 'paid',
+          paid_at: id === '511842' ? '2026-12-02T12:00:00.000Z' : '2027-01-02T12:00:00.000Z',
         },
-        id,
-      )
+      }
+    }
+    override async getCardCharge(id: string) {
+      return parseCardDetailCharge(this.chargeDetail(id), id)
+    }
+    override async observeCreatedCharge(input: {
+      method: 'PIX' | 'BOLETO' | 'CREDIT_CARD'
+      id: string
+    }) {
+      if (input.method !== 'CREDIT_CARD')
+        throw new Error('Only the created card charge belongs to this provider')
+      return parseCreatedCharge(this.chargeDetail(input.id), input.id)
+    }
+    override async observeInvoiceCharge(id: string) {
+      return parseCreatedCharge(this.chargeDetail(id), id)
     }
     override async getSubscription(id: string) {
       if (!this.available) throw new Error('Synthetic provider calendar unavailable')
