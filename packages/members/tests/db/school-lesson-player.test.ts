@@ -7,6 +7,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection } from '@sistemazero/core/learning'
+import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { and, eq } from 'drizzle-orm'
 import { LearnerCourseService } from '../../src/application/learning/learner-course.service'
@@ -74,6 +75,21 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       checkBlockId = randomUUID(),
       checkSectionId = randomUUID(),
       checkStructure = randomUUID(),
+      partsLessonId = randomUUID(),
+      partsVideoId = randomUUID(),
+      partsActivityId = randomUUID(),
+      partsSectionId = randomUUID(),
+      partsStructure = randomUUID(),
+      moldaId = randomUUID(),
+      pintaLessonId = randomUUID(),
+      pintaId = randomUUID(),
+      scene = sceneToJson(
+        createLessonSceneDocument({
+          start: { kind: 'template', templateId: 'nave' },
+          modelName: 'minha-nave',
+          id: 'modelo-da-aula',
+        }),
+      ) as unknown as Record<string, unknown>,
       revision = 'a'.repeat(32),
       studioRevision = 'b'.repeat(32),
       outsideCourseId = randomUUID(),
@@ -154,13 +170,47 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         createdAt: at,
         updatedAt: at,
       })
+      await db.insert(lessonBlocks).values([
+        {
+          id: studioId,
+          lessonId: studioLessonId,
+          kind: 'studio',
+          sortOrder: 0,
+          contentRevision: studioRevision,
+          content: { kind: 'studio', initialProject: project },
+        },
+        {
+          id: moldaId,
+          lessonId: studioLessonId,
+          kind: 'molda',
+          sortOrder: 1,
+          contentRevision: 'f'.repeat(32),
+          content: {
+            kind: 'molda',
+            start: { kind: 'template', templateId: 'nave' },
+            modelName: 'minha-nave',
+          },
+        },
+      ])
+      // A aula do Pinta: o crachá desenha (rascunhos do C1) e lê o que é dele; o envio fica fora.
+      await db.insert(lessons).values({
+        id: pintaLessonId,
+        moduleId,
+        courseId,
+        slug: pintaLessonId,
+        title: 'Aula C2 do Pinta',
+        sortOrder: 4,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
       await db.insert(lessonBlocks).values({
-        id: studioId,
-        lessonId: studioLessonId,
-        kind: 'studio',
+        id: pintaId,
+        lessonId: pintaLessonId,
+        kind: 'pinta',
         sortOrder: 0,
-        contentRevision: studioRevision,
-        content: { kind: 'studio', initialProject: project },
+        contentRevision: '9'.repeat(32),
+        content: { kind: 'pinta' },
       })
       // A aula dos objetivos: uma parte com o objetivo estático do projeto (usar um laço).
       await db.insert(lessons).values({
@@ -198,6 +248,65 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               blockIds: [],
               projectChecks: [{ id: 'laco', label: 'Use um laço', rule: { type: 'usesLoop' } }],
             },
+          },
+        ],
+      })
+      // A aula das partes: o vídeo e a atividade interativa obrigatória numa parte.
+      await db.insert(lessons).values({
+        id: partsLessonId,
+        moduleId,
+        courseId,
+        slug: partsLessonId,
+        title: 'Aula C2 das partes',
+        sortOrder: 3,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessonBlocks).values([
+        {
+          id: partsVideoId,
+          lessonId: partsLessonId,
+          sortOrder: 0,
+          kind: 'video',
+          content: { kind: 'video', provider: 'file', src: '/synthetic.mp4' },
+          contentRevision: 'd'.repeat(32),
+        },
+        {
+          id: partsActivityId,
+          lessonId: partsLessonId,
+          sortOrder: 1,
+          kind: 'interactive',
+          contentRevision: 'e'.repeat(32),
+          content: {
+            kind: 'interactive',
+            title: 'Escolha',
+            instructions: 'Escolha uma opção.',
+            hints: [],
+            required: true,
+            activity: { type: 'html', html: '<p>Escolha</p>' },
+            checkpoint: {
+              prompt: 'Qual?',
+              choices: [
+                { id: 'yes', label: 'Sim' },
+                { id: 'no', label: 'Não' },
+              ],
+              correctChoiceId: 'yes',
+              explanation: 'Sim.',
+            },
+          },
+        },
+      ])
+      await db.insert(lessonStructures).values({
+        lessonId: partsLessonId,
+        revision: partsStructure,
+        sections: [
+          {
+            ...defaultLessonSection(partsSectionId, 'Assista e escolha', [
+              partsVideoId,
+              partsActivityId,
+            ]),
+            completion: { version: 1, blockIds: [partsActivityId] },
           },
         ],
       })
@@ -392,6 +501,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(sent).toBeTruthy()
       const own = await execution.ownSubmission(request(), studioLessonId, studioId)
       expect(own.project === null ? 'missing' : 'stored').toBe('stored')
+      // O Molda da mesma aula: sem o envio do modelo, a regra recusa; com ele, conclui.
+      expect((await failure(execution.complete(request(), studioLessonId))) === null).toBe(false)
+      await execution.submit(request(), {
+        operationId: randomUUID(),
+        lessonId: studioLessonId,
+        blockId: moldaId,
+        revision: 'f'.repeat(32),
+        kind: 'molda',
+        project: scene,
+      })
+      const model = await execution.ownSubmission(request(), studioLessonId, moldaId, 'molda')
+      expect(model.project === null ? 'missing' : 'stored').toBe('stored')
       const second = await execution.complete(request(), studioLessonId)
       expect(second.completedLessons).toBe(2)
       const attempts = await db
@@ -452,9 +573,36 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(checked).toMatchObject({ passed: true, results: [{ id: 'laco', passed: true }] })
       const third = await execution.complete(request(), checkLessonId)
       expect(third.completedLessons).toBe(3)
+      // As partes: o vídeo assistido (progresso) e a atividade interativa (tentativa) pelos
+      // gravadores das partes; sem a tentativa certa, a regra da parte recusa a conclusão.
+      const watched = await execution.save(request(), partsLessonId, partsVideoId, {
+        revision: 'd'.repeat(32),
+        answers: { videoDuration: 100, videoRanges: ['0:45'] },
+        hintsUsed: 0,
+        positionSeconds: 45,
+      })
+      expect(watched).toBeTruthy()
+      expect((await failure(execution.complete(request(), partsLessonId))) === null).toBe(false)
+      const tried = await execution.attempt(request(), partsLessonId, partsActivityId, {
+        id: randomUUID(),
+        revision: 'e'.repeat(32),
+        answers: { participated: true, checkpoint: 'yes' },
+        hintsUsed: 0,
+      })
+      expect(tried.attempt.result?.passed).toBe(true)
+      const fourth = await execution.complete(request(), partsLessonId)
+      expect(fourth.completedLessons).toBe(4)
+      // O Pinta: as leituras do próprio perfil abrem (nada enviado ainda); a aula não conclui.
+      expect(await execution.ownSubmission(request(), pintaLessonId, pintaId, 'pinta')).toEqual({
+        project: null,
+      })
+      expect(await execution.carryover(request(), pintaLessonId, pintaId, 'pinta')).toEqual({
+        project: null,
+      })
+      expect((await failure(execution.complete(request(), pintaLessonId))) === null).toBe(false)
       const detail = await course.schoolDetail(request(), slug())
       if (detail.viewMode !== 'study') throw new Error('Projeção de estudo esperada.')
-      expect(detail.progress.completedLessons).toBe(3)
+      expect(detail.progress.completedLessons).toBe(4)
     }, 60_000)
 
     test('outro aluno não vê nada do colega; sem vaga, nada é gravado nem admitido', async () => {

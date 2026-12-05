@@ -13,12 +13,19 @@ import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
 /**
  * E6 (Sistema Zero Escola): as vagas e as licenças da escola no Members (HMAC só do consumidor
- * `institutions`), a aula da Jornada no tablet (só a sessão do crachá, caminho por caminho) e a
- * gravação das referências da BNCC no Admin.
+ * `institutions`) e a gravação das referências da BNCC no Admin. C2: a aula do tablet pelo player
+ * comum, nos caminhos nativos, abertos à sessão do crachá caminho por caminho.
  */
 const LESSON = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
 const SCHOOL = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
-const lesson = `/members/school-student/lessons/${LESSON}`
+const BLOCK = '7fd3b7a7-4c30-4d85-8d9d-6c5e1fb8b343'
+const SECTION = '8fe4c8b8-5d41-4e96-9eae-7d6f20c9c454'
+const SLUG = 'a-chave-do-farol'
+const oldLesson = `/members/school-student/lessons/${LESSON}`
+const course = `/members/courses/${SLUG}`
+const lesson = `${course}/lessons/${LESSON}`
+const native = `/members/lessons/${LESSON}`
+const block = `${native}/blocks/${BLOCK}`
 const ACTIVITY = '6fc2a696-3b2f-4c74-9c8c-5b4d0ea7a232'
 const attempt = `/members/school-student/activities/${ACTIVITY}/attempt`
 const school: KidsSessionClaim = {
@@ -36,44 +43,108 @@ const student: KidsSessionClaim = {
 }
 const parent: KidsSessionClaim = { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 }
 
-describe('a sessão do crachá na aula da Jornada (E6)', () => {
-  test('alcança ler, guardar a posição e concluir, cada um com o seu método', () => {
+/** C2: o que a sessão do crachá alcança do player comum, cada caminho com o seu método. */
+const OPEN: readonly (readonly [string, string])[] = [
+  ['GET', course],
+  ['GET', lesson],
+  ['PUT', `${lesson}/position`],
+  ['POST', `${native}/complete`],
+  ['PUT', `${native}/navigation`],
+  ['PUT', `${block}/learning-progress`],
+  ['POST', `${block}/learning-attempts`],
+  ['POST', `${block}/quiz-attempts`],
+  ['POST', `${native}/sections/${SECTION}/project-check`],
+  ['POST', `${block}/studio-context`],
+  ['GET', `${block}/studio-submission`],
+  ['POST', `${block}/studio-submission`],
+  ['GET', `${block}/molda-submission`],
+  ['POST', `${block}/molda-submission`],
+  ['GET', `${block}/pinta-submission`],
+  ['GET', `${block}/studio-carryover`],
+  ['GET', `${block}/pinta-carryover`],
+  ['GET', `${block}/art-slots`],
+]
+
+describe('C2: a sessão do crachá no player comum da aula', () => {
+  test('alcança cada caminho do player com o seu método, e só ele', () => {
     const subject = randomUUID()
-    for (const [method, path, ok] of [
-      ['GET', lesson, true],
-      ['PUT', `${lesson}/position`, true],
-      ['POST', `${lesson}/complete`, true],
-      ['POST', lesson, false],
-      ['GET', `${lesson}/position`, false],
-      ['GET', `${lesson}/complete`, false],
-      ['DELETE', lesson, false],
-      ['GET', '/members/school-student/lessons/nao-e-uuid', false],
-      ['GET', `${lesson}/draft`, false],
-      ['GET', `/members/school-student/lessons/${LESSON}/../../parents/x`, false],
-      ['GET', '/members/school-student/activity-attempts', false],
-      ['GET', `/members/lessons/${LESSON}`, false],
-      ['PUT', '/members/internal/school-access/seats', false],
-      ['GET', `/hub/spaces/mural-${SCHOOL}`, false],
+    for (const [method, path] of OPEN) {
+      expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
+        method,
+        path,
+        ok: true,
+      })
+      for (const other of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].filter((m) => m !== method))
+        if (!OPEN.some(([m, p]) => m === other && p === path))
+          expect({ other, path, ok: kidsMayAccess(school, path, other, subject) }).toEqual({
+            other,
+            path,
+            ok: false,
+          })
+    }
+  })
+
+  test('fica fora o que o crachá não alcança, inclusive as rotas antigas do E6', () => {
+    const subject = randomUUID()
+    for (const [method, path] of [
+      // As três rotas da aula do E6 saíram.
+      ['GET', oldLesson],
+      ['PUT', `${oldLesson}/position`],
+      ['POST', `${oldLesson}/complete`],
+      // Minha lista, progresso, opinião, baú, anexos e e-book.
+      ['GET', '/members/courses/saved'],
+      ['PUT', `${course}/saved`],
+      ['GET', `${course}/progress`],
+      ['GET', `${course}/rating`],
+      ['PUT', `${course}/rating`],
+      ['POST', `${course}/units/${BLOCK}/chest/claim`],
+      ['GET', `${lesson}/attachments/${BLOCK}/resolve`],
+      ['GET', `${lesson}/blocks/${BLOCK}/ebook/resolve`],
+      ['GET', '/members/courses'],
+      // Certificado, mural, ajuda, ação na plataforma, aquecimento e ambiente Python.
+      ['GET', `${block}/certificate`],
+      ['POST', `${block}/certificate`],
+      ['GET', `${block}/showcase-payload`],
+      ['POST', `${native}/section-help`],
+      ['POST', `${native}/sections/${SECTION}/action-check`],
+      ['POST', `${native}/sections/${SECTION}/project-check/warm`],
+      ['POST', `${block}/studio-runtime`],
+      // A entrega do desenho do Pinta e da galeria ainda só aceitam o ator de conta.
+      ['POST', `${block}/pinta-submission`],
+      ['POST', `${block}/pinta-document-prepare`],
+      ['POST', `${block}/gallery-prepare`],
+      ['GET', `${block}/pinta-model`],
+      // Caminhos tortos, outros formatos e as áreas que nunca são do crachá.
+      ['GET', '/members/courses/Curso-Maiusculo'],
+      ['GET', `/members/courses/${SLUG}/lessons/nao-e-uuid`],
+      ['POST', `/members/lessons/nao-e-uuid/complete`],
+      ['POST', `${native}/complete/x`],
+      ['GET', `${course}/../parents/x`],
+      ['GET', `/members/lessons/${LESSON}`],
+      ['GET', '/members/creations/studio'],
+      ['GET', '/members/gamification/me'],
+      ['GET', '/members/parents/children'],
+      ['PUT', '/members/internal/school-access/seats'],
+      ['GET', `/hub/spaces/mural-${SCHOOL}`],
     ] as const)
       expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
         method,
         path,
-        ok,
+        ok: false,
       })
   })
 
-  test('a criança da família e o responsável não alcançam a aula pela vaga da escola', () => {
+  test('a criança da família continua com a aula pelo caminho de sempre; o responsável sem a escola', () => {
     const subject = randomUUID()
+    for (const [method, path] of OPEN)
+      expect(kidsMayAccess(student, path, method, subject)).toBe(true)
     for (const claim of [student, parent])
       for (const [method, path] of [
-        ['GET', lesson],
-        ['PUT', `${lesson}/position`],
-        ['POST', `${lesson}/complete`],
+        ['GET', oldLesson],
+        ['POST', `${oldLesson}/complete`],
         ['GET', '/members/School-Student/lessons'],
       ] as const)
         expect(kidsMayAccess(claim, path, method, subject)).toBe(false)
-    // O resto do Members da criança continua como antes.
-    expect(kidsMayAccess(student, `/members/lessons/${LESSON}`, 'GET', subject)).toBe(true)
   })
 })
 
@@ -137,20 +208,19 @@ describe('as rotas do E6 na borda', () => {
     }
   })
 
-  test('a aula no tablet: JWT de sessão ativa, limite por sessão', () => {
+  test('a tentativa no tablet: JWT de sessão ativa, limite por sessão; as rotas da aula do E6 saíram', () => {
+    expect(byId.get('members-school-student-activity-attempt')).toMatchObject({
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
     for (const id of [
       'members-school-student-lesson',
       'members-school-student-lesson-position',
       'members-school-student-lesson-complete',
-      // Lote K: a tentativa da escola na atividade da biblioteca.
-      'members-school-student-activity-attempt',
     ])
-      expect(byId.get(id)).toMatchObject({
-        service: 'members',
-        auth: { required: true, strategies: ['jwt'] },
-        authorize: { statuses: ['active'] },
-        rateLimit: { by: 'principal' },
-      })
+      expect(byId.has(id)).toBe(false)
   })
 
   test('lote K: quem recebeu a atividade da biblioteca é pergunta só do HMAC do members', () => {
@@ -184,6 +254,7 @@ describe('as rotas do E6 na borda', () => {
     const registry = new RouteRegistry(
       [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
     )
+    expect(registry.resolve('GET', oldLesson, 'v1')).toBeFalsy()
     for (const [method, path, routeId] of [
       [
         'PUT',
@@ -192,9 +263,11 @@ describe('as rotas do E6 na borda', () => {
       ],
       ['PUT', '/members/internal/school-access/seats', 'members-internal-school-access-seats'],
       ['PUT', '/members/internal/school-access/staff', 'members-internal-school-access-staff'],
-      ['GET', lesson, 'members-school-student-lesson'],
-      ['PUT', `${lesson}/position`, 'members-school-student-lesson-position'],
-      ['POST', `${lesson}/complete`, 'members-school-student-lesson-complete'],
+      // C2: o player do tablet cai nas rotas nativas de sempre (JWT, sessão ativa).
+      ['GET', course, 'members-course-detail'],
+      ['GET', lesson, 'members-lesson-detail'],
+      ['PUT', `${lesson}/position`, 'members-video-position'],
+      ['POST', `${native}/complete`, 'members-lesson-complete'],
       ['POST', attempt, 'members-school-student-activity-attempt'],
       [
         'POST',
