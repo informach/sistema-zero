@@ -3098,3 +3098,13 @@ O inicializador passa a usar somente metadados reais Railway já conferidos,
 sem criar variável paralela. Negativas de contexto continuam antes doSQL2/18.
 A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
 executado e nenhuma variável foi alterada.
+
+
+### FAM105 — achado da conferência operacional automática
+
+Cron observado pelo tail oficial às13:30UTC: staging200, filas vazias, flag
+de falha da compactação antiga. Corrigido registro faltante da rota no Gateway
+com HMAC member-shell, sem mudar worker, política, SQL ou produção. Teste de
+chamada literal reproduziu404 e passou após a inclusão, junto com as cinco
+rotas privadas. O globalcb142bc45 está saudável e continua; não cancelá-lo.
+A correção estreita seguinte deve cumprir seus próprios gates e implantação.

@@ -3057,6 +3057,21 @@ const config: GatewayConfigInput = {
     // Literal `creations` no 2º segmento — não colide com `/members/courses…` nem
     // `/members/pensa/*`. Rate mais alto na reserva/commit: é o autosave.
     {
+      id: 'members-creations-tombstones-compact',
+      methods: ['POST'],
+      pathPattern: '/members/creations/tombstones/compact',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    {
       id: 'members-creations-list',
       methods: ['GET'],
       pathPattern: '/members/creations/:tool',

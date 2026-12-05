@@ -1563,3 +1563,21 @@ continuação exata para o item21. Captura768 inspecionada. Transporte controlad
 sem reivindicar login real ou tablet físico. Node executa o harness nativo; uma
 tentativa pelo Bun ficou sem progresso no PostCSS e foi interrompida, sem ser
 contada como aprovação.
+
+
+## FAM-105 — compactação agendada sem rota no Gateway
+
+O tail oficial observou o disparo automático */5 de 05/12 às13:30UTC: o
+endpoint staging respondeu200, mas tombstoneCompactionFailed=true. A rota
+POST /members/creations/tombstones/compact existia no Members e era chamada
+pelo worker, sem registro correspondente na borda. O pedido nativo assinado
+reproduziu404. Foi registrada rota literal, antes dos padrões de criação,
+com HMAC exclusivo member-shell, corpo até1KB e identidade do navegador
+descartada. JWT e outro consumidor não alcançam o upstream.
+
+RED0/1 por404; GREEN da borda2/47, incluindo as cinco operações privadas
+anteriores. A rota/serviço Members existente passou em sua provaHTTP1/7,
+limitando a compactação ao lote fora da retenção. Não muda a política nem
+compacta tombstones privados das demos, que pertencem a outro ledger.
+A borda usa upstream controlado nessa prova; o efeito remoto ainda exige
+a próxima implantação. O agendador não foi publicado nem acionado manualmente.
