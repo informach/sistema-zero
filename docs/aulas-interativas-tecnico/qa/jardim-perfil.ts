@@ -58,7 +58,7 @@ const final = await readTarget(probe, rule.expect.target, lines)
 `,
 )
 if (process.argv.includes('--parallel-low-pixels')) {
-  once('  const concurrency = renders3d ? 1 : CONCURRENCY', '  const concurrency = CONCURRENCY')
+  once('  const concurrency = renders3d ? 1 : CONCURRENCY', '  const concurrency = 2')
   once('deviceScaleFactor: renders3d ? 0.5 : 1', 'deviceScaleFactor: renders3d ? 0.15 : 1')
 }
 writeFileSync(file, code)
