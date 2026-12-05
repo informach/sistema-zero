@@ -104,7 +104,7 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       : null
     if (refusal) pensaError('RESOURCES_UNAVAILABLE', refusal)
     const [access, progress] = await Promise.all([
-      deps.accessCheck.execute(who.accountId, ['pensa']),
+      deps.accessCheck.execute(who.accountId, ['pensa'], who.profileId),
       deps.getGamification.execute(who.profileId, who.accountId, {
         audience: 'kids',
         privileged: who.privileged,

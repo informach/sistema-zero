@@ -46,13 +46,22 @@ export function criarConferenciaDoMolda(deps: {
     for (const chave of jornada.keys()) if (fora.has(chave.split(':')[0]!)) jornada.delete(chave)
   })
 
-  async function temProduto(contaId: string, audiencia: 'kids' | 'adult'): Promise<boolean> {
-    if (toolOwnershipCached(contaId, 'molda', agora(), audiencia)) return true
+  async function temProduto(
+    contaId: string,
+    audiencia: 'kids' | 'adult',
+    perfilId: string,
+  ): Promise<boolean> {
+    if (audiencia === 'adult' && toolOwnershipCached(contaId, 'molda', agora(), audiencia))
+      return true
     const desde = toolOwnershipGeneration()
     const ref = creativeToolAccessRef('molda', audiencia)
-    const acesso = await deps.accessCheck.execute(contaId, [ref])
+    const acesso = await deps.accessCheck.execute(
+      contaId,
+      [ref],
+      audiencia === 'kids' ? perfilId : undefined,
+    )
     if (!acesso.grants.includes(ref) && !acesso.communities.includes(ref)) return false
-    rememberToolOwned(contaId, 'molda', agora(), desde, audiencia)
+    if (audiencia === 'adult') rememberToolOwned(contaId, 'molda', agora(), desde, audiencia)
     return true
   }
 
@@ -108,7 +117,7 @@ export function criarConferenciaDoMolda(deps: {
       const audiencia = audienciaDe(ator)
       try {
         return (
-          (await temProduto(ator.contaId, audiencia)) &&
+          (await temProduto(ator.contaId, audiencia, ator.usuarioId)) &&
           (await faixasDaJornada(ator, audiencia)).includes('basic')
         )
       } catch (erro) {

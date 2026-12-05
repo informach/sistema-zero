@@ -69,6 +69,7 @@ jobs:
         run: |
           bun test tests/unit/learner-legacy-recorded-access.test.ts
           bun test tests/unit/learner-courses.test.ts
+          bun test tests/unit/profile-scoped-access.test.ts
       - name: Fonte, vaga e reserva na transação PostgreSQL real
         working-directory: packages/members
         env:

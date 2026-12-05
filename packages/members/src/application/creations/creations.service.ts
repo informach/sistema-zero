@@ -95,17 +95,18 @@ async function assertToolOwned(
   privileged: boolean,
   now: number = Date.now(),
   audience: 'adult' | 'kids' = 'kids',
+  profileId?: string,
 ): Promise<void> {
   if (privileged) return
   // Cache curto da posse (ver `tool-ownership-cache.ts`): quem rebaixa matrícula invalida.
-  if (toolOwnershipCached(accountId, tool, now, audience)) return
+  if (profileId === undefined && toolOwnershipCached(accountId, tool, now, audience)) return
   const since = toolOwnershipGeneration()
   const ref = creativeToolAccessRef(CREATION_ACCESS_REF[tool], audience)
-  const result = await accessCheck.execute(accountId, [ref])
+  const result = await accessCheck.execute(accountId, [ref], profileId)
   if (!result.grants.includes(ref) && !result.communities.includes(ref)) {
     throw new AccessDeniedError(`Você não tem acesso ao ${CREATION_TOOL_NAMES[tool]}`)
   }
-  rememberToolOwned(accountId, tool, now, since, audience)
+  if (profileId === undefined) rememberToolOwned(accountId, tool, now, since, audience)
 }
 
 export class ListCreationsService {
@@ -166,6 +167,7 @@ export class ReserveCreationUploadService {
       privileged,
       this.clock().getTime(),
       this.creations.audience ?? 'kids',
+      this.creations.audience === 'adult' ? undefined : userId,
     )
   }
 

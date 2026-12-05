@@ -163,8 +163,22 @@ export class GetChildrenStatsService {
     if (authorized.length === 0) return []
     const authorizedIds = authorized.map((rec) => rec.userId)
     const toolIds: CreativeToolId[] = ['estudio-completo', 'pinta', 'pensa', 'molda']
-    const access = await this.accessCheck.execute(accountId, toolIds)
-    const ownedTools = new Set([...access.grants, ...access.communities])
+    const ownedByProfile = new Map<string, ReadonlySet<string>>()
+    if (audience === 'kids') {
+      for (let offset = 0; offset < authorizedIds.length; offset += 5) {
+        const rows = await Promise.all(
+          authorizedIds.slice(offset, offset + 5).map(async (id) => {
+            const access = await this.accessCheck.execute(accountId, toolIds, id)
+            return { id, tools: new Set([...access.grants, ...access.communities]) }
+          }),
+        )
+        for (const row of rows) ownedByProfile.set(row.id, row.tools)
+      }
+    } else {
+      const access = await this.accessCheck.execute(accountId, toolIds)
+      for (const id of authorizedIds)
+        ownedByProfile.set(id, new Set([...access.grants, ...access.communities]))
+    }
 
     // 2) Cursos publicados da vitrine UMA vez (denominador compartilhado entre os filhos).
     const published = await this.courses.listPublishedCourses(audience)
@@ -290,7 +304,7 @@ export class GetChildrenStatsService {
               })
               .map((course) => ({ courseSlug: course.slug, title: course.title })),
             tools: toolIds.map((id) => {
-              const owned = ownedTools.has(id)
+              const owned = ownedByProfile.get(rec.userId)?.has(id) === true
               if (kids)
                 return {
                   id,

@@ -1,4 +1,7 @@
 import { z } from 'zod'
+
+export * from './commercial-origin'
+
 import { GrantSourceSchema, ResourceRefSchema } from '../access-rights'
 import { InitialProfileAgeDeclarationSchema } from '../assurance'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'

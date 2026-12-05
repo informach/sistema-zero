@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
+import { ProfileScopedAccessService } from './application/access-check/profile-scoped-access.service'
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
@@ -188,6 +189,7 @@ import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oau
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
+import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
@@ -510,6 +512,15 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     logger,
   })
+  const profileScopedAccess = new ProfileScopedAccessService({
+    origin: createProfileCommercialOriginGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+    }),
+    inventory: new DrizzleAccessRightsRepository(db),
+    courses,
+    clock,
+  })
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
@@ -521,13 +532,19 @@ export async function createApplication(env: Env): Promise<Application> {
     new DrizzleCourseEquivalenceRepository(db),
     // E6: a Jornada do professor no app Escola (fonte `institution_link` vigente).
     schoolAccessRepository,
+    profileScopedAccess,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
   // mais abaixo (depende do `authGateway`); a leitura só acontece por requisição, depois do boot.
-  const accessCheck = new AccessCheckService(entitlements, clock, {
-    forChild: (profileId) => parentControls.forChild(profileId),
-  })
+  const accessCheck = new AccessCheckService(
+    entitlements,
+    clock,
+    {
+      forChild: (profileId) => parentControls.forChild(profileId),
+    },
+    profileScopedAccess,
+  )
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
     modo: env.CENARIOS_MODO,

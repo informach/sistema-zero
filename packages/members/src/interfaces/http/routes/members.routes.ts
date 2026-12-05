@@ -336,7 +336,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
     }
     if (isPrivilegedActor(headers)) return
-    const access = await deps.accessCheck.execute(resolveAccountId(headers), ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      resolveAccountId(headers),
+      ['estudio-completo'],
+      headers['x-auth-kids-context'] === 'student' ? resolveUserId(headers) : undefined,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -388,7 +392,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   }) => {
     if (actor.audience === 'adult') return assertAdultCreativeAccess(deps, actor, 'studio')
     if (actor.privileged) return
-    const access = await deps.accessCheck.execute(actor.accountId, ['estudio-completo'])
+    const access = await deps.accessCheck.execute(
+      actor.accountId,
+      ['estudio-completo'],
+      actor.userId,
+    )
     if (
       !access.grants.includes('estudio-completo') &&
       !access.communities.includes('estudio-completo')
@@ -484,6 +492,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           const result = await deps.accessCheck.execute(
             resolveAccountId(headers),
             valid.map((ref) => creativeToolAccessRef(ref, audience)),
+            audience === 'kids' && headers['x-auth-kids-context'] === 'student'
+              ? resolveUserId(headers)
+              : undefined,
           )
           const validSet = new Set(valid)
           const access: Record<string, boolean> = {}

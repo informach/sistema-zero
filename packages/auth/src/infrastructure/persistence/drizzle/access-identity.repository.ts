@@ -4,6 +4,7 @@ import {
   AccessIdentityScopeSchema,
 } from '@sistemazero/core/access-rights'
 import type { ProfileGuardianPermission } from '@sistemazero/core/family-identity'
+import { ProfileCommercialOriginSchema } from '@sistemazero/core/profile-admission'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNull, sql } from 'drizzle-orm'
 import type { AccessIdentityRepository } from '../../../domain/ports/access-identity-repository.port'
@@ -16,6 +17,7 @@ import { guardianSessionState, verifyGuardianSessionRow } from './parent-session
 import {
   familyAccounts,
   guardianAuthorities,
+  institutionLearnerProfiles,
   profiles,
   refreshTokenFamilies,
   studyDevices,
@@ -30,6 +32,36 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     private readonly db: Database,
     private readonly study: Pick<StudyAccessRepository, 'validateSession'>,
   ) {}
+  async commercialProfile(profileId: string, now: Date) {
+    const start = now.getTime()
+    if (!Number.isFinite(start)) throw new Error('Relógio de identidade inválido.')
+    return this.db.transaction(
+      async (tx) => {
+        await tx.execute(sql`select set_config('statement_timeout','2000ms',true)`)
+        const [row] = await tx
+          .select({
+            status: profiles.status,
+            allocated: sql<boolean>`exists(select 1 from ${institutionLearnerProfiles} s
+          where s.provisional_profile_id=${profiles.id})`,
+          })
+          .from(profiles)
+          .where(eq(profiles.id, profileId))
+          .limit(1)
+        return ProfileCommercialOriginSchema.parse({
+          profileId,
+          model:
+            !row || row.status !== 'active'
+              ? 'unavailable_profile'
+              : row.allocated
+                ? 'profile_allocation'
+                : 'legacy_account',
+          checkedAt: now.toISOString(),
+          validUntil: new Date(start + 2000).toISOString(),
+        })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
 
   async scope(input: AccessIdentityRequest, now: Date) {
     const request = AccessIdentityRequestSchema.parse(input)
