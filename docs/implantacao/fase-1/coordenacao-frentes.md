@@ -2982,3 +2982,17 @@ handler imediato e settle no finally; mesmo prazo200ms depois da preparação e
 mesmas assertions financeiras. PostgreSQL local71/433 verde, GUID próprio limpo;
 Biome e revisão estática independente verdes. Nenhuma regra financeira alterada.
 O CI global69 segue acompanhado; nenhuma implantação nova ou parada Fiscal feita.
+
+
+## 05/12 — FAM-91, composição do catálogo da extensão Jogo de Treino
+
+SQL47494277501 e tipos47494277473 de3bf fecharam verdes (11 e5grupos). Global69
+passou em todos os outros16jobs e nos testes dos pacotes web/serviços, mas a suíte
+Studio acusou40blocos sem palettePath e3frames não cobertos pela fixture. A categoria
+oficial estava ausente nos arrays do mapa e da toolbox do teste. Coordenação incluiu
+a mesma trainingGameToolboxCategory nos dois,4linhas, sem alterar gates/asserts.
+REDlocal3/2/6 e GREEN5/6, Biome2 verde, revisão independente estática sem achado.
+A execução3bf ainda contém o defeito e não deve consumir outro ciclo completo.
+Nenhuma parada/deploy Fiscal feita. Qualificado por SELECT RR readonly que Payments
+consegue conferir os contadores Fiscal, sem exportar credenciais; será o caminho
+de observação após a retirada do processo antigo. Todos os contadores eram zero.

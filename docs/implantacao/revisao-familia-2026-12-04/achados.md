@@ -1345,3 +1345,29 @@ RED: GitHub69b6b9115, job145589293477:70/1 e1erro entre testes. GREEN local:
 71/433 em8arquivos, PostgreSQL descartável próprio limpo, sem erro entre testes.
 Biome1arquivo verde. Revisão independente estática confirmou o isolamento e a
 preservação das assertions, sem executar testes ou modificar arquivos.
+
+
+## FAM-91 — Jogo de Treino sem caminho no catálogo do Zappy
+
+A extensão já pertencia ao editor e ao SERVER_BLOCK_CATALOG, mas faltava no array
+de categorias oficiais percorrido por paletteMap.ts. Os40 blocos sz_jt_* ficavam
+sem caminho, impedindo a orientação correta de onde encontrar o bloco. A fixture
+de conformidade também omitia essa extensão; as três molduras já mapeadas não
+apareciam na toolbox real usada pela prova.
+
+Correção: acrescentar trainingGameToolboxCategory, importada diretamente do módulo
+puro de blocos oficial, aos dois arrays. Sem nomes/caminhos copiados manualmente,
+sem importar editor/runtime no servidor, sem mudar gates, níveis, asserts ou skips.
+As molduras continuam em Áreas do projeto.
+
+RED: global69, job145591659976, e repetição local3/2/6. GREEN:5/6 com as mesmas
+assertions gerais (caminho completo, cobertura de frames e catálogo), Biome2 verde.
+Revisão independente estática conferiu os quatro acréscimos e a pureza do import.
+O global69 aprovou os dezesseis demais jobs e todos os testes dos pacotes web e
+serviços, mas NÃO foi aprovado nem implantou: parou na suíte do Estúdio. O Fiscal
+antigo permaneceu ligado. A rodada3bf contém a mesma omissão e será substituída.
+
+TSC focal do grafo Studio foi encerrado pela coordenação no orçamento local1GB,
+sem resultado de aprovação; a checagem completa fica no GitHub. A execução global
+3bf47494277464 foi confirmada cancelada antes de qualquer deploy, por conter a
+mesma omissão comprovada no global69. A compilação não foi dispensada no CI.

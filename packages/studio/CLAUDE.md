@@ -17,6 +17,10 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
   conferência de estrutura do core contar os blocos sem mexer no core. Outra extensão que precise de
   áreas próprias entra em `EXTENSION_AREA_SETS`.
+- **Caminho na paleta:** `blockly/paletteMap.ts` percorre a mesma `trainingGameToolboxCategory`
+  oficial que o catálogo e o editor. O Zappy recebe o caminho completo de cada `sz_jt_*`;
+  as molduras `sz_frame_jt_*` continuam em Áreas do projeto. A prova de conformidade
+  `paletteMap.test.ts` inclui essa extensão na toolbox real, sem afrouxar os níveis da aula.
 - **IR em poucos nós** (padrão catálogo + codec do `scene-2d`): `jt:command`, `jt:event`, `jt:value`
   e `jt:game`. O catálogo (`catalog.ts`) é a fonte única de método, bloco, argumentos e família; as
   fachadas (`ir/schema.ts`, `parsers/js.ts`, `blockly/buildIR.ts`, `generators`) só têm ganchos de
