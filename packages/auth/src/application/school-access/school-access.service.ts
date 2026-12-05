@@ -50,7 +50,6 @@ import {
   SchoolDeviceRequiredError,
   SchoolLinkConflictError,
   SchoolLinkProfileUnavailableError,
-  SchoolProfileConflictError,
   SchoolSessionInvalidError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
@@ -124,20 +123,13 @@ export class SchoolAccessService {
   }): Promise<SchoolLearnerProfileReceipt> {
     if (input.requestId.toLowerCase() !== input.registrationId.toLowerCase())
       throw new ValidationError('O pedido do perfil usa o cadastro do aluno como chave.')
-    const fullName = normalizeSchoolLearnerName(input.fullName)
-    if ([...fullName].length < 3 || [...fullName].length > 120)
-      throw new ValidationError('O nome do aluno precisa ter de 3 a 120 letras.')
-    if (!isSchoolBirthDate(input.birthDate) || input.birthDate > saoPauloDayKey(this.clock()))
-      throw new ValidationError('Confira a data de nascimento do aluno.')
+    const data = this.learnerData(input)
     const result = await this.repo.ensureLearnerProfile({
       institutionId: input.institutionId.toLowerCase(),
       registrationId: input.registrationId.toLowerCase(),
-      fullName,
-      birthDate: input.birthDate,
-      requestHash: schoolLearnerRequestHash(fullName, input.birthDate),
+      ...data,
       now: this.clock(),
     })
-    if (result.outcome === 'conflict') throw new SchoolProfileConflictError()
     return {
       profileId: result.link.profileId,
       provisional: result.link.provisional,
@@ -170,9 +162,12 @@ export class SchoolAccessService {
     institutionId: string
     institutionName: string
     issuedBy: string
-    items: { registrationId: string; className: string }[]
+    items: { registrationId: string; className: string; fullName: string; birthDate: string }[]
   }): Promise<{ tickets: SchoolTicketIssued[] }> {
-    const items = uniqueItems(input.items)
+    const items = uniqueItems(input.items).map((item) => ({
+      ...item,
+      ...this.learnerData(item),
+    }))
     const institutionName = textOf(input.institutionName, 1, 160, 'Informe o nome da escola.')
     const now = this.clock()
     const expiresAt = new Date(now.getTime() + SCHOOL_TICKET_TTL_MS)
@@ -187,6 +182,9 @@ export class SchoolAccessService {
         items: items.map((item) => ({
           registrationId: item.registrationId,
           className: item.className,
+          fullName: item.fullName,
+          birthDate: item.birthDate,
+          requestHash: item.requestHash,
           codeHash: schoolSecretHash('ticket', codes.get(item.registrationId) ?? ''),
         })),
         expiresAt,
@@ -571,6 +569,20 @@ export class SchoolAccessService {
   }
 
   // ── Apoio ──────────────────────────────────────────────────────────────────────────────────
+
+  /** O nome (3 a 120 letras) e o nascimento (no passado) do cadastro, com o hash do pedido. */
+  private learnerData(input: { fullName: string; birthDate: string }) {
+    const fullName = normalizeSchoolLearnerName(input.fullName)
+    if ([...fullName].length < 3 || [...fullName].length > 120)
+      throw new ValidationError('O nome do aluno precisa ter de 3 a 120 letras.')
+    if (!isSchoolBirthDate(input.birthDate) || input.birthDate > saoPauloDayKey(this.clock()))
+      throw new ValidationError('Confira a data de nascimento do aluno.')
+    return {
+      fullName,
+      birthDate: input.birthDate,
+      requestHash: schoolLearnerRequestHash(fullName, input.birthDate),
+    }
+  }
 
   private async liveDevice(deviceToken: string): Promise<SchoolDeviceRecord> {
     if (!isSchoolDeviceToken(deviceToken)) throw new SchoolDeviceRequiredError()

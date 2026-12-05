@@ -16,6 +16,7 @@ import type { InstitutionEnrollmentService } from '../../application/institution
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import type { InstitutionSchoolService } from '../../application/institution-school.service'
+import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
@@ -63,6 +64,7 @@ import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
 import { schoolRoutes } from './school.routes'
+import { schoolAccessRoutes, schoolStudentRoutes } from './school-access.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
 import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
 
@@ -110,6 +112,8 @@ export interface HttpDeps {
    * rotas não existem.
    */
   activities?: InstitutionSchoolActivitiesService
+  /** E5: bilhetes, crachás e tablets da escola e as rotas do aluno no tablet (com `activities`). */
+  schoolAccess?: InstitutionSchoolAccessService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -346,6 +350,17 @@ export function createServer(deps: HttpDeps) {
   }
   if (deps.activities) {
     app.use(activityRoutes({ activities: deps.activities, internalToken: deps.internalToken }))
+  }
+  if (deps.schoolAccess) {
+    app.use(schoolAccessRoutes({ access: deps.schoolAccess, internalToken: deps.internalToken }))
+    if (deps.activities)
+      app.use(
+        schoolStudentRoutes({
+          access: deps.schoolAccess,
+          activities: deps.activities,
+          internalToken: deps.internalToken,
+        }),
+      )
   }
   if (deps.schoolAdmin) {
     app.use(

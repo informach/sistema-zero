@@ -5,11 +5,19 @@ import type { SchoolSessionClaim } from '@sistemazero/core/security'
 // prazo, uso único, escola do tablet, crachá em uso, perfil de agora) é refeita no banco, dentro da
 // transação que grava. O repositório nunca recebe nem devolve um código em claro: só o hash.
 
-export type SchoolLearnerProfileOutcome =
-  | { outcome: 'created' | 'existing'; link: SchoolProfileLink }
-  | { outcome: 'conflict' }
+export type SchoolLearnerProfileOutcome = {
+  outcome: 'created' | 'existing'
+  link: SchoolProfileLink
+}
 
-export interface SchoolTicketIssueItem {
+/** O nome e o nascimento de agora no cadastro da escola (o perfil provisório acompanha). */
+export interface SchoolLearnerData {
+  fullName: string
+  birthDate: string
+  requestHash: string
+}
+
+export interface SchoolTicketIssueItem extends SchoolLearnerData {
   registrationId: string
   className: string
   codeHash: string

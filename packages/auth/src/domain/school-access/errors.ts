@@ -61,14 +61,6 @@ export class SchoolTicketUsedError extends DomainError {
   }
 }
 
-/** O mesmo aluno pedido de novo com outro nome ou nascimento. */
-export class SchoolProfileConflictError extends DomainError {
-  readonly code = 'SCHOOL_PROFILE_CONFLICT'
-  constructor() {
-    super('Este aluno já tem um perfil na escola com outros dados.')
-  }
-}
-
 /** O perfil escolhido pela família já representa outro aluno nesta escola. */
 export class SchoolLinkConflictError extends DomainError {
   readonly code = 'SCHOOL_LINK_CONFLICT'

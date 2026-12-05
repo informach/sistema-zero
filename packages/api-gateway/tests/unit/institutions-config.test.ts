@@ -151,6 +151,14 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-evidence',
         'members-internal-school-content-resolve',
         'members-internal-school-content-attempts',
+        'auth-internal-school-profiles',
+        'auth-internal-school-profiles-resolve',
+        'auth-internal-school-tickets',
+        'auth-internal-school-badges',
+        'auth-internal-school-learners-revoke',
+        'auth-internal-school-device-codes',
+        'auth-internal-school-devices-list',
+        'auth-internal-school-devices-revoke',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor

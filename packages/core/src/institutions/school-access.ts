@@ -166,7 +166,11 @@ export interface SchoolLearnerProfileRequest {
   birthDate: string
 }
 
-/** O perfil que representa o aluno hoje (o provisório ou o da família que ligou). */
+/**
+ * O perfil que representa o aluno hoje (o provisório ou o da família que ligou). Repetir o pedido
+ * com outro nome ou nascimento corrige o provisório (ainda sem família); o perfil da família nunca
+ * muda por aqui.
+ */
 export interface SchoolLearnerProfileReceipt {
   profileId: string
   provisional: boolean
@@ -191,12 +195,16 @@ export interface SchoolAccessItem {
   className: string
 }
 
-/** `POST /auth/internal/school/tickets`: bilhetes novos (cada um cancela o anterior do aluno). */
+/**
+ * `POST /auth/internal/school/tickets`: bilhetes novos (cada um cancela o anterior do aluno). Cada
+ * aluno vai com o nome e o nascimento de agora no cadastro: o perfil provisório (ainda sem família)
+ * acompanha a correção da secretaria, e o nascimento que a família digita é o do cadastro.
+ */
 export interface SchoolTicketIssueRequest {
   institutionId: string
   institutionName: string
   issuedBy: string
-  items: SchoolAccessItem[]
+  items: (SchoolAccessItem & { fullName: string; birthDate: string })[]
 }
 
 export type SchoolTicketIssued =

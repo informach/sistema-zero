@@ -49,8 +49,11 @@ export function createClaimsUserResolver(): UserResolver {
         ? parseRegularSessionAuthTime(claims.auth_time)
         : null
       const student = kids?.kind === 'student'
+      // E5: a sessão do crachá da escola é do aluno sem conta: sem e-mail, nome, `pfl` nem `act`.
+      const school = kids?.kind === 'school'
       if (!id || !role || !status) return null
-      if (!student && (!email || !firstName || !lastName)) return null
+      if (!student && !school && (!email || !firstName || !lastName)) return null
+      if (school && (claims.pfl !== undefined || claims.act !== undefined)) return null
 
       // Sessão de perfil: `pfl.accountId` = conta do responsável (vira x-auth-account-id);
       // `pfl.name` = nome da criança (vira x-auth-profile-name — nome de exibição confiável).
@@ -108,6 +111,7 @@ export function createClaimsUserResolver(): UserResolver {
         ...(kids ? { kidsContext: kids.kind } : {}),
         ...(kids ? { kidsSessionId: kids.sessionId } : {}),
         ...(kids?.kind === 'parent' ? { kidsAuthTime: kids.authenticatedAt } : {}),
+        ...(kids?.kind === 'school' ? { kidsInstitutionId: kids.institutionId } : {}),
         ...(str(claims.phone) ? { phone: str(claims.phone) } : {}),
         ...(str(claims.signupSource) ? { signupSource: str(claims.signupSource) } : {}),
         ...(accountId ? { accountId } : {}),

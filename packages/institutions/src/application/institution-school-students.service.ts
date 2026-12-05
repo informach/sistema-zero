@@ -49,8 +49,8 @@ import { ORGANIZERS, SchoolAccess } from './school-access'
 // e a matrícula na turma (G7). Só a gestão e a coordenação. Toda leitura e escrita passa pela
 // `SchoolAccess` (o convite aceito no banco a cada pedido; nas escritas, o vínculo no auth antes).
 // As contas de vaga e de lugar na turma rodam com a trava das vagas da escola, na mesma transação
-// que grava. Fica para depois: o perfil provisório, o bilhete e o crachá (E5) e a vaga no Members
-// (E6).
+// que grava. O E5 liga o perfil do aluno no Auth ao ativar e o fim do acesso ao encerrar; a vaga no
+// Members fica para o E6.
 
 const MESSAGES = {
   csv: 'Envie o texto da planilha (CSV).',
@@ -86,6 +86,17 @@ export interface SchoolStudentsServiceDeps {
    * (`expireStalePreviews`). Sem ela, só o descarte de cada escola a cada pedido da planilha.
    */
   staff?: Pick<SchoolStaffRepository, 'expireImportPreviews'>
+  /**
+   * E5: o perfil do aluno no Auth (o provisório pela matrícula, ao ativar) e o fim do acesso no Auth
+   * (ao encerrar). Sem ela, a matrícula fica sem perfil, como no E3.
+   */
+  profiles?: {
+    ensureProfile(
+      institutionId: string,
+      registration: { id: string; fullName: string; birthDate: string },
+    ): Promise<string | null>
+    revokeLearner(institutionId: string, registrationId: string): Promise<void>
+  }
 }
 
 export interface SchoolImportInput {
@@ -559,6 +570,17 @@ export class InstitutionSchoolStudentsService {
       enrollmentId: id,
       actorId: actor.userId,
     })
+    // E5: fora da transação, o perfil do aluno no Auth (a matrícula como chave) e o `profile_id` nas
+    // matrículas abertas dele. Sem o Auth, a matrícula continua ativa e ativar de novo tenta outra vez.
+    const enrollment = student.enrollment
+    if (this.deps.profiles && enrollment?.status === 'ativa' && !enrollment.profileId) {
+      const profileId = await this.deps.profiles.ensureProfile(institutionId, {
+        id: student.registrationId,
+        fullName: student.fullName,
+        birthDate: student.birthDate,
+      })
+      if (profileId) return { student: { ...student, enrollment: { ...enrollment, profileId } } }
+    }
     return { student }
   }
 
@@ -592,6 +614,9 @@ export class InstitutionSchoolStudentsService {
       enrollmentId: id,
       actorId: actor.userId,
     })
+    // E5: o aluno saiu da escola: o bilhete aberto, o crachá e a sessão no tablet param no Auth.
+    if (this.deps.profiles)
+      await this.deps.profiles.revokeLearner(institutionId, student.registrationId)
     return { student }
   }
 

@@ -16,6 +16,10 @@ export function kidsMayAccess(
 ): boolean {
   const pathname = normalizePolicyPath(rawPath)
   if (!pathname) return false
+  // E5: a sessão do crachá da escola só alcança as rotas do aluno daquela escola (a escola vem da
+  // claim, nunca da URL). Nada de área dos pais, compra, Members, Hub, Arquipélago ou outra escola.
+  // O tablet (entrar, renovar, sair) usa as rotas públicas do Auth, que conferem a sessão lá.
+  if (claim.kind === 'school') return schoolStudentMayAccess(pathname, method)
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
   // Rotas com nome histórico /internal que já são APIs JWT do aluno.
   // Os serviços continuam validando visibilidade, posse e direito de publicar.
@@ -119,4 +123,21 @@ export function kidsMayAccess(
       !pathname.toLowerCase().startsWith('/arquipelago/familia/')) ||
     (method === 'GET' && pathname.startsWith('/catalog/'))
   )
+}
+
+const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
+const ACTIVITY_ROUTE =
+  /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
+
+/**
+ * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
+ * recados e mandar um recado. A aula da Jornada (Members) e o mural (Hub) abrem com o E6, quando os
+ * serviços aprendem a sessão da escola.
+ */
+function schoolStudentMayAccess(pathname: string, method: string): boolean {
+  if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
+  const match = ACTIVITY_ROUTE.exec(pathname)
+  if (!match) return false
+  const action = match[1]
+  return action === 'thread' ? method === 'GET' : method === 'POST'
 }

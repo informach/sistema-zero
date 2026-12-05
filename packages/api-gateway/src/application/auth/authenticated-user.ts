@@ -57,7 +57,12 @@ export interface AuthenticatedUser {
    * recente do RESPONSÁVEL e recusa o fluxo antigo de perfis sem receber o Bearer.
    * ⚠️ No ALUNO, `email`/`firstName`/`lastName` chegam vazios (o token não os carrega).
    */
-  readonly kidsContext?: 'parent' | 'student'
+  readonly kidsContext?: 'parent' | 'student' | 'school'
+  /**
+   * E5: só na sessão do crachá da escola, a escola assinada na claim → `x-auth-kids-institution-id`.
+   * O serviço das escolas lê o aluno por ela, nunca pela URL.
+   */
+  readonly kidsInstitutionId?: string
   /** Só do responsável: `authenticatedAt` (segundos) → `x-auth-kids-auth-time`. */
   readonly kidsAuthTime?: number
   /** ID da sessão Kids assinada; não é a entidade familiar. */

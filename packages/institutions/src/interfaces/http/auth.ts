@@ -10,7 +10,7 @@ import {
   parseInstitutionLinksHeader,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
-import { safeEqual } from '@sistemazero/core/security'
+import { KIDS_IDENTITY_HEADERS, safeEqual } from '@sistemazero/core/security'
 import { ASSIGNMENT_FORBIDDEN_MESSAGES, type AssignmentActor } from '../../domain/assignment'
 import type { StaffActor } from '../../domain/institution'
 import type { MuralManager } from '../../domain/mural'
@@ -263,6 +263,37 @@ export function schoolActor(
   ].sort((a, b) => SCHOOL_ROLE_RANK[b] - SCHOOL_ROLE_RANK[a])
   if (!roles.length) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
   return { userId, name, roles }
+}
+
+/**
+ * E5 (Sistema Zero Escola): o aluno no tablet da escola, pela sessão do crachá que a borda conferiu
+ * no Auth (`x-auth-kids-context: school`). O perfil é o `x-auth-user-id`; a escola é a da claim
+ * (`x-auth-kids-institution-id`), nunca a da URL. Recusa a sessão de perfil da família, o suporte, o
+ * computador do Marketing e a sessão regular: só o crachá chega às rotas do aluno.
+ */
+export function schoolStudent(headers: Headers): { profileId: string; institutionId: string } {
+  const profileId = headers['x-auth-user-id']
+  const institutionId = headers[KIDS_IDENTITY_HEADERS.institutionId]
+  const status = headers['x-auth-user-status']
+  if (
+    headers[KIDS_IDENTITY_HEADERS.context] !== 'school' ||
+    !headers[KIDS_IDENTITY_HEADERS.sessionId] ||
+    !profileId ||
+    !UUID.test(profileId) ||
+    !institutionId ||
+    !UUID.test(institutionId) ||
+    !status
+  )
+    throw new UnauthorizedError('Entre com o seu crachá no tablet da escola.')
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-impersonator-id'] ||
+    headers['x-auth-desktop-device-id'] ||
+    headers['x-auth-regular-session-id']
+  )
+    throw new ForbiddenError('Esta parte é do aluno no tablet da escola.')
+  return { profileId: profileId.toLowerCase(), institutionId: institutionId.toLowerCase() }
 }
 
 /**

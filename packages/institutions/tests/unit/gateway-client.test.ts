@@ -446,3 +446,81 @@ describe('E4: o conteúdo da atividade da escola e as tentativas no members', ()
     ).toBe(504)
   })
 })
+
+describe('E5: o acesso do aluno da escola no Auth', () => {
+  const REGISTRATION = '44444444-4444-4444-8444-444444444444'
+  test('cada pedido é um POST assinado como institutions, no caminho interno do Auth, só com o fio', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({ ok: true }))
+    await client.ensureLearnerProfile({
+      requestId: REGISTRATION,
+      institutionId: INSTITUTION,
+      registrationId: REGISTRATION,
+      fullName: 'Theo Almeida Costa',
+      birthDate: '2016-03-14',
+    })
+    await client.resolveSchoolProfiles({ profileId: USER, institutionId: INSTITUTION })
+    await client.resolveSchoolProfiles({
+      institutionId: INSTITUTION,
+      registrationIds: [REGISTRATION],
+    })
+    await client.issueSchoolTickets({
+      institutionId: INSTITUTION,
+      institutionName: 'Escola',
+      issuedBy: USER,
+      items: [
+        {
+          registrationId: REGISTRATION,
+          className: '5º B',
+          fullName: 'Theo',
+          birthDate: '2016-03-14',
+        },
+      ],
+    })
+    await client.issueSchoolBadges({
+      institutionId: INSTITUTION,
+      institutionName: 'Escola',
+      issuedBy: USER,
+      validThrough: '2027-12-15',
+      items: [{ registrationId: REGISTRATION, className: '5º B', fullName: 'Theo' }],
+    })
+    await client.revokeSchoolLearner({ institutionId: INSTITUTION, registrationId: REGISTRATION })
+    await client.createSchoolDeviceCode({
+      institutionId: INSTITUTION,
+      institutionName: 'Escola',
+      createdBy: USER,
+      label: 'Tablet 07',
+      location: null,
+    })
+    await client.listSchoolDevices(INSTITUTION)
+    await client.revokeSchoolDevice({ institutionId: INSTITUTION, deviceId: USER, revokedBy: USER })
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      '/auth/internal/school/profiles',
+      '/auth/internal/school/profiles/resolve',
+      '/auth/internal/school/profiles/resolve',
+      '/auth/internal/school/tickets',
+      '/auth/internal/school/badges',
+      '/auth/internal/school/learners/revoke',
+      '/auth/internal/school/device-codes',
+      '/auth/internal/school/devices/list',
+      '/auth/internal/school/devices/revoke',
+    ])
+    for (const pedido of pedidos) {
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(assinaturaValida(pedido)).toBe(true)
+    }
+    expect(JSON.parse(pedidos[1]?.body ?? '')).toEqual({
+      profileId: USER,
+      institutionId: INSTITUTION,
+    })
+    expect(JSON.parse(pedidos[7]?.body ?? '')).toEqual({ institutionId: INSTITUTION })
+  })
+
+  test('o cliente nulo responde 502 em todas', async () => {
+    const nulo = createNullInstitutionsGateway()
+    expect((await nulo.listSchoolDevices(INSTITUTION)).status).toBe(502)
+    expect(
+      (await nulo.revokeSchoolLearner({ institutionId: INSTITUTION, registrationId: REGISTRATION }))
+        .status,
+    ).toBe(502)
+  })
+})

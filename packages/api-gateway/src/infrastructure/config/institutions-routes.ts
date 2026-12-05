@@ -41,6 +41,15 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
   'members-internal-school-content-resolve',
   'members-internal-school-content-attempts',
+  // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
+  'auth-internal-school-profiles',
+  'auth-internal-school-profiles-resolve',
+  'auth-internal-school-tickets',
+  'auth-internal-school-badges',
+  'auth-internal-school-learners-revoke',
+  'auth-internal-school-device-codes',
+  'auth-internal-school-devices-list',
+  'auth-internal-school-devices-revoke',
 ] as const
 
 /**
@@ -98,6 +107,16 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
  *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
  *   sempre negado.
+ * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
+ *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
+ *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
+ *   (`/institutions/school-student/*`: JWT da sessão do crachá, a única sessão Kids que o
+ *   `kidsMayAccess` deixa chegar aqui, e só a estas); o tablet no Auth (`/auth/school/device*`,
+ *   `/badge`, `/enter`, `/session/renew|exit`: públicas com o Bearer e o token do aparelho
+ *   repassados, o Auth confere e limita 10 crachás errados por tablet); o resgate do bilhete pelo
+ *   Família (`/auth/school/tickets/check|redeem`: o Bearer repassado, o Auth confere a sessão
+ *   regular e limita por conta); e as internas do Auth (`/auth/internal/school/*`, HMAC só do
+ *   `institutions`, o token interno do auth).
  */
 export function institutionsGateway(opts: {
   url: string
@@ -203,6 +222,31 @@ export function institutionsGateway(opts: {
     },
     transforms: opts.membersTransforms ?? [],
     rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // E5: as internas do acesso da escola no Auth (só o consumidor `institutions`).
+  const acessoNoAuth = {
+    ...vinculoNoAuth,
+    rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // E5: o tablet da escola no Auth. Público com o Bearer e o token do aparelho repassados: o Auth
+  // confere tudo. A sala inteira usa a mesma internet, então o teto por IP é alto (o limite que vale
+  // é o do Auth: 10 crachás errados a cada 10 minutos em cada tablet).
+  const tabletNoAuth = {
+    service: 'auth',
+    auth: 'public',
+    upstreamAuth: 'passthrough',
+    // Sem token interno: as rotas do tablet e do bilhete conferem a credencial no próprio Auth.
+    transforms: [],
+    maxBodyBytes: 4 * 1024,
+    rateLimit: { max: 600, windowMs: 60_000, by: 'ip' },
+  } satisfies Partial<Route>
+  // E5: o aluno no tablet da escola, pela sessão do crachá (o serviço lê a escola da claim).
+  const alunoDoTablet = {
+    service: 'institutions',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms: opts.transforms,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
@@ -844,6 +888,181 @@ export function institutionsGateway(opts: {
         transforms: opts.transforms,
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // ── O aluno da escola, o bilhete, o tablet e o crachá (E5) ────────────────────────────────
+      // Bilhetes e crachás da turma: até 40 alunos (uuids); o serviço confere o vínculo, pede ao Auth
+      // os perfis que faltam e a emissão. Os códigos voltam só nesta resposta.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-tickets',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/tickets`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-badges',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/badges`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-devices-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/devices`,
+        timeoutMs: 10_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-device-code',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/devices/codes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-device-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/devices/:deviceId/revoke`,
+      },
+      // O aluno no tablet: a lista "Da escola", abrir, os recados e mandar um recado.
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activities',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/activities',
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-open',
+        methods: ['POST'],
+        pathPattern: '/institutions/school-student/activities/:activityId/open',
+        maxBodyBytes: 1024,
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-thread',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/activities/:activityId/thread',
+      },
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-activity-message',
+        methods: ['POST'],
+        pathPattern: '/institutions/school-student/activities/:activityId/messages',
+        maxBodyBytes: 16 * 1024,
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      // O tablet no Auth: preparar (poucas por IP: o código é de uso único), reconhecer, desligar, o
+      // "É você?", entrar, renovar a sessão parada e sair.
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device-register',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device/register',
+        rateLimit: { max: 20, windowMs: 60_000, by: 'ip' },
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-device-disconnect',
+        methods: ['POST'],
+        pathPattern: '/auth/school/device/disconnect',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'ip' },
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-badge',
+        methods: ['POST'],
+        pathPattern: '/auth/school/badge',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-enter',
+        methods: ['POST'],
+        pathPattern: '/auth/school/enter',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-session-renew',
+        methods: ['POST'],
+        pathPattern: '/auth/school/session/renew',
+      },
+      {
+        ...tabletNoAuth,
+        id: 'auth-school-session-exit',
+        methods: ['POST'],
+        pathPattern: '/auth/school/session/exit',
+      },
+      // O bilhete no Família: conferir e resgatar (o Auth confere a sessão regular e limita por conta).
+      ...(['check', 'redeem'] as const).map((step) => ({
+        ...tabletNoAuth,
+        id: `auth-school-tickets-${step}`,
+        methods: ['POST' as const],
+        pathPattern: `/auth/school/tickets/${step}`,
+        rateLimit: { max: 30, windowMs: 60_000, by: 'ip' as const },
+      })),
+      // As internas do Auth: o perfil pela matrícula, o perfil de agora, os bilhetes e os crachás (até
+      // 40 alunos), o fim do acesso, o código do tablet, a lista e o desligar dos tablets.
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-profiles',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/profiles',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-profiles-resolve',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/profiles/resolve',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-tickets',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/tickets',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-badges',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/badges',
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-learners-revoke',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/learners/revoke',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-device-codes',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/device-codes',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-devices-list',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/devices/list',
+      },
+      {
+        ...acessoNoAuth,
+        id: 'auth-internal-school-devices-revoke',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/school/devices/revoke',
       },
       // A família lê os recados da escola do filho (o serviço confere no auth que o perfil é da conta).
       {

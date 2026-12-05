@@ -1,9 +1,15 @@
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
+import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { SchoolContentGateway } from '../../domain/school-activities'
 
-/** E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. */
-export type InstitutionsGatewayClient = InstitutionsGateway & SchoolContentGateway
+/**
+ * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
+ * acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
+ */
+export type InstitutionsGatewayClient = InstitutionsGateway &
+  SchoolContentGateway &
+  SchoolAccessGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -219,6 +225,86 @@ export function createInstitutionsGatewayClient(
         membersRead,
       )
     },
+
+    // ── E5: o acesso do aluno da escola no Auth ────────────────────────────────────────────────
+    ensureLearnerProfile(input) {
+      return post('/auth/internal/school/profiles', {
+        requestId: input.requestId,
+        institutionId: input.institutionId,
+        registrationId: input.registrationId,
+        fullName: input.fullName,
+        birthDate: input.birthDate,
+      })
+    },
+
+    resolveSchoolProfiles(input) {
+      return post(
+        '/auth/internal/school/profiles/resolve',
+        'registrationIds' in input
+          ? { institutionId: input.institutionId, registrationIds: [...input.registrationIds] }
+          : {
+              profileId: input.profileId,
+              ...(input.institutionId ? { institutionId: input.institutionId } : {}),
+            },
+      )
+    },
+
+    issueSchoolTickets(input) {
+      return post('/auth/internal/school/tickets', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        issuedBy: input.issuedBy,
+        items: input.items.map((item) => ({
+          registrationId: item.registrationId,
+          className: item.className,
+          fullName: item.fullName,
+          birthDate: item.birthDate,
+        })),
+      })
+    },
+
+    issueSchoolBadges(input) {
+      return post('/auth/internal/school/badges', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        issuedBy: input.issuedBy,
+        validThrough: input.validThrough,
+        items: input.items.map((item) => ({
+          registrationId: item.registrationId,
+          className: item.className,
+          fullName: item.fullName,
+        })),
+      })
+    },
+
+    revokeSchoolLearner(input) {
+      return post('/auth/internal/school/learners/revoke', {
+        institutionId: input.institutionId,
+        registrationId: input.registrationId,
+      })
+    },
+
+    createSchoolDeviceCode(input) {
+      return post('/auth/internal/school/device-codes', {
+        institutionId: input.institutionId,
+        institutionName: input.institutionName,
+        createdBy: input.createdBy,
+        label: input.label,
+        location: input.location,
+      })
+    },
+
+    listSchoolDevices(institutionId) {
+      return post('/auth/internal/school/devices/list', { institutionId })
+    },
+
+    revokeSchoolDevice(input) {
+      return post('/auth/internal/school/devices/revoke', {
+        institutionId: input.institutionId,
+        deviceId: input.deviceId,
+        revokedBy: input.revokedBy,
+      })
+    },
   }
 }
 
@@ -226,7 +312,8 @@ export function createInstitutionsGatewayClient(
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
  * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
- * escola respondem 502 e o resultado sai com `progressUnavailable`.
+ * escola respondem 502 e o resultado sai com `progressUnavailable`. E5: ativar deixa a matrícula sem
+ * perfil, e os bilhetes, os crachás e os tablets respondem 502.
  */
 export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
@@ -244,5 +331,13 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     lessonEvidence: async () => unavailable,
     resolveSchoolContent: async () => unavailable,
     schoolAttempts: async () => unavailable,
+    ensureLearnerProfile: async () => unavailable,
+    resolveSchoolProfiles: async () => unavailable,
+    issueSchoolTickets: async () => unavailable,
+    issueSchoolBadges: async () => unavailable,
+    revokeSchoolLearner: async () => unavailable,
+    createSchoolDeviceCode: async () => unavailable,
+    listSchoolDevices: async () => unavailable,
+    revokeSchoolDevice: async () => unavailable,
   }
 }

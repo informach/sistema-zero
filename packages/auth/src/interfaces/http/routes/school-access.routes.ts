@@ -105,7 +105,14 @@ export function schoolAccessRoutes(deps: {
             institutionId: id,
             institutionName: t.String({ minLength: 1, maxLength: 200 }),
             issuedBy: id,
-            items: t.Array(t.Object(accessItem), { minItems: 1, maxItems: 40 }),
+            items: t.Array(
+              t.Object({
+                ...accessItem,
+                fullName: t.String({ minLength: 1, maxLength: 200 }),
+                birthDate: day,
+              }),
+              { minItems: 1, maxItems: 40 },
+            ),
           }),
         },
       )

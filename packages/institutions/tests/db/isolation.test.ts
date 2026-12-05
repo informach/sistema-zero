@@ -70,6 +70,7 @@ import {
   DrizzleSchoolActivitiesTenantRepository,
   schoolActivitiesTenantFactory,
 } from '../../src/infrastructure/persistence/drizzle/school-activities.repository'
+import { DrizzleSchoolProfileLinksRepository } from '../../src/infrastructure/persistence/drizzle/school-profile-links.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
@@ -4529,5 +4530,58 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     }
     expect(visto).toBe(1)
     expect((await lerDeA())[0]?.n).toBe(0)
+  })
+
+  test('E5: o perfil do Auth entra só na matrícula aberta do cadastro, cada escola na dela', async () => {
+    const links = new DrizzleSchoolProfileLinksRepository(connection.db)
+    const perfilA = randomUUID()
+    const perfilB = randomUUID()
+    // O cadastro de B dito como se fosse de A: a política de A não acha a linha de B.
+    expect(
+      await links.apply([
+        {
+          institutionId: A,
+          registrationId: semente.B.cadastro ?? '',
+          profileId: perfilA,
+          provisional: true,
+        },
+      ]),
+    ).toBe(0)
+    expect(await links.hasOpenEnrollment(A, perfilA)).toBe(false)
+    // Cada escola grava a dela; repetir não muda nada.
+    const ambos = [
+      {
+        institutionId: A,
+        registrationId: semente.A.cadastro ?? '',
+        profileId: perfilA,
+        provisional: true,
+      },
+      {
+        institutionId: B,
+        registrationId: semente.B.cadastro ?? '',
+        profileId: perfilB,
+        provisional: true,
+      },
+    ]
+    expect(await links.apply(ambos)).toBe(2)
+    expect(await links.apply(ambos)).toBe(0)
+    expect(await links.hasOpenEnrollment(A, perfilA)).toBe(true)
+    expect(await links.hasOpenEnrollment(B, perfilA)).toBe(false)
+    expect(await links.hasOpenEnrollment(A, perfilB)).toBe(false)
+    // A matrícula encerrada não muda de perfil (o histórico fica com quem fez).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.class_enrollments set status = 'encerrada', ended_at = now(),
+        ended_reason = 'equipe', delete_after = current_date + 90 where id = ${semente.A.matricula}`),
+    )
+    expect(
+      await links.apply([
+        {
+          institutionId: A,
+          registrationId: semente.A.cadastro ?? '',
+          profileId: randomUUID(),
+          provisional: false,
+        },
+      ]),
+    ).toBe(0)
   })
 })

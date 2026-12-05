@@ -24,8 +24,10 @@ import type {
   SchoolBadgePreview,
   SchoolBadgeSecret,
   SchoolDeviceRecord,
+  SchoolLearnerData,
   SchoolLearnerProfileOutcome,
   SchoolTicketCheckOutcome,
+  SchoolTicketIssueItem,
   SchoolTicketIssueOutcome,
   SchoolTicketRedeemInput,
   SchoolTicketRedeemOutcome,
@@ -86,10 +88,10 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           ),
         )
         .limit(1)
-      if (existing)
-        return existing.requestHash === input.requestHash
-          ? { outcome: 'existing' as const, link: linkOf(existing) }
-          : { outcome: 'conflict' as const }
+      if (existing) {
+        await refreshProvisional(tx, existing, input, input.now)
+        return { outcome: 'existing' as const, link: linkOf(existing) }
+      }
       const profileId = randomUUID()
       // O perfil provisório: sem conta dona, custódia da escola, pronto (o acesso da escola não
       // passa pela admissão Kids da família). Público e fala desligados, sem apelido.
@@ -162,7 +164,7 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
     institutionId: string
     institutionName: string
     issuedBy: string
-    items: readonly { registrationId: string; className: string; codeHash: string }[]
+    items: readonly SchoolTicketIssueItem[]
     expiresAt: Date
     now: Date
   }): Promise<SchoolTicketIssueOutcome[]> {
@@ -183,6 +185,8 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           out.set(item.registrationId, { registrationId: item.registrationId, outcome: 'redeemed' })
           continue
         }
+        // O nascimento que a família vai digitar é o do cadastro de agora.
+        await refreshProvisional(tx, learner, item, input.now)
         const generation = await nextGeneration(
           tx,
           tickets,
@@ -888,6 +892,53 @@ async function findLearner(
     .limit(1)
   const [row] = forUpdate ? await query.for('update') : await query
   return row ?? null
+}
+
+/**
+ * O perfil provisório (ainda sem família) acompanha o nome e o nascimento do cadastro da escola: a
+ * secretaria corrige, o Auth corrige junto (o nascimento muda a versão da idade). Depois que a
+ * família resgata, o perfil é da família e nada muda por aqui.
+ */
+async function refreshProvisional(
+  tx: Tx,
+  learner: typeof learners.$inferSelect,
+  data: SchoolLearnerData,
+  now: Date,
+) {
+  if (learner.linkMode !== null || learner.requestHash === data.requestHash) return
+  const [profile] = await tx
+    .select({ birthDate: profiles.birthDate })
+    .from(profiles)
+    .where(
+      and(
+        eq(profiles.id, learner.provisionalProfileId),
+        isNull(profiles.accountUserId),
+        eq(profiles.custodyKind, 'institutional_provisional'),
+      ),
+    )
+    .for('update')
+    .limit(1)
+  if (!profile) return
+  await tx
+    .update(profiles)
+    .set({
+      name: normalizeSchoolLearnerName(data.fullName),
+      birthDate: data.birthDate,
+      ...(profile.birthDate === data.birthDate
+        ? {}
+        : { ageVersion: sql`${profiles.ageVersion} + 1` }),
+      updatedAt: now,
+    })
+    .where(eq(profiles.id, learner.provisionalProfileId))
+  await tx
+    .update(learners)
+    .set({ requestHash: data.requestHash, updatedAt: now })
+    .where(
+      and(
+        eq(learners.institutionId, learner.institutionId),
+        eq(learners.registrationId, learner.registrationId),
+      ),
+    )
 }
 
 function linkOf(row: typeof learners.$inferSelect): SchoolProfileLink {

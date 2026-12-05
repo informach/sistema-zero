@@ -101,6 +101,9 @@ export const IDENTITY_HEADERS = {
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
   kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
+  // E5: a escola da sessão do crachá (claim `kids.school`). De IDENTIDADE: o que o navegador mandar
+  // é removido; o serviço das escolas lê o aluno por ela, nunca pela URL.
+  kidsInstitutionId: KIDS_IDENTITY_HEADERS.institutionId,
   regularSessionId: REGULAR_SESSION_HEADER,
   // Hora (segundos) da autenticação da sessão REGULAR (claim `auth_time`). Só acompanha o
   // `x-auth-regular-session-id`; o Auth exige login recente do responsável por ela. De
@@ -135,7 +138,8 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'parent' | 'student'
+  kidsContext?: 'parent' | 'student' | 'school'
+  kidsInstitutionId?: string
   desktopDeviceId?: string
   kidsAuthTime?: number
   kidsSessionId?: string
@@ -227,6 +231,8 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
   if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
     headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
+  if (user.kidsContext === 'school' && user.kidsInstitutionId)
+    headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
   const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
   if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)

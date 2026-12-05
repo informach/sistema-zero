@@ -11,6 +11,7 @@ import { InstitutionIdentityService } from './application/institution-identity.s
 import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
 import { InstitutionSchoolService } from './application/institution-school.service'
+import { InstitutionSchoolAccessService } from './application/institution-school-access.service'
 import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
@@ -46,6 +47,7 @@ import {
   DrizzleSchoolActivitiesSystemRepository,
   schoolActivitiesTenantFactory,
 } from './infrastructure/persistence/drizzle/school-activities.repository'
+import { DrizzleSchoolProfileLinksRepository } from './infrastructure/persistence/drizzle/school-profile-links.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   IDENTITY_SYNC_LOCK_KEY,
@@ -148,11 +150,20 @@ export function createApplication(env: Env): Application {
   const schoolAdmin = new InstitutionSchoolAdminService({ repo: schoolStaff, logger })
   // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola). A
   // porta da equipe serve só para o ciclo descartar as prévias esquecidas de todas as escolas.
+  // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet) e o
+  // `profile_id` das matrículas acompanhando o perfil de agora do aluno.
+  const schoolAccess = new InstitutionSchoolAccessService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    links: new DrizzleSchoolProfileLinksRepository(connection.db),
+    logger,
+  })
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),
     gateway,
     logger,
     staff: schoolStaff,
+    profiles: schoolAccess,
   })
 
   // E4: a atividade da escola, o resultado (as evidências e as tentativas lidas no Members), os
@@ -177,6 +188,7 @@ export function createApplication(env: Env): Application {
     schoolAdmin,
     students,
     activities,
+    schoolAccess,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

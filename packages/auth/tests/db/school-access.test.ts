@@ -15,7 +15,6 @@ import {
   SchoolDeviceCodeInvalidError,
   SchoolDeviceRequiredError,
   SchoolLinkConflictError,
-  SchoolProfileConflictError,
   SchoolSessionInvalidError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
@@ -179,7 +178,14 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       institutionId,
       institutionName: 'Escola Ipê Amarelo',
       issuedBy: STAFF,
-      items: [{ registrationId, className: '5º ano B' }],
+      items: [
+        {
+          registrationId,
+          className: '5º ano B',
+          fullName: 'Theo Almeida Costa',
+          birthDate: '2016-03-14',
+        },
+      ],
     })
     const issued = tickets[0]
     if (issued?.outcome !== 'issued') throw new Error('Bilhete não saiu')
@@ -253,7 +259,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect(await new DrizzleProfileRepository(conn.db).findById(created.profileId)).toBeNull()
   })
 
-  test('a matrícula é a chave: repetir devolve o mesmo perfil, outros dados é conflito', async () => {
+  test('a matrícula é a chave: repetir devolve o mesmo perfil e a correção da secretaria segue', async () => {
     const registrationId = randomUUID()
     const input = {
       requestId: registrationId,
@@ -269,9 +275,6 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect(first.profileId).toBe(second.profileId)
     expect([first.created, second.created].sort()).toEqual([false, true])
     expect(first.provisional).toBe(true)
-    expect(
-      await failure(service().ensureLearnerProfile({ ...input, birthDate: '2016-03-15' })),
-    ).toBeInstanceOf(SchoolProfileConflictError)
     const [row] = await conn.db.select().from(profiles).where(eq(profiles.id, first.profileId))
     expect(row).toMatchObject({
       accountUserId: null,
@@ -283,6 +286,17 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       publicProfileEnabled: false,
       voiceInputEnabled: false,
     })
+    // A secretaria corrige o nascimento: o mesmo perfil provisório acompanha (versão da idade nova).
+    const fixed = await service().ensureLearnerProfile({ ...input, birthDate: '2016-03-15' })
+    expect(fixed).toEqual({ profileId: first.profileId, provisional: true, created: false })
+    const [after] = await conn.db.select().from(profiles).where(eq(profiles.id, first.profileId))
+    expect(after?.birthDate).toBe('2016-03-15')
+    expect(after?.ageVersion).toBe((row?.ageVersion ?? 0) + 1)
+    // O bilhete leva o cadastro de agora: a família digita o nascimento corrigido.
+    const code = await ticket(registrationId)
+    expect(
+      (await service().checkTicket(claimsOf(adult), { code, birthDate: '2016-03-14' })).status,
+    ).toBe('ok')
   })
 
   test('o bilhete guarda só o hash, reemitir troca o anterior e o banco segura um aberto por aluno', async () => {
@@ -427,9 +441,19 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       institutionId: SCHOOL_A,
       institutionName: 'Escola Ipê Amarelo',
       issuedBy: STAFF,
-      items: [{ registrationId: student.registrationId, className: '5º ano B' }],
+      items: [
+        {
+          registrationId: student.registrationId,
+          className: '5º ano B',
+          fullName: 'Outro Nome',
+          birthDate: '2016-03-01',
+        },
+      ],
     })
     expect(again.tickets[0]?.outcome).toBe('redeemed')
+    // Depois do resgate, o perfil é da família: o cadastro da escola não muda o nome dele.
+    const [kept] = await conn.db.select().from(profiles).where(eq(profiles.id, student.profileId))
+    expect(kept?.name).toBe('Theo Almeida Costa')
   })
 
   test('ligar o perfil da família: a matrícula passa, o provisório arquiva, o crachá segue e a sessão acaba', async () => {
