@@ -536,6 +536,10 @@ const common: Record<string, string[]> = {
   // antes da variável de repositório `RAILWAY_ESCOLA_SERVICE_ID`, que põe o serviço na IaC
   // (`staging-gates.mjs`).
   escola: [
+    // A2 (05/12/2026): a base do Família no QR e no endereço impresso do bilhete da família (G10).
+    // Sem ela, o bilhete sai sem QR e diz o caminho em texto. O valor é o domínio do `community`
+    // do staging. Criar no painel antes do push.
+    'FAMILIA_URL',
     'GATEWAY_URL',
     'JWT_AUDIENCE',
     'JWT_ISSUER',

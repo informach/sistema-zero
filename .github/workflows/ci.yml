@@ -864,6 +864,11 @@ jobs:
         run: node packages/community-kids/tests/activity-player-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
+      - name: Telas da gestão do app Escola (A2, G1 a G12)
+        run: |
+          for prova in convite passos unidade so-professores contrato equipe turmas importar alunos impressos tablets relatorios; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
