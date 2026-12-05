@@ -12,6 +12,7 @@ import {
   StudioRuntimeUnavailableError,
 } from '../types'
 import { readPythonExecutionIdentity } from './frameProtocol'
+import { PRIVATE_PYTHON_MULTIPLAYER } from './multiplayer/admission'
 import {
   type PythonSavedFileChange,
   prunePythonSavedFiles,
@@ -177,6 +178,9 @@ export function createPythonRuntimeProvider(options: {
         ...(keepSavedFile ? { onSavedFile: keepSavedFile } : {}),
         signal,
         hostAudio: input.hostAudio,
+        ...(input[PRIVATE_PYTHON_MULTIPLAYER]
+          ? { multiplayer: input[PRIVATE_PYTHON_MULTIPLAYER] }
+          : {}),
         ...(activity ? { activity } : {}),
         ...(input.pythonMission ? { mission: true } : {}),
         ...(input.requirePintaScenes || requiresAdmittedPythonPintaScenes(snapshot)

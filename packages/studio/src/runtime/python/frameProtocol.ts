@@ -13,6 +13,7 @@ import type {
   StudioRuntimeImage,
   StudioRuntimeInput,
 } from '../types'
+import type { PythonTurtleFrameData } from './multiplayer/frameBootstrap'
 import type {
   PgzeroPresentationBatch,
   PgzeroPresentationInput,
@@ -79,6 +80,8 @@ export interface PythonFrameInitialization {
   mission?: true
   background?: true
   bootResources: 1
+  /** Transient data; its third physical room port is transferred separately. */
+  multiplayer?: PythonTurtleFrameData
 }
 export type PythonFrameCommand = {
   protocol: 1

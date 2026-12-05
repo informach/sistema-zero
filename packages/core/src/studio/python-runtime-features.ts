@@ -29,6 +29,8 @@ export const PYTHON_MOLDA_REGIONS_FEATURE = 'molda-scene-regions-v1' as const
 export const PYTHON_MOLDA_RELEVO_FEATURE = 'molda-scene-relevo-v1' as const
 /** Host-owned background execution never requests focus from its canvas. */
 export const PYTHON_BACKGROUND_FOCUS_FEATURE = 'python-background-focus-v1' as const
+/** Concrete protected Frame/Worker authoring bridge, currently Turtle only. */
+export const PYTHON_MULTIPLAYER_TURTLE_FEATURE = 'python-multiplayer-turtle-v1' as const
 export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   'turtle-compound-shapes',
   PYTHON_PROJECT_MISSION_FEATURE,
@@ -37,6 +39,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_MOLDA_SCENE_FEATURE,
   PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_MOLDA_REGIONS_FEATURE,
   PYTHON_MOLDA_RELEVO_FEATURE,
 ] as const
