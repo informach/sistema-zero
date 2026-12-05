@@ -13,6 +13,7 @@ import { submissionBlockNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock, type SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
+import { lessonProjectViewerId } from '../../domain/learning/lesson-project-viewer'
 import {
   assertSubmissionDocumentSize,
   assertSubmissionTriangleLimit,
@@ -217,7 +218,9 @@ export class LearnerSubmissionService {
           command.project.programmingLanguage === 'python' &&
           (!baseline.bound ||
             !('id' in command.project) ||
-            command.project.id !== lessonStudioProjectId(blockId, owner.userId))
+            // C2b: no tablet da escola o projeto é guardado pela sessão do crachá.
+            command.project.id !==
+              lessonStudioProjectId(blockId, lessonProjectViewerId(scope.context)))
         )
           throw new LearningConflictError()
       }

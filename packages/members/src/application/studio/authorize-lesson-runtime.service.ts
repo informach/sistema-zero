@@ -47,7 +47,10 @@ export class AuthorizeLessonRuntimeService {
     if (!this.policy)
       throw new AccessDeniedError('O ambiente de execução ainda não está disponível.')
     const project = request.subject
-    if (project.id !== lessonStudioProjectId(context.blockId, actor.userId))
+    // C2b: o editor do tablet da escola guarda o projeto pela sessão do crachá (a página nunca
+    // recebe o perfil). A sessão vem da fonte atual do Auth deste pedido, nunca do navegador.
+    const viewer = actor.accountId === null && actor.school ? actor.school.sessionId : actor.userId
+    if (project.id !== lessonStudioProjectId(context.blockId, viewer))
       throw new ValidationError('A identidade do projeto não corresponde a este perfil e aula.')
     if (studioProjectContinuityIssue(project, baseline.configuration.initialProject))
       throw new LiveConflictError('O ambiente precisa corresponder ao projeto original da aula.')

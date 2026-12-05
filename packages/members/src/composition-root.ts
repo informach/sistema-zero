@@ -301,7 +301,10 @@ import { createSchoolLearningExecutionRequest } from './interfaces/http/school-l
 import { createServer } from './interfaces/http/server'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
-import { createSchoolLessonCreations } from './school-lesson-creations.composition'
+import {
+  createSchoolLessonCreations,
+  createSchoolLessonDeliveries,
+} from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
 export interface Application {
@@ -1525,6 +1528,10 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     runtimePolicy: studioRuntimePolicy,
   })
+  const pintaLessonSource = new PintaLessonSourceService({
+    storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+    allowLoopbackHttp: env.NODE_ENV !== 'production',
+  })
   const learningDeliveries = createLearningGalleryExecution({
     db,
     clock,
@@ -1541,10 +1548,17 @@ export async function createApplication(env: Env): Promise<Application> {
       storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
       allowLoopbackHttp: env.NODE_ENV !== 'production',
     }),
-    pintaSource: new PintaLessonSourceService({
-      storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
-      allowLoopbackHttp: env.NODE_ENV !== 'production',
-    }),
+    pintaSource: pintaLessonSource,
+  })
+  // C1 (Sistema Zero Escola): os rascunhos da aula da sessão do crachá pelo escritor canônico.
+  const schoolLessonDrafts = createSchoolLessonCreations({
+    db,
+    clock,
+    school: schoolLearningAuthority,
+    seats: schoolSeats,
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
   })
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
@@ -2081,14 +2095,21 @@ export async function createApplication(env: Env): Promise<Application> {
     // só pelo transporte privado do BFF (HMAC do member-shell), com a admissão antes da reserva.
     schoolLessonCreations: {
       internalToken: env.INTERNAL_API_TOKEN,
-      service: createSchoolLessonCreations({
+      service: schoolLessonDrafts,
+    },
+    // C2b: a entrega do desenho do Pinta da sessão do crachá, do objeto canônico do C1, pelo
+    // gravador canônico. A galeria e qualquer publicação seguem fechadas ao crachá.
+    schoolLessonDeliveries: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: createSchoolLessonDeliveries({
         db,
         clock,
         school: schoolLearningAuthority,
         seats: schoolSeats,
-        courses,
-        lessons: learningExecution,
+        execution: learningExecution,
+        drafts: schoolLessonDrafts,
         sections: learnerSections,
+        source: pintaLessonSource,
       }),
     },
     // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do

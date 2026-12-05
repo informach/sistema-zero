@@ -47,6 +47,10 @@ export function studioPythonAnalysisRoutes(deps: {
             { ...candidate, baselineId: context.baselineId },
           )
         }
+        // C2b: a sessão do crachá só analisa o projeto da aula (a fonte e a vaga da escola); o
+        // Estúdio livre, a autoria e a aula ao vivo nunca abrem ao tablet da escola.
+        if (headers['x-auth-kids-context'] === 'school')
+          throw new AccessDeniedError('No tablet da escola a análise Python atende só a aula.')
         if (!deps.service) throw new AccessDeniedError('A análise Python não está disponível.')
         return deps.service.execute(
           {

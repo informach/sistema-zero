@@ -1,0 +1,658 @@
+/**
+ * C2b: Python and the Pinta delivery of the school badge, through the production compositions
+ * (`createLearningExecution`, `createSchoolLessonCreations`, `createSchoolLessonDeliveries`) on real
+ * PostgreSQL. Auth (the badge source), the seat, the runtime catalogue and the bytes of the copied
+ * drawing are labelled fixtures; bindings, admission, canonical lesson objects, copy reservations,
+ * submissions and completion are the real SQL writers and readers.
+ */
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { CREATION_LIMITS } from '@sistemazero/core/creations'
+import { pintaLessonDeliveryForOwner, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
+import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
+import { resolvePythonLearningLevel } from '@sistemazero/core/studio/python-learning'
+import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
+import { eq } from 'drizzle-orm'
+import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
+import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
+import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
+import {
+  SchoolPublicationClosedError,
+  SchoolSeatRequiredError,
+} from '../../src/domain/school-access/school-access.errors'
+import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
+import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
+import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
+import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
+import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
+import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningPlatformActionRepository } from '../../src/infrastructure/persistence/drizzle/learning-platform-action.repository'
+import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
+import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/persistence/drizzle/learning-section-facts.reader'
+import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
+import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
+import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
+import {
+  canonicalLearnerProfiles,
+  courses,
+  galleryCopyAttempts,
+  lessonBlocks,
+  lessons,
+  modules,
+  studioSubmissions,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSchoolLearningAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/school-learning-admission.repository'
+import { showcasePublicationReceipts } from '../../src/infrastructure/persistence/drizzle/showcase-publication-delivery.schema'
+import { DrizzleStudioSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/studio-submission.repository'
+import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
+import { createLearningExecution } from '../../src/learning-execution.composition'
+import {
+  createSchoolLessonCreations,
+  createSchoolLessonDeliveries,
+} from '../../src/school-lesson-creations.composition'
+import { authoringFixture } from '../fakes/studio-authoring-policy'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
+import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
+
+const failure = (work: Promise<unknown>) =>
+  work.then(
+    () => null,
+    (error: unknown) => error,
+  )
+const refuse = (what: string) => async () => {
+  throw new Error(`A sessão do crachá não consulta ${what}.`)
+}
+const code = (error: unknown) => (error as { code?: string } | null)?.code ?? null
+const tablet = (view: object) => (view as { tabletCompletion?: unknown }).tabletCompletion
+const modelSha = 'e'.repeat(64)
+const pintaModel: PintaLessonModel = {
+  kind: 'pinta-lesson-model',
+  version: 1,
+  formatVersion: 8,
+  sha256: modelSha,
+  bytes: 512,
+  root: { id: 'modelo-da-professora', name: 'Modelo da professora', kind: 'pixel-sprite' },
+  contentFingerprint: `v1:${'f'.repeat(64)}`,
+  storageRef: `r2priv:admin/pinta-lesson-models/${modelSha}.pinta-lesson.gz`,
+}
+const FIRST = `v1:${'a'.repeat(64)}`,
+  SECOND = `v1:${'b'.repeat(64)}`
+
+describe.skipIf(!accessRightsDatabaseUrl)(
+  'C2b: Python e a entrega do Pinta da sessão do crachá no PostgreSQL real',
+  () => {
+    let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+    let fixture: Awaited<ReturnType<typeof authoringFixture>>
+    const courseId = randomUUID(),
+      moduleId = randomUUID(),
+      pythonLessonId = randomUUID(),
+      pythonBlockId = randomUUID(),
+      pintaLessonId = randomUUID(),
+      pintaId = randomUUID(),
+      pintaRevision = '9'.repeat(32),
+      galleryLessonId = randomUUID(),
+      galleryId = randomUUID(),
+      slug = `jornada-c2b-${courseId}`
+    beforeAll(async () => {
+      database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
+      fixture = await authoringFixture('python', 'classic')
+      const db = database.connection.db,
+        at = new Date('2026-12-05T10:00:00Z')
+      await publishKidsSeedForTest(db)
+      await activateEmptyConversationSourceFixture(db, () => at)
+      await db.insert(courses).values({
+        id: courseId,
+        slug,
+        title: 'Jornada escolar C2b',
+        audience: 'kids',
+        origin: 'shared_journey',
+        learner: 'child',
+        modality: 'recorded',
+        // As três aulas abrem sem a ordem (a trava de sequência tem prova própria no C2).
+        sequentialLock: false,
+        status: 'published',
+        version: 1,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db
+        .insert(modules)
+        .values({ id: moduleId, courseId, title: 'Unidade C2b', createdAt: at, updatedAt: at })
+      const lesson = (id: string, title: string, sortOrder: number) => ({
+        id,
+        moduleId,
+        courseId,
+        slug: id,
+        title,
+        sortOrder,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db
+        .insert(lessons)
+        .values([
+          lesson(pythonLessonId, 'Aula C2b do Python', 0),
+          lesson(pintaLessonId, 'Aula C2b do Pinta', 1),
+          lesson(galleryLessonId, 'Aula C2b da galeria', 2),
+        ])
+      await db.insert(lessonBlocks).values([
+        {
+          id: pythonBlockId,
+          lessonId: pythonLessonId,
+          kind: 'studio',
+          sortOrder: 0,
+          contentRevision: 'b'.repeat(32),
+          content: {
+            kind: 'studio',
+            initialProject: fixture.project,
+            pythonLevel: resolvePythonLearningLevel(2),
+          },
+        },
+        {
+          id: pintaId,
+          lessonId: pintaLessonId,
+          kind: 'pinta',
+          sortOrder: 0,
+          contentRevision: pintaRevision,
+          content: { kind: 'pinta', initialAsset: pintaModel },
+        },
+        {
+          id: galleryId,
+          lessonId: galleryLessonId,
+          kind: 'pinta',
+          sortOrder: 0,
+          contentRevision: '8'.repeat(32),
+          content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
+        },
+      ])
+    }, 60000)
+    afterAll(async () => {
+      await database?.close()
+    })
+
+    async function compose(options: { seat?: () => boolean } = {}) {
+      const f = schoolExecutionRequestFixture(),
+        db = database.connection.db,
+        clock = f.options.clock,
+        catalogue = new DrizzleCourseRepository(db),
+        seats = {
+          covers: async () =>
+            (options.seat?.() ?? true) ? { grantIds: [randomUUID()], validUntil: null } : null,
+        },
+        sections = new LearnerSectionProgressionService({
+          facts: new DrizzleLearningSectionFactsReader(db, clock),
+          sections: new DrizzleLearningSectionProgressRepository(db, clock),
+          actions: new DrizzleLearningPlatformActionRepository(db, clock),
+          appearance: new DrizzleLearningAppearanceReader(db, clock),
+          preferences: new DrizzleLearningPreferencesRepository(db, clock),
+          clock,
+        }),
+        hosts = createStudioRuntimeHosts(fixture.configuration.catalog, [
+          { runtime: fixture.project.runtime, origin: 'https://runtime.example.test' },
+        ])
+      const execution = createLearningExecution({
+        db,
+        clock,
+        schoolSeats: seats,
+        schoolAdmission: new SchoolLearningAdmissionService({
+          seats,
+          store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+        }),
+        courses: catalogue,
+        legacyAccess: { requireById: refuse('a matrícula da conta') },
+        recorded: { read: refuse('o acesso gravado da conta') },
+        lifecycle: { read: refuse('o ciclo de vida da conta') },
+        decisions: { decide: refuse('a decisão de acesso da conta') },
+        journey: { courseState: refuse('a Jornada da conta') },
+        preview: { read: refuse('a prévia da equipe') },
+        parent: { read: refuse('a sessão dos pais') },
+        regular: { read: refuse('a sessão da conta') },
+        sections,
+        content: new DrizzleLearningRepository(db),
+        projectEvaluator: new SectionProgressionService(
+          new DrizzleLearningRepository(db),
+          new DrizzleProgressRepository(db),
+          new DrizzleQuizAttemptRepository(db),
+          new DrizzleStudioSubmissionRepository(db),
+          clock,
+          new DrizzleCertificateRepository(db),
+          new DrizzleCreationsRepository(db),
+          async () => 'recorded',
+        ),
+        runtimePolicy: await createStudioRuntimePolicy(fixture.configuration, hosts),
+      })
+      const drafts = createSchoolLessonCreations({
+        db,
+        clock,
+        school: f.options.authority,
+        seats,
+        courses: catalogue,
+        lessons: execution,
+        sections,
+      })
+      // The bytes of the copy the BFF made: a labelled fixture with the confirmed fingerprint.
+      const loads: string[] = []
+      let fingerprint = FIRST
+      const deliveries = createSchoolLessonDeliveries({
+        db,
+        clock,
+        school: f.options.authority,
+        seats,
+        execution,
+        drafts,
+        sections,
+        source: {
+          load: async (raw, snapshot, owner) => {
+            const delivery = pintaLessonDeliveryForOwner(snapshot, owner)
+            const location = raw as { storageKey?: string }
+            if (!delivery || location.storageKey !== delivery.source.storageKey)
+              throw new Error('A cópia não é a desta entrega.')
+            loads.push(location.storageKey)
+            return { document: null as never, fingerprint, sha256: 'd'.repeat(64), bytes: 64 }
+          },
+        },
+      })
+      const sessionId = f.options.headers['x-auth-kids-session-id'],
+        institutionId = f.options.headers['x-auth-kids-institution-id']
+      const actor = {
+        kind: 'school_student' as const,
+        school: {
+          purpose: 'school_learning_scope_v1' as const,
+          profileId: f.profileId,
+          sessionId,
+          institutionId,
+        },
+        sessionExpiresAt: new Date(f.base + 10 * 60_000).toISOString(),
+      }
+      const request = () => createSchoolLearningExecutionRequest(f.options)
+      return {
+        f,
+        db,
+        execution,
+        drafts,
+        deliveries,
+        actor,
+        sessionId,
+        institutionId,
+        request,
+        loads,
+        setFingerprint: (value: string) => {
+          fingerprint = value
+        },
+      }
+    }
+
+    /** Confirms a canonical Pinta lesson object (C1) for the badge, with the given fingerprint. */
+    async function confirmDrawing(
+      env: Awaited<ReturnType<typeof compose>>,
+      baseRevision: number,
+      contentFingerprint: string,
+    ) {
+      const target = {
+        actor: env.actor,
+        tool: 'lesson-pinta' as const,
+        blockId: pintaId,
+        lessonId: pintaLessonId,
+      }
+      const request = {
+        operationId: randomUUID(),
+        tool: 'lesson-pinta',
+        blockId: pintaId,
+        baseRevision,
+        name: 'Meu desenho',
+        kind: 'pixel-sprite',
+        itemUpdatedAt: '2026-12-05T12:30:00.000Z',
+        bytes: 64,
+        formatVersion: 8,
+        maxReadFormatVersion: 8,
+        thumb: null,
+        contentFingerprint,
+        gzipSha256: 'c'.repeat(64),
+        encoding: {
+          kind: 'pinta_lesson_document',
+          envelopeVersion: 1,
+          nativeVersion: 8,
+          rootId: 'meu-desenho',
+        },
+        parts: [],
+        limits: {
+          maxItemBytes: CREATION_LIMITS.maxItemBytes,
+          maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
+          maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
+        },
+      }
+      const reserved = await env.drafts.reserve(target, request)
+      if (reserved.intent?.state !== 'pending') throw new Error('Intenção pendente esperada.')
+      const { ticket, ticketHash } = reserved.intent
+      const confirmed = await env.drafts.confirm(target, {
+        operationId: ticket.operationId,
+        ticketHash,
+        gzipSha256: ticket.gzipSha256,
+        jsonSha256: 'd'.repeat(64),
+        manifestBytes: ticket.manifestBytes,
+        verifiedFormatVersion: 8,
+        parts: [],
+      })
+      expect(confirmed.result.ok).toBe(true)
+      return ticket
+    }
+
+    test('Python: o ambiente do crachá fica preso ao perfil e à sessão; sem vaga ou com outra sessão, recusa', async () => {
+      const env = await compose()
+      const { execution, request } = env
+      // Abrir o bloco é leitura; confirmar o vínculo é a primeira escrita (admite o perfil).
+      const opened = await execution.studioContext(request(), pythonLessonId, pythonBlockId, 'kids')
+      const baselineId = (opened as { id: string }).id
+      // O editor do tablet guarda o projeto pela sessão do crachá (a página não recebe o perfil).
+      const project = {
+        ...fixture.project,
+        id: lessonStudioProjectId(pythonBlockId, env.sessionId),
+      }
+      await execution.studioContext(request(), pythonLessonId, pythonBlockId, 'kids', {
+        baselineId,
+        environment: studioProjectContinuityReference(project),
+      })
+      const ask = (subject: typeof project, operation: 'analyze' | 'execute' = 'analyze') =>
+        execution.lessonRuntime(request(), pythonLessonId, pythonBlockId, 'kids', {
+          baselineId,
+          operation,
+          subject: studioRuntimeSubject(subject),
+          revision: 'a'.repeat(64),
+        })
+      const decision = await ask(project)
+      expect(decision.actor).toEqual({
+        userId: env.f.profileId,
+        accountId: null,
+        school: {
+          purpose: 'school_learning_scope_v1',
+          profileId: env.f.profileId,
+          institutionId: env.institutionId,
+          sessionId: env.sessionId,
+        },
+      })
+      expect(decision.projectId).toBe(project.id)
+      expect(decision.context).toEqual({
+        kind: 'lesson',
+        lessonId: pythonLessonId,
+        blockId: pythonBlockId,
+        baselineId,
+      })
+      expect(decision.frame.url).toBe(
+        `https://runtime.example.test/v1/runtimes/${project.runtime.manifestSha256}/frame.html`,
+      )
+      expect((await ask(project, 'execute')).operation).toBe('execute')
+      // O projeto guardado pelo perfil (ou por outra sessão) não é o deste tablet.
+      for (const viewer of [env.f.profileId, randomUUID()])
+        expect(
+          code(
+            await failure(ask({ ...project, id: lessonStudioProjectId(pythonBlockId, viewer) })),
+          ),
+        ).toBe('VALIDATION_ERROR')
+      // A entrega Python passa pela mesma identidade do projeto.
+      const wrong = await failure(
+        execution.submit(request(), {
+          operationId: randomUUID(),
+          lessonId: pythonLessonId,
+          blockId: pythonBlockId,
+          revision: 'b'.repeat(32),
+          kind: 'studio',
+          project: { ...project, id: lessonStudioProjectId(pythonBlockId, env.f.profileId) },
+        }),
+      )
+      expect(wrong).toBeInstanceOf(LearningConflictError)
+      const sent = await execution.submit(request(), {
+        operationId: randomUUID(),
+        lessonId: pythonLessonId,
+        blockId: pythonBlockId,
+        revision: 'b'.repeat(32),
+        kind: 'studio',
+        project,
+      })
+      expect(typeof sent.submittedAt).toBe('string')
+      expect((await execution.complete(request(), pythonLessonId)).completedLessons).toBe(1)
+      // A aula com Python conclui no tablet pela régua do C2b.
+      expect(tablet(await execution.open(request(), slug, pythonLessonId, 'kids'))).toBe(true)
+
+      // Outro aluno, com o projeto deste tablet: sem o vínculo dele, nada.
+      const other = await compose()
+      expect(
+        await failure(
+          other.execution.lessonRuntime(other.request(), pythonLessonId, pythonBlockId, 'kids', {
+            baselineId,
+            operation: 'analyze',
+            subject: studioRuntimeSubject(project),
+            revision: 'a'.repeat(64),
+          }),
+        ),
+      ).not.toBeNull()
+      // Sem a vaga da escola, nem o ambiente.
+      let covered = true
+      const revoked = await compose({ seat: () => covered })
+      covered = false
+      expect(
+        await failure(
+          revoked.execution.lessonRuntime(
+            revoked.request(),
+            pythonLessonId,
+            pythonBlockId,
+            'kids',
+            {
+              baselineId,
+              operation: 'analyze',
+              subject: studioRuntimeSubject({
+                ...project,
+                id: lessonStudioProjectId(pythonBlockId, revoked.sessionId),
+              }),
+              revision: 'a'.repeat(64),
+            },
+          ),
+        ),
+      ).toBeInstanceOf(SchoolSeatRequiredError)
+    }, 60_000)
+
+    test('Pinta: o crachá entrega o desenho do objeto canônico do C1; a conclusão aceita; nada é publicado', async () => {
+      const env = await compose()
+      const { execution, deliveries, request, actor } = env
+      const target = { actor, lessonId: pintaLessonId, blockId: pintaId }
+      // Sem a entrega, a regra real do bloco recusa (já com a admissão: é uma escrita).
+      expect(code(await failure(execution.complete(request(), pintaLessonId)))).toBe(
+        'PINTA_GATE_NOT_SUBMITTED',
+      )
+      // Sem o desenho guardado na aula, não há o que entregar.
+      const requestId = randomUUID()
+      expect(
+        code(
+          await failure(
+            deliveries.preparePinta(target, {
+              requestId,
+              revision: pintaRevision,
+              sourceRevision: 1,
+            }),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      const ticket = await confirmDrawing(env, 0, FIRST)
+      // A revisão que não é a confirmada (vencida ou futura) não entrega.
+      expect(
+        code(
+          await failure(
+            deliveries.preparePinta(target, {
+              requestId,
+              revision: pintaRevision,
+              sourceRevision: ticket.revision + 1,
+            }),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      const input = {
+        requestId,
+        revision: pintaRevision,
+        sourceRevision: ticket.revision,
+        message: 'Professora, olha a minha nave.',
+      }
+      const plan = await deliveries.preparePinta(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      // A fonte é o objeto canônico confirmado no C1; o destino, a cópia da entrega do perfil.
+      expect(plan.copies).toEqual([
+        {
+          source: ticket.storageKey,
+          destination: pintaLessonDeliveryKey(
+            env.f.profileId,
+            pintaId,
+            requestId,
+            plan.copyGeneration,
+          ),
+        },
+      ])
+      expect(plan.source.identity).toMatchObject({
+        kind: 'learner_profile',
+        profileId: env.f.profileId,
+        creatorAccountSnapshotId: null,
+      })
+      expect(plan.source.generationCreatedAt).toBe(ticket.generationCreatedAt)
+      const location = { storageKey: plan.snapshot.source.storageKey, url: 'https://ugc.test/x' }
+      const receipt = await deliveries.commitPinta(target, input, location, {
+        copyGeneration: plan.copyGeneration,
+      })
+      expect(typeof receipt.submittedAt).toBe('string')
+      expect(env.loads).toEqual([plan.snapshot.source.storageKey])
+      // Repetir (resposta perdida) devolve o mesmo recibo, sem outra cópia nem outra entrega.
+      expect(
+        await deliveries.commitPinta(target, input, location, {
+          copyGeneration: plan.copyGeneration,
+        }),
+      ).toEqual(receipt)
+      expect(await deliveries.preparePinta(target, input)).toEqual({
+        completed: true,
+        result: receipt,
+      })
+      const own = await execution.ownSubmission(request(), pintaLessonId, pintaId, 'pinta')
+      expect(
+        pintaLessonDeliveryForOwner(own.project, { userId: env.f.profileId, blockId: pintaId }),
+      ).toEqual(plan.snapshot)
+      // A regra real da aula agora aceita a conclusão.
+      expect((await execution.complete(request(), pintaLessonId)).completedLessons).toBe(1)
+      const db = env.db
+      const submissions = await db
+        .select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.userId, env.f.profileId))
+      expect(submissions.map((row) => [row.blockId, row.subjectKind, row.accountId])).toEqual([
+        [pintaId, 'learner_profile', null],
+      ])
+      const copies = await db
+        .select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.userId, env.f.profileId))
+      expect(copies.map((row) => row.generation)).toEqual([plan.copyGeneration])
+      // Nada vai para o mural: a origem da publicação recusa o crachá e nenhum recibo nasce.
+      expect(await failure(execution.showcase(request(), pintaLessonId, pintaId))).toBeInstanceOf(
+        SchoolPublicationClosedError,
+      )
+      expect(
+        await db
+          .select()
+          .from(showcasePublicationReceipts)
+          .where(eq(showcasePublicationReceipts.subjectId, env.f.profileId)),
+      ).toEqual([])
+      // Concluir no tablet: o Pinta abriu; a galeria obrigatória segue fechada.
+      expect(tablet(await execution.open(request(), slug, pintaLessonId, 'kids'))).toBe(true)
+      expect(tablet(await execution.open(request(), slug, galleryLessonId, 'kids'))).toBe(false)
+    }, 60_000)
+
+    test('Pinta: desenho vencido, outro aluno ou sem vaga não entregam, e nada é gravado', async () => {
+      const env = await compose()
+      const { deliveries, actor } = env
+      const target = { actor, lessonId: pintaLessonId, blockId: pintaId }
+      const first = await confirmDrawing(env, 0, FIRST)
+      const input = {
+        requestId: randomUUID(),
+        revision: pintaRevision,
+        sourceRevision: first.revision,
+      }
+      const plan = await deliveries.preparePinta(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      // O desenho mudou na aula depois da cópia: o plano antigo não grava.
+      const second = await confirmDrawing(env, first.revision, SECOND)
+      env.setFingerprint(SECOND)
+      const stale = await failure(
+        deliveries.commitPinta(
+          target,
+          input,
+          { storageKey: plan.snapshot.source.storageKey, url: 'https://ugc.test/x' },
+          { copyGeneration: plan.copyGeneration },
+        ),
+      )
+      expect(stale === null ? 'delivered' : 'refused').toBe('refused')
+      // Os bytes copiados precisam ser os da revisão confirmada.
+      const next = {
+        requestId: randomUUID(),
+        revision: pintaRevision,
+        sourceRevision: second.revision,
+      }
+      const fresh = await deliveries.preparePinta(target, next)
+      if (fresh.completed) throw new Error('Plano de cópia esperado.')
+      env.setFingerprint(FIRST)
+      expect(
+        await failure(
+          deliveries.commitPinta(
+            target,
+            next,
+            { storageKey: fresh.snapshot.source.storageKey, url: 'https://ugc.test/y' },
+            { copyGeneration: fresh.copyGeneration },
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+      expect(
+        await env.db
+          .select()
+          .from(studioSubmissions)
+          .where(eq(studioSubmissions.userId, env.f.profileId)),
+      ).toEqual([])
+
+      // Outro aluno: a fonte é sempre a do próprio perfil, e ele não tem desenho na aula.
+      const other = await compose()
+      expect(
+        code(
+          await failure(
+            other.deliveries.preparePinta(
+              { actor: other.actor, lessonId: pintaLessonId, blockId: pintaId },
+              { requestId: randomUUID(), revision: pintaRevision, sourceRevision: second.revision },
+            ),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      expect(
+        await env.db
+          .select()
+          .from(galleryCopyAttempts)
+          .where(eq(galleryCopyAttempts.userId, other.f.profileId)),
+      ).toEqual([])
+      // Sem a vaga da escola: recusa antes de admitir ou reservar.
+      let covered = true
+      const revoked = await compose({ seat: () => covered })
+      covered = false
+      expect(
+        await failure(
+          revoked.deliveries.preparePinta(
+            { actor: revoked.actor, lessonId: pintaLessonId, blockId: pintaId },
+            { requestId: randomUUID(), revision: pintaRevision, sourceRevision: 1 },
+          ),
+        ),
+      ).toBeInstanceOf(SchoolSeatRequiredError)
+      expect(
+        await env.db
+          .select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, revoked.f.profileId)),
+      ).toEqual([])
+    }, 60_000)
+  },
+)

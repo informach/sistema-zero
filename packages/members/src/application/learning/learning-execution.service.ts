@@ -39,6 +39,7 @@ import type { LearningStudioConfirmation } from '../../domain/ports/learning-stu
 import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
 import type { SchoolLessonAssignmentSource } from '../../domain/ports/school-lesson-assignment.port'
 import { computeProgress } from '../../domain/progress/progress'
+import { SchoolPublicationClosedError } from '../../domain/school-access/school-access.errors'
 import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
@@ -262,6 +263,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     lessonId: string,
     blockInput: string,
   ) {
+    // C2b: a publicação além da entrega da aula (mural, galeria pública, Hub, remix, links de
+    // jogar) não abre à sessão do crachá. O mural da escola, com a aprovação da professora, é o
+    // C4. Recusa explícita antes de ler qualquer coisa, também para a origem do Hub.
+    if (isSchoolLearningExecutionRequest(request)) throw new SchoolPublicationClosedError()
     const blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId)
     if (scope.privileged || hasComingSoonBlock(scope.lesson.blocks)) {

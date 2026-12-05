@@ -548,6 +548,11 @@ export class SectionProgressionService {
       learner?: CourseLearner
       signal?: AbortSignal
       liveContext?: SectionProjectLiveContext
+      /**
+       * C2b: quem o editor usou para guardar o projeto Python da aula (`lessonStudioProjectId`).
+       * No tablet da escola é a sessão do crachá; sem o campo, o dono (`owner.userId`).
+       */
+      lessonProjectViewerId?: string
       authorizeLesson?(signal: AbortSignal): Promise<LessonWithContent>
       authorizeLiveProject?(
         signal: AbortSignal,
@@ -699,7 +704,8 @@ export class SectionProgressionService {
             binding.workspaceId ||
             binding.baseline.lessonId !== fresh.id ||
             binding.baseline.courseId !== fresh.courseId ||
-            parsedProject.id !== lessonStudioProjectId(workspaceId, owner.userId) ||
+            parsedProject.id !==
+              lessonStudioProjectId(workspaceId, context.lessonProjectViewerId ?? owner.userId) ||
             studioProjectContinuityIssue(
               parsedProject,
               binding.baseline.configuration.initialProject,

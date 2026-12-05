@@ -142,6 +142,9 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_ACCESS_INVALID: 400,
   SCHOOL_SEAT_REQUIRED: 403,
   SCHOOL_ACCESS_UNAVAILABLE: 503,
+  // C2b: o que segue fechado ao crachá (publicação e entrega pela galeria).
+  SCHOOL_PUBLICATION_CLOSED: 403,
+  SCHOOL_GALLERY_DELIVERY_CLOSED: 403,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,

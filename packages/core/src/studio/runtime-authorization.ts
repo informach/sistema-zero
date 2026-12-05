@@ -46,6 +46,25 @@ export const StudioLessonRuntimeActorSchema = z.union([
       (actor) => actor.userId === actor.school.profileId,
       'A sessão escolar pertence a outro perfil.',
     ),
+  /**
+   * C2b (Sistema Zero Escola): what the school tablet PAGE receives in place of the badge actor
+   * above. The tablet BFF checks the full actor (profile, school and session) against the current
+   * badge session and hands the page only its own session, the identity the page opened with (the
+   * page never receives the profile). Members never emits it; it authorizes nothing by itself.
+   */
+  z
+    .strictObject({
+      userId: z.uuid(),
+      accountId: z.null(),
+      school: z.strictObject({
+        purpose: z.literal('school_tablet_session_v1'),
+        sessionId: z.uuid(),
+      }),
+    })
+    .refine(
+      (actor) => actor.userId === actor.school.sessionId,
+      'A decisão do tablet pertence a outra sessão.',
+    ),
 ])
 
 /** A short-lived UI decision, NOT a bearer credential. Servers must authorize every operation. */

@@ -1,15 +1,20 @@
 import { LessonCreationAccessService } from './application/creations/lesson-creation-access.service'
 import { NativeLessonCreationsService } from './application/creations/native-lesson-creations.service'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
+import type { LearningExecutionService } from './application/learning/learning-execution.service'
 import type { LearningLessonExecutionAuthorization } from './application/learning/learning-execution-request'
+import type { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolLessonCreationsService } from './application/school-access/school-lesson-creations.service'
+import { SchoolLessonDeliveryService } from './application/school-access/school-lesson-delivery.service'
 import { LearningIdentityUnavailableError } from './domain/learning/learning-identity.errors'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { SchoolLearningScopeAuthority } from './domain/ports/school-learning-scope-authority.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { DrizzleLearningGalleryCopyRepository } from './infrastructure/persistence/drizzle/learning-gallery-copy.repository'
 import { DrizzleLearningLessonCreationsRepository } from './infrastructure/persistence/drizzle/learning-lesson-creations.repository'
+import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
 import { schoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 
@@ -51,6 +56,38 @@ export function createSchoolLessonCreations(input: {
       seats: input.seats,
       store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
     }),
+    schoolRequest: (actor) =>
+      schoolLearningExecutionRequest({ school: actor.school, authority: input.school, clock }),
+  })
+}
+
+/**
+ * C2b (Sistema Zero Escola): the badge delivers the drawing of the lesson's Pinta block from the
+ * canonical object confirmed in C1 (`drafts`), through the canonical submission writer
+ * (`execution.submit`, with the explicit admission). Only the badge authority reaches it.
+ */
+export function createSchoolLessonDeliveries(input: {
+  db: Database
+  clock: () => Date
+  school: SchoolLearningScopeAuthority
+  seats: SchoolSeatAuthority
+  execution: Pick<LearningExecutionService, 'authorizeLesson' | 'submit'>
+  drafts: Pick<SchoolLessonCreationsService, 'download'>
+  sections: Pick<LearnerSectionProgressionService, 'assertBlock' | 'assertSubmissionBlock'>
+  source: Pick<PintaLessonSourceService, 'load'>
+}) {
+  const { db, clock } = input
+  return new SchoolLessonDeliveryService({
+    execution: input.execution,
+    admission: new SchoolLearningAdmissionService({
+      seats: input.seats,
+      store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+    }),
+    drafts: input.drafts,
+    sections: input.sections,
+    submissions: new DrizzleLearningSubmissionRepository(db, clock),
+    copies: new DrizzleLearningGalleryCopyRepository(db, clock),
+    source: input.source,
     schoolRequest: (actor) =>
       schoolLearningExecutionRequest({ school: actor.school, authority: input.school, clock }),
   })

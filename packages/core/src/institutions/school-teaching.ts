@@ -124,40 +124,67 @@ export interface SchoolFormationView {
 
 /**
  * C2 (Sistema Zero Escola): o tablet da escola usa o player comum, com os mesmos gravadores e
- * critérios da família (quiz, partes, objetivos, vídeo assistido, Estúdio e Molda pela entrega da
- * aula). A trava genérica do E6 ("tem editor, não conclui") saiu: a regra real de cada aula decide,
- * e o que ela pede e não foi feito continua recusado no Members.
+ * critérios da família (quiz, partes, objetivos, vídeo assistido, Estúdio, Pinta e Molda pela
+ * entrega da aula). A trava genérica do E6 ("tem editor, não conclui") saiu: a regra real de cada
+ * aula decide, e o que ela pede e não foi feito continua recusado no Members.
  *
  * `false` só quando a aula depende de um caminho que a sessão do crachá não alcança:
  * - o certificado (emitir pede o nome da conta; a borda não abre ao crachá);
  * - o "em breve" (ninguém conclui);
- * - a entrega do desenho do Pinta e a entrega pela galeria (a entrega privada ainda só aceita o
- *   ator de conta, e o crachá não tem galeria de ferramenta livre);
+ * - a entrega pela galeria, quando ela é uma entrega obrigatória: a galeria escolhe trabalhos da
+ *   ferramenta livre, que o crachá não tem (C2b);
  * - a parte com ação na plataforma (avatar, tema, quarto) ou com material para baixar (o download
  *   do material não abre ao crachá).
  *
- * É o `tabletCompletion` do cartão do professor (A3) e o aviso da atividade no tablet (K3).
+ * C2b: o projeto Python do Estúdio e o desenho do Pinta entregue na aula (do objeto canônico do C1)
+ * não fecham mais a conclusão. O Pinta de experimento ou de arte para o Estúdio nunca fecha: só uma
+ * entrega obrigatória (`purpose` diferente de `experiment` e listada no critério de uma parte)
+ * pode fechar, e só a da galeria ainda fecha.
+ *
+ * É o `tabletCompletion` do cartão do professor (A3), da leitura da aula do crachá e do aviso da
+ * atividade no tablet (K3).
  */
-const SCHOOL_TABLET_CLOSED_BLOCKS: ReadonlySet<string> = new Set([
-  'certificate',
-  'coming_soon',
-  'pinta',
-])
+const SCHOOL_TABLET_CLOSED_BLOCKS: ReadonlySet<string> = new Set(['certificate', 'coming_soon'])
+
+type TabletBlock = { id?: string; kind?: string; content?: unknown }
+type TabletSection = {
+  intent?: string
+  blockIds?: readonly string[]
+  completion?: {
+    blockIds?: readonly string[]
+    materialItems?: readonly unknown[]
+    platformAction?: unknown
+  } | null
+}
+
+/**
+ * A entrega obrigatória: não é experimento e está no critério de alguma parte. Sem como saber (o
+ * bloco sem id ou nenhuma parte com critério), conta como obrigatória: o tablet não promete
+ * concluir o que não sabe.
+ */
+function requiredDelivery(
+  block: TabletBlock,
+  content: { purpose?: unknown },
+  sections: readonly TabletSection[],
+): boolean {
+  if (content.purpose === 'experiment') return false
+  if (!block.id || !sections.some((section) => section.completion)) return true
+  return sections.some((section) => section.completion?.blockIds?.includes(block.id as string))
+}
 
 export function schoolTabletCompletion(
-  blocks: readonly { kind?: string; content?: unknown }[],
-  sections: readonly {
-    intent?: string
-    completion?: { materialItems?: readonly unknown[]; platformAction?: unknown } | null
-  }[],
+  blocks: readonly TabletBlock[],
+  sections: readonly TabletSection[],
 ): boolean {
   for (const block of blocks) {
     const content =
       typeof block.content === 'object' && block.content !== null
-        ? (block.content as { kind?: unknown; gallery?: unknown })
+        ? (block.content as { kind?: unknown; gallery?: unknown; purpose?: unknown })
         : null
     const kind = typeof content?.kind === 'string' ? content.kind : block.kind
-    if ((kind && SCHOOL_TABLET_CLOSED_BLOCKS.has(kind)) || content?.gallery) return false
+    if (kind && SCHOOL_TABLET_CLOSED_BLOCKS.has(kind)) return false
+    // A galeria (Estúdio ou Pinta com `gallery`) segue fechada ao crachá no C2b.
+    if (content?.gallery && requiredDelivery(block, content, sections)) return false
   }
   return !sections.some(
     (section) =>

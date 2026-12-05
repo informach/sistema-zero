@@ -218,7 +218,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           },
         },
       ])
-      // A aula do Pinta: o crachá desenha (rascunhos do C1) e lê o que é dele; o envio fica fora.
+      // A aula do Pinta: o crachá desenha (rascunhos do C1) e lê o que é dele; o envio do desenho
+      // tem prova própria (C2b, `school-lesson-c2b.test.ts`).
       await db.insert(lessons).values({
         id: pintaLessonId,
         moduleId,
@@ -725,7 +726,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(tried.attempt.result?.passed).toBe(true)
       const fourth = await execution.complete(request(), partsLessonId)
       expect(fourth.completedLessons).toBe(4)
-      // O Pinta: as leituras do próprio perfil abrem (nada enviado ainda); a aula não conclui.
+      // O Pinta: as leituras do próprio perfil abrem (nada enviado ainda); sem o envio, não conclui.
       expect(await execution.ownSubmission(request(), pintaLessonId, pintaId, 'pinta')).toEqual({
         project: null,
       })
@@ -815,7 +816,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await rows(f.profileId)).profiles.length).toBe(1)
       // Concluir no tablet vem da estrutura GUARDADA: a vista esconde o critério da parte trancada
       // e a intenção das partes, e a régua sobre a vista diria que sim.
-      expect([tablet(first), tablet(pinta)]).toEqual([true, false])
+      // C2b: a entrega do desenho do Pinta abriu ao crachá; a aula do Pinta conclui no tablet.
+      expect([tablet(first), tablet(pinta)]).toEqual([true, true])
       const action = await execution.open(request(), slug(), actionLessonId, 'kids'),
         material = await execution.open(request(), slug(), materialLessonId, 'kids')
       expect(action.sections?.find((s) => s.id === actionLaterSection)?.completion).toBeUndefined()

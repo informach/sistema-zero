@@ -80,14 +80,35 @@ describe('as réguas puras do E6', () => {
         [{ completion: { blockIds: ['v'] } }],
       ),
     ).toBe(true)
-    // O certificado, o "em breve", o desenho do Pinta e a entrega pela galeria não abrem ao crachá.
+    // O certificado, o "em breve" e a entrega pela galeria não abrem ao crachá.
     for (const closed of [
       block('certificate'),
       block('coming_soon'),
-      block('pinta'),
       block('studio', { gallery: { tool: 'studio' } }),
+      block('pinta', { gallery: { minItems: 1, maxItems: 2 } }),
     ])
       expect(schoolTabletCompletion({ blocks: [block('video'), closed] }, [])).toBe(false)
+    // C2b: o desenho do Pinta entregue na aula e o projeto Python do Estúdio concluem no tablet.
+    for (const open of [
+      block('pinta'),
+      block('pinta', { purpose: 'experiment' }),
+      block('studio', { initialProject: { programmingLanguage: 'python' } }),
+    ])
+      expect(schoolTabletCompletion({ blocks: [block('video'), open] }, [])).toBe(true)
+    // A galeria só fecha quando é entrega obrigatória: experimento ou fora do critério das partes
+    // não fecha; listada no critério de uma parte, fecha.
+    const gallery = (purpose?: string) =>
+      ({
+        id: 'g',
+        content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 1 }, purpose },
+      }) as never
+    expect(schoolTabletCompletion({ blocks: [gallery('experiment')] }, [])).toBe(true)
+    expect(
+      schoolTabletCompletion({ blocks: [gallery()] }, [{ completion: { blockIds: ['v'] } }]),
+    ).toBe(true)
+    expect(
+      schoolTabletCompletion({ blocks: [gallery()] }, [{ completion: { blockIds: ['g'] } }]),
+    ).toBe(false)
     // A ação na plataforma e o material para baixar também não.
     expect(
       schoolTabletCompletion({ blocks: [block('video')] }, [

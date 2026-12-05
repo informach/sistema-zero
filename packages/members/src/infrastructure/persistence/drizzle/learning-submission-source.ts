@@ -1,3 +1,4 @@
+import { creationStorageKey } from '@sistemazero/core/creations'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { isGallerySubmission, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
@@ -8,7 +9,7 @@ import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readCommittedPintaItem } from './pinta-causal-store'
-import { creations } from './schema'
+import { creations, learningCreations } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** A fonte atual é conferida sob as mesmas travas da entrega; o arquivo copiado não é uma autorização. */
@@ -21,6 +22,49 @@ export async function assertLearningSubmissionSource(
     owner = learningSubjectCoordinates(identity),
     audience = learningAudience(identity.kind)
   if (!isGallerySubmission(project) && !isPintaLessonDelivery(project)) return
+  // C2b: o perfil de origem institucional (o crachá da escola) não tem a fonte antiga (V1): o
+  // desenho da aula é o objeto canônico confirmado no C1. A galeria segue fechada para ele.
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null) {
+    if (!isPintaLessonDelivery(project)) throw new LearningConflictError()
+    const physical = creationStorageKey(
+      owner.userId,
+      'lesson-pinta',
+      command.blockId,
+      project.source.revision,
+      'kids',
+    )
+    const [row] = await tx
+      .select({
+        revision: learningCreations.revision,
+        formatVersion: learningCreations.formatVersion,
+        storageRef: learningCreations.storageRef,
+        contentFingerprint: learningCreations.contentFingerprint,
+        deletedAt: learningCreations.deletedAt,
+        accountId: learningCreations.accountId,
+      })
+      .from(learningCreations)
+      .where(
+        and(
+          eq(learningCreations.subjectKind, 'learner_profile'),
+          eq(learningCreations.userId, owner.userId),
+          eq(learningCreations.tool, 'lesson-pinta'),
+          eq(learningCreations.itemId, command.blockId),
+        ),
+      )
+      .for('share')
+    if (
+      !row ||
+      row.accountId !== null ||
+      row.deletedAt ||
+      row.formatVersion !== 8 ||
+      row.revision !== project.source.revision ||
+      !row.storageRef?.startsWith('subject-lesson-creations/v1/learner_profile/') ||
+      !row.storageRef.endsWith(`/${physical}`) ||
+      row.contentFingerprint !== command.contentFingerprint
+    )
+      throw new LearningConflictError()
+    return
+  }
   const ids = isGallerySubmission(project)
       ? project.items.map((item) => item.itemId).sort()
       : [command.blockId],

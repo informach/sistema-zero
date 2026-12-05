@@ -112,6 +112,10 @@ import {
   type SchoolLessonCreationsRoutesDeps,
   schoolLessonCreationsRoutes,
 } from './routes/school-lesson-creations.routes'
+import {
+  type SchoolLessonDeliveriesRoutesDeps,
+  schoolLessonDeliveriesRoutes,
+} from './routes/school-lesson-deliveries.routes'
 import { type SchoolStudentRoutesDeps, schoolStudentRoutes } from './routes/school-student.routes'
 import {
   type SchoolTeachingRoutesDeps,
@@ -208,6 +212,8 @@ export interface HttpDeps {
   schoolStudent?: SchoolStudentRoutesDeps
   /** C1: os rascunhos da aula da sessão do crachá (transporte privado do member-shell). */
   schoolLessonCreations?: SchoolLessonCreationsRoutesDeps
+  /** C2b: a entrega do desenho do Pinta da sessão do crachá (transporte privado do member-shell). */
+  schoolLessonDeliveries?: SchoolLessonDeliveriesRoutesDeps
   /** E6: as referências da BNCC de cada aula (editor de curso do Admin). */
   lessonCurriculumRefs?: LessonCurriculumRefsRoutesDeps
   /** A2: a equipe da escola lê as referências da BNCC das aulas atribuídas (G12). */
@@ -521,6 +527,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     schoolLessonCreationsRoutes(
       deps.schoolLessonCreations ?? { internalToken: deps.admin.internalToken },
+    ),
+  )
+  app.use(
+    schoolLessonDeliveriesRoutes(
+      deps.schoolLessonDeliveries ?? { internalToken: deps.admin.internalToken },
     ),
   )
   app.use(
