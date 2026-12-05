@@ -29,6 +29,28 @@ export class SchoolLessonGatedError extends DomainError {
   }
 }
 
+/**
+ * Lote K: 404 `SCHOOL_ACTIVITY_NOT_FOUND`: o aluno do tablet não recebeu esta atividade da biblioteca
+ * nesta escola (ou ela não está aberta). Não diz qual.
+ */
+export class SchoolActivityNotFoundError extends DomainError {
+  readonly code = 'SCHOOL_ACTIVITY_NOT_FOUND'
+  constructor(message = 'Não encontramos esta atividade para você no tablet da escola.') {
+    super(message)
+  }
+}
+
+/**
+ * Lote K: 409 `SCHOOL_ACTIVITY_UNAVAILABLE`: a atividade da biblioteca não tem a versão para o aluno
+ * fazer, ou o perfil já tem esta atividade aberta por outro caminho (em casa, pela família).
+ */
+export class SchoolActivityUnavailableError extends DomainError {
+  readonly code = 'SCHOOL_ACTIVITY_UNAVAILABLE'
+  constructor(message = 'Esta atividade não abre no tablet da escola agora.') {
+    super(message)
+  }
+}
+
 /** 503 `SCHOOL_ACCESS_UNAVAILABLE`: não deu para conferir a escola agora (nunca libera). */
 export class SchoolAccessUnavailableError extends DomainError {
   readonly code = 'SCHOOL_ACCESS_UNAVAILABLE'

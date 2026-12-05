@@ -19,6 +19,8 @@ import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 const LESSON = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
 const SCHOOL = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
 const lesson = `/members/school-student/lessons/${LESSON}`
+const ACTIVITY = '6fc2a696-3b2f-4c74-9c8c-5b4d0ea7a232'
+const attempt = `/members/school-student/activities/${ACTIVITY}/attempt`
 const school: KidsSessionClaim = {
   kind: 'school',
   sessionId: randomUUID(),
@@ -75,6 +77,35 @@ describe('a sessão do crachá na aula da Jornada (E6)', () => {
   })
 })
 
+describe('a sessão do crachá na atividade da biblioteca (lote K)', () => {
+  test('alcança só começar a tentativa da atividade da escola, com POST', () => {
+    const subject = randomUUID()
+    for (const [method, path, ok] of [
+      ['POST', attempt, true],
+      ['GET', attempt, false],
+      ['PUT', attempt, false],
+      ['POST', `/members/school-student/activities/${ACTIVITY}`, false],
+      ['POST', `/members/school-student/activities/${ACTIVITY}/attempt/x`, false],
+      ['POST', '/members/school-student/activities/nao-e-uuid/attempt', false],
+      ['POST', `/members/school-student/activities/${ACTIVITY}/../../lessons/${LESSON}`, false],
+      ['POST', '/members/activity-attempts', false],
+      ['POST', `/members/activity-attempts/${ACTIVITY}/project`, false],
+      ['POST', '/institutions/internal/school-student/recipient', false],
+    ] as const)
+      expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
+        method,
+        path,
+        ok,
+      })
+  })
+
+  test('a criança da família e o responsável não começam a tentativa da escola', () => {
+    const subject = randomUUID()
+    for (const claim of [student, parent])
+      expect(kidsMayAccess(claim, attempt, 'POST', subject)).toBe(false)
+  })
+})
+
 describe('as rotas do E6 na borda', () => {
   const institutions = institutionsGatewayFromEnv(
     {
@@ -111,6 +142,8 @@ describe('as rotas do E6 na borda', () => {
       'members-school-student-lesson',
       'members-school-student-lesson-position',
       'members-school-student-lesson-complete',
+      // Lote K: a tentativa da escola na atividade da biblioteca.
+      'members-school-student-activity-attempt',
     ])
       expect(byId.get(id)).toMatchObject({
         service: 'members',
@@ -118,6 +151,19 @@ describe('as rotas do E6 na borda', () => {
         authorize: { statuses: ['active'] },
         rateLimit: { by: 'principal' },
       })
+  })
+
+  test('lote K: quem recebeu a atividade da biblioteca é pergunta só do HMAC do members', () => {
+    expect(byId.get('institutions-internal-school-student-recipient')).toMatchObject({
+      service: 'institutions',
+      methods: ['POST'],
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['members'] },
+      maxBodyBytes: 4096,
+    })
+    // O consumidor `institutions` não alcança a rota (ela é do Members perguntar).
+    expect(institutions.consumer?.allowedRouteIds).not.toContain(
+      'institutions-internal-school-student-recipient',
+    )
   })
 
   test('a BNCC no Admin: gravar só a administração, com trilha; ler pelo curinga da equipe', () => {
@@ -149,6 +195,12 @@ describe('as rotas do E6 na borda', () => {
       ['GET', lesson, 'members-school-student-lesson'],
       ['PUT', `${lesson}/position`, 'members-school-student-lesson-position'],
       ['POST', `${lesson}/complete`, 'members-school-student-lesson-complete'],
+      ['POST', attempt, 'members-school-student-activity-attempt'],
+      [
+        'POST',
+        '/institutions/internal/school-student/recipient',
+        'institutions-internal-school-student-recipient',
+      ],
       [
         'PUT',
         `/members/admin/lessons/${LESSON}/curriculum-refs`,

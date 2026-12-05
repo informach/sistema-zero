@@ -274,6 +274,30 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
+  /**
+   * Lote K (Sistema Zero Escola): a tentativa da escola no tablet, sem conta nem família (o CHECK
+   * `activity_attempts_owner_check` só deixa na origem `institution_assignment`). Numa transação: a
+   * aberta do perfil nesta atividade volta como está (`created: false`); senão grava. Duas ao mesmo
+   * tempo caem no único `activity_attempts_open_solo_uq` e a segunda relê a que venceu.
+   */
+  async startSchoolAttempt(
+    attempt: NewAttempt & {
+      origin: Extract<ActivityOrigin, { kind: 'institution_assignment' }>
+      familyId: null
+      creatorAccountId: null
+    },
+  ): Promise<Readonly<{ attempt: AttemptRecord; created: boolean }>> {
+    return this.db.transaction(async (tx) => {
+      const open = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (open) return { attempt: open, created: false }
+      const inserted = await this.insertAttempt(tx, attempt)
+      if (inserted) return { attempt: inserted, created: true }
+      const raced = await this.findOpenSolo(attempt.profileId, attempt.activityId, tx)
+      if (raced) return { attempt: raced, created: false }
+      throw attemptErrors.version()
+    })
+  }
+
   async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
     const [row] = await tx
       .insert(activityAttempts)

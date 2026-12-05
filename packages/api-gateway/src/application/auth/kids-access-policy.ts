@@ -136,15 +136,20 @@ const ACTIVITY_ROUTE =
   /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
 const SCHOOL_LESSON_ROUTE =
   /^\/members\/school-student\/lessons\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:\/(position|complete))?$/
+/** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */
+const SCHOOL_ATTEMPT_ROUTE =
+  /^\/members\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/attempt$/
 
 /**
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
  * recados e mandar um recado. E6: a aula da Jornada no Members pela vaga da escola (ler, guardar a
- * posição do vídeo e concluir). Nada mais do Members (área dos pais, compras, criações, a aula pelo
- * caminho da família) nem do Hub, do Helpdesk ou do Arquipélago.
+ * posição do vídeo e concluir). Lote K: a tentativa da escola na atividade da biblioteca. Nada mais
+ * do Members (área dos pais, compras, criações, a aula pelo caminho da família) nem do Hub, do
+ * Helpdesk ou do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
+  if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'
   const lesson = SCHOOL_LESSON_ROUTE.exec(pathname)
   if (lesson) {
     const action = lesson[1]

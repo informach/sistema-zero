@@ -200,6 +200,7 @@ function messageRecord(input: {
     id: row.id,
     threadId: row.threadId,
     authorKind: row.authorKind,
+    kind: row.kind,
     authorUserId: row.authorUserId,
     body: row.body,
     createdAt: row.createdAt.toISOString(),
@@ -690,6 +691,7 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
         institutionId: this.institutionId,
         threadId: input.threadId,
         authorKind: input.authorKind,
+        kind: input.kind ?? 'recado',
         authorUserId: input.authorUserId,
         body: input.body,
         createdAt: input.at,
@@ -704,6 +706,54 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       : []
     if (!saved) throw new Error('Recado não gravado')
     return messageRecord(saved)
+  }
+
+  async openHelpCall(threadId: string): Promise<ActivityMessageRecord | null> {
+    const [row] = await this.tx
+      .select(messageColumns)
+      .from(assignmentMessages)
+      .where(
+        and(
+          eq(assignmentMessages.threadId, threadId),
+          eq(assignmentMessages.authorKind, 'aluno'),
+          eq(assignmentMessages.kind, 'ajuda'),
+          isNull(assignmentMessages.readByTeacherAt),
+        ),
+      )
+      .orderBy(desc(assignmentMessages.createdAt), desc(assignmentMessages.id))
+      .limit(1)
+    return row ? messageRecord(row) : null
+  }
+
+  async addHelpCall(
+    input: Omit<NewActivityMessage, 'authorKind' | 'kind'>,
+  ): Promise<{ message: ActivityMessageRecord; created: boolean }> {
+    const [row] = await this.tx
+      .insert(assignmentMessages)
+      .values({
+        institutionId: this.institutionId,
+        threadId: input.threadId,
+        authorKind: 'aluno',
+        kind: 'ajuda',
+        authorUserId: input.authorUserId,
+        body: input.body,
+        createdAt: input.at,
+      })
+      // O único parcial do chamado aberto: o segundo toque cai aqui e lê o que venceu.
+      .onConflictDoNothing()
+      .returning({ id: assignmentMessages.id })
+    if (row) {
+      const [saved] = await this.tx
+        .select(messageColumns)
+        .from(assignmentMessages)
+        .where(eq(assignmentMessages.id, row.id))
+        .limit(1)
+      if (!saved) throw new Error('Chamado não gravado')
+      return { message: messageRecord(saved), created: true }
+    }
+    const open = await this.openHelpCall(input.threadId)
+    if (!open) throw new Error('Chamado não gravado')
+    return { message: open, created: false }
   }
 
   async markRead(threadId: string, reader: MessageReader, at: Date): Promise<number> {
@@ -757,11 +807,16 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
   async unreadActivities(
     classIds: readonly string[],
     limit: number,
-  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]> {
+  ): Promise<{ activity: SchoolActivityRecord; unread: number; helpCalls: number }[]> {
     if (!classIds.length) return []
     // As contas primeiro (o teto vale nas atividades com recado sem ler), depois a vista de cada uma.
+    // Lote K: o chamado do tablet (`ajuda`) é um recado do aluno sem ler; conta nos dois números.
     const counts = await this.tx
-      .select({ id: assignments.id, n: sql<number>`count(*)::int` })
+      .select({
+        id: assignments.id,
+        n: sql<number>`count(*)::int`,
+        help: sql<number>`(count(*) filter (where ${assignmentMessages.kind} = 'ajuda'))::int`,
+      })
       .from(assignmentMessages)
       .innerJoin(assignmentThreads, eq(assignmentThreads.id, assignmentMessages.threadId))
       .innerJoin(assignments, eq(assignments.id, assignmentThreads.assignmentId))
@@ -782,12 +837,14 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       .limit(limit)
     if (!counts.length) return []
     const unread = new Map(counts.map((row) => [row.id, Number(row.n)]))
+    const help = new Map(counts.map((row) => [row.id, Number(row.help)]))
     const rows = await activitySelect(this.tx)
       .where(and(CLASS_ACTIVITY, inArray(assignments.id, [...unread.keys()])))
       .orderBy(desc(assignments.createdAt), desc(assignments.id))
     return rows.map((row) => ({
       activity: activityRecord(row),
       unread: unread.get(row.row.id) ?? 0,
+      helpCalls: help.get(row.row.id) ?? 0,
     }))
   }
 

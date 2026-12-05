@@ -169,6 +169,13 @@
       "when": 1796432207890,
       "tag": "0023_e4_atividades_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796485322405,
+      "tag": "0024_k_recado_ajuda",
+      "breakpoints": true
     }
   ]
 }

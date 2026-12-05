@@ -4849,4 +4849,99 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ]),
     ).toBe(0)
   })
+
+  // ── Lote K: o "Chamar a professora" do tablet ───────────────────────────────────────────────
+
+  test('K: o chamado é só do aluno, o tipo nunca muda e a conversa de B não acha o chamado de A', async () => {
+    // O CHECK: a professora nunca chama; um tipo que não existe é recusado.
+    for (const statement of [
+      sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body, kind)
+          values (${A}, ${semente.A.conversa}, 'professor', ${PROF_SEMENTE_A}, 'Venha', 'ajuda')`,
+      sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body, kind)
+          values (${A}, ${semente.A.conversa}, 'aluno', ${PERFIL_SEMENTE_A}, 'Oi', 'aviso')`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, A, (tx) => tx.execute(statement))),
+      ).toBe('23514')
+    // O aluno chama pela porta do espaço de A, na conversa da atividade dele.
+    const repoA = new DrizzleSchoolActivitiesTenantRepository(connection.db, A)
+    const chamado = await repoA.run(null, (tx) =>
+      tx.addMessage({
+        threadId: semente.A.conversa ?? '',
+        authorKind: 'aluno',
+        kind: 'ajuda',
+        authorUserId: PERFIL_SEMENTE_A,
+        body: 'Preciso de ajuda nesta atividade.',
+        at: new Date(),
+      }),
+    )
+    expect(chamado.ok && chamado.value.kind).toBe('ajuda')
+    const aberto = await repoA.run(null, (tx) => tx.openHelpCall(semente.A.conversa ?? ''))
+    expect(aberto.ok && aberto.value?.id).toBe(chamado.ok ? chamado.value.id : 'x')
+    // O espaço de B não acha o chamado de A nem pela conversa de A.
+    const repoB = new DrizzleSchoolActivitiesTenantRepository(connection.db, B)
+    const deB = await repoB.run(null, (tx) => tx.openHelpCall(semente.A.conversa ?? ''))
+    expect(deB.ok && deB.value).toBeNull()
+    // A conta do P1 (só a turma de quem dá aula): o chamado conta como recado e como chamado.
+    const atencao = await repoA.run(null, (tx) => tx.unreadActivities([semente.A.turma ?? ''], 20))
+    expect(
+      atencao.ok && atencao.value.map((item) => [item.activity.id, item.unread, item.helpCalls]),
+    ).toEqual([[semente.A.atividade, 1, 1]])
+    // O tipo nunca muda (a 0023 só deixa as duas colunas de leitura), nem no próprio espaço.
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, A, (tx) =>
+          tx.execute(
+            sql`update institutions.assignment_messages set kind = 'recado' where institution_id = ${A}`,
+          ),
+        ),
+      ),
+    ).toBe('42501')
+    // Um chamado aberto por conversa (o único parcial): o segundo, mesmo pela porta crua, é recusado,
+    // e dois toques ao mesmo tempo devolvem o mesmo chamado.
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, A, (tx) =>
+          tx.execute(sql`insert into institutions.assignment_messages
+            (institution_id, thread_id, author_kind, author_user_id, body, kind)
+            values (${A}, ${semente.A.conversa}, 'aluno', ${PERFIL_SEMENTE_A}, 'De novo', 'ajuda')`),
+        ),
+      ),
+    ).toBe('23505')
+    const toques = await Promise.all(
+      [1, 2].map(() =>
+        repoA.run(null, (tx) =>
+          tx.addHelpCall({
+            threadId: semente.A.conversa ?? '',
+            authorUserId: PERFIL_SEMENTE_A,
+            body: 'Preciso de ajuda nesta atividade.',
+            at: new Date(),
+          }),
+        ),
+      ),
+    )
+    expect(toques.map((t) => t.ok && [t.value.message.id, t.value.created])).toEqual([
+      [chamado.ok ? chamado.value.id : 'x', false],
+      [chamado.ok ? chamado.value.id : 'x', false],
+    ])
+    // Lido pela professora, o chamado sai da fila e o próximo é outro recado.
+    await repoA.run(null, (tx) => tx.markRead(semente.A.conversa ?? '', 'professor', new Date()))
+    const depois = await repoA.run(null, (tx) => tx.openHelpCall(semente.A.conversa ?? ''))
+    expect(depois.ok && depois.value).toBeNull()
+    const corrida = await Promise.all(
+      [1, 2].map(() =>
+        repoA.run(null, (tx) =>
+          tx.addHelpCall({
+            threadId: semente.A.conversa ?? '',
+            authorUserId: PERFIL_SEMENTE_A,
+            body: 'Preciso de ajuda nesta atividade.',
+            at: new Date(),
+          }),
+        ),
+      ),
+    )
+    const criados = corrida.map((t) => t.ok && t.value.created)
+    expect(criados.sort()).toEqual([false, true])
+    expect(new Set(corrida.map((t) => t.ok && t.value.message.id)).size).toBe(1)
+  })
 })

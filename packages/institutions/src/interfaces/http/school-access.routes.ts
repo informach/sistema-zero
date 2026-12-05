@@ -2,7 +2,7 @@ import { Elysia, t } from 'elysia'
 import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import { SchoolNotFoundError } from '../../domain/school'
-import { assertInternalCaller, schoolActor, schoolStudent } from './auth'
+import { assertInternalCaller, requireInternalConsumer, schoolActor, schoolStudent } from './auth'
 
 const uuid = t.String({ format: 'uuid' })
 const id = t.String({ maxLength: 64 })
@@ -20,7 +20,13 @@ const pageQuery = t.Object({
   cursor: t.Optional(t.String({ maxLength: 200 })),
   limit: t.Optional(t.String({ maxLength: 10 })),
 })
-const messageBody = t.Object({ body: t.String({ maxLength: 6000 }) })
+// Lote K: `kind: 'ajuda'` é o "Chamar a professora" (o texto é opcional; a parte da aula vai junto).
+const messageBody = t.Object({
+  body: t.Optional(t.String({ maxLength: 6000 })),
+  kind: t.Optional(t.String({ maxLength: 20 })),
+  part: t.Optional(t.String({ maxLength: 400 })),
+})
+const recipientBody = t.Object({ institutionId: uuid, profileId: uuid, activityId: uuid })
 const emptyBody = t.Optional(t.Object({}))
 
 /**
@@ -104,6 +110,8 @@ export function schoolAccessRoutes(deps: {
  * - `POST /activities/:activityId/open` (K3): a instrução de agora; a versão vista fica guardada.
  * - `GET /activities/:activityId/thread?cursor=&limit=` (K4): os recados; abrir marca os da professora.
  * - `POST /activities/:activityId/messages` `{body}` (201, K4): o recado do aluno (atividade aberta).
+ *   Lote K: `{kind: 'ajuda', body?, part?}` é o "Chamar a professora" (K3), na conversa da própria
+ *   atividade; chamar de novo antes de a professora ler devolve o mesmo chamado (200).
  */
 export function schoolStudentRoutes(deps: {
   access: InstitutionSchoolAccessService
@@ -172,6 +180,18 @@ export function schoolStudentRoutes(deps: {
       '/activities/:activityId/messages',
       async ({ headers, params, body, set }) => {
         const student = schoolStudent(headers)
+        if (body.kind === 'ajuda') {
+          const help = await withProfile(student, () =>
+            deps.activities.studentHelp(
+              student.institutionId,
+              student.profileId,
+              params.activityId,
+              body,
+            ),
+          )
+          set.status = help.created ? 201 : 200
+          return help.message
+        }
         const message = await withProfile(student, () =>
           deps.activities.studentSend(
             student.institutionId,
@@ -184,5 +204,39 @@ export function schoolStudentRoutes(deps: {
         return message
       },
       { params: activityParams, body: messageBody },
+    )
+}
+
+/**
+ * Lote K: a rota interna do Members (`POST /institutions/internal/school-student/recipient`, só o
+ * consumidor HMAC `members`, com o token interno). Antes de gravar a tentativa da escola na atividade
+ * da biblioteca (sem conta nem família), o Members confirma quem recebeu: a matrícula ativa do perfil
+ * da sessão do crachá nesta escola, o `recipientId` e a revisão presa. O perfil que ainda não está na
+ * matrícula é corrigido pelo Auth uma vez, como nas rotas do aluno.
+ */
+export function schoolStudentInternalRoutes(deps: {
+  access: InstitutionSchoolAccessService
+  activities: InstitutionSchoolActivitiesService
+  internalToken?: string
+}) {
+  return new Elysia({ prefix: '/institutions/internal/school-student' })
+    .onTransform(({ headers, set }) => {
+      requireInternalConsumer(headers, 'members', deps.internalToken)
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .post(
+      '/recipient',
+      async ({ body }) => {
+        const institutionId = body.institutionId.toLowerCase()
+        const profileId = body.profileId.toLowerCase()
+        try {
+          return await deps.activities.studentRecipient(body)
+        } catch (error) {
+          if (!(error instanceof SchoolNotFoundError)) throw error
+          if (!(await deps.access.syncStudentProfile(institutionId, profileId))) throw error
+          return deps.activities.studentRecipient(body)
+        }
+      },
+      { body: recipientBody },
     )
 }

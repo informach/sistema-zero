@@ -982,6 +982,19 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // Lote K: o Members confirma quem recebeu a atividade da biblioteca antes de gravar a tentativa
+      // da escola no tablet (a matrícula ativa, o `recipientId` e a revisão presa). Só o HMAC do
+      // members, com o token interno do serviço.
+      {
+        id: 'institutions-internal-school-student-recipient',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/school-student/recipient',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
       // ── O aluno da escola, o bilhete, o tablet e o crachá (E5) ────────────────────────────────
       // Bilhetes e crachás da turma: até 40 alunos (uuids); o serviço confere o vínculo, pede ao Auth
       // os perfis que faltam e a emissão. Os códigos voltam só nesta resposta.

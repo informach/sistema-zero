@@ -140,6 +140,7 @@ import {
   SchoolSeatAccess,
   SchoolStudentLessonService,
 } from './application/school-access/school-student.service'
+import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
 import { SchoolTeachingService } from './application/school-teaching/school-teaching.service'
@@ -196,6 +197,7 @@ import { createParentReportGamesGateway } from './infrastructure/gateways/parent
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
+import { createSchoolRecipientHttpGateway } from './infrastructure/gateways/school-recipient-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
@@ -203,6 +205,8 @@ import { createLiveMediaInfrastructure } from './infrastructure/live/create-live
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
+import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
@@ -2067,6 +2071,22 @@ export async function createApplication(env: Env): Promise<Application> {
         facts: new DrizzleSchoolStudentLessonFacts(db),
         clock,
       }),
+      // Lote K: a tentativa da escola na atividade da biblioteca (o serviço das escolas confirma
+      // quem recebeu pela borda). Sem a borda configurada, a rota responde 424.
+      activities:
+        env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+          ? new SchoolStudentActivityService({
+              recipients: createSchoolRecipientHttpGateway({
+                gatewayUrl: env.GATEWAY_URL,
+                hmacSecret: env.MEMBERS_HMAC_SECRET,
+              }),
+              library: new DrizzleActivityLibraryRepository(db, clock),
+              seats: schoolSeats,
+              attempts: new DrizzleActivityAttemptRepository(db),
+              clock,
+              logger,
+            })
+          : undefined,
     },
     // E6: as referências da BNCC de cada aula (editor de curso do Admin).
     lessonCurriculumRefs: {

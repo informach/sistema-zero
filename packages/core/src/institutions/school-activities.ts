@@ -573,6 +573,8 @@ export interface SchoolTeacherAttentionItemView {
   activity: SchoolActivityView
   /** Os recados dos alunos que a equipe ainda não leu. */
   unreadMessages: number
+  /** Lote K: quantos desses recados são o "Chamar a professora" do tablet (já contam acima). */
+  helpCalls: number
   /**
    * Os trabalhos prontos para olhar (a tentativa da biblioteca em revisão). Na aula da Jornada, 0;
    * `null` quando a leitura das tentativas no Members falhou.
@@ -626,9 +628,36 @@ export interface SchoolActivityResultsView {
 export const SCHOOL_MESSAGE_AUTHOR_KINDS = ['professor', 'aluno'] as const
 export type SchoolMessageAuthorKind = (typeof SCHOOL_MESSAGE_AUTHOR_KINDS)[number]
 
+/**
+ * Lote K (05/12/2026): o tipo do recado. `recado` é a conversa de sempre; `ajuda` é o "Chamar a
+ * professora" do tablet (K3), um recado do aluno marcado na mesma conversa da atividade, que o P8
+ * mostra como "Chamou a professora". Só o aluno chama (CHECK no banco); a professora nunca.
+ */
+export const SCHOOL_MESSAGE_KINDS = ['recado', 'ajuda'] as const
+export type SchoolMessageKind = (typeof SCHOOL_MESSAGE_KINDS)[number]
+
+export function isSchoolMessageKind(value: unknown): value is SchoolMessageKind {
+  return includes(SCHOOL_MESSAGE_KINDS, value)
+}
+
+/** O texto do chamado quando o aluno não escreve nada (o botão "Chamar a professora" do K3). */
+export const SCHOOL_HELP_CALL_TEXT = 'Preciso de ajuda nesta atividade.'
+/** O nome da parte da aula que acompanha o chamado (corta no teto). */
+export const SCHOOL_HELP_CALL_PART_MAX = 160
+
+/** O texto do chamado: a frase de sempre e, quando o tablet sabe, a parte em que o aluno está. */
+export function schoolHelpCallText(part?: string | null): string {
+  const clean = typeof part === 'string' ? part.replace(/\s+/g, ' ').trim() : ''
+  if (!clean) return SCHOOL_HELP_CALL_TEXT
+  const cut = [...clean].slice(0, SCHOOL_HELP_CALL_PART_MAX).join('')
+  return `${SCHOOL_HELP_CALL_TEXT} Estou na parte: ${cut}`
+}
+
 export interface SchoolMessageView {
   id: string
   author: SchoolMessageAuthorKind
+  /** `ajuda`: o aluno chamou a professora pelo tablet (K3). */
+  kind: SchoolMessageKind
   authorName: string | null
   body: string
   createdAt: string
@@ -700,4 +729,66 @@ export interface SchoolFamilyThreadView {
   activityId: string
   activityTitle: string
   messages: SchoolMessageView[]
+}
+
+// ── Lote K: a atividade da biblioteca no tablet (a tentativa sem conta) ─────────────────────
+
+/**
+ * `POST /institutions/internal/school-student/recipient` (só o consumidor HMAC `members`): o Members
+ * pergunta, antes de gravar a tentativa da escola, se o perfil da sessão do crachá recebeu esta
+ * atividade da biblioteca na escola da sessão.
+ */
+export interface SchoolStudentRecipientRequest {
+  institutionId: string
+  profileId: string
+  activityId: string
+}
+
+/**
+ * O que o serviço das escolas confirma: a matrícula ATIVA do perfil na escola, quem recebeu
+ * (`recipientId`, o `id` de `assignment_students`), a atividade da biblioteca e a revisão PRESA de
+ * quando o aluno recebeu. Só a atividade aberta e só da biblioteca.
+ */
+export interface SchoolStudentRecipientView {
+  institutionId: string
+  activityId: string
+  enrollmentId: string
+  recipientId: string
+  libraryActivityId: string
+  revisionId: string
+}
+
+/** Lê a resposta do serviço das escolas (o fio). Fora da forma, `null`. */
+export function parseSchoolStudentRecipient(raw: unknown): SchoolStudentRecipientView | null {
+  if (!isRecord(raw)) return null
+  const keys = [
+    'institutionId',
+    'activityId',
+    'enrollmentId',
+    'recipientId',
+    'libraryActivityId',
+    'revisionId',
+  ] as const
+  if (!keys.every((key) => isUuid(raw[key]))) return null
+  return {
+    institutionId: (raw.institutionId as string).toLowerCase(),
+    activityId: (raw.activityId as string).toLowerCase(),
+    enrollmentId: (raw.enrollmentId as string).toLowerCase(),
+    recipientId: (raw.recipientId as string).toLowerCase(),
+    libraryActivityId: (raw.libraryActivityId as string).toLowerCase(),
+    revisionId: (raw.revisionId as string).toLowerCase(),
+  }
+}
+
+/**
+ * `POST /members/school-student/activities/:activityId/attempt` (a sessão do crachá): a tentativa
+ * da escola na atividade da biblioteca, sem conta nem família. Repetir devolve a aberta.
+ */
+export interface SchoolStudentAttemptView {
+  attemptId: string
+  state: SchoolAttemptState
+  startedAt: string
+  /** `false` quando a tentativa aberta já existia (repetir não cria outra). */
+  created: boolean
+  activityTitle: string
 }

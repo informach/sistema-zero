@@ -2,18 +2,24 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  isSchoolMessageKind,
   normalizeSchoolText,
   parseSchoolAttemptsRequest,
   parseSchoolAttemptsResponse,
   parseSchoolContentRef,
   parseSchoolContentResolution,
+  parseSchoolStudentRecipient,
   SCHOOL_ACTIVITY_PROGRESS,
   SCHOOL_ACTIVITY_PROGRESS_LABELS,
   SCHOOL_ACTIVITY_PROGRESS_UNKNOWN,
+  SCHOOL_HELP_CALL_PART_MAX,
+  SCHOOL_HELP_CALL_TEXT,
+  SCHOOL_MESSAGE_KINDS,
   SCHOOL_MODULE_LIBRARY_SLUGS,
   schoolActivityProgressLabel,
   schoolAttemptProgress,
   schoolClassZappyRule,
+  schoolHelpCallText,
   schoolLessonProgress,
   schoolModuleForLibrary,
   schoolSessionOpen,
@@ -199,6 +205,40 @@ describe('a atividade da escola no core (E4)', () => {
       'utf8',
     )
     const imports = [...source.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1])
-    expect(imports).toEqual(['./assignments', './index', './school'])
+    expect(imports).toEqual(['./assignments', './index', './school', './school-students'])
+  })
+})
+
+/** Lote K (05/12/2026): o "Chamar a professora" e a tentativa da biblioteca no tablet. */
+describe('o tablet da escola no core (K)', () => {
+  test('o chamado é um recado marcado; o texto leva a parte em que o aluno está', () => {
+    expect(SCHOOL_MESSAGE_KINDS).toEqual(['recado', 'ajuda'])
+    expect(isSchoolMessageKind('ajuda')).toBe(true)
+    expect(isSchoolMessageKind('aviso')).toBe(false)
+    expect(schoolHelpCallText()).toBe(SCHOOL_HELP_CALL_TEXT)
+    expect(schoolHelpCallText('   ')).toBe(SCHOOL_HELP_CALL_TEXT)
+    expect(schoolHelpCallText('  Testar   com e sem a chave ')).toBe(
+      `${SCHOOL_HELP_CALL_TEXT} Estou na parte: Testar com e sem a chave`,
+    )
+    const longa = schoolHelpCallText('a'.repeat(SCHOOL_HELP_CALL_PART_MAX + 40))
+    expect(longa.endsWith('a'.repeat(SCHOOL_HELP_CALL_PART_MAX))).toBe(true)
+    expect(longa.length).toBe(
+      `${SCHOOL_HELP_CALL_TEXT} Estou na parte: `.length + SCHOOL_HELP_CALL_PART_MAX,
+    )
+  })
+
+  test('o fio de quem recebeu a atividade da biblioteca: só uuids, em minúsculas', () => {
+    const ok = {
+      institutionId: id(1).toUpperCase(),
+      activityId: id(2),
+      enrollmentId: id(3),
+      recipientId: id(4),
+      libraryActivityId: id(5),
+      revisionId: id(6),
+    }
+    expect(parseSchoolStudentRecipient(ok)).toEqual({ ...ok, institutionId: id(1) })
+    expect(parseSchoolStudentRecipient({ ...ok, revisionId: 'r1' })).toBeNull()
+    expect(parseSchoolStudentRecipient({ ...ok, recipientId: undefined })).toBeNull()
+    expect(parseSchoolStudentRecipient(null)).toBeNull()
   })
 })

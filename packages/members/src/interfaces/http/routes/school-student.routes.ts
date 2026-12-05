@@ -1,5 +1,6 @@
 import { Elysia, t } from 'elysia'
 import type { SchoolStudentLessonService } from '../../../application/school-access/school-student.service'
+import type { SchoolStudentActivityService } from '../../../application/school-access/school-student-activity.service'
 import { assertInternalCaller } from '../auth'
 import { resolveSchoolStudent } from '../school-student'
 
@@ -10,11 +11,14 @@ const UNAVAILABLE = {
   },
 }
 const LessonParams = t.Object({ lessonId: t.String({ format: 'uuid' }) })
+const ActivityParams = t.Object({ activityId: t.String({ format: 'uuid' }) })
 
 export interface SchoolStudentRoutesDeps {
   internalToken?: string
   /** Sem o serviço montado, as rotas respondem 424. */
   lessons?: Pick<SchoolStudentLessonService, 'read' | 'savePosition' | 'complete'>
+  /** Lote K: a tentativa da escola na atividade da biblioteca. Sem o serviço, 424. */
+  activities?: Pick<SchoolStudentActivityService, 'start'>
 }
 
 /**
@@ -26,6 +30,9 @@ export interface SchoolStudentRoutesDeps {
  * - `PUT /members/school-student/lessons/:lessonId/position` `{seconds}`: a posição do vídeo.
  * - `POST /members/school-student/lessons/:lessonId/complete`: a conclusão (409
  *   `SCHOOL_LESSON_GATED` quando a aula pede o que só a conta guarda).
+ * - Lote K: `POST /members/school-student/activities/:activityId/attempt` (o `activityId` é a
+ *   atividade da escola): a tentativa da escola na atividade da biblioteca, sem conta nem família,
+ *   depois de o serviço das escolas confirmar quem recebeu. Repetir devolve a aberta (200).
  */
 export function schoolStudentRoutes(deps: SchoolStudentRoutesDeps) {
   return new Elysia({ prefix: '/members/school-student' })
@@ -74,5 +81,19 @@ export function schoolStudentRoutes(deps: SchoolStudentRoutesDeps) {
         return deps.lessons.complete(student, params.lessonId.toLowerCase())
       },
       { params: LessonParams },
+    )
+    .post(
+      '/activities/:activityId/attempt',
+      async ({ headers, params, set }) => {
+        const student = resolveSchoolStudent(headers)
+        if (!deps.activities) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        const attempt = await deps.activities.start(student, params.activityId.toLowerCase())
+        set.status = attempt.created ? 201 : 200
+        return { attempt }
+      },
+      { params: ActivityParams },
     )
 }

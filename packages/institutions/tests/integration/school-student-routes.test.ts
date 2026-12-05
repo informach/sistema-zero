@@ -25,6 +25,9 @@ const PERFIL = '33333333-3333-4333-8333-000000000001'
 const FAMILIA = '33333333-3333-4333-8333-000000000002'
 const SESSAO = '55555555-5555-4555-8555-555555555555'
 const AULA = 'd1d1d1d1-d1d1-4d1d-8d1d-d1d1d1d1d1d1'
+const ATIVIDADE = 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1'
+const REVISAO = 'f2f2f2f2-f2f2-4f2f-8f2f-000000000001'
+const BRUNO = '33333333-3333-4333-8333-000000000003'
 
 const notUsed = (): GatewayResult => {
   throw new Error('não usado nas rotas do aluno')
@@ -41,6 +44,21 @@ function montar() {
   world.addMember(A, PAULA, ['professor'], 'Paula')
   const sexto = world.addClass(A, { name: '6º A', grade: 'ef6' }, [PAULA])
   const ana = world.addStudent(A, sexto, 'Ana Clara', { profileId: PERFIL })
+  // Lote K: o Bruno é da mesma escola, em outra turma (não recebe a atividade do 6º A).
+  const quinto = world.addClass(A, { name: '5º B', grade: 'ef5' }, [PAULA])
+  world.addStudent(A, quinto, 'Bruno Tavares', { profileId: BRUNO })
+  world.addContract(A, { allClasses: true })
+  gateway.contents.set(ATIVIDADE, {
+    kind: 'biblioteca_atividade',
+    id: ATIVIDADE,
+    revisionId: REVISAO,
+    title: 'Grupos que multiplicam',
+    parentId: 'f3f3f3f3-f3f3-4f3f-8f3f-f3f3f3f3f3f3',
+    parentTitle: 'Biblioteca Escolar',
+    number: null,
+    librarySlug: 'biblioteca-escolar',
+    available: true,
+  })
   gateway.contents.set(AULA, {
     kind: 'jornada_aula',
     id: AULA,
@@ -175,22 +193,30 @@ function cracha(profileId: string, institutionId = A, extra: Record<string, stri
   }
 }
 
-async function atribuir(server: Server, sexto: string) {
-  const paula = {
-    'x-internal-token': TOKEN,
-    'x-auth-user-id': PAULA,
-    'x-auth-user-role': 'customer',
-    'x-auth-user-status': 'active',
-    'x-auth-institutions': `${A}:escola:professor`,
-  }
+const paula = {
+  'x-internal-token': TOKEN,
+  'x-auth-user-id': PAULA,
+  'x-auth-user-role': 'customer',
+  'x-auth-user-status': 'active',
+  'x-auth-institutions': `${A}:escola:professor`,
+}
+
+async function atribuir(
+  server: Server,
+  sexto: string,
+  content: Record<string, string> = { kind: 'jornada_aula', lessonId: AULA },
+) {
   const criada = await call(server, 'POST', `/institutions/space/${A}/school/activities`, paula, {
     classId: sexto,
-    content: { kind: 'jornada_aula', lessonId: AULA },
+    content,
     instruction: 'Mova a nave e teste as bordas.',
     open: true,
   })
   return (criada.body?.activity as { id: string }).id
 }
+
+/** O Members pela borda: o HMAC conferido, o consumidor re-injetado e o token interno. */
+const members = { 'x-internal-token': TOKEN, 'x-consumer-id': 'members' }
 
 describe('rotas do aluno no tablet da escola (E5)', () => {
   test('só a sessão do crachá chega: o aluno da família, o responsável e o suporte não', async () => {
@@ -275,5 +301,119 @@ describe('rotas do aluno no tablet da escola (E5)', () => {
     expect(world.state.enrollments.find((e) => e.enrollmentId === ana)?.profileId).toBe(FAMILIA)
     // O provisório antigo não alcança mais a atividade.
     expect((await call(server, 'POST', `${base}/open`, cracha(PERFIL))).status).toBe(404)
+  })
+})
+
+/** Lote K (05/12/2026): "Chamar a professora" e quem recebeu a atividade da biblioteca. */
+describe('o tablet da escola (K)', () => {
+  test('chamar a professora: um recado marcado na conversa da própria atividade, sem repetir', async () => {
+    const { server, sexto, ana } = montar()
+    const activityId = await atribuir(server, sexto)
+    const base = `/institutions/school-student/activities/${activityId}`
+    const chamado = await call(server, 'POST', `${base}/messages`, cracha(PERFIL), {
+      kind: 'ajuda',
+      part: 'Testar com e sem a chave',
+    })
+    expect(chamado.status).toBe(201)
+    expect(chamado.body).toMatchObject({
+      author: 'aluno',
+      kind: 'ajuda',
+      body: 'Preciso de ajuda nesta atividade. Estou na parte: Testar com e sem a chave',
+    })
+    // Chamar de novo antes de a professora ler devolve o mesmo chamado.
+    const deNovo = await call(server, 'POST', `${base}/messages`, cracha(PERFIL), {
+      kind: 'ajuda',
+    })
+    expect([deNovo.status, deNovo.body?.id]).toEqual([200, chamado.body?.id])
+    // A professora vê o chamado marcado no P8 e na conta do P1.
+    const p8 = await call(
+      server,
+      'GET',
+      `/institutions/space/${A}/school/activities/${activityId}/threads/${ana}`,
+      paula,
+    )
+    expect((p8.body?.messages as { kind: string }[]).map((m) => m.kind)).toEqual(['ajuda'])
+    const p1 = await call(server, 'GET', `/institutions/space/${A}/school/attention`, paula)
+    const item = (p1.body?.items as { unreadMessages: number; helpCalls: number }[])[0]
+    expect([item?.unreadMessages, item?.helpCalls]).toEqual([1, 1])
+    // Depois de a professora ler, um chamado novo é outro recado.
+    await call(
+      server,
+      'POST',
+      `/institutions/space/${A}/school/activities/${activityId}/threads/${ana}/read`,
+      paula,
+      {},
+    )
+    const outro = await call(server, 'POST', `${base}/messages`, cracha(PERFIL), { kind: 'ajuda' })
+    expect(outro.status).toBe(201)
+    expect(outro.body?.id).not.toBe(chamado.body?.id)
+    // Um tipo que não existe é recusado.
+    expect(
+      (await call(server, 'POST', `${base}/messages`, cracha(PERFIL), { kind: 'aviso', body: 'x' }))
+        .status,
+    ).toBe(400)
+  })
+
+  test('o chamado só vai para a conversa da própria atividade: outro aluno e outra escola não chegam', async () => {
+    const { server, sexto, world } = montar()
+    const activityId = await atribuir(server, sexto)
+    const base = `/institutions/school-student/activities/${activityId}`
+    // O Bruno é da mesma escola, mas não recebeu a atividade do 6º A.
+    const bruno = await call(server, 'POST', `${base}/messages`, cracha(BRUNO), { kind: 'ajuda' })
+    expect(bruno.status).toBe(404)
+    // A mesma Ana com a claim de outra escola não chega à atividade de A.
+    const outraEscola = await call(server, 'POST', `${base}/messages`, cracha(PERFIL, B), {
+      kind: 'ajuda',
+    })
+    expect(outraEscola.status).toBe(404)
+    expect(world.state.messages.filter((m) => m.kind === 'ajuda')).toEqual([])
+    // A atividade encerrada não recebe chamado.
+    await call(
+      server,
+      'POST',
+      `/institutions/space/${A}/school/activities/${activityId}/close`,
+      paula,
+      {},
+    )
+    const encerrada = await call(server, 'POST', `${base}/messages`, cracha(PERFIL), {
+      kind: 'ajuda',
+    })
+    expect(encerrada.status).toBe(409)
+  })
+
+  test('quem recebeu a atividade da biblioteca: só o Members, só a matrícula ativa e só a biblioteca', async () => {
+    const { server, sexto, ana } = montar()
+    const libraryId = await atribuir(server, sexto, {
+      kind: 'biblioteca_atividade',
+      activityId: ATIVIDADE,
+    })
+    const aulaId = await atribuir(server, sexto)
+    const path = '/institutions/internal/school-student/recipient'
+    const pedido = { institutionId: A, profileId: PERFIL, activityId: libraryId }
+    // Sem o consumidor `members`, sem o token, ou com uma pessoa nos cabeçalhos: recusado.
+    expect((await call(server, 'POST', path, { 'x-internal-token': TOKEN }, pedido)).status).toBe(
+      403,
+    )
+    expect(
+      (await call(server, 'POST', path, { ...members, 'x-internal-token': 'x' }, pedido)).status,
+    ).toBe(401)
+    expect((await call(server, 'POST', path, cracha(PERFIL), pedido)).status).toBe(403)
+    const ok = await call(server, 'POST', path, members, pedido)
+    expect(ok.status).toBe(200)
+    expect(ok.body).toMatchObject({
+      institutionId: A,
+      activityId: libraryId,
+      enrollmentId: ana,
+      libraryActivityId: ATIVIDADE,
+      revisionId: REVISAO,
+    })
+    expect(typeof ok.body?.recipientId).toBe('string')
+    // A aula da Jornada não é da biblioteca; o Bruno não recebeu; outra escola não tem.
+    for (const body of [
+      { ...pedido, activityId: aulaId },
+      { ...pedido, profileId: BRUNO },
+      { ...pedido, institutionId: B },
+    ])
+      expect((await call(server, 'POST', path, members, body)).status).toBe(404)
   })
 })

@@ -48,6 +48,7 @@ import {
   SCHOOL_LEARNER_NAME_MAX,
   SCHOOL_LEARNER_NAME_MIN,
   SCHOOL_MESSAGE_AUTHOR_KINDS,
+  SCHOOL_MESSAGE_KINDS,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MODULES,
   SCHOOL_PIX_TEXT_MAX,
@@ -68,6 +69,7 @@ import {
   type SchoolImplantationStepKind,
   type SchoolImportBatchStatus,
   type SchoolMessageAuthorKind,
+  type SchoolMessageKind,
   type SchoolModule,
   type SchoolRegistrationStatus,
   type SchoolYearStatus,
@@ -1377,6 +1379,11 @@ export const assignmentMessages = institutionsSchema.table(
     institutionId: uuid().notNull(),
     threadId: uuid().notNull(),
     authorKind: text().$type<SchoolMessageAuthorKind>().notNull(),
+    /**
+     * Lote K: `ajuda` é o "Chamar a professora" do tablet (K3), só do aluno; `recado`, o de sempre.
+     * Nunca muda (a `0023` só deixa o espaço mudar as duas colunas de leitura).
+     */
+    kind: text().$type<SchoolMessageKind>().notNull().default('recado'),
     /** A conta da professora, ou o perfil do aluno (o perfil provisório da escola chega no E5). */
     authorUserId: uuid().notNull(),
     body: text().notNull(),
@@ -1402,6 +1409,16 @@ export const assignmentMessages = institutionsSchema.table(
     check(
       'assignment_messages_read_check',
       sql`(${t.readByStudentAt} is null or ${t.authorKind} = 'professor') and (${t.readByTeacherAt} is null or ${t.authorKind} = 'aluno')`,
+    ),
+    // Lote K: um chamado aberto (sem a professora ler) por conversa. Dois toques ao mesmo tempo no
+    // tablet caem aqui, e o segundo devolve o mesmo chamado.
+    uniqueIndex('assignment_messages_open_help_uq')
+      .on(t.threadId)
+      .where(sql`${t.kind} = 'ajuda' and ${t.readByTeacherAt} is null`),
+    // Lote K: o chamado é só do aluno (à prova de NULL: o `kind` é NOT NULL).
+    check(
+      'assignment_messages_kind_check',
+      sql`${t.kind} in (${sqlList(SCHOOL_MESSAGE_KINDS)}) and (${t.kind} = 'recado' or ${t.authorKind} = 'aluno')`,
     ),
   ],
 )

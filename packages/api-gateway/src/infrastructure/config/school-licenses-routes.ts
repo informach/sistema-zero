@@ -22,6 +22,10 @@ export const SCHOOL_LICENSES_CONSUMER_ROUTE_IDS = [
  * - A aula da Jornada no tablet da escola (`/members/school-student/lessons/:lessonId`, a posição do
  *   vídeo e a conclusão): JWT da sessão do crachá. O `kidsMayAccess` abre estas três para ela (e só
  *   para ela); o Members confere a vaga da escola da sessão a cada pedido.
+ * - Lote K: a tentativa da escola na atividade da biblioteca no tablet
+ *   (`POST /members/school-student/activities/:activityId/attempt`), também só da sessão do crachá.
+ *   O Members confirma quem recebeu no serviço das escolas (a rota interna
+ *   `institutions-internal-school-student-recipient`) e a vaga da biblioteca antes de gravar.
  */
 export function schoolLicensesGatewayRoutes(membersTransforms: Route['transforms']): Route[] {
   const internal = {
@@ -86,6 +90,16 @@ export function schoolLicensesGatewayRoutes(membersTransforms: Route['transforms
       methods: ['POST'],
       pathPattern: '/members/school-student/lessons/:lessonId/complete',
       maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      ...tablet,
+      id: 'members-school-student-activity-attempt',
+      methods: ['POST'],
+      pathPattern: '/members/school-student/activities/:activityId/attempt',
+      maxBodyBytes: 1024,
+      // Conferir quem recebeu no serviço das escolas faz uma ida a mais pela borda.
+      timeoutMs: 15_000,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
   ]

@@ -16,6 +16,7 @@ import {
   type SchoolContentRef,
   type SchoolEnrollmentStatus,
   type SchoolMessageAuthorKind,
+  type SchoolMessageKind,
   type SchoolMessageView,
   type SchoolZappyRule,
   schoolSessionOpen,
@@ -105,6 +106,8 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   child: 'Não encontramos esta criança na sua família.',
   studentActivity: 'Não encontramos esta atividade para este aluno.',
   studentEnrollment: 'Não encontramos a matrícula deste aluno nesta escola.',
+  messageKind: 'Esse tipo de recado não existe.',
+  notLibraryActivity: 'Esta atividade não é da Biblioteca Escolar.',
   requestTaken:
     'Este pedido já foi usado por uma tarefa antiga desta escola. Abra a página de novo e crie a atividade.',
 } as const
@@ -208,6 +211,8 @@ export interface ActivityMessageRecord {
   id: string
   threadId: string
   authorKind: SchoolMessageAuthorKind
+  /** Lote K: `ajuda` é o "Chamar a professora" do tablet (só do aluno). */
+  kind: SchoolMessageKind
   authorUserId: string
   body: string
   createdAt: string
@@ -269,6 +274,8 @@ export interface NewActivityStudent {
 export interface NewActivityMessage {
   threadId: string
   authorKind: SchoolMessageAuthorKind
+  /** Ausente: `recado`. O chamado (`ajuda`) é só do aluno (o banco recusa o da professora). */
+  kind?: SchoolMessageKind
   authorUserId: string
   body: string
   at: Date
@@ -379,6 +386,18 @@ export interface SchoolActivitiesTx {
   ensureThread(activityId: string, enrollmentId: string): Promise<ActivityThreadRecord>
   messages(threadId: string, page: MessagePage): Promise<ActivityMessageRecord[]>
   addMessage(input: NewActivityMessage): Promise<ActivityMessageRecord>
+  /**
+   * Lote K: o chamado do aluno ("Chamar a professora") que a professora ainda não leu, o mais novo.
+   * Chamar de novo antes de ela ler devolve este (nada de fila de chamados repetidos).
+   */
+  openHelpCall(threadId: string): Promise<ActivityMessageRecord | null>
+  /**
+   * Lote K: grava o chamado do aluno; com um chamado aberto na conversa (o único parcial
+   * `assignment_messages_open_help_uq`, também em dois toques ao mesmo tempo), devolve esse.
+   */
+  addHelpCall(
+    input: Omit<NewActivityMessage, 'authorKind' | 'kind'>,
+  ): Promise<{ message: ActivityMessageRecord; created: boolean }>
   /** Marca como lidos os recados do outro lado. Devolve quantos. */
   markRead(threadId: string, reader: MessageReader, at: Date): Promise<number>
   /** Por matrícula, os recados do outro lado ainda não lidos por quem lê, nas atividades pedidas. */
@@ -394,7 +413,7 @@ export interface SchoolActivitiesTx {
   unreadActivities(
     classIds: readonly string[],
     limit: number,
-  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]>
+  ): Promise<{ activity: SchoolActivityRecord; unread: number; helpCalls: number }[]>
   /** A aula aberta da turma (sem `closed_at`; pode ter passado do fim marcado). */
   openSessionOf(classId: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null>
   findSession(id: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null>
@@ -513,6 +532,7 @@ export function messageView(
   return {
     id: record.id,
     author: record.authorKind,
+    kind: record.kind,
     authorName,
     body: record.body,
     createdAt: record.createdAt,

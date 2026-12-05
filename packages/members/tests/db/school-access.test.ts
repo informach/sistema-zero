@@ -13,6 +13,7 @@ import {
   schoolStaffSource,
 } from '../../src/domain/school-access/school-license'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from '../../src/infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
@@ -198,6 +199,90 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
       )
     expect(full).toContain('vagas')
     expect(await allocations(CONTRATO)).toEqual([ana, bia, familia].sort())
+  }, 30_000)
+
+  test('lote K: a tentativa da escola na biblioteca, sem conta nem família; repetir e correr devolvem a mesma', async () => {
+    const seatsAccess = new SchoolSeatAccess({
+      grants: new DrizzleAccessRightsRepository(database.connection.db),
+      clock,
+    })
+    // A licença da tentativa é a concessão da Biblioteca Escolar da vaga da escola (a Bia é coberta).
+    const library = await seatsAccess.covers({
+      profileId: bia,
+      institutionId: ESCOLA,
+      resource: schoolLibraryResource(BIBLIOTECA),
+      action: 'start',
+    })
+    expect(library?.grantIds.length).toBe(1)
+    // A Ana não está numa turma coberta; outra escola não cobre ninguém.
+    expect(
+      await seatsAccess.covers({
+        profileId: ana,
+        institutionId: ESCOLA,
+        resource: schoolLibraryResource(BIBLIOTECA),
+        action: 'start',
+      }),
+    ).toBeNull()
+    expect(
+      await seatsAccess.covers({
+        profileId: bia,
+        institutionId: OUTRA,
+        resource: schoolLibraryResource(BIBLIOTECA),
+        action: 'start',
+      }),
+    ).toBeNull()
+    const attempts = new DrizzleActivityAttemptRepository(database.connection.db)
+    const atividade = randomUUID()
+    const recipientId = randomUUID()
+    const nova = (id: string) => ({
+      id,
+      profileId: bia,
+      creatorAccountId: null,
+      familyId: null,
+      libraryId: BIBLIOTECA,
+      activityId: atividade,
+      revisionId: randomUUID(),
+      variantId: randomUUID(),
+      origin: {
+        kind: 'institution_assignment' as const,
+        institutionId: ESCOLA,
+        enrollmentId: randomUUID(),
+        assignmentId: randomUUID(),
+        recipientId,
+      },
+      libraryLicenseId: library?.grantIds[0] ?? '',
+      policy: { steps: [], requirements: [] } as never,
+      state: 'created' as const,
+      completedAt: null,
+      completionMode: null,
+      closedReason: null,
+      predecessorAttemptId: null,
+      sharedSessionId: null,
+      startedAt: now,
+    })
+    const first = await attempts.startSchoolAttempt(nova(randomUUID()))
+    expect([first.created, first.attempt.familyId, first.attempt.creatorAccountId]).toEqual([
+      true,
+      null,
+      null,
+    ])
+    expect(await attempts.startSchoolAttempt(nova(randomUUID()))).toMatchObject({
+      created: false,
+      attempt: { id: first.attempt.id },
+    })
+    // Duas ao mesmo tempo em outra atividade: uma grava, a outra relê a mesma (o único parcial).
+    const outra = randomUUID()
+    const corrida = await Promise.all(
+      [randomUUID(), randomUUID()].map((id) =>
+        attempts.startSchoolAttempt({ ...nova(id), activityId: outra }),
+      ),
+    )
+    expect(corrida.map((r) => r.created).sort()).toEqual([false, true])
+    expect(new Set(corrida.map((r) => r.attempt.id)).size).toBe(1)
+    const { sql } = database.connection
+    const rows = await sql<{ n: number }[]>`select count(*)::int as n from members.activity_attempts
+      where profile_id = ${bia} and origin_kind = 'institution_assignment' and family_id is null`
+    expect(rows[0]?.n).toBe(2)
   }, 30_000)
 
   test('a aula no tablet: só pela vaga da escola da sessão, e a conclusão só na aula sem trava', async () => {

@@ -73,7 +73,11 @@ import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
 import { schoolRoutes } from './school.routes'
-import { schoolAccessRoutes, schoolStudentRoutes } from './school-access.routes'
+import {
+  schoolAccessRoutes,
+  schoolStudentInternalRoutes,
+  schoolStudentRoutes,
+} from './school-access.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
 import { schoolPeopleRoutes } from './school-people.routes'
 import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
@@ -372,13 +376,21 @@ export function createServer(deps: HttpDeps) {
   if (deps.schoolAccess) {
     app.use(schoolAccessRoutes({ access: deps.schoolAccess, internalToken: deps.internalToken }))
     if (deps.activities)
-      app.use(
-        schoolStudentRoutes({
-          access: deps.schoolAccess,
-          activities: deps.activities,
-          internalToken: deps.internalToken,
-        }),
-      )
+      app
+        .use(
+          schoolStudentRoutes({
+            access: deps.schoolAccess,
+            activities: deps.activities,
+            internalToken: deps.internalToken,
+          }),
+        )
+        .use(
+          schoolStudentInternalRoutes({
+            access: deps.schoolAccess,
+            activities: deps.activities,
+            internalToken: deps.internalToken,
+          }),
+        )
   }
   if (deps.schoolPeople) {
     app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))

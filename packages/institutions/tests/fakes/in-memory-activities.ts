@@ -682,6 +682,7 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
       id: this.world.id(),
       threadId: input.threadId,
       authorKind: input.authorKind,
+      kind: input.kind ?? 'recado',
       authorUserId: input.authorUserId,
       body: input.body,
       createdAt: at,
@@ -689,8 +690,37 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
       readByTeacherAt: null,
       cursorAt: at,
     }
+    // O CHECK do banco (`assignment_messages_kind_check`): o chamado é só do aluno.
+    if (message.kind === 'ajuda' && message.authorKind !== 'aluno')
+      throw new Error('assignment_messages_kind_check')
     this.s.messages.push(message)
     const { institutionId: _, ...out } = message
+    return { ...out }
+  }
+
+  async addHelpCall(
+    input: Omit<NewActivityMessage, 'authorKind' | 'kind'>,
+  ): Promise<{ message: ActivityMessageRecord; created: boolean }> {
+    const open = await this.openHelpCall(input.threadId)
+    if (open) return { message: open, created: false }
+    return {
+      message: await this.addMessage({ ...input, authorKind: 'aluno', kind: 'ajuda' }),
+      created: true,
+    }
+  }
+
+  async openHelpCall(threadId: string): Promise<ActivityMessageRecord | null> {
+    const found = this.mine(this.s.messages)
+      .filter(
+        (m) =>
+          m.threadId === threadId &&
+          m.authorKind === 'aluno' &&
+          m.kind === 'ajuda' &&
+          m.readByTeacherAt === null,
+      )
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))[0]
+    if (!found) return null
+    const { institutionId: _, ...out } = found
     return { ...out }
   }
 
@@ -735,8 +765,8 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
   async unreadActivities(
     classIds: readonly string[],
     limit: number,
-  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]> {
-    const out: { activity: SchoolActivityRecord; unread: number }[] = []
+  ): Promise<{ activity: SchoolActivityRecord; unread: number; helpCalls: number }[]> {
+    const out: { activity: SchoolActivityRecord; unread: number; helpCalls: number }[] = []
     const wanted = this.mine(this.s.activities)
       .filter(
         (a) =>
@@ -750,10 +780,12 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
           .filter((t) => t.assignmentId === activity.id)
           .map((t) => t.id),
       )
-      const n = this.mine(this.s.messages).filter(
+      const unread = this.mine(this.s.messages).filter(
         (m) => threads.has(m.threadId) && m.authorKind === 'aluno' && m.readByTeacherAt === null,
-      ).length
-      if (n) out.push({ activity: this.world.record(activity), unread: n })
+      )
+      const helpCalls = unread.filter((m) => m.kind === 'ajuda').length
+      if (unread.length)
+        out.push({ activity: this.world.record(activity), unread: unread.length, helpCalls })
     }
     return out.slice(0, limit)
   }

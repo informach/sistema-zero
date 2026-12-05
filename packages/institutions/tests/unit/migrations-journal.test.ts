@@ -78,4 +78,10 @@ describe('journal de migrations', () => {
     expect(at('0022_e4_atividades_recados_aula')).toBe(at('0021_e4_atividade_da_turma') + 1)
     expect(at('0023_e4_atividades_rls')).toBe(at('0022_e4_atividades_recados_aula') + 1)
   })
+  it('K: a 0024 (gerada) dá o tipo do recado depois das políticas da E4 (a coluna nova não muda)', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    // A 0023 só deixa o espaço mudar as duas colunas de leitura: o `kind` novo nasce fora delas.
+    expect(at('0024_k_recado_ajuda')).toBe(at('0023_e4_atividades_rls') + 1)
+  })
 })

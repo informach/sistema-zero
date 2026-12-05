@@ -21,6 +21,7 @@ import {
   SCHOOL_ACTIVITY_RESULTS_PAGE_SIZE,
   SCHOOL_ATTEMPTS_MAX_PROFILES,
   SCHOOL_ATTENTION_MAX_ACTIVITIES,
+  SCHOOL_HELP_CALL_TEXT,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MESSAGES_PAGE_MAX,
   SCHOOL_MESSAGES_PAGE_SIZE,
@@ -43,12 +44,14 @@ import {
   type SchoolMessageView,
   type SchoolStaffRole,
   type SchoolStudentActivityView,
+  type SchoolStudentRecipientView,
   type SchoolTeacherAttentionItemView,
   type SchoolTeacherAttentionView,
   type SchoolThreadView,
   schoolActivityProgressLabel,
   schoolAttemptProgress,
   schoolClassZappyRule,
+  schoolHelpCallText,
   schoolLessonProgress,
   schoolModuleForLibrary,
   schoolSessionOpen,
@@ -255,6 +258,7 @@ function refId(ref: SchoolContentRef): string {
 interface AttentionRow {
   activity: SchoolActivityRecord
   unread: number
+  helpCalls: number
   students: number
   profiles: string[] | null
 }
@@ -1024,8 +1028,11 @@ export class InstitutionSchoolActivitiesService {
           { after: null, limit: SCHOOL_ATTENTION_MAX_ACTIVITIES },
         )
         const withUnread = await tx.unreadActivities(classIds, SCHOOL_ATTENTION_MAX_ACTIVITIES)
-        const byId = new Map<string, { activity: SchoolActivityRecord; unread: number }>()
-        for (const activity of open) byId.set(activity.id, { activity, unread: 0 })
+        const byId = new Map<
+          string,
+          { activity: SchoolActivityRecord; unread: number; helpCalls: number }
+        >()
+        for (const activity of open) byId.set(activity.id, { activity, unread: 0, helpCalls: 0 })
         for (const item of withUnread) byId.set(item.activity.id, item)
         const items = [...byId.values()].sort(
           (a, b) =>
@@ -1065,6 +1072,7 @@ export class InstitutionSchoolActivitiesService {
         items.push({
           activity: activityView(item.activity, item.students),
           unreadMessages: item.unread,
+          helpCalls: item.helpCalls,
           toLook,
         })
     })
@@ -1513,7 +1521,11 @@ export class InstitutionSchoolActivitiesService {
     activityId: string,
     input: unknown,
   ): Promise<SchoolMessageView> {
-    const text = normalizeSchoolText(bodyOf(input).body, SCHOOL_MESSAGE_MAX)
+    const body = bodyOf(input)
+    // O chamado tem caminho próprio (`studentHelp`): aqui só o recado de sempre.
+    if (body.kind !== undefined && body.kind !== 'recado')
+      throw new SchoolInvalidError(MSG.messageKind)
+    const text = normalizeSchoolText(body.body, SCHOOL_MESSAGE_MAX)
     if (text === null) throw new SchoolInvalidError(MSG.message)
     const now = this.now()
     return this.asStudent(institutionId, async (tx) => {
@@ -1528,6 +1540,76 @@ export class InstitutionSchoolActivitiesService {
         at: now,
       })
       return messageView(message, student.name)
+    })
+  }
+
+  /**
+   * Lote K: "Chamar a professora" (K3). Um recado do aluno marcado como `ajuda` na conversa da
+   * PRÓPRIA atividade (quem recebeu, pelo perfil da sessão, na escola da sessão), só com a atividade
+   * aberta. O texto é o do aluno, ou a frase do chamado com a parte da aula em que ele está.
+   * Chamar de novo antes de a professora ler devolve o mesmo chamado (`created: false`).
+   */
+  async studentHelp(
+    institutionId: string,
+    profileId: string,
+    activityId: string,
+    input: unknown,
+  ): Promise<{ message: SchoolMessageView; created: boolean }> {
+    const body = bodyOf(input)
+    if (body.body !== undefined && typeof body.body !== 'string')
+      throw new SchoolInvalidError(MSG.message)
+    if (body.part !== undefined && typeof body.part !== 'string')
+      throw new SchoolInvalidError(MSG.invalid)
+    const typed =
+      typeof body.body === 'string' ? normalizeSchoolText(body.body, SCHOOL_MESSAGE_MAX) : null
+    // A frase do chamado passa pela mesma régua do recado (sem caractere de controle, até o teto).
+    const text =
+      typed ??
+      normalizeSchoolText(
+        schoolHelpCallText(body.part as string | undefined),
+        SCHOOL_MESSAGE_MAX,
+      ) ??
+      SCHOOL_HELP_CALL_TEXT
+    const now = this.now()
+    return this.asStudent(institutionId, async (tx) => {
+      const { activity, student } = await this.recipientOf(tx, profileId, activityId)
+      if (activity.status !== 'ativa') throw new SchoolConflictError(MSG.messageEnded)
+      const thread = await tx.ensureThread(activity.id, student.classEnrollmentId)
+      const { message, created } = await tx.addHelpCall({
+        threadId: thread.id,
+        authorUserId: profileId,
+        body: text,
+        at: now,
+      })
+      return { message: messageView(message, student.name), created }
+    })
+  }
+
+  /**
+   * Lote K: o Members confirma, antes de gravar a tentativa da escola na atividade da biblioteca
+   * (sem conta nem família), que o perfil da sessão do crachá recebeu esta atividade: a matrícula
+   * ATIVA do perfil nesta escola, a atividade aberta e da biblioteca, quem recebeu (`recipientId`) e
+   * a revisão PRESA de quando recebeu. Qualquer outro caso é 404 (sem dizer qual).
+   */
+  async studentRecipient(input: unknown): Promise<SchoolStudentRecipientView> {
+    const body = bodyOf(input)
+    const institutionId = readUuid(body.institutionId, MSG.invalid)
+    const profileId = readUuid(body.profileId, MSG.invalid)
+    const activityId = readUuid(body.activityId, MSG.invalid)
+    return this.asStudent(institutionId, async (tx) => {
+      const { activity, student } = await this.recipientOf(tx, profileId, activityId)
+      if (activity.status !== 'ativa' || student.enrollmentStatus !== 'ativa')
+        throw new SchoolNotFoundError(MSG.studentActivity)
+      if (activity.content.kind !== 'biblioteca_atividade')
+        throw new SchoolNotFoundError(MSG.notLibraryActivity)
+      return {
+        institutionId,
+        activityId: activity.id,
+        enrollmentId: student.classEnrollmentId,
+        recipientId: student.id,
+        libraryActivityId: activity.content.id,
+        revisionId: student.contentRevisionId,
+      }
     })
   }
 
