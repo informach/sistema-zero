@@ -1721,12 +1721,12 @@ entra neste lote.
   core (`TEAM_ROLES`). A equipe lê; só Admin e Superadmin mudam (a borda confere com
   `TEAM_ADMIN_ROLES`). O professor do Admin não vê o item nem abre a tela.
 - **Lista.** Nome, unidade, situação, contrato, vagas em uso das contratadas e cobranças em aberto,
-  com as vencidas. São 20 escolas por página. O BFF lê a lista (`kind=escola`) e o bloco de cada
-  escola da página, quatro de cada vez. O bloco que falha aparece "Não carregou", sem número
-  inventado.
+  com as vencidas. São 20 escolas por página. O BFF faz um pedido só por página: a lista do serviço
+  (`kind=escola`) já traz o resumo de cada escola (`school`). A linha sem resumo aparece "Não
+  carregou", sem número inventado.
 - **Nova escola.** Nome, unidade e CNPJ. O BFF cria sempre `escola` com a grade e grava a unidade
-  pelo `PATCH` de sempre. Se a escola nasce e a unidade não entra, a resposta é 201 com o recado, e a
-  tela avisa e abre a escola.
+  pelo `PATCH` de sempre. Se a escola nasce e a unidade não entra (recusada, ou o `PATCH` cai na rede
+  ou no tempo), a resposta é 201 com o recado, e a tela avisa e abre a escola.
 - **Página da escola.** Os números do G3 e do G5 (vagas em uso, preço do mês, cobranças em aberto,
   passos feitos), mudar o nome e a unidade, e seis abas:
   - **Contrato:** o contrato que vale (em vigor, o rascunho ou o último encerrado). Mostra o plano,
@@ -1740,7 +1740,8 @@ entra neste lote.
   - **Cobranças:** a mensalidade (o valor das faixas e das vagas do contrato, mostrado antes de
     registrar) ou a implantação, o texto do Pix, o PDF da nota, marcar como paga e cancelar. A nota
     sobe pelo upload privado do Admin (`/api/media/files/presign`), e o serviço guarda a chave sem o
-    `r2priv:`. A situação vai sempre em texto ("Em aberto, vence em 10/02/2030", "Vencida em
+    `r2priv:`. Só PDF: a tela recusa outro tipo, e o BFF e o serviço recusam a chave que não termina
+    em `.pdf` (`schoolInvoiceKeyRefusal` do core). A situação vai sempre em texto ("Em aberto, vence em 10/02/2030", "Vencida em
     10/03/2030", "Paga em 09/02/2030").
   - **Implantação:** passos e encontros com a explicação e a data, marcar feito, desmarcar e apagar.
     A hora digitada é de Brasília e vai com `-03:00`.
@@ -1752,7 +1753,12 @@ entra neste lote.
   (`GET /institutions/admin/institutions/:id/school`) ganha `classes`: as turmas com o ano letivo e
   os alunos (matrículas abertas), do ano mais novo para o mais antigo e por nome. Sem elas, a equipe
   não tinha como escolher as turmas da Biblioteca Escolar. A leitura é da porta da equipe
-  (`classSummaries`), sem rota nova e sem mudança na borda. Core: `SchoolAdminClassView`.
+  (`classSummaries`), sem rota nova e sem mudança na borda. Core: `SchoolAdminClassView`. Na
+  revisão, a lista da equipe (`GET /institutions/admin/institutions`) ganhou `school` em cada escola
+  (`SchoolAdminListItemView` e `SchoolAdminSummaryView` do core): a situação do contrato, as vagas
+  em uso das contratadas e as cobranças em aberto e vencidas. São três leituras de conjunto pela
+  porta da equipe (`SchoolStaffRepository.summaries`), nunca uma por escola. A clínica e a parceira
+  antigas vêm com `school: null`.
 - **BFF.** `packages/admin/src/server/schools.ts` e 18 rotas finas em `src/app/api/admin/schools/**`:
   - `GET` e `POST /api/admin/schools` (`?page=`); `GET` e `PATCH /api/admin/schools/:id` (o
     cadastro e o bloco da escola juntos; nome, unidade e situação);
@@ -1763,15 +1769,15 @@ entra neste lote.
   - Cada rota remonta o corpo só com os campos da regra. O id fora do formato para no BFF com 404,
     sem ir ao gateway. As rotas da equipe já estavam todas na borda desde o E2 (`institutions-routes.ts`).
 - **Provas locais** (um arquivo por vez; o resto roda no CI):
-  - Admin: `tests/schools-bff.test.ts` (18), `tests/schools-ui.test.tsx` (8: a lista, a nova
+  - Admin: `tests/schools-bff.test.ts` (20), `tests/schools-ui.test.tsx` (16: a lista, a nova
     escola, o rascunho com o preço do mês, o contrato em vigor e a biblioteca, a cobrança do mês, a
-    cobrança recusada no rascunho, o convite da gestão com o Reenviar e a situação de cada pessoa) e
-    `tests/nav.test.ts` (21);
-  - institutions: `institution-school-admin.service` (16) e `tests/integration/school-routes` (6);
+    cobrança recusada no rascunho, o convite da gestão com o Reenviar, a situação de cada pessoa e os
+    oito casos da revisão) e `tests/nav.test.ts` (21);
+  - institutions: `institution-school-admin.service` (17), `tests/integration/school-routes` (7) e
+    `tests/db/isolation.test.ts` (61, num banco novo e descartável);
+  - core: `tests/institution-school.test.ts` (7);
   - Biome nos arquivos mexidos.
 - **Limites:**
-  - o caso novo de `tests/db/isolation.test.ts` (as turmas do bloco do Admin, só da escola certa) não
-    rodou aqui e fica com o CI;
   - os quatro estados do pedido (convidado, aceito, ativo e revogado) usam os cinco do serviço, com o
     rótulo do core e a data: "Convite enviado" e "Convite vencido" (convidado), "Ativa, aceitou em…"
     (aceito e ativo são o mesmo estado no serviço), "Retirada" e "Convite cancelado" (revogado);
@@ -1782,6 +1788,21 @@ entra neste lote.
   - a nota fiscal é só PDF (a lista do upload privado não aceita XML). O Admin guarda a chave, mas
     ainda não baixa o arquivo; o link de baixar é do app Escola (A);
   - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) continuam sem campo;
-  - a lista lê o bloco de cada escola da página (até 21 leituras por página, no teto de 120 por
-    minuto da equipe). Com muitas escolas, um resumo no serviço vai sair mais barato;
+  - a lista custa um pedido à borda por página. O serviço calcula o resumo de todas as escolas da
+    lista (até 500) em três leituras de conjunto, e o BFF corta a página de 20;
   - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão** (05/12/2026), um item por achado:
+  - a lista fazia um pedido por escola e travava a equipe no teto de leituras. Agora o resumo vem na
+    lista do serviço, e a página custa um pedido;
+  - o `PATCH` da unidade que cai na rede ou no tempo dava 500 com a escola já criada. Agora é 201
+    com o recado da unidade;
+  - a nota fiscal só PDF: a tela recusa outro tipo de arquivo, e o BFF e o serviço recusam a chave
+    sem `.pdf`. A chave já gravada não é conferida de novo;
+  - as turmas escondidas (encerradas ou de ano encerrado) saem da escolha da Biblioteca Escolar ao
+    abrir e ao salvar. A conta de "pelo menos uma turma" vale só para as que aparecem;
+  - o Cancelar das bibliotecas não deixa sobra: o formulário abre com o que está salvo;
+  - a leitura que falha depois de uma mudança mostra um aviso na página, com "Carregar de novo";
+  - convidar, cancelar o convite e retirar leem a escola de novo, e as contagens do topo e do
+    Contrato ficam certas. Reenviar não muda as contagens;
+  - trocar de aba escreve `?aba=` no endereço e guarda os outros parâmetros;
+  - para quem só lê, os botões e os formulários das abas ficam apagados, com a faixa "Só leitura".
