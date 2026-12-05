@@ -1709,3 +1709,79 @@ telas são das etapas A, K e F); o editor de aula do Admin ganha o campo da BNCC
     processo próprio), `copy-sem-ia` (3), `copy-sem-travessao` (3) e `copy-vocabulario` (7); Biome
     nos arquivos mexidos. Cada teste novo falhou antes da correção. O `typecheck` e as suítes
     inteiras ficam com o CI.
+
+### G. Admin: a parte das escolas (commit local)
+
+A equipe do Sistema Zero cuida das escolas pelo Admin. Ela cria a escola com a unidade, faz o
+contrato, marca a Biblioteca Escolar, registra as cobranças, prepara a implantação, convida a gestão
+e encerra. É a "equipe do Sistema Zero" do G1, do G2 e do G5 do canvas. Nenhuma tela do app Escola
+entra neste lote.
+
+- **Menu.** Item "Escolas" em Pessoas (`/admin/escolas`, ícone `School`), com os papéis da equipe do
+  core (`TEAM_ROLES`). A equipe lê; só Admin e Superadmin mudam (a borda confere com
+  `TEAM_ADMIN_ROLES`). O professor do Admin não vê o item nem abre a tela.
+- **Lista.** Nome, unidade, situação, contrato, vagas em uso das contratadas e cobranças em aberto,
+  com as vencidas. São 20 escolas por página. O BFF lê a lista (`kind=escola`) e o bloco de cada
+  escola da página, quatro de cada vez. O bloco que falha aparece "Não carregou", sem número
+  inventado.
+- **Nova escola.** Nome, unidade e CNPJ. O BFF cria sempre `escola` com a grade e grava a unidade
+  pelo `PATCH` de sempre. Se a escola nasce e a unidade não entra, a resposta é 201 com o recado, e a
+  tela avisa e abre a escola.
+- **Página da escola.** Os números do G3 e do G5 (vagas em uso, preço do mês, cobranças em aberto,
+  passos feitos), mudar o nome e a unidade, e seis abas:
+  - **Contrato:** o contrato que vale (em vigor, o rascunho ou o último encerrado). Mostra o plano,
+    as vagas usadas e contratadas, os professores, a vigência, o aviso de 90 dias, a implantação, o
+    CNPJ, as faixas congeladas e o preço do mês faixa por faixa. O rascunho novo mostra o preço com
+    `schoolMonthlyPrice` enquanto se digita (mínimo de 20 vagas, até 4 professores). Dá para mudar,
+    ativar e descartar o rascunho. Em vigor, mudam as vagas, os professores e o fim; em aviso, só as
+    vagas e os professores. Uma frase diz o efeito do E6 em cada situação.
+  - **Bibliotecas:** a Biblioteca Escolar contratada ou não, as turmas cobertas e quantos alunos ela
+    alcança ("44 alunos do 5º A e do 5º B"). Todas as turmas ou as escolhidas, por ano letivo.
+  - **Cobranças:** a mensalidade (o valor das faixas e das vagas do contrato, mostrado antes de
+    registrar) ou a implantação, o texto do Pix, o PDF da nota, marcar como paga e cancelar. A nota
+    sobe pelo upload privado do Admin (`/api/media/files/presign`), e o serviço guarda a chave sem o
+    `r2priv:`. A situação vai sempre em texto ("Em aberto, vence em 10/02/2030", "Vencida em
+    10/03/2030", "Paga em 09/02/2030").
+  - **Implantação:** passos e encontros com a explicação e a data, marcar feito, desmarcar e apagar.
+    A hora digitada é de Brasília e vai com `-03:00`.
+  - **Gestão:** convidar a gestão por e-mail (o papel é sempre `gestao`), reenviar, cancelar o
+    convite e retirar. A lista mostra todas as pessoas da escola, cada uma com a situação em texto.
+  - **Encerramento:** dar o aviso (com a prévia do fim pela régua do core), encerrar o contrato e
+    trocar a situação da escola.
+- **Serviço das escolas (só leitura nova).** O bloco da escola do Admin
+  (`GET /institutions/admin/institutions/:id/school`) ganha `classes`: as turmas com o ano letivo e
+  os alunos (matrículas abertas), do ano mais novo para o mais antigo e por nome. Sem elas, a equipe
+  não tinha como escolher as turmas da Biblioteca Escolar. A leitura é da porta da equipe
+  (`classSummaries`), sem rota nova e sem mudança na borda. Core: `SchoolAdminClassView`.
+- **BFF.** `packages/admin/src/server/schools.ts` e 18 rotas finas em `src/app/api/admin/schools/**`:
+  - `GET` e `POST /api/admin/schools` (`?page=`); `GET` e `PATCH /api/admin/schools/:id` (o
+    cadastro e o bloco da escola juntos; nome, unidade e situação);
+  - `GET …/people`, `POST …/invitations`, `POST …/invitations/:invitationId/resend` e `/revoke`;
+  - `POST …/contracts`, `PATCH` e `DELETE …/contracts/:contractId`, `POST …/activate`, `/notice` e
+    `/end`, `PUT …/modules`, `POST …/charges` e `POST …/steps`;
+  - `PATCH …/charges/:chargeId`, `POST …/paid` e `/cancel`; `PATCH` e `DELETE …/steps/:stepId`.
+  - Cada rota remonta o corpo só com os campos da regra. O id fora do formato para no BFF com 404,
+    sem ir ao gateway. As rotas da equipe já estavam todas na borda desde o E2 (`institutions-routes.ts`).
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - Admin: `tests/schools-bff.test.ts` (18), `tests/schools-ui.test.tsx` (8: a lista, a nova
+    escola, o rascunho com o preço do mês, o contrato em vigor e a biblioteca, a cobrança do mês, a
+    cobrança recusada no rascunho, o convite da gestão com o Reenviar e a situação de cada pessoa) e
+    `tests/nav.test.ts` (21);
+  - institutions: `institution-school-admin.service` (16) e `tests/integration/school-routes` (6);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - o caso novo de `tests/db/isolation.test.ts` (as turmas do bloco do Admin, só da escola certa) não
+    rodou aqui e fica com o CI;
+  - os quatro estados do pedido (convidado, aceito, ativo e revogado) usam os cinco do serviço, com o
+    rótulo do core e a data: "Convite enviado" e "Convite vencido" (convidado), "Ativa, aceitou em…"
+    (aceito e ativo são o mesmo estado no serviço), "Retirada" e "Convite cancelado" (revogado);
+  - o Admin convida só a gestão. A coordenação e os professores são convidados pela gestão no app
+    Escola (A2); até lá, a lista do Admin mostra quem já existe e permite reenviar, cancelar e retirar;
+  - o valor da Biblioteca Escolar não tem campo no contrato, e a cobrança do mês leva só as vagas;
+  - as faixas negociadas existem no serviço, mas o formulário do Admin usa as faixas do dia;
+  - a nota fiscal é só PDF (a lista do upload privado não aceita XML). O Admin guarda a chave, mas
+    ainda não baixa o arquivo; o link de baixar é do app Escola (A);
+  - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) continuam sem campo;
+  - a lista lê o bloco de cada escola da página (até 21 leituras por página, no teto de 120 por
+    minuto da equipe). Com muitas escolas, um resumo no serviço vai sair mais barato;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
