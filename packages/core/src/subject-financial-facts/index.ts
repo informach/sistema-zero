@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
 import { LearningEventDeliveryLifecycleRecordSchema } from '../learning-identity/learning-event-delivery-lifecycle'
-import { LearningStorageIdentitySchema } from '../learning-identity/storage-identity'
+import {
+  LearnerStorageIdentitySchema,
+  LearningStorageIdentitySchema,
+  sameLearningStorageIdentity,
+} from '../learning-identity/storage-identity'
 
 /** Identidade histórica esperada; não autentica o alvo nem concede licença. */
 export const SubjectFinancialFactsTargetSchema = z
@@ -77,7 +81,16 @@ export function subjectFinancialFactsMatch(
         record.account?.createdAt === target.generationCreatedAt
       : target.identity.kind === 'learner_profile' &&
         record.profileId === target.identity.profileId &&
-        record.profile?.creatorAccountSnapshotId === target.identity.creatorAccountSnapshotId &&
+        !!record.profile &&
+        sameLearningStorageIdentity(
+          LearnerStorageIdentitySchema.parse({
+            kind: 'learner_profile',
+            profileId: record.profileId,
+            creatorAccountSnapshotId: record.profile.creatorAccountSnapshotId,
+            ...(record.profile.provenance ? { provenance: record.profile.provenance } : {}),
+          }),
+          target.identity,
+        ) &&
         record.profile.createdAt === target.generationCreatedAt
   return (
     matches &&

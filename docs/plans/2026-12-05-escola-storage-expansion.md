@@ -82,3 +82,8 @@ identidade institucional original quando não existe conta criadora; o reclamant
 e confere o registro de origem, sem usar o responsável atual. A prova SQL exercita reclamar,
 liberar a tentativa, repetir e confirmar o recibo, sem excluir objeto externo no teste.
 Esse incremento ainda depende do artefato gerado e de nova execução SQL, e não abre o player.
+
+A 0266 foi gerada oficialmente no runner 47519316121, base `347877922`, e copiada literalmente
+após revisar SQL, journal anterior completo, encadeamento de snapshot e carimbo de tempo.
+Não houve mudança em SQL ou metadados anteriores. A rodada que qualificará esse incremento
+deve incluir novamente a prova de manutenção institucional e as regressões históricas.

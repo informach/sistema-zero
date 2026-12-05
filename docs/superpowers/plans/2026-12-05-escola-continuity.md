@@ -145,3 +145,7 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   está ligado ao runtime. Essa dependência foi explicitada à direção para alinhar a frente
   responsável; não alterar controles globais nem declarar a aula escolar completa por causa
   das provas isoladas de armazenamento. S03 permanece contido.
+- `05b4bdcb6`: rodada 47518859791 com contratos (incluindo Hub), navegador, regressões legadas
+  e as 11 suítes PostgreSQL verdes. A prova nova de transferência de vaga e espaço real passou.
+  Core, API Gateway e Família passaram em tipos; os demais consumidores ainda precisam dos
+  ajustes da identidade institucional e não estão liberados para integração.

@@ -5,6 +5,7 @@ import { PensaSubjectSnapshotSchema } from '../pensa-execution/identity'
 import {
   SubjectFinancialFactsResultSchema,
   SubjectFinancialOriginSchema,
+  subjectFinancialFactsMatch,
 } from '../subject-financial-facts'
 
 const WindowSchema = z
@@ -61,6 +62,7 @@ export const PensaParticipantFactsSchema = z
           record.profile.createdAt === target.generationCreatedAt
     if (
       !matches ||
+      !subjectFinancialFactsMatch(target, frame.result) ||
       (origin.state === 'known' &&
         (origin.kind === 'adult_self'
           ? record.kind !== 'adult_account' || origin.accountId !== record.accountId

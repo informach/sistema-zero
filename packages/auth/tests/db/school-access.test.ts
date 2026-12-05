@@ -50,6 +50,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolLearningScopeRepository } from '../../src/infrastructure/persistence/drizzle/school-learning-scope.repository'
+import { readSubjectFinancialFactsOn } from '../../src/infrastructure/persistence/drizzle/subject-financial-facts.reader'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -1102,6 +1103,28 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       .where(eq(profiles.id, student.profileId))
     // This fixture claims through the legacy account flow, without fabricating a family row.
     expect(claimed?.owner).toBe(adult.id)
+    const target = { identity: retained.identity, generationCreatedAt: retained.authCreatedAtUTC6 }
+    const financial = await conn.db.transaction((tx) =>
+      readSubjectFinancialFactsOn(tx, target, async () => {}),
+    )
+    expect(financial.state).toBe('observed')
+    if (financial.state !== 'observed') throw new Error('Expected original school facts')
+    expect(financial.financialOrigin).toEqual({
+      state: 'unqualified',
+      reason: 'financial_source_unproven',
+    })
+    if (retained.identity.creatorAccountSnapshotId !== null)
+      throw new Error('Expected institutional origin')
+    const forged = {
+      ...target,
+      identity: {
+        ...retained.identity,
+        provenance: { ...retained.identity.provenance, registrationId: randomUUID() },
+      },
+    }
+    expect(
+      await conn.db.transaction((tx) => readSubjectFinancialFactsOn(tx, forged, async () => {})),
+    ).toEqual({ state: 'not_current', reason: 'origin_changed' })
     await service().revokeLearner({
       institutionId: SCHOOL_A,
       registrationId: student.registrationId,
