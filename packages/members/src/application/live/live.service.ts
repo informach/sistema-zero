@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import {
   addCalendarDays,
   isLiveDeliveryMode,
@@ -14,6 +15,7 @@ import {
   type LiveJoinRequest,
   type LiveOccurrence,
   type LiveParticipation,
+  type LiveRecordingConsentDecision,
   type LiveRecordingPolicy,
   type LiveRecordingSourceView,
   type LiveRecordingState,
@@ -29,7 +31,6 @@ import {
   liveRecordingGate,
   liveRecordingPolicyIssue,
   liveRecordingPolicyOf,
-  liveRecordingRetainUntil,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
   supervisionStatus,
@@ -41,12 +42,14 @@ import {
   LiveUnavailableError,
 } from '../../domain/live/live.errors'
 import { LIVE_SECTIONS_MAX, liveVimeoRecording } from '../../domain/live/live-course-rules'
+import { LiveOperationWindow } from '../../domain/live/live-operation-window'
 import { classmatesPresent, presenceStale, sameActivity } from '../../domain/live/presence'
 import {
   type LiveRecordingSegmentTime,
   recordingChapters,
 } from '../../domain/live/recording-chapters'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type {
   LiveCoursePort,
   LiveCourseRecord,
@@ -60,6 +63,7 @@ import type {
   LiveRepository,
 } from '../../domain/ports/live-repository.port'
 import type { LiveRewardsPort } from '../../domain/ports/live-rewards.port'
+import type { LiveParentAuthority } from './live-parent-authority'
 import { PublicLiveIdentities } from './public-live-identities'
 
 export interface LiveContext {
@@ -71,6 +75,8 @@ export interface LiveContext {
   role: 'teacher' | 'learner'
 }
 export interface LiveServiceOptions {
+  parentAuthority?: LiveParentAuthority
+  currentActors?: CurrentLearningActorAuthority
   publicIdentities?: Pick<AuthGateway, 'getProfileNames'>
   onIdentityError?: (error: unknown) => void
   /** Enabled only after actual media + supervision rehearsal, never inferred from credentials. */
@@ -137,7 +143,11 @@ const watchable = (recording: LiveOccurrence['recording']) =>
  * file removal is a separate job). A recording without `retainUntil` predates the policy.
  */
 const recordingExpired = (recording: LiveOccurrence['recording'], now: number) =>
-  typeof recording.retainUntil === 'string' && Date.parse(recording.retainUntil) <= now
+  !recording.policySnapshot ||
+  !recording.retainUntil ||
+  !Number.isFinite(Date.parse(recording.retainUntil)) ||
+  recording.retainUntil !== recording.policySnapshot.retainUntil ||
+  Date.parse(recording.retainUntil) <= now
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
   aggregate.occurrences.some(
     (item) =>
@@ -628,17 +638,27 @@ export class LiveService {
 
   /**
    * The family's decision on recording, for ONE seat (proposta Família, decisão preservada 14):
-   * only the account that holds the seat decides (never the team on its behalf), on the CURRENT
-   * text and policy. Withdrawing is always possible; a live recording stops on the next sync.
+   * a current guardian with privacy permission decides for a child; an adult decides for their
+   * own seat. The original Auth window and the exact viewed policy survive through COMMIT.
    */
   async decideRecordingConsent(
     actor: LiveActor,
     enrollmentId: string,
-    input: { granted: boolean; termsVersion: string },
+    input: LiveRecordingConsentDecision,
   ) {
-    const found = await this.repository.findByEnrollment(enrollmentId)
+    const authority = this.options.parentAuthority
+    if (!authority) throw new LiveUnavailableError()
+    const window = authority.begin(actor)
+    const found = await this.repository.findByEnrollment(enrollmentId, window)
+    window.assertCurrent()
     const current = found?.enrollments.find((enrollment) => enrollment.id === enrollmentId)
-    if (!found || !current || actor.id !== actor.accountId || current.accountId !== actor.accountId)
+    if (!found || !current?.learnerId) throw new LiveNotFoundError()
+    const ownAdult =
+      found.cohort.course?.audience === 'adult' &&
+      current.learnerId === actor.id &&
+      current.accountId === actor.id
+    await authority.session(actor, window, ownAdult)
+    if (!ownAdult && !(await authority.profile(actor, current.learnerId, window)))
       throw new LiveNotFoundError()
     if (input.termsVersion !== LIVE_RECORDING_TERMS_VERSION)
       throw new LiveConflictError('O texto da autorização mudou. Leia de novo antes de decidir.')
@@ -647,8 +667,19 @@ export class LiveService {
       (aggregate) => {
         const enrollment = aggregate.enrollments.find((item) => item.id === enrollmentId)
         if (enrollment?.status !== 'active') throw new LiveNotFoundError()
+        if (
+          enrollment.learnerId !== current.learnerId ||
+          enrollment.accountId !== current.accountId ||
+          aggregate.cohort.course?.audience !== found.cohort.course?.audience
+        )
+          throw new LiveConflictError()
         const policy = liveRecordingPolicyOf(aggregate.cohort)
         if (!policy) throw new LiveConflictError('Esta turma não grava os encontros.')
+        if (!sameLiveRecordingPolicy(policy, input.policy))
+          throw new LiveConflictError(
+            'A política da gravação mudou. Leia de novo antes de decidir.',
+          )
+        window.assertCurrent()
         enrollment.recordingConsent = {
           granted: input.granted,
           termsVersion: LIVE_RECORDING_TERMS_VERSION,
@@ -672,6 +703,7 @@ export class LiveService {
         }
       },
       current.accountId,
+      window,
     )
     if (!input.granted)
       for (const occurrenceId of result.live)
@@ -742,25 +774,58 @@ export class LiveService {
       (page.audience !== undefined && page.audience !== 'adult' && page.audience !== 'kids')
     )
       throw new ValidationError('Página de oficinas inválida.')
+    const parentAuthority = mode === 'parents' ? this.options.parentAuthority : undefined
+    if (mode === 'parents' && !parentAuthority) throw new LiveUnavailableError()
+    const window = parentAuthority?.begin(actor)
+    let guardedProfileIds: string[] = [],
+      ownAdult = false
+    if (parentAuthority && window) {
+      await parentAuthority.session(actor, window)
+      guardedProfileIds = await parentAuthority.profiles(actor, window)
+      if (actor.sessionKind === 'regular') {
+        await parentAuthority.session(actor, window, true)
+        ownAdult = true
+      }
+    }
     // The live courses of the platform (few): the admin picks one; discovery needs it PUBLISHED.
     const liveCourses =
       (await this.options.courses?.listLiveCourses({ audience: page.audience })) ?? []
     const discoverable = new Set(
       liveCourses.filter((course) => course.status === 'published').map((course) => course.id),
     )
-    const rows = await this.repository.listCohorts({
-      actor,
-      mode,
-      cursor: page.cursor,
-      limit: limit + 1,
-      audience: page.audience,
-      discoverableCourseIds: [...discoverable],
-    })
+    const rows = await this.repository.listCohorts(
+      {
+        actor,
+        mode,
+        cursor: page.cursor,
+        limit: limit + 1,
+        audience: page.audience,
+        discoverableCourseIds: [...discoverable],
+        guardedProfileIds,
+        ownAdult,
+      },
+      window,
+    )
     const all = rows.slice(0, limit)
     const nextCursor = rows.length > limit ? all.at(-1)!.cohort.id : null
+    const qualifiedProfiles = new Set(guardedProfileIds)
+    const ownAdultSeats = new Set(
+      all
+        .filter((item) => item.cohort.course?.audience === 'adult')
+        .flatMap((item) =>
+          item.enrollments
+            .filter(
+              (enrollment) =>
+                ownAdult && enrollment.accountId === actor.id && enrollment.learnerId === actor.id,
+            )
+            .map((enrollment) => enrollment.id),
+        ),
+    )
     const own = (enrollment: LiveEnrollment) =>
-      enrollment.accountId === actor.accountId &&
-      (mode === 'parents' || enrollment.learnerId === actor.id)
+      mode === 'parents'
+        ? (enrollment.learnerId !== null && qualifiedProfiles.has(enrollment.learnerId)) ||
+          ownAdultSeats.has(enrollment.id)
+        : enrollment.accountId === actor.accountId && enrollment.learnerId === actor.id
     const visible =
       mode === 'admin'
         ? all
@@ -810,7 +875,7 @@ export class LiveService {
           this.seesRoster(actor, item.cohort) ? item.enrollments : [],
         ),
       } satisfies LiveCatalogView)
-    return this.publicIdentities.catalog({
+    const result = await this.publicIdentities.catalog({
       nextCursor,
       courses: courses.map(courseSummary),
       programs: [],
@@ -829,6 +894,8 @@ export class LiveService {
         .flatMap(summaries),
       enrollments: visible.flatMap((item) => item.enrollments.filter(own)),
     } satisfies LiveCatalogView)
+    window?.assertCurrent()
+    return result
   }
 
   /** Pure authorization over a loaded aggregate (no I/O): who is this actor in this lesson? */
@@ -1694,7 +1761,62 @@ export class LiveService {
   }
 
   async recording(actor: LiveActor, sessionId: string, occurrenceId?: string) {
-    const context = await this.requireContext(actor, sessionId)
+    if (!this.options.currentActors || !actor.deliveryActor) throw new LiveUnavailableError()
+    const window = new LiveOperationWindow(this.clock, actor.deliveryActor.sessionExpiresAt)
+    const current = await this.options.currentActors.resolve(actor.deliveryActor)
+    // CurrentLearningActor.checkedAt is the local capture timestamp. Use the actual
+    // Auth frames for remote-clock duration accounting and the private admission echo.
+    if (current.frames.kind === 'adult_account') window.narrow(current.frames.session)
+    else {
+      window.narrow(current.frames.study)
+      window.narrow(current.frames.origin)
+    }
+    window.narrow(current.frames.lifecycle)
+    window.narrow({ validUntil: current.validUntil })
+    current.assertCurrent()
+    const nativeActor: LiveActor = {
+      ...actor,
+      staff:
+        current.kind === 'adult_account' &&
+        new Set<string>(TEACHING_ROLES).has(current.currentRole),
+      admin:
+        current.kind === 'adult_account' &&
+        new Set<string>(TEAM_ADMIN_ROLES).has(current.currentRole),
+    }
+    const aggregate = await this.repository.findRoom({ sessionId }, window)
+    if (!aggregate) throw new LiveNotFoundError()
+    let context: LiveContext
+    if (current.kind === 'learner_profile') {
+      if (
+        current.identity.profileId !== actor.id ||
+        current.actor.kind !== 'learner_profile' ||
+        current.actor.actor.userId !== actor.accountId ||
+        aggregate.cohort.course?.audience !== 'kids'
+      )
+        throw new LiveNotFoundError()
+      const profileId = current.identity.profileId
+      const session = aggregate.sessions.find((item) => item.id === sessionId),
+        occurrence = aggregate.occurrences.find((item) => item.id === session?.occurrenceId),
+        enrollment = aggregate.enrollments.find(
+          (item) => item.learnerId === profileId && item.status === 'active',
+        ),
+        grant = aggregate.grants.find(
+          (item) => item.enrollmentId === enrollment?.id && item.sessionId === sessionId,
+        )
+      if (!session || !occurrence || !enrollment || !grant || aggregate.cohort.status === 'draft')
+        throw new LiveNotFoundError()
+      // The seat belongs to the factual P. Historical billing A is preserved, never impersonated
+      // by the current authorizer B and never used as the child's identity namespace.
+      context = { aggregate, session, occurrence, enrollment, grant, role: 'learner' }
+    } else {
+      if (
+        current.identity.accountId !== actor.id ||
+        (aggregate.cohort.course?.audience !== 'adult' &&
+          !(nativeActor.staff && aggregate.cohort.teacherIds.includes(actor.id)))
+      )
+        throw new LiveNotFoundError()
+      context = this.contextFor(nativeActor, aggregate, sessionId)
+    }
     this.assertAvailable(context)
     const occurrence = [...context.aggregate.occurrences]
       .filter(
@@ -1714,11 +1836,27 @@ export class LiveService {
       (!recording.published && context.role !== 'teacher')
     )
       throw new LiveNotFoundError()
+    if (!recording.policySnapshot || recording.retainUntil !== recording.policySnapshot.retainUntil)
+      throw new LiveUnavailableError('O prazo original da gravação não está qualificado.')
+    window.assertCurrent()
+    current.assertCurrent()
     return {
       storageKey: recording.storageKey,
       occurrenceId: occurrence.id,
       version: recording.version,
-      expiresAt: context.grant?.endsAt ?? context.session.accessEndsAt,
+      expiresAt: new Date(
+        Math.min(
+          Date.parse(context.grant?.endsAt ?? context.session.accessEndsAt),
+          Date.parse(recording.policySnapshot.retainUntil),
+        ),
+      ).toISOString(),
+      retentionExpiresAt: recording.policySnapshot.retainUntil,
+      actorSessionId:
+        current.actor.kind === 'adult_account'
+          ? current.actor.sessionId
+          : current.actor.actor.sessionId,
+      admissionUntil: window.validUntil,
+      admissionCheckedAt: window.checkedAt,
     }
   }
 
@@ -1753,10 +1891,13 @@ export class LiveService {
         throw new LiveConflictError('A gravação precisa de um arquivo confirmado para revisão.')
       recording.state = update.state
       if (update.storageKey !== undefined) recording.storageKey = update.storageKey
-      // The retention is fixed once, from the policy in force when the footage starts.
-      const policy = liveRecordingPolicyOf(aggregate.cohort)
-      if (policy && recording.retainUntil == null)
-        recording.retainUntil = liveRecordingRetainUntil(occurrence.endsAt, policy)
+      // An ACK never chooses today's mutable policy or extends the original deadline.
+      if (
+        ['starting', 'recording', 'processing', 'review'].includes(update.state) &&
+        (!recording.policySnapshot ||
+          recording.retainUntil !== recording.policySnapshot.retainUntil)
+      )
+        throw new LiveUnavailableError('A política original da gravação não está qualificada.')
       recording.published = false
       recording.version =
         Math.max(

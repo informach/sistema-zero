@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Descoberta de perfis para consentimento (revisão117,05/12/2026)
+
+`auth-guarded-profile-discovery`: POST privado no path do Core, HMAC exclusivamente
+Members, até4096bytes. Remove identidade humana antes de encaminhar ao Auth. Limite
+600/min por `identity.actor.userId`, não por consumidor compartilhado. A resposta
+enumera perfis; não concede guarda nem permissão de consentimento.
+Prova da borda em `tests/integration/guarded-profile-discovery-consumers.test.ts`.
+
+
 ## Bibliotecas do responsável e "Para fazer" (proposta Família, Etapa 3, 05/12/2026)
 
 Em `activity-player-routes.ts`: leituras `members-parents-child-activity-libraries` e

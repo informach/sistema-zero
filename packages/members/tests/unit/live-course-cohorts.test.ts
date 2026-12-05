@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { LiveService, type LiveServiceOptions } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
 import {
@@ -8,10 +9,12 @@ import {
   LiveConflictError,
   LiveNotFoundError,
 } from '../../src/domain/live/live.errors'
+import { admitLiveRecording } from '../../src/domain/live/recording-admission'
 import type { LiveRecordingSegmentTime } from '../../src/domain/live/recording-chapters'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import type { LiveRewardsPort } from '../../src/domain/ports/live-rewards.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 import { InMemoryLiveWorkspaceRepository } from '../fakes/live-workspace-in-memory'
 
 const admin: LiveActor = {
@@ -44,6 +47,7 @@ async function setup(options: LiveServiceOptions = {}) {
   const repository = new InMemoryLiveRepository()
   const courses = new InMemoryLiveCourses()
   const { course, lessons } = courses.add({ lessons: 2, sections: 3, audience: 'kids' })
+  const parents = [bia, caio].map((child) => liveParentActor(child.accountId, randomUUID(), now))
   const live = new LiveService(
     repository,
     () => now,
@@ -52,7 +56,19 @@ async function setup(options: LiveServiceOptions = {}) {
         name: learnerId === bia.id ? 'Bia' : 'Caio',
       }),
     },
-    { mediaReady: true, courses, ...options },
+    {
+      mediaReady: true,
+      courses,
+      parentAuthority: liveParentAuthorityFixture(
+        () => now,
+        new Map(parents.map((parent) => [parent.id, parent.sessionId!])),
+        new Map([
+          [bia.accountId, new Set([bia.id])],
+          [caio.accountId, new Set([caio.id])],
+        ]),
+      ),
+      ...options,
+    },
   )
   const { cohort, sessions } = await live.createCohort(admin, course.id, cohortInput)
   await live.updateCohort(admin, cohort.id, { status: 'open' })
@@ -64,6 +80,7 @@ async function setup(options: LiveServiceOptions = {}) {
     })
   return {
     live,
+    parents,
     repository,
     courses,
     course,
@@ -388,6 +405,20 @@ describe('gravação com Vimeo e capítulos', () => {
         return segments
       },
     })
+    const policy = { purpose: 'cohort_replay' as const, retentionDays: 30 }
+    await f.live.updateCohort(admin, f.cohort.id, { recordingPolicy: policy })
+    const aggregate = (await f.repository.findCohort(f.cohort.id))!
+    for (const parent of f.parents) {
+      const enrollment = aggregate.enrollments.find((item) => item.accountId === parent.id)!
+      await f.live.decideRecordingConsent(parent, enrollment.id, {
+        granted: true,
+        termsVersion: LIVE_RECORDING_TERMS_VERSION,
+        policy,
+      })
+    }
+    await f.repository.roomTransaction({ sessionId: f.session.id }, (current) =>
+      admitLiveRecording(current, f.session.occurrenceId, new Date(startsAt)),
+    )
     const [first, second, third] = f.lessons[0]!.sectionIds as [string, string, string]
     await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
     f.setTime('2026-11-07T17:10:00.000Z')

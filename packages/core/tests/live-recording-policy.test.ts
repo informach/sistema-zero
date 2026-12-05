@@ -3,6 +3,7 @@ import {
   LIVE_RECORDING_RETENTION_DAYS_MAX,
   LIVE_RECORDING_TERMS_VERSION,
   type LiveRecordingConsent,
+  LiveRecordingConsentDecisionSchema,
   type LiveRecordingPolicy,
   liveRecordingConsentText,
   liveRecordingConsentValid,
@@ -27,6 +28,22 @@ function consent(overrides: Partial<LiveRecordingConsent> = {}): LiveRecordingCo
 }
 
 describe('gravação do encontro online (proposta Família, Etapa 4)', () => {
+  test('a decisão carrega a política exata lida sem alternativas ou campos de autoridade', () => {
+    const decision = { granted: true, termsVersion: LIVE_RECORDING_TERMS_VERSION, policy }
+    expect(LiveRecordingConsentDecisionSchema.parse(decision)).toEqual(decision)
+    for (const invalid of [
+      { granted: true, termsVersion: LIVE_RECORDING_TERMS_VERSION },
+      { ...decision, granted: 'true' },
+      { ...decision, actorId: 'forged' },
+      { ...decision, policy: { ...policy, retentionDays: 91 } },
+      { ...decision, policy: { ...policy, purpose: 'public_catalog' } },
+      { ...decision, policy: { ...policy, granted: true } },
+    ])
+      expect(LiveRecordingConsentDecisionSchema.safeParse(invalid).success).toBe(false)
+    expect(
+      LiveRecordingConsentDecisionSchema.parse({ ...decision, termsVersion: 'old' }).termsVersion,
+    ).toBe('old')
+  })
   test('a política só aceita a finalidade conhecida e o prazo de 1 a 90 dias', () => {
     expect(liveRecordingPolicyIssue(policy)).toBeNull()
     expect(liveRecordingPolicyIssue({ purpose: 'cohort_replay', retentionDays: 1 })).toBeNull()

@@ -17,6 +17,7 @@ import {
   liveRecordingJobs,
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { ensureCourseTables } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -607,6 +608,11 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
         .where(eq(liveRecordingJobs.occurrenceId, session.occurrenceId))
       expect(job?.segments).toHaveLength(2)
       expect(JSON.stringify(job?.segments)).not.toContain('"key"')
+      await syntheticRecordingAdmission(
+        repository,
+        session.occurrenceId,
+        new Date('2026-11-07T17:00:00Z'),
+      )
       const recording = await service.setRecordingState(session.occurrenceId, {
         state: 'review',
         storageKey: `live/recordings/${session.occurrenceId}/${jobId}/1/replay.mp4`,

@@ -14,6 +14,7 @@ import {
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { persistLiveCourse } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -61,6 +62,11 @@ describe.skipIf(!databaseUrl)('Coordenação do gravador no PostgreSQL', () => {
       recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
       schedule: [{ startsAt: '2026-11-07T17:00:00Z', endsAt: '2026-11-07T18:00:00Z' }],
     })
+    await syntheticRecordingAdmission(
+      repository,
+      sessions[0]!.occurrenceId,
+      new Date('2026-11-07T17:00:00Z'),
+    )
     await repository.transaction(cohort.id, (aggregate) => {
       aggregate.occurrences[0]!.state = 'live'
     })

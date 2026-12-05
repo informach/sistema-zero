@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import type { LiveCohort, LiveEnrollment } from './contracts'
 import { liveDeliveryModeOf, liveDeliveryUsesMedia } from './delivery'
 
@@ -23,6 +24,23 @@ export interface LiveRecordingPolicy {
   purpose: LiveRecordingPurpose
   retentionDays: number
 }
+
+export const LiveRecordingPolicySchema = z.strictObject({
+  purpose: z.enum(LIVE_RECORDING_PURPOSES),
+  retentionDays: z
+    .number()
+    .int()
+    .min(LIVE_RECORDING_RETENTION_DAYS_MIN)
+    .max(LIVE_RECORDING_RETENTION_DAYS_MAX),
+})
+
+/** Echo of the actual text/policy read. The server compares it; it never substitutes today's policy. */
+export const LiveRecordingConsentDecisionSchema = z.strictObject({
+  granted: z.boolean(),
+  termsVersion: z.string().min(1).max(80),
+  policy: LiveRecordingPolicySchema,
+})
+export type LiveRecordingConsentDecision = z.infer<typeof LiveRecordingConsentDecisionSchema>
 
 /** A decisão de uma família sobre a gravação, num assento. */
 export interface LiveRecordingConsent {

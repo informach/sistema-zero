@@ -65,7 +65,7 @@ test('o cartão da família e a escolha da criança falam com o Família', async
       new Response(child.stderr).text(),
     ])
     expect(code, out + err).toBe(0)
-    expect(out + err).toContain('4 pass')
+    expect(out + err).toContain('8 pass')
   } finally {
     clearTimeout(timer)
     if (child.exitCode === null) child.kill()
