@@ -1,7 +1,12 @@
 import { resolve } from 'node:path'
 import { buildKernel } from '../../packages/multiplayer-sim/scripts/build'
 import { createDisposableServices } from './disposable-services'
+import { readQualifiedKernel } from './qualified-kernel'
 import { buildVerifiedChildEnvironment } from './test-env'
+
+const requiredQualified = process.env.MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL
+if (requiredQualified !== undefined && requiredQualified !== '1')
+  throw new Error('A exigência de kernel qualificado deve usar o valor explícito 1.')
 
 if (process.env.MULTIPLAYER_TEST_ARTIFACT)
   throw new Error('A qualificação exige o artefato reproduzível padrão.')
@@ -15,7 +20,11 @@ const contracts = Bun.spawn(
   },
 )
 if ((await contracts.exited) !== 0) throw new Error('Contratos de regras divergentes.')
-await buildKernel(true)
+// The CI producer already built twice. Its consumer must fail closed if that exact
+// artifact is missing or invalid, rather than hiding a broken handoff with a rebuild.
+// Local use still builds reproducibly by default and passes the same qualification.
+if (requiredQualified !== '1') await buildKernel(true)
+await readQualifiedKernel()
 const services = await createDisposableServices()
 try {
   const child = Bun.spawn(

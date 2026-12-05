@@ -1,10 +1,12 @@
 import { expect, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
 interface Step {
   uses?: string
   run?: string
   with?: Record<string, unknown>
+  env?: Record<string, unknown>
 }
 interface Job {
   needs?: string[]
@@ -64,4 +66,37 @@ test.each([
 
 test('o deploy depende também da produção do artefato qualificado', () => {
   expect(jobs['deploy-staging']!.needs).toContain('multiplayer-kernel')
+})
+
+test('a suíte principal recebe a mesma revisão e não prepara serviços após produtor reprovado', () => {
+  const consumer = jobs.ci!
+  expect(consumer.needs).toContain('multiplayer-kernel')
+  const download = consumer.steps.findIndex(
+    (step) =>
+      step.uses === 'actions/download-artifact@v4' &&
+      String(step.with?.name).startsWith('multiplayer-kernel-'),
+  )
+  const run = consumer.steps.findIndex((step) =>
+    step.run?.includes('scripts/multiplayer/test-foundation.ts'),
+  )
+  expect(download).toBeGreaterThanOrEqual(0)
+  expect(run).toBeGreaterThan(download)
+  expect(consumer.steps[download]!.with).toMatchObject({
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact artifact name for the current revision.
+    name: 'multiplayer-kernel-${{ github.sha }}',
+    path: '.cache/multiplayer-sim',
+  })
+  expect(consumer.steps[run]!.env?.MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL).toBe('1')
+  const gate = consumer.steps.find((step) => step.env?.KERNEL_RESULT !== undefined)
+  if (!gate?.run) throw new Error('Barreira do produtor ausente.')
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
+    const child = spawnSync(shell, ['--noprofile', '--norc', '-c', gate.run], {
+      env: { ...process.env, KERNEL_RESULT: result },
+      encoding: 'utf8',
+      timeout: 5000,
+    })
+    expect(child.error).toBeUndefined()
+    expect(child.status === 0).toBe(result === 'success')
+  }
 })
