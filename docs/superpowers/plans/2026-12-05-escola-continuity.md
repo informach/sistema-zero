@@ -90,12 +90,12 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
 - [ ] Nova versão não herda aprovação; remoção de vínculo vale também em links/anexos.
 - [ ] Provar HTTP/SQL com escolas A/B, professor removido, revisão concorrente e fontes fora.
 
-## Entrega
+## Entrega do lote técnico encerrado (escopo da passagem em 05/12)
 
-- [ ] Atualizar README, guias dos pacotes e relatório de QA por lote, sem declarar só o esqueleto
+- [x] Atualizar README, guias dos pacotes e relatório de QA por lote, sem declarar só o esqueleto
   como funcionalidade pronta.
-- [ ] Rever composição atual com outras frentes, integrar somente o que está qualificado.
-- [ ] Registrar CI, SQL, navegador, migrations e diferença entre código enviado e deploy observado.
+- [x] Rever composição atual com outras frentes, integrar somente o lote técnico qualificado.
+- [x] Registrar CI, SQL, navegador, migrations e diferença entre código integrado e deploy observado.
 
 ## Evidências e pendências da candidata (05/12/2026)
 
@@ -266,3 +266,16 @@ Isso não conclui S02 nem abre o mural do S03. S01 ainda exige conferir todos os
 A passagem registra esses limites e a sequência da próxima frente sem nova decisão de produto.
 
 Resultado final do CI e SHA do merge: ver seção de fechamento da passagem, atualizada após aceite.
+
+
+### Fechamento local confirmado
+
+- Código `da635fcd7d` aprovado em **31/31** jobs da rodada
+  [47540763550](https://github.com/informach/sistema-zero/actions/runs/47540763550).
+- Candidata local `23a6dc09bc`: evidência/documentação e nove reparos de comentários após o
+  código testado; nenhuma linha executável diferente. Artefatos oficiais de schema reconferidos.
+- Merge na staging **local**: `ea81b0d0ae`, sem conflitos, preservando a base/A4 `5700a4a6f7`.
+  Árvore idêntica à candidata. A documentação de encerramento foi registrada depois desse merge.
+- Nenhum push da staging, deploy, migration de ambiente ou alteração de dados de clientes.
+- Trabalho encerrado por solicitação de Helena. S01/S02/S03 conservam as pendências discriminadas
+  na passagem; não retirar as contenções nem anunciar tablet/mural como concluídos.

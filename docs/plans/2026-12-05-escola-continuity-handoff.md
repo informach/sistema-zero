@@ -12,7 +12,8 @@ encerramento. A abertura completa do tablet e do mural **não está concluída**
 - Base da outra frente preservada: A4 `5700a4a6f7`, incorporada por `62dda75603`, sem conflitos.
 - A worktree principal `C:/Users/tocha/projects/sistema-zero` contém alterações de outras frentes;
   não é o destino deste merge. Não descartar arquivos nem trocar sua branch.
-- Estado do merge e evidência final: registrar no fechamento abaixo depois do aceite do CI.
+- Merge local realizado: `ea81b0d0ae20d669249efcfe39dd67aac0bbe04e`, sem conflitos;
+  candidata `23a6dc09bc5e6f292f4924b522e329e5ba3d3da7`. Ver o fechamento abaixo.
 - Não houve alteração de dados de clientes, R2 ou implantação de ambiente neste lote.
 
 ## Lote técnico fechado
@@ -161,4 +162,15 @@ da outra frente. Não fazer push da staging nem deploy no encerramento desta ses
 [Registro dos jobs](../qa/2026-12-05-escola-continuity-ci.json). O complemento local posterior
 contém documentação/evidência e reparo de UTF-8 em nove linhas de comentários; todas as linhas
 executáveis foram comparadas e permanecem idênticas ao SHA qualificado. Biome restrito e
-`git diff --check` passaram. O merge local será registrado na cópia deste documento na staging.
+`git diff --check` passaram.
+
+**Integração local concluída:** merge `ea81b0d0ae20d669249efcfe39dd67aac0bbe04e`,
+sem conflitos, sobre `5700a4a6f764493073d6d8306812f9d2c5868709`. Ambos os pais foram conferidos;
+a árvore do merge é idêntica à candidata `23a6dc09bc5e6f292f4924b522e329e5ba3d3da7`
+(`d4cfd0f1085d1397f43855f9d847f970c48d461b`). A A4 e os demais lotes da base foram preservados.
+Esta atualização de documentação é posterior ao merge e não altera código executável.
+
+**Parada solicitada:** lote técnico encerrado e transferido para a próxima frente pelos passos
+acima. Sem push da staging, implantação remota, execução de migration em ambiente ou abertura
+pública dos recursos ainda pendentes. A staging local é a referência para retomar; não há WIP
+necessário para completar este lote.

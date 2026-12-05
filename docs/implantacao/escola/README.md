@@ -1,8 +1,8 @@
 # Jornada única + Sistema Zero Escola (implantação)
 
 > **Continuidade, 05/12 — transferência de frente:** o lote técnico de origem/armazenamento,
-> publicação durável e fronteiras nativas está sendo encerrado para integração apenas local,
-> por pedido de Helena. [Estado, CI, merge e retomada](../../plans/2026-12-05-escola-continuity-handoff.md).
+> publicação durável e fronteiras nativas foi integrado à staging **local**, com 31/31 jobs
+> aprovados, e encerrado para outra frente continuar, por pedido de Helena. [Estado, CI, merge e retomada](../../plans/2026-12-05-escola-continuity-handoff.md).
 > O tablet completo e o mural ainda não estão liberados. Os relatos dos lotes abaixo são histórico;
 > a pendência de implementação não exige uma nova decisão da coordenação.
 
