@@ -1474,6 +1474,8 @@ jobs:
                   # catálogo de blocos e o avaliador do Estúdio (`@sistemazero/studio/server-project-checks`);
                   # sem ele aqui, um bloco novo era aceito na autoria (admin) e recusado na correção.
                   packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/multiplayer-client/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/multiplayer-sim/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
                   packages/pensa/*) add community-kids; add_palco; add_escola; add community ;; # planejamento compartilhado pelos dois públicos
                   # Bloco de aula do Pinta: o renderizador de blocos é COMPARTILHADO (o adulto
                   # compila o pacote mesmo sem usar o bloco) e o admin embute o editor na autoria

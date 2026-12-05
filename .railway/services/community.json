@@ -14,6 +14,8 @@
       "/packages/molda-cenarios-core/**",
       "/packages/molda-cenarios/**",
       "/packages/molda-cenarios-motor/**",
+      "/packages/multiplayer-client/**",
+      "/packages/multiplayer-sim/**",
       "/packages/pensa/**",
       "/packages/pinta/**",
       "/packages/studio/**",
