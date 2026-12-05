@@ -59,7 +59,10 @@ test('salvar durante a revisão preserva os blocos ao voltar para compartilhar',
 for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
   test(`Livro 3D: primeira página, leitura e tela cheia ${sample}`, async ({ browser }, info) => {
     test.skip(!process.env.BOOK_PERFORMANCE, 'Timings require the dedicated remote instrumentation')
-    test.setTimeout(90000)
+    // The software-GPU retina baseline also captures two full screenshots.
+    // Each loading phase retains its explicit limit below; artifact capture has
+    // its own budget and cannot relax the first-texture or high-resolution waits.
+    test.setTimeout(180000)
     const context = await browser.newContext({
       viewport: { width: Number(process.env.BOOK_VIEWPORT ?? 1280), height: 800 },
       deviceScaleFactor: Number(process.env.BOOK_DPR ?? 1),
@@ -78,7 +81,7 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       await page.getByRole('button', { name: 'Próxima página', exact: true }).click()
       await expect(page.getByText(/^2–3 de/)).toBeVisible()
       await page.waitForTimeout(700) // Virada física de 600 ms, somente para a captura visual.
-      await page.screenshot({ path: info.outputPath('inline.png') })
+      await page.screenshot({ path: info.outputPath('inline.png'), timeout: 30000 })
       const beforeFullscreen = textures.length
       const highWidth = Math.min(3072, Math.round(2048 * Number(process.env.BOOK_DPR ?? 1)))
       await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
@@ -91,7 +94,7 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
           { timeout: 30000 },
         )
         .toBe(true)
-      await page.screenshot({ path: info.outputPath('fullscreen.png') })
+      await page.screenshot({ path: info.outputPath('fullscreen.png'), timeout: 30000 })
       await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
       await page.getByRole('button', { name: 'Ler por páginas', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Livro 3D', exact: true })).toHaveAttribute(
