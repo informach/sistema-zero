@@ -131,3 +131,11 @@ Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produçã
 
 - [x] Contrato de retirada/transporte de capacidades após boot, identidade do snapshot, dono anterior ao programa, revogação tipada e concessão de uma vez livre pelo supervisor antes dos callbacks ociosos. O console e as missões não disputam uma entrada do interpretador. Componente `02e650164a`; [qualificação e limites](../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md).
 - [ ] Fornecer esse contrato pela inicialização real do Frame e pela execução da revisão salva no editor; qualificar quatro Pyodide e aprovar o artefato. C e F integrais continuam abertas.
+
+
+### Encerramento da rodada a pedido da dona em 05/12/2026
+
+- [x] Componente Turtle do bootstrap real entre anfitrião, Frame protegido e Worker/Pyodide, incorporado em `51777f1abf`. A capacidade segue fora do documento; o artefato antigo é recusado antes da admissão. A prova Chromium usa a receita oficial de 129 arquivos e uma execução Python real com quatro participantes no kernel. Quatro formas reais, recusa de controles alheios, teclado próprio, poses Python confirmadas e encerramento físico dos Workers passaram. [Recibo, fontes e limites](../../qa/multiplayer/MP-30-turtle-bootstrap-pyodide-20261205.md).
+- [ ] Integrar o pedido à revisão salva e ao anfitrião real do editor; comprovar quatro Frames, Código/Ponte/Blocos, três navegadores, toque, privado, pausa/erro/troca e cem ciclos; concluir os demais motores e a aprovação da release. C/D/E/F integrais e MP-30 à MP-38 continuam abertas.
+
+A implementação foi interrompida por solicitação da dona depois desse componente fechado. A frente seguinte deve começar pelo [repasse de continuidade](../../qa/multiplayer/REPASSE-MP30-MP38-20261205.md), com os SHAs, a situação do CI, o experimento WebKit preservado e as mudanças remotas ainda não conciliadas. Não há liberação de produto nem deploy neste encerramento.
