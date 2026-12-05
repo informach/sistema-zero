@@ -1,0 +1,34 @@
+name: Aulas — perfil de desempenho
+on:
+  push:
+    branches: [diagnose/jardim-saida-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Medir fases com o projeto oficial e conferir os mesmos veredictos
+        shell: bash
+        run: |
+          export SZ_CHECK_CHROMIUM="$(node -e "process.stdout.write(require('./packages/studio/node_modules/playwright-core').chromium.executablePath())")"
+          bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aulas-baseline-desempenho
+          include-hidden-files: true
+          path: .cache/jardim-perfil.json
