@@ -38,15 +38,25 @@ await runFamiliaComponentBrowser(
     ])
     const mine = page.getByRole('region', { name: /^Minha lista/ })
     assert.deepEqual(await mine.locator('strong').allTextContents(), ['Ilha dos símbolos'])
+    const editorial = page.getByRole('region', { name: /^Vida digital em família/ })
+    assert.deepEqual(await editorial.locator('strong').allTextContents(), [
+      'Câmera e luz',
+      'Por onde começar',
+    ])
+    assert.equal(
+      await editorial.getByRole('link', { name: 'Ver trilha' }).getAttribute('href'),
+      '/aprender/trilhas/11111111-1111-4111-8111-111111111111',
+    )
     const track2d = page.getByRole('region', { name: /^Jogos 2D/ })
     assert.equal(
       await track2d.getByRole('link', { name: 'Ver trilha' }).getAttribute('href'),
       '/aprender/trilhas/2d',
     )
     await page.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
-    // O curso fora do acesso abre a oferta em outra aba, e o cartão avisa.
+    // O curso fora do acesso leva ao pacote na mesma aba (o cadeado que mostra valor).
     const locked = track2d.getByRole('link', { name: /Cabana das peças/ })
-    assert.equal(await locked.getAttribute('target'), '_blank')
+    assert.equal(await locked.getAttribute('target'), null)
+    assert.equal(await locked.getAttribute('href'), '/pacote?curso=curso-5')
     await page.screenshot({ path: join(artifacts, 'aprender-1280.png'), fullPage: true })
 
     // Guardar um curso: PUT no caminho dele e a prateleira "Minha lista" ganha o curso na frente.

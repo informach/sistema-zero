@@ -5,9 +5,14 @@ import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnCatalog } from '@/components/familia/learn/learn-catalog'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
-import type { LearnCourse, SavedCourseRef } from '@/lib/learn-shelves'
+import { editorialShelves, type LearnCourse, type SavedCourseRef } from '@/lib/learn-shelves'
 import type { CourseProgress } from '@/lib/types'
-import { listCatalog, listMyCourses, listSavedCoursesReadonly } from '@/server/members'
+import {
+  listCatalog,
+  listMyCourses,
+  listPublishedTracksReadonly,
+  listSavedCoursesReadonly,
+} from '@/server/members'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +21,8 @@ export const dynamic = 'force-dynamic'
  * ("Continue assistindo", "Minha lista", uma por trilha, "Todos os cursos"). Dá para seguir uma
  * trilha ou abrir direto qualquer curso. A Jornada do Criador mora em Criar jogos. O catálogo traz o
  * acesso, o nível, o eixo e os marcos; Meus cursos traz as aulas feitas; a lista vem do Members
- * (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da página segue).
+ * (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da página segue). As
+ * trilhas editoriais (`GET /members/tracks?audience=adult`) também: sem leitura, só elas somem.
  */
 export default async function CatalogPage() {
   const collection = await listMyCourses()
@@ -25,9 +31,10 @@ export default async function CatalogPage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const myCourses = requireStudyCourses(collection.body)
-  const [catalog, savedRead] = await Promise.all([
+  const [catalog, savedRead, tracks] = await Promise.all([
     listCatalog().catch(() => null),
     listSavedCoursesReadonly().catch(() => null),
+    listPublishedTracksReadonly().catch(() => null),
   ])
   const progressBySlug: Record<string, CourseProgress> = Object.fromEntries(
     myCourses.map((course) => [course.courseSlug, course.progress]),
@@ -72,7 +79,11 @@ export default async function CatalogPage() {
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
           </section>
         ) : (
-          <LearnCatalog courses={courses} saved={saved} />
+          <LearnCatalog
+            courses={courses}
+            saved={saved}
+            editorial={editorialShelves(tracks ?? [], courses)}
+          />
         )}
       </PageBody>
     </>

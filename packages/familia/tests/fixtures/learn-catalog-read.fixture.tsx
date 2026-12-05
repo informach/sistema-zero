@@ -48,6 +48,7 @@ mock.module('@/server/members', () => ({
       : { status: 200, body: { courses: mode === 'started' ? [course] : [] } }
   },
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
+  listPublishedTracksReadonly: async () => [],
 }))
 const { default: CatalogPage } = await import('../../src/app/(app)/aprender/page')
 

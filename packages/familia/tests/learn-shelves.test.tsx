@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { SaveCourseButton } from '../src/components/familia/learn/save-course-button'
 import {
   continueWatching,
+  editorialShelves,
   type LearnCourse,
   readLearnTab,
   savedShelf,
@@ -33,6 +34,57 @@ const progress = (completedLessons: number, totalLessons = 4) => ({
   completedLessons,
   totalLessons,
   percent: Math.round((completedLessons / totalLessons) * 100),
+})
+
+function track(id: string, courseIds: string[], featured = false) {
+  return {
+    id,
+    name: `Trilha ${id}`,
+    objective: 'Um passo possível na rotina da família.',
+    featured,
+    courses: courseIds.map((courseId) => ({
+      courseId,
+      slug: 'qualquer',
+      title: 'Título da trilha',
+      subtitle: null,
+      coverImageUrl: null,
+    })),
+  }
+}
+
+describe('as trilhas editoriais', () => {
+  test('cada curso é o MESMO do catálogo, na ordem sugerida pela autoria', () => {
+    const a = course()
+    const b = course({ progress: progress(2) })
+    const [shelf] = editorialShelves([track('t1', [b.courseId, a.courseId])], [a, b])
+    expect(shelf?.courses).toEqual([b, a])
+    expect(shelf?.name).toBe('Trilha t1')
+  })
+
+  test('curso que o catálogo não mostra fica de fora; trilha sem curso não vira prateleira', () => {
+    const a = course()
+    const missing = '00000000-0000-4000-8000-999999999999'
+    const shelves = editorialShelves(
+      [track('t1', [missing, a.courseId]), track('t2', [missing])],
+      [a],
+    )
+    expect(shelves.map((shelf) => shelf.id)).toEqual(['t1'])
+    expect(shelves[0]?.courses).toEqual([a])
+  })
+
+  test('destacadas primeiro, sem mudar a ordem entre as demais', () => {
+    const a = course()
+    const shelves = editorialShelves(
+      [
+        track('t1', [a.courseId]),
+        track('t2', [a.courseId], true),
+        track('t3', [a.courseId]),
+        track('t4', [a.courseId], true),
+      ],
+      [a],
+    )
+    expect(shelves.map((shelf) => shelf.id)).toEqual(['t2', 't4', 't1', 't3'])
+  })
 })
 
 describe('as prateleiras', () => {

@@ -1,3 +1,4 @@
+import type { PublishedTrack } from '@sistemazero/core/editorial'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
@@ -60,4 +61,47 @@ export function shelfCourseState(course: LearnCourse): ShelfCourseState {
   if (isCourseDone(course)) return 'done'
   if ((course.progress?.completedLessons ?? 0) > 0 || course.continueLessonId) return 'progress'
   return 'start'
+}
+
+/** Uma trilha editorial pronta para a prateleira: os cursos já casados com o catálogo. */
+export type EditorialShelf = {
+  id: string
+  name: string
+  objective: string
+  featured: boolean
+  courses: LearnCourse[]
+}
+
+/**
+ * As trilhas editoriais do Aprender (proposta Família: "Trilhas referenciam cursos; um curso
+ * mantém ID, conteúdo, matrícula, autoria e progresso próprios"). Cada curso da trilha é o MESMO
+ * do catálogo, casado pelo `courseId` e na ordem sugerida pela autoria; curso que o catálogo
+ * desta pessoa não mostra fica de fora ("vitrine mostra somente o que pode ser utilizado"), e
+ * trilha sem curso não vira prateleira. Destacadas primeiro, sem mudar a ordem entre as demais.
+ */
+export function editorialShelves(
+  tracks: readonly PublishedTrack[],
+  courses: readonly LearnCourse[],
+): EditorialShelf[] {
+  const byId = new Map(courses.map((course) => [course.courseId, course]))
+  const shelves = tracks.flatMap((track) => {
+    const matched = track.courses.flatMap((ref) => {
+      const course = byId.get(ref.courseId)
+      return course ? [course] : []
+    })
+    if (matched.length === 0) return []
+    return [
+      {
+        id: track.id,
+        name: track.name,
+        objective: track.objective,
+        featured: track.featured,
+        courses: matched,
+      },
+    ]
+  })
+  return [
+    ...shelves.filter((shelf) => shelf.featured),
+    ...shelves.filter((shelf) => !shelf.featured),
+  ]
 }
