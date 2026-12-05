@@ -30,6 +30,10 @@ function num(value: unknown): number {
   return n
 }
 
+// Chamada que pode ter custado e cujo valor ninguém soube (modelo sem preço que respondeu sem uso
+// informado, ou tempo esgotado num elo sem estimativa). Com teto ligado, segura novas reservas do
+// fornecedor no período (não dá para provar que cabe). No Admin, aparece como contagem
+// (`unknownCostCalls`) e entra no gasto como zero; a página nunca quebra por causa dela.
 const unknownCost = sql`(${calls.status} in ('uncertain','reserved') and ${calls.estimateMicroUsd}=0) or (${calls.status}='confirmed' and ${calls.actualMicroUsd} is null)`
 
 export class DrizzleCallLedger implements CallLedger {
@@ -197,12 +201,12 @@ export class DrizzleCallLedger implements CallLedger {
             lt(calls.createdAt, periodEnd),
           ),
         )
-      if (num(row?.unknown) > 0) throw new Error('Custo de IA ainda não qualificado')
       return {
         confirmedMicroUsd: num(row?.confirmed),
         uncertainMicroUsd: num(row?.uncertain),
         reservedMicroUsd: num(row?.reserved),
         calls: num(row?.calls),
+        unknownCostCalls: num(row?.unknown),
       }
     })
   }
@@ -226,7 +230,6 @@ export class DrizzleCallLedger implements CallLedger {
           when ${calls.status} = 'confirmed' then coalesce(${calls.actualMicroUsd}, ${calls.estimateMicroUsd})
           when ${calls.status} = 'uncertain' or (${calls.status}='reserved' and ${calls.expiresAt}<=statement_timestamp()) then ${calls.estimateMicroUsd}
           else 0 end), 0)`,
-          unknown: sql<string>`count(*) filter(where ${unknownCost})`,
         })
         .from(calls)
         .where(
@@ -244,8 +247,6 @@ export class DrizzleCallLedger implements CallLedger {
           ),
         )
         .groupBy(calls.use, calls.provider, calls.model)
-      if (rows.some((row) => num(row.unknown) > 0))
-        throw new Error('Custo de IA ainda não qualificado')
       return rows.map((r) => ({
         use: r.use,
         provider: r.provider,

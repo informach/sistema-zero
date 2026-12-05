@@ -72,6 +72,7 @@ describe('Fornecedores de IA: regras da tela', () => {
       pausedUntil: null,
       pauseReason: null,
       calls: 50,
+      unknownCostCalls: 0,
     }
     expect(limitFraction(spend)).toBe(0.65)
     expect(limitFraction({ ...spend, limitUsd: null })).toBeNull()

@@ -102,7 +102,7 @@ mock.module('@/server/parent-course-offers', () => ({ loadParentSaleOffers: noPr
 mock.module('@/lib/env', () => ({
   getEnv: () => ({ FUNNEL_URL: null, LESSON_DRAFTS_ENABLED: true }),
 }))
-mock.module('@sistemazero/member-shell/server/openrouter-transcribe', () => ({
+mock.module('@sistemazero/member-shell/server/voice-transcribe', () => ({
   isVoiceInputConfigured: () => false,
 }))
 const coursePage = (await import('../../src/app/(app)/cursos/[slug]/page')).default,

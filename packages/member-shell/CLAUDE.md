@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## IA pelo serviço de IA (05/12/2026) — vale acima de qualquer menção antiga a OpenRouter abaixo
+
+- **Nenhuma chamada direta a fornecedor.** Zappy, montador, descrição do Mural, Pensa, voz e a
+  conferência de custo do Estúdio pedem ao `@sistemazero/ai` pelo gateway (`server/ai.ts`,
+  `aiClient()`, consumidor HMAC `member-shell` com `MEMBER_SHELL_HMAC_SECRET`). Fornecedor, modelo,
+  fila, teto e chaves ficam no serviço de IA e na página IA do Admin; as `OPENROUTER_*` saíram da
+  env deste pacote.
+- **`server/pensa-llm.ts`:** `PensaJsonTransport` devolve o TEXTO do modelo; o corpo é neutro
+  (`{ model, use, messages, temperature, maxOutputTokens, output }`). Sem transporte, vai direto ao
+  serviço (`serviceTransport`); falha do serviço não repara (a fila de reserva já roda lá), só JSON
+  ruim repara uma vez.
+- **`server/studio-ai-transport.ts`:** o protocolo com o Members é o mesmo (reserve → dispatch →
+  chamada → settle → finish). A chamada leva `priceCaps` da reserva, `fallbackOnUncertain: false` e,
+  com a chave do responsável, `credential`. `settlementFrom` grava custo (do OpenRouter ou da tabela
+  de preços do serviço), `gen-…` só do OpenRouter, e o fornecedor e o modelo que responderam. Rótulo
+  da reserva: `STUDIO_AI_RUN_MODEL` (`ai:zappy`, `ai:studio-builder`, `ai:studio-description`).
+- **Arquivos renomeados:** `server/openrouter.ts` → `server/studio-description.ts`;
+  `server/openrouter-transcribe.ts` → `server/voice-transcribe.ts` (os apps importam
+  `@sistemazero/member-shell/server/voice-transcribe`).
+- **Conferência** (`routes/studio-ai-reconcile.ts`): a consulta da geração do OpenRouter mora no
+  serviço (`lookupGeneration`), com a chave da plataforma lá ou a do responsável no pedido.
+
 
 ## Gravação do encontro: autorização da família e o motivo para a professora (Etapa 4, 05/12/2026)
 

@@ -73,6 +73,20 @@ do GitHub ou nos serviços remotos apropriados. A máquina local fica com ediç�
 limitadas e conferências leves. Nenhum conjunto de testes prova ausência absoluta de falhas;
 o registro deve indicar o que foi exercitado e a evidência obtida, sem prometer risco zero.
 
+## Desempenho como critério de entrega
+
+Toda melhoria em staging e toda promoção para produção deve preservar a rapidez dos fluxos
+existentes. Para aulas, medir abertura das partes, editor pronto para uso, primeira página legível
+do livro, verificar objetivos e resposta recebida até liberar a próxima ação. Comparar a candidata
+exata antes/depois em condições equivalentes, distinguindo primeira abertura e uso aquecido.
+
+Registrar no plano as medidas, condições de CPU/rede, bytes e memória, além da preservação dos
+projetos e dos veredictos. Healthcheck e build não qualificam experiência rápida. Regressão de
+desempenho sem resolução em fluxo afetado bloqueia promoção; não reduzir validações ou remover
+funcionalidade para aparentar melhora. Executar testes e perfis pesados no GitHub/serviço remoto.
+A investigação urgente e as metas iniciais estão em
+[desempenho das aulas](superpowers/plans/2026-12-05-aulas-desempenho.md).
+
 ## Ambientes no Railway (projeto `sistema-zero`)
 
 Dois environments, **Postgres separado em cada um** (1 schema por serviço em ambos):

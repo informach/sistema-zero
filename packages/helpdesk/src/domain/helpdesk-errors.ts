@@ -98,7 +98,7 @@ export class GmailNotConfiguredError extends DomainError {
 }
 export class AiNotConfiguredError extends DomainError {
   readonly code = 'AI_NOT_CONFIGURED'
-  constructor(message = 'IA não configurada (OPENROUTER_API_KEY)') {
+  constructor(message = 'IA não configurada') {
     super(message)
   }
 }

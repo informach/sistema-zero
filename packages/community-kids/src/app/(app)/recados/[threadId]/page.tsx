@@ -1,4 +1,4 @@
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'

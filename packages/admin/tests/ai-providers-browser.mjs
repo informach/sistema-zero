@@ -125,6 +125,7 @@ const spend = {
       pausedUntil: null,
       pauseReason: null,
       calls: 3812,
+      unknownCostCalls: 0,
     },
     {
       provider: 'anthropic',
@@ -139,6 +140,7 @@ const spend = {
       pausedUntil: '2026-12-05T14:30:00.000Z',
       pauseReason: 'quota',
       calls: 912,
+      unknownCostCalls: 0,
     },
     {
       provider: 'openrouter',
@@ -152,6 +154,7 @@ const spend = {
       pausedUntil: null,
       pauseReason: null,
       calls: 204,
+      unknownCostCalls: 0,
     },
   ],
   byUse: [

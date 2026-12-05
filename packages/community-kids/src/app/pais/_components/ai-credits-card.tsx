@@ -31,7 +31,7 @@ export function AiTransparencyNotice() {
 /**
  * Os créditos do Zappy e do Pensa da família no mês (os dois dividem o mesmo total). Some em falha,
  * e para a equipe, que não tem teto. A descrição automática do Mural e o "Construir" do Pro gastam
- * do mesmo total (`server/openrouter.ts` e `server/studio-builder.ts` do member-shell).
+ * do mesmo total (`server/studio-description.ts` e `server/studio-builder.ts` do member-shell).
  */
 /** O que gasta crédito, inteiro e verdadeiro (as falas do Zappy nas aulas não gastam). */
 export const CREDIT_USES =

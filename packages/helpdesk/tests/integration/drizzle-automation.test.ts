@@ -478,6 +478,14 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
       await changedModel.complete(job, run(created.ticket.id, job.generation), new Date()),
     ).toBe('superseded')
   })
+  it('fila do serviço de IA ainda não lida no boot deixa o job do piloto esperando', async () => {
+    const created = await create()
+    const booting = new DrizzleAutomationRepository(second.db, () => null)
+    expect(await booting.claim(new Date())).toBeNull()
+    expect((await tickets.byId(created.ticket.id))?.handlingMode).not.toBe('human')
+    const { job } = await claim()
+    expect(job.ticketId).toBe(created.ticket.id)
+  })
   it('falha de provedor tem no máximo duas tentativas e termina em transferência', async () => {
     const created = await create()
     const first = await claim()

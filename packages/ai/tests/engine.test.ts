@@ -139,6 +139,15 @@ describe('fila padrão: mesmo modelo, OpenAI direto e OpenRouter de reserva', ()
     expect(gateway.textCalls).toHaveLength(0)
   })
 
+  test('prazo curto demais para o 1º elo: indisponível, nunca "não configurado"', async () => {
+    const gateway = new FakeGateway({ 'openai:gpt-4.1': () => ok('não chega') })
+    const result = await makeEngine({ gateway }).engine.complete(request({ timeoutMs: 1_000 }), 'm')
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    expect(result.kind).toBe('unavailable')
+    expect(gateway.textCalls).toHaveLength(0)
+  })
+
   test('helpdesk com slug da Anthropic vai direto na Anthropic com o nome dela', async () => {
     const gateway = new FakeGateway({ 'anthropic:claude-sonnet-4-5': () => ok('rascunho') })
     const result = await makeEngine({ gateway }).engine.complete(
@@ -436,5 +445,54 @@ describe('transcrição', () => {
       ['gpt-transcribe', 'principal', ['Zappy']],
       ['gpt-4o-mini-transcribe', 'reserva com vocabulário', undefined],
     ])
+  })
+
+  test('elo da Anthropic na fila da voz é pulado, e a fila segue', async () => {
+    const gateway = new FakeGateway(
+      {},
+      {
+        'openai:gpt-transcribe': () => ({ kind: 'ok', text: 'olá', durationSeconds: 3 }),
+      },
+    )
+    const { engine, settings } = makeEngine({ gateway })
+    const doc: AiSettings = structuredClone(settings.defaults())
+    doc.uses.voice = {
+      order: ['anthropic', 'openai'],
+      models: { openai: ['gpt-transcribe'], anthropic: ['claude-haiku-4-5'], openrouter: null },
+    }
+    await saveSettings(settings, doc, 0)
+    const result = await engine.transcribe(
+      aiTranscribeRequestSchema.parse({
+        audioBase64: Buffer.from('audio').toString('base64'),
+        format: 'webm',
+      }),
+      'member-shell',
+    )
+    expect(result.ok && result.text).toBe('olá')
+    if (!result.ok) return
+    expect(result.attempts[0]).toMatchObject({ provider: 'anthropic', outcome: 'skipped' })
+    expect(gateway.audioCalls.map((c) => c.provider)).toEqual(['openai'])
+  })
+
+  test('gpt-transcribe sem duração fica incerto pelo valor estimado (não "sem custo")', async () => {
+    const gateway = new FakeGateway(
+      {},
+      {
+        'openai:gpt-transcribe': () => ({ kind: 'ok', text: 'olá', durationSeconds: null }),
+      },
+    )
+    const { engine, ledger } = makeEngine({ gateway })
+    const result = await engine.transcribe(
+      aiTranscribeRequestSchema.parse({
+        audioBase64: Buffer.alloc(24_000).toString('base64'),
+        format: 'webm',
+      }),
+      'member-shell',
+    )
+    expect(result.ok).toBe(true)
+    expect(ledger.calls[0]?.status).toBe('uncertain')
+    // 24 000 bytes ÷ 4 000 bytes/s = 6 s × US$ 0,0045/min = 450 micro-USD reservados
+    expect(ledger.calls[0]?.estimateMicroUsd).toBe(450)
+    expect((await ledger.totals('openai', new Date(0), new Date(8.64e15))).unknownCostCalls).toBe(0)
   })
 })

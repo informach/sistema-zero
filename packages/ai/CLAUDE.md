@@ -9,6 +9,21 @@ disponíveis nas contas de API configuradas pela gestão (OpenAI e Anthropic), c
 primeiro; a etapa 2 (os consumidores trocando o OpenRouter direto pelo serviço) entra depois que o
 serviço existir no Railway. Veja o repasse.
 
+## Revisão completa da etapa 2 (05/12/2026)
+
+- **Custo desconhecido** (`unknownCost` em `repositories.ts`: incerto/reservado com estimativa 0, ou
+  confirmado sem valor): com teto ligado, continua segurando novas reservas do fornecedor no período
+  (decisão de `fd069c6f87`). Mas `totals`/`byUse` não lançam mais: a página de gasto devolve
+  `unknownCostCalls` por fornecedor e o Admin mostra o aviso no cartão. Antes, uma única chamada assim
+  deixava `GET /ai/admin/spend` em 503 até o mês virar.
+- **Voz:** `openai:gpt-transcribe` entrou na tabela (US$ 0,0045/min). Ele não devolve duração, então a
+  chamada fica `uncertain` pela estimativa da reserva (bytes ÷ 4000 × preço/min), nunca "confirmada"
+  por estimativa (`review-safety.test.ts`). Direto na OpenAI, o idioma vai em `languages[]` para o
+  `gpt-transcribe` (`usesLanguagesField`); os outros usam `language`. Elo da Anthropic na fila da voz
+  é pulado (`skipped`, `invalid_request`) e a fila segue, em vez de encerrar.
+- **Prazo:** quando o prazo acaba antes do 1º elo, o resultado é `unavailable`, nunca
+  `not_configured` (`finalFailure(attempts, ranOutOfTime)`).
+
 Elysia + DDD/hexagonal, schema `ai` no Postgres compartilhado, journal próprio
 (`ai_migrations`), porta 3017. Os consumidores falam com ele pelo **api-gateway** com o HMAC de
 consumidor que já têm (`helpdesk`, `marketing`, `member-shell`), usando o cliente de

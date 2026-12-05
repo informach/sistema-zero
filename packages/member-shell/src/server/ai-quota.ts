@@ -3,7 +3,7 @@ import type { MembersClient } from './clients'
 
 /**
  * Quota de IA por CONTA (50/dia + 500/mês, ajustável no members) — consumida
- * ANTES de cada ida ao OpenRouter. 1 crédito por INTERAÇÃO (mensagem do chat,
+ * ANTES de cada ida ao serviço de IA. 1 crédito por INTERAÇÃO (mensagem do chat,
  * síntese, descrição), independente de quantas chamadas LLM internas o recurso
  * faça. Recurso novo = string nova (o members valida o formato e o admin ganha
  * o breakdown de custo automaticamente).

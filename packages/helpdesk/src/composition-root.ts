@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { createAiClient, createGatewaySender } from '@sistemazero/ai-contracts/client'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AutomationService } from './application/ai/automation.service'
 import { KnowledgeAnswerService } from './application/ai/knowledge-answer.service'
@@ -23,11 +24,11 @@ import {
   portalNotifyConfig,
   portalUrls,
 } from './infrastructure/config/env'
+import { ServiceLlmClient } from './infrastructure/gateways/ai/service-llm-client'
 import { GoogleGmailClient } from './infrastructure/gateways/google/gmail-client'
 import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth-provider'
 import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
-import { OpenRouterClient } from './infrastructure/gateways/openrouter/openrouter-client'
 import { createTeamAuthorityClient } from './infrastructure/gateways/team-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { pruneAiData } from './infrastructure/persistence/drizzle/ai-retention'
@@ -127,9 +128,25 @@ export function createApplication(env: Env): Application {
   const ai = aiConfig(env)
   if (!ai) {
     logger.warn('ai.not_configured', {
-      hint: 'OPENROUTER_API_KEY/OPENROUTER_HELPDESK_MODEL ausentes — tickets seguem sem IA (ai_status=skipped)',
+      hint: 'GATEWAY_URL/HELPDESK_HMAC_SECRET ausentes — tickets seguem sem IA (ai_status=skipped)',
     })
   }
+  // IA (F3): pelo serviço de IA (gateway + HMAC do helpdesk) só quando o grupo está configurado
+  // (senão as rotas summarize/regenerate respondem 503; o worker nem monta). KB entra na F4.
+  const llmClient = ai
+    ? new ServiceLlmClient(
+        createAiClient(
+          createGatewaySender({
+            gatewayUrl: ai.gatewayUrl,
+            consumerId: 'helpdesk',
+            hmacSecret: ai.hmacSecret,
+          }),
+        ),
+        { maxTokens: 1500, timeoutMs: env.AI_TIMEOUT_MS },
+      )
+    : null
+  // A avaliação do piloto confere o 1º elo da fila do helpdesk no serviço de IA (lido na hora).
+  const pilotModel = llmClient ? () => llmClient.modelIdentity() : null
 
   // A resposta e o aviso entram na mesma transação. Sem transporte configurado
   // em dev, os jobs ficam pendentes; em produção o grupo é obrigatório no boot.
@@ -196,8 +213,8 @@ export function createApplication(env: Env): Application {
     now,
     idGen,
   )
-  const automationRepo = new DrizzleAutomationRepository(db, ai?.model ?? null)
-  const automation = new AutomationService(automationRepo, ai?.model ?? null, now)
+  const automationRepo = new DrizzleAutomationRepository(db, pilotModel)
+  const automation = new AutomationService(automationRepo, pilotModel, now)
   const aiRuns = new DrizzleAiRunRepository(db)
   const replyService = new ReplyService(
     ticketRepo,
@@ -214,17 +231,6 @@ export function createApplication(env: Env): Application {
     logger,
     aiRuns,
   )
-  // IA (F3): cliente OpenRouter só quando o grupo IA está configurado (senão as
-  // rotas summarize/regenerate respondem 503; o worker nem monta). KB entra na F4.
-  const llmClient = ai
-    ? new OpenRouterClient({
-        apiKey: ai.apiKey,
-        model: ai.model,
-        referer: ai.referer,
-        maxTokens: 1500,
-        timeoutMs: env.AI_TIMEOUT_MS,
-      })
-    : null
   const answers = new KnowledgeAnswerService(
     llmClient,
     kbRepo,

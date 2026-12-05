@@ -2,7 +2,7 @@ import {
   canAddProfile,
   resolveProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
 import {
   ProfilesNotIncluded,

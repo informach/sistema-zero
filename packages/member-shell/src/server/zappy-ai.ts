@@ -30,7 +30,6 @@ import {
   sanitizeStudioTutorExcerpt,
 } from '@sistemazero/studio/tutor-safety'
 import { z } from 'zod'
-import { getEnv } from '../lib/env'
 import type { StudioTier } from '../lib/studio-tier'
 import {
   isZappyHelpHit,
@@ -38,6 +37,7 @@ import {
   type ZappyKnowledgeHitView,
   type ZappyStoredResponseView,
 } from '../lib/types'
+import { STUDIO_AI_RUN_MODEL } from './ai'
 import { PENSA_CHILD_SAFETY_CLAUSE } from './child-safety'
 import { completePensaJson, type PensaJsonTransport } from './pensa-llm'
 import {
@@ -1492,14 +1492,13 @@ export function prepareStudioZappyAnswer(input: StudioZappyAnswerInput): Prepare
   const instances = new Map(context.blocks.map((block) => [block.id, block.type]))
   const knowledge =
     context.environment?.programmingLanguage === 'python' ? [] : (input.knowledge ?? [])
-  const env = getEnv()
   return {
     programmingLanguage: context.environment?.programmingLanguage ?? 'javascript',
     system,
     user,
     files: context.kind === 'pro' ? context.code : undefined,
     sourceRevision: context.kind === 'pro' ? context.pro?.revision : undefined,
-    model: env.OPENROUTER_ZAPPY_MODEL || env.OPENROUTER_PENSA_MODEL || env.OPENROUTER_MODEL,
+    model: STUDIO_AI_RUN_MODEL.zappy,
     mode: context.mode,
     kind: context.kind,
     profileName: input.profileName,
@@ -1563,6 +1562,7 @@ export async function answerPreparedStudioZappy(
       schema: RawAnswer,
       jsonSchema: RAW_ANSWER_JSON_SCHEMA,
       schemaName: 'studio_zappy_answer',
+      use: 'zappy',
       model: prepared.model,
       maxTokens: 2000,
       temperature: 0.25,

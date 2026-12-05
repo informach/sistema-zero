@@ -478,6 +478,24 @@ describe('OpenAI transcrição direta', () => {
     expect(form.get('language')).toBe('pt')
     expect(form.get('prompt')).toBe('Aula do Zappy')
   })
+
+  test('gpt-transcribe recebe o idioma em languages[]', async () => {
+    const { impl, seen } = fakeFetch(() => json({ text: 'olá' }))
+    const out = await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe({
+      provider: 'openai',
+      model: 'gpt-transcribe',
+      apiKey: 'sk-openai',
+      audio: new Uint8Array([1, 2, 3]),
+      format: 'webm',
+      language: 'pt',
+      keywords: ['Zappy'],
+      signal: new AbortController().signal,
+    })
+    expect(out.kind).toBe('ok')
+    const form = seen[0]?.init.body as FormData
+    expect(form.getAll('languages[]')).toEqual(['pt'])
+    expect(form.get('language')).toBeNull()
+  })
 })
 
 describe('provider review: audio rejection, uncertainty and factual cost', () => {

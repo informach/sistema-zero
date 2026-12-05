@@ -51,7 +51,6 @@ import type {
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
-import { generateProjectDescription } from '../server/openrouter'
 import {
   bufferFromStream,
   MediaNotConfiguredError,
@@ -66,6 +65,7 @@ import {
   enqueueStudioCoverCandidate,
   readStudioCoverReceipt,
 } from '../server/studio-cover-candidates'
+import { generateProjectDescription } from '../server/studio-description'
 import {
   StudioProRuntimeInputError,
   StudioProRuntimeUpstreamError,
@@ -312,7 +312,7 @@ function commitCountPlay(ip: string, playId: string): void {
 
 /**
  * Rotas do "Compartilhar" do Estúdio (consumidas pelo community-kids):
- * - `POST /api/studio/describe` — rascunho da descrição via OpenRouter (servidor), fail-soft.
+ * - `POST /api/studio/describe` — rascunho da descrição pelo serviço de IA (servidor), fail-soft.
  * - `POST /api/studio/publish` — print→R2 público, projeto→R2 privado, post no Mural + link de jogar.
  * - `GET  /api/studio/play/:id` — PÚBLICO (sem login): stream do projeto do R2 (mesma origem).
  * - `POST /api/studio/cleanup` — S2S do hub (HMAC): apaga os artefatos R2 ao MODERAR-apagar o post.

@@ -1,5 +1,5 @@
 [test]
-# Env compartilhada da suíte (JWT/OpenRouter/gateway/HMAC) — `getEnv()` é cacheado e
+# Env compartilhada da suíte (JWT/gateway/HMAC) — `getEnv()` é cacheado e
 # pode ser aquecido por QUALQUER arquivo, então precisa estar setada antes da carga.
 #
 # Vive aqui, e não só no `--preload` do script do package.json, porque `bun test` cru

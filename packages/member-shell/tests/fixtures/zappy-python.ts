@@ -22,7 +22,10 @@ import { pensaKidsJourney } from '../pensa-fixtures'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
+// Rodado também fora do `bun test` (filho do teste HTTP), sem o preload do setup-env: a IA vai
+// ao serviço pelo gateway, assinada com o segredo do member-shell.
+process.env.GATEWAY_URL ??= 'http://gateway.test'
+process.env.MEMBER_SHELL_HMAC_SECRET ??= 'member-shell-test-secret-32-characters'
 const { createStudioZappyRoutes } = await import('../../src/routes/studio-zappy')
 
 export async function pythonZappyFixture(

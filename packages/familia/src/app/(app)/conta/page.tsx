@@ -1,7 +1,7 @@
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { cookies } from 'next/headers'
 import { PageBody } from '@/components/community/page'
 import { AmbassadorSection } from '@/components/community/profile/ambassador-section'
