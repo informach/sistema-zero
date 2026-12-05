@@ -353,6 +353,30 @@
         "deadlineMs": 15000
       },
       "wholeSuiteNotReclassified": true
+    },
+    {
+      "scope": "fiscal_worker_fixture_unexpected_exception",
+      "red": {
+        "passed": 7,
+        "failed": 1,
+        "assertions": 20
+      },
+      "green": {
+        "passed": 8,
+        "failed": 0,
+        "assertions": 25
+      },
+      "wholeFiscal": {
+        "passed": 166,
+        "skipped": 18,
+        "failed": 0,
+        "assertions": 519
+      },
+      "skipBoundary": "Postgres cases not executed by this unit command",
+      "typescript": "targeted strict exit0",
+      "biome": "passed",
+      "independentReview": "read-only, no confirmed defect",
+      "productSourceChanged": false
     }
   ],
   "ci": [
@@ -560,6 +584,27 @@
       "workflow": "global",
       "status": "cancelled_after_local_reproduction_of_processwide_Kids_mock_contamination",
       "deploymentApproved": false
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685387,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685418,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "5c68fae3a",
+      "runId": 47485685375,
+      "workflow": "global",
+      "status": "failed_in_stale_emission_worker_test_dispatch_argument_lost",
+      "deploymentApproved": false
     }
   ],
   "runtime": {
@@ -573,7 +618,8 @@
     "fiscalDeployment": "09ed55bd-68ff-474a-a379-1f928b929490",
     "readOnlyFinancialCounts": "staging-fiscal-filas-2026-12-05.json",
     "r2Protocol": "r2-protocolo-2026-12-05.json",
-    "adminGatewayKeyProof": "admin-gateway-chave-2026-12-05.json"
+    "adminGatewayKeyProof": "admin-gateway-chave-2026-12-05.json",
+    "fiscalCertificateConfiguration": "fiscal-configuracao-2026-12-05.json"
   },
   "limits": [
     "No production changes",
@@ -591,7 +637,7 @@
   },
   "cloudCurrent": {
     "codeHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
-    "status": "cancelled_known_test_mock_leak_corrected_locally_awaiting_next_composition",
+    "status": "awaiting_FAM90_and_qualified_fiscal_test_correction_in_next_composition",
     "deploymentApproved": false
   },
   "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"

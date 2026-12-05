@@ -212,3 +212,9 @@ A prova está em [evidencias/staging-fiscal-filas-2026-12-05.json](evidencias/st
 A resolução do módulo no SSH usa o package.json de cada serviço e a exportação default de postgres;
 não foi instalada dependência nem lida uma variável secreta no cliente. Os erros preliminares do
 probe não foram tratados como prova de filas vazias. Produção permanece fora do alvo.
+
+A leitura posterior do A1 no próprio runtime confirmou certificado vigente e série 902,
+com identidade de projeto/ambiente/serviço/deployment/SHA validada antes da leitura. O PFX
+e sua chave permaneceram em memória no servidor; só os indicadores de validade foram
+retornados. Não houve chamada Sefin nem emissão. Evidência:
+[fiscal-configuracao-2026-12-05.json](evidencias/fiscal-configuracao-2026-12-05.json).

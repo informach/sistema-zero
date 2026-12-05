@@ -1288,3 +1288,23 @@ com deduplicação antes da paginação e identidade/autoridade atuais em cada l
 basta ampliar o teto. A revisão não recebe aceite final enquanto esse delta e seus gates
 não estiverem integrados e qualificados. A constatação é por código; as novas provas ainda
 serão executadas, sem alegar reprodução PostgreSQL já realizada.
+
+## CI da base 5c68fae3a: fixture do worker fiscal
+
+Os tipos e as interfaces da base passaram. O CI geral encontrou uma expectativa antiga em
+`emission-worker.test.ts`: seu override de `emitDps` descartava o segundo argumento, que leva
+o `beforeSend` responsável por persistir o XML. Assim, a segunda nota ficava corretamente
+agendada, sem XML durável. Além disso, a exceção injetada era tratada pelo serviço e não
+exercitava o catch por item do worker, embora esse fosse o objetivo declarado do teste.
+
+A fixture agora injeta a exceção inesperada na chamada do serviço para a primeira nota e
+delega a segunda com seu claim original. Exige a sequência dos dois itens, a primeira ainda
+agendada, a segunda emitida uma única vez e o XML persistido igual ao enviado pelo gateway
+de teste. Datas distintas tornam a ordem determinística. Nenhuma regra fiscal foi afrouxada.
+RED: 7 testes verdes/um vermelho; GREEN: 8/25. Pacote fiscal: 166 aprovados, 18 cenários de
+banco não executados nessa rodada, zero falhas/519 verificações. TSC focal exit 0 e Biome
+aprovados; revisão independente somente leitura não confirmou defeito no delta.
+
+O CI global 47485685375 permanece reprovado, sem deploy. A rodada documental b0da0a686 foi
+cancelada por repetir o mesmo teste obsoleto. A próxima composição inclui esta correção e
+a FAM-90, ainda sujeita ao CI completo e à confirmação da implantação.

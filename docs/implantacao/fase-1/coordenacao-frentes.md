@@ -2943,3 +2943,14 @@ e o roster atual, sem estender a autoridade original. A interface deve descartar
 após troca de viewer/SID ou desmontagem e conservar retry/continuação sem transformar falha
 em lista vazia. A coordenação fará a revisão independente, os ajustes e a integração do delta.
 A base 5c68fae3a continua no CI; não há aceite final da revisão ou da proposta por esses gates.
+
+Atualização da coordenação: a base 5c68fae3a terminou o CI com tipos/interfaces aprovados,
+mas o teste antigo do worker fiscal descartava `dispatch/beforeSend`. A correção é somente
+na fixture e passou 8/25, pacote fiscal 166 aprovados/18 skips PG/0 falhas, TSC focal exit 0,
+Biome e revisão independente. A rodada documental b0da0a686 foi cancelada para não repetir
+essa falha já qualificada. A coordenação aguardará o delta congelado da FAM-90 e publicará
+a composição com essa fixture corrigida; não considerar essas versões implantadas.
+
+O certificado A1 do runtime Fiscal staging foi lido e validado em memória: vigente, série902,
+produção restrita e identidade completa do deployment antigo conferida. Nenhum segredo saiu
+do processo, e não houve consulta ao provedor. Essa qualificação não executa a parada do worker.
