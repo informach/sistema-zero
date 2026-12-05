@@ -5,7 +5,11 @@ import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { MessageCircleOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { schoolTurnsZappyOff, schoolZappyParentLine } from '@/lib/child-school'
+import {
+  schoolTurnsZappyOff,
+  schoolZappyParentLine,
+  schoolZappyUnconfirmed,
+} from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 
 type Read =
@@ -151,7 +155,10 @@ export function SchoolAgreements({
   )
 }
 
-/** A conversa com o Zappy pela regra da escola: o selo e a frase de quem desligou. */
+/**
+ * A conversa com o Zappy pela regra da escola: o selo e a frase de quem desligou. A regra que não deu
+ * para conferir (revisão do lote F) fica "Desligada até conferir", sem culpar a escola.
+ */
 export function SchoolZappyState({
   school,
   name,
@@ -162,6 +169,7 @@ export function SchoolZappyState({
   detailed?: boolean
 }) {
   const off = schoolTurnsZappyOff(school)
+  const unconfirmed = off && schoolZappyUnconfirmed(school)
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 text-sm">
       <span className="min-w-0 flex-1 basis-56">
@@ -176,7 +184,11 @@ export function SchoolZappyState({
       </span>
       <span className={cn('sz-chip', off ? '' : 'sz-chip-ok')}>
         {off ? <MessageCircleOff aria-hidden="true" /> : null}
-        {off ? 'Desligada pela escola' : 'Segue os limites da família'}
+        {unconfirmed
+          ? 'Desligada até conferir'
+          : off
+            ? 'Desligada pela escola'
+            : 'Segue os limites da família'}
       </span>
     </div>
   )

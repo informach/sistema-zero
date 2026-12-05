@@ -6,26 +6,35 @@ Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção
 - **Bilhete (F1 a F3):** `/bilhete` (`app/bilhete/page.tsx`, fora do `(app)` e dos prefixos do
   proxy). O QR traz o código depois de `#` (`/bilhete#codigo=…`), lido no navegador e tirado do
   endereço na hora (`lib/school-ticket.ts`). Sem sessão, a página pede para entrar e guarda o código
-  só nesta aba (`sessionStorage`). Fluxo em `components/familia/school/bilhete-flow.tsx`: código e
-  nascimento, o perfil que segue (os com o mesmo nascimento primeiro; nada se junta sozinho), o
-  "entre de novo" (`PARENT_REAUTH_REQUIRED`) com o `ConfirmIdentityForm` ali mesmo (`onConfirmed`) e
-  o pronto. "Tenho um código" na Conta (`/conta`).
+  só nesta aba (`sessionStorage`); o login volta ao bilhete (`/login?next=%2Fbilhete`,
+  `lib/login-next.ts`: a ÚNICA volta aceita pelo login, lista fechada; o resto vai ao Início). Fluxo
+  em `components/familia/school/bilhete-flow.tsx`: código e nascimento, o perfil que segue (os com o
+  mesmo nascimento primeiro; nada se junta sozinho), o "entre de novo" (`PARENT_REAUTH_REQUIRED`) com
+  o `ConfirmIdentityForm` ali mesmo (`onConfirmed`) e o pronto. "Tenho um código" na Conta (`/conta`).
+  Revisão: os filhos que não deu para ler chegam como `profiles: null` (tentar de novo, sem o perfil
+  da escola), nunca `[]`; a recusa depois de confirmar sai da confirmação e aparece junto da escolha;
+  a sessão que acaba guarda o código na aba (`keepTicketCode`) e vai ao login com a volta.
 - **BFF:** `server/school-ticket.ts` (`POST /api/familia/bilhete/conferir` e `/resgatar` →
   `/auth/school/tickets/check|redeem`; a própria conta do responsável com `x-sz-session`; da resposta
-  do Auth só passam status, código e frase; ligar o perfil chama
-  `POST /institutions/family/children/:id/school-sync`, e a falha vira `schoolSynced: false`) e
+  do Auth só passam status, código e frase, com o código lido antes do status: 401 com código
+  conhecido passa, sem ele é `UNAUTHENTICATED`; ligar o perfil chama
+  `POST /institutions/family/children/:id/school-sync`, e a falha vira `schoolSynced: false`; a
+  conferência que devolve `redeemed` com `link_existing` refaz a correção e diz o resultado) e
   `server/child-school.ts` (`GET /api/familia/children/:id/escola` e `/escola/recados`, atrás do
   `requireParentGateAccountOnly`; leituras de Server Component em `server/school-routes.ts`).
 - **Minha família:** a aba `escola` (`ChildTab`) só com matrícula ativa; o selo nos cartões e na
   página do filho; o filtro Em casa e Na escola (`SchoolProgressFilter`, sem número para a escola);
   os tablets da escola em Aparelhos; a regra do Zappy da escola em Limites (o campo `school` das
-  chaves dos pais, `parseParentChildSchool` do core).
+  chaves dos pais, `parseParentChildSchool` do core). O motivo `indisponivel` (a regra ou a vaga que
+  não deu para conferir, `seatUnavailable`) mostra "Desligada até conferir", nunca "Desligada pela
+  escola" nem "A escola não desliga" (`schoolZappyUnconfirmed`). A escola do filho para quem
+  acompanha sem ser o dono: o serviço das escolas pede `read_progress` na guarda de agora.
 - **Início só com a escola (F7):** filho com matrícula ativa, nenhum curso e `readFamilyPlan()` =
   `none` → `SchoolOnlyHome`. O cartão `FamiliaOfferCard` é o mesmo para qualquer adulto sem
   assinatura e não recebe dado do filho nem da escola (sem preço escrito à mão).
-- Testes: `school-ticket`, `child-school`, `school-screens` e as provas `bilhete`,
-  `minha-familia-escola`, `escola-do-filho` e `familia-so-escola` (`*-browser.mjs`, passo "Família
-  com escola" do CI).
+- Testes: `school-ticket`, `child-school`, `school-screens`, `login-next`, `child-limits` e as
+  provas `bilhete`, `minha-familia-escola`, `escola-do-filho` e `familia-so-escola` (`*-browser.mjs`,
+  passo "Família com escola" do CI).
 
 ## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
 

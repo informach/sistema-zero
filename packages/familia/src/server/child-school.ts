@@ -14,8 +14,9 @@ import type { ChildSchoolThread } from '@/lib/child-school'
  *   atividades que o filho recebeu (nada do que ele fez, nada dos colegas);
  * - `GET /institutions/family/children/:id/school-messages`: os recados de cada atividade entre o
  *   filho e a professora (E4), só leitura.
- * O serviço das escolas confere no Auth que o perfil é da conta (a dona do perfil, como no E4): de
- * outra família responde 404. As rotas de `/api/familia/*` passam antes pelo portão dos pais
+ * O serviço das escolas confere no Auth quem lê: a dona do perfil (como no E4) ou, revisão do lote F,
+ * quem acompanha com `read_progress` na guarda de agora. De outra família (ou sem a permissão)
+ * responde 404. As rotas de `/api/familia/*` passam antes pelo portão dos pais
  * (`requireParentGateAccountOnly`: a própria conta do responsável, sem perfil nem suporte).
  *
  * Sem `'server-only'` de propósito: as fábricas são testadas com dependências falsas.

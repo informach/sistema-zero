@@ -8,8 +8,10 @@ import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm
 import { AuthAlert, Field, inputClass, LiveMessage } from '@/components/community/auth/auth-fields'
 import { firstName } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
+import { loginWithNext } from '@/lib/login-next'
 import {
   birthDateIso,
+  keepTicketCode,
   maskBirthDate,
   orderProfileOptions,
   TICKET_STORAGE_KEY,
@@ -92,15 +94,17 @@ export function TicketSteps({ current }: { current: Step }) {
  * 3. pronto: o que a escola vê e não vê e os combinados com a escola ("Feita antes" desligado até a
  *    família ligar; a conversa com o Zappy pela regra da escola).
  * O resgate pede login recente: o "entre de novo" abre a confirmação aqui mesmo e refaz o pedido sem
- * perder o que foi digitado.
+ * perder o que foi digitado. Revisão do lote F: os filhos que não deu para ler (`profiles: null`) são
+ * um estado próprio, nunca uma lista vazia (sem "assumir o perfil da escola"); a sessão que acabou
+ * leva ao login com a volta ao bilhete, e o código fica guardado só nesta aba.
  */
 export function BilheteFlow({
   parentName,
   profiles,
 }: {
   parentName: string
-  /** Os perfis que o adulto organiza (os que a escola pode usar). */
-  profiles: readonly TicketProfileOption[]
+  /** Os perfis que o adulto organiza (os que a escola pode usar); `null` = não deu para ler agora. */
+  profiles: readonly TicketProfileOption[] | null
 }) {
   const [step, setStep] = useState<Step>(1)
   const [code, setCode] = useState('')
@@ -135,9 +139,29 @@ export function BilheteFlow({
   }, [step])
 
   const birthIso = birthDateIso(birth)
-  const options = checked && birthIso ? orderProfileOptions(profiles, birthIso) : []
+  const options = checked && birthIso && profiles ? orderProfileOptions(profiles, birthIso) : []
   const matches = options.filter((option) => option.sameBirthDate).length
   const student = checked ? firstName(checked.name) : ''
+
+  /** A sessão acabou: o código fica só nesta aba e o login volta ao bilhete (nunca na URL). */
+  function goToLogin() {
+    try {
+      keepTicketCode(window.sessionStorage, code)
+    } catch {
+      // Sem armazenamento: a pessoa digita o código de novo depois de entrar.
+    }
+    window.location.replace(loginWithNext('/bilhete'))
+  }
+
+  /** Ler os filhos de novo: o código fica nesta aba e a página é lida outra vez. */
+  function retryProfiles() {
+    try {
+      keepTicketCode(window.sessionStorage, code)
+    } catch {
+      // Sem armazenamento: a pessoa digita o código de novo.
+    }
+    window.location.reload()
+  }
 
   async function check(event: React.FormEvent) {
     event.preventDefault()
@@ -158,21 +182,22 @@ export function BilheteFlow({
       const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
       if (!res.ok) {
         const errorCode = (body?.error as { code?: string } | undefined)?.code ?? ''
-        if (errorCode === 'UNAUTHENTICATED') return window.location.replace('/login')
+        if (errorCode === 'UNAUTHENTICATED') return goToLogin()
         setError(ticketErrorText(errorCode))
         return
       }
       const found = body?.student as Checked | undefined
       if (body?.status === 'redeemed' && typeof body.profileId === 'string' && found) {
-        // O mesmo adulto já tinha feito este primeiro acesso: mostra o que já vale.
+        // O mesmo adulto já tinha feito este primeiro acesso: mostra o que já vale, com o resultado
+        // de verdade da correção da matrícula (o BFF a refaz ao ligar o perfil da família).
         setDone({
           mode: body.mode === 'take_provisional' ? 'take_provisional' : 'link_existing',
           profileId: body.profileId,
-          schoolSynced: true,
+          schoolSynced: body.schoolSynced === true,
           replay: true,
           className: found.className,
           institutionName: found.institutionName,
-          profileName: profiles.find((p) => p.id === body.profileId)?.name ?? null,
+          profileName: profiles?.find((p) => p.id === body.profileId)?.name ?? null,
         })
         setStep(3)
         setLive('Este bilhete já foi usado por você. Veja o que já vale.')
@@ -183,10 +208,18 @@ export function BilheteFlow({
         return
       }
       setChecked(found)
-      const ordered = orderProfileOptions(profiles, birthIso)
-      const sameBirth = ordered.filter((option) => option.sameBirthDate)
+      // Sem os filhos lidos, nada é escolhido (nem o perfil da escola): a tela pede para tentar de novo.
+      const sameBirth = profiles
+        ? orderProfileOptions(profiles, birthIso).filter((option) => option.sameBirthDate)
+        : []
       setChoice(
-        profiles.length === 0 ? 'novo' : sameBirth.length === 1 ? (sameBirth[0]?.id ?? null) : null,
+        profiles === null
+          ? null
+          : profiles.length === 0
+            ? 'novo'
+            : sameBirth.length === 1
+              ? (sameBirth[0]?.id ?? null)
+              : null,
       )
       setStep(2)
       setLive(`O bilhete conferiu: ${found.name}, ${found.className}.`)
@@ -198,7 +231,7 @@ export function BilheteFlow({
   }
 
   async function redeem() {
-    if (!checked || !birthIso || !choice) return
+    if (!checked || !birthIso || !choice || profiles === null) return
     setError('')
     setBusy(true)
     try {
@@ -216,12 +249,15 @@ export function BilheteFlow({
       const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
       if (!res.ok) {
         const errorCode = (body?.error as { code?: string } | undefined)?.code ?? ''
-        if (errorCode === 'UNAUTHENTICATED') return window.location.replace('/login')
+        if (errorCode === 'UNAUTHENTICATED') return goToLogin()
         if (errorCode === 'PARENT_REAUTH_REQUIRED') {
           setReauth(true)
           setLive('Para fazer o primeiro acesso, confirme que é você.')
           return
         }
+        // Qualquer outra recusa (também depois de confirmar que é você): a confirmação sai e a frase
+        // aparece junto da escolha, que continua marcada.
+        setReauth(false)
         setError(ticketErrorText(errorCode))
         return
       }
@@ -238,6 +274,7 @@ export function BilheteFlow({
       setStep(3)
       setLive(`Pronto: ${student} está na escola.`)
     } catch {
+      setReauth(false)
       setError('Não foi possível conectar. Confira a internet e tente de novo.')
     } finally {
       setBusy(false)
@@ -365,14 +402,25 @@ export function BilheteFlow({
                 Bilhete de {checked.name}
               </h1>
               <p className="sz-lead">
-                {profiles.length === 0
-                  ? `O perfil que a escola criou para ${student} passa a fazer parte da sua família.`
-                  : matches === 1
-                    ? `Na sua família já existe um perfil que pode ser o de ${student}. Qual deles a escola deve usar?`
-                    : `Se ${student} já tem um perfil na sua família, escolha qual a escola deve usar.`}
+                {profiles === null
+                  ? `Para escolher o perfil de ${student}, a página precisa dos perfis da sua família.`
+                  : profiles.length === 0
+                    ? `O perfil que a escola criou para ${student} passa a fazer parte da sua família.`
+                    : matches === 1
+                      ? `Na sua família já existe um perfil que pode ser o de ${student}. Qual deles a escola deve usar?`
+                      : `Se ${student} já tem um perfil na sua família, escolha qual a escola deve usar.`}
               </p>
             </div>
-            {reauth ? (
+            {profiles === null ? (
+              <div className="sz-card flex flex-col items-start gap-4 p-5 sm:p-6">
+                <AuthAlert tone="error">
+                  Não deu para carregar os seus filhos agora. Tente de novo.
+                </AuthAlert>
+                <button type="button" onClick={retryProfiles} className="sz-btn min-h-12 px-6">
+                  Tentar de novo
+                </button>
+              </div>
+            ) : reauth ? (
               <div className="sz-card flex flex-col gap-4 p-5 sm:p-6">
                 <h2 className="sz-h3">Confirme que é você</h2>
                 <p className="text-muted-foreground text-sm">
@@ -428,7 +476,7 @@ export function BilheteFlow({
               >
                 Voltar
               </button>
-              {reauth ? null : (
+              {reauth || profiles === null ? null : (
                 <button
                   type="button"
                   disabled={busy || !choice}
@@ -446,34 +494,36 @@ export function BilheteFlow({
             </div>
           </div>
           <aside className="flex flex-col gap-4">
-            <section aria-labelledby="o-que-acontece" className="sz-card flex flex-col gap-3 p-5">
-              <h2 id="o-que-acontece" className="sz-h3">
-                O que acontece
-              </h2>
-              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
-                {(choice === 'novo'
-                  ? [
-                      `O perfil que a escola criou passa a ser da sua família, com o que ${student} já fez para a escola`,
-                      'Você fica responsável pelo perfil. A escola não passa a mandar nele',
-                      'Ele passa a contar entre os filhos da sua conta',
-                    ]
-                  : [
-                      `${student} fica com um perfil só, na escola e em casa`,
-                      `O perfil que a escola criou é arquivado, sem somar. O que ${student} já fez nele para a escola continua guardado com a escola`,
-                      'Você continua responsável pelo perfil. A escola não passa a mandar nele',
-                      'Cursos, conquistas e projetos de casa continuam como estão',
-                    ]
-                ).map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-(--pen-ok-texto)"
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {profiles === null ? null : (
+              <section aria-labelledby="o-que-acontece" className="sz-card flex flex-col gap-3 p-5">
+                <h2 id="o-que-acontece" className="sz-h3">
+                  O que acontece
+                </h2>
+                <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
+                  {(choice === 'novo'
+                    ? [
+                        `O perfil que a escola criou passa a ser da sua família, com o que ${student} já fez para a escola`,
+                        'Você fica responsável pelo perfil. A escola não passa a mandar nele',
+                        'Ele passa a contar entre os filhos da sua conta',
+                      ]
+                    : [
+                        `${student} fica com um perfil só, na escola e em casa`,
+                        `O perfil que a escola criou é arquivado, sem somar. O que ${student} já fez nele para a escola continua guardado com a escola`,
+                        'Você continua responsável pelo perfil. A escola não passa a mandar nele',
+                        'Cursos, conquistas e projetos de casa continuam como estão',
+                      ]
+                  ).map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-(--pen-ok-texto)"
+                        aria-hidden="true"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <p className="flex items-start gap-3 rounded-2xl bg-(--acao-tint) px-4 py-3 text-sm">
               <Info className="mt-0.5 size-5 shrink-0 text-(--acao-texto)" aria-hidden="true" />
               Tem outro filho com bilhete da escola? Você faz o dele em seguida, com o código que

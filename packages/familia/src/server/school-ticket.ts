@@ -23,7 +23,9 @@ import { z } from 'zod'
  * Depois de ligar o perfil que já tinha, o BFF pede ao serviço das escolas a correção das
  * matrículas (`POST /institutions/family/children/:id/school-sync`): a matrícula passa a apontar o
  * perfil da família e a vaga acompanha. Se a correção falha, o resgate continua valendo
- * (`schoolSynced: false`): a escola atualiza quando a matrícula for corrigida de outro jeito.
+ * (`schoolSynced: false`): a escola atualiza quando a matrícula for corrigida de outro jeito. O mesmo
+ * adulto que abre de novo um bilhete que já ligou um perfil (a conferência devolve `redeemed`) refaz
+ * a correção (repetir não muda nada no serviço das escolas) e vê o resultado de verdade.
  *
  * O código do bilhete nunca volta do servidor, nunca vai para o log e nunca fica na URL (o QR do
  * papel leva o código depois de `#`, que o navegador não manda). Da resposta do Auth só passam o
@@ -52,7 +54,11 @@ const RedeemSchema = CheckSchema.extend({
   profileId: z.string().uuid().optional(),
 })
 
-/** As recusas do Auth que a tela sabe explicar (o resto vira "não deu agora"). */
+/**
+ * As recusas do Auth que a tela sabe explicar (o resto vira "não deu agora"). Os códigos da sessão
+ * (`UNAUTHORIZED`, `UNAUTHENTICATED`, o token vencido) não estão aqui: viram sempre o
+ * `UNAUTHENTICATED` do "entre de novo" (`upstreamRefusal`).
+ */
 const PASSING_CODES = new Set([
   'SCHOOL_TICKET_INVALID',
   'SCHOOL_TICKET_LOCKED',
@@ -62,8 +68,6 @@ const PASSING_CODES = new Set([
   'SCHOOL_ACCESS_UNAVAILABLE',
   'PARENT_REAUTH_REQUIRED',
   'FORBIDDEN',
-  'UNAUTHORIZED',
-  'UNAUTHENTICATED',
   'RATE_LIMITED',
   'TOO_MANY_REQUESTS',
 ])
@@ -78,14 +82,19 @@ function refuse(code: string, status: number, message?: string, retryAfter?: str
   )
 }
 
-/** O erro do Auth, só com o que a tela precisa (nunca o corpo cru). */
+/**
+ * O erro do Auth, só com o que a tela precisa (nunca o corpo cru). O código vem antes do status: um
+ * 401 com um código que a tela conhece passa com ele; um 401 sem código conhecido (a sessão que
+ * acabou) é o `UNAUTHENTICATED` do "entre de novo".
+ */
 function upstreamRefusal(result: GatewayResponse<unknown>) {
   const error = (result.body as { error?: { code?: unknown; message?: unknown } } | null)?.error
   const code = typeof error?.code === 'string' && PASSING_CODES.has(error.code) ? error.code : null
   const message = code && typeof error?.message === 'string' ? error.message.slice(0, 300) : null
   if (result.status === 429)
     return refuse('TOO_MANY_REQUESTS', 429, undefined, result.retryAfter ?? undefined)
-  if (result.status === 401) return refuse('UNAUTHENTICATED', 401)
+  if (result.status === 401)
+    return code ? refuse(code, 401, message ?? undefined) : refuse('UNAUTHENTICATED', 401)
   if (code && result.status >= 400 && result.status < 500)
     return refuse(code, result.status, message ?? undefined)
   if (code === 'SCHOOL_ACCESS_UNAVAILABLE') return refuse(code, 503, message ?? undefined)
@@ -126,6 +135,20 @@ export function readTicketCheck(body: unknown) {
 }
 
 export function createSchoolTicketRoutes(deps: SchoolTicketDeps) {
+  /**
+   * A correção das matrículas no serviço das escolas (repetir não muda nada). Falhar aqui nunca
+   * desfaz o resgate: a tela diz que a escola ainda vai atualizar.
+   */
+  async function syncSchool(profileId: string): Promise<boolean> {
+    const sync = await deps
+      .gatewayFetch(`/institutions/family/children/${encodeURIComponent(profileId)}/school-sync`, {
+        method: 'POST',
+        body: {},
+      })
+      .catch(() => null)
+    return sync?.status === 200
+  }
+
   /** A própria conta do responsável, com o documento da mesma sessão (escrita e leitura). */
   async function gate(req: Request) {
     const session = await deps.getSession()
@@ -172,7 +195,12 @@ export function createSchoolTicketRoutes(deps: SchoolTicketDeps) {
         if (result.status !== 200) return upstreamRefusal(result)
         const view = readTicketCheck(result.body)
         if (!view) return refuse('SERVICE_UNAVAILABLE', 502)
-        return NextResponse.json(view, { headers: NO_STORE })
+        if (view.status === 'ok') return NextResponse.json(view, { headers: NO_STORE })
+        // O mesmo adulto já tinha feito este primeiro acesso. Ligando o perfil da família, a correção
+        // é feita de novo, e a tela diz o resultado dela (nunca "atualizado" sem ter conferido).
+        const schoolSynced =
+          view.mode === 'link_existing' ? await syncSchool(view.profileId.toLowerCase()) : true
+        return NextResponse.json({ ...view, schoolSynced }, { headers: NO_STORE })
       },
     },
     redeem: {
@@ -215,16 +243,7 @@ export function createSchoolTicketRoutes(deps: SchoolTicketDeps) {
           return refuse('SERVICE_UNAVAILABLE', 502)
         // A correção das matrículas só faz sentido quando a família ligou o perfil que já tinha (o
         // provisório assumido já é o perfil da matrícula). Falhar aqui não desfaz o resgate.
-        let schoolSynced = true
-        if (mode === 'link_existing') {
-          const sync = await deps
-            .gatewayFetch(
-              `/institutions/family/children/${encodeURIComponent(profileId)}/school-sync`,
-              { method: 'POST', body: {} },
-            )
-            .catch(() => null)
-          schoolSynced = sync?.status === 200
-        }
+        const schoolSynced = mode === 'link_existing' ? await syncSchool(profileId) : true
         return NextResponse.json(
           { mode, profileId: profileId.toLowerCase(), schoolSynced },
           { headers: NO_STORE },

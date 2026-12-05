@@ -9,7 +9,7 @@ import {
  *
  * O QR do bilhete leva o código depois de `#` (`/bilhete#codigo=K7QM-4P2X`): o navegador nunca o
  * manda ao servidor. Sem a sessão, a página guarda o código só nesta aba (`sessionStorage`) até a
- * pessoa entrar; a data de nascimento nunca é guardada.
+ * pessoa entrar; a data de nascimento nunca é guardada. Quem guarda passa o armazenamento.
  */
 
 export const TICKET_STORAGE_KEY = 'sz:familia:bilhete'
@@ -19,6 +19,22 @@ export function ticketCodeFromHash(hash: string): string | null {
   const raw = new URLSearchParams(hash.replace(/^#/, '')).get('codigo')
   const code = normalizeSchoolTicketCode(raw)
   return code ? formatSchoolTicketCode(code) : null
+}
+
+/**
+ * Revisão do lote F: guarda o código digitado (ou o do QR) só nesta aba, no formato do papel, antes
+ * de a página sair para o login ou ler os filhos de novo. Nunca vai no endereço. Código fora da
+ * régua ou sem armazenamento: não guarda (a pessoa digita de novo).
+ */
+export function keepTicketCode(storage: Pick<Storage, 'setItem'>, code: string): boolean {
+  const normalized = normalizeSchoolTicketCode(code)
+  if (!normalized) return false
+  try {
+    storage.setItem(TICKET_STORAGE_KEY, formatSchoolTicketCode(normalized))
+    return true
+  } catch {
+    return false
+  }
 }
 
 /** "14032016" ou "14/03/2016" vira "14/03/2016" enquanto a pessoa digita. */

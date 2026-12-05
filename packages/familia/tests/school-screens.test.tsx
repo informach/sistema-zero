@@ -162,6 +162,120 @@ describe('o bilhete (F1 a F3)', () => {
   })
 })
 
+describe('o bilhete: revisão do lote F', () => {
+  const okCheck = () =>
+    Response.json({
+      status: 'ok',
+      student: { name: 'Theo Almeida Costa', className: '5º ano B', institutionName: 'Escola Ipê' },
+      expiresAt: '2027-04-02T15:00:00.000Z',
+    })
+  const theo = { id: child, name: 'Theo', nickname: 'Raio Azul', age: 10, birthDate: '2016-03-14' }
+
+  async function conferir(code = 'T4HX-9RZ2') {
+    fireEvent.change(screen.getByLabelText('Código do bilhete'), { target: { value: code } })
+    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+      target: { value: '14/03/2016' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+  }
+
+  test('os filhos que não deu para ler são um estado próprio: tentar de novo, nunca o perfil da escola', async () => {
+    const reloads: string[] = []
+    const originalReload = window.location.reload
+    window.location.reload = (() => reloads.push('reload')) as typeof window.location.reload
+    try {
+      on('POST', '/api/familia/bilhete/conferir', okCheck)
+      render(<BilheteFlow parentName="Mariana" profiles={null} />)
+      await conferir()
+      await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
+      const alert = await screen.findByRole('alert')
+      expect(alert.textContent).toContain(
+        'Não deu para carregar os seus filhos agora. Tente de novo.',
+      )
+      // Nenhuma escolha: nem os perfis, nem assumir o perfil da escola, nem o botão de continuar.
+      expect(screen.queryAllByRole('radio')).toHaveLength(0)
+      expect(screen.queryByText(/perfil que a escola criou/) === null).toBe(true)
+      expect(screen.queryByRole('button', { name: /Continuar com/ }) === null).toBe(true)
+      // Tentar de novo guarda o código só nesta aba e lê a página outra vez.
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+      expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBe('T4HX-9RZ2')
+      expect(reloads).toEqual(['reload'])
+      expect(sent.filter((s) => s.key.includes('resgatar'))).toHaveLength(0)
+    } finally {
+      window.location.reload = originalReload
+      sessionStorage.removeItem(TICKET_STORAGE_KEY)
+    }
+  })
+
+  test('depois de confirmar que é você, a recusa do resgate aparece onde a família está, com a escolha mantida', async () => {
+    on('POST', '/api/familia/bilhete/conferir', okCheck)
+    on(
+      'POST',
+      '/api/familia/bilhete/resgatar',
+      () => Response.json({ error: { code: 'PARENT_REAUTH_REQUIRED' } }, { status: 403 }),
+      () => Response.json({ error: { code: 'SCHOOL_LINK_CONFLICT' } }, { status: 409 }),
+    )
+    on('POST', '/api/familia/confirmar', () => Response.json({ ok: true }))
+    render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Raio Azul' }))
+    await screen.findByRole('heading', { name: 'Confirme que é você' })
+    fireEvent.change(screen.getByLabelText('Sua senha'), { target: { value: 'senha-forte-123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar e continuar' }))
+    const alert = await screen.findByText(/Este perfil já está nesta escola com outro bilhete/)
+    expect(alert.textContent).toContain('Escolha outro perfil')
+    // A confirmação sai; a escolha e o que foi digitado continuam.
+    expect(screen.queryByRole('heading', { name: 'Confirme que é você' }) === null).toBe(true)
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.find((r) => r.value === child)?.checked).toBe(true)
+    expect(sent.filter((s) => s.key.includes('resgatar')).map((s) => s.body.profileId)).toEqual([
+      child,
+      child,
+    ])
+  })
+
+  test('o bilhete já usado por você mostra se a escola ainda vai atualizar (o resultado da correção)', async () => {
+    const redeemed = (schoolSynced: boolean) => () =>
+      Response.json({
+        status: 'redeemed',
+        mode: 'link_existing',
+        profileId: child,
+        student: { className: '5º ano B', institutionName: 'Escola Ipê' },
+        schoolSynced,
+      })
+    on('POST', '/api/familia/bilhete/conferir', redeemed(false), redeemed(true))
+    on('GET', `/api/familia/children/${child}/controls`, () => Response.json({ controls }))
+    const first = render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    await screen.findByRole('heading', { name: 'Este bilhete já foi usado por você' })
+    expect(screen.getByText(/A escola ainda vai atualizar a matrícula/)).toBeTruthy()
+    first.unmount()
+    render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    await screen.findByRole('heading', { name: 'Este bilhete já foi usado por você' })
+    expect(screen.queryByText(/A escola ainda vai atualizar a matrícula/) === null).toBe(true)
+  })
+
+  test('a sessão que acabou leva ao login com a volta ao bilhete, e o código fica só nesta aba', async () => {
+    const replaced: string[] = []
+    window.location.replace = ((url: string) =>
+      replaced.push(url)) as typeof window.location.replace
+    try {
+      on('POST', '/api/familia/bilhete/conferir', () =>
+        Response.json({ error: { code: 'UNAUTHENTICATED' } }, { status: 401 }),
+      )
+      render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+      await conferir('K7QM-4P2X')
+      await waitFor(() => expect(replaced).toEqual(['/login?next=%2Fbilhete']))
+      // O código nunca vai no endereço; fica guardado só nesta aba.
+      expect(replaced[0]?.includes('K7QM')).toBe(false)
+      expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBe('K7QM-4P2X')
+    } finally {
+      sessionStorage.removeItem(TICKET_STORAGE_KEY)
+    }
+  })
+})
+
 const school = {
   enrollments: [
     {
@@ -278,6 +392,20 @@ describe('a aba Escola (F5) e os combinados', () => {
     fireEvent.click(screen.getByRole('switch'))
     await screen.findByText('Não foi possível salvar agora. Tente de novo.')
     expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true)
+  })
+
+  test('revisão: a vaga que não deu para ler não vira "a escola não desliga" nem "desligada pela escola"', async () => {
+    on('GET', `/api/familia/children/${child}/controls`, () =>
+      Response.json({
+        controls,
+        school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
+      }),
+    )
+    render(<SchoolAgreements profileId={child} name="Theo" />)
+    await screen.findByText(/Não deu para conferir a regra da escola agora/)
+    expect(screen.getByText('Desligada até conferir')).toBeTruthy()
+    expect(screen.queryByText('Desligada pela escola') === null).toBe(true)
+    expect(screen.queryByText(/A escola não desliga a conversa agora/) === null).toBe(true)
   })
 
   test('o filtro do Progresso: Na escola não inventa número e leva à aba Escola', () => {

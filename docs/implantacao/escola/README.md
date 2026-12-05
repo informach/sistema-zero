@@ -2674,12 +2674,14 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
   - O QR do papel abre `/bilhete#codigo=…`. O código depois de `#` não chega ao servidor; a página o
     lê no navegador e o tira do endereço na hora. A família digita o nascimento do filho.
   - Sem sessão, a página pede para entrar e guarda o código só nesta aba (`sessionStorage`). O login
-    do Família leva sempre ao Início; a família volta por Conta e "Tenho um código".
+    volta ao bilhete (`/login?next=%2Fbilhete`, a única volta que o login do Família aceita); a
+    sessão que acaba no meio do bilhete faz o mesmo, com o código digitado guardado na aba.
   - Conferir (`POST /api/familia/bilhete/conferir` → `/auth/school/tickets/check`): só depois de o
     código e o nascimento conferirem aparecem o nome, a turma e a escola.
   - Qual perfil segue: os perfis que o adulto organiza, com o mesmo nascimento primeiro (marcado só
     quando é um só). "Nenhum destes é <nome>" assume o perfil da escola, que passa a contar entre os
-    filhos da conta (regra da revisão do E5). Nada se junta sozinho.
+    filhos da conta (regra da revisão do E5). Nada se junta sozinho. Os filhos que não deu para ler
+    não viram uma lista vazia: a tela pede para tentar de novo e não oferece o perfil da escola.
   - Resgatar (`POST /api/familia/bilhete/resgatar` → `/auth/school/tickets/redeem`): o "entre de
     novo" (`PARENT_REAUTH_REQUIRED`, login de até 15 minutos) abre a confirmação na própria página
     (senha ou código no e-mail, o `ConfirmIdentityForm` com `onConfirmed`) e refaz o pedido sem perder
@@ -2691,9 +2693,11 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
 - **A correção da matrícula depois do bilhete.** Ligar o perfil que a família já tinha muda o perfil
   no Auth, mas a matrícula do serviço das escolas ainda apontava o provisório (limite do E5). O BFF
   chama `POST /institutions/family/children/:id/school-sync` logo depois do resgate: o serviço
-  confere a conta no Auth, pergunta ao Auth os vínculos do perfil em todas as escolas e grava o
-  perfil nas matrículas abertas, com as vagas do E6 (`syncProfileLinks`). A falha não desfaz o
-  resgate: a tela diz que a escola ainda vai atualizar.
+  confere no Auth quem pede (a regra está em "Serviço das escolas"), pergunta ao Auth os vínculos do
+  perfil em todas as escolas e grava o perfil nas matrículas abertas, com as vagas do E6
+  (`syncProfileLinks`; repetir não muda nada). A falha não desfaz o resgate: a tela diz que a escola
+  ainda vai atualizar. O mesmo adulto que abre de novo um bilhete que já usou, ligando o perfil, faz
+  a correção outra vez e vê o resultado dela.
 - **F4, Minha família.**
   - O selo da escola ("Escola Ipê Amarelo · 5º ano B") nos cartões das crianças e na página do filho.
   - A aba Escola só para o filho com matrícula ativa (`ChildTab` `escola`).
@@ -2722,16 +2726,24 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
 - **Serviço das escolas.** `GET /institutions/family/children/:profileId/school` (a escola do filho:
   as matrículas ativas, quem dá aula pelo convite aceito e as atividades abertas e encerradas que ele
   recebeu, até 20 por matrícula; nada do rascunho, dos colegas nem do resultado) e o `school-sync`
-  acima. Os dois conferem no Auth que o perfil é da conta (`assertFamilyChild`, o mesmo dos recados
-  do E4). Nenhuma migration.
+  acima. Quem decide é o Auth (`assertFamilyChild`, também nos recados do E4): a dona do perfil
+  (`profiles/ownership`), como antes, ou quem acompanha o perfil com a sessão de responsável de agora
+  e a permissão na guarda de agora (`/auth/internal/guardian-authorization`, a mesma consulta do
+  resgate). As leituras pedem `read_progress` (a do progresso do filho no Família) e a correção pede
+  `organize_activities` (a que o resgate confere). A sessão de suporte não corrige. Nenhuma migration.
 - **Members.** As chaves dos pais (`GET /members/parents/children/:id/controls`) ganham `school`
   (`{aiChat, reason}`) quando o filho tem vaga numa escola, lido depois da autorização dos pais
-  (`SchoolZappyService.parentView`). Sem vaga, a resposta é a de antes. Nenhuma migration.
+  (`SchoolZappyService.parentView`). Sem vaga, a resposta é a de antes. A vaga que não deu para ler
+  vem como `{aiChat: false, reason: 'indisponivel', seatUnavailable: true}`, nunca ausente. Nenhuma
+  migration.
 - **Core.** `SchoolFamilyChildView` e `parseSchoolFamilyChild` (`school-activities.ts`);
-  `ParentChildSchoolView` e `parseParentChildSchool` (`school-licenses.ts`).
+  `ParentChildSchoolView` (com `seatUnavailable`), `PARENT_CHILD_SCHOOL_UNAVAILABLE` e
+  `parseParentChildSchool` (`school-licenses.ts`).
 - **Borda.** `institutions-family-school` (GET, conta ativa, sem trilha) e
   `institutions-family-school-sync` (POST, conta ativa, com trilha, corpo de até 1 KB) em
-  `institutions-routes.ts`. O Kids não alcança nenhuma das duas.
+  `institutions-routes.ts`. O Kids não alcança nenhuma das duas. Revisão:
+  `auth-internal-guardian-authorization` (POST, só o HMAC do `institutions`, o token interno do
+  auth), para a guarda de quem acompanha.
 - **O bilhete impresso volta a ter o QR.** `FAMILIA_URL` entrou na lista do `escola` em
   `.railway/variables.ts`. O `escola` só entra na IaC com o portão (`staging-gates.mjs`), então a
   variável entra com a ativação: passo 3 da ordem da A1 (a URL pública do Família, a do
@@ -2789,9 +2801,14 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
     Família; aqui ele aparece só no Início da família com escola.
   - **"Se algo mudar".** "Projetos guardados e exportáveis por 90 dias depois do fim da última fonte"
     não entrou: o sistema não garante isso hoje.
-  - **Responsável acompanhante.** A escola do filho confere a dona do perfil (como os recados do E4).
-    Quem acompanha um perfil sob guarda sem ser o dono não vê a aba nem o selo. No Kids, a Conta
-    mostra "Escola" sem o nome (a sessão dos pais do Kids não alcança o serviço das escolas).
+  - **Responsável acompanhante.** Segue a regra do Auth no resgate: quem acompanha com
+    `organize_activities` aparece no bilhete e corrige a matrícula; com `read_progress` vê a aba
+    Escola, o selo e os recados. Sem a permissão, não vê. Na sessão de suporte, só a dona lê e
+    ninguém corrige. No Kids, a Conta mostra "Escola" sem o nome (a sessão dos pais do Kids não
+    alcança o serviço das escolas).
+  - **A guarda custa uma pergunta a mais.** Para quem acompanha sem ser a dona, cada leitura da escola
+    pergunta ao Auth a dona e depois a guarda. As duas rotas do Auth pela borda têm 300 pedidos por
+    minuto para o serviço das escolas inteiro.
   - **Combinados logo depois de assumir o perfil.** As chaves dos pais pedem o perfil admitido no
     Members. Enquanto a admissão do perfil assumido não termina, a tela diz que não deu para abrir os
     combinados.
@@ -2808,3 +2825,34 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
   - O `copy-sem-ia` do Família passou do prazo de 5 s aqui (a varredura dos arquivos no Windows); os
     arquivos novos não têm "IA" nem travessão (conferido com `grep`). Fica com o CI.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código do lote F):
+  - Os filhos que não deu para ler no `/bilhete` viram um estado próprio ("Não deu para carregar os
+    seus filhos agora. Tente de novo."), sem perfil da escola marcado nem oferecido. Prova:
+    `school-screens`.
+  - A escola do filho segue a regra do resgate no Auth. A dona como antes; quem acompanha lê com
+    `read_progress` e corrige com `organize_activities`, pela guarda de agora
+    (`guardianAuthorization`, rota nova na borda só do `institutions`). Ex-responsável e sem
+    permissão: 404. Provas: `institution-school-activities.service`, `activities-routes`,
+    `gateway-client` e `institutions-config`. Nenhum SQL mudou.
+  - Depois de confirmar que é você, a recusa do resgate sai da confirmação e aparece junto da
+    escolha, que continua marcada. Prova: `school-screens`.
+  - O bilhete já usado pelo mesmo adulto, ligando o perfil, refaz a correção da matrícula e mostra o
+    resultado dela ("a escola ainda vai atualizar" quando falha). Repetir a correção não muda nada.
+    Provas: `school-ticket`, `school-screens` e `institution-school-access.service`.
+  - A vaga que o Members não conseguiu ler vira o estado indisponível (`seatUnavailable`), nunca
+    "sem escola": no Família, "Não deu para conferir a regra da escola agora." com o selo "Desligada
+    até conferir"; no Kids, a linha da escola some. Provas: `institution-school-family` (core),
+    `parent-controls` (Members), `child-limits` e `school-screens` (Família) e
+    `child-school-seat` (Kids).
+  - O login do Família volta ao bilhete (`/login?next=%2Fbilhete`, a única volta aceita), e a sessão
+    que acaba no bilhete guarda o código só nesta aba antes de sair. O código nunca vai no endereço.
+    Provas: `login-next` e `school-screens`.
+  - O BFF do bilhete lê o código antes do status: um 401 com um código que a tela conhece passa; sem
+    ele, é o "entre de novo". Os códigos da sessão saíram da lista. Prova: `school-ticket`.
+  - Provas locais da revisão, um arquivo por vez: institutions `institution-school-activities.service`
+    (23), `activities-routes` (8), `institution-school-access.service` (14) e `gateway-client` (21);
+    gateway `institutions-config` (42) e `route-registry` (41); core `institution-school-family` (4);
+    Members `parent-controls` (17); Família `school-ticket` (12), `school-screens` (11), `login-next`
+    (2), `child-limits` (8) e `child-school` (7); Kids `child-school-seat` (2). Os cinco fixtures das
+    telas empacotados com o `bun build`; Biome nos arquivos mexidos. Sem SQL novo, sem bateria de
+    banco. O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador ficam com o CI.

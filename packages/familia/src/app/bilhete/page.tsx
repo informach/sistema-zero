@@ -7,6 +7,7 @@ import { PublicTopBar } from '@/components/community/public-top-bar'
 import { BilheteFlow } from '@/components/familia/school/bilhete-flow'
 import { BilheteCodeKeeper } from '@/components/familia/school/bilhete-keeper'
 import { BilheteWho } from '@/components/familia/school/bilhete-top'
+import { loginWithNext } from '@/lib/login-next'
 import { profileAgeOn } from '@/lib/profile-age'
 import type { TicketProfileOption } from '@/lib/school-ticket'
 import { getUserDisplayName } from '@/lib/user-display'
@@ -21,8 +22,10 @@ export const metadata: Metadata = { title: 'Bilhete da escola', robots: { index:
 /**
  * O bilhete da escola (lote F, telas F1 a F3 do canvas). Fora do grupo `(app)` e fora dos prefixos
  * protegidos do proxy: o QR do papel abre `/bilhete#codigo=…` também sem sessão, e o código (depois
- * de `#`) nunca chega ao servidor. Sem sessão, a página pede para entrar e guarda o código só nesta
- * aba. Só a própria conta do responsável faz o primeiro acesso (suporte, perfil e Kids não).
+ * de `#`) nunca chega ao servidor. Sem sessão, a página pede para entrar (o login volta ao bilhete,
+ * `/login?next=%2Fbilhete`) e guarda o código só nesta aba. Só a própria conta do responsável faz o
+ * primeiro acesso (suporte, perfil e Kids não). Os filhos que não deu para ler chegam ao fluxo como
+ * `null` (tentar de novo), nunca como uma lista vazia.
  */
 export default async function BilhetePage() {
   const session = await getSession()
@@ -48,13 +51,16 @@ export default async function BilhetePage() {
             ) : (
               <>
                 <p className="sz-lead">
-                  Para usar o bilhete, entre na sua conta do Sistema Zero Família. Depois, abra
-                  Conta e toque em "Tenho um código".
+                  Para usar o bilhete, entre na sua conta do Sistema Zero Família. Depois de entrar,
+                  você volta para esta página.
                 </p>
                 <BilheteCodeKeeper />
               </>
             )}
-            <Link href={session ? '/' : '/login'} className="sz-btn min-h-12 self-start px-6">
+            <Link
+              href={session ? '/' : loginWithNext('/bilhete')}
+              className="sz-btn min-h-12 self-start px-6"
+            >
               {session ? 'Ir para o Início' : 'Entrar'}
             </Link>
           </div>
@@ -62,29 +68,34 @@ export default async function BilhetePage() {
       </div>
     )
   }
+  // A leitura que falha não vira "sem filhos": o fluxo pede para tentar de novo e não oferece o
+  // perfil da escola (que somaria um filho a mais).
   const directory = await readParentLearnerDirectory().catch(() => null)
-  const { legacy, guarded } =
-    directory?.kind === 'ok' ? parentDirectoryGroups(directory.value) : { legacy: [], guarded: [] }
   const today = saoPauloDayKey()
-  const profiles: TicketProfileOption[] = [
-    ...legacy.map((profile) => ({
-      id: profile.id,
-      name: profile.name,
-      nickname: profile.publicNickname ?? null,
-      age: profileAgeOn(profile.birthDate, today),
-      birthDate: profile.birthDate,
-    })),
-    // O perfil sob guarda entra só com a permissão de organizar as atividades (a que o Auth confere).
-    ...guarded
-      .filter((profile) => profile.guardian.permissions.includes('organize_activities'))
-      .map((profile) => ({
-        id: profile.profileId,
-        name: profile.label,
-        nickname: null,
-        age: null,
-        birthDate: null,
+  let profiles: TicketProfileOption[] | null = null
+  if (directory?.kind === 'ok') {
+    const { legacy, guarded } = parentDirectoryGroups(directory.value)
+    profiles = [
+      ...legacy.map((profile) => ({
+        id: profile.id,
+        name: profile.name,
+        nickname: profile.publicNickname ?? null,
+        age: profileAgeOn(profile.birthDate, today),
+        birthDate: profile.birthDate,
       })),
-  ]
+      // O perfil sob guarda entra só com a permissão de organizar as atividades: é a que o Auth
+      // confere no resgate (`organize_activities`), e a mesma que a correção da matrícula pede.
+      ...guarded
+        .filter((profile) => profile.guardian.permissions.includes('organize_activities'))
+        .map((profile) => ({
+          id: profile.profileId,
+          name: profile.label,
+          nickname: null,
+          age: null,
+          birthDate: null,
+        })),
+    ]
+  }
   const name = getUserDisplayName(session.firstName, session.lastName, session.email)
   return (
     <div className="min-h-dvh bg-background">

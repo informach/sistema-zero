@@ -163,3 +163,12 @@ export function schoolZappyParentLine(reason: SchoolAiChatReason | null, name: s
 export function schoolTurnsZappyOff(school: ParentChildSchoolView | null | undefined): boolean {
   return school?.aiChat === false
 }
+
+/**
+ * Revisão do lote F: a regra da escola não deu para conferir agora (a regra da turma ou a própria
+ * vaga, `seatUnavailable`). A conversa fica desligada até conferir, mas a tela não diz que foi a
+ * escola que desligou nem que a escola não desliga.
+ */
+export function schoolZappyUnconfirmed(school: ParentChildSchoolView | null | undefined): boolean {
+  return school?.reason === 'indisponivel'
+}

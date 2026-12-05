@@ -16,7 +16,7 @@ import {
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
-import { schoolTurnsZappyOff } from '@/lib/child-school'
+import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
 
 /**
@@ -59,7 +59,10 @@ function ChildControlSettings({
   readUsage: boolean
 }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
-  /** Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola). */
+  /**
+   * Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola; a vaga que não deu
+   * para ler chega como `seatUnavailable` e diz que não deu para conferir a regra).
+   */
   const [school, setSchool] = useState<ParentChildSchoolView | null>(null)
   /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
   const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
@@ -206,7 +209,7 @@ function ChildControlSettings({
         {school ? (
           <div className="sz-card flex flex-col gap-2 p-5">
             <SchoolZappyState school={school} name={name} />
-            {schoolTurnsZappyOff(school) ? (
+            {schoolTurnsZappyOff(school) && !schoolZappyUnconfirmed(school) ? (
               <p className="text-muted-foreground text-xs">
                 Você pode desligar mais coisas, nunca ligar o que a escola desligou.
               </p>

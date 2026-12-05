@@ -166,6 +166,78 @@ describe('conferir o bilhete', () => {
     }
   })
 
+  test('revisão: o 401 com um código que a tela conhece passa; sem ele (ou da sessão), é o entrar de novo', async () => {
+    const replies: [GatewayResponse<unknown>, string][] = [
+      [
+        { status: 401, body: { error: { code: 'PARENT_REAUTH_REQUIRED', message: 'Entre.' } } },
+        'PARENT_REAUTH_REQUIRED',
+      ],
+      [
+        { status: 401, body: { error: { code: 'SCHOOL_TICKET_INVALID' } } },
+        'SCHOOL_TICKET_INVALID',
+      ],
+      [{ status: 401, body: { error: { code: 'UNAUTHORIZED' } } }, 'UNAUTHENTICATED'],
+      [{ status: 401, body: { error: { code: 'UNAUTHENTICATED' } } }, 'UNAUTHENTICATED'],
+      [{ status: 401, body: { error: { code: 'TOKEN_EXPIRED' } } }, 'UNAUTHENTICATED'],
+      [{ status: 401, body: null }, 'UNAUTHENTICATED'],
+    ]
+    for (const [reply, code] of replies) {
+      const { routes } = setup({ '/auth/school/tickets/check': reply })
+      const res = await routes.check.POST(request({ code: 'T4HX9RZ2', birthDate: '2016-03-14' }))
+      expect({ status: res.status, code: (await json(res)).error?.code }).toEqual({
+        status: 401,
+        code,
+      })
+    }
+  })
+
+  test('revisão: o bilhete já usado por este adulto, ligando o perfil, refaz a correção e diz o resultado', async () => {
+    const syncPath = `/institutions/family/children/${child}/school-sync`
+    const redeemed = (mode: string) => ({
+      status: 200,
+      body: {
+        status: 'redeemed',
+        mode,
+        profileId: child,
+        student: { className: '5º ano B', institutionName: 'Escola Ipê' },
+      },
+    })
+    const ok = setup({
+      '/auth/school/tickets/check': redeemed('link_existing'),
+      [syncPath]: { status: 200, body: { changed: 0 } },
+    })
+    const res = await ok.routes.check.POST(request({ code: 'T4HX9RZ2', birthDate: '2016-03-14' }))
+    expect(await json(res)).toEqual({
+      status: 'redeemed',
+      mode: 'link_existing',
+      profileId: child,
+      student: { className: '5º ano B', institutionName: 'Escola Ipê' },
+      schoolSynced: true,
+    })
+    expect(ok.calls.map((c) => [c.path, c.method])).toEqual([
+      ['/auth/school/tickets/check', 'POST'],
+      [syncPath, 'POST'],
+    ])
+    for (const sync of [{ status: 502, body: null }, new Error('fora')] as const) {
+      const failing = setup({
+        '/auth/school/tickets/check': redeemed('link_existing'),
+        [syncPath]: sync as GatewayResponse<unknown> | Error,
+      })
+      const answer = await failing.routes.check.POST(
+        request({ code: 'T4HX9RZ2', birthDate: '2016-03-14' }),
+      )
+      expect(answer.status).toBe(200)
+      expect((await json(answer)).schoolSynced).toBe(false)
+    }
+    // Assumir o perfil da escola não precisa de correção: nada vai ao serviço das escolas.
+    const taken = setup({ '/auth/school/tickets/check': redeemed('take_provisional') })
+    const took = await taken.routes.check.POST(
+      request({ code: 'T4HX9RZ2', birthDate: '2016-03-14' }),
+    )
+    expect((await json(took)).schoolSynced).toBe(true)
+    expect(taken.calls.map((c) => c.path)).toEqual(['/auth/school/tickets/check'])
+  })
+
   test('a resposta do Auth fora da forma não vira tela', async () => {
     const { routes } = setup({
       '/auth/school/tickets/check': { status: 200, body: { status: 'ok', student: {} } },
