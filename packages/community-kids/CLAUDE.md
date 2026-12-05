@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Atividades: Minhas bibliotecas, Para fazer e Continuar (proposta Família, Etapa 3, 05/12/2026)
+
+A proposta diz "No Kids → Atividades: Minhas bibliotecas, Para fazer, Continuar". A página
+`/bibliotecas` (dentro de Cursos, `navMatch`) chama-se **Atividades** e tem, nesta ordem, "Minhas
+bibliotecas" (o catálogo da licença do perfil), "Para fazer", "Continuar" (tentativas abertas) e as
+duplas. O cartão de entrada em `/cursos` e o "Continuar atividade" do Início seguem. ⚠️ Não virou
+item do menu: o celular ficaria com sete abas (o `live-navigation.test.ts` trava seis).
+- **Para fazer** (`bibliotecas/to-do-list.tsx`, `ToDoList`): lê `GET /api/bibliotecas/para-fazer`
+  (atalho de `activityPlayer.suggestions` do member-shell → `/members/activity-suggestions/mine`),
+  conferido pelo `LearnerActivitySuggestionListSchema`. Mostra o título, "Sugestão da sua família"
+  e o andamento (`suggestionStatus`: "Ainda não começou", "Em construção", "Em pausa", "Você já
+  fez"); sem nome do adulto, data, prazo, nota ou ranking. O link (`suggestionHref`) abre a
+  tentativa aberta ou a ficha da revisão VIGENTE. Leitura própria: se falhar, só a seção avisa.
+- Testes: `tests/activity-to-do.test.tsx`. O dublê de rede de
+  `tests/activity-catalogue-pagination.test.tsx` responde o Para fazer à parte (fora das contagens).
+
 ## Alcance estático dos módulos críticos (04/12/2026)
 
 `bun run test:reachability` usa `scripts/ci/report-test-reachability.ts` da raiz com o escopo

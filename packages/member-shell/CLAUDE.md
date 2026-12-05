@@ -11,7 +11,7 @@ responsável 403, escrita em sessão de suporte 403 `READ_ONLY_SESSION`): `catal
 conferidos como UUID (senão 404 sem rede), corpos pelos schemas estritos do Core
 (`@sistemazero/core/activity-guidance`) e respostas remontadas pelo contrato (divergente = 503).
 O player da criança ganhou `suggestions.GET` → `/members/activity-suggestions/mine` (o "Para
-fazer"). Só o Família monta as rotas do responsável. Teste: `tests/guardian-library-routes.test.ts`.
+fazer"; no Kids, `GET /api/bibliotecas/para-fazer`). Só o Família monta as rotas do responsável. Teste: `tests/guardian-library-routes.test.ts`.
 
 
 ## Login com retorno para caminhos declarados (proposta Família, 04/12/2026)

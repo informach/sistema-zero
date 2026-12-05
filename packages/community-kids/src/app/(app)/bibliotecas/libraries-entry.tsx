@@ -15,8 +15,10 @@ export function LibrariesEntry() {
       <Link href="/bibliotecas" className="kids-carta flex min-h-11 items-center gap-3 p-5">
         <Library aria-hidden className="size-6" />
         <span className="flex flex-col">
-          <span className="font-semibold">Bibliotecas de atividades</span>
-          <span className="text-sm">Construa, teste e jogue as atividades que a família tem.</span>
+          <span className="font-semibold">Atividades</span>
+          <span className="text-sm">
+            Suas bibliotecas, o que sugeriram para você e o que você começou.
+          </span>
         </span>
       </Link>
     </KidsBand>

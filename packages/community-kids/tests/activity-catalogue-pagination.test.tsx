@@ -27,8 +27,13 @@ const { PairsClient } = await import(
   '../../familia/src/app/(app)/minha-familia/duplas/pairs-client'
 )
 const originalFetch = globalThis.fetch
+// O "Para fazer" da página Atividades é uma leitura própria: responde à parte, fora das contagens.
 function replaceFetch(handler: (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>) {
-  globalThis.fetch = Object.assign(handler, { preconnect: originalFetch.preconnect })
+  const routed: typeof handler = (input, init) =>
+    String(input) === '/api/bibliotecas/para-fazer'
+      ? Promise.resolve(Response.json({ suggestions: [] }))
+      : handler(input, init)
+  globalThis.fetch = Object.assign(routed, { preconnect: originalFetch.preconnect })
 }
 afterEach(() => {
   cleanup()
