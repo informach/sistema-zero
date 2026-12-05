@@ -71,9 +71,12 @@ type Case = {
   drawExpected?: boolean
   startupError?: boolean
   network?: boolean
+  screenshots?: boolean
 }
 const cases: Case[] = [
   { name: 'blocks', mode: 'classic', speed: 0, expected: true },
+  // Key-only classic 3D runs on the one-CPU sandbox, even without screenshots.
+  { name: 'classic-uncaptured', mode: 'classic', speed: 3, expected: true, screenshots: false },
   ...(['classic', 'pro'] as const).flatMap((mode) =>
     [3, 9, -3, 0].map((speed) => ({ name: `${mode}-${speed}`, mode, speed, expected: speed > 0 })),
   ),
@@ -194,7 +197,13 @@ for (const item of cases) {
         },
       },
     })
-  const options = { mode: item.mode, scope, objectives, screenshots: true, deadlineMs: 75_000 }
+  const options = {
+    mode: item.mode,
+    scope,
+    objectives,
+    screenshots: item.screenshots ?? true,
+    deadlineMs: 75_000,
+  }
   const script = `const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:path');if(process.getuid()!==1000)throw Error('Non-root production identity required');const root='/workspace/builds/proof';fs.mkdirSync(root,{recursive:true});process.chdir(root);const files=${JSON.stringify(files)};for(const [name,content] of Object.entries(files)){fs.mkdirSync(path.dirname(name),{recursive:true});fs.writeFileSync(name,content)};if(${JSON.stringify(item.mode)}==='classic')fs.writeFileSync('game.html',${JSON.stringify(document)});else{fs.symlinkSync('/opt/sz-runtime/node_modules','node_modules');cp.execFileSync(process.execPath,['/opt/sz-runtime/node_modules/vite/bin/vite.js','build','--configLoader','native'],{cwd:root,timeout:40000,stdio:'pipe'})};fs.writeFileSync('check-options.json',${JSON.stringify(JSON.stringify(options))});cp.execFileSync(process.execPath,['/opt/sz-runtime/check-objectives.mjs'],{cwd:root,timeout:80000,stdio:'pipe'});const report=JSON.parse(fs.readFileSync('check-result.json','utf8'));const images=report.observations.filter(x=>x.screenshot).map(x=>({id:x.id,base64:fs.readFileSync(x.screenshot).toString('base64')}));console.log(JSON.stringify({uid:process.getuid(),report,images}));`
   const name = `sz-three-objective-${crypto.randomUUID().replaceAll('-', '')}`
   const directory = path.join(evidence, item.name)
@@ -266,12 +275,18 @@ for (const item of cases) {
       assert.equal(results[1]?.passed, item.drawExpected ?? true, JSON.stringify(result.report))
     assert.equal(results.at(-1)?.passed, !item.startupError, JSON.stringify(result.report))
     const screenshot = result.images.find((image: { id: string }) => image.id === 'move')
-    assert.ok(screenshot)
-    const bytes = Buffer.from(screenshot.base64, 'base64')
-    assert.ok(bytes.length > 2000)
-    assert.equal(bytes[0], 0xff)
-    assert.equal(bytes[1], 0xd8)
-    await writeFile(path.join(directory, 'scene.jpg'), bytes)
+    let captureBytes = 0
+    if (options.screenshots) {
+      assert.ok(screenshot)
+      const bytes = Buffer.from(screenshot.base64, 'base64')
+      assert.ok(bytes.length > 2000)
+      assert.equal(bytes[0], 0xff)
+      assert.equal(bytes[1], 0xd8)
+      await writeFile(path.join(directory, 'scene.jpg'), bytes)
+      captureBytes = bytes.length
+    } else {
+      assert.equal(result.images.length, 0)
+    }
     await writeFile(
       path.join(directory, 'summary.json'),
       JSON.stringify({
@@ -281,12 +296,10 @@ for (const item of cases) {
         results,
         observations: result.report.observations,
         uid: result.uid,
-        captureBytes: bytes.length,
+        captureBytes,
       }),
     )
-    console.log(
-      JSON.stringify({ name: item.name, results, captureBytes: bytes.length, evidence: directory }),
-    )
+    console.log(JSON.stringify({ name: item.name, results, captureBytes, evidence: directory }))
   } finally {
     clearTimeout(timer)
     await docker(['rm', '-f', name])
