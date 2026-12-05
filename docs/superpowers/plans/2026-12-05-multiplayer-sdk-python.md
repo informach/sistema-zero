@@ -41,7 +41,7 @@ Não executar navegador, tipos globais ou baterias pesadas localmente com menos 
 
 Qualificação isolada [47478151848](https://github.com/informach/sistema-zero/actions/runs/47478151848), fonte `c0091d45e4f1231107f9b687e8bbb5cebe78195f`: tipos completos de Core, simulador, cliente e Estúdio, Biome global e 21 arquivos isolados, 207 testes, 6.727 asserções, nenhuma falha ou pulo. Os seis blobs de código desta etapa foram comparados com essa árvore antes do commit. O subprocesso CPython 3.14.2 executa 19 provas; o teste do inventário confere os 31 conceitos do Core. A descoberta da ferramenta foi compartilhada com os dois consumidores anteriores e valida também o executável devolvido pelo uv.
 
-A etapa A está concluída no seu escopo de namespace e testes de unidade. Isso não é aceite da MP-30, liberação no interpretador ou execução no Pyodide. O backend da etapa B está em conferência na árvore seguinte. Sem push de funcionalidade, merge, deploy ou banco compartilhado neste recibo.
+A etapa A está concluída no seu escopo de namespace e testes de unidade. Isso não é aceite da MP-30, liberação no interpretador ou execução no Pyodide. A etapa B foi posteriormente aceita e incorporada, como registra o recibo seguinte. Os componentes estão na branch de integração; não houve merge em staging, deploy ou alteração em banco compartilhado.
 
 ## Recibo da etapa B
 
@@ -64,3 +64,12 @@ A base integrada tem portas de apresentação Turtle e Pygame Zero. A MP-41 exte
 ### Recibo intermediário de C
 
 A fundação do dono do interpretador, a pausa limitada, o despachante ocioso e a validação de metadados foram qualificados em `47485780748`. Ver `docs/qa/multiplayer/MP-30-runtime-fundacao-20261205.md`. A instalação ainda exige o controlador nativo real e não há ligação Frame/Worker ou Pyodide comprovada. C1 a C5 continuam abertas até a composição real; nenhum motor foi liberado por este recibo.
+
+### Componentes de C revisados
+
+- [x] Fundação do dono do interpretador, captura de metadados e filas/pausa, com os limites do recibo `47485780748`. Não equivale à conexão real C1/C2/C4.
+- [x] Componente Turtle de identidade e pose nativas: onze testes com CPython 3.14.2 e Turtle real, controles negativos e revisão de funções capturadas. Ver `docs/qa/multiplayer/MP-30-turtle-referencias-20261205.md`.
+- [ ] Adoção dos itens Turtle no renderizador e confirmação do vínculo, registro por geração, câmera e controles.
+- [ ] Composição Frame/Worker, instalação e execução real Pyodide.
+
+A validação canônica da fonte `f17af97df` foi iniciada em `47488215995` com o deploy desabilitado pelo próprio guard da branch. Os dois commits posteriores de referências Turtle ainda exigem cobertura na validação canônica final.
