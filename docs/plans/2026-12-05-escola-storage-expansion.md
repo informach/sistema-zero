@@ -67,3 +67,10 @@ referenciadas. Esse artefato NÃO foi incorporado. A expansão foi repartida no 
 primeiro colunas geradas e chaves únicas, conservando NOT NULL e FKs anteriores; só depois a
 troca das referências e a habilitação da origem sem conta. Ambas as migrations serão geradas
 oficialmente, sem reordenar SQL/snapshot/journal à mão. Cada estágio exige upgrade SQL real.
+
+O primeiro SQL de troca (0265, candidata privada `66ada238c`) falhou em bancos descartáveis porque
+o gerador removeu uma UNIQUE antes da FK dependente. Não foi aplicado em nenhum ambiente.
+A retirada dessa candidata usa somente `drizzle-kit drop` oficial, restrita ao último tag e ao
+SHA-256 exato do SQL falho; verifica o journal inteiro anterior e regenera a partir da 0264.
+A UNIQUE antiga é conservada durante a troca e retirada em uma geração posterior à qualificação
+da FK nova. Não alterar o SQL falho, nem os snapshots ou o journal manualmente.

@@ -7,8 +7,8 @@ import {
   type PintaLessonDeliveryInput,
   type PintaLessonDeliveryPlan,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
 import { submissionNote } from '../../domain/learning/submission-document'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { GalleryCopyAttempt } from '../../domain/ports/gallery-copy-repository.port'
@@ -30,17 +30,7 @@ import type { StudioGallerySourceService } from './studio-gallery-source.service
 
 type Request = GalleryDeliveryInput & { messageSpoken?: boolean }
 type AnyInput = Request | PintaLessonDeliveryInput
-const identityKey = (context: LearningStorageContext) =>
-  JSON.stringify(
-    context.kind === 'adult_account'
-      ? { kind: context.kind, accountId: context.accountId }
-      : {
-          identity: context.scope.identity,
-          actor: context.scope.actor,
-          version: context.scope.authorizationVersion,
-          familyId: context.scope.verifiedActor.familyId,
-        },
-  )
+const identityKey = learningStoragePrincipalKey
 
 /** Reutiliza o protocolo de arquivos; todas as portas de autoridade, persistência e origem são nativas. */
 export class LearnerGalleryDeliveryService {

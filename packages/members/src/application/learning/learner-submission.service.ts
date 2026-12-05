@@ -6,13 +6,13 @@ import {
   isPintaLessonDelivery,
   pintaLessonDeliveryForOwner,
 } from '@sistemazero/core/learning'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { submissionBlockNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock, type SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
 import {
   assertSubmissionDocumentSize,
   assertSubmissionTriangleLimit,
@@ -102,17 +102,7 @@ export class LearnerSubmissionService {
     let scope = await authorize()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não entrega trabalho de aluno.')
-    const key = (context: LearningStorageContext) =>
-        JSON.stringify(
-          context.kind === 'adult_account'
-            ? { kind: context.kind, accountId: context.accountId }
-            : {
-                identity: context.scope.identity,
-                actor: context.scope.actor,
-                version: context.scope.authorizationVersion,
-                familyId: context.scope.verifiedActor.familyId,
-              },
-        ),
+    const key = learningStoragePrincipalKey,
       originalKey = key(scope.context),
       originalCourseId = scope.course.id,
       owner =

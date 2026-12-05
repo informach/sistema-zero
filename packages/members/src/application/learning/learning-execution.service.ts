@@ -6,6 +6,7 @@ import type { SectionProjectLiveContext } from '@sistemazero/core/learning'
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
+  AccountSessionLearningStorageContextSchema,
   type LearningShowcaseRequest,
   LearningShowcaseRequestSchema,
   type LearningShowcaseSource,
@@ -167,7 +168,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   ): Promise<LearningShowcaseSource> {
     const command = LearningShowcaseRequestSchema.parse(input),
       { scope, payload } = await this.showcaseRead(request, command.lessonId, command.blockId),
-      context = scope.context,
+      context = AccountSessionLearningStorageContextSchema.parse(scope.context),
       actor = command.actor,
       window = context.executionWindow
     if (

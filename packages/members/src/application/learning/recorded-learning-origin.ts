@@ -1,4 +1,4 @@
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { LearnerLegacyAccessOriginV2ScopeSchema } from '@sistemazero/core/learning-identity/legacy-access-origin-v2'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -10,8 +10,10 @@ export async function resolveRecordedLearningOrigin(
   current: ReturnType<typeof captureLearningStorageWindow>,
   authority: LearnerLegacyAccessOriginAuthority,
 ) {
-  const context = current.context
-  if (context.kind !== 'learner_profile') throw new AccessDeniedError()
+  const parsedContext = AccountSessionLearningStorageContextSchema.safeParse(current.context)
+  if (!parsedContext.success || parsedContext.data.kind !== 'learner_profile')
+    throw new AccessDeniedError()
+  const context = parsedContext.data
   let deadline = current.deadline,
     last = current.started.getTime(),
     closed = false
@@ -54,7 +56,7 @@ export async function resolveRecordedLearningOrigin(
     throw new LearningIdentityUnavailableError()
   deadline = Math.min(deadline, Date.parse(proof.validUntil))
   assertCurrent()
-  const clipped = LearningStorageContextSchema.parse({
+  const clipped = AccountSessionLearningStorageContextSchema.parse({
     ...context,
     executionWindow: {
       checkedAt: current.started.toISOString(),

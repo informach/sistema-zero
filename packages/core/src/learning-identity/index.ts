@@ -72,7 +72,8 @@ export const LearningExecutionWindowSchema = z
   })
   .readonly()
 
-export const LearningStorageContextSchema = z
+/** Account-authenticated study and adult sessions. A school badge is a different principal. */
+export const AccountSessionLearningStorageContextSchema = z
   .discriminatedUnion('kind', [
     z.strictObject({
       kind: z.literal('adult_account'),
@@ -81,12 +82,23 @@ export const LearningStorageContextSchema = z
     }),
     z.strictObject({
       kind: z.literal('learner_profile'),
-      scope: z
-        .union([ResolvedLearnerStorageScopeSchema, ResolvedSchoolLearningScopeSchema])
-        .readonly(),
+      scope: ResolvedLearnerStorageScopeSchema.readonly(),
       executionWindow: LearningExecutionWindowSchema.optional(),
     }),
   ])
+  .readonly()
+export type AccountSessionLearningStorageContext = z.infer<
+  typeof AccountSessionLearningStorageContextSchema
+>
+export const SchoolLearningStorageContextSchema = z
+  .strictObject({
+    kind: z.literal('learner_profile'),
+    scope: ResolvedSchoolLearningScopeSchema.readonly(),
+    executionWindow: LearningExecutionWindowSchema.optional(),
+  })
+  .readonly()
+export const LearningStorageContextSchema = z
+  .union([AccountSessionLearningStorageContextSchema, SchoolLearningStorageContextSchema])
   .readonly()
 export type LearningStorageContext = z.infer<typeof LearningStorageContextSchema>
 export * from './course-actor'

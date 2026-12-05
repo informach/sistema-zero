@@ -1,5 +1,8 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import {
+  AccountSessionLearningStorageContextSchema,
+  SchoolLearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
@@ -120,11 +123,17 @@ export class LearningCreationContext {
   }
   get storage() {
     this.assertCurrent()
-    if (
-      this.#source instanceof OwnParentLessonCreationOrigin ||
-      this.#source instanceof SchoolLearningContext
-    ) {
-      return LearningStorageContextSchema.parse({
+    if (this.#source instanceof SchoolLearningContext) {
+      return SchoolLearningStorageContextSchema.parse({
+        ...this.#source.storage,
+        executionWindow: {
+          checkedAt: this.#source.checkedAt,
+          validUntil: new Date(this.#deadline).toISOString(),
+        },
+      })
+    }
+    if (this.#source instanceof OwnParentLessonCreationOrigin) {
+      return AccountSessionLearningStorageContextSchema.parse({
         ...this.#source.storage,
         executionWindow: {
           checkedAt: this.#source.checkedAt,
@@ -139,14 +148,14 @@ export class LearningCreationContext {
       }
     if (this.#source.kind === 'learner_profile') {
       if (frame.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
-      return LearningStorageContextSchema.parse({
+      return AccountSessionLearningStorageContextSchema.parse({
         kind: 'learner_profile',
         scope: frame.study,
         executionWindow,
       })
     }
     if (frame.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
-    return LearningStorageContextSchema.parse({
+    return AccountSessionLearningStorageContextSchema.parse({
       kind: 'adult_account',
       accountId: this.#source.identity.accountId,
       executionWindow,

@@ -1,5 +1,5 @@
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
 import type { Course } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -18,7 +18,7 @@ export interface ProfileRecordedLicenseAuthority {
 /** A matrícula escolar/familiar cobre somente a concessão efetiva, nunca uma matrícula virtual. */
 export async function readProfileRecordedLicense(
   authority: ProfileRecordedLicenseAuthority | undefined,
-  context: Extract<LearningStorageContext, { kind: 'learner_profile' }>,
+  context: Extract<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>,
   course: Course,
   action: AccessAction,
   assertCurrent: () => number,

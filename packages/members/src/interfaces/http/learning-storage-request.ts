@@ -1,9 +1,9 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
+  type AccountSessionLearningStorageContext,
+  AccountSessionLearningStorageContextSchema,
   LearnerStorageScopeRequestSchema,
-  type LearningStorageContext,
-  LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import type { LearningStorageProvider } from '../../application/learning/learning-storage-provider'
 import type { ResolveLearnerExecutionService } from '../../application/learning/resolve-learner-execution.service'
@@ -23,8 +23,8 @@ export function createLearningStorageRequest(options: {
     token = options.internalToken,
     learner = options.learner,
     clock = options.clock ?? (() => new Date())
-  let pending: Promise<LearningStorageContext> | null = null,
-    cached: LearningStorageContext | null = null,
+  let pending: Promise<AccountSessionLearningStorageContext> | null = null,
+    cached: AccountSessionLearningStorageContext | null = null,
     identityKey: string | null = null,
     lastTime: number | null = null,
     failed = false,
@@ -37,7 +37,7 @@ export function createLearningStorageRequest(options: {
     lastTime = at
     return at
   }
-  async function read(): Promise<LearningStorageContext> {
+  async function read(): Promise<AccountSessionLearningStorageContext> {
     if (!token?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
     assertInternalCaller(headers['x-internal-token'], token)
     if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa.')
@@ -49,7 +49,7 @@ export function createLearningStorageRequest(options: {
         options.supportRefusal ?? 'Esta sessão de suporte não permite esta ação.',
       )
     const kind = headers['x-auth-kids-context']
-    let result: LearningStorageContext
+    let result: AccountSessionLearningStorageContext
     if (kind === 'student') {
       if (!headers['x-auth-account-id']?.trim())
         throw new UnauthorizedError('Sessão de estudo incompleta. Entre novamente.')
@@ -67,7 +67,7 @@ export function createLearningStorageRequest(options: {
         scope.actor.sessionId !== actor.sessionId
       )
         throw new LearningIdentityUnavailableError()
-      result = LearningStorageContextSchema.parse({ kind: 'learner_profile', scope })
+      result = AccountSessionLearningStorageContextSchema.parse({ kind: 'learner_profile', scope })
     } else {
       // A parent's own native settings belong to the adult account. This never makes them a learner.
       if (
@@ -82,7 +82,7 @@ export function createLearningStorageRequest(options: {
         !IdentityUuidSchema.safeParse(headers['x-auth-kids-session-id']).success
       )
         throw new UnauthorizedError('Sessão do responsável ausente.')
-      result = LearningStorageContextSchema.parse({
+      result = AccountSessionLearningStorageContextSchema.parse({
         kind: 'adult_account',
         accountId: resolveUserId(headers),
       })

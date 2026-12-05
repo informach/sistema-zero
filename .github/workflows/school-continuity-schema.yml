@@ -6,6 +6,12 @@ on:
       - packages/members/src/infrastructure/persistence/drizzle/schema.ts
       - packages/members/src/infrastructure/persistence/drizzle/*.schema.ts
       - .github/workflows/school-continuity-schema.yml
+  workflow_dispatch:
+    inputs:
+      repair_unapplied_0265:
+        description: Retirar pelo CLI oficial a candidata 0265 que falhou em bancos descartáveis
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,6 +27,28 @@ jobs:
         with:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
+      - name: Retirar somente a candidata não aplicada, pelo CLI oficial
+        if: inputs.repair_unapplied_0265 == true
+        working-directory: packages/members
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/feat/escola-continuity-20261205
+          bun --no-env-file -e '
+            const fs = await import("node:fs");
+            const dir = "src/infrastructure/persistence/drizzle/migrations";
+            const journal = JSON.parse(fs.readFileSync(`${dir}/meta/_journal.json`, "utf8"));
+            if (journal.entries.at(-1).tag !== "0265_school_storage_origin") throw new Error("Unexpected last candidate");
+            const bytes = fs.readFileSync(`${dir}/0265_school_storage_origin.sql`);
+            if (new Bun.CryptoHasher("sha256").update(bytes).digest("hex") !== "4f0a9a49f7ff6e2620276cf70d2283e505156b47d5b10cd7aa82666820c23f49") throw new Error("Unexpected candidate SQL");
+            fs.writeFileSync(process.env.RUNNER_TEMP + "/school-journal-before-drop.json", JSON.stringify(journal));
+          '
+          printf '\r' | timeout 25s script -q -c 'bun --no-env-file node_modules/drizzle-kit/bin.cjs drop --config=drizzle.config.ts' /dev/null
+          bun --no-env-file -e '
+            const fs = await import("node:fs");
+            const before = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/school-journal-before-drop.json", "utf8"));
+            const after = JSON.parse(fs.readFileSync("src/infrastructure/persistence/drizzle/migrations/meta/_journal.json", "utf8"));
+            if (JSON.stringify(before.entries.slice(0,-1)) !== JSON.stringify(after.entries)) throw new Error("Historical journal changed");
+          '
       - name: Gerar incremento pelo script oficial, sem conexão com ambientes
         run: bun run --cwd packages/members db:generate --name school_storage_origin
       - name: Registrar origem e delta

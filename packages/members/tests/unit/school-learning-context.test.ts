@@ -1,10 +1,14 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  AccountSessionLearningStorageContextSchema,
+  ResolvedSchoolLearningScopeSchema,
   type SchoolLearningScopeRequest,
   SchoolLearningScopeSchema,
+  SchoolLearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { learningStoragePrincipalKey } from '../../src/domain/learning/learning-storage-principal'
 import { SchoolLearningContext } from '../../src/domain/learning/school-learning-context'
 import { createSchoolLearningScopeHttpGateway } from '../../src/infrastructure/gateways/school-learning-scope-http.gateway'
 
@@ -16,7 +20,7 @@ const request = (): SchoolLearningScopeRequest => ({
   sessionId: randomUUID(),
 })
 function proof(input: SchoolLearningScopeRequest, at = base) {
-  return SchoolLearningScopeSchema.parse({
+  return ResolvedSchoolLearningScopeSchema.parse({
     state: 'resolved',
     request: input,
     identity: {
@@ -59,6 +63,43 @@ test('o consumidor escolar usa a origem privada, sem conta substituta ou cache',
   expect(calls[0]?.url.pathname).toBe('/auth/internal/school-learning-scope')
   expect(JSON.parse(String(calls[0]?.init.body))).toEqual(input)
   expect(calls[0]?.init).toMatchObject({ cache: 'no-store', redirect: 'error' })
+})
+
+test('uma recaptura escolar mantém o principal sem passar por conta; trocar sessão, crachá ou geração muda a chave', async () => {
+  const input = request(),
+    scope = proof(input)
+  const context = await SchoolLearningContext.resolve(
+    { read: async () => scope },
+    input,
+    () => new Date(base),
+  )
+  const storage = context.storage,
+    key = learningStoragePrincipalKey(storage)
+  expect(AccountSessionLearningStorageContextSchema.safeParse(storage).success).toBe(false)
+  expect(
+    learningStoragePrincipalKey({
+      ...storage,
+      scope: {
+        ...scope,
+        checkedAt: new Date(base + 100).toISOString(),
+        validUntil: new Date(base + 2100).toISOString(),
+      },
+    }),
+  ).toBe(key)
+  for (const changed of [
+    { ...scope, request: { ...scope.request, sessionId: randomUUID() } },
+    { ...scope, request: { ...scope.request, institutionId: randomUUID() } },
+    { ...scope, deviceId: randomUUID() },
+    { ...scope, badgeId: randomUUID() },
+    { ...scope, registrationId: randomUUID() },
+    { ...scope, generationCreatedAt: '2026-12-05T12:00:00.123457Z' },
+    { ...scope, authorizationVersion: scope.authorizationVersion + 1 },
+  ])
+    expect(
+      learningStoragePrincipalKey(
+        SchoolLearningStorageContextSchema.parse({ ...storage, scope: changed }),
+      ),
+    ).not.toBe(key)
 })
 test('o prazo não renasce na resposta e uma fonte expirada não revive com relógio regressivo', async () => {
   const input = request()

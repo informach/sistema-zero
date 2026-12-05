@@ -7,8 +7,8 @@ import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningOwnReadReceipt,
   LearningOwnReadReceiptSchema,
-  type LearningStorageContext,
-  LearningStorageContextSchema,
+  type AccountSessionLearningStorageContext as LearningStorageContext,
+  AccountSessionLearningStorageContextSchema as LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
