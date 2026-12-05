@@ -1031,4 +1031,67 @@ describe.skipIf(!baseUrl)('consumidores gerais Hub: namespace físico e cerca te
       .where(eq(spaces.id, channel.spaceId))
     expect((await repo.hasVisibleShowcasePlayId(playId, false, 'kids', child)).visible).toBe(false)
   })
+  test('perfil institucional resgatado conserva origem em reação, leitura e autoria; NULL de outra origem não passa', async () => {
+    const f = await fixture(),
+      ids = hubGeneralIdentityFixture(f.same, { allocated: true }),
+      context = ids.child()
+    const reactionsRepo = new DrizzleReactionRepository(connection.db),
+      reads = new DrizzleReadStateRepository(connection.db),
+      posts = new DrizzleGeneralThreadRepository(connection.db)
+    await reactionsRepo.add(
+      'thread',
+      f.threadId,
+      f.same,
+      '👍',
+      f.now,
+      { kind: 'channel', channelId: f.channelId },
+      context,
+    )
+    await reads.markSeen(f.same, f.channelId, f.now, context)
+    expect(
+      (await reads.lastSeen(f.same, [f.channelId], context)).get(f.channelId)?.toISOString(),
+    ).toBe(f.now.toISOString())
+    const post = await posts.createThread({
+      context,
+      id: randomUUID(),
+      channelId: f.channelId,
+      authorId: f.same,
+      authorAccountId: null,
+      authorDisplayName: null,
+      authorPublic: false,
+      title: 'Minha criação',
+      slug: randomUUID(),
+      body: 'Preservada',
+      status: 'pending',
+      attachmentIds: [],
+      now: f.now,
+    })
+    expect((await posts.findThreadById(post.id, context))?.authorSubject).toMatchObject({
+      creatorAccountSnapshotId: null,
+      provenance: { kind: 'institution' },
+    })
+    const changed = hubGeneralIdentityFixture(f.same, { allocated: true }).child()
+    await expect(reads.lastSeen(f.same, [f.channelId], changed)).rejects.toBeInstanceOf(Error)
+    await expect(
+      reactionsRepo.add(
+        'thread',
+        f.threadId,
+        f.same,
+        '👍',
+        f.now,
+        { kind: 'channel', channelId: f.channelId },
+        changed,
+      ),
+    ).rejects.toBeInstanceOf(Error)
+    expect(
+      await reactionsRepo.remove(
+        'thread',
+        f.threadId,
+        f.same,
+        '👍',
+        { kind: 'channel', channelId: f.channelId },
+        context,
+      ),
+    ).toBe(true)
+  })
 })

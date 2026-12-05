@@ -211,7 +211,23 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
    * E2: o ano, a turma, o contrato, a cobrança e o passo semeados de A e de B. E3: a planilha, o
    * cadastro e a matrícula (ativa) também.
    */
-  let semente: { A: Record<string, string>; B: Record<string, string> }
+  type Seed = Record<
+    | 'ano'
+    | 'atividade'
+    | 'aula'
+    | 'cadastro'
+    | 'cobranca'
+    | 'contrato'
+    | 'conversa'
+    | 'matricula'
+    | 'passo'
+    | 'planilha'
+    | 'recado'
+    | 'recebido'
+    | 'turma',
+    string
+  >
+  let semente: { A: Seed; B: Seed }
 
   beforeAll(async () => {
     const dbName = new URL(url!).pathname.replace(/^\//, '')
@@ -332,7 +348,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     // E2: em cada escola, um ano letivo, uma turma, quem dá aula, um contrato em vigor, a Biblioteca
     // Escolar, uma cobrança e um passo da implantação, gravados pela equipe.
     const escolaE2 = await withStaff(connection.db, async (tx) => {
-      const ids: Record<string, Record<string, string>> = {}
+      const ids: Record<string, Seed> = {}
       for (const [institutionId, user] of [
         [A, PROF_SEMENTE_A],
         [B, PROF_SEMENTE_B],
@@ -410,25 +426,44 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
           values (${institutionId}, ${turma?.id}, ${user}, now() + interval '50 minutes')
           returning id`)
+        if (
+          !ano ||
+          !atividade ||
+          !aula ||
+          !cadastro ||
+          !cobranca ||
+          !contrato ||
+          !conversa ||
+          !matricula ||
+          !passo ||
+          !planilha ||
+          !recado ||
+          !recebido ||
+          !turma
+        )
+          throw new Error('A semente escolar precisa estar completa.')
         ids[institutionId] = {
-          ano: ano?.id ?? '',
-          turma: turma?.id ?? '',
-          contrato: contrato?.id ?? '',
-          cobranca: cobranca?.id ?? '',
-          passo: passo?.id ?? '',
-          planilha: planilha?.id ?? '',
-          cadastro: cadastro?.id ?? '',
-          matricula: matricula?.id ?? '',
-          atividade: atividade?.id ?? '',
-          recebido: recebido?.id ?? '',
-          conversa: conversa?.id ?? '',
-          recado: recado?.id ?? '',
-          aula: aula?.id ?? '',
+          ano: ano.id,
+          turma: turma.id,
+          contrato: contrato.id,
+          cobranca: cobranca.id,
+          passo: passo.id,
+          planilha: planilha.id,
+          cadastro: cadastro.id,
+          matricula: matricula.id,
+          atividade: atividade.id,
+          recebido: recebido.id,
+          conversa: conversa.id,
+          recado: recado.id,
+          aula: aula.id,
         }
       }
       return ids
     })
-    semente = { A: escolaE2[A] ?? {}, B: escolaE2[B] ?? {} }
+    const seedA = escolaE2[A],
+      seedB = escolaE2[B]
+    if (!seedA || !seedB) throw new Error('As duas escolas precisam de sementes completas.')
+    semente = { A: seedA, B: seedB }
   })
 
   test('toda tabela do schema tem FORCE ROW LEVEL SECURITY e as duas políticas', async () => {
@@ -4011,7 +4046,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         mayContinueAtHome: true,
       }),
       fechou: await tx.updateSession(semente.A.aula ?? '', {
-        closed: { at: new Date(), by: null },
+        closed: { at: new Date(), by: PROF_SEMENTE_B },
       }),
     }))
     expect(lido).toEqual({

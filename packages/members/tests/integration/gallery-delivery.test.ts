@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { PintaCausalEntry } from '@sistemazero/core/creations/pinta-causal'
+import type { CanonicalCreationViewer } from '@sistemazero/core/creations/storage-owner'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { GalleryDeliveryPlan } from '@sistemazero/core/learning'
 import { PintaCausalError } from '../../src/domain/creations/pinta-causal-graph'
@@ -239,7 +240,7 @@ describe('galeria da aula × Pinta causal (23/11/2026)', () => {
     const gallery = {
       heads: {
         galleryItem: async (
-          viewer: { userId: string; accountId: string },
+          viewer: CanonicalCreationViewer,
           item: { itemId: string; revision: number },
         ) => {
           expect(viewer).toMatchObject(owner)

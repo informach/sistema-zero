@@ -5,6 +5,7 @@ import { STUDIO_SEALED_STORAGE_PROTOCOL as protocol } from '@sistemazero/core/cr
 import {
   type StudioSealedHead,
   StudioSealedReserveSchema,
+  type StudioSealedTicket,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { gzipText } from '../src/lib/creations-cloud'
@@ -26,7 +27,7 @@ async function fixture() {
   const requests: string[] = [],
     nonces: string[] = []
   const staged = new Map<string, Uint8Array>()
-  let ticket = fixture.ticket,
+  let ticket: StudioSealedTicket = fixture.ticket,
     ack: unknown,
     lostAck = false,
     expire = false,

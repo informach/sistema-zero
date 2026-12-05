@@ -208,11 +208,12 @@ describe('rotas do aluno no tablet da escola (E5)', () => {
     const semEscola: Record<string, string> = cracha(PERFIL)
     delete semEscola['x-auth-kids-institution-id']
     expect((await call(server, 'GET', base, semEscola)).status).toBe(401)
-    for (const extra of [
+    const forgedHeaders: Record<string, string>[] = [
       { 'x-auth-account-id': PAULA },
       { 'x-auth-impersonator-id': PAULA },
       { 'x-auth-regular-session-id': SESSAO },
-    ])
+    ]
+    for (const extra of forgedHeaders)
       expect((await call(server, 'GET', base, cracha(PERFIL, A, extra))).status).toBe(403)
     const ok = await call(server, 'GET', base, cracha(PERFIL))
     expect([ok.status, ok.cache]).toEqual([200, 'private, no-store'])

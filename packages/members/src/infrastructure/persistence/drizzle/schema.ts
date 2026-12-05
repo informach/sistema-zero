@@ -187,7 +187,7 @@ import type { RoomState } from '../../../domain/room/room-catalog'
 export const members = pgSchema('members')
 
 /** Only a registry-backed institutional origin permits an absent creator. */
-function institutionalSubjectConstraints(
+export function institutionalSubjectConstraints(
   name: string,
   t: {
     subjectId: AnyPgColumn

@@ -166,3 +166,56 @@ jobs:
         with:
           name: school-profile-baseline
           path: ${{ runner.temp }}/school-profile-before.log
+
+  hub-sql-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [general-subjects, learning-publication-window]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+      TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/db/${{ matrix.suite }}.test.ts
+        working-directory: packages/hub
+  institutions-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: institutions_school_continuity
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d institutions_school_continuity"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/institutions_school_continuity
+      INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/application/institution-school-activities.service.test.ts tests/application/institution-school-students.service.test.ts tests/integration/school-student-routes.test.ts tests/db/isolation.test.ts
+        working-directory: packages/institutions

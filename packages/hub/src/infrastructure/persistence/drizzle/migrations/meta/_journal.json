@@ -232,6 +232,13 @@
       "when": 1796269464230,
       "tag": "0032_minor_sasquatch",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796483678703,
+      "tag": "0033_school_hub_origin",
+      "breakpoints": true
     }
   ]
 }

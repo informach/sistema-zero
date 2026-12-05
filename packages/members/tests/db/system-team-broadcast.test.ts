@@ -117,7 +117,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     let time = base
     const clock = clockInput ?? (() => new Date(time)),
       actor = { userId: randomUUID(), sessionId: randomUUID() },
-      profiles = Array.from(
+      profiles: (SystemTeamBroadcastProfile & { creatorAccountSnapshotId: string })[] = Array.from(
         { length: count },
         () =>
           ({

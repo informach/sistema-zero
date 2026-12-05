@@ -368,7 +368,8 @@ test('execução da Jornada usa a decisão da aula e conserva a origem instituci
   h.request.storage.resolve = async () => context
   h.deps.recorded.read = async (context, course) => {
     expect(context.kind).toBe('learner_profile')
-    if (context.kind !== 'learner_profile') throw new Error('Perfil esperado.')
+    if (context.kind !== 'learner_profile' || !('actor' in context.scope))
+      throw new Error('Sessão de estudo esperada.')
     expect(context.scope.identity.creatorAccountSnapshotId).toBeNull()
     expect(context.scope.actor.userId).toBe(h.accountId)
     const source = await h.deps.legacy.requireById(
