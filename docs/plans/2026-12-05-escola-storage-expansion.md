@@ -53,3 +53,17 @@ reescrever proveniência por coincidência de UUID.
    incluindo JavaScript/Python, troca de aluno, falha de serviço, duas abas e revogação.
 5. Só então retirar o bloqueio genérico do tablet, mantendo os critérios reais de cada parte e
    os limites do contrato/atividade. Gamificação familiar não nasce de uma conta substituta.
+
+## Chaves institucionais na expansão
+
+A conta criadora nula continua explícita. As FKs de criações/intents usam uma coordenada gerada
+não nula (`storage_origin_key`: UUID textual do criador ou marcador `institution`). Esse marcador
+não é uma conta. A âncora institucional exige a impressão da escola/matrícula original e a geração
+exata, ligada por FK ao registro canônico. Assim `MATCH SIMPLE` não pode dispensar a FK por um
+componente nulo. Os hashes antigos permanecem byte a byte; o ramo institucional tem domínio próprio.
+
+A geração oficial de `8643c25be` (runner 47514193808) revelou FKs novas antes das novas UNIQUEs
+referenciadas. Esse artefato NÃO foi incorporado. A expansão foi repartida no schema fonte:
+primeiro colunas geradas e chaves únicas, conservando NOT NULL e FKs anteriores; só depois a
+troca das referências e a habilitação da origem sem conta. Ambas as migrations serão geradas
+oficialmente, sem reordenar SQL/snapshot/journal à mão. Cada estágio exige upgrade SQL real.

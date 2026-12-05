@@ -119,3 +119,11 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
 - A expansão não abre conversas ou editores escolares. Leitores que ainda exigem conta
   recusam a origem nova com indisponibilidade explícita, sem substituir conta. Esse limite
   temporário deve sair no corte completo dos consumidores S02, antes da abertura do player.
+- `eaa3991e6`: [rodada 47512347880](https://github.com/informach/sistema-zero/actions/runs/47512347880)
+  totalmente verde após a conferência histórica do armazenamento. A expansão `06d6b5bb4`
+  passou nas suítes SQL (incluindo a nova identidade), navegador e contratos; tipos sinalizaram
+  consumidores ainda ligados a conta obrigatória. Não é candidata de integração enquanto esses
+  consumidores, o percurso escolar completo e a continuidade do resgate não forem qualificados.
+- S02: identidade escolar nominal ligada ao contexto canônico sem VerifiedActor parental
+  fictício; produtores familiares em adaptação para preservar a mesma proveniência no resgate.
+  Expansão de gerações/intents em duas fases; ver o detalhamento. Ainda sem abertura do player.

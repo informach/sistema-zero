@@ -24,7 +24,7 @@ export const lessonCreationIntents = members.table(
   {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
     storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
@@ -57,7 +57,7 @@ export const lessonCreationIntents = members.table(
       t.blockId,
       t.revision,
     ),
-    unique('lesson_creation_intents_object_origin_uq').on(
+    unique('lesson_creation_intents_storage_object_origin_uq').on(
       t.subjectKind,
       t.subjectId,
       t.storageOriginKey,
@@ -68,13 +68,24 @@ export const lessonCreationIntents = members.table(
       t.revision,
       t.ticketHash,
     ),
+    unique('lesson_creation_intents_object_origin_uq').on(
+      t.subjectKind,
+      t.subjectId,
+      t.creatorAccountSnapshotId,
+      t.authCreatedAt,
+      t.operationId,
+      t.tool,
+      t.blockId,
+      t.revision,
+      t.ticketHash,
+    ),
     foreignKey({
       name: 'lesson_creation_intents_generation_fk',
-      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],
+      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.storageOriginKey,
+        creationSubjectGenerations.creatorAccountSnapshotId,
         creationSubjectGenerations.authCreatedAt,
       ],
     }),
@@ -125,7 +136,7 @@ export const learningLessonCreationObjects = members.table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
     storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
@@ -154,7 +165,7 @@ export const learningLessonCreationObjects = members.table(
       columns: [
         t.subjectKind,
         t.subjectId,
-        t.storageOriginKey,
+        t.creatorAccountSnapshotId,
         t.authCreatedAt,
         t.operationId,
         t.tool,
@@ -165,7 +176,7 @@ export const learningLessonCreationObjects = members.table(
       foreignColumns: [
         lessonCreationIntents.subjectKind,
         lessonCreationIntents.subjectId,
-        lessonCreationIntents.storageOriginKey,
+        lessonCreationIntents.creatorAccountSnapshotId,
         lessonCreationIntents.authCreatedAt,
         lessonCreationIntents.operationId,
         lessonCreationIntents.tool,

@@ -2,7 +2,6 @@ import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
 import {
   check,
-  foreignKey,
   pgSchema,
   primaryKey,
   text,
@@ -11,7 +10,6 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
-import { canonicalLearnerProfiles } from './schema'
 import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')
@@ -22,7 +20,7 @@ export const creationSubjectGenerations = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
     storageOriginKey: storageOriginKeyColumn(),
     institutionOriginSha256: varchar('institution_origin_sha256', { length: 64 }),
     authCreatedAt: timestamp('auth_created_at', {
@@ -47,15 +45,6 @@ export const creationSubjectGenerations = members.table(
       t.storageOriginKey,
       t.authCreatedAt,
     ),
-    foreignKey({
-      name: 'creation_subject_generations_institution_origin_fk',
-      columns: [t.subjectId, t.institutionOriginSha256, t.authCreatedAt],
-      foreignColumns: [
-        canonicalLearnerProfiles.profileId,
-        canonicalLearnerProfiles.institutionOriginSha256,
-        canonicalLearnerProfiles.originAuthCreatedAt,
-      ],
-    }),
     check(
       'creation_subject_generations_origin_ck',
       sql`(
