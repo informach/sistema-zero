@@ -1,0 +1,49 @@
+name: Aulas — dois mundos sem mudar pixels
+on:
+  push:
+    branches: [diagnose/jardim-saida-20261205]
+    paths: [.github/workflows/aulas-two-worlds-20261205.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scenario: [correto, sem-movimento, sem-memoria, sem-decisao, renomeada]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Isolar somente a quantidade de mundos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('docs/aulas-interativas-tecnico/qa/jardim-perfil.ts')
+          s=p.read_text()
+          a="'deviceScaleFactor: renders3d ? 0.15 : 1'"
+          assert s.count(a)==1
+          p.write_text(s.replace(a,"'deviceScaleFactor: renders3d ? 0.5 : 1'"))
+          PY
+      - name: Mesmos projetos, critérios, pixels e relógios
+        shell: bash
+        run: |
+          export SZ_CHECK_CHROMIUM="$(node -e "process.stdout.write(require('./packages/studio/node_modules/playwright-core').chromium.executablePath())")"
+          bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts --parallel-low-pixels '--scenario=${{ matrix.scenario }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aulas-dois-mundos-${{ matrix.scenario }}
+          include-hidden-files: true
+          path: .cache/jardim-perfil*.json
