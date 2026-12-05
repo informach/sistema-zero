@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/helpdesk
 
+## Modelo factual antes da resposta automática (revisão120,05/12/2026)
+
+Além da avaliação/política atual, `DrizzleAutomationRepository.complete` exige uma
+tentativa concluída cujo modelo real seja o avaliado. Reconfere na transação após
+validar as fontes e antes de publicar; fila que mudou e voltou durante a inferência
+não legitima resposta de outro modelo. Sem tentativa factual, transfere para humano.
+Sombra continua sem publicação. Prova PostgreSQL em `drizzle-automation.test.ts`.
+
+
 ## Revisão do Admin (04/12/2026)
 
 - `TeamOperationContext` consulta a fonte privada atual do Auth. Donos, substitutos, coberturas

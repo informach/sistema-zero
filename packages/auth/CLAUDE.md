@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Diretório privado dos responsáveis atuais (revisão117,05/12/2026)
+
+`POST /auth/internal/parents/guarded-profiles/page` reutiliza OwnParentSession e
+GuardianService, sem novo propósito Auth. Só Members por HMAC/Gateway e token
+interno, sem headers humanos ou query. Retorna IDs/cursor, nunca nomes privados.
+Sessão negada não vira lista vazia; falha/descorrelação/prazo vencido responde503.
+Janela original até2s/JWT, conferida após cada await. O leitor legado do diretório
+não recebe orçamento SQL externo: recusa tardia não prova interrupção da consulta.
+Permissões por criança continuam sendo decididas em `manage_consents`, não na lista.
+
+
 ## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)
 
 `POST /auth/internal/family-commerce-authority` aceita `op: 'course_credit_scope'`

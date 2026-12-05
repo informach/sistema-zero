@@ -47,7 +47,7 @@ for (const classification of ['adult', 'parents', 'child'] as const) {
       // Explicit commercial/identity port: an adult never reads kids/child.
       getLesson: async (_slug, _id, options) =>
         classification === 'child' || (classification === 'parents' && !options?.parents)
-          ? { status: 404, body: null }
+          ? { status: 404, body: null as never }
           : { status: 200, body: lesson },
       openLessonStudio: async () => {
         contextReads++

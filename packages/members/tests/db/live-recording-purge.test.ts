@@ -14,6 +14,7 @@ import {
   liveRecordingJobs,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { persistLiveCourse } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -60,6 +61,7 @@ describe.skipIf(!databaseUrl)('Remoção das gravações vencidas no PostgreSQL'
       schedule: [{ startsAt: '2026-11-07T17:00:00.000Z', endsAt }],
     })
     const occurrenceId = sessions[0]!.occurrenceId
+    await syntheticRecordingAdmission(repository, occurrenceId, now)
     await service.setRecordingState(occurrenceId, {
       state: 'recording',
       storageKey: `live/recordings/${occurrenceId}/job/1/replay.mp4`,

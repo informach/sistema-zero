@@ -196,7 +196,18 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
     reason: 'supported',
     clarification: false,
     evidence: [source],
-    attempts: [],
+    attempts: [
+      {
+        attempt: 1,
+        model: 'synthetic',
+        providerId: null,
+        inputTokens: 10,
+        outputTokens: 10,
+        costUsd: 0.001,
+        durationMs: 1,
+        outcome: 'completed',
+      },
+    ],
     createdAt: new Date().toISOString(),
     completedAt: new Date().toISOString(),
   })
@@ -477,6 +488,27 @@ suite('Automação durável e concorrência no PostgreSQL', () => {
     expect(
       await changedModel.complete(job, run(created.ticket.id, job.generation), new Date()),
     ).toBe('superseded')
+  })
+  it('modelo que respondeu deve ser o avaliado, mesmo se a fila mudou e voltou durante inferência', async () => {
+    const created = await create()
+    const { job } = await claim()
+    const response = run(created.ticket.id, job.generation)
+    response.attempts[0]!.model = 'different-model'
+    expect(await repo.complete(job, response, new Date())).toBe('handoff')
+    expect(
+      (await messages.byTicketId(created.ticket.id)).filter((m) => m.sentVia === 'ai'),
+    ).toHaveLength(0)
+    expect((await tickets.byId(created.ticket.id))?.handoffReason).toBe('policy_changed')
+  })
+  it('resposta sem tentativa concluída factual não pode ser publicada', async () => {
+    const created = await create()
+    const { job } = await claim()
+    const response = run(created.ticket.id, job.generation)
+    response.attempts = []
+    expect(await repo.complete(job, response, new Date())).toBe('handoff')
+    expect(
+      (await messages.byTicketId(created.ticket.id)).filter((m) => m.sentVia === 'ai'),
+    ).toHaveLength(0)
   })
   it('fila do serviço de IA ainda não lida no boot deixa o job do piloto esperando', async () => {
     const created = await create()

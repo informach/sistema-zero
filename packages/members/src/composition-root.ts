@@ -277,6 +277,7 @@ import { studioAiVaultConfig } from './infrastructure/security/studio-ai-vault-c
 import { parsePublicationSource } from './interfaces/http/course-publication-source.dtos'
 import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createServer } from './interfaces/http/server'
+import { createLiveAuthorities } from './live-authorities.composition'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
@@ -871,6 +872,7 @@ export async function createApplication(env: Env): Promise<Application> {
   let liveRecording: OwnRecordingProvider | undefined
   let stopLiveRecording: (() => Promise<void>) | undefined
   const liveRepository = new DrizzleLiveRepository(db)
+  const liveAuthorities = createLiveAuthorities(env, clock)
   const liveMaterials = new LiveMaterialsService(new DrizzleLiveMaterialsRepository(db), clock)
   const liveConfigurationComplete = Boolean(
     env.LIVE_SFU_APP_ID &&
@@ -896,6 +898,7 @@ export async function createApplication(env: Env): Promise<Application> {
       timeoutMs: env.AUTH_REQUEST_TIMEOUT_MS,
     }),
     {
+      ...liveAuthorities,
       mediaReady: env.LIVE_MEDIA_READY,
       publicIdentities: authGateway ?? undefined,
       onIdentityError: () => logger.warn('live.public_identity_unavailable'),
@@ -2253,6 +2256,7 @@ import { createCanonicalCreationRetirement } from './canonical-creation-retireme
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
+import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
@@ -2285,5 +2289,3 @@ import { createLearningGalleryExecution } from './learning-gallery.composition'
 import { createLearningHistory } from './learning-history.composition'
 import { createScholarships } from './scholarships.composition'
 import { createSupportRouting } from './support-routing.composition'
-
-import { createCurrentOwnedLesson } from './current-owned-lesson.composition'

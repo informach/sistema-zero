@@ -4,7 +4,9 @@ import type { LiveCreateCohort } from '@sistemazero/core/live'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveNotFoundError } from '../../src/domain/live/live.errors'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
+import { liveCurrentActorsFixture, liveReplayActor } from '../fakes/live-current-actors'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 
 const admin: LiveActor = {
   id: randomUUID(),
@@ -42,13 +44,18 @@ async function setup() {
     repository,
     () => now,
     { assertOwnership: async () => ({ name: 'Bia' }) },
-    { mediaReady: true, courses },
+    {
+      mediaReady: true,
+      courses,
+      currentActors: liveCurrentActorsFixture(() => now, new Map([[ana.id, 'staff']])),
+    },
   )
   const { cohort, sessions } = await live.createCohort(admin, course.id, base)
   await live.updateCohort(admin, cohort.id, { status: 'open' })
   const session = sessions[0]!
   const occurrenceId = session.occurrenceId
   const storageKey = `live/recordings/${occurrenceId}/job/1/replay.mp4`
+  await syntheticRecordingAdmission(repository, occurrenceId, now)
   await live.setRecordingState(occurrenceId, { state: 'recording', storageKey })
   await live.setRecordingState(occurrenceId, { state: 'review' })
   return {
@@ -85,7 +92,9 @@ describe('gravação apagada depois do prazo (proposta Família, Etapa 4, pendê
       lastError: null,
       purgedAt: retainUntil,
     })
-    expect(await rejection(f.live.recording(ana, f.session.id))).toBeInstanceOf(LiveNotFoundError)
+    expect(
+      await rejection(f.live.recording(liveReplayActor(ana, 'adult_account'), f.session.id)),
+    ).toBeInstanceOf(LiveNotFoundError)
     // Repetir não muda nada (idempotente).
     expect((await f.live.recordRecordingPurge(f.occurrenceId, done)).purge?.purgedAt).toBe(
       retainUntil,

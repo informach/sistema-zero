@@ -14,7 +14,7 @@ Testes, builds, navegação automatizada e processamento pesado somente no GitHu
    somente depois de identificar a fronteira que deixa de guardar a edição.
 2. **P0 — objetivo de memória:** causa identificada em `core/learning/collection-memory.ts`.
    Guarda independente dentro da decisão era ignorada. Candidata com 34 testes específicos
-   aprovados, integrada em staging local/remoto; PR 329 aguarda CI completo e implantação.
+   aprovados, integrada em staging local/remoto; PR 329 integrada em main e implantada; ensaio oficial não persistente em produção: 6/6.
 3. **P0 — verificar e continuar:** medir fila/aquecimento, preparação de modelos, navegador,
    carregamento do jogo, ações dos objetivos, gravação da evidência e atualização da navegação.
    Não diminuir verificações, pular critérios ou concluir em nome do aluno para aparentar rapidez.
@@ -84,3 +84,24 @@ Uma etapa que não atingir a meta fica explicitamente aberta; não apagar valida
 
 Nenhuma otimização será declarada concluída apenas por análise estática ou troca de mensagens de
 carregamento. Preservação de dados e funcionalidade continua sendo condição do aceite.
+
+## Atualização operacional — 05/12, após a decisão de prioridade
+
+- Relato de lentidão originou-se no computador de uma criança. Processos locais antigos não
+  explicam esse relato; sua limpeza não é evidência de correção de desempenho do produto.
+- Objetivos: Farol publicado e conferido nos quatro destinos; Jardim 3D publicado com CI completo
+  e ensaio oficial preservado 6/6. Nenhum progresso foi concluído pela manutenção.
+- Perfil GitHub: execução atual de cinco objetivos 3D leva aproximadamente 53–55 s;
+  início de browser quente ~0,12 s, cada mundo pronto ~3,3 s, restante em navegação e ações.
+- Experimento com três mundos foi recusado por reprovar projeto correto. Dois mundos com menor
+  rasterização mediram ~33–37 s, mas ainda dependem de qualificação exata antes de publicação.
+- A matriz identificou um caso `sem-guarda` que também passa no executor anterior. A testemunha
+  falha nos dois: não atribuir o comportamento à otimização nem alterar silenciosamente a régua.
+- Livro: amostra inicial controlada, PDF oficial de ~1,9 MB, primeira textura 6.516 ms vs. 5.833 ms
+  ao reduzir rasterização base; não é medição da rede real de uma família nem aceite de produção.
+- Navegação: o cliente descartava `sectionProgress` confirmado na resposta e aguardava refresh.
+  A candidata usa o recibo da mesma revisão e mesmas seções, conservando revisão nova, mudança de
+  perfil e abertura da professora. Testes específicos antes: falha testemunhada; após: aprovados.
+  A implantação dessa candidata ainda está pendente e não acelera por si só o executor 3D.
+
+Salvamento permanece documentado separadamente em `docs/qa/2026-12-05-jardim-3d.md`.

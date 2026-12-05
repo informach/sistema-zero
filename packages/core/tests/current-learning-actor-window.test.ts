@@ -74,7 +74,7 @@ test('UTC or monotonic rollback closes the operation', () => {
   for (const [wall, elapsed] of [
     [9, 11],
     [11, 9],
-  ]) {
+  ] as const) {
     const run = operation()
     run.advance(10)
     run.op.assertCurrent()

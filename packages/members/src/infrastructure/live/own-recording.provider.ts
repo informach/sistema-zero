@@ -11,12 +11,14 @@ import {
 import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { LiveService } from '../../application/live/live.service'
 import { LiveConflictError } from '../../domain/live/live.errors'
+import { admitLiveRecording } from '../../domain/live/recording-admission'
 import {
   type LiveRecordingSegmentTime,
   recordingSegmentsOf,
 } from '../../domain/live/recording-chapters'
 import type { LiveActor, LiveRepository } from '../../domain/ports/live-repository.port'
 import type { Database } from '../persistence/drizzle/db'
+import { withLiveRecordingFrontier } from '../persistence/drizzle/live.repository'
 import { liveOccurrences, liveRecordingJobs, liveWorkspaces } from '../persistence/drizzle/schema'
 import { DrizzleLiveMediaRegistry } from './drizzle-media-registry'
 import { canReceiveLivePublication, LiveMediaError } from './media-registry'
@@ -696,7 +698,7 @@ export class OwnRecordingProvider {
     const leaseEndsAt = new Date(this.now() + COMMAND_LEASE_MS)
     // Allocate order AND read the current desired state in one transaction. A delayed renewal
     // may never carry an older `recording` intent with a newer command number after a pause.
-    const job = await this.db.transaction(async (tx) => {
+    const job = await withLiveRecordingFrontier(this.db, occurrenceId, async (tx, currentRoom) => {
       const [current] = await tx
         .select()
         .from(liveRecordingJobs)
@@ -722,11 +724,21 @@ export class OwnRecordingProvider {
                 ),
               )
           : []
-      const desiredState = helping.some(
-        (item) => !assistanceRequestExpired(item.assistance, new Date()),
-      )
-        ? ('paused' as const)
-        : current.desiredState
+      const currentOccurrence = currentRoom.occurrences.find((item) => item.id === occurrenceId)
+      const permission =
+        currentOccurrence?.state === 'live' &&
+        !current.finishedAt &&
+        current.confirmedState !== 'review' &&
+        !currentOccurrence.recording.published &&
+        currentOccurrence.recording.state !== 'ready' &&
+        liveRecordingGate(currentRoom.cohort, currentRoom.enrollments).status === 'allowed'
+      const desiredState = !permission
+        ? ('stopped' as const)
+        : helping.some((item) => !assistanceRequestExpired(item.assistance, new Date()))
+          ? ('paused' as const)
+          : current.desiredState
+      if (desiredState === 'recording')
+        admitLiveRecording(currentRoom, occurrenceId, new Date(this.now()))
       const [updated] = await tx
         .update(liveRecordingJobs)
         .set({

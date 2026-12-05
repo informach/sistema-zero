@@ -4,11 +4,13 @@ import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { Elysia } from 'elysia'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
+import { admitLiveRecording } from '../../src/domain/live/recording-admission'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { liveRoutes } from '../../src/interfaces/http/routes/live.routes'
 import { liveWorkspaceRoutes } from '../../src/interfaces/http/routes/live-workspaces.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 import { InMemoryLiveWorkspaceRepository } from '../fakes/live-workspace-in-memory'
 
 const adminId = randomUUID()
@@ -25,11 +27,18 @@ function app() {
   const courses = new InMemoryLiveCourses()
   const { course, lessons } = courses.add({ lessons: 1, sections: 3 })
   const clock = () => new Date('2026-11-07T17:00:00Z')
+  const sessions = new Map<string, string>(),
+    guardians = new Map<string, Set<string>>()
   const live = new LiveService(
     repository,
     clock,
     { assertOwnership: async () => ({ name: 'Criança' }) },
-    { mediaReady: true, courses, recordingBucket: 'sz-gravacoes' },
+    {
+      mediaReady: true,
+      courses,
+      recordingBucket: 'sz-gravacoes',
+      parentAuthority: liveParentAuthorityFixture(clock, sessions, guardians),
+    },
   )
   const workspace = new LiveWorkspaceService(
     new InMemoryLiveWorkspaceRepository(repository),
@@ -63,7 +72,7 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { live, send, courses, course, lesson: lessons[0]! }
+  return { live, send, courses, course, repository, sessions, guardians, lesson: lessons[0]! }
 }
 const cohortBody = {
   title: 'Turma',
@@ -304,8 +313,15 @@ describe('HTTP das oficinas', () => {
 test('gravação: professora atribuída revisa, publica e manda ao Vimeo; equipe de fora não', async () => {
   const f = app()
   const { live } = f
-  const { sessions } = await live.createCohort(actor, f.course.id, { ...cohortBody, capacity: 2 })
+  const { sessions } = await live.createCohort(actor, f.course.id, {
+    ...cohortBody,
+    capacity: 2,
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
+  })
   const session = sessions[0]!
+  await f.repository.roomTransaction({ sessionId: session.id }, (aggregate) =>
+    admitLiveRecording(aggregate, session.occurrenceId, new Date(schedule[0]!.startsAt)),
+  )
   const recording = await live.setRecordingState(session.occurrenceId, {
     state: 'review',
     storageKey: `live/recordings/${session.occurrenceId}/review.mp4`,
@@ -447,14 +463,35 @@ test('Etapa 4: a política de gravação entra pelo Admin e a família autoriza 
     learnerName: 'Criança',
   })
   const route = `/members/parents/live/enrollments/${enrollment.id}/recording-consent`
+  const sid = randomUUID()
+  f.sessions.set(parentId, sid)
+  f.guardians.set(parentId, new Set([childId]))
   const parent = {
+    'x-auth-regular-session-id': sid,
+    'x-auth-session-expires-at': '2030-01-01T00:00:00.000Z',
     'x-internal-token': admin['x-internal-token'],
     'x-auth-user-id': parentId,
-    'x-auth-account-id': parentId,
   }
-  const body = { granted: true, termsVersion: 'gravacao-encontro-2026-12-v1' }
+  const body = {
+    granted: true,
+    termsVersion: 'gravacao-encontro-2026-12-v1',
+    policy: recordingPolicy,
+  }
   // The child's own session and the support session never decide for the family.
-  expect((await f.send(route, { ...parent, 'x-auth-user-id': childId }, body)).status).toBe(404)
+  expect(
+    (
+      await f.send(
+        route,
+        {
+          ...parent,
+          'x-auth-user-id': childId,
+          'x-auth-account-id': parentId,
+          'x-auth-kids-context': 'student',
+        },
+        body,
+      )
+    ).status,
+  ).toBe(403)
   expect(
     (await f.send(route, { ...parent, 'x-auth-impersonator-id': randomUUID() }, body)).status,
   ).toBe(403)

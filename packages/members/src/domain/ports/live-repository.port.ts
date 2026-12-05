@@ -1,9 +1,11 @@
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type {
   LiveCohort,
   LiveEnrollment,
   LiveOccurrence,
   LiveSession,
 } from '@sistemazero/core/live'
+import type { LiveOperationWindow } from '../live/live-operation-window'
 
 export interface LiveActor {
   id: string
@@ -12,6 +14,13 @@ export interface LiveActor {
   staff: boolean
   /** superadmin/admin (not plain staff): cohort edits, access extensions, every cohort's roster. */
   admin?: boolean
+  /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
+  subjectKind?: 'adult_account' | 'learner_profile'
+  sessionId?: string
+  sessionKind?: 'regular' | 'parent'
+  sessionExpiresAt?: string
+  support?: boolean
+  deliveryActor?: LearningDeliveryActor
 }
 export interface LiveAccessGrant {
   id: string
@@ -66,12 +75,15 @@ export interface LiveSessionRef {
 export interface LiveRepository {
   createCohort(aggregate: LiveCohortAggregate): Promise<void>
   /** Only course cohorts (`courseId`): old script cohorts are archived and ignored. */
-  listCohorts(query?: LiveCatalogQuery): Promise<LiveCohortAggregate[]>
+  listCohorts(
+    query?: LiveCatalogQuery,
+    window?: LiveOperationWindow,
+  ): Promise<LiveCohortAggregate[]>
   overdueOccurrences(now: Date): Promise<string[]>
   findCohort(id: string): Promise<LiveCohortAggregate | null>
   findBySession(id: string): Promise<LiveCohortAggregate | null>
   findByOccurrence(id: string): Promise<LiveCohortAggregate | null>
-  findByEnrollment(id: string): Promise<LiveCohortAggregate | null>
+  findByEnrollment(id: string, window?: LiveOperationWindow): Promise<LiveCohortAggregate | null>
   /** One indexed lookup; lets a mutation lock the cohort without loading it twice. */
   sessionRef(sessionId: string): Promise<LiveSessionRef | null>
   /**
@@ -79,7 +91,7 @@ export interface LiveRepository {
    * this session, its occurrences, the seats and this session's grants, with presence overlaid.
    * Never the other encounters of the cohort: the room must not grow with them.
    */
-  findRoom(ref: LiveRoomRef): Promise<LiveCohortAggregate | null>
+  findRoom(ref: LiveRoomRef, window?: LiveOperationWindow): Promise<LiveCohortAggregate | null>
   /**
    * Writes of ONE encounter: the same slice under the cohort row lock (the same lock as every
    * cohort write). Persisting a slice never touches the other encounters.
@@ -88,6 +100,7 @@ export interface LiveRepository {
     ref: LiveRoomRef,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,
     accountId?: string,
+    window?: LiveOperationWindow,
   ): Promise<T>
   /**
    * Presence only (a heartbeat with nothing new): a small row, never the occurrence document.
@@ -99,6 +112,7 @@ export interface LiveRepository {
     cohortId: string,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,
     accountId?: string,
+    window?: LiveOperationWindow,
   ): Promise<T>
 }
 export interface LiveCatalogQuery {
@@ -113,6 +127,9 @@ export interface LiveCatalogQuery {
    * published live courses). Own seats and assigned teaching are always listed.
    */
   discoverableCourseIds?: string[]
+  /** Known profiles independently qualified for manage_consents, never payer-derived. */
+  guardedProfileIds?: string[]
+  ownAdult?: boolean
 }
 /** Auth is the authority for family ownership, including a child with no Members activity. */
 export interface LiveProfileOwnershipPort {

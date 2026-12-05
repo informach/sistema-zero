@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/core
 
+## Janelas factuais e descoberta parental (revisão117/119,05/12/2026)
+
+`learning-identity/current-actor.ts` prende UTC e relógio monotônico ANTES do RPC.
+Cada fonte reduz o orçamento pela sua duração factual e pelo JWT. O deadline local
+projetado segue para os consumidores SQL; recaptura não renova prazo nem reabre
+negação/expiração. `context.checkedAt` é início local, não carimbo factual do Auth;
+use os frames quando o contrato exigir o instante da fonte.
+
+Leaf `family-identity/guarded-profile-discovery`: diretório privado paginado de IDs,
+com a sessão `own_parent_session` já existente e eco/janela estritos. Descoberta não
+autoriza consentimento; cada perfil exige a guarda atual e `manage_consents`.
+
+
 
 ## Gravação do encontro online (proposta Família, Etapa 4, 05/12/2026)
 

@@ -105,7 +105,7 @@ export function createAdultLessonDraftScope(options: {
     ...raw,
     studio: channel(raw.studio),
     pinta: channel(raw.pinta),
-    molda: channel(raw.molda),
+    molda: raw.molda ? channel(raw.molda) : undefined,
     registerEditor(lessonId, tool, blockId, editor) {
       assertCurrent()
       if (lessonId !== options.lessonId) changed()

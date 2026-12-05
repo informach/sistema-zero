@@ -3244,3 +3244,34 @@ Reutilizar own_parent_session e GuardianService; nenhum propósito Auth novo.
 FAM115 preserva V1, não30/90adultlesson. Coorte47sem binding e nova continuidade
 comercial continuam gates. Funnelstaging61 foi lido17:10UTC: venda desligada.
 Sem aulas, gravações, cobrança, mensagens ou provedores reais nesta revisão.
+
+### Encerramento solicitado — revisão Família115–121,05/12/2026
+
+A direção pediu concluir o bloco em curso e parar; depois corrigiu o destino para
+staging REMOTA, deixando a staging LOCAL como está. Não mover/renomear/resetar essa
+branch nem incorporar seus lotes inéditos Jornada/Escola. A prévia isolada apresentou
+44 caminhos em conflito (incluindo migrations), sem alterar qualquer árvore.
+
+Root fechou115tipos/fachada/fixture,117autoridade/gravação e complementos119;118
+memória já foi revisado e commitado.120Helpdesk tem37/134PG,121Pensa/Zappy89/654;
+Root repetiu15/61 e fixture2/14. SemnovoAuthpurpose, DDL, inferência real ou ativação.
+As duas frentes encerraram suas reservas; nenhuma tarefa seguinte foi iniciada.
+
+Última composição publicada antes do fechamento:824eef5416; SQL47552816970 passou
+12serviços, incluindo3casos Auth/Members115. Tipos/interface falharam e foram
+ajustados no código, exigindo nova execução. A repetição local Auth115 morreu no
+boot do Hub aos120s antes dos casos; não foi marcada verde nem teve prazo ampliado.
+Último runtime conjunto verificado:61c; sem nova implantação manual pela coordenação.
+
+Integração remota de encerramento recebe também c02a3e6e46 e ancestrais (limpeza das
+gravações/navegação) para preservar o remoto. Não constitui fullreview desses lotes.
+Revisão remanescente da etapa2AI/financeiro/Marketing, CI completo, desempenho,
+aceite operacional e os cortes privados devem ser retomados expressamente depois.
+Relatório e ponto de retomada:docs/implantacao/revisao-familia-2026-12-04/README.md.
+
+Integração de encerramento485f7a3737 preserva policySnapshot e guard de replay117
+junto com purge recebido no remoto. Os três conflitos foram conciliados; fixtures
+novas declaram admissão real antes do ACK e fonte de papel controlada, sem fallback.
+Provas focais18/47Members e12/63Core passaram; SQL da limpeza e CI completos seguem
+pendentes. A branch staging local não foi movida, renomeada, resetada ou mesclada
+pela coordenação. Outras frentes continuam trabalhando nessa branch separadamente.

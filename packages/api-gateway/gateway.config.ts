@@ -3,6 +3,7 @@ import {
   CURRENT_OWNED_LESSON_BASE_PATH,
   CurrentOwnedLessonOperationSchema,
 } from '@sistemazero/core/creations/current-owned-lesson'
+import { GUARDED_PROFILE_DISCOVERY_PATH } from '@sistemazero/core/family-identity/guarded-profile-discovery'
 import { SUPERADMIN_ONLY, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
 import { MORADA_LIMITS } from '@sistemazero/core/morada/schema'
@@ -3092,6 +3093,16 @@ const config: GatewayConfigInput = {
     // Literal `creations` no 2º segmento — não colide com `/members/courses…` nem
     // `/members/pensa/*`. Rate mais alto na reserva/commit: é o autosave.
     // A autoridade atual adulta é resolvida no Members; a borda aceita só o BFF privado.
+    {
+      id: 'auth-guarded-profile-discovery',
+      methods: ['POST'],
+      pathPattern: GUARDED_PROFILE_DISCOVERY_PATH,
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'json-field', field: 'identity.actor.userId' },
+      maxBodyBytes: 4096,
+    },
     ...CurrentOwnedLessonOperationSchema.options.map((operation) => ({
       id: `members-current-owned-lesson-${operation}`,
       methods: ['POST'] as ['POST'],

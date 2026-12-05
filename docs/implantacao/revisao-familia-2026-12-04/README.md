@@ -1,6 +1,7 @@
 # Revisão da implementação da proposta Família
 
-**Base61c com CI e implantação em staging concluídos. Lotes posteriores em revisão, sem aceite final.**
+**Encerramento solicitado pela direção: fechar os ajustes em curso, enviar à staging remota e parar.**
+Base61c tem CI e implantação concluídos. Lotes posteriores continuam sem aceite final.
 A revisão cobre o código recebido na staging e seus consumidores. Não é declaração de que toda a
 proposta comercial, os conteúdos e as fases futuras já estejam implementados ou liberados para venda.
 
@@ -11,24 +12,26 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
 - [Fonte editável](../../propostas/sistema-zero-familia-2026-12-03/index.html) e
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
-  ad9c8d4e09, incluindo cursos parentais, salas presenciais e consentimentos de gravação.
-- Última composição publicada pela coordenação: `1f0585101c3a689e1f76f6de5a2d91094f922f69`.
-  SQL47542492129 (12serviços) e interfaces47542492082 verdes. Tipos47542492080:
-  4grupos passaram; interfaces falharam numa fixture Pro404 que devolve null. A porta
-  tipada já foi corrigida para representar a resposta negativa sem cast; ainda exige
-  nova qualificação. CI global47542492121 falhou por esse grupo, sem deploy.
+  c02a3e6e46, incluindo limpeza de gravações e resposta imediata da navegação. Esses
+  lotes finais foram recebidos na integração de encerramento, sem nova revisão completa.
+- Última composição publicada pela coordenação: `824eef54166e6850141a31ed7e5663e848a8da08`.
+  SQL47552816970 passou nos12serviços, inclusive os três cenários Auth/Members115.
+  Interfaces47552816927: oferta passou; catálogo falhou na fixture de desenho que
+  ainda não compunha a fachada privada adulta. Tipos47552816944: operação passou;
+  quatro grupos falharam por tipos do novo contrato/consumidores115. Ajustes em curso,
+  sem relaxar schemas, guards ou prazos. CI global47552816938 ainda sem aceite.
 - Última composição inteiramente implantada/qualificada continua sendo
   `61c448e45d8eaed45b75999d35e0cade13493e77` (CI47505615964). O job obrigatório ci
   de47523291513 também passou, mas seu deploy foi recusado pelo gate IaC, corrigido
   posteriormente sem aplicar as exclusões propostas. Commit publicado não é implantação.
-- Correções94–114 foram publicadas; FAM115 (autoridade atual dos rascunhos adultos)
-  e116 (espaço do tablet na oficina presencial) foram corrigidas no código;117
-  (consentimento/retenção das gravações) está em revisão e correção. Auth real3/18
-  e SQL4/16 qualificam115 separadamente; transporte e conjunto ainda sem aceite.
+- Correções94–116 e119 foram publicadas;117 (consentimento/retenção de gravações),
+  118 (caminhos booleanos da memória) e120 (modelo avaliado no atendimento) estão
+  corrigidas no código, aguardando a composição qualificada. Auth real3/21 e SQL4/16
+  qualificam115 separadamente; transporte e conjunto ainda sem aceite.
   Há47itens adultos sem binding no inventário readonly: classificação é gate, não
   importação automática. Escola/Jornada em outra worktree permanecem fora do aceite.
-- AI recebeu bootstrap externo no SHAe01; consumidores antigos continuam fora de
-  seu contador até o corte próprio. Corte de emissão privada das demonstrações,
+- AI recebeu bootstrap externo no SHAe01; a etapa2 dos consumidores foi recebida no
+  código e está em revisão, ainda sem corte operacional qualificado. Corte de emissão privada das demonstrações,
   template de retenção e prova do worker após nova implantação continuam pendentes.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
@@ -36,6 +39,34 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
 
 A direção autorizou continuar incorporando os lotes remotos enquanto a outra sessão publica.
 Recebimento, correção, qualificação, deploy e aceite comercial permanecem estados distintos.
+
+## Ponto de parada e retomada
+
+Foram fechados no código os ajustes115–121 em curso: autoridade dos rascunhos,
+presencial compacto, gravação/consentimentos, objetivo de memória, duração factual
+das autorizações, modelo avaliado no atendimento e prazo original dos reparos de IA.
+O ensaio desenho→jogo foi recomposto com a fachada real e fontes declaradas em memória;
+Root repetiu2/14. Pensa:89/654 na composição da frente e Root15/61 no pacote, sem
+inferência real. Tipos do contrato foram corrigidos com schemas concretos por operação,
+sem `any`, casts ou perda da validação. A confirmação dos tipos continua sendo remota.
+
+A última orientação substitui a integração local: enviar para staging REMOTA e deixar
+a branch staging local como estava. Os lotes inéditos de Jornada/Escola não entram
+neste envio nem são renumerados. A prévia, sem mexer nas árvores, encontrou44 caminhos
+conflitantes, incluindo migrations, e foi descartada. Não houve merge dessa branch.
+
+Ainda exigem retomada: CI completo/tipos/interfaces da composição final, integração
+operacional e desempenho no runtime exato; revisão restante da etapa2 de IA, inclusive
+financeiro/Marketing; revisão dos últimos lotes de limpeza de gravações/navegação.
+Corte privado das demonstrações, template e prova de worker após deploy permanecem
+pendentes. Não executar corte com os writers antigos ativos. Preservam-se os gates
+comerciais e de histórico descritos abaixo. A revisão completa não está concluída.
+
+Merge de encerramento485f7a3737: snapshot e prazo de consentimento117 preservados
+junto com limpeza recebida no remoto; três conflitos conciliados. Focais18/47Members
+e12/63Core verdes, com fontes e HTTP externos simulados. Fixtures novas usam a
+admissão real antes do ACK. SQL dessa limpeza, tipos e navegador da composição final
+continuam pendentes. Nada dessa integração altera a branch staging local.
 
 ## Correções qualificadas no código recebido
 
@@ -48,7 +79,7 @@ Recebimento, correção, qualificação, deploy e aceite comercial permanecem es
 | Bibliotecas e duplas | Acervo dinâmico, guias e sugestões; páginas completas sem prefixos24/50/200; cursores UTC6 por sujeito/finalidade; sessão do documento e respostas tardias isoladas em Família/Kids. |
 | Experiência | Retomada fiel ao progresso, estados de erro explícitos, variante confirmada antes de começar, validação pendente sem falsa conclusão; identidade visual mantida em computador/tablet/celular. |
 | Jogo de Treino | Categoria oficial composta no mapa e na prova da paleta; Zappy recebe caminhos completos dos40 blocos, preservando os gates da aula e as três áreas do projeto. |
-| Serviço central de IA (etapa1) | Reservas duráveis, orçamento por estimativa, custos incertos preservados, CAS e sessão/papel atuais do Auth. Consumidores antigos seguem fora desse contador até corte próprio; nenhum fornecedor real foi chamado no review. |
+| Serviço central de IA | Etapa1 com reservas duráveis, custos incertos preservados, CAS e sessão/papel atuais. Etapa2 dos consumidores recebida e em revisão; corte operacional próprio pendente. Nenhum fornecedor real foi chamado no review. |
 
 O [registro de achados](achados.md) contém causa, reprodução, correção e limites de cada bloco.
 A [revisão anterior do Admin](../admin-melhoria/revisao-2026-12-04.md) foi preservada; seus resultados

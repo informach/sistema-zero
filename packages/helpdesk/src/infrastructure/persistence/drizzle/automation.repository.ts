@@ -406,6 +406,11 @@ export class DrizzleAutomationRepository implements AutomationRepository {
         await handoffTicket(tx, ticket, reason, commitAt)
         return 'handoff' as const
       }
+      // A refreshed queue may change and return while inference is in flight. The
+      // evaluated CURRENT model alone does not prove which model wrote this reply.
+      const completedAttempts = run.attempts.filter((attempt) => attempt.outcome === 'completed')
+      const responseModelCurrent = () =>
+        completedAttempts.length === 1 && completedAttempts[0]?.model === this.currentModel()
       if (
         run.status !== 'completed' ||
         run.coverage !== 'covered' ||
@@ -425,6 +430,9 @@ export class DrizzleAutomationRepository implements AutomationRepository {
       )
         return fail('invalid_evidence')
       if (!(await this.sourcesValid(tx, run, ticket, commitAt))) return fail('sources_changed')
+      commitAt.setTime(Math.max(commitAt.getTime(), Date.now()))
+      if (!(await this.policyReady(tx, policy, commitAt)) || !responseModelCurrent())
+        return fail('policy_changed')
       commitAt.setTime(Math.max(commitAt.getTime(), Date.now()))
       if (
         !stored.leaseExpiresAt ||

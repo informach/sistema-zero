@@ -31,6 +31,7 @@ import type { ExchangeImpersonationTokenService } from '../../application/impers
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { AdultRemovalOperationService } from '../../application/internal/adult-removal-operation.service'
+import { DiscoverGuardedProfilesService } from '../../application/internal/discover-guarded-profiles.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ParentReportDeliveryService } from '../../application/internal/parent-report-delivery.service'
 import type { ParentReportGamesService } from '../../application/internal/parent-report-games.service'
@@ -107,6 +108,7 @@ import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'
 import { familyShowcaseRosterV2Routes } from './routes/family-showcase-roster-v2.routes'
+import { guardedProfileDiscoveryRoutes } from './routes/guarded-profile-discovery.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
 import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
@@ -598,6 +600,16 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerCertificateIdentityRoutes({
         service: deps.learnerCertificateIdentity,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.ownParentSession && deps.familyManagement)
+    app.use(
+      guardedProfileDiscoveryRoutes({
+        service: new DiscoverGuardedProfilesService({
+          own: deps.ownParentSession,
+          guardians: deps.familyManagement.guardians,
+        }),
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

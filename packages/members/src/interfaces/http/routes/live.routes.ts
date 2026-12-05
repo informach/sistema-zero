@@ -1,5 +1,6 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import { LIVE_CAPACITY_LIMITS } from '@sistemazero/core/live'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { LiveService } from '../../../application/live/live.service'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
@@ -9,9 +10,11 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveLearnerSubjectKind,
   resolveStudentName,
   resolveUserId,
 } from '../auth'
+import { ownPersonaActor } from '../own-persona-actor'
 
 const ADMIN_ROLES = new Set(['superadmin', 'admin'])
 export interface LiveRoutesDeps {
@@ -128,6 +131,17 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
     name: resolveStudentName(headers),
     staff: isPrivilegedActor(headers),
     admin: isPrivilegedActor(headers) && ADMIN_ROLES.has(headers['x-auth-user-role'] ?? ''),
+    subjectKind:
+      headers['x-auth-kids-context'] === 'parent'
+        ? 'adult_account'
+        : resolveLearnerSubjectKind(headers),
+    sessionKind: headers['x-auth-kids-context'] === 'parent' ? 'parent' : 'regular',
+    sessionId:
+      headers['x-auth-kids-context'] === 'parent'
+        ? headers['x-auth-kids-session-id']
+        : headers[REGULAR_SESSION_HEADER],
+    sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
+    support: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
   }
 }
 
@@ -270,7 +284,11 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     .get(
       '/sessions/:id/recording',
       ({ headers, params, query }) =>
-        deps.live.recording(resolveLiveActor(headers), params.id, query.occurrenceId),
+        deps.live.recording(
+          { ...resolveLiveActor(headers), deliveryActor: ownPersonaActor(headers) },
+          params.id,
+          query.occurrenceId,
+        ),
       { params: idParams, query: t.Object({ occurrenceId: t.Optional(uuid()) }) },
     )
 
@@ -295,7 +313,17 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       {
         params: idParams,
         body: t.Object(
-          { granted: t.Boolean(), termsVersion: t.String({ minLength: 1, maxLength: 80 }) },
+          {
+            granted: t.Boolean(),
+            termsVersion: t.String({ minLength: 1, maxLength: 80 }),
+            policy: t.Object(
+              {
+                purpose: t.Literal('cohort_replay'),
+                retentionDays: t.Integer({ minimum: 1, maximum: 90 }),
+              },
+              { additionalProperties: false },
+            ),
+          },
           { additionalProperties: false },
         ),
       },

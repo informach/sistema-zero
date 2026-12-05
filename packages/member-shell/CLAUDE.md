@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Prazo único dos reparos estruturados (revisão121,05/12/2026)
+
+`createPensaLlmBudget` prende tempo monotônico e cancelamento desde a operação
+original. `completePensaJson` leva `timeoutMs` restante no corpo neutro; transporte
+desconhecido não é prova para repetir. Só JSON inválido recebido autoriza reparo.
+Resposta tardia/abortada não é aceita e erros de parse não levam texto privado.
+Zappy compartilha o orçamento também com seu reparo semântico. O único ajuste no
+StudioAiTransport é usar o prazo restante; reserva/financiamento/settlement permanecem.
+
+
 ## IA pelo serviço de IA (05/12/2026) — vale acima de qualquer menção antiga a OpenRouter abaixo
 
 - **Nenhuma chamada direta a fornecedor.** Zappy, montador, descrição do Mural, Pensa, voz e a

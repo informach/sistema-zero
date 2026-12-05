@@ -164,7 +164,9 @@ async function fixture(provided = true, repair = false) {
         if (action.operation === 'dispatch')
           return {
             status: 200,
-            body: { dispatch: { source: 'openrouter', apiKey: 'qa-test-key' } },
+            body: {
+              dispatch: { source: 'openrouter', apiKey: 'qa-synthetic-family-key-not-real' },
+            },
           }
         return { status: 200, body: { ok: true } }
       },

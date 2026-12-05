@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { LiveAccessError, LiveNotFoundError } from '../../src/domain/live/live.errors'
+import type { LiveOperationWindow } from '../../src/domain/live/live-operation-window'
 import { type LivePresenceRow, overlayPresence } from '../../src/domain/live/presence'
 import type {
   LiveCoursePort,
@@ -75,7 +76,8 @@ export class InMemoryLiveRepository implements LiveRepository {
     }
     return null
   }
-  async findRoom(ref: LiveRoomRef) {
+  async findRoom(ref: LiveRoomRef, window?: LiveOperationWindow) {
+    window?.assertCurrent()
     const found = this.locate(ref)
     if (!found) return null
     this.reads.room++
@@ -85,6 +87,7 @@ export class InMemoryLiveRepository implements LiveRepository {
     ref: LiveRoomRef,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,
     accountId?: string,
+    window?: LiveOperationWindow,
   ): Promise<T> {
     const found = this.locate(ref)
     if (!found) throw new LiveNotFoundError()
@@ -95,7 +98,9 @@ export class InMemoryLiveRepository implements LiveRepository {
       const full = this.cohorts.get(found.aggregate.cohort.id)!
       const slice = this.slice(full, sessionId)
       const before = JSON.stringify(slice.occurrences)
+      window?.assertCurrent()
       const result = await mutate(slice)
+      window?.assertCurrent()
       if (JSON.stringify(slice.occurrences) !== before) this.reads.occurrenceWrites++
       this.auditLog.push(...structuredClone(slice.audit))
       for (const position of slice.replayPositions ?? [])
@@ -140,7 +145,8 @@ export class InMemoryLiveRepository implements LiveRepository {
   async createCohort(aggregate: LiveCohortAggregate) {
     this.cohorts.set(aggregate.cohort.id, structuredClone(aggregate))
   }
-  async listCohorts(query?: LiveCatalogQuery) {
+  async listCohorts(query?: LiveCatalogQuery, window?: LiveOperationWindow) {
+    window?.assertCurrent()
     return [...this.cohorts.values()]
       .filter(
         (item) =>
@@ -151,10 +157,16 @@ export class InMemoryLiveRepository implements LiveRepository {
               (query.mode === 'admin' ||
                 (item.cohort.status === 'open' &&
                   (query.discoverableCourseIds ?? []).includes(item.cohort.courseId)) ||
-                item.enrollments.some(
-                  (enrollment) =>
-                    enrollment.accountId === query.actor.accountId &&
-                    (query.mode === 'parents' || enrollment.learnerId === query.actor.id),
+                item.enrollments.some((enrollment) =>
+                  query.mode === 'parents'
+                    ? !!enrollment.learnerId &&
+                      ((query.guardedProfileIds ?? []).includes(enrollment.learnerId) ||
+                        (query.ownAdult === true &&
+                          item.cohort.course?.audience === 'adult' &&
+                          enrollment.accountId === query.actor.id &&
+                          enrollment.learnerId === query.actor.id))
+                    : enrollment.accountId === query.actor.accountId &&
+                      enrollment.learnerId === query.actor.id,
                 ) ||
                 (query.actor.staff && item.cohort.teacherIds.includes(query.actor.id))))),
       )
@@ -214,13 +226,18 @@ export class InMemoryLiveRepository implements LiveRepository {
   async transaction<T>(
     id: string,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,
+    accountId?: string,
+    window?: LiveOperationWindow,
   ): Promise<T> {
     return this.lock(id, async () => {
       const aggregate = this.read(this.cohorts.get(id))
       if (!aggregate) throw new LiveNotFoundError()
       aggregate.audit = []
       const before = JSON.stringify(aggregate.occurrences)
+      if (accountId && this.fences.has(accountId)) throw new LiveAccessError()
+      window?.assertCurrent()
       const result = await mutate(aggregate)
+      window?.assertCurrent()
       if (JSON.stringify(aggregate.occurrences) !== before) this.reads.occurrenceWrites++
       this.auditLog.push(...structuredClone(aggregate.audit))
       for (const position of aggregate.replayPositions ?? [])

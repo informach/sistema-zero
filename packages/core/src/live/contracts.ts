@@ -229,6 +229,14 @@ export interface LiveOccurrence {
     chapters?: LiveRecordingChapter[]
     /** Até quando o replay fica disponível (o prazo da política). Ausente = gravação de antes. */
     retainUntil?: string | null
+    /** Frozen before the first capture command, never inferred from a delayed recorder ACK. */
+    policySnapshot?: {
+      purpose: 'cohort_replay'
+      retentionDays: number
+      termsVersion: string
+      acceptedAt: string
+      retainUntil: string
+    }
     /** A remoção dos arquivos depois do prazo (`recording-purge.ts`). Ausente = ainda não venceu. */
     purge?: LiveRecordingPurge | null
   }

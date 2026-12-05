@@ -99,12 +99,12 @@ test('revocation of the ORIGINAL SID denies reads and effects; no legacy fallbac
 test('S2S rejects human headers, other consumer, query, aliases and a same-UUID Study actor', async () => {
   const f = fixture(),
     body = f.command({ tool: 'lesson-molda' })
-  for (const header of [
+  const headers: Record<string, string>[] = [
     { authorization: 'Bearer synthetic' },
     { 'x-auth-user-id': f.actor.accountId },
     { 'x-consumer-id': 'other' },
-  ])
-    expect((await f.send('list', body, header)).status).toBe(401)
+  ]
+  for (const header of headers) expect((await f.send('list', body, header)).status).toBe(401)
   expect((await f.send('list', body, {}, '?audience=adult')).status).toBe(400)
   expect((await f.send('list', { ...body, privileged: true })).status).toBe(400)
   expect(
