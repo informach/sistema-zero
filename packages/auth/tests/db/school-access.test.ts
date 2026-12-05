@@ -34,6 +34,8 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { readLearnerProfileLifecycleFacts } from '../../src/infrastructure/persistence/drizzle/learner-profile-lifecycle'
+import { readLearnerStorageProvenance } from '../../src/infrastructure/persistence/drizzle/learner-storage-provenance'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import {
   institutionAccessTickets,
@@ -1076,6 +1078,25 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       throw new Error('A escola perdeu a identidade depois do resgate.')
     expect(after.identity).toEqual(before.identity)
     expect(after.generationCreatedAt).toBe(before.generationCreatedAt)
+    const retained = await readLearnerStorageProvenance(
+      conn.db,
+      student.profileId,
+      adult.id,
+      async () => {},
+    )
+    expect(retained.identity).toEqual(before.identity)
+    expect(retained.authCreatedAtUTC6).toBe(before.generationCreatedAt)
+    const [lifecycle] = await readLearnerProfileLifecycleFacts(conn.db, [student.profileId])
+    expect(lifecycle?.profile).toMatchObject({
+      creatorAccountSnapshotId: null,
+      createdAt: before.generationCreatedAt,
+      provenance: {
+        kind: 'institution',
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+      },
+      custody: { kind: 'family_account' },
+    })
     await service().revokeLearner({
       institutionId: SCHOOL_A,
       registrationId: student.registrationId,
