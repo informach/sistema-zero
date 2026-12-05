@@ -20,3 +20,5 @@ export const InstitutionalLearnerStorageIdentitySchema = z
 export type InstitutionalLearnerStorageIdentity = z.infer<
   typeof InstitutionalLearnerStorageIdentitySchema
 >
+
+export type InstitutionalLearningProvenance = z.infer<typeof InstitutionalLearningProvenanceSchema>

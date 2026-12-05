@@ -1,3 +1,4 @@
+import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
 import {
   generalContentSubjects,
   generalModerationDecisions,
@@ -726,7 +727,8 @@ export const learningPublicationSubjects = hub.table(
     targetId: uuid('target_id').notNull(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    subjectProvenance: jsonb('subject_provenance').$type<InstitutionalLearningProvenance>(),
     learnerProfileCreatedAt: text('learner_profile_created_at'),
     courseId: uuid('course_id').notNull(),
     acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
@@ -738,9 +740,13 @@ export const learningPublicationSubjects = hub.table(
       'learning_publication_subjects_target_ck',
       sql`${t.targetKind} in ('thread','reservation')`,
     ),
-    check(
+    generalSubjectConstraint(
       'learning_publication_subjects_owner_ck',
-      sql`(${t.subjectKind}='adult_account' and ${t.subjectId}=${t.creatorAccountSnapshotId} and ${t.learnerProfileCreatedAt} is null) or (${t.subjectKind}='learner_profile' and ${t.learnerProfileCreatedAt} is not null and ${t.learnerProfileCreatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$')`,
+      {
+        ...t,
+        subjectCreatedAt: t.learnerProfileCreatedAt,
+      },
+      t.subjectId,
     ),
   ],
 )

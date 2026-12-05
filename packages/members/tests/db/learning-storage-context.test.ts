@@ -10304,7 +10304,14 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             client.sql`update members.certificates_issued set subject_kind='payer' where id=${id}`,
         ),
       ).toHaveProperty('code', '23514')
-      expect(await new DrizzleCertificateRepository(upgrade.db).findById(id)).toMatchObject({
+      // The contemporary reader requires the full additive schema, not only migration 0189.
+      // First prove 0189 preserved bytes above, then upgrade this same legacy row through HEAD.
+      await upgrade.close()
+      upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      upgrade = await openKidsJourneyTestDatabase(url.toString())
+      const upgraded = upgrade
+      expect(await new DrizzleCertificateRepository(upgraded.db).findById(id)).toMatchObject({
         id,
         serial,
         courseTitle: 'Título anterior',
@@ -10312,7 +10319,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       })
       expect(
         await rejected(() =>
-          new DrizzleLearningCertificateRepository(client.db, clock).find(c.scope, courseId),
+          new DrizzleLearningCertificateRepository(upgraded.db, clock).find(c.scope, courseId),
         ),
       ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     } finally {
