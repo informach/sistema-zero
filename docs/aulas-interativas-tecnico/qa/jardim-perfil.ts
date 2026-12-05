@@ -57,6 +57,10 @@ once(
 const final = await readTarget(probe, rule.expect.target, lines)
 `,
 )
+if (process.argv.includes('--parallel-low-pixels')) {
+  once('  const concurrency = renders3d ? 1 : CONCURRENCY', '  const concurrency = CONCURRENCY')
+  once('deviceScaleFactor: renders3d ? 0.5 : 1', 'deviceScaleFactor: renders3d ? 0.15 : 1')
+}
 writeFileSync(file, code)
 const options = JSON.parse(readFileSync(resolve(dir, 'check-options.json'), 'utf8'))
 options.screenshots = false
@@ -86,7 +90,15 @@ for (let sample = 0; sample < 3; sample++) {
   }))
   const result = { sample, elapsedMs: Math.round(performance.now() - started), phases, verdicts }
   runs.push(result)
-  writeFileSync(resolve(root, '.cache/jardim-perfil.json'), JSON.stringify(runs, null, 2))
+  writeFileSync(
+    resolve(
+      root,
+      process.argv.includes('--parallel-low-pixels')
+        ? '.cache/jardim-perfil-parallel.json'
+        : '.cache/jardim-perfil.json',
+    ),
+    JSON.stringify(runs, null, 2),
+  )
   console.log(JSON.stringify(result))
   if (verdicts.some((v) => !v.passed))
     throw Error('Perfil não qualifica: projeto oficial reprovado')

@@ -2,13 +2,24 @@ name: Aulas — perfil de desempenho
 on:
   push:
     branches: [diagnose/jardim-saida-20261205]
+    paths:
+      - .github/workflows/aulas-desempenho-20261205.yml
+      - docs/aulas-interativas-tecnico/qa/jardim-perfil.ts
+      - packages/studio-runtime/runtime/**
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: aulas-perfil-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [baseline, parallel-low-pixels]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -25,10 +36,14 @@ jobs:
         shell: bash
         run: |
           export SZ_CHECK_CHROMIUM="$(node -e "process.stdout.write(require('./packages/studio/node_modules/playwright-core').chromium.executablePath())")"
-          bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts
+          if [ '${{ matrix.policy }}' = 'baseline' ]; then
+            bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts
+          else
+            bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts --parallel-low-pixels
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: aulas-baseline-desempenho
+          name: aulas-desempenho-${{ matrix.policy }}
           include-hidden-files: true
-          path: .cache/jardim-perfil.json
+          path: .cache/jardim-perfil*.json
