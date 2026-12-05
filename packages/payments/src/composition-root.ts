@@ -29,6 +29,7 @@ import { GetSubscriptionStatsService } from './application/payments-stats/get-su
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { RecurringAmountService } from './application/subscription/recurring-amount.service'
+import { RecurringAmountReviewService } from './application/subscription/recurring-amount-review.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
 import { PauseSubscriptionService } from './application/subscription-pause/pause-subscription.service'
@@ -72,6 +73,7 @@ import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/dr
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
 import { DrizzleRecoveryResolutionRepository } from './infrastructure/persistence/drizzle/recovery-resolution.repository'
 import { DrizzleRecoveryReviewRepository } from './infrastructure/persistence/drizzle/recovery-review.repository'
+import { DrizzleRecurringAmountReviewQuery } from './infrastructure/persistence/drizzle/recurring-amount-review.repository'
 import { DrizzleReviewedAdmissionRepository } from './infrastructure/persistence/drizzle/reviewed-admission.repository'
 import { DrizzleSubscriptionRepository } from './infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionAdminReadRepository } from './infrastructure/persistence/drizzle/subscription-admin-read.repository'
@@ -563,6 +565,12 @@ export function createApplication(env: Env): Application {
     recurringAmounts: new RecurringAmountService(
       subscriptions,
       subscriptionOperations,
+      gateway,
+      logger,
+    ),
+    recurringAmountReview: new RecurringAmountReviewService(
+      new DrizzleRecurringAmountReviewQuery(db),
+      subscriptions,
       gateway,
       logger,
     ),

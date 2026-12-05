@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Mensalidade da família em revisão (proposta Família, 04/12/2026)
+
+Em `subscription-recovery-routes.ts`: `payments-admin-recurring-amount-review` (GET
+`/payments/admin/recurring-amount-review`, 120/min) e `-detail` (GET `…/:id`, 30/min, o Payments
+lê a Efí na hora), papéis da equipe; `-resolve` (POST `…/:id/resolve`, só `superadmin`/`admin`,
+2 KiB, auditada, 30/min). Todas JWT `active`. Teste: `tests/unit/recovery-route-completeness.test.ts`.
+
 ## Valor recorrente da base mensal (proposta Família, 04/12/2026)
 
 `payments-subscription-recurring-amount` (`POST /payments/subscriptions/:id/recurring-amount`) em

@@ -20,10 +20,38 @@ aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
   outro valor/nome é 409 `RECURRING_AMOUNT_CONFLICT`; fora das condições, 409
   `RECURRING_AMOUNT_UNAVAILABLE` sem gravar nada.
 - `ABANDONED`: a Efí ainda tem o valor anterior e a próxima cobrança chegou perto. `REVIEW`:
-  apareceu cobrança fora das conhecidas ou a Efí mostra um terceiro valor; segura novas mudanças
-  e ainda NÃO tem tela de resolução para a equipe (pendente). Mesmo valor nasce `CONFIRMED`.
+  apareceu cobrança fora das conhecidas, a Efí mostra um terceiro valor ou a chamada única ficou
+  incerta; segura novas mudanças até a equipe fechar (seção abaixo). Mesmo valor nasce `CONFIRMED`.
 - Rollout: Payments antes do Funil. Testes: `tests/application/recurring-amount.test.ts`,
   `tests/unit/recurring-amount.test.ts` e o bloco "valor recorrente da base" em
+  `tests/integration/http-server.test.ts`.
+
+## A equipe fecha a mensalidade em revisão (proposta Família, 04/12/2026)
+
+A mudança em `REVIEW` não se resolve sozinha. `RecurringAmountReviewService`
+(`application/subscription/recurring-amount-review.service.ts`) + rotas
+`recurring-amount-review.routes.ts` (contratos `RecurringAmountReview*` e
+`RecurringAmountTeamResolutionRequestSchema` no core `commerce/family-order`):
+- `GET /payments/admin/recurring-amount-review` (equipe, `requireAdmin`): até 100 assinaturas com
+  mudança em `REVIEW` (`DrizzleRecurringAmountReviewQuery`, containment do jsonb; cada agregado
+  passa pelo leitor estrito). `GET …/:id`: a mudança e a Efí lida AGORA (valor, próxima execução,
+  cobranças fora das conhecidas) com `canConfirm`/`canRestore`.
+- `POST …/:id/resolve` `{consumerId, key, resolution: new_amount|previous_amount, note 10..500}`
+  (`requireAdminWrite`, acesso assistido e conta de responsável recusados, ator = uuid do
+  `x-auth-user-id`, nunca do corpo): lê a Efí de novo e só aceita o que ela já mostra
+  (`new_amount` com a Efí no valor novo, `previous_amount` com ela no anterior) e com o agregado
+  ainda no valor anterior. Nenhuma escrita na Efí. Grava `TEAM_CONFIRMED` (o `amount` passa ao
+  novo) ou `TEAM_RESTORED`, com `resolvedBy` e a nota da equipe; repetir a mesma resolução devolve
+  o estado sem ler a Efí; a outra é 409. Efí fora → 409 `RECURRING_AMOUNT_UNAVAILABLE`.
+- O recibo do funil continua com quatro estados: `TEAM_CONFIRMED` → `confirmed`,
+  `TEAM_RESTORED` → `abandoned` (o funil pede de novo com outra chave).
+- Leitor: os estados da equipe têm 12 campos (`resolvedBy` uuid, nota obrigatória, execução
+  `ACKNOWLEDGED` ou `UNKNOWN`); os outros continuam com 11 e sem `resolvedBy`.
+- ⚠️ Rollout: **Payments antes de qualquer leitor novo** e sem voltar a versão depois que a equipe
+  fechar uma revisão: um Payments antigo recusa o registro de 12 campos (falha fechado na assinatura
+  inteira). Borda: `payments-admin-recurring-amount-review[-detail|-resolve]`.
+- Testes: `tests/application/recurring-amount-review.test.ts`, os casos da equipe em
+  `tests/unit/recurring-amount.test.ts` e "mensalidade em revisão" em
   `tests/integration/http-server.test.ts`.
 
 ## Revisão Família — crédito e pausa (04/12/2026)

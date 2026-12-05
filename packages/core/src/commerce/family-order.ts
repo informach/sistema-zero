@@ -426,6 +426,76 @@ export const RecurringAmountReceiptSchema = z.strictObject({
 })
 export type RecurringAmountReceipt = z.infer<typeof RecurringAmountReceiptSchema>
 
+const cents = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER)
+
+/**
+ * Payments (admin) → equipe: uma mudança de valor recorrente em `review`. `reviewedAt` é quando
+ * entrou em revisão; `note`, o porquê gravado pelo Payments. Sem dado de cartão.
+ */
+export const RecurringAmountReviewItemSchema = z.strictObject({
+  subscriptionId: id,
+  consumerId: z.string().min(1).max(200),
+  key: z.string().min(1).max(200),
+  fromCents: cents,
+  toCents: cents,
+  itemName: z.string().min(1).max(120),
+  requestedAt: InstantSchema,
+  reviewedAt: InstantSchema.nullable(),
+  note: z.string().max(500).nullable(),
+  currentCents: cents,
+  subscriptionStatus: z.string().min(1).max(40),
+  customerEmail: z.string().max(320).nullable(),
+})
+export type RecurringAmountReviewItem = z.infer<typeof RecurringAmountReviewItemSchema>
+export const RecurringAmountReviewListSchema = z.strictObject({
+  items: z.array(RecurringAmountReviewItemSchema).max(100),
+})
+export type RecurringAmountReviewList = z.infer<typeof RecurringAmountReviewListSchema>
+
+/**
+ * A mesma mudança com a Efí lida AGORA: o valor que ela cobra, a próxima execução e as cobranças
+ * que não existiam quando a mudança foi pedida. `canConfirm`/`canRestore` dizem qual resolução a
+ * Efí permite (o valor novo / o anterior); `provider: null` = a Efí não respondeu.
+ */
+export const RecurringAmountReviewDetailSchema = z.strictObject({
+  change: RecurringAmountReviewItemSchema,
+  provider: z
+    .strictObject({
+      status: z.string().min(1).max(40),
+      amountCents: cents.nullable(),
+      nextExecution: z.string().max(10).nullable(),
+      newCharges: z
+        .array(
+          z.strictObject({
+            chargeId: z.string().min(1).max(200),
+            status: z.string().min(1).max(40),
+            createdAt: InstantSchema.nullable(),
+          }),
+        )
+        .max(100),
+    })
+    .nullable(),
+  canConfirm: z.boolean(),
+  canRestore: z.boolean(),
+})
+export type RecurringAmountReviewDetail = z.infer<typeof RecurringAmountReviewDetailSchema>
+
+/**
+ * Equipe → Payments: fechar a revisão. `new_amount`: a Efí cobra o valor novo e ele passa a valer;
+ * `previous_amount`: a Efí continua com o valor anterior (o funil pede de novo depois). O Payments
+ * lê a Efí de novo e recusa a resolução que ela não confirma. A nota diz o que a equipe conferiu
+ * (por exemplo, com qual valor saiu a cobrança do meio).
+ */
+export const RecurringAmountTeamResolutionRequestSchema = z.strictObject({
+  consumerId: z.string().min(1).max(200),
+  key: z.string().min(1).max(200),
+  resolution: z.enum(['new_amount', 'previous_amount']),
+  note: z.string().trim().min(10).max(500),
+})
+export type RecurringAmountTeamResolutionRequest = z.infer<
+  typeof RecurringAmountTeamResolutionRequestSchema
+>
+
 /**
  * Criança extra comprada numa base MENSAL vigente, acompanhando a mensalidade (funil). `joining`:
  * o valor da mensalidade ainda vai subir; `active`: as próximas cobranças da base já levam a extra;
