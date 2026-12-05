@@ -29,6 +29,7 @@ test('a fonte escolar não pode renovar a janela original do leitor', async () =
             provenance: { kind: 'institution', institutionId, registrationId: randomUUID() },
           },
           principal: { kind: 'learner_profile', profileId },
+          authorizationVersion: 1,
           registrationId: randomUUID(),
           deviceId: randomUUID(),
           badgeId: randomUUID(),

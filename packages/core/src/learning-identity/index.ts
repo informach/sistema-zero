@@ -26,6 +26,8 @@ export const ResolvedLearnerStorageScopeSchema = z
     /** Auth attests the current study actor; meaningful only within this scope's window. */
     verifiedActor: VerifiedActorSchema.readonly(),
     identity: LearnerStorageIdentitySchema,
+    /** Immutable Auth birth, mandatory for an institutional origin. Never inferred from custody. */
+    authCreatedAtUTC6: z.iso.datetime({ precision: 6 }).optional(),
     authorizationVersion: VersionSchema,
     checkedAt: InstantSchema,
     validUntil: InstantSchema,
@@ -40,6 +42,8 @@ export const ResolvedLearnerStorageScopeSchema = z
       scope.verifiedActor.sessionId !== scope.actor.sessionId ||
       scope.verifiedActor.effectiveProfileId !== scope.actor.profileId ||
       scope.verifiedActor.authorizationVersion !== scope.authorizationVersion ||
+      (scope.identity.creatorAccountSnapshotId === null && !scope.authCreatedAtUTC6) ||
+      (scope.authCreatedAtUTC6 !== undefined && Date.parse(scope.authCreatedAtUTC6) > start) ||
       end <= start ||
       end > start + 2000
     )

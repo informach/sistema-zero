@@ -22,6 +22,7 @@ function fixture() {
       provenance: { kind: 'institution' as const, institutionId, registrationId },
     },
     principal: { kind: 'learner_profile' as const, profileId },
+    authorizationVersion: 1,
     generationCreatedAt: '2026-12-05T12:00:00.000001Z',
     registrationId,
     deviceId: randomUUID(),

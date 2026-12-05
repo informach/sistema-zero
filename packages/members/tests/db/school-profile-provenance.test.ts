@@ -1,11 +1,18 @@
 /** Real Members SQL and migration upgrade; original Auth facts are explicit synthetic fixtures. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { InstitutionalLearnerStorageIdentitySchema } from '@sistemazero/core/learning-identity'
+import {
+  InstitutionalLearnerStorageIdentitySchema,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { lockCanonicalLearnerProfile } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
+import {
+  withLearningStorageRead,
+  withLearningStorageWrite,
+} from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -110,5 +117,63 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
       },
     ])
       expect(await failure(db().insert(canonicalLearnerProfiles).values(row))).not.toBeNull()
+  })
+  test('o contexto compartilhado conserva origem e geração institucional ao ler e escrever', async () => {
+    const value = identity(),
+      userId = randomUUID(),
+      sessionId = randomUUID()
+    // Transport fixture for a claimed profile; SQL below is real. No assertion of Auth custody.
+    const context = LearningStorageContextSchema.parse({
+      kind: 'learner_profile',
+      scope: {
+        state: 'resolved',
+        actor: { userId, sessionId, profileId: value.profileId },
+        verifiedActor: {
+          kind: 'learner',
+          actorId: userId,
+          sessionId,
+          effectiveProfileId: value.profileId,
+          familyId: randomUUID(),
+          supportCaseId: null,
+          authorizationVersion: 1,
+        },
+        identity: value,
+        authCreatedAtUTC6: birth,
+        authorizationVersion: 1,
+        checkedAt: new Date(base).toISOString(),
+        validUntil: new Date(base + 2000).toISOString(),
+      },
+    })
+    const clock = () => new Date(base)
+    await withLearningStorageWrite(db(), context, clock, async (_tx, accepted) => {
+      expect(accepted).toEqual(value)
+    })
+    await withLearningStorageRead(db(), context, clock, async (_tx, accepted) => {
+      expect(accepted).toEqual(value)
+    })
+    if (context.kind !== 'learner_profile') throw new Error('Expected learner fixture')
+    for (const scope of [
+      { ...context.scope, authCreatedAtUTC6: '2026-12-05T12:00:00.123457Z' },
+      {
+        ...context.scope,
+        identity: { ...value, provenance: { ...value.provenance, registrationId: randomUUID() } },
+      },
+    ]) {
+      let touched = false
+      expect(
+        await failure(
+          withLearningStorageRead(db(), { ...context, scope }, clock, async () => {
+            touched = true
+          }),
+        ),
+      ).toBeInstanceOf(LearnerProfileConflictError)
+      expect(touched).toBe(false)
+    }
+    expect(
+      LearningStorageContextSchema.safeParse({
+        ...context,
+        scope: { ...context.scope, authCreatedAtUTC6: undefined },
+      }).success,
+    ).toBe(false)
   })
 })

@@ -1,7 +1,6 @@
 import { z } from 'zod'
-import { InstantSchema } from '../contracts'
+import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
-import { InstitutionalLearnerStorageIdentitySchema } from './institutional-provenance'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export const SchoolLearningScopeRequestSchema = z
@@ -22,10 +21,8 @@ export const SchoolLearningScopeSchema = z
       .strictObject({
         state: z.literal('resolved'),
         request: SchoolLearningScopeRequestSchema,
-        identity: z.union([
-          LearnerStorageIdentitySchema,
-          InstitutionalLearnerStorageIdentitySchema,
-        ]),
+        identity: LearnerStorageIdentitySchema,
+        authorizationVersion: VersionSchema,
         principal: z.strictObject({
           kind: z.literal('learner_profile'),
           profileId: IdentityUuidSchema,

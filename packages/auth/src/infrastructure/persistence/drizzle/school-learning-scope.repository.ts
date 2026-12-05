@@ -96,6 +96,7 @@ export class DrizzleSchoolLearningScopeRepository implements SchoolLearningScope
                 },
             principal: { kind: 'learner_profile', profileId: request.profileId },
             generationCreatedAt: session.profileCreatedAt,
+            authorizationVersion: session.authorizationVersion,
             registrationId: session.registrationId,
             deviceId: session.deviceId,
             badgeId: session.badgeId,

@@ -30,6 +30,7 @@ function proof(input: SchoolLearningScopeRequest, at = base) {
       },
     },
     principal: { kind: 'learner_profile', profileId: input.profileId },
+    authorizationVersion: 1,
     generationCreatedAt: '2026-12-05T12:00:00.123456Z',
     registrationId: randomUUID(),
     deviceId: randomUUID(),

@@ -10,6 +10,7 @@ import { captureLearningStorageWindow } from '../../../domain/learning/learning-
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
+import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
@@ -46,7 +47,12 @@ function sqlBudget(tx: Transaction, current: ReturnType<typeof captureLearningSt
   return { beforeSql, assertCurrent }
 }
 
-async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentity) {
+async function assertLifecycle(
+  tx: Transaction,
+  identity: LearningStorageIdentity,
+  authCreatedAtUTC6?: string,
+  beforeSql: LearningStorageSqlBudget = async () => {},
+) {
   if (identity.kind === 'adult_account') {
     await assertAdultNamespaceOpen(tx, identity.accountId)
   } else {
@@ -63,6 +69,18 @@ async function assertLifecycle(tx: Transaction, identity: LearningStorageIdentit
       (profile.deletedAt || profile.creatorAccountSnapshotId !== identity.creatorAccountSnapshotId)
     )
       throw new LearnerProfileConflictError()
+    if (identity.creatorAccountSnapshotId === null) {
+      if (!authCreatedAtUTC6) throw new LearningIdentityUnavailableError()
+      const expected = institutionalProfileProvenance(identity, authCreatedAtUTC6)
+      await beforeSql()
+      const [origin] = await tx
+        .select({ fingerprint: canonicalLearnerProfiles.institutionOriginSha256 })
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, identity.profileId))
+        .limit(1)
+      if (origin && origin.fingerprint !== expected.institutionOriginSha256)
+        throw new LearnerProfileConflictError()
+    }
   }
 }
 
@@ -84,7 +102,14 @@ export async function withLearningStorageRead<T>(
         const guard = sqlBudget(tx, current),
           budget = guard.beforeSql
         await budget()
-        await assertLifecycle(tx, current.identity)
+        await assertLifecycle(
+          tx,
+          current.identity,
+          current.context.kind === 'learner_profile'
+            ? current.context.scope.authCreatedAtUTC6
+            : undefined,
+          budget,
+        )
         guard.assertCurrent()
         const result = await work(tx, current.identity, budget)
         guard.assertCurrent()
@@ -118,15 +143,20 @@ export async function withLearningStorageWrite<T>(
         budget = guard.beforeSql
       await budget()
       if (identity.kind === 'learner_profile') {
-        await lockCanonicalLearnerProfile(
-          tx,
-          {
-            profileId: identity.profileId,
-            creatorAccountSnapshotId: identity.creatorAccountSnapshotId,
-          },
-          current.started,
-          budget,
-        )
+        const birth =
+          current.context.kind === 'learner_profile'
+            ? current.context.scope.authCreatedAtUTC6
+            : undefined
+        const provenance = (() => {
+          if (identity.creatorAccountSnapshotId !== null)
+            return {
+              profileId: identity.profileId,
+              creatorAccountSnapshotId: identity.creatorAccountSnapshotId,
+            }
+          if (!birth) throw new LearningIdentityUnavailableError()
+          return { ...identity, authCreatedAtUTC6: birth }
+        })()
+        await lockCanonicalLearnerProfile(tx, provenance, current.started, budget)
       } else {
         await budget()
         await tx.execute(
@@ -138,7 +168,14 @@ export async function withLearningStorageWrite<T>(
         )
       }
       await budget()
-      await assertLifecycle(tx, identity)
+      await assertLifecycle(
+        tx,
+        identity,
+        current.context.kind === 'learner_profile'
+          ? current.context.scope.authCreatedAtUTC6
+          : undefined,
+        budget,
+      )
       guard.assertCurrent()
       const result = await work(tx, identity, current.started, budget)
       guard.assertCurrent()

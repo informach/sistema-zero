@@ -31,6 +31,7 @@ export function currentSchoolSession(
       deviceExpiresAt: devices.expiresAt,
       badgeExpiresAt: badges.validUntil,
       creatorAccountId: profiles.accountUserId,
+      authorizationVersion: profiles.detailsVersion,
       profileCreatedAt: sql<string>`to_char(${profiles.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
     })
     .from(sessions)
