@@ -171,6 +171,12 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   e os dois cenários "proposta Família" da mensalidade em
   `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodados num
   Postgres local em 04/12/2026).
+- **O dinheiro do ciclo com extras (decisão de 05/12/2026):** a cobrança da renovação traz a base
+  e as extras juntas. O pedido guarda a parte de cada extra (`monthly_cents` da linha). O bônus do
+  embaixador não muda: renovação não converte (referrals) e a primeira cobrança da base nunca leva
+  extra, porque a extra só entra depois da cobrança proporcional dela. O Fiscal emite uma nota pelo
+  total pago no ciclo, com a descrição do pacote: é o mesmo serviço. Devolução de parte do ciclo
+  passa por `payment.partially_refunded` (Payments), que reduz bônus pendente e nota agendada.
 
 ## Saída antecipada do anual com devolução por componente (proposta Família, 04/12/2026)
 
