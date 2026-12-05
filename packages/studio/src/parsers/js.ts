@@ -1984,9 +1984,10 @@ function mapExpressionStatement(
   // (setBackground, setCameraPosition, setPosition, setRotation). Idem: ANTES do
   // método genérico — senão viram memberCall.
   // Regras de jogo 3D (placar, vida, telas…) nos globais das extensões 3D ligadas.
-  const rulesCall =
-    Jt.trainingCallToIR(expr, platformTools(source, ctx)) ??
-    gameRulesCallToIR(expr, platformTools(source, ctx))
+  // Duas checagens em vez de `??`: a união dos dois tipos de IR fica grande demais para o TS.
+  const trainingCall = Jt.trainingCallToIR(expr, platformTools(source, ctx))
+  if (trainingCall) return trainingCall
+  const rulesCall = gameRulesCallToIR(expr, platformTools(source, ctx))
   if (rulesCall) return rulesCall
   const g3dCall = tryMatchGame3DCall(expr, source, ctx)
   if (g3dCall) return g3dCall
