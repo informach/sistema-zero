@@ -1,0 +1,26 @@
+name: Continuidade e autoridade da Escola
+on:
+  push:
+    branches: [feat/escola-continuity-20261205]
+    paths:
+      - 'packages/**'
+      - '.github/workflows/school-continuity-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Contrato da origem comercial por perfil
+        working-directory: packages/core
+        run: bun test src/learning-identity/school-commercial-origin.test.ts
+      - name: Regressão do acesso gravado legado
+        working-directory: packages/members
+        run: bun test tests/unit/learner-legacy-recorded-access.test.ts
