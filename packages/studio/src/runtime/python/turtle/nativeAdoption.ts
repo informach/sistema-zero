@@ -28,6 +28,8 @@ export interface TurtleNativeAdoptionSource {
 export interface TurtleNativeBinding {
   replace(raw: string): void
   release(): void
+  /** Authority/actor generation ended: do not return this actor to local painting. */
+  retire(): void
 }
 interface Entry {
   readonly actorId: number
@@ -220,6 +222,9 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
         },
         release() {
           retire(entry)
+        },
+        retire() {
+          retire(entry, true, true)
         },
       })
     },

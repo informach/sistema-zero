@@ -87,6 +87,8 @@ export interface PythonTurtleBridgeOptions {
   readonly drawingBudget: number
   /** Tecla → ação sem argumentos (só as que as regras têm). */
   readonly buttons?: Readonly<Record<string, string>>
+  /** Trusted authoring host: controls start disabled until a live own handle is bound. */
+  readonly authoringControls?: boolean
   /** Falha ao entregar um lote (a camada fica como estava; a ponte avisa e segue). */
   onError?(error: unknown): void
 }
@@ -94,6 +96,9 @@ export interface PythonTurtleBridgeOptions {
 /** O lado do anfitrião: a prévia/harness para, reinicia, limpa ou descarta a execução. */
 export interface PythonTurtleRuntimeHost extends PythonTurtleBridge {
   validateState(state: ParticipantState): void
+  /** Owner-only authoring leases. An old release never affects a replacement lease. */
+  acquirePlayerControls(handle: LocalEntityHandle): Unsubscribe
+  followPlayer(handle: LocalEntityHandle): Unsubscribe
   /** Pausa da prévia: solta as teclas e avisa `stop`. */
   stop(): void
   resume(): void
@@ -228,6 +233,9 @@ export function createPythonTurtleRuntimeBridge(
   let lastMove = '0,0'
   let camera: 'quadro' | 'seguir' = 'quadro'
   let selected: number | null = null
+  const authoringControls = options.authoringControls === true
+  let controlLease: { replica: Replica } | null = null
+  let cameraLease: { replica: Replica } | null = null
   const hud = {
     score: null as number | null,
     targets: null as number | null,
@@ -279,7 +287,7 @@ export function createPythonTurtleRuntimeBridge(
     if (!movement) return null
     let x = 0
     let y = 0
-    if (!stopped)
+    if (!stopped && (!authoringControls || controlLease !== null))
       for (const key of held) {
         const delta = MOVE_KEYS[key]
         if (delta) {
@@ -317,6 +325,7 @@ export function createPythonTurtleRuntimeBridge(
     }
     if (stopped) return
     if (MOVE_KEYS[key]) {
+      if (authoringControls && controlLease === null) return
       held.add(key)
       emitMovement()
       return
@@ -333,7 +342,12 @@ export function createPythonTurtleRuntimeBridge(
       return
     }
     const action = buttons[key] ?? buttons[raw]
-    if (action && controls.buttons.includes(action)) emitInput(action, [])
+    if (
+      action &&
+      controls.buttons.includes(action) &&
+      (!authoringControls || controlLease !== null)
+    )
+      emitInput(action, [])
   }
 
   function releaseAll() {
@@ -520,6 +534,31 @@ export function createPythonTurtleRuntimeBridge(
     return null
   }
 
+  function releaseNativeControl() {
+    controlLease = null
+    releaseAll()
+  }
+
+  function releaseNative(replica?: Replica) {
+    if (controlLease && (!replica || controlLease.replica === replica)) releaseNativeControl()
+    if (cameraLease && (!replica || cameraLease.replica === replica)) {
+      cameraLease = null
+      schedule()
+    }
+  }
+
+  function nativeOwn(handle: LocalEntityHandle) {
+    const replica = resolve(handle)
+    if (
+      !authoringControls ||
+      !turtleKinds.has(replica.kind) ||
+      replica.view.ownerSlot === null ||
+      replica.view.presentation.owned !== true
+    )
+      throw new PresentationError('UNKNOWN_HANDLE', 'Escolha o seu personagem atual da partida.')
+    return replica
+  }
+
   function refreshHud() {
     const own = ownTurtle()
     const clue = own?.view.presentation['private.segredo']
@@ -531,7 +570,7 @@ export function createPythonTurtleRuntimeBridge(
       hud.result ?? hud.turn,
       tally.length ? tally.join(' · ') : null,
       typeof clue === 'number' ? `Sua pista: ${clue + 1}` : null,
-      `Câmera: ${camera}`,
+      `Câmera: ${cameraLease ? 'seguir' : camera}`,
     ].filter((line): line is string => line !== null)
     enqueue({
       op: 'hud',
@@ -542,9 +581,10 @@ export function createPythonTurtleRuntimeBridge(
   }
 
   function enqueueView() {
-    const own = ownTurtle()
-    const center = camera === 'seguir' && own ? canvasPoint(own.view) : { x: 0, y: 0 }
-    enqueue({ op: 'view', zoom: camera === 'seguir' && own ? 2 : 1, x: center.x, y: center.y })
+    const own = cameraLease?.replica ?? ownTurtle()
+    const follows = cameraLease !== null || camera === 'seguir'
+    const center = follows && own ? canvasPoint(own.view) : { x: 0, y: 0 }
+    enqueue({ op: 'view', zoom: follows && own ? 2 : 1, x: center.x, y: center.y })
   }
 
   function enqueueNotice() {
@@ -646,6 +686,8 @@ export function createPythonTurtleRuntimeBridge(
    * nova (`clear`) o placar e a vaga também recomeçam; numa nova execução (`restart`) continuam.
    */
   function renew(room: 'same' | 'new') {
+    releaseNative()
+    releaseAll()
     replicas.clear()
     byEntity.clear()
     lines.clear()
@@ -666,7 +708,9 @@ export function createPythonTurtleRuntimeBridge(
 
   function place(replica: Replica, view: AuthorizedEntityView) {
     replica.heading = headingOf(replica, view)
+    if (view.ownerSlot !== replica.view.ownerSlot) releaseNative(replica)
     replica.view = view
+    if (view.presentation.owned !== true || view.ownerSlot === null) releaseNative(replica)
     if (view.presentation.owned === true && turtleKinds.has(replica.kind)) ownSlot = view.ownerSlot
     if (pointKinds.has(replica.kind)) placePoint(replica)
     else enqueueSprite(replica)
@@ -675,6 +719,28 @@ export function createPythonTurtleRuntimeBridge(
 
   const host: PythonTurtleRuntimeHost = {
     engineId: 'python-turtle',
+    acquirePlayerControls(handle) {
+      const replica = nativeOwn(handle)
+      // Always create a fresh lease, including for the same actor: stale cleanup is harmless.
+      releaseNativeControl()
+      const lease = { replica }
+      controlLease = lease
+      return () => {
+        if (controlLease !== lease) return
+        releaseNativeControl()
+      }
+    },
+    followPlayer(handle) {
+      const replica = nativeOwn(handle)
+      const lease = { replica }
+      cameraLease = lease
+      schedule()
+      return () => {
+        if (cameraLease !== lease) return
+        cameraLease = null
+        schedule()
+      }
+    },
     findBoundEntity(entityId) {
       alive()
       const localId = byEntity.get(entityId)
@@ -710,6 +776,7 @@ export function createPythonTurtleRuntimeBridge(
     },
     removeReplica(handle) {
       const replica = resolve(handle)
+      releaseNative(replica)
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
       if (selected === replica.entityId) selected = null
@@ -825,6 +892,8 @@ export function createPythonTurtleRuntimeBridge(
       if (disposed) return
       // Revogar antes dos observadores: eles podem descartar de novo ou tentar usar a ponte.
       disposed = true
+      releaseNative()
+      releaseAll()
       emitLifecycle('dispose')
       stopKeys()
       replicas.clear()
@@ -853,7 +922,7 @@ export function createPythonTurtleRuntimeBridge(
         lines: [...lines.values()].filter((members) => members.size).length,
       }
     },
-    personal: () => ({ camera, selected }),
+    personal: () => ({ camera: cameraLease ? 'seguir' : camera, selected }),
   }
   return host
 }
