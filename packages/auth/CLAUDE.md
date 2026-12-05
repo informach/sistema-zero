@@ -1,5 +1,41 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Aluno da escola, bilhete, tablet e crachá (04/12/2026, Sistema Zero Escola E5)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas no core
+(`@sistemazero/core/institutions`, `school-access.ts`; claim `school` em `core/security`).
+- **Migration `0055_e5_escola_acesso`** (gerada): `profiles.account_user_id` passa a aceitar NULL só
+  com `custody_kind = 'institutional_provisional'` (CHECK `profiles_owner_custody_ck`), e seis tabelas
+  novas: `institution_learner_profiles` (a matrícula como chave e o perfil de agora do aluno),
+  `institution_access_tickets`, `institution_devices`, `institution_device_codes`,
+  `institution_badges` e `institution_school_sessions`. Só hashes (sha256 com prefixo por tipo).
+  ⚠️ CHECK com coluna que pode ser NULL é escrito com `is not null and` (NULL passa num CHECK).
+- **⚠️ O perfil provisório não tem conta.** `profileFromRow` recusa linha sem conta; `findById`,
+  `listByIds`, `listActiveByIds`, a busca da equipe, a coorte, o backfill da família e o estudo
+  filtram `ownedProfilePredicate()` (`owned-profile.ts`). Leitor novo de `profiles` por id precisa
+  do mesmo filtro ou tratar `accountUserId: string | null`.
+- **Rotas** (`school-access.routes.ts`, `SchoolAccessService`, `DrizzleSchoolAccessRepository`):
+  `/auth/internal/school/*` (token interno obrigatório, `x-consumer-id: institutions`, nenhum
+  `x-auth-*`): `profiles` (idempotente pelo cadastro; outro nome ou nascimento corrige o provisório
+  ainda sem família), `profiles/resolve`, `tickets`, `badges`, `learners/revoke`, `device-codes`,
+  `devices/list`, `devices/revoke`. O tablet: `POST /auth/school/device/register|device|
+  device/disconnect|badge|enter|session/renew|session/exit` (token do aparelho no corpo; renovar com
+  o Bearer). O Família: `POST /auth/school/tickets/check|redeem` (Bearer da sessão REGULAR própria,
+  app Família; a adulta do Kids e a do Escola não passam; resgatar pede login de até 15 minutos).
+- **Sessão do crachá:** `issueSchoolAccessToken` (sem conta, `sub` = perfil, `kids.school`, prazo de
+  10 minutos); `issueAccessToken` recusa a claim `school`. `validateKidsSession` desvia a `school` para
+  `DrizzleSchoolAccessRepository.validateSession` (sessão aberta e no prazo, tablet ativo da escola,
+  crachá em uso, perfil de agora do aluno, perfil ativo). Um aluno por tablet e um tablet por aluno.
+- **Resgate atômico** (trava conta, aluno, bilhete): ligar o perfil da família (o vínculo passa para
+  ele, o provisório é arquivado, o crachá segue e a sessão aberta acaba) ou assumir o provisório (vira
+  perfil legado da conta, custódia NULL, admissão Kids pendente com `profile_admissions`). Repetir pelo
+  mesmo adulto devolve o mesmo resultado; outro adulto recebe 409 `SCHOOL_TICKET_USED`.
+- **Tentativas** na `study_attempts` (chaves próprias): crachá errado por TABLET, código de tablet por
+  IP, bilhete por conta (10 a cada 10 minutos, só a falha conta); nascimento errado conta no bilhete e
+  trava na 5ª vez. Purga: códigos de tablet vencidos e sessões encerradas saem no ciclo da purga.
+- Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test") e
+  `tests/unit/school-access.test.ts`.
+
 ## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)
 
 `POST /auth/internal/family-commerce-authority` aceita `op: 'course_credit_scope'`

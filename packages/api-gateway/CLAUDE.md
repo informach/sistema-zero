@@ -1,5 +1,24 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Sessão do crachá da escola (04/12/2026, Sistema Zero Escola E5)
+
+- **Claim `kids.school`** (`sessionId`, `deviceId`, `institutionId`, `badgeId`): o resolvedor monta o
+  usuário sem conta nem e-mail (`kidsContext: 'school'`, `kidsInstitutionId`); com `pfl` ou `act`, o
+  token não vale (também no `jwt.strategy`). Cabeçalho novo de identidade
+  `x-auth-kids-institution-id` (removido da entrada, redigido no log), só com a sessão da escola.
+- **`kidsMayAccess`:** a `school` vai para um ramo próprio, antes de tudo: só
+  `GET /institutions/school-student/activities` e, com uuid, `POST …/:id/open`, `GET …/:id/thread` e
+  `POST …/:id/messages`. Nada de Members, Hub, Auth, pais, compra ou espaço da escola. A aula e o
+  mural abrem com o E6. A sessão é conferida no Auth a cada pedido (`/auth/kids/session/validate`).
+- **Rotas no módulo das instituições** (`institutions-routes.ts`): o espaço
+  (`institutions-space-school-class-{tickets,badges}`, `-devices-list`, `-device-code`,
+  `-device-revoke`), o aluno (`institutions-school-student-*`, JWT), o tablet e o bilhete no Auth
+  (`auth-school-*`, públicas com `passthrough`, sem token interno; 600/min por IP no tablet porque a
+  sala usa a mesma internet, 20/min no preparar, 30/min no bilhete) e as internas
+  (`auth-internal-school-*`, HMAC só do `institutions`, em `INSTITUTIONS_CONSUMER_ROUTE_IDS`).
+- Teste: `tests/unit/school-session.test.ts` (política caminho por caminho, introspecção, resolvedor,
+  cabeçalhos, moldes e colisões).
+
 ## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
 
 `payments-course-credit-{sources,reserve,start,apply,release}` (`/payments/course-credits*`, só

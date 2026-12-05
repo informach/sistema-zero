@@ -75,6 +75,8 @@ foram geradas de novo depois delas, com `when` posterior.
 
 Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3) e 0021 a 0023 (E4).
 
+Uso no Auth: 0054 (J4b) e 0055 (E5). Uso no Members pelo E5: 0260.
+
 ## Integração e deploy (a partir de 04/12/2026)
 
 Esta frente integra na `staging` local, sem push. Os deploys ficam com a frente que coordena essa
@@ -1337,3 +1339,127 @@ serve são as do canvas: P3, P5, P6, P7, P8, K3 e K4. Nenhuma tela entra neste l
     e `tests/db/isolation.test.ts` num banco novo (60 de 60). Os casos novos falham sem as correções.
     O `tests/db/school-content.test.ts` do Members (as duas retiradas, a Jornada ao vivo e as
     revisões numa consulta) não rodou aqui e fica com o CI.
+
+### E5. O aluno da escola, o bilhete, o tablet e o crachá (commit local)
+
+A escola importa o aluno e abre o acesso; o Auth cria o perfil provisório do aluno, sem conta. A
+família faz o primeiro acesso com o bilhete. O aluno entra no tablet da escola com o crachá. As telas
+que isso serve são as do canvas: G10 Bilhetes e crachás, G11 Tablets da escola, K1 Entrar com o
+crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
+
+- **Decisão: o Auth é a fonte do perfil de cada aluno.** A tabela `institution_learner_profiles` liga
+  a matrícula (o cadastro do serviço das escolas) ao perfil de agora. É a chave de idempotência da
+  criação e muda só no resgate do bilhete. O serviço das escolas guarda o `profile_id` nas matrículas
+  e corrige quando o aluno entra com outro perfil.
+- **Core:**
+  - `security/kids-session.ts`: a variante `KidsSessionClaim` `school` (`sessionId`, `deviceId`,
+    `institutionId`, `badgeId`), lida de forma estrita, e o cabeçalho `x-auth-kids-institution-id`;
+  - `institutions/school-access.ts`: o alfabeto dos códigos (sem 0, O, 1 e I), os tamanhos (bilhete 8,
+    crachá 6, QR 32, tablet 7), os prazos (bilhete 30 dias, código do tablet 10 minutos, sessão parada
+    10 minutos e no máximo 4 horas), o apelido do crachá ("Bruno T.") e o fio com o Auth.
+- **Migration do Auth** `0055_e5_escola_acesso` (gerada):
+  - `profiles.account_user_id` aceita NULL só com a guarda `institutional_provisional` (CHECK
+    `profiles_owner_custody_ck`);
+  - `institution_learner_profiles`: um perfil por matrícula, um aluno por perfil em cada escola
+    (único), o provisório guardado, o modo do resgate só com quem ligou e quando;
+  - `institution_access_tickets`: hash do código, a escola e a turma do papel, geração (única por
+    aluno), um aberto por aluno (único parcial), até 5 nascimentos errados (o 5º trava), 30 dias, o
+    resgate só com quem, quando, o perfil e o modo;
+  - `institution_devices` e `institution_device_codes`: o tablet com o hash do token (desligado apaga
+    o hash), o nome e o lugar, a última entrada e a turma; o código de 10 minutos de uso único;
+  - `institution_badges`: hashes do código e do QR, o apelido, a turma e a escola do papel, um em uso
+    por aluno (único parcial), válido até o fim do último dia do ano letivo;
+  - `institution_school_sessions`: uma aberta por tablet (único parcial), parada até 10 minutos e no
+    máximo 4 horas, o motivo do fim.
+  - Os CHECKs são escritos à prova de NULL (`is not null and`), porque NULL passa num CHECK.
+- **Migration do Members** `0260_e5_tentativa_da_escola` (gerada): `activity_attempts.family_id` e
+  `creator_account_id` nulos só na origem `institution_assignment` (CHECK
+  `activity_attempts_owner_check`).
+- **O perfil provisório** (`POST /auth/internal/school/profiles`): o serviço das escolas pede quando a
+  matrícula fica ativa, com o cadastro como chave. Repetir devolve o mesmo perfil. O nome ou o
+  nascimento corrigidos pela secretaria corrigem o provisório enquanto ele não tem família. O
+  provisório nasce sem conta, pronto, com público e fala desligados. Nenhum leitor de perfil da
+  família o enxerga (`ownedProfilePredicate`).
+- **O bilhete:**
+  - a escola emite por turma (até 40). Cada bilhete troca o anterior do aluno. Quem já fez o primeiro
+    acesso volta "já feito", sem código. O bilhete leva o nome e o nascimento de agora do cadastro;
+  - conferir (`POST /auth/school/tickets/check`): código e nascimento. Só então aparecem o nome, a
+    turma e a escola;
+  - resgatar (`POST /auth/school/tickets/redeem`): a família liga o perfil que já tem (precisa
+    organizar as atividades dele; a matrícula passa para ele, o provisório é arquivado, sem somar, o
+    crachá passa junto e a sessão aberta do provisório acaba) ou assume o provisório (vira perfil da
+    conta, com a admissão Kids de sempre). Tudo numa transação. Repetir pelo mesmo adulto devolve o
+    mesmo; outro adulto recebe "já usado";
+  - só a sessão regular do Família resgata, com login de até 15 minutos. A sessão adulta do Kids e a
+    do Escola não.
+- **O tablet:** quem trabalha na escola gera o código (10 minutos, uso único; outro código cancela o
+  anterior da mesma pessoa). O tablet troca o código pelo token do aparelho (guardado pelo app). A
+  gestão e a coordenação veem a lista (pronto, sem uso, desligado) e desligam o tablet perdido. O
+  próprio tablet também se desliga.
+- **O crachá e a sessão:**
+  - a escola imprime por turma; cada crachá troca o anterior e o antigo para na hora;
+  - no tablet, o "É você?" (`POST /auth/school/badge`) mostra o apelido, a turma e a escola. "Sou eu"
+    (`POST /auth/school/enter`) abre a sessão: um aluno por tablet e um tablet por aluno;
+  - o token é da claim `school`, sem conta, com o perfil no `sub` e 10 minutos de prazo. O tablet
+    renova com o token do aparelho (`/auth/school/session/renew`) enquanto há atividade, até 4 horas;
+    sair (`/auth/school/session/exit`) encerra. Parado 10 minutos, a sessão vence no servidor também;
+  - a borda confere a sessão no Auth a cada pedido: aberta, no prazo, o tablet da claim ativo e da
+    escola, o crachá em uso, o perfil de agora do aluno e ativo. Encerrar a matrícula, reimprimir o
+    crachá, desligar o tablet e ligar o perfil da família derrubam a sessão na hora;
+  - até 10 crachás errados a cada 10 minutos em cada tablet (não por IP). Só a falha conta.
+- **A borda** (`kidsMayAccess`): a sessão do crachá só alcança as quatro rotas do aluno no serviço das
+  escolas (`/institutions/school-student/activities`, `…/:id/open`, `…/:id/thread` e
+  `…/:id/messages`). A escola vem da claim (`x-auth-kids-institution-id`), nunca da URL.
+- **O serviço das escolas:**
+  - ativar pede o perfil ao Auth e grava o `profile_id`; encerrar pede o fim do bilhete, do crachá e
+    da sessão;
+  - espaço: `POST …/school/classes/:classId/tickets` e `/badges`, `GET …/school/devices`,
+    `POST …/school/devices/codes` e `POST …/school/devices/:deviceId/revoke`;
+  - aluno: as costuras do E4 (`studentActivities`, `studentOpen`, `studentThread` e `studentSend`)
+    ganham rota. Quando o perfil da sessão ainda não está na matrícula, o serviço pergunta ao Auth e
+    corrige a matrícula, uma vez por pedido.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - core: `kids-session` (9) e `institution-school-access` (7);
+  - Auth: `tests/unit/school-access` (11), `token-issuer` (8), `route-param-names` (2),
+    `migration-safety` (3), `purge-expired` (2), `study-access-policy` (4), `session-app` (6),
+    `guardian-session-carrier` (7), `profile-cohort` (4), `profile-adult-notice` (18),
+    `institution-links` (13) e `tests/integration/http-server` (151);
+  - Auth no Postgres local, cada arquivo num banco novo: `tests/db/school-access` (13 de 13: o CHECK
+    da conta, a idempotência com corridas, a correção do cadastro, a reemissão, a trava do bilhete, as
+    tentativas, os dois resgates, o resgate ao mesmo tempo, o tablet, o crachá, a sessão em cada fim
+    e a borda HTTP das internas), `tests/db/study-access` (28) e `tests/db/repositories` (14);
+  - Members: `tests/unit/migrations-journal` (3) e `tests/db/school-content` num banco novo (4 de 4,
+    com o CHECK da tentativa da escola);
+  - member-shell: `kids-study-bff` (24, a sessão do crachá não vira sessão nos apps);
+  - institutions: `institution-school-access.service` (9), `school-student-routes` (3),
+    `gateway-client` (19), `institution-school-students.service` (16),
+    `institution-school-activities.service` (18), `students-routes` (5), `activities-routes` (3),
+    `school-routes` (6), `env` (11) e `tests/db/isolation` num banco novo (61 de 61: o perfil entra só
+    na matrícula aberta da escola certa);
+  - gateway: `school-session` (7: a política caminho por caminho, a introspecção, o resolvedor, os
+    cabeçalhos, os moldes e as colisões), `institutions-config` (40), `route-registry` (41),
+    `kids-access-policy` (24), `kids-access-consertos` (8), `kids-jwt` (3), `claims-user-resolver`
+    (14), `edge-auth-headers` (24), `institution-links-header` (5) e `session-app-header` (4);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - nenhuma tela neste lote (K1, K6, G10, G11 e F1 a F3 são das etapas A, K e F);
+  - a aula da Jornada (Members) e o mural da escola (Hub) não abrem para a sessão do crachá: a borda
+    só deixa as quatro rotas do aluno. Os dois serviços aprendem a sessão da escola no E6, com a fonte
+    `institution_contract`;
+  - ligar o perfil da família corrige a matrícula quando o aluno entra no tablet com ele (ou quando a
+    escola ativa de novo). Até lá, o resultado da turma (P7) e a leitura da família ainda leem o
+    provisório. O Família pode chamar a correção no F1 a F3;
+  - assumir o provisório faz dele um perfil legado da conta (custódia NULL, a conta como dona), como
+    os perfis de hoje. A família canônica da fase 1 segue com a coordenação;
+  - o fim do ano letivo não revoga os crachás no Auth: eles vencem no fim do último dia do ano.
+    Encerrar a matrícula revoga na hora quando o Auth responde; senão fica no log, e as rotas do aluno
+    já recusam a matrícula encerrada;
+  - a exclusão física de uma conta que assumiu um perfil da escola é recusada pelo banco (FKs
+    `restrict`); fica para a remoção adulta;
+  - a borda tem teto alto por IP nas rotas do tablet (600 por minuto), porque a sala inteira usa a
+    mesma internet. O limite que vale é o do Auth, por tablet;
+  - o Members, o Hub, o Helpdesk e o Arquipélago não conhecem o contexto `school`; a borda não deixa a
+    sessão chegar a eles. O member-shell recusa a sessão do crachá até o K1;
+  - ninguém grava ainda a tentativa da escola sem conta no Members (o player da escola é do E6 e do K);
+  - `profiles.account_user_id` passou a aceitar NULL: o `typecheck` dos pacotes e as suítes inteiras
+    não rodaram aqui. Ficam com o CI.

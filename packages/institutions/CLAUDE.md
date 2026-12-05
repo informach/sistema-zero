@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O aluno da escola, o bilhete, o tablet e o crachá (04/12/2026, lote E5)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). O Auth guarda o perfil
+provisório, o bilhete, o tablet, o crachá e a sessão; este serviço pede pela borda (`SchoolAccessGateway`
+no `gateway.client.ts`, rotas `/auth/internal/school/*`) e guarda só o `profile_id` das matrículas.
+Sem migration.
+- **Ativar** (`InstitutionSchoolStudentsService.activate`, dep `profiles`): depois da transação, o
+  perfil no Auth com o cadastro como chave e o `profile_id` nas matrículas abertas do cadastro
+  (`DrizzleSchoolProfileLinksRepository`, cada escola na transação dela). Auth fora: a matrícula fica
+  ativa sem perfil e ativar de novo (ou imprimir) tenta outra vez. **Encerrar** pede ao Auth o fim do
+  bilhete, do crachá e da sessão (falha só no log).
+- **Espaço** (`InstitutionSchoolAccessService`, `school-access.routes.ts`): `POST …/school/classes/
+  :classId/tickets` e `/badges` `{enrollmentIds?}` (gestão e coordenação, até 40 alunos com matrícula
+  ativa; os códigos só na resposta), `GET …/school/devices`, `POST …/school/devices/codes`
+  `{label, location?}` (quem trabalha na escola) e `POST …/devices/:deviceId/revoke`.
+- **Aluno no tablet** (`/institutions/school-student/activities[/:activityId/open|thread|messages]`):
+  `schoolStudent(headers)` exige `x-auth-kids-context: school`, a sessão, o perfil e
+  `x-auth-kids-institution-id` (a escola da claim, nunca da URL) e recusa perfil da família, suporte,
+  computador e sessão regular. Na falta da matrícula do perfil (a família ligou o perfil que já
+  tinha), `syncStudentProfile` pergunta ao Auth e corrige a matrícula, uma vez por pedido.
+- Provas: `tests/application/institution-school-access.service.test.ts`,
+  `tests/integration/school-student-routes.test.ts`, os casos E5 de `gateway-client` e de
+  `tests/db/isolation.test.ts`.
+
 ## A atividade da escola, os recados e a aula em sala (04/12/2026, lote E4)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E4). Vocabulário, vistas, a régua do
