@@ -25,6 +25,7 @@ jobs:
           {
             "extends": "../tsconfig.json",
             "include": [
+              "../src/runtime/python/text-modules.d.ts",
               "../scripts/tests/python-multiplayer-worker-bootstrap.test.ts",
               "../scripts/tests/python-multiplayer-worker-lifecycle.test.ts",
               "../scripts/tests/python-turtle-frame-session.test.ts"
