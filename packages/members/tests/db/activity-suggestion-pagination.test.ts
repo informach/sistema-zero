@@ -156,6 +156,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           firstAttempt = ActivityPlayerViewSchema.parse(response.body).attempt.id
         }
       }
+      if (!firstAttempt) throw new Error('First factual attempt absent')
       const target = activities[0]
       if (!target) throw new Error('Target absent')
       for (const child of [false, true]) {

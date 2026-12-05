@@ -255,9 +255,9 @@ describe.skipIf(!base)('FAM65–68: conferência nominal, comando original e cur
       ),
     ).toMatchObject({ state: 'ended' })
     expect((await s.row()).leftAt).not.toBeNull()
-    expect(
-      await client`select * from funil.fulfillment_operations where order_id=${s.ref.orderId}`,
-    ).toEqual(paidBefore)
+    const paidAfter =
+      await client`select * from funil.fulfillment_operations where order_id=${s.ref.orderId}`
+    expect(Array.from(paidAfter)).toEqual(Array.from(paidBefore))
   })
   test('RED66: writer não encerra extra diante de execução financeira UNKNOWN', async () => {
     const s = await seeded(),
