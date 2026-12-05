@@ -39,7 +39,7 @@ test('um produtor confere o kernel antes de publicar os dois arquivos de teste',
 test.each([
   'studio-e2e-chromium',
   'studio-e2e-firefox',
-  'studio-e2e-webkit',
+  'studio-e2e-webkit-suite',
 ])('%s recebe o artefato da mesma revisão e o confere antes do navegador', (name) => {
   const consumer = jobs[name]!
   expect(consumer.needs).toContain('multiplayer-kernel')
@@ -51,8 +51,10 @@ test.each([
       String(step.with?.name).startsWith('multiplayer-kernel-'),
   )
   const verify = consumer.steps.findIndex((step) => step.run?.includes('qualified-kernel.ts'))
-  const browser = consumer.steps.findIndex((step) =>
-    step.run?.includes('bunx playwright test --project='),
+  const browser = consumer.steps.findIndex(
+    (step) =>
+      step.run?.includes('bunx playwright test --project=') ||
+      step.run?.includes('studio-webkit.mjs'),
   )
   expect(download).toBeGreaterThanOrEqual(0)
   expect(verify).toBeGreaterThan(download)

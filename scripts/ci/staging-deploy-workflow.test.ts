@@ -166,7 +166,8 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'community-kids-e2e': 45,
     'studio-e2e-chromium': 40,
     'studio-e2e-firefox': 20,
-    'studio-e2e-webkit': 20,
+    'studio-e2e-webkit-suite': 20,
+    'studio-e2e-webkit': 2,
     'members-image': 25,
     'molda-cenarios-e2e': 25,
   })
