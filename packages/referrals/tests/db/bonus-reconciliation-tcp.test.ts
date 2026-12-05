@@ -20,20 +20,24 @@ import { BonusFinancialSourceClient } from '../../src/infrastructure/gateways/bo
 import { DrizzleAcquisitionRepository } from '../../src/infrastructure/persistence/drizzle/acquisition.repository'
 import { DrizzleBonusReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/bonus-reconciliation.repository'
 import { DrizzleCampaignRepository } from '../../src/infrastructure/persistence/drizzle/campaign.repository'
-import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleProcessedWebhookStore } from '../../src/infrastructure/persistence/drizzle/processed-webhook.store'
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
 import { webhooksRoutes } from '../../src/interfaces/http/webhooks.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { financialFact } from '../support/bonus-financial-facts'
+import {
+  createIsolatedBonusDatabase,
+  type IsolatedBonusDatabase,
+} from '../support/isolated-bonus-database'
 
 const url = process.env.TEST_DATABASE_URL
 const run = url ? test : test.skip
 let paymentDb: Awaited<ReturnType<typeof createFamilyPauseFundingTestConnection>> | undefined
-const referralDb = url ? createDbConnection(url) : null
+let referralDb: IsolatedBonusDatabase | null = null
 beforeAll(async () => {
-  if (!url || !referralDb) return
-  paymentDb = await createFamilyPauseFundingTestConnection(url)
+  if (!url) return
+  referralDb = await createIsolatedBonusDatabase(url)
+  paymentDb = await createFamilyPauseFundingTestConnection(referralDb.url)
   await migrate(referralDb.db, {
     migrationsFolder: `${import.meta.dir}/../../src/infrastructure/persistence/drizzle/migrations`,
     migrationsTable: 'referrals_migrations',

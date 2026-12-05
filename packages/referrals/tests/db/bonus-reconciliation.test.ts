@@ -3,7 +3,6 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { BonusReconciliationService } from '../../src/application/conversions/bonus-reconciliation.service'
 import { SweepConversionsService } from '../../src/application/conversions/sweep-conversions.service'
 import { DrizzleBonusReconciliationRepository } from '../../src/infrastructure/persistence/drizzle/bonus-reconciliation.repository'
-import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
 import { FakeReferralsGateway, silentLogger } from '../fakes/in-memory'
 import {
@@ -15,9 +14,13 @@ import {
   refund,
   uuid,
 } from '../support/bonus-financial-facts'
+import {
+  createIsolatedBonusDatabase,
+  type IsolatedBonusDatabase,
+} from '../support/isolated-bonus-database'
 
 const url = process.env.TEST_DATABASE_URL
-const pg = url ? createDbConnection(url, { max: 8 }) : null
+let pg: IsolatedBonusDatabase | null = null
 const run = url ? test : test.skip
 const actorId = uuid('77')
 let id = ''
@@ -26,7 +29,8 @@ let legacy: DrizzleReferralRepository
 let sourceFact = financialFact()
 let service: BonusReconciliationService
 beforeAll(async () => {
-  if (!pg) return
+  if (!url) return
+  pg = await createIsolatedBonusDatabase(url)
   await migrate(pg.db, {
     migrationsFolder: `${import.meta.dir}/../../src/infrastructure/persistence/drizzle/migrations`,
     migrationsTable: 'referrals_migrations',
@@ -419,3 +423,106 @@ run(
     expect(counts.find((r) => r.status === 'pending')?.count).toBe(3)
   },
 )
+
+run(
+  'late deferred trigger AFTER the window guard cannot commit payout after original JWT expiration',
+  async () => {
+    if (!pg) return
+    await service.sweep(50)
+    const current = await service.refresh(id)
+    if (!current) throw new Error('missing view')
+    const before = (await repo.history(id)).length
+    await pg.sql.unsafe(
+      `create function referrals.review_before_payment() returns trigger language plpgsql as $$ begin if new.data->>'kind'='payment' then perform pg_sleep(0.9); end if; return new; end $$; create trigger zz_review_before_payment before insert on referrals.conversion_bonus_reconciliation_entries for each row execute function referrals.review_before_payment()`,
+    )
+    await pg.sql.unsafe(
+      `create function referrals.review_after_guard() returns trigger language plpgsql as $$ begin if new.data->>'kind'='payment' then perform pg_sleep(0.9); end if; return null; end $$; create constraint trigger zz_review_after_guard after insert on referrals.conversion_bonus_reconciliation_entries deferrable initially deferred for each row execute function referrals.review_after_guard()`,
+    )
+    try {
+      const action = {
+        kind: 'payment',
+        actorId,
+        command: {
+          operationId: crypto.randomUUID(),
+          expectedLedgerVersion: current.ledgerVersion,
+          expectedBonusCents: 26000,
+          reference: 'Synthetic after-guard payout witness',
+        },
+      } as const
+      const frame = evidence(sourceFact)
+      const authority = await adminAuthority(id, action, new Date(Date.now() + 1500).toISOString())
+      const pending = repo.apply(paymentId, frame, { conversionId: id, action, authority }).then(
+        () => false,
+        () => true,
+      )
+      let reachedDeferred = false
+      for (let attempt = 0; attempt < 2000; attempt++) {
+        const rows =
+          await pg.sql`select 1 from pg_stat_activity where datname=current_database() and wait_event='PgSleep' and (lower(query) = 'commit' or lower(query) like 'set constraints all immediate%')`
+        if (rows.length) {
+          reachedDeferred = true
+          break
+        }
+      }
+      expect(reachedDeferred).toBe(true)
+      expect(await pending).toBe(true)
+      const rows =
+        await pg.sql`select status,paid_bonus_cents from referrals.conversions where id=${id}`
+      expect(rows[0]?.status).toBe('eligible')
+      expect(rows[0]?.paid_bonus_cents).toBeNull()
+      expect((await repo.history(id)).length).toBe(before)
+    } finally {
+      await pg.sql.unsafe(
+        'drop trigger zz_review_after_guard on referrals.conversion_bonus_reconciliation_entries; drop trigger zz_review_before_payment on referrals.conversion_bonus_reconciliation_entries; drop function referrals.review_after_guard(); drop function referrals.review_before_payment()',
+      )
+    }
+  },
+)
+
+for (const mode of ['partial', 'mature'] as const) {
+  run(
+    `after-guard deferred work rolls back ${mode} ledger/eligibility when original Payments frame closes`,
+    async () => {
+      if (!pg) return
+      if (mode === 'partial') await service.sweep(50)
+      else await service.refresh(id)
+      const expectedStatus = mode === 'partial' ? 'eligible' : 'pending'
+      const before = (await repo.history(id)).length
+      sourceFact = { ...sourceFact, version: 2, partialRefunds: [refund(sourceFact)] }
+      await pg.sql.unsafe(
+        `create function referrals.review_before_source() returns trigger language plpgsql as $$ begin if new.data->>'kind'='source' then perform pg_sleep(1.2); end if; return new; end $$; create trigger zz_review_before_source before insert on referrals.conversion_bonus_reconciliation_entries for each row execute function referrals.review_before_source()`,
+      )
+      await pg.sql.unsafe(
+        `create function referrals.review_after_source_guard() returns trigger language plpgsql as $$ begin if new.data->>'kind'='source' then perform pg_sleep(1.2); end if; return null; end $$; create constraint trigger zz_review_after_source_guard after insert on referrals.conversion_bonus_reconciliation_entries deferrable initially deferred for each row execute function referrals.review_after_source_guard()`,
+      )
+      try {
+        const frame = evidence(sourceFact)
+        const pending = repo.apply(paymentId, frame, { mature: mode === 'mature' }).then(
+          () => false,
+          () => true,
+        )
+        let reachedDeferred = false
+        for (let attempt = 0; attempt < 2000; attempt++) {
+          const rows =
+            await pg.sql`select 1 from pg_stat_activity where datname=current_database() and wait_event='PgSleep' and (lower(query) = 'commit' or lower(query) like 'set constraints all immediate%')`
+          if (rows.length) {
+            reachedDeferred = true
+            break
+          }
+        }
+        expect(reachedDeferred).toBe(true)
+        expect(await pending).toBe(true)
+        const rows =
+          await pg.sql`select status,paid_bonus_cents,bonus_cents from referrals.conversions where id=${id}`
+        expect(rows[0]?.status).toBe(expectedStatus)
+        expect(rows[0]?.paid_bonus_cents).toBeNull()
+        expect(rows[0]?.bonus_cents).toBe(26000)
+        expect((await repo.history(id)).length).toBe(before)
+      } finally {
+        await pg.sql.unsafe(
+          'drop trigger zz_review_after_source_guard on referrals.conversion_bonus_reconciliation_entries; drop trigger zz_review_before_source on referrals.conversion_bonus_reconciliation_entries; drop function referrals.review_after_source_guard(); drop function referrals.review_before_source()',
+        )
+      }
+    },
+  )
+}

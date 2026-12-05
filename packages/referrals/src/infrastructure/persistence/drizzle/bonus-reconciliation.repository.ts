@@ -363,6 +363,11 @@ export class DrizzleBonusReconciliationRepository implements BonusReconciliation
             .returning({ id: conversions.id })
           promoted = promotedRows.length > 0
         }
+        // Deferred work can run after a window trigger during COMMIT. Flush it while
+        // the caller can still reject and roll back the entire transaction.
+        await beforeSql()
+        await tx.execute(sql`set constraints all immediate`)
+        await beforeSql()
         evidence.assertCurrent()
         return { id: row.id, view, promoted }
       })
