@@ -103,4 +103,116 @@ for (const dimension of ['2d', '3d'] as const)
       for (let i = 0; i < 6; i++) body = [se(bool(true), body)]
       expect(evaluatesCollectionMemory(rule, project(body))).toBe(false)
     })
+    test('comparação da memória consigo mesma poda o ramo morto nos dois caminhos', () => {
+      const impossible = {
+        type: 'binop',
+        op: '!==',
+        left: variable('pegou'),
+        right: variable('pegou'),
+      }
+      expect(evaluatesCollectionMemory(rule, project([se(impossible, [reaction])]))).toBe(false)
+      expect(
+        evaluatesCollectionMemory(rule, project([reaction], [se(impossible, [reaction])])),
+      ).toBe(true)
+      expect(
+        evaluatesCollectionMemory(
+          rule,
+          project([reaction], [se(variable('pegou'), [], [reaction])]),
+        ),
+      ).toBe(false)
+    })
+    test('comparações desconhecidas que leem a memória não provam independência nem ausência', () => {
+      const equal = { type: 'binop', op: '===', left: variable('pegou'), right: variable('outra') }
+      const different = { ...equal, op: '!==' }
+      const p = project(
+        [se(equal, [se(different, [reaction])])],
+        [],
+        [{ ...variable('outra'), value: bool(false) }],
+      )
+      p.ir.behavior.events[0]!.body.push(assign('outra', true))
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+      p.ir.behavior.events[1]!.body = [se(variable('pegou'), [reaction], [se(equal, [reaction])])]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+    })
+    test('guardas independentes mantêm a mesma atribuição e atualizações dentro de cada caminho', () => {
+      const p = project([guard([se(variable('terminou'), [reaction])])])
+      p.ir.behavior.events[0]!.body.push(assign('terminou', false))
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+      p.ir.behavior.events[1]!.body = [
+        se(variable('pegou'), [
+          guard([
+            assign('terminou', true),
+            se({ type: 'logicalNot', value: variable('terminou') }, [reaction]),
+          ]),
+        ]),
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+      p.ir.behavior.events[1]!.body = [
+        se(variable('pegou'), [
+          guard([assign('terminou', true), se(variable('terminou'), [reaction])]),
+        ]),
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(true)
+    })
+    test('a busca da decisão também poda guardas externas contraditórias', () => {
+      const p = project([reaction])
+      p.ir.behavior.events[0]!.body.push(assign('terminou', false))
+      p.ir.behavior.events[1]!.body = [
+        guard([se(variable('terminou'), [se(variable('pegou'), [reaction])])]),
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+    })
+    test('atribuição desativada não torna uma constante falsa em guarda possível', () => {
+      const p = project(
+        [se(variable('bloqueada'), [reaction])],
+        [],
+        [{ ...variable('bloqueada'), value: bool(false) }],
+      )
+      p.ir.behavior.events[0]!.body.push({ ...assign('bloqueada', true), disabled: true })
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+    })
+    test('comparações booleanas equivalentes e contrárias preservam o mesmo caminho', () => {
+      const equalFalse = {
+        type: 'binop',
+        op: '===',
+        left: variable('terminou'),
+        right: bool(false),
+      }
+      const differentFalse = { ...equalFalse, op: '!==' }
+      const p = project([se(equalFalse, [se(differentFalse, [reaction])])])
+      p.ir.behavior.events[0]!.body.push(assign('terminou', false))
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+      p.ir.behavior.events[1]!.body = [
+        se(variable('pegou'), [se(equalFalse, [se({ ...equalFalse, op: '==' }, [reaction])])]),
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(true)
+    })
+    test('guardas contraditórias no encontro do item não registram uma coleta impossível', () => {
+      const p = project([reaction])
+      p.ir.behavior.events[0]!.body = [guard([se(variable('terminou'), [assign('pegou', true)])])]
+      p.ir.behavior.events[1]!.body = [assign('terminou', true), se(variable('pegou'), [reaction])]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+    })
+    test('elseif participa dos caminhos com e sem item, sem ocultar nem inventar a reação', () => {
+      const p = project([])
+      p.ir.behavior.events[1]!.body = [
+        {
+          ...se({ type: 'logicalNot', value: variable('pegou') }, []),
+          // biome-ignore lint/suspicious/noThenProperty: the SZIR elseif clause stores its body in then.
+          elseif: [{ cond: bool(true), then: [reaction] }],
+        },
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(true)
+    })
+    test('elseif com reação sem item impede falso aceite da decisão', () => {
+      const p = project([reaction])
+      p.ir.behavior.events[1]!.body = [
+        {
+          ...se(variable('pegou'), [reaction]),
+          // biome-ignore lint/suspicious/noThenProperty: the SZIR elseif clause stores its body in then.
+          elseif: [{ cond: { type: 'logicalNot', value: variable('pegou') }, then: [reaction] }],
+        },
+      ]
+      expect(evaluatesCollectionMemory(rule, p)).toBe(false)
+    })
   })
