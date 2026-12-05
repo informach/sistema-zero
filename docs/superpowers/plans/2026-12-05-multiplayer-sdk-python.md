@@ -1,0 +1,44 @@
+# MP-22/30: SDK Python fornecido pelo executor
+
+Continuação do plano completo já autorizado. A prévia nativa Game2D foi qualificada e incorporada em `343f97f7b`. A MP-30 continua aberta até a composição real abaixo, a aprovação do runtime e o aceite integrado. Este plano não propõe uma implementação provisória nem libera motores sem porta real.
+
+Base: branch `feat/multiplayer-python-sdk-20261205`, a partir de `343f97f7b`. Consultar as revisões do remoto de Família e preservar sessão/documento atuais na integração. Não promover staging inteira, não alterar banco compartilhado ou publicar runtime durante o desenvolvimento local.
+
+## Contrato e fronteiras
+
+1. O nome é `sz`, fornecido no dicionário do módulo principal, como prevê o compilador e os 45 blocos da MP-30. Não criar um módulo importável `sz`, não acrescentar `sz` a builtins e não abrir conexão por import. O registro normal de `__main__` permanece; acesso dinâmico ao próprio namespace não concede autoridade nem instala regras.
+2. Consultas e construtores usam o SDK comum de `multiplayer-client`, com os mesmos dados confirmados e regras aprovadas. Não escrever uma segunda lógica de equipes, turnos, efeitos, visibilidade, vencedor ou regras em Python. O namespace Python adapta chamadas, tipos, decoradores e iteração.
+3. O backend entregue ao Python é uma fachada estreita: consulta, regra, pedido, inscrição e coleta de eventos. Sem contexto, hashes, portas, estados de outros destinatários, métodos accept/update/dispose/start ou instância do kernel. O executor conserva abertura, assinatura, cancelamento e apresentação.
+4. Dados atravessam a FFI como strings JSON limitadas e primitivas. Callbacks permanecem no Python. Não entregar funções Python a listeners JavaScript nem acumular PyProxies. Entrada aceita somente recipientes/valores JSON próprios, sem executar iteradores, getters ou serializadores do autor. Inteiros seguem o alcance seguro do contrato, números são finitos e Unicode não é substituído silenciosamente. Revalidar pelo contrato comum no backend.
+5. Ações aguardam somente o encaminhamento confirmado da ponte, não vitória ou mudança autorizada. `request_action` e `submit_turn` retornam `None`; o estado muda apenas quando chega a confirmação. A espera usa o `run_sync` já usado pelo interpretador, sob `callPromising`, sem bloquear a página.
+6. Os cinco decoradores devolvem a função original e registram callbacks sem argumentos, como os blocos existentes. A fila é consumida nos pontos de checagem dos motores e depois do código principal, na thread do interpretador. Uma guarda impede reentrância quando um callback desenha ou aguarda uma ação. Não invocar Python diretamente de eventos JavaScript enquanto outra execução estiver ativa.
+7. Cada callback de início executa uma vez por execução quando alcançar um ponto seguro; registrar o decorador depois de um primeiro desenho não deve perdê-lo. Conservar um aviso de início para registros tardios, sem reproduzir eventos antigos de entrada, saída, valor ou objetivo. Callback registrado durante uma entrega só participa da próxima coleta. Função assíncrona não é um callback comum de bloco e recebe erro legível, sem coroutine esquecida.
+8. Limites de handlers e filas vêm dos contratos comuns. Excesso encerra só a execução afetada, com erro legível; não perder efeitos silenciosamente nem mudar o kernel. Stop, bye, erro, troca de sala, troca de projeto e descarte removem callbacks e recusam retornos antigos. Revogar durante uma espera impede usar o retorno depois dela.
+9. Associar personagem, controles e câmera exige um resolvedor real de referências do motor. Nunca obter identidade de campos arbitrários do autor nem adivinhar um objeto por nome. Um token é local à execução e geração; o anfitrião também o confere. Nenhuma credencial vai ao documento, backup, captura ou exportação.
+10. Turtle, Pygame Zero, pygame-ce, Raylib 2D e Raylib 3D devem usar suas portas reais. Reutilizar as pontes MP-39 a MP-43 já incorporadas onde existirem; a instalação falha fechada quando faltar uma porta. Não fingir uma apresentação pronta com noop ou réplica não associada ao objeto da criança.
+11. Preparar o módulo antes do programa e fornecer checkpoints quando o complemento estiver efetivamente solicitado pelo snapshot validado. A aprovação do runtime deve aceitar os ids dos blocos e declarar o complemento. Não mudar formatos persistidos para transportar sessão transitória nem aprovar uma combinação só por possuir metadados locais.
+12. Erros conservam arquivo e linha do autor e usam mensagens em português. Não mostrar nonce, ticket, hash ou detalhe de infraestrutura no fluxo infantil. A interface existente do simulador usa a identidade Kids; o namespace não cria uma segunda interface de partida.
+
+## Execução e revisão
+
+- [x] A. Implementar o namespace Python completo, tipos/serialização limitada, os cinco decoradores, coleta sem reentrância e revogação. Testar com CPython 3.14.2 real. Dublê de backend existe somente nos testes de unidade e não conta como runtime integrado.
+- [ ] B. Compor o backend JavaScript com `prepareAuthoringSession`, construtores e consultas comuns, ponte real e identidade da execução. Provar os nomes do catálogo, 31 conceitos, dados privados, encaminhamento, geração e falhas. Não duplicar domínio.
+- [ ] C. Ligar interpretador, Worker protegido e frame por mensagens tipadas/limitadas e ciclo de vida existente. O namespace só é fornecido com a capacidade concreta admitida. Conferir checkpoint em todos os motores, rastreamento de erro e execução individual preservada.
+- [ ] D. Ligar referências nativas e controles/câmera aos cinco motores Python. Provar falsificação, geração antiga, troca de dono, pause/stop/bye, modelo/imagem atrasados e os mesmos estados do kernel. Registrar as lacunas externas das MP-39 a MP-43 até resolvê-las.
+- [ ] E. Gerar fontes oficiais e inventários; aprovar ids e complemento no contrato de distribuição, preservando falha fechada sem suporte. Preparar publicação coordenada de leitores/runtime, sem executar deploy nesta branch local.
+- [ ] F. Qualificar Código/Ponte/Blocos com kernel e Pyodide reais, três navegadores, teclado/toque, privado, cem ciclos, falhas, troca de projeto e artefato exato. Rodar tipos/suítes afetadas em árvore congelada, revisar diff e integrar. Só então atualizar os aceites globais pertinentes.
+
+## Referências verificadas
+
+- O código atual fixa CPython `3.14.2` e Pyodide `314.0.7`; `interpreter.ts` já chama `execute.callPromising()` e as pontes gráficas usam `run_sync`.
+- [Conversões da versão fixada](https://github.com/pyodide/pyodide/blob/314.0.7/docs/usage/type-conversions.md): proxies persistentes exigem ciclo de vida explícito. O desenho evita registrar callbacks Python em JavaScript.
+- [Integração de promessas](https://blog.pyodide.org/posts/jspi/): a espera síncrona exige uma entrada que permita troca de pilha. A composição deve usar a entrada já existente do interpretador e ser provada no runtime fixado.
+- Context7 ofereceu documentação de `314.0.8`; ela orienta a leitura, mas não autoriza atualizar a plataforma nem supor comportamento novo em `314.0.7`. Compatibilidade de navegadores será verificada com a distribuição real, não inferida de uma versão posterior.
+
+Não executar navegador, tipos globais ou baterias pesadas localmente com menos de 4 GiB livres. Um processo por arquivo pequeno; qualificação pesada no CI. Os dez testes SQL Auth/P1-02 descobertos pelo CI anterior têm correção própria de fixtures e não autorizam enfraquecer concessão ou trocar compras por presentes manuais.
+
+## Recibo da etapa A
+
+Qualificação isolada [47478151848](https://github.com/informach/sistema-zero/actions/runs/47478151848), fonte `c0091d45e4f1231107f9b687e8bbb5cebe78195f`: tipos completos de Core, simulador, cliente e Estúdio, Biome global e 21 arquivos isolados, 207 testes, 6.727 asserções, nenhuma falha ou pulo. Os seis blobs de código desta etapa foram comparados com essa árvore antes do commit. O subprocesso CPython 3.14.2 executa 19 provas; o teste do inventário confere os 31 conceitos do Core. A descoberta da ferramenta foi compartilhada com os dois consumidores anteriores e valida também o executável devolvido pelo uv.
+
+A etapa A está concluída no seu escopo de namespace e testes de unidade. Isso não é aceite da MP-30, liberação no interpretador ou execução no Pyodide. O backend da etapa B está em conferência na árvore seguinte. Sem push de funcionalidade, merge, deploy ou banco compartilhado neste recibo.
