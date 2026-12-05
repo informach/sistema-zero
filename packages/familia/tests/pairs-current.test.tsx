@@ -21,6 +21,7 @@ const pair = {
   participants: kids.map((kid) => ({ profileId: kid.id, attemptId: null, status: 'invited' })),
   createdAt: '2026-12-04T00:00:00Z',
 }
+const pairPage = (sessions: (typeof pair)[]) => ({ sessions, nextCursor: null, hasMore: false })
 const originalFetch = globalThis.fetch
 afterEach(() => {
   cleanup()
@@ -51,13 +52,13 @@ test('87: falha na leitura não afirma nenhuma dupla', async () => {
   )
   render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   await screen.findByRole('alert')
-  expect(screen.queryByText('Nenhuma dupla criada ainda.')).toBeNull()
+  expect(screen.queryByText('Nenhuma dupla desta criança por aqui.')).toBeNull()
 })
 
 test('87: leitura A→B→A descarta resposta da primeira vida', async () => {
   const old = deferred()
   let reads = 0
-  transport(async () => (++reads <= 2 ? old.promise : Response.json([])))
+  transport(async () => (++reads <= 1 ? old.promise : Response.json(pairPage([]))))
   const view = render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   view.rerender(
     <PairsClient
@@ -66,8 +67,8 @@ test('87: leitura A→B→A descarta resposta da primeira vida', async () => {
     />,
   )
   view.rerender(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
-  await waitFor(() => expect(reads).toBe(6))
-  await act(async () => old.resolve(Response.json([pair])))
+  await waitFor(() => expect(reads).toBe(3))
+  await act(async () => old.resolve(Response.json(pairPage([pair]))))
   expect(screen.queryByText('Dupla antiga') === null).toBe(true)
 })
 
@@ -77,7 +78,7 @@ test('87: retirada tardia A→B→A não refaz lista nem publica erro antigo', a
   transport(async (_url, init) => {
     if (init?.method === 'POST') return late.promise
     reads++
-    return Response.json([pair])
+    return Response.json(pairPage([pair]))
   })
   const view = render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   await screen.findByText('Dupla antiga')
@@ -89,12 +90,12 @@ test('87: retirada tardia A→B→A não refaz lista nem publica erro antigo', a
     />,
   )
   view.rerender(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
-  await waitFor(() => expect(reads).toBe(6))
+  await waitFor(() => expect(reads).toBe(3))
   await act(async () =>
     late.resolve(Response.json({ error: { message: 'Erro da vida anterior' } }, { status: 409 })),
   )
   expect(screen.queryByText('Erro da vida anterior') === null).toBe(true)
-  expect(reads).toBe(6)
+  expect(reads).toBe(3)
   expect(screen.getByRole('button', { name: 'Ver atividades das duas' })).toHaveProperty(
     'disabled',
     false,
@@ -107,14 +108,14 @@ test('87: ACK depois de desmontar não dispara nova leitura', async () => {
   transport(async (_url, init) => {
     if (init?.method === 'POST') return late.promise
     reads++
-    return Response.json([pair])
+    return Response.json(pairPage([pair]))
   })
   const view = render(<PairsClient viewerId="87000000-0000-4000-8000-000000000001" kids={kids} />)
   await screen.findByText('Dupla antiga')
   fireEvent.click(firstWithdrawButton())
   view.unmount()
   await act(async () => late.resolve(Response.json(pair)))
-  expect(reads).toBe(2)
+  expect(reads).toBe(1)
 })
 
 function PairScreen({ viewer, committed }: { viewer: string; committed?: () => void }) {
@@ -168,10 +169,10 @@ for (const action of ['create', 'withdraw'] as const) {
           )
         }
         reads++
-        return Response.json(action === 'withdraw' ? [pair] : [])
+        return Response.json(pairPage(action === 'withdraw' ? [pair] : []))
       })
       const view = render(<PairScreen viewer="A" />)
-      await waitFor(() => expect(reads).toBe(2))
+      await waitFor(() => expect(reads).toBe(1))
       if (action === 'create') {
         fireEvent.click(screen.getByRole('button', { name: 'Ver atividades das duas' }))
         fireEvent.click(await screen.findByRole('button', { name: 'Biblioteca' }))
@@ -183,7 +184,7 @@ for (const action of ['create', 'withdraw'] as const) {
         <PairScreen
           viewer="B"
           committed={() => {
-            beforeNextRead = reads === 2
+            beforeNextRead = reads === 1
             late.resolve(
               outcome === 'accepted'
                 ? Response.json(pair)
@@ -198,7 +199,7 @@ for (const action of ['create', 'withdraw'] as const) {
       })
       expect(beforeNextRead).toBe(true)
       expect(mutationSignal?.aborted).toBe(true)
-      expect(reads).toBe(6)
+      expect(reads).toBe(3)
       expect(screen.queryByText('Resposta privada antiga') === null).toBe(true)
       expect(screen.queryByText(/Dupla criada\./) === null).toBe(true)
       expect(screen.getByRole('button', { name: 'Ver atividades das duas' })).toHaveProperty(
@@ -227,7 +228,7 @@ test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da 
       return late.promise
     }
     reads++
-    return Response.json([pair])
+    return Response.json(pairPage([pair]))
   })
   const view = render(<VisiblePairs visible />)
   await screen.findByText('Dupla antiga')
@@ -245,5 +246,163 @@ test('87: desmontagem cancela o pedido no commit, antes dos efeitos passivos da 
     await late.promise
   })
   expect(observation.abortedAtCommit).toBe(true)
-  expect(reads).toBe(2)
+  expect(reads).toBe(1)
 })
+
+test('89: histórico percorre51duplas em20+20+11 sem buscar tudo automaticamente', async () => {
+  const all = Array.from({ length: 51 }, (_, index) => ({
+    ...pair,
+    id: `89000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+    activityTitle: `Dupla ${index + 1}`,
+  }))
+  let reads = 0
+  transport(async (url) => {
+    reads++
+    const after = new URL(url, 'http://fixture').searchParams.get('after')
+    const start = after ? all.findIndex((item) => item.id === JSON.parse(after).id) + 1 : 0
+    const sessions = all.slice(start, start + 20),
+      last = sessions.at(-1),
+      hasMore = start + 20 < all.length
+    return Response.json({
+      sessions,
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? {
+              kind: 'guardian_sessions',
+              profileId: kids[0].id,
+              createdAt: '2026-12-05T00:00:00.000001Z',
+              id: last.id,
+            }
+          : null,
+    })
+  })
+  render(<PairsClient viewerId="A" kids={kids} />)
+  await screen.findByText('Dupla 20')
+  expect(reads).toBe(1)
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais duplas desta criança' }))
+  await screen.findByText('Dupla 40')
+  expect(reads).toBe(2)
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais duplas desta criança' }))
+  await screen.findByText('Dupla 51')
+  expect(reads).toBe(3)
+  expect(screen.queryByRole('button', { name: 'Ver mais duplas desta criança' }) === null).toBe(
+    true,
+  )
+})
+
+test('89: vazio parcial não afirma ausência e a criança pode ser escolhida explicitamente', async () => {
+  let reads = 0
+  const urls: string[] = []
+  transport(async (url) => {
+    urls.push(url)
+    reads++
+    return Response.json(
+      reads === 1
+        ? {
+            sessions: [],
+            hasMore: true,
+            nextCursor: {
+              kind: 'guardian_sessions',
+              profileId: kids[0].id,
+              createdAt: '2026-12-05T00:00:00.000001Z',
+              id: pair.id,
+            },
+          }
+        : pairPage([pair]),
+    )
+  })
+  render(<PairsClient viewerId="A" kids={kids} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Ver mais duplas desta criança' }))
+  expect(screen.queryByText(/Nenhuma dupla/) === null).toBe(true)
+  await screen.findByText('Dupla antiga')
+  fireEvent.change(screen.getByLabelText('Ver duplas de'), { target: { value: kids[1].id } })
+  await waitFor(() => expect(urls.length).toBe(3))
+  expect(urls[2]?.includes(`/children/${kids[1].id}/duplas?`)).toBe(true)
+})
+
+test('89: leitura antiga não atravessa o filtro A→B→A do histórico', async () => {
+  const late = deferred()
+  let reads = 0
+  transport(async () => (++reads === 1 ? late.promise : Response.json(pairPage([]))))
+  render(<PairsClient viewerId="A" kids={kids} />)
+  await waitFor(() => expect(reads).toBe(1))
+  fireEvent.change(screen.getByLabelText('Ver duplas de'), { target: { value: kids[1].id } })
+  await waitFor(() => expect(reads).toBe(2))
+  fireEvent.change(screen.getByLabelText('Ver duplas de'), { target: { value: kids[0].id } })
+  await waitFor(() => expect(reads).toBe(3))
+  await act(async () => late.resolve(Response.json(pairPage([pair]))))
+  expect(screen.queryByText('Dupla antiga') === null).toBe(true)
+})
+
+for (const action of ['create', 'withdraw'] as const)
+  for (const outcome of ['accepted', 'refused'] as const)
+    test(`89: ${action} ${outcome} não revalida histórico antigo após filtro A→B→A`, async () => {
+      const late = deferred(),
+        observation: { signal: AbortSignal | null | undefined } = { signal: undefined }
+      let reads = 0
+      transport(async (url, init) => {
+        if (init?.method === 'POST') {
+          observation.signal = init.signal
+          return late.promise
+        }
+        if (url.includes('/opcoes'))
+          return Response.json(
+            url.includes('libraryId=')
+              ? {
+                  kind: 'activities',
+                  libraryId: pair.libraryId,
+                  page: {
+                    items: [
+                      {
+                        activityId: pair.activityId,
+                        revisionId: pair.revisionId,
+                        number: 1,
+                        title: 'Atividade',
+                        publishedAt: pair.createdAt,
+                        variants: [{ id: pair.variantId, title: 'Casa' }],
+                      },
+                    ],
+                    hasMore: false,
+                    nextCursor: null,
+                  },
+                }
+              : {
+                  kind: 'libraries',
+                  page: {
+                    items: [{ libraryId: pair.libraryId, title: 'Biblioteca', description: '' }],
+                    hasMore: false,
+                    nextCursor: null,
+                  },
+                },
+          )
+        reads++
+        return Response.json(pairPage([pair]))
+      })
+      render(<PairsClient viewerId="A" kids={kids} />)
+      await screen.findByText('Dupla antiga')
+      if (action === 'create') {
+        fireEvent.click(screen.getByRole('button', { name: 'Ver atividades das duas' }))
+        fireEvent.click(await screen.findByRole('button', { name: 'Biblioteca' }))
+        fireEvent.click(await screen.findByRole('radio', { name: 'Atividade (Casa)' }))
+        fireEvent.click(screen.getByRole('button', { name: 'Criar a dupla' }))
+      } else fireEvent.click(firstWithdrawButton())
+      fireEvent.change(screen.getByLabelText('Ver duplas de'), { target: { value: kids[1].id } })
+      fireEvent.change(screen.getByLabelText('Ver duplas de'), { target: { value: kids[0].id } })
+      await waitFor(() => expect(reads).toBe(3))
+      await act(async () =>
+        late.resolve(
+          outcome === 'accepted'
+            ? Response.json(pair)
+            : Response.json({ error: { message: 'Resposta do filtro antigo' } }, { status: 409 }),
+        ),
+      )
+      expect(reads).toBe(3)
+      expect(observation.signal?.aborted).toBe(true)
+      expect(screen.queryByText('Resposta do filtro antigo') === null).toBe(true)
+      expect(screen.queryByText(/Dupla criada\./) === null).toBe(true)
+      expect(screen.getByRole('button', { name: 'Ver atividades das duas' })).toHaveProperty(
+        'disabled',
+        false,
+      )
+    })

@@ -2,8 +2,14 @@ import type {
   ActivityAttemptState,
   ActivityCompletionPolicy,
   CompletionMode,
+  SharedLearningSessionCursor,
+  SharedLearningSessionPageQuery,
 } from '@sistemazero/core/activity-attempts'
-import { ActivityAttemptStateSchema } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityAttemptStateSchema,
+  SharedLearningSessionCursorSchema,
+} from '@sistemazero/core/activity-attempts'
+import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
@@ -931,25 +937,13 @@ export class DrizzleActivityAttemptRepository {
   }
 
   /** Duplas abertas em que o perfil aparece (convidado ou ativo). */
-  async sharedSessionsOf(profileId: string): Promise<readonly SharedSessionRecord[]> {
-    const rows = await this.db
-      .select({ sessionId: sharedLearningParticipants.sessionId })
-      .from(sharedLearningParticipants)
-      .innerJoin(
-        sharedLearningSessions,
-        eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
-      )
-      .where(
-        and(
-          eq(sharedLearningParticipants.profileId, profileId),
-          inArray(sharedLearningParticipants.status, ['invited', 'active']),
-          eq(sharedLearningSessions.state, 'open'),
-        ),
-      )
-      .orderBy(desc(sharedLearningSessions.createdAt))
-      .limit(LIST_LIMIT)
-    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
-    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+  async sharedSessionsOf(
+    profileId: string,
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    return this.sharedPage(profileId, 'learner_sessions', query, tx, beforeSql)
   }
 
   async activateParticipant(
@@ -1028,24 +1022,71 @@ export class DrizzleActivityAttemptRepository {
   /** Todas as duplas (abertas ou não) de um perfil que o responsável acompanha. */
   async sharedSessionsForProfile(
     profileId: string,
-    tx: Tx | Database = this.db,
-    beforeSql?: () => Promise<void>,
-  ): Promise<readonly SharedSessionRecord[]> {
-    await beforeSql?.()
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    return this.sharedPage(profileId, 'guardian_sessions', query, tx, beforeSql)
+  }
+
+  private async sharedPage(
+    profileId: string,
+    kind: SharedLearningSessionCursor['kind'],
+    query: SharedLearningSessionPageQuery,
+    tx: Tx,
+    beforeSql: () => Promise<void>,
+  ) {
+    let cursor: SharedLearningSessionCursor | null = null
+    if (query.after !== undefined) {
+      try {
+        cursor = SharedLearningSessionCursorSchema.parse(JSON.parse(query.after))
+      } catch {
+        throw new ValidationError('Página inválida. Abra a lista novamente.')
+      }
+      if (cursor.profileId !== profileId || cursor.kind !== kind)
+        throw new ValidationError('Página de outro perfil ou lista.')
+    }
+    await beforeSql()
     const rows = await tx
-      .select({ sessionId: sharedLearningParticipants.sessionId })
+      .select({
+        sessionId: sharedLearningParticipants.sessionId,
+        cursorCreatedAt: sql<string>`to_char(${sharedLearningSessions.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
       .from(sharedLearningParticipants)
       .innerJoin(
         sharedLearningSessions,
         eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
       )
-      .where(eq(sharedLearningParticipants.profileId, profileId))
-      .orderBy(desc(sharedLearningSessions.createdAt))
-      .limit(LIST_LIMIT)
+      .where(
+        and(
+          eq(sharedLearningParticipants.profileId, profileId),
+          kind === 'learner_sessions'
+            ? and(
+                inArray(sharedLearningParticipants.status, ['invited', 'active']),
+                eq(sharedLearningSessions.state, 'open'),
+              )
+            : undefined,
+          cursor
+            ? sql`(${sharedLearningSessions.createdAt}<${cursor.createdAt}::timestamptz or (${sharedLearningSessions.createdAt}=${cursor.createdAt}::timestamptz and ${sharedLearningSessions.id}>${cursor.id}::uuid))`
+            : undefined,
+        ),
+      )
+      .orderBy(desc(sharedLearningSessions.createdAt), asc(sharedLearningSessions.id))
+      .limit(query.limit + 1)
+    const visible = rows.slice(0, query.limit),
+      last = visible.at(-1),
+      hasMore = rows.length > query.limit
     const sessions = await Promise.all(
-      rows.map((row) => this.findSharedSession(row.sessionId, tx, beforeSql)),
+      visible.map((row) => this.findSharedSession(row.sessionId, tx, beforeSql)),
     )
-    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+    return {
+      sessions: sessions.filter((session): session is SharedSessionRecord => session !== null),
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? { kind, profileId, createdAt: last.cursorCreatedAt, id: last.sessionId }
+          : null,
+    }
   }
 
   /** A primeira criança fixa a família; a segunda precisa ser da mesma. */

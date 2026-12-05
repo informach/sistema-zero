@@ -5,6 +5,8 @@ import {
   type ActivityCatalogueLibraryPage,
   type ActivityCataloguePage,
   GuardianCataloguePageSchema,
+  type SharedLearningSessionCursor,
+  SharedLearningSessionListSchema,
   type SharedLearningSessionView,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -14,12 +16,13 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 
 export type PairChild = { id: string; name: string }
 const libraryKey = (item: ActivityCatalogueLibraryPage['items'][number]) => item.libraryId
 const activityKey = (item: ActivityCataloguePage['items'][number]) => item.activityId
+const pairKey = (item: SharedLearningSessionView) => item.id
 const STATUS: Record<string, string> = {
   invited: 'Ainda não entrou',
   active: 'Já está fazendo',
@@ -85,19 +88,25 @@ function CurrentPairsClient({
   const [searched, setSearched] = useState<string | null>(null)
   const [library, setLibrary] = useState<{ libraryId: string; title: string } | null>(null)
   const [choice, setChoice] = useState<{ revisionId: string; variantId: string } | null>(null)
-  const [pairs, setPairs] = useState<SharedLearningSessionView[]>([])
-  const [pairsState, setPairsState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [historyProfile, setHistoryProfile] = useState(kids[0]?.id ?? '')
+  const [historyVersion, setHistoryVersion] = useState(0)
+  const history = useRef({ profileId: historyProfile })
+  if (history.current.profileId !== historyProfile) history.current = { profileId: historyProfile }
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
   const mounted = useRef(true)
   const controllers = useRef(new Set<AbortController>())
-  const listRevision = useRef(0)
   const begin = useCallback(() => {
+    const selection = history.current
     const controller = new AbortController()
     controllers.current.add(controller)
     return {
       signal: controller.signal,
-      current: () => mounted.current && isCurrent() && !controller.signal.aborted,
+      current: () =>
+        mounted.current &&
+        isCurrent() &&
+        history.current === selection &&
+        !controller.signal.aborted,
       finish: () => controllers.current.delete(controller),
     }
   }, [isCurrent])
@@ -109,41 +118,13 @@ function CurrentPairsClient({
       controllers.current.clear()
     }
   }, [])
-  const name = (id: string) => kids.find((kid) => kid.id === id)?.name ?? 'Criança'
-
-  const loadPairs = useCallback(async () => {
-    const operation = begin()
-    const revision = ++listRevision.current
-    if (!operation.current()) {
-      operation.finish()
-      return
-    }
-    setPairsState('loading')
-    try {
-      const lists = await Promise.all(
-        kids.map((kid) =>
-          call(
-            `/api/familia/children/${kid.id}/duplas`,
-            viewerId,
-            z.array(SharedLearningSessionViewSchema),
-            { signal: operation.signal },
-          ),
-        ),
-      )
-      if (!operation.current() || revision !== listRevision.current) return
-      const unique = new Map(lists.flat().map((pair) => [pair.id, pair]))
-      setPairs([...unique.values()])
-      setPairsState('ready')
-    } catch {
-      if (operation.current() && revision === listRevision.current) setPairsState('error')
-    } finally {
-      operation.finish()
-    }
-  }, [begin, kids, viewerId])
-  useEffect(() => {
-    void loadPairs()
-  }, [loadPairs])
-
+  useLayoutEffect(() => {
+    if (history.current.profileId !== historyProfile) return
+    for (const controller of controllers.current) controller.abort()
+    controllers.current.clear()
+    setBusy(false)
+    setMessage(null)
+  }, [historyProfile])
   const loadLibraries = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       if (!searched) return { items: [], hasMore: false, nextCursor: null }
@@ -235,7 +216,8 @@ function CurrentPairsClient({
       setSearched(null)
       setLibrary(null)
       setChoice(null)
-      await loadPairs()
+      if (historyProfile === first) setHistoryVersion((version) => version + 1)
+      else setHistoryProfile(first)
     } catch (error) {
       if (!operation.current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
@@ -265,7 +247,7 @@ function CurrentPairsClient({
         },
       )
       if (!operation.current()) return
-      await loadPairs()
+      setHistoryVersion((version) => version + 1)
     } catch (error) {
       if (!operation.current()) return
       setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
@@ -413,46 +395,110 @@ function CurrentPairsClient({
       </section>
       <section aria-labelledby="duplas-atuais" className="flex flex-col gap-3">
         <h2 id="duplas-atuais" className="text-lg font-semibold">
-          Duplas da família
+          Duplas desta criança
         </h2>
-        {pairsState === 'error' ? (
-          <div role="alert">
-            <p>Não deu para conferir as duplas da família agora.</p>
-            <Button onClick={() => void loadPairs()}>Tentar novamente</Button>
-          </div>
-        ) : null}
-        {pairsState === 'loading' ? <p role="status">Conferindo as duplas...</p> : null}
-        {pairs.length ? (
-          <ul className="flex flex-col gap-3">
-            {pairs.map((pair) => (
-              <li
-                key={pair.id}
-                className="flex flex-col gap-2 rounded-2xl border border-border p-4"
-              >
-                <span className="font-semibold">{pair.activityTitle}</span>
-                <ul className="flex flex-col gap-1 text-sm">
-                  {pair.participants.map((participant) => (
-                    <li key={participant.profileId} className="flex flex-wrap items-center gap-2">
-                      {name(participant.profileId)}: {STATUS[participant.status]}
-                      {participant.status !== 'withdrawn' ? (
-                        <Button
-                          variant="outline"
-                          disabled={busy}
-                          onClick={() => withdraw(pair, participant.profileId)}
-                        >
-                          Tirar da dupla
-                        </Button>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+        <label className="flex flex-col gap-1 text-sm">
+          Ver duplas de
+          <select
+            value={historyProfile}
+            onChange={(event) => setHistoryProfile(event.target.value)}
+            className="min-h-11 rounded-xl border border-border px-3"
+          >
+            {kids.map((kid) => (
+              <option key={kid.id} value={kid.id}>
+                {kid.name}
+              </option>
             ))}
-          </ul>
-        ) : pairsState === 'ready' ? (
-          <p className="text-sm">Nenhuma dupla criada ainda.</p>
-        ) : null}
+          </select>
+        </label>
+        <PairHistory
+          key={`${viewerId}:${historyProfile}:${historyVersion}`}
+          viewerId={viewerId}
+          profileId={historyProfile}
+          kids={kids}
+          busy={busy}
+          withdraw={withdraw}
+        />
       </section>
     </div>
+  )
+}
+
+function PairHistory({
+  viewerId,
+  profileId,
+  kids,
+  busy,
+  withdraw,
+}: {
+  viewerId: string
+  profileId: string
+  kids: PairChild[]
+  busy: boolean
+  withdraw: (pair: SharedLearningSessionView, profileId: string) => Promise<void>
+}) {
+  const name = (id: string) => kids.find((kid) => kid.id === id)?.name ?? 'Criança'
+  const loadPairs = useCallback(
+    async (cursor: SharedLearningSessionCursor | null, signal: AbortSignal) => {
+      if (!profileId) return { items: [], hasMore: false, nextCursor: null }
+      const page = await call(
+        `/api/familia/children/${profileId}/duplas?${cataloguePageQuery(cursor)}`,
+        viewerId,
+        SharedLearningSessionListSchema,
+        { signal },
+      )
+      return { ...page, items: page.sessions }
+    },
+    [profileId, viewerId],
+  )
+  const pairList = useCataloguePage<
+    SharedLearningSessionView,
+    undefined,
+    SharedLearningSessionCursor
+  >(`${viewerId}:${profileId}`, loadPairs, pairKey)
+  const pairs = pairList.page?.items ?? []
+
+  return (
+    <>
+      {pairList.error ? (
+        <div role="alert">
+          <p>Não deu para conferir as duplas desta criança agora.</p>
+          <Button onClick={() => void pairList.reload()}>Tentar novamente</Button>
+        </div>
+      ) : null}
+      {!pairList.page && !pairList.error ? <p role="status">Conferindo as duplas...</p> : null}
+      {pairs.length ? (
+        <ul className="flex flex-col gap-3">
+          {pairs.map((pair) => (
+            <li key={pair.id} className="flex flex-col gap-2 rounded-2xl border border-border p-4">
+              <span className="font-semibold">{pair.activityTitle}</span>
+              <ul className="flex flex-col gap-1 text-sm">
+                {pair.participants.map((participant) => (
+                  <li key={participant.profileId} className="flex flex-wrap items-center gap-2">
+                    {name(participant.profileId)}: {STATUS[participant.status]}
+                    {participant.status !== 'withdrawn' ? (
+                      <Button
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() => withdraw(pair, participant.profileId)}
+                      >
+                        Tirar da dupla
+                      </Button>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      ) : pairList.page && !pairList.page.hasMore ? (
+        <p className="text-sm">Nenhuma dupla desta criança por aqui.</p>
+      ) : null}
+      {pairList.page?.hasMore ? (
+        <Button disabled={pairList.loading} onClick={() => void pairList.more()}>
+          Ver mais duplas desta criança
+        </Button>
+      ) : null}
+    </>
   )
 }

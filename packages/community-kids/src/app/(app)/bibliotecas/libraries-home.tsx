@@ -10,7 +10,8 @@ import {
   type ActivityCatalogueCursor,
   LearnerLibraryAccessSchema,
   LearnerLibraryPageSchema,
-  SharedLearningSessionViewSchema,
+  type SharedLearningSessionCursor,
+  SharedLearningSessionListSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
   cataloguePageQuery,
@@ -29,7 +30,6 @@ import { ToDoList } from './to-do-list'
 
 type Home = {
   attempts: ActivityAttemptCard[]
-  pairs: SharedLearningSessionView[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
@@ -38,6 +38,7 @@ const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
  * responsáveis sugeriram), Continuar e os convites de dupla.
  */
 const libraryKey = (item: LearnerLibraryCard) => item.libraryId
+const pairKey = (item: SharedLearningSessionView) => item.id
 export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
   const current = useRef<{
@@ -83,18 +84,13 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
         .object({
           libraries: LearnerLibraryPageSchema,
           attempts: ActivityAttemptCardSchema.array(),
-          pairs: SharedLearningSessionViewSchema.array(),
         })
         .parse(body)
-      return { ...parsed.libraries, metadata: { attempts: parsed.attempts, pairs: parsed.pairs } }
+      return { ...parsed.libraries, metadata: { attempts: parsed.attempts } }
     },
     [],
   )
-  const catalog = useCataloguePage<LearnerLibraryCard, Pick<Home, 'attempts' | 'pairs'>>(
-    subjectKey,
-    loadPage,
-    libraryKey,
-  )
+  const catalog = useCataloguePage<LearnerLibraryCard, Home>(subjectKey, loadPage, libraryKey)
   const home = catalog.page?.metadata
   const load = catalog.reload
 
@@ -230,26 +226,71 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
           </ul>
         </section>
       ) : null}
-      {home.pairs.length ? (
-        <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
-          <h2 id="duplas-titulo" className="text-xl font-semibold">
-            Atividades em dupla
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {home.pairs.map((pair) => (
-              <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
-                <span className="font-semibold">{pair.activityTitle}</span>
-                <span className="text-sm">
-                  Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
-                </span>
-                <Button disabled={joining === pair.id} onClick={() => join(pair)}>
-                  <Users aria-hidden className="size-4" /> Fazer em dupla
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <PairInvitations key={subjectKey} subjectKey={subjectKey} joining={joining} onJoin={join} />
     </div>
+  )
+}
+
+function PairInvitations({
+  subjectKey,
+  joining,
+  onJoin,
+}: {
+  subjectKey: string
+  joining: string | null
+  onJoin: (pair: SharedLearningSessionView) => Promise<void>
+}) {
+  const loadPairs = useCallback(
+    async (cursor: SharedLearningSessionCursor | null, signal: AbortSignal) => {
+      const response = await fetch(`/api/bibliotecas/duplas?${cataloguePageQuery(cursor)}`, {
+        cache: 'no-store',
+        signal,
+      })
+      if (!response.ok) throw new Error('Não deu para conferir os convites de dupla agora.')
+      const page = SharedLearningSessionListSchema.parse(await response.json())
+      return { ...page, items: page.sessions }
+    },
+    [],
+  )
+  const pairs = useCataloguePage<SharedLearningSessionView, undefined, SharedLearningSessionCursor>(
+    subjectKey,
+    loadPairs,
+    pairKey,
+  )
+
+  return (
+    <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
+      <h2 id="duplas-titulo" className="text-xl font-semibold">
+        Atividades em dupla
+      </h2>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {pairs.page?.items.map((pair) => (
+          <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
+            <span className="font-semibold">{pair.activityTitle}</span>
+            <span className="text-sm">
+              Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
+            </span>
+            <Button disabled={joining === pair.id} onClick={() => onJoin(pair)}>
+              <Users aria-hidden className="size-4" /> Fazer em dupla
+            </Button>
+          </li>
+        ))}
+      </ul>
+      {pairs.error ? (
+        <div role="alert">
+          <p>{pairs.error}</p>
+          <Button onClick={() => void pairs.reload()}>Tentar ver as duplas novamente</Button>
+        </div>
+      ) : null}
+      {!pairs.page && !pairs.error ? <p role="status">Conferindo os convites de dupla...</p> : null}
+      {pairs.page && !pairs.page.items.length && !pairs.page.hasMore ? (
+        <p>Nenhum convite de dupla por aqui.</p>
+      ) : null}
+      {pairs.page?.hasMore ? (
+        <Button disabled={pairs.loading} onClick={() => void pairs.more()}>
+          Ver mais duplas
+        </Button>
+      ) : null}
+    </section>
   )
 }

@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { GuardianCataloguePageSchema } from '@sistemazero/core/activity-attempts'
+import {
+  GuardianCataloguePageSchema,
+  SharedLearningSessionListSchema,
+} from '@sistemazero/core/activity-attempts'
 import {
   ActivityMediationGuideSchema,
   GuardianActivitySuggestionListSchema,
@@ -37,7 +40,7 @@ describe.skipIf(!base)('FAM88: biblioteca via Gateway/JWT, Auth e Members PG rea
     expect(h.actor.userId === h.child.creator.id).toBe(false)
     const pairs = await h.request(path('/shared-learning-sessions'))
     expect(pairs.status).toBe(200)
-    expect(await pairs.json()).toEqual([])
+    expect(SharedLearningSessionListSchema.parse(await pairs.json()).sessions).toEqual([])
     const catalogue = await h.request(path('/activity-libraries'))
     expect(catalogue.status).toBe(200)
     const page = GuardianCataloguePageSchema.parse(await catalogue.json())

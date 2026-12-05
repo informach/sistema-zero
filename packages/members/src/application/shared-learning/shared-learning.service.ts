@@ -4,6 +4,8 @@ import {
   type GuardianCataloguePage,
   GuardianCatalogueQuerySchema,
   JoinSharedSessionCommandSchema,
+  SharedLearningSessionListSchema,
+  SharedLearningSessionPageQuerySchema,
   type SharedLearningSessionView,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -43,6 +45,7 @@ type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inGuardianOperation'
   | 'inGuardianRead'
+  | 'inLearnerRead'
   | 'inLearnerOperation'
   | 'insertSharedSession'
   | 'findSharedSession'
@@ -186,7 +189,14 @@ export class SharedLearningService {
     return view
   }
 
-  async listForGuardian(actor: ParentProfileActor, profileId: string, sessionExpiresAt?: string) {
+  async listForGuardian(
+    actor: ParentProfileActor,
+    profileId: string,
+    sessionExpiresAt?: string,
+    rawQuery: unknown = {},
+  ) {
+    const parsed = SharedLearningSessionPageQuerySchema.safeParse(rawQuery)
+    if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
     const current = new CurrentActivityGuardian(
       actor,
       sessionExpiresAt,
@@ -200,12 +210,17 @@ export class SharedLearningService {
     })
     current.admit(authorized)
     return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
-      const sessions = await this.deps.repository.sharedSessionsForProfile(profileId, tx, beforeSql)
+      const page = await this.deps.repository.sharedSessionsForProfile(
+        profileId,
+        parsed.data,
+        tx,
+        beforeSql,
+      )
       const views = await Promise.all(
-        sessions.map((session) => this.toView(session, tx, beforeSql)),
+        page.sessions.map((session) => this.toView(session, tx, beforeSql)),
       )
       current.assertCurrent()
-      return views
+      return SharedLearningSessionListSchema.parse({ ...page, sessions: views })
     })
   }
 
@@ -258,12 +273,23 @@ export class SharedLearningService {
 
   // ── Criança ──────────────────────────────────────────────────────────────────────────────
 
-  async mine(input: ActivityLearnerInput) {
+  async mine(input: ActivityLearnerInput, rawQuery: unknown = {}) {
+    const parsed = SharedLearningSessionPageQuerySchema.safeParse(rawQuery)
+    if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
     const learner = await this.deps.attempts.learner(input)
-    const sessions = await this.deps.repository.sharedSessionsOf(learner.profileId)
-    const views = await Promise.all(sessions.map((session) => this.toView(session)))
-    learner.assertCurrent()
-    return views
+    return this.deps.repository.inLearnerRead(learner, async (tx, beforeSql) => {
+      const page = await this.deps.repository.sharedSessionsOf(
+        learner.profileId,
+        parsed.data,
+        tx,
+        beforeSql,
+      )
+      const views = await Promise.all(
+        page.sessions.map((session) => this.toView(session, tx, beforeSql)),
+      )
+      learner.assertCurrent()
+      return SharedLearningSessionListSchema.parse({ ...page, sessions: views })
+    })
   }
 
   /** A criança entra com a própria sessão de estudo e a própria licença; ganha a tentativa dela. */

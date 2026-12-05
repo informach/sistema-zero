@@ -11,6 +11,7 @@ import {
   GuardianCatalogueQuerySchema,
   LearnerLibraryAccessSchema,
   LearnerLibraryPageSchema,
+  SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
@@ -206,23 +207,43 @@ export function createActivityPlayerRoutes(deps: {
         return guarded(
           request,
           async () => {
-            const [libraries, attempts, pairs] = await Promise.all([
+            const [libraries, attempts] = await Promise.all([
               call(request, '/members/activity-libraries', 'GET', undefined, query),
               call(request, '/members/activity-attempts', 'GET'),
-              call(request, '/members/shared-learning-sessions/mine', 'GET'),
             ])
-            for (const result of [libraries, attempts, pairs])
+            for (const result of [libraries, attempts])
               if (result.status >= 400) return upstreamError(result)
             const parsed = z
               .object({
                 libraries: LearnerLibraryPageSchema,
                 attempts: z.array(ActivityAttemptCardSchema),
-                pairs: z.array(SharedLearningSessionViewSchema),
               })
-              .safeParse({ libraries: libraries.body, attempts: attempts.body, pairs: pairs.body })
+              .safeParse({ libraries: libraries.body, attempts: attempts.body })
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
           'activity.home_failed',
+        )
+      },
+    },
+    /** Convites atuais, com continuação independente do catálogo de bibliotecas. */
+    pairs: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/shared-learning-sessions/mine',
+              'GET',
+              SharedLearningSessionListSchema,
+              undefined,
+              query,
+            ),
+          'activity.pairs_failed',
         )
       },
     },
@@ -675,6 +696,8 @@ export function createGuardianPairRoutes(deps: {
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return failure('NOT_FOUND', 'Perfil não encontrado.', 404)
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -682,7 +705,8 @@ export function createGuardianPairRoutes(deps: {
               request,
               `/members/parents/children/${profileId}/shared-learning-sessions`,
               'GET',
-              z.array(SharedLearningSessionViewSchema),
+              SharedLearningSessionListSchema,
+              { query },
             ),
           'pair.list_failed',
         )

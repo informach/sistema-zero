@@ -28,11 +28,17 @@ const { PairsClient } = await import(
 )
 const originalFetch = globalThis.fetch
 // O "Para fazer" da página Atividades é uma leitura própria: responde à parte, fora das contagens.
-function replaceFetch(handler: (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>) {
+function replaceFetch(
+  handler: (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>,
+  pairs: () => Promise<Response> = async () =>
+    Response.json({ sessions: [], hasMore: false, nextCursor: null }),
+) {
   const routed: typeof handler = (input, init) =>
-    String(input).startsWith('/api/bibliotecas/para-fazer')
-      ? Promise.resolve(Response.json({ hasMore: false, nextCursor: null, suggestions: [] }))
-      : handler(input, init)
+    String(input).startsWith('/api/bibliotecas/duplas?')
+      ? pairs()
+      : String(input).startsWith('/api/bibliotecas/para-fazer')
+        ? Promise.resolve(Response.json({ hasMore: false, nextCursor: null, suggestions: [] }))
+        : handler(input, init)
   globalThis.fetch = Object.assign(routed, { preconnect: originalFetch.preconnect })
 }
 afterEach(() => {
@@ -60,7 +66,105 @@ const page = <T,>(items: T[], more = false) => ({
 const home = (items: (typeof library)[], more = false) => ({
   libraries: page(items, more),
   attempts: [],
-  pairs: [],
+})
+
+test('89: convites percorrem51duplas sem depender da página de bibliotecas', async () => {
+  const all = Array.from({ length: 51 }, (_, index) => ({
+    ...invitation(),
+    id: `89000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+    activityTitle: `Convite ${index + 1}`,
+  }))
+  let reads = 0
+  replaceFetch(async () => Response.json(home([], true)))
+  const defaultTransport = globalThis.fetch
+  const routed = (
+    input: Parameters<typeof fetch>[0],
+    init?: RequestInit,
+  ): ReturnType<typeof fetch> => {
+    if (!String(input).startsWith('/api/bibliotecas/duplas?')) return defaultTransport(input, init)
+    reads++
+    const after = new URL(String(input), 'http://fixture').searchParams.get('after')
+    const start = after ? all.findIndex((item) => item.id === JSON.parse(after).id) + 1 : 0
+    const sessions = all.slice(start, start + 20),
+      last = sessions.at(-1),
+      hasMore = start + 20 < all.length
+    return Promise.resolve(
+      Response.json({
+        sessions,
+        hasMore,
+        nextCursor:
+          hasMore && last
+            ? {
+                kind: 'learner_sessions',
+                profileId: PLAYER_IDS.profile,
+                createdAt: '2026-12-05T00:00:00.000001Z',
+                id: last.id,
+              }
+            : null,
+      }),
+    )
+  }
+  globalThis.fetch = Object.assign(routed, { preconnect: originalFetch.preconnect })
+  render(<LibrariesHome subjectKey="A" />)
+  await screen.findByText('Convite 20')
+  expect(reads).toBe(1)
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais duplas' }))
+  await screen.findByText('Convite 40')
+  expect(reads).toBe(2)
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais duplas' }))
+  await screen.findByText('Convite 51')
+  expect(reads).toBe(3)
+})
+
+test('89: página vazia de convites com continuação não vira ausência', async () => {
+  let reads = 0
+  const pair = invitation()
+  replaceFetch(
+    async () => Response.json(home([], true)),
+    async () =>
+      Response.json(
+        ++reads === 1
+          ? {
+              sessions: [],
+              hasMore: true,
+              nextCursor: {
+                kind: 'learner_sessions',
+                profileId: PLAYER_IDS.profile,
+                createdAt: '2026-12-05T00:00:00.000001Z',
+                id: pair.id,
+              },
+            }
+          : { sessions: [pair], hasMore: false, nextCursor: null },
+      ),
+  )
+  render(<LibrariesHome subjectKey="A" />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Ver mais duplas' }))
+  expect(screen.queryByText('Nenhum convite de dupla por aqui.') === null).toBe(true)
+  await screen.findByRole('button', { name: 'Fazer em dupla' })
+  expect(reads).toBe(2)
+})
+
+test('89: resposta de convites da primeira vida A não aparece depois de A→B→A', async () => {
+  const late = Promise.withResolvers<Response>(),
+    pair = { ...invitation(), activityTitle: 'Convite privado da primeira vida' }
+  let reads = 0
+  replaceFetch(
+    async () => Response.json(home([], true)),
+    async () =>
+      ++reads === 1
+        ? late.promise
+        : Response.json({ sessions: [], hasMore: false, nextCursor: null }),
+  )
+  const view = render(<LibrariesHome subjectKey="A" />)
+  await waitFor(() => expect(reads).toBe(1))
+  view.rerender(<LibrariesHome subjectKey="B" />)
+  await waitFor(() => expect(reads).toBe(2))
+  view.rerender(<LibrariesHome subjectKey="A" />)
+  await waitFor(() => expect(reads).toBe(3))
+  await act(async () =>
+    late.resolve(Response.json({ sessions: [pair], hasMore: false, nextCursor: null })),
+  )
+  expect(screen.queryByText('Convite privado da primeira vida') === null).toBe(true)
 })
 
 test('empty authorized page is continuation; the library after it remains reachable', async () => {
@@ -116,13 +220,17 @@ test('joining an invitation looks up its library even when the catalogue page is
     ],
     createdAt: '2026-12-04T00:00:00.000Z',
   }
-  replaceFetch(async (input, init) => {
-    const url = String(input)
-    seen.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null })
-    if (url.includes('/acesso/')) return Response.json({ ...library, libraryLicenseId: licenseId })
-    if (url.endsWith('/entrar')) return Response.json({ attempt: { id: 'joined' } })
-    return Response.json({ ...home([], true), pairs: [pair] })
-  })
+  replaceFetch(
+    async (input, init) => {
+      const url = String(input)
+      seen.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null })
+      if (url.includes('/acesso/'))
+        return Response.json({ ...library, libraryLicenseId: licenseId })
+      if (url.endsWith('/entrar')) return Response.json({ attempt: { id: 'joined' } })
+      return Response.json(home([], true))
+    },
+    async () => Response.json({ sessions: [pair], hasMore: false, nextCursor: null }),
+  )
   render(<LibrariesHome subjectKey="child" />)
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer em dupla' }))
   await waitFor(() => expect(pushes).toEqual(['/bibliotecas/tentativa/joined']))
@@ -279,30 +387,38 @@ for (const kind of ['join', 'start'] as const) {
         let reads = 0,
           releasedBeforeNextRead = false,
           mutationSignal: AbortSignal | null | undefined
-        replaceFetch(async (input, init) => {
-          const url = String(input)
-          if (init?.method === 'POST') {
-            mutationSignal = init.signal
-            entered.resolve()
-            return pending.promise
-          }
-          if (url.includes('/acesso/')) return Response.json(library)
-          if (url.includes('/tentativas?')) return Response.json([])
-          reads++
-          return Response.json(
-            kind === 'join'
-              ? { ...home([], true), pairs: [pair] }
-              : {
-                  activityId: PLAYER_IDS.activity,
-                  revisionId: PLAYER_IDS.revision,
-                  libraryId: library.libraryId,
-                  libraryAccess: library,
-                  withdrawn: false,
-                  variants: [],
-                  content: playerView().content,
-                },
-          )
-        })
+        replaceFetch(
+          async (input, init) => {
+            const url = String(input)
+            if (init?.method === 'POST') {
+              mutationSignal = init.signal
+              entered.resolve()
+              return pending.promise
+            }
+            if (url.includes('/acesso/')) return Response.json(library)
+            if (url.includes('/tentativas?')) return Response.json([])
+            reads++
+            return Response.json(
+              kind === 'join'
+                ? home([], true)
+                : {
+                    activityId: PLAYER_IDS.activity,
+                    revisionId: PLAYER_IDS.revision,
+                    libraryId: library.libraryId,
+                    libraryAccess: library,
+                    withdrawn: false,
+                    variants: [],
+                    content: playerView().content,
+                  },
+            )
+          },
+          async () =>
+            Response.json({
+              sessions: kind === 'join' ? [pair] : [],
+              hasMore: false,
+              nextCursor: null,
+            }),
+        )
         const view = render(<MutationScreen kind={kind} subject="A" />)
         fireEvent.click(
           await screen.findByRole('button', {
@@ -357,18 +473,21 @@ test('join does not POST after its point admission belongs to a previous subject
     entered = Promise.withResolvers<void>()
   const pair = invitation(),
     writes: string[] = []
-  replaceFetch(async (input, init) => {
-    const url = String(input)
-    if (url.includes('/acesso/')) {
-      entered.resolve()
-      return pending.promise
-    }
-    if (init?.method === 'POST') {
-      writes.push(url)
-      return Response.json({ attempt: { id: 'wrong' } })
-    }
-    return Response.json({ ...home([], true), pairs: [pair] })
-  })
+  replaceFetch(
+    async (input, init) => {
+      const url = String(input)
+      if (url.includes('/acesso/')) {
+        entered.resolve()
+        return pending.promise
+      }
+      if (init?.method === 'POST') {
+        writes.push(url)
+        return Response.json({ attempt: { id: 'wrong' } })
+      }
+      return Response.json(home([], true))
+    },
+    async () => Response.json({ sessions: [pair], hasMore: false, nextCursor: null }),
+  )
   const view = render(<LibrariesHome subjectKey="A" />)
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer em dupla' }))
   await entered.promise
@@ -426,25 +545,33 @@ for (const kind of ['join', 'start'] as const) {
       latest = Promise.withResolvers<Response>(),
       pair = invitation()
     let writes = 0
-    replaceFetch(async (input, init) => {
-      const url = String(input)
-      if (init?.method === 'POST') return ++writes === 1 ? old.promise : latest.promise
-      if (url.includes('/acesso/')) return Response.json(library)
-      if (url.includes('/tentativas?')) return Response.json([])
-      return Response.json(
-        kind === 'join'
-          ? { ...home([], true), pairs: [pair] }
-          : {
-              activityId: PLAYER_IDS.activity,
-              revisionId: PLAYER_IDS.revision,
-              libraryId: library.libraryId,
-              libraryAccess: library,
-              withdrawn: false,
-              variants: [],
-              content: playerView().content,
-            },
-      )
-    })
+    replaceFetch(
+      async (input, init) => {
+        const url = String(input)
+        if (init?.method === 'POST') return ++writes === 1 ? old.promise : latest.promise
+        if (url.includes('/acesso/')) return Response.json(library)
+        if (url.includes('/tentativas?')) return Response.json([])
+        return Response.json(
+          kind === 'join'
+            ? home([], true)
+            : {
+                activityId: PLAYER_IDS.activity,
+                revisionId: PLAYER_IDS.revision,
+                libraryId: library.libraryId,
+                libraryAccess: library,
+                withdrawn: false,
+                variants: [],
+                content: playerView().content,
+              },
+        )
+      },
+      async () =>
+        Response.json({
+          sessions: kind === 'join' ? [pair] : [],
+          hasMore: false,
+          nextCursor: null,
+        }),
+    )
     const button = () =>
       screen.getByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
     const view = render(<MutationScreen kind={kind} subject="A" />)

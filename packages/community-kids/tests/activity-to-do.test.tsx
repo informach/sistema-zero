@@ -319,32 +319,33 @@ describe('a página Atividades', () => {
     replaceFetch((url) =>
       url.startsWith('/api/bibliotecas/para-fazer')
         ? Response.json({ hasMore: false, nextCursor: null, suggestions: [base] })
-        : Response.json({
-            libraries: {
-              items: [
+        : url.startsWith('/api/bibliotecas/duplas')
+          ? Response.json({ sessions: [], hasMore: false, nextCursor: null })
+          : Response.json({
+              libraries: {
+                items: [
+                  {
+                    libraryId: LIBRARY,
+                    title: 'Jogos de treino',
+                    description: '',
+                    libraryLicenseId: crypto.randomUUID(),
+                  },
+                ],
+                hasMore: false,
+                nextCursor: null,
+              },
+              attempts: [
                 {
+                  attemptId: ATTEMPT,
+                  activityId: ACTIVITY,
                   libraryId: LIBRARY,
-                  title: 'Jogos de treino',
-                  description: '',
-                  libraryLicenseId: crypto.randomUUID(),
+                  activityTitle: 'Labirinto',
+                  state: 'paused',
+                  sharedSessionId: null,
+                  updatedAt: '2026-12-04T12:00:00.000Z',
                 },
               ],
-              hasMore: false,
-              nextCursor: null,
-            },
-            attempts: [
-              {
-                attemptId: ATTEMPT,
-                activityId: ACTIVITY,
-                libraryId: LIBRARY,
-                activityTitle: 'Labirinto',
-                state: 'paused',
-                sharedSessionId: null,
-                updatedAt: '2026-12-04T12:00:00.000Z',
-              },
-            ],
-            pairs: [],
-          }),
+            }),
     )
     render(<LibrariesHome subjectKey="crianca-a" />)
     expect(await screen.findByRole('heading', { name: 'Minhas bibliotecas' })).toBeTruthy()

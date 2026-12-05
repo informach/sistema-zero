@@ -54,7 +54,7 @@ const deps = {
       body: path.endsWith('/shared-learning-options')
         ? { kind: 'libraries', page: { items: [], hasMore: false, nextCursor: null } }
         : options.method === 'GET'
-          ? [pair]
+          ? { sessions: [pair], hasMore: false, nextCursor: null }
           : pair,
     }
   },

@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { SharedLearningSessionViewSchema } from '@sistemazero/core/activity-attempts'
+import {
+  SharedLearningSessionListSchema,
+  SharedLearningSessionViewSchema,
+} from '@sistemazero/core/activity-attempts'
 import type { PgTransactionConfig } from 'drizzle-orm/pg-core'
 import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
@@ -60,11 +63,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     test('lista atual projeta a dupla existente sem escrever nem trocar identidade', async () => {
       const response = await read()
       expect(response.status).toBe(200)
-      const body: unknown = response.body
-      expect(Array.isArray(body)).toBe(true)
-      if (!Array.isArray(body)) throw new Error('Lista ausente')
-      expect(body).toHaveLength(1)
-      const pair = SharedLearningSessionViewSchema.parse(body[0])
+      const page = SharedLearningSessionListSchema.parse(response.body)
+      expect(page.sessions).toHaveLength(1)
+      const first = page.sessions[0]
+      if (!first) throw new Error('Pair absent')
+      const pair = SharedLearningSessionViewSchema.parse(first)
       expect(pair.participants.some((item) => item.profileId === profileId)).toBe(true)
     })
 

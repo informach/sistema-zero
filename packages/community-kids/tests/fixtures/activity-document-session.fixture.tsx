@@ -133,6 +133,8 @@ beforeAll(async () => {
             id: id.close,
           },
         })
+      if (url.pathname === '/api/bibliotecas/duplas')
+        return NativeResponse.json({ sessions: [pair], hasMore: false, nextCursor: null })
       if (url.pathname.includes('/acesso/')) return NativeResponse.json(library)
       if (url.pathname.endsWith('/entrar') || request.method === 'POST')
         return NativeResponse.json({ attempt: { id: id.attempt } })
@@ -150,7 +152,6 @@ beforeAll(async () => {
       return NativeResponse.json({
         libraries: { items: [], hasMore: false, nextCursor: null },
         attempts: [attempt],
-        pairs: [pair],
       })
     },
   })

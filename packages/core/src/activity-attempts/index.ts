@@ -11,6 +11,7 @@ import {
   JourneyExecutionSchema,
   LearningContextSchema,
 } from '../learning-context'
+import { ACTIVITY_CATALOGUE_PAGE_LIMIT, ActivityCatalogueQuerySchema } from './catalogue-page'
 
 /**
  * P1-11: tentativa de atividade de biblioteca e execução contextual da Jornada.
@@ -608,6 +609,25 @@ export const SharedLearningSessionViewSchema = z
   })
   .readonly()
 export type SharedLearningSessionView = z.infer<typeof SharedLearningSessionViewSchema>
+
+/** Navigation only: exact scan position, scoped to one profile and parental/learner purpose. */
+export const SharedLearningSessionCursorSchema = z.strictObject({
+  kind: z.enum(['guardian_sessions', 'learner_sessions']),
+  profileId: IdentityUuidSchema,
+  createdAt: z.iso.datetime({ precision: 6 }),
+  id: IdentityUuidSchema,
+})
+export type SharedLearningSessionCursor = z.infer<typeof SharedLearningSessionCursorSchema>
+export const SharedLearningSessionPageQuerySchema = ActivityCatalogueQuerySchema
+export type SharedLearningSessionPageQuery = z.infer<typeof SharedLearningSessionPageQuerySchema>
+export const SharedLearningSessionListSchema = z
+  .strictObject({
+    sessions: z.array(SharedLearningSessionViewSchema).max(ACTIVITY_CATALOGUE_PAGE_LIMIT),
+    nextCursor: SharedLearningSessionCursorSchema.nullable(),
+    hasMore: z.boolean(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inconsistente.')
+export type SharedLearningSessionList = z.infer<typeof SharedLearningSessionListSchema>
 
 export const CreateSharedSessionCommandSchema = z
   .strictObject({
