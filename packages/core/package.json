@@ -127,6 +127,7 @@
     "./http/gzip-file": "./src/http/gzip-file.ts",
     "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
     "./multiplayer": "./src/multiplayer/index.ts",
+    "./multiplayer/limits": "./src/multiplayer/limits.ts",
     "./multiplayer/composition": "./src/multiplayer/composition.ts",
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",

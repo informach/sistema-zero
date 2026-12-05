@@ -633,14 +633,22 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   }
 
   async function tickOnce(gen: number) {
+    for(const key of Object.keys(localRoomQaProfile))delete localRoomQaProfile[key]
+    let qaPrevious=performance.now();const qaMark=(name:string)=>{const now=performance.now();localRoomQaProfile[name]=now-qaPrevious;qaPrevious=now}
     const tick = state!.tick + 1
     network.advanceTick()
     clientsSend(tick)
+    qaMark('clientsSend')
     const frame = buildFrame(tick)
+    qaMark('frame')
     const result = sim!.stepFrame(frame)
+    qaMark('authority')
     remember(frame)
+    qaMark('remember')
     state = readState(result.publicState)
+    qaMark('state')
     settleEvents(result, gen)
+    qaMark('events')
     if (gen !== generation) return
     for (const seat of seats.values()) {
       if (seat.connecting || !result.privateStates.has(seat.slot)) continue
@@ -650,7 +658,9 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
         closeConfirmations(seat, 'runtime-budget')
       }
     }
+    qaMark('recipients')
     clientsReceive()
+    qaMark('clientsReceive')
   }
 
   function pendingActions(): number {
@@ -1030,3 +1040,5 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   }
   return controller
 }
+
+export const localRoomQaProfile: Record<string,number>={}

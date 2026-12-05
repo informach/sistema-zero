@@ -4,7 +4,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { coalesceConfirmedSnapshots } from '@sistemazero/multiplayer-client/bridge'
-import { createLocalRoom } from './controller'
+import { createLocalRoom, localRoomQaProfile } from './controller'
 import type {
   RoomConfirmationPacket,
   RoomRequest,
@@ -21,8 +21,8 @@ import {
 
 /**
  * O Worker da sala local: a autoridade, a rede simulada e as previsões rodam aqui, longe da
- * página. O contrato do Multiplayer pede o kernel num Worker supervisionado no navegador
- * (`kernelDeadlineMs`): se um passo travar, a página encerra este Worker inteiro.
+ * página. No caminho normal, outro Worker supervisiona este calculador com o prazo
+ * `kernelDeadlineMs` e o encerra inteiro se um passo travar. A página possui o supervisor.
  *
  * Depois de cada operação, a página recebe as vistas e um lote limitado por destinatário.
  * Não há stream paralelo: confirmações completas só saem na resposta do RPC supervisionado.
@@ -203,10 +203,15 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
 
 self.onmessage = (event: MessageEvent<RoomRequest>) => {
   const request = event.data
+  const receivedWall=Date.now()
   queue = queue.then(async () => {
+    const calculationStart = request.method === 'step' ? performance.now() : null
+    if (calculationStart !== null) self.postMessage({ type: 'room-worker-started', id: request.id })
     let response: RoomResponse
+    const processingWall=Date.now();let handled=performance.now(), projected=handled
     try {
       const value = await handle(request)
+      handled=performance.now()
       response = { id: request.id, ok: true, ...(value ? { value } : {}), snapshot: snapshot() }
     } catch (error) {
       response = {
@@ -219,8 +224,11 @@ self.onmessage = (event: MessageEvent<RoomRequest>) => {
         snapshot: snapshot(),
       }
     }
+    projected=performance.now()
     const packets = drainConfirmations()
     if (packets.length) response.confirmations = packets
+    if (calculationStart !== null) response.calculationMs = performance.now() - calculationStart
+    Reflect.set(response,'__qaTiming',{id:request.id,receivedWall,processingWall,finishedWall:Date.now(),handleMs:handled-(calculationStart??handled),snapshotMs:projected-handled,drainMs:performance.now()-projected,phases:{...localRoomQaProfile}})
     self.postMessage(response)
   })
 }

@@ -35,7 +35,7 @@ interface Association {
 export function createGame2dAuthoringPresentation(
   base: Game2dRuntimeHost,
   native: GameTwoDNativePresentation,
-  options: Pick<Game2dBridgeOptions, 'api' | 'appearance' | 'presentation'> & {
+  options: Pick<Game2dBridgeOptions, 'api' | 'appearance' | 'presentation' | 'onControlsActive'> & {
     readonly rules: RulesArtifact
   },
   ownSlot: PlayerSlot,
@@ -80,6 +80,16 @@ export function createGame2dAuthoringPresentation(
   let disposed = false
   let paused = false
   let started = false
+  const onControlsActive = options.onControlsActive
+    ? options.onControlsActive.bind(undefined)
+    : () => {}
+  let surfaceActive = false
+  function syncControls() {
+    const active = started && !paused && !disposed && selected !== null
+    if (active === surfaceActive) return
+    surfaceActive = active
+    onControlsActive(active)
+  }
 
   function unavailable(
     message = 'Use um personagem ligado à sua participação nesta partida.',
@@ -91,6 +101,7 @@ export function createGame2dAuthoringPresentation(
   }
   function stopControls() {
     selected = null
+    syncControls()
     // The adapter's stop path cancels discrete commands and continuous/pulse input together.
     base.stop()
     if (started && !paused) base.resume()
@@ -227,12 +238,14 @@ export function createGame2dAuthoringPresentation(
     stop() {
       if (!disposed) {
         paused = true
+        syncControls()
         base.stop()
       }
     },
     resume() {
       if (!disposed) {
         paused = false
+        syncControls()
         if (started) base.resume()
       }
     },
@@ -249,6 +262,7 @@ export function createGame2dAuthoringPresentation(
     dispose() {
       if (disposed) return
       disposed = true
+      syncControls()
       try {
         clearNative()
       } finally {
@@ -321,6 +335,7 @@ export function createGame2dAuthoringPresentation(
       const association = resolve(sprite, true)
       stopControls()
       selected = association
+      syncControls()
     },
     followPlayer(sprite) {
       const association = resolve(sprite, true)
@@ -339,6 +354,7 @@ export function createGame2dAuthoringPresentation(
     start() {
       live()
       started = true
+      syncControls()
       if (!paused) base.resume()
     },
   }
