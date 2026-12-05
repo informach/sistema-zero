@@ -112,6 +112,33 @@ test('porta real encaminha só intenções limitadas e confirma encaminhamento, 
   }
 })
 
+test('uma recusa de encaminhamento continua falsa ao atravessar a porta real', async () => {
+  const p = await pair({ sendAction: async () => false })
+  try {
+    expect(await p.sandbox.bridge.sendAction(collect)).toBe(false)
+    expect(p.faults).toEqual([])
+    expect(p.sandbox.bridge.sendInput(move)).toBe(true)
+  } finally {
+    await p.dispose()
+  }
+})
+
+test('duas pontes em sequência preservam a recusa e uma tentativa posterior continua utilizável', async () => {
+  let allow = false
+  const outer = await pair({ sendAction: async () => allow })
+  const inner = await pair({ sendAction: (intent) => outer.sandbox.bridge.sendAction(intent) })
+  try {
+    expect(await inner.sandbox.bridge.sendAction(collect)).toBe(false)
+    allow = true
+    expect(await inner.sandbox.bridge.sendAction(collect)).toBe(true)
+    expect(inner.faults).toEqual([])
+    expect(outer.faults).toEqual([])
+  } finally {
+    await inner.dispose()
+    await outer.dispose()
+  }
+})
+
 test('cada observador recebe uma cópia; falha de um não impede consumo nem revela outro privado', async () => {
   const p = await pair()
   const delivered = deferred<ConfirmedSnapshot>()
