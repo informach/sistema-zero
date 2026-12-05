@@ -1,11 +1,12 @@
 name: Aulas — Edge Windows remoto
 on:
   push:
-    branches: [qa/edge-aulas-20261205]
+    branches: [qa/edge-aulas-20261205, perf/livro-sob-demanda-20261205]
     paths:
       - .github/workflows/edge-aulas-desempenho.yml
       - packages/community-kids/e2e-lesson-layout/**
       - packages/community-kids/playwright.lesson-layout.config.ts
+      - packages/member-shell/src/components/ebook/**
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   edge:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -28,6 +29,7 @@ jobs:
       BOOK_POLICY: published
       BOOK_VIEWPORT: '1280'
       BOOK_DPR: ${{ matrix.dpr }}
+      BOOK_IDLE_PROBE: '1'
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -57,19 +59,30 @@ jobs:
           assert s.count(a)==1
           s=s.replace(a,"  console.log('BOOK_TEXTURE:'+JSON.stringify({num,width:targetWidth,elapsedMs:Math.round(performance.now()-started)}))\n"+a)
           p.write_text(s,encoding='utf-8')
-      - name: Três aberturas novas, leitura, virada e tela cheia
+      - name: Três pares intercalados, leitura, virada e tela cheia
         shell: pwsh
         working-directory: packages/community-kids
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'edge-aulas'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
-          foreach ($sample in 0..2) {
+          git fetch --depth=1 origin c2daf84abfe12b1d2a76958e01c0cf344b55c596
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline source unavailable' }
+          $candidate = Join-Path $env:RUNNER_TEMP 'book-candidate'
+          New-Item -ItemType Directory -Force -Path $candidate | Out-Null
+          Copy-Item -LiteralPath '../member-shell/src/components/ebook/book-3d.tsx' -Destination $candidate
+          Copy-Item -LiteralPath '../member-shell/src/components/ebook/ebook-book.impl.tsx' -Destination $candidate
+          $sample = 0
+          foreach ($policy in @('baseline','candidate','candidate','baseline','baseline','candidate')) {
+            $env:BOOK_POLICY = $policy
+            python -c "from pathlib import Path; import os,subprocess; base=Path('../member-shell/src/components/ebook'); saved=Path(os.environ['RUNNER_TEMP'])/'book-candidate'; names=['book-3d.tsx','ebook-book.impl.tsx']; content={n: (saved/n).read_text(encoding='utf-8') if os.environ['BOOK_POLICY']=='candidate' else subprocess.run(['git','show','c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/member-shell/src/components/ebook/'+n],capture_output=True,check=True).stdout.decode('utf-8') for n in names}; anchor='export function Book3D({ pdf, page, onFlip }: Book3DProps) {'; assert content['book-3d.tsx'].count(anchor)==1; content['book-3d.tsx']=content['book-3d.tsx'].replace(anchor,anchor+'\n  useFrame(() => { globalThis.__bookFrames = (globalThis.__bookFrames ?? 0) + 1 })'); [(base/n).write_text(s,encoding='utf-8') for n,s in content.items()]"
+            if ($LASTEXITCODE -ne 0) { throw 'Instrumentation failed' }
             bun run e2e:lesson-layout --grep 'Livro 3D:|Edge Windows:'
             $result = $LASTEXITCODE
-            $sampleDir = Join-Path $out "sample-$sample"
+            $sampleDir = Join-Path $out "sample-$sample-$policy"
             New-Item -ItemType Directory -Force -Path $sampleDir | Out-Null
             Copy-Item -LiteralPath '.cache/lesson-layout-results' -Destination $sampleDir -Recurse
             if ($result -ne 0) { throw "Edge qualification failed: sample $sample" }
+            $sample++
           }
       - uses: actions/upload-artifact@v4
         if: always()

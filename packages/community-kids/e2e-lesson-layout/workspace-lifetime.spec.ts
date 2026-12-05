@@ -78,6 +78,23 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       await expect.poll(() => textures.some((t) => t.num === 1), { timeout: 60000 }).toBe(true)
       const firstTextureMs = Date.now() - started
       await expect.poll(() => textures.length, { timeout: 30000 }).toBeGreaterThanOrEqual(4)
+      const firstWindowMs = Date.now() - started
+      let idleFrames: number | null = null
+      if (process.env.BOOK_IDLE_PROBE) {
+        // Finish page uploads and easing before measuring a stationary book.
+        await page.waitForTimeout(3000)
+        const before = await page.evaluate(
+          () => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0,
+        )
+        expect(before).toBeGreaterThan(0)
+        await page.waitForTimeout(1200)
+        const after = await page.evaluate(
+          () => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0,
+        )
+        idleFrames = after - before
+        if (process.env.BOOK_POLICY === 'candidate') expect(idleFrames).toBeLessThanOrEqual(2)
+        else expect(idleFrames).toBeGreaterThan(0)
+      }
       await page.getByRole('button', { name: 'Próxima página', exact: true }).click()
       await expect(page.getByText(/^2–3 de/)).toBeVisible()
       await page.waitForTimeout(700) // Virada física de 600 ms, somente para a captura visual.
@@ -105,6 +122,8 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
         sample,
         policy: process.env.BOOK_POLICY,
         firstTextureMs,
+        firstWindowMs,
+        idleFrames,
         textures,
         dpr: process.env.BOOK_DPR,
         viewport: process.env.BOOK_VIEWPORT,
