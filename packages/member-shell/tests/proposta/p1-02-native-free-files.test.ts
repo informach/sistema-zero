@@ -18,11 +18,11 @@ import {
   startP102Stack,
 } from '../../../auth/tests/proposta/support/p102-stack'
 import {
-  entitlements,
   learningCreations,
   schema as membersSchema,
 } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { createNativeFreeCreations } from '../../../members/src/native-free-creations.composition'
+import { revokeProvedIndependentEntitlement } from '../../../members/tests/fixtures/proved-independent-course'
 import { insertFreeToolLicenseFixture } from '../../../members/tests/support/free-tool-license-fixture'
 import { createNativeFreeCreationsProbeHttp } from '../../../members/tests/support/native-free-creations-probe-http'
 import { assetToJson, createModelAsset } from '../../../molda/src/assets/index'
@@ -223,10 +223,9 @@ describe.skipIf(!configured)('P1-02: composição privada e arquivos próprios c
       })
       expect(put.headers['if-none-match']).toBe('*')
       // Browser→storage is simulated with the exact gzip. No real R2 object is created.
-      await db
-        .update(entitlements)
-        .set({ status: 'revoked', revokedAt: clock() })
-        .where(eq(entitlements.id, licenseId))
+      expect(await revokeProvedIndependentEntitlement(db, licenseId, clock())).toMatchObject({
+        status: 'revoked',
+      })
       expect(
         (
           await send('reserve', {
