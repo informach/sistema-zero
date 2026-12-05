@@ -16,6 +16,10 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
 import type { LearnerLegacyAccessOriginAuthority } from '../../domain/ports/learner-legacy-access-origin-authority.port'
 import type { AccessShadowService } from '../access-rights/access-shadow.service'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import {
+  type ProfileRecordedLicenseAuthority,
+  readProfileRecordedLicense,
+} from './profile-recorded-license'
 import { resolveRecordedLearningOrigin } from './recorded-learning-origin'
 
 /** Guarda V1 preservada durante a sombra. Origem comercial factual e sujeito de estudo têm funções distintas. */
@@ -31,6 +35,7 @@ export class LearnerLegacyRecordedAccessService {
       journey: Pick<KidsJourneyQueryService, 'courseState'>
       shadow: Pick<AccessShadowService, 'observeRecordedCourse'>
       clock: () => Date
+      positive?: ProfileRecordedLicenseAuthority
     },
   ) {}
   /** Uma prova Auth para toda a coleção; matrícula e dados do aprendiz mantêm origens distintas. */
@@ -122,6 +127,48 @@ export class LearnerLegacyRecordedAccessService {
       this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
       throw new AccessDeniedError()
     }
+    if (origin.allocationRequired) {
+      const license = await readProfileRecordedLicense(
+        this.deps.positive,
+        origin.context,
+        course,
+        action,
+        assertCurrent,
+      )
+      deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
+      const state = await this.deps.journey.courseState(
+        { userId: profileId, accountId: expected.identity.creatorAccountSnapshotId },
+        [course.id],
+      )
+      assertCurrent()
+      const direct = license.resource.kind === 'course'
+      const lock = state.locks.get(course.id)
+      if (!direct && lock?.locked && lock.reason)
+        throw new CourseJourneyLockedError(
+          lock.reason,
+          lock.requiredLevel,
+          state.courseContexts.get(course.id),
+        )
+      const latest = await this.deps.courses.findCourseById(course.id)
+      assertCurrent()
+      if (!latest || latest.version !== course.version) throw new LearningIdentityUnavailableError()
+      const checkedAt = current.started.toISOString(),
+        validUntil = new Date(deadline).toISOString()
+      return {
+        course,
+        entitlement: null,
+        license,
+        accessReason: direct ? ('profile-license' as const) : ('journey' as const),
+        curriculum: state.courseContexts.get(course.id),
+        checkedAt,
+        validUntil,
+        assertCurrent,
+        context: LearningStorageContextSchema.parse({
+          ...context,
+          executionWindow: { checkedAt, validUntil },
+        }),
+      }
+    }
     if (!accountId) return denied()
     const entitlement = await this.deps.entitlements.findActiveForCourse(
       accountId,
@@ -185,6 +232,7 @@ export class LearnerLegacyRecordedAccessService {
     return {
       course,
       entitlement: latest,
+      license: null,
       accessReason: direct ?? ('journey' as const),
       curriculum: state.courseContexts.get(course.id),
       checkedAt,

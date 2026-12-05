@@ -1418,6 +1418,7 @@ export async function createApplication(env: Env): Promise<Application> {
     usage: usageTime,
   })
   const recordedLearningAccess = new LearnerLegacyRecordedAccessService({
+    positive: { decisions: accessRights.decisions, rights: accessRights.rights },
     origin: createLearnerLegacyAccessOriginHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,

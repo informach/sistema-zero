@@ -652,6 +652,7 @@ export interface JourneyCourseLockView {
 
 export type CourseAccessReason =
   | 'journey'
+  | 'profile-license'
   | 'direct-purchase'
   | 'gift'
   | 'manual-grant'

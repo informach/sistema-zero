@@ -157,15 +157,17 @@ export class LearningLessonAuthorization {
       if (course.modality === 'recorded') {
         // A regra vigente é V1 com comparação em sombra. A origem vem do Auth,
         // separada do criador histórico e do responsável que autorizou esta Study.
-        const access = await this.deps.recorded.read(context, course, action),
-          source = access.entitlement.toSnapshot()
+        const access = await this.deps.recorded.read(context, course, action)
         access.assertCurrent()
         grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
+        if (access.entitlement) {
+          const source = access.entitlement.toSnapshot()
+          commerceAccessSource = {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          }
         }
       } else {
         const decision: AccessDecision = await this.deps.decisions.decide(

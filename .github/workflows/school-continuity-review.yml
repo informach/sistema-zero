@@ -18,9 +18,28 @@ jobs:
         with:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
+      - name: Reproduzir a perda da vaga por perfil antes da correção
+        working-directory: packages/members
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin f676416f69be389300538eb0b56090fbe27dfb5a
+          path=src/application/learning/learner-legacy-recorded-access.service.ts
+          git show "f676416f69be389300538eb0b56090fbe27dfb5a:packages/members/$path" > "$path"
+          set +e
+          bun test tests/unit/learner-legacy-recorded-access.test.ts -t 'perfil assumido' > "$RUNNER_TEMP/school-profile-before.log" 2>&1
+          status=$?
+          set -e
+          git restore --source=HEAD -- "$path"
+          cat "$RUNNER_TEMP/school-profile-before.log"
+          test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
         run: bun test src/learning-identity/school-commercial-origin.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: bun test tests/unit/learner-legacy-recorded-access.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: school-profile-baseline
+          path: ${{ runner.temp }}/school-profile-before.log

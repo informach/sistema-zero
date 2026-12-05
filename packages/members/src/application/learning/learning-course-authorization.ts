@@ -241,26 +241,34 @@ export class LearningCourseAuthorization {
       )
         throw new AccessDeniedError()
       if (course.modality === 'recorded') {
-        const legacy = await this.deps.recorded.read(context, course),
-          source = legacy.entitlement.toSnapshot()
+        const legacy = await this.deps.recorded.read(context, course)
         deadline = Math.min(deadline, Date.parse(legacy.validUntil))
         assertCurrent()
-        access = {
-          accessType: source.accessType,
-          expiresAt: source.expiresAt?.toISOString() ?? null,
-        }
-        period =
-          source.expiresAt || source.snapshot.accessPolicy?.mode === 'lifetime'
-            ? {
-                startsAt: source.snapshot.accessStartsAt ?? source.grantedAt.toISOString(),
-                endsAt: source.expiresAt?.toISOString() ?? null,
-              }
-            : null
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
+        if (legacy.license) {
+          access = {
+            accessType: legacy.license.resource.kind === 'journey' ? 'journey' : 'course',
+            expiresAt: legacy.license.period.endsAt,
+          }
+          period = legacy.license.period
+        } else {
+          const source = legacy.entitlement.toSnapshot()
+          access = {
+            accessType: source.accessType,
+            expiresAt: source.expiresAt?.toISOString() ?? null,
+          }
+          period =
+            source.expiresAt || source.snapshot.accessPolicy?.mode === 'lifetime'
+              ? {
+                  startsAt: source.snapshot.accessStartsAt ?? source.grantedAt.toISOString(),
+                  endsAt: source.expiresAt?.toISOString() ?? null,
+                }
+              : null
+          commerceAccessSource = {
+            entitlementId: source.id,
+            sourceKind: source.sourceKind,
+            sourceId: source.sourceId,
+            subscriptionId: source.subscriptionId,
+          }
         }
         accessReason = legacy.accessReason
         curriculum = legacy.curriculum
