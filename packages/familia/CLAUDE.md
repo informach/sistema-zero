@@ -593,12 +593,12 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
   regravam os tokens da MESMA sessão.
 - **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta
   `FamilySessionBoundary` (a aba aberta com outra conta para de gravar) e `KidsOriginProvider`.
-- **Ponte para o Kids** (`lib/kids-bridge.ts`, `kidsHref`; página `app/(app)/kids/[...destino]`):
-  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3 e
-  o aceite do convite de responsável) abre por `/kids/<caminho>`; a entrada da criança NÃO passa
-  pela ponte (é a entrega do aparelho, seção 1.7),
-  só destinos da lista (`isKidsBridgePath`). O endereço vem de `server/kids-url.ts`
-  (`KIDS_COMMUNITY_URL`, opcional): sem ele a ponte explica onde fica, nunca monta link quebrado.
+- **Ponte para o Kids: saiu (#32, 05/12/2026).** Os cursos para pais, a assinatura e o aceite do
+  convite moram aqui; `PARENT_COURSES_HREF` = `/aprender`, `parentCourseHref` = `/cursos/<slug>`,
+  `FAMILY_PLANS_HREF` = `/conta/assinar`. A página `app/(app)/kids/[...destino]` só leva links
+  antigos `/kids/pais/...` ao lugar novo (`lib/kids-bridge-redirect.ts`, teste
+  `tests/kids-bridge-redirect.test.ts`). O endereço do Kids (`server/kids-url.ts`,
+  `KIDS_COMMUNITY_URL`) continua para a entrada da criança e o jogo publicado.
   `useKidsOrigin`/`kidsPlayUrl` dão o jogo publicado da criança no Kids.
 - **Cartão do jogo:** o `GameCardDialog` (member-shell, `brand` = a logo do Família, link absoluto do jogo no Kids)
   imprime só o cartão

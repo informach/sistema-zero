@@ -24,7 +24,7 @@ describe('lote 15: o perfil extra no teto (Família)', () => {
       'Você usou todos os 2 perfis do seu plano. Cada criança a mais entra com um perfil extra, por R$ 39,90 por mês.',
     )
     expect(screen.getByRole('link', { name: 'Incluir um perfil extra' }).getAttribute('href')).toBe(
-      '/kids/pais/conta/planos',
+      '/conta/assinar',
     )
   })
   test('sem plano ou no limite de perfis extras: o recado de antes', () => {
