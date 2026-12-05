@@ -156,4 +156,9 @@ O witness vermelho intencional do contrato de herança é seguido pela prova cor
 e o resultado final abaixo, conferir staging limpa antes do merge e preservar qualquer avanço
 da outra frente. Não fazer push da staging nem deploy no encerramento desta sessão.
 
-**Fechamento:** aguardando a última rodada do lote e o merge local. Atualizar antes de encerrar.
+**CI aprovado:** [47540763550](https://github.com/informach/sistema-zero/actions/runs/47540763550),
+**31/31 jobs com sucesso**, código `da635fcd7d899f0d8bd25201e7c0fcbc2e2fbfd0`.
+[Registro dos jobs](../qa/2026-12-05-escola-continuity-ci.json). O complemento local posterior
+contém documentação/evidência e reparo de UTF-8 em nove linhas de comentários; todas as linhas
+executáveis foram comparadas e permanecem idênticas ao SHA qualificado. Biome restrito e
+`git diff --check` passaram. O merge local será registrado na cópia deste documento na staging.
