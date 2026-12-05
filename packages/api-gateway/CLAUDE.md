@@ -7,6 +7,13 @@ Em `activity-player-routes.ts`: leituras `members-parents-child-activity-librari
 `members-parents-child-activity-suggest` e `-activity-suggestion-withdraw` (30/min, corpo do
 comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
 `tests/unit/activity-player-routes-config.test.ts`.
+- **Experimentar como adulto** (`/members/parents/children/:profileId/activity-demos`): abrir
+  `members-parents-child-activity-demo-open` (POST, 30/min, corpo do comando, auditada), ler
+  `-activity-demo` (GET `/:demoId`), o projeto `-activity-demo-project` (GET
+  `/:demoId/projects/:stepId`, 240/min), a chave `-activity-demo-project-key` (GET
+  `…/key/:sha256`, 240/min), salvar `-activity-demo-project-commit` (POST, 120/min, auditada) e o
+  material `-activity-demo-material` (GET `/:demoId/materials/:materialId`, 240/min). JWT de conta
+  ativa; o responsável alcança pelo `/members/parents/*` e a criança nunca. Sem DELETE.
 
 
 ## Extra em conferência pela equipe (proposta Família, 04/12/2026)

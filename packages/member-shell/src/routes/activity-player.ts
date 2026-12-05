@@ -15,9 +15,11 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import {
   ActivityMediationGuideSchema,
+  GuardianActivityDemoSchema,
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
   LearnerActivitySuggestionListSchema,
+  OpenGuardianActivityDemoCommandSchema,
 } from '@sistemazero/core/activity-guidance'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -104,7 +106,8 @@ const ATTEMPT_ACTIONS = new Set([
 const SaveBodySchema = z.strictObject({
   operationId: IdentityUuidSchema,
   expectedRevision: z.number().int().min(0).max(100_000),
-  project: z.unknown(),
+  /** Ausente não é projeto vazio: sem isto o corpo sem `project` virava 413. */
+  project: z.unknown().refine((value) => value !== undefined),
 })
 const MaterialSchema = z.object({
   materialId: z.string().min(1).max(200),
@@ -144,6 +147,106 @@ function parentPageQuery(request: Request): Record<string, string> | Response {
   }
 }
 
+/** Chamada ao Members já presa ao pedido (sinal e prazo de quem a monta). */
+type Send = (
+  path: string,
+  method: Method,
+  body?: unknown,
+) => Promise<{ status: number; body: unknown }>
+type ProjectSave = {
+  operationId: string
+  expectedRevision: number
+  text: string
+  bytes: Uint8Array
+  sha: string
+}
+const validMaterialId = (value: string) => /^\S{1,200}$/.test(value)
+
+/** O corpo do salvar, conferido antes de qualquer rede: o projeto vira os bytes e o hash. */
+async function projectSaveOf(request: Request): Promise<ProjectSave | Response> {
+  const raw = await bodyOf(request, ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024)
+  if (raw instanceof Response) return raw
+  const body = SaveBodySchema.safeParse(raw)
+  if (!body.success) return failure('INVALID_BODY', 'Projeto inválido.', 400)
+  const text = JSON.stringify(body.data.project)
+  const bytes = new TextEncoder().encode(text)
+  if (bytes.byteLength < 2 || bytes.byteLength > ATTEMPT_PROJECT_MAX_BYTES)
+    return failure('PAYLOAD_TOO_LARGE', 'O projeto passou do tamanho que dá para salvar.', 413)
+  return {
+    operationId: body.data.operationId,
+    expectedRevision: body.data.expectedRevision,
+    text,
+    bytes,
+    sha: sha256(bytes),
+  }
+}
+
+/**
+ * Projeto e materiais de quem é dono do projeto no Members (a tentativa da criança ou a
+ * demonstração do responsável; `base` é o caminho dele). O Members autoriza e diz a chave; o BFF
+ * lê ou grava no bucket privado e confere o SHA-256. Regra única dos dois donos.
+ */
+const storedProject = {
+  /** A revisão salva mais recente ou o ponto de partida publicado, com o hash conferido. */
+  async read(send: Send, storage: ActivityStorage, base: string, stepId: string) {
+    const result = await send(`${base}/projects/${stepId}`, 'GET')
+    if (result.status >= 400) return upstreamError(result)
+    const source = AttemptProjectSourceSchema.safeParse(result.body)
+    if (!source.success) return UNAVAILABLE()
+    const key =
+      source.data.kind === 'saved' ? source.data.storageKey : materialKey(source.data.sha256)
+    const object = await storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
+    if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
+    const text = new TextDecoder().decode(object.bytes)
+    return reply({ revision: source.data.revision, project: JSON.parse(text), text })
+  },
+  /** Salva: o Members deriva a chave; o BFF grava os bytes e só então confirma. */
+  async save(
+    send: Send,
+    storage: ActivityStorage,
+    base: string,
+    stepId: string,
+    save: ProjectSave,
+  ) {
+    const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
+    if (keyResult.status >= 400) return upstreamError(keyResult)
+    const key = KeySchema.safeParse(keyResult.body)
+    if (!key.success) return UNAVAILABLE()
+    await storage.create(key.data.storageKey, save.bytes, PROJECT_CONTENT_TYPE)
+    const commit = await send(`${base}/projects/${stepId}`, 'POST', {
+      operationId: save.operationId,
+      expectedRevision: save.expectedRevision,
+      sha256: save.sha,
+      bytes: save.bytes.byteLength,
+    })
+    if (commit.status >= 400) return upstreamError(commit)
+    const parsed = CommitSchema.safeParse(commit.body)
+    return parsed.success && parsed.data.stepId === stepId
+      ? reply({ ...parsed.data, text: save.text })
+      : UNAVAILABLE()
+  },
+  /** Documento da etapa ou recurso da criança (nunca solução nem guia), com o hash conferido. */
+  async material(send: Send, storage: ActivityStorage, base: string, materialId: string) {
+    const result = await send(`${base}/materials/${encodeURIComponent(materialId)}`, 'GET')
+    if (result.status >= 400) return upstreamError(result)
+    const material = MaterialSchema.safeParse(result.body)
+    if (!material.success || material.data.bytes > MATERIAL_MAX_BYTES) return UNAVAILABLE()
+    const object = await storage.read(materialKey(material.data.sha256), MATERIAL_MAX_BYTES)
+    if (sha256(object.bytes) !== material.data.sha256) return UNAVAILABLE()
+    return new NextResponse(object.bytes as unknown as BodyInit, {
+      status: 200,
+      headers: {
+        'content-type': material.data.mime,
+        'cache-control': 'private, no-store',
+        'content-disposition': 'inline',
+        'x-content-type-options': 'nosniff',
+        'content-security-policy':
+          "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+      },
+    })
+  },
+}
+
 /**
  * Player de atividades da criança (P1-11), com o JWT da própria sessão de estudo. Os corpos vão
  * como vieram (o Members valida pelos schemas estritos do Core) e as respostas são remontadas pelo
@@ -178,6 +281,11 @@ export function createActivityPlayerRoutes(deps: {
       ...(body === undefined ? {} : { body }),
       ...(query === undefined ? {} : { query }),
     })
+  const sender =
+    (request: Request): Send =>
+    (path, method, body) =>
+      call(request, path, method, body)
+  const attempt = (attemptId: string) => `/members/activity-attempts/${attemptId}`
   /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
   async function forward<T>(
     request: Request,
@@ -433,74 +541,21 @@ export function createActivityPlayerRoutes(deps: {
           return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
         return guarded(
           request,
-          async () => {
-            const result = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
-              'GET',
-            )
-            if (result.status >= 400) return upstreamError(result)
-            const source = AttemptProjectSourceSchema.safeParse(result.body)
-            if (!source.success) return UNAVAILABLE()
-            const key =
-              source.data.kind === 'saved'
-                ? source.data.storageKey
-                : materialKey(source.data.sha256)
-            const object = await deps.storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
-            if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
-            const text = new TextDecoder().decode(object.bytes)
-            return reply({ revision: source.data.revision, project: JSON.parse(text), text })
-          },
+          () => storedProject.read(sender(request), deps.storage, attempt(attemptId), stepId),
           'activity.project_read_failed',
         )
       },
-      /** Salva: o Members autoriza e deriva a chave; o BFF grava os bytes e só então confirma. */
       async POST(request: Request, { params }: Params<{ attemptId: string; stepId: string }>) {
         const denied = await child(true)
         if (denied) return denied
         const { attemptId, stepId } = await params
         if (!uuid(attemptId) || !uuid(stepId))
           return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
-        const raw = await bodyOf(request, ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024)
-        if (raw instanceof Response) return raw
-        const body = SaveBodySchema.safeParse(raw)
-        if (!body.success) return failure('INVALID_BODY', 'Projeto inválido.', 400)
-        const text = JSON.stringify(body.data.project)
-        const bytes = new TextEncoder().encode(text)
-        if (bytes.byteLength < 2 || bytes.byteLength > ATTEMPT_PROJECT_MAX_BYTES)
-          return failure(
-            'PAYLOAD_TOO_LARGE',
-            'O projeto passou do tamanho que dá para salvar.',
-            413,
-          )
-        const sha = sha256(bytes)
+        const save = await projectSaveOf(request)
+        if (save instanceof Response) return save
         return guarded(
           request,
-          async () => {
-            const keyResult = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}/key/${sha}`,
-              'GET',
-            )
-            if (keyResult.status >= 400) return upstreamError(keyResult)
-            const key = KeySchema.safeParse(keyResult.body)
-            if (!key.success) return UNAVAILABLE()
-            await deps.storage.create(key.data.storageKey, bytes, PROJECT_CONTENT_TYPE)
-            const commit = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
-              'POST',
-              {
-                operationId: body.data.operationId,
-                expectedRevision: body.data.expectedRevision,
-                sha256: sha,
-                bytes: bytes.byteLength,
-              },
-            )
-            if (commit.status >= 400) return upstreamError(commit)
-            const parsed = CommitSchema.safeParse(commit.body)
-            return parsed.success ? reply({ ...parsed.data, text }) : UNAVAILABLE()
-          },
+          () => storedProject.save(sender(request), deps.storage, attempt(attemptId), stepId, save),
           'activity.project_save_failed',
         )
       },
@@ -511,36 +566,12 @@ export function createActivityPlayerRoutes(deps: {
         const denied = await child(false)
         if (denied) return denied
         const { attemptId, materialId } = await params
-        if (!uuid(attemptId) || !/^\S{1,200}$/.test(materialId))
+        if (!uuid(attemptId) || !validMaterialId(materialId))
           return failure('NOT_FOUND', 'Material não encontrado.', 404)
         return guarded(
           request,
-          async () => {
-            const result = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/materials/${encodeURIComponent(materialId)}`,
-              'GET',
-            )
-            if (result.status >= 400) return upstreamError(result)
-            const material = MaterialSchema.safeParse(result.body)
-            if (!material.success || material.data.bytes > MATERIAL_MAX_BYTES) return UNAVAILABLE()
-            const object = await deps.storage.read(
-              materialKey(material.data.sha256),
-              MATERIAL_MAX_BYTES,
-            )
-            if (sha256(object.bytes) !== material.data.sha256) return UNAVAILABLE()
-            return new NextResponse(object.bytes as unknown as BodyInit, {
-              status: 200,
-              headers: {
-                'content-type': material.data.mime,
-                'cache-control': 'private, no-store',
-                'content-disposition': 'inline',
-                'x-content-type-options': 'nosniff',
-                'content-security-policy':
-                  "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
-              },
-            })
-          },
+          () =>
+            storedProject.material(sender(request), deps.storage, attempt(attemptId), materialId),
           'activity.material_failed',
         )
       },
@@ -588,6 +619,18 @@ function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGatew
     return null
   }
 
+  const call = (
+    request: Request,
+    path: string,
+    method: Method,
+    options: { body?: unknown; query?: Record<string, string> } = {},
+  ) =>
+    deps.gateway(path, {
+      method,
+      signal: request.signal,
+      timeoutMs: method === 'GET' ? 8_000 : 15_000,
+      ...options,
+    })
   async function forward<T>(
     request: Request,
     path: string,
@@ -595,17 +638,16 @@ function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGatew
     schema: z.ZodType<T>,
     options: { body?: unknown; query?: Record<string, string> } = {},
   ) {
-    const result = await deps.gateway(path, {
-      method,
-      signal: request.signal,
-      timeoutMs: method === 'GET' ? 8_000 : 15_000,
-      ...options,
-    })
+    const result = await call(request, path, method, options)
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     return parsed.success ? reply(parsed.data) : UNAVAILABLE()
   }
-  return { parent, forward }
+  const sender =
+    (request: Request): Send =>
+    (path, method, body) =>
+      call(request, path, method, body === undefined ? {} : { body })
+  return { parent, call, forward, sender }
 }
 
 /** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
@@ -706,16 +748,29 @@ export function createGuardianPairRoutes(deps: {
 }
 
 /**
- * Bibliotecas de atividades no Família (Etapa 3): o catálogo de um filho, o guia de mediação e as
- * sugestões. O perfil vai na rota e o Members confere no Auth a permissão atual do responsável.
+ * Bibliotecas de atividades no Família (Etapa 3): o catálogo de um filho, o guia de mediação, as
+ * sugestões e o "Experimentar como adulto". O perfil vai na rota e o Members confere no Auth a
+ * permissão atual do responsável. A demonstração usa o mesmo bucket e as mesmas conferências de
+ * projeto e material do player da criança (`storedProject`), com o dono no Members trocado.
  */
 export function createGuardianLibraryRoutes(deps: {
   session: ActivitySession
   gateway: ActivityGateway
+  storage: ActivityStorage
 }) {
-  const { parent, forward } = guardianAccess(deps)
+  const { parent, call, forward, sender } = guardianAccess(deps)
   const child = (profileId: string) => `/members/parents/children/${profileId}`
+  const demoOf = (profileId: string, demoId: string) =>
+    `${child(profileId)}/activity-demos/${demoId}`
   const notFound = () => failure('NOT_FOUND', 'Não encontramos esta página.', 404)
+  /** A demonstração remontada pelo contrato; outra demonstração que a pedida = indisponível. */
+  async function demoReply(result: { status: number; body: unknown }, demoId?: string) {
+    if (result.status >= 400) return upstreamError(result)
+    const parsed = GuardianActivityDemoSchema.safeParse(result.body)
+    if (!parsed.success || (demoId !== undefined && parsed.data.demoId !== demoId))
+      return UNAVAILABLE()
+    return reply(parsed.data)
+  }
   return {
     catalogue: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
@@ -822,6 +877,104 @@ export function createGuardianLibraryRoutes(deps: {
               { body },
             ),
           'libraries.withdraw_failed',
+        )
+      },
+    },
+    /** "Experimentar como adulto": abrir (ou reabrir) a demonstração da revisão e variante. */
+    demoOpen: {
+      async POST(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const raw = await bodyOf(request)
+        if (raw instanceof Response) return raw
+        const body = OpenGuardianActivityDemoCommandSchema.safeParse(raw)
+        if (!body.success) return failure('INVALID_BODY', 'Pedido inválido.', 400)
+        return guarded(
+          request,
+          async () =>
+            demoReply(
+              await call(request, `${child(profileId)}/activity-demos`, 'POST', {
+                body: body.data,
+              }),
+            ),
+          'libraries.demo_open_failed',
+        )
+      },
+    },
+    demo: {
+      async GET(request: Request, { params }: Params<{ profileId: string; demoId: string }>) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId, demoId } = await params
+        if (!uuid(profileId) || !uuid(demoId)) return notFound()
+        return guarded(
+          request,
+          async () => demoReply(await call(request, demoOf(profileId, demoId), 'GET'), demoId),
+          'libraries.demo_failed',
+        )
+      },
+    },
+    demoProject: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
+      ) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId, demoId, stepId } = await params
+        if (![profileId, demoId, stepId].every(uuid)) return notFound()
+        return guarded(
+          request,
+          () =>
+            storedProject.read(sender(request), deps.storage, demoOf(profileId, demoId), stepId),
+          'libraries.demo_project_read_failed',
+        )
+      },
+      async POST(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
+      ) {
+        const denied = await parent(true)
+        if (denied) return denied
+        const { profileId, demoId, stepId } = await params
+        if (![profileId, demoId, stepId].every(uuid)) return notFound()
+        const save = await projectSaveOf(request)
+        if (save instanceof Response) return save
+        return guarded(
+          request,
+          () =>
+            storedProject.save(
+              sender(request),
+              deps.storage,
+              demoOf(profileId, demoId),
+              stepId,
+              save,
+            ),
+          'libraries.demo_project_save_failed',
+        )
+      },
+    },
+    demoMaterial: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; materialId: string }>,
+      ) {
+        const denied = await parent(false)
+        if (denied) return denied
+        const { profileId, demoId, materialId } = await params
+        if (!uuid(profileId) || !uuid(demoId) || !validMaterialId(materialId)) return notFound()
+        return guarded(
+          request,
+          () =>
+            storedProject.material(
+              sender(request),
+              deps.storage,
+              demoOf(profileId, demoId),
+              materialId,
+            ),
+          'libraries.demo_material_failed',
         )
       },
     },

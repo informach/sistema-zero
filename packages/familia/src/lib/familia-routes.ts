@@ -9,6 +9,7 @@ export const FAMILIA_ROUTES = {
   aprender: '/aprender',
   certificados: '/aprender/certificados',
   bibliotecas: '/aprender/bibliotecas',
+  experimentar: '/aprender/bibliotecas/experimentar',
   comunidade: '/comunidade',
   criar: '/criar',
   jornada: '/criar/jornada',

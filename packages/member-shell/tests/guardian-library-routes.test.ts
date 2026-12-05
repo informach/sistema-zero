@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -44,17 +44,48 @@ const view = {
 const params = <T>(value: T) => ({ params: Promise.resolve(value) })
 type Call = { path: string; method: string; body: unknown; query: unknown }
 
-function routesFor(user: SessionUser | null, respond: (call: Call) => unknown, status = 200) {
+type Stored = { bytes: Uint8Array; contentType: string | null }
+/** Bucket privado em memória: guarda o que o BFF grava e devolve o que o teste pôs. */
+function memoryStorage(initial: Record<string, string> = {}) {
+  const objects = new Map<string, Stored>(
+    Object.entries(initial).map(([key, text]) => [
+      key,
+      { bytes: new TextEncoder().encode(text), contentType: null },
+    ]),
+  )
+  const created: string[] = []
+  return {
+    objects,
+    created,
+    async read(key: string) {
+      const object = objects.get(key)
+      if (!object) throw new Error(`sem objeto ${key}`)
+      return object
+    },
+    async create(key: string, bytes: Uint8Array, contentType: string) {
+      created.push(key)
+      objects.set(key, { bytes, contentType })
+    },
+  }
+}
+
+function routesFor(
+  user: SessionUser | null,
+  respond: (call: Call) => unknown,
+  status: number | ((call: Call) => number) = 200,
+  storage = memoryStorage(),
+) {
   const calls: Call[] = []
   const routes = createGuardianLibraryRoutes({
     session: { getSession: async () => user },
+    storage,
     gateway: async (path, options) => {
       const call = { path, method: options.method, body: options.body, query: options.query }
       calls.push(call)
-      return { status, body: respond(call) }
+      return { status: typeof status === 'number' ? status : status(call), body: respond(call) }
     },
   })
-  return { routes, calls }
+  return { routes, calls, storage }
 }
 
 describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => {
@@ -207,5 +238,277 @@ describe('"Para fazer" da criança no BFF', () => {
       },
     })
     expect((await adult.suggestions.GET(new Request('http://fixture'))).status).toBe(403)
+  })
+})
+
+const sha = (text: string) => createHash('sha256').update(text).digest('hex')
+const demoId = randomUUID(),
+  variant = randomUUID(),
+  build = randomUUID(),
+  play = randomUUID(),
+  close = randomUUID(),
+  criterion = randomUUID()
+const baseline = {
+  kind: 'project',
+  tool: 'studio',
+  materialId: 'baseline-1',
+  sha256: 'a'.repeat(64),
+  formatVersion: 'p111',
+}
+const demo = {
+  demoId,
+  libraryId: library,
+  activityId: activity,
+  revisionId: revision,
+  variantId: variant,
+  revisionCurrent: true,
+  content: {
+    title: 'Regra que muda o jogo',
+    variantId: variant,
+    variantTitle: 'Construção em casa',
+    devices: ['desktop'],
+    format: 'complete',
+    estimatedMinutes: 25,
+    startingInstructions: 'Abra o projeto base e crie a sua regra.',
+    objectives: [{ id: randomUUID(), observableResult: 'O projeto responde à regra.' }],
+    criteria: [{ id: criterion, statement: 'A regra muda uma ação do jogo.' }],
+    baseline,
+    steps: [
+      {
+        id: build,
+        title: 'Construir',
+        learnerDocument: { kind: 'learner_document', materialId: 'doc-1', sha256: 'b'.repeat(64) },
+        workspace: {
+          kind: 'project',
+          tool: 'studio',
+          start: { kind: 'material', project: baseline },
+          importFromSteps: [],
+        },
+        criterionIds: [criterion],
+        assets: [],
+      },
+      {
+        id: play,
+        title: 'Jogar',
+        learnerDocument: { kind: 'learner_document', materialId: 'doc-2', sha256: 'c'.repeat(64) },
+        workspace: { kind: 'playtest', projectStepId: build },
+        criterionIds: [],
+        assets: [],
+      },
+      {
+        id: close,
+        title: 'Contar',
+        learnerDocument: { kind: 'learner_document', materialId: 'doc-3', sha256: 'd'.repeat(64) },
+        workspace: { kind: 'reflection' },
+        criterionIds: [],
+        assets: [],
+      },
+    ],
+  },
+  steps: [
+    { stepId: build, kind: 'project', projectStepId: build, latestRevision: 0 },
+    { stepId: play, kind: 'playtest', projectStepId: build, latestRevision: 0 },
+    { stepId: close, kind: 'reflection', projectStepId: null, latestRevision: 0 },
+  ],
+}
+const demoPath = `/members/parents/children/${profile}/activity-demos`
+const post = (body: unknown) =>
+  new Request('http://fixture', { method: 'POST', body: JSON.stringify(body) })
+
+describe('"Experimentar como adulto" no BFF do responsável', () => {
+  test('abrir: corpo estrito pelo Core, resposta remontada e ids conferidos sem rede', async () => {
+    const { routes, calls } = routesFor(parent, () => demo)
+    const command = { operationId: randomUUID(), revisionId: revision }
+    const opened = await routes.demoOpen.POST(post(command), params({ profileId: profile }))
+    expect(opened.status).toBe(200)
+    expect(await opened.json()).toEqual(demo)
+    expect(opened.headers.get('cache-control')).toBe('private, no-store')
+    // O Core completa a variante ausente com `null` antes de sair.
+    expect(calls).toEqual([
+      { path: demoPath, method: 'POST', body: { ...command, variantId: null }, query: undefined },
+    ])
+
+    const extra = await routes.demoOpen.POST(
+      post({ ...command, profileId: profile }),
+      params({ profileId: profile }),
+    )
+    expect(extra.status).toBe(400)
+    const badProfile = await routes.demoOpen.POST(post(command), params({ profileId: 'x' }))
+    expect(badProfile.status).toBe(404)
+    const badDemo = await routes.demo.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId: 'nao-e-uuid' }),
+    )
+    expect(badDemo.status).toBe(404)
+    expect(calls).toHaveLength(1)
+  })
+
+  test('resposta fora do contrato ou de outra demonstração = indisponível', async () => {
+    const leaky = routesFor(parent, () => ({ ...demo, solution: 'nunca' }))
+    const opened = await leaky.routes.demoOpen.POST(
+      post({ operationId: randomUUID(), revisionId: revision }),
+      params({ profileId: profile }),
+    )
+    expect(opened.status).toBe(503)
+    const other = routesFor(parent, () => ({ ...demo, demoId: randomUUID() }))
+    const read = await other.routes.demo.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId }),
+    )
+    expect(read.status).toBe(503)
+    expect(other.calls[0]?.path).toBe(`${demoPath}/${demoId}`)
+  })
+
+  test('projeto: lê o ponto de partida pelo hash e salva pela chave que o Members deu', async () => {
+    const start = JSON.stringify({ blocks: [] })
+    const storage = memoryStorage({ [`activity-materials/${sha(start)}`]: start })
+    const project = { blocks: ['quando começar'] }
+    const text = JSON.stringify(project)
+    const key = `activity-demos/${demoId}/${build}/${sha(text)}.json`
+    const { routes, calls } = routesFor(
+      parent,
+      (call) => {
+        if (call.method === 'GET' && call.path.includes('/key/')) return { storageKey: key }
+        if (call.method === 'GET')
+          return { kind: 'material', materialId: 'baseline-1', sha256: sha(start), revision: 0 }
+        return { stepId: build, revision: 1, sha256: sha(text) }
+      },
+      200,
+      storage,
+    )
+    const read = await routes.demoProject.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(read.status).toBe(200)
+    expect(await read.json()).toEqual({ revision: 0, project: { blocks: [] }, text: start })
+
+    const operationId = randomUUID()
+    const saved = await routes.demoProject.POST(
+      post({ operationId, expectedRevision: 0, project }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toEqual({ stepId: build, revision: 1, sha256: sha(text), text })
+    expect(storage.created).toEqual([key])
+    expect(new TextDecoder().decode(storage.objects.get(key)?.bytes)).toBe(text)
+    expect(calls.map((call) => `${call.method} ${call.path}`)).toEqual([
+      `GET ${demoPath}/${demoId}/projects/${build}`,
+      `GET ${demoPath}/${demoId}/projects/${build}/key/${sha(text)}`,
+      `POST ${demoPath}/${demoId}/projects/${build}`,
+    ])
+    expect(calls[2]?.body).toEqual({
+      operationId,
+      expectedRevision: 0,
+      sha256: sha(text),
+      bytes: new TextEncoder().encode(text).byteLength,
+    })
+  })
+
+  test('projeto: hash divergente no bucket, commit de outra etapa e conflito do Members', async () => {
+    const storage = memoryStorage({ [`activity-materials/${'e'.repeat(64)}`]: '{"mexido":1}' })
+    const tampered = routesFor(
+      parent,
+      () => ({ kind: 'material', materialId: 'baseline-1', sha256: 'e'.repeat(64), revision: 0 }),
+      200,
+      storage,
+    )
+    const read = await tampered.routes.demoProject.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(read.status).toBe(503)
+
+    const project = { blocks: [] }
+    const wrongStep = routesFor(parent, (call) =>
+      call.path.includes('/key/')
+        ? { storageKey: `activity-demos/${demoId}/${build}/x.json` }
+        : { stepId: play, revision: 1, sha256: sha(JSON.stringify(project)) },
+    )
+    const saved = await wrongStep.routes.demoProject.POST(
+      post({ operationId: randomUUID(), expectedRevision: 0, project }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(saved.status).toBe(503)
+
+    const conflict = routesFor(
+      parent,
+      (call) =>
+        call.path.includes('/key/')
+          ? { storageKey: `activity-demos/${demoId}/${build}/y.json` }
+          : { error: { code: 'ATTEMPT_PROJECT_CONFLICT', message: 'Outra aba salvou antes.' } },
+      (call) => (call.method === 'POST' ? 409 : 200),
+    )
+    const stale = await conflict.routes.demoProject.POST(
+      post({ operationId: randomUUID(), expectedRevision: 0, project }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(stale.status).toBe(409)
+    expect(await stale.json()).toEqual({
+      error: { code: 'ATTEMPT_PROJECT_CONFLICT', message: 'Outra aba salvou antes.' },
+    })
+
+    const invalid = routesFor(parent, () => {
+      throw new Error('não deveria chamar')
+    })
+    const body = await invalid.routes.demoProject.POST(
+      post({ operationId: randomUUID(), expectedRevision: 0 }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(body.status).toBe(400)
+    expect(invalid.calls).toEqual([])
+  })
+
+  test('material: só pelo hash que o Members confirmou, servido sem execução', async () => {
+    const doc = '<p>Passo a passo</p>'
+    const storage = memoryStorage({ [`activity-materials/${sha(doc)}`]: doc })
+    const { routes, calls } = routesFor(
+      parent,
+      () => ({
+        materialId: 'doc-1',
+        sha256: sha(doc),
+        mime: 'text/html',
+        bytes: doc.length,
+        title: 'Guia da criança',
+      }),
+      200,
+      storage,
+    )
+    const response = await routes.demoMaterial.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId, materialId: 'doc-1' }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe(doc)
+    expect(response.headers.get('content-security-policy')).toContain('sandbox')
+    expect(calls[0]?.path).toBe(`${demoPath}/${demoId}/materials/doc-1`)
+  })
+
+  test('suporte lê mas não abre nem salva; a criança não alcança', async () => {
+    const support = routesFor({ ...parent, act: { sub: randomUUID() } } as SessionUser, () => demo)
+    const open = await support.routes.demoOpen.POST(
+      post({ operationId: randomUUID(), revisionId: revision }),
+      params({ profileId: profile }),
+    )
+    expect(open.status).toBe(403)
+    const save = await support.routes.demoProject.POST(
+      post({ operationId: randomUUID(), expectedRevision: 0, project: {} }),
+      params({ profileId: profile, demoId, stepId: build }),
+    )
+    expect(save.status).toBe(403)
+    const read = await support.routes.demo.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId }),
+    )
+    expect(read.status).toBe(200)
+    expect(support.calls.map((call) => call.method)).toEqual(['GET'])
+
+    const asChild = routesFor(student, () => demo)
+    const childRead = await asChild.routes.demo.GET(
+      new Request('http://fixture'),
+      params({ profileId: profile, demoId }),
+    )
+    expect(childRead.status).toBe(403)
+    expect(asChild.calls).toEqual([])
   })
 })

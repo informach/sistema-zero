@@ -5,25 +5,41 @@ import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { type ComponentType, useEffect, useMemo, useRef, useState } from 'react'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
-import { ActivityRequestError } from './activity-player-api'
+import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
 type StudioModule = typeof import('@sistemazero/studio')
 type Project = Parameters<StudioModule['StudioLesson']>[0]['initialProject']
 
+/** De onde vem e para onde vai o projeto da etapa (a tentativa da criança ou a demonstração). */
+export type ActivityProjectSource = Readonly<{
+  /** Muda quando o projeto é outro (dono ou etapa): abre de novo. */
+  key: string
+  load: () => Promise<LoadedProject>
+  save: (expectedRevision: number, project: unknown, operationId: string) => Promise<SavedProject>
+}>
+
 /**
- * Construir com o Estúdio real (P1-11). O projeto abre da revisão salva mais recente ou do ponto
- * de partida publicado; cada salvamento vai ao BFF com a revisão esperada (duas abas: a segunda
+ * Construir com o Estúdio real. O projeto abre da revisão salva mais recente ou do ponto de
+ * partida publicado; cada salvamento vai ao BFF com a revisão esperada (duas abas: a segunda
  * recebe conflito e a tela pede para recarregar, sem sobrescrever). Mesmo conteúdo não salva de
- * novo. Renderizar só no navegador (Blockly e Monaco).
+ * novo. Renderizar só no navegador (Blockly e Monaco). Comum à tentativa da criança (P1-11) e ao
+ * "Experimentar como adulto" do responsável (Família).
  */
-export function ActivityStudioWorkspace({
-  attemptId,
-  stepId,
-  api,
+export function ActivityStudioEditor({
+  source,
   readOnly,
+  readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
+  idleText = 'Seu projeto é salvo enquanto você trabalha.',
   onRevision,
   onConflict,
-}: ActivityWorkspaceProps) {
+}: Readonly<{
+  source: ActivityProjectSource
+  readOnly: boolean
+  readOnlyText?: string
+  idleText?: string
+  onRevision: (saved: SavedProject) => void
+  onConflict: () => void
+}>) {
   const [Studio, setStudio] = useState<StudioModule['StudioLesson'] | null>(null)
   const [initial, setInitial] = useState<Project | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
@@ -33,21 +49,23 @@ export function ActivityStudioWorkspace({
   const lastText = useRef('')
   // Repetir o MESMO salvamento (queda de rede) usa a mesma operação: nada de conflito falso.
   const pending = useRef<{ revision: number; text: string; operationId: string } | null>(null)
-  const callbacks = useRef({ onRevision, onConflict })
-  callbacks.current = { onRevision, onConflict }
+  const latest = useRef({ source, onRevision, onConflict })
+  latest.current = { source, onRevision, onConflict }
+  const key = source.key
 
   useEffect(() => {
     let alive = true
     // `attempt` é o contador do "Tentar novamente": cada clique abre o projeto de novo.
-    setFailure(attempt >= 0 ? null : 'Tentativa inválida.')
-    Promise.all([import('@sistemazero/studio'), api.loadProject(attemptId, stepId)])
+    setFailure(attempt >= 0 && key ? null : 'Tentativa inválida.')
+    Promise.all([import('@sistemazero/studio'), latest.current.source.load()])
       .then(([mod, loaded]) => {
         if (!alive) return
         revision.current = loaded.revision
         lastText.current = loaded.text
+        pending.current = null
         setStudio(() => mod.StudioLesson)
         setInitial(loaded.project as Project)
-        callbacks.current.onRevision({ revision: loaded.revision, sha256: '', text: loaded.text })
+        latest.current.onRevision({ revision: loaded.revision, sha256: '', text: loaded.text })
       })
       .catch((error) => {
         if (!alive) return
@@ -60,7 +78,7 @@ export function ActivityStudioWorkspace({
     return () => {
       alive = false
     }
-  }, [api, attemptId, stepId, attempt])
+  }, [key, attempt])
 
   const persistence = useMemo(
     () => ({
@@ -68,7 +86,7 @@ export function ActivityStudioWorkspace({
         return null
       },
       async save(project: Project) {
-        if (readOnly) return
+        if (readOnly || !key) return
         const text = JSON.stringify(project)
         if (text === lastText.current) return
         setSaving('saving')
@@ -77,27 +95,21 @@ export function ActivityStudioWorkspace({
           same && pending.current ? pending.current.operationId : crypto.randomUUID()
         pending.current = { revision: revision.current, text, operationId: operation }
         try {
-          const saved = await api.saveProject(
-            attemptId,
-            stepId,
-            revision.current,
-            project,
-            operation,
-          )
+          const saved = await latest.current.source.save(revision.current, project, operation)
           pending.current = null
           revision.current = saved.revision
           lastText.current = saved.text
           setSaving('saved')
-          callbacks.current.onRevision(saved)
+          latest.current.onRevision(saved)
         } catch (error) {
           setSaving('failed')
           if (error instanceof ActivityRequestError && error.code === 'ATTEMPT_PROJECT_CONFLICT')
-            callbacks.current.onConflict()
+            latest.current.onConflict()
           throw error
         }
       },
     }),
-    [api, attemptId, stepId, readOnly],
+    [key, readOnly],
   )
 
   if (failure)
@@ -127,8 +139,8 @@ export function ActivityStudioWorkspace({
             : saving === 'failed'
               ? 'Não deu para salvar agora. Seu trabalho continua na tela; tente de novo.'
               : readOnly
-                ? 'Só para ver: esta tentativa já foi encerrada.'
-                : 'Seu projeto é salvo enquanto você trabalha.'}
+                ? readOnlyText
+                : idleText}
       </p>
       <div className="h-[36rem] min-h-[min(24rem,50dvh)] overflow-hidden rounded-2xl border border-border">
         <Studio
@@ -139,6 +151,34 @@ export function ActivityStudioWorkspace({
         />
       </div>
     </div>
+  )
+}
+
+/** O Estúdio da tentativa da criança (P1-11), pelo cliente do player. */
+export function ActivityStudioWorkspace({
+  attemptId,
+  stepId,
+  api,
+  readOnly,
+  onRevision,
+  onConflict,
+}: ActivityWorkspaceProps) {
+  const source = useMemo<ActivityProjectSource>(
+    () => ({
+      key: `${attemptId}:${stepId}`,
+      load: () => api.loadProject(attemptId, stepId),
+      save: (expectedRevision, project, operationId) =>
+        api.saveProject(attemptId, stepId, expectedRevision, project, operationId),
+    }),
+    [api, attemptId, stepId],
+  )
+  return (
+    <ActivityStudioEditor
+      source={source}
+      readOnly={readOnly}
+      onRevision={onRevision}
+      onConflict={onConflict}
+    />
   )
 }
 

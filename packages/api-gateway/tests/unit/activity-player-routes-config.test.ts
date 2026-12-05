@@ -125,3 +125,36 @@ test('bibliotecas no Família: catálogo, guia e sugestões do responsável; a c
     registry.resolve('DELETE', `/members/parents/children/${ID}/activity-suggestions`, 'v1'),
   ).toBeUndefined()
 })
+
+test('experimentar como adulto: demonstração do responsável, escritas auditadas; a criança não alcança', () => {
+  const demo = `/members/parents/children/${ID}/activity-demos`
+  for (const [method, path, id] of [
+    ['POST', demo, 'members-parents-child-activity-demo-open'],
+    ['GET', `${demo}/${OTHER}`, 'members-parents-child-activity-demo'],
+    ['GET', `${demo}/${OTHER}/projects/${ID}`, 'members-parents-child-activity-demo-project'],
+    [
+      'GET',
+      `${demo}/${OTHER}/projects/${ID}/key/${SHA}`,
+      'members-parents-child-activity-demo-project-key',
+    ],
+    [
+      'POST',
+      `${demo}/${OTHER}/projects/${ID}`,
+      'members-parents-child-activity-demo-project-commit',
+    ],
+    ['GET', `${demo}/${OTHER}/materials/m-1`, 'members-parents-child-activity-demo-material'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(id)
+    expect(route?.service).toBe('members')
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    if (method === 'POST') {
+      expect(route?.audit).toBeDefined()
+      expect(route?.maxBodyBytes).toBeLessThanOrEqual(8 * 1024)
+    }
+    expect(kidsMayAccess(parent(), path, method, ID)).toBe(true)
+    expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
+  }
+  expect(registry.resolve('DELETE', `${demo}/${OTHER}`, 'v1')).toBeUndefined()
+})

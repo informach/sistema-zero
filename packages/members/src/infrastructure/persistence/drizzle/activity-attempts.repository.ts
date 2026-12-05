@@ -356,7 +356,13 @@ export class DrizzleActivityAttemptRepository {
     operation: Readonly<{
       actorId: string
       operationId: string
-      kind: 'shared.create' | 'shared.withdraw' | 'suggestion.create' | 'suggestion.withdraw'
+      kind:
+        | 'shared.create'
+        | 'shared.withdraw'
+        | 'suggestion.create'
+        | 'suggestion.withdraw'
+        | 'demo.open'
+        | 'demo.project'
       requestHash: string
     }>,
     now: Date,
@@ -379,12 +385,18 @@ export class DrizzleActivityAttemptRepository {
           this.budgets.set(tx, beforeSql)
           try {
             const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
-            if (operation.kind === 'shared.create' || operation.kind === 'suggestion.create') {
+            if (
+              operation.kind === 'shared.create' ||
+              operation.kind === 'suggestion.create' ||
+              operation.kind === 'demo.open'
+            ) {
               if (pinned.revision.withdrawal?.blocksExecution)
                 throw new ActivityRevisionWithdrawnError()
               if (!pinned.revision.current || pinned.revision.withdrawal)
                 throw new ActivityAccessDeniedError()
             }
+            if (operation.kind === 'demo.project' && pinned.revision.withdrawal?.blocksExecution)
+              throw new ActivityRevisionWithdrawnError()
             const result = await this.operationInTransaction(tx, operation, now, (inner) =>
               work(inner, beforeSql),
             )

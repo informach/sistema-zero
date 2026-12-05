@@ -5,6 +5,7 @@ import {
   ActivityFormatSchema,
   ActivityPublicationContentSchema,
   ActivityToolSchema,
+  LearnerActivityContentSchema,
 } from '../activity-library'
 import { IdentityUuidSchema } from '../identity'
 
@@ -186,3 +187,51 @@ export function toActivityMediationGuide(
     })),
   })
 }
+
+// ── Experimentar como adulto ─────────────────────────────────────────────────────────────────
+
+/**
+ * "Experimentar como adulto" (proposta Família, Etapa 3): o responsável constrói, testa, joga e
+ * guarda a SUA demonstração de uma atividade, dentro do contexto da biblioteca que a licença atual
+ * de um filho cobre. A demonstração é do adulto (uma por conta, revisão e variante): não é
+ * tentativa, não gera conclusão, XP nem registro em nome da criança e não aparece no progresso
+ * dela. Só a variante para casa e só o material da criança; nunca a solução, o guia nem a regra
+ * que confere. Não concede criação livre: o Estúdio abre só o projeto da atividade.
+ *
+ * Abrir de novo a mesma revisão e variante devolve a demonstração que já existe. Sem variante,
+ * a primeira versão para casa.
+ */
+export const OpenGuardianActivityDemoCommandSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.nullable().default(null),
+})
+export type OpenGuardianActivityDemoCommand = z.infer<typeof OpenGuardianActivityDemoCommandSchema>
+
+/** A demonstração aberta: o conteúdo da criança da variante e a revisão salva de cada etapa. */
+export const GuardianActivityDemoSchema = z.strictObject({
+  demoId: IdentityUuidSchema,
+  libraryId: IdentityUuidSchema,
+  activityId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema,
+  /** A revisão deixou de ser a vigente (substituída ou retirada sem bloqueio): segue, com aviso. */
+  revisionCurrent: z.boolean(),
+  content: LearnerActivityContentSchema,
+  steps: z
+    .array(
+      z.strictObject({
+        stepId: IdentityUuidSchema,
+        kind: z.enum(['project', 'playtest', 'reflection']),
+        /** Etapa de projeto (a própria) ou a jogada (`playtest`); `null` na reflexão. */
+        projectStepId: IdentityUuidSchema.nullable(),
+        latestRevision: z.number().int().min(0),
+      }),
+    )
+    .max(64),
+})
+export type GuardianActivityDemo = z.infer<typeof GuardianActivityDemoSchema>
+
+/** Chave do projeto salvo da demonstração: pelo conteúdo, nunca escolhida pelo navegador. */
+export const activityDemoProjectKey = (demoId: string, stepId: string, sha256: string) =>
+  `activity-demos/${demoId}/${stepId}/${sha256}.json`

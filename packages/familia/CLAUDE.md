@@ -28,9 +28,19 @@ sugerir uma atividade sem entrar na conta da criança." `/aprender/bibliotecas`
   `GET …/bibliotecas` (`?libraryId=` para as atividades), `GET
   …/bibliotecas/<biblioteca>/atividades/<atividade>/guia`, `GET|POST …/bibliotecas/sugestoes` e
   `POST …/bibliotecas/sugestoes/<sugestão>/retirar`.
-- ⚠️ Pendente: "Experimentar como adulto" (sem concluir pelo filho) e a oferta avulsa de
-  biblioteca na própria aba.
-- Teste: `tests/activity-libraries.test.tsx` (regras, guia e a tela com fetch falso).
+- **"Experimentar como adulto"** (`FAMILIA_ROUTES.experimentar`,
+  `/aprender/bibliotecas/experimentar?crianca=&revisao=[&variante=]`, link `demoHref` em cada
+  atividade): a página (servidor) só aceita criança do diretório da guarda e UUIDs (`uuidParam`);
+  `DemoClient` (`components/familia/learn/libraries/demo-client.tsx`) abre a demonstração do
+  ADULTO pelo BFF e mostra as etapas: construir no Estúdio real (`ActivityStudioEditor` do
+  member-shell, salvando na conta do adulto), jogar a última revisão salva e a reflexão só como
+  explicação. Sem conferir, jogada registrada, concluir nem progresso: a tela diz que nada conta
+  como trabalho da criança. Atalhos `api/familia/children/[id]/bibliotecas/demonstracoes/**`
+  (`demoOpen`, `demo`, `demoProject`, `demoMaterial`); `guardianLibraries` recebe o
+  `privateActivityStorage` (o MESMO `R2_PRIVATE_BUCKET` do Kids).
+- ⚠️ Pendente: a oferta avulsa de biblioteca na própria aba.
+- Testes: `tests/activity-libraries.test.tsx` (regras, guia e a tela com fetch falso) e
+  `tests/demo-client.test.tsx` (a demonstração, com o Estúdio em dublê).
 
 
 ## O cadeado que mostra valor: `/pacote` e "Mural do meu curso" (proposta Família, 04/12/2026)

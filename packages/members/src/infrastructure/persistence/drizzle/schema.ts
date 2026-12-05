@@ -6683,6 +6683,53 @@ export const activitySuggestions = members.table(
 )
 
 /**
+ * Bibliotecas no Família (proposta Família, Etapa 3): "Experimentar como adulto". O responsável
+ * abre a versão para casa de uma atividade e mexe no projeto, sem concluir nada pela criança: é
+ * um agregado próprio, sem tentativa, evidência, conclusão ou XP. Uma por conta, revisão e
+ * variante (id determinístico). Os bytes do projeto ficam no bucket privado pela chave derivada
+ * do conteúdo (`activityDemoProjectKey`, Core).
+ */
+export const activityGuardianDemos = members.table(
+  'activity_guardian_demos',
+  {
+    id: uuid('id').primaryKey(),
+    accountId: uuid('account_id').notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [unique('activity_guardian_demos_target_uq').on(t.accountId, t.revisionId, t.variantId)],
+)
+
+/** Revisão salva do projeto de uma demonstração (mesma régua das revisões da tentativa). */
+export const activityGuardianDemoRevisions = members.table(
+  'activity_guardian_demo_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    demoId: uuid('demo_id')
+      .notNull()
+      .references(() => activityGuardianDemos.id, { onDelete: 'restrict' }),
+    stepId: uuid('step_id').notNull(),
+    revision: integer('revision').notNull(),
+    sha256: varchar('sha256', { length: 64 }).notNull(),
+    bytes: integer('bytes').notNull(),
+    storageKey: text('storage_key').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('activity_guardian_demo_revisions_step_uq').on(t.demoId, t.stepId, t.revision),
+    check(
+      'activity_guardian_demo_revisions_values_check',
+      sql`${t.revision} >= 1 and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.bytes} between 2 and 2097152`,
+    ),
+  ],
+)
+
+/**
  * P1-11: execução canônica de um curso por perfil e origem. Na F1 só há estudo próprio, que é o
  * adaptador do contexto antigo (o progresso segue nas tabelas atuais). O manifesto fixa a
  * revisão de estrutura de cada aula no início; o id de publicação é derivado dele, porque o
@@ -6713,6 +6760,8 @@ export const journeyExecutions = members.table(
 )
 
 export const schema = {
+  activityGuardianDemos,
+  activityGuardianDemoRevisions,
   creationSourceCuts,
   creationSourceCutItems,
   creationSourceCutOperations,

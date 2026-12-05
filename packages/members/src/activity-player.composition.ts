@@ -13,6 +13,7 @@ import {
   type ActivityRuleSource,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
@@ -22,6 +23,7 @@ import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-aut
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
+import { DrizzleActivityDemoRepository } from './infrastructure/persistence/drizzle/activity-demos.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
@@ -110,11 +112,21 @@ export function createActivityPlayer(input: {
     coverage: input.coverage,
     clock: input.clock,
   })
+  // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
+  const demos = new ActivityDemoService({
+    demos: new DrizzleActivityDemoRepository(input.db),
+    repository,
+    library,
+    guardian: input.guardianAuthority,
+    coverage: input.coverage,
+    clock: input.clock,
+  })
   return {
     attempts,
     httpDeps: {
       activityGuidance: {
         guidance,
+        demos,
         learnerSubject: input.learnerSubject,
         internalToken: input.env.INTERNAL_API_TOKEN,
       },

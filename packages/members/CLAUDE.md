@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/members
 
+## "Experimentar como adulto": a demonstração do responsável (proposta Família, Etapa 3, 05/12/2026)
+
+O responsável abre e guarda a SUA demonstração de uma atividade da biblioteca de um filho
+(`ActivityDemoService`, `application/activity-guidance/activity-demo.service.ts`, composto no
+`activity-player.composition.ts`). A demonstração é um agregado próprio
+(`domain/activity-demos/demo.ts`, porta `activity-demos.port.ts`, `DrizzleActivityDemoRepository`):
+NUNCA cria tentativa, evidência, conclusão, XP nem registro em nome da criança.
+- **Régua única** (`GuardianActivityAccess`, extraída para o guia, a sugestão e a demonstração):
+  `organize_activities` no Auth, cobertura ATUAL da licença da biblioteca para aquele filho e a
+  revisão vigente com versão `home`. Só a variante `home` e só o material `learner`.
+- **Uma demonstração por (conta, revisão, variante)** (`demoIdFor`, único
+  `activity_guardian_demos_target_uq`): abrir de novo devolve a mesma. Reabrir depois que a revisão
+  deixou de ser a vigente segue, com `revisionCurrent: false` (retirada por `safety` bloqueia).
+- **Projeto**: a mesma regra da tentativa da criança, extraída para
+  `domain/activity-attempts/project-source.ts` (`resolveProjectSource`, `projectStepOf`,
+  `latestRevisionOf`, `citedLearnerMaterial`), com o dono trocado. Chave
+  `activityDemoProjectKey` (`activity-demos/<demo>/<etapa>/<sha>.json`, do Core); a escrita usa o
+  ledger do responsável (`inGuardianOperation`): mesma operação repete, revisão velha = 409
+  `ATTEMPT_PROJECT_CONFLICT`. Demonstração de outra conta = 404 `ACTIVITY_DEMO_NOT_FOUND`.
+- **Rotas** (`activity-guidance.routes.ts`, `resolveParentActor`): `POST
+  /members/parents/children/:profileId/activity-demos`, `GET …/activity-demos/:demoId`, `GET|POST
+  …/:demoId/projects/:stepId`, `GET …/:demoId/projects/:stepId/key/:sha256` e `GET
+  …/:demoId/materials/:materialId`. Sem DELETE.
+- **Banco**: migration gerada `0255_sharp_drax` (só `activity_guardian_demos` e
+  `activity_guardian_demo_revisions`, CHECKs, únicos e FK `restrict`). ⚠️ Nova: precisa do
+  `db:migrate` no preDeploy antes das telas.
+- **Exclusão de conta**: a purga legada (`user-data-purge.repository.ts`) e a remoção V2
+  (`adult-removal-peer.repository.ts`) apagam as revisões e as demonstrações da conta. ⚠️ Os
+  objetos do R2 privado (`activity-demos/…`) não têm prefixo por conta e ficam órfãos, como os das
+  tentativas: limpeza pendente.
+- Teste: `tests/db/activity-guardian-demos.test.ts` (Postgres real,
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Bibliotecas no Família: catálogo, guia e sugestões (proposta Família, Etapa 3, 05/12/2026)
 
 `ActivityGuidanceService` (`application/activity-guidance/`), composto no

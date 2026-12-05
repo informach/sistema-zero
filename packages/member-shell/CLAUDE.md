@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## "Experimentar como adulto" no BFF e no Estúdio (proposta Família, Etapa 3, 05/12/2026)
+
+- **BFF** (`createGuardianLibraryRoutes({session, gateway, storage})`, agora com o bucket):
+  `demoOpen.POST` (corpo estrito `OpenGuardianActivityDemoCommandSchema`), `demo.GET`,
+  `demoProject.GET|POST` e `demoMaterial.GET` → `/members/parents/children/:id/activity-demos…`.
+  Ids conferidos como UUID (senão 404 sem rede), a demonstração remontada pelo contrato (outra
+  `demoId` que a pedida = 503), suporte só lê.
+- **Uma regra de projeto e material para os dois donos** (`storedProject.read|save|material` e
+  `projectSaveOf` em `routes/activity-player.ts`): o Members autoriza e deriva a chave; o BFF lê ou
+  grava no R2 privado e confere o SHA-256; o commit precisa ser da etapa pedida. A tentativa da
+  criança e a demonstração do adulto passam pela mesma. Corpo sem `project` = 400.
+- **Bucket**: `server/activity-storage.ts` (`privateActivityStorage`, `private, no-store`), o mesmo
+  adaptador no Kids e no Família. ⚠️ Os dois apps precisam do MESMO `R2_PRIVATE_BUCKET`.
+- **Estúdio**: `ActivityStudioEditor({source, readOnly, idleText?, onRevision, onConflict})`
+  (`components/activity-library/activity-studio-workspace.tsx`) recebe um `ActivityProjectSource`
+  (`key`, `load`, `save`); o `ActivityStudioWorkspace` da criança virou um invólucro dele.
+- **Cliente**: `createGuardianDemoApi(base)` (`activity-player-api.tsx`: `open`, `get`,
+  `loadProject`, `saveProject`, `materialUrl`), sobre os mesmos `loadProjectAt`/`saveProjectAt`
+  do player da criança.
+- Teste: `tests/guardian-library-routes.test.ts` (bloco "Experimentar como adulto").
+
 ## Bibliotecas do responsável no Família (proposta Família, Etapa 3, 05/12/2026)
 
 `createGuardianLibraryRoutes({session, gateway})` (`routes/activity-player.ts`, ao lado de

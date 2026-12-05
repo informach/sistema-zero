@@ -2,6 +2,10 @@ import {
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import {
+  type GuardianActivityDemo,
+  GuardianActivityDemoSchema,
+} from '@sistemazero/core/activity-guidance'
 
 /** Falha que a tela mostra como veio do BFF (mensagem já em português). */
 export class ActivityRequestError extends Error {
@@ -49,6 +53,42 @@ const operationId = () => crypto.randomUUID()
 export type SavedProject = Readonly<{ revision: number; sha256: string; text: string }>
 export type LoadedProject = Readonly<{ revision: number; project: unknown; text: string }>
 
+/** Projeto de uma etapa (da tentativa ou da demonstração): o BFF devolve o texto conferido. */
+function loadProjectAt(url: string) {
+  return request(url, { method: 'GET' }, (body) => {
+    const value = body as { revision?: unknown; project?: unknown; text?: unknown }
+    if (typeof value.revision !== 'number' || typeof value.text !== 'string')
+      throw new ActivityRequestError(503, 'UNAVAILABLE', FALLBACK)
+    return { revision: value.revision, project: value.project, text: value.text } as LoadedProject
+  })
+}
+
+/** Salva com a revisão esperada; repetir o MESMO salvamento usa o mesmo `operationId`. */
+function saveProjectAt(
+  url: string,
+  expectedRevision: number,
+  project: unknown,
+  saveOperationId: string,
+) {
+  return request(
+    url,
+    {
+      method: 'POST',
+      body: JSON.stringify({ operationId: saveOperationId, expectedRevision, project }),
+    },
+    (body) => {
+      const value = body as { revision?: unknown; sha256?: unknown; text?: unknown }
+      if (
+        typeof value.revision !== 'number' ||
+        typeof value.sha256 !== 'string' ||
+        typeof value.text !== 'string'
+      )
+        throw new ActivityRequestError(503, 'UNAVAILABLE', FALLBACK)
+      return { revision: value.revision, sha256: value.sha256, text: value.text } as SavedProject
+    },
+  )
+}
+
 /**
  * Chamadas do player ao BFF do app (`base`, ex.: `/api/bibliotecas`). Cada comando sorteia o
  * próprio `operationId`, menos salvar: quem chama repete o MESMO salvamento (queda de rede) com o
@@ -91,16 +131,7 @@ export function createActivityPlayerApi(base: string) {
     complete: (attemptId: string, expectedVersion: number) =>
       post(`${attempt(attemptId)}/complete`, { operationId: operationId(), expectedVersion }),
     loadProject: (attemptId: string, stepId: string) =>
-      request(`${attempt(attemptId)}/projetos/${stepId}`, { method: 'GET' }, (body) => {
-        const value = body as { revision?: unknown; project?: unknown; text?: unknown }
-        if (typeof value.revision !== 'number' || typeof value.text !== 'string')
-          throw new ActivityRequestError(503, 'UNAVAILABLE', FALLBACK)
-        return {
-          revision: value.revision,
-          project: value.project,
-          text: value.text,
-        } as LoadedProject
-      }),
+      loadProjectAt(`${attempt(attemptId)}/projetos/${stepId}`),
     saveProject: (
       attemptId: string,
       stepId: string,
@@ -108,30 +139,56 @@ export function createActivityPlayerApi(base: string) {
       project: unknown,
       saveOperationId: string = operationId(),
     ) =>
-      request(
+      saveProjectAt(
         `${attempt(attemptId)}/projetos/${stepId}`,
-        {
-          method: 'POST',
-          body: JSON.stringify({ operationId: saveOperationId, expectedRevision, project }),
-        },
-        (body) => {
-          const value = body as { revision?: unknown; sha256?: unknown; text?: unknown }
-          if (
-            typeof value.revision !== 'number' ||
-            typeof value.sha256 !== 'string' ||
-            typeof value.text !== 'string'
-          )
-            throw new ActivityRequestError(503, 'UNAVAILABLE', FALLBACK)
-          return {
-            revision: value.revision,
-            sha256: value.sha256,
-            text: value.text,
-          } as SavedProject
-        },
+        expectedRevision,
+        project,
+        saveOperationId,
       ),
     materialUrl: (attemptId: string, materialId: string) =>
       `${attempt(attemptId)}/materiais/${encodeURIComponent(materialId)}`,
   }
 }
 export type ActivityPlayerApi = ReturnType<typeof createActivityPlayerApi>
-export type { ActivityPlayerView }
+
+/**
+ * "Experimentar como adulto" no Família (`base`, ex.: `/api/familia/children/<id>/bibliotecas`):
+ * a demonstração do responsável, que nunca vira tentativa nem conclusão da criança. Mesmo
+ * salvamento com revisão esperada e mesmos materiais do player.
+ */
+export function createGuardianDemoApi(base: string) {
+  const demos = `${base}/demonstracoes`
+  const demo = (id: string) => `${demos}/${id}`
+  const parse = (body: unknown): GuardianActivityDemo => GuardianActivityDemoSchema.parse(body)
+  return {
+    open: (revisionId: string, variantId: string | null) =>
+      request(
+        demos,
+        {
+          method: 'POST',
+          body: JSON.stringify({ operationId: operationId(), revisionId, variantId }),
+        },
+        parse,
+      ),
+    get: (demoId: string) => request(demo(demoId), { method: 'GET' }, parse),
+    loadProject: (demoId: string, stepId: string) =>
+      loadProjectAt(`${demo(demoId)}/projetos/${stepId}`),
+    saveProject: (
+      demoId: string,
+      stepId: string,
+      expectedRevision: number,
+      project: unknown,
+      saveOperationId: string,
+    ) =>
+      saveProjectAt(
+        `${demo(demoId)}/projetos/${stepId}`,
+        expectedRevision,
+        project,
+        saveOperationId,
+      ),
+    materialUrl: (demoId: string, materialId: string) =>
+      `${demo(demoId)}/materiais/${encodeURIComponent(materialId)}`,
+  }
+}
+export type GuardianDemoApi = ReturnType<typeof createGuardianDemoApi>
+export type { ActivityPlayerView, GuardianActivityDemo }

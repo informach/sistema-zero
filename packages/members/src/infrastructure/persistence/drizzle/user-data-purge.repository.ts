@@ -9,6 +9,8 @@ import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import {
   accountDeletionFences,
+  activityGuardianDemoRevisions,
+  activityGuardianDemos,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -433,6 +435,15 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             eq(learningSavedCourses.subjectId, accountId),
           ),
         )
+      // "Experimentar como adulto": a demonstração é só desta conta (as revisões antes, pela FK).
+      const demoIds = tx
+        .select({ id: activityGuardianDemos.id })
+        .from(activityGuardianDemos)
+        .where(eq(activityGuardianDemos.accountId, accountId))
+      await tx
+        .delete(activityGuardianDemoRevisions)
+        .where(inArray(activityGuardianDemoRevisions.demoId, demoIds))
+      await tx.delete(activityGuardianDemos).where(eq(activityGuardianDemos.accountId, accountId))
       await tx
         .delete(learningLessonSubjects)
         .where(

@@ -24,6 +24,8 @@ import { eraseAdultConversationsInTransaction } from './conversation-adult-erasu
 import type { Database } from './db'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
+  activityGuardianDemoRevisions,
+  activityGuardianDemos,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -216,6 +218,21 @@ const DELETE_STEPS: Step[] = [
         eq(learningSavedCourses.subjectId, a),
         eq(learningSavedCourses.creatorAccountSnapshotId, a),
       ),
+  },
+  // "Experimentar como adulto": a demonstração é só do adulto (as revisões antes, pela FK).
+  {
+    key: 'activity_guardian_demo_revisions',
+    table: activityGuardianDemoRevisions,
+    where: (a) =>
+      inArray(
+        activityGuardianDemoRevisions.demoId,
+        sql`(select ${activityGuardianDemos.id} from ${activityGuardianDemos} where ${activityGuardianDemos.accountId} = ${a})`,
+      ),
+  },
+  {
+    key: 'activity_guardian_demos',
+    table: activityGuardianDemos,
+    where: (a) => eq(activityGuardianDemos.accountId, a),
   },
   {
     key: 'certificates_issued',

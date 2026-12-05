@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-guidance`: "Experimentar como adulto" (proposta Família, Etapa 3, 05/12/2026)
+
+`OpenGuardianActivityDemoCommandSchema` (`{operationId, revisionId, variantId?}`, a variante `null`
+por padrão = a primeira versão para casa), `GuardianActivityDemoSchema` (a demonstração: ids,
+`revisionCurrent`, o conteúdo da criança da variante e `steps[]` com `kind`
+project|playtest|reflection, `projectStepId` e `latestRevision`) e `activityDemoProjectKey(demo,
+etapa, sha)` (a chave do projeto no R2 privado, nunca escolhida pelo navegador).
+`ACTIVITY_ATTEMPT_ERROR_STATUS` ganhou `ACTIVITY_DEMO_NOT_FOUND` (404).
+
 ## `activity-guidance`: guia de mediação e sugestões (proposta Família, Etapa 3, 05/12/2026)
 
 Subpath novo `@sistemazero/core/activity-guidance`: `SuggestActivityCommandSchema`

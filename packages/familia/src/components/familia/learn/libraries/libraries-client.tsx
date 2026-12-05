@@ -18,6 +18,7 @@ import {
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import {
+  demoHref,
   type LibraryChild,
   libraryChildHref,
   openSuggestionFor,
@@ -37,7 +38,8 @@ const activityKey = (item: Activity) => item.activityId
 
 /**
  * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
- * bibliotecas que a licença atual da criança cobre, abre o guia de mediação e sugere uma atividade.
+ * bibliotecas que a licença atual da criança cobre, abre o guia de mediação, experimenta a
+ * atividade na própria conta ("Experimentar como adulto", sem concluir pelo filho) e sugere.
  * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
  * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
  */
@@ -254,6 +256,16 @@ export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: 
                       >
                         Guia de mediação
                       </button>
+                      <Link
+                        href={demoHref(FAMILIA_ROUTES.experimentar, {
+                          childId: child.id,
+                          revisionId: activity.revisionId,
+                        })}
+                        prefetch={false}
+                        className="sz-btn-outline sz-btn-sm"
+                      >
+                        Experimentar como adulto
+                      </Link>
                       {open ? null : (
                         <button
                           type="button"

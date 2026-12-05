@@ -8,12 +8,14 @@ import { GuideContent } from '../src/components/familia/learn/libraries/guide-pa
 import { LibrariesClient } from '../src/components/familia/learn/libraries/libraries-client'
 import {
   chosenLibraryChild,
+  demoHref,
   libraryChildHref,
   libraryErrorMessage,
   openSuggestionFor,
   suggestionAuthorLabel,
   suggestionDayLabel,
   suggestionProgressLabel,
+  uuidParam,
 } from '../src/lib/activity-libraries'
 
 /**
@@ -87,6 +89,19 @@ describe('regras puras das bibliotecas', () => {
     expect(libraryChildHref('/aprender/bibliotecas', LIA.id)).toBe(
       `/aprender/bibliotecas?crianca=${LIA.id}`,
     )
+  })
+
+  test('experimentar como adulto: endereço com a criança e a revisão; só uuid passa', () => {
+    expect(
+      demoHref('/aprender/bibliotecas/experimentar', { childId: THEO.id, revisionId: REVISION }),
+    ).toBe(`/aprender/bibliotecas/experimentar?crianca=${THEO.id}&revisao=${REVISION}`)
+    expect(demoHref('/x', { childId: THEO.id, revisionId: REVISION, variantId: VARIANT })).toBe(
+      `/x?crianca=${THEO.id}&revisao=${REVISION}&variante=${VARIANT}`,
+    )
+    expect(uuidParam(REVISION.toUpperCase())).toBe(REVISION)
+    expect(uuidParam('nao-e-uuid')).toBeNull()
+    expect(uuidParam([REVISION, VARIANT])).toBeNull()
+    expect(uuidParam(undefined)).toBeNull()
   })
 
   test('andamento, autoria e sugestão aberta', () => {
@@ -211,6 +226,9 @@ describe('a aba das bibliotecas de um filho', () => {
     install({})
     render(<LibrariesClient kids={[THEO]} child={THEO} />)
     fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
+    expect(
+      (await screen.findByRole('link', { name: 'Experimentar como adulto' })).getAttribute('href'),
+    ).toBe(`/aprender/bibliotecas/experimentar?crianca=${THEO.id}&revisao=${REVISION}`)
     fireEvent.click(await screen.findByRole('button', { name: 'Guia de mediação' }))
     expect(await screen.findByText('A regra do ponto')).toBeTruthy()
     expect(
