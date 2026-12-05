@@ -55,6 +55,7 @@ import type {
   LiveSectionReport,
 } from '../../lib/live/lesson-slot'
 import { LIVE_CAMERA_EFFECTS, type LiveCameraEffect } from '../../lib/live/media-camera-effects'
+import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import {
   countdown,
   durationLabel,
@@ -248,6 +249,7 @@ export function LiveLearnerRoom({
               busy: busy || stale || !deviceId,
               takeover,
               present: presentLabel(room.presentCount, skin(room).adult),
+              onsite: liveRoomIsOnsite(room),
               onJoin,
             }}
             renderLesson={renderLesson}
@@ -475,8 +477,24 @@ function FutureMeeting({ room, teacherName }: { room: LiveRoomView; teacherName:
           </div>
         </section>
       </div>
-      <DeviceChecklist room={room} />
+      {liveRoomIsOnsite(room) ? <OnsitePrepare room={room} /> : <DeviceChecklist room={room} />}
     </div>
+  )
+}
+
+/** Encontro presencial: nada de câmera, microfone ou teste do computador para preparar. */
+function OnsitePrepare({ room }: { room: LiveRoomView }) {
+  const { card } = skin(room)
+  return (
+    <section className={`${card} space-y-2 p-6`} aria-labelledby="live-prepare-title">
+      <h2 id="live-prepare-title" className="sz-display text-2xl">
+        Encontro presencial
+      </h2>
+      <p className="font-medium text-muted-foreground">
+        Este encontro acontece no mesmo lugar, com a turma junta. Não tem transmissão, câmera nem
+        microfone, e não fica gravado. O projeto de cada um é guardado aqui, como sempre.
+      </p>
+    </section>
   )
 }
 
@@ -653,13 +671,15 @@ function doorCopy(
           : `A sala abre às ${hour}`,
     text: takeover
       ? 'Se continuar aqui, a outra janela sai da sala. Seu projeto continua o mesmo.'
-      : open
-        ? early
-          ? `Você entra com a câmera e o microfone desligados. O encontro começa às ${hour}.`
-          : 'Você entra com a câmera e o microfone desligados.'
-        : early
-          ? `O encontro começa às ${hour}. Quando a sala abrir, o botão para entrar aparece aqui.`
-          : 'Enquanto isso, você já pode ver a primeira parte aqui do lado.',
+      : open && liveRoomIsOnsite(room)
+        ? 'Entre para abrir a aula e o seu projeto. O encontro é presencial: sem câmera nem microfone.'
+        : open
+          ? early
+            ? `Você entra com a câmera e o microfone desligados. O encontro começa às ${hour}.`
+            : 'Você entra com a câmera e o microfone desligados.'
+          : early
+            ? `O encontro começa às ${hour}. Quando a sala abrir, o botão para entrar aparece aqui.`
+            : 'Enquanto isso, você já pode ver a primeira parte aqui do lado.',
     canJoin: open || takeover,
   }
 }
@@ -685,7 +705,8 @@ function Door({
   const copy = doorCopy(room, teacherName, takeover, early)
   const open = copy.canJoin
   const check = useDeviceCheck()
-  const passed = check !== null && devicesPassed(check)
+  const onsite = liveRoomIsOnsite(room)
+  const passed = !onsite && check !== null && devicesPassed(check)
   const present = presentLabel(room.presentCount, adult)
   return (
     <section
@@ -698,7 +719,7 @@ function Door({
         </h2>
         <p className="font-medium text-muted-foreground">{copy.text}</p>
         <DoorNotes passed={passed} present={present} />
-        {testing ? <LivePreflight open /> : null}
+        {testing && !onsite ? <LivePreflight open /> : null}
       </div>
       <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">
         {open ? (
@@ -711,7 +732,7 @@ function Door({
             {takeover ? 'Continuar aqui' : 'Entrar na sala'}
           </Button>
         ) : null}
-        {!testing ? (
+        {!testing && !onsite ? (
           <Button variant="outline" className="min-h-12" onClick={() => setTesting(true)}>
             {passed ? 'Testar de novo' : 'Testar meu computador'}
           </Button>
@@ -818,6 +839,7 @@ function MeetingEnd({ room }: { room: LiveRoomView }) {
 function MeetingEndTiles({ room, until }: { room: LiveRoomView; until: string }) {
   const { adult } = skin(room)
   const recording = room.occurrence?.recording.state
+  const onsite = liveRoomIsOnsite(room)
   const next = useNextSession(room)
   const tile = adult ? 'sz-card-sm' : 'rounded-[1.25rem] bg-(--band-creme,var(--muted))'
   const action = adult
@@ -836,20 +858,24 @@ function MeetingEndTiles({ room, until }: { room: LiveRoomView; until: string })
           Gravação
         </p>
         <p className="sz-display text-lg">
-          {room.access.canWatchRecording
-            ? 'Pronta para rever'
-            : failed
-              ? 'Não ficou pronta'
-              : 'Fica pronta em breve'}
+          {onsite
+            ? 'Sem gravação'
+            : room.access.canWatchRecording
+              ? 'Pronta para rever'
+              : failed
+                ? 'Não ficou pronta'
+                : 'Fica pronta em breve'}
         </p>
         <p className="font-medium text-muted-foreground text-sm">
-          {room.access.canWatchRecording
-            ? 'Cada parte tem o trecho dela.'
-            : failed
-              ? 'A aula continua aberta para você rever cada parte.'
-              : 'Ela aparece no lugar da transmissão.'}
+          {onsite
+            ? 'O encontro foi presencial. A aula continua aberta para você rever cada parte.'
+            : room.access.canWatchRecording
+              ? 'Cada parte tem o trecho dela.'
+              : failed
+                ? 'A aula continua aberta para você rever cada parte.'
+                : 'Ela aparece no lugar da transmissão.'}
         </p>
-        {room.access.canWatchRecording ? (
+        {!onsite && room.access.canWatchRecording ? (
           <button type="button" className={action} onClick={() => scrollTo('.sz-lesson-stage')}>
             Assistir
           </button>
@@ -978,15 +1004,18 @@ interface StageDoor {
   takeover: boolean
   /** "3 colegas já chegaram" (só o número, do servidor). */
   present: string | null
+  /** Encontro presencial: sem o teste do computador. */
+  onsite: boolean
 }
 interface StageModel {
   recordingVersion: number
-  mode: 'call' | 'recording' | 'placeholder' | 'door'
+  mode: 'call' | 'onsite' | 'recording' | 'placeholder' | 'door'
   door: (StageDoor & { onJoin(): void }) | null
   admitted: boolean
   removed: boolean
   teacherName: string | null
   recordingState: string | undefined
+  onsite: boolean
   supervised: boolean
   reconnecting: boolean
   sessionReady: boolean
@@ -1028,6 +1057,7 @@ function StageSlot() {
   const model = useContext(StageContext)
   if (!model) return <StageBox label="Transmissão" />
   if (model.mode === 'call') return <LiveStage model={model} />
+  if (model.mode === 'onsite') return <OnsiteStage model={model} />
   if (model.mode === 'door' && model.door) return <DoorStage door={model.door} />
   if (model.mode === 'recording')
     return (
@@ -1098,12 +1128,14 @@ function LessonRoom({
   const joinRef = useRef(door.onJoin)
   joinRef.current = door.onJoin
   const join = useCallback(() => joinRef.current(), [])
+  const onsite = liveRoomIsOnsite(room)
+  // Presencial: nada de transmissão (o Members também recusa a mídia).
   const media = useLiveMedia({
     room,
     deviceId,
     stale,
     onError,
-    enabled: admitted,
+    enabled: admitted && !onsite,
     autoConnect: true,
   })
   const unread = useUnread(room, panel === 'chat')
@@ -1121,7 +1153,9 @@ function LessonRoom({
   const recording = selected?.recording
   const recordingState = recording?.state ?? room.occurrence?.recording.state
   const mode: StageModel['mode'] = inCall
-    ? 'call'
+    ? onsite
+      ? 'onsite'
+      : 'call'
     : selected
       ? 'recording'
       : !joined && !ended
@@ -1145,6 +1179,7 @@ function LessonRoom({
     busy: doorBusy,
     takeover,
     present: doorPresent,
+    onsite: doorOnsite,
   } = door
   const stageModel = useMemo<StageModel>(
     () => ({
@@ -1159,6 +1194,7 @@ function LessonRoom({
               busy: doorBusy,
               takeover,
               present: doorPresent,
+              onsite: doorOnsite,
               onJoin: join,
             }
           : null,
@@ -1166,6 +1202,7 @@ function LessonRoom({
       removed,
       teacherName,
       recordingState,
+      onsite,
       supervised: room.supervision === 'present',
       reconnecting: media.reconnecting,
       sessionReady: media.sessionReady,
@@ -1187,8 +1224,10 @@ function LessonRoom({
       doorBusy,
       takeover,
       doorPresent,
+      doorOnsite,
       join,
       admitted,
+      onsite,
       removed,
       teacherName,
       recordingState,
@@ -1273,6 +1312,7 @@ function LessonRoom({
       {joined && admitted && !ended ? (
         <ControlBar
           room={room}
+          onsite={onsite}
           media={media}
           busy={busy}
           stale={stale}
@@ -1302,7 +1342,7 @@ function LessonRoom({
 function DoorStage({ door }: { door: StageDoor & { onJoin(): void } }) {
   const [testing, setTesting] = useState(false)
   const check = useDeviceCheck()
-  const passed = check !== null && devicesPassed(check)
+  const passed = !door.onsite && check !== null && devicesPassed(check)
   return (
     <StageBox label="Transmissão">
       <div className="flex max-w-lg flex-col items-center gap-2 md:gap-3">
@@ -1321,24 +1361,28 @@ function DoorStage({ door }: { door: StageDoor & { onJoin(): void } }) {
               {door.takeover ? 'Continuar aqui' : 'Entrar na sala'}
             </Button>
           ) : null}
-          <Button
-            variant="outline"
-            className="min-h-12 bg-white/10 text-white hover:bg-white/20"
-            onClick={() => setTesting(true)}
-          >
-            {passed ? 'Testar de novo' : 'Testar meu computador'}
-          </Button>
+          {door.onsite ? null : (
+            <Button
+              variant="outline"
+              className="min-h-12 bg-white/10 text-white hover:bg-white/20"
+              onClick={() => setTesting(true)}
+            >
+              {passed ? 'Testar de novo' : 'Testar meu computador'}
+            </Button>
+          )}
         </div>
         <DoorNotes passed={passed} present={door.present} onDark />
       </div>
-      <Dialog
-        open={testing}
-        onClose={() => setTesting(false)}
-        title="Testar meu computador"
-        description="Nada é enviado para ninguém."
-      >
-        <LivePreflight open />
-      </Dialog>
+      {door.onsite ? null : (
+        <Dialog
+          open={testing}
+          onClose={() => setTesting(false)}
+          title="Testar meu computador"
+          description="Nada é enviado para ninguém."
+        >
+          <LivePreflight open />
+        </Dialog>
+      )}
     </StageBox>
   )
 }
@@ -1353,11 +1397,34 @@ function StagePlaceholder({ model }: { model: StageModel }) {
           {(model.teacherName ?? 'P').charAt(0).toUpperCase()}
         </span>
         <p className="max-w-xs font-semibold">
-          {model.ended
-            ? recording === 'failed' || recording === 'empty'
-              ? 'A gravação deste encontro não ficou pronta.'
-              : 'A gravação aparece aqui quando ficar pronta.'
-            : 'Entre na sala para ver e ouvir o encontro.'}
+          {model.onsite
+            ? model.ended
+              ? 'Este encontro foi presencial e não tem gravação.'
+              : 'Este encontro é presencial. Entre na sala para abrir a aula e o seu projeto.'
+            : model.ended
+              ? recording === 'failed' || recording === 'empty'
+                ? 'A gravação deste encontro não ficou pronta.'
+                : 'A gravação aparece aqui quando ficar pronta.'
+              : 'Entre na sala para ver e ouvir o encontro.'}
+        </p>
+      </div>
+    </StageBox>
+  )
+}
+
+/** Na sala presencial o lugar da transmissão vira o recado do encontro: a turma está junta. */
+function OnsiteStage({ model }: { model: StageModel }) {
+  return (
+    <StageBox label="Encontro presencial">
+      <div className="space-y-3">
+        <span className="mx-auto grid size-16 place-items-center rounded-full bg-white/15 font-extrabold text-2xl">
+          {(model.teacherName ?? 'P').charAt(0).toUpperCase()}
+        </span>
+        <p className="sz-display text-xl md:text-2xl">Encontro presencial</p>
+        <p className="mx-auto max-w-sm font-semibold text-white/85">
+          {model.teacherName
+            ? `${model.teacherName} conduz a turma aí com você. Siga as partes da aula e crie no seu projeto.`
+            : 'A turma está junta no mesmo lugar. Siga as partes da aula e crie no seu projeto.'}
         </p>
       </div>
     </StageBox>
@@ -1572,6 +1639,7 @@ function microphoneHint(room: LiveRoomView, media: LiveMedia): string | null {
 
 function ControlBar({
   room,
+  onsite,
   media,
   busy,
   stale,
@@ -1582,6 +1650,8 @@ function ControlBar({
   onPanel,
 }: {
   room: LiveRoomView
+  /** Presencial: sem microfone, câmera, "Quero falar" nem tela (a turma está junta). */
+  onsite: boolean
   media: LiveMedia
   busy: boolean
   stale: boolean
@@ -1593,10 +1663,10 @@ function ControlBar({
 }) {
   const self = media.self
   const canInteract = room.occurrence?.state === 'live' && room.supervision === 'present' && !stale
-  const hint = microphoneHint(room, media)
+  const hint = onsite ? null : microphoneHint(room, media)
   const [cameraOpen, setCameraOpen] = useState(false)
   const [shareSupported, setShareSupported] = useState(false)
-  useEffect(() => setShareSupported(canShareLiveTab()), [])
+  useEffect(() => setShareSupported(!onsite && canShareLiveTab()), [onsite])
   const turn = hint === 'É a sua vez de falar!'
   const { adult } = skin(room)
   const who = teacherNameOf(room)
@@ -1646,45 +1716,57 @@ function ControlBar({
         className={`grid ${adult ? 'grid-cols-3' : 'grid-cols-[repeat(auto-fit,minmax(3.25rem,1fr))]'} items-center gap-1 rounded-[1.25rem] border bg-card/95 p-1.5 shadow-xl backdrop-blur sm:flex sm:flex-wrap sm:justify-center sm:gap-2 sm:p-2.5`}
       >
         <BarSkin.Provider value={adult}>
-          <BarButton
-            active={Boolean(media.local.microphone)}
-            disabled={busy || media.busy || !media.microphoneAllowed}
-            onClick={() => void media.toggle('microphone')}
-            icon={
-              media.local.microphone ? <Mic className="size-5" /> : <MicOff className="size-5" />
-            }
-            label={
-              adult
-                ? media.local.microphone
-                  ? 'Desligar microfone'
-                  : 'Ligar microfone'
-                : 'Microfone'
-            }
-            mid="Microfone"
-            name={media.local.microphone ? 'Desligar o microfone' : 'Ligar o microfone'}
-          />
-          <BarButton
-            active={Boolean(media.local.camera)}
-            disabled={busy || media.busy || (!media.local.camera && !media.cameraAllowed)}
-            onClick={() => (media.local.camera ? media.stop('camera') : setCameraOpen(true))}
-            icon={
-              media.local.camera ? <Camera className="size-5" /> : <CameraOff className="size-5" />
-            }
-            label={adult ? (media.local.camera ? 'Desligar câmera' : 'Ligar câmera') : 'Câmera'}
-            mid="Câmera"
-            name={media.local.camera ? 'Desligar a câmera' : 'Ligar a câmera'}
-          />
-          <BarButton
-            target="room-hand"
-            active={Boolean(self?.handAt)}
-            disabled={!canInteract || busy}
-            onClick={() =>
-              void perform('requests', { deviceId, kind: 'hand', raised: !self?.handAt })
-            }
-            icon={<Hand className="size-5" />}
-            label={self?.handAt ? 'Baixar a mão' : 'Quero falar'}
-            short={self?.handAt ? 'Baixar' : 'Falar'}
-          />
+          {onsite ? null : (
+            <>
+              <BarButton
+                active={Boolean(media.local.microphone)}
+                disabled={busy || media.busy || !media.microphoneAllowed}
+                onClick={() => void media.toggle('microphone')}
+                icon={
+                  media.local.microphone ? (
+                    <Mic className="size-5" />
+                  ) : (
+                    <MicOff className="size-5" />
+                  )
+                }
+                label={
+                  adult
+                    ? media.local.microphone
+                      ? 'Desligar microfone'
+                      : 'Ligar microfone'
+                    : 'Microfone'
+                }
+                mid="Microfone"
+                name={media.local.microphone ? 'Desligar o microfone' : 'Ligar o microfone'}
+              />
+              <BarButton
+                active={Boolean(media.local.camera)}
+                disabled={busy || media.busy || (!media.local.camera && !media.cameraAllowed)}
+                onClick={() => (media.local.camera ? media.stop('camera') : setCameraOpen(true))}
+                icon={
+                  media.local.camera ? (
+                    <Camera className="size-5" />
+                  ) : (
+                    <CameraOff className="size-5" />
+                  )
+                }
+                label={adult ? (media.local.camera ? 'Desligar câmera' : 'Ligar câmera') : 'Câmera'}
+                mid="Câmera"
+                name={media.local.camera ? 'Desligar a câmera' : 'Ligar a câmera'}
+              />
+              <BarButton
+                target="room-hand"
+                active={Boolean(self?.handAt)}
+                disabled={!canInteract || busy}
+                onClick={() =>
+                  void perform('requests', { deviceId, kind: 'hand', raised: !self?.handAt })
+                }
+                icon={<Hand className="size-5" />}
+                label={self?.handAt ? 'Baixar a mão' : 'Quero falar'}
+                short={self?.handAt ? 'Baixar' : 'Falar'}
+              />
+            </>
+          )}
           <BarButton
             target="room-help"
             active={Boolean(self?.helpAt)}
@@ -1734,7 +1816,9 @@ function ControlBar({
           />
         </BarSkin.Provider>
       </nav>
-      <CameraPreview open={cameraOpen} onClose={() => setCameraOpen(false)} media={media} />
+      {onsite ? null : (
+        <CameraPreview open={cameraOpen} onClose={() => setCameraOpen(false)} media={media} />
+      )}
     </div>
   )
 }

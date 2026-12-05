@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Sala ao vivo presencial (proposta Família, Etapa 4, 05/12/2026)
+
+A régua é `liveRoomIsOnsite(room)` (`lib/live/onsite.ts`, sobre `liveDeliveryUsesMedia` do Core;
+turma sem `deliveryMode`, ou sala sem a turma lida, é online). A tela só esconde: quem recusa
+mídia, voz e gravação é o Members (CLAUDE.md de lá).
+- **Criança** (`live-learner-room.tsx`): antes do encontro, o cartão `OnsitePrepare` no lugar do
+  `DeviceChecklist`; a porta diz "O encontro é presencial: sem câmera nem microfone" e não mostra
+  o teste do computador; dentro, o palco é o `OnsiteStage` ("conduz a turma aí com você"),
+  `useLiveMedia` recebe `enabled: false`, a `ControlBar` (`onsite`) fica só com a ajuda (sem
+  microfone, câmera, mão, prévia da câmera nem "Mostrar tela"); o encerrado diz que não tem
+  gravação ("Sem gravação", sem "Assistir").
+- **Professora**: `LiveTeacherControls` sem "Silenciar todos agora", "Abaixar todas as mãos" e
+  "Como a turma fala" (e o guia sem o alvo `room-hand`); `teacherRoadmapSteps(onsite)` tira
+  "Revisar a gravação"; `LiveParticipants` sem vez de falar, silenciar, travas e "Abaixar mão"
+  (ficam "Ver projeto" e "Retirar da sala"), e `participantPrimaryAction(p, onsite)` nunca dá
+  "Dar a vez de falar"; `LiveClassroom` troca o `LivePreflight` por um aviso, esconde a revisão
+  da gravação e o `TeacherStageSlot` mostra "Encontro presencial" no lugar da transmissão.
+- Testes: no Kids, `tests/live-onsite-room.test.tsx` (fixture `live-onsite-room.tsx`, o
+  componente real com a mídia de mentira) e o bloco presencial de `tests/live-lesson-room.test.tsx`;
+  no Admin, o caso presencial de `tests/live-teacher-room.test.tsx`.
+
 ## Leitura do curso para pais pelo app adulto (proposta Família #32, 05/12/2026)
 
 Cliente do members (`src/server/clients.ts`): `getMyCourse`, `getMyCourseReadonly` e `getLesson`

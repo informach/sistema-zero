@@ -21,6 +21,7 @@ import type {
   LiveLessonWorkspace,
   LiveSectionReport,
 } from '../../lib/live/lesson-slot'
+import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { teacherSectionControl } from '../../lib/live/sections'
 import { LiveLearnerRoom } from './live-learner-room'
 import { LegacyCohortNotice } from './live-legacy-notice'
@@ -482,7 +483,14 @@ export function LiveClassroom({
           {isTeacher && room.occurrence ? <LiveTeacherRoadmap room={room} joined={joined} /> : null}
           {!joined ? (
             <div className="space-y-4">
-              <LivePreflight teacher={isTeacher} />
+              {liveRoomIsOnsite(room) ? (
+                <p className="rounded-2xl border bg-card p-5">
+                  Encontro presencial: sem transmissão, câmera, microfone nem gravação. A sala serve
+                  para abrir as partes da aula e acompanhar o projeto de cada criança.
+                </p>
+              ) : (
+                <LivePreflight teacher={isTeacher} />
+              )}
               {isTeacher && room.occurrence?.state === 'scheduled' ? (
                 <LiveTeacherControls
                   room={room}
@@ -497,7 +505,9 @@ export function LiveClassroom({
                   <p className="mb-3">
                     {takeover
                       ? 'Este encontro está aberto em outro lugar. Continuar aqui encerra a participação anterior.'
-                      : 'Tudo pronto? Entre na sala com câmera e microfone desligados.'}
+                      : liveRoomIsOnsite(room)
+                        ? 'Tudo pronto? Entre na sala para conduzir as partes da aula.'
+                        : 'Tudo pronto? Entre na sala com câmera e microfone desligados.'}
                   </p>
                   <Button disabled={busy || !deviceId || stale} onClick={() => void join()}>
                     {takeover
@@ -540,7 +550,7 @@ export function LiveClassroom({
               onObserve={(learnerId) => setObservedLearner(learnerId)}
             />
           ) : null}
-          {isTeacher ? (
+          {isTeacher && !liveRoomIsOnsite(room) ? (
             <LiveRecordingReview room={room} onUpdated={() => setRefresh((value) => value + 1)} />
           ) : null}
           {room.lesson && room.access.canOpen ? (
@@ -577,6 +587,22 @@ const TeacherStageContext = createContext<{
 
 function TeacherStageSlot() {
   const stage = useContext(TeacherStageContext)
+  // Presencial: o lugar da transmissão diz que o encontro é no local (o Members recusa a mídia).
+  if (stage?.room && liveRoomIsOnsite(stage.room))
+    return (
+      <section
+        aria-label="Encontro presencial"
+        className="grid aspect-video place-items-center rounded-2xl border bg-card p-6 text-center"
+      >
+        <div className="max-w-sm space-y-2">
+          <p className="sz-display text-xl font-bold">Encontro presencial</p>
+          <p className="font-semibold text-muted-foreground">
+            Sem transmissão, câmera, microfone nem gravação. Abra as partes da aula e acompanhe o
+            projeto de cada criança.
+          </p>
+        </div>
+      </section>
+    )
   if (!stage?.room || !stage.inside)
     return (
       <section className="grid aspect-video place-items-center rounded-2xl border border-dashed bg-card p-6 text-center">

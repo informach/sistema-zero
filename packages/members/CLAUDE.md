@@ -16,9 +16,10 @@ Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
   gravação responde 409 `RECORDING_ONSITE`. Partes, chat, admissão e o workspace seguem.
 - Turma antiga sem o campo é online (era a única forma). Online sem mídia verificada continua
   recusando o início.
-- ⚠️ Ainda não feito: a sala da criança e a da professora no member-shell não têm a versão
-  presencial (incremento seguinte), gravação online desligada por padrão com consentimento,
-  vaga `held → confirmed`, compra e educador por escopo.
+- As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
+  "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
+- ⚠️ Ainda não feito: gravação online desligada por padrão com consentimento, vaga
+  `held → confirmed`, compra e educador por escopo.
 - Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
   `tests/integration/live.test.ts`.
 
