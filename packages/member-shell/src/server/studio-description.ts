@@ -1,6 +1,6 @@
 import 'server-only'
-import { getEnv } from '../lib/env'
 import type { SessionUser } from '../lib/types'
+import { STUDIO_AI_RUN_MODEL } from './ai'
 import type { MembersClient } from './clients'
 import type { PensaJsonTransport } from './pensa-llm'
 import { createStudioAiTransport } from './studio-ai-transport'
@@ -27,8 +27,8 @@ export interface DescribeProjectResult {
   fallback: boolean
 }
 
-// Cláusula de segurança infantil — sempre no system. Espelha o espírito do painel
-// de IA do Studio, porém com a chave NO SERVIDOR (a criança não tem BYOK).
+// Cláusula de segurança infantil — sempre no system. A IA vem do serviço de IA (chaves no
+// servidor); a família pode pagar com a própria conta do OpenRouter (mesma reserva do Zappy).
 const SYSTEM_PROMPT = [
   'Você descreve jogos e programas feitos por CRIANÇAS de 8 a 13 anos para uma vitrine pública.',
   'Escreva em português do Brasil, tom alegre e simples, na 3ª pessoa ("Este jogo...").',
@@ -58,8 +58,8 @@ function sanitize(raw: string): string {
 }
 
 /**
- * Gera um rascunho curto da descrição do projeto via OpenRouter (chave NO
- * SERVIDOR). FAIL-SOFT: sem chave, timeout, não-2xx ou resposta vazia → devolve
+ * Gera um rascunho curto da descrição do projeto pelo serviço de IA (uso
+ * `studio-description`). FAIL-SOFT: IA desligada, timeout, falha ou resposta vazia → devolve
  * `{ description: '', fallback: true }` — a publicação NUNCA depende da IA.
  */
 export async function generateProjectDescription(
@@ -80,15 +80,15 @@ export async function generateProjectDescription(
     .filter(Boolean)
     .join('\n\n')
   const body: Parameters<PensaJsonTransport>[0] = {
-    model: getEnv().OPENROUTER_ZAPPY_MODEL || getEnv().OPENROUTER_MODEL,
+    model: STUDIO_AI_RUN_MODEL.description,
+    use: 'studio-description',
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: redactZappySensitiveText(user).text },
     ],
-    stream: false,
     temperature: 0.5,
-    max_tokens: 160,
-    response_format: { type: 'text' },
+    maxOutputTokens: 160,
+    output: { type: 'text' },
   }
   const actor = {
     userId: execution.user.id,
@@ -131,11 +131,8 @@ export async function generateProjectDescription(
       signal: execution.signal,
     })
     try {
-      const raw = await transport.transport(body, TIMEOUT_MS, execution.signal)
-      const data = raw as { choices?: { message?: { content?: unknown } }[] } | null
-      const content = data?.choices?.[0]?.message?.content
-      const text =
-        typeof content === 'string' ? sanitize(redactZappySensitiveText(content).text) : ''
+      const content = await transport.transport(body, TIMEOUT_MS, execution.signal)
+      const text = sanitize(redactZappySensitiveText(content).text)
       return { description: text, fallback: !text, credits: reservation.credits }
     } finally {
       await transport.finish()

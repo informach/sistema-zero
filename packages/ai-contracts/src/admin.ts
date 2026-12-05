@@ -148,6 +148,8 @@ export interface AiProviderSpend {
   pausedUntil: string | null
   pauseReason: 'quota' | 'auth' | null
   calls: number
+  /** Chamadas que podem ter custado sem valor conhecido; entram no gasto como zero. */
+  unknownCostCalls: number
 }
 
 export interface AiUseSpend {

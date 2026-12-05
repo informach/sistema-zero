@@ -34,6 +34,7 @@ const MIN_LINK_MS = 2_000
 const RESERVATION_GRACE_MS = 60_000
 /** Bytes de áudio por segundo (estimativa conservadora de fala comprimida, para o teto). */
 const AUDIO_BYTES_PER_SECOND = 4_000
+const TRANSCRIBE_PROVIDERS: ReadonlySet<AiProvider> = new Set<AiProvider>(['openai', 'openrouter'])
 
 export interface EngineDeps {
   gateway: ProviderGateway
@@ -93,14 +94,20 @@ function failedAttempt(
 }
 
 /** Falha final: "não configurado" quando nada pôde nem ser tentado por falta de chave/liga. */
-function finalFailure(attempts: AiAttempt[]): {
+function finalFailure(
+  attempts: AiAttempt[],
+  ranOutOfTime: boolean,
+): {
   kind: 'not_configured' | 'unavailable'
   certainty: 'uncertain' | 'rejected'
 } {
   const tried = attempts.filter((a) => a.outcome !== 'skipped')
-  const configless = attempts.every(
-    (a) => a.outcome === 'skipped' && (a.reason === 'no_key' || a.reason === 'disabled'),
-  )
+  // Prazo acabou antes do próximo elo: é indisponibilidade, não falta de configuração.
+  const configless =
+    !ranOutOfTime &&
+    attempts.every(
+      (a) => a.outcome === 'skipped' && (a.reason === 'no_key' || a.reason === 'disabled'),
+    )
   return {
     kind: tried.length === 0 && configless ? 'not_configured' : 'unavailable',
     certainty: attempts.some((a) => a.certainty === 'uncertain') ? 'uncertain' : 'rejected',
@@ -253,12 +260,16 @@ export class AiEngine {
       'utf8',
     )
 
+    let ranOutOfTime = false
     for (const plan of plans) {
       const remaining = Math.min(
         deadline - this.now().getTime(),
         request.timeoutMs - (performance.now() - monotonicStarted),
       )
-      if (remaining < MIN_LINK_MS || signal?.aborted) break
+      if (remaining < MIN_LINK_MS || signal?.aborted) {
+        ranOutOfTime = true
+        break
+      }
       const { link, price } = plan
       // Estimativa para o teto: tokens de entrada aproximados + todo o teto de saída.
       const capPrice =
@@ -407,7 +418,7 @@ export class AiEngine {
       if (outcome.certainty === 'uncertain' && !request.fallbackOnUncertain) break
     }
 
-    const final = finalFailure(attempts)
+    const final = finalFailure(attempts, ranOutOfTime)
     return {
       ok: false,
       kind: final.kind,
@@ -442,13 +453,22 @@ export class AiEngine {
     const estimatedSeconds = audio.byteLength / AUDIO_BYTES_PER_SECOND
     let first = true
 
+    let ranOutOfTime = false
     for (const plan of plans) {
       const remaining = Math.min(
         deadline - this.now().getTime(),
         request.timeoutMs - (performance.now() - monotonicStarted),
       )
-      if (remaining < MIN_LINK_MS || signal?.aborted) break
+      if (remaining < MIN_LINK_MS || signal?.aborted) {
+        ranOutOfTime = true
+        break
+      }
       const { link, price } = plan
+      if (!TRANSCRIBE_PROVIDERS.has(link.provider)) {
+        // A Anthropic não transcreve: um elo dela na fila da voz é pulado, não encerra a fila.
+        attempts.push(skippedAttempt({ link, reason: 'invalid_request' }))
+        continue
+      }
       if (
         settings.providers[link.provider].monthlyLimitUsd !== null &&
         price?.perMinute === undefined
@@ -605,7 +625,7 @@ export class AiEngine {
         await this.pause(link.provider, outcome.reason as 'quota' | 'auth')
     }
 
-    const final = finalFailure(attempts)
+    const final = finalFailure(attempts, ranOutOfTime)
     return {
       ok: false,
       kind: final.kind,

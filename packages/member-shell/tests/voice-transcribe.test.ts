@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, mock, setSystemTime, test } from 'bun:test'
+import { afterEach, describe, expect, mock, setSystemTime, spyOn, test } from 'bun:test'
 
 // `server-only` lança fora do React Server: neutralizado para testar o cliente e a rota.
 mock.module('server-only', () => ({}))
 
+import type { AiTranscribeRequest, AiTranscribeResult } from '@sistemazero/ai-contracts'
+import { type AiClient, AiClientError } from '@sistemazero/ai-contracts/client'
 import { InMemoryRateLimiter } from '@sistemazero/core/security'
 import type { ProfileView, SessionUser } from '../src/lib/types'
 import {
@@ -17,16 +19,16 @@ import {
   tidyTranscript,
   transcribePrompt,
 } from '../src/lib/voice/transcription'
-import type {
-  TranscribeConfig,
-  TranscribeDeps,
-  TranscribeInput,
-} from '../src/server/openrouter-transcribe'
+import type { TranscribeDeps, TranscribeInput } from '../src/server/voice-transcribe'
+import { aiAttempt, aiJson, fetchDouble, isAiCall } from './support/ai-service'
 
 // Depois do mock: import estático sobe antes dele e o `server-only` lançaria.
 const { createVoiceRoutes } = await import('../src/routes/voice')
-const { EnvSchema } = await import('../src/lib/env')
-const { TranscribeError, transcribeSpeech } = await import('../src/server/openrouter-transcribe')
+const envModule = await import('../src/lib/env')
+const { EnvSchema } = envModule
+const { TranscribeError, transcribeSpeech, isVoiceInputConfigured } = await import(
+  '../src/server/voice-transcribe'
+)
 type TranscribeError = InstanceType<typeof TranscribeError>
 
 const WEBM = Uint8Array.from([0x1a, 0x45, 0xdf, 0xa3, 0, 0, 0, 0, 0, 0, 0, 0])
@@ -104,42 +106,66 @@ describe('regras puras da fala', () => {
   })
 })
 
-const CONFIG: TranscribeConfig = {
-  apiKey: 'chave-de-teste',
-  model: 'openai/gpt-transcribe',
-  fallbackModel: 'openai/gpt-4o-mini-transcribe',
-  referer: 'https://kids.test',
-}
+const MODELO = { provider: 'openai' as const, model: 'gpt-transcribe' }
 
-type Chamada = {
-  url: string
-  headers: Record<string, string>
-  body: any
-}
+type Chamada = { request: AiTranscribeRequest; signal?: AbortSignal }
+type Resposta = AiTranscribeResult | Error | ((chamada: Chamada) => Promise<AiTranscribeResult>)
 
-/** Um OpenRouter de mentira: cada resposta da lista atende uma chamada, na ordem. */
-function provedor(respostas: Array<Response | Error>) {
+/** Um serviço de IA de mentira: cada resposta da lista atende uma chamada, na ordem. */
+function servico(respostas: Resposta[]) {
   const chamadas: Chamada[] = []
-  const fetchFalso = (async (url: string | URL | Request, init?: RequestInit) => {
-    chamadas.push({
-      url: String(url),
-      headers: init?.headers as Record<string, string>,
-      body: JSON.parse(String(init?.body)),
-    })
-    const proxima = respostas.shift()
-    if (!proxima) throw new Error('chamada a mais')
-    if (proxima instanceof Error) throw proxima
-    return proxima
-  }) as unknown as typeof fetch
-  return { chamadas, fetchFalso }
+  const client: AiClient = {
+    async transcribe(request, signal) {
+      const chamada = { request, signal }
+      chamadas.push(chamada)
+      const proxima = respostas.shift()
+      if (!proxima) throw new Error('chamada a mais')
+      if (proxima instanceof Error) throw proxima
+      if (typeof proxima === 'function') return proxima(chamada)
+      return proxima
+    },
+    complete: async () => {
+      throw new Error('a voz não usa complete')
+    },
+    lookupGeneration: async () => {
+      throw new Error('a voz não consulta gerações')
+    },
+    status: async () => {
+      throw new Error('a voz não lê o estado')
+    },
+  }
+  return { chamadas, client }
 }
 
-const ok = (text: unknown) => Response.json({ text })
-const status = (code: number, corpo = 'texto da criança: meu nome é Ana') =>
-  new Response(corpo, { status: code })
+const ok = (text: string): AiTranscribeResult => ({
+  ok: true,
+  text,
+  ...MODELO,
+  costUsd: 0.0001,
+  attempts: [aiAttempt({ ...MODELO, generationId: null })],
+})
+const falhou = (
+  kind: 'not_configured' | 'unavailable' | 'invalid_request',
+  reasons: Array<'quota' | 'timeout' | 'unavailable' | 'auth'> = ['unavailable'],
+  message = 'texto da criança: meu nome é Ana',
+): AiTranscribeResult => ({
+  ok: false,
+  kind,
+  message,
+  attempts: reasons.map((reason) =>
+    aiAttempt({
+      ...MODELO,
+      outcome: 'failed',
+      reason,
+      certainty: reason === 'timeout' ? 'uncertain' : 'rejected',
+      costUsd: null,
+      generationId: null,
+    }),
+  ),
+})
 
-function deps(fetchFalso: typeof fetch, extra: TranscribeDeps = {}): TranscribeDeps {
-  return { fetch: fetchFalso, sleep: async () => {}, config: CONFIG, ...extra }
+function deps(client: AiClient | null): TranscribeDeps {
+  return { client }
 }
 
 async function falha(input: TranscribeInput, d: TranscribeDeps): Promise<TranscribeError> {
@@ -165,103 +191,89 @@ describe('o interruptor VOICE_INPUT_ENABLED', () => {
   })
 })
 
-describe('transcribeSpeech (OpenRouter)', () => {
+describe('transcribeSpeech (serviço de IA)', () => {
   // Full review de 14/10/2026: o servidor tinha tirado o teto de TODOS os formulários para servir
   // só o Pensa. O padrão volta a ser 1000; o teto maior só com o pedido explícito.
   test('o teto de 1000 vale por padrão, e só o pedido explícito leva até 4000', async () => {
     const fala = 'a'.repeat(1200)
     const padrao = await transcribeSpeech(
       { audio: gravacao(64), format: 'webm' },
-      deps(provedor([ok(fala)]).fetchFalso),
+      deps(servico([ok(fala)]).client),
     )
     expect(padrao.text).toHaveLength(SPOKEN_TEXT_MAX_CHARS)
     const pensa = await transcribeSpeech(
       { audio: gravacao(64), format: 'webm', maxChars: PENSA_SPOKEN_TEXT_MAX_CHARS },
-      deps(provedor([ok(fala)]).fetchFalso),
+      deps(servico([ok(fala)]).client),
     )
     expect(pensa.text).toHaveLength(1200)
   })
 
-  test('manda o áudio em base64 com idioma, temperatura, deny e o vocabulário da plataforma', async () => {
-    const { chamadas, fetchFalso } = provedor([ok('  meu personagem   não pula ')])
+  test('manda o áudio em base64 com idioma, os dois prompts, o vocabulário e o prazo único', async () => {
+    const { chamadas, client } = servico([ok('  meu personagem   não pula ')])
     const audio = gravacao(64)
     const result = await transcribeSpeech(
       { audio, format: 'webm', context: 'O Farol · Andar' },
-      deps(fetchFalso),
+      deps(client),
     )
-    expect(result).toEqual({ text: 'meu personagem não pula', model: CONFIG.model })
+    expect(result).toEqual({ text: 'meu personagem não pula', model: 'openai:gpt-transcribe' })
     expect(chamadas).toHaveLength(1)
-    const chamada = chamadas[0] as Chamada
-    expect(chamada.url).toBe('https://openrouter.ai/api/v1/audio/transcriptions')
-    expect(chamada.headers.Authorization).toBe('Bearer chave-de-teste')
-    expect(chamada.headers['HTTP-Referer']).toBe('https://kids.test')
-    expect(chamada.body.model).toBe(CONFIG.model)
-    expect(chamada.body.input_audio).toEqual({
-      data: Buffer.from(audio).toString('base64'),
-      format: 'webm',
-    })
-    expect(chamada.body.language).toBe('pt')
-    expect(chamada.body.temperature).toBe(0)
-    expect(chamada.body.provider.data_collection).toBe('deny')
-    // Com `zdr` o OpenRouter não acha rota para os modelos da OpenAI (sondagem de 14/10/2026).
-    expect(chamada.body.provider.zdr).toBeUndefined()
-    expect(chamada.body.provider.options.openai.prompt).toContain('O Farol · Andar')
-    expect(chamada.body.provider.options.openai.keywords).toEqual([...TRANSCRIBE_KEYWORDS])
+    const { request } = chamadas[0] as Chamada
+    expect(request.audioBase64).toBe(Buffer.from(audio).toString('base64'))
+    expect(request.format).toBe('webm')
+    expect(request.language).toBe('pt')
+    expect(request.timeoutMs).toBe(30_000)
+    // O 1º modelo da fila recebe o vocabulário em `keywords`; as reservas, no texto do prompt.
+    expect(request.prompt).toContain('O Farol · Andar')
+    expect(request.prompt).toBe(transcribePrompt('O Farol · Andar'))
+    expect(request.keywords).toEqual([...TRANSCRIBE_KEYWORDS])
+    expect(request.fallbackPrompt).toBe(transcribePrompt('O Farol · Andar', true))
+    expect(request.fallbackPrompt).toContain('Zappy')
   })
 
-  test('429 ou rede: uma nova tentativa no MESMO modelo', async () => {
-    for (const primeira of [status(429), new TypeError('fetch failed')]) {
-      const { chamadas, fetchFalso } = provedor([primeira, ok('oi')])
-      const result = await transcribeSpeech(
-        { audio: gravacao(64), format: 'm4a' },
-        deps(fetchFalso),
-      )
-      expect(result.model).toBe(CONFIG.model)
-      expect(chamadas.map((c) => c.body.model)).toEqual([CONFIG.model, CONFIG.model])
-    }
-  })
-
-  test('5xx duas vezes: a reserva, com o vocabulário no texto do prompt e sem keywords', async () => {
-    const { chamadas, fetchFalso } = provedor([status(502), status(503), ok('agora foi')])
-    const result = await transcribeSpeech(
-      { audio: gravacao(64), format: 'webm', context: 'Fase 1' },
-      deps(fetchFalso),
+  test('o recorte do áudio vai inteiro e só ele (sem os bytes vizinhos do buffer)', async () => {
+    const { chamadas, client } = servico([ok('oi')])
+    const buffer = gravacao(128)
+    const recorte = buffer.subarray(16, 80)
+    await transcribeSpeech({ audio: recorte, format: 'ogg' }, deps(client))
+    expect((chamadas[0] as Chamada).request.audioBase64).toBe(
+      Buffer.from(recorte).toString('base64'),
     )
-    expect(result).toEqual({ text: 'agora foi', model: CONFIG.fallbackModel })
-    expect(chamadas.map((c) => c.body.model)).toEqual([
-      CONFIG.model,
-      CONFIG.model,
-      CONFIG.fallbackModel,
-    ])
-    const reserva = (chamadas[2] as Chamada).body.provider.options.openai
-    expect(reserva.keywords).toBeUndefined()
-    expect(reserva.prompt).toContain('Zappy')
-    expect(reserva.prompt).toContain('Fase 1')
   })
 
-  test('o modelo recusou o pedido (400): vai direto à reserva, sem repetir', async () => {
-    const { chamadas, fetchFalso } = provedor([status(400), ok('foi na reserva')])
-    const result = await transcribeSpeech({ audio: gravacao(64), format: 'ogg' }, deps(fetchFalso))
-    expect(result.model).toBe(CONFIG.fallbackModel)
-    expect(chamadas).toHaveLength(2)
-  })
-
-  test('chave, crédito ou permissão (401/402/403): para na hora, sem reserva', async () => {
-    for (const code of [401, 402, 403]) {
-      const { chamadas, fetchFalso } = provedor([status(code)])
-      const erro = await falha({ audio: gravacao(64), format: 'webm' }, deps(fetchFalso))
+  test('a fila de reserva roda no serviço: aqui é UMA chamada, sem repetir em nenhuma falha', async () => {
+    for (const resposta of [
+      falhou('unavailable', ['quota', 'unavailable']),
+      falhou('not_configured', []),
+      falhou('invalid_request', ['auth']),
+      new AiClientError('Serviço de IA indisponível', 'unavailable'),
+      new AiClientError('IA recusado (502)', 'unavailable', 502),
+      new AiClientError('Serviço de IA não configurado', 'not_configured', 503),
+    ]) {
+      const { chamadas, client } = servico([resposta, ok('nunca')])
+      const erro = await falha({ audio: gravacao(64), format: 'webm' }, deps(client))
       expect(erro.reason).toBe('unavailable')
       expect(chamadas).toHaveLength(1)
     }
   })
 
-  test('silêncio que virou "Obrigado por assistir" conta como vazio', async () => {
-    const { fetchFalso } = provedor([ok('Obrigado por assistir!')])
-    const erro = await falha({ audio: gravacao(64), format: 'webm' }, deps(fetchFalso))
-    expect(erro.reason).toBe('empty')
+  test('algum elo estourou o prazo: o motivo é "timeout"', async () => {
+    const { chamadas, client } = servico([falhou('unavailable', ['unavailable', 'timeout'])])
+    const erro = await falha({ audio: gravacao(64), format: 'webm' }, deps(client))
+    expect(erro.reason).toBe('timeout')
+    expect(chamadas).toHaveLength(1)
   })
 
-  test('nenhum erro nem log leva o corpo do provedor ou o texto da fala', async () => {
+  test('silêncio que virou "Obrigado por assistir" (ou nada) conta como vazio', async () => {
+    for (const texto of ['Obrigado por assistir!', '', '   \n ', '...']) {
+      const erro = await falha(
+        { audio: gravacao(64), format: 'webm' },
+        deps(servico([ok(texto)]).client),
+      )
+      expect(erro.reason).toBe('empty')
+    }
+  })
+
+  test('nenhum erro nem log leva o áudio, a mensagem do serviço ou o texto da fala', async () => {
     const avisos: unknown[] = []
     const original = console.warn
     console.warn = (...args: unknown[]) => {
@@ -272,87 +284,121 @@ describe('transcribeSpeech (OpenRouter)', () => {
       const audio = Uint8Array.from({ length: 96 }, (_, i) => (i * 37 + 11) & 255)
       audio.set(WEBM.subarray(0, 4))
       const trecho = Buffer.from(audio).toString('base64').slice(8, 40)
-      const { fetchFalso } = provedor([status(500), status(500), status(500)])
-      const erro = await falha({ audio, format: 'webm' }, deps(fetchFalso))
-      expect(erro.reason).toBe('unavailable')
-      const tudo = JSON.stringify([String(erro), erro.message, avisos])
-      expect(tudo).not.toContain('Ana')
-      expect(tudo).not.toContain('texto da criança')
-      expect(tudo).not.toContain(trecho)
-      expect(avisos).toHaveLength(1)
+      for (const resposta of [
+        falhou('unavailable', ['unavailable', 'quota']),
+        new AiClientError(`IA recusado: texto da criança: meu nome é Ana ${trecho}`, 'unavailable'),
+      ]) {
+        avisos.length = 0
+        const erro = await falha({ audio, format: 'webm' }, deps(servico([resposta]).client))
+        expect(erro.reason).toBe('unavailable')
+        const tudo = JSON.stringify([String(erro), erro.message, avisos])
+        expect(tudo).not.toContain('Ana')
+        expect(tudo).not.toContain('texto da criança')
+        expect(tudo).not.toContain(trecho)
+        expect(avisos).toHaveLength(1)
+      }
 
-      // O caminho do vazio (alucinação descartada) não registra NADA.
+      // O caminho do vazio (alucinação descartada) não registra NADA, nem o texto descartado.
       avisos.length = 0
       const vazio = await falha(
         { audio, format: 'webm' },
-        deps(provedor([ok('Obrigado por assistir!')]).fetchFalso),
+        deps(servico([ok('Obrigado por assistir!')]).client),
       )
       expect(vazio.reason).toBe('empty')
       expect(avisos).toHaveLength(0)
+      expect(vazio.message).not.toContain('assistir')
     } finally {
       console.warn = original
     }
   })
 
   test('o navegador foi embora: nada é chamado e o motivo é "aborted"', async () => {
-    const { chamadas, fetchFalso } = provedor([ok('nunca')])
+    const { chamadas, client } = servico([ok('nunca')])
     const controle = new AbortController()
     controle.abort()
     const erro = await falha(
       { audio: gravacao(64), format: 'webm', signal: controle.signal },
-      deps(fetchFalso),
+      deps(client),
     )
     expect(erro.reason).toBe('aborted')
     expect(chamadas).toHaveLength(0)
   })
 
-  test('o navegador vai embora NO MEIO da chamada: o pedido ao provedor é abortado', async () => {
+  test('o navegador vai embora NO MEIO da chamada: o sinal chega ao serviço e o motivo é "aborted"', async () => {
     const controle = new AbortController()
-    let chamadas = 0
-    let abortouNoProvedor = false
-    const fetchPendurado = ((_url: string | URL | Request, init?: RequestInit) => {
-      chamadas++
-      return new Promise<Response>((_resolve, reject) => {
-        init?.signal?.addEventListener('abort', () => {
-          abortouNoProvedor = true
-          reject(new DOMException('abortado', 'AbortError'))
-        })
-        queueMicrotask(() => controle.abort())
-      })
-    }) as unknown as typeof fetch
+    let abortouNoServico = false
+    const { chamadas, client } = servico([
+      ({ signal }) =>
+        new Promise<AiTranscribeResult>((_resolve, reject) => {
+          signal?.addEventListener('abort', () => {
+            abortouNoServico = true
+            reject(new AiClientError('Pedido cancelado', 'unavailable'))
+          })
+          queueMicrotask(() => controle.abort())
+        }),
+    ])
     const erro = await falha(
       { audio: gravacao(64), format: 'webm', signal: controle.signal },
-      deps(fetchPendurado),
+      deps(client),
     )
     expect(erro.reason).toBe('aborted')
-    expect(abortouNoProvedor).toBe(true)
-    expect(chamadas).toBe(1)
-  })
-
-  test('o prazo único acabou: não começa outra chamada e o motivo é "timeout"', async () => {
-    let agora = 0
-    const { chamadas, fetchFalso } = provedor([status(503), ok('tarde demais')])
-    const erro = await falha(
-      { audio: gravacao(64), format: 'webm' },
-      deps(fetchFalso, {
-        now: () => agora,
-        sleep: async () => {
-          agora += 29_000
-        },
-      }),
-    )
-    expect(erro.reason).toBe('timeout')
+    expect(abortouNoServico).toBe(true)
     expect(chamadas).toHaveLength(1)
   })
 
-  test('sem chave do OpenRouter: indisponível, sem chamar ninguém', async () => {
-    const { chamadas, fetchFalso } = provedor([ok('nunca')])
-    const erro = await falha(
-      { audio: gravacao(64), format: 'webm' },
-      deps(fetchFalso, { config: { ...CONFIG, apiKey: '' } }),
-    )
+  test('sem o serviço de IA: indisponível, sem chamar ninguém', async () => {
+    const erro = await falha({ audio: gravacao(64), format: 'webm' }, deps(null))
     expect(erro.reason).toBe('unavailable')
-    expect(chamadas).toHaveLength(0)
+  })
+
+  test('sem deps, vai ao serviço de IA pelo gateway e ir embora derruba o socket', async () => {
+    const urls: string[] = []
+    let socket: AbortSignal | null | undefined
+    const controle = new AbortController()
+    const rede = spyOn(globalThis, 'fetch').mockImplementation(
+      fetchDouble((url, init) => {
+        urls.push(String(url))
+        if (urls.length === 1) return aiJson(ok('pelo gateway'))
+        return new Promise<Response>((_resolve, reject) => {
+          socket = init?.signal
+          init?.signal?.addEventListener('abort', () =>
+            reject(new DOMException('abortado', 'AbortError')),
+          )
+          queueMicrotask(() => controle.abort())
+        })
+      }),
+    )
+    try {
+      expect(await transcribeSpeech({ audio: gravacao(64), format: 'webm' })).toEqual({
+        text: 'pelo gateway',
+        model: 'openai:gpt-transcribe',
+      })
+      const erro = await falha({ audio: gravacao(64), format: 'webm', signal: controle.signal }, {})
+      expect(erro.reason).toBe('aborted')
+      expect(socket?.aborted).toBe(true)
+      expect(urls.every((url) => isAiCall(url, '/ai/internal/transcribe'))).toBe(true)
+    } finally {
+      rede.mockRestore()
+    }
+  })
+
+  test('a fala só fica ligada com o interruptor E o serviço de IA alcançável', () => {
+    const real = envModule.getEnv()
+    const env = spyOn(envModule, 'getEnv')
+    try {
+      env.mockReturnValue({ ...real, VOICE_INPUT_ENABLED: true })
+      expect(isVoiceInputConfigured()).toBe(true)
+      env.mockReturnValue({ ...real, VOICE_INPUT_ENABLED: false })
+      expect(isVoiceInputConfigured()).toBe(false)
+      env.mockReturnValue({
+        ...real,
+        VOICE_INPUT_ENABLED: true,
+        MEMBER_SHELL_HMAC_SECRET: undefined,
+      })
+      expect(isVoiceInputConfigured()).toBe(false)
+    } finally {
+      env.mockRestore()
+    }
   })
 })
 

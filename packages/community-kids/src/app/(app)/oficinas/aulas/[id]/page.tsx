@@ -1,5 +1,5 @@
 import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-initial'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { getEnv } from '@/lib/env'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'

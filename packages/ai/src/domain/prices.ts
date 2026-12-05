@@ -21,6 +21,8 @@ export const BUILTIN_PRICES: Readonly<Record<string, AiModelPrice>> = {
   'openai:gpt-5': { input: 1.25, output: 10 },
   'openai:gpt-5-mini': { input: 0.25, output: 2 },
   'openai:gpt-5-nano': { input: 0.05, output: 0.4 },
+  // gpt-transcribe: cobrado só por minuto (US$ 0,0045, tabela da OpenAI de 12/2026).
+  'openai:gpt-transcribe': { input: 0, output: 0, perMinute: 0.0045 },
   'openai:gpt-4o-mini-transcribe': { input: 1.25, output: 5, perMinute: 0.003 },
   'openai:gpt-4o-transcribe': { input: 2.5, output: 10, perMinute: 0.006 },
   'anthropic:claude-haiku-4-5': { input: 1, output: 5 },

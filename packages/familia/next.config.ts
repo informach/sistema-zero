@@ -125,6 +125,7 @@ const nextConfig: NextConfig = {
   // Pacotes workspace com TS cru (componentes/BFF compartilhados) — transpilar junto.
   // three: recomendação oficial do react-three-fiber p/ Next 13.1+ (livro 3D do e-book).
   transpilePackages: [
+    '@sistemazero/ai-contracts',
     '@sistemazero/ui',
     '@sistemazero/member-shell',
     '@sistemazero/avatar-quarto',

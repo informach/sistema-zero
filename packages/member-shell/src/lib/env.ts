@@ -51,7 +51,6 @@ export const EnvSchema = z
     // pública do R2 do ambiente. Ausente (produção até ela decidir) → o card não aparece e a rota
     // `/api/studio/example-files` responde 404 (lote 9 da conclusão do plano do Estúdio, 22/11/2026).
     STUDIO_EXAMPLES_ORIGIN: z.string().url().optional(),
-    OPENROUTER_STUDIO_BUILDER_MODEL: z.string().optional(),
     // Chave estável do cookie temporário da Área dos Pais do community-kids. Em
     // produção aquele app a exige no boot; aqui permanece opcional porque o shell
     // também serve apps que não possuem esse portão.
@@ -76,27 +75,11 @@ export const EnvSchema = z
     // Upload/download DIRETO browser↔R2 por URL pré-assinada (CORS PUT/GET); o BFF
     // só assina (acesso checado pelo hub). Sem URL pública. Ausente → anexos 503.
     R2_UGC_BUCKET: z.string().optional(),
-    // OpenRouter (descrição do projeto no "Compartilhar" do Estúdio) — chave NO
-    // SERVIDOR. OPCIONAL: ausente → a descrição da IA cai no fallback (a criança
-    // escreve do zero), nunca quebra o boot nem a publicação.
-    OPENROUTER_API_KEY: z.string().optional(),
-    OPENROUTER_MODEL: z.string().default('openai/gpt-4o-mini'),
-    // Modelo do Pensa: usado no CHAT (Zappy) E como base das sínteses — mais capaz
-    // que o genérico barato (que gerava chips vagos, QA 02/07). OPCIONAL: ausente →
-    // cai no OPENROUTER_MODEL.
-    OPENROUTER_PENSA_MODEL: z.string().optional(),
-    // Modelo das SÍNTESES PESADAS (spec/missões) — pode ser ainda mais capaz p/ os
-    // planos de jogos GRANDES (JSON longo, mais mecânicas). OPCIONAL: ausente → cai
-    // no OPENROUTER_PENSA_MODEL, e este no OPENROUTER_MODEL.
-    OPENROUTER_PENSA_SYNTHESIS_MODEL: z.string().optional(),
-    OPENROUTER_ZAPPY_MODEL: z.string().optional(),
-    // Transcrição da fala da criança (voz → texto para a equipe). Ausentes → os padrões de
-    // `server/openrouter-transcribe.ts` (`openai/gpt-transcribe`, reserva `gpt-4o-mini-transcribe`).
-    OPENROUTER_TRANSCRIBE_MODEL: z.string().optional(),
-    OPENROUTER_TRANSCRIBE_FALLBACK_MODEL: z.string().optional(),
-    OPENROUTER_REFERER: z.string().url().optional(),
-    // Interruptor da fala da criança (14/10/2026), DESLIGADO por padrão: ligado e com a chave do
-    // OpenRouter, a opção aparece para os pais (que ligam por criança) e o botão de falar nas
+    // IA (Zappy, montador, descrição, Pensa e voz): pelo serviço de IA (@sistemazero/ai), via
+    // GATEWAY_URL com o MEMBER_SHELL_HMAC_SECRET. Chaves, fornecedor, modelo e teto ficam no
+    // serviço de IA e na página IA do Admin — nada de chave de fornecedor aqui.
+    // Interruptor da fala da criança (14/10/2026), DESLIGADO por padrão: ligado e com o serviço de
+    // IA alcançável, a opção aparece para os pais (que ligam por criança) e o botão de falar nas
     // mensagens para a equipe.
     // ⚠️ Tolerante DE PROPÓSITO: é a chave que se digita à mão no Railway, e um `enum` estrito
     // derrubava o app inteiro (toda rota lê o `getEnv()`) com um "TRUE" ou "1". Só "true" liga.

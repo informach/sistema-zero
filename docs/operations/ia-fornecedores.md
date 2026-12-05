@@ -54,8 +54,10 @@ entra nos usos em que você colocar um modelo dela.
 - **Preços:** a OpenAI e a Claude não informam quanto custou cada chamada. O gasto, o teto e os
   créditos das famílias saem dessa tabela, em dólares por milhão de tokens. Quando o fornecedor
   mudar o preço, corrija aqui. Um modelo direto sem preço não é usado no Zappy nem no montador,
-  porque não daria para cobrar certo da família. ⚠️ A voz padrão (`gpt-transcribe`) ainda não tem
-  preço na tabela: cadastre o preço por minuto antes de ativá-la sob teto finito; sem preço a chamada é recusada.
+  porque não daria para cobrar certo da família. A voz padrão (`gpt-transcribe`) já tem preço
+  na tabela (US$ 0,0045 por minuto). Um modelo sem preço que responder sem informar o custo aparece
+  no cartão do fornecedor como "sem custo conhecido"; com teto ligado, ele segura aquele fornecedor
+  até o mês virar. Por isso, modelo novo só com preço.
 
 ## Como configurar os controles de gasto
 

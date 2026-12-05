@@ -5,6 +5,7 @@
     "watchPatterns": [
       "/packages/community-kids/**",
       "/packages/core/**",
+      "/packages/ai-contracts/**",
       "/packages/edisvg/**",
       "/packages/member-shell/**",
       "/packages/avatar-quarto/**",

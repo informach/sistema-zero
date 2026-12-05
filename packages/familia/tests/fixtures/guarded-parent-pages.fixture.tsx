@@ -6,8 +6,8 @@ import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dash
 
 // Isolated subprocess: exercise actual page orchestration without leaking server module doubles.
 mock.module('server-only', () => ({}))
-const transcribe = await import('@sistemazero/member-shell/server/openrouter-transcribe')
-mock.module('@sistemazero/member-shell/server/openrouter-transcribe', () => ({
+const transcribe = await import('@sistemazero/member-shell/server/voice-transcribe')
+mock.module('@sistemazero/member-shell/server/voice-transcribe', () => ({
   ...transcribe,
   isVoiceInputConfigured: () => false,
 }))

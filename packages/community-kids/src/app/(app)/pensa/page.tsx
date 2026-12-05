@@ -3,7 +3,7 @@ import {
   hasKidsCapability,
   kidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { KidsJourneyLockedPensa } from '@/components/kids/kids-journey-locked-pensa'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
 import { KidsPensaAiOff } from '@/components/kids/kids-pensa-ai-off'

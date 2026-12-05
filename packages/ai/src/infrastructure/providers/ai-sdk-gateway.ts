@@ -182,6 +182,11 @@ function splitMessages(messages: AiMessage[]): { instructions?: string; rest: Mo
   return { instructions: system || undefined, rest }
 }
 
+/** Modelos de transcrição REST que pedem `languages` (lista) no lugar de `language`. */
+function usesLanguagesField(model: string): boolean {
+  return model === 'gpt-transcribe' || model.startsWith('gpt-transcribe-')
+}
+
 function nonNegativeInt(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
     ? Math.round(value)
@@ -309,7 +314,10 @@ export class AiSdkProviderGateway implements ProviderGateway {
         abortSignal: call.signal,
         providerOptions: {
           openai: {
-            language: call.language,
+            // O `gpt-transcribe` recebe o idioma em `languages` (o SDK só converte no tempo real).
+            ...(usesLanguagesField(call.model)
+              ? { languages: [call.language] }
+              : { language: call.language }),
             temperature: 0,
             ...(call.prompt ? { prompt: call.prompt } : {}),
             ...(call.keywords?.length ? { keywords: call.keywords } : {}),
