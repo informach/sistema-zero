@@ -159,3 +159,9 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   armazenamento canônico por perfil à aplicação. A pergunta foi enviada; resposta pendente.
   S02 e o percurso de publicação S03 não podem ser aceitos com escritores apenas preparados.
   Preservar a A2 e os outros lotes concorrentes, e manter os dois bloqueios até o aceite completo.
+- `92b09b2e4`: enviada a prova adicional de finanças V1/Pensa/coorte e corrigida a tipagem da
+  fila de objetos do Estúdio para usar a entrada real do adaptador, sem forçar origem escolar
+  para a forma legada. Rodada 47520199174 em andamento no momento deste registro.
+  Próxima ação após alinhar a frente: escolher e executar o corte único dos gravadores, concluir
+  os consumidores pendentes e então qualificar S02/S03 completos. A candidata não foi integrada
+  à staging local/remota nem implantada; nenhum dado de cliente foi alterado.
