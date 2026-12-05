@@ -28,12 +28,12 @@ gestão de vagas existente. Não tocar na A2 da Escola.
 
 - [x] Localizar o limite, seus produtores e os consumidores V1+sombra.
 - [x] Isolar a implementação da frente Escola em andamento.
-- [ ] Fixar a proveniência persistida do modelo comercial e a projeção atual pelo Auth.
-- [ ] Escrever e executar no GitHub a regressão: resgatar perfil com plano cheio não concede o
+- [x] Fixar a proveniência persistida do modelo comercial e a projeção atual pelo Auth.
+- [x] Escrever e executar no GitHub a regressão: resgatar perfil com plano cheio não concede o
   master da conta; licença da escola continua somente nos recursos/contextos concedidos.
 - [ ] Integrar a mesma política nos leitores de curso, ferramenta, mural e capacidades; preservar
   avulsos e fontes históricas sem assumir que legado foi migrado.
-- [ ] Completar escolha de vaga para perfil já existente, usando reserva/autoridade nativas;
+- [x] Completar escolha de vaga para perfil já existente, usando reserva/autoridade nativas;
   conferir corrida pela última vaga e repetição do mesmo pedido.
 - [ ] Qualificar SQL/HTTP reais, tipos, regressões e registrar o SHA antes de integrar o lote.
 
@@ -47,6 +47,8 @@ expect(await access(A, { kind: 'free_tool', tool: 'studio' })).toEqual('allowed'
 ```
 
 ## Lote S02 — fatos e trabalhos do aluno no tablet
+
+Detalhamento da expansão: `docs/plans/2026-12-05-escola-storage-expansion.md`.
 
 Arquivos: Core `learning-identity`; Auth produtor da sessão escolar; Members
 `school-student.service.ts`, `school-student-lessons.repository.ts`, contratos/gravadores
@@ -78,3 +80,27 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   como funcionalidade pronta.
 - [ ] Rever composição atual com outras frentes, integrar somente o que está qualificado.
 - [ ] Registrar CI, SQL, navegador, migrations e diferença entre código enviado e deploy observado.
+
+## Evidências e pendências da candidata (05/12/2026)
+
+- Base isolada: `391dce6e0`; worktree Escola A2 preservada. Nada integrado ou implantado ainda.
+- `bef53229f`: [rodada 47509354216](https://github.com/informach/sistema-zero/actions/runs/47509354216),
+  verde nos sete pacotes de tipos e no navegador. 62 testes verdes: Core 3; Members 7+4+2+4;
+  BFF 12; SQL Members 6; SQL/HTTP Auth 24. Uma testemunha separada executa o caso antes da
+  correção e exige sua falha. Os frames dos testes Members são sintéticos e identificados;
+  o teste de resgate Auth usa produtor, banco e HTTP reais.
+- Navegador remoto: 390, 768 e 1280 px, sem extravasamento; atribuir, repetir resposta perdida,
+  cancelar/confirmar liberação e indisponibilidade. Transporte controlado, sem alegar aceite de
+  cliente real. Captura de 390 px inspecionada visualmente.
+- `fd056a2bf`: revalidação positiva do curso no efeito do baú, com teste SQL acrescentado;
+  aguarda rodada própria. Não altera critérios de conclusão nem dá XP no tablet escolar.
+- UI e BFF de vagas completos na candidata, com comprovante e autoria persistidos na mesma
+  transação; sem nova tabela de capacidade, cobrança, exclusão do perfil ou roubo de vaga.
+- Ainda NÃO encerrar S01: completar integração do acesso positivo com o Hub (não trocar sua
+  recusa por herança da conta), validar consumidores antigos/avulsos e qualificar a composição.
+- S02/S03 continuam pendentes. O bloqueio do tablet e do mural permanece enquanto não existir
+  fluxo completo qualificado. O serviço de criações canônicas preparado na base não é prova de
+  que seus escritores já estejam ligados à aplicação.
+- Antes da integração remota: resolver a divergência de migrations da base Escola com o
+  staging remoto (ambas possuem uma 0254 diferente); não renomear SQL/journal publicado nem
+  enviar a staging local inteira. Consolidar pelo gerador oficial e provar expansão/upgrade.

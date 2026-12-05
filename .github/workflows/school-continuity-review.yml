@@ -9,6 +9,46 @@ on:
 permissions:
   contents: read
 jobs:
+  legacy-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/members
+        run: |
+          bun test tests/integration/access-check.test.ts tests/integration/creations.test.ts tests/integration/children-stats.test.ts tests/unit/access-check-clube.test.ts tests/unit/cenarios-molda-acesso.test.ts tests/unit/studio-builder-language-access.test.ts tests/unit/learning-course-authorization.test.ts tests/unit/course-audience-with-facts.test.ts tests/unit/shared-journey-adult-access.test.ts
+  sql-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+      ACCESS_RIGHTS_TEST_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun test tests/db/${{ matrix.suite }}.test.ts
+        working-directory: packages/members
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

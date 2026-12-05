@@ -1,0 +1,55 @@
+# Expansão dos trabalhos escolares sem conta familiar
+
+Detalhamento do S02, dentro do desenho já aprovado. Não abre rotas por si só.
+
+## Identidade persistente
+
+O perfil segue `learner_profile`; não criar um segundo sujeito escolar. O perfil original é
+comprovado por `auth.institution_learner_profiles.provisional_profile_id`, que permanece depois do
+resgate. Para esse perfil a proveniência é institucional (escola e matrícula originais), com conta
+criadora nula. Um perfil familiar preexistente apenas ligado à escola conserva a conta criadora.
+O resgate de custódia não reescreve essa proveniência ou a geração (`profiles.created_at`).
+
+Os contratos antigos mantêm sua forma e seus hashes. O ramo novo precisa exigir proveniência
+institucional quando a conta criadora for nula; nenhuma conta da professora, escola ou id do
+perfil ocupa um campo de conta. O adulto continua com conta obrigatória. A sessão do crachá é
+atestado do principal aprendiz, separado de uma conta autorizadora parental.
+
+## Autoridade atual
+
+Extrair/reutilizar o predicado `currentSession` do Auth: sessão, tablet, crachá, vínculo e perfil
+atuais, expirações e encerramentos. A matrícula/turma/atividade atual e a licença são verificadas
+pelos serviços proprietários. Não aproveitar apenas as claims de instituição. A janela original
+de até dois segundos atravessa a transação, sem HTTP sob travas.
+
+## Matriz de persistência a conferir
+
+| Grupo | Identidade/proveniência | Efeito que precisa funcionar |
+|---|---|---|
+| Registro canônico e geração | perfil + origem real; não recriar depois de arquivamento | mesmos ids antes/depois do resgate |
+| Binding de aula, navegação e partes | tipo do sujeito + perfil + aula/revisão | retomar e conferir critérios reais |
+| Quiz e evidência | tentativa e revisão do bloco | responder, reabrir e avaliar no servidor |
+| Projetos, baselines e rascunhos | criação do perfil + origem de aula | salvar, sincronizar e abrir o trabalho existente |
+| Pinta/Molda, objetos e anexos | mesma origem; quotas do perfil | persistir e resolver arte sem conta fictícia |
+| Entregas e continuidade | revisão da criação + sujeito | envio repetível e trabalho preservado |
+| Retirada e histórico | sujeito e geração originais | remover acesso sem apagar autoria ou trocar dono |
+| Adultos e família | conta obrigatória/guarda atual | nenhuma regressão ou ampliação comercial |
+
+Não basta retirar `NOT NULL`: comparar nulos corretamente, manter isolamento dos UUIDs de conta
+e perfil, conservar FKs e CHECKs, e ligar o ramo institucional ao registro canônico de origem.
+Fatos anteriores divergentes exigem qualificação explícita; não adotar por dono atual nem
+reescrever proveniência por coincidência de UUID.
+
+## Ordem verificável
+
+1. Contratos e produtor factual; testes negativos de proveniência ausente/forjada, sessão trocada,
+   escola errada, perfil arquivado e geração divergente. Ainda sem abrir o player.
+2. Expandir tabelas canônicas e bindings necessários pelos geradores oficiais no GitHub. Conferir
+   colisão de journals com staging remoto antes da geração que for integrada. Provar migrations
+   em banco novo e com dados anteriores, sem backfill por aproximação.
+3. Adaptar gravadores canônicos e critérios, ligar serviço/BFF/player escolar e retomada pela
+   família. Não deixar um segundo armazenamento escolar para copiar depois.
+4. Provar criar → salvar → reabrir → responder → concluir → assumir o MESMO perfil → continuar,
+   incluindo JavaScript/Python, troca de aluno, falha de serviço, duas abas e revogação.
+5. Só então retirar o bloqueio genérico do tablet, mantendo os critérios reais de cada parte e
+   os limites do contrato/atividade. Gamificação familiar não nasce de uma conta substituta.
