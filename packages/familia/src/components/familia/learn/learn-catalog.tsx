@@ -20,9 +20,11 @@ import {
   type EditorialShelf,
   type LearnCourse,
   type LearnTab,
+  parentShelf,
   readLearnTab,
   type SavedCourseRef,
   savedShelf,
+  trackCourses,
 } from '@/lib/learn-shelves'
 import { type CatalogFilters, useCatalogFilters } from '@/lib/use-catalog-filters'
 import { Shelf, ShelfItem } from './shelf'
@@ -72,11 +74,12 @@ export function LearnCatalog({
 
   const tracks = useMemo(
     () =>
-      TRACKS.map((track) => summarizeTrack(courses, track)).filter(
+      TRACKS.map((track) => summarizeTrack(trackCourses(courses), track)).filter(
         (summary) => summary.courses.length > 0,
       ),
     [courses],
   )
+  const forParents = useMemo(() => parentShelf(courses), [courses])
   const tabs: LearnTab[] = [
     'todas',
     ...tracks.map((summary) => `trilha-${summary.track}` as LearnTab),
@@ -229,6 +232,11 @@ export function LearnCatalog({
               {shelfItems(shelf.courses)}
             </Shelf>
           ))}
+          {forParents.length > 0 ? (
+            <Shelf id="para-pais" title="Para pais" count={forParents.length}>
+              {shelfItems(forParents)}
+            </Shelf>
+          ) : null}
           {tracks.map((summary) => (
             <Shelf
               key={summary.track}

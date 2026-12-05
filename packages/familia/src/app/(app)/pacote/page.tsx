@@ -15,7 +15,7 @@ import {
 import { CREATIVE_TOOLS, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { readOwnCourseCredits } from '@/server/family-course-credits-routes'
-import { listCatalog, listMyCourses } from '@/server/members'
+import { listCatalog, listMyCourses, listParentCatalog } from '@/server/members'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -43,18 +43,21 @@ export default async function PackageLockPage({
   searchParams: Promise<{ curso?: string; ferramenta?: string; de?: string }>
 }) {
   const origin = readPackageLockOrigin(await searchParams)
-  const [catalog, mine, credits, mural, tools] = await Promise.all([
+  const [catalog, parentCatalog, mine, credits, mural, tools] = await Promise.all([
     origin.kind === 'course' ? listCatalog().catch(() => null) : null,
+    // O curso para pais (catálogo Kids, `learner: parents`) também leva ao pacote.
+    origin.kind === 'course' ? listParentCatalog().catch(() => null) : null,
     listMyCourses().catch(() => null),
     readOwnCourseCredits(),
     shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
     origin.kind === 'tool' ? getCreativeToolsState() : null,
   ])
 
-  const course =
-    origin.kind === 'course' && catalog?.status === 200
-      ? (catalog.body?.courses.find((entry) => entry.courseSlug === origin.slug) ?? null)
+  const findIn = (read: typeof catalog) =>
+    origin.kind === 'course' && read?.status === 200
+      ? (read.body?.courses.find((entry) => entry.courseSlug === origin.slug) ?? null)
       : null
+  const course = findIn(catalog) ?? findIn(parentCatalog)
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
   if (
     origin.kind === 'tool' &&

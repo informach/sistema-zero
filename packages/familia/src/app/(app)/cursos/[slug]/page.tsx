@@ -18,8 +18,10 @@ import {
   nextLessonOf,
 } from '@/lib/course-outline'
 import { getEnv } from '@/lib/env'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { LessonOutlineView } from '@/lib/types'
-import { getAvatarReadonly, getMyCourse } from '@/server/members'
+import { courseReads } from '@/server/course-reads'
+import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -32,7 +34,7 @@ export const dynamic = 'force-dynamic'
  */
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const [result, session] = await Promise.all([getMyCourse(slug), getSession()])
+  const [{ result, parents }, session] = await Promise.all([courseReads.course(slug), getSession()])
   if (result.status === 404 || result.status === 403) notFound()
   if (result.status === 423) {
     const lock = creatorCourseLockFromBody(result.body, 'adult')
@@ -77,13 +79,21 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <div className="sz-page flex flex-col gap-5 pt-7 pb-9 md:pb-12">
           <BackLink
             href={
-              course.curriculum?.level
-                ? `/criar/jornada/etapa/${course.curriculum.level}`
-                : course.curriculum?.masteryId
-                  ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
-                  : `/aprender/trilhas/${track}`
+              parents
+                ? FAMILIA_ROUTES.aprender
+                : course.curriculum?.level
+                  ? `/criar/jornada/etapa/${course.curriculum.level}`
+                  : course.curriculum?.masteryId
+                    ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
+                    : `/aprender/trilhas/${track}`
             }
-            label={course.curriculum ? 'Voltar ao meu caminho' : `Trilha ${trackLabel(track)}`}
+            label={
+              parents
+                ? 'Aprender'
+                : course.curriculum
+                  ? 'Voltar ao meu caminho'
+                  : `Trilha ${trackLabel(track)}`
+            }
           />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="sz-card-sm sz-mira relative aspect-video w-full overflow-hidden bg-(--topo) shadow-[0_24px_48px_rgb(0_0_0/0.45)] lg:w-[30rem] lg:flex-none">
@@ -91,7 +101,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-3.5">
               <span className="sz-kicker">
-                {courseKicker(course)} · {lessonCountLabel(progress.totalLessons)}
+                {courseKicker({ ...course, forParents: parents })} ·{' '}
+                {lessonCountLabel(progress.totalLessons)}
               </span>
               <h1 className="sz-h1">{course.title}</h1>
               <CourseCurriculumContext

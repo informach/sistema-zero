@@ -11,6 +11,57 @@ export type LearnCourse = CatalogCourseView & {
   progress: CourseProgress | null
   /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
   continueLessonId?: string | null
+  /**
+   * Curso para pais (catálogo Kids, `learner: parents`): fica fora das trilhas 2D/3D e ganha a
+   * prateleira "Para pais" (proposta Família, #32: os cursos para pais saem do Kids).
+   */
+  forParents?: boolean
+}
+
+/** O que Meus cursos traz de cada curso para o Aprender: as aulas feitas e onde continuar. */
+export interface LearnCourseStudy {
+  courseId: string
+  courseSlug: string
+  progress: CourseProgress
+  continueLessonId?: string | null
+}
+
+/**
+ * Junta o catálogo com Meus cursos (por `courseId`; o progresso também pelo slug, como sempre
+ * foi). `forParents` marca os cursos para pais do catálogo Kids.
+ */
+export function learnCoursesOf(
+  catalog: readonly CatalogCourseView[],
+  mine: readonly LearnCourseStudy[],
+  options: { forParents?: boolean } = {},
+): LearnCourse[] {
+  const bySlug = new Map(mine.map((course) => [course.courseSlug, course]))
+  const byId = new Map(mine.map((course) => [course.courseId, course]))
+  return catalog.map((course) => ({
+    ...course,
+    progress: bySlug.get(course.courseSlug)?.progress ?? null,
+    continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
+    ...(options.forParents ? { forParents: true } : {}),
+  }))
+}
+
+/** Acrescenta os cursos para pais depois dos da vitrine adulta, sem repetir curso. */
+export function withParentCourses(
+  courses: readonly LearnCourse[],
+  parents: readonly LearnCourse[],
+): LearnCourse[] {
+  const ids = new Set(courses.map((course) => course.courseId))
+  return [...courses, ...parents.filter((course) => !ids.has(course.courseId))]
+}
+
+/** Os cursos das trilhas 2D/3D: o curso para pais não é da escada de criação de jogos. */
+export function trackCourses(courses: readonly LearnCourse[]): LearnCourse[] {
+  return courses.filter((course) => !course.forParents)
+}
+
+/** A prateleira "Para pais": os cursos para pais, na ordem do catálogo. */
+export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
+  return courses.filter((course) => course.forParents === true)
 }
 
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */

@@ -18,8 +18,13 @@ test('clientes de curso preservam consulta/readonly e não mandam proprietário 
   for (const operation of [
     () => members.listMyCourses(),
     () => members.listParentCourses(),
+    () => members.listParentCatalog(),
     () => members.getMyCourse('curso nome'),
     () => members.getMyCourseReadonly('curso nome'),
+    () => members.getMyCourse('curso nome', { parents: true }),
+    () => members.getMyCourseReadonly('curso nome', { parents: true }),
+    () => members.getLesson('curso nome', 'aula 1'),
+    () => members.getLesson('curso nome', 'aula 1', { parents: true }),
     () => members.getCourseProgress('curso nome'),
     () => members.getCourseRating('curso nome'),
     () => members.saveCourseRating('curso nome', { rating: 4, comment: 'Minha opinião' }),
@@ -32,9 +37,16 @@ test('clientes de curso preservam consulta/readonly e não mandam proprietário 
     ).toBe(stopped)
   expect(calls).toEqual([
     ['/members/courses', { query: { audience: 'adult' } }],
-    ['/members/courses', { query: { audience: 'adult', learner: 'parents' } }],
+    // Curso para pais é do catálogo Kids, também quando o Família (vitrine adulta) lê.
+    ['/members/courses', { query: { audience: 'kids', learner: 'parents' } }],
+    ['/members/catalog', { query: { audience: 'kids', learner: 'parents' } }],
     ['/members/courses/curso%20nome', { query: { audience: 'adult' } }],
     ['/members/courses/curso%20nome', { query: { audience: 'adult' } }],
+    // O curso para pais vai sem `?audience=adult`: o Members só abre ali `learner: parents`.
+    ['/members/courses/curso%20nome', undefined],
+    ['/members/courses/curso%20nome', undefined],
+    ['/members/courses/curso%20nome/lessons/aula%201', { query: { audience: 'adult' } }],
+    ['/members/courses/curso%20nome/lessons/aula%201', undefined],
     ['/members/courses/curso%20nome/progress', undefined],
     ['/members/courses/curso%20nome/rating', undefined],
     [

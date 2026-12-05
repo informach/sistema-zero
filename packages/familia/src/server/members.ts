@@ -8,6 +8,8 @@ export const {
   exportOwnCertificate,
   getAvatarReadonly,
   listCatalog,
+  listParentCourses,
+  listParentCatalog,
   getMyCourse,
   getLesson,
   openLessonStudio,

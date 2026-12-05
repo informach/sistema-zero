@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Leitura do curso para pais pelo app adulto (proposta Família #32, 05/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `getMyCourse`, `getMyCourseReadonly` e `getLesson`
+aceitam `CourseReadOptions {parents?}`. No app adulto, `{parents: true}` tira o
+`?audience=adult` (o Members abre o curso para pais na sessão adulta própria e recusa o resto da
+vitrine Kids). `listParentCourses` e `listParentCatalog` sempre pedem
+`audience=kids&learner=parents`. No Kids nada muda. Quem usa: o Família (`courseReads`). Teste:
+`tests/native-course-client.test.ts`.
+
 ## Medição agregada do Jogo de Treino no player (Etapa 3, 05/12/2026)
 
 - **BFF**: a ação `measurements` do `action.POST` (`routes/activity-player.ts`) confere o corpo pelo

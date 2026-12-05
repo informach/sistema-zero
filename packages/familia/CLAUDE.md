@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Cursos para pais no Família (proposta Família #32, 05/12/2026)
+
+Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sessão adulta própria.
+- **Aprender:** a página lê também `listParentCatalog()` e `listParentCourses()` (os dois com
+  `audience=kids&learner=parents`). `learnCoursesOf(..., {forParents: true})` junta progresso e
+  "continuar"; `withParentCourses` os põe depois da vitrine adulta sem repetir. Ficam FORA das
+  trilhas 2D/3D (`trackCourses`) e formam a prateleira "Para pais" (`parentShelf`), depois das
+  trilhas editoriais. A busca e "Todos os cursos" incluem os dois. Qualquer leitura dos pais que
+  falhe: só a prateleira some.
+- **Curso e aula:** `courseReads` (`server/course-reads.ts`, sobre `createCourseReads` de
+  `course-reads-factory.ts`) lê a vitrine adulta primeiro. Só no 404, e só se o slug estiver no
+  catálogo dos pais (200), relê com `{parents: true}` (sem `?audience=adult`). Catálogo fora =
+  fica o 404. A checagem pelo catálogo impede a prévia da equipe de abrir pelo Família um curso
+  Kids das crianças. Quem decide acesso continua sendo o Members. Com `parents`, a volta é
+  "Aprender" e o rótulo é `PARENTS_COURSE_KICKER` ("Curso para pais", em `courseKicker`).
+- **Cadeado:** `/pacote?curso=` acha o curso também no catálogo dos pais.
+- **Ficam no Kids até o aceite** (regra "os caminhos substituídos saem depois do aceite"):
+  `/pais/cursos` (a venda pelo mini checkout com `salesOfferRef`), os links dos e-mails de
+  lembrete e `/pais/certificados`. O mapa de redirecionamentos vem com o corte do ramo dos pais.
+- Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
+  `tests/learn-shelves.test.tsx`.
+
 ## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
 
 `LIBRARY_PROMISE` (`components/familia/learn/libraries/library-promise.ts`) entra no `lead` da aba
@@ -480,8 +502,8 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
 - ⚠️ **Pendências registradas:** a variável `KIDS_COMMUNITY_URL` precisa ser criada no serviço
   `community` do Railway (e o `COMMUNITY_URL` no `community-kids`) antes de entrar em
   `.railway/variables.ts`; sem visão de suporte na área dos pais do Família (a sessão de suporte é
-  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
-  seguem no Kids.
+  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos seguem no Kids, e os
+  cursos para pais já abrem no Família (seção do alto), com a venda ainda no Kids.
 - Testes: `tests/` do pacote (os da área dos pais vieram do Kids; `test-setup.ts` é o preload do
   happy-dom, ligado no `bunfig.toml`).
 
