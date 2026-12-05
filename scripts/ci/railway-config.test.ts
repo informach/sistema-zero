@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -342,7 +342,7 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
         tree,
       ),
     ).toBe(1)
-    // Sem o serviço criado no painel, o plano pede criação e o deploy do staging para aqui.
+    // Criar nunca: a IaC só declara o Escola depois de o serviço existir (portão da variável).
     expect(() =>
       validatePinnedPlan(
         stagingPlan([{ ...escolaBuild, kind: 'resource.create' }]),
@@ -357,6 +357,176 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
         tree,
       ),
     ).toThrow('escopo')
+  })
+
+  // A régua do portão (`.railway/staging-gates.mjs`): o `railway.ts` só declara o Escola com o id
+  // do serviço em `ESCOLA_SERVICE_ID`. Antes disso o serviço não existe no Railway, e declarar
+  // faria o plano pedir a criação, que o gate recusa (o deploy inteiro do staging parava).
+  const escolaId = '7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+  type Resource = {
+    type?: string
+    name: string
+    source?: unknown
+    build?: unknown
+    deploy?: unknown
+  }
+  async function withEscolaId<T>(value: string | undefined, run: () => T | Promise<T>) {
+    const previous = process.env.ESCOLA_SERVICE_ID
+    if (value === undefined) delete process.env.ESCOLA_SERVICE_ID
+    else process.env.ESCOLA_SERVICE_ID = value
+    try {
+      return await run()
+    } finally {
+      if (previous === undefined) delete process.env.ESCOLA_SERVICE_ID
+      else process.env.ESCOLA_SERVICE_ID = previous
+    }
+  }
+  async function servicesOf(environment: 'staging' | 'production', id: string | undefined) {
+    // Só a fronteira do SDK é trocada: a definição real lê as pastas e as listas reais.
+    mock.module('railway/iac', () => ({
+      defineRailway: (factory: unknown) => factory,
+      service: (name: string, config: object) => ({ type: 'service', name, ...config }),
+      github: (repo: string, options: object) => ({ type: 'github', repo, ...options }),
+      image: (reference: string) => ({ type: 'image', reference }),
+      postgres: (name: string, config: object) => ({ type: 'postgres', name, ...config }),
+      project: (name: string, config: object) => ({ name, ...config }),
+      volume: (name: string, config: object) => ({ type: 'volume', name, ...config }),
+      preserve: () => ({ preserve: true }),
+    }))
+    const { default: define } = (await import('../../.railway/railway.ts')) as unknown as {
+      default: (context: object) => { resources: Resource[] }
+    }
+    return withEscolaId(id, () =>
+      define({
+        projectId: '415d5a1c-5f75-432c-8445-b395d0977ce3',
+        environment,
+        environmentId: railwayEnvironments[environment],
+      }).resources.filter((resource) => resource.type === 'service'),
+    )
+  }
+
+  test('sem o id na variável, a IaC do staging não declara o Escola e o plano não pede criação', async () => {
+    for (const id of [undefined, '']) {
+      const names = (await servicesOf('staging', id)).map((resource) => resource.name)
+      expect(names).not.toContain('escola')
+      // Os outros serviços do staging seguem declarados.
+      expect(names).toContain('institutions')
+      expect(names).toContain('palco-gravacao')
+      expect(names).toContain('community')
+    }
+  })
+
+  test('com o id, a IaC declara o Escola com o build, o deploy e a origem qualificada', async () => {
+    const escola = (await servicesOf('staging', escolaId)).find((item) => item.name === 'escola')
+    const definition = JSON.parse(read('.railway/staging-services/escola.json')) as {
+      build: unknown
+      deploy: unknown
+    }
+    expect(escola?.build).toEqual(definition.build)
+    expect(escola?.deploy).toEqual(definition.deploy)
+    expect(escola?.source).toEqual({ type: 'github', repo: 'informach/sistema-zero' })
+    // A produção nunca lê `staging-services/`, com ou sem o id.
+    const production = (await servicesOf('production', escolaId)).map((item) => item.name)
+    expect(production).not.toContain('escola')
+    expect(production).not.toContain('institutions')
+  })
+
+  test('id malformado na variável recusa a definição, em vez de tirar o Escola da IaC', async () => {
+    await expect(servicesOf('staging', 'nao-e-uuid')).rejects.toThrow('RAILWAY_ESCOLA_SERVICE_ID')
+  })
+
+  const escolaChange = (kind: string, field = 'build') => ({
+    ...escolaBuild,
+    kind,
+    field,
+    severity: kind === 'resource.delete' ? 'destructive' : 'safe',
+  })
+  const railwayConfigCalls = (calls: string[][]) =>
+    calls.filter((call) => call[0] === 'railway' && call[1] === 'config')
+
+  test('variável vazia: a CLI não recebe o id e o plano sem o Escola passa', async () => {
+    for (const id of [undefined, '']) {
+      await withEscolaId(id, () => {
+        const f = execution(stagingPlan([build]))
+        runConfig('apply', 'staging', f.path, f.exec)
+        expect(railwayConfigCalls(f.calls)).toEqual([
+          ['railway', 'config', 'apply', '--plan', f.path, '--yes'],
+          ['railway', 'config', 'plan', '--detailed-exit-code'],
+        ])
+        expect(f.railwayEnvs.length).toBeGreaterThan(0)
+        for (const env of f.railwayEnvs) expect(Object.hasOwn(env, 'ESCOLA_SERVICE_ID')).toBe(false)
+      })
+    }
+  })
+
+  test('variável vazia com o serviço já criado: o plano que o exclui para e diz o passo que falta', async () => {
+    await withEscolaId('', () => {
+      const f = execution({ ...stagingPlan([escolaChange('resource.delete')]), destructive: true })
+      expect(() => runConfig('apply', 'staging', f.path, f.exec)).toThrow(
+        'RAILWAY_ESCOLA_SERVICE_ID está vazia',
+      )
+      expect(railwayConfigCalls(f.calls)).toEqual([])
+    })
+  })
+
+  test('com o id e o serviço existente: só build e deploy do Escola, e a CLI recebe o id', async () => {
+    await withEscolaId(escolaId, () => {
+      const changes = [escolaChange('resource.update'), escolaChange('resource.update', 'deploy')]
+      const f = execution(stagingPlan(changes))
+      runConfig('apply', 'staging', f.path, f.exec)
+      expect(railwayConfigCalls(f.calls)).toEqual([
+        ['railway', 'config', 'apply', '--plan', f.path, '--yes'],
+        ['railway', 'config', 'plan', '--detailed-exit-code'],
+      ])
+      for (const env of f.railwayEnvs) expect(env.ESCOLA_SERVICE_ID).toBe(escolaId)
+    })
+  })
+
+  test('com o id e sem o serviço: o plano de criação para e diz o passo que falta', async () => {
+    await withEscolaId(escolaId, () => {
+      const f = execution(stagingPlan([escolaChange('resource.create')]))
+      expect(() => runConfig('apply', 'staging', f.path, f.exec)).toThrow(
+        'o serviço escola não existe no staging',
+      )
+      expect(railwayConfigCalls(f.calls)).toEqual([])
+    })
+  })
+
+  test('id malformado recusa antes da CLI; a produção nunca repassa o id', async () => {
+    await withEscolaId('nao-e-uuid', () => {
+      const f = execution(stagingPlan([]))
+      expect(() => runConfig('apply', 'staging', f.path, f.exec)).toThrow(
+        'RAILWAY_ESCOLA_SERVICE_ID',
+      )
+      expect(f.calls.some((call) => call[0] === 'railway')).toBe(false)
+    })
+    await withEscolaId(escolaId, () => {
+      const f = execution(plan())
+      runConfig('check', 'production', f.path, f.exec)
+      for (const env of f.railwayEnvs) expect(Object.hasOwn(env, 'ESCOLA_SERVICE_ID')).toBe(false)
+    })
+  })
+
+  test('o passo de configuração do deploy recebe a variável de repositório do job', () => {
+    const workflow = Bun.YAML.parse(read('.github/workflows/ci.yml')) as {
+      jobs: {
+        'deploy-staging': {
+          env: Record<string, string>
+          steps: Array<{ name?: string; run?: string; env?: Record<string, string> }>
+        }
+      }
+    }
+    const job = workflow.jobs['deploy-staging']
+    expect(job.env.ESCOLA_SERVICE_ID).toBe(`\${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}`)
+    const apply = job.steps.find((step) => step.run?.includes('railway-config.mjs apply staging'))
+    expect(apply?.run).toContain('railway-config.mjs plan staging')
+    expect(Object.hasOwn(apply?.env ?? {}, 'ESCOLA_SERVICE_ID')).toBe(false)
+    // A guarda do autodeploy roda antes da configuração, com o mesmo ambiente do job.
+    const guard = job.steps.findIndex((step) =>
+      step.run?.includes('staging-native-autodeploy-guard.mjs'),
+    )
+    expect(guard).toBeGreaterThanOrEqual(0)
+    expect(guard).toBeLessThan(job.steps.indexOf(apply as (typeof job.steps)[number]))
   })
 
   test('a definição mora em staging-services, com o Dockerfile e o healthcheck do app', () => {

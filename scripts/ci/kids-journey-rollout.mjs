@@ -183,7 +183,10 @@ export async function runKidsJourneyRollout(input, ports) {
   return { status: 'published', version: confirmed.version }
 }
 
-/** Config apply can itself start deployments. Do not let it bypass the backend wave. */
+/**
+ * Config apply can itself start deployments. Do not let it bypass the backend wave. O app Escola é
+ * BFF do member-shell como o Família e o Kids: o apply também não pode publicá-lo antes da barreira.
+ */
 export function validateBackendRolloutPlan(plan) {
   if (
     plan.kind !== 'railway.config.plan' ||
@@ -200,6 +203,7 @@ export function validateBackendRolloutPlan(plan) {
           'service.admin',
           'service.community',
           'service.community-kids',
+          'service.escola',
         ].includes(change.address) && ['build', 'deploy', 'source'].includes(change.field),
     )
   )

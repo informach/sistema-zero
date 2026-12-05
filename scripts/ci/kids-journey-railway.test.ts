@@ -924,7 +924,7 @@ describe('actual Railway boundary without remote I/O', () => {
     }
     expect(() => validateBackendRolloutPlan(plan)).not.toThrow()
     expect(() => validateBackendRolloutPlan({ ...plan, environmentId: 'production' })).toThrow()
-    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids'])
+    for (const service of ['auth', 'members', 'admin', 'community', 'community-kids', 'escola'])
       for (const field of ['build', 'deploy', 'source'])
         expect(() =>
           validateBackendRolloutPlan({

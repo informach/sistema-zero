@@ -529,7 +529,8 @@ const common: Record<string, string[]> = {
   // `staging-services/` e o serviço não tem entrada em `extra.production`. É o BFF do member-shell
   // como o Família: a borda, a verificação do token pelo JWKS do gateway e o consumidor HMAC
   // `member-shell`. Os valores são os mesmos do `community` do staging. Criar no painel do staging
-  // antes do push que declara o serviço.
+  // antes da variável de repositório `RAILWAY_ESCOLA_SERVICE_ID`, que põe o serviço na IaC
+  // (`staging-gates.mjs`).
   escola: [
     'GATEWAY_URL',
     'JWT_AUDIENCE',

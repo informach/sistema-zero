@@ -4,8 +4,9 @@ import type { SourceConfig } from 'railway/iac'
 // github() e source sem type injetariam uma branch que já não existe no estado qualificado.
 // App Escola (A1 do Sistema Zero Escola, 05/12/2026): nasce na mesma ordem do Institutions
 // (serviço criado no painel a partir da branch staging, sem diretório raiz, e o toggle nativo
-// desligado antes do push que o declara), então a forma esperada depois do desligamento é a mesma.
-// Conferir com `railway config plan` no staging antes do push: o plano não pode mudar a origem.
+// desligado), então a forma esperada depois do desligamento é a mesma. Só vale com o serviço na
+// IaC (`staging-gates.mjs`). Conferir com `ESCOLA_SERVICE_ID=<id> railway config plan` antes de
+// criar a variável de repositório: o plano não pode mudar a origem.
 export const STAGING_QUALIFIED_GITHUB_SOURCES = Object.freeze({
   institutions: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),
   escola: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),

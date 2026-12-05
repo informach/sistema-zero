@@ -6,6 +6,7 @@ Esta pasta substitui os 17 arquivos `packages/*/railway.json`. O formato antigo 
 - `services/*.json`: Dockerfile, padrões de arquivos, preDeploy, comando inicial e healthcheck de cada aplicação.
 - `production-sources.ts`: origens literais dos 18 serviços após desligamento nativo, sem defaults de branch.
 - `staging-sources.ts`: fonte literal de Institutions após desligamento nativo; preserva repo e ausência de branch/checkSuites.
+- `staging-gates.mjs`: serviços do staging com portão (hoje o `escola`), declarados só com o id do serviço numa variável.
 - `variables.ts`: nomes das variáveis que devem permanecer no Railway. Não contém valores nem credenciais.
 - `package-lock.json`: SDK Railway 3.11.0. A automação fixa a CLI em 5.62.1 e usa Node 24.
 
@@ -31,6 +32,28 @@ Desligar ou corrigir o trigger continua sendo operação explícita do responsá
 conferência; a guarda não tenta consertar estado remoto. As duas leituras detectam deriva observada,
 mas não são um lock contra alterações externas durante a onda. O congelamento operacional continua
 necessário. Nenhum toggle remoto é alegado como corrigido apenas por adicionar este código.
+
+## Serviços do staging com portão (App Escola)
+
+`staging-gates.mjs` lista os serviços cuja definição em `staging-services/` só entra na IaC com o
+id do serviço numa variável. Hoje é só o `escola`, com `ESCOLA_SERVICE_ID` (no CI, a variável de
+repositório `RAILWAY_ESCOLA_SERVICE_ID`). Assim o código chega ao staging antes do serviço existir.
+
+- Variável ausente ou vazia: o `railway.ts` não declara o serviço. O plano não pede criação e o
+  deploy do staging segue.
+- Variável com o id: o `railway.ts` declara o serviço. O gate continua recusando criar, então o
+  serviço precisa existir antes da variável.
+- Valor que não é id: o `railway.ts`, o `railway-config.mjs` e a guarda do autodeploy recusam.
+- A CLI 5.62.1 avalia o `railway.ts` num `node` filho que herda o ambiente. O `railway-config.mjs`
+  repassa o id só quando ele vale e para com o passo que falta: serviço existente com a variável
+  vazia aparece como exclusão, e variável sem serviço, como criação.
+- A árvore `.railway/` continua fixada por hash e limpa. O portão não move nem gera arquivo: mover a
+  definição na hora do CI sujaria a árvore e mudaria o hash do plano.
+- A guarda do autodeploy exige o id quando o serviço está na IaC (`escola-ausente`).
+- O `check-plan` da jornada Kids recusa build, deploy e origem do `escola` no apply, como nos
+  outros apps do member-shell.
+- Para conferir à mão: `ESCOLA_SERVICE_ID=<id> railway config plan`. A ordem de ativação está em
+  `docs/implantacao/escola/README.md` (A1).
 
 ## Próximo deploy
 
@@ -155,7 +178,7 @@ publicada; não reseed/reset. Após cancelamento, usar dispatch explícito com
 verificação readonly de published, sem migrar/republicar a política.
 
 O applyIaC pode iniciar deployments: o guard anterior ao apply recusa mudanças de build,
-deploy ou source em Auth, Members, Admin, Community e Kids. Essas mudanças exigem uma onda
+deploy ou source em Auth, Members, Admin, Community, Kids e Escola. Essas mudanças exigem uma onda
 operacional própria; não remover o guard para contornar o primeiro bootstrap. Os demais
 gates de segurança do plano continuam valendo.
 

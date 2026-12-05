@@ -11,6 +11,7 @@ import {
   volume,
 } from 'railway/iac'
 import { productionSource } from './production-sources.ts'
+import { declaredStagingServices } from './staging-gates.mjs'
 import { qualifiedStagingSource } from './staging-sources.ts'
 import { preservedVariables } from './variables.ts'
 
@@ -60,20 +61,25 @@ export default defineRailway((ctx) => {
   // Serviços só do staging (o palco de gravação e, por enquanto, o institutions e o app Escola)
   // ficam numa pasta própria: a lista de produção continua sendo exatamente `services/`, com as
   // origens qualificadas dela.
+  const stagingDirectory = new URL('./staging-services/', import.meta.url)
   const directories = [
     new URL('./services/', import.meta.url),
-    ...(production ? [] : [new URL('./staging-services/', import.meta.url)]),
+    ...(production ? [] : [stagingDirectory]),
   ]
   const apps = directories
-    .flatMap((directory) =>
-      readdirSync(directory)
+    .flatMap((directory) => {
+      const names = readdirSync(directory)
         .filter((file) => file.endsWith('.json'))
         .sort()
-        .map((file) => ({ file, directory })),
-    )
-    .map(({ file, directory }) => {
-      const name = file.slice(0, -5)
-      const config = JSON.parse(readFileSync(new URL(file, directory), 'utf8')) as {
+        .map((file) => file.slice(0, -5))
+      // Serviço do staging com portão (o app Escola) só é declarado com o id na variável
+      // (`staging-gates.mjs`): antes de o serviço existir no Railway, declarar pediria a criação.
+      const declared =
+        directory === stagingDirectory ? declaredStagingServices(names, process.env) : names
+      return declared.map((name) => ({ name, directory }))
+    })
+    .map(({ name, directory }) => {
+      const config = JSON.parse(readFileSync(new URL(`${name}.json`, directory), 'utf8')) as {
         build: BuildConfig
         deploy: DeployConfig
       }

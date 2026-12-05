@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
 import {
   requireStagingNativeDisabled,
+  stagingIacDefinitions,
   stagingNativeServiceIds,
 } from './staging-native-autodeploy-guard.mjs'
 
@@ -195,6 +196,29 @@ test('o app Escola entra no inventário só com a variável, e com um id válido
     `[ -n "\${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"`,
   )
   expect(workflow).toContain('packages/escola/*) add_escola ;;')
+})
+
+test('o Escola segue a IaC: na IaC exige o id (escola-ausente); atrás do portão e sem a variável, fica fora', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const base = { INSTITUTIONS_SERVICE_ID: ids[3] }
+  // A árvore real: `escola.json` mora em staging-services, atrás do portão da variável.
+  expect(stagingIacDefinitions()).toContain('escola')
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base), 'escola')).toBe(false)
+  expect(
+    Object.hasOwn(stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: '' }), 'escola'),
+  ).toBe(false)
+  // Definição na IaC sem portão: o `config apply` pode publicá-la, então o toggle precisa ser lido.
+  const semPortao = { definitions: ['escola', 'institutions'], gates: {} }
+  expect(() => stagingNativeServiceIds(workflow, base, semPortao)).toThrow('escola-ausente')
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: ids[4] }, semPortao).escola,
+  ).toBe(ids[4])
+  // Sem a definição, a variável sozinha ainda põe o serviço na conferência (o mapa da onda o usa).
+  const semDefinicao = { definitions: ['institutions'], gates: {} }
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base, semDefinicao), 'escola')).toBe(false)
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, ESCOLA_SERVICE_ID: ids[4] }, semDefinicao).escola,
+  ).toBe(ids[4])
 })
 
 test('CLI em ref de produção falha antes de consultar e sem imprimir segredo', () => {
