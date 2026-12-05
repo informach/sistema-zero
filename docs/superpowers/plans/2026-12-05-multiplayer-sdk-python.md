@@ -22,7 +22,7 @@ Base: branch `feat/multiplayer-python-sdk-20261205`, a partir de `343f97f7b`. Co
 ## Execução e revisão
 
 - [x] A. Implementar o namespace Python completo, tipos/serialização limitada, os cinco decoradores, coleta sem reentrância e revogação. Testar com CPython 3.14.2 real. Dublê de backend existe somente nos testes de unidade e não conta como runtime integrado.
-- [ ] B. Compor o backend JavaScript com `prepareAuthoringSession`, construtores e consultas comuns, ponte real e identidade da execução. Provar os nomes do catálogo, 31 conceitos, dados privados, encaminhamento, geração e falhas. Não duplicar domínio.
+- [x] B. Compor o backend JavaScript com `prepareAuthoringSession`, construtores e consultas comuns, ponte real e identidade da execução. Provar os nomes do catálogo, 31 conceitos, dados privados, encaminhamento, geração e falhas. Não duplicar domínio.
 - [ ] C. Ligar interpretador, Worker protegido e frame por mensagens tipadas/limitadas e ciclo de vida existente. O namespace só é fornecido com a capacidade concreta admitida. Conferir checkpoint em todos os motores, rastreamento de erro e execução individual preservada.
 - [ ] D. Ligar referências nativas e controles/câmera aos cinco motores Python. Provar falsificação, geração antiga, troca de dono, pause/stop/bye, modelo/imagem atrasados e os mesmos estados do kernel. Registrar as lacunas externas das MP-39 a MP-43 até resolvê-las.
 - [ ] E. Gerar fontes oficiais e inventários; aprovar ids e complemento no contrato de distribuição, preservando falha fechada sem suporte. Preparar publicação coordenada de leitores/runtime, sem executar deploy nesta branch local.
@@ -42,3 +42,9 @@ Não executar navegador, tipos globais ou baterias pesadas localmente com menos 
 Qualificação isolada [47478151848](https://github.com/informach/sistema-zero/actions/runs/47478151848), fonte `c0091d45e4f1231107f9b687e8bbb5cebe78195f`: tipos completos de Core, simulador, cliente e Estúdio, Biome global e 21 arquivos isolados, 207 testes, 6.727 asserções, nenhuma falha ou pulo. Os seis blobs de código desta etapa foram comparados com essa árvore antes do commit. O subprocesso CPython 3.14.2 executa 19 provas; o teste do inventário confere os 31 conceitos do Core. A descoberta da ferramenta foi compartilhada com os dois consumidores anteriores e valida também o executável devolvido pelo uv.
 
 A etapa A está concluída no seu escopo de namespace e testes de unidade. Isso não é aceite da MP-30, liberação no interpretador ou execução no Pyodide. O backend da etapa B está em conferência na árvore seguinte. Sem push de funcionalidade, merge, deploy ou banco compartilhado neste recibo.
+
+## Recibo da etapa B
+
+Backend e confirmação assíncrona aceitos com os limites registrados no [relatório de integração](../../qa/multiplayer/MP-30-sdk-python-20261205.md). Qualificação final `47479195376`, fonte `0cd7eed26`, 223 testes, tipos completos e Biome global. Preservação JavaScript nos três navegadores: 66 aprovações e um pulo antigo do Firefox em `47478759495`; essa rodada tem falha global de tipos corrigida na conferência final, conforme o relatório. Os 16 blobs do lote foram comparados com a fonte final. O broker CPython e a apresentação de teste não são um runtime provisório.
+
+C a F permanecem abertas. O interpretador atual recusa complemento adicional e nenhum namespace é instalado por esta etapa isolada. A próxima composição precisa levar capacidade transitória separada do snapshot persistido, admitir a porta antes do programa e ligar os checkpoints gráficos e o resolvedor real de cada motor. Não afrouxar a guarda por metadados sem a capacidade concreta.

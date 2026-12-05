@@ -39,10 +39,15 @@ export async function authoringSessionFixture() {
     onError: (error: unknown) => errors.push(error),
     // This unit verifies delegation only. Native engine binding is a separate integration gate.
     presentation: {
-      bindPlayer: (handle: number, player: number) =>
-        presentationCalls.push(['bind', handle, player]),
-      usePlayerControls: (handle: number) => presentationCalls.push(['controls', handle]),
-      followPlayer: (handle: number) => presentationCalls.push(['camera', handle]),
+      bindPlayer(handle: number, player: number) {
+        presentationCalls.push(['bind', handle, player])
+      },
+      usePlayerControls(handle: number) {
+        presentationCalls.push(['controls', handle])
+      },
+      followPlayer(handle: number) {
+        presentationCalls.push(['camera', handle])
+      },
       dispose: () => presentationCalls.push(['dispose']),
     },
   }
