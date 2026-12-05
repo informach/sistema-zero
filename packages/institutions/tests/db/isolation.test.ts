@@ -780,6 +780,19 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect((await repoB.invitations())[0]?.authLinkId).toBeNull()
   })
 
+  /**
+   * `expect(promise).rejects` trava contra o postgres.js no `bun test` (a mesma armadilha do E5):
+   * a recusa é lida com try/catch.
+   */
+  const actorLeft = async (work: Promise<unknown>) => {
+    try {
+      await work
+      return false
+    } catch (error) {
+      return error instanceof StaffActorLeftError
+    }
+  }
+
   test('revisão da A2: agindo pela gestão, cada transação confere o convite aceito de gestão', async () => {
     const repoA = new DrizzleTenantInstitutionRepository(connection.db, A)
     const GESTAO = '77777777-7777-4777-8777-777777777777'
@@ -812,35 +825,39 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
     expect(novo.status).toBe('pending')
     // O convite aceito de A não vale em B, e o de gestão não vale como outro papel.
-    await expect(
-      new DrizzleTenantInstitutionRepository(connection.db, B, {
-        userId: GESTAO,
-        roles: ['gestao'],
-      }).invitations(),
-    ).rejects.toBeInstanceOf(StaffActorLeftError)
-    await expect(
-      new DrizzleTenantInstitutionRepository(connection.db, A, {
-        userId: GESTAO,
-        roles: ['professor'],
-      }).invitations(),
-    ).rejects.toBeInstanceOf(StaffActorLeftError)
+    expect(
+      await actorLeft(
+        new DrizzleTenantInstitutionRepository(connection.db, B, {
+          userId: GESTAO,
+          roles: ['gestao'],
+        }).invitations(),
+      ),
+    ).toBe(true)
+    expect(
+      await actorLeft(
+        new DrizzleTenantInstitutionRepository(connection.db, A, {
+          userId: GESTAO,
+          roles: ['professor'],
+        }).invitations(),
+      ),
+    ).toBe(true)
 
     // Tirada da gestão, nenhuma escrita grava (nem convidar, nem reenviar, nem cancelar).
     expect((await repoA.markEnded(convite.id, new Date()))?.status).toBe('ended')
     const antes = (await repoA.invitations()).length
-    await expect(
-      comoGestao.createInvitation({
-        email: 'outra@escola-a.com',
-        role: 'coordenacao',
-        tokenHash: hash(),
-        invitedBy: GESTAO,
-        expiresAt: prazo(),
-      }),
-    ).rejects.toBeInstanceOf(StaffActorLeftError)
-    await expect(comoGestao.renewInvitation(novo.id, hash(), prazo())).rejects.toBeInstanceOf(
-      StaffActorLeftError,
-    )
-    await expect(comoGestao.revokeInvitation(novo.id)).rejects.toBeInstanceOf(StaffActorLeftError)
+    expect(
+      await actorLeft(
+        comoGestao.createInvitation({
+          email: 'outra@escola-a.com',
+          role: 'coordenacao',
+          tokenHash: hash(),
+          invitedBy: GESTAO,
+          expiresAt: prazo(),
+        }),
+      ),
+    ).toBe(true)
+    expect(await actorLeft(comoGestao.renewInvitation(novo.id, hash(), prazo()))).toBe(true)
+    expect(await actorLeft(comoGestao.revokeInvitation(novo.id))).toBe(true)
     expect((await repoA.invitations()).length).toBe(antes)
     expect((await repoA.findInvitation(novo.id))?.status).toBe('pending')
   })
@@ -890,6 +907,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       emailHint: 'pr***@clinica-b.com',
       state: 'valid',
       unitName: null,
+      expiresAt: expect.any(String),
     })
     const USER = '66666666-6666-4666-8666-666666666666'
     expect(
