@@ -15,6 +15,7 @@ import { createRoot } from 'react-dom/client'
 // A experiência de coordenadas da Nave de antes da reautoria do Construtor (24/11/2026), congelada
 // como dado de teste: o teste confere o layout da aula, não o conteúdo do curso.
 import manifesto from '../../e2e-scenes/fixtures/nave-experiencias-legado.json'
+import { JardimExitFixture } from './jardim-exit'
 import { WorkspaceLifetimeFixture } from './workspace-lifetime'
 
 // Standalone authoring preview: real components and CSS, no learner identity or remote services.
@@ -77,7 +78,9 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const lifetime = new URLSearchParams(location.search).get('workspace-lifetime')
 createRoot(root).render(
-  lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
+  lifetime === 'exit' ? (
+    <JardimExitFixture />
+  ) : lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
     <WorkspaceLifetimeFixture transition={lifetime} />
   ) : (
     <main className="kids-aula mx-auto max-w-[1400px] p-4">
