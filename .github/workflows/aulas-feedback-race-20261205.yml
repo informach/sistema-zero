@@ -1,0 +1,18 @@
+name: Aulas — resposta durante atualização
+on:
+  push:
+    branches: [review/aulas-feedback-20261205]
+permissions:
+  contents: read
+jobs:
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/community-kids
+        run: bun --no-env-file test tests/lesson-sections.test.tsx
