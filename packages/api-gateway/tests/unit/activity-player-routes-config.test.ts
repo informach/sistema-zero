@@ -29,6 +29,7 @@ test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora
     ['GET', `/members/activity-attempts/${ID}`, 'members-activity-attempt'],
     ['POST', `/members/activity-attempts/${ID}/complete`, 'members-activity-attempt-action'],
     ['POST', `/members/activity-attempts/${ID}/verifications`, 'members-activity-attempt-action'],
+    ['POST', `/members/activity-attempts/${ID}/measurements`, 'members-activity-attempt-action'],
     [
       'GET',
       `/members/activity-attempts/${ID}/projects/${OTHER}`,

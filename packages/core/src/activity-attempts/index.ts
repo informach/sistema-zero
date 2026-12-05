@@ -697,3 +697,4 @@ export const ACTIVITY_ATTEMPT_ERROR_STATUS = {
 export type ActivityAttemptErrorCode = keyof typeof ACTIVITY_ATTEMPT_ERROR_STATUS
 
 export * from './catalogue-page'
+export * from './measurements'

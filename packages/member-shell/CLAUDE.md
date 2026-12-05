@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Medição agregada do Jogo de Treino no player (Etapa 3, 05/12/2026)
+
+- **BFF**: a ação `measurements` do `action.POST` (`routes/activity-player.ts`) confere o corpo pelo
+  `ActivityMeasurementsCommandSchema` do Core (fora dele, 400 sem rede) e a resposta pelo
+  `ActivityMeasurementsReceiptSchema`. Mesmo atalho do Kids (`/api/bibliotecas/tentativas/:id/:action`).
+- **Player**: `useActivityMeasurement` (`activity-player.tsx`) sobre `lib/activity-measurement.ts`
+  (`createMeasurementQueue`, lotes de até 60; `createStepTimer`, fatias de 1 s a 30 min). Conta o
+  tempo À VISTA na etapa atual e cada rodada nova que o palco entrega em `onRoundPlayed` (também
+  depois de concluir). Manda a cada 10 s, ao trocar de etapa, ao esconder a aba, no `pagehide` e
+  ao desmontar (`api.measure(..., {keepalive: true})`); erro some calado e não volta para a fila.
+  A demonstração do adulto não mede.
+- Testes: `tests/activity-measurement.test.ts`, `tests/activity-measurement-routes.test.ts` e, no
+  Kids, o caso "as rodadas do jogo entram na medição agregada" de `activity-player.test.tsx`.
+
 ## Player: etapas da criança, faixa do Zappy e Contar (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `activity-player.tsx`, pelo canvas do Jogo de Treino, sem copy nova de promessa:

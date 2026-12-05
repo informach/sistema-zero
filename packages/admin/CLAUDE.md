@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Medição do Jogo de Treino na autoria (Etapa 3, 05/12/2026)
+
+`MeasurementsPanel` (`app/admin/bibliotecas/measurements-panel.tsx`), embaixo das revisões no
+`draft-workspace.tsx` quando há revisão publicada: lê `GET /api/activity-library/activities/
+:activityId/measurements` (`getActivityMeasurements` em `server/activity-library.ts`) e mostra por
+revisão, variante, etapa e "Fazendo/Depois de concluir": rodadas, acertos, de primeira, tempo médio
+na etapa e dias com registro. Nomes de variante e etapa vêm do rascunho (`measurementLabels`); etapa
+que mudou de id numa revisão antiga aparece como "Etapa de outra versão". Sem perfil na tela.
+Teste: `tests/activity-measurements-panel.test.tsx`.
+
 ## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
 
 Etapa "Reflete" no `variant-editor.tsx`: campo "Frases para a criança escolher" (`LinesField`, uma

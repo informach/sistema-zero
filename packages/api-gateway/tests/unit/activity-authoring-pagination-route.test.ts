@@ -27,3 +27,21 @@ test('FAM27 point summary preserves staff-only authoring routing and never expos
     kidsMayAccess({ kind: 'student', sessionId: id, deviceId: id, grantId: id }, path, 'GET', id),
   ).toBe(false)
 })
+
+test('a medição agregada do Jogo de Treino é só leitura da equipe', () => {
+  const registry = new RouteRegistry(
+    activityLibraryGatewayRoutes(undefined).map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = crypto.randomUUID(),
+    path = `/members/admin/library-activities/${id}/measurements`
+  const route = registry.resolve('GET', path, 'v1')?.route
+  expect(route?.id).toBe('members-admin-activity-libraries-measurements')
+  expect(route?.authorize).toEqual({
+    roles: ['superadmin', 'admin', 'staff'],
+    statuses: ['active'],
+  })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+  expect(
+    kidsMayAccess({ kind: 'student', sessionId: id, deviceId: id, grantId: id }, path, 'GET', id),
+  ).toBe(false)
+})

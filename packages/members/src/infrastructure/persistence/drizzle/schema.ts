@@ -6711,6 +6711,44 @@ export const activitySuggestions = members.table(
 )
 
 /**
+ * Medição agregada do Jogo de Treino (estudo de 04/12/2026): rodadas, acertos e tempo por etapa,
+ * somados por revisão, variante, etapa, dia (São Paulo) e "depois de concluir". SEM perfil,
+ * tentativa ou família: serve à equipe para decidir o desenho, nunca para dar nota à criança.
+ */
+export const activityMeasurements = members.table(
+  'activity_measurements',
+  {
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    stepId: uuid('step_id').notNull(),
+    stage: text('stage').notNull(),
+    day: date('day', { mode: 'string' }).notNull(),
+    afterCompletion: boolean('after_completion').notNull(),
+    rounds: integer('rounds').notNull(),
+    correctRounds: integer('correct_rounds').notNull(),
+    firstTryRounds: integer('first_try_rounds').notNull(),
+    seconds: integer('seconds').notNull(),
+    timeReports: integer('time_reports').notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_measurements_pk',
+      columns: [t.revisionId, t.variantId, t.stepId, t.day, t.afterCompletion],
+    }),
+    index('activity_measurements_activity_idx').on(t.activityId, t.day),
+    check(
+      'activity_measurements_counts_check',
+      sql`${t.firstTryRounds} >= 0 and ${t.firstTryRounds} <= ${t.correctRounds} and ${t.correctRounds} <= ${t.rounds} and ${t.seconds} >= 0 and ${t.timeReports} >= 0`,
+    ),
+    check(
+      'activity_measurements_stage_check',
+      sql`${t.stage} in ('explore', 'create', 'test', 'play', 'close')`,
+    ),
+  ],
+)
+
+/**
  * Bibliotecas no Família (proposta Família, Etapa 3): "Experimentar como adulto". O responsável
  * abre a versão para casa de uma atividade e mexe no projeto, sem concluir nada pela criança: é
  * um agregado próprio, sem tentativa, evidência, conclusão ou XP. Uma por conta, revisão e
