@@ -332,3 +332,27 @@ test('concurrent captures reserve the execution budget before awaiting the nativ
     await data.close()
   }
 })
+
+test('releasing an owned unbound source already retired by the Frame frees its local budget', async () => {
+  let serial = 0
+  const data = await fixture(async (command) =>
+    command.op === 'release'
+      ? { ok: false, reason: 'invalid' }
+      : { ok: true, token: command.op === 'capture' ? `native_${++serial}` : null },
+  )
+  try {
+    await data.confirmRoom()
+    await data.owner.ready
+    const token = await capture(data)
+    expect(
+      JSON.parse(await data.owner.native.request(JSON.stringify({ op: 'release', token }))),
+    ).toEqual({ ok: true, token: null })
+    expect(status(data).bindings).toEqual([])
+    expect(
+      JSON.parse(await data.owner.native.request(JSON.stringify({ op: 'release', token }))),
+    ).toEqual({ ok: false, reason: 'invalid' })
+    expect(await capture(data)).not.toBe(token)
+  } finally {
+    await data.close()
+  }
+})

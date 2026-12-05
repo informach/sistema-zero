@@ -313,9 +313,16 @@ export function prepareTurtleWorkerOwner(options: {
           if (!result.token || get(result.token)) throw new AuthoringStateError()
           put(result.token, { token: result.token, binding: null })
           count++
-        } else if (result.ok && command.op === 'release' && reference) {
+        } else if (
+          command.op === 'release' &&
+          reference &&
+          (result.ok || result.reason === 'invalid')
+        ) {
+          // This execution owns the unbound token. An invalid Frame release means its
+          // source was already retired, so forgetting it is the same terminal cleanup.
           drop(reference.token)
           count--
+          return stringify(seal({ ok: true, token: null }))
         }
         return stringify(result)
       },
