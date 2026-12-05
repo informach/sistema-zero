@@ -25,8 +25,9 @@ concorrência foi recusada por alterar veredictos. Perfil inicial: ~54 s antes, 
 qualificação definitiva usa as duas imagens intercaladas no mesmo executor Linux.
 
 Imagem e cenários: `47557821430`, fonte `7d9ffdaff7579d23ae6e58f0bd59876664cb2b04`.
-O run ainda precisa terminar aprovado: contratos reais Linux/Three, 20 execuções corretas e três
-repetições por controle negativo. O caso `sem-guarda` mostrou uma limitação prévia do critério
+O run foi aprovado: contratos reais Linux/Three, 20 execuções corretas, três com variável
+renomeada e nove controles negativos. Mediana na mesma máquina: **53.123 → 49.327 ms**;
+p95 das 20 candidatas: 49.844 ms. Os valores preliminares acima não são o resultado final da imagem. O caso `sem-guarda` mostrou uma limitação prévia do critério
 `uma-vez` e não foi tratado como regressão introduzida pela otimização.
 
 ## Livro
@@ -70,3 +71,18 @@ CI completo da candidata final, integração do runtime/livro nas duas stagings,
 recibos dos artefatos ativos e ensaios posteriores ainda precisam ser concluídos. Mesmo a redução
 observada não atinge a meta de 15 s para verificação completa. Abertura do Estúdio e desempenho
 em hardware real continuam sob medição; não declarar toda a lentidão resolvida por esta entrega.
+
+## Verificações repetidas do mesmo programa
+
+O cache original incluía a data do salvamento. O teste `47560652532` mostrou documento de execução
+idêntico com duas chamadas ao executor depois de mudar somente essa data. A candidata prepara e
+valida o documento antes da consulta ao cache e usa esse executável, os objetivos e o perfil para
+a identidade. Só o nonce imprevisível do leitor é canonizado para o hash; os bytes executados
+continuam usando o nonce próprio da requisição. Não há lista de campos de projeto ignorados.
+
+O cache continua com TTL de dez minutos, teto de 200 entradas e sem capturas. Falhas continuam
+fora do cache. Alteração de executável/regra, estado inválido ou outro perfil não recebem o
+resultado anterior; verificações equivalentes em voo compartilham apenas a execução. Critérios
+estáticos, autorização, revisão e persistência de evidência são conferidos para cada pedido.
+`47561328528`: 23 testes aprovados, incluindo a equivalência exata dos documentos, invalidação
+por código/regra e recusa de estado inválido. A latência após publicar ainda precisa ser medida.

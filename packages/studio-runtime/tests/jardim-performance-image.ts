@@ -43,7 +43,7 @@ for (let sample = 0; sample < count; sample++) {
       ] as const)
     : ([['candidate', image]] as const)) {
     const started = performance.now()
-    const child = Bun.spawn(
+    const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
       [
         'docker',
         'run',

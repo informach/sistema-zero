@@ -30,6 +30,7 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/studio-runtime typecheck
       - run: bun run --cwd packages/studio check:scene3d-runtime
       - working-directory: packages/studio-runtime
         run: |
