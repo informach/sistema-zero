@@ -31,9 +31,9 @@ import {
 
 let kernelCallId = 0
 const kernelSupervision: KernelSupervision = {
-  begin() {
+  begin(operation) {
     const callId = ++kernelCallId
-    self.postMessage({ type: 'room-kernel-started', callId })
+    self.postMessage({ type: 'room-kernel-started', callId, operation })
     return (durationMs) => self.postMessage({ type: 'room-kernel-finished', callId, durationMs })
   },
 }

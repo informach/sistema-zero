@@ -659,6 +659,9 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
   page,
 }) => {
   test.setTimeout(600_000)
+  page.on('console', (message) => {
+    if (message.text().startsWith('ROOM_KERNEL_DIAGNOSTIC')) console.info(message.text())
+  })
   const measured = performance.now()
   await open(page)
   for (let cycle = 1; cycle <= 100; cycle++) {

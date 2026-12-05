@@ -145,7 +145,10 @@ export async function openLocalRoom(
   worker.onmessage = (event: MessageEvent<RoomResponse | RoomWorkerFailure | RoomKernelEvent>) => {
     const response = event.data
     if ('type' in response) {
-      if (response.type === 'room-worker-failed') close(response.reason, true)
+      if (response.type === 'room-worker-failed') {
+        console.info('ROOM_KERNEL_DIAGNOSTIC', JSON.stringify(response.diagnostics ?? {}))
+        close(response.reason, true)
+      }
       return // Direct fault-injection workers also emit private ABI lifecycle events.
     }
     if (!('id' in response)) return

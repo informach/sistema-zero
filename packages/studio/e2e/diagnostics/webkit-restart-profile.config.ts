@@ -14,5 +14,5 @@ export default defineConfig({
   outputDir: resolve(directory, '../../../../.cache/multiplayer-webkit-restart-profile'),
   projects: [{ name: 'webkit', use: { ...devices['Desktop Safari'] } }],
   webServer: undefined,
-  use: { ...canonical.use, trace: 'retain-on-failure' },
+  use: { ...canonical.use, trace: 'off' },
 })
