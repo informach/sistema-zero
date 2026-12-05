@@ -17,10 +17,12 @@ import type {
   LearningCourseRatingState,
 } from '../../../domain/ports/learning-course-rating-repository.port'
 import type { CourseRating } from '../../../domain/rating/course-rating'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { awardLearningEvents } from './learning-award'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
-import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import { courseRatings, courses, learningCourseRatings as ratings } from './schema'
 
 const feedbackAnswer = z.enum(['yes', 'no', 'unsure'])
@@ -120,6 +122,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
       const [row] = await tx
         .insert(ratings)
         .values({
+          ...(await institutionalSubjectOriginOn(tx, identity)),
           id: randomUUID(),
           subjectKind: identity.kind,
           subjectId: owner.userId,
@@ -132,7 +135,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
         .onConflictDoUpdate({
           target: [ratings.subjectKind, ratings.subjectId, ratings.courseId],
           set: { ...fields, updatedAt: at },
-          where: eq(ratings.creatorAccountSnapshotId, owner.accountId),
+          where: creatorAccountMatches(ratings.creatorAccountSnapshotId, owner.accountId),
         })
         .returning()
       if (!row) throw new LearningConflictError()

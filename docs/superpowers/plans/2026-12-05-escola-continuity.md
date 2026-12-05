@@ -11,6 +11,11 @@ Institutions e conteúdo/aprovação no Hub; o perfil é estável entre escola e
 
 ## Restrições globais
 
+Atualização da direção: finalizar as pendências e integrar tudo na staging local. Esta sessão
+assume os ajustes necessários dos gravadores por perfil para o percurso escolar, sem aguardar
+outra frente, preservando a implementação existente. Ainda sem autorização de produção.
+Base local atualizada com A2/A3 (`4cb4ba97b`), incorporada na candidata sem conflitos.
+
 - Sem produção, cobranças, mensagens ou leitura de dados de clientes.
 - Preservar worktrees e lotes locais não aceitos. Candidata remota de teste não concede aceite.
 - Tudo que for teste, build, Postgres, geração pesada ou navegador roda no GitHub.
@@ -57,6 +62,12 @@ e Kids player escolar.
 
 - [ ] Contrato discriminado de identidade e proveniência institucional sem conta fictícia.
 - [ ] Gerar expansão dos fatos, preservando chaves por sujeito e exigência de conta no adulto.
+
+Expansão em execução: os fatos nativos passam a aceitar a ausência real da conta criadora,
+com vínculo institucional ancorado no registro canônico. O vínculo da aula inclui o tipo do
+sujeito na chave, e leitura/escrita/comparações de SQL distinguem NULL de conta concreta.
+Opiniões e Minha lista mantêm origem, com FK institucional condicional; não classificar legado
+por GET nem reescrever origem quando a família assume. Artefato gerado e nova prova SQL pendentes.
 - [ ] Reutilizar tentativas/partes/rascunhos/entregas e critérios reais no contexto escolar.
 - [ ] Ligar os consumidores/BFF e manter isolamento por sessão, perfil, escola e revisão.
 - [ ] Provar criar → salvar → reabrir → responder → concluir → assumir → continuar no MESMO id.

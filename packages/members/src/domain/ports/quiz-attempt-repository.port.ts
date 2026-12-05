@@ -5,7 +5,7 @@ export interface QuizAttemptRecord {
   userId: string
   /** Dono qualificado do fato (Jornada única): perfil e adulto de UUID igual não se misturam. */
   subjectKind: 'learner_profile' | 'adult_account'
-  accountId: string
+  accountId: string | null
   lessonId: string
   blockId: string
   courseId: string

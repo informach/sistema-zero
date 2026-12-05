@@ -4,6 +4,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { Database } from './db'
+import { institutionalSubjectOriginOn } from './institutional-subject-origin'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
 import {
   galleryCopyAttempts,
@@ -42,6 +43,7 @@ export async function readLearningLessonSubjects(
     .where(
       and(
         eq(learningLessonSubjects.subjectId, owner.userId),
+        eq(learningLessonSubjects.subjectKind, identity.kind),
         inArray(learningLessonSubjects.lessonId, lessonIds),
       ),
     )
@@ -66,7 +68,7 @@ export async function readLearningLessonSubjects(
   ] as const
   const checks = direct.map(
     (table) =>
-      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${inArray(table.lessonId, missing)}`,
+      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${eq(table.subjectKind, identity.kind)} and ${inArray(table.lessonId, missing)}`,
   )
   checks.push(
     sql`select 1 from ${galleryCopyAttempts} inner join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId} where ${eq(galleryCopyAttempts.userId, owner.userId)} and ${inArray(lessonBlocks.lessonId, missing)}`,
@@ -111,6 +113,7 @@ export async function bindLearningLessonSubject(
     lessonId,
     subjectKind: identity.kind,
     creatorAccountSnapshotId: owner.accountId,
+    ...(await institutionalSubjectOriginOn(tx, identity)),
     createdAt: at,
   })
 }

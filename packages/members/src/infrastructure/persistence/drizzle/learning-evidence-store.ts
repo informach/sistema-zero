@@ -1,11 +1,12 @@
 import { PintaLessonDeliverySchema, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
 import { and, desc, eq, lt, or, sql } from 'drizzle-orm'
+import { creatorAccountMatches } from './creator-account-matches'
 import type { Database } from './db'
 import { lessonEvidence } from './schema'
 
 type Coordinates = {
   userId: string
-  accountId: string
+  accountId: string | null
   subjectKind: 'learner_profile' | 'adult_account'
 }
 export async function readLearningEvidence(
@@ -17,7 +18,7 @@ export async function readLearningEvidence(
   const scope = and(
     eq(lessonEvidence.subjectKind, owner.subjectKind),
     eq(lessonEvidence.userId, owner.userId),
-    eq(lessonEvidence.accountId, owner.accountId),
+    creatorAccountMatches(lessonEvidence.accountId, owner.accountId),
     eq(lessonEvidence.lessonId, lessonId),
   )
   const [cursor] = beforeId
@@ -102,7 +103,7 @@ export async function readLearningEvidenceItem(
       and(
         eq(lessonEvidence.subjectKind, owner.subjectKind),
         eq(lessonEvidence.userId, owner.userId),
-        eq(lessonEvidence.accountId, owner.accountId),
+        creatorAccountMatches(lessonEvidence.accountId, owner.accountId),
         eq(lessonEvidence.lessonId, lessonId),
         eq(lessonEvidence.id, id),
       ),

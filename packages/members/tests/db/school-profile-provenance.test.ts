@@ -16,12 +16,21 @@ import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persi
 import { readCreationSubjectGenerationOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation-sql'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import {
+  bindLearningLessonSubject,
+  readLearningLessonSubject,
+} from '../../src/infrastructure/persistence/drizzle/learning-lesson-subject'
+import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
+import {
   withLearningStorageRead,
   withLearningStorageWrite,
 } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import {
   canonicalLearnerProfiles,
+  courses,
+  learningLessonSubjects,
   learningMoldaObjects,
+  learningSavedCourses,
+  lessonNavigation,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -160,6 +169,64 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
     await withLearningStorageRead(db(), context, clock, async (_tx, accepted) => {
       expect(accepted).toEqual(value)
     })
+    const courseId = randomUUID(),
+      lessonId = randomUUID()
+    await db().insert(courses).values({
+      id: courseId,
+      slug: courseId,
+      title: 'Curso SQL escolar',
+      audience: 'kids',
+      status: 'published',
+      createdAt: clock(),
+      updatedAt: clock(),
+    })
+    await withLearningStorageWrite(db(), context, clock, async (tx) => {
+      await bindLearningLessonSubject(tx, value, lessonId, clock())
+      const binding = await readLearningLessonSubject(tx, value, lessonId)
+      expect(binding?.creatorAccountSnapshotId).toBeNull()
+      expect(binding?.institutionOriginSha256).toBe(
+        institutionalProfileProvenance(value, birth).institutionOriginSha256,
+      )
+      await tx.insert(lessonNavigation).values({
+        userId: value.profileId,
+        accountId: null,
+        subjectKind: 'learner_profile',
+        lessonId,
+        sectionId: randomUUID(),
+        updatedAt: clock(),
+      })
+    })
+    const saved = new DrizzleLearningSavedCourseRepository(db(), clock)
+    await saved.save(context, courseId)
+    expect((await saved.list(context, 10)).map((row) => row.courseId)).toEqual([courseId])
+    await saved.remove(context, courseId)
+    expect(await saved.list(context, 10)).toEqual([])
+    expect(
+      await failure(
+        db()
+          .insert(learningLessonSubjects)
+          .values({
+            subjectKind: 'learner_profile',
+            subjectId: randomUUID(),
+            lessonId,
+            creatorAccountSnapshotId: null,
+            institutionOriginSha256: institutionalProfileProvenance(value, birth)
+              .institutionOriginSha256,
+            createdAt: clock(),
+          }),
+      ),
+    ).not.toBeNull()
+    expect(
+      await failure(
+        db().insert(learningSavedCourses).values({
+          subjectKind: 'adult_account',
+          subjectId: randomUUID(),
+          courseId,
+          creatorAccountSnapshotId: null,
+          savedAt: clock(),
+        }),
+      ),
+    ).not.toBeNull()
     if (context.kind !== 'learner_profile') throw new Error('Expected learner fixture')
     for (const scope of [
       { ...context.scope, authCreatedAtUTC6: '2026-12-05T12:00:00.123457Z' },
