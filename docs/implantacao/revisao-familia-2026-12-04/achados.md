@@ -1140,9 +1140,9 @@ qualificados por essa prova. A revisão independente somente leitura não encont
 confirmável no recorte88, nem erro claro de índices opcionais/interop; não substitui CI completo.
 O fechamento88 é de autoridade/prazo, não de inventário completo da lista.
 
-## FAM-89 — duplas e convites ainda cortam o inventário em50
+## FAM-89 — reprodução inicial do corte em 50 (registro histórico)
 
-**Em correção, não concluída.** A reprodução da coordenação criou51 duplas abertas pelo fluxo
+**Estado na reprodução inicial, superado pelo fechamento abaixo.** A coordenação criou51 duplas abertas pelo fluxo
 real, mas pai e criança receberam somente50, sem cursor. O limite herdado do leitor continuou
 presente após88; a paginação de sugestões78 não cobre duplas/convites. Não tratar a ausência na
 primeira página como inexistência, nem retirar duplas para alcançar as seguintes. Ainda faltam
@@ -1167,7 +1167,7 @@ próprios. Esta atualização não encerra a revisão, não declara deploy concl
 venda, cobrança ou operação fiscal real.
 
 
-## FAM-89 — duplas abertas não desaparecem depois do prefixo50
+## FAM-89 — correção integrada: duplas abertas depois do prefixo 50
 
 51 duplas ABERTAS foram criadas pela API, com operações diferentes; não havia quota que
 justificasse limitar o inventário. Pai e criança recebiam50, sem cursor, escondendo a primeira
@@ -1194,7 +1194,7 @@ Os bancos e processos locais foram encerrados; nenhuma migration ou dado de clie
 
 A inclusão explícita do probe88 nas duas matrizes SQL já está na composição325d9e252; o novo
 PG89 entra pelo globtests/db existente. O navegador das duplas percorre51 itens por cliques;
-está preparado para o próximo CI, sem alegar execução antes dele. Tipos325d9e252 terminaram
+passou nas duas rodadas de interfaces b65552664 e 6ea991d13. Tipos325d9e252 terminaram
 verdes nos cinco grupos, antes do delta89. CI global e runtime da composição final seguem pendentes.
 
 ## Integração de materiais: R2 e configuração reais, sem novo achado de protocolo
@@ -1210,3 +1210,19 @@ Protocolo, fonte e limites estão em[protocolo-r2.md](protocolo-r2.md) e nas evi
 Não é login/Admin completo nem teste de arquivos grandes; não amplia os resultados de dublês
 para toda integração. Não foram inventadas proteções alternativas nem alterados pagamentos,
 notas, mensagens, variáveis ou produção.
+
+## CI composto: permissão do retorno da pausa no Gateway
+
+O CI global de `6ea991d13` passou nos quatro grupos de tipos, mas o passo de testes dos
+serviços encontrou uma expectativa antiga no boot real do Gateway. Ela fixava somente as
+quatro capacidades de comunicação do Payments; a consulta da base paga no retorno da pausa
+acrescenta uma quinta capacidade, já coberta pelo fluxo financeiro.
+
+A coordenação conferiu a rota e o consumer reais antes de ajustar o teste: segredo próprio,
+somente POST, HMAC exclusivo do Payments, corpo limitado e destino Funnel. A reprodução
+local apresentou 63 testes verdes e um vermelho. Com a expectativa corrigida e as novas
+asserções de restrição, os 64 testes passaram, com 427 verificações. A regressão do Gateway
+terminou com 514 testes verdes e 6.374 verificações; os dois casos que exigem Redis ficaram
+explicitamente sem execução local. Não foi alterada nenhuma
+permissão de produção para fazer o teste passar. SQL, tipos e interfaces daquele SHA estão
+verdes, mas o CI completo permanece reprovado e não implantou serviços.

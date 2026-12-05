@@ -1,8 +1,8 @@
 {
   "status": "em_revisao",
-  "capturedAt": "2026-12-05T04:19:08.950298+00:00",
-  "reviewHead": "761f9c67f7df121c05acd2a248f97b4132c37332",
-  "receivedStagingHead": "67d01c20b9481c884219ae5a89bbe337ebc2f633",
+  "capturedAt": "2026-12-05T04:54:00Z",
+  "reviewHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
+  "receivedStagingHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
   "proposalSha256": "a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf",
   "local": [
     {
@@ -281,6 +281,24 @@
       "passed": true,
       "exitCode": 0,
       "boundary": "single changed file/dependencies, Bun types explicit, heap cap1GB; not package/global typecheck"
+    },
+    {
+      "scope": "gatewayBootConfigCorrection",
+      "red": {
+        "passed": 63,
+        "failed": 1
+      },
+      "green": {
+        "passed": 64,
+        "assertions": 427
+      },
+      "wholeGateway": {
+        "passed": 514,
+        "skipped": 2,
+        "failed": 0,
+        "assertions": 6374
+      },
+      "skipBoundary": "Redis-specific fixtures require Redis; not treated as executed"
     }
   ],
   "ci": [
@@ -414,6 +432,59 @@
       "status": "success",
       "groups": 5,
       "boundary": "before89; no deployment"
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388089,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388010,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2,
+      "includes": "51 pairs reached by browser clicks"
+    },
+    {
+      "sha": "b65552664",
+      "runId": 47478388070,
+      "workflow": "global",
+      "status": "typecheck3_and_required_ci_failed_then_obsolete_remainder_cancelled",
+      "correction": "6ea991d13; Core test cursor now uses its exported contract, same assertions"
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814830,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814781,
+      "workflow": "interfaces",
+      "status": "success",
+      "jobs": 2
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814812,
+      "workflow": "global",
+      "status": "failure_in_gateway_boot_test_stale_four_capability_expectation",
+      "deploymentApproved": false,
+      "typecheckShards": "four_success",
+      "otherJobs": "all_sixteen_success",
+      "correction": "test-only: include paid-base-presence route and assert POST/payments-HMAC/body/service restrictions"
+    },
+    {
+      "sha": "6ea991d13",
+      "runId": 47479814884,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
     }
   ],
   "runtime": {
@@ -440,11 +511,12 @@
   "localTypechecks": {
     "payments": "exit0",
     "fiscal": "exit0",
-    "funnel": "exit0 after RowList assertion correction; astro565files20hints"
+    "funnel": "exit0 after RowList assertion correction; astro565files20hints",
+    "core89Fixture": "RED exit2 reproduced; typed contract fix GREEN exit0; tests2/assertions11 unchanged"
   },
   "cloudCurrent": {
-    "codeHead": "761f9c67f7df121c05acd2a248f97b4132c37332",
-    "status": "awaiting_final_composed_gates",
+    "codeHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
+    "status": "general_ci_failed_stale_gateway_fixture_correction_qualified_locally",
     "deploymentApproved": false
   },
   "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"

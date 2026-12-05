@@ -1,7 +1,8 @@
 # Plano de implantação financeira70/71/API72 no staging
 
-**Plano não executado.** Esta apuração leu somente repositório e ajuda do CLI local Railway5.62.1.
-Não consultou Railway, SSH, banco, certificado ou provedor; não alterou configuração nem dados.
+**Parada e implantação ainda não executadas.** O levantamento inicial usou repositório e ajuda
+do CLI local Railway 5.62.1. As leituras remotas realizadas posteriormente estão registradas
+no fim deste documento e nas evidências. Nenhuma delas alterou configuração ou dados de aplicação.
 A autorização de atualizar o staging não equivale a emitir/cancelar nota fiscal real.
 
 ## O que está integrado e o que ainda exige uma janela operacional

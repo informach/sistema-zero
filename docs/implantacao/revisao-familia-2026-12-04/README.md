@@ -12,8 +12,8 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
   282ce5475, incluindo as bibliotecas parentais9eca4a796 e as Atividades Kids.
-- Correções publicadas em staging até 67d01c20b. Candidato funcional atual 761f9c67f inclui os
-  fechamentos88/89 e a correção de tipos87; aguarda a próxima composição/CI.
+- Correções publicadas em staging até 6ea991d13, incluindo os fechamentos 88/89 e os ajustes
+  de tipos dos testes 87/89. A composição está em validação final; publicação Git não é deploy.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -88,19 +88,23 @@ Não foi necessário alterar CORS, variável ou bucket de produção. O objeto t
 
 As capturas do catálogo/guia das bibliotecas em 390/768 px e do checkout em 768 px foram inspecionadas.
 O navegador automatizado verifica cinco larguras com CSS/fontes reais e transporte controlado.
-O script das duplas foi ampliado para alcançar 51 itens por cliques e aguarda a execução final.
+O script das duplas alcançou 51 itens por cliques nas rodadas de interfaces b65552664 e 6ea991d13.
 Nenhuma dessas provas substitui um tablet físico ou o aceite pedagógico do conteúdo.
 
 ## Verificações remotas
 
+- Composição 6ea991d13: SQL 47479814830, **onze grupos verdes**; interfaces 47479814781,
+  **dois jobs verdes**; tipos 47479814884, **cinco grupos verdes**. O CI global 47479814812
+  passou nos quatro grupos de tipos, mas falhou na expectativa antiga das permissões do
+  Payments no teste do Gateway. Correção local qualificada; nova rodada e deploy pendentes.
 - Tipos325d9e252:47474470324, **cinco grupos verdes**, antes do delta89.
 - SQL67d:47470792469, **onze grupos verdes**; interfaces47470792396, **dois jobs verdes**.
 - Imagem/migração Auth 47470792552 e diagnóstico SSH47470792532: **verdes**.
 - CI67d47470792507: falhou por inferência na fixture87; restante obsoleto cancelado depois de
   typecheck-3 e ci obrigatório reprovarem. Corrigido eme62bfb641; UI9/70 e tipos focados exit0.
   Não se apresenta essa execução como CI global aprovado.
-- A próxima composição precisa de CI global, SQL, tipos e interfaces próprios, seguida de deploy
-  e leitura dos SHAs/saúde efetivos. Push da branch de revisão não implanta o Railway.
+- O fechamento exige CI global completo, seguido de deploy e leitura dos SHAs/saúde efetivos.
+  Push da branch de revisão não implanta o Railway.
 
 Os dados detalhados, snapshots e limites estão em
 [evidencias/composicao-2026-12-05.json](evidencias/composicao-2026-12-05.json).

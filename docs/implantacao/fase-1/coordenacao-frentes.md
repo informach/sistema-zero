@@ -2885,3 +2885,15 @@ objeto com o contrato `SharedLearningSessionCursor`, sem alterar produção nem 
 asserções. A reprodução semântica passou de exit 2 para exit 0, e os dois testes mantêm
 onze asserções verdes. O CI anterior continua reprovado; a correção exige nova rodada.
 Não houve implantação, parada de serviço, cobrança ou abertura de venda nesta rodada.
+
+## 05/12 — rodada 6ea991d13 e regressão de configuração do Gateway
+
+SQL 47479814830 passou nos onze grupos, interfaces 47479814781 nos dois jobs e tipos
+47479814884 nos cinco grupos. Os quatro shards de tipos do CI global 47479814812 passaram;
+o passo geral de testes falhou no boot do Gateway, cuja expectativa antiga não incluía
+a consulta de retorno da pausa familiar concedida ao Payments. A coordenação confirmou
+a restrição real por HMAC, método, destino e limite de corpo, reproduziu a falha e corrigiu
+apenas o teste, acrescentando essas verificações. Arquivo: 64 testes/427 verificações verdes.
+O CI global segue reprovado, sem deploy. Há uma conferência sequencial dos serviços seguintes
+para evitar nova rodada longa por expectativas antigas. A frente continua autorizada a
+publicar seus próximos lotes; não se integra o trabalho local ainda reservado da Jornada/Escola.
