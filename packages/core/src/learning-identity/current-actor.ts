@@ -67,6 +67,7 @@ type Projection = CommonProjection &
           state: 'known'
           accountId: string | null
           familyId: string | null
+          allocationRequired?: true
         }>
         authorizationVersion: number
         currentUserVersion: null
@@ -274,6 +275,12 @@ export function beginCurrentLearningActor(
         if (origin.financialOrigin.kind === 'legacy_private') {
           if (profile.registrationKind !== 'legacy_private' || profile.custody !== null)
             return fail()
+        } else if (origin.financialOrigin.kind === 'profile_allocation') {
+          if (
+            origin.financialOrigin.familyId !== familyId ||
+            (profile.registrationKind === 'custody' && profile.custody?.kind !== 'family_account')
+          )
+            return fail()
         } else if (
           profile.registrationKind !== 'custody' ||
           profile.custody?.kind !== 'family_account' ||
@@ -290,6 +297,9 @@ export function beginCurrentLearningActor(
             state: 'known',
             accountId: origin.financialOrigin.accountId,
             familyId: origin.family?.familyId ?? null,
+            ...(origin.financialOrigin.kind === 'profile_allocation'
+              ? { allocationRequired: true as const }
+              : {}),
           },
           authorizationVersion: study.authorizationVersion,
           currentUserVersion: null,

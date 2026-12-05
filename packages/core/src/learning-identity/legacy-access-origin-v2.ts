@@ -22,6 +22,12 @@ export const LearnerLegacyFinancialOriginV2Schema = z
       familyId: IdentityUuidSchema,
     }),
     z.strictObject({ kind: z.literal('legacy_private'), accountId: IdentityUuidSchema }),
+    // Proveniência comercial explícita do perfil; a custódia não fornece um pagador legado.
+    z.strictObject({
+      kind: z.literal('profile_allocation'),
+      accountId: z.null(),
+      familyId: IdentityUuidSchema.nullable(),
+    }),
   ])
   .readonly()
 export const LearnerLegacyAccessOriginV2ScopeSchema = z
@@ -69,6 +75,12 @@ export const LearnerLegacyAccessOriginV2ScopeSchema = z
             ctx.addIssue({
               code: 'custom',
               message: 'Origem financeira não corresponde à família factual.',
+            })
+        } else if (origin.kind === 'profile_allocation') {
+          if (origin.familyId !== (proof.family?.familyId ?? null))
+            ctx.addIssue({
+              code: 'custom',
+              message: 'A alocação não corresponde à custódia factual do perfil.',
             })
         } else if (
           proof.family !== null ||

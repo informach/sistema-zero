@@ -65,6 +65,7 @@ export async function resolveRecordedLearningOrigin(
   return {
     context: clipped,
     accountId: proof.financialOrigin.accountId,
+    allocationRequired: proof.financialOrigin.kind === 'profile_allocation',
     deadline,
     assertCurrent,
   }

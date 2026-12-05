@@ -47,7 +47,8 @@ export class DrizzleLearnerLegacyAccessOriginRepository
               },
             )
           let output: LearnerLegacyAccessOriginScope
-          if (scope) {
+          // O contrato V1 não representa alocação. Não projetar o responsável atual como pagador.
+          if (scope && !scope.requiresProfileAllocation) {
             output = LearnerLegacyAccessOriginScopeSchema.parse({
               state: 'resolved',
               request,
