@@ -9873,7 +9873,12 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await submissionFixture(),
       adult: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
       first = await galleryFixture(c, adultFixture, c.creator, adult)
-    const seedPending = async (blockId: string, count: number, snapshot: GallerySubmission) => {
+    const seedPending = async (
+      subjectKind: 'adult_account' | 'learner_profile',
+      blockId: string,
+      count: number,
+      snapshot: GallerySubmission,
+    ) => {
       await current()
         .db.insert(galleryCopyAttempts)
         .values(
@@ -9882,7 +9887,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               requestId = randomUUID()
             return {
               generation,
-              subjectKind: 'learner_profile' as const,
+              subjectKind,
               userId: c.profileId,
               accountId: c.creator,
               blockId,
@@ -9902,9 +9907,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           }),
         )
     }
-    await seedPending(adultFixture.blockId, 127, first.project)
+    await seedPending('adult_account', adultFixture.blockId, 127, first.project)
     const childCopy = await galleryFixture(c, fixture)
-    await seedPending(fixture.blockId, 127, childCopy.project)
+    await seedPending('learner_profile', fixture.blockId, 127, childCopy.project)
     const generation = randomUUID(),
       repo = new DrizzleLearningGalleryCopyRepository(current().db, clock)
     const failure = await rejected(() =>

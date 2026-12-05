@@ -98,21 +98,32 @@ describe('o Molda de quem abre os cenários', () => {
     ).toBe(false)
   })
 
-  test('o "pode" fica 60 s na memória e a revogação da matrícula o apaga na hora', async () => {
+  test('a criança relê sua licença a cada operação, sem usar o cache comercial da conta', async () => {
     const ref = creativeToolAccessRef('molda', 'kids')
     const { conferir, chamadas, passar } = montar({ produto: [ref], kids: ['molda'] })
     await conferir(crianca)
     await conferir(crianca)
-    expect(chamadas.produto).toHaveLength(1)
-    expect(chamadas.kids).toBe(1)
-    invalidateToolOwnership(CONTA)
-    await conferir(crianca)
     expect(chamadas.produto).toHaveLength(2)
     expect(chamadas.kids).toBe(2)
-    passar(61_000)
+    invalidateToolOwnership(CONTA)
     await conferir(crianca)
     expect(chamadas.produto).toHaveLength(3)
     expect(chamadas.kids).toBe(3)
+    passar(61_000)
+    await conferir(crianca)
+    expect(chamadas.produto).toHaveLength(4)
+    expect(chamadas.kids).toBe(4)
+  })
+
+  test('a conta adulta conserva o cache comercial, invalidado pela revogação', async () => {
+    const ref = creativeToolAccessRef('molda', 'adult')
+    const { conferir, chamadas } = montar({ produto: [ref], adulto: ['molda'] })
+    await conferir(adulto)
+    await conferir(adulto)
+    expect(chamadas.produto).toHaveLength(1)
+    invalidateToolOwnership(CONTA)
+    await conferir(adulto)
+    expect(chamadas.produto).toHaveLength(2)
   })
 
   test('recusa não fica guardada e leitura que falha vira indisponível, nunca "não tem"', async () => {

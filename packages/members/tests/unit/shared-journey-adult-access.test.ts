@@ -52,13 +52,7 @@ function service(
           return owned(slug)
         },
         listActiveByUser: async () =>
-          options.master
-            ? [
-                {
-                  ...EntitlementAggregate.virtualAllCourses(accountId, now),
-                },
-              ]
-            : [],
+          options.master ? [EntitlementAggregate.virtualAllCourses(accountId, now)] : [],
       } as never,
       {
         courseState: async () => {
