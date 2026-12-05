@@ -296,15 +296,19 @@ export class InstitutionSchoolAdminService {
       })
   }
 
-  /** O bloco da escola na página da instituição no Admin. */
+  /**
+   * O bloco da escola na página da instituição no Admin. G: com as turmas (o ano e os alunos), para
+   * a equipe escolher as turmas que a Biblioteca Escolar cobre.
+   */
   async view(institutionId: string): Promise<SchoolAdminView> {
     const institution = await this.school(institutionId)
-    const [contracts, charges, steps, seatsUsed, teachers] = await Promise.all([
+    const [contracts, charges, steps, seatsUsed, teachers, classes] = await Promise.all([
       this.deps.repo.contracts(institutionId),
       this.deps.repo.charges(institutionId),
       this.deps.repo.steps(institutionId),
       this.deps.repo.seatsUsed(institutionId),
       this.deps.repo.teacherCounts(institutionId),
+      this.deps.repo.classSummaries(institutionId),
     ])
     return {
       unitName: institution.unitName,
@@ -313,6 +317,7 @@ export class InstitutionSchoolAdminService {
       steps: steps.map(stepView),
       seatsUsed,
       teachers,
+      classes,
     }
   }
 

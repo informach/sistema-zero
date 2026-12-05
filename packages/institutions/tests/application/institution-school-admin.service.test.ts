@@ -835,6 +835,33 @@ describe('a implantação da escola', () => {
       steps: [],
       seatsUsed: 12,
       teachers: { active: 1, invited: 0 },
+      classes: [],
+    })
+  })
+
+  test('G: as turmas da própria escola, do ano mais novo para o mais antigo e por nome, com os alunos', async () => {
+    const { service, world, escola, outra } = await montar()
+    const sextoB = turma(world, escola, '6º B')
+    const quintoA = turma(world, escola, '5º A')
+    turma(world, outra, '5º C')
+    const antiga = turma(world, escola, '4º A')
+    const anoAntigo = world.state.years.find(
+      (y) => y.id === world.state.classes.find((c) => c.id === antiga)?.schoolYearId,
+    )
+    if (!anoAntigo) throw new Error('seed')
+    anoAntigo.startsOn = '2026-02-01'
+    anoAntigo.status = 'encerrado'
+    world.students.set(quintoA, 22)
+    const { classes } = await service.view(escola)
+    expect(classes.map((c) => [c.id, c.name, c.schoolYearStatus, c.students])).toEqual([
+      [quintoA, '5º A', 'planejado', 22],
+      [sextoB, '6º B', 'planejado', 0],
+      [antiga, '4º A', 'encerrado', 0],
+    ])
+    expect(classes[0]).toMatchObject({
+      schoolYearLabel: '2027-5º A',
+      grade: 'ef5',
+      status: 'ativa',
     })
   })
 })

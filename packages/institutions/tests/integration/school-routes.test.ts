@@ -154,6 +154,7 @@ describe('rotas da equipe para a escola (Admin)', () => {
         steps: [],
         seatsUsed: 0,
         teachers: { active: 1, invited: 0 },
+        classes: [],
       },
     })
     const contrato = { seats: 88, startsOn: '2027-02-01', endsOn: '2027-12-31' }

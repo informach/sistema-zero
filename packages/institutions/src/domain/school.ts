@@ -3,6 +3,7 @@ import {
   type InstitutionKind,
   type InstitutionStaffRole,
   type InstitutionStatus,
+  type SchoolAdminClassView,
   type SchoolChargeKind,
   type SchoolChargeSpaceView,
   type SchoolChargeStatus,
@@ -361,6 +362,11 @@ export interface SchoolStaffRepository {
   expireImportPreviews(before: Date): Promise<number>
   /** Os ids das turmas da escola (as bibliotecas só cobrem turmas dela). */
   classIds(institutionId: string): Promise<string[]>
+  /**
+   * G (Admin): as turmas da escola com o ano letivo e os alunos (matrículas abertas), do ano mais
+   * novo para o mais antigo e por nome. A equipe escolhe nelas as turmas da Biblioteca Escolar.
+   */
+  classSummaries(institutionId: string): Promise<SchoolAdminClassView[]>
   createContract(input: NewContract): Promise<ContractRecord>
   /**
    * Trava e relê a linha do contrato; se a situação ainda é uma das esperadas, `plan` decide a

@@ -2,6 +2,7 @@ import {
   type InstitutionStaffRole,
   isSchoolContractInForce,
   isSchoolEnrollmentOpen,
+  type SchoolAdminClassView,
   type SchoolChargeStatus,
   type SchoolContractStatus,
   type SchoolEnrollmentStatus,
@@ -892,6 +893,33 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
 
   async classIds(institutionId: string): Promise<string[]> {
     return this.s.classes.filter((c) => c.institutionId === institutionId).map((c) => c.id)
+  }
+
+  async classSummaries(institutionId: string): Promise<SchoolAdminClassView[]> {
+    const out: (SchoolAdminClassView & { startsOn: string })[] = []
+    for (const c of this.s.classes.filter((row) => row.institutionId === institutionId)) {
+      const year = this.s.years.find((y) => y.id === c.schoolYearId)
+      if (!year) continue
+      out.push({
+        id: c.id,
+        schoolYearId: c.schoolYearId,
+        schoolYearLabel: year.label,
+        schoolYearStatus: year.status,
+        name: c.name,
+        grade: c.grade,
+        status: c.status,
+        students: this.world.studentsIn(c.id),
+        startsOn: year.startsOn,
+      })
+    }
+    return out
+      .sort(
+        (a, b) =>
+          b.startsOn.localeCompare(a.startsOn) ||
+          a.name.localeCompare(b.name) ||
+          a.id.localeCompare(b.id),
+      )
+      .map(({ startsOn: _, ...view }) => view)
   }
 
   async createContract(input: NewContract): Promise<ContractRecord> {

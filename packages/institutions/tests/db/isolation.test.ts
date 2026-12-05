@@ -2686,6 +2686,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       { modules: [{ module: 'biblioteca_escolar', allClasses: false, classIds: [quinto.id] }] },
       ACTOR,
     )
+    // G: a equipe lê as turmas desta escola (nenhuma de A ou B), com o ano e os alunos.
+    expect(
+      (await admin.view(C)).classes.map((c) => [c.id, c.name, c.schoolYearLabel, c.students]),
+    ).toEqual([
+      [medio.id, '1ª série A', '2027', 0],
+      [quinto.id, '5º A', '2027', 0],
+    ])
     const turmas = (await schools.classes(C, gestao)).classes
     expect(turmas.map((t) => [t.name, t.libraryCovered, t.teachers.map((p) => p.name)])).toEqual([
       ['1ª série A', false, ['Júlia Martins']],

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## As turmas no bloco da escola do Admin (05/12/2026, lote G)
+
+`GET /institutions/admin/institutions/:id/school` traz `classes` (`SchoolAdminClassView`: o ano
+letivo, o nome, a série, a situação e os alunos com matrícula aberta), do ano mais novo para o mais
+antigo e por nome. A leitura é `SchoolStaffRepository.classSummaries`, pela porta da equipe
+(`withStaff`, filtro pela escola pedida). O Admin escolhe nelas as turmas da Biblioteca Escolar.
+Sem rota nova e sem mudança na borda. Detalhes: `docs/implantacao/escola/README.md`, seção G.
+
 ## As vagas e as licenças no Members (05/12/2026, lote E6)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6). `SchoolLicenseSyncService`

@@ -472,6 +472,22 @@ export interface SchoolTeacherClassView {
   students: number
 }
 
+/**
+ * A turma como a equipe do Sistema Zero a lê no Admin (G): o nome e o ano para escolher as turmas
+ * que a Biblioteca Escolar cobre e mostrar quantos alunos ela alcança.
+ */
+export interface SchoolAdminClassView {
+  id: string
+  schoolYearId: string
+  schoolYearLabel: string
+  schoolYearStatus: SchoolYearStatus
+  name: string
+  grade: InstitutionGrade
+  status: SchoolClassStatus
+  /** Alunos na turma: as matrículas abertas (solicitadas e ativas). */
+  students: number
+}
+
 /** O bloco da escola na página da instituição no Admin. */
 export interface SchoolAdminView {
   unitName: string | null
@@ -480,4 +496,6 @@ export interface SchoolAdminView {
   steps: SchoolImplantationStepView[]
   seatsUsed: number
   teachers: { active: number; invited: number }
+  /** As turmas da escola, do ano letivo mais novo para o mais antigo e por nome (G). */
+  classes: SchoolAdminClassView[]
 }

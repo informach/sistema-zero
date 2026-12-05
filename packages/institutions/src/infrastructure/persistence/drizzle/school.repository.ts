@@ -1,5 +1,6 @@
 import {
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
+  type SchoolAdminClassView,
   type SchoolChargeStatus,
   type SchoolContractStatus,
   type SchoolEnrollmentStatus,
@@ -452,6 +453,30 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
         .from(classes)
         .where(eq(classes.institutionId, institutionId))
       return rows.map((row) => row.id)
+    })
+  }
+
+  classSummaries(institutionId: string): Promise<SchoolAdminClassView[]> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .select({
+          id: classes.id,
+          schoolYearId: classes.schoolYearId,
+          schoolYearLabel: schoolYears.label,
+          schoolYearStatus: schoolYears.status,
+          name: classes.name,
+          grade: classes.grade,
+          status: classes.status,
+        })
+        .from(classes)
+        .innerJoin(schoolYears, eq(schoolYears.id, classes.schoolYearId))
+        .where(eq(classes.institutionId, institutionId))
+        .orderBy(desc(schoolYears.startsOn), asc(classes.name), asc(classes.id))
+      const counts = await students.studentsByClassOf(
+        tx,
+        rows.map((row) => row.id),
+      )
+      return rows.map((row) => ({ ...row, students: counts.get(row.id) ?? 0 }))
     })
   }
 
