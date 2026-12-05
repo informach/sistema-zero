@@ -8,11 +8,11 @@ import { fetchPdf, loadPdfjs } from './pdf-source'
 const DPR = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1
 
 /**
- * Largura-alvo das texturas BASE (px) — usada em TODA folha da janela (inclusive as
- * vizinhas, p/ a animação de virar). Ciente da densidade: retina (2×) sobe p/ 2048px
- * (~248 DPI numa A4, vs. ~186 antes), tela comum fica em 1536 (memória enxuta). Cap 2048.
+ * Texturas BASE das folhas inline e vizinhas: cada página ocupa parte da largura
+ * do livro, então 1024px (retina até 1536) conserva a sobreamostragem e reduz a
+ * rasterização e memória de GPU. Em tela cheia o spread visível usa HI_RES_WIDTH.
  */
-const TEXTURE_WIDTH = Math.min(2048, Math.round(1536 * DPR))
+const TEXTURE_WIDTH = Math.min(1536, Math.round(1024 * DPR))
 /**
  * Largura da textura de ALTA RESOLUÇÃO das 2 páginas VISÍVEIS (spread em leitura),
  * renderizada SOB DEMANDA quando o aluno para numa página — deixa a leitura quase na
