@@ -256,22 +256,31 @@ describe('partes conduzidas pela professora', () => {
     ).rejects.toBeInstanceOf(LiveConflictError)
   })
 
-  test('aula sem estrutura publicada começa sem parte aberta; a professora lê a aula como está', async () => {
+  test('a sala segue o plano fixado: publicar de novo não muda o encontro e só a equipe é avisada', async () => {
     const f = await setup()
-    f.courses.sections.get(f.lessons[0]!.id)!.published = false
-    const started = await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
-    expect(started.occurrence?.sections).toEqual({ openedIds: [], currentId: null })
-    expect(started.occurrence?.marks).toEqual([])
-    // Published again (a new part): open-section reads it fresh, never a stale cache.
-    const added = randomUUID()
+    const [first] = f.lessons[0]!.sectionIds as [string, string, string]
+    // A aula sai do ar e volta com uma parte nova depois de a turma existir.
     const lesson = f.courses.sections.get(f.lessons[0]!.id)!
+    lesson.published = false
+    const started = await f.live.control(ana, f.session.id, undefined, { kind: 'start' })
+    expect(started.occurrence?.sections).toEqual({ openedIds: [first], currentId: first })
+    const added = randomUUID()
     lesson.published = true
     lesson.sectionIds.push(added)
-    const opened = await f.live.control(ana, f.session.id, undefined, {
-      kind: 'open-section',
-      sectionId: added,
-    })
-    expect(opened.occurrence?.sections).toEqual({ openedIds: [added], currentId: added })
+    lesson.sectionTitles.push('Parte nova')
+    lesson.structureRevision = randomUUID()
+    // A parte nova não é do plano deste encontro.
+    await expect(
+      f.live.control(ana, f.session.id, undefined, { kind: 'open-section', sectionId: added }),
+    ).rejects.toBeInstanceOf(LiveNotFoundError)
+    f.setTime('2026-11-07T17:00:31.000Z')
+    expect((await f.live.room(ana, f.session.id)).contentPlanStale).toBe(true)
+    await enter(f, bia, biaDevice)
+    expect((await f.live.room(bia, f.session.id)).contentPlanStale).toBeUndefined()
+    // Com o encontro no ar, o plano não troca debaixo das crianças.
+    await expect(f.live.setContentPlan(admin, f.session.id, null)).rejects.toBeInstanceOf(
+      LiveConflictError,
+    )
   })
 
   test('o relato da criança: parte atual e concluídas, só da aula publicada, com cache curto', async () => {

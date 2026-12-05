@@ -1,5 +1,6 @@
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
+import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -135,6 +136,11 @@ export interface LiveSession {
   lessonId?: string | null
   /** @deprecated Roteiro antigo. O conteúdo do encontro é a aula `lessonId`. */
   plan: LiveLessonPlan
+  /**
+   * O plano de conteúdo fixado (`content-plan.ts`): a revisão da aula e as partes, obrigatórias ou
+   * de enriquecimento. Ausente só em turma criada antes do plano (a sala segue a aula publicada).
+   */
+  contentPlan?: LiveSessionContentPlan | null
   startsAt: string
   endsAt: string
   accessEndsAt: string
@@ -303,6 +309,11 @@ export interface LiveRoomView {
    * Null quando o acesso venceu (como o `plan`).
    */
   lesson?: { courseId: string; courseSlug: string; lessonId: string } | null
+  /**
+   * Só para a equipe: a aula foi publicada de novo depois do plano fixado deste encontro. A sala
+   * segue o plano; trocar exige a revisão explícita do plano no Admin.
+   */
+  contentPlanStale?: boolean
   /** @deprecated Roteiro antigo: o conteúdo vem de `lesson`. */
   plan?: LiveLessonPlanView | null
   /** Present only when `plan` is non-null (or omitted because the client already has it). */
@@ -361,8 +372,11 @@ export interface LiveCreateCohort {
   deliveryMode?: WorkshopDeliveryMode
   /** Ausente ou `null` = não grava. Recusada na turma presencial. */
   recordingPolicy?: LiveRecordingPolicy | null
-  /** Um intervalo por AULA PUBLICADA do curso, na ordem do curso. */
-  schedule: { startsAt: string; endsAt: string }[]
+  /**
+   * Um intervalo por AULA PUBLICADA do curso, na ordem do curso. `parts` = o recorte do encontro
+   * (ausente = todas as partes, obrigatórias).
+   */
+  schedule: { startsAt: string; endsAt: string; parts?: LiveContentPlanChoice[] | null }[]
 }
 /** Room control request. `expectedVersion` matters only for state transitions. */
 export interface LiveControlRequest {

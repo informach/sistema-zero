@@ -295,6 +295,8 @@ export class InMemoryLiveCourses implements LiveCoursePort {
         courseId: id,
         published: true,
         sectionIds: lesson.sectionIds,
+        structureRevision: randomUUID(),
+        sectionTitles: lesson.sectionIds.map((_, index) => `Parte ${index + 1}`),
       })
     return { course, lessons }
   }

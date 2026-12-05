@@ -22,6 +22,14 @@ export interface LiveRoutesDeps {
 const uuid = () => t.String({ format: 'uuid' })
 const LIVE_MAX_CAPACITY = Math.max(...Object.values(LIVE_CAPACITY_LIMITS))
 const integer = (minimum: number, maximum: number) => t.Number({ minimum, maximum, multipleOf: 1 })
+/** As partes escolhidas para um encontro (a régua completa é do Core, `liveContentPlanFor`). */
+const contentPlanParts = t.Array(
+  t.Object({
+    sectionId: t.String({ minLength: 1, maxLength: 64 }),
+    purpose: t.Union([t.Literal('required'), t.Literal('enrichment')]),
+  }),
+  { minItems: 1, maxItems: 60 },
+)
 const idParams = t.Object({ id: uuid() })
 /** The service checks the policy with `liveRecordingPolicyIssue` (Core); null turns it off. */
 const recordingPolicy = t.Union([
@@ -335,6 +343,8 @@ export function liveRoutes(deps: LiveRoutesDeps) {
             t.Object({
               startsAt: t.String({ format: 'date-time' }),
               endsAt: t.String({ format: 'date-time' }),
+              // O recorte do encontro (plano de conteúdo); ausente = todas as partes obrigatórias.
+              parts: t.Optional(t.Union([t.Null(), contentPlanParts])),
             }),
             { minItems: 1, maxItems: 24 },
           ),
@@ -427,6 +437,18 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           status: t.Union([t.Literal('processing'), t.Literal('ready'), t.Literal('failed')]),
         }),
       },
+    )
+    // Plano de conteúdo do encontro: a equipe da turma lê; só a administração revisa (auditado).
+    .get(
+      '/sessions/:id/content-plan',
+      ({ headers, params }) => deps.live.contentPlan(resolveLiveActor(headers), params.id),
+      { params: idParams },
+    )
+    .post(
+      '/sessions/:id/content-plan',
+      ({ headers, params, body }) =>
+        deps.live.setContentPlan(resolveLiveActor(headers), params.id, body.parts),
+      { params: idParams, body: t.Object({ parts: t.Union([t.Null(), contentPlanParts]) }) },
     )
     .post(
       '/sessions/:id/occurrences',

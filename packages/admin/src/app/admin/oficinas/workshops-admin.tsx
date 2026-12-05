@@ -47,6 +47,7 @@ import {
 import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
 import type { CourseView } from '@/lib/types'
 import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
+import { ContentPlanDialog } from './content-plan-dialog'
 import { EnrollmentPicker } from './enrollment-picker'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
@@ -116,6 +117,7 @@ export function LiveAdmin({
   const [creatingFor, setCreatingFor] = useState<LiveCourseSummary | null>(null)
   const [settingsFor, setSettingsFor] = useState<LiveCohort | null>(null)
   const [enrollmentsFor, setEnrollmentsFor] = useState<LiveCohort | null>(null)
+  const [planFor, setPlanFor] = useState<{ sessionId: string; title: string } | null>(null)
   const [courseFormOpen, setCourseFormOpen] = useState(false)
   const [revision, setRevision] = useState(0)
   const staff = useStaffUsers(canWrite)
@@ -329,14 +331,23 @@ export function LiveAdmin({
                   {session.title} ·{' '}
                   {liveDate(session.occurrenceStartsAt ?? session.startsAt, item.timeZone)}
                 </span>
-                {/* ⚠️ `<a href>`, nunca `<Link>`: a sala precisa de navegação completa para
-                    receber os cabeçalhos dela (ver `roomHref`). */}
-                <a
-                  className="inline-flex min-h-10 items-center font-medium text-primary underline"
-                  href={roomHref(session.id)}
-                >
-                  Preparar encontro
-                </a>
+                <span className="flex flex-wrap items-center gap-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPlanFor({ sessionId: session.id, title: session.title })}
+                  >
+                    Plano do encontro
+                  </Button>
+                  {/* ⚠️ `<a href>`, nunca `<Link>`: a sala precisa de navegação completa para
+                      receber os cabeçalhos dela (ver `roomHref`). */}
+                  <a
+                    className="inline-flex min-h-10 items-center font-medium text-primary underline"
+                    href={roomHref(session.id)}
+                  >
+                    Preparar encontro
+                  </a>
+                </span>
               </li>
             ))}
         </ul>
@@ -504,6 +515,21 @@ export function LiveAdmin({
           onClose={() => setSettingsFor(null)}
           onSaved={(message) => {
             setSettingsFor(null)
+            setNotice(message)
+            setCreatedCourse(null)
+            setRevision((value) => value + 1)
+          }}
+        />
+      ) : null}
+      {planFor ? (
+        <ContentPlanDialog
+          key={planFor.sessionId}
+          sessionId={planFor.sessionId}
+          title={planFor.title}
+          canWrite={canWrite}
+          onClose={() => setPlanFor(null)}
+          onSaved={(message) => {
+            setPlanFor(null)
             setNotice(message)
             setCreatedCourse(null)
             setRevision((value) => value + 1)

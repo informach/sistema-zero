@@ -14,6 +14,10 @@ export interface LiveLessonSections {
   /** A aula está publicada (`is_published`); rascunho não é conteúdo de encontro. */
   published: boolean
   sectionIds: string[]
+  /** A revisão de `lesson_structures` (o plano do encontro a fixa); `null` = parte única. */
+  structureRevision: string | null
+  /** Os títulos das partes, na mesma ordem de `sectionIds`. */
+  sectionTitles: string[]
 }
 
 /** Um bloco Estúdio ATIVO da aula publicada: a semente e a curadoria do projeto ao vivo. */

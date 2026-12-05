@@ -153,15 +153,21 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     // Parts: the published structure, or the single default part (the lesson id).
     const sections: string[] = [randomUUID(), randomUUID()]
     await structure(live.lessons[0]!, sections)
+    const [{ revision }] = await connection.sql<{ revision: string }[]>`
+      select revision from members.lesson_structures where lesson_id = ${live.lessons[0]!}`
     expect(await repository.lessonSections(live.lessons[0]!)).toEqual({
       lessonId: live.lessons[0]!,
       courseId: live.id,
       published: true,
       sectionIds: sections,
+      // O plano de conteúdo do encontro fixa esta revisão e mostra os títulos.
+      structureRevision: revision,
+      sectionTitles: ['Parte', 'Parte'],
     })
-    expect((await repository.lessonSections(live.lessons[1]!))?.sectionIds).toEqual([
-      live.lessons[1]!,
-    ])
+    const single = await repository.lessonSections(live.lessons[1]!)
+    expect(single?.sectionIds).toEqual([live.lessons[1]!])
+    expect(single?.structureRevision).toBeNull()
+    expect(single?.sectionTitles).toHaveLength(1)
     expect((await repository.lessonSections(live.draft))?.published).toBe(false)
     expect(await repository.lessonSections(randomUUID())).toBeNull()
     // Studio blocks: seed, trimmed chain and curation; nothing else counts.

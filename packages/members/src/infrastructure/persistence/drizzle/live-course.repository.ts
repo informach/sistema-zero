@@ -111,13 +111,18 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
 
   async lessonSections(lessonId: string): Promise<LiveLessonSections | null> {
     const [lesson] = await this.db
-      .select({ id: lessons.id, courseId: lessons.courseId, published: lessons.isPublished })
+      .select({
+        id: lessons.id,
+        courseId: lessons.courseId,
+        published: lessons.isPublished,
+        title: lessons.title,
+      })
       .from(lessons)
       .where(eq(lessons.id, lessonId))
       .limit(1)
     if (!lesson) return null
     const [structure] = await this.db
-      .select({ sections: lessonStructures.sections })
+      .select({ sections: lessonStructures.sections, revision: lessonStructures.revision })
       .from(lessonStructures)
       .where(eq(lessonStructures.lessonId, lessonId))
     return {
@@ -127,6 +132,8 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       // Sem estrutura gravada, a aula publicada tem UMA parte, com o id da aula
       // (`defaultLessonSection`, a mesma régua do player).
       sectionIds: structure?.sections.map((section) => section.id) ?? [lesson.id],
+      structureRevision: structure?.revision ?? null,
+      sectionTitles: structure?.sections.map((section) => section.title) ?? [lesson.title],
     }
   }
 

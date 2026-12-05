@@ -50,6 +50,40 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Plano de conteúdo por encontro (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 3. Régua no Core (`live/content-plan.ts`). Sem migration: o plano mora no
+`document` da sessão (`LiveSession.contentPlan`).
+- **O que o plano guarda:** a aula, a `structureRevision` de `lesson_structures` e as partes na
+  ordem da publicação, cada uma `required` ou `enrichment`, com o título. É o mesmo padrão de
+  fixação do manifesto da Jornada (`journey_executions`): revisão da estrutura, não cópia dos
+  blocos.
+- **`createCohort`:** fixa o plano de cada encontro pela porta `lessonSections`, que agora traz
+  `structureRevision` e `sectionTitles`.
+  - Sem `schedule[i].parts`, entram todas as partes, obrigatórias.
+  - Recorte sem parte obrigatória, com parte de fora ou repetida = 400.
+  - Aula fora do ar = 400.
+- **A sala segue o plano:** `start`, `open-section` e o batimento usam as partes do plano
+  (`sessionSections`), não a publicação de agora.
+  - Parte fora do plano = 404, como antes.
+  - Turma antiga sem plano segue a aula publicada (comportamento anterior).
+- **Aula publicada de novo:**
+  - a sala da professora recebe `contentPlanStale: true` (cache de 30 s das partes publicadas);
+  - a criança nunca recebe o campo;
+  - `GET /members/admin/live/sessions/:id/content-plan` (equipe da turma) devolve o plano, a aula
+    de agora e `stale`.
+- **Revisão explícita:** `POST …/content-plan {parts|null}`.
+  - Só a administração; rota própria no gateway, auditada como `session.content-plan`.
+  - Fixa a publicação de agora.
+  - Recusa com o encontro em `lobby` ou `live` (409).
+- **Reposição:** mantém o plano (é a mesma sessão).
+- **Admin:** Oficinas › Plano do encontro (`content-plan-dialog.tsx`).
+- **Família:** o cartão do encontro mostra as partes (`LiveContentPlanParts`).
+- **Testes:**
+  - `tests/unit/live-content-plan.test.ts` e o caso "a sala segue o plano fixado" em
+    `tests/unit/live-course-cohorts.test.ts`;
+  - `tests/db/live-course.repository.test.ts` (revisão e títulos, Postgres real).
+
 ## Turma ao vivo presencial e capacidade por modalidade (proposta Família, Etapa 4, 05/12/2026)
 
 Sem migration: a modalidade mora no `document` jsonb da turma (`LiveCohort.deliveryMode`, regra no
@@ -69,7 +103,7 @@ Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
 - As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
   "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
 - ⚠️ Ainda não feito: vaga `held → confirmed`, compra e educador por escopo. (A gravação com
-  autorização das famílias está na seção acima.)
+  autorização das famílias e o plano de conteúdo por encontro estão nas seções acima.)
 - Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
   `tests/integration/live.test.ts`.
 

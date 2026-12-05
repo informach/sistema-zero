@@ -62,3 +62,29 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - criar `VIMEO_ACCESS_TOKEN` no serviço members (referência à do Admin) e incluí-la em
     `.railway/variables.ts`;
   - conferir que a credencial R2 do gravador pode apagar no bucket dele.
+
+## Fase 1, item 2: plano de conteúdo por encontro (decisão preservada 3)
+
+- **Banco:** sem migration. O plano mora no `document` da sessão.
+- **O plano fixa:**
+  - a aula;
+  - a `structureRevision` da estrutura publicada;
+  - as partes, na ordem da publicação, cada uma obrigatória ou de enriquecimento.
+- **Na sala:**
+  - a sala segue o plano;
+  - a aula republicada só marca o plano como desatualizado para a equipe;
+  - a troca é uma revisão explícita da administração, auditada e recusada com o encontro no ar;
+  - a reposição mantém o plano.
+- **Telas:**
+  - Admin › Oficinas › Plano do encontro;
+  - aviso na sala da professora;
+  - partes no cartão do encontro para a família.
+- **Limite registrado:** igual à Jornada, a fixação é da estrutura (partes e revisão), e não uma
+  cópia dos blocos. Bloco editado sem republicar a estrutura aparece como está.
+- **Testes:**
+  - Core 4;
+  - members: unidade 8 + 15 e Postgres real 5 (adaptador) + 15 (oficinas);
+  - Admin 21;
+  - member-shell 7;
+  - Kids 5;
+  - gateway 1 + 64.

@@ -30,6 +30,7 @@ import {
   type LiveScheduleState,
   liveScheduleState,
 } from '../../lib/live/schedule'
+import { LiveContentPlanParts } from './live-content-plan-notice'
 import {
   AddToCalendarButton,
   LiveTimeline,
@@ -576,6 +577,9 @@ function SessionCard({
       {teacher ? <p className="font-medium text-muted-foreground text-sm">Com {teacher}</p> : null}
       {mode === 'parent' && learnerNames.length ? (
         <p className="font-semibold text-sm">Participa: {learnerNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && session.contentPlan ? (
+        <LiveContentPlanParts plan={session.contentPlan} />
       ) : null}
       {state === 'ended' ? (
         <p className="flex items-center gap-2 font-medium text-muted-foreground text-sm">

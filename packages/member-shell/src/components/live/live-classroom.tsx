@@ -23,6 +23,7 @@ import type {
 } from '../../lib/live/lesson-slot'
 import { liveRoomIsOnsite } from '../../lib/live/onsite'
 import { teacherSectionControl } from '../../lib/live/sections'
+import { LiveContentPlanNotice } from './live-content-plan-notice'
 import { LiveLearnerRoom } from './live-learner-room'
 import { LegacyCohortNotice } from './live-legacy-notice'
 import { LiveMediaPanel } from './live-media-panel'
@@ -483,6 +484,7 @@ export function LiveClassroom({
                     : 'Encontro marcado'}
             </span>
           </header>
+          {isTeacher ? <LiveContentPlanNotice room={room} /> : null}
           {isTeacher && room.occurrence ? <LiveTeacherRoadmap room={room} joined={joined} /> : null}
           {!joined ? (
             <div className="space-y-4">

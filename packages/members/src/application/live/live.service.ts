@@ -7,6 +7,7 @@ import {
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
+  type LiveContentPlanChoice,
   type LiveControl,
   type LiveCourseSummary,
   type LiveCreateCohort,
@@ -14,6 +15,7 @@ import {
   type LiveJoinRequest,
   type LiveOccurrence,
   type LiveParticipation,
+  type LivePublishedLessonParts,
   type LiveRecordingPolicy,
   type LiveRecordingSourceView,
   type LiveRecordingState,
@@ -21,9 +23,13 @@ import {
   type LiveRecordingVimeo,
   type LiveRoomView,
   type LiveSession,
+  type LiveSessionContentPlan,
   type LiveUpdateCohort,
   lessonAccess,
   liveCapacityIssue,
+  liveContentPlanFor,
+  liveContentPlanSectionIds,
+  liveContentPlanStale,
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
   liveRecordingGate,
@@ -266,7 +272,10 @@ export class LiveService {
 
   private readonly publicIdentities: PublicLiveIdentities
 
-  private readonly sectionsCache = new Map<string, { until: number; ids: string[] | null }>()
+  private readonly sectionsCache = new Map<
+    string,
+    { until: number; lesson: LivePublishedLessonParts | null }
+  >()
 
   private requireStaff(actor: LiveActor) {
     if (!actor.staff) throw new LiveAccessError('Acesso da equipe necessário.')
@@ -302,17 +311,59 @@ export class LiveService {
    * lesson (unpublished, deleted, or no course port).
    */
   private async publishedSections(lessonId: string, fresh = false): Promise<string[] | null> {
+    return (await this.publishedLesson(lessonId, fresh))?.sections.map((part) => part.id) ?? null
+  }
+
+  /** The published lesson as it is now (revision and parts with titles); null = not published. */
+  private async publishedLesson(
+    lessonId: string,
+    fresh = false,
+  ): Promise<LivePublishedLessonParts | null> {
     const now = this.clock().getTime()
     const cached = this.sectionsCache.get(lessonId)
-    if (!fresh && cached && cached.until > now) return cached.ids
-    const lesson = await this.options.courses?.lessonSections(lessonId)
-    const ids = lesson?.published ? lesson.sectionIds : null
+    if (!fresh && cached && cached.until > now) return cached.lesson
+    const record = await this.options.courses?.lessonSections(lessonId)
+    const lesson: LivePublishedLessonParts | null = record?.published
+      ? {
+          lessonId: record.lessonId,
+          structureRevision: record.structureRevision ?? null,
+          sections: record.sectionIds.map((id, index) => ({
+            id,
+            title: record.sectionTitles?.[index]?.trim() || `Parte ${index + 1}`,
+          })),
+        }
+      : null
     if (this.sectionsCache.size >= SECTIONS_CACHE_LIMIT)
       for (const [key, value] of this.sectionsCache)
         if (value.until <= now) this.sectionsCache.delete(key)
     if (this.sectionsCache.size >= SECTIONS_CACHE_LIMIT) this.sectionsCache.clear()
-    this.sectionsCache.set(lessonId, { until: now + SECTIONS_CACHE_MS, ids })
-    return ids
+    this.sectionsCache.set(lessonId, { until: now + SECTIONS_CACHE_MS, lesson })
+    return lesson
+  }
+
+  /**
+   * The parts this encounter gives: the pinned content plan; an old cohort without a plan follows
+   * the published lesson (fresh or cached, as before).
+   */
+  private async sessionSections(
+    session: Pick<LiveSession, 'lessonId' | 'contentPlan'>,
+    fresh = false,
+  ): Promise<string[] | null> {
+    if (session.contentPlan) return liveContentPlanSectionIds(session.contentPlan)
+    return session.lessonId ? this.publishedSections(session.lessonId, fresh) : null
+  }
+
+  /** Pins the plan of one encounter on the lesson as it is published now. */
+  private async pinContentPlan(
+    lessonId: string,
+    choice: readonly LiveContentPlanChoice[] | null | undefined,
+  ): Promise<LiveSessionContentPlan> {
+    const published = await this.publishedLesson(lessonId, true)
+    if (!published)
+      throw new ValidationError('Publique a aula antes de montar o plano do encontro.')
+    const result = liveContentPlanFor(published, choice, this.clock().toISOString())
+    if (!result.ok) throw new ValidationError(result.issue)
+    return result.plan
   }
 
   /**
@@ -340,6 +391,11 @@ export class LiveService {
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
     if (input.schedule.length !== course.lessons.length)
       throw new ValidationError('Agende uma data para cada aula publicada do curso.')
+    // The content plan of each encounter is pinned now: a later publication of the lesson never
+    // changes a cohort silently (decisão preservada 3).
+    const contentPlans: LiveSessionContentPlan[] = []
+    for (const [order, lesson] of course.lessons.entries())
+      contentPlans.push(await this.pinContentPlan(lesson.id, input.schedule[order]?.parts))
     const cohort: LiveCohort = {
       id: this.id(),
       // A course cohort has no script; the field stays for the old contract.
@@ -388,6 +444,7 @@ export class LiveService {
         lessonId: lesson.id,
         // The old script field stays typed; only the title is read (as a fallback).
         plan: { title: lesson.title, instructions: '', starterProjectId: null, materials: [] },
+        contentPlan: contentPlans[order]!,
         startsAt: occurrence.startsAt,
         endsAt: occurrence.endsAt,
         accessEndsAt,
@@ -1019,7 +1076,63 @@ export class LiveService {
       await this.endExpiredOccurrence(context.occurrence.id)
       context = await this.requireContext(actor, sessionId)
     }
-    return this.publicIdentities.room(this.view(actor, context))
+    const view = this.view(actor, context)
+    // Only the team learns that the lesson was published again after the plan was pinned.
+    const plan = context.session.contentPlan
+    if (view.role === 'teacher' && plan)
+      view.contentPlanStale = liveContentPlanStale(plan, await this.publishedLesson(plan.lessonId))
+    return this.publicIdentities.room(view)
+  }
+
+  /**
+   * The content plan of an encounter for the team: the pinned plan, the lesson as published now
+   * and whether it changed since. Administration or a teacher of the cohort.
+   */
+  async contentPlan(actor: LiveActor, sessionId: string) {
+    this.requireStaff(actor)
+    const aggregate = await this.repository.findBySession(sessionId)
+    if (!aggregate) throw new LiveNotFoundError()
+    // The same team check as the recording: administration or a teacher of this cohort.
+    this.assertRecordingManager(actor, aggregate)
+    const session = aggregate.sessions.find((item) => item.id === sessionId)
+    if (!session?.lessonId) throw new LiveNotFoundError()
+    const published = await this.publishedLesson(session.lessonId, true)
+    const plan = session.contentPlan ?? null
+    return {
+      sessionId,
+      lessonId: session.lessonId,
+      plan,
+      published,
+      stale: plan ? liveContentPlanStale(plan, published) : false,
+    }
+  }
+
+  /**
+   * Explicit revision of an encounter's plan (admin, audited): pins the parts chosen on the lesson
+   * as it is published now. Never while the encounter is in the reception or live, so what the
+   * children are doing does not change under them. A replacement keeps the plan of its session.
+   */
+  async setContentPlan(
+    actor: LiveActor,
+    sessionId: string,
+    parts: readonly LiveContentPlanChoice[] | null | undefined,
+  ) {
+    this.requireAdmin(actor)
+    const ref = await this.requireRef(sessionId)
+    if (!ref.lessonId) throw new ValidationError('Esta turma antiga não tem aula por encontro.')
+    const plan = await this.pinContentPlan(ref.lessonId, parts)
+    return this.repository.transaction(ref.cohortId, (aggregate) => {
+      const session = aggregate.sessions.find((item) => item.id === sessionId)
+      if (!session) throw new LiveNotFoundError()
+      if (session.lessonId !== plan.lessonId)
+        throw new LiveConflictError('A aula deste encontro mudou. Abra o plano de novo.')
+      const occurrence = aggregate.occurrences.find((item) => item.id === session.occurrenceId)
+      if (occurrence && ['lobby', 'live'].includes(occurrence.state))
+        throw new LiveConflictError('Encerre o encontro antes de trocar o plano.')
+      session.contentPlan = plan
+      this.audit(aggregate, actor, 'session.content-plan', sessionId)
+      return { sessionId, lessonId: plan.lessonId, plan, stale: false }
+    })
   }
 
   /** Separate from recording: a slow recorder never delays the end of a class. */
@@ -1189,8 +1302,7 @@ export class LiveService {
     const context = await this.requireContext(actor, sessionId)
     this.operational(context, true)
     if (report && (report.sectionId || report.completedSectionIds?.length)) {
-      const lessonId = context.session.lessonId
-      const known = new Set((lessonId ? await this.publishedSections(lessonId) : null) ?? [])
+      const known = new Set((await this.sessionSections(context.session)) ?? [])
       if (
         (report.sectionId && !known.has(report.sectionId)) ||
         report.completedSectionIds?.some((id) => !known.has(id))
@@ -1345,7 +1457,7 @@ export class LiveService {
     if (command.kind === 'lower-hands' && command.before !== undefined) validDate(command.before)
     const ref = await this.requireRef(sessionId)
     // The parts of the PUBLISHED lesson, read before the cohort lock (never a second
-    // connection while it is held) and fresh: the teacher conducts the lesson as it is now.
+    // connection while it is held) and fresh, for an old cohort without a content plan.
     const sections =
       (command.kind === 'start' || command.kind === 'open-section') && ref.lessonId
         ? await this.publishedSections(ref.lessonId, true)
@@ -1354,7 +1466,11 @@ export class LiveService {
     const room = await this.mutateRoomView(actor, sessionId, (context) => {
       if (context.role !== 'teacher')
         throw new LiveAccessError('Somente a professora desta turma pode conduzir a sala.')
-      const result = this.applyControl(actor, context, expectedVersion, command, sections)
+      // A pinned content plan wins over the publication of now (the encounter gives its plan).
+      const parts = context.session.contentPlan
+        ? liveContentPlanSectionIds(context.session.contentPlan)
+        : sections
+      const result = this.applyControl(actor, context, expectedVersion, command, parts)
       rewards = result.rewards
       return result.room
     })

@@ -2027,6 +2027,20 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Plano de conteúdo do encontro (proposta Família, Etapa 4): a revisão explícita é só da
+    // administração e auditada (a leitura da equipe passa pelo `members-admin-live-read`).
+    {
+      id: 'members-admin-live-content-plan',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/sessions/:id/content-plan',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 16_384,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
     {
       id: 'members-live-recording-control',
       methods: ['POST'],
