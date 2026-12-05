@@ -260,6 +260,7 @@ export function buildApp(
     parentReportAcceptance?: Parameters<typeof createServer>[0]['parentReportAcceptance']
     guardianChildrenStats?: import('../src/application/children-stats/get-guardian-children-stats.service').GetGuardianChildrenStatsService
     courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
+    parentCatalog?: Parameters<typeof createCourseExecutionHttpFixture>[0]['parentCatalog']
     getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
     conversationDirectory?: import('../src/domain/ports/staff-recipient-directory.port').StaffRecipientDirectorySource
     conversationAuthority?: import('../src/domain/ports/staff-conversation-authority.port').StaffConversationAuthority
@@ -998,6 +999,24 @@ export function buildApp(
   })
   const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
   const courseHttpExecution = createCourseExecutionHttpFixture({
+    // Catálogo desta fixture em memória; a fronteira Auth/SQL é exercitada no probe nativo.
+    parentCatalog: opts.parentCatalog ?? {
+      async list(request, audience) {
+        const own = await courseHttpOwn.resolve(request)
+        if (own.context.kind !== 'adult_account')
+          throw new Error('Catálogo parental exige conta própria.')
+        const items = await new ListCatalogService(
+          courses,
+          entitlements,
+          gamification,
+          clock,
+          kidsJourneyQuery,
+          adultJourney,
+        ).execute(own.context.accountId, false, audience, own.context.accountId, 'parents')
+        own.assertCurrent()
+        return { courses: items }
+      },
+    },
     downloads: opts.courseDownloads,
     saved: new LearnerSavedCoursesService({ own: courseHttpOwn, courses, saved: savedCourses }),
     legacy: courseHttpServices,

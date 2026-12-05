@@ -6,7 +6,10 @@ import {
   LESSON_CREATION_BLOCK_KIND,
   type LessonCreationTool,
 } from '../../domain/creations/creation'
-import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
+import {
+  legacyLessonFactKind,
+  lessonFactAudience,
+} from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
@@ -90,7 +93,12 @@ export class LessonDraftAccessService {
       input.userId,
       { lessonId: lesson.id },
     )
-    if (course.audience !== (input.audience ?? 'kids')) throw new LessonNotFoundError()
+    const subjectKind = legacyLessonFactKind(course)
+    if (
+      lessonFactAudience(subjectKind) !== (input.audience ?? 'kids') ||
+      (subjectKind === 'adult_account' && input.userId !== input.accountId)
+    )
+      throw new LessonNotFoundError()
     await assertLessonUnlocked(
       this.courses,
       this.progress,
@@ -103,7 +111,7 @@ export class LessonDraftAccessService {
       {
         userId: input.userId,
         accountId: input.accountId,
-        subjectKind: legacyLessonFactKind(course),
+        subjectKind,
       },
       lesson,
       input.blockId,

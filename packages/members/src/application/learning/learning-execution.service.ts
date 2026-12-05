@@ -27,6 +27,7 @@ import { deterministicSourceId } from '../../domain/gamification/source-id'
 import type { LearningProgressInput } from '../../domain/learning/activity-preparation'
 import { captureLearningEventLifecycle } from '../../domain/learning/learning-event-lifecycle'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -282,7 +283,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId, 'execute')
     if (scope.privileged) throw new ForbiddenError('A prévia da equipe não executa como aluno.')
-    if (scope.course.audience !== audience) throw new LessonNotFoundError()
+    if (lessonFactAudience(scope.context.kind) !== audience) throw new LessonNotFoundError()
     const baseline = await this.deps.bindings.open(scope.context, scope.lesson, blockId),
       runtime = new AuthorizeLessonRuntimeService(
         { execute: async () => baseline },
@@ -350,7 +351,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId, 'execute'),
       block = scope.lesson.blocks.find((item) => item.id === blockId)
-    if (scope.course.audience !== audience || block?.content.kind !== 'studio')
+    if (
+      (scope.privileged ? scope.course.audience : lessonFactAudience(scope.context.kind)) !==
+        audience ||
+      block?.content.kind !== 'studio'
+    )
       throw new LessonNotFoundError()
     if (scope.privileged) {
       if (captured) throw new ForbiddenError('A prévia da equipe não vincula projeto de aluno.')

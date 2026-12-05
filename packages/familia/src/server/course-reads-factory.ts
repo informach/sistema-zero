@@ -33,13 +33,14 @@ export interface LessonRead<Course, Lesson> {
 }
 
 export function createCourseReads<Course, Lesson>(deps: CourseReadDeps<Course, Lesson>) {
-  /** O slug está entre os cursos para pais publicados? Catálogo fora = não (fica o 404). */
+  /** Só uma leitura disponível pode comprovar a ausência de um curso para pais. */
   async function isParentCourse(slug: string): Promise<boolean> {
     const catalog = await deps.listParentCatalog().catch(() => null)
-    return (
-      catalog?.status === 200 &&
-      (catalog.body?.courses ?? []).some((course) => course.courseSlug === slug)
-    )
+    if (catalog?.status !== 200 || !Array.isArray(catalog.body?.courses))
+      throw new Error(
+        'Não foi possível consultar o catálogo dos cursos para pais. Tente novamente.',
+      )
+    return catalog.body.courses.some((course) => course.courseSlug === slug)
   }
 
   return {

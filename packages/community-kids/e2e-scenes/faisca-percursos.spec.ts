@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { abrir, andar2d, andar3d, feitas } from './faisca-helpers'
+import { abrir, andar2d, andar3d, atravessarPonte3d, feitas } from './faisca-helpers'
 
 test.describe('Faísca: percursos completos e escolhas fora da ordem', () => {
   test.setTimeout(90_000)
@@ -171,19 +171,18 @@ test.describe('Faísca: percursos completos e escolhas fora da ordem', () => {
     await expect(page.locator('.sz-island-world[data-ready="true"]')).toBeVisible({
       timeout: 30_000,
     })
-    await andar3d(page, 0.5, 0.75)
-    await andar3d(page, 4.2, 0.75)
+    await atravessarPonte3d(page, 'farol')
     await page.locator('.sz-discovery-livre-encaixe').click()
     await expect(feitas(page)).toHaveCount(1)
+    await atravessarPonte3d(page, 'ilha')
     for (const [x, z] of [
-      [0.5, 0.75],
       [-3.4, 0.75],
       [-3.4, -2],
       [-3.4, 0.75],
       [0.5, 0.75],
-      [4.2, 0.75],
     ])
       await andar3d(page, x!, z!)
+    await atravessarPonte3d(page, 'farol')
     await page.locator('.sz-discovery-livre-encaixe').click()
     await completo(page, 2)
   })

@@ -6,9 +6,10 @@ import {
   pintaLessonDraftSealedKey,
 } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { galleryLesson } from '../fakes/gallery-lesson'
+import { parentGalleryLesson } from '../fakes/parent-gallery-lesson'
 
-async function fixture() {
-  const f = galleryLesson('pinta')
+async function fixture(parents = false) {
+  const f = parents ? parentGalleryLesson('pinta') : galleryLesson('pinta')
   const block = f.courses.blocks.find((item) => item.id === f.blockId)!
   block.content = { kind: 'pinta', initialAsset: null }
   const path = '/creations/lesson-pinta/' + f.blockId
@@ -43,6 +44,22 @@ async function fixture() {
     )
   return { ...f, path, upload, reserve, revision, prepare, ticket, proof, commit }
 }
+
+test('curso parental sela e retoma desenho completo no namespace adulto', async () => {
+  const f = await fixture(true)
+  expect(f.ticket.audience).toBe('adult')
+  expect((await f.commit()).status).toBe(200)
+  const saved = await f.creations.get(f.owner.userId, 'lesson-pinta', f.blockId)
+  expect(saved?.storageRef).toBe(
+    pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.revision, 'adult'),
+  )
+  const read = await f.request(f.path + '/download')
+  expect(read.status).toBe(200)
+  expect(await read.json()).toMatchObject({
+    pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL,
+    storageKey: saved?.storageRef,
+  })
+})
 
 test('reserva real negocia leitor 8 apenas para a aula e commit privado publica chave selada', async () => {
   const f = await fixture()

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { abrir, andar2d, andar3d, feitas } from './faisca-helpers'
+import { abrir, andar2d, atravessarPonte3d, feitas } from './faisca-helpers'
 
 /**
  * As telas livres do Faísca (08/11/2026, proposta "Experiências do Faísca" aprovada), com os
@@ -95,8 +95,7 @@ test.describe('a Ilha do Farol: a cena é o jogo 3D do curso', () => {
     })
     await expect(page.getByText('Dar a chave ao personagem')).toHaveCount(0)
     await page.mouse.click(5, 5)
-    await andar3d(page, 0.5, 0.75)
-    await andar3d(page, 4.2, 0.75)
+    await atravessarPonte3d(page, 'farol')
     // Sem a chave e sem o "não", a porta obedece ao SIM e abre.
     await expect(page.locator('.sz-discovery-livre-balao3d')).toContainText('SIM')
     // Parado no farol, encaixar o "não" faz a porta responder de novo, na hora.

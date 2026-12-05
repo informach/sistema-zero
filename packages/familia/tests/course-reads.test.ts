@@ -70,16 +70,18 @@ describe('a leitura do curso', () => {
     })
   })
 
-  test('404 fora do catálogo dos pais, catálogo recusado ou fora do ar: fica o 404', async () => {
-    for (const catalog of [
-      { status: 200, slugs: ['outro'] },
-      { status: 503, slugs: ['vilao-em-aliado'] },
-      'throws' as const,
-    ]) {
+  test('404 fora do catálogo dos pais permanece ausência comprovada', async () => {
+    const { reads } = fakeMembers({ adult: 404, catalog: { status: 200, slugs: ['outro'] } })
+    expect((await reads.course('vilao-em-aliado')).result.status).toBe(404)
+  })
+
+  test('falha do catálogo dos pais não é inexistência de curso ou aula', async () => {
+    for (const catalog of [{ status: 503, slugs: ['vilao-em-aliado'] }, 'throws' as const]) {
       const { reads, calls } = fakeMembers({ adult: 404, catalog })
-      const read = await reads.course('vilao-em-aliado')
-      expect(read.parents).toBe(false)
-      expect(read.result.status).toBe(404)
+      await expect(reads.course('vilao-em-aliado')).rejects.toThrow('catálogo dos cursos para pais')
+      await expect(reads.lesson('vilao-em-aliado', 'aula-1')).rejects.toThrow(
+        'catálogo dos cursos para pais',
+      )
       expect(calls.filter((call) => call.options?.parents).length).toBe(0)
     }
   })

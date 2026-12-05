@@ -7,12 +7,13 @@ Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sess�
   `audience=kids&learner=parents`). `learnCoursesOf(..., {forParents: true})` junta progresso e
   "continuar"; `withParentCourses` os põe depois da vitrine adulta sem repetir. Ficam FORA das
   trilhas 2D/3D (`trackCourses`) e formam a prateleira "Para pais" (`parentShelf`), depois das
-  trilhas editoriais. A busca e "Todos os cursos" incluem os dois. Qualquer leitura dos pais que
-  falhe: só a prateleira some.
+  trilhas editoriais. A busca e "Todos os cursos" incluem os dois. Fontes adulta e parental têm disponibilidade separada. Falha é explícita com repetição;
+  a fonte disponível continua visível. Vazio só quando ambas foram conferidas. Progresso e
+  retomada usam o ID imutável, não o slug.
 - **Curso e aula:** `courseReads` (`server/course-reads.ts`, sobre `createCourseReads` de
   `course-reads-factory.ts`) lê a vitrine adulta primeiro. Só no 404, e só se o slug estiver no
   catálogo dos pais (200), relê com `{parents: true}` (sem `?audience=adult`). Catálogo fora =
-  fica o 404. A checagem pelo catálogo impede a prévia da equipe de abrir pelo Família um curso
+  indisponibilidade; nunca transformar desconhecimento em 404 ou oferta de compra. A checagem pelo catálogo impede a prévia da equipe de abrir pelo Família um curso
   Kids das crianças. Quem decide acesso continua sendo o Members. Com `parents`, a volta é
   "Aprender" e o rótulo é `PARENTS_COURSE_KICKER` ("Curso para pais", em `courseKicker`).
 - **Cadeado:** `/pacote?curso=` acha o curso também no catálogo dos pais.

@@ -506,6 +506,7 @@ export class DrizzleCourseRepository implements CourseRepository {
 
   async countPublishedLessonsByCourseIds(courseIds: string[]): Promise<Map<string, number>> {
     if (courseIds.length === 0) return new Map()
+    await this.beforeSql()
     const rows = await this.db
       .select({ courseId: lessons.courseId, c: count() })
       .from(lessons)

@@ -27,19 +27,18 @@ export interface LearnCourseStudy {
 }
 
 /**
- * Junta o catálogo com Meus cursos (por `courseId`; o progresso também pelo slug, como sempre
- * foi). `forParents` marca os cursos para pais do catálogo Kids.
+ * Junta o catálogo com Meus cursos pelo ID imutável. Slugs podem mudar ou ser reutilizados.
+ * `forParents` marca os cursos para pais do catálogo Kids.
  */
 export function learnCoursesOf(
   catalog: readonly CatalogCourseView[],
   mine: readonly LearnCourseStudy[],
   options: { forParents?: boolean } = {},
 ): LearnCourse[] {
-  const bySlug = new Map(mine.map((course) => [course.courseSlug, course]))
   const byId = new Map(mine.map((course) => [course.courseId, course]))
   return catalog.map((course) => ({
     ...course,
-    progress: bySlug.get(course.courseSlug)?.progress ?? null,
+    progress: byId.get(course.courseId)?.progress ?? null,
     continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
     ...(options.forParents ? { forParents: true } : {}),
   }))

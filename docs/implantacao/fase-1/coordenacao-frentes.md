@@ -3175,3 +3175,40 @@ comparado em memória ao Members staging. A coordenação não o iniciou nem dá
 antes do CI; etapa2 dos consumidores continua ausente. Não repetir bootstrap de AI
 nem o corte privado de demos por inferência. Próxima publicação reúne111–112 e deve
 passar seus próprios gates. Produção e cobrança real continuam fora do escopo.
+
+
+### Coordenação — lote parental aa31 e composição d308
+
+0ba7c1a2d2 reuniu111/112; aa31bd1f6d chegou no instante do push, foi incorporado
+por merge d3084ab963 e publicado atomicamente em staging/review. A execução global
+e01/47531884326 foi cancelada e depois force-cancelada (job always continuava),
+pois continha a falha nominal de medição reproduzida em PG. Libera d308 sem pular
+seus gates. d308 passou47534690718(5 tipos),47534690646(12SQL) e47534690786(2UI);
+global47534690921 ainda em curso na última conferência.
+
+Frente Aprendizagem corrigiu backendParentCatalog usando OwnIdentity existente;
+front foi entregue à coordenação, que concluiu estados/ID/guard de contrato do pacote.
+Auth+PG10/58 e frontend25/69 repetidos pela Root; GUIDs encerrados. Nova prova de
+headersGateway declarados não é prova JWT/Gateway completa. Comércio assumiu o
+achado independente de namespace dos rascunhos/entregas parentais e seus consumidores,
+sem editar Membersroute ou course-executioncomposição reservadas à primeira frente.
+No controle antigo não se marcou fase ou lote concluído por inferência. O bootstrap
+AI externo e01 foi observado SUCCESS; ainda não é aceite da composição final.
+
+
+### Coordenação — incorporações contínuas e fonte atual dos rascunhos adultos
+
+Orientação da direção: a outra frente continua publicando; incorporar os próximos
+lotes. Root incorporou c44dbec42c e4a2167d920 (oficina online/presencial e salas).
+Não pedir pausa nem declarar aceite por push. d308/global47534690921 terminou com
+falha: ponte Faísca1/299 e duas fixtures Family sem listParentCourses. Correções
+conferidas, sem alterar políticas, prazos ou gates. FAM113/114 congelados separados
+do trabalho ativo115; Auth/PG10/58, frontend25/69 e Members64/429 repetidos pela Root.
+
+FAM115 aprovado pela coordenação: Comércio Core/Members e fechamento legado adulto;
+Aprendizagem BFF privado/3codecs; Root Gateway e UI SID/epoch+inventário real. Plano
+em docs/superpowers/plans/2026-12-05-parent-lesson-current-owned.md. Não criar Auth
+purpose ou ativar canonical. Inventário real readonly confirmou47itens adultos sem
+bindings, incluindo2rascunhos de aula; classificação operacional explícita é gate.
+Nada apagado, enviado, cobrado ou classificado por suposição. Staging executa61,
+AI bootstrap externo executa e01; nenhuma dessas observações aprova o código novo.

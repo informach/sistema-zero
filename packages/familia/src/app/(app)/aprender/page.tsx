@@ -46,20 +46,24 @@ export default async function CatalogPage() {
     listParentCatalog().catch(() => null),
     listParentCourses().catch(() => null),
   ])
-  const catalogAvailable = catalog?.status === 200 && catalog.body !== null
+  const catalogAvailable = catalog?.status === 200 && Array.isArray(catalog.body?.courses)
   const adultCourses = learnCoursesOf(
     catalogAvailable ? (catalog.body?.courses ?? []) : [],
     myCourses,
   )
-  // Cursos para pais (catálogo Kids, `learner: parents`): só com o catálogo adulto e as duas
-  // leituras de pais em ordem. Sem elas, a prateleira "Para pais" some e o resto segue.
+  // As duas vitrines têm disponibilidade independente. Falha parental não comprova catálogo vazio.
   const parentStudy =
     parentCollection?.status === 200 ? studyCoursesOf(parentCollection.body) : null
+  const parentAvailable =
+    parentCatalog?.status === 200 &&
+    Array.isArray(parentCatalog.body?.courses) &&
+    parentStudy !== null
   const parentCourses =
-    catalogAvailable && parentCatalog?.status === 200 && parentCatalog.body && parentStudy
+    parentAvailable && parentCatalog?.body && parentStudy
       ? learnCoursesOf(parentCatalog.body.courses, parentStudy, { forParents: true })
       : []
   const courses = withParentCourses(adultCourses, parentCourses)
+  const empty = catalogAvailable && parentAvailable && courses.length === 0
   const saved: SavedCourseRef[] | null =
     savedRead?.status === 200 && savedRead.body ? [...savedRead.body.courses] : null
 
@@ -87,18 +91,31 @@ export default async function CatalogPage() {
               Tentar novamente
             </a>
           </section>
-        ) : courses.length === 0 ? (
+        ) : null}
+        {!parentAvailable ? (
+          <section
+            role="status"
+            className="sz-card flex flex-col items-center gap-3 px-6 py-8 text-center"
+          >
+            <p className="text-muted-foreground">Cursos para pais indisponíveis agora.</p>
+            <a href="/aprender" className="sz-btn-outline">
+              Tentar novamente
+            </a>
+          </section>
+        ) : null}
+        {empty ? (
           <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
             <BookOpen className="size-9 text-muted-foreground" aria-hidden />
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
           </section>
-        ) : (
+        ) : null}
+        {courses.length > 0 ? (
           <LearnCatalog
             courses={courses}
             saved={saved}
             editorial={editorialShelves(tracks ?? [], courses)}
           />
-        )}
+        ) : null}
       </PageBody>
     </>
   )

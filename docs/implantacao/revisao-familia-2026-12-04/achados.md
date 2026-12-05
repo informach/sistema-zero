@@ -1692,3 +1692,74 @@ fetch simulado no SDK instalado. Motor/review36/190GREEN em portas declaradas.
 A composição final e os gates remotos continuam separados dessas provas locais.
 O painel também distingue fila salva de disponibilidade no instante do pedido:
 pausas, preço e teto são decisões do despacho, sem falsa promessa de fila atual.
+
+
+## FAM-113 — catálogo parental, disponibilidade e progresso
+
+O loteaa31bd1f6d acrescentou cursos para pais ao Família. O ramo do catálogo
+parental ainda calculava hasAccess pelo papel do JWT e não conferia SID atual.
+Auth+Members/Hub e PostgreSQL reais reproduziram papel antigo admin com acesso
+virtual e sessão revogada retornando200. O ramo agora usa LearningOwnIdentityService
+existente e papel factual, com a projeção ListCatalogService já existente numa TX
+RR readonly, orçamento original antes das consultas, clock DB final e guarda após
+retorno. Não há endpoint, política comercial ou propósito Auth novo. hasAccess é
+metadado do catálogo; não substitui a autorização nativa de entrega.
+
+No Família, falha do catálogo parental não comprova ausência nem bloqueio para
+vender o pacote. Curso/aula propagam indisponibilidade; Aprender distingue as duas
+fontes e continua mostrando a disponível; vazio só com ambas disponíveis. Pacote
+recusa leitura desconhecida/incompleta antes de anunciar bloqueio. Progresso e
+retomada são casados pelo ID imutável, conservando troca de slug e impedindo atribuir
+progresso a outro curso que recebeu o endereço anterior.
+
+Root repetiu a composição Auth/SQL10/58 em GUIDs removidos. Os headers de Gateway
+são declarados no harness; não é uma nova prova JWT/Gateway. Os6novos cenários e
+4regressões incluem papel atual reduzido/elevado, SID revogado, perda da fonte,
+JWT curto atravessando a última query e compra parental sem família/criança.
+Frontend25/69 em3arquivos, mais wrapper de prévia nativa1/1 concluído em10,17s,
+sem ampliar prazo. SSR tem5casos declarados num subprocesso; renderer controlado,
+sem alegar navegador/login real. Nova composição remota ainda precisa de gates.
+
+## FAM-114 — rascunhos parentais confundem curso e dono
+
+A aula parental abre pela autorização nativa, mas o curso físico continua classificado
+Kids/parents. Upload, retomada e consumidores da criação comparavam essa classificação
+com o namespace adulto do dono e recusavam a obra legítima. O encadeamento alcança
+Studio/Pinta/Molda, envio em dia, entrega da galeria e contexto/runtime do Estúdio.
+A correção separa o dono nominal do curso: o adulto mantém seus arquivos no espaço
+adulto; a identidade infantil continua separada mesmo com UUID igual. Mudar a cloud
+para Kids ou inferir autoridade de um parâmetro não resolve a causa. Root repetiu64/429 em sete arquivos Members, com portas de identidade declaradas.
+BFF5/24 e regressão Pro1/10 verdes na frente. Essas provas qualificam a separação de
+namespace, não o transporte nativo de gravação: o achado115 é independente e segue aberto.
+Galeria/Pinta usam harness legado que não transporta request.storage; não alegar que
+esse harness prova a recusa Study com UUID igual. Upload/runtime cobrem a recusa.
+Sem alteração de preço, currículo ou liberação de ferramenta livre.
+
+
+## FAM-115 — sessão revogada ainda alcança gravação legada de aula adulta
+
+O caminho real do Família para os rascunhos ainda usa os endpoints JWT legados.
+Eles recebem a identidade adulta do JWT sem conferir o SID atual; não passam pelo
+NativeLessonCreationsService preparado. Corrigir apenas o namespace114 não fecha
+esse desvio. Fachada adulta com autoridade atual, sobre as mesmas tabelas/keys/CAS,
+em implementação conforme plano2026-12-05-parent-lesson-current-owned. Não ativar
+canonical global, importar histórico por inferência ou criar propósito Auth novo.
+
+Inventário readonly do runtime Members61 às16:23:31UTC:47 itens adultos (27Studio,
+18Pinta,2lesson-studio),45livres+2de aula;23+10+2vivos e4+8apagados,0pending e
+0account divergente. Piso Pinta1. Bindings0; todos47sem classificação persistida.
+Nenhum projeto, nome, conta ou conteúdo foi extraído. Essa coorte exige revisão
+explícita de proveniência antes da liberação no novo caminho, inclusive ferramentas
+livres do mesmo dono; GET/login não classifica nem adota o passado. A implementação,
+provas Auth/SQL/transportes e corte operacional ainda não receberam aceite.
+
+## CI47534690921 — duas falhas de composição confirmadas
+
+298/299 testes Kids passaram. A travessia de volta da ponte Faísca ficou mirando
+água e atingiu90s. O teste agora usa seis pontos pelo corredor real com as setas;
+sem teleport, prazo ampliado, skip ou enfraquecer assert. Prova focal2/2 com cena
+atual e CSS compilado do trace CI; o fixture Windows oficial travou em PostCSS antes
+de executar. O RED é o trace remoto; o percurso antigo também passou localmente.
+Duas fixtures Family também omitiam os novos exports de catálogo parental: corrigidas
+com a fonte parental vazia disponível, preservando os cenários adultos originais.
+Root2/2wrappers verdes. O CI geral precisa ser repetido na composição publicada.

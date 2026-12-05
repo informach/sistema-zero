@@ -154,6 +154,24 @@ describe('as prateleiras', () => {
 })
 
 describe('os cursos para pais no Aprender (#32)', () => {
+  test('progresso pertence ao ID do curso, mesmo que o slug seja reutilizado ou renomeado', () => {
+    const original = course({ courseSlug: 'mesmo-slug' })
+    const replacement = course({ courseSlug: original.courseSlug })
+    const mine = [
+      {
+        courseId: original.courseId,
+        courseSlug: original.courseSlug,
+        progress: progress(2),
+        continueLessonId: 'aula-original',
+      },
+    ]
+    expect(learnCoursesOf([replacement], mine)[0]?.progress).toBeNull()
+    expect(learnCoursesOf([{ ...original, courseSlug: 'renomeado' }], mine)[0]?.progress).toEqual(
+      progress(2),
+    )
+    expect(learnCoursesOf([replacement], mine)[0]?.continueLessonId).toBeNull()
+  })
+
   test('o progresso e a aula de continuar vêm de Meus cursos dos pais; a marca é forParents', () => {
     const guia = course({ courseSlug: 'vilao-em-aliado' })
     const [parent] = learnCoursesOf(

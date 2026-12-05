@@ -54,10 +54,19 @@ export default async function PackageLockPage({
   ])
 
   const findIn = (read: typeof catalog) =>
-    origin.kind === 'course' && read?.status === 200
+    origin.kind === 'course' && read?.status === 200 && Array.isArray(read.body?.courses)
       ? (read.body?.courses.find((entry) => entry.courseSlug === origin.slug) ?? null)
       : null
-  const course = findIn(catalog) ?? findIn(parentCatalog)
+  const adultCourse = findIn(catalog)
+  if (
+    origin.kind === 'course' &&
+    (catalog?.status !== 200 ||
+      !Array.isArray(catalog.body?.courses) ||
+      (!adultCourse &&
+        (parentCatalog?.status !== 200 || !Array.isArray(parentCatalog.body?.courses))))
+  )
+    throw new Error('Não foi possível consultar o acesso deste curso. Tente novamente.')
+  const course = adultCourse ?? findIn(parentCatalog)
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
   if (
     origin.kind === 'tool' &&

@@ -41,6 +41,7 @@ const MODELO = sceneToJson(
 function setup(
   opts: {
     audience?: 'adult' | 'kids'
+    parents?: boolean
     personalizar?: LessonSection['completion']
     matricula?: { subscriptionId?: string; expiresAt?: Date }
     /** O espaço de trabalho da fase: o Estúdio (padrão) ou um bloco de Molda (29/11/2026). */
@@ -52,6 +53,12 @@ function setup(
   const env = buildApp({ now: agora })
   const audience = opts.audience ?? 'adult'
   const course = seedSampleCourse(env.courses, 'curso-demo', 'published', audience)
+  if (opts.parents) {
+    const parentCourse = env.courses.courses.find((item) => item.id === course.courseId)
+    if (!parentCourse) throw new Error('Curso parental da fixture ausente.')
+    parentCourse.learner = 'parents'
+  }
+  const draftAudience = opts.parents ? 'adult' : audience
   const lessonId = course.lessonIds[0] as string
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug, ...opts.matricula })
   env.courses.blocks = env.courses.blocks.filter((b) => b.lessonId !== lessonId)
@@ -131,13 +138,19 @@ function setup(
     },
   ]
   env.learningRepository.structures.set(lessonId, { revision: randomUUID(), sections })
-  const request = (path: string, method = 'GET', body?: unknown, user = USER) =>
+  const request = (
+    path: string,
+    method = 'GET',
+    body?: unknown,
+    user = USER,
+    headers: Record<string, string> = {},
+  ) =>
     env.app.handle(
       new Request(
-        `http://localhost/members${path}${path.startsWith('/creations/') && audience === 'adult' && !path.includes('audience=') ? `${path.includes('?') ? '&' : '?'}audience=adult` : ''}`,
+        `http://localhost/members${path}${path.startsWith('/creations/') && draftAudience === 'adult' && !path.includes('audience=') ? `${path.includes('?') ? '&' : '?'}audience=adult` : ''}`,
         {
           method,
-          headers: { 'content-type': 'application/json', 'x-auth-user-id': user },
+          headers: { 'content-type': 'application/json', 'x-auth-user-id': user, ...headers },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         },
       ),
@@ -215,6 +228,88 @@ function setup(
 }
 
 describe('o rascunho da fase guardado na conta', () => {
+  test.each([
+    'studio',
+    'molda',
+  ] as const)('curso parental Kids guarda e retoma %s no namespace adulto', async (ferramenta) => {
+    const ctx = setup({ audience: 'kids', parents: true, ferramenta })
+    const fingerprint = impressao('a')
+    expect((await ctx.guardarRascunho(fingerprint)).status).toBe(200)
+    const tool = ferramenta === 'molda' ? 'lesson-molda' : 'lesson-studio'
+    const read = await ctx.request(`/creations/${tool}/${ctx.projeto}/download`)
+    expect(read.status).toBe(200)
+    expect(await read.json()).toMatchObject({ summary: { contentFingerprint: fingerprint } })
+    expect(await ctx.creations.get(USER, tool, ctx.projeto)).toBeNull()
+    expect(
+      [...ctx.creations.rows.values()].find(
+        (row) => row.audience === 'adult' && row.itemId === ctx.projeto,
+      )?.accountId,
+    ).toBe(USER)
+    expect((await ctx.guardarRascunho(impressao('b'), OUTRO)).status).toBe(403)
+  })
+
+  test('curso parental recusa gravador Kids e perfil infantil inclusive com UUID igual ao adulto', async () => {
+    const ctx = setup({ audience: 'kids', parents: true })
+    const body = {
+      name: 'QA',
+      kind: 'classic',
+      bytes: 100,
+      formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+      itemUpdatedAt: '2026-10-10T12:00:00Z',
+    }
+    expect(
+      (
+        await ctx.request(
+          `/creations/lesson-studio/${ctx.projeto}/upload?audience=kids`,
+          'POST',
+          body,
+        )
+      ).status,
+    ).toBe(404)
+    for (const childId of [USER, OUTRO]) {
+      const result = await ctx.request(
+        `/creations/lesson-studio/${ctx.projeto}/upload`,
+        'POST',
+        body,
+        childId,
+        {
+          'x-auth-account-id': USER,
+          'x-auth-kids-context': 'student',
+        },
+      )
+      expect(result.status).toBe(403)
+    }
+    expect(ctx.creations.rows.size).toBe(0)
+    const other = seedSampleCourse(ctx.courses, 'outro-curso-sem-matricula', 'published', 'adult')
+    const blockId = randomUUID()
+    ctx.courses.blocks.push({
+      id: blockId,
+      lessonId: other.lessonIds[0],
+      kind: 'studio',
+      sortOrder: 0,
+      content: { kind: 'studio', initialProject: projetoDoEstudio('Outro curso') },
+    })
+    expect(
+      (await ctx.request(`/creations/lesson-studio/${blockId}/upload`, 'POST', body)).status,
+    ).toBe(403)
+    expect(ctx.creations.rows.size).toBe(0)
+  })
+
+  test.each([
+    'studio',
+    'molda',
+  ] as const)('curso parental confere envio em dia de %s pelo dono adulto', async (ferramenta) => {
+    const ctx = setup({ audience: 'kids', parents: true, ferramenta })
+    expect((await ctx.enviar(impressao('a'))).status).toBe(200)
+    ctx.avancar(1)
+    expect((await ctx.guardarRascunho(impressao('b'))).status).toBe(200)
+    expect((await ctx.parte('personalizar'))?.pendingItems[0]?.kind).toBe('submission-outdated')
+    expect((await ctx.navegar('conclusao')).status).toBe(423)
+    ctx.avancar(1)
+    expect((await ctx.enviar(impressao('b'))).status).toBe(200)
+    expect((await ctx.navegar('conclusao')).status).toBe(200)
+  })
+
   test('rascunho Pinta capacidade 4 recusa gravador 3 antes e depois do commit', async () => {
     const ctx = setup()
     ctx.courses.blocks = ctx.courses.blocks.map((block) =>

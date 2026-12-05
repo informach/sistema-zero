@@ -25,6 +25,9 @@ const course = {
   salesPageUrl: null,
 }
 mock.module('@/server/members', () => ({
+  // This fixture exercises adult courses; the independent parental sources are available and empty.
+  listParentCatalog: async () => ({ status: 200, body: { courses: [] } }),
+  listParentCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   listMyCourses: async () => ({
     status: 200,
     body: {

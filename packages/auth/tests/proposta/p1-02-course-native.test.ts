@@ -1,7 +1,11 @@
 /** Auth HTTP e Members/Hub compostos com bancos reais; só o transporte do Gateway é explícito no teste. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { KIDS_IDENTITY_HEADERS, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
@@ -25,6 +29,7 @@ import {
   familyAccounts,
   profiles,
   refreshTokenFamilies,
+  refreshTokens,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
@@ -42,6 +47,231 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
   afterAll(async () => {
     await stack?.stop()
   }, 60_000)
+  async function parentCatalogActor() {
+    if (!stack) throw new Error('Stack real ausente.')
+    const userId = await stack.user(),
+      sessionId = randomUUID(),
+      now = new Date(),
+      courseId = randomUUID()
+    await stack.db.insert(refreshTokenFamilies).values({
+      id: sessionId,
+      userId,
+      expiresAt: new Date(now.getTime() + 60000),
+      createdAt: now,
+      updatedAt: now,
+    })
+    await stack.db.insert(refreshTokens).values({
+      id: randomUUID(),
+      familyId: sessionId,
+      userId,
+      tokenHash: randomUUID(),
+      expiresAt: new Date(now.getTime() + 60000),
+      createdAt: now,
+    })
+    await drizzle(stack.membersSql, { schema: membersSchema })
+      .insert(courses)
+      .values({
+        id: courseId,
+        slug: `pais-${courseId}`,
+        title: 'Curso parental sintético',
+        audience: 'kids',
+        learner: 'parents',
+        status: 'published',
+        createdAt: now,
+        updatedAt: now,
+      })
+    return {
+      userId,
+      sessionId,
+      courseId,
+      headers: {
+        'x-auth-user-id': userId,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        [REGULAR_SESSION_HEADER]: sessionId,
+        [SESSION_EXPIRATION_HEADER]: new Date(now.getTime() + 60000).toISOString(),
+      },
+    }
+  }
+  const Catalog = z.object({
+    courses: z.array(z.object({ courseId: z.uuid(), hasAccess: z.boolean() })),
+  })
+  test('catálogo parental usa papel atual do Auth, não privilégio antigo do JWT', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor()
+    const response = await stack.membersRequest('/members/catalog?audience=kids&learner=parents', {
+      headers: actor.headers,
+    })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(
+      Catalog.parse(await response.json()).courses.find(
+        (course) => course.courseId === actor.courseId,
+      )?.hasAccess,
+    ).toBe(false)
+  })
+  test('catálogo parental recusa SID revogado mesmo com JWT antigo ainda válido', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor()
+    await stack.db
+      .update(refreshTokenFamilies)
+      .set({ revokedAt: new Date() })
+      .where(eq(refreshTokenFamilies.id, actor.sessionId))
+    const response = await stack.membersRequest('/members/catalog?audience=kids&learner=parents', {
+      headers: actor.headers,
+    })
+    expect(response.status).toBe(403)
+  })
+  test('catálogo parental relê matrícula V1 real e sua revogação, sem chave virtual de claim antigo', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor(),
+      at = new Date(),
+      slug = `pais-${actor.courseId}`
+    const snapshot: EntitlementSnapshot = {
+      offerId: randomUUID(),
+      offerSlug: slug,
+      productId: randomUUID(),
+      sku: slug,
+      name: 'Curso parental sintético V1',
+      kind: 'course',
+      accessType: 'course',
+      courseRef: slug,
+      fulfillment: null,
+      resolvedAt: at.toISOString(),
+      accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
+    }
+    const entitlement = EntitlementAggregate.grant({
+      id: randomUUID(),
+      userId: actor.userId,
+      productId: snapshot.productId,
+      productKind: 'course',
+      accessType: 'course',
+      courseRef: slug,
+      snapshot,
+      offerId: snapshot.offerId,
+      sourceKind: 'manual',
+      sourceId: randomUUID(),
+      grantedAt: at,
+      expiresAt: null,
+      idempotencyKey: randomUUID(),
+    })
+    const repo = new DrizzleEntitlementRepository(
+      drizzle(stack.membersSql, { schema: membersSchema }),
+    )
+    expect(await repo.save(entitlement)).toBe(true)
+    const before = await stack.membersRequest('/members/catalog?audience=kids&learner=parents', {
+      headers: actor.headers,
+    })
+    expect(before.status).toBe(200)
+    expect(
+      Catalog.parse(await before.json()).courses.find(
+        (course) => course.courseId === actor.courseId,
+      )?.hasAccess,
+    ).toBe(true)
+    entitlement.revoke(new Date())
+    expect(await repo.update(entitlement)).toBe(true)
+    const after = await stack.membersRequest('/members/catalog?audience=kids&learner=parents', {
+      headers: actor.headers,
+    })
+    expect(after.status).toBe(200)
+    expect(
+      Catalog.parse(await after.json()).courses.find((course) => course.courseId === actor.courseId)
+        ?.hasAccess,
+    ).toBe(false)
+  })
+  test('catálogo parental usa papel atual permitido mesmo com claim customer antigo', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor()
+    await stack.db.update(users).set({ role: 'staff' }).where(eq(users.id, actor.userId))
+    const response = await stack.membersRequest('/members/catalog?audience=kids&learner=parents', {
+      headers: { ...actor.headers, 'x-auth-user-role': 'customer' },
+    })
+    expect(response.status).toBe(200)
+    expect(
+      Catalog.parse(await response.json()).courses.find(
+        (course) => course.courseId === actor.courseId,
+      )?.hasAccess,
+    ).toBe(true)
+  })
+  test('catálogo parental mantém expiry original até a última consulta SQL, sem devolver DTO vencido', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor(),
+      s = stack
+    let unlock = () => {},
+      locked = () => {}
+    const released = new Promise<void>((resolve) => {
+        unlock = resolve
+      }),
+      ready = new Promise<void>((resolve) => {
+        locked = resolve
+      })
+    const lock = s.membersSql.begin(async (tx) => {
+      await tx`lock table members.modules in access exclusive mode`
+      locked()
+      await released
+    })
+    const settled = lock.then(
+      () => null,
+      (cause: unknown) => cause,
+    )
+    await ready
+    const timer = setTimeout(unlock, 900)
+    try {
+      const response = await s.membersRequest('/members/catalog?audience=kids&learner=parents', {
+        headers: {
+          ...actor.headers,
+          [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 500).toISOString(),
+        },
+      })
+      expect(response.status).toBe(503)
+      expect(await response.json()).toMatchObject({
+        error: { code: 'LEARNING_IDENTITY_UNAVAILABLE' },
+      })
+    } finally {
+      clearTimeout(timer)
+      unlock()
+      await settled
+    }
+    expect(await settled).toBeNull()
+  }, 10000)
+  test('catálogo parental indisponível no Auth falha fechado, sem lista vazia ou dados privados', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const actor = await parentCatalogActor(),
+      s = stack
+    let unlock = () => {},
+      locked = () => {}
+    const released = new Promise<void>((resolve) => {
+        unlock = resolve
+      }),
+      ready = new Promise<void>((resolve) => {
+        locked = resolve
+      })
+    const lock = s.sql.begin(async (tx) => {
+      await tx`lock table auth.refresh_tokens in access exclusive mode`
+      locked()
+      await released
+    })
+    const settled = lock.then(
+      () => null,
+      (cause: unknown) => cause,
+    )
+    await ready
+    const timer = setTimeout(unlock, 2600)
+    try {
+      const response = await s.membersRequest('/members/catalog?audience=kids&learner=parents', {
+        headers: actor.headers,
+      })
+      expect(response.status).toBe(503)
+      expect(await response.json()).toMatchObject({
+        error: { code: 'LEARNING_IDENTITY_UNAVAILABLE' },
+      })
+    } finally {
+      clearTimeout(timer)
+      unlock()
+      await settled
+    }
+    expect(await settled).toBeNull()
+  }, 10000)
   test('Study B mantém curso V1 de C, fatos de A e certificado permanente; positivo em sombra não fabrica matrícula', async () => {
     if (!stack) throw new Error('Stack real ausente.')
     const s = stack,
