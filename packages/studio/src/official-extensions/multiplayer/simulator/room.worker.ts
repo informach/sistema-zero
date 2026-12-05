@@ -28,6 +28,7 @@ import {
  * Não há stream paralelo: confirmações completas só saem na resposta do RPC supervisionado.
  */
 
+const elapsedHistory: {id:number;queued:number;worked:number;receivedWall:number;finishedWall:number}[]=[]
 let room: LocalRoomController | null = null
 let queue: Promise<unknown> = Promise.resolve()
 let rules: RulesArtifact | null = null
@@ -203,7 +204,10 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
 
 self.onmessage = (event: MessageEvent<RoomRequest>) => {
   const request = event.data
+  if(request.method === 'diagnostic-elapsed'){void queue.then(()=>console.log('[room-compute-history]',JSON.stringify(elapsedHistory)));return}
+  const receivedAt = performance.now(), receivedWall=Date.now()
   queue = queue.then(async () => {
+    const processingAt = performance.now()
     let response: RoomResponse
     try {
       const value = await handle(request)
@@ -222,5 +226,6 @@ self.onmessage = (event: MessageEvent<RoomRequest>) => {
     const packets = drainConfirmations()
     if (packets.length) response.confirmations = packets
     self.postMessage(response)
+    if(request.method === 'step'){elapsedHistory.push({id:request.id,queued:processingAt-receivedAt,worked:performance.now()-processingAt,receivedWall,finishedWall:Date.now()});if(elapsedHistory.length>32)elapsedHistory.shift()}
   })
 }
