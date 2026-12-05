@@ -173,6 +173,27 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
     (rule.dimension === '2d'
       ? s.type === 'g2d:setImage' && s.spriteVar === rule.destination
       : s.type === 'g3d:modelAnimation' && s.objVar === rule.destination && s.op === 'tocar')
+  // A reação pode ter sua própria guarda, como "Se não terminou" depois de "Se pegou".
+  // Percorrer os dois caminhos evita aceitar uma reação também disponível sem o item.
+  const reacts = (body: unknown, depth = 0): boolean =>
+    Array.isArray(body) &&
+    depth <= 4 &&
+    body.filter(active).some((s) => {
+      if (reaction(s)) return true
+      if (s.type !== 'if') return false
+      // A guarda adicional deve ser independente da memória que está sendo comprovada.
+      if (
+        [...collected].some(
+          (name) =>
+            condition(s.cond, name, false, constants) !== condition(s.cond, name, true, constants),
+        )
+      )
+        return false
+      const fixed = condition(s.cond, '', false, constants)
+      if (fixed === true) return reacts(s.then, depth + 1)
+      if (fixed === false) return reacts(s.else, depth + 1)
+      return reacts(s.then, depth + 1) || reacts(s.else, depth + 1)
+    })
   const decides = (s: Record<string, unknown>) => {
     for (const name of collected) {
       const before = condition(s.cond, name, false, constants),
@@ -180,12 +201,7 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
       if (before === undefined || after === undefined || before === after) continue
       const success = after ? s.then : s.else,
         missing = before ? s.then : s.else
-      if (
-        Array.isArray(success) &&
-        success.some(reaction) &&
-        Array.isArray(missing) &&
-        !missing.some(reaction)
-      )
+      if (Array.isArray(success) && reacts(success) && Array.isArray(missing) && !reacts(missing))
         return true
     }
     return false
