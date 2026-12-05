@@ -1,17 +1,23 @@
+import type { PublishedTrack } from '@sistemazero/core/editorial'
 import { Route } from 'lucide-react'
 import Link from 'next/link'
 import { KidsBand } from '@/components/kids/kids-band'
 import { kidsTrackHref, kidsTrackShelves } from '@/lib/editorial-tracks'
 import type { CatalogCourseView } from '@/lib/types'
-import { listPublishedTracksReadonly } from '@/server/members'
 
 /**
  * A prateleira "Trilhas" em Cursos (proposta Família, Etapa 3): as trilhas editoriais publicadas
  * para o Kids, cada uma com o objetivo e quantas aventuras ela junta. Leitura que falha só esconde
  * a prateleira; trilha sem aventura que esta criança vê não aparece.
  */
-export async function KidsEditorialTracks({ courses }: { courses: readonly CatalogCourseView[] }) {
-  const tracks = await listPublishedTracksReadonly().catch(() => null)
+export function KidsEditorialTracks({
+  tracks,
+  courses,
+}: {
+  /** As trilhas lidas pela página (`null` = a leitura falhou: a prateleira some). */
+  tracks: readonly PublishedTrack[] | null
+  courses: readonly CatalogCourseView[]
+}) {
   const shelves = tracks ? kidsTrackShelves(tracks, courses) : []
   if (!shelves.length) return null
   return (

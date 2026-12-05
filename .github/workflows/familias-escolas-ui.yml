@@ -95,8 +95,6 @@ jobs:
         run: node packages/familia/tests/library-browser.mjs
       - name: Boas-vindas do adulto com apelido e "para quem é" (Família)
         run: node packages/familia/tests/welcome-browser.mjs
-      - name: Aceite do convite de responsável na identidade visual Kids
-        run: node packages/community-kids/tests/guardian-management-browser.mjs
       - name: Gestão, convites e encerramento de responsáveis na Minha família (Família)
         run: node packages/familia/tests/guardian-management-browser.mjs
       - name: Criação familiar, recuperação de pedidos e escolha da família administrável (Família)

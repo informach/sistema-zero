@@ -12,7 +12,7 @@ import { listarFontes, literaisVisiveis, naoETextoDeTela } from './helpers/copy-
  * "inteligência artificial". Sobram só os avisos de transparência, cada um com motivo escrito,
  * pelo trecho EXATO e uma vez por arquivo: um "IA" novo no mesmo arquivo reprova.
  *
- * Alcance: o `src/` do Kids (a área dos pais inclusive: o pedido vale para a família) e o
+ * Alcance: o `src/` do Kids (a área dos pais saiu para o Família, com o aviso aos pais) e o
  * member-shell que roda aqui. O Estúdio (`packages/studio`) e o core têm texto com "IA" que
  * também aparece no Kids (painel do Pro, resumo do Mural); ficam fora porque têm dono próprio.
  */
@@ -31,13 +31,6 @@ const TEM_IA = (texto: string) =>
   /\bIAs?\b/.test(texto) || /intelig[êe]ncia artificial/i.test(texto)
 
 const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[] = [
-  {
-    arquivo: 'community-kids/src/app/pais/_components/ai-credits-card.tsx',
-    trecho:
-      'A ajuda do Zappy no Estúdio e o Pensa são assistentes virtuais, feitos com inteligência artificial. As falas do Zappy nas aulas são escritas pela nossa equipe, e nos Recados quem responde é a equipe.',
-    motivo:
-      'transparência aos pais: o que é assistente virtual e o que é da equipe (falas das aulas, Recados)',
-  },
   {
     arquivo: 'member-shell/src/components/customer-helpdesk-content.tsx',
     trecho: 'Assistente de IA',

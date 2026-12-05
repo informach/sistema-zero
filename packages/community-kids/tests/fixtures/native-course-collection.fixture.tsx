@@ -46,14 +46,10 @@ const list = async () => {
   return { status: 200, body: collection }
 }
 const members = new Proxy(
-  { listMyCourses: list, listParentCourses: list },
+  { listMyCourses: list },
   {
     get(target, key) {
-      return key === 'listMyCourses'
-        ? target.listMyCourses
-        : key === 'listParentCourses'
-          ? target.listParentCourses
-          : noPrivate
+      return key === 'listMyCourses' ? target.listMyCourses : noPrivate
     },
   },
 )
@@ -82,7 +78,6 @@ mock.module('@/server/session', () => ({ getSession: async () => user }))
 mock.module('@/lib/env', () => ({
   getEnv: () => ({ FUNNEL_URL: null, LESSON_DRAFTS_ENABLED: true }),
 }))
-mock.module('@/server/parent-course-offers', () => ({ loadParentSaleOffers: noPrivate }))
 const pages = [
   { name: 'in\u00edcio', run: async () => (await import('../../src/app/(app)/page')).default() },
   {
@@ -102,10 +97,6 @@ const pages = [
       (await import('../../src/app/(app)/maestrias/[areaId]/page')).default({
         params: Promise.resolve({ areaId: 'area' }),
       }),
-  },
-  {
-    name: 'cursos dos pais',
-    run: async () => (await import('../../src/app/pais/cursos/page')).default(),
   },
 ]
 for (const page of pages)
@@ -130,16 +121,5 @@ test('coleção sem modo não é convertida em estudo vazio', async () => {
     (error: unknown) => error,
   )
   expect(error).toBeInstanceOf(Error)
-  expect(privateReads).toEqual([])
-})
-
-test('falha da lista parental mostra indisponibilidade sem inferir falta de curso', async () => {
-  collection = null
-  privateReads.length = 0
-  const page = pages.find((page) => page.name === 'cursos dos pais')
-  if (!page) throw new Error('A prova exige a página parental.')
-  const html = renderToStaticMarkup(await page.run())
-  expect(html).toContain('Não foi possível consultar seus cursos agora')
-  expect(html).not.toContain('Nenhum curso')
   expect(privateReads).toEqual([])
 })

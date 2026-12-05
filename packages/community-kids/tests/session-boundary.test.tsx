@@ -28,7 +28,7 @@ test('falha temporária da conferência não anuncia encerramento da sessão', a
     },
   )
   await act(async () => {
-    render(<SessionBoundary kind="parent" />)
+    render(<SessionBoundary kind="student" />)
     window.dispatchEvent(new Event('focus'))
   })
   expect(Boolean(screen.queryByRole('dialog'))).toBe(false)
@@ -48,24 +48,6 @@ test('a troca em outra aba diz o que aconteceu e o X também revalida', async ()
     expect(screen.getByRole('button', { name: 'Continuar com meu perfil' })).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Fechar e abrir de novo' }))
     expect(assign).toHaveBeenCalledWith('/perfis')
-  } finally {
-    assign.mockRestore()
-  }
-})
-
-test('na área dos pais o botão diz e faz o mesmo: abre a área dos pais de novo', async () => {
-  const assign = spyOn(window.location, 'assign').mockImplementation(() => {})
-  globalThis.fetch = Object.assign(
-    mock(async () => Response.json({ sessionId: 'outra-sessao' })),
-    { preconnect: originalFetch.preconnect },
-  )
-  try {
-    await act(async () => {
-      render(<SessionBoundary kind="parent" />)
-    })
-    fireEvent.click(await screen.findByRole('button', { name: 'Abrir a área dos pais' }))
-    expect(assign).toHaveBeenCalledWith('/pais')
-    expect(screen.queryByRole('button', { name: 'Continuar com meu perfil' })).toBeNull()
   } finally {
     assign.mockRestore()
   }

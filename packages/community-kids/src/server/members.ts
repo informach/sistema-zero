@@ -6,8 +6,6 @@ export const {
   listOwnCertificates,
   exportOwnCertificate,
   listCatalog,
-  listParentCourses,
-  listParentCatalog,
   listPublishedTracksReadonly,
   getSaleOfferReadonly,
   checkStudioAccessReadonly,

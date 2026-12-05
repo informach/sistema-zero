@@ -43,8 +43,8 @@ export const proxy = createMemberProxy({
     '/ranking',
     // "Como fazer" (biblioteca de ajuda): de todo perfil, mas só logado.
     '/como-fazer',
-    '/pais',
-    '/responsavel',
+    // `/pais` e `/responsavel` saíram (proposta Família #32, fase 1): são só redirecionamentos
+    // para o Sistema Zero Família e valem para qualquer pessoa, com ou sem sessão.
   ],
   isRootProtected: true,
   // Conta logada SEM perfil selecionado (token sem `pfl`) → escolher um perfil

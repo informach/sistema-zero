@@ -1,6 +1,14 @@
-import { describe, expect, test } from 'bun:test'
-import { render, screen } from '@testing-library/react'
-import EntryHelpPage from '../src/app/(auth)/ajuda/entrar/page'
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { cleanup, render, screen } from '@testing-library/react'
+
+mock.module('server-only', () => ({}))
+const { default: EntryHelpPage } = await import('../src/app/(auth)/ajuda/entrar/page')
+const originalEnv = process.env.COMMUNITY_URL
+afterEach(() => {
+  if (originalEnv === undefined) delete process.env.COMMUNITY_URL
+  else process.env.COMMUNITY_URL = originalEnv
+  cleanup()
+})
 
 describe('ajuda para entrar, antes do login', () => {
   test('cita só rótulos reais e o "Sair deste aparelho"', () => {
@@ -19,26 +27,35 @@ describe('ajuda para entrar, antes do login', () => {
     expect(text).not.toMatch(/\btoqu?e\b/i)
   })
 
-  test('o guia dos pais segue as ações da tela, na ordem', () => {
+  test('o responsável prepara o acesso no Sistema Zero Família', () => {
+    // A área dos pais saiu do Kids (proposta Família #32, fase 1): a ajuda aponta o Família.
+    process.env.COMMUNITY_URL = 'https://familia.example'
     const { container } = render(<EntryHelpPage />)
     const text = container.textContent ?? ''
-    const order = [
-      'Autorizar aparelho',
-      'Neste aparelho',
-      'Em outro aparelho',
-      'Por quanto tempo?',
-      'Autorizar este aparelho',
-      'Gerar código',
-      'Copiar',
-      'Conferir se a criança já entrou',
-    ].map((label) => text.indexOf(label))
+    expect(screen.getByRole('link', { name: 'Sistema Zero Família' }).getAttribute('href')).toBe(
+      'https://familia.example/login',
+    )
+    expect(screen.getByRole('link', { name: 'Esqueci minha senha' }).getAttribute('href')).toBe(
+      'https://familia.example/esqueci-senha',
+    )
+    const order = ['Minha família', 'Acesso nos aparelhos', 'Autorizar aparelho'].map((label) =>
+      text.indexOf(label),
+    )
     expect(order.every((index) => index >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
+    expect(text).not.toContain('Na Área dos pais')
     for (const label of ['Renovar prazo', 'Encerrar acesso', 'Trocar de perfil'])
       expect(text).toContain(label)
     // Dois irmãos no mesmo computador, e o acesso encerrado que só volta autorizando de novo.
     expect(text).toContain('André e Débora usam o computador de casa')
     expect(text).toContain('Um acesso encerrado não volta.')
+  })
+
+  test('sem o endereço do Família, o nome fica sem link e nada quebra', () => {
+    delete process.env.COMMUNITY_URL
+    const { container } = render(<EntryHelpPage />)
+    expect(container.textContent).toContain('A área do responsável fica no Sistema Zero Família.')
+    expect(screen.queryByRole('link', { name: 'Sistema Zero Família' }) === null).toBe(true)
   })
 
   test('cada pergunta e o link do pé têm alvo de toque de 44px', () => {

@@ -10,15 +10,13 @@ import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
 // dos outros mocks de `next/navigation` do pacote (o módulo real espalhado, só a rota trocada).
 const nav = await import('next/navigation')
 mock.module('next/navigation', () => ({ ...nav, usePathname: () => '/cursos/x/aulas/y' }))
-const { ParentShell } = await import('../src/app/pais/_components/parent-shell')
 const { MobileTabbar } = await import('../src/components/kids/mobile-nav')
 
 /**
  * O rodapé fixo da aula (`.sz-lesson-nav-immersive`) fica com o `bottom` na altura da barra de abas
- * do celular (`--sz-lesson-tabs-height`). Relato de 25/11/2026: no celular ele FLUTUAVA. A aula dos
- * cursos para pais não tem barra de abas e não dizia isso, então o tema usava a reserva de 3.5rem e
- * o rodapé ficava 56px acima do pé da tela, com a aula passando por baixo; e a barra do Kids mede
- * ~65px, não 56, então lá o rodapé entrava 9px por baixo dela.
+ * do celular (`--sz-lesson-tabs-height`). Relato de 25/11/2026: no celular ele FLUTUAVA. A barra
+ * do Kids mede ~65px, não 56, então o rodapé entrava 9px por baixo dela. (A aula dos cursos para
+ * pais, sem barra de abas, saiu com a área dos pais para o Família.)
  */
 
 const PROP = '--sz-lesson-tabs-height'
@@ -119,41 +117,6 @@ describe('a barra de abas do Kids', () => {
     } finally {
       HTMLElement.prototype.getBoundingClientRect = original
     }
-  })
-})
-
-describe('a aula dos cursos para pais', () => {
-  test('sem barra de abas, declara 0px e o rodapé vai ao pé da tela', () => {
-    globalThis.fetch = Object.assign(
-      mock(async () => Response.json({}, { status: 503 })),
-      { preconnect: () => {} },
-    ) as typeof fetch
-    const { container } = render(
-      <ParentShell active="cursos" variant="lesson">
-        <p>aula</p>
-      </ParentShell>,
-    )
-    const main = container.querySelector('main.kids-aula') as HTMLElement | null
-    expect(main === null).toBe(false)
-    expect(main?.style.getPropertyValue(PROP)).toBe('0px')
-    expect(container.querySelector('nav[aria-label="Seções da área dos pais"]') === null).toBe(true)
-  })
-
-  test('nas outras páginas dos pais a barra de baixo continua e nada é declarado', () => {
-    globalThis.fetch = Object.assign(
-      mock(async () => Response.json({}, { status: 503 })),
-      { preconnect: () => {} },
-    ) as typeof fetch
-    const { container } = render(
-      <ParentShell active="cursos">
-        <p>cursos para pais</p>
-      </ParentShell>,
-    )
-    const main = container.querySelector('main') as HTMLElement | null
-    expect(main?.style.getPropertyValue(PROP)).toBe('')
-    expect(container.querySelector('nav[aria-label="Seções da área dos pais"]') === null).toBe(
-      false,
-    )
   })
 })
 

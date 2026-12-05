@@ -1,18 +1,14 @@
 import 'server-only'
-import {
-  createActivityPlayerRoutes,
-  createGuardianPairRoutes,
-} from '@sistemazero/member-shell/routes/activity-player'
+import { createActivityPlayerRoutes } from '@sistemazero/member-shell/routes/activity-player'
 import { privateActivityStorage } from '@sistemazero/member-shell/server/activity-storage'
 import { shell } from './shell'
 
-/** P1-11: player de atividades da criança e dupla na área dos pais (rotas finas em app/api). */
+/**
+ * P1-11: player de atividades da criança (rotas finas em app/api). A dupla montada pelo
+ * responsável mora no Sistema Zero Família.
+ */
 export const activityPlayer = createActivityPlayerRoutes({
   session: shell.session,
   gateway: shell.gateway.gatewayFetch,
   storage: privateActivityStorage,
-})
-export const guardianPairs = createGuardianPairRoutes({
-  session: shell.session,
-  gateway: shell.gateway.gatewayFetch,
 })

@@ -24,6 +24,7 @@ import { actorLabel } from '@/lib/act'
 import { getEnv } from '@/lib/env'
 import { getMeReadonly } from '@/server/auth'
 import { getCreativeTools } from '@/server/creator-journey'
+import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
   checkMoldaAccessReadonly,
@@ -109,8 +110,14 @@ async function SidebarChrome({ session }: { session: Session }) {
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
       walls={navWallsOf(walls)}
+      parentAreaHref={parentAreaHref()}
     />
   )
+}
+
+/** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família (proposta #32, fase 1). */
+function parentAreaHref(): string {
+  return familiaHref('/login') ?? '/login/responsavel'
 }
 
 async function TabbarChrome() {
@@ -130,7 +137,14 @@ async function TabbarChrome() {
 
 async function TopbarChrome({ session }: { session: Session }) {
   const { user, gamification, avatarPhotoUrl } = await loadChrome(session)
-  return <MobileTopbar user={user} gamification={gamification} avatarPhotoUrl={avatarPhotoUrl} />
+  return (
+    <MobileTopbar
+      user={user}
+      gamification={gamification}
+      avatarPhotoUrl={avatarPhotoUrl}
+      parentAreaHref={parentAreaHref()}
+    />
+  )
 }
 
 /**
@@ -193,7 +207,8 @@ async function CelebrationChrome({ session }: { session: Session }) {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession()
   if (!session) redirect('/login/aluno')
-  if (session.kids?.kind === 'parent') redirect('/pais')
+  // Sessão parental antiga (o tipo sai na fase 2): a área do responsável é o Família.
+  if (session.kids?.kind === 'parent') redirect(familiaHref('/minha-familia') ?? '/pais')
   if (session.act && !session.activeProfile) redirect('/perfis')
 
   return (

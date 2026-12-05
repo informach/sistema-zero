@@ -6,7 +6,9 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 /**
  * P1-11 no Kids: o player (etapas, jogar, fechar e concluir), os BFFs da criança (projeto e
- * material pelo bucket privado, com o hash conferido) e a dupla na área dos pais.
+ * material pelo bucket privado, com o hash conferido) e a fábrica da dupla do responsável
+ * (`createGuardianPairRoutes` do member-shell), que o Kids não monta mais desde a fase 1 da remoção
+ * da área dos pais (05/12/2026) e o Família monta.
  */
 mock.module('server-only', () => ({}))
 const { ActivityPlayer } = await import(
