@@ -367,6 +367,8 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           capacity: integer(1, LIVE_MAX_CAPACITY),
           deliveryMode: t.Optional(t.Union([t.Literal('online_live'), t.Literal('onsite')])),
           recordingPolicy: t.Optional(recordingPolicy),
+          // Venda às famílias: o preço por encontro (a régua é do Core).
+          sale: t.Optional(t.Union([t.Null(), t.Object({ occurrencePriceCents: t.Integer() })])),
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),
@@ -394,6 +396,8 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           teacherIds: t.Optional(teacherIds),
           teacherNames: t.Optional(teacherNames),
           recordingPolicy: t.Optional(recordingPolicy),
+          // Venda às famílias: o preço por encontro (a régua é do Core).
+          sale: t.Optional(t.Union([t.Null(), t.Object({ occurrencePriceCents: t.Integer() })])),
           // As ações de cada pessoa da equipe; a régua completa é do Core.
           educatorScopes: t.Optional(
             t.Union([

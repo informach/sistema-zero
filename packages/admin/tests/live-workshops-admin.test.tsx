@@ -246,7 +246,7 @@ describe('Oficinas ao vivo: as turmas dos cursos ao vivo da plataforma', () => {
     ).toEqual(['Encontro 1: Andar', 'Encontro 2: A chave'])
     const boxes = [
       ...dialog.querySelectorAll<HTMLInputElement>(
-        'input[type="checkbox"]:not([data-recording-toggle])',
+        'input[type="checkbox"]:not([data-recording-toggle]):not([data-sale-toggle])',
       ),
     ]
     expect(boxes.map((box) => box.checked)).toEqual([true, false])

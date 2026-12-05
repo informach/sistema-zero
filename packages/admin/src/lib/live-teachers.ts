@@ -1,5 +1,6 @@
 import {
   type LiveCohort,
+  type LiveCohortSale,
   type LiveEducatorScope,
   type LiveRecordingPolicy,
   type LiveUpdateCohort,
@@ -80,7 +81,7 @@ export function teacherSelectionPayload(
 
 /** Só o que mudou vai no PATCH. `null` = nada para salvar. */
 export function cohortPatch(
-  cohort: Pick<LiveCohort, 'status' | 'teacherIds' | 'recordingPolicy' | 'educatorScopes'>,
+  cohort: Pick<LiveCohort, 'status' | 'teacherIds' | 'recordingPolicy' | 'educatorScopes' | 'sale'>,
   next: {
     status: LiveCohort['status']
     selection: Extract<TeacherSelection, { ok: true }>
@@ -88,10 +89,16 @@ export function cohortPatch(
     recordingPolicy?: LiveRecordingPolicy | null
     /** As ações de cada pessoa da equipe (só de quem fica na turma). */
     educatorScopes?: Record<string, LiveEducatorScope>
+    /** A venda às famílias; `null` tira da venda. Ausente = a tela não mexe. */
+    sale?: LiveCohortSale | null
   },
 ): LiveUpdateCohort | null {
   const body: LiveUpdateCohort = {}
   if (next.status !== cohort.status) body.status = next.status
+  if (next.sale !== undefined) {
+    const before = cohort.sale ?? null
+    if (JSON.stringify(next.sale) !== JSON.stringify(before)) body.sale = next.sale
+  }
   if (next.educatorScopes !== undefined) {
     const kept = Object.fromEntries(
       Object.entries(next.educatorScopes).filter(([id]) => next.selection.teacherIds.includes(id)),

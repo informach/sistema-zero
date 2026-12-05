@@ -11,6 +11,7 @@ import type {
 import type { LiveRecordingPurge } from './recording-purge'
 import type { LiveSaveState } from './save-state'
 import type { LiveSeatHold, LiveSeatPurchase } from './seat-hold'
+import type { LiveCohortSale } from './workshop-sale'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -120,6 +121,8 @@ export interface LiveCohort {
    * turma = tudo (turma de antes do escopo).
    */
   educatorScopes?: Record<string, LiveEducatorScope>
+  /** A venda avulsa da oficina oficial (`workshop-sale.ts`); ausente = não está à venda. */
+  sale?: LiveCohortSale | null
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
   /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
@@ -405,6 +408,8 @@ export interface LiveCreateCohort {
   deliveryMode?: WorkshopDeliveryMode
   /** Ausente ou `null` = não grava. Recusada na turma presencial. */
   recordingPolicy?: LiveRecordingPolicy | null
+  /** Ausente ou `null` = a turma não é vendida às famílias (só a equipe inscreve). */
+  sale?: LiveCohortSale | null
   /**
    * Um intervalo por AULA PUBLICADA do curso, na ordem do curso. `parts` = o recorte do encontro
    * (ausente = todas as partes, obrigatórias).
@@ -423,6 +428,8 @@ export interface LiveUpdateCohort {
   teacherNames?: Record<string, string>
   /** `null` desliga a gravação; uma política nova pede nova autorização a cada família. */
   recordingPolicy?: LiveRecordingPolicy | null
+  /** O preço por encontro da venda às famílias; `null` tira a turma da venda. */
+  sale?: LiveCohortSale | null
   /** As ações de cada pessoa da equipe; `null` volta ao padrão (todas para quem está na turma). */
   educatorScopes?: Record<string, LiveEducatorScope> | null
 }

@@ -32,6 +32,7 @@ import {
   type LiveUpdateCohort,
   lessonAccess,
   liveCapacityIssue,
+  liveCohortSaleIssue,
   liveContentPlanFor,
   liveContentPlanSectionIds,
   liveContentPlanStale,
@@ -444,6 +445,11 @@ export class LiveService {
       if (issue) throw new LiveConflictError(issue)
     }
     const recordingPolicy = this.recordingPolicyInput(deliveryMode, input.recordingPolicy)
+    const sale = input.sale ?? null
+    if (sale) {
+      const saleIssue = liveCohortSaleIssue(sale)
+      if (saleIssue) throw new ValidationError(saleIssue)
+    }
     const teacherIds = validTeachers(input.teacherIds)
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
     if (input.schedule.length !== course.lessons.length)
@@ -464,6 +470,8 @@ export class LiveService {
       deliveryMode,
       // Off by default: only an online cohort with a policy chosen by the team records.
       ...(recordingPolicy ? { recordingPolicy } : {}),
+      // A venda às famílias (preço por encontro); sem ela, só a equipe inscreve.
+      ...(sale ? { sale: { occurrencePriceCents: sale.occurrencePriceCents } } : {}),
       capacity: input.capacity,
       accessDays: input.accessDays,
       teacherIds,
@@ -561,7 +569,8 @@ export class LiveService {
       patch.teacherIds === undefined &&
       patch.teacherNames === undefined &&
       patch.recordingPolicy === undefined &&
-      patch.educatorScopes === undefined
+      patch.educatorScopes === undefined &&
+      patch.sale === undefined
     )
       throw new ValidationError('Informe o que muda na turma.')
     if (patch.recordingPolicy) {
@@ -616,6 +625,19 @@ export class LiveService {
           else delete cohort.educatorScopes
           removedTeachers = true
           this.audit(aggregate, actor, 'cohort.educator-scopes-changed', id)
+        }
+      }
+      if (patch.sale !== undefined) {
+        // O preço vale para as próximas compras; ingresso já pago guarda o preço aceito.
+        if (patch.sale) {
+          const saleIssue = liveCohortSaleIssue(patch.sale)
+          if (saleIssue) throw new ValidationError(saleIssue)
+        }
+        const next = patch.sale ? { occurrencePriceCents: patch.sale.occurrencePriceCents } : null
+        if (JSON.stringify(next) !== JSON.stringify(cohort.sale ?? null)) {
+          if (next) cohort.sale = next
+          else delete cohort.sale
+          this.audit(aggregate, actor, 'cohort.sale-changed', id)
         }
       }
       if (patch.recordingPolicy !== undefined) {
@@ -886,6 +908,7 @@ export class LiveService {
           throw new LiveConflictError('Esta criança já tem uma vaga nesta turma.')
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
+        if (!aggregate.cohort.sale) throw new LiveConflictError('Esta turma não está à venda.')
         if (liveOccupiedSeats(aggregate.enrollments, now) >= aggregate.cohort.capacity)
           throw new LiveConflictError('Esta turma já está completa.')
         if (aggregate.sessions.every((session) => validDate(session.startsAt) <= now))
@@ -922,7 +945,9 @@ export class LiveService {
       expiresAt: enrollment.hold?.expiresAt ?? null,
       courseId: aggregate.cohort.courseId ?? null,
       title: aggregate.cohort.title,
+      timeZone: aggregate.cohort.timeZone,
       deliveryMode: aggregate.cohort.deliveryMode ?? 'online_live',
+      occurrencePriceCents: aggregate.cohort.sale?.occurrencePriceCents ?? null,
       occurrences: [...aggregate.sessions]
         .sort((a, b) => a.order - b.order)
         .map((session) => ({

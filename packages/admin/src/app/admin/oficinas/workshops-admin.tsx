@@ -51,6 +51,7 @@ import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
 import { ContentPlanDialog } from './content-plan-dialog'
 import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
+import { DEFAULT_OCCURRENCE_PRICE, SaleFields, saleOf } from './sale-fields'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
 const field = 'flex flex-col gap-1.5 text-sm font-medium'
@@ -584,6 +585,8 @@ function CohortCreateDialog({
   const [deliveryMode, setDeliveryMode] = useState<LiveDeliveryMode>('online_live')
   const [recording, setRecording] = useState(false)
   const [retentionDays, setRetentionDays] = useState(String(DEFAULT_RETENTION_DAYS))
+  const [selling, setSelling] = useState(false)
+  const [price, setPrice] = useState(DEFAULT_OCCURRENCE_PRICE)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
@@ -646,6 +649,11 @@ function CohortCreateDialog({
       setError(recordingPolicy.error)
       return
     }
+    const sale = saleOf(selling, price)
+    if (!sale.ok) {
+      setError(sale.error)
+      return
+    }
     // Corpo `LiveCreateCohort` SEM `courseId`: o curso vai na rota.
     const body: Omit<LiveCreateCohort, 'courseId'> = {
       title: String(data.get('title')),
@@ -657,6 +665,7 @@ function CohortCreateDialog({
       teacherNames: selection.teacherNames,
       schedule: schedule.schedule,
       ...(recordingPolicy ? { recordingPolicy: recordingPolicy.policy } : {}),
+      ...(sale.sale ? { sale: sale.sale } : {}),
     }
     setBusy(true)
     setError(null)
@@ -862,6 +871,13 @@ function CohortCreateDialog({
             onDays={setRetentionDays}
           />
         )}
+        <SaleFields
+          enabled={selling}
+          price={price}
+          disabled={busy}
+          onEnabled={setSelling}
+          onPrice={setPrice}
+        />
         {course.lessons.map((lesson, index) => (
           <fieldset
             key={lesson.id}
@@ -980,6 +996,12 @@ function CohortSettingsDialog({
   const onsite = liveDeliveryModeOf(cohort) === 'onsite'
   const currentPolicy = liveRecordingPolicyOf(cohort)
   const [recording, setRecording] = useState(currentPolicy !== null)
+  const [selling, setSelling] = useState(Boolean(cohort.sale))
+  const [price, setPrice] = useState(
+    cohort.sale
+      ? (cohort.sale.occurrencePriceCents / 100).toFixed(2).replace('.', ',')
+      : DEFAULT_OCCURRENCE_PRICE,
+  )
   const [retentionDays, setRetentionDays] = useState(
     String(currentPolicy?.retentionDays ?? DEFAULT_RETENTION_DAYS),
   )
@@ -1006,11 +1028,17 @@ function CohortSettingsDialog({
       }
       recordingPolicy = policy ? policy.policy : null
     }
+    const sale = saleOf(selling, price)
+    if (!sale.ok) {
+      setError(sale.error)
+      return
+    }
     const body = cohortPatch(cohort, {
       status,
       selection,
       recordingPolicy,
       educatorScopes: scopes,
+      sale: sale.sale,
     })
     if (!body) {
       onClose()
@@ -1119,6 +1147,13 @@ function CohortSettingsDialog({
             note="Mudar o prazo ou ligar a gravação pede de novo a autorização de todas as famílias: até elas autorizarem, os encontros não são gravados."
           />
         )}
+        <SaleFields
+          enabled={selling}
+          price={price}
+          disabled={busy || archived}
+          onEnabled={setSelling}
+          onPrice={setPrice}
+        />
       </form>
       {confirmDialog}
     </Dialog>

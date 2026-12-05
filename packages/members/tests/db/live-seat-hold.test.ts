@@ -52,6 +52,7 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
       capacity,
       accessDays: 30,
       teacherIds: [admin.id],
+      sale: { occurrencePriceCents: 8990 },
       schedule: [{ startsAt: '2026-11-14T17:00:00.000Z', endsAt: '2026-11-14T18:00:00.000Z' }],
     })
     await live.updateCohort(admin, cohort.id, { status: 'open' })

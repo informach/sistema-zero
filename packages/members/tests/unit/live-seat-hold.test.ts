@@ -40,6 +40,7 @@ async function setup(capacity = 2) {
     capacity,
     accessDays: 30,
     teacherIds: [ana.id],
+    sale: { occurrencePriceCents: 8990 },
     schedule: [
       { startsAt, endsAt: '2026-11-14T18:00:00.000Z' },
       { startsAt: '2026-11-21T17:00:00.000Z', endsAt: '2026-11-21T18:00:00.000Z' },
@@ -94,6 +95,18 @@ describe('vaga da oficina: reservada na compra, confirmada no pagamento (Etapa 4
     // Sem acesso enquanto só reservada.
     const stored = await f.repository.findCohort(f.cohort.id)
     expect(stored?.grants).toHaveLength(0)
+  })
+
+  test('turma fora da venda não reserva; o preço sai da turma e pode mudar só pela administração', async () => {
+    const f = await setup()
+    expect((await f.hold()).occurrencePriceCents).toBe(8990)
+    await f.live.updateCohort(admin, f.cohort.id, { sale: null })
+    expect(await rejection(f.hold())).toBeInstanceOf(LiveConflictError)
+    expect(
+      await rejection(
+        f.live.updateCohort(admin, f.cohort.id, { sale: { occurrencePriceCents: 5 } }),
+      ),
+    ).toBeInstanceOf(Error)
   })
 
   test('a mesma criança não reserva duas vagas; a reserva desfeita libera o lugar', async () => {
