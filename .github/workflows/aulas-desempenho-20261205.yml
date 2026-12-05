@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        policy: [parallel-low-pixels]
+        policy: [baseline, parallel-low-pixels]
         scenario: [correto, sem-movimento, sem-memoria, sem-decisao, sem-guarda, renomeada]
     steps:
       - uses: actions/checkout@v5
@@ -39,7 +39,7 @@ jobs:
         run: |
           export SZ_CHECK_CHROMIUM="$(node -e "process.stdout.write(require('./packages/studio/node_modules/playwright-core').chromium.executablePath())")"
           if [ '${{ matrix.policy }}' = 'baseline' ]; then
-            bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts
+            bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts --scenario=${{ matrix.scenario }}
           else
             bun docs/aulas-interativas-tecnico/qa/jardim-perfil.ts --parallel-low-pixels '--scenario=${{ matrix.scenario }}'
           fi
