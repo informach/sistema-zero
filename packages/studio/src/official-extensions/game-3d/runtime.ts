@@ -4564,10 +4564,12 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       warn('o projeto precisa de uma função de início');
       return;
     }
+    var previousExecution = _projectFactory !== null;
     _projectFactory = fn;
     _executionEpoch++;
-    // Discard any rule-level restart reservation owned by the previous execution.
-    rules.reset();
+    // Discard any rule-level restart reservation owned by the previous execution. The first run
+    // has none, and rules written by hand before runProject belong to it and must stay.
+    if (previousExecution) rules.reset();
     _disposedAll = false;
     _runFactory();
   }
