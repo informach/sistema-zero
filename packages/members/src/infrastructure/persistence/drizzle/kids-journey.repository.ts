@@ -596,6 +596,22 @@ export async function beginLockedKidsJourneyMilestone(
   return () => reconcileProfile(tx, owner, policy)
 }
 
+/** Qualified admission: the caller holds subject/generation locks; never initializes policy. */
+export async function initializeQualifiedKidsProfileOn(
+  tx: Transaction,
+  owner: KidsJourneyOwner,
+  beforeSql: () => Promise<void>,
+) {
+  await beforeSql()
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`},0))`,
+  )
+  await lockPolicy(tx, false, beforeSql)
+  const policy = await readPolicy(tx, false, beforeSql)
+  await reconcileProfile(tx, OwnerSchema.parse(owner), policy, beforeSql)
+  return policy.version
+}
+
 export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
   constructor(
     private readonly db: Database,

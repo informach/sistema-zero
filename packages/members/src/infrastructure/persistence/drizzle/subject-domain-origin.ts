@@ -41,6 +41,8 @@ export type SubjectDomainAuthority =
   | OwnParentLearningContext
 function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
+    (source === 'school_learning_scope_v1' &&
+      !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(domain)) ||
     !(
       context instanceof LearningCreationContext ||
       context instanceof GuardianSubjectContext ||

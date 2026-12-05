@@ -74,7 +74,10 @@ export const SubjectDomainOriginSchema = z
         (origin.proof.source === 'learner_materialization_v2' &&
           origin.key.identity.kind !== 'learner_profile') ||
         (origin.proof.source === 'school_learning_scope_v1' &&
-          origin.key.identity.kind !== 'learner_profile') ||
+          (origin.key.identity.kind !== 'learner_profile' ||
+            !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(
+              origin.key.domain,
+            ))) ||
         (origin.proof.source === 'own_parent_learning_v1' &&
           (origin.key.identity.kind !== 'adult_account' ||
             !['curriculum', 'learning', 'certificates', 'gamification'].includes(

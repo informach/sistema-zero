@@ -140,6 +140,12 @@ describe('origem por domínio e geração', () => {
       proof: { ...empty.proof, source: 'school_learning_scope_v1' },
     })
     const before = canonicalSubjectDomainOrigin(school)
+    expect(
+      SubjectDomainOriginSchema.safeParse({
+        ...school,
+        key: { ...school.key, domain: 'parent_controls' },
+      }).success,
+    ).toBe(false)
     expect(before).toContain(`institution:${a}:${r}`)
     if (
       school.key.identity.kind !== 'learner_profile' ||
