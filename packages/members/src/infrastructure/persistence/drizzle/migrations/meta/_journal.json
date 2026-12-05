@@ -1835,6 +1835,13 @@
       "when": 1796498196451,
       "tag": "0261_watery_lightspeed",
       "breakpoints": true
+    },
+    {
+      "idx": 262,
+      "version": "7",
+      "when": 1796500490421,
+      "tag": "0262_hot_king_cobra",
+      "breakpoints": true
     }
   ]
 }

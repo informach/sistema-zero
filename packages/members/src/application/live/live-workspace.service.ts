@@ -2,11 +2,14 @@ import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
+  appendLiveAssistanceLog,
   assistanceRequestExpired,
+  type LiveAssistanceRecord,
   type LiveCursorTarget,
   type LiveWorkspaceCommitRequest,
   type LiveWorkspaceView,
   lessonAccess,
+  liveAssistanceRecord,
   liveEducatorCan,
   liveEducatorScope,
   occurrenceIsOpen,
@@ -702,9 +705,21 @@ export class LiveWorkspaceService {
       workspace.writerId = actor.id
       workspace.writerDeviceId = deviceId
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
-      workspace.assistance = null
+      this.endAssistance(workspace, 'replaced')
       return view(workspace)
     })
+  }
+
+  /**
+   * A ajuda termina: a que chegou a acontecer fica no histórico durável do projeto (quem operou e
+   * entre quais versões), antes de sair do estado atual (decisão preservada 13).
+   */
+  private endAssistance(workspace: LiveWorkspaceRecord, outcome: LiveAssistanceRecord['outcome']) {
+    workspace.assistanceLog = appendLiveAssistanceLog(
+      workspace.assistanceLog,
+      liveAssistanceRecord(workspace.assistance, workspace.revision, outcome, this.clock()),
+    )
+    workspace.assistance = null
   }
 
   async renew(actor: LiveActor, id: string, deviceId: string, writerEpoch: number) {
@@ -851,6 +866,7 @@ export class LiveWorkspaceService {
         ...request,
         status: 'active',
         checkpointRevision: workspace.revision,
+        acceptedAt: this.clock().toISOString(),
       }
       workspace.writerId = request.teacherId
       workspace.writerDeviceId = null
@@ -891,7 +907,7 @@ export class LiveWorkspaceService {
       workspace.writerId = workspace.learnerId
       workspace.writerDeviceId = deviceId
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
-      workspace.assistance = null
+      this.endAssistance(workspace, 'revoked')
       return view(workspace)
     })
   }
@@ -916,7 +932,7 @@ export class LiveWorkspaceService {
         workspace.writerDeviceId = null
         workspace.leaseExpiresAt = null
       }
-      workspace.assistance = null
+      this.endAssistance(workspace, 'canceled')
       return view(workspace)
     })
   }
@@ -948,7 +964,7 @@ export class LiveWorkspaceService {
       workspace.writerId = actor.id
       workspace.writerDeviceId = deviceId
       workspace.writerEpoch++
-      workspace.assistance = null
+      this.endAssistance(workspace, 'returned')
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
       return view(workspace)
     })

@@ -56,6 +56,7 @@ function record(row: typeof liveWorkspaces.$inferSelect): LiveWorkspaceRecord {
     leaseExpiresAt: row.leaseExpiresAt?.toISOString() ?? null,
     updatedAt: row.updatedAt.toISOString(),
     assistance: row.assistance as LiveAssistanceView | null,
+    assistanceLog: Array.isArray(row.assistanceLog) ? row.assistanceLog : [],
     lessonIds: Array.isArray(row.lessonIds) ? row.lessonIds : [],
   }
 }
@@ -325,6 +326,7 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
       if (!row) throw new LiveNotFoundError()
       const workspace = record(row)
       const previousAssistance = JSON.stringify(workspace.assistance)
+      const previousLog = JSON.stringify(workspace.assistanceLog ?? [])
       const result = await action({
         workspace,
         findMutation: async (mutationId) => {
@@ -380,6 +382,8 @@ export class DrizzleLiveWorkspaceRepository implements LiveWorkspaceRepository {
       }
       if (JSON.stringify(workspace.assistance) !== previousAssistance)
         updates.assistance = workspace.assistance
+      if (JSON.stringify(workspace.assistanceLog ?? []) !== previousLog)
+        updates.assistanceLog = workspace.assistanceLog ?? []
       await tx.update(liveWorkspaces).set(updates).where(eq(liveWorkspaces.id, id))
       const retained = await tx
         .select({ revision: liveWorkspaceRevisions.revision })

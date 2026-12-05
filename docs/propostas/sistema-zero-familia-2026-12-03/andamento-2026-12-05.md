@@ -155,3 +155,14 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - todo pedido familiar hoje exige uma cotação do Catalog, e o Catalog não cota ingresso;
   - os preços de oficina no Catalog são hipóteses `prepared_unpublished`;
   - a venda precisa de um preço definido por turma, sem tabela inventada.
+
+## Fase 1, item 8: ajuda com autoria registrada (decisão preservada 13)
+
+- **O registro:** cada ajuda aceita fica no projeto, com quem operou, entre quais versões e como
+  terminou.
+- **Autoria:** as versões da professora não contam como da criança.
+- **Banco:** ⚠️ migration **Members 0262** (`0262_hot_king_cobra`): a coluna `assistance_log`.
+  Colide em número com a 0262 da Escola local.
+- **Testes:**
+  - members 35;
+  - Postgres real 7 + 8.

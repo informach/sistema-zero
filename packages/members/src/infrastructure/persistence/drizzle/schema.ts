@@ -117,6 +117,7 @@ import {
   type LessonSetStatus,
 } from '@sistemazero/core/lesson-sets'
 import type {
+  LiveAssistanceRecord,
   LiveAssistanceView,
   LiveCohort,
   LiveEnrollment,
@@ -3954,6 +3955,11 @@ export const liveWorkspaces = members.table(
     leaseExpiresAt: timestamp('lease_expires_at', { withTimezone: true }),
     project: jsonb('project').$type<Record<string, unknown>>().notNull(),
     assistance: jsonb('assistance').$type<LiveAssistanceView | null>(),
+    /**
+     * Ajudas que já aconteceram neste projeto (05/12/2026, decisão 13): quem operou, entre quais
+     * versões, como terminou. Só cresce (as 50 mais recentes).
+     */
+    assistanceLog: jsonb('assistance_log').$type<LiveAssistanceRecord[]>().notNull().default([]),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     /**
      * Chave do projeto ao vivo por BLOCO (0114): curso + `chain` do bloco Estúdio, ou curso +

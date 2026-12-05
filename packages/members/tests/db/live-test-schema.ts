@@ -45,6 +45,8 @@ export async function prepareLiveTestSchema(database: ReturnType<typeof postgres
       for (const statement of migration.split('--> statement-breakpoint'))
         if (statement.trim()) await sql.unsafe(statement)
     }
+    // 0262 (histórico das ajudas no projeto): uma coluna, aplicada se ainda não existir.
+    await sql`alter table members.live_workspaces add column if not exists assistance_log jsonb default '[]'::jsonb not null`
     await sql`create table if not exists members.account_deletion_fences (account_id uuid primary key, created_at timestamptz not null)`
   })
 }

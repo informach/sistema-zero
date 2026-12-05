@@ -50,6 +50,29 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Ajuda no projeto com autoria registrada (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 13. Régua no Core (`live/workspace.ts`: `LiveAssistanceRecord`,
+`liveAssistanceRecord`, `appendLiveAssistanceLog`, `liveRevisionWrittenWithHelp`).
+- **O registro:** toda ajuda que chegou a acontecer (aceita pela criança) fica no histórico
+  durável do projeto, `live_workspaces.assistance_log` (migration gerada `0262_hot_king_cobra`, só
+  a coluna; as 50 mais recentes).
+  - Guarda quem operou, quando pediu e quando foi aceita.
+  - Guarda as versões `(fromRevision, toRevision]` escritas pela professora.
+  - Guarda como terminou: `returned`, `revoked` (a criança retomou), `canceled` (a professora
+    encerrou) ou `replaced` (outro aparelho assumiu).
+  - Pedido recusado antes de aceitar não entra.
+- **Onde é gravado:** `LiveWorkspaceService.endAssistance`, antes de limpar `assistance`, nos
+  quatro fins. O aceite grava `acceptedAt`.
+- **Para que serve:** `liveRevisionWrittenWithHelp(log, versão)` diz se uma versão foi escrita
+  pela professora. Essas versões nunca viram autoria da criança, e receber ajuda não é penalidade.
+- **Visibilidade:** o histórico sai na vista do projeto (`assistanceLog`), para a criança e para a
+  equipe da turma.
+- **Testes:**
+  - `tests/unit/live-workspace.test.ts` (ida e volta e recusa);
+  - `tests/db/live-workspace.repository.test.ts` (Postgres real; o `prepareLiveTestSchema` acrescenta
+    a coluna).
+
 ## Educadora com escopo por oficina (proposta Família, Etapa 4, 05/12/2026)
 
 Decisões preservadas 11 e 13. Régua no Core (`live/educator-scope.ts`). Sem migration: o escopo
