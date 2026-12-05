@@ -74,6 +74,8 @@ test.afterAll(async () => {
 })
 const proofSchema = z.object({
   tick: z.number(),
+  restarts: z.number(),
+  retiredByRoom: z.number(),
   active: z.number(),
   instances: z.number(),
   players: z.number(),
@@ -116,6 +118,8 @@ const authorSchema = z.object({
   cameraX: z.number(),
   cameraY: z.number(),
   canvas: z.boolean(),
+  width: z.number().positive(),
+  height: z.number().positive(),
 })
 async function author(page: Page, slot: number) {
   const raw = await page
@@ -129,6 +133,21 @@ async function author(page: Page, slot: number) {
       return value
     })
   return authorSchema.parse(raw)
+}
+async function inspectNativeConfirmation(page: Page) {
+  await page.getByRole('button', { name: 'Conferir partida', exact: true }).click()
+  await expect(page.locator('[data-phase="conferindo"]')).toBeVisible()
+  const confirmed = await facts(page)
+  for (const slot of [1, 2, 3, 4]) {
+    const hero = confirmed.heroes[slot - 1]?.find((entity) => entity.owner === slot)
+    if (!hero) throw new Error('Personagem confirmado ausente.')
+    await expect
+      .poll(async () => (await author(page, slot)).x)
+      .toBeCloseTo((await author(page, slot)).width / 2 + hero.x * 12 - 8, 4)
+    await expect
+      .poll(async () => (await author(page, slot)).y)
+      .toBeCloseTo((await author(page, slot)).height / 2 - hero.y * 12 - 8, 4)
+  }
 }
 async function open(page: Page, mode?: string) {
   await page.route('**/kernel.wasm', (r) =>
@@ -170,19 +189,7 @@ test('four saved-project documents bind native sprites and confirm keyboard move
   } finally {
     await page.keyboard.up('ArrowRight')
   }
-  await page.getByRole('button', { name: 'Conferir partida', exact: true }).click()
-  await expect(page.locator('[data-phase="conferindo"]')).toBeVisible()
-  const confirmed = await facts(page)
-  for (const slot of [1, 2, 3, 4]) {
-    const hero = confirmed.heroes[slot - 1]?.find((entity) => entity.owner === slot)
-    if (!hero) throw new Error('Personagem confirmado ausente.')
-    await expect
-      .poll(async () => (await author(page, slot)).x)
-      .toBeCloseTo(240 + hero.x * 12 - 8, 4)
-    await expect
-      .poll(async () => (await author(page, slot)).y)
-      .toBeCloseTo(180 - hero.y * 12 - 8, 4)
-  }
+  await inspectNativeConfirmation(page)
   // Full-page capture can suspend WebKit while resizing the viewport. Capture the
   // inspected, drained state, not a running tick with a 100 ms external watchdog.
   await page.screenshot({ path: test.info().outputPath('quatro-jogadores.png'), fullPage: true })
@@ -488,5 +495,199 @@ test('author prototype hooks cannot capture native bindings and forged proxies a
     expect(await inspect(slot)).toMatchObject({ captures: 0, proxyReads: 0, forgedDenied: true })
   await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
   await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test.describe('native touch surface', () => {
+  test.use({ hasTouch: true })
+  test('trusted touch actions and held directional input follow the confirmed path and release', async ({
+    page,
+    browserName,
+  }) => {
+    await open(page, 'cooperative')
+    const frame = page.frameLocator('iframe[data-player="1"]')
+    const right = frame.getByRole('button', { name: 'Mover para a direita', exact: true })
+    await expect(right).toBeVisible()
+    const before = await author(page, 1)
+    await right.scrollIntoViewIfNeeded()
+    const box = await right.boundingBox()
+    if (!box) throw new Error('Direcional fora da tela.')
+    // Playwright's cross-browser touchscreen API exposes tap, not a held finger.
+    // Chromium covers a held trusted touch through its documented native input protocol;
+    // Firefox/WebKit cover a held real mouse pointer and trusted touch actions below.
+    if (browserName === 'chromium') {
+      const device = await page.context().newCDPSession(page)
+      await device.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 }],
+      })
+      try {
+        await expect(frame.locator('body')).toHaveAttribute('data-toque-real', 'true')
+        await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+      } finally {
+        await device.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await device.detach()
+      }
+    } else {
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      try {
+        await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+      } finally {
+        await page.mouse.up()
+      }
+    }
+    const settleTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(settleTick + 12)
+    const released = await author(page, 1)
+    const releasedTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(releasedTick + 12)
+    expect((await author(page, 1)).x).toBeCloseTo(released.x, 4)
+    await frame.getByRole('button', { name: 'Ação B', exact: true }).tap()
+    await expect(frame.locator('body')).toHaveAttribute('data-toque-real', 'true')
+    for (const slot of [1, 2, 3, 4])
+      await expect
+        .poll(async () => ({
+          score: (await operations(page, slot)).score,
+          counter: (await operations(page, slot)).counter,
+          completed: (await operations(page, slot)).events.completed,
+        }))
+        .toEqual({ score: 2, counter: 1, completed: 1 })
+    // A later tick must not repeat the action from the native click following pointerup.
+    const actionTick = (await facts(page)).tick
+    await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(actionTick + 12)
+    expect((await operations(page, 1)).score).toBe(2)
+    const size = await right.boundingBox()
+    expect(size?.width).toBeGreaterThanOrEqual(48)
+    expect(size?.height).toBeGreaterThanOrEqual(48)
+    // Other bodies can move because the kernel resolves real collisions. All four native
+    // poses must match their confirmed recipient, rather than assuming other bodies stay still.
+    await inspectNativeConfirmation(page)
+    await page.screenshot({
+      path: test.info().outputPath('controles-kids-toque.png'),
+      fullPage: true,
+    })
+    await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+    await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+    expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+  })
+})
+
+test('each saved document refuses foreign controls, server secrets and parent access while its own controls stay valid', async ({
+  page,
+}) => {
+  await open(page, 'cooperative')
+  const refusedSchema = z.object({
+    foreignControls: z.boolean(),
+    foreignCamera: z.boolean(),
+    serverSecret: z.boolean(),
+    parentDocument: z.boolean(),
+    internalKeys: z.array(z.string()),
+  })
+  for (const slot of [1, 2, 3, 4]) {
+    const refused = refusedSchema.parse(
+      await page
+        .frameLocator(`iframe[data-player="${slot}"]`)
+        .locator('body')
+        .evaluate(() => {
+          const api = Reflect.get(window, 'mp')
+          const engine: unknown = Reflect.get(window, 'SZGame2D')
+          if (!engine || typeof engine !== 'object') throw new Error('Motor ausente.')
+          const createSprite = Reflect.get(engine, 'createSprite')
+          const destroySprite = Reflect.get(engine, 'destroySprite')
+          if (typeof createSprite !== 'function' || typeof destroySprite !== 'function')
+            throw new Error('API do motor ausente.')
+          const foreign = Reflect.apply(createSprite, engine, [{ w: 16, h: 16 }])
+          const other = api.myPlayer() === 4 ? 1 : api.myPlayer() + 1
+          api.bindPlayer(foreign, other) // Rendering another player is permitted.
+          const controlPlayer = api.usePlayerControls.bind(api)
+          let foreignControls = false,
+            foreignCamera = false,
+            serverSecret = false,
+            parentDocument = false
+          try {
+            controlPlayer(foreign)
+          } catch {
+            foreignControls = true
+          }
+          try {
+            api.followPlayer(foreign)
+          } catch {
+            foreignCamera = true
+          }
+          try {
+            api.sharedValue('secret-clock')
+          } catch {
+            serverSecret = true
+          }
+          try {
+            void window.parent.document.body
+          } catch {
+            parentDocument = true
+          }
+          Reflect.apply(destroySprite, engine, [foreign])
+          const internalKeys = ['context', 'state', 'connection', 'port', 'sink', 'initial'].filter(
+            (key) => Reflect.has(api, key),
+          )
+          return { foreignControls, foreignCamera, serverSecret, parentDocument, internalKeys }
+        }),
+    )
+    expect(refused).toEqual({
+      foreignControls: true,
+      foreignCamera: true,
+      serverSecret: true,
+      parentDocument: true,
+      internalKeys: [],
+    })
+  }
+  const before = await author(page, 1)
+  await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
+  await page.keyboard.down('ArrowRight')
+  try {
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+  } finally {
+    await page.keyboard.up('ArrowRight')
+  }
+  await inspectNativeConfirmation(page)
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test('one hundred saved-factory room restarts revoke old transports and retain exactly four native documents', async ({
+  page,
+}) => {
+  test.setTimeout(600_000)
+  await open(page)
+  for (let cycle = 1; cycle <= 100; cycle++) {
+    await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
+    await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('iframe[data-player]')).toHaveCount(4)
+    for (const slot of [1, 2, 3, 4]) {
+      await expect(
+        page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+      ).toHaveAttribute('data-partida', 'pronta')
+      expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
+    }
+    expect(await facts(page)).toMatchObject({
+      restarts: cycle,
+      retiredByRoom: cycle * 4,
+      active: 4,
+      players: 4,
+      instances: 5,
+      sourceSaved: true,
+    })
+  }
+  const before = await author(page, 1)
+  await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
+  await page.keyboard.down('ArrowRight')
+  try {
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+  } finally {
+    await page.keyboard.up('ArrowRight')
+  }
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
 })
