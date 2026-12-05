@@ -1230,6 +1230,18 @@ describe('Instituições no gateway', () => {
       rateLimit: { max: 120, by: 'principal' },
     })
     expect(registry.resolve('POST', alunos, 'v1')).toBeUndefined()
+    // Revisão da A3: o que pede a atenção (P1), só leitura, com o prazo das tentativas no members.
+    const atencao = `/institutions/space/${ID}/school/attention`
+    expect(registry.resolve('GET', atencao, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-attention',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+      timeoutMs: 15_000,
+    })
+    expect(registry.resolve('POST', atencao, 'v1')).toBeUndefined()
     // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
     for (const [metodo, caminho, id] of [
       ['GET', '/members/school/journey', 'members-school-journey'],
@@ -1261,6 +1273,7 @@ describe('Instituições no gateway', () => {
     }
     for (const [metodo, caminho] of [
       ['GET', alunos],
+      ['GET', atencao],
       ['GET', '/members/school/journey'],
       ['POST', '/members/school/lessons'],
       ['GET', '/members/school/library'],

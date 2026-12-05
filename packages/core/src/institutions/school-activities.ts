@@ -562,6 +562,35 @@ export interface SchoolActivitiesPageView {
   nextCursor: string | null
 }
 
+/**
+ * Revisão da A3: o teto de cada parte do "Pede sua atenção" (P1): as atividades abertas das turmas
+ * de quem dá aula e as encerradas com recado de aluno sem ler, as mais novas primeiro.
+ */
+export const SCHOOL_ATTENTION_MAX_ACTIVITIES = 20
+
+/** Uma atividade que pede a atenção de quem dá aula (P1). */
+export interface SchoolTeacherAttentionItemView {
+  activity: SchoolActivityView
+  /** Os recados dos alunos que a equipe ainda não leu. */
+  unreadMessages: number
+  /**
+   * Os trabalhos prontos para olhar (a tentativa da biblioteca em revisão). Na aula da Jornada, 0;
+   * `null` quando a leitura das tentativas no Members falhou.
+   */
+  toLook: number | null
+}
+
+/**
+ * Revisão da A3: `GET …/school/attention`. O que pede a atenção de quem dá aula, só nas turmas da
+ * própria pessoa (`class_teachers`): as atividades abertas e as encerradas com recado de aluno sem
+ * ler. Só vem a atividade com recado sem ler ou trabalho para olhar (ou sem a leitura do Members).
+ */
+export interface SchoolTeacherAttentionView {
+  items: SchoolTeacherAttentionItemView[]
+  /** Alguma leitura das tentativas no Members falhou (o `toLook` dessas atividades é `null`). */
+  progressUnavailable: boolean
+}
+
 /** Uma linha do resultado (P7). Mostra o que o aluno fez; não é nota. */
 export interface SchoolActivityResultRowView {
   enrollmentId: string

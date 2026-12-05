@@ -13,6 +13,7 @@ import {
   inArray,
   isNotNull,
   isNull,
+  or,
   type SQL,
   sql,
 } from 'drizzle-orm'
@@ -751,6 +752,43 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
       out.set(row.activityId, byStudent)
     }
     return out
+  }
+
+  async unreadActivities(
+    classIds: readonly string[],
+    limit: number,
+  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]> {
+    if (!classIds.length) return []
+    // As contas primeiro (o teto vale nas atividades com recado sem ler), depois a vista de cada uma.
+    const counts = await this.tx
+      .select({ id: assignments.id, n: sql<number>`count(*)::int` })
+      .from(assignmentMessages)
+      .innerJoin(assignmentThreads, eq(assignmentThreads.id, assignmentMessages.threadId))
+      .innerJoin(assignments, eq(assignments.id, assignmentThreads.assignmentId))
+      .where(
+        and(
+          CLASS_ACTIVITY,
+          inArray(assignments.classId, [...classIds]),
+          or(
+            eq(assignments.status, 'ativa'),
+            and(eq(assignments.status, 'encerrada'), eq(assignments.endedReason, 'encerrada')),
+          ),
+          eq(assignmentMessages.authorKind, 'aluno'),
+          isNull(assignmentMessages.readByTeacherAt),
+        ),
+      )
+      .groupBy(assignments.id, assignments.createdAt)
+      .orderBy(desc(assignments.createdAt), desc(assignments.id))
+      .limit(limit)
+    if (!counts.length) return []
+    const unread = new Map(counts.map((row) => [row.id, Number(row.n)]))
+    const rows = await activitySelect(this.tx)
+      .where(and(CLASS_ACTIVITY, inArray(assignments.id, [...unread.keys()])))
+      .orderBy(desc(assignments.createdAt), desc(assignments.id))
+    return rows.map((row) => ({
+      activity: activityRecord(row),
+      unread: unread.get(row.row.id) ?? 0,
+    }))
   }
 
   async openSessionOf(classId: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null> {

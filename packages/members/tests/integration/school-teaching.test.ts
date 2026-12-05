@@ -6,6 +6,10 @@ import { Elysia } from 'elysia'
 import { LessonCurriculumRefsService } from '../../src/application/lesson-curriculum/lesson-curriculum-refs.service'
 import { SchoolTeachingService } from '../../src/application/school-teaching/school-teaching.service'
 import type { Course, LessonWithContent, ModuleWithLessons } from '../../src/domain/course/course'
+import {
+  KidsJourneyInitializingError,
+  KidsJourneyUnavailableError,
+} from '../../src/domain/kids-journey/kids-journey.errors'
 import type { SchoolTeachingReader } from '../../src/domain/ports/school-teaching-reader.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { schoolTeachingRoutes } from '../../src/interfaces/http/routes/school-teaching.routes'
@@ -235,7 +239,7 @@ function libraryContent() {
   }
 }
 
-function montar(opts: { curriculum?: boolean } = {}) {
+function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
   const completedAsked: Array<{ accountId: string; lessonIds: string[] }> = []
   const reader: SchoolTeachingReader = {
     adultCompletions: async (accountId, lessonIds) => {
@@ -275,20 +279,23 @@ function montar(opts: { curriculum?: boolean } = {}) {
   ])
   const service = new SchoolTeachingService({
     curriculum: {
-      publishedCurriculum: async () => ({
-        version: 3,
-        curriculum:
-          opts.curriculum === false
-            ? null
-            : ({
-                schemaVersion: 1,
-                stages: [
-                  stage('noob', 'Faísca', CHAVE, ILHA, JARDIM),
-                  stage('coder', 'Construtor', FORA, ILHA, JARDIM),
-                ],
-                masteries: [],
-              } as never),
-      }),
+      publishedCurriculum: async () => {
+        if (opts.curriculumError) throw opts.curriculumError
+        return {
+          version: 3,
+          curriculum:
+            opts.curriculum === false
+              ? null
+              : ({
+                  schemaVersion: 1,
+                  stages: [
+                    stage('noob', 'Faísca', CHAVE, ILHA, JARDIM),
+                    stage('coder', 'Construtor', FORA, ILHA, JARDIM),
+                  ],
+                  masteries: [],
+                } as never),
+        }
+      },
     },
     courses: {
       findCoursesByIds: async (ids) =>
@@ -401,6 +408,21 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
       stages: [],
       stage: null,
     })
+  })
+
+  test('revisão da A3: a Jornada sendo preparada ou fora da publicação é a vista vazia, não 503', async () => {
+    for (const curriculumError of [
+      new KidsJourneyInitializingError(),
+      new KidsJourneyUnavailableError(),
+    ]) {
+      const { pedir, completedAsked } = montar({ curriculumError })
+      const res = await pedir('GET', '/journey', ESCOLA_APP)
+      expect([res.status, await res.json()]).toEqual([200, { stages: [], stage: null }])
+      expect(completedAsked).toEqual([])
+    }
+    // Outra falha continua falha (o cartão de erro da tela, não "ainda não foi publicada").
+    const quebrado = montar({ curriculumError: new Error('banco fora') })
+    expect((await quebrado.pedir('GET', '/journey', ESCOLA_APP)).status).toBe(500)
   })
 
   test('o cartão da aula: número, BNCC, a conclusão da conta e se conclui no tablet da escola', async () => {

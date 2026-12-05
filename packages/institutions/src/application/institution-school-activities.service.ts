@@ -19,6 +19,8 @@ import {
   SCHOOL_ACTIVITY_PROGRESS_UNKNOWN,
   SCHOOL_ACTIVITY_RESULTS_PAGE_MAX,
   SCHOOL_ACTIVITY_RESULTS_PAGE_SIZE,
+  SCHOOL_ATTEMPTS_MAX_PROFILES,
+  SCHOOL_ATTENTION_MAX_ACTIVITIES,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MESSAGES_PAGE_MAX,
   SCHOOL_MESSAGES_PAGE_SIZE,
@@ -41,6 +43,8 @@ import {
   type SchoolMessageView,
   type SchoolStaffRole,
   type SchoolStudentActivityView,
+  type SchoolTeacherAttentionItemView,
+  type SchoolTeacherAttentionView,
   type SchoolThreadView,
   schoolActivityProgressLabel,
   schoolAttemptProgress,
@@ -242,6 +246,17 @@ function refOf(content: ActivityContentSnapshot): SchoolContentRef {
 
 function refId(ref: SchoolContentRef): string {
   return ref.kind === 'jornada_aula' ? ref.lessonId : ref.activityId
+}
+
+/**
+ * Uma atividade do "Pede sua atenção" lida na transação: os recados sem ler, quantos receberam e, na
+ * biblioteca, os perfis de quem recebeu (para ler as tentativas no Members depois).
+ */
+interface AttentionRow {
+  activity: SchoolActivityRecord
+  unread: number
+  students: number
+  profiles: string[] | null
 }
 
 /** Quantos receberam: no rascunho, os escolhidos; depois, as linhas de quem recebeu. */
@@ -984,6 +999,100 @@ export class InstitutionSchoolActivitiesService {
       completedAt: attempt?.completedAt ?? null,
       updatedAt: attempt?.updatedAt ?? null,
     })
+  }
+
+  // ── O que pede a atenção de quem dá aula (P1, revisão da A3) ───────────────────────────────
+
+  /**
+   * Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da própria pessoa
+   * (`class_teachers`; quem é da gestão ou da coordenação vê as turmas em que dá aula). Entram as
+   * atividades abertas e as encerradas com recado de aluno sem ler (cada parte até
+   * `SCHOOL_ATTENTION_MAX_ACTIVITIES`, as mais novas primeiro), com os recados sem ler e, na
+   * biblioteca, os trabalhos prontos para olhar: uma leitura das tentativas no Members por atividade,
+   * depois da transação. Só volta a atividade que pede alguma coisa.
+   */
+  async attention(institutionId: string, actor: SchoolActor): Promise<SchoolTeacherAttentionView> {
+    const read = await this.access.read(
+      institutionId,
+      actor,
+      EVERYONE,
+      async (tx): Promise<AttentionRow[]> => {
+        const classIds = await tx.teacherClassIds(actor.userId)
+        if (!classIds.length) return []
+        const open = await tx.listActivities(
+          { classIds, state: 'abertas' },
+          { after: null, limit: SCHOOL_ATTENTION_MAX_ACTIVITIES },
+        )
+        const withUnread = await tx.unreadActivities(classIds, SCHOOL_ATTENTION_MAX_ACTIVITIES)
+        const byId = new Map<string, { activity: SchoolActivityRecord; unread: number }>()
+        for (const activity of open) byId.set(activity.id, { activity, unread: 0 })
+        for (const item of withUnread) byId.set(item.activity.id, item)
+        const items = [...byId.values()].sort(
+          (a, b) =>
+            b.activity.cursorAt.localeCompare(a.activity.cursorAt) ||
+            b.activity.id.localeCompare(a.activity.id),
+        )
+        const counts = await tx.studentCounts(items.map((item) => item.activity.id))
+        const out: AttentionRow[] = []
+        for (const item of items) {
+          // Só a biblioteca tem "para olhar" (a tentativa em revisão); a aula da Jornada nunca tem.
+          const profiles =
+            item.activity.content.kind === 'biblioteca_atividade'
+              ? [
+                  ...new Set(
+                    (await tx.activityStudents(item.activity.id)).flatMap((s) =>
+                      s.profileId ? [s.profileId] : [],
+                    ),
+                  ),
+                ]
+              : null
+          out.push({ ...item, students: studentsOf(item.activity, counts), profiles })
+        }
+        return out
+      },
+    )
+    const looked = await Promise.all(
+      read.map((item) =>
+        item.profiles ? this.readyForReview(institutionId, item.activity.id, item.profiles) : 0,
+      ),
+    )
+    let progressUnavailable = false
+    const items: SchoolTeacherAttentionItemView[] = []
+    read.forEach((item, i) => {
+      const toLook = looked[i] ?? null
+      if (toLook === null) progressUnavailable = true
+      if (item.unread > 0 || toLook !== 0)
+        items.push({
+          activity: activityView(item.activity, item.students),
+          unreadMessages: item.unread,
+          toLook,
+        })
+    })
+    if (progressUnavailable)
+      this.deps.logger.warn('institutions.school_activity.attention_unavailable', {
+        institutionId,
+      })
+    return { items, progressUnavailable }
+  }
+
+  /** Quantos destes perfis têm a tentativa mais nova da atividade em revisão; `null` sem leitura. */
+  private async readyForReview(
+    institutionId: string,
+    assignmentId: string,
+    profileIds: readonly string[],
+  ): Promise<number | null> {
+    let n = 0
+    for (let i = 0; i < profileIds.length; i += SCHOOL_ATTEMPTS_MAX_PROFILES) {
+      const result = await this.deps.gateway.schoolAttempts({
+        institutionId,
+        assignmentId,
+        profileIds: profileIds.slice(i, i + SCHOOL_ATTEMPTS_MAX_PROFILES),
+      })
+      const list = isSuccess(result) ? parseSchoolAttemptsResponse(result.body) : null
+      if (!list) return null
+      n += list.filter((attempt) => schoolAttemptProgress(attempt) === 'para_olhar').length
+    }
+    return n
   }
 
   // ── Os recados por atividade (P8) ──────────────────────────────────────────────────────────

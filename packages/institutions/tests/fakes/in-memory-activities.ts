@@ -732,6 +732,32 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     return out
   }
 
+  async unreadActivities(
+    classIds: readonly string[],
+    limit: number,
+  ): Promise<{ activity: SchoolActivityRecord; unread: number }[]> {
+    const out: { activity: SchoolActivityRecord; unread: number }[] = []
+    const wanted = this.mine(this.s.activities)
+      .filter(
+        (a) =>
+          classIds.includes(a.classId) &&
+          (a.status === 'ativa' || (a.status === 'encerrada' && a.endedReason === 'encerrada')),
+      )
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+    for (const activity of wanted) {
+      const threads = new Set(
+        this.mine(this.s.threads)
+          .filter((t) => t.assignmentId === activity.id)
+          .map((t) => t.id),
+      )
+      const n = this.mine(this.s.messages).filter(
+        (m) => threads.has(m.threadId) && m.authorKind === 'aluno' && m.readByTeacherAt === null,
+      ).length
+      if (n) out.push({ activity: this.world.record(activity), unread: n })
+    }
+    return out.slice(0, limit)
+  }
+
   private session(row: StoredSession): ClassSessionRecord {
     const { institutionId: _, ...session } = row
     return { ...session }
@@ -909,10 +935,15 @@ export class FakeActivitiesGateway {
   }): Promise<GatewayResult> {
     this.calls.push('attempts')
     if (this.down) return { status: 502, body: null }
+    // A tentativa com `assignmentId` só vale para aquela atividade (a origem); sem ele, para todas.
     return {
       status: 200,
       body: {
-        attempts: this.attempts.filter((a) => input.profileIds.includes(a.profileId as string)),
+        attempts: this.attempts.filter(
+          (a) =>
+            input.profileIds.includes(a.profileId as string) &&
+            (a.assignmentId === undefined || a.assignmentId === input.assignmentId),
+        ),
       },
     }
   }

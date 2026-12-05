@@ -936,6 +936,15 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/classes/:classId/students`,
       },
+      // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
+      // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
+      {
+        ...espaco,
+        id: 'institutions-space-school-attention',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/attention`,
+        timeoutMs: 15_000,
+      },
       // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
       // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
       // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e

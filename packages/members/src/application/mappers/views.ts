@@ -106,6 +106,11 @@ export interface CertificateView {
   serial: string
   studentName: string
   courseTitle: string
+  /**
+   * O curso (revisão da A3 do Escola): o `courseRef` é o slug guardado na emissão e pode não ser
+   * mais o do curso; quem procura o certificado de um curso compara pelo id.
+   */
+  courseId: string
   courseRef: string
   completedAt: string
   issuedAt: string
@@ -122,6 +127,7 @@ export function toCertificateView(
     serial: record.serial,
     studentName: record.studentName,
     courseTitle: record.courseTitle,
+    courseId: record.courseId,
     courseRef: record.courseRef,
     completedAt: record.completedAt.toISOString(),
     issuedAt: record.issuedAt.toISOString(),

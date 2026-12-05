@@ -4525,6 +4525,95 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(segunda.nextCursor).toBeNull()
   })
 
+  test('A3 (revisão): o que pede a atenção só nas turmas de quem dá aula; a política esconde a outra escola', async () => {
+    const c = await escolaE4('escola-a3-atencao-c')
+    const d = await escolaE4('escola-a3-atencao-d')
+    const jornada = { kind: 'jornada_aula', lessonId: AULA }
+    const abrir = async (escola: typeof c, content: Record<string, unknown>) =>
+      (
+        await escola.activities.create(
+          escola.C,
+          { classId: escola.quinto.id, content, open: true },
+          escola.paula,
+        )
+      ).activity
+    // Em C, o Rui dá aula só no 6º; a Paula, no 5º e no 6º.
+    const RUI = randomUUID()
+    await aceita(c.C, RUI, 'professor', 'Rui')
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.class_teachers (class_id, institution_id, user_id)
+        values (${c.sexto.id}, ${c.C}, ${RUI})`),
+    )
+    const rui = { userId: RUI, name: 'Rui', roles: ['professor' as const] }
+    // Em C, no 5º: a mais velha com o recado do Aluno 0 sem ler, uma encerrada também com recado,
+    // uma aberta sem nada e a biblioteca com a tentativa em revisão.
+    const velha = await abrir(c, jornada)
+    await c.activities.studentSend(c.C, c.PERFIL, velha.id, { body: 'Travei.' })
+    const encerrada = await abrir(c, jornada)
+    await c.activities.studentSend(c.C, c.PERFIL, encerrada.id, { body: 'Terminei!' })
+    await c.activities.close(c.C, encerrada.id, c.paula)
+    const nova = await abrir(c, jornada)
+    const livro = await abrir(c, { kind: 'biblioteca_atividade', activityId: CONJUNTO })
+    const agora = new Date().toISOString()
+    c.gateway.attempts = [
+      {
+        assignmentId: livro.id,
+        profileId: c.PERFIL,
+        attemptId: randomUUID(),
+        revisionId: randomUUID(),
+        state: 'ready_for_review',
+        completionMode: null,
+        startedAt: agora,
+        updatedAt: agora,
+        completedAt: null,
+      },
+    ]
+    // Em D, outra escola, um recado sem ler também.
+    const deD = await abrir(d, jornada)
+    await d.activities.studentSend(d.C, d.PERFIL, deD.id, { body: 'Oi' })
+
+    const atencao = await c.activities.attention(c.C, c.paula)
+    expect(atencao.progressUnavailable).toBe(false)
+    expect(
+      atencao.items.map((i) => [i.activity.id, i.activity.status, i.unreadMessages, i.toLook]),
+    ).toEqual([
+      [livro.id, 'ativa', 0, 1],
+      [encerrada.id, 'encerrada', 1, 0],
+      [velha.id, 'ativa', 1, 0],
+    ])
+    expect(atencao.items.map((i) => i.activity.id)).not.toContain(nova.id)
+    // O Rui (só o 6º de C) não vê as contas do 5º; a Paula de D vê só a de D.
+    expect(await c.activities.attention(c.C, rui)).toEqual({
+      items: [],
+      progressUnavailable: false,
+    })
+    expect((await d.activities.attention(d.C, d.paula)).items.map((i) => i.activity.id)).toEqual([
+      deD.id,
+    ])
+    // A Paula de C não é da equipe de D.
+    expect(await erroDe(() => d.activities.attention(d.C, c.paula))).toBeInstanceOf(Error)
+    // A política: no espaço de D, as turmas de C não têm conta nenhuma, nem pedindo pelos ids; no
+    // de C, a turma de D pedida junto não traz nada de D.
+    const repoD = new DrizzleSchoolActivitiesTenantRepository(connection.db, d.C)
+    expect(
+      await repoD.run(null, (tx) => tx.unreadActivities([c.quinto.id, c.sexto.id], 20)),
+    ).toEqual({ ok: true, value: [] })
+    const repoC = new DrizzleSchoolActivitiesTenantRepository(connection.db, c.C)
+    const deC = await repoC.run(null, (tx) => tx.unreadActivities([c.quinto.id, d.quinto.id], 20))
+    expect(deC.ok ? deC.value.map((i) => [i.activity.id, i.unread]) : null).toEqual([
+      [encerrada.id, 1],
+      [velha.id, 1],
+    ])
+    // Lido pela professora, sai da conta.
+    const aluno0 = velha.recipients.find((r) => r.name === 'Aluno 0')?.enrollmentId ?? ''
+    await c.activities.markThreadRead(c.C, velha.id, aluno0, c.paula)
+    expect((await c.activities.attention(c.C, c.paula)).items.map((i) => i.activity.id)).toEqual([
+      livro.id,
+      encerrada.id,
+    ])
+  })
+
   test('E4 (revisão): duas criações com o mesmo requestId ao mesmo tempo devolvem a mesma; o pedido da tarefa antiga dá 409', async () => {
     const { C, quinto, paula, gestao, gateway, activities } = await escolaE4('escola-e4-pedido')
     // A corrida de verdade: as duas transações passam pela busca do pedido antes de qualquer uma

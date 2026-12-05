@@ -10,9 +10,17 @@
 - Rota nova `GET …/school/classes/:classId/students` (`activities.classStudents`): as matrículas
   abertas da turma (nome, situação, se o perfil existe). A professora só nas turmas dela (outra turma é
   404); a gestão e a coordenação, todas.
+- Revisão da A3: rota nova `GET …/school/attention` (`activities.attention`, o "Pede sua atenção" do
+  P1). Só nas turmas da própria pessoa (`teacherClassIds`, também para quem é gestão ou coordenação):
+  as abertas (`listActivities`) e as encerradas com recado de aluno sem ler (porta nova
+  `unreadActivities`, as contas antes do teto e depois a vista), até
+  `SCHOOL_ATTENTION_MAX_ACTIVITIES` (20) de cada. Na biblioteca, os trabalhos para olhar saem das
+  tentativas `ready_for_review` no Members (uma leitura por atividade, juntas, depois da transação;
+  sem leitura, `toLook: null` e `progressUnavailable`). Só volta a atividade que pede alguma coisa.
+  O fake `schoolAttempts` filtra pelo `assignmentId` quando a tentativa tem um.
 - Testes: `institution-school.service`, `institution-school-activities.service`, `activities-routes`,
-  `school-routes` e o caso do `myClasses` em `tests/db/isolation.test.ts`. Detalhes:
-  `docs/implantacao/escola/README.md`, A3.
+  `school-routes` e os casos do `myClasses` e da atenção (revisão) em `tests/db/isolation.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, A3.
 
 ## O convite pelo app Escola e a equipe da escola (05/12/2026, lote A2)
 

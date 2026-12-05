@@ -13,6 +13,10 @@ import {
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type { Course, Lesson, ModuleWithLessons } from '../../domain/course/course'
 import { isCourseAccessible } from '../../domain/course/course'
+import {
+  KidsJourneyInitializingError,
+  KidsJourneyUnavailableError,
+} from '../../domain/kids-journey/kids-journey.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { SchoolTeachingReader } from '../../domain/ports/school-teaching-reader.port'
@@ -74,7 +78,7 @@ export class SchoolTeachingService {
   ) {}
 
   async journey(accountId: string, level?: string): Promise<SchoolJourneyView> {
-    const { curriculum } = await this.deps.curriculum.publishedCurriculum()
+    const curriculum = await this.publishedCurriculum()
     if (!curriculum) return { stages: [], stage: null }
     const stages = curriculum.stages.map((stage) => ({ level: stage.level, title: stage.title }))
     const picked = curriculum.stages.find((stage) => stage.level === level) ?? curriculum.stages[0]
@@ -120,6 +124,25 @@ export class SchoolTeachingService {
         goal: picked.goal ?? null,
         courses,
       },
+    }
+  }
+
+  /**
+   * O currículo publicado da Jornada. Revisão da A3: a política ainda sendo preparada ou não
+   * publicada é "a Jornada ainda não foi publicada" (a vista vazia), não uma falha da leitura.
+   */
+  private async publishedCurriculum(): Promise<
+    Awaited<ReturnType<KidsJourneyQueryService['publishedCurriculum']>>['curriculum']
+  > {
+    try {
+      return (await this.deps.curriculum.publishedCurriculum()).curriculum
+    } catch (error) {
+      if (
+        error instanceof KidsJourneyInitializingError ||
+        error instanceof KidsJourneyUnavailableError
+      )
+        return null
+      throw error
     }
   }
 
