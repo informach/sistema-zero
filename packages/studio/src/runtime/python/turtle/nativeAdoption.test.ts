@@ -16,6 +16,7 @@ function source(images = false) {
   })
   if (images) bitmaps.adopt(1, { width: 1, height: 1, close() {} })
   let failPaint = false
+  let paints = 0
   const owner = createTurtleNativeAdoption({
     epoch: () => 1,
     settled: () => true,
@@ -24,6 +25,7 @@ function source(images = false) {
     retainImage: (id) => bitmaps.lease(id),
     hasSprite: (layer, id) => layer === 1 && sprites.has(id),
     changed() {
+      paints++
       if (failPaint) {
         failPaint = false
         throw new Error('native paint failed')
@@ -57,6 +59,7 @@ function source(images = false) {
     items,
     bitmaps,
     model,
+    paints: () => paints,
     failNextPaint() {
       failPaint = true
     },
@@ -159,6 +162,17 @@ test('preserving an ended source keeps only its bounded glyph until the confirme
     expect(f.bitmaps.inspect().leases).toBe(0)
     binding.retire()
     expect(f.bitmaps.inspect().leases).toBe(0)
+  } finally {
+    f.owner.dispose()
+    f.bitmaps.dispose()
+  }
+})
+
+test('an empty source reset schedules no host repaint in an individual Turtle game', () => {
+  const f = source()
+  try {
+    f.owner.reset()
+    expect(f.paints()).toBe(0)
   } finally {
     f.owner.dispose()
     f.bitmaps.dispose()

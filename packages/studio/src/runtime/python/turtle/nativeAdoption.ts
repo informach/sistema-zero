@@ -289,13 +289,28 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
       return true
     },
     reset() {
-      // The admitted owner may retain an ended execution's appearance until the kernel
-      // removes its entity. A new child screen never acquires that old receipt.
-      for (const entry of [...actors.values()]) if (!entry.preserved) retire(entry, false)
+      // A protected owner can retain an ended execution's confirmed glyph. A new source
+      // never acquires that receipt. An empty solo reset has no presentation work.
+      const changed = actors.size > 0 || retiredActors.size > 0
+      const errors: unknown[] = []
+      for (const entry of [...actors.values()]) {
+        if (entry.preserved) continue
+        try {
+          retire(entry, false)
+        } catch (error) {
+          errors.push(error)
+        }
+      }
       hidden.clear()
       retiredActors.clear()
       retiredSources = new WeakSet()
-      source.changed()
+      try {
+        if (changed) source.changed()
+      } catch (error) {
+        errors.push(error)
+      }
+      if (errors.length)
+        throw new AggregateError(errors, 'Não foi possível liberar as formas da tela anterior.')
     },
     dispose() {
       if (disposed) return
