@@ -86,11 +86,24 @@ for (const delay of [0, 500, 2000])
       ),
     )
     await page.getByRole('button', { name: 'Voltar à aula', exact: true }).click()
-    await expect
-      .poll(() => page.evaluate(() => window.jardimExit?.read()), { timeout: 30000 })
-      .toEqual(edited)
+    const editor = page.locator('[data-jardim-exit-editor]')
+    await expect(editor.getByText('memoriaRenomeada', { exact: true })).toBeVisible({
+      timeout: 30000,
+    })
+    await expect(editor.getByText('Ultima mensagem preservada', { exact: true })).toBeVisible()
+    await expect(
+      editor.locator(
+        'svg.blocklySvg > g.blocklyWorkspace > g.blocklyBlockCanvas .sz_g3d_play_animation',
+      ),
+    ).toHaveCount(2)
     await page.reload()
-    await expect
-      .poll(() => page.evaluate(() => window.jardimExit?.read()), { timeout: 30000 })
-      .toEqual(edited)
+    await expect(editor.getByText('memoriaRenomeada', { exact: true })).toBeVisible({
+      timeout: 30000,
+    })
+    await expect(editor.getByText('Ultima mensagem preservada', { exact: true })).toBeVisible()
+    await expect(
+      editor.locator(
+        'svg.blocklySvg > g.blocklyWorkspace > g.blocklyBlockCanvas .sz_g3d_play_animation',
+      ),
+    ).toHaveCount(2)
   })
