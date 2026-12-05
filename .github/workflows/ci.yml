@@ -874,6 +874,11 @@ jobs:
           for prova in minhas-turmas turma atividades jornada atribuir em-sala resultado trabalho formacao; do
             node "packages/escola/tests/${prova}-browser.mjs"
           done
+      - name: Aula da professora no app Escola (A4, curso e aula)
+        run: |
+          for prova in curso aula; do
+            node "packages/escola/tests/${prova}-browser.mjs"
+          done
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
