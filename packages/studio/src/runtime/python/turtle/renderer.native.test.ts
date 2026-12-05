@@ -297,3 +297,26 @@ test('an actual empty compound has no drawable items, keeps its binding and is n
     renderer.dispose()
   }
 })
+
+test('source-ending lifecycle runs before mutable screen reset and admits one owner only', async () => {
+  const { renderer } = await screen()
+  try {
+    const seen: number[] = [],
+      epoch = renderer.native.epoch()
+    const detach = renderer.native.onSourceEnding(() => seen.push(renderer.native.epoch()))
+    expect(() => renderer.native.onSourceEnding(() => {})).toThrow()
+    await renderer.exchange(request([{ op: 'open' }]), [])
+    expect(seen).toEqual([epoch])
+    expect(renderer.native.epoch()).toBeGreaterThan(epoch)
+    detach()
+    const stop = renderer.native.onSourceEnding(() => seen.push(renderer.native.epoch()))
+    detach() // An old release cannot revoke a new owner.
+    await renderer.exchange(request([{ op: 'delete', id: 'all' }]), [])
+    expect(seen.length).toBe(2)
+    await renderer.exchange(request([{ op: 'close' }], false), [])
+    expect(seen.length).toBe(3)
+    stop()
+  } finally {
+    renderer.dispose()
+  }
+})
