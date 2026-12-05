@@ -43,6 +43,7 @@ export const SchoolLearningScopeSchema = z
         if (
           scope.request.profileId !== scope.identity.profileId ||
           scope.principal.profileId !== scope.identity.profileId ||
+          Date.parse(scope.generationCreatedAt) > start ||
           !(end > start && end <= start + 2000)
         )
           context.addIssue({ code: 'custom', message: 'Sujeito ou janela escolar inconsistente.' })

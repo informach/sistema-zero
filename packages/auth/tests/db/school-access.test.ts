@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { TooManyRequestsError } from '@sistemazero/core/http'
 import { normalizeSchoolTicketCode } from '@sistemazero/core/institutions'
+import { SchoolLearningScopeSchema } from '@sistemazero/core/learning-identity'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -65,6 +66,13 @@ import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 const databaseUrl = process.env.TEST_DATABASE_URL
 const INTERNAL_TOKEN = 'internal-token-for-school-tests'
 const STAFF = '33333333-3333-4333-8333-333333333333'
+
+const privateHttpApp = () =>
+  new Elysia().onError({ as: 'global' }, ({ code, error, set }) => {
+    const result = buildErrorResponse({ code, error, logger: silentLogger })
+    set.status = result.status
+    return result.body
+  })
 
 /** A falha de uma promessa (o `expect().rejects` do Bun trava com o postgres.js nesta suíte). */
 const failure = (promise: PromiseLike<unknown>) =>
@@ -966,7 +974,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect((await origin.commercialProfile(second.profileId, new Date())).model).toBe(
       'unavailable_profile',
     )
-    const app = new Elysia().use(
+    const app = privateHttpApp().use(
       accessIdentityRoutes({
         service: new ReadAccessIdentityService(origin, () => new Date()),
         internalToken: INTERNAL_TOKEN,
@@ -990,10 +998,10 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       profileId: school.profileId,
       model: 'profile_allocation',
     })
-    expect((await read({})).status).not.toBe(200)
+    expect((await read({})).status).toBe(401)
     expect(
       (await read({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
-    ).not.toBe(200)
+    ).toBe(401)
   })
 
   test('prova escolar conserva a origem sem conta no resgate e recusa escola, aluno e sessão diferentes', async () => {
@@ -1033,7 +1041,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       { ...request, sessionId: randomUUID() },
     ])
       expect((await reader.read(wrong)).state).toBe('denied')
-    const app = new Elysia().use(
+    const app = privateHttpApp().use(
       schoolLearningScopeRoutes({
         service: new ReadSchoolLearningScopeService(reader, () => new Date()),
         internalToken: INTERNAL_TOKEN,
@@ -1050,11 +1058,13 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     const response = await readHttp({ 'x-internal-token': INTERNAL_TOKEN })
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
-    expect((await response.json()).identity).toEqual(before.identity)
-    expect((await readHttp({})).status).not.toBe(200)
+    const received = SchoolLearningScopeSchema.parse(await response.json())
+    if (received.state !== 'resolved') throw new Error('Prova HTTP não resolvida.')
+    expect(received.identity).toEqual(before.identity)
+    expect((await readHttp({})).status).toBe(401)
     expect(
       (await readHttp({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
-    ).not.toBe(200)
+    ).toBe(401)
     await service().redeemTicket(claimsOf(adult), {
       code: await ticket(student.registrationId),
       birthDate: '2016-03-14',

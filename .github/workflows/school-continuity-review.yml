@@ -129,6 +129,7 @@ jobs:
           bun test tests/unit/learner-courses.test.ts
           bun test tests/unit/profile-scoped-access.test.ts
           bun test tests/unit/family-profile-allocations.test.ts
+          bun test tests/unit/school-learning-context.test.ts
       - name: Sessão parental e comprovantes no BFF
         working-directory: packages/member-shell
         run: bun test tests/family-profile-creation-route.test.ts
@@ -144,7 +145,7 @@ jobs:
         working-directory: packages/auth
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
-        run: bun test tests/db/school-access.test.ts
+        run: bun test tests/db/school-access.test.ts tests/unit/school-learning-scope.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

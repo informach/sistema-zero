@@ -15,7 +15,12 @@ export class ReadSchoolLearningScopeService {
     const request = SchoolLearningScopeRequestSchema.parse(input),
       started = this.clock().getTime()
     if (!Number.isFinite(started)) throw new StudyAuthorityUnavailableError()
-    const result = SchoolLearningScopeSchema.parse(await this.repository.read(request))
+    let result: ReturnType<typeof SchoolLearningScopeSchema.parse>
+    try {
+      result = SchoolLearningScopeSchema.parse(await this.repository.read(request))
+    } catch {
+      throw new StudyAuthorityUnavailableError()
+    }
     const now = this.clock().getTime()
     if (
       !Number.isFinite(now) ||

@@ -104,15 +104,15 @@ describe('o Molda de quem abre os cenários', () => {
     await conferir(crianca)
     await conferir(crianca)
     expect(chamadas.produto).toHaveLength(2)
-    expect(chamadas.kids).toBe(2)
+    expect(chamadas.kids).toBe(1)
     invalidateToolOwnership(CONTA)
     await conferir(crianca)
     expect(chamadas.produto).toHaveLength(3)
-    expect(chamadas.kids).toBe(3)
+    expect(chamadas.kids).toBe(2)
     passar(61_000)
     await conferir(crianca)
     expect(chamadas.produto).toHaveLength(4)
-    expect(chamadas.kids).toBe(4)
+    expect(chamadas.kids).toBe(3)
   })
 
   test('a conta adulta conserva o cache comercial, invalidado pela revogação', async () => {

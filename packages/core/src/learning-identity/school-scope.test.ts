@@ -58,6 +58,7 @@ test('outro sujeito, conta substituta ou janela renovada não são uma identidad
     { ...proof, principal: { kind: 'learner_profile', profileId: randomUUID() } },
     { ...proof, principal: { kind: 'adult_account', accountId: randomUUID() } },
     { ...proof, validUntil: '2026-12-05T13:00:03.000Z' },
+    { ...proof, generationCreatedAt: '2026-12-05T14:00:00.000000Z' },
   ])
     expect(SchoolLearningScopeSchema.safeParse(changed).success).toBe(false)
 })
