@@ -54,8 +54,8 @@ export type PythonTurtleAppearance =
   | {
       readonly role: 'turtle'
       readonly size: number
-      /** Campo de apresentação com o índice da cor na paleta (ex.: `field.cor`). */
-      readonly colorField: string
+      /** A field palette index, or null for the participant's palette color. */
+      readonly colorField: string | null
     }
   | {
       readonly role: 'point'
@@ -90,6 +90,8 @@ export interface PythonTurtleBridgeOptions {
   readonly buttons?: Readonly<Record<string, string>>
   /** Trusted authoring host: controls start disabled until a live own handle is bound. */
   readonly authoringControls?: boolean
+  /** The simulator HUD is separate from a child's authored game UI. */
+  readonly systemHud?: boolean
   /** Falha ao entregar um lote (a camada fica como estava; a ponte avisa e segue). */
   onError?(error: unknown): void
 }
@@ -152,6 +154,11 @@ const DEFAULT_BUTTONS: Readonly<Record<string, string>> = {
 }
 const CAMERA_KEY = 'c'
 const SELECT_KEY = 'x'
+export const TURTLE_RESERVED_CONTROL_KEYS: readonly string[] = Object.freeze([
+  ...Object.keys(MOVE_KEYS),
+  CAMERA_KEY,
+  SELECT_KEY,
+])
 const OWN_RING = '#facc15'
 const SELECTED_RING = '#38bdf8'
 const FULL_NOTICE = 'O desenho da partida chegou ao limite: limpem o quadro para continuar.'
@@ -197,7 +204,7 @@ export function createPythonTurtleRuntimeBridge(
     throw new PresentationError('PRESENTATION_INVALID', 'A paleta precisa de cores #rrggbb.')
   if (
     !Number.isSafeInteger(options.drawingBudget) ||
-    options.drawingBudget < 1 ||
+    options.drawingBudget < 0 ||
     options.drawingBudget > TURTLE_PRESENTATION_LIMITS.strokePoints
   )
     throw new PresentationError(
@@ -208,6 +215,11 @@ export function createPythonTurtleRuntimeBridge(
   const pointKinds = new Set(
     options.appearance.flatMap((appearance, kind) => (appearance.role === 'point' ? [kind] : [])),
   )
+  if (pointKinds.size && options.drawingBudget < 1)
+    throw new PresentationError(
+      'PRESENTATION_INVALID',
+      'O desenho precisa de um orçamento de pontos.',
+    )
   const turtleKinds = new Set(
     options.appearance.flatMap((appearance, kind) => (appearance.role === 'turtle' ? [kind] : [])),
   )
@@ -399,8 +411,11 @@ export function createPythonTurtleRuntimeBridge(
     return appearance
   }
 
-  function colorOf(view: AuthorizedEntityView, fieldKey: string) {
-    const index = Math.trunc(numberOf(view.presentation[fieldKey], 0))
+  function colorOf(view: AuthorizedEntityView, fieldKey: string | null) {
+    const index =
+      fieldKey === null
+        ? (view.ownerSlot ?? 1) - 1
+        : Math.trunc(numberOf(view.presentation[fieldKey], 0))
     return palette[((index % palette.length) + palette.length) % palette.length]!
   }
 
@@ -551,6 +566,10 @@ export function createPythonTurtleRuntimeBridge(
   }
 
   function refreshHud() {
+    if (options.systemHud === false) {
+      enqueue({ op: 'hud', lines: [] })
+      return
+    }
     const own = ownTurtle()
     const clue = own?.view.presentation['private.segredo']
     const tally = [
@@ -579,7 +598,10 @@ export function createPythonTurtleRuntimeBridge(
   }
 
   function enqueueNotice() {
-    enqueue({ op: 'notice', text: pointCount() >= options.drawingBudget ? FULL_NOTICE : null })
+    enqueue({
+      op: 'notice',
+      text: options.drawingBudget > 0 && pointCount() >= options.drawingBudget ? FULL_NOTICE : null,
+    })
   }
 
   /** Camada nova com tudo o que a ponte mostra agora (depois de uma falha ou da fila cheia). */
