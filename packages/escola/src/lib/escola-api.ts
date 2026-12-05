@@ -53,7 +53,7 @@ export function escolaErrorMessage(body: unknown, status: number, fallback: stri
 /** Uma chamada ao BFF do Escola, com JSON (ou sem corpo). Nunca lança: rede caída vira status 0. */
 export async function escolaFetch<T = unknown>(
   path: string,
-  init: { method?: 'POST' | 'PUT' | 'DELETE'; body?: unknown } = {},
+  init: { method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown } = {},
 ): Promise<EscolaResult<T>> {
   try {
     const res = await fetch(path, {

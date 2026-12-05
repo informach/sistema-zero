@@ -2,13 +2,19 @@ import 'server-only'
 import type {
   InstitutionPersonView,
   SchoolActivitiesPageView,
+  SchoolActivityDetailView,
+  SchoolActivityResultsView,
   SchoolChargeSpaceView,
+  SchoolClassSessionView,
+  SchoolClassStudentView,
   SchoolClassView,
   SchoolContractSummaryView,
   SchoolDeviceView,
   SchoolImplantationView,
   SchoolImportBatchView,
   SchoolStudentsView,
+  SchoolTeacherClassView,
+  SchoolThreadView,
   SchoolUnitView,
   SchoolYearView,
 } from '@sistemazero/core/institutions'
@@ -137,6 +143,68 @@ export const readImport = cache((institutionId: string, batchId: string) =>
     institutionId,
     `/imports/${encodeURIComponent(batchId)}`,
     (body) => isObject(body.batch),
+  ),
+)
+
+// ── As telas do professor (A3) ──────────────────────────────────────────────────────────────
+
+const seg = (id: string) => encodeURIComponent(id)
+
+/** As turmas em que a pessoa dá aula (P1), com a vista inteira de cada uma. */
+export const readMyClasses = cache((institutionId: string) =>
+  readSpace<{ classes: SchoolTeacherClassView[] }>(institutionId, '/my-classes', listOf('classes')),
+)
+
+/** Os alunos da turma com a matrícula aberta (P2 e P5). */
+export const readClassStudents = cache((institutionId: string, classId: string) =>
+  readSpace<{ students: SchoolClassStudentView[] }>(
+    institutionId,
+    `/classes/${seg(classId)}/students`,
+    listOf('students'),
+  ),
+)
+
+/** A atividade com quem recebeu, as versões da instrução e quem entrou depois (P7). */
+export const readActivity = cache((institutionId: string, activityId: string) =>
+  readSpace<{ activity: SchoolActivityDetailView }>(
+    institutionId,
+    `/activities/${seg(activityId)}`,
+    (body) =>
+      isObject(body.activity) &&
+      isObject(body.activity.content) &&
+      Array.isArray(body.activity.recipients),
+  ),
+)
+
+/**
+ * O que cada aluno fez (P1, P2, P6, P7 e P8). Uma turma tem até 40 alunos: a página de 60 traz a
+ * turma inteira de uma vez.
+ */
+export const readResults = cache((institutionId: string, activityId: string) =>
+  readSpace<SchoolActivityResultsView>(
+    institutionId,
+    `/activities/${seg(activityId)}/results`,
+    (body) => Array.isArray(body.rows) && isObject(body.counts) && isObject(body.content),
+    { limit: 60 },
+  ),
+)
+
+/** A conversa da atividade com um aluno, os recados mais novos primeiro (P8). */
+export const readThread = cache((institutionId: string, activityId: string, enrollmentId: string) =>
+  readSpace<SchoolThreadView>(
+    institutionId,
+    `/activities/${seg(activityId)}/threads/${seg(enrollmentId)}`,
+    listOf('messages'),
+    { limit: 100 },
+  ),
+)
+
+/** A aula em sala aberta agora na turma (`session: null` sem aula). */
+export const readClassSession = cache((institutionId: string, classId: string) =>
+  readSpace<{ session: SchoolClassSessionView | null }>(
+    institutionId,
+    `/classes/${seg(classId)}/session`,
+    (body) => body.session === null || isObject(body.session),
   ),
 )
 

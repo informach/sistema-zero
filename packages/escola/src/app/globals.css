@@ -915,6 +915,165 @@
     white-space: nowrap;
   }
 
+  /*
+   * As telas do professor (A3): o cartão da atividade da biblioteca, a linha da aula no mapa da
+   * Jornada, o aluno na aula em sala, o recado, o interruptor do Zappy e a escolha de "para quem".
+   */
+  textarea.escola-input {
+    height: auto;
+    min-height: 112px;
+    padding: 12px 16px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .escola-act {
+    background: var(--sz-escola-card);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 0 var(--sz-escola-line);
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .escola-act[aria-current="true"] {
+    box-shadow: 0 0 0 3px var(--sz-escola-action);
+  }
+  .escola-act:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-act-in {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .escola-thumb {
+    min-height: 96px;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 18px;
+    background: var(--sz-escola-brand-surface);
+    color: var(--sz-escola-brand);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .escola-les {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--sz-escola-line);
+    flex-wrap: wrap;
+  }
+  .escola-les:first-of-type {
+    border-top: 0;
+  }
+  .escola-les .escola-grow {
+    flex: 1 1 260px;
+  }
+  .escola-kid {
+    background: var(--sz-escola-page);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .escola-msgs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .escola-msg {
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 92%;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .escola-msg[data-from="aluno"] {
+    background: var(--sz-escola-page);
+    align-self: flex-start;
+  }
+  .escola-msg[data-from="professor"] {
+    background: var(--sz-escola-brand-surface);
+    align-self: flex-end;
+  }
+  .escola-msg[data-kind="ajuda"] {
+    background: var(--sz-escola-cta-surface);
+    border: 1.5px solid var(--sz-escola-cta);
+  }
+  .escola-switch {
+    position: relative;
+    width: 56px;
+    height: 32px;
+    flex: 0 0 56px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--sz-escola-field);
+    cursor: pointer;
+  }
+  .escola-switch::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--sz-escola-card);
+    transition: transform 0.15s ease;
+  }
+  .escola-switch[aria-checked="true"] {
+    background: var(--sz-escola-success);
+  }
+  .escola-switch[aria-checked="true"]::after {
+    transform: translateX(24px);
+  }
+  .escola-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .escola-switch:focus-visible {
+    outline: 3px solid var(--sz-escola-action-light);
+    outline-offset: 2px;
+  }
+  .escola-radio {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1.5px solid var(--sz-escola-line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .escola-radio:has(input:checked) {
+    border-color: var(--sz-escola-action);
+    background: color-mix(in oklab, var(--sz-escola-action) 6%, white);
+  }
+  .escola-radio input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    flex: 0 0 20px;
+    accent-color: var(--sz-escola-action);
+  }
+  .escola-picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 8px;
+  }
+
   @media (max-width: 700px) {
     .escola-main,
     .escola-full {

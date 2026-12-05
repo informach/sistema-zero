@@ -10,6 +10,8 @@ export type EscolaIconName =
   | 'info'
   | 'seta'
   | 'relogio'
+  | 'recado'
+  | 'alerta'
 
 /** Os ícones de traço das telas do canvas (os mesmos desenhos, 24×24, cor do texto). */
 const PATHS: Record<EscolaIconName, ReactNode> = {
@@ -88,6 +90,14 @@ const PATHS: Record<EscolaIconName, ReactNode> = {
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
+    </>
+  ),
+  // A3: os recados dos alunos e o aviso antes de atribuir.
+  recado: <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z" />,
+  alerta: (
+    <>
+      <path d="M12 3 2 21h20z" />
+      <path d="M12 10v5M12 18h.01" />
     </>
   ),
 }

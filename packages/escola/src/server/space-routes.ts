@@ -12,17 +12,19 @@ import {
 } from './space-bff'
 
 /**
- * As mutações das telas da gestão (A2) pelo BFF `/api/escola/*`, numa tabela só. Cada entrada diz
- * o método, o caminho do app (com `:id` para os uuids), o caminho no espaço da escola, quem a tela
- * deixa chamar e os campos que o corpo pode levar (o resto é jogado fora). O serviço das escolas
- * repete a conferência da função, das réguas e da escola.
+ * As mutações das telas da gestão (A2) e do professor (A3) pelo BFF `/api/escola/*`, numa tabela
+ * só. Cada entrada diz o método, o caminho do app (com `:id` para os uuids), o caminho no espaço da
+ * escola, quem a tela deixa chamar e os campos que o corpo pode levar (o resto é jogado fora). O
+ * serviço das escolas repete a conferência da função, das réguas, da escola e da turma.
  */
 
-type Method = 'POST' | 'PUT' | 'DELETE'
+type Method = 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 type Body = Record<string, unknown>
 
 const GESTAO: readonly SchoolStaffRole[] = ['gestao']
 const ORGANIZAR: readonly SchoolStaffRole[] = ['gestao', 'coordenacao']
+/** Quem dá aula (A3): o professor (só nas turmas dele, o serviço confere), a gestão e a coordenação. */
+const EQUIPE: readonly SchoolStaffRole[] = ['gestao', 'coordenacao', 'professor']
 
 export interface SpaceRoute {
   method: Method
@@ -35,7 +37,12 @@ export interface SpaceRoute {
   body?: (raw: unknown) => Body | null
   /** O teto do corpo (16 KB; a planilha, 512 KB). */
   maxBytes?: number
+  /** O prazo da chamada ao serviço (A3: a atividade lê o conteúdo no Members antes de gravar). */
+  timeoutMs?: number
 }
+
+/** O campo que vai ao serviço como `null` de propósito (tirar o prazo). */
+const SEND_NULL = Symbol('null')
 
 function text(raw: Body, key: string, max: number, required = true): string | null | undefined {
   const value = raw[key]
@@ -51,7 +58,8 @@ function pick(raw: unknown, fields: Record<string, (raw: Body) => unknown>): Bod
   for (const [key, read] of Object.entries(fields)) {
     const value = read(raw)
     if (value === null) return null
-    if (value !== undefined) out[key] = value
+    if (value === SEND_NULL) out[key] = null
+    else if (value !== undefined) out[key] = value
   }
   return out
 }
@@ -60,6 +68,59 @@ const optionalUuid = (key: string) => (raw: Body) => {
   const value = raw[key]
   if (value === undefined || value === null || value === '') return undefined
   return isUuid(value) ? value.toLowerCase() : null
+}
+
+const requiredUuid = (key: string) => (raw: Body) => {
+  const value = raw[key]
+  return isUuid(value) ? value.toLowerCase() : null
+}
+
+const optionalFlag = (key: string) => (raw: Body) => {
+  const value = raw[key]
+  if (value === undefined) return undefined
+  return typeof value === 'boolean' ? value : null
+}
+
+/** A lista de matrículas (até 40, a turma cheia), em minúsculas. */
+const uuidList = (key: string, required: boolean) => (raw: Body) => {
+  const value = raw[key]
+  if (value === undefined) return required ? null : undefined
+  if (!Array.isArray(value) || value.length > 40 || !value.every(isUuid)) return null
+  return value.map((id: string) => id.toLowerCase())
+}
+
+/** O prazo: um dia `AAAA-MM-DD`, ou `null` para tirar o prazo. */
+const dueOn = (raw: Body) => {
+  const value = raw.dueOn
+  if (value === undefined) return undefined
+  if (value === null) return SEND_NULL
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
+}
+
+/** O conteúdo da atividade: a aula da Jornada ou a atividade da Biblioteca Escolar. */
+const activityContent = (raw: Body) => {
+  const value = raw.content
+  if (!isRecord(value)) return null
+  if (value.kind === 'jornada_aula' && isUuid(value.lessonId))
+    return { kind: 'jornada_aula', lessonId: value.lessonId.toLowerCase() }
+  if (value.kind === 'biblioteca_atividade' && isUuid(value.activityId))
+    return { kind: 'biblioteca_atividade', activityId: value.activityId.toLowerCase() }
+  return null
+}
+
+const audience = (raw: Body) => {
+  const value = raw.audience
+  if (value === undefined) return undefined
+  return value === 'turma' || value === 'alunos' ? value : null
+}
+
+/** A duração da aula em sala, em minutos inteiros (o serviço confere de 10 ao teto do env). */
+const minutes = (raw: Body) => {
+  const value = raw.durationMinutes
+  if (value === undefined) return undefined
+  return typeof value === 'number' && Number.isInteger(value) && value > 0 && value <= 240
+    ? value
+    : null
 }
 
 export const SPACE_ROUTES: readonly SpaceRoute[] = [
@@ -204,6 +265,105 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
     upstream: ({ id }) => `/devices/${id}/revoke`,
     roles: ORGANIZAR,
   },
+  // A3, P5 Atribuir atividade: o rascunho ou a atividade já atribuída (`open: true`). O mesmo
+  // `requestId` devolve a mesma (o duplo clique não cria duas).
+  {
+    method: 'POST',
+    pattern: ['atividades'],
+    upstream: () => '/activities',
+    roles: EQUIPE,
+    timeoutMs: 25_000,
+    body: (raw) =>
+      pick(raw, {
+        requestId: optionalUuid('requestId'),
+        classId: requiredUuid('classId'),
+        content: activityContent,
+        instruction: (b) => text(b, 'instruction', 4000, false),
+        dueOn,
+        mayContinueAtHome: optionalFlag('mayContinueAtHome'),
+        audience,
+        enrollmentIds: uuidList('enrollmentIds', false),
+        open: optionalFlag('open'),
+      }),
+  },
+  // P7: mudar o prazo, a instrução ou "pode continuar em casa"; atribuir o rascunho; encerrar (ou
+  // descartar o rascunho); enviar para quem entrou depois na turma.
+  {
+    method: 'PATCH',
+    pattern: ['atividades', ':id'],
+    upstream: ({ id }) => `/activities/${id}`,
+    roles: EQUIPE,
+    timeoutMs: 25_000,
+    body: (raw) =>
+      pick(raw, {
+        instruction: (b) => text(b, 'instruction', 4000, false),
+        dueOn,
+        mayContinueAtHome: optionalFlag('mayContinueAtHome'),
+      }),
+  },
+  {
+    method: 'POST',
+    pattern: ['atividades', ':id', 'atribuir'],
+    upstream: ({ id }) => `/activities/${id}/open`,
+    roles: EQUIPE,
+    timeoutMs: 25_000,
+  },
+  {
+    method: 'POST',
+    pattern: ['atividades', ':id', 'encerrar'],
+    upstream: ({ id }) => `/activities/${id}/close`,
+    roles: EQUIPE,
+  },
+  {
+    method: 'POST',
+    pattern: ['atividades', ':id', 'quem-entrou'],
+    upstream: ({ id }) => `/activities/${id}/students`,
+    roles: EQUIPE,
+    body: (raw) => pick(raw, { enrollmentIds: uuidList('enrollmentIds', true) }),
+  },
+  // P8: o recado para o aluno e marcar os recados dele como lidos.
+  {
+    method: 'POST',
+    pattern: ['atividades', ':id', 'recados', ':matricula'],
+    upstream: ({ id, matricula }) => `/activities/${id}/threads/${matricula}/messages`,
+    roles: EQUIPE,
+    body: (raw) => pick(raw, { body: (b) => text(b, 'body', 4000) }),
+  },
+  {
+    method: 'POST',
+    pattern: ['atividades', ':id', 'recados', ':matricula', 'lidos'],
+    upstream: ({ id, matricula }) => `/activities/${id}/threads/${matricula}/read`,
+    roles: EQUIPE,
+  },
+  // P6 Em sala: começar a aula, ligar e desligar o Zappy e encerrar.
+  {
+    method: 'POST',
+    pattern: ['turmas', ':id', 'aula'],
+    upstream: ({ id }) => `/classes/${id}/session`,
+    roles: EQUIPE,
+    body: (raw) =>
+      pick(raw, {
+        durationMinutes: minutes,
+        zappyWindow: optionalFlag('zappyWindow'),
+        assignmentId: optionalUuid('assignmentId'),
+      }),
+  },
+  {
+    method: 'PATCH',
+    pattern: ['aulas', ':id'],
+    upstream: ({ id }) => `/sessions/${id}`,
+    roles: EQUIPE,
+    body: (raw) =>
+      pick(raw, {
+        zappyWindow: (b) => (typeof b.zappyWindow === 'boolean' ? b.zappyWindow : null),
+      }),
+  },
+  {
+    method: 'POST',
+    pattern: ['aulas', ':id', 'encerrar'],
+    upstream: ({ id }) => `/sessions/${id}/close`,
+    roles: EQUIPE,
+  },
 ]
 
 /** A entrada da tabela que casa o pedido, com os uuids. Puro (o teste usa direto). */
@@ -249,6 +409,7 @@ export async function dispatchSpaceRoute(
     ...(body ? { body } : route.method === 'DELETE' ? {} : { body: {} }),
     // A planilha leva até 500 alunos numa transação (a borda dá 30 s para salvar).
     ...(route.pattern[0] === 'planilhas' ? { timeoutMs: 35_000 } : {}),
+    ...(route.timeoutMs ? { timeoutMs: route.timeoutMs } : {}),
   })
   return relay(result)
 }

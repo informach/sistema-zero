@@ -95,6 +95,9 @@ export function TurmasView({ data }: { data: ClassesData }) {
                     <Line label="Biblioteca Escolar">
                       {klass.libraryCovered ? 'Contratada' : 'Não contratada'}
                     </Line>
+                    <a className="escola-link" href={`/turmas/${klass.id}`}>
+                      Abrir a turma
+                    </a>
                     <ClassActions klass={klass} teachers={data.teachers} />
                   </section>
                 )

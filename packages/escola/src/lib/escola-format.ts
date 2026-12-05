@@ -174,3 +174,21 @@ export function initialOf(name: string | null | undefined): string {
 export function firstName(name: string | null | undefined): string {
   return name?.trim().split(/\s+/)[0] ?? ''
 }
+
+const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'] as const
+
+/** "Terça, 9 de março" (A3, o cabeçalho do professor e a aula em sala), no dia de São Paulo. */
+export function formatWeekdayDay(at: Date): string {
+  const day = saoPauloDay(at)
+  const parts = dayParts(day)
+  if (!parts) return ''
+  const weekday = new Date(Date.UTC(parts.year, parts.month - 1, parts.day)).getUTCDay()
+  return `${WEEKDAYS[weekday]}, ${formatDayMonth(day)}`
+}
+
+/** "15h" ou "15h50" no fuso de São Paulo. */
+export function formatHour(iso: string): string {
+  const [hour, minute] = formatTime(iso).split(':')
+  if (!hour) return ''
+  return `${Number(hour)}h${minute && minute !== '00' ? minute : ''}`
+}
