@@ -129,6 +129,8 @@ describe('M-1: o que o player grava hoje volta IDÊNTICO nas 45 cenas', () => {
 })
 
 describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
+  // Cada cena é um caso independente: conserva todos os campos e o prazo por cenário,
+  // sem acumular dezenas de cenários no timeout de uma única função de teste.
   test.each(
     SCENE_IDS,
   )('%s: qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {

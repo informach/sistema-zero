@@ -176,15 +176,21 @@ export default defineConfig({
                 [
                   /(?:[\\/]src[\\/](?:monaco[\\/]modelPaths|core[\\/](?:assetBinary|project|blankProject|projectAssets|pintaImageAsset|proAssets|proModelMetadata|proPaths|proAssetPaths|proProject)|creations[\\/]content-fingerprint|preview[\\/](?:limits|scriptIntegrity|types)|studio[\\/](?:observation|code-observation|pro-runtime|pro-revision|runtime-environment|examples-visibility|layoutContext|portable-path|python-learning|python-source-positions|python-material-policy)|state[\\/]pythonProjectLayout|runtime[\\/]types|hooks[\\/](?:useMeasuredWidth|useDebounced)|components[\\/](?:layout[\\/](?:TabStrip|layoutBreakpoints)|preview[\\/]playerOriginAdapter|assets[\\/]has3DConsumer))\.tsx?$|[\\/]core[\\/]src[\\/]studio[\\/](?:project-identity|pinta-image|project-environment|runtime-catalog|python-provided-modules|python-provided-modules-render|python-preview-input|python-preview-reference|pro-artifact)\.ts$|[\\/]studio[\\/]src[\\/]runtime[\\/]python[\\/]turtle[\\/]contract\.ts$|[\\/]zustand[\\/]esm[\\/](?:vanilla|react)[\\/]shallow\.mjs$)/
                     .source,
+                  // Integrity and material contracts need this import-free primitive. Keeping
+                  // its initializer in a lazy player chunk creates a reverse dependency from
+                  // this shared contract chunk and can run project initializers before assignment.
+                  /[\\/]core[\\/]src[\\/]security[\\/]sha256\.ts$/.source,
                   coreZodModules.source,
                 ].join('|'),
               ),
             },
             {
               // Both validators run at the same document boundary. Keep the dispatch and
-              // legacy validator together; Python's refinement remains a dynamic import.
+              // legacy validator and its document schema together; Python's refinement
+              // remains a dynamic import. A second lazy document consumer must not
+              // split the already loaded schema into another request per editor mode.
               name: 'studio-document-validation',
-              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata))\.ts$/,
+              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata|project-document))\.ts$/,
             },
             {
               // Blockly-only presentation remains absent from source-only modes.

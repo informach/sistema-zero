@@ -49,6 +49,10 @@ import {
   gameRulesBlockExpression,
   gameRulesBlockToIR,
 } from '../official-extensions/game3dRules/codec'
+import {
+  multiplayerBlockExpression,
+  multiplayerBlockToIR,
+} from '../official-extensions/multiplayer/classicCodec'
 import * as Jt from '../official-extensions/training-game/codec'
 import { world3DNewBlockToIR } from '../official-extensions/world-3d/worldCodec'
 import { resolveCanvas3DAddonImports } from '../three/canvas3dAddons'
@@ -357,6 +361,11 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
     Jt.trainingBlockExpression(block, { field: f, expression: exprInput }) ??
     gameRulesBlockExpression(block, f, exprInput)
   if (rulesExpression) return rulesExpression
+  const multiplayerExpression = multiplayerBlockExpression(block, {
+    field: f,
+    expression: exprInput,
+  })
+  if (multiplayerExpression) return multiplayerExpression
   const gameplayExpression = gameKit3DGameplayBlockExpression(block, f, exprInput)
   if (gameplayExpression) return gameplayExpression
   const webCodec = webCodecForBlockType(block.type)
@@ -1134,15 +1143,16 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
     })
     if (programmingStatement !== PROGRAMMING_CODEC_UNHANDLED) return programmingStatement
   }
-  const tools = {
+  const extensionTools = {
     field: f,
     expression: exprInput,
     statements: (candidate: Blockly.Block, name: string) =>
       getStatementChildren(candidate, name, seen),
   }
-  const training = Jt.trainingBlockToIR(block, tools)
+  const training = Jt.trainingBlockToIR(block, extensionTools)
   if (training) return { kind: 'js', value: training }
-  const rules = gameRulesBlockToIR(block, tools)
+  const rules =
+    gameRulesBlockToIR(block, extensionTools) ?? multiplayerBlockToIR(block, extensionTools)
   if (rules) {
     seen.add(rules.extensionId)
     return { kind: 'js', value: rules.statement }

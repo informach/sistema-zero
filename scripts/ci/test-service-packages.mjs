@@ -11,6 +11,8 @@ const separate = new Set([
   '@sistemazero/marketing-desktop',
   '@sistemazero/molda',
   '@sistemazero/studio',
+  // Kernel e cliente rodam em scripts/multiplayer/test-kernel-suites.ts, com o kernel qualificado.
+  '@sistemazero/multiplayer-sim',
 ])
 const root = JSON.parse(readFileSync('package.json', 'utf8'))
 if (JSON.stringify(root.workspaces) !== JSON.stringify(['packages/*']))

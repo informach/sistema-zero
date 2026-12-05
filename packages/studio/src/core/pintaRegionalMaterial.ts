@@ -1,4 +1,6 @@
-import { awaitWithSignal } from '@sistemazero/core/http'
+// O caminho próprio, não o barril `core/http`: este módulo entra no carregador de cenários
+// gerado (`scene3dRuntime.generated.ts`), e qualquer módulo novo no barril mudava o pacote.
+import { awaitWithSignal } from '@sistemazero/core/http/await-with-signal'
 import { readPngDataUrl, readPngDimensions } from '@sistemazero/core/studio/pinta-png-binary'
 import {
   PINTA_REGION_IMAGE_PNG_LIMITS as limits,

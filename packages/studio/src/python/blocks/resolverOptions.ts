@@ -77,6 +77,7 @@ export function pythonResolverOptionsOf(
     starExports,
     builtinModules: own?.builtinModules ?? new Map(),
     pintaDoorResults: own?.pintaDoorResults,
+    ...(own?.reservedNamespaces?.size ? { reservedNamespaces: own.reservedNamespaces } : {}),
   }
 }
 

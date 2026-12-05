@@ -7,16 +7,21 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
 
   function transitionGameState(n) {
     var prev = state;
-    var resuming = n === 'jogando' && prev === 'pausado';
+    // Recomeço pedido por quem hospeda: partida nova mesmo no meio de uma (hostRestart).
+    var forced = _forceNewRun && n === 'jogando';
+    _forceNewRun = false;
+    var resuming = n === 'jogando' && prev === 'pausado' && !forced;
     state = n;
     mouseHeld = false;
     mouseJust = false;
     if (n !== 'jogando') releaseFpsInput();
     applyStateScreens(n);
-    var newRun = n === 'jogando' && prev !== 'jogando' && prev !== 'pausado';
+    var newRun = n === 'jogando' && (forced || (prev !== 'jogando' && prev !== 'pausado'));
     // Voltar ao menu também volta para a fase 1 (o "o número da fase" lido lá diz 1).
     if (n === 'menu') resetLevels();
     if (newRun) {
+      retireHostScene();
+      _hostRenewPending = true;
       resetLevels();
       playTime = 0;
       entityLimitWarned = false;
@@ -38,17 +43,21 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
         executeProjectFactory();
       }
     }
+    if (disposed) return;
     var hooks = resuming ? null : enterStateHooks[n];
     if (hooks) {
-      for (var i = 0; i < hooks.length; i++) {
+      for (var i = 0; i < hooks.length && !disposed; i++) {
         try { hooks[i](); } catch (e) { warn('erro no "quando o jogo entrar no estado ' + n + '": ' + e); }
       }
     }
     // Começar a partida é começar a fase 1 (depois do "Quando o jogo entrar no estado jogando").
-    if (newRun) runLevelStart();
+    if (newRun && !disposed) runLevelStart();
+    // Os moldes foram refeitos: a cena de quem hospeda é outra.
+    if (newRun) renewHostScene('restart');
   }
 
   function setState(name) {
+    if (disposed) return;
     var n = text(name, '');
     if (!n) return;
     stateQueue.push(n);
@@ -57,9 +66,9 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     changingState = true;
     var transitions = 0;
     try {
-      while (stateQueue.length) {
+      while (stateQueue.length && !disposed) {
         var requested = stateQueue.shift();
-        if (!requested || requested === state) continue;
+        if (!requested || (requested === state && !_forceNewRun)) continue;
         if (transitions >= MAX_GAME_STATE_TRANSITIONS) {
           warnOnce('game-state-cycle', 'as mudanças de estado do jogo entraram em ciclo — revise os "Quando o jogo entrar no estado"');
           stateQueue.length = 0;
@@ -71,6 +80,8 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     } finally {
       changingState = false;
       stateQueue.length = 0;
+      // Uma partida nova que falhou no meio ainda devolve a cena a quem hospeda.
+      if (_hostRenewPending) renewHostScene('restart');
     }
   }
 
@@ -124,11 +135,18 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
   }
 
   function runProject(fn) {
+    if (disposed) return;
     if (typeof fn !== 'function') {
       warn('o projeto precisa de uma função de início');
       return;
     }
     projectFactory = fn;
-    executeProjectFactory();
+    if (!worldReady) {
+      executeProjectFactory();
+      return;
+    }
+    // Uma receita nova com o mundo já pronto: os moldes mudaram, a cena de quem hospeda também.
+    retireHostScene();
+    try { executeProjectFactory(); } finally { renewHostScene('scene'); }
   }
 `

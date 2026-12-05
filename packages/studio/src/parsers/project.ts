@@ -10,6 +10,7 @@ import {
   splitLegacyBehavior,
 } from '#ir'
 import { requiredRuntimeExtensions } from '../ir/runtimeDependencies'
+import { MULTIPLAYER_TOP_LEVEL_MARKER } from '../official-extensions/multiplayer/classicCodec'
 import { routeBehaviorSections } from './behaviorSections'
 import { parseCSS } from './css'
 import { extractInlineAssets } from './html'
@@ -124,7 +125,47 @@ function parseBehaviorSource(source: string): {
   behavior: BehaviorIR
   diagnostics: ReturnType<typeof parseJSWithDiagnostics>['diagnostics']
 } {
-  const lines = stripGeneratedLifecycleEnvelope(source.split(/\r?\n/))
+  const envelope = stripGeneratedLifecycleEnvelope(source.split(/\r?\n/))
+  const lines = envelope.lines
+  // As seções que estavam DENTRO do envelope da partida não são o nível principal do arquivo:
+  // uma regra do Multiplayer escrita ali continua dentro da função (o compilador a recusa).
+  // O que estava fora (antes da abertura ou colado depois do fechamento) continua sendo.
+  const sectionOptions = envelope.stripped ? { multiplayerTopLevel: 'none' as const } : {}
+  // The boundary must not collide with a comment already written by the student. Its
+  // identity is internal to this parse, and positions are still read from the same AST.
+  const occupied = new Set(source.match(/__szMultiplayerNivelPrincipal(?:_\d+)?/g) ?? [])
+  let boundary = MULTIPLAYER_TOP_LEVEL_MARKER
+  for (let suffix = 1; occupied.has(boundary); suffix++)
+    boundary = `${MULTIPLAYER_TOP_LEVEL_MARKER}_${suffix}`
+  const marker = `// ${boundary}`
+  // Analisa com a linha de fronteira e garante que ela não sobra em lugar nenhum: se a unidade
+  // tem erro de sintaxe, ela inteira vira código avançado, e o marcador sai dali também.
+  const parseWithBoundary = (text: string[], side: 'before' | 'after') => {
+    const scope = side === 'before' ? { before: boundary } : { after: boundary }
+    const result = parseJSWithDiagnostics(text.join('\n'), { multiplayerTopLevel: scope })
+    const statements = result.statements.map((statement) =>
+      statement.type === 'rawJS'
+        ? {
+            ...statement,
+            code: statement.code
+              .split('\n')
+              .filter((line) => line.trim() !== marker)
+              .join('\n'),
+          }
+        : statement,
+    )
+    return { ...result, statements }
+  }
+  const loopsSection = (loopsIndex: number) => {
+    const after = envelope.afterEnvelope
+    if (after === undefined || after <= loopsIndex) {
+      return parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'), sectionOptions)
+    }
+    return parseWithBoundary(
+      [...lines.slice(loopsIndex + 1, after), marker, ...lines.slice(after)],
+      'after',
+    )
+  }
   const moldsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const eventsIndex = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.events)
@@ -142,10 +183,12 @@ function parseBehaviorSource(source: string): {
   // ou escrito à mão.
   if (moldsIndex >= 0 && moldsIndex < startIndex) {
     const preamble = parseJSWithDiagnostics(lines.slice(0, moldsIndex).join('\n'))
-    const molds = parseJSWithDiagnostics(lines.slice(moldsIndex + 1, startIndex).join('\n'))
-    const start = parseJSWithDiagnostics(lines.slice(startIndex + 1, eventsIndex).join('\n'))
-    const events = parseJSWithDiagnostics(lines.slice(eventsIndex + 1, loopsIndex).join('\n'))
-    const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'))
+    const section = (from: number, to?: number) =>
+      parseJSWithDiagnostics(lines.slice(from, to).join('\n'), sectionOptions)
+    const molds = section(moldsIndex + 1, startIndex)
+    const start = section(startIndex + 1, eventsIndex)
+    const events = section(eventsIndex + 1, loopsIndex)
+    const loops = loopsSection(loopsIndex)
     return {
       behavior: routeBehaviorSections({
         preamble: preamble.statements,
@@ -165,11 +208,20 @@ function parseBehaviorSource(source: string): {
   }
 
   // Sem marcador de moldes, mantém a recuperação legada por tipo.
-  const start = parseJSWithDiagnostics(
-    [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),
+  // Só o preâmbulo (antes do marcador de Ao iniciar) estava fora do envelope.
+  const start = envelope.stripped
+    ? parseWithBoundary(
+        [...lines.slice(0, startIndex), marker, ...lines.slice(startIndex + 1, eventsIndex)],
+        'before',
+      )
+    : parseJSWithDiagnostics(
+        [...lines.slice(0, startIndex), ...lines.slice(startIndex + 1, eventsIndex)].join('\n'),
+      )
+  const events = parseJSWithDiagnostics(
+    lines.slice(eventsIndex + 1, loopsIndex).join('\n'),
+    sectionOptions,
   )
-  const events = parseJSWithDiagnostics(lines.slice(eventsIndex + 1, loopsIndex).join('\n'))
-  const loops = parseJSWithDiagnostics(lines.slice(loopsIndex + 1).join('\n'))
+  const loops = loopsSection(loopsIndex)
   return {
     behavior: routeBehaviorSections({
       start: start.statements,
@@ -220,10 +272,20 @@ const GENERATED_ENGINE_BOOTS = new Set([
 ])
 
 const GENERATED_PROJECT_RUN_CONTEXT =
-  /^const __szProjectRunContext(?:_\d+)? = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart|SZTreino\.restart)\(\))?\);$/
+  /^const (__szProjectRunContext(?:_\d+)?) = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart|SZWorld3D\.restart|SZTreino\.restart)\(\))?\);$/
+const GENERATED_MULTIPLAYER_ATTACH =
+  /^SZMultiplayer\.attachRun\((__szProjectRunContext(?:_\d+)?)\);$/
 
 /** Remove somente a casca exata emitida pelo gerador; código do aluno fica intacto. */
-function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
+interface StrippedEnvelope {
+  lines: string[]
+  /** O envelope gerado foi removido: as seções estavam DENTRO da função da partida. */
+  stripped: boolean
+  /** Índice (em `lines`) do código que o aluno colou DEPOIS do fechamento, no nível principal. */
+  afterEnvelope?: number
+}
+
+function stripGeneratedLifecycleEnvelope(sourceLines: string[]): StrippedEnvelope {
   const lines = [...sourceLines]
   // ⚠️ A âncora é a PRIMEIRA seção do envelope, não a de Ao iniciar: desde que
   // 🧩 Meus moldes existe, ela é que abre o corpo quando o projeto tem moldes, e
@@ -232,12 +294,19 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   const moldMarker = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.molds)
   const startMarker = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const firstMarker = moldMarker >= 0 ? moldMarker : startMarker
-  if (firstMarker < 1) return lines
-  const hasManagedRun = GENERATED_PROJECT_RUN_CONTEXT.test(lines[firstMarker - 1]?.trim() ?? '')
-  const openerIndex = firstMarker - (hasManagedRun ? 2 : 1)
-  if (openerIndex < 0) return lines
+  if (firstMarker < 1) return { lines, stripped: false }
+  const companion = GENERATED_MULTIPLAYER_ATTACH.exec(lines[firstMarker - 1]?.trim() ?? '')
+  const managedRun = GENERATED_PROJECT_RUN_CONTEXT.exec(
+    lines[firstMarker - (companion ? 2 : 1)]?.trim() ?? '',
+  )
+  // Só a sequência exata do gerador é infraestrutura. Um attach escrito pelo aluno fica intacto.
+  if (companion && (!managedRun || companion[1] !== managedRun[1]))
+    return { lines, stripped: false }
+  const prefixLength = 1 + (managedRun ? 1 : 0) + (companion ? 1 : 0)
+  const openerIndex = firstMarker - prefixLength
+  if (openerIndex < 0) return { lines, stripped: false }
   const opener = lines[openerIndex]?.trim() ?? ''
-  if (!GENERATED_LIFECYCLE_OPENERS.has(opener)) return lines
+  if (!GENERATED_LIFECYCLE_OPENERS.has(opener)) return { lines, stripped: false }
 
   const expectedClose = opener.startsWith('SZGame2D.')
     ? '}, "__sz-project");'
@@ -249,13 +318,13 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   // sequência antiga, byte-estável para todo projeto que a Ponte emitiu.
   {
     const tail = [...lines]
-    tail.splice(openerIndex, hasManagedRun ? 2 : 1)
+    tail.splice(openerIndex, prefixLength)
     while (tail.length > 0 && tail.at(-1)?.trim() === '') tail.pop()
     if (GENERATED_ENGINE_BOOTS.has(tail.at(-1)?.trim() ?? '')) tail.pop()
     while (tail.length > 0 && tail.at(-1)?.trim() === '') tail.pop()
     if (tail.at(-1)?.trim() === expectedClose) {
       tail.pop()
-      return tail
+      return { lines: tail, stripped: true }
     }
   }
 
@@ -266,14 +335,14 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   // virava UM rawJS contendo o próprio fechamento, que se re-embrulhava e
   // DUPLICAVA os blocos a cada ida e volta da Ponte — bug 25/07).
   const closerIndex = envelopeCloserIndexViaAst(lines, openerIndex, expectedClose)
-  if (closerIndex === null) return lines
+  if (closerIndex === null) return { lines, stripped: false }
   lines.splice(closerIndex, 1)
   // O boot do motor (quando existir) vem logo após o fechamento — some junto.
   let bootProbe = closerIndex
   while (bootProbe < lines.length && lines[bootProbe]?.trim() === '') bootProbe += 1
   if (GENERATED_ENGINE_BOOTS.has(lines[bootProbe]?.trim() ?? '')) lines.splice(bootProbe, 1)
-  lines.splice(openerIndex, hasManagedRun ? 2 : 1)
-  return lines
+  lines.splice(openerIndex, prefixLength)
+  return { lines, stripped: true, afterEnvelope: closerIndex - prefixLength }
 }
 
 /**

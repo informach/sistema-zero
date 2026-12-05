@@ -1,0 +1,170 @@
+# Multiplayer: cobertura, dependências e aceite completo
+
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
+> **Para execução por agentes:** aplicar `executing-plans`; não marcar implementação pela existência deste plano. Cada caixa exige evidência do SHA qualificado.
+
+**Objetivo:** demonstrar que a versão completa tem tarefa, integração e teste para cada requisito.
+
+**Arquitetura:** uma especificação normativa, subplanos por subsistema e um gate final rastreável.
+
+**Tecnologias:** as mesmas do [plano principal](../2026-11-29-multiplayer-completo.md).
+
+**Especificação:** [produto](../../../estudio-evolucao/multiplayer/README.md), [arquitetura](../../../estudio-evolucao/multiplayer/arquitetura-e-contratos.md) e [contratos](00-contratos-e-decisoes.md).
+
+## Restrições globais
+
+Esta matriz não pode ser reduzida para encerrar trabalho parcial. Campos de suporte referem-se à entrega planejada, não à situação atual de staging ou produção. Teste futuro indicado não representa teste já executado.
+
+## 1. Proposta e decisões da dona
+
+| Requisito | Implementação | Evidência obrigatória |
+| --- | --- | --- |
+| Multiplayer como único complemento de uma extensão principal | MP-02, MP-29/30, MP-31, MP-44 | Instalar/importar/salvar/converter/publicar/executar com conflitos e preservação de fonte. |
+| Mesmos blocos com implementação por motor | MP-03/04/08, MP-29/30, MP-33 a MP-43 | IR equivalente e harness executado em cada motor. |
+| Cooperação, turnos e competição de ação | MP-05 a MP-08, MP-18, MP-34 a MP-43 | Trinta combinações com regras reais e autoritativas. |
+| Combinar subcategorias/modalidades no mesmo jogo | MP-04/07/08/18/33/51 | Fases híbridas em cada adapter, sem trocar sala/autor/revisão. |
+| Valores compartilhados tipados e referências | MP-03/04/08/29/30/33 | Número, booleano, escolha fixa e referência de objeto/jogador, sem texto livre. |
+| Mínimo de jogadores, prontidão e entrada segura | MP-18/19/33/45 | Início negado abaixo do mínimo, host transferido e ingresso em fase segura. |
+| Ausência de quinto espectador | MP-17/18/45/57 | Supervisão por API, sem socket de jogo fora das quatro vagas. |
+| Python incluído no browser e desktop | MP-22, MP-30, MP-39 a MP-43, MP-49 | Interpreter, filas, hash do kernel e matriz nativa. |
+| Três salas por autor, somadas entre seus jogos | MP-09, MP-17, MP-24 | Vinte requests/hosts concorrentes em duas réplicas; só três slots. |
+| Quatro pessoas por sala | MP-17/18, MP-45/57 | Quinto recusado, host e vaga de reconexão incluídos. |
+| Outra pessoa pode hospedar e autor pode estar ausente | MP-17, MP-19, MP-45 | Sala criada por convidado; cota/direito do autor resolvidos por recibo. |
+| Jogo fechado para família/amigos/colegas | MP-14/15/19, MP-45/46 | Convite encaminhado não admite adulto desconhecido ou atravessa Mural. |
+| Pessoas sem assinatura podem participar | MP-15, MP-46 | Cadastro gratuito e aprovação, zero entitlement fictício e editor negado. |
+| Multiplayer encerra no fim efetivo do acesso | MP-11/13/25, MP-56 | Comando em T, socket ativo, lease, renovação e estorno. |
+| Cancelamento mantém período pago | MP-13, MP-56 | renewal-stopped versus access-revoked e eventos fora de ordem. |
+| Individual permanece por doze meses de calendário | MP-11/26/28, MP-56 | Fim de mês, 29/02, gaps, accessStartsAt e prazo absoluto. |
+| Fonte, capa, publicação e URL permanecem | MP-26 a MP-28, MP-61/62 | Hash e endereço iguais antes/depois de adormecer/reativar. |
+| Autor pode voltar a publicar/jogar após renovar | MP-11/25/26 | Nova sala liberada, sala encerrada continua terminal. |
+| Blocos/Ponte/Código e Pro existente | MP-08, MP-29 a MP-31, MP-44 | Roundtrip, source maps, cópia de motor íntegra e diagnóstico sem perda. |
+| Salas presas à revisão | MP-18/23/27/31 | r1 continua válida para sala admitida depois de publicar r2. |
+| Recuperação de conexão e de processo | MP-07, MP-20/23/24 | Perda de rede, kill, fencing, ACK persistido e restore privado. |
+| Controles familiares e limite diário | MP-14/25, MP-45/47 | Permissões separadas e expulsão somente do participante afetado. |
+| Uso escolar em etapa própria | MP-14/47, MP-56 | Contrato e escopo escolares explícitos; mesmo sujeito infantil, sem dados domésticos. Não bloqueia o aceite familiar. |
+| Admin e acompanhamento de custo | MP-48, MP-54 | Listar/filtrar/encerrar/auditar, hora-sala e painel de capacidade. |
+| Conteúdo, Zappy e exemplos | MP-51/52 | 30 projetos de modalidade única e 3 híbridos, catálogo real e avaliações de segurança. |
+| Segurança e privacidade infantis | MP-15/19/21/46/55 | Sem rede livre/chat/PII, antiabuso, consentimento e purge distribuído. |
+| Operação profissional | MP-53 a MP-64 | Artefatos assinados, CI obrigatório, carga, rollback e suporte. |
+
+## 2. Matriz dos dez motores
+
+Todas as células abaixo são **aceites a executar**. `C/T/A` significa cooperação, turnos e ação, sempre os três. Nativo Python tem cinco plataformas-alvo; browser usa a matriz de engines Playwright e amostra física do MP-57.
+
+| Motor | Blocos/Ponte/Código | Pro | Browser C/T/A | Web export C/T/A | Desktop nativo C/T/A | Tarefas |
+| --- | --- | --- | --- | --- | --- | --- |
+| game-2d | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-34/44/50/57 |
+| game-2d-advanced | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-35/44/50/57 |
+| game-3d | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-36/44/50/57 |
+| game-3d-advanced | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-37/44/50/57 |
+| world-3d | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-38/44/50/57 |
+| python-turtle | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-39/49/50/57 |
+| python-pgzero | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-40/49/50/57 |
+| python-pygame | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-41/49/50/57 |
+| python-raylib-2d | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-42/49/50/57 |
+| python-raylib-3d | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-43/49/50/57 |
+
+São trinta combinações motor/modalidade no browser, trinta no web export, quinze no Pro e setenta e cinco na matriz nativa. Combinações adicionais de browser/público/dispositivo/perfil de rede são selecionadas por risco, com negativos comuns em todos os contratos e amostras físicas; não declarar cobertura de todas as combinações físicas pela contagem de testes automatizados.
+
+Para cada combinação homologada, comprovar: propriedade e identidade, regra/placar, colisão quando aplicável, segredo de turno, quarto/quinto jogador, reconexão, descarte, fim de direito e revisão. Uma tartaruga sem física rígida não precisa de controlador de plataforma; precisa de entrada, regra e resultado corretos nos três modos adequados a esse motor.
+
+## 3. Registro mestre das tarefas
+
+O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependências listadas são de entregável; cada conclusão exige evidência e commit. Onde aparece uma faixa, todos os MPs da faixa são necessários. Testes novos de uma dependência podem ser escritos antes, mas aceite depende do código real.
+
+| ID | Entregável | Dependências diretas | Estado |
+| --- | --- | --- | --- |
+| MP-01 | Versões, locks e cadeia qualificada | Nenhuma | [x] [Evidência](../../../qa/multiplayer/MP-01.md), `57993dc5f` |
+| MP-02 | Composição e preservação | 01 | [x] [Evidência](../../../qa/multiplayer/MP-02.md), `16da8c835` |
+| MP-03 | Protocolo, schemas e limites | 02 | [x] [Evidência](../../../qa/multiplayer/MP-03.md), `52a17f334` |
+| MP-04 | Regras e análise de custo | 03 | [x] |
+| MP-05 | Kernel 2D e ABI | 01,04 | [x] [Revisão e paridade](../../../qa/multiplayer/MP-05.md) |
+| MP-06 | Kernel 3D e controladores | 05 | [x] [Evidência](../../../qa/multiplayer/MP-06.md), `77753259b` |
+| MP-07 | Previsão, turno privado e rewind | 05,06 | [x] [Evidência](../../../qa/multiplayer/MP-07.md), `17bbbaa82` |
+| MP-08 | Compilador comum | 04-07 | [x] [Evidência](../../../qa/multiplayer/MP-08.md), `3071318e6` |
+| MP-09 | Esquema, migrations e rig | 01,03 | [ ] [Recibo e revisão](../../../qa/multiplayer/MP-09.md), `f6b62dace`; aceite histórico preservado, adequação Família pendente |
+| MP-10 | Autoria e inventário | 09 | [ ] [a21d616c6](../../../qa/multiplayer/MP-10-progresso.md); aceite histórico preservado, adequação Família pendente |
+| MP-11 | Política temporal | 03,09,10 | [ ] [Aceite e revisão](../../../qa/multiplayer/MP-11.md); aceite histórico preservado, adequação Família pendente |
+| MP-12 | Benefícios e snapshots | 11 | [ ] [Aceite, decisão comercial e sandbox](../../../qa/multiplayer/MP-12.md); aceite histórico preservado, adequação Família pendente |
+| MP-13 | Ciclo financeiro V2 | 11,12 | [ ] [Aceite integrado, crédito e entrega durável](../../../qa/multiplayer/MP-13.md); aceite histórico preservado, adequação Família pendente |
+| MP-14 | Família e Escola separadas | 11,13 | [ ] |
+| MP-15 | Convidados gratuitos | 14 | [ ] |
+| MP-16 | Dispositivo studio-play | 14,15 | [ ] |
+| MP-17 | Cotas, sala e vagas | 09-15 | [ ] |
+| MP-18 | Sala autoritativa | 05-08,17 | [ ] |
+| MP-19 | Convites e moderação | 14,15,17,18 | [ ] |
+| MP-20 | Gateway WSS real | 03,17-19 | [ ] |
+| MP-21 | Host e ponte browser | 07,20 | [ ] Ponte/casca qualificadas; [construtores compartilhados](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md) e [vista autoral](../../../qa/multiplayer/MP-21-vista-autoral-confirmada-20261204.md) aceitos; [fachada autoral qualificada](../../../qa/multiplayer/MP-21-fachada-autoral-20261204.md), [preparação síncrona e fonte própria](../../../qa/multiplayer/MP-21-preparacao-sincrona-20261204.md); [prévia nativa Game2D qualificada](../../../qa/multiplayer/MP-32-supervisao-independente-20261205.md), demais motores e host online pendentes |
+| MP-22 | Ponte Python | 08,21 | [ ] |
+| MP-23 | Recuperação durável | 18,20 | [ ] |
+| MP-24 | Múltiplos processos e drain | 20,23 | [ ] |
+| MP-25 | Corte temporal e revogações | 13,14,18,23,24 | [ ] |
+| MP-26 | Todos os players | 10,11,21,25 | [ ] |
+| MP-27 | Revisões retidas no runtime | 18,23,26 | [ ] |
+| MP-28 | Transição do legado | 10-13,26,27 | [ ] |
+| MP-29 | Blocos e JS | 02,03,08 | [x] [Aceite local e revisão](../../../qa/multiplayer/MP-29.md), `9aa81f884` |
+| MP-30 | Catálogo/codecs Python | 08,22,29 | [ ] [Integração parcial e achados](../../../qa/multiplayer/MP-30.md); [namespace e backend comum qualificados](../../../qa/multiplayer/MP-30-sdk-python-20261205.md); [fundação de execução qualificada](../../../qa/multiplayer/MP-30-runtime-fundacao-20261205.md); [referências e adoção Turtle qualificadas](../../../qa/multiplayer/MP-30-turtle-adocao-20261205.md). Donos protegidos, controlador Turtle e entrada privada no interpretador foram qualificados; [composição e correções](../../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md). [Composição protegida do Frame Turtle](../../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md) qualificada e incorporada. [Supervisor/Worker e callbacks serializados](../../../qa/multiplayer/MP-30-turtle-worker-ciclo-20261205.md) incorporados como componente. [Bootstrap real Turtle e uma execução Pyodide qualificados](../../../qa/multiplayer/MP-30-turtle-bootstrap-pyodide-20261205.md), `51777f1abf`. Entrada real do editor, quatro Frames, aceites completos, demais motores e release permanecem pendentes. [Repasse após parada solicitada](../../../qa/multiplayer/REPASSE-MP30-MP38-20261205.md). |
+| MP-31 | Formato e publicação | 02,08,27,29,30 | [ ] [Persistência local e revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) |
+| MP-32 | Simulador quatro pessoas | 07,21,22,31 | [ ] [Núcleo local e revisão da integração](../../../qa/multiplayer/MP-32-integracao-20261202.md); confirmações completas do controlador à página [qualificadas](../../../qa/multiplayer/MP-32-confirmacoes-da-pagina-20261204.md); [fábrica nativa Game2D e supervisão ABI qualificadas](../../../qa/multiplayer/MP-32-supervisao-independente-20261205.md); módulos Python, demais motores e servidor pendentes |
+| MP-33 | Harness de adapters | 05-08,18,21,22,32 | [ ] [Revisão local e paridade em quatro ambientes](../../../qa/multiplayer/MP-33-integracao-20261202.md); dependências online pendentes |
+| MP-34 | game-2d | 08,18,21,31,33 | [ ] [Ponte e adaptador locais](../../../qa/multiplayer/MP-33-integracao-20261202.md); [capacidade nativa privada qualificada](../../../qa/multiplayer/MP-34-vinculo-nativo-20261204.md); [SDK e fábrica nativa Game2D qualificados](../../../qa/multiplayer/MP-32-supervisao-independente-20261205.md), dependências online e liberação no produto pendentes |
+| MP-35 | game-2d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração locais](../../../qa/multiplayer/MP-35-integracao-20261202.md); compilação de campanha e dependências online pendentes |
+| MP-36 | game-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-36-integracao-20261202.md) |
+| MP-37 | game-3d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-37-integracao-20261203.md), `1c1877194`; online pendente |
+| MP-38 | world-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-38-integracao-20261203.md), `25e049cca`; online pendente |
+| MP-39 | python-turtle | 08,22,30,31,33 | [ ] [Componente local incorporado após revisão](../../../qa/multiplayer/MP-39-revisao-integracao-20261204.md); módulo fornecido, runner e aceite integrado pendentes |
+| MP-40 | python-pgzero | 08,22,30,31,33 | [ ] |
+| MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
+| MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] |
+| MP-43 | python-raylib-3d | 08,22,30,31,33 | [ ] |
+| MP-44 | Pro íntegro | 02,08,31,34-38 | [ ] |
+| MP-45 | UI Kids/adulto | 19,21,22,26,34-43 | [ ] |
+| MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
+| MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
+| MP-48 | Admin e moderação | 19,24-27 | [ ] |
+| MP-49 | Desktop Python completo | 16,20,23,39-43 | [ ] |
+| MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] |
+| MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
+| MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
+| MP-53 | Artefatos assinados | 01,16,49,50 | [ ] |
+| MP-54 | Métricas/capacidade/custo | 18,24,48 | [ ] |
+| MP-55 | Privacidade e abuso | 15,16,19,23,25 | [ ] |
+| MP-56 | Integração e modelos | 13,17,23,25-28 | [ ] |
+| MP-57 | E2E/dispositivos reais | 34-53 | [ ] |
+| MP-58 | Carga, soak e caos | 23,24,54,56 | [ ] |
+| MP-59 | Infraestrutura | 20,24,27,54 | [ ] |
+| MP-60 | CI e controller | 01,53,56-59 | [ ] |
+| MP-61 | Ensaio da migração | 28,55,59,60 | [ ] |
+| MP-62 | Rollout/rollback | 57-61 | [ ] |
+| MP-63 | Suporte e manutenção | 48,52,54,55,62 | [ ] |
+| MP-64 | Aceite completo | 01-63 | [ ] |
+
+A implementação de infraestrutura de teste começa nos MPs iniciais; MP-59 registra configuração de deploy, não bloqueia testar com serviços locais. MP-58 mede a configuração escolhida e MP-59 usa a capacidade certificada antes de abertura, sem dependência circular de construção de código. MP-60 pode ser implementado antes, mas só recebe aceite com as provas reais que integra.
+
+## 4. Gaps encontrados na análise e sua resolução no plano
+
+| Evidência atual | Risco se ignorada | Tarefa que resolve |
+| --- | --- | --- |
+| Importação filtra extensões sensíveis e lifecycle exige uma principal | Multiplayer desaparecer ou disputar palco. | MP-02 |
+| Gateway atual encaminha HTTP com fetch | Upgrade falhar ou autenticação ser contornada. | MP-20 |
+| Pro começa com lista vazia e inventário copia só dois motores | Declarar compatibilidade falsa para cinco motores. | MP-44 |
+| Python usa codecs próprios com owner fechado | Código virar bloco genérico ou perder roundtrip. | MP-30 |
+| Cancelamento tem semânticas distintas nos métodos inspecionados | Hospedagem terminar cedo ou sobreviver a revoke real. | MP-13, com mapeamento dos consumidores efetivos |
+| `isActiveAt` não considera todos os casos de começo futuro | Compra empilhada cobrir um intervalo vazio incorretamente. | MP-11 |
+| Famílias sem entitlement não podem criar perfil de criação | Convidado depender de compra fictícia. | MP-15 |
+| Desktop atual é restrito a Marketing/staff | Reutilização insegura ou acesso negado a crianças. | MP-16/49 |
+| Autorização Python existente não é política comum financeira | JS/Pro/fallback continuar executando após prazo. | MP-26 |
+| Runtime serve activeRevision | Sala antiga quebrar ou histórico ficar aberto a qualquer um. | MP-27 |
+| Reconexão do framework não prova recuperação de processo | Perda de jogada, ponto duplicado e duas salas donas. | MP-23/24 |
+| Execução WASM síncrona pode bloquear thread do host | Um tick patológico travar todas as salas. | MP-18, subprocesso isolado e watchdog |
+
+Esses achados são resultados de leitura local usados para projetar a mudança. Não afirmam que todos sejam defeitos observados em produção. Nenhum serviço de produção foi alterado para escrever o plano.
+
+## 5. Verificação do próprio plano
+
+O plano foi dividido em um documento principal e dez complementos. A revisão documental deve conferir: 64 tarefas únicas, dependências sem ciclo, todos os motores, três modos, referências locais, cercas de código, tabelas e ausência de placeholders. Comandos de teste definidos para a implementação permanecem não executados neste trabalho de planejamento.
+
+A implementação está em andamento. MPs concluídos têm relatório em `docs/qa/multiplayer/MP-XX.md` e commit indicado no registro mestre. A conclusão de uma tarefa de fundação não constitui aceite da extensão completa ou deploy de partidas.
+
+Verificação documental da fase de planejamento em 29/11/2026: 64 tarefas únicas, 64 linhas de dependências sem ciclo, dez motores e três modalidades presentes; links locais, cercas de código e estrutura das tabelas conferidos. A revisão também conferiu a preservação do legado, fases híbridas, identidade gratuita, retomada durável, subprocessos supervisionados e distribuição desktop. As evidências de implementação são registradas separadamente, por tarefa.

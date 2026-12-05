@@ -1,3 +1,4 @@
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import {
   loadExtensionBootstrapScript,
   loadExtensionBootstrapScripts,
@@ -8,14 +9,23 @@ import { findExtension } from '../../official-extensions'
 import { type GameUiFontId, loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { type BuildPreviewDocInput, buildPreviewDoc } from '../../preview/bootstrap'
 import { withCoreImports } from '../../preview/coreImports'
+import type { PreparedPreviewPrelude } from '../../preview/executionPrelude'
 import { carregarModuloDeCenas3D, type ModuloDeCenas3D } from '../../three/scene3dResources'
 import type { JavaScriptRegionalMaterials } from './pintaRegionalMaterials'
 
 /** Host-owned JavaScript catalog metadata; it does not load extension code. */
 export function resolveJavaScriptClassicExtensions(ids: readonly string[]) {
-  const extensions = uniqueExtensionIds(ids).flatMap((id) => {
+  const unique = uniqueExtensionIds(ids)
+  const composition = inspectExtensionRoles(unique)
+  if (!composition.ok)
+    throw new Error(composition.diagnostics.map((issue) => issue.message).join(' '))
+  const extensions = unique.map((id) => {
     const extension = findExtension(id)
-    return extension ? [extension] : []
+    if (!extension)
+      throw new Error(
+        'Esta extensão ainda não está disponível no ambiente aprovado. Seu projeto foi preservado.',
+      )
+    return extension
   })
   const extensionImports: Record<string, string> = {}
   const permissions = new Set<ExtensionPermission>()
@@ -27,6 +37,7 @@ export function resolveJavaScriptClassicExtensions(ids: readonly string[]) {
 }
 
 export interface JavaScriptClassicResources {
+  executionPrelude?: PreparedPreviewPrelude
   extensionScripts: string[]
   extensionImports: Record<string, string>
   installedPermissions: readonly ExtensionPermission[]
@@ -72,7 +83,11 @@ export async function loadJavaScriptClassicResources(
 export interface JavaScriptClassicDocumentInput
   extends Omit<
     BuildPreviewDocInput,
-    'extensionScripts' | 'extensionImports' | 'installedPermissions' | 'gameUiFont'
+    | 'extensionScripts'
+    | 'extensionImports'
+    | 'installedPermissions'
+    | 'gameUiFont'
+    | 'executionPrelude'
   > {
   resources: JavaScriptClassicResources
   runtimeInspection?: boolean
@@ -95,6 +110,7 @@ export function buildJavaScriptClassicDocument({
   )
   return buildPreviewDoc({
     ...input,
+    executionPrelude: resources.executionPrelude,
     extensionScripts: cena
       ? [cena.script, ...resources.extensionScripts]
       : resources.extensionScripts,

@@ -3,6 +3,7 @@ import { gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/blocks'
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
 import { gameKit3DToolboxCategory } from '../official-extensions/game-3d-advanced/blocks'
+import { multiplayerToolboxCategory } from '../official-extensions/multiplayer/blocks'
 import { world3DToolboxCategory } from '../official-extensions/world-3d/blocks'
 import { ADVANCED_BLOCKS } from './blocks/advanced'
 import { CANVAS_BLOCKS, CANVAS_GROUPS } from './blocks/canvas'
@@ -170,6 +171,7 @@ for (const category of [
   gameThreeDToolboxCategory,
   gameKit3DToolboxCategory,
   world3DToolboxCategory,
+  multiplayerToolboxCategory,
 ]) {
   assignExtension(category, [])
 }

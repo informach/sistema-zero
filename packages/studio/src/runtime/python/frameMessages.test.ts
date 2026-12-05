@@ -160,3 +160,47 @@ test('a fatia da aba Desempenho: só os quatro números, dentro dos limites', ()
     expect(readPythonFrameMessage({ ...message, slice: { ...slice, ...change } })).toBeUndefined()
   expect(readPythonFrameMessage({ ...message, slice: undefined })).toBeUndefined()
 })
+
+test('a tecla da partida Turtle chega só com a tecla e o lado, sem campo a mais', () => {
+  const message = {
+    ...packet,
+    type: 'turtle-presentation-key' as const,
+    key: 'ArrowUp',
+    down: true,
+  }
+  expect(readPythonFrameMessage(message)).toEqual(message)
+  expect(readPythonFrameMessage({ ...message, key: ' ' })).toMatchObject({ key: ' ' })
+  for (const change of [
+    { key: '' },
+    { key: 'a'.repeat(25) },
+    { key: 'a\u0000' },
+    { down: 'sim' },
+    { extra: 1 },
+  ])
+    expect(readPythonFrameMessage({ ...message, ...change })).toBeUndefined()
+})
+
+test('a entrada da partida Pygame Zero chega só com a tecla ou o toque, sem campo a mais', () => {
+  const key = {
+    ...packet,
+    type: 'pgzero-presentation-input' as const,
+    input: { kind: 'key' as const, key: 'ArrowUp', down: true },
+  }
+  expect(readPythonFrameMessage(key)).toEqual(key)
+  const pointer = {
+    ...packet,
+    type: 'pgzero-presentation-input' as const,
+    input: { kind: 'pointer' as const, x: -12.5, y: 40, down: false },
+  }
+  expect(readPythonFrameMessage(pointer)).toEqual(pointer)
+  for (const input of [
+    { kind: 'key', key: '', down: true },
+    { kind: 'key', key: 'a', down: true, extra: 1 },
+    { kind: 'pointer', x: Number.POSITIVE_INFINITY, y: 0, down: true },
+    { kind: 'pointer', x: 0, y: 0 },
+    { kind: 'mouse', x: 0, y: 0, down: true },
+    null,
+  ])
+    expect(readPythonFrameMessage({ ...key, input })).toBeUndefined()
+  expect(readPythonFrameMessage({ ...key, extra: 1 })).toBeUndefined()
+})

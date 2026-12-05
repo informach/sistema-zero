@@ -124,7 +124,6 @@ export function readTurtleGraphicsRequest(raw: unknown): TurtleGraphicsRequest {
           !finite(operation.y) ||
           typeof operation.visible !== 'boolean' ||
           !Array.isArray(operation.items) ||
-          !operation.items.length ||
           operation.items.length > 128 ||
           !operation.items.every(identifier)
         )

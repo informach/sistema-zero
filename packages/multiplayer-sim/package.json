@@ -1,0 +1,32 @@
+{
+  "name": "@sistemazero/multiplayer-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./abi": "./src/abi.ts",
+    "./supervision": "./src/kernelSupervision.ts",
+    "./bindings": "./src/bindings.ts",
+    "./session": "./src/session.ts",
+    "./prediction": "./src/prediction.ts",
+    "./recipient": "./src/recipient.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "gen:bindings": "bun scripts/gen-bindings.ts",
+    "test:contracts": "bun scripts/test-contracts.ts",
+    "test:parity": "bun scripts/test-parity.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "bun scripts/build.ts",
+    "verify:reproducibility": "bun scripts/build.ts --verify"
+  },
+  "dependencies": {
+    "@sistemazero/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3",
+    "zod": "4.3.6"
+  }
+}

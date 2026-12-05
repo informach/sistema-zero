@@ -20,6 +20,7 @@ import {
   programmingChildBodyEntries,
   programmingEmbeddedBodyEntries,
 } from '../ir/programmingExecution'
+import { multiplayerCompositionIssue } from '../official-extensions/multiplayer/composition'
 import { GAP_BLOCK_TYPE, GAP_MISSING_MESSAGE } from './blocks/gap'
 
 const SEMANTIC_WARNING_ID = 'sz-semantic-diagnostic'
@@ -776,6 +777,14 @@ export function applySemanticDiagnostics(
       addProgrammingDomTargetMessages(workspace, parsed.data, messagesByBlock) && semanticValid
     semanticValid =
       addOutputSafetyMessages(workspace, parsed.data, messagesByBlock) && semanticValid
+    const composition = multiplayerCompositionIssue(parsed.data.extensions)
+    if (composition) {
+      semanticValid = false
+      for (const block of workspace.getTopBlocks(false))
+        for (const child of block.getDescendants(false))
+          if (child.type.startsWith('multiplayer_'))
+            addBlockMessage(workspace, messagesByBlock, child.id, composition)
+    }
   } else {
     for (const issue of parsed.error.issues) {
       addBlockMessage(workspace, messagesByBlock, closestBlockId(input, issue.path), issue.message)

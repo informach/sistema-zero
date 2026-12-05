@@ -1,10 +1,10 @@
+import { createRegionCellReader } from '@sistemazero/core/creations/pinta-region-reader'
 import {
-  createRegionCellReader,
   PINTA_REGION_CELL_COUNT,
   PINTA_REGION_LIMITS,
   type PintaRegionBounds,
   parsePintaRegionBounds,
-} from '@sistemazero/core/creations'
+} from '@sistemazero/core/creations/pinta-regions'
 import type { TilemapCells } from '../core/project'
 import { EMPTY_CELL } from './cell'
 

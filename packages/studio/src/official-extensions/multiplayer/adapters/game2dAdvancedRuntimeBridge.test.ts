@@ -1,0 +1,287 @@
+import { afterAll, describe, expect, test } from 'bun:test'
+import type { PlayerInput } from '@sistemazero/core/multiplayer'
+import {
+  type AuthorizedEntityView,
+  PresentationError,
+  type RuntimeLifecycleEvent,
+} from '../adapter-runtime-contract'
+import {
+  createGameKitWindow,
+  type GameKitWindow,
+  restoreGameKitCanvas,
+} from './__fixtures__/game2dAdvanced/gameKitWindow'
+import { advancedRules } from './__fixtures__/game2dAdvanced/rules'
+import { GAME_2D_ADVANCED_PRESENTATION } from './game2dAdvancedPhysics'
+import {
+  createGame2dAdvancedRuntimeBridge,
+  type Game2dAdvancedReplicaAppearance,
+  game2dAdvancedControls,
+} from './game2dAdvancedRuntimeBridge'
+
+afterAll(restoreGameKitCanvas)
+
+const APPEARANCE: Game2dAdvancedReplicaAppearance[] = [
+  { w: 12, h: 15, color: '#38bdf8', ownColor: '#facc15' },
+  { w: 28, h: 6, color: '#c7925b' },
+  { w: 10, h: 10, color: '#fbbf24', hiddenWhen: 'field.taken' },
+]
+
+async function setup(window: GameKitWindow = createGameKitWindow()) {
+  const bridge = createGame2dAdvancedRuntimeBridge({
+    api: window.api,
+    events: window.events,
+    appearance: APPEARANCE,
+    descriptor: GAME_2D_ADVANCED_PRESENTATION,
+    controls: game2dAdvancedControls(advancedRules('competitive-action')),
+  })
+  await window.run(bridge.projectFactory)
+  return { window, bridge }
+}
+
+const view = (entityId: number, overrides: Partial<AuthorizedEntityView> = {}) =>
+  ({
+    entityId,
+    ownerSlot: 1,
+    position: [1, 2, 0],
+    rotation: [0, 0, 0, 1],
+    presentation: { kind: 0, owned: true },
+    ...overrides,
+  }) satisfies AuthorizedEntityView
+
+/** No último quadro só o cenário do jogo individual foi desenhado. */
+const onlyScenery = (window: GameKitWindow) =>
+  window.drawnCharacters().length === 1 && window.drawnCharacters()[0] === window.global('cenario')
+
+const replicaDrawn = (window: GameKitWindow, entity: object) => {
+  window.frame()
+  return window.drawnCharacters().filter((character) => character === entity).length
+}
+
+describe('ponte de apresentação do Jogo 2D Avançado', () => {
+  test('lê das regras a ação de andar e pular e os botões', () => {
+    expect(game2dAdvancedControls(advancedRules('competitive-action'))).toEqual({
+      movement: { action: 'move' },
+      buttons: [],
+    })
+    expect(game2dAdvancedControls(advancedRules('turn-based')).buttons).toEqual(['pass'])
+  })
+
+  test('cria e move a réplica no runtime real, convertendo tiles, eixo e ângulo', async () => {
+    const { bridge, window } = await setup()
+    const handle = bridge.createReplica(view(1))
+    window.frame()
+    const character = window.drawnCharacters().find((item) => item.color === '#facc15')!
+    // Palco 480×270 do projeto, origem no centro, 16 px por tile e y para baixo no canvas.
+    expect(character.x).toBe(240 + 16 - 6)
+    expect(character.y).toBe(135 - 32 - 7.5)
+    const half = Math.SQRT1_2
+    bridge.applyReplica(handle, view(1, { position: [-2, 0, 0], rotation: [0, 0, half, half] }))
+    expect(character.x).toBe(240 - 32 - 6)
+    // +90° no kernel (anti-horário, y para cima) é -90° no canvas; o motor gira em graus.
+    expect(character._angle).toBeCloseTo(-90, 10)
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    expect(replicaDrawn(window, character)).toBe(1)
+    bridge.removeReplica(handle)
+    expect(bridge.findBoundEntity(1)).toBeNull()
+    expect(replicaDrawn(window, character)).toBe(0)
+  })
+
+  test('o catálogo recusa chave desconhecida, entidade repetida e definição sem aparência', async () => {
+    const { bridge } = await setup()
+    expect(() =>
+      bridge.createReplica(view(1, { presentation: { kind: 0, imagem: 1 } as never })),
+    ).toThrow(PresentationError)
+    bridge.createReplica(view(1))
+    expect(() => bridge.createReplica(view(1))).toThrow('já tem réplica')
+    expect(() => bridge.createReplica(view(2, { presentation: { kind: 9 } }))).toThrow(
+      'sem aparência',
+    )
+  })
+
+  test('a moeda some pelo campo público que o kernel decidiu', async () => {
+    const { bridge, window } = await setup()
+    const coin = bridge.createReplica(
+      view(20, { ownerSlot: null, presentation: { kind: 2, owned: false, 'field.taken': false } }),
+    )
+    window.frame()
+    const character = window.drawnCharacters().find((item) => item.color === '#fbbf24')!
+    expect(character.opacity).toBe(1)
+    bridge.applyReplica(
+      coin,
+      view(20, { ownerSlot: null, presentation: { kind: 2, owned: false, 'field.taken': true } }),
+    )
+    expect(character.opacity).toBe(0)
+  })
+
+  test('só o gancho atual desenha, mesmo com o projeto reiniciando a fábrica', async () => {
+    const { bridge, window } = await setup()
+    bridge.createReplica(view(1))
+    window.frame()
+    const character = window.drawnCharacters().find((item) => item.color === '#facc15')!
+    // O próprio projeto reinicia (bloco "jogar de novo"): o reset apaga os ganchos e a fábrica
+    // embrulhada pelo anfitrião registra os da ponte de novo. A partida é do kernel: a réplica fica.
+    for (let index = 0; index < 5; index++) window.api.restartGame()
+    expect(replicaDrawn(window, character)).toBe(1)
+    // O cenário do jogo individual voltou e também é desenhado uma vez.
+    const cenario = window.global('cenario')
+    expect(replicaDrawn(window, cenario as object)).toBe(1)
+  })
+
+  test('restart pela prévia invalida handles, mantém o placar e avisa o adaptador', async () => {
+    const { bridge, window } = await setup()
+    const events: RuntimeLifecycleEvent[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const old = bridge.createReplica(view(1))
+    bridge.presentEffect({
+      effectId: '3:public:0',
+      tick: 3,
+      seatEpoch: null,
+      recipient: null,
+      kind: 'score',
+      subjectId: 'family',
+      entityId: null,
+      entityGeneration: null,
+      value: 2,
+    })
+    bridge.restart()
+    expect(events).toEqual(['restart'])
+    expect(() => bridge.applyReplica(old, view(1))).toThrow('execução anterior')
+    const fresh = bridge.createReplica(view(1))
+    expect(fresh.generation).toBe(old.generation + 1)
+    window.frame()
+    expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
+    // O placar sobreviveu ao restart da execução.
+    expect(window.hudTexts()).toEqual(['Pontos: 2'])
+  })
+
+  test('restart pela prévia sem a fábrica embrulhada ainda desenha, uma vez', async () => {
+    const window = createGameKitWindow()
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(advancedRules('competitive-action')),
+    })
+    await window.run() // o anfitrião NÃO embrulhou a fábrica
+    for (let index = 0; index < 3; index++) bridge.restart()
+    bridge.createReplica(view(1))
+    window.frame()
+    expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
+  })
+
+  test('a fábrica da criança que lança erro não apaga o desenho da partida', async () => {
+    const window = createGameKitWindow()
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(advancedRules('competitive-action')),
+    })
+    const broken = () => {
+      window.soloFactory()
+      throw new Error('erro no Ao iniciar')
+    }
+    window.api.runProject(bridge.projectFactory(broken))
+    window.api.start()
+    await new Promise((done) => setTimeout(done, 0))
+    window.api.restartGame()
+    bridge.createReplica(view(1))
+    window.frame()
+    expect(window.drawnCharacters().filter((item) => item.color === '#facc15')).toHaveLength(1)
+    expect(window.drawnCharacters().some((item) => item === window.global('cenario'))).toBe(true)
+  })
+
+  test('um adaptador novo recebe a tecla que já estava segurada', async () => {
+    const { bridge, window } = await setup()
+    window.key('ArrowRight', 'keydown')
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    expect(inputs.map(({ action, values }) => [action, values])).toEqual([['move', [1, 0]]])
+  })
+
+  test('teclado vira andar e pular das regras; pausa e perda de foco soltam tudo', async () => {
+    const { bridge, window } = await setup()
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    window.key('ArrowRight', 'keydown')
+    window.key(' ', 'keydown')
+    window.key(' ', 'keydown', true)
+    window.key('ArrowRight', 'keyup')
+    window.key('a', 'keydown')
+    window.fire('blur')
+    expect(inputs.map(({ action, values }) => [action, values])).toEqual([
+      ['move', [1, 0]],
+      ['move', [1, 1]],
+      ['move', [0, 0]],
+      ['move', [-1, 0]],
+      ['move', [0, 0]],
+    ])
+    window.key('d', 'keydown')
+    bridge.stop()
+    window.key('ArrowLeft', 'keydown')
+    window.key(' ', 'keydown')
+    bridge.resume()
+    expect(inputs.slice(5).map(({ values }) => values)).toEqual([
+      [1, 0],
+      [0, 0],
+    ])
+  })
+
+  test('descarte devolve o runtime como estava e o jogo individual segue igual', async () => {
+    // A régua: o mesmo projeto rodando sem a ponte.
+    const solo = createGameKitWindow()
+    await solo.run()
+    const baseline = solo.listenerCount()
+    const { bridge, window } = await setup()
+    bridge.createReplica(view(1))
+    expect(window.listenerCount()).toBeGreaterThan(baseline)
+    bridge.dispose()
+    bridge.dispose()
+    expect(window.listenerCount()).toBe(baseline)
+    expect(() => bridge.createReplica(view(1))).toThrow('descartada')
+    window.frame()
+    // Só o cenário do jogo é desenhado: as réplicas e o gancho da ponte ficaram inertes.
+    expect(onlyScenery(window)).toBe(true)
+    window.api.restartGame()
+    window.frame()
+    expect(onlyScenery(window)).toBe(true)
+    expect(window.errors.filter((message) => !message.startsWith('aviso:'))).toEqual([])
+  })
+
+  test('o projeto individual roda igual com e sem a ponte, inclusive o reinício', async () => {
+    const solo = createGameKitWindow()
+    await solo.run()
+    const { window } = await setup()
+    for (const each of [solo, window]) {
+      each.api.restartGame()
+      each.frame()
+    }
+    expect(window.drawnCharacters()).toHaveLength(solo.drawnCharacters().length)
+    expect(window.api.state()).toBe(solo.api.state())
+    expect(window.errors).toEqual(solo.errors)
+  })
+
+  test('réplicas removidas não ocupam o registro de caixas do motor individual', async () => {
+    const { bridge, window } = await setup()
+    try {
+      window.fire('keydown', { key: '`', code: 'Backquote' })
+      window.frame()
+      window.takeDrawCalls()
+      window.frame()
+      const baseline = window.takeDrawCalls()
+      expect(baseline).toBeGreaterThan(0)
+      for (let index = 0; index < 220; index++) {
+        const handle = bridge.createReplica(view(index + 1))
+        window.frame()
+        expect(window.takeDrawCalls()).toBeGreaterThan(baseline)
+        bridge.removeReplica(handle)
+        window.frame()
+        expect(window.takeDrawCalls()).toBe(baseline)
+      }
+    } finally {
+      bridge.dispose()
+    }
+  })
+})

@@ -49,6 +49,8 @@
     "scripts/verify-canvas-*.ts",
     "scripts/verify-pro-*.ts",
     "scripts/verify-python-*.ts",
+    "scripts/test-multiplayer-adapters.ts",
+    "tests",
     "test-setup.ts",
     "playwright.config.ts",
     "playwright.pinta.config.ts",

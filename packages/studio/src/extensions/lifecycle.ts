@@ -1,4 +1,12 @@
-import type { RuntimeLifecycleContract } from './types'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import type { RuntimeCompanionLifecycleContract, RuntimeLifecycleContract } from './types'
+
+export const MULTIPLAYER_LIFECYCLE: RuntimeCompanionLifecycleContract = {
+  target: 'multiplayer',
+  extensionId: 'multiplayer',
+  globalName: 'SZMultiplayer',
+  attachMethod: 'attachRun',
+}
 
 export const CORE_LIFECYCLE: RuntimeLifecycleContract = { target: 'core' }
 
@@ -35,6 +43,9 @@ export const GAME_3D_LIFECYCLE: RuntimeLifecycleContract = {
   // encerra listeners e timers do código gerado antes de cada execução.
   managedProjectRun: true,
   restartMethod: 'restart',
+  // Pausa do anfitrião (separada do fim de jogo da criança): solta as teclas e congela a partida.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
@@ -45,6 +56,9 @@ export const GAME_3D_ADVANCED_LIFECYCLE: RuntimeLifecycleContract = {
   runMethod: 'runProject',
   managedProjectRun: true,
   bootMethod: 'start',
+  // Pausa de quem hospeda (separada do estado "pausado" da criança): solta teclas e congela o mundo.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
@@ -53,11 +67,17 @@ export const WORLD_3D_LIFECYCLE: RuntimeLifecycleContract = {
   extensionId: 'world-3d',
   globalName: 'SZWorld3D',
   runMethod: 'runProject',
+  // A execução do projeto tem contexto descartável (o runtime traz o gerente e o encerra no
+  // `disposeAll`): timers, quadros e eventos do código gerado acabam junto com a partida.
+  managedProjectRun: true,
   bootMethod: 'start',
-  // "Reiniciar o jogo" é LEVE no Mundo 3D: o jogador volta ao começo e as regras zeram, mas o
-  // mundo (terreno, cidade, natureza) NÃO é reconstruído e o projeto NÃO roda de novo. Por isso
-  // não há `managedProjectRun`: os listeners e laços da partida continuam valendo.
+  // "Reiniciar o jogo" continua LEVE no Mundo 3D: o jogador volta ao começo e as regras zeram,
+  // mas o mundo (terreno, cidade, natureza) NÃO é reconstruído e o projeto NÃO roda de novo. O
+  // contexto da execução segue o mesmo: os listeners e laços da partida continuam valendo.
   restartMethod: 'restart',
+  // Pausa de quem hospeda (separada da pausa da criança): solta as teclas e congela o mundo.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
@@ -84,16 +104,8 @@ const CONTRACT_BY_EXTENSION = new Map<string, RuntimeLifecycleContract>([
   ['jogo-de-treino', TRAINING_GAME_LIFECYCLE],
 ])
 
-const TARGET_PRECEDENCE = [
-  'game-2d-advanced',
-  'game-3d-advanced',
-  'world-3d',
-  'game-3d',
-  'game-2d',
-  'jogo-de-treino',
-] as const
-
 export function runtimeExtensionForGlobal(globalName: string): string | undefined {
+  if (globalName === MULTIPLAYER_LIFECYCLE.globalName) return MULTIPLAYER_LIFECYCLE.extensionId
   for (const [extensionId, contract] of CONTRACT_BY_EXTENSION)
     if (contract.globalName === globalName) return extensionId
 }
@@ -101,16 +113,20 @@ export function runtimeExtensionForGlobal(globalName: string): string | undefine
 export function lifecycleContractForExtensions(
   extensions: readonly { extensionId: string }[],
 ): RuntimeLifecycleContract {
-  const installed = new Set(extensions.map((extension) => extension.extensionId))
-  const targets = TARGET_PRECEDENCE.filter((extensionId) => installed.has(extensionId))
-  if (targets.length > 1) {
-    throw new Error(`Extensões de runtime incompatíveis na IR: ${targets.join(', ')}`)
-  }
-  const extensionId = targets[0]
+  const composition = inspectExtensionRoles(extensions.map((extension) => extension.extensionId))
+  if (!composition.ok)
+    throw new Error(
+      `Extensões de runtime incompatíveis na IR: ${composition.diagnostics.map((item) => item.message).join(' ')}`,
+    )
+  const extensionId = composition.primaryId
   if (extensionId) {
     const contract = CONTRACT_BY_EXTENSION.get(extensionId)
     if (!contract) throw new Error(`Contrato de runtime ausente: ${extensionId}`)
-    return contract
+    if (composition.multiplayer && !contract.managedProjectRun)
+      throw new Error(
+        'A integração Multiplayer deste motor ainda não oferece um contexto descartável de execução.',
+      )
+    return composition.multiplayer ? { ...contract, companions: [MULTIPLAYER_LIFECYCLE] } : contract
   }
   return CORE_LIFECYCLE
 }
@@ -119,5 +135,7 @@ export function lifecycleContractForTarget(
   target: RuntimeLifecycleContract['target'],
 ): RuntimeLifecycleContract {
   if (target === 'core') return CORE_LIFECYCLE
-  return CONTRACT_BY_EXTENSION.get(target) ?? CORE_LIFECYCLE
+  const contract = CONTRACT_BY_EXTENSION.get(target)
+  if (!contract) throw new Error(`Contrato de runtime ausente: ${target}`)
+  return contract
 }

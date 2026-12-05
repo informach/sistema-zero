@@ -10,6 +10,7 @@ import {
 } from '#ir'
 import { findExtension, OFFICIAL_CATALOG } from '#official-extensions'
 import { findExtensionConflict } from '../extensions/compatibility'
+import { multiplayerRemovalNeedsReview } from '../extensions/multiplayerReferences'
 import { isSceneNameBlock } from '../official-extensions/scene-2d/catalog'
 import { type ProjectStoreApi, useProjectStore } from './projectStore'
 
@@ -79,6 +80,11 @@ export function removeExtensionArtifacts(
   project: Project,
   extId: string,
 ): { ir: SZIRInput | null; blocksState: unknown | null } {
+  if (extId === 'multiplayer' && multiplayerRemovalNeedsReview(project)) {
+    throw new Error(
+      'Remova as referências de Multiplayer antes de retirar a extensão. Seu código foi preservado.',
+    )
+  }
   const ir = project.ir ? removeExtensionFromIR(project.ir, extId) : null
   if (ir) return { ir, blocksState: buildWorkspaceStateFromIR(ir) }
 

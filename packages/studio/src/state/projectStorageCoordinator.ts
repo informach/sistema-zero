@@ -1,6 +1,6 @@
 import type { EditableStudioProject } from '../core/editableProject'
 import { assertLegacyStudioProjectMaterials } from '../core/pintaRegionalReference'
-import { isDocumentRecord } from '../core/projectDocumentGuards'
+import { assertProjectMultiplayerFormat, isDocumentRecord } from '../core/projectDocumentGuards'
 import { encodeExitJournal } from './exitJournalCodec'
 import {
   commitConditionalWritePlans,
@@ -647,6 +647,8 @@ export function mutateProjectRecord(
       )
         throw new ProjectWriteConflict()
       if (liveHead && !acceptsLocalHead(head, liveHead)) throw new ProjectWriteConflict()
+      // Uma gravação parcial não lê o documento: um registro Multiplayer mais novo fica intacto.
+      assertProjectMultiplayerFormat(meta)
       const write = mutation(meta as Record<string, unknown>, values)
       return {
         write: {

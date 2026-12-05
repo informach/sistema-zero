@@ -11,6 +11,10 @@ import {
   gameKit3DToolboxCategory,
 } from '../official-extensions/game-3d-advanced/blocks'
 import {
+  multiplayerBlocks,
+  multiplayerToolboxCategory,
+} from '../official-extensions/multiplayer/blocks'
+import {
   trainingGameBlocks,
   trainingGameToolboxCategory,
 } from '../official-extensions/training-game/blocks'
@@ -202,6 +206,7 @@ const GROUPS: readonly (readonly [string, readonly BlockLike[]])[] = [
   ['Jogo 3D', gameThreeDBlocks],
   ['Jogo 3D Avançado', gameKit3DBlocks],
   ['Mundo 3D', world3DBlocks],
+  ['Multiplayer', multiplayerBlocks],
   // As molduras de área do jogo entram sozinhas na paleta quando ela oferece os blocos da
   // extensão (`offeredExtensionAreaFrames`): o picker lista só os blocos.
   ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionAreaFrame(b.type))],
@@ -228,6 +233,7 @@ function extensionFor(type: string): string | null {
   if (type.startsWith('sz_g3d_')) return 'game-3d'
   if (type.startsWith('sz_g3k_')) return 'game-3d-advanced'
   if (type.startsWith('sz_w3d_')) return 'world-3d'
+  if (type.startsWith('multiplayer_')) return 'multiplayer'
   if (type.startsWith('sz_jt_')) return 'jogo-de-treino'
   return null
 }
@@ -249,6 +255,7 @@ for (const category of [
   gameThreeDToolboxCategory,
   gameKit3DToolboxCategory,
   world3DToolboxCategory,
+  multiplayerToolboxCategory,
   trainingGameToolboxCategory,
 ]) {
   collectToolboxSubcategories(category, TOOLBOX_SUBCATEGORY_BY_TYPE)

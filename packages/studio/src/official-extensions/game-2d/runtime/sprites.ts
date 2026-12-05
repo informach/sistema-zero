@@ -1,4 +1,9 @@
-export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
+export const gameTwoDSpritesRuntime = composeGameTwoDSpritesRuntime(false)
+
+/** Os hooks nativos só entram na variante do executor Multiplayer. */
+export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
+  return (
+    `  // ---- Imagens / assets ----
   // Manifesto semeado pelo assetsBridge (window.__SZGAME_ASSETS = { nome: dataUrl }).
   // Resolvemos nomes de asset OU URLs/dataUrls diretas. As imagens carregam de
   // forma ASSÍNCRONA, mas a API é SÍNCRONA e didática: loadImage devolve um handle
@@ -209,8 +214,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    */
   // Private identity, not a mutable property on a student object. Capture add before source runs.
   var _managedSprites = new WeakSet();
-  var _markManagedSprite = _managedSprites.add.bind(_managedSprites);
-  function createSprite(options) {
+` +
+    (nativeHost
+      ? '  var _addManagedSprite = _managedSprites.add.bind(_managedSprites);\n  function _markManagedSprite(sprite) {\n    _addManagedSprite(sprite);\n    if (_multiplayerSpriteCreated) _multiplayerSpriteCreated(sprite);\n  }\n'
+      : '  var _markManagedSprite = _managedSprites.add.bind(_managedSprites);\n') +
+    `  function createSprite(options) {
     options = options || {};
     var sprite = {
       x: _finiteNumber(options.x, 0),
@@ -251,7 +259,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    * @param {import('./runtimeContract').GameTwoDSprite} sprite */
   function destroySprite(sprite) {
     if (!sprite || typeof sprite !== 'object' || _isDestroyedSprite(sprite)) return;
-    _spriteScene.release(sprite);
+` +
+    (nativeHost
+      ? '    if (_multiplayerSpriteDestroyed) _multiplayerSpriteDestroyed(sprite);\n'
+      : '') +
+    `    _spriteScene.release(sprite);
     _destroyedSprites.add(sprite);
     var owners = _spriteGroupOwners.get(sprite);
     if (owners) Array.from(owners).forEach(function (group) {
@@ -641,7 +653,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    */
   function _drawSprite(ctx, sprite, fora) {
     if (!ctx || !sprite || _isDestroyedSprite(sprite)) return;
-    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
+` +
+    (nativeHost
+      ? '    if (_multiplayerSpriteVisible && !_multiplayerSpriteVisible(sprite)) return;\n'
+      : '') +
+    `    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
     _layoutSpriteText(sprite);
     sprite._paintEpoch = _spritePaintEpoch;
     sprite._paintOrder = ++_spritePaintOrder;
@@ -881,3 +897,5 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
   });
 
 `
+  )
+}

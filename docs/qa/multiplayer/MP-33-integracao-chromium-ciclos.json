@@ -1,0 +1,107 @@
+{
+  "jsHeapInicio": 8072668,
+  "jsHeapFim": 10125184,
+  "workers": 0,
+  "iframes": 0,
+  "amostras": [
+    {
+      "cycle": 1,
+      "kind": "recomeço",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 10,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 20,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 30,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 40,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 50,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 60,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 70,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 80,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 90,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    },
+    {
+      "cycle": 100,
+      "kind": "encerramento",
+      "kernelInstances": 5,
+      "entities": 10,
+      "replicas": [10, 10, 10, 10],
+      "listenerDelta": [4, 4, 4, 4],
+      "memory": null
+    }
+  ]
+}

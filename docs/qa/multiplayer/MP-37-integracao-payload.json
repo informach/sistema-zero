@@ -1,0 +1,58 @@
+{
+  "task": "MP-37 integracao",
+  "date": "2026-12-03",
+  "bun": "1.3.11",
+  "linux": {
+    "image": "oven/bun:1.3.11",
+    "network": "none",
+    "mount": "readonly",
+    "scope": "compressao dos mesmos bytes, nao execucao do jogo"
+  },
+  "reason": "Guardas de descarte terminal e consulta de molde somente na camada vigente: +176 caracteres em cada variante; gzip conserva os tetos anteriores.",
+  "variants": [
+    {
+      "name": "full",
+      "chars": 233100,
+      "sha256": "a04d82bbd567554a970e25611f93abbcca823a5002abb34d057ed7276cc15efd",
+      "gzipWindows": 67866,
+      "gzipLinux": 65306
+    },
+    {
+      "name": "no-scene",
+      "chars": 225418,
+      "sha256": "4b419fea9b811ba819451f9948c1734e6ca8df5b084ec0a210f15c83083579dc",
+      "gzipWindows": 65630,
+      "gzipLinux": 63174
+    }
+  ],
+  "basic3dVariants": [
+    {
+      "name": "full",
+      "chars": 259049,
+      "sha256": "c2388ca15d62217efb3da8669bf44b35da1ab341aeac361b6923641693ee5ab5",
+      "gzipWindows": 72704,
+      "gzipLinux": 70077
+    },
+    {
+      "name": "no-scene",
+      "chars": 251924,
+      "sha256": "cab2354f92fa2e37cf25d0ca09c0db798dc33664daa1c6e9fb7d5c13e75f7232",
+      "gzipWindows": 70806,
+      "gzipLinux": 68258
+    },
+    {
+      "name": "no-kit-no-scene",
+      "chars": 218311,
+      "sha256": "4fece8e7b32cd6ede38134bb741732b4162de448b105d71408cfc436e2240d14",
+      "gzipWindows": 61331,
+      "gzipLinux": 59080
+    },
+    {
+      "name": "no-kit",
+      "chars": 225436,
+      "sha256": "9c93243f81255945c763987df634b22331b8937c6dd56cb1bd57035596a8605b",
+      "gzipWindows": 63227,
+      "gzipLinux": 60890
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "run": 47505130700,
+  "source": "7fc0d4f944abc56833c205e09cd2c5954cf81151",
+  "status": "success",
+  "sourcePathsCompared": 23,
+  "canonicalWorkflowAlsoQualified": true,
+  "evidence": {
+    "tests": {
+      "pass": 96,
+      "fail": 0,
+      "skip": 0,
+      "expect() calls": 479,
+      "missions": 33,
+      "health": 4,
+      "browserCases": []
+    },
+    "python-job": {
+      "pass": 26,
+      "fail": 0,
+      "skip": 3,
+      "expect() calls": 813,
+      "missions": 0,
+      "health": 0,
+      "browserCases": ["12"]
+    },
+    "types": {
+      "pass": 0,
+      "fail": 0,
+      "skip": 0,
+      "expect() calls": 0,
+      "missions": 0,
+      "health": 0,
+      "browserCases": []
+    }
+  },
+  "directCPythonNative": 25,
+  "directCPythonGeometryTests": 4,
+  "directCPythonBackend": 57,
+  "nativeBrowserCases": 12,
+  "globalMPsClosed": false
+}

@@ -11,6 +11,7 @@ import { withThreePostProcessingRuntime } from '../threePostProcessingRuntime'
 import { withThreeRenderBudgetRuntime } from '../threeRenderBudgetRuntime'
 import { gameKit3DCameraRuntimeSource } from './runtimeCamera'
 import { gameKit3DGameplayRuntimeSource } from './runtimeGameplay'
+import { gameKit3DHostRuntimeSource } from './runtimeHost'
 import { gameKit3DModelAssetsRuntimeSource } from './runtimeModelAssets'
 import { gameKit3DPhysicsRuntimeSource } from './runtimePhysics'
 import { gameKit3DProjectRuntimeSource } from './runtimeProject'
@@ -467,6 +468,7 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
     var btn = document.createElement('button');
     btn.textContent = label;
     btn.onclick = function () {
+      if (_hostPaused) return;
       resumeAudio();
       try { playEffect('click'); } catch (e) {}
       try { fn(); } catch (e) { warn('erro no clique do botão "' + label + '": ' + e); }
@@ -664,6 +666,7 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
 
   function bindInput() {
     window.addEventListener('keydown', function (e) {
+      if (_hostPaused) return;
       resumeAudio();
       var k = String(e.key).toLowerCase();
       var wasDown = keys[k] === true;
@@ -685,6 +688,7 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
     // "pick" só enxergava o cursor PARADO — point-and-click não tinha o CLIQUE.
     if (canvasEl && canvasEl.addEventListener) {
       canvasEl.addEventListener('pointerdown', function () {
+        if (_hostPaused) return;
         resumeAudio();
         mouseHeld = true;
         mouseJust = true;
@@ -810,6 +814,7 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
 
       worldReady = true;
       prepareImportedScene();
+      renewHostScene('scene');
       return true;
     } catch (e) {
       warn('não consegui montar o mundo 3D: ' + e);
@@ -1414,7 +1419,8 @@ const gameKit3DRuntimeAfterModelSource = `
       // A caixa DESTA peça entra na união do molde antes de o modelo chegar (o modelo pode
       // chegar na mesma hora, se já estiver no cache).
       partExtents(shape, w, h, d, _ext);
-      var partBox = { x: x, y: y, z: z, ex: _ext.x, ey: _ext.y, ez: _ext.z };
+      // dx/dy/dz: a medida DECLARADA (quem hospeda encaixa a instância por ela, não pelo GLB).
+      var partBox = { x: x, y: y, z: z, ex: _ext.x, ey: _ext.y, ez: _ext.z, dx: _ext.x, dy: _ext.y, dz: _ext.z };
       mold.partBoxes.push(partBox);
       if (shape === 'modelo') {
         // Peça = MODELO do projeto. O GLB chega assíncrono (import do addon +
@@ -3052,7 +3058,8 @@ const gameKit3DRuntimeAfterModelSource = `
     renderBudget.sample(dt);
     var waitingForScene = sceneRequest && sceneRequest.waitForRun;
     /*__SZ_3D_INVESTIGAR_QUADRO__*/
-    if (state === 'jogando' && !waitingForScene) {
+    var running = state === 'jogando' && !_hostPaused;
+    if (running && !waitingForScene) {
       // "Ir para a próxima fase" pedido no quadro anterior: troca aqui, fora dos laços.
       if (levelPending) startPendingLevel();
       // stepSystems também dentro de try/catch (como o renderFrame): um erro
@@ -3073,15 +3080,18 @@ const gameKit3DRuntimeAfterModelSource = `
     // A freshly rebuilt actor is not at its arrival yet. Keep the previous view
     // and sector focus until preparation commits; dt=0 alone still lerps follow.
     if (!waitingForScene) {
-      updateCamera(state === 'jogando' ? dt : 0);
+      updateCamera(running ? dt : 0);
       occludeImportedCamera();
-      updateImportedScene(state === 'jogando' ? dt : 0);
+      updateImportedScene(running ? dt : 0);
+    }
+    try { stepHost(_hostPaused ? 0 : dt); } catch (e) {
+      warnOnce('host-step', 'erro ao mostrar os objetos de quem hospeda o jogo: ' + e);
     }
     // Depois da câmera (a projeção precisa dela já posicionada). Só a PAUSA
     // congela o balão (fica na tela sem gastar o tempo); no 'fim'/'menu' ele
     // segue contando e some — senão uma fala em andamento na hora da morte
     // ficava pendurada para sempre na tela de game over.
-    stepSays(state === 'pausado' ? 0 : dt);
+    stepSays(state === 'pausado' || _hostPaused ? 0 : dt);
     // As barras não têm relógio — só acompanham quem está vivo (a morte e o
     // reset as recolhem sozinhas via geração).
     stepBars();
@@ -3557,9 +3567,12 @@ const gameKit3DRuntimeAfterModelSource = `
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    stateQueue.length = 0;
     lifecycleGeneration++;
     if (renderer) renderer.setAnimationLoop(null);
+    _hostPaused = false;
     try {
+      retireHostScene();
       disposeImportedScene(true);
       models.cancelAll();
       try { renderBudget.dispose(); } catch (e) {}
@@ -3661,12 +3674,17 @@ const gameKit3DRuntimeAfterModelSource = `
     _pickHits.length = 0;
     _matrixFrame = -1;
     bars.length = 0;
+    for (var hk in _hostGeos) { try { _hostGeos[hk].geo.dispose(); } catch (e) {} }
+    _hostGeos = Object.create(null);
+    _hostScene = null;
+    emitLifecycle('dispose');
   }
 
   window.addEventListener('pagehide', disposeAll);
   window.addEventListener('beforeunload', disposeAll);
 
   /*__SZ_GAME_KIT_3D_SCENE_RUNTIME__*/
+  /*__SZ_GAME_KIT_3D_HOST_RUNTIME__*/
 
   // ---- API pública (1 método por bloco) ----
 
@@ -4030,6 +4048,21 @@ const gameKit3DRuntimeAfterModelSource = `
   Object.defineProperty(api, 'disposeAll', {
     value: guard('disposeAll', disposeAll), enumerable: false
   });
+  // Quem hospeda o jogo (runtimeHost.ts): fora da lista de blocos da criança.
+  var hostApi = {
+    currentScene: currentScene,
+    onLifecycle: onLifecycle,
+    pause: hostPause,
+    resume: hostResume,
+    isPaused: function () { return _hostPaused; },
+    restart: hostRestart,
+    createPresentationLayer: createPresentationLayer,
+    hostFollowCamera: hostFollowCamera,
+    releaseHostCamera: releaseHostCamera
+  };
+  for (var hostKey in hostApi) {
+    Object.defineProperty(api, hostKey, { value: guard(hostKey, hostApi[hostKey]), enumerable: false });
+  }
   window.SZGameKit3D = api;
 })();
 `
@@ -4045,7 +4078,7 @@ const GAME_KIT_3D_INVESTIGATION: ThreeInvestigationEngine = {
   pause: "setState('pausado');",
   resume: "setState('jogando');",
   frameGuard: 'true',
-  plays: "state === 'jogando' && !waitingForScene",
+  plays: "state === 'jogando' && !_hostPaused && !waitingForScene",
   frameRenderer: 'renderer',
   renderer: 'renderer',
   scene: 'scene',
@@ -4066,6 +4099,7 @@ function composeGameKit3DRuntime(sceneSource: string, investigate = false): stri
     .replace('  /*__SZ_GAME_KIT_3D_GAMEPLAY_RUNTIME__*/', () => gameKit3DGameplayRuntimeSource)
     .replace('  /*__SZ_GAME_KIT_3D_PROJECT_RUNTIME__*/', () => gameKit3DProjectRuntimeSource)
     .replace('  /*__SZ_GAME_KIT_3D_SCENE_RUNTIME__*/', () => sceneSource)
+    .replace('  /*__SZ_GAME_KIT_3D_HOST_RUNTIME__*/', () => gameKit3DHostRuntimeSource)
   // Sem crase no runtime composto: a indentação sai do payload sem mudar texto nenhum. O
   // contexto da partida entra DEPOIS da compactação: ele é o `toString()` de uma função do
   // pacote, e no build minificado o esbuild escreve template literals ali.

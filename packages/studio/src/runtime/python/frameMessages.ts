@@ -6,6 +6,8 @@ import {
   type PythonRuntimePayload,
   readPythonExecutionIdentity,
 } from './frameProtocol'
+import { readPgzeroPresentationInput } from './pgzero/presentationProtocol'
+import { readTurtlePresentationKey } from './turtle/presentationProtocol'
 import { isPythonRequestId, readPythonWorkerEvent } from './workerEvents'
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -119,6 +121,16 @@ export function readPythonFrameMessage(raw: unknown): PythonFrameMessage | undef
     )
       return
     return { ...common, type: 'pause', held: raw.held, frame: raw.frame }
+  }
+  if (raw.type === 'turtle-presentation-key') {
+    if (Object.keys(raw).length !== 7) return
+    const key = readTurtlePresentationKey(raw)
+    return key ? { ...common, type: 'turtle-presentation-key', ...key } : undefined
+  }
+  if (raw.type === 'pgzero-presentation-input') {
+    if (Object.keys(raw).length !== 6) return
+    const input = readPgzeroPresentationInput(raw.input)
+    return input ? { ...common, type: 'pgzero-presentation-input', input } : undefined
   }
   if (raw.type === 'mission-result') {
     if (!isPythonRequestId(raw.requestId)) return

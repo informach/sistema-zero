@@ -36,6 +36,43 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/staging' }}
 
 jobs:
+  multiplayer-kernel:
+    name: multiplayer-kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Instalar dependências do kernel
+        run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/cache@v4
+        id: kernel-cache
+        with:
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          key: multiplayer-kernel-v1-${{ runner.os }}-${{ hashFiles('packages/multiplayer-sim/native/src/**', 'packages/multiplayer-sim/native/Cargo.toml', 'packages/multiplayer-sim/native/Cargo.lock', 'packages/multiplayer-sim/rust-toolchain.toml', 'packages/multiplayer-sim/Dockerfile.toolchain', 'packages/multiplayer-sim/scripts/build.ts', 'packages/multiplayer-sim/scripts/build-container.ts', 'packages/multiplayer/compatibility.lock.json') }}
+      - name: Construir o kernel duas vezes a partir da fonte
+        if: steps.kernel-cache.outputs.cache-hit != 'true'
+        run: bun --no-env-file run --cwd packages/multiplayer-sim verify:reproducibility
+      - name: Conferir fonte, build, lock e ABI antes de distribuir aos testes
+        run: |
+          bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+          bun --no-env-file test scripts/ci/multiplayer-kernel.test.ts scripts/multiplayer/qualified-kernel.test.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+
   typecheck:
     name: typecheck-${{ matrix.shard }}
     runs-on: ubuntu-24.04
@@ -74,7 +111,7 @@ jobs:
 
   ci:
     name: ci
-    needs: [typecheck]
+    needs: [typecheck, multiplayer-kernel]
     # A failed/skipped predecessor must produce a failing required `ci` check, not a skip.
     if: ${{ always() }}
     # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
@@ -125,6 +162,11 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
         run: test "$TYPECHECK_RESULT" = success
 
+      - name: Exigir kernel certificado antes de preparar a suíte
+        env:
+          KERNEL_RESULT: ${{ needs.multiplayer-kernel.result }}
+        run: test "$KERNEL_RESULT" = success
+
       - uses: actions/checkout@v5
 
       - uses: oven-sh/setup-bun@v2
@@ -147,6 +189,9 @@ jobs:
 
       - name: Conferir declarações portáteis da conversão Pro
         run: bun run --cwd packages/studio check:pro-runtime-declarations
+
+      - name: Conferir bootstrap portátil do Multiplayer
+        run: bun run --cwd packages/studio check:multiplayer-bootstrap
 
       - name: Verificar barreira de manutenção
         run: bun test scripts/release scripts/ci scripts/cursos ./scripts/molda-cenarios-arte.test.ts
@@ -304,11 +349,34 @@ jobs:
 
       # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
       # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`
-      # (Python 3.13, o do Pyodide). Sem o 3.13 elas pulam; aqui elas rodam (22/11/2026).
+      # (Python 3.13, o do Pyodide). Também qualifica os bindings Multiplayer.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
+      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
+      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Preparar os hosts certificados do kernel Multiplayer
+        run: |
+          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
+          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+
+      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
+      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Multiplayer (kernel, regras, cliente e paridade)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-kernel-suites.ts
+
+      # O compilador usa a gramática exata do runtime do aluno, sem executar a fonte.
+      # Wasmtime acima permanece no Python 3.13 certificado para a paridade do kernel.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
       - name: Conferir fonte versionada de preços familiares
         run: python packages/catalog/scripts/export-family-pricing.py check
 
@@ -731,6 +799,23 @@ jobs:
           (cd packages/pinta && bun test src/export/pythonPygameRegional.test.ts src/export/pythonSceneRuntime.test.ts src/export/regionImage.test.ts src/export/pythonRegional2dBackends.test.ts)
           (cd packages/studio && bun test src/runtime/python/pintaScenesModule.test.ts)
 
+      - name: Preparar fontes Ubuntu para os navegadores da adoção nativa
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar os três navegadores da apresentação nativa Turtle
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+      - name: Provar adoção nativa Turtle, captura e cliques nos três navegadores
+        timeout-minutes: 4
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js test --config playwright.python-native-turtle.config.ts
+      - name: Preservar falhas da apresentação nativa Turtle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-turtle-adoption-browser
+          include-hidden-files: true
+          path: .cache/multiplayer-native-turtle-host-browser
+
   studio-storage-macos:
     name: studio-storage-macos
     runs-on: macos-latest
@@ -916,6 +1001,8 @@ jobs:
 
   studio-e2e-chromium:
     name: studio-e2e-chromium-${{ matrix.shard }}
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
     # Keep per-test deadlines and the full three-shard suite unchanged.
@@ -953,6 +1040,13 @@ jobs:
 
       - name: Instalar o compilador confiável para os jogos Pro
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Cenários do Pinta e pacote Phaser em desktop e toque
         if: matrix.shard == 1
@@ -1009,6 +1103,8 @@ jobs:
 
   studio-e2e-firefox:
     name: studio-e2e-firefox
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -1023,6 +1119,13 @@ jobs:
 
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Instalar Firefox do Playwright
         working-directory: packages/studio
@@ -1045,6 +1148,8 @@ jobs:
   # specs dessa gravação (`testMatch` do projeto `webkit` no playwright.config.ts).
   studio-e2e-webkit:
     name: studio-e2e-webkit
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
@@ -1056,6 +1161,13 @@ jobs:
 
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
 
       - name: Instalar WebKit do Playwright
         working-directory: packages/studio
@@ -1143,7 +1255,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04
@@ -1351,6 +1463,8 @@ jobs:
                   # catálogo de blocos e o avaliador do Estúdio (`@sistemazero/studio/server-project-checks`);
                   # sem ele aqui, um bloco novo era aceito na autoria (admin) e recusado na correção.
                   packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/multiplayer-client/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/multiplayer-sim/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
                   packages/pensa/*) add community-kids; add_palco; add_escola; add community ;; # planejamento compartilhado pelos dois públicos
                   # Bloco de aula do Pinta: o renderizador de blocos é COMPARTILHADO (o adulto
                   # compila o pacote mesmo sem usar o bloco) e o admin embute o editor na autoria

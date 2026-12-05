@@ -1,0 +1,25 @@
+{
+  "name": "@sistemazero/multiplayer-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./authoring": "./src/authoring/index.ts",
+    "./bridge": "./src/bridge/index.ts",
+    "./effects": "./src/prediction/effects.ts",
+    "./transport": "./src/transport.ts",
+    "./prediction": "./src/prediction/session.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sistemazero/core": "workspace:*",
+    "@sistemazero/multiplayer-sim": "workspace:*",
+    "@colyseus/sdk": "0.18.10"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "typescript": "5.9.3"
+  }
+}

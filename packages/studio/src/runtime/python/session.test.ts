@@ -1,13 +1,26 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer'
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
-import { PYTHON_BACKGROUND_FOCUS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
+import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
 import type { StudioRuntimeSession } from '../types'
 import type { PythonFrameCommand, PythonFrameInitialization } from './frameProtocol'
+import type { PythonMultiplayerAdmission } from './multiplayer/admission'
+import { PGZERO_EXTENSION } from './pgzero/contract'
 import { PYGAME_EXTENSION } from './pygame/contract'
-import { preparePythonFrameSession } from './session'
+import {
+  preparePythonFrameSession,
+  pythonPgzeroPresentation,
+  pythonTurtlePresentation,
+} from './session'
 import { preparePythonExecutionSnapshot } from './snapshot'
+import { TURTLE_EXTENSION } from './turtle/contract'
 import { pythonWebBytesSha256 } from './webFiles'
 
 const originalCaches = Object.getOwnPropertyDescriptor(globalThis, 'caches')
@@ -33,6 +46,10 @@ async function fixture(
   background = false,
   supportsBackground = false,
   requirePintaScenes = false,
+  turtle = false,
+  pgzero = false,
+  multiplayerRequest?: PythonMultiplayerAdmission,
+  supportsMultiplayer = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture('classic')
   const original = environment.catalog.releases[0]
@@ -43,7 +60,10 @@ async function fixture(
     version: 1,
     pythonVersion: '3.14.2',
     pyodideVersion: '314.0.7',
-    features: supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : [],
+    features: [
+      ...(supportsBackground ? [PYTHON_BACKGROUND_FOCUS_FEATURE] : []),
+      ...(supportsMultiplayer ? [PYTHON_MULTIPLAYER_TURTLE_FEATURE] : []),
+    ],
     providedModules: [],
     previewHostAudioVersion: 1,
     files: [
@@ -67,6 +87,13 @@ async function fixture(
   })
   const snapshot = await preparePythonExecutionSnapshot(project)
   if (requirePintaScenes) snapshot.configuration.extensions = [PYGAME_EXTENSION]
+  if (turtle) snapshot.configuration.extensions = [TURTLE_EXTENSION]
+  if (pgzero) snapshot.configuration.extensions = [PGZERO_EXTENSION]
+  if (multiplayerRequest)
+    snapshot.configuration.extensions = [
+      TURTLE_EXTENSION,
+      { id: 'multiplayer', version: MULTIPLAYER_AUTHORING_VERSION },
+    ]
   snapshot.configuration.runtime = {
     profileId: release.profileId,
     releaseId: release.releaseId,
@@ -158,6 +185,7 @@ async function fixture(
     identity,
     snapshot,
     signal: scope.signal,
+    ...(multiplayerRequest ? { multiplayer: multiplayerRequest } : {}),
   }).then(
     (session) => {
       settled = true
@@ -366,6 +394,133 @@ test('a tecla de Meus testes vai pelo canal da execução, e o quadro antigo só
   await session.pressKey('a', true)
   expect(keys.at(-1)).toEqual({ key: 'a', down: true })
   await session.dispose()
+})
+
+async function turtleChannel(turtle: boolean, pgzero = false) {
+  const value = await fixture(false, false, false, false, turtle, pgzero)
+  value.complete()
+  value.hello()
+  await value.admitted()
+  const initialization = value.transfers[0]!.data as PythonFrameInitialization
+  const remote = value.transfers[0]!.ports[0] as MessagePort
+  let sequence = 2
+  const emit = (body: Record<string, unknown>) =>
+    remote.postMessage({
+      ...body,
+      protocol: 1,
+      challenge: initialization.challenge,
+      identity: initialization.identity,
+      sequence: ++sequence,
+    })
+  const batches: unknown[] = []
+  remote.onmessage = (event: MessageEvent<PythonFrameCommand>) => {
+    const command = event.data
+    if (command.type === 'run') emit({ type: 'event', event: { type: 'state', state: 'running' } })
+    if (command.type === 'turtle-presentation') batches.push(command.batch)
+    if (command.type === 'pgzero-presentation') batches.push(command.batch)
+    emit({ type: 'ack', commandId: command.commandId, ok: true })
+  }
+  remote.start()
+  const session = await value.prepared()
+  return { session, emit, batches }
+}
+
+const presentationBatch = {
+  version: 1 as const,
+  layer: 1,
+  operations: [{ op: 'hud' as const, lines: ['Vez do Jogador 1'] }],
+}
+
+test('a partida Turtle vai pela porta desta execução e nada passa depois de parar', async () => {
+  const { session, emit, batches } = await turtleChannel(true)
+  const port = pythonTurtlePresentation(session)
+  if (!port) throw new Error('Missing Turtle presentation port')
+  expect(port.open).toBe(true)
+  await session.run()
+  await port.apply(presentationBatch)
+  expect(batches).toEqual([presentationBatch])
+  // Um lote inválido é recusado antes de sair da página.
+  await expect(
+    port.apply({ ...presentationBatch, operations: [{ op: 'pixels' }] } as never),
+  ).rejects.toThrow('desconhecida')
+  expect(batches).toHaveLength(1)
+  const keys: [string, boolean][] = []
+  port.subscribeKeys((key, down) => keys.push([key, down]))
+  emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(keys).toEqual([['ArrowUp', true]])
+  await session.stop()
+  expect(port.open).toBe(false)
+  await expect(port.apply(presentationBatch)).rejects.toThrow('não recebe mais')
+  expect(batches).toHaveLength(1)
+  expect(keys).toHaveLength(1)
+  expect(port.subscribeKeys(() => keys.push(['x', true]))).toBeFunction()
+})
+
+test('uma execução sem Turtle não tem porta da partida e recusa uma tecla de partida', async () => {
+  const { session, emit } = await turtleChannel(false)
+  expect(pythonTurtlePresentation(session)).toBeNull()
+  const events: string[] = []
+  session.subscribe((event) => events.push(event.type))
+  emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(events).toContain('failed')
+})
+
+const pgzeroBatch = {
+  version: 1 as const,
+  layer: 1,
+  operations: [{ op: 'hud' as const, lines: ['Pontos da família: 1'] }],
+}
+
+test('a partida Pygame Zero vai pela porta desta execução e nada passa depois de parar', async () => {
+  const { session, emit, batches } = await turtleChannel(false, true)
+  expect(pythonTurtlePresentation(session)).toBeNull()
+  const port = pythonPgzeroPresentation(session)
+  if (!port) throw new Error('Missing Pygame Zero presentation port')
+  expect(port.open).toBe(true)
+  await session.run()
+  await port.apply(pgzeroBatch)
+  expect(batches).toEqual([pgzeroBatch])
+  // Um lote inválido é recusado antes de sair da página.
+  await expect(
+    port.apply({ ...pgzeroBatch, operations: [{ op: 'stroke', id: 1 }] } as never),
+  ).rejects.toThrow('desconhecida')
+  expect(batches).toHaveLength(1)
+  const inputs: unknown[] = []
+  port.subscribeInput((input) => inputs.push(input))
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'ArrowUp', down: true } })
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'pointer', x: 3, y: -4, down: true } })
+  await tick()
+  expect(inputs).toEqual([
+    { kind: 'key', key: 'ArrowUp', down: true },
+    { kind: 'pointer', x: 3, y: -4, down: true },
+  ])
+  await session.stop()
+  expect(port.open).toBe(false)
+  await expect(port.apply(pgzeroBatch)).rejects.toThrow('não recebe mais')
+  // A entrada de uma execução encerrada não chega mais à ponte.
+  emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'ArrowUp', down: false } })
+  await tick()
+  expect(batches).toHaveLength(1)
+  expect(inputs).toHaveLength(2)
+  expect(port.subscribeInput(() => inputs.push('depois'))).toBeFunction()
+})
+
+test('o Turtle não recebe a partida Pygame Zero, e o contrário também não', async () => {
+  const turtle = await turtleChannel(true)
+  expect(pythonPgzeroPresentation(turtle.session)).toBeNull()
+  const turtleEvents: string[] = []
+  turtle.session.subscribe((event) => turtleEvents.push(event.type))
+  turtle.emit({ type: 'pgzero-presentation-input', input: { kind: 'key', key: 'a', down: true } })
+  await tick()
+  expect(turtleEvents).toContain('failed')
+  const pgzero = await turtleChannel(false, true)
+  const events: string[] = []
+  pgzero.session.subscribe((event) => events.push(event.type))
+  pgzero.emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(events).toContain('failed')
 })
 
 test('pausar e avançar 1 quadro: a sessão espera o quadro em que o programa parou', async () => {
@@ -581,4 +736,147 @@ test('an admitted Pinta world never hands a snapshot to a release without its mo
   })
   expect(probe.transfers).toEqual([])
   expect(probe.opens()).toBe(0)
+})
+
+async function admissionFixture() {
+  const kernel = await authoringFixture(),
+    scope = new AbortController(),
+    executionScope = new AbortController()
+  let called = 0,
+    attached = 0,
+    ended = false
+  let beforePrepare = async () => {}
+  let finish: () => void = () => {}
+  const closed = new Promise<'disposed'>((resolve) => {
+    finish = () => resolve('disposed')
+  })
+  let host: Parameters<LocalMultiplayerExecution['attach']>[0] | undefined
+  const execution: LocalMultiplayerExecution = {
+    context: kernel.context,
+    rules: kernel.rules,
+    initial: kernel.initial,
+    signal: executionScope.signal,
+    sink: { sendInput() {}, async sendAction() {}, async leave() {} },
+    closed,
+    attach(bridge) {
+      attached++
+      host = bridge
+      bridge.pushState(kernel.initial)
+    },
+    async close() {
+      if (ended) return
+      ended = true
+      executionScope.abort()
+      await host?.close()
+      finish()
+    },
+  }
+  const request: PythonMultiplayerAdmission = {
+    signal: scope.signal,
+    async prepare(snapshot, identity, _signal) {
+      called++
+      await beforePrepare()
+      // This fixture can deliberately return after revocation, like a noncooperative transport.
+      expect(identity.projectId).toBe(snapshot.projectId)
+      expect(identity.revision).toBe(snapshot.revision)
+      return {
+        execution,
+        declarationRules: kernel.rules,
+        presentation: JSON.stringify({
+          version: 1,
+          appearance: kernel.rules.entities.map((entity) =>
+            entity.id === 'hero'
+              ? { role: 'turtle', size: 10, colorField: null }
+              : { role: 'marker', shape: 'circle', size: 4, color: '#010203' },
+          ),
+          palette: ['#010203'],
+          drawingBudget: 0,
+          controls: { movement: null, buttons: [], keys: {} },
+        }),
+      }
+    },
+  }
+  return {
+    request,
+    scope,
+    called: () => called,
+    attached: () => attached,
+    ended: () => ended,
+    waitClosed: () => closed,
+    beforePrepare: (callback: () => Promise<void>) => {
+      beforePrepare = callback
+    },
+    async close() {
+      scope.abort()
+      await execution.close()
+      kernel.dispose()
+    },
+  }
+}
+
+test('an old verified runtime never invokes a Multiplayer admission factory or transfers its ports', async () => {
+  const admission = await admissionFixture()
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, false)
+    f.complete()
+    f.hello()
+    const result = await f.preparation
+    expect(result.error).toBeInstanceOf(Error)
+    expect(admission.called()).toBe(0)
+    expect(f.transfers).toEqual([])
+  } finally {
+    await admission.close()
+  }
+})
+
+test('a parent admission is invoked after the verified hello and adds exactly one separate room port', async () => {
+  const admission = await admissionFixture()
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, true)
+    f.complete()
+    expect(admission.called()).toBe(0)
+    f.hello()
+    await f.admitted()
+    expect(admission.called()).toBe(1)
+    expect(admission.attached()).toBe(1)
+    const transfer = f.transfers[0]
+    if (!transfer) throw new Error('Missing frame admission')
+    expect(transfer.ports).toHaveLength(3)
+    const data: unknown = transfer.data
+    expect(data).toHaveProperty('multiplayer.initialization.engineId', 'python-turtle')
+    expect(data).not.toHaveProperty('snapshot.multiplayer')
+    const session = await f.prepared()
+    expect(pythonTurtlePresentation(session)).toBeNull() // Never two presentation owners.
+    await session.dispose()
+  } finally {
+    await admission.close()
+  }
+})
+
+test('a room preparation returned after Stop is closed without transferring or attaching a capability', async () => {
+  const admission = await admissionFixture(),
+    entered = Promise.withResolvers<void>(),
+    gate = Promise.withResolvers<void>()
+  admission.beforePrepare(async () => {
+    entered.resolve()
+    await gate.promise
+  })
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, true)
+    f.complete()
+    f.hello()
+    await entered.promise
+    f.scope.abort()
+    gate.resolve()
+    const result = await f.preparation
+    expect(result.error).toBeInstanceOf(Error)
+    // Observe the actual late callback, rather than sleeping for a guessed network delay.
+    await admission.waitClosed()
+    expect(admission.ended()).toBe(true)
+    expect(admission.attached()).toBe(0)
+    expect(f.transfers).toEqual([])
+  } finally {
+    gate.resolve()
+    await admission.close()
+  }
 })

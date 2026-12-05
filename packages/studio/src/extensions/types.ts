@@ -64,6 +64,15 @@ export interface RuntimeLifecycleContract {
   pauseMethod?: string
   resumeMethod?: string
   disposeMethod?: string
+  companions?: readonly RuntimeCompanionLifecycleContract[]
+}
+
+/** Complemento não possui fábrica de palco, boot de motor ou controle de câmera. */
+export interface RuntimeCompanionLifecycleContract {
+  target: 'multiplayer'
+  extensionId: 'multiplayer'
+  globalName: string
+  attachMethod: string
 }
 
 /**
@@ -82,6 +91,7 @@ export function extensionMinLevel(ext: Pick<ExtensionDefinition, 'minLevel'>): B
 export interface ExtensionManifest {
   /** Identificador único (kebab-case). Ex.: 'game-2d'. */
   id: string
+  role?: 'primary' | 'companion'
   name: string
   version: string
   description: string
@@ -150,7 +160,7 @@ export interface ExtensionBootstrapContext {
 
 export type ExtensionRuntimeDefinition = {
   /** Contrato interno do ciclo de vida; obrigatório em toda extensão oficial. */
-  lifecycle: RuntimeLifecycleContract
+  lifecycle: RuntimeLifecycleContract | RuntimeCompanionLifecycleContract
   /** Módulos ESM exigidos pelo bootstrap. */
   esmImports?: Record<string, string>
 } & (
@@ -189,6 +199,11 @@ export interface ExtensionDefinition {
   examples: ExtensionExamplesProvider
   /** Extensões oficiais que não podem coexistir no mesmo projeto. */
   conflictsWith?: readonly string[]
+  /**
+   * `unlisted`: fica no catálogo (blocos, conversão, projetos que já a usam) mas não é
+   * oferecida na loja de extensões. Ausente = `listed`.
+   */
+  catalogVisibility?: 'listed' | 'unlisted'
   /**
    * Degrau mínimo de aprendizado para a categoria da extensão aparecer na paleta
    * (divulgação progressiva). Ausente ⇒ `DEFAULT_EXTENSION_MIN_LEVEL`. Use

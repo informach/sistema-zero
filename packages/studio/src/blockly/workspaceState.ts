@@ -42,6 +42,10 @@ import {
   gameRulesExpressionToBlock,
   gameRulesStatementToBlock,
 } from '../official-extensions/game3dRules/codec'
+import {
+  multiplayerExpressionToBlock,
+  multiplayerStatementToBlock,
+} from '../official-extensions/multiplayer/classicCodec'
 import { sceneToBlock } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
 import {
@@ -763,12 +767,15 @@ function statementToBlockInner(stmt: JSStatement): SerializedBlocklyBlock | null
     raw: rawJSBlock,
   })
   if (trainingBlock) return trainingBlock
-  const rulesBlock = gameRulesStatementToBlock(stmt, {
+  const extensionTools = {
     block,
     expression: exprToValueBlock,
     statements: statementsToBlocks,
     raw: rawJSBlock,
-  })
+  }
+  const rulesBlock =
+    gameRulesStatementToBlock(stmt, extensionTools) ??
+    multiplayerStatementToBlock(stmt, extensionTools)
   if (rulesBlock) return rulesBlock
   if (stmt.type.startsWith('g2d:')) return gameTwoDStatementToBlock()
   if (stmt.type.startsWith('g3d:')) return gameThreeDStatementToBlock()
@@ -7226,6 +7233,8 @@ function exprToValueBlockInner(expr: JSExpr): SerializedBlocklyBlock | null {
   if (trainingBlock) return trainingBlock
   const rulesBlock = gameRulesExpressionToBlock(expr, block, exprToValueBlock)
   if (rulesBlock !== undefined) return rulesBlock
+  const multiplayerBlock = multiplayerExpressionToBlock(expr, block, exprToValueBlock)
+  if (multiplayerBlock !== undefined) return multiplayerBlock
   const gameplayBlock = gameKit3DGameplayExpressionToBlock(expr, block, exprToValueBlock)
   if (gameplayBlock !== undefined) return gameplayBlock
   const classicBlock = classicGameTwoDExpressionToBlock(expr, block, exprToValueBlock)

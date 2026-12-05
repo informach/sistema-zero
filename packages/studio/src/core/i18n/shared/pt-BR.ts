@@ -272,6 +272,7 @@ export const ptBR: Record<string, string> = {
   'projects.preserved.restoredPartial': 'Cópia restaurada, mas com partes de fora',
   'projects.preserved.noBackup': 'Não deu para montar uma cópia; baixe o que foi preservado',
   'projects.preserved.failed': 'Não deu certo; nada foi apagado',
+  'projects.rename.failed': 'O nome não mudou. Atualize a página e tente de novo',
   'projects.duplicate': 'Duplicar',
   'projects.rename': 'Renomear',
   'projects.delete': 'Excluir',

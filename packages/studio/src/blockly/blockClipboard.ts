@@ -70,6 +70,8 @@ function extensionIdForBlockType(type: string): string | null {
   if (type.startsWith('sz_g3d_')) return 'game-3d'
   if (type.startsWith('sz_gk_')) return 'game-2d-advanced'
   if (type.startsWith('sz_w3d_')) return 'world-3d'
+  // O Multiplayer (complemento oculto na loja) NUNCA é ligado por colar: sem ele instalado,
+  // o projeto recusa os blocos colados em vez de instalar um complemento sem motor.
   if (type.startsWith('sz_jt_') || type.startsWith('sz_frame_jt_')) return 'jogo-de-treino'
   return null
 }

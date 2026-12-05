@@ -156,6 +156,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
         .map(([name, job]) => [name, job['timeout-minutes']]),
     ),
   ).toEqual({
+    'multiplayer-kernel': 20,
     typecheck: 50,
     ci: 120,
     arquipelago: 20,

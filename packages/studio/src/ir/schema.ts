@@ -85,6 +85,12 @@ import {
   gameRulesStatementSchemas,
   gameRulesStatementTypesFor,
 } from '../official-extensions/game3dRules/ir'
+import {
+  type MultiplayerExpression,
+  type MultiplayerStatement,
+  multiplayerExpressionSchemas,
+  multiplayerStatementSchemas,
+} from '../official-extensions/multiplayer/classicIR'
 import { PERSISTENT_EXTENSION_STATEMENT_TYPES } from '../official-extensions/persistentResourceContract'
 import {
   type SceneExpression,
@@ -349,6 +355,7 @@ export type JSExpr =
   | PlatformGameThreeDExpr
   // Regras de jogo 3D (pontos, tempo, vida, sorteio): um membro por regra nos 3 prefixos.
   | GameRulesExpression
+  | MultiplayerExpression
   // Jogo 3D Avançado, lote 12 (mochila, progresso guardado, fase): `game-3d-advanced/gameplayIR.ts`.
   | GameKit3DGameplayExpression
   // Game 3D — Kit Travessia: bateu num veículo? e a linha (pontuação) atual.
@@ -865,6 +872,7 @@ export const JSExprSchema: z.ZodType<JSExpr> = z.lazy(() =>
     ...platformGameThreeDExpressionSchemas(irText, idField),
     ...gameRulesExpressionSchemas(JSExprSchema, irText, idField),
     ...gameKit3DGameplayExpressionSchemas(JSExprSchema, irText, idField),
+    ...multiplayerExpressionSchemas(JSExprSchema, idField),
     z.object({ type: z.literal('g3d:collides'), aVar: irText(), bVar: irText(), ...idField }),
     z.object({ type: z.literal('g3d:hitAny'), objVar: irText(), groupVar: irText(), ...idField }),
     z.object({
@@ -3352,6 +3360,8 @@ export type JSStatement =
   | SceneGameKit3DStatement
   // ---- Jogo 3D Avançado, lote 12 (patrulha, mochila, progresso, fases): `gameplayIR.ts` ----
   | GameKit3DGameplayStatement
+  // ---- Multiplayer (namespace `mp:`, 3 membros): `official-extensions/multiplayer/classicIR.ts` ----
+  | MultiplayerStatement
   // ---- Game 3D — câmera: olhar e FOV (o MODO mora em platformIR.ts) ----
   | (JSStatementCommon & { type: 'g3d:cameraLookAt'; worldVar: string; objVar: string })
   | (JSStatementCommon & { type: 'g3d:setFOV'; worldVar: string; deg: number | JSExpr })
@@ -7761,6 +7771,7 @@ export const JSStatementSchema: z.ZodType<JSStatement> = z.lazy(() =>
     ...gameKit3DModelStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...sceneGameKit3DStatementSchemas(irText, idField),
     ...gameKit3DGameplayStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
+    ...multiplayerStatementSchemas(JSExprSchema, JSStatementSchema, idField),
     z.object({
       type: z.literal('g3d:cameraLookAt'),
       worldVar: irText(),
@@ -12681,6 +12692,7 @@ export const W3D_STATEMENT_TYPES = new Set([
 ])
 
 export function statementIsExtension(stmt: JSStatement, extensionId: string): boolean {
+  if (extensionId === 'multiplayer') return stmt.type.startsWith('mp:')
   if (extensionId === 'game-2d') return stmt.type.startsWith('g2d:')
   if (extensionId === 'game-3d') return stmt.type.startsWith('g3d:')
   if (extensionId === 'game-2d-advanced') return stmt.type.startsWith('gk:')

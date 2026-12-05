@@ -1,7 +1,9 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'
+import type { StudioProjectMultiplayer } from '@sistemazero/core/studio/project-multiplayer'
 import { STUDIO_PYTHON_MATERIAL_DATA_LIMITS } from '@sistemazero/core/studio/python-material-policy'
 import {
   type StudioStudentTest,
@@ -69,6 +71,7 @@ import {
   assertProjectContentPreserved,
   CURRENT_PROJECT_FORMAT_VERSION,
   isDocumentRecord,
+  ProjectDocumentError,
   prepareProjectDocument,
   projectFormatVersion,
   retainProjectTools,
@@ -87,6 +90,7 @@ import {
 import { isPythonMaterialPath, isScene3DAssetKind } from '../core/scene3d/assets'
 import type { PlanoDeImportacaoDeCena3D } from '../core/scene3d/importar'
 import { cenasQueUsamAsset, scene3DResourceChangeIssue } from '../core/scene3d/referencias'
+import { multiplayerRemovalNeedsReview } from '../extensions/multiplayerReferences'
 import type { StudioPersistenceAdapter } from '../persistence/types'
 import {
   emptyPythonWorkspaceState,
@@ -336,6 +340,12 @@ interface ProjectStore {
    * a chave do projeto. Bumpa `updatedAt`, como qualquer edição. Devolve erro legível ou `null`.
    */
   setStudentTests: (tests: StudioStudentTest[]) => string | null
+  /**
+   * Guarda ou apaga (`null`) o registro Multiplayer do projeto (formato 3), depois da conferência
+   * completa. Bumpa `updatedAt`: a conta sincroniza pela data. Remover a extensão NÃO apaga o
+   * registro, para o desfazer continuar funcionando. Devolve erro legível ou `null`.
+   */
+  setMultiplayer: (record: StudioProjectMultiplayer | null) => Promise<string | null>
   // --- Modo profissional (project.kind === 'pro') ---
   /** Cria arquivo na árvore pro. Devolve mensagem de erro ou null se ok. */
   addProFile: (path: string) => string | null
@@ -1233,6 +1243,23 @@ export function createProjectStore(
         const p = get().project
         if (!p || isPythonProject(p)) return
         if (p.installedExtensions.some((e) => e.id === id)) return
+        const composition = inspectExtensionRoles([
+          ...p.installedExtensions.map((entry) => entry.id),
+          id,
+        ])
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        const definition = findExtension(id)
+        if (!definition || definition.manifest.version !== version)
+          throw new ProjectDocumentError(
+            'migration-pending',
+            'Esta extensão ou versão ainda não está disponível. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
         const entry: InstalledExtension = { id, version, installedAt: Date.now() }
         const ir = p.ir
           ? {
@@ -1251,6 +1278,22 @@ export function createProjectStore(
       removeExtension: (id) => {
         const p = get().project
         if (!p || isPythonProject(p)) return
+        if (!p.installedExtensions.some((entry) => entry.id === id)) return
+        const remaining = p.installedExtensions.filter((entry) => entry.id !== id)
+        const composition = inspectExtensionRoles(remaining.map((entry) => entry.id))
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        if (id === 'multiplayer' && multiplayerRemovalNeedsReview(p)) {
+          throw new ProjectDocumentError(
+            'invalid-document',
+            'Confira o código e remova as referências de Multiplayer antes de retirar a extensão. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
+        }
         set({
           project: bump({
             ...p,
@@ -1972,6 +2015,37 @@ export function createProjectStore(
           saveError: null,
         })
         return null
+      },
+      setMultiplayer: async (record) => {
+        const readOnly = () =>
+          get().editingAccess === 'author' ? null : 'Este projeto está aberto somente para leitura.'
+        const denied = readOnly()
+        if (denied) return denied
+        const id = get().project?.id
+        if (!id) return 'Nenhum projeto carregado.'
+        const scope = captureProjectStorageScope()
+        try {
+          const { assertMultiplayerRecord, projectWithMultiplayer } = await import(
+            '../core/multiplayerProject'
+          )
+          const checked = record === null ? null : await assertMultiplayerRecord(record)
+          assertProjectCreationScope(scope)
+          // A edição feita durante a conferência fica: o registro entra no projeto de AGORA.
+          const p = get().project
+          if (p?.id !== id) return 'O projeto aberto mudou. Nada foi guardado.'
+          const changed = readOnly()
+          if (changed) return changed
+          if (!checked && p.multiplayer === undefined) return null
+          if (isPythonProject(p)) return commitPython(projectWithMultiplayer(p, checked))
+          set({
+            project: bump(projectWithMultiplayer(p, checked)),
+            isDirty: true,
+            saveError: null,
+          })
+          return null
+        } catch (error) {
+          return error instanceof Error ? error.message : 'Não foi possível guardar o Multiplayer.'
+        }
       },
       setStudentTests: (tests) => {
         const p = get().project

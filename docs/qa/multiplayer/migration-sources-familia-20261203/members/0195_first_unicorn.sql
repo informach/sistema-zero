@@ -1,0 +1,3 @@
+ALTER TABLE "members"."studio_hosting_projection" ADD COLUMN "source_event_ids" uuid[] DEFAULT '{}'::uuid[] NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."studio_hosting_source_snapshots" ADD COLUMN "snapshot_bytes" integer GENERATED ALWAYS AS (octet_length("snapshot"::text)) STORED;--> statement-breakpoint
+ALTER TABLE "members"."studio_hosting_projection" ADD CONSTRAINT "studio_hosting_projection_sources" CHECK ((cardinality("members"."studio_hosting_projection"."source_event_ids") <= 4096 and array_position("members"."studio_hosting_projection"."source_event_ids",null) is null) is true);

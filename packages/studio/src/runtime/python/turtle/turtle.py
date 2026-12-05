@@ -30,6 +30,37 @@ from contextlib import contextmanager
 from _sz_turtle_runtime._sz_turtle_backend import TurtleScreenBase, BrowserImage
 _CFG = {'width': 0.5, 'height': 0.75, 'canvwidth': 400, 'canvheight': 300, 'leftright': None, 'topbottom': None, 'mode': 'standard', 'colormode': 1.0, 'delay': 10, 'undobuffersize': 1000, 'shape': 'classic', 'pencolor': 'black', 'fillcolor': 'black', 'resizemode': 'noresize', 'visible': True, 'language': 'english', 'exampleturtle': 'turtle', 'examplescreen': 'screen', 'title': 'Python Turtle Graphics', 'using_IDLE': False}
 
+def _native_shape_polygon(polygon, resizemode, shapetrafo, pensize, compound=False, _max=max, _tuple=tuple):
+    if resizemode == 'user' or compound:
+        t11, t12, t21, t22 = shapetrafo
+    elif resizemode == 'auto':
+        length = _max(1, pensize / 5.0)
+        t11, t12, t21, t22 = (length, 0, 0, length)
+    elif resizemode == 'noresize':
+        return polygon
+    return _tuple(((t11 * x + t12 * y, t21 * x + t22 * y) for x, y in polygon))
+
+def _native_shape_pose(poly, position, orient, xscale, yscale, _hypot=math.hypot):
+    p0, p1 = position
+    e0, e1 = orient
+    e1 = e1 * yscale / xscale
+    factor = 1.0 / _hypot(e0, e1)
+    e0, e1 = (e0 * factor, e1 * factor)
+    return [(p0 + (e1 * x + e0 * y) / xscale, p1 + (-e0 * x + e1 * y) / yscale) for x, y in poly]
+
+def _native_shape_color(args, colormode, error, _isinstance=isinstance, _str=str, _round=round):
+    if _isinstance(args, _str):
+        return args
+    try:
+        r, g, b = args
+    except (TypeError, ValueError):
+        raise error('bad color arguments: %s' % _str(args))
+    if colormode == 1.0:
+        r, g, b = [_round(255.0 * x) for x in (r, g, b)]
+    if not (0 <= r <= 255 and 0 <= g <= 255 and (0 <= b <= 255)):
+        raise error('bad color sequence: %s' % _str(args))
+    return '#%02x%02x%02x' % (r, g, b)
+
 class Vec2D(tuple):
     """A 2 dimensional vector class, used as a helper class
     for implementing turtle graphics.
@@ -1763,6 +1794,7 @@ class RawTurtle(TPen, TNavigator):
         >>> turtle.heading()
         0.0
         """
+        self.screen._guard_native_turtle_motion(self)
         TNavigator.reset(self)
         TPen._reset(self)
         self._clear()
@@ -1884,17 +1916,7 @@ class RawTurtle(TPen, TNavigator):
     def _cc(self, args):
         """Convert colortriples to hexstrings.
         """
-        if isinstance(args, str):
-            return args
-        try:
-            r, g, b = args
-        except (TypeError, ValueError):
-            raise TurtleGraphicsError('bad color arguments: %s' % str(args))
-        if self.screen._colormode == 1.0:
-            r, g, b = [round(255.0 * x) for x in (r, g, b)]
-        if not (0 <= r <= 255 and 0 <= g <= 255 and (0 <= b <= 255)):
-            raise TurtleGraphicsError('bad color sequence: %s' % str(args))
-        return '#%02x%02x%02x' % (r, g, b)
+        return _native_shape_color(args, self.screen._colormode, TurtleGraphicsError)
 
     def teleport(self, x=None, y=None, *, fill_gap: bool=False) -> None:
         """Instantly move turtle to an absolute position.
@@ -1931,6 +1953,7 @@ class RawTurtle(TPen, TNavigator):
         >>> turtle.pos()
         (20.00,30.00)
         """
+        self.screen._guard_native_turtle_motion(self)
         pendown = self.isdown()
         was_filling = self.filling()
         if pendown:
@@ -2170,12 +2193,7 @@ class RawTurtle(TPen, TNavigator):
         """Computes transformed polygon shapes from a shape
         according to current position and heading.
         """
-        screen = self.screen
-        p0, p1 = self._position
-        e0, e1 = self._orient
-        e = Vec2D(e0, e1 * screen.yscale / screen.xscale)
-        e0, e1 = 1.0 / abs(e) * e
-        return [(p0 + (e1 * x + e0 * y) / screen.xscale, p1 + (-e0 * x + e1 * y) / screen.yscale) for x, y in poly]
+        return _native_shape_pose(poly, self._position, self._orient, self.screen.xscale, self.screen.yscale)
 
     def get_shapepoly(self):
         """Return the current shape polygon as tuple of coordinate pairs.
@@ -2197,14 +2215,7 @@ class RawTurtle(TPen, TNavigator):
         """Calculate transformed shape polygon according to resizemode
         and shapetransform.
         """
-        if self._resizemode == 'user' or compound:
-            t11, t12, t21, t22 = self._shapetrafo
-        elif self._resizemode == 'auto':
-            l = max(1, self._pensize / 5.0)
-            t11, t12, t21, t22 = (l, 0, 0, l)
-        elif self._resizemode == 'noresize':
-            return polygon
-        return tuple(((t11 * x + t12 * y, t21 * x + t22 * y) for x, y in polygon))
+        return _native_shape_polygon(polygon, self._resizemode, self._shapetrafo, self._pensize, compound)
 
     def _drawturtle(self):
         """Manages the correct rendering of the turtle with respect to
@@ -2243,11 +2254,8 @@ class RawTurtle(TPen, TNavigator):
                 for item in titem:
                     screen._drawpoly(item, ((0, 0), (0, 0), (0, 0)), '', '')
             self._hidden_from_screen = True
-
-        if screen._mission_observation:
-            screen._observe_turtle(id(self), self._position,
-                                   titem if isinstance(titem, (list, tuple)) else [titem],
-                                   not self._hidden_from_screen)
+        if screen._mission_observation or screen._native_observation:
+            screen._observe_turtle(id(self), self._position, titem if isinstance(titem, (list, tuple)) else [titem], not self._hidden_from_screen)
 
     def stamp(self):
         """Stamp a copy of the turtleshape onto the canvas and return its id.
@@ -2364,6 +2372,7 @@ class RawTurtle(TPen, TNavigator):
         if pen is down. All other methods for turtle movement depend
         on this one.
         """
+        self.screen._guard_native_turtle_motion(self)
         go_modes = (self._drawing, self._pencolor, self._pensize, isinstance(self._fillpath, list))
         screen = self.screen
         undo_entry = ('go', self._position, end, go_modes, (self.currentLineItem, self.currentLine[:], screen._pointlist(self.currentLineItem), self.items[:]))
@@ -2452,6 +2461,7 @@ class RawTurtle(TPen, TNavigator):
     def _rotate(self, angle):
         """Turns pen clockwise by angle.
         """
+        self.screen._guard_native_turtle_motion(self)
         if self.undobuffer:
             self.undobuffer.push(('rot', angle, self._degreesPerAU))
         angle *= self._degreesPerAU
@@ -2831,8 +2841,42 @@ class RawTurtle(TPen, TNavigator):
             self.undobuffer.pop()
 
     def undo(self):
+        self.screen._guard_native_turtle_motion(self)
         raise NotImplementedError('Esta API Turtle não está disponível no navegador: undo')
     turtlesize = shapesize
+
+    def circle(self, radius, extent=None, steps=None):
+        """ Draw a circle with given radius.
+
+        Arguments:
+        radius -- a number
+        extent (optional) -- a number
+        steps (optional) -- an integer
+
+        Draw a circle with given radius. The center is radius units left
+        of the turtle; extent - an angle - determines which part of the
+        circle is drawn. If extent is not given, draw the entire circle.
+        If extent is not a full circle, one endpoint of the arc is the
+        current pen position. Draw the arc in counterclockwise direction
+        if radius is positive, otherwise in clockwise direction. Finally
+        the direction of the turtle is changed by the amount of extent.
+
+        As the circle is approximated by an inscribed regular polygon,
+        steps determines the number of steps to use. If not given,
+        it will be calculated automatically. Maybe used to draw regular
+        polygons.
+
+        call: circle(radius)                  # full circle
+        --or: circle(radius, extent)          # arc
+        --or: circle(radius, extent, steps)
+        --or: circle(radius, steps=6)         # 6-sided polygon
+
+        Example (for a Turtle instance named turtle):
+        >>> turtle.circle(50)
+        >>> turtle.circle(120, 180)  # semicircle
+        """
+        self.screen._guard_native_turtle_motion(self)
+        return TNavigator.circle(self, radius, extent, steps)
 
     def _shape_polygons(self, name):
         shape = self.screen._shapes[name]

@@ -3,6 +3,7 @@ import { gameTwoDExtension } from './game-2d'
 import { gameKitExtension } from './game-2d-advanced'
 import { gameThreeDExtension } from './game-3d'
 import { gameKit3DExtension } from './game-3d-advanced'
+import { multiplayerExtension } from './multiplayer'
 import { trainingGameExtension } from './training-game'
 import { worldThreeDExtension } from './world-3d'
 
@@ -20,6 +21,8 @@ export const OFFICIAL_CATALOG: readonly ExtensionDefinition[] = Object.freeze([
   gameThreeDExtension,
   gameKit3DExtension,
   worldThreeDExtension,
+  // Complemento (não é motor): oculto na loja até a partida online existir.
+  multiplayerExtension,
   trainingGameExtension,
 ])
 
@@ -31,5 +34,6 @@ export * from './game-2d'
 export * from './game-2d-advanced'
 export * from './game-3d'
 export * from './game-3d-advanced'
+export * from './multiplayer'
 export * from './training-game'
 export * from './world-3d'

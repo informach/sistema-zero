@@ -84,8 +84,10 @@ describe('Guarda dos template literals do Mundo 3D', () => {
     expect(world3DRuntime.length).toBeGreaterThan(1000)
     // O payload publicado é compactado de forma conservadora (só linhas vazias
     // e comentários completos), enquanto este arquivo permanece legível. O teto
-    // inclui cerca de 44 KB da Baloo 2 Latin incorporada para execução offline.
-    expect(world3DRuntime.length).toBeLessThan(360_000)
+    // inclui cerca de 44 KB da Baloo 2 Latin incorporada para execução offline. MP-38 (03/12):
+    // +6,8 mil do contexto descartável da execução e +17,3 mil das APIs de quem hospeda
+    // (`runtimeHost.ts`); o recibo do tamanho é `docs/qa/multiplayer/MP-38-payload.json`.
+    expect(world3DRuntime.length).toBeLessThan(380_000)
     expect(world3DPromptContext.length).toBeGreaterThan(500)
     expect(world3DManifest.docs.length).toBeGreaterThan(500)
     // O carregador de modelos compartilhado entrou inteiro (marcador consumido).

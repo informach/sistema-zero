@@ -1,3 +1,4 @@
+import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
@@ -9,6 +10,7 @@ import {
 import { withThreeModelsRuntime } from '../three3dModelsRuntime'
 import { withThreePostProcessingRuntime } from '../threePostProcessingRuntime'
 import { withThreeRenderBudgetRuntime } from '../threeRenderBudgetRuntime'
+import { world3DHostRuntimeSource } from './runtimeHost'
 import { world3DSceneAbsentRuntime, world3DSceneRuntime } from './runtimeScene'
 import { WORLD_3D_WITHOUT_SCENE_VARIANT } from './sceneVariant'
 
@@ -2167,7 +2169,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       if (boatState) boatState.speed = 0;
     },
     resume: function () { _paused = false; },
-    restart: restartLight,
+    // Na pausa de quem hospeda, o "Jogar de novo" espera a retomada (sem perder o pedido).
+    restart: function () { if (_hostPaused) _hostRestartQueued = true; else restartLight(); },
     warn: function (key, msg) { warnOnce('regras-' + key, msg); }
   });
   // A vida é SEMPRE do jogador (a pé, de carro ou de barco): um objeto só guarda a vida, e o
@@ -2176,7 +2179,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   try {
     Object.defineProperty(lifeToken, 'visible', {
       get: function () { var g = activePlayerGroup(); return g ? g.visible !== false : true; },
-      set: function (v) { var g = activePlayerGroup(); if (g) g.visible = !!v; }
+      set: function (v) { var g = activePlayerGroup(); if (g) g.visible = !!v && !_hostPlayer; }
     });
   } catch (e) {}
   function activePlayerGroup() {
@@ -2211,6 +2214,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     };
   }
   function restartLight() {
+    // Um "Jogar de novo" a caminho (o recomeço das regras é adiado) não refaz um mundo descartado.
+    if (disposed) return;
     rules.reset(true);
     if (spawnSnap) {
       restoreBody(carState, spawnSnap.car);
@@ -2286,6 +2291,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     for (var r = 0; r < list.length; r++) {
       try { list[r].fn.apply(null, list[r].args); } catch (e) { warnOnce('replay-' + r, 'erro ao recomeçar', e); }
     }
+    hostKeepPlayerHidden();
+    if (_hostScene) emitLifecycle('restart');
   }
   // Amigos, ícones, empurráveis, pontos e áreas: o que nasceu no jogo sai, o do Ao iniciar volta
   // para casa, e o do Ao iniciar tirado no jogo ("Tirar … do mundo") volta a existir.
@@ -3211,13 +3218,19 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function bindInput() {
     listen(window, 'keydown', function (e) {
       var k = String(e.key).toLowerCase();
+      if (_hostPaused) {
+        if (k === ' ' || k.indexOf('arrow') === 0) {
+          try { e.preventDefault(); } catch (err) {}
+        }
+        return;
+      }
       var firstDown = !keys[k] && !e.repeat;
       keys[k] = true;
       if (firstDown) justPressed[k] = true;
       hideSplash();
       resumeAudio();
       // Konami (↑↑↓↓←→←→BA): o carrinho vira FOGUETE. Segredo de quem sabe.
-      if (!e.repeat) {
+      if (!e.repeat && !_hostPlayer) {
         konamiBuf.push(String(e.code));
         if (konamiBuf.length > 10) konamiBuf.shift();
         if (!rocketMode && konamiBuf.join(',') === KONAMI) {
@@ -3271,7 +3284,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       nub.style.left = '35px';
       nub.style.top = '35px';
     }
-    listen(stick, 'pointerdown', function (e) { active = true; hideSplash(); resumeAudio(); try { stick.setPointerCapture(e.pointerId); } catch (err) {} });
+    listen(stick, 'pointerdown', function (e) { if (_hostPaused) return; active = true; hideSplash(); resumeAudio(); try { stick.setPointerCapture(e.pointerId); } catch (err) {} });
     listen(stick, 'pointermove', function (e) {
       if (!active) return;
       var rect = stick.getBoundingClientRect();
@@ -3294,7 +3307,9 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       button.setAttribute('style', 'width:54px;height:54px;border-radius:50%;border:0;background:' + background + ';color:#fff;font-weight:800;font-size:18px;z-index:8;touch-action:none;user-select:none');
       var release = function () { keys[key] = false; };
       listen(button, 'pointerdown', function (e) {
-        try { e.preventDefault(); button.setPointerCapture(e.pointerId); } catch (err) {}
+        try { e.preventDefault(); } catch (err) {}
+        if (_hostPaused) return;
+        try { button.setPointerCapture(e.pointerId); } catch (err) {}
         hideSplash();
         resumeAudio();
         if (!keys[key]) justPressed[key] = true;
@@ -4248,6 +4263,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     if (g) drawMapDots(g, 420);
     if (minimapMode === 'teleporte') {
       listen(cv, 'pointerdown', function (ev) {
+        if (_hostPaused || _hostPlayer) return;
         var rect = cv.getBoundingClientRect();
         var half = config.world / 2;
         var wx = ((ev.clientX - rect.left) / rect.width) * config.world - half;
@@ -4414,6 +4430,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 30);
     listen(input, 'keydown', function (ev) {
       ev.stopPropagation();
+      if (_hostPaused) return;
       if (ev.key === 'Enter') {
         var msg = String(input.value || '').trim();
         closeWhisperInput();
@@ -5054,6 +5071,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
         b.setAttribute('style', 'padding:6px 12px;border-radius:12px;border:0;background:#22d3ee;color:#04252b;font:800 13px var(--sz-game-ui-font);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)');
         listen(b, 'pointerdown', function (ev) {
           if (ev && ev.preventDefault) ev.preventDefault();
+          if (_hostPaused) return;
           npcChoosePick(idx);
         });
         npcChoice.el.appendChild(b);
@@ -5123,7 +5141,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function stepNpcs(dt) {
     if (!npcs.length) return;
     // Pergunta aberta: teclas 1/2 respondem (além do clique nos botões).
-    if (npcChoice) {
+    if (npcChoice && !_hostPlayer) {
       if (isJust('1')) npcChoosePick(0);
       else if (isJust('2')) npcChoosePick(1);
     }
@@ -5286,6 +5304,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       boatState = { x: bx, z: bz, yaw: 0, speed: 0, roll: 0 };
     }
     scene.add(boatGroup);
+    hostKeepPlayerHidden();
   }
 
   function stepBoat(dt) {
@@ -5547,6 +5566,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     personGroup.position.set(personState.x, personState.y, personState.z);
     personGroup.visible = !driving;
     scene.add(personGroup);
+    hostKeepPlayerHidden();
   }
 
   function disposePerson() {
@@ -8186,6 +8206,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     }
     camSnap = true;
     scene.add(carGroup);
+    hostKeepPlayerHidden();
   }
 
   function stepCar(dt) {
@@ -8391,6 +8412,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
 
   function updateCamera(dt) {
     if (!camera) return;
+    if (hostCameraFrame(dt)) return;
     var fs = focusState();
     if (fs && camMode !== 'cinema-sem-carro') {
       var s = fs;
@@ -8457,7 +8479,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function updateSun() {
     // Segue o JOGADOR ATIVO (a pé/barco/carro), não só o carrinho — senão a
     // sombra some quando a criança sai do carro ou navega de barco.
-    var s = focusState();
+    var s = hostFocus() || focusState();
     if (!sunLight || !s) return;
     sunLight.position.set(s.x + config.world * 0.22, config.world * 0.35, s.z + config.world * 0.16);
     if (sunTarget) {
@@ -8478,7 +8500,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     currentDt = dt;
     _rectBox = null;
     /*__SZ_3D_INVESTIGAR_QUADRO__*/
-    if (!_paused) playTime += dt;
+    var hostRun = !_paused && !_hostPaused;
+    if (hostRun) playTime += dt;
 
     // Sonda de qualidade (orçamento compartilhado): mede o FPS entre 1.5 s e 4 s de passeio;
     // abaixo de 45 liga o modo turbo (uma vez, sem ping-pong).
@@ -8493,18 +8516,22 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       timeScale = Math.min(1, timeScale + rawDt / 1.2);
     }
 
-    if (!_paused) {
+    if (hostRun) {
+    // Jogador suspenso (partida compartilhada): a pessoa, o carro e o barco da criança param, e
+    // o que eles disparam no mundo também.
+    if (!_hostPlayer) {
     stepCar(dt);
     stepPerson(dt);
     stepCarExtras(dt);
+    }
     stepDayNight(dt);
     stepWeather(dt);
     stepStorm(dt);
     stepParty(dt);
     stepTornado(dt);
     stepClouds(dt);
-    stepPushables(dt);
-    stepExplosives(dt);
+    if (!_hostPlayer) stepPushables(dt);
+    if (!_hostPlayer) stepExplosives(dt);
     stepWaterfalls();
     stepLamps();
     stepStringLights();
@@ -8513,35 +8540,38 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     stepAnimals(currentDt);
     stepFireflies();
     stepCampfires(dt);
-    stepBoat(dt);
+    if (!_hostPlayer) stepBoat(dt);
     stepLighthouses(dt);
     stepAmbience(dt);
     stepNpcs(dt);
-    stepCoins(dt);
+    if (!_hostPlayer) stepCoins(dt);
     stepMarkers();
     stepGuide();
     stepPodium();
     stepMinimap(dt);
     stepFlames();
     if (isJust('p') && podiumOn && !podiumEntry) showPodiumTable();
-    updateEngine();
+    if (!_hostPlayer) updateEngine();
     for (var i = 0; i < updateHooks.length; i++) {
       try { updateHooks[i](dt); } catch (e) {
         warnOnce('hook-update-' + i, 'erro no "A cada quadro"', e);
       }
     }
     }
+    stepHost(hostRun ? dt : 0);
     rules.beforeFrame(camera);
     updateCamera(dt);
     occludeImportedCamera();
-    rules.afterFrame(camera, _paused ? 0 : dt);
+    rules.afterFrame(camera, hostRun ? dt : 0);
     updateSun();
-    if (!_paused) {
+    if (hostRun) {
       rules.step(dt);
-      stepInteractions();
-      stepRace(dt);
-      stepKnockables(dt);
-      stepCollectibles();
+      if (!_hostPlayer) {
+        stepInteractions();
+        stepRace(dt);
+        stepKnockables(dt);
+        stepCollectibles();
+      }
       stepAnimatedModels(dt);
     }
     stepSay();
@@ -8549,7 +8579,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     if (grassMat) {
       grassMat.uniforms.uTime.value = playTime;
       grassMat.uniforms.uWind.value = wind;
-      var gp = focusState();
+      var gp = hostFocus() || focusState();
       var gcx = gp ? gp.x : (camera ? camera.position.x : 0);
       var gcz = gp ? gp.z : (camera ? camera.position.z : 0);
       grassMat.uniforms.uCenter.value.set(gcx, gcz);
@@ -8564,7 +8594,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     // Chão mexido neste quadro (eventos/laços): UMA reconstrução, antes de desenhar.
     rebuildDirtyTerrain();
     if (importedScene) {
-      importedScene.atualizar(_paused ? 0 : dt);
+      importedScene.atualizar(hostRun ? dt : 0);
       importedScene.quadro(camera, _look);
     }
     if (renderer && scene && camera) renderFrame();
@@ -8592,6 +8622,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     started = true;
     takeSpawnSnap();
     bindInput();
+    renewHostScene('scene');
     resizeCanvas();
     listen(window, 'resize', function () { resizeCanvas(); });
     // O letterbox muda o CSS do canvas; o orçamento refaz a resolução por um caminho só.
@@ -8599,6 +8630,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     renderBudget.observe();
     Promise.all(pending.slice()).then(function () {
       if (disposed || !renderer) return;
+      hostSettled();
       _lastT = 0;
       renderer.setAnimationLoop(gameLoop);
     });
@@ -8609,6 +8641,13 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    // A execução gerenciada do projeto acaba PRIMEIRO: nenhum timer, quadro ou evento do
+    // código gerado dispara enquanto o mundo é desmontado (nova carga = documento novo).
+    try {
+      var projectLifecycle = window.__SZProjectLifecycle;
+      if (projectLifecycle && typeof projectLifecycle.dispose === 'function') projectLifecycle.dispose();
+    } catch (e) {}
+    try { disposeHost(); } catch (e) {}
     disposeImportedScene();
     try { renderBudget.dispose(); } catch (e) {}
     try {
@@ -8824,11 +8863,17 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     listen(window, 'beforeunload', disposeAll);
   }
 
+  /*__SZ_WORLD_3D_HOST_RUNTIME__*/
+
   // ---- API pública (1 método por bloco) ----
 
   function guard(name, fn) {
     return function () {
       try {
+        if (_hostPlayer && _hostWorldWrites[name]) {
+          warnOnce('host-world-readonly', 'para mudar o mundo durante a partida, use as regras de jogar junto.');
+          return undefined;
+        }
         return fn.apply(null, arguments);
       } catch (e) {
         warn('o bloco "' + name + '" deu erro e foi pulado', e);
@@ -8838,6 +8883,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   }
 
   function runProject(fn) {
+    // Um mundo descartado não roda o projeto de novo (uma nova carga é um documento novo).
+    if (disposed) return;
     if (typeof fn !== 'function') {
       warn('o projeto precisa de uma função de início');
       return;
@@ -9691,6 +9738,9 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       config.bloom = ligado;
       config.vignette = ligado;
       config.bloomStrength = clamp(num(strength, config.bloomStrength), 0, 3);
+      // Efeitos desligados: o compositor que já existia sai junto (as texturas dele na placa de
+      // vídeo), como o modo leve faz; ligar de novo o recria no próximo quadro.
+      if (!config.bloom && !config.vignette && composer) disposeComposer();
     }),
     onCrash: guard('onCrash', function (fn) {
       if (typeof fn !== 'function') {
@@ -9974,6 +10024,10 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   Object.defineProperty(api, 'disposeAll', {
     value: guard('disposeAll', disposeAll), enumerable: false
   });
+  // Quem hospeda (a prévia e o Multiplayer): fora do inventário de blocos.
+  for (var hostKey in hostApi) {
+    Object.defineProperty(api, hostKey, { value: guard(hostKey, hostApi[hostKey]), enumerable: false });
+  }
   if (typeof window !== 'undefined') {
     window.SZWorld3D = api;
   } else if (typeof globalThis !== 'undefined') {
@@ -9990,7 +10044,7 @@ const WORLD_3D_INVESTIGATION: ThreeInvestigationEngine = {
   inspector: 'world-3d:investigar',
   ...PAUSED_FLAG_ENGINE,
   frameGuard: 'true',
-  plays: '!_paused',
+  plays: '!_paused && !_hostPaused',
   frameRenderer: 'renderer',
   renderer: 'renderer',
   scene: 'scene',
@@ -10005,7 +10059,9 @@ function composeWorld3DRuntime(sceneSource: string, investigate = false): string
             withThreeInvestigation(
               world3DRuntimeSource,
               investigate ? WORLD_3D_INVESTIGATION : null,
-            ).replace('__SZ_WORLD_SCENE_RUNTIME__', () => sceneSource),
+            )
+              .replace('__SZ_WORLD_SCENE_RUNTIME__', () => sceneSource)
+              .replace('  /*__SZ_WORLD_3D_HOST_RUNTIME__*/', () => world3DHostRuntimeSource),
             sceneSource !== world3DSceneAbsentRuntime,
           ),
         ),
@@ -10013,6 +10069,12 @@ function composeWorld3DRuntime(sceneSource: string, investigate = false): string
     ),
     // Sem crase no runtime composto: a indentação sai do payload sem mudar texto nenhum.
     { trimIndent: true },
+  ).replace(
+    // O contexto descartável da execução entra DEPOIS da compactação, como no Jogo 3D
+    // Avançado: ele é o `toString()` de uma função do pacote (o build minificado escreve
+    // template literals ali).
+    "import * as THREE from 'three';\n",
+    (line) => `${line}${compactOfficialRuntimeSource(buildProjectRunContextRuntime())}\n`,
   )
 }
 

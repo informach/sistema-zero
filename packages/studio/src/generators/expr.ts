@@ -14,6 +14,8 @@ import { gameKit3DGameplayExpressionToCode } from '../official-extensions/game-3
 import { isGameKit3DGameplayExpression } from '../official-extensions/game-3d-advanced/gameplayIR'
 import { gameRulesExpressionToCode } from '../official-extensions/game3dRules/codec'
 import { isGameRulesExpression } from '../official-extensions/game3dRules/ir'
+import { multiplayerExpressionToCode } from '../official-extensions/multiplayer/classicCodec'
+import { isMultiplayerExpression } from '../official-extensions/multiplayer/classicIR'
 import { sceneToCode } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression } from '../official-extensions/scene-2d/ir'
 import { trainingExpressionToCode } from '../official-extensions/training-game/codec'
@@ -239,6 +241,10 @@ export function compileExpr(
     return gameKit3DGameplayExpressionToCode(expr, (value) =>
       compileExpr(value, 0, identifiers, rec),
     )
+  if (isMultiplayerExpression(expr))
+    return multiplayerExpressionToCode(expr, (value) =>
+      compileExpr(value, 0, identifiers, rec),
+    ) as string
   if (isGameRulesExpression(expr))
     return gameRulesExpressionToCode(
       expr,

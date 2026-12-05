@@ -89,6 +89,10 @@
     "./creations/pinta-causal": "./src/creations/pinta-causal.ts",
     "./creations/pinta-lesson-storage": "./src/creations/pinta-lesson-storage.ts",
     "./creations/pinta-map-projection": "./src/creations/pinta-map-projection.ts",
+    "./creations/pinta-regions": "./src/creations/pinta-regions.ts",
+    "./creations/pinta-region-reader": "./src/creations/pinta-region-reader.ts",
+    "./creations/pinta-projection-geometry": "./src/creations/pinta-projection-geometry.ts",
+    "./creations/pinta-hex-cell": "./src/creations/pinta-hex-cell.ts",
     "./creations/pinta-palette-writer": "./src/creations/pinta-palette-writer.ts",
     "./creations/pinta-recovery-help": "./src/creations/pinta-recovery-help.ts",
     "./creations/studio-sealed-storage": "./src/creations/studio-sealed-storage.ts",
@@ -130,7 +134,14 @@
     "./learning/pinta-lesson-model": "./src/learning/pinta-lesson-model.ts",
     "./learning/curriculum-refs": "./src/learning/curriculum-refs.ts",
     "./http/gzip-file": "./src/http/gzip-file.ts",
-    "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts"
+    "./creations/canonical-object-retirement": "./src/creations/canonical-object-retirement.ts",
+    "./multiplayer": "./src/multiplayer/index.ts",
+    "./multiplayer/limits": "./src/multiplayer/limits.ts",
+    "./multiplayer/composition": "./src/multiplayer/composition.ts",
+    "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
+    "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
+    "./http/await-with-signal": "./src/http/await-with-signal.ts",
+    "./security/sha256": "./src/security/sha256.ts"
   },
   "scripts": {
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",

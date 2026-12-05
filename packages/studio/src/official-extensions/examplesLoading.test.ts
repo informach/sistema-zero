@@ -153,6 +153,11 @@ const goldenCatalogs = {
     // Parque dos Brinquedos.
     sha256: '5dc441d78502fc7ce2234d49e0c0ddc602dbd3de2f0d2b72887baed4e5043540',
   },
+  // MP-29: o complemento ainda não tem exemplos (os modelos de partida vêm com o conteúdo).
+  multiplayer: {
+    count: 0,
+    sha256: '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945',
+  },
   'jogo-de-treino': {
     count: 6,
     // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e

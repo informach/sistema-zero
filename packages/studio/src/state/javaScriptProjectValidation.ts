@@ -5,7 +5,11 @@ import {
 } from '@sistemazero/core/studio/project-document'
 import type { PintaRegionalProjectAdmissions } from '../core/pintaRegionalProjectAdmission'
 import type { JavaScriptProjectDocument } from '../core/project'
-import { assertProjectContentPreserved, ProjectDocumentError } from '../core/projectDocument'
+import {
+  assertProjectContentPreserved,
+  assertProjectMultiplayerFormat,
+  ProjectDocumentError,
+} from '../core/projectDocument'
 import { copyLocalRevision } from './projectStorageRevision'
 import { sanitizeJavaScriptProjectPayload } from './projectValidation'
 /**
@@ -20,6 +24,7 @@ export function refineJavaScriptProjectDocument(
     regionalMaterials?: PintaRegionalProjectAdmissions
   } = {},
 ): JavaScriptProjectDocument {
+  assertProjectMultiplayerFormat(raw)
   const document = StudioProjectDocumentSchema.parse(raw)
   if (document.programmingLanguage !== 'javascript')
     throw new ProjectDocumentError(

@@ -127,7 +127,12 @@ describe('fronteira do jogo', () => {
     const fora: string[] = []
     for (const f of arquivos(join(PACOTES, 'molda-cenarios-core', 'src')))
       for (const alvo of importsDe(readFileSync(f, 'utf8')))
-        if (!alvo.startsWith('.') && alvo !== 'zod' && alvo !== '@sistemazero/core/creations')
+        if (
+          !alvo.startsWith('.') &&
+          alvo !== 'zod' &&
+          alvo !== '@sistemazero/core/creations' &&
+          alvo !== '@sistemazero/core/creations/content-fingerprint'
+        )
           fora.push(`${relative(PACOTES, f)} → ${alvo}`)
     // The shared canonical hash is already a declared core dependency. Its barrel
     // must remain pure too; this does not admit the platform or arbitrary core paths.

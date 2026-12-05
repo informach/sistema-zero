@@ -25,6 +25,8 @@ export type PythonBlockOwner =
   | 'python-pygame'
   | 'python-raylib-2d'
   | 'python-raylib-3d'
+  /** The Multiplayer companion: only together with one of the five engines above. */
+  | 'multiplayer'
 /**
  * Socket kinds: each one is a Blockly connection check, so a piece only plugs where Python
  * accepts that syntax (a `case` only inside `match`, a pattern only after `case`, a
@@ -76,10 +78,17 @@ export interface PythonBlockCodec {
   owner: PythonBlockOwner
   title: string
   category: PythonCategory | string
+  /**
+   * Seção da paleta dentro da categoria, como as seções das extensões JavaScript ("Na sua tela",
+   * "Regras do servidor"). Só apresentação: não entra no código nem no estado salvo do bloco.
+   */
+  section?: string
   level: 1 | 2 | 3
   role: PythonBlockRole
   help: string
   api: string
+  /** `api` é um exemplo em palavras, sem código: a dica não o apresenta como Python. */
+  plainApi?: true
   dependencies?: readonly string[]
   /** API availability is release-owned; an installed extension alone cannot add engine support. */
   requiredRuntimeFeatures?: readonly StudioPythonRuntimeFeature[]
@@ -136,6 +145,13 @@ export interface PythonBlockCodec {
    */
   decode(node: PythonNode, context?: PythonDecodeContext): PythonBlockShape | undefined
   encode(shape: PythonBlockShape): PythonNode
+}
+
+/** A dica do bloco: a ajuda e, embaixo, o código que ele escreve ou um exemplo em palavras. */
+export function pythonBlockTooltip(
+  codec: Pick<PythonBlockCodec, 'help' | 'api' | 'plainApi'>,
+): string {
+  return `${codec.help}\n${codec.plainApi ? '' : 'Python: '}${codec.api}`
 }
 
 export interface PythonDecodeContext {

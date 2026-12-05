@@ -267,8 +267,6 @@ test('the title label is presentation only; the editable literal field carries t
   }
 })
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 10))
-
 test('adding and removing a case or except is one undo step each way, even for a fresh empty piece', async () => {
   registerPythonBlocks()
   for (const [type, key, piece] of [
@@ -281,19 +279,19 @@ test('adding and removing a case or except is one undo step each way, even for a
       const prefix = key.replace(':count', '')
       const before = Number(block.pythonState.layout.extra![key])
       const last = `${prefix}:${before}`
-      await settle()
+      await deliveredBlocklyEvents(workspace)
       workspace.clearUndo()
       // Adicionar: a real piece arrives in the new input.
       block.setPythonOption(key, before + 1)
       const added = block.getInputTargetBlock(last)!
       expect(added.type, type).toBe(piece)
       expect(added.isShadow(), type).toBe(false)
-      await settle()
+      await deliveredBlocklyEvents(workspace)
       // Remover right away: the untouched piece goes with its input.
       block.setPythonOption(key, before)
       expect(block.getInput(last), type).toBeNull()
       expect(workspace.getBlockById(added.id), type).toBeNull()
-      await settle()
+      await deliveredBlocklyEvents(workspace)
       // Undo the removal: the input and its piece come back, connected.
       workspace.undo(false)
       expect(block.pythonState.layout.extra![key], type).toBe(before + 1)
