@@ -39,10 +39,14 @@ class TurtleNativeReferences:
     Capturing does not expose a Python object to JavaScript, paint a replica, or authorize play.
     Item lists describe the existing source renderer items. Their adoption belongs to its owner.
     """
-    def __init__(self, module, screen, *, coordinate_limit):
+    def __init__(self, module, screen, *, coordinate_limit, binding_limit):
         if (type(coordinate_limit) not in (int, float) or
                 not 0 < coordinate_limit <= (1 << 53) - 1):
             raise ValueError(_POSE)
+        if type(binding_limit) is not int or binding_limit <= 0:
+            raise ValueError('O motor não forneceu o limite das suas referências.')
+        self._binding_limit = binding_limit
+        self._claimed = {}
         self._raw = module.RawTurtle
         self._image = module._TurtleImage
         self._vector = module.Vec2D
@@ -60,7 +64,40 @@ class TurtleNativeReferences:
 
     def revoke(self):
         self._closed = True
+        self._claimed.clear()
         self._screen = lambda: None
+
+    def claim(self, reference):
+        """The owner calls this only after the real renderer has acknowledged adoption."""
+        obj, _, _, _, _ = self._resolve(reference)
+        for identifier, previous in tuple(self._claimed.items()):
+            if previous.object() is None:
+                del self._claimed[identifier]
+        identifier = id(obj)
+        previous = self._claimed.get(identifier)
+        if previous is reference:
+            return
+        if previous is not None or len(self._claimed) >= self._binding_limit:
+            raise ValueError('Esta tartaruga não pode receber outro vínculo da partida.')
+        self._claimed[identifier] = reference
+
+    def release(self, reference):
+        # Cleanup must work even when the source appearance was deleted or replaced.
+        if type(reference) is not _Reference or reference.owner is not self:
+            raise ValueError(_INVALID)
+        for identifier, current in tuple(self._claimed.items()):
+            if current is reference:
+                del self._claimed[identifier]
+                return
+
+    def guard_local_motion(self, obj):
+        """A didactic guard for the public Turtle APIs, not a Python security boundary."""
+        if self._closed:
+            return
+        reference = self._claimed.get(id(obj))
+        if reference is not None and reference.object() is obj:
+            raise RuntimeError(
+                'Este personagem participa da partida. Use uma ação do Multiplayer para movê-lo.')
 
     def _read(self, obj):
         if self._closed or not issubclass(type(obj), self._raw):

@@ -20,6 +20,7 @@ _transport = None
 _project_root = None
 _activity_checkpoint = None
 _mission_enabled = False
+_native_motion_guard = None
 # The screens of this run, to show what is still queued when the program ends.
 _screens = weakref.WeakSet()
 MAX_ITEMS = LIMITS['items']
@@ -43,10 +44,14 @@ def present_pending():
             screen._flush({'type': 'present'})
 
 
-def configure(transport, project_root, activity_checkpoint=None, *, mission=False):
-    global _transport, _project_root, _activity_checkpoint, _mission_enabled
+def configure(transport, project_root, activity_checkpoint=None, *, mission=False,
+              native_motion_guard=None):
+    global _transport, _project_root, _activity_checkpoint, _mission_enabled, _native_motion_guard
     if _transport is not None:
         raise RuntimeError('Turtle backend already configured')
+    if native_motion_guard is not None and not callable(native_motion_guard):
+        raise TypeError('O motor não forneceu o controle do movimento da partida.')
+    _native_motion_guard = native_motion_guard
     _transport = transport
     _project_root = Path(project_root).resolve()
     _activity_checkpoint = activity_checkpoint
@@ -155,6 +160,11 @@ class TclError(Exception):
 class TurtleScreenBase:
     _graphics_error = ValueError
     _terminator = RuntimeError
+
+    def _guard_native_turtle_motion(self, turtle):
+        # Configured only by the execution owner. Solo runs keep the original geometry.
+        if _native_motion_guard is not None:
+            _native_motion_guard(turtle)
 
     def _observe_turtle(self, object_id, position, items, visible):
         if _mission_enabled:

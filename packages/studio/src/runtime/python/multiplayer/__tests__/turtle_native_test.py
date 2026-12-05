@@ -30,20 +30,32 @@ def transport(raw):
     return json.dumps({'events': [], 'value': value})
 
 
-backend.configure(transport, ROOT)
+current_native = None
+
+
+def native_motion_guard(obj):
+    if current_native is not None:
+        current_native.guard_local_motion(obj)
+
+
+backend.configure(transport, ROOT, native_motion_guard=native_motion_guard)
 
 
 class NativeTurtleTest(unittest.TestCase):
     def setUp(self):
+        global current_native
         spec = importlib.util.spec_from_file_location('_native_turtle', DIRECTORY / 'turtle.py')
         self.turtle = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.turtle)
         self.screen = self.turtle.Screen()
         self.screen.tracer(0)
-        self.native = native.TurtleNativeReferences(self.turtle, self.screen, coordinate_limit=20000)
+        self.native = native.TurtleNativeReferences(self.turtle, self.screen, coordinate_limit=20000, binding_limit=128)
+        current_native = self.native
         requests.clear()
 
     def tearDown(self):
+        global current_native
+        current_native = None
         self.native.revoke()
         if not self.screen._closed:
             self.screen.bye()
@@ -114,7 +126,7 @@ class NativeTurtleTest(unittest.TestCase):
     def test_other_screen_other_registry_and_foreign_reference_are_refused(self):
         pen = self.turtle.Turtle()
         reference = self.native.capture(pen)
-        other = native.TurtleNativeReferences(self.turtle, self.screen, coordinate_limit=20000)
+        other = native.TurtleNativeReferences(self.turtle, self.screen, coordinate_limit=20000, binding_limit=128)
         with self.assertRaises(ValueError):
             other.describe(reference)
         other_screen = self.turtle.TurtleScreen(None)
@@ -191,6 +203,53 @@ class NativeTurtleTest(unittest.TestCase):
             self.assertEqual(reads, [])
         finally:
             weakref.ref = original
+
+    def test_confirmed_claim_blocks_all_public_local_motion_before_any_pen_or_pose_effect(self):
+        pen = self.turtle.Turtle()
+        pen.forward(30)
+        reference = self.native.capture(pen)
+        self.native.claim(reference)
+        before = self.native.describe(reference)
+        drawings, undo = list(pen.currentLine), pen.undobufferentries()
+        speed, tracing = pen.speed(), self.screen.tracer()
+        before_requests = list(requests)
+        for name, args in [('forward', (20,)), ('backward', (20,)), ('goto', (10, 20)),
+                           ('setx', (10,)), ('sety', (20,)), ('left', (90,)),
+                           ('right', (90,)), ('setheading', (45,)), ('home', ()),
+                           ('teleport', (10, 20)), ('reset', ()), ('undo', ()), ('circle', (30,))]:
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'ação do Multiplayer'):
+                getattr(pen, name)(*args)
+            self.assertEqual(self.native.describe(reference), before)
+            self.assertEqual(pen.currentLine, drawings)
+            self.assertEqual(pen.undobufferentries(), undo)
+            self.assertEqual(pen.speed(), speed)
+            self.assertEqual(self.screen.tracer(), tracing)
+        self.assertEqual(requests, before_requests)
+        # Kernel pose application bypasses public movement, without running any child command.
+        self.native.apply_pose(reference, 50, 60, 0, 1)
+        self.assertEqual(tuple(pen.position()), (50, 60))
+        self.native.release(reference)
+        pen.forward(10)
+        self.assertEqual(tuple(pen.position()), (60, 60))
+
+    def test_claim_is_bounded_owned_idempotent_and_release_survives_appearance_change(self):
+        pen, other = self.turtle.Turtle(), self.turtle.Turtle()
+        limited = native.TurtleNativeReferences(self.turtle, self.screen,
+                                                coordinate_limit=20000, binding_limit=1)
+        reference, another = limited.capture(pen), limited.capture(other)
+        limited.claim(reference)
+        limited.claim(reference)
+        with self.assertRaises(ValueError):
+            limited.claim(another)
+        with self.assertRaises(ValueError):
+            limited.claim(limited.capture(pen))
+        pen.shape('blank')
+        limited.release(reference)
+        limited.claim(another)
+        limited.revoke()
+        limited.guard_local_motion(other)
+        with self.assertRaises(ValueError):
+            limited.claim(another)
 
     def test_invalid_pose_is_atomic_and_has_no_transport_side_effect(self):
         pen = self.turtle.Turtle()
