@@ -26,6 +26,7 @@ import { readAccessGrantEvidence } from './access-rights.repository'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
 import { lockActivityExecution } from './activity-revision-execution-lock'
 import { insertActivityWorkStart } from './activity-work-start'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -449,6 +450,21 @@ export class DrizzleActivityAttemptRepository {
           const beforeSql = this.guardianBudget(tx, guardian)
           this.budgets.set(tx, beforeSql)
           try {
+            // A demo belongs to the adult, unlike the child's shared work or suggestion.
+            // Match account removal's native lock order, then check its durable terminal fence.
+            if (operation.kind === 'demo.open' || operation.kind === 'demo.project') {
+              const accountId = guardian.actor.userId
+              await beforeSql()
+              await tx.execute(
+                sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
+              )
+              await beforeSql()
+              await tx.execute(
+                sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${accountId}`},0))`,
+              )
+              await beforeSql()
+              await assertAdultNamespaceOpen(tx, accountId)
+            }
             const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
             if (
               operation.kind === 'shared.create' ||

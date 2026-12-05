@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+
+let editorSaved: ((saved: { revision: number; sha256: string; text: string }) => void) | null = null
+let playedProject: unknown = null
 
 /**
  * "Experimentar como adulto" (proposta Família, Etapa 3): a tela abre a demonstração do adulto
@@ -13,15 +16,23 @@ mock.module(
     ActivityStudioEditor: ({
       source,
       idleText,
+      onRevision,
     }: {
       source: { key: string }
       idleText?: string
-    }) => (
-      <p data-testid="editor">
-        {source.key} · {idleText}
-      </p>
-    ),
-    ActivityStudioPlayStage: () => <p data-testid="palco">jogo</p>,
+      onRevision(saved: { revision: number; sha256: string; text: string }): void
+    }) => {
+      editorSaved = onRevision
+      return (
+        <p data-testid="editor">
+          {source.key} · {idleText}
+        </p>
+      )
+    },
+    ActivityStudioPlayStage: ({ project }: { project: unknown }) => {
+      playedProject = project
+      return <p data-testid="palco">jogo</p>
+    },
   }),
 )
 const { DemoClient, materialFileName } = await import(
@@ -129,6 +140,8 @@ function install(respond: (call: Call) => Response) {
   )
 }
 afterEach(() => {
+  editorSaved = null
+  playedProject = null
   globalThis.fetch = originalFetch
 })
 
@@ -248,4 +261,110 @@ describe('a tela de experimentar como adulto', () => {
     expect(materialFileName('Ação!', 'text/html; charset=utf-8')).toBe('acao.html')
     expect(materialFileName('***', 'application/octet-stream')).toBe('instrucoes')
   })
+})
+
+for (const familyStorage of [false, true]) {
+  test(`late demo JSON stays closed after ${familyStorage ? 'family storage' : 'session'} change`, async () => {
+    let resolveBody!: (value: ReturnType<typeof demo>) => void
+    let reading = false
+    const body = new Promise<ReturnType<typeof demo>>((resolve) => {
+      resolveBody = resolve
+    })
+    install(() => {
+      const response = Response.json(demo())
+      response.json = async () => {
+        reading = true
+        return body
+      }
+      return response
+    })
+    render(<DemoClient {...props} />)
+    await waitFor(() => expect(reading).toBe(true))
+    act(() =>
+      window.dispatchEvent(
+        familyStorage
+          ? new StorageEvent('storage', { key: 'sz:familia:session-change' })
+          : new Event('sz:session-changed'),
+      ),
+    )
+    await act(async () => {
+      resolveBody(demo())
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(screen.queryByRole('heading', { name: 'Jogo de treino' }) === null).toBe(true)
+    expect(
+      screen.queryByText('A sessão mudou. Abra a atividade de novo para continuar.') !== null,
+    ).toBe(true)
+    expect(calls.length).toBe(1)
+  })
+}
+
+test('a material Blob finishing after unmount never starts a download', async () => {
+  let release!: () => void
+  let reading = false
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  install((call) => {
+    if (!call.path.includes('/materiais/')) return Response.json(demo())
+    const response = new Response('instrucoes', { headers: { 'content-type': 'text/plain' } })
+    response.blob = async () => {
+      reading = true
+      await gate
+      return new Blob(['instrucoes'], { type: 'text/plain' })
+    }
+    return response
+  })
+  const originalCreate = URL.createObjectURL
+  const originalClick = HTMLAnchorElement.prototype.click
+  let urls = 0,
+    downloads = 0
+  URL.createObjectURL = () => {
+    urls++
+    return 'blob:late-material'
+  }
+  HTMLAnchorElement.prototype.click = () => {
+    downloads++
+  }
+  try {
+    const view = render(<DemoClient {...props} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Baixar as instruções desta etapa' }))
+    await waitFor(() => expect(reading).toBe(true))
+    view.unmount()
+    await act(async () => {
+      release()
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    expect(urls).toBe(0)
+    expect(downloads).toBe(0)
+  } finally {
+    URL.createObjectURL = originalCreate
+    HTMLAnchorElement.prototype.click = originalClick
+  }
+})
+
+test('entering play reads the latest saved project instead of replaying an editor cache', async () => {
+  const latestProject = { id: 'latest-from-server' }
+  install((call) =>
+    call.method === 'POST'
+      ? Response.json(demo())
+      : Response.json({ revision: 2, project: latestProject, text: JSON.stringify(latestProject) }),
+  )
+  render(<DemoClient {...props} />)
+  await screen.findByTestId('editor')
+  const acknowledge = editorSaved
+  if (!acknowledge) throw new Error('Editor did not expose its save callback')
+  act(() =>
+    acknowledge({
+      revision: 1,
+      sha256: 'a'.repeat(64),
+      text: JSON.stringify({ id: 'old-editor-cache' }),
+    }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: '2. Jogar' }))
+  await screen.findByTestId('palco')
+  expect(
+    calls.some((call) => call.path.endsWith(`/projetos/${BUILD}`) && call.method === 'GET'),
+  ).toBe(true)
+  expect(playedProject).toEqual(latestProject)
 })

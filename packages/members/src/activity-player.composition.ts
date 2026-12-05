@@ -106,7 +106,7 @@ export function createActivityPlayer(input: {
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
-    demos: new DrizzleActivityDemoRepository(input.db),
+    demos: new DrizzleActivityDemoRepository(),
     repository,
     library,
     guardian: input.guardianAuthority,

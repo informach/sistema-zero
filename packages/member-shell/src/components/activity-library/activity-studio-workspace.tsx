@@ -3,7 +3,7 @@
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
-import { type ComponentType, useEffect, useMemo, useRef, useState } from 'react'
+import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
 import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
@@ -25,50 +25,80 @@ export type ActivityProjectSource = Readonly<{
  * novo. Renderizar só no navegador (Blockly e Monaco). Comum à tentativa da criança (P1-11) e ao
  * "Experimentar como adulto" do responsável (Família).
  */
-export function ActivityStudioEditor({
-  source,
-  readOnly,
-  readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
-  idleText = 'Seu projeto é salvo enquanto você trabalha.',
-  onRevision,
-  onConflict,
-}: Readonly<{
+type ActivityStudioEditorProps = Readonly<{
   source: ActivityProjectSource
   readOnly: boolean
   readOnlyText?: string
   idleText?: string
   onRevision: (saved: SavedProject) => void
   onConflict: () => void
-}>) {
+}>
+
+export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
+  const [retry, setRetry] = useState(0)
+  const owner = useRef({ key: props.source.key, writable: !props.readOnly })
+  if (owner.current.key !== props.source.key)
+    owner.current = { key: props.source.key, writable: !props.readOnly }
+  else owner.current.writable = !props.readOnly
+  return (
+    <CurrentActivityStudioEditor
+      key={`${props.source.key}:${props.readOnly ? 'readonly' : 'edit'}:${retry}`}
+      {...props}
+      owner={owner.current}
+      onRetry={() => setRetry((value) => value + 1)}
+    />
+  )
+}
+
+function CurrentActivityStudioEditor({
+  source,
+  readOnly,
+  readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
+  idleText = 'Seu projeto é salvo enquanto você trabalha.',
+  onRevision,
+  onConflict,
+  onRetry,
+  owner,
+}: ActivityStudioEditorProps & { onRetry(): void; owner: { key: string; writable: boolean } }) {
   const [Studio, setStudio] = useState<StudioModule['StudioLesson'] | null>(null)
   const [initial, setInitial] = useState<Project | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
   const [saving, setSaving] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const revision = useRef(0)
   const lastText = useRef('')
   // Repetir o MESMO salvamento (queda de rede) usa a mesma operação: nada de conflito falso.
   const pending = useRef<{ revision: number; text: string; operationId: string } | null>(null)
-  const latest = useRef({ source, onRevision, onConflict })
-  latest.current = { source, onRevision, onConflict }
-  const key = source.key
+  const callbacks = useRef({ onRevision, onConflict })
+  callbacks.current = { onRevision, onConflict }
+  // A discarded editor cannot retarget its autosave or deliver an ACK to its successor.
+  const active = useRef(false)
+  const ownedSource = useRef(source).current
+  const key = ownedSource.key
+  useLayoutEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
 
   useEffect(() => {
     let alive = true
-    // `attempt` é o contador do "Tentar novamente": cada clique abre o projeto de novo.
-    setFailure(attempt >= 0 && key ? null : 'Tentativa inválida.')
-    Promise.all([import('@sistemazero/studio'), latest.current.source.load()])
+    if (!key) {
+      setFailure('Tentativa inválida.')
+      return
+    }
+    Promise.all([import('@sistemazero/studio'), ownedSource.load()])
       .then(([mod, loaded]) => {
-        if (!alive) return
+        if (!alive || !active.current) return
         revision.current = loaded.revision
         lastText.current = loaded.text
         pending.current = null
         setStudio(() => mod.StudioLesson)
         setInitial(loaded.project as Project)
-        latest.current.onRevision({ revision: loaded.revision, sha256: '', text: loaded.text })
+        callbacks.current.onRevision({ revision: loaded.revision, sha256: '', text: loaded.text })
       })
       .catch((error) => {
-        if (!alive) return
+        if (!alive || !active.current) return
         setFailure(
           error instanceof ActivityRequestError
             ? error.message
@@ -78,7 +108,7 @@ export function ActivityStudioEditor({
     return () => {
       alive = false
     }
-  }, [key, attempt])
+  }, [key, ownedSource])
 
   const persistence = useMemo(
     () => ({
@@ -86,7 +116,10 @@ export function ActivityStudioEditor({
         return null
       },
       async save(project: Project) {
-        if (readOnly || !key) return
+        // Studio detach flushes its last edit after unmount. Keep that write on this
+        // captured source; only its owner transport can close document authorization.
+        // A read-only transition of this target still fences already-issued adapters.
+        if (!owner.writable || readOnly || !key) return
         const text = JSON.stringify(project)
         if (text === lastText.current) return
         setSaving('saving')
@@ -95,21 +128,24 @@ export function ActivityStudioEditor({
           same && pending.current ? pending.current.operationId : crypto.randomUUID()
         pending.current = { revision: revision.current, text, operationId: operation }
         try {
-          const saved = await latest.current.source.save(revision.current, project, operation)
+          const saved = await ownedSource.save(revision.current, project, operation)
           pending.current = null
           revision.current = saved.revision
           lastText.current = saved.text
-          setSaving('saved')
-          latest.current.onRevision(saved)
+          // The owning target may still have a live parent while this editor flushes on exit.
+          // Its callback stays on this keyed instance; it can never notify the next target.
+          callbacks.current.onRevision(saved)
+          if (active.current) setSaving('saved')
         } catch (error) {
+          if (!active.current) throw error
           setSaving('failed')
           if (error instanceof ActivityRequestError && error.code === 'ATTEMPT_PROJECT_CONFLICT')
-            latest.current.onConflict()
+            callbacks.current.onConflict()
           throw error
         }
       },
     }),
-    [key, readOnly],
+    [key, readOnly, ownedSource, owner],
   )
 
   if (failure)
@@ -118,7 +154,7 @@ export function ActivityStudioEditor({
         <p role="alert" className="text-sm">
           {failure}
         </p>
-        <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
+        <Button variant="outline" onClick={onRetry}>
           Tentar novamente
         </Button>
       </div>

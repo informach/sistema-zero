@@ -119,7 +119,7 @@ export class ActivityDemoService {
     const view = await this.view(
       current,
       context.profileId,
-      await this.mustOwn(String(response.demoId), actor.userId),
+      await this.mustOwn(current, context.profileId, String(response.demoId)),
     )
     current.assertCurrent()
     return view
@@ -140,7 +140,7 @@ export class ActivityDemoService {
   ): Promise<AttemptProjectSource> {
     const { current, demo } = await this.admitted(context, demoId)
     const pinned = await this.executable(current, context.profileId, demo)
-    const revisions = await this.deps.demos.latest(demo.id)
+    const revisions = await this.revisions(current, context.profileId, demo.id)
     const source = resolveProjectSource({
       steps: this.policy(pinned, demo).steps,
       materials: pinned.materials,
@@ -230,15 +230,23 @@ export class ActivityDemoService {
   private async admitted(context: Context, demoId: string) {
     const current = this.current(context)
     await this.access.organize(current, context.profileId)
-    const demo = await this.mustOwn(demoId, current.actor.userId)
+    const demo = await this.mustOwn(current, context.profileId, demoId)
     await this.access.assertCovered(current, context.profileId, demo.libraryId)
     return { current, demo }
   }
 
-  private async mustOwn(demoId: string, accountId: string) {
-    const demo = await this.deps.demos.find(demoId)
-    if (!demo || demo.accountId !== accountId) throw demoNotFound()
-    return demo
+  private mustOwn(current: CurrentActivityGuardian, profileId: string, demoId: string) {
+    return this.deps.repository.inGuardianRead(current, profileId, async (tx, beforeSql) => {
+      const demo = await this.deps.demos.find(tx, demoId, beforeSql)
+      if (!demo || demo.accountId !== current.actor.userId) throw demoNotFound()
+      return demo
+    })
+  }
+
+  private revisions(current: CurrentActivityGuardian, profileId: string, demoId: string) {
+    return this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.deps.demos.latest(tx, demoId, beforeSql),
+    )
   }
 
   private async executable(
@@ -266,7 +274,7 @@ export class ActivityDemoService {
     const pinned = await this.executable(current, profileId, demo)
     const content = toLearnerActivityContent(pinned.content, demo.variantId)
     if (!content) throw new ActivityAccessDeniedError()
-    const revisions = await this.deps.demos.latest(demo.id)
+    const revisions = await this.revisions(current, profileId, demo.id)
     return GuardianActivityDemoSchema.parse({
       demoId: demo.id,
       libraryId: demo.libraryId,

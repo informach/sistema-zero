@@ -6,6 +6,7 @@ import {
   GuardianActivityDemoSchema,
 } from '@sistemazero/core/activity-guidance'
 import { eq, or } from 'drizzle-orm'
+import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import {
   activityAttempts,
   activityGuardianDemoRevisions,
@@ -17,6 +18,7 @@ import {
   openActivityPlayerHarness,
   type Parent,
 } from '../support/activity-player-harness'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl } from './access-rights-database'
 
 const sha = (text: string) => createHash('sha256').update(text).digest('hex')
@@ -34,9 +36,50 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let published: Awaited<ReturnType<ActivityPlayerHarness['authoring']['publishedLibrary']>>
     let homeVariant: string
     let professionalVariant: string
+    const removal: { accountId?: string; error?: unknown } = {}
+
+    async function purge(accountId: string) {
+      const operationId = randomUUID(),
+        at = h.now().getTime()
+      // The current removal repository is real; its private Auth purpose is a declared fixture.
+      return new DrizzleAdultRemovalPeerRepository(h.db, h.now).purge(
+        {
+          purpose: 'adult_removal_peer_v2',
+          namespace: 'members',
+          operationId,
+          target: { kind: 'adult_account', accountId },
+          expectedPurposeHash: 'a'.repeat(64),
+        },
+        {
+          request: {
+            purpose: 'adult_removal_purpose_v2',
+            operationId,
+            target: { kind: 'adult_account', accountId },
+          },
+          purposeHash: 'a'.repeat(64),
+          checkedAt: new Date(at).toISOString(),
+          validUntil: new Date(at + 2000).toISOString(),
+          assertCurrent: () => at,
+        },
+      )
+    }
 
     beforeAll(async () => {
-      h = await openActivityPlayerHarness()
+      h = await openActivityPlayerHarness({
+        async beforeCoverageReturn() {
+          const accountId = removal.accountId
+          delete removal.accountId
+          if (accountId) {
+            try {
+              await purge(accountId)
+            } catch (error) {
+              removal.error = error
+              throw error
+            }
+          }
+        },
+      })
+      await activateEmptyConversationSourceFixture(h.db, h.now)
       published = await h.authoring.publishedLibrary()
       const variants = published.activity.publication.variants
       const home = variants.find((variant) => variant.audience === 'home')
@@ -63,6 +106,165 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     const open = (parent: Parent, kid: Child, body: Record<string, unknown>) =>
       h.call(h.parentHeaders(parent), 'POST', demoPath(kid), body)
+
+    test('remoção adulta após a prova de cobertura não deixa a demonstração renascer', async () => {
+      const { kid, parent } = await family()
+      // The real purge commits after the real coverage read, while the declared Auth fixture's
+      // original short proof remains valid. A new HTTP qualification must not bypass the fence.
+      removal.accountId = parent.userId
+      const response = await open(parent, kid, {
+        operationId: randomUUID(),
+        revisionId: revisionId(),
+      })
+      if (removal.error) throw removal.error
+      expect(response.status).toBe(403)
+      expect(
+        await h.db
+          .select()
+          .from(activityGuardianDemos)
+          .where(eq(activityGuardianDemos.accountId, parent.userId)),
+      ).toHaveLength(0)
+      // This is an adult learning fence, not a loss of the child's existing rights.
+      const suggestion = await h.call(
+        h.parentHeaders(parent),
+        'POST',
+        `/members/parents/children/${kid.profileId}/activity-suggestions`,
+        {
+          operationId: randomUUID(),
+          revisionId: revisionId(),
+        },
+      )
+      expect(suggestion.status).toBe(200)
+    })
+
+    test('projeto não grava depois da remoção, mesmo com posse e cobertura já qualificadas', async () => {
+      const { kid, parent } = await family()
+      const demo = GuardianActivityDemoSchema.parse(
+        (
+          await open(parent, kid, {
+            operationId: randomUUID(),
+            revisionId: revisionId(),
+          })
+        ).body,
+      )
+      const step = demo.steps.find((item) => item.kind === 'project')
+      if (!step) throw new Error('Missing project step')
+      removal.accountId = parent.userId
+      const response = await h.call(
+        h.parentHeaders(parent),
+        'POST',
+        demoPath(kid, `/${demo.demoId}/projects/${step.stepId}`),
+        {
+          operationId: randomUUID(),
+          expectedRevision: 0,
+          sha256: sha('{}'),
+          bytes: 2,
+        },
+      )
+      if (removal.error) throw removal.error
+      expect(response.status).toBe(403)
+      expect(
+        await h.db
+          .select()
+          .from(activityGuardianDemoRevisions)
+          .where(eq(activityGuardianDemoRevisions.demoId, demo.demoId)),
+      ).toHaveLength(0)
+    })
+
+    test('demonstração espera a trava nativa da conta e revalida a cerca depois dela', async () => {
+      const { kid, parent } = await family()
+      const sql = h.database.connection.sql
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const gate = sql.begin(async (tx) => {
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('Missing lock owner')
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`members-account:${parent.userId}`},0))`
+        held.resolve(row.pid)
+        await release.promise
+        await tx`insert into members.account_deletion_fences (account_id,created_at)
+          values (${parent.userId},${h.now().toISOString()}::timestamptz)`
+      })
+      void gate.catch(held.reject)
+      const pid = await held.promise
+      const pending = open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
+      try {
+        const deadline = performance.now() + 500
+        let blocked = false
+        while (performance.now() < deadline) {
+          const [row] = await sql<{ blocked: boolean }[]>`select exists(select 1
+            from pg_stat_activity where datname=current_database()
+            and ${pid}=any(pg_blocking_pids(pid))) as blocked`
+          if (row?.blocked) {
+            blocked = true
+            break
+          }
+          await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(blocked).toBe(true)
+        release.resolve()
+        await gate
+        expect((await pending).status).toBe(403)
+        expect(
+          await h.db
+            .select()
+            .from(activityGuardianDemos)
+            .where(eq(activityGuardianDemos.accountId, parent.userId)),
+        ).toHaveLength(0)
+      } finally {
+        release.resolve()
+        await Promise.allSettled([gate, pending])
+      }
+    }, 10000)
+
+    for (const table of ['activity_guardian_demos', 'activity_guardian_demo_revisions'] as const)
+      test(`leitura de ${table} respeita timeout SQL do JWT original e finalidade parental`, async () => {
+        const { kid, parent } = await family()
+        const demo = GuardianActivityDemoSchema.parse(
+          (
+            await open(parent, kid, {
+              operationId: randomUUID(),
+              revisionId: revisionId(),
+            })
+          ).body,
+        )
+        const sql = h.database.connection.sql
+        const held = Promise.withResolvers<void>(),
+          release = Promise.withResolvers<void>()
+        const gate = sql.begin(async (tx) => {
+          await tx.unsafe(`lock table members.${table} in access exclusive mode`)
+          held.resolve()
+          await release.promise
+        })
+        void gate.catch(held.reject)
+        await held.promise
+        const pending = h.call(
+          {
+            ...h.parentHeaders(parent),
+            'x-auth-session-expires-at': new Date(h.now().getTime() + 250).toISOString(),
+          },
+          'GET',
+          demoPath(kid, `/${demo.demoId}`),
+        )
+        let timer: ReturnType<typeof setTimeout> | undefined
+        try {
+          const observed = await Promise.race([
+            pending.then((response) => ({ kind: 'response' as const, response })),
+            new Promise<{ kind: 'still_blocked' }>((resolve) => {
+              timer = setTimeout(() => resolve({ kind: 'still_blocked' }), 1500)
+            }),
+          ])
+          expect(observed.kind).toBe('response')
+          if (observed.kind !== 'response') throw new Error('Read outlived original SQL budget')
+          expect(observed.response.status).toBe(503)
+          expect(observed.response.body.error?.code).toBe('PARENT_AUTHORITY_UNAVAILABLE')
+          expect(JSON.stringify(observed.response.body)).not.toContain(table)
+        } finally {
+          clearTimeout(timer)
+          release.resolve()
+          await Promise.allSettled([gate, pending])
+        }
+      }, 10000)
 
     test('abrir: idempotente pela conta e variante, só a versão para casa', async () => {
       const { kid, parent } = await family()
@@ -226,6 +428,54 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         profileId: randomUUID(),
       })
       expect(extra.status).toBe(400)
+    })
+
+    test('retirada de segurança continua bloqueando leitura e gravação da demonstração', async () => {
+      const { kid, parent } = await family()
+      const other = await h.authoring.publishedLibrary()
+      await h.grantLibrary(other.library.id, kid.profileId)
+      const demo = GuardianActivityDemoSchema.parse(
+        (
+          await open(parent, kid, {
+            operationId: randomUUID(),
+            revisionId: other.activity.revision.id,
+          })
+        ).body,
+      )
+      const step = demo.steps.find((item) => item.kind === 'project')
+      if (!step) throw new Error('Missing project step')
+      await h.libraryRepo.withdraw(h.author, {
+        requestId: randomUUID(),
+        revisionId: demo.revisionId,
+        expectedCurrentRevisionId: demo.revisionId,
+        reason: 'safety',
+        impact: 'Retirada sintética de segurança da demonstração.',
+        replacementRevisionId: null,
+      })
+      expect(
+        (await h.call(h.parentHeaders(parent), 'GET', demoPath(kid, `/${demo.demoId}`))).status,
+      ).toBe(410)
+      expect(
+        (
+          await h.call(
+            h.parentHeaders(parent),
+            'POST',
+            demoPath(kid, `/${demo.demoId}/projects/${step.stepId}`),
+            {
+              operationId: randomUUID(),
+              expectedRevision: 0,
+              sha256: sha('{}'),
+              bytes: 2,
+            },
+          )
+        ).status,
+      ).toBe(410)
+      expect(
+        await h.db
+          .select()
+          .from(activityGuardianDemoRevisions)
+          .where(eq(activityGuardianDemoRevisions.demoId, demo.demoId)),
+      ).toHaveLength(0)
     })
   },
 )
