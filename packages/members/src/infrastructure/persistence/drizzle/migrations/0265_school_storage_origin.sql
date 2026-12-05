@@ -1,4 +1,3 @@
-ALTER TABLE "members"."lesson_creation_intents" DROP CONSTRAINT "lesson_creation_intents_object_origin_uq";--> statement-breakpoint
 ALTER TABLE "members"."learning_creation_inventory_floors" DROP CONSTRAINT "learning_creation_floors_generation_fk";
 --> statement-breakpoint
 ALTER TABLE "members"."learning_creations" DROP CONSTRAINT "learning_creations_generation_fk";

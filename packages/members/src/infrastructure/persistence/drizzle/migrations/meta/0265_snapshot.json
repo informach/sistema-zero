@@ -1,5 +1,5 @@
 {
-  "id": "b5552838-28bf-40d6-a31a-21bcde7bac5a",
+  "id": "09c7c29c-e3fb-469b-866e-a2fd603a2733",
   "prevId": "0a29c923-dcca-47c5-ba5b-af4ebea1f3fc",
   "version": "7",
   "dialect": "postgresql",
@@ -18512,6 +18512,21 @@
             "subject_kind",
             "subject_id",
             "storage_origin_key",
+            "auth_created_at",
+            "operation_id",
+            "tool",
+            "block_id",
+            "revision",
+            "ticket_hash"
+          ]
+        },
+        "lesson_creation_intents_object_origin_uq": {
+          "name": "lesson_creation_intents_object_origin_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
             "auth_created_at",
             "operation_id",
             "tool",
