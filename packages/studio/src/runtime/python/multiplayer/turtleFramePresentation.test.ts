@@ -12,14 +12,16 @@ const checked = validateRules(turtleRules('cooperative'))
 if (!checked.ok) throw new Error(JSON.stringify(checked.diagnostics))
 const rules = checked.value
 const controls = simulatorControls(rules)
+if (controls.dimension !== '2d' || controls.movement?.axes !== 2)
+  throw new Error('Expected a 2D fixture')
 function data() {
   return {
-    version: 1,
+    version: 1 as const,
     appearance: structuredClone(TURTLE_APPEARANCE),
     palette: [...TURTLE_PALETTE],
     drawingBudget: 32,
     controls: {
-      movement: controls.movement,
+      movement: controls.movement ? { ...controls.movement, axes: 2 as const } : null,
       buttons: [...controls.buttons],
       keys: { ' ': 'marcar' },
     },
