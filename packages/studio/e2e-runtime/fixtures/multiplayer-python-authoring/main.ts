@@ -1,6 +1,7 @@
 import { MULTIPLAYER_AUTHORING_VERSION, validateRules } from '@sistemazero/core/multiplayer'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { StudioRuntimeSelectionSchema } from '@sistemazero/core/studio/project-environment'
+import { StudioPythonRuntimeFeaturesSchema } from '@sistemazero/core/studio/python-runtime-features'
 import { z } from 'zod'
 import { createLocalMultiplayerExecution } from '../../../src/official-extensions/multiplayer/bridge/localExecution'
 import {
@@ -19,7 +20,7 @@ import '../../../playground/styles.css'
 
 const configuration = z.object({
   providerFrameURL: z.string().url(),
-  runtime: StudioRuntimeSelectionSchema,
+  runtime: StudioRuntimeSelectionSchema.extend({ features: StudioPythonRuntimeFeaturesSchema }),
 })
 const payload = z.object({
   source: z.string(),
@@ -126,7 +127,7 @@ async function start() {
   clock.start()
   frame = document.createElement('iframe')
   frame.title = 'Tela do Jogador 1'
-  frame.width = '640'
+  frame.width = '1280'
   frame.height = '480'
   element('stage').replaceChildren(frame)
   const snapshot = await preparePythonExecutionSnapshot(project)

@@ -104,7 +104,12 @@ test('actual authored turtles bind through protected Frame and Worker, enforce o
     route.fulfill({ status: 200, contentType: 'application/wasm', body: kernel }),
   )
   await page.goto(`http://127.0.0.1:${benchPort}`)
-  await expect.poll(async () => (await proof(page)).status).toBe('ready')
+  await expect
+    .poll(async () => {
+      const current = await proof(page)
+      return current.error ?? current.status
+    })
+    .toBe('ready')
   await page.getByRole('button', { name: 'Começar', exact: true }).click()
   await expect
     .poll(
