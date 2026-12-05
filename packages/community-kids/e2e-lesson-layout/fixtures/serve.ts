@@ -22,6 +22,22 @@ Bun.serve({
   port: Number(process.env.LESSON_LAYOUT_PORT ?? 5203),
   fetch(request) {
     const path = new URL(request.url).pathname
+    if (path === '/sample.pdf')
+      return new Response(
+        Bun.file(
+          resolve(
+            app,
+            '../../docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
+          ),
+        ),
+        { headers: { 'Content-Type': 'application/pdf' } },
+      )
+    if (path.endsWith('/pdf.worker.min.mjs'))
+      return new Response(
+        Bun.file(resolve(app, '../member-shell/node_modules/pdfjs-dist/build/pdf.worker.min.mjs')),
+        { headers: { 'Content-Type': 'text/javascript' } },
+      )
+
     if (path === '/client.js') return new Response(js)
     if (path === '/app.css')
       return new Response(styles.css, { headers: { 'Content-Type': 'text/css' } })
