@@ -81,6 +81,7 @@ import { GetGuardianDashboardService } from './application/guardians/get-guardia
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
+import { LearningJourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { KidsJourneyConfigurationService } from './application/kids-journey/kids-journey-configuration.service'
 import { KidsJourneyProfilesService } from './application/kids-journey/kids-journey-profiles.service'
 import { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
@@ -1620,7 +1621,7 @@ export async function createApplication(env: Env): Promise<Application> {
     evaluator: sectionProgression,
     courses,
     structures: learningRepository,
-    courseAccess: checkAccess,
+    journeyAuthority: new LearningJourneyCourseAuthority(courseExecution.authorization),
     guardianAuthority,
     learnerSubject,
   })

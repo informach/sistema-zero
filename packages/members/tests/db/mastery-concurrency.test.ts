@@ -61,7 +61,7 @@ describe.skipIf(!target)('Maestria authorization and purge ordering in PostgreSQ
     await connection?.close()
   })
 
-  function candidate(audience: 'kids' | 'adult'): MasterySubmissionRecord {
+  function candidate(audience: 'kids' | 'adult'): MasterySubmissionRecord & { accountId: string } {
     const accountId = randomUUID()
     return {
       id: randomUUID(),
@@ -186,6 +186,7 @@ describe.skipIf(!target)('Maestria authorization and purge ordering in PostgreSQ
 
   test('adult award waits before taking policy row lock and rejects an outgoing authorization', async () => {
     const record = await approved('adult')
+    if (record.accountId === null) throw new Error('A prova adulta exige conta real.')
     let awarded: ReturnType<typeof repository.award> | undefined
     await connection.db.transaction(async (tx) => {
       await lockAdultJourneyCaptureSources(tx)
@@ -200,6 +201,7 @@ describe.skipIf(!target)('Maestria authorization and purge ordering in PostgreSQ
 
   test('purge writes its deletion fence before touching awards, so outgoing adult capture cannot deadlock or resurrect a learner', async () => {
     const record = await approved('adult')
+    if (record.accountId === null) throw new Error('A prova adulta exige conta real.')
     expect((await repository.award(record, { policyVersion: 2 })).status).toBe('saved')
     const purge = new DrizzleUserDataPurgeRepository(connection.db)
     let deleted: Promise<void> | undefined

@@ -8,9 +8,9 @@ import type {
   LearningSubmissionDeliveryCommand,
   LearningSubmissionDeliveryRepository,
 } from '../../src/domain/ports/learning-submission-delivery-repository.port'
-import type { StudioSubmissionRepository } from '../../src/domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../src/domain/shared/stable-json'
 import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
+import type { InMemoryStudioSubmissionRepository } from './in-memory'
 import { nativeCoordinates } from './native-learning-in-memory'
 
 /** Dublê de transporte; atomicidade e prazo são aferidos exclusivamente no PostgreSQL real. */
@@ -20,7 +20,7 @@ export class InMemoryNativeSubmissionDelivery implements LearningSubmissionDeliv
     { command: string; body: LearningSubmissionDeliveryCommand; owner: string; at: Date }
   >()
   constructor(
-    private readonly store: StudioSubmissionRepository,
+    private readonly store: Pick<InMemoryStudioSubmissionRepository, 'upsert'>,
     private readonly courses: CourseRepository,
     private readonly clock: () => Date,
     private readonly note: (

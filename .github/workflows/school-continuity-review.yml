@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
+        suite: [activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
     services:
       postgres:
         image: postgres:16

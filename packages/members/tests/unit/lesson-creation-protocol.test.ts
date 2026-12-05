@@ -194,6 +194,7 @@ test('promoção usa o aceite original do objeto; liberar lease após DELETE inc
       subjectKind: identity.kind,
       subjectId: id,
       creatorAccountSnapshotId: creator,
+      storageOriginKey: creator ?? 'institution',
       authCreatedAt: ticket.generationCreatedAt,
       operationId: ticket.operationId,
       tool: ticket.tool,

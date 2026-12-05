@@ -117,15 +117,19 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     let time = base
     const clock = clockInput ?? (() => new Date(time)),
       actor = { userId: randomUUID(), sessionId: randomUUID() },
-      profiles: SystemTeamBroadcastProfile[] = Array.from({ length: count }, () => ({
-        profileId: randomUUID(),
-        creatorAccountSnapshotId: randomUUID(),
-        status: 'active',
-        admissionState: 'ready',
-        detailsVersion: 1,
-        createdAt: '2026-11-29T00:00:00.123456Z',
-        custody: { kind: 'family_account', familyId: randomUUID() },
-      })),
+      profiles = Array.from(
+        { length: count },
+        () =>
+          ({
+            profileId: randomUUID(),
+            creatorAccountSnapshotId: randomUUID(),
+            status: 'active',
+            admissionState: 'ready',
+            detailsVersion: 1,
+            createdAt: '2026-11-29T00:00:00.123456Z',
+            custody: { kind: 'family_account', familyId: randomUUID() },
+          }) satisfies SystemTeamBroadcastProfile,
+      ),
       command: PrepareSystemTeamBroadcast = {
         id: randomUUID(),
         title: 'Encontro de criadores',

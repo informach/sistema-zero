@@ -17,11 +17,11 @@ import type {
   DrizzleActivityAttemptRepository,
   JourneyExecutionRecord,
 } from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
-import type { CheckAccessService } from '../access/check-access.service'
 import type {
   ActivityAttemptService,
   ActivityLearnerInput,
 } from '../activity-attempts/activity-attempt.service'
+import type { JourneyCourseAuthority } from './journey-course-authority'
 
 const MAX_MANIFEST_LESSONS = 500
 
@@ -38,7 +38,7 @@ export class JourneyExecutionService {
       repository: Pick<DrizzleActivityAttemptRepository, 'resolveJourney' | 'findJourney'>
       courses: Pick<CourseRepository, 'findOutline'>
       structures: Pick<LearningRepository, 'getStructure'>
-      access: Pick<CheckAccessService, 'requireById'>
+      authority: JourneyCourseAuthority
       attempts: Pick<ActivityAttemptService, 'learner'>
       clock: () => Date
     },
@@ -51,13 +51,7 @@ export class JourneyExecutionService {
     if (command.selection.kind !== 'self_directed' || command.importProposalId)
       throw attemptErrors.originUnavailable()
     const learner = await this.deps.attempts.learner(input)
-    await this.deps.access.requireById(
-      learner.accountId,
-      command.courseId,
-      false,
-      learner.profileId,
-      'course',
-    )
+    const authority = await this.deps.authority.authorize(input, command.courseId, 'create')
     const outline = await this.deps.courses.findOutline(command.courseId, { publishedOnly: true })
     const lessonIds = outline
       .flatMap((module) => module.lessons.map((lesson) => lesson.id))
@@ -69,20 +63,25 @@ export class JourneyExecutionService {
         structureRevision: (await this.deps.structures.getStructure(lessonId))?.revision ?? null,
       })
     const origin = { kind: 'self_directed', profileId: learner.profileId }
-    const execution = await this.deps.repository.resolveJourney({
-      id: journeyExecutionIdFor(learner.profileId, command.courseId, 'self_directed'),
-      profileId: learner.profileId,
-      courseId: command.courseId,
-      originKind: 'self_directed',
-      origin,
-      coursePublicationRevisionId: coursePublicationRevisionIdFor(
-        command.courseId,
-        sha256Hex(stableJson(manifest)),
-      ),
-      manifest,
-      version: 1,
-      createdAt: this.deps.clock(),
-    })
+    authority.assertCurrent()
+    const execution = await this.deps.repository.resolveJourney(
+      {
+        id: journeyExecutionIdFor(learner.profileId, command.courseId, 'self_directed'),
+        profileId: learner.profileId,
+        courseId: command.courseId,
+        originKind: 'self_directed',
+        origin,
+        coursePublicationRevisionId: coursePublicationRevisionIdFor(
+          command.courseId,
+          sha256Hex(stableJson(manifest)),
+        ),
+        manifest,
+        version: 1,
+        createdAt: this.deps.clock(),
+      },
+      authority,
+    )
+    authority.assertCurrent()
     return toView(execution)
   }
 
@@ -92,13 +91,8 @@ export class JourneyExecutionService {
     const execution = await this.deps.repository.findJourney(executionId)
     if (!execution || execution.profileId !== learner.profileId)
       throw attemptErrors.journeyNotFound()
-    await this.deps.access.requireById(
-      learner.accountId,
-      execution.courseId,
-      false,
-      learner.profileId,
-      'course',
-    )
+    const authority = await this.deps.authority.authorize(input, execution.courseId)
+    authority.assertCurrent()
     return toView(execution)
   }
 }

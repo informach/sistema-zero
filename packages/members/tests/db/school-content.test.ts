@@ -271,7 +271,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
         familyId: randomUUID(),
         libraryLicenseId: randomUUID(),
       }),
-    ).toBe('activity_attempts_owner_check')
-    expect(await insert('workshop', { kind: 'workshop' })).toBe('activity_attempts_owner_check')
+    ).toBe('activity_attempts_institution_origin_ck')
+    expect(await insert('workshop', { kind: 'workshop' })).toBe(
+      'activity_attempts_institution_origin_ck',
+    )
   })
 })

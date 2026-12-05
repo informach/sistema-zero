@@ -187,17 +187,44 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     rules: P111_RULES,
     // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
     courses: {
-      findOutline: async (courseId) => [
-        {
-          lessons: (journeyCourses.get(courseId) ?? []).map((id) => ({ id })),
-        } as never,
-      ],
+      findOutline: async (courseId) => {
+        const id = randomUUID()
+        return [
+          {
+            id,
+            courseId,
+            title: 'Módulo da fixture',
+            summary: null,
+            sortOrder: 0,
+            lessons: (journeyCourses.get(courseId) ?? []).map((lessonId, index) => ({
+              id: lessonId,
+              moduleId: id,
+              courseId,
+              slug: `aula-${index}`,
+              title: `Aula ${index}`,
+              sortOrder: index,
+              estimatedMinutes: null,
+              isPublished: true,
+            })),
+          },
+        ]
+      },
     },
     structures: { getStructure: async () => ({ revision: 'estrutura-1', sections: [] }) },
-    courseAccess: {
-      requireById: async (_account, courseId) => {
+    journeyAuthority: {
+      authorize: async (input, courseId) => {
         if (!journeyCourses.has(courseId)) throw new Error('Curso sem acesso')
-        return {} as never
+        const context = await input.subject.storage.resolve()
+        if (context.kind !== 'learner_profile')
+          throw new Error('A fixture exige uma sessão de estudo.')
+        const deadline = Date.parse(context.scope.validUntil)
+        return {
+          context,
+          assertCurrent: () => {
+            if (clock().getTime() >= deadline) throw new Error('A janela da fixture venceu.')
+            return clock().getTime()
+          },
+        }
       },
     },
     guardianAuthority: createGuardianAuthorizationHttpGateway({

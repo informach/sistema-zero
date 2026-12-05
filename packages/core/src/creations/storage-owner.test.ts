@@ -22,7 +22,9 @@ test('o dono canônico sem conta exige proveniência institucional e geração e
     creatorAccountSnapshotId: null,
     provenance: school.provenance,
   })
-  expect(canonicalCreationViewerForIdentity(identity, school.authCreatedAtUTC6)).toEqual(school)
+  expect(
+    canonicalJson(canonicalCreationViewerForIdentity(identity, school.authCreatedAtUTC6)),
+  ).toBe(canonicalJson(school))
   expect(() => canonicalCreationViewerForIdentity(identity)).toThrow()
   expect(PintaCausalViewerSchema.safeParse(school).success).toBe(false)
   for (const changed of [
