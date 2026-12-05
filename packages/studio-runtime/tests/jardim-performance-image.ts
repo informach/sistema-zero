@@ -11,6 +11,8 @@ assert(['correto', 'renomeada', 'sem-memoria', 'sem-decisao', 'sem-movimento'].i
 assert(Number.isSafeInteger(count) && count >= 1 && count <= 20)
 const image = process.env.STUDIO_PERFORMANCE_IMAGE
 assert(image && /^sha256:[a-f0-9]{64}$/.test(image), 'Pin the exact qualified image')
+const baselineImage = process.env.STUDIO_BASELINE_IMAGE
+assert(baselineImage && /^sha256:[a-f0-9]{64}$/.test(baselineImage), 'Pin the rebuilt baseline')
 const directory = resolve(root, `.cache/jardim-check-3d-${scenario}`)
 const prepare = Bun.spawn(
   ['bun', 'docs/aulas-interativas-tecnico/qa/jardim-browser.ts', '3d', scenario, '--prepare-only'],
@@ -31,59 +33,67 @@ const expected = (id: string) =>
 const samples = []
 await mkdir(resolve(root, '.cache/runtime-performance'), { recursive: true })
 for (let sample = 0; sample < count; sample++) {
-  const started = performance.now()
-  const child = Bun.spawn(
-    [
-      'docker',
-      'run',
-      '--rm',
-      '--network',
-      'none',
-      '--cpus',
-      '4',
-      '--mount',
-      `type=bind,src=${directory},dst=/workspace`,
-      '--workdir',
-      '/workspace',
-      '--entrypoint',
-      'node',
-      image,
-      '/opt/sz-runtime/check-objectives.mjs',
-    ],
-    { cwd: root, stdout: 'pipe', stderr: 'pipe' },
-  )
-  const [exit, stdout, stderr] = await Promise.all([
-    child.exited,
-    new Response(child.stdout).text(),
-    new Response(child.stderr).text(),
-  ])
-  assert.equal(exit, 0, stdout + stderr)
-  const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
-  const verdicts = options.objectives.map(
-    (o: { id: string; rule: Parameters<typeof judgeExecutionObservation>[0] }) => ({
-      id: o.id,
-      ...judgeExecutionObservation(
-        o.rule,
-        output.observations.find((v: { id: string }) => v.id === o.id),
-      ),
-    }),
-  )
-  assert.equal(verdicts.length, 5)
-  const result = {
-    scenario,
-    sample,
-    image,
-    elapsedMs: Math.round(performance.now() - started),
-    verdicts,
+  for (const [policy, activeImage] of sample < 3
+    ? ([
+        ['baseline', baselineImage],
+        ['candidate', image],
+      ] as const)
+    : ([['candidate', image]] as const)) {
+    const started = performance.now()
+    const child = Bun.spawn(
+      [
+        'docker',
+        'run',
+        '--rm',
+        '--network',
+        'none',
+        '--cpus',
+        '4',
+        '--mount',
+        `type=bind,src=${directory},dst=/workspace`,
+        '--workdir',
+        '/workspace',
+        '--entrypoint',
+        'node',
+        activeImage,
+        '/opt/sz-runtime/check-objectives.mjs',
+      ],
+      { cwd: root, stdout: 'pipe', stderr: 'pipe' },
+    )
+    const [exit, stdout, stderr] = await Promise.all([
+      child.exited,
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+    ])
+    assert.equal(exit, 0, stdout + stderr)
+    const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
+    const verdicts = options.objectives.map(
+      (o: { id: string; rule: Parameters<typeof judgeExecutionObservation>[0] }) => ({
+        id: o.id,
+        ...judgeExecutionObservation(
+          o.rule,
+          output.observations.find((v: { id: string }) => v.id === o.id),
+        ),
+      }),
+    )
+    assert.equal(verdicts.length, 5)
+    const result = {
+      scenario,
+      sample,
+      image: activeImage,
+      policy,
+      elapsedMs: Math.round(performance.now() - started),
+      verdicts,
+    }
+    samples.push(result)
+    await writeFile(
+      resolve(root, `.cache/runtime-performance/${scenario}.json`),
+      JSON.stringify(samples, null, 2),
+    )
+    console.log(JSON.stringify(result))
+    assert(
+      verdicts.every((v: { id: string; passed: boolean }) => v.passed === expected(v.id)),
+      'Native gameplay changed an expected verdict',
+    )
   }
-  samples.push(result)
-  await writeFile(
-    resolve(root, `.cache/runtime-performance/${scenario}.json`),
-    JSON.stringify(samples, null, 2),
-  )
-  console.log(JSON.stringify(result))
-  assert(
-    verdicts.every((v: { id: string; passed: boolean }) => v.passed === expected(v.id)),
-    'Native gameplay changed an expected verdict',
-  )
 }

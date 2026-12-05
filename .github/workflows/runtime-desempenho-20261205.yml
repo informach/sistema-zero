@@ -2,7 +2,19 @@ name: Runtime — imagem e desempenho das aulas
 on:
   push:
     branches: [fix/runtime-rasterizacao-20261205]
+    paths:
+      - .github/workflows/runtime-desempenho-20261205.yml
+      - packages/studio-runtime/runtime/**
+      - packages/studio-runtime/src/**
+      - packages/studio-runtime/tests/jardim-performance-image.ts
+      - packages/studio-runtime/Dockerfile
+      - packages/core/src/studio/**
+      - packages/core/src/learning/project-execution.ts
+      - packages/core/src/learning/execution-observation.ts
   workflow_dispatch:
+concurrency:
+  group: runtime-performance-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -26,12 +38,24 @@ jobs:
           bun tests/validation-smoke.ts
           bun tests/templates-smoke.ts
       - run: bun packages/studio-runtime/tests/three-objectives-smoke.ts
+      - name: Construir baseline com as mesmas camadas e dependências
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 6704384e53211a45fa7606de151b91d642e0acfc
+          cp packages/studio-runtime/runtime/check-objectives.mjs "$RUNNER_TEMP/check-candidate.mjs"
+          cp packages/studio-runtime/runtime/validation-profile.json "$RUNNER_TEMP/profile-candidate.json"
+          trap 'cp "$RUNNER_TEMP/check-candidate.mjs" packages/studio-runtime/runtime/check-objectives.mjs; cp "$RUNNER_TEMP/profile-candidate.json" packages/studio-runtime/runtime/validation-profile.json' EXIT
+          git show 6704384e53211a45fa7606de151b91d642e0acfc:packages/studio-runtime/runtime/check-objectives.mjs > packages/studio-runtime/runtime/check-objectives.mjs
+          git show 6704384e53211a45fa7606de151b91d642e0acfc:packages/studio-runtime/runtime/validation-profile.json > packages/studio-runtime/runtime/validation-profile.json
+          bun run --cwd packages/studio-runtime check:validation-profile
+          docker build --load --platform linux/amd64 --provenance=false --tag sistemazero-studio-runtime:baseline packages/studio-runtime
       - name: Preservar a imagem exata sem credenciais
         run: |
           mkdir -p .cache/runtime-image
-          docker image save sistemazero-studio-runtime:verify | gzip -1 > .cache/runtime-image/image.tar.gz
+          docker image save sistemazero-studio-runtime:verify sistemazero-studio-runtime:baseline | gzip -1 > .cache/runtime-image/image.tar.gz
           sha256sum .cache/runtime-image/image.tar.gz > .cache/runtime-image/SHA256SUMS
           docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}' > .cache/runtime-image/image-id.txt
+          docker image inspect sistemazero-studio-runtime:baseline --format '{{.Id}}' > .cache/runtime-image/baseline-image-id.txt
           cp packages/studio-runtime/runtime/validation-profile.json .cache/runtime-image/validation-profile.json
           printf '%s\n' '${{ github.sha }}' > .cache/runtime-image/source-sha.txt
       - uses: actions/upload-artifact@v4
@@ -74,6 +98,7 @@ jobs:
           STUDIO_PERFORMANCE_IMAGE_TAG: sistemazero-studio-runtime:verify
         run: |
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
+          export STUDIO_BASELINE_IMAGE="$(cat .cache/runtime-image/baseline-image-id.txt)"
           bun packages/studio-runtime/tests/jardim-performance-image.ts '${{ matrix.scenario }}' '${{ matrix.samples }}'
       - uses: actions/upload-artifact@v4
         if: always()
