@@ -659,7 +659,13 @@ describe('o contrato, as cobranças e a implantação para a gestão', () => {
       modules: [{ module: 'biblioteca_escolar', allClasses: true, classIds: [] }],
     })
     expect(contract?.monthly.totalCents).toBe(20 * 14_900 + 30 * 12_900 + 38 * 10_900)
-    expect((await service.unit(A, gestao)).seats).toEqual({ contracted: 88, used: 30, free: 58 })
+    // E3: a unidade também diz as matrículas solicitadas (`reserved`), que contam no que cabe.
+    expect((await service.unit(A, gestao)).seats).toEqual({
+      contracted: 88,
+      used: 30,
+      reserved: 0,
+      free: 58,
+    })
     const marco = await admin.createCharge(
       A,
       contrato.id,

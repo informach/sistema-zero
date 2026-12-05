@@ -105,9 +105,11 @@ describe('a escola no core (E2)', () => {
   test('o subpath roda no navegador: só tipos do index e do preço, sem zod', () => {
     const source = readFileSync(join(import.meta.dir, '../src/institutions/school.ts'), 'utf8')
     const imports = [...source.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1])
-    expect(imports).toEqual(['../school-pricing', './index'])
+    // E3: a vista das vagas vem de `./school-students` (também só o tipo).
+    expect(imports).toEqual(['../school-pricing', './index', './school-students'])
     expect(source).toContain(
       "import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'",
     )
+    expect(source).toContain("import type { SchoolSeatsView } from './school-students'")
   })
 })

@@ -37,11 +37,16 @@ const EnvSchema = z
     APP_ENV: z.enum(['staging', 'production']).optional(),
     PORT: z.coerce.number().int().positive().default(3016),
     HOST: z.string().min(1).default('::'),
+    /**
+     * Teto do corpo no Bun.serve (413 automático). E3 (04/12/2026): 512 KB, para a planilha da
+     * secretaria (até 500 alunos e 200 mil caracteres no JSON); as outras rotas têm a régua do
+     * corpo no schema e, na borda, o próprio teto.
+     */
     MAX_REQUEST_BODY_BYTES: z.coerce
       .number()
       .int()
       .positive()
-      .default(16 * 1024),
+      .default(512 * 1024),
 
     DATABASE_URL: z.string().min(1, 'DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),

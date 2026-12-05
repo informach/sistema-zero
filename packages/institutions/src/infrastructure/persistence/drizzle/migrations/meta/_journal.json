@@ -134,6 +134,20 @@
       "when": 1796421143434,
       "tag": "0018_e2_escola_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796427339136,
+      "tag": "0019_e3_matricula_importacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796427352204,
+      "tag": "0020_e3_matricula_rls",
+      "breakpoints": true
     }
   ]
 }

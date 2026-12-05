@@ -1,8 +1,10 @@
 import {
   type InstitutionStaffRole,
   isSchoolContractInForce,
+  isSchoolEnrollmentOpen,
   type SchoolChargeStatus,
   type SchoolContractStatus,
+  type SchoolEnrollmentStatus,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
@@ -34,12 +36,31 @@ import {
   type SchoolYearPatch,
   type SchoolYearRecord,
 } from '../../src/domain/school'
+import type {
+  ClassEnrollmentPatch,
+  ClassEnrollmentRecord,
+  ClassEnrollmentWithClass,
+  ImportBatchPatch,
+  ImportBatchRecord,
+  LearnerRegistrationPatch,
+  LearnerRegistrationRecord,
+  NewClassEnrollment,
+  NewImportBatch,
+  NewLearnerRegistration,
+  SchoolExportRow,
+  SchoolSeatCounts,
+  SchoolStudentRecord,
+  SchoolStudentsFilter,
+} from '../../src/domain/school-students'
 import { SCHOOL_CONFLICT_MESSAGES } from '../../src/infrastructure/persistence/drizzle/school.repository'
 import type { InMemoryInvitationStore, InMemoryStaffRepository } from './in-memory'
 
 type StoredYear = SchoolYearRecord & { institutionId: string }
 type StoredClass = Omit<SchoolClassRecord, 'teacherIds'> & { institutionId: string }
 type StoredTeacher = { classId: string; institutionId: string; userId: string; at: number }
+type StoredRegistration = LearnerRegistrationRecord & { institutionId: string }
+type StoredEnrollment = ClassEnrollmentRecord & { institutionId: string }
+type StoredBatch = ImportBatchRecord & { institutionId: string }
 
 interface SchoolState {
   years: StoredYear[]
@@ -48,6 +69,10 @@ interface SchoolState {
   contracts: ContractRecord[]
   charges: ChargeRecord[]
   steps: ImplantationStepRecord[]
+  /** E3: o cadastro do aluno, a matrícula na turma e a planilha enviada. */
+  registrations: StoredRegistration[]
+  enrollments: StoredEnrollment[]
+  batches: StoredBatch[]
 }
 
 function conflict(constraint: string): SchoolConflictError {
@@ -70,10 +95,16 @@ export class InMemorySchoolWorld {
     contracts: [],
     charges: [],
     steps: [],
+    registrations: [],
+    enrollments: [],
+    batches: [],
   }
-  /** Alunos com matrícula ativa por escola (a costura do E3). */
+  /**
+   * Matrículas ativas A MAIS por escola, somadas às de verdade (os testes do E2, de antes da
+   * matrícula na turma, contam as vagas por aqui).
+   */
   readonly seatsUsed = new Map<string, number>()
-  /** Alunos por turma (a costura do E3). */
+  /** Alunos A MAIS por turma, somados às matrículas abertas de verdade (os testes do E2). */
   readonly students = new Map<string, number>()
   /** As travas de linha pedidas (`year:share:<id>`, `class:update:<id>`...), na ordem. */
   readonly locks: string[] = []
@@ -132,6 +163,25 @@ export class InMemorySchoolWorld {
     )
   }
 
+  /** As matrículas ativas (com as a mais) e as solicitadas da escola. */
+  seatCounts(institutionId: string): SchoolSeatCounts {
+    const own = this.state.enrollments.filter((e) => e.institutionId === institutionId)
+    return {
+      used:
+        own.filter((e) => e.status === 'ativa').length + (this.seatsUsed.get(institutionId) ?? 0),
+      reserved: own.filter((e) => e.status === 'solicitada').length,
+    }
+  }
+
+  /** As matrículas abertas da turma (com os alunos a mais). */
+  studentsIn(classId: string): number {
+    return (
+      this.state.enrollments.filter(
+        (e) => e.classId === classId && isSchoolEnrollmentOpen(e.status),
+      ).length + (this.students.get(classId) ?? 0)
+    )
+  }
+
   teacherCounts(institutionId: string): SchoolTeacherCounts {
     const professors = this.invitations.rows.filter(
       (r) => r.institutionId === institutionId && r.role === 'professor',
@@ -180,6 +230,29 @@ export class InMemorySchoolWorld {
       const owner = s.classes.find((c) => c.id === t.classId)
       if (owner?.institutionId !== t.institutionId) throw new Error('FK class_teachers_class_fk')
     }
+    // E3: um cadastro por chave na escola; uma matrícula aberta por aluno; as FKs compostas.
+    for (const r of s.registrations)
+      unique(`reg:${r.institutionId}:${r.stableKey}`, 'learner_registrations_stable_key_uq')
+    for (const e of s.enrollments.filter((e) => isSchoolEnrollmentOpen(e.status)))
+      unique(`open:${e.institutionId}:${e.registrationId}`, 'class_enrollments_open_uq')
+    for (const e of s.enrollments) {
+      const owner = s.classes.find((c) => c.id === e.classId)
+      if (owner?.institutionId !== e.institutionId) throw new Error('FK class_enrollments_class_fk')
+      const reg = s.registrations.find((r) => r.id === e.registrationId)
+      if (reg?.institutionId !== e.institutionId)
+        throw new Error('FK class_enrollments_registration_fk')
+      if ((e.status === 'encerrada') !== (e.endedAt !== null))
+        throw new Error('CHECK class_enrollments_ended_at_check')
+      if ((e.status === 'encerrada') !== (e.endedReason !== null))
+        throw new Error('CHECK class_enrollments_ended_reason_presence_check')
+      if (e.deleteAfter !== null && e.status !== 'encerrada')
+        throw new Error('CHECK class_enrollments_delete_after_check')
+      if (e.status === 'ativa' && e.activatedAt === null)
+        throw new Error('CHECK class_enrollments_activated_check')
+    }
+    for (const b of s.batches)
+      if ((b.status === 'aplicada') !== (b.appliedAt !== null))
+        throw new Error('CHECK import_batches_applied_check')
     for (const c of s.charges)
       if (c.amountCents <= 0 || c.amountCents > 2_147_483_647)
         throw new Error('integer out of range / CHECK charges_amount_check')
@@ -265,10 +338,6 @@ class InMemorySchoolTx implements SchoolTenantTx {
 
   async teacherCounts(): Promise<SchoolTeacherCounts> {
     return this.world.teacherCounts(this.institutionId)
-  }
-
-  async seatsUsed(): Promise<number> {
-    return this.world.seatsUsed.get(this.institutionId) ?? 0
   }
 
   async charges(): Promise<ChargeRecord[]> {
@@ -436,9 +505,267 @@ class InMemorySchoolTx implements SchoolTenantTx {
   }
 
   async studentsByClass(classIds: readonly string[]): Promise<Map<string, number>> {
-    return new Map(
-      [...this.world.students.entries()].filter(([classId]) => classIds.includes(classId)),
+    const out = new Map<string, number>()
+    for (const classId of classIds) {
+      if (!this.ownClasses().some((c) => c.id === classId)) continue
+      const n = this.world.studentsIn(classId)
+      if (n > 0) out.set(classId, n)
+    }
+    return out
+  }
+
+  // ── E3: o aluno, a matrícula na turma e a planilha ────────────────────────────────────────
+
+  private ownRegistrations(): StoredRegistration[] {
+    return this.s.registrations.filter((r) => r.institutionId === this.institutionId)
+  }
+
+  private ownEnrollments(): StoredEnrollment[] {
+    return this.s.enrollments.filter((e) => e.institutionId === this.institutionId)
+  }
+
+  private withClass(e: StoredEnrollment): ClassEnrollmentWithClass {
+    const { institutionId: _, ...rest } = e
+    const owner = this.ownClasses().find((c) => c.id === e.classId)
+    return { ...rest, className: owner?.name ?? '', schoolYearId: owner?.schoolYearId ?? '' }
+  }
+
+  async lockSeats(): Promise<void> {
+    this.world.locks.push('seats')
+  }
+
+  async seatCounts(): Promise<SchoolSeatCounts> {
+    return this.world.seatCounts(this.institutionId)
+  }
+
+  async activeClassesOfYear(yearId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord[]> {
+    if (lock) this.world.locks.push(`classes:${lock}:${yearId}`)
+    return this.ownClasses()
+      .filter((c) => c.schoolYearId === yearId && c.status === 'ativa')
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((c) => this.world.classRecord(c))
+  }
+
+  async registrationsByKeys(keys: readonly string[]): Promise<LearnerRegistrationRecord[]> {
+    return this.ownRegistrations()
+      .filter((r) => keys.includes(r.stableKey) || keys.includes(r.nameKey))
+      .map(({ institutionId: _, ...r }) => ({ ...r }))
+  }
+
+  async openEnrollments(registrationIds: readonly string[]): Promise<ClassEnrollmentWithClass[]> {
+    return this.ownEnrollments()
+      .filter((e) => registrationIds.includes(e.registrationId) && isSchoolEnrollmentOpen(e.status))
+      .map((e) => this.withClass(e))
+  }
+
+  async createRegistration(input: NewLearnerRegistration): Promise<LearnerRegistrationRecord> {
+    const at = this.world.now()
+    const row: StoredRegistration = {
+      id: this.world.id(),
+      institutionId: this.institutionId,
+      ...input,
+      createdAt: at,
+      updatedAt: at,
+    }
+    this.s.registrations.push(row)
+    const { institutionId: _, ...r } = row
+    return { ...r }
+  }
+
+  async updateRegistration(
+    id: string,
+    patch: LearnerRegistrationPatch,
+  ): Promise<LearnerRegistrationRecord | null> {
+    const row = this.ownRegistrations().find((r) => r.id === id)
+    if (!row) return null
+    Object.assign(row, patch, { updatedAt: this.world.now() })
+    const { institutionId: _, ...r } = row
+    return { ...r }
+  }
+
+  async createEnrollment(input: NewClassEnrollment): Promise<ClassEnrollmentRecord> {
+    const at = this.world.now()
+    const row: StoredEnrollment = {
+      id: this.world.id(),
+      institutionId: this.institutionId,
+      classId: input.classId,
+      registrationId: input.registrationId,
+      profileId: input.profileId,
+      status: input.status,
+      startedAt: at,
+      activatedAt: input.activatedAt?.toISOString() ?? null,
+      endedAt: null,
+      endedReason: null,
+      deleteAfter: null,
+      createdAt: at,
+      updatedAt: at,
+    }
+    this.s.enrollments.push(row)
+    const { institutionId: _, ...e } = row
+    return { ...e }
+  }
+
+  async findEnrollment(id: string, lock?: SchoolRowLock): Promise<ClassEnrollmentRecord | null> {
+    if (lock) this.world.locks.push(`enrollment:${lock}:${id}`)
+    const found = this.ownEnrollments().find((e) => e.id === id)
+    if (!found) return null
+    const { institutionId: _, ...e } = found
+    return { ...e }
+  }
+
+  async updateEnrollment(
+    id: string,
+    expected: readonly SchoolEnrollmentStatus[],
+    patch: ClassEnrollmentPatch,
+  ): Promise<ClassEnrollmentRecord | null> {
+    const row = this.ownEnrollments().find((e) => e.id === id && expected.includes(e.status))
+    if (!row) return null
+    const { activatedAt, endedAt, ...rest } = patch
+    Object.assign(row, rest, { updatedAt: this.world.now() })
+    if (activatedAt !== undefined) row.activatedAt = activatedAt?.toISOString() ?? null
+    if (endedAt !== undefined) row.endedAt = endedAt?.toISOString() ?? null
+    const { institutionId: _, ...e } = row
+    return { ...e }
+  }
+
+  async endEnrollmentsOfYear(yearId: string, at: Date, deleteAfter: string): Promise<number> {
+    const ofYear = new Set(
+      this.ownClasses()
+        .filter((c) => c.schoolYearId === yearId)
+        .map((c) => c.id),
     )
+    const rows = this.ownEnrollments().filter(
+      (e) => ofYear.has(e.classId) && isSchoolEnrollmentOpen(e.status),
+    )
+    for (const row of rows)
+      Object.assign(row, {
+        status: 'encerrada',
+        endedAt: at.toISOString(),
+        endedReason: 'fim_do_ano',
+        deleteAfter,
+        updatedAt: this.world.now(),
+      })
+    for (const row of rows) await this.archiveIfNoOpenEnrollment(row.registrationId)
+    return rows.length
+  }
+
+  async archiveIfNoOpenEnrollment(registrationId: string): Promise<void> {
+    const open = this.ownEnrollments().some(
+      (e) => e.registrationId === registrationId && isSchoolEnrollmentOpen(e.status),
+    )
+    const row = this.ownRegistrations().find((r) => r.id === registrationId)
+    if (row && !open && row.status !== 'arquivada')
+      Object.assign(row, { status: 'arquivada', updatedAt: this.world.now() })
+  }
+
+  /** A matrícula de agora: a aberta ou, sem ela, a mais nova. */
+  private current(registrationId: string): StoredEnrollment | null {
+    const mine = this.ownEnrollments().filter((e) => e.registrationId === registrationId)
+    return (
+      mine.find((e) => isSchoolEnrollmentOpen(e.status)) ??
+      mine.sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ??
+      null
+    )
+  }
+
+  private studentRecord(row: StoredRegistration): SchoolStudentRecord {
+    const { institutionId: _, ...registration } = row
+    const current = this.current(row.id)
+    return {
+      registration: { ...registration },
+      enrollment: current ? this.withClass(current) : null,
+    }
+  }
+
+  async students(filter: SchoolStudentsFilter): Promise<SchoolStudentRecord[]> {
+    return this.ownRegistrations()
+      .map((r) => this.studentRecord(r))
+      .filter(({ enrollment }) => {
+        if (!enrollment) return false
+        if (filter.classId && enrollment.classId !== filter.classId) return false
+        return filter.status
+          ? enrollment.status === filter.status
+          : isSchoolEnrollmentOpen(enrollment.status)
+      })
+      .sort((a, b) => a.registration.fullName.localeCompare(b.registration.fullName))
+  }
+
+  async student(registrationId: string): Promise<SchoolStudentRecord | null> {
+    const row = this.ownRegistrations().find((r) => r.id === registrationId)
+    return row ? this.studentRecord(row) : null
+  }
+
+  async studentCounts(): Promise<{ solicitada: number; ativa: number; arquivada: number }> {
+    const own = this.ownEnrollments()
+    return {
+      solicitada: own.filter((e) => e.status === 'solicitada').length,
+      ativa: own.filter((e) => e.status === 'ativa').length,
+      arquivada: this.ownRegistrations().filter((r) => r.status === 'arquivada').length,
+    }
+  }
+
+  async createBatch(input: NewImportBatch): Promise<ImportBatchRecord> {
+    const at = this.world.now()
+    const row: StoredBatch = {
+      id: this.world.id(),
+      institutionId: this.institutionId,
+      ...structuredClone(input),
+      status: 'previa',
+      createdAt: at,
+      updatedAt: at,
+      appliedAt: null,
+    }
+    this.s.batches.push(row)
+    const { institutionId: _, ...b } = row
+    return structuredClone(b)
+  }
+
+  async findBatch(id: string, lock?: SchoolRowLock): Promise<ImportBatchRecord | null> {
+    if (lock) this.world.locks.push(`batch:${lock}:${id}`)
+    const found = this.s.batches.find((b) => b.institutionId === this.institutionId && b.id === id)
+    if (!found) return null
+    const { institutionId: _, ...b } = found
+    return structuredClone(b)
+  }
+
+  async updateBatch(id: string, patch: ImportBatchPatch): Promise<ImportBatchRecord | null> {
+    const row = this.s.batches.find((b) => b.institutionId === this.institutionId && b.id === id)
+    if (!row) return null
+    const { appliedAt, ...rest } = patch
+    Object.assign(row, structuredClone(rest), { updatedAt: this.world.now() })
+    if (appliedAt !== undefined) row.appliedAt = appliedAt?.toISOString() ?? null
+    const { institutionId: _, ...b } = row
+    return structuredClone(b)
+  }
+
+  async exportRows(yearId: string): Promise<SchoolExportRow[]> {
+    const ofYear = this.ownClasses().filter((c) => c.schoolYearId === yearId)
+    return this.ownEnrollments()
+      .flatMap((e) => {
+        const owner = ofYear.find((c) => c.id === e.classId)
+        const reg = this.ownRegistrations().find((r) => r.id === e.registrationId)
+        if (!owner || !reg) return []
+        return [
+          {
+            className: owner.name,
+            fullName: reg.fullName,
+            birthDate: reg.birthDate,
+            guardianEmail: reg.guardianEmail,
+            status: e.status,
+            startedAt: e.startedAt,
+            activatedAt: e.activatedAt,
+            endedAt: e.endedAt,
+            endedReason: e.endedReason,
+            deleteAfter: e.deleteAfter,
+          },
+        ]
+      })
+      .sort(
+        (a, b) =>
+          a.className.localeCompare(b.className) ||
+          a.fullName.localeCompare(b.fullName) ||
+          a.startedAt.localeCompare(b.startedAt),
+      )
   }
 }
 
@@ -517,7 +844,7 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
   }
 
   async seatsUsed(institutionId: string): Promise<number> {
-    return this.world.seatsUsed.get(institutionId) ?? 0
+    return this.world.seatCounts(institutionId).used
   }
 
   async classIds(institutionId: string): Promise<string[]> {
@@ -556,7 +883,7 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
       if (!found || !expected.includes(found.status)) return null
       const change = await plan(structuredClone(found), async () => ({
         professors: this.world.professorsTaken(institutionId),
-        seatsUsed: this.world.seatsUsed.get(institutionId) ?? 0,
+        seatsUsed: this.world.seatCounts(institutionId).used,
       }))
       Object.assign(found, structuredClone(change), { updatedAt: this.world.now() })
       return structuredClone(found)

@@ -1,7 +1,4 @@
-import { ForbiddenError } from '@sistemazero/core/http'
 import {
-  institutionReceivesPeople,
-  isCreatableInstitutionKind,
   isHighSchoolGrade,
   isInstitutionGrade,
   isSchoolClassShift,
@@ -17,49 +14,46 @@ import {
   type SchoolClassView,
   type SchoolContractSummaryView,
   type SchoolImplantationView,
-  type SchoolStaffRole,
   type SchoolTeacherClassView,
   type SchoolUnitView,
   type SchoolYearView,
   type SchoolZappyRule,
+  schoolRecordsDeleteAfter,
+  schoolSeatsView,
   schoolYearTransitionAllowed,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { SCHOOL_MAX_TEACHERS, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
-import { InstitutionNotFoundError } from '../domain/institution'
-import { type InstitutionsGateway, UpstreamUnavailableError } from '../domain/invitation'
+import { saoPauloDayKey } from '@sistemazero/core/time'
+import type { InstitutionsGateway } from '../domain/invitation'
 import {
   chargeSpaceView,
   moduleView,
-  SCHOOL_FORBIDDEN_MESSAGES,
   type SchoolActor,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
-  type SchoolInstitution,
   SchoolInvalidError,
   SchoolNotFoundError,
   type SchoolRowLock,
   type SchoolStaffPerson,
   type SchoolTenantRepository,
   type SchoolTenantTx,
-  SchoolUnavailableError,
   type SchoolYearPatch,
   schoolClassView,
   schoolYearView,
   stepView,
   TeacherLimitError,
 } from '../domain/school'
+import { EVERYONE, MANAGEMENT, ORGANIZERS, SchoolAccess } from './school-access'
 
 // Sistema Zero Escola, lote E2 (04/12/2026): o espaço da escola. A gestão lê a unidade, o contrato
 // com as vagas e as cobranças e a implantação; a gestão e a coordenação organizam o ano letivo, as
-// turmas e quem dá aula nelas; o professor lê as turmas dele (P1). Toda leitura e escrita roda numa
-// transação do espaço que confere ANTES o convite aceito da pessoa com o papel (tirar da equipe vale
-// na hora); as escritas conferem ainda o vínculo no auth.
-
-const MANAGEMENT: readonly SchoolStaffRole[] = ['gestao']
-const ORGANIZERS: readonly SchoolStaffRole[] = ['gestao', 'coordenacao']
-const EVERYONE: readonly SchoolStaffRole[] = ['gestao', 'coordenacao', 'professor']
+// turmas e quem dá aula nelas; o professor lê as turmas dele (P1). Toda leitura e escrita passa pela
+// `SchoolAccess` (uma transação do espaço que confere ANTES o convite aceito da pessoa com o papel;
+// as escritas conferem ainda o vínculo no auth). E3: as vagas e os alunos por turma contam as
+// matrículas na turma (`class_enrollments`); os alunos, a planilha e a matrícula moram no
+// `InstitutionSchoolStudentsService`.
 
 const MESSAGES = {
   year: 'Não encontramos este ano letivo nesta escola.',
@@ -80,6 +74,8 @@ const MESSAGES = {
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
   classClosed: 'Esta turma já foi encerrada.',
   teacherRole: 'Só professores e a coordenação da escola dão aula numa turma.',
+  classStudents:
+    'A turma ainda tem alunos. Mude os alunos de turma ou encerre as matrículas antes de encerrar a turma.',
 } as const
 
 export interface SchoolServiceDeps {
@@ -105,13 +101,6 @@ export interface SchoolClassInput {
   zappyRule?: string | null
 }
 
-/** O trabalho de uma transação do espaço, com o papel que vale (o mais alto ainda aceito). */
-type Work<T> = (
-  tx: SchoolTenantTx,
-  institution: SchoolInstitution,
-  role: SchoolStaffRole,
-) => Promise<T>
-
 function capacityOf(value: unknown): number {
   if (!Number.isSafeInteger(value)) throw new SchoolInvalidError(MESSAGES.capacity)
   const capacity = value as number
@@ -136,115 +125,11 @@ function peopleMap(people: readonly SchoolStaffPerson[]): Map<string, SchoolStaf
  */
 export class InstitutionSchoolService {
   private readonly clock: () => Date
+  private readonly access: SchoolAccess
 
   constructor(private readonly deps: SchoolServiceDeps) {
     this.clock = deps.clock ?? (() => new Date())
-  }
-
-  /** A frase do 403 de quem não tem o papel que esta parte pede. */
-  private forbidden(roles: readonly SchoolStaffRole[]): ForbiddenError {
-    return new ForbiddenError(
-      roles === MANAGEMENT
-        ? SCHOOL_FORBIDDEN_MESSAGES.management
-        : SCHOOL_FORBIDDEN_MESSAGES.organize,
-    )
-  }
-
-  /**
-   * Uma transação do espaço. Antes do trabalho, na mesma transação, o banco diz o papel que vale:
-   * o mais alto de `candidates` que ainda tem o convite aceito (nenhum → 403 de quem saiu). Esse
-   * papel precisa estar em `allowed`.
-   */
-  private async run<T>(
-    institutionId: string,
-    actor: SchoolActor,
-    candidates: readonly SchoolStaffRole[],
-    allowed: readonly SchoolStaffRole[],
-    work: Work<T>,
-  ): Promise<T> {
-    const result = await this.deps
-      .tenant(institutionId)
-      .run({ userId: actor.userId, roles: candidates }, async (tx, role) => {
-        if (!role) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
-        if (!allowed.includes(role)) throw this.forbidden(allowed)
-        const institution = await tx.institution()
-        if (!institution) throw new InstitutionNotFoundError()
-        if (!isCreatableInstitutionKind(institution.kind))
-          throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
-        return work(tx, institution, role)
-      })
-    if (!result.ok) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
-    return result.value
-  }
-
-  /**
-   * As leituras: um papel do cabeçalho precisa caber em `roles` (senão, 403 sem ir ao banco). Todos
-   * os papéis do cabeçalho vão à conferência do banco: vale o mais alto ainda aceito, e o vínculo de
-   * um papel encerrado não derruba o outro.
-   */
-  private read<T>(
-    institutionId: string,
-    actor: SchoolActor,
-    roles: readonly SchoolStaffRole[],
-    work: Work<T>,
-  ): Promise<T> {
-    if (!actor.roles.some((role) => roles.includes(role))) throw this.forbidden(roles)
-    return this.run(institutionId, actor, actor.roles, roles, work)
-  }
-
-  /**
-   * As escritas (gestão e coordenação): os papéis de organizar do cabeçalho conferidos NA HORA no
-   * auth (fora da transação); dentro dela, vale o mais alto desses que o auth confirmou e que ainda
-   * tem o convite aceito no banco, e a escola em uso (pausada ou encerrada só lê).
-   */
-  private async write<T>(institutionId: string, actor: SchoolActor, work: Work<T>): Promise<T> {
-    const organizer = actor.roles.filter((role) => ORGANIZERS.includes(role))
-    if (!organizer.length) throw this.forbidden(ORGANIZERS)
-    const confirmed = await this.linksInForce(institutionId, actor, organizer)
-    return this.run(institutionId, actor, confirmed, ORGANIZERS, async (tx, institution, role) => {
-      if (!institutionReceivesPeople(institution.status)) throw new SchoolUnavailableError()
-      return work(tx, institution, role)
-    })
-  }
-
-  /**
-   * Os papéis cujo vínculo está em vigor no auth agora, na mesma ordem (uma conferência por papel).
-   * Nenhum → 403; o auth fora → 502.
-   */
-  private async linksInForce(
-    institutionId: string,
-    actor: SchoolActor,
-    roles: readonly SchoolStaffRole[],
-  ): Promise<SchoolStaffRole[]> {
-    const results = await Promise.all(
-      roles.map(async (role) => {
-        const result = await this.deps.gateway.checkStaffLink({
-          userId: actor.userId,
-          institutionId,
-          role,
-        })
-        const active = (result.body as { active?: unknown } | null)?.active
-        return { status: result.status, active: typeof active === 'boolean' ? active : null }
-      }),
-    )
-    // Sem resposta clara do auth (fora do ar ou sem `active`): 502, como antes.
-    const failed = results.find((result) => result.status !== 200 || result.active === null)
-    if (failed) {
-      this.deps.logger.warn('institutions.school.link_check_failed', {
-        institutionId,
-        status: failed.status,
-      })
-      throw new UpstreamUnavailableError(SCHOOL_FORBIDDEN_MESSAGES.linkUpstream)
-    }
-    const confirmed = roles.filter((_, i) => results[i]?.active === true)
-    if (confirmed.length) return confirmed
-    this.deps.logger.info('institutions.school.link_not_in_force', {
-      institutionId,
-      actorId: actor.userId,
-    })
-    // Quem ainda tem outro papel na escola (o de professor) só não organiza; quem não tem, saiu.
-    if (actor.roles.some((role) => !ORGANIZERS.includes(role))) throw this.forbidden(ORGANIZERS)
-    throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+    this.access = new SchoolAccess(deps)
   }
 
   private async classViews(
@@ -281,7 +166,7 @@ export class InstitutionSchoolService {
 
   /** A visão da unidade: o nome, o ano em andamento e, para gestão e coordenação, vagas e equipe. */
   unit(institutionId: string, actor: SchoolActor): Promise<SchoolUnitView> {
-    return this.read(institutionId, actor, EVERYONE, async (tx, institution, role) => {
+    return this.access.read(institutionId, actor, EVERYONE, async (tx, institution, role) => {
       const years = await tx.years()
       const active = years.find((year) => year.status === 'ativo') ?? null
       const organizer = ORGANIZERS.includes(role)
@@ -290,12 +175,10 @@ export class InstitutionSchoolService {
       if (organizer) {
         const [contract, used, counts] = await Promise.all([
           tx.contractInForce(),
-          tx.seatsUsed(),
+          tx.seatCounts(),
           tx.teacherCounts(),
         ])
-        seats = contract
-          ? { contracted: contract.seats, used, free: Math.max(0, contract.seats - used) }
-          : null
+        seats = contract ? schoolSeatsView(contract.seats, used.used, used.reserved) : null
         teachers = { ...counts, max: contract?.maxTeachers ?? SCHOOL_MAX_TEACHERS }
       }
       return {
@@ -318,17 +201,19 @@ export class InstitutionSchoolService {
     institutionId: string,
     actor: SchoolActor,
   ): Promise<{ contract: SchoolContractSummaryView | null }> {
-    return this.read(institutionId, actor, MANAGEMENT, async (tx) => {
+    return this.access.read(institutionId, actor, MANAGEMENT, async (tx) => {
       const contract = await tx.contractInForce()
       if (!contract) return { contract: null }
-      const [seatsUsed, counts] = await Promise.all([tx.seatsUsed(), tx.teacherCounts()])
+      const [seats, counts] = await Promise.all([tx.seatCounts(), tx.teacherCounts()])
+      const view = schoolSeatsView(contract.seats, seats.used, seats.reserved)
       return {
         contract: {
           id: contract.id,
           status: contract.status,
           seats: contract.seats,
-          seatsUsed,
-          seatsFree: Math.max(0, contract.seats - seatsUsed),
+          seatsUsed: view.used,
+          seatsReserved: view.reserved,
+          seatsFree: view.free,
           maxTeachers: contract.maxTeachers,
           teachersActive: counts.active,
           teachersInvited: counts.invited,
@@ -351,14 +236,14 @@ export class InstitutionSchoolService {
     institutionId: string,
     actor: SchoolActor,
   ): Promise<{ charges: SchoolChargeSpaceView[] }> {
-    return this.read(institutionId, actor, MANAGEMENT, async (tx) => ({
+    return this.access.read(institutionId, actor, MANAGEMENT, async (tx) => ({
       charges: (await tx.charges()).map(chargeSpaceView),
     }))
   }
 
   /** Os passos e os encontros da implantação (G2): gestão e coordenação. */
   implantation(institutionId: string, actor: SchoolActor): Promise<SchoolImplantationView> {
-    return this.read(institutionId, actor, ORGANIZERS, async (tx) => {
+    return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => {
       const steps = (await tx.steps()).map(stepView)
       return {
         steps,
@@ -371,7 +256,7 @@ export class InstitutionSchoolService {
   // ── O ano letivo ──────────────────────────────────────────────────────────────────────────
 
   years(institutionId: string, actor: SchoolActor): Promise<{ years: SchoolYearView[] }> {
-    return this.read(institutionId, actor, ORGANIZERS, async (tx) => ({
+    return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => ({
       years: (await tx.years()).map(schoolYearView),
     }))
   }
@@ -391,7 +276,7 @@ export class InstitutionSchoolService {
       throw new SchoolInvalidError(MESSAGES.yearStatus)
     const startsOn = input.startsOn
     const endsOn = input.endsOn
-    const year = await this.write(institutionId, actor, (tx) =>
+    const year = await this.access.write(institutionId, actor, (tx) =>
       tx.createYear({ label, startsOn, endsOn, status }),
     )
     this.deps.logger.info('institutions.school.year_created', {
@@ -404,9 +289,11 @@ export class InstitutionSchoolService {
 
   /**
    * Muda o nome, as datas ou a situação (planejado → em andamento → encerrado). Encerrar o ano
-   * encerra as turmas ativas dele, na mesma transação. A linha do ano fica travada desde a leitura:
-   * a turma criada ao mesmo tempo espera e depois vê o ano encerrado, ou entra antes e é encerrada
-   * junto.
+   * encerra as turmas ativas dele e, desde o E3, as matrículas abertas dessas turmas (`fim_do_ano`,
+   * com os registros marcados para sair 90 dias depois do dia de hoje), na mesma transação. A linha
+   * do ano fica travada desde a leitura: a turma criada ao mesmo tempo espera e depois vê o ano
+   * encerrado, ou entra antes e é encerrada junto. A planilha das turmas (`exportYear`) é uma
+   * leitura: a escola baixa antes (e, nos 90 dias, também depois).
    */
   async updateYear(
     institutionId: string,
@@ -432,7 +319,7 @@ export class InstitutionSchoolService {
       if (!isSchoolYearStatus(input.status)) throw new SchoolInvalidError(MESSAGES.yearStatus)
       patch.status = input.status
     }
-    const year = await this.write(institutionId, actor, async (tx) => {
+    const year = await this.access.write(institutionId, actor, async (tx) => {
       const current = await tx.findYear(yearId, 'update')
       if (!current) throw new SchoolNotFoundError(MESSAGES.year)
       if (patch.status && !schoolYearTransitionAllowed(current.status, patch.status))
@@ -444,8 +331,11 @@ export class InstitutionSchoolService {
       if (endsOn <= startsOn) throw new SchoolInvalidError(MESSAGES.yearDates)
       const updated = await tx.updateYear(yearId, patch)
       if (!updated) throw new SchoolNotFoundError(MESSAGES.year)
-      if (patch.status === 'encerrado' && current.status !== 'encerrado')
-        await tx.closeClassesOfYear(yearId, this.clock())
+      if (patch.status === 'encerrado' && current.status !== 'encerrado') {
+        const at = this.clock()
+        await tx.closeClassesOfYear(yearId, at)
+        await tx.endEnrollmentsOfYear(yearId, at, schoolRecordsDeleteAfter(saoPauloDayKey(at)))
+      }
       return updated
     })
     this.deps.logger.info('institutions.school.year_updated', {
@@ -464,7 +354,7 @@ export class InstitutionSchoolService {
     actor: SchoolActor,
     filter: { schoolYearId?: string } = {},
   ): Promise<{ classes: SchoolClassView[] }> {
-    return this.read(institutionId, actor, ORGANIZERS, async (tx) => ({
+    return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => ({
       classes: await this.classViews(tx, await tx.classes(filter)),
     }))
   }
@@ -491,7 +381,7 @@ export class InstitutionSchoolService {
     if (zappyRule !== null && !isHighSchoolGrade(grade))
       throw new SchoolInvalidError(MESSAGES.zappy)
     const schoolYearId = input.schoolYearId?.toLowerCase() ?? ''
-    const view = await this.write(institutionId, actor, async (tx) => {
+    const view = await this.access.write(institutionId, actor, async (tx) => {
       const year = await tx.findYear(schoolYearId, 'share')
       if (!year) throw new SchoolNotFoundError(MESSAGES.year)
       if (year.status === 'encerrado') throw new SchoolConflictError(MESSAGES.yearClosed)
@@ -513,7 +403,10 @@ export class InstitutionSchoolService {
     return view
   }
 
-  /** Muda o nome, o turno, até quantos alunos (nunca abaixo dos que já estão) e a regra do médio. */
+  /**
+   * Muda o nome, o turno, até quantos alunos (nunca abaixo dos que já estão: as matrículas abertas,
+   * contadas com a trava das vagas da escola, a mesma de matricular) e a regra do médio.
+   */
   async updateClass(
     institutionId: string,
     classId: string,
@@ -532,7 +425,8 @@ export class InstitutionSchoolService {
     }
     if (input.capacity !== undefined) patch.capacity = capacityOf(input.capacity)
     if (input.zappyRule !== undefined) patch.zappyRule = zappyOf(input.zappyRule)
-    const view = await this.write(institutionId, actor, async (tx) => {
+    const view = await this.access.write(institutionId, actor, async (tx) => {
+      if (patch.capacity !== undefined) await tx.lockSeats()
       const current = await this.findClass(tx, classId)
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
       if (
@@ -558,15 +452,22 @@ export class InstitutionSchoolService {
     return view
   }
 
-  /** Encerra a turma (já encerrada devolve igual). */
+  /**
+   * Encerra a turma (já encerrada devolve igual). Desde o E3, a turma com matrícula aberta não se
+   * encerra: os alunos mudam de turma ou saem antes (no fim do ano, encerrar o ano encerra tudo). A
+   * linha fica travada (`for update`): matricular na turma ao mesmo tempo espera e depois a vê
+   * encerrada.
+   */
   async closeClass(
     institutionId: string,
     classId: string,
     actor: SchoolActor,
   ): Promise<SchoolClassView> {
-    const view = await this.write(institutionId, actor, async (tx) => {
-      const current = await this.findClass(tx, classId)
+    const view = await this.access.write(institutionId, actor, async (tx) => {
+      const current = await this.findClass(tx, classId, 'update')
       if (current.status === 'encerrada') return this.classView(tx, current)
+      const students = (await tx.studentsByClass([classId])).get(classId) ?? 0
+      if (students > 0) throw new SchoolConflictError(MESSAGES.classStudents)
       const closed = await tx.closeClass(classId, this.clock())
       return this.classView(tx, closed ?? (await this.findClass(tx, classId)))
     })
@@ -590,7 +491,7 @@ export class InstitutionSchoolService {
     actor: SchoolActor,
   ): Promise<SchoolClassView> {
     const teacherId = userId.toLowerCase()
-    const view = await this.write(institutionId, actor, async (tx) => {
+    const view = await this.access.write(institutionId, actor, async (tx) => {
       // A turma travada (`for share`): encerrar a turma ou o ano ao mesmo tempo espera.
       const current = await this.findClass(tx, classId, 'share')
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
@@ -626,7 +527,7 @@ export class InstitutionSchoolService {
     actor: SchoolActor,
   ): Promise<SchoolClassView> {
     const teacherId = userId.toLowerCase()
-    const view = await this.write(institutionId, actor, async (tx) => {
+    const view = await this.access.write(institutionId, actor, async (tx) => {
       const current = await this.findClass(tx, classId, 'share')
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
       await tx.removeTeacher(classId, teacherId)
@@ -646,7 +547,7 @@ export class InstitutionSchoolService {
     institutionId: string,
     actor: SchoolActor,
   ): Promise<{ classes: SchoolTeacherClassView[] }> {
-    return this.read(institutionId, actor, EVERYONE, async (tx) => {
+    return this.access.read(institutionId, actor, EVERYONE, async (tx) => {
       const records = await tx.classesTaughtBy(actor.userId)
       const students = await tx.studentsByClass(records.map((record) => record.id))
       return {

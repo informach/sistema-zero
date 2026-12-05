@@ -14,6 +14,7 @@ import { InstitutionMuralService } from '../../src/application/institution-mural
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { InstitutionSchoolService } from '../../src/application/institution-school.service'
 import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
+import { InstitutionSchoolStudentsService } from '../../src/application/institution-school-students.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError } from '../../src/domain/institution'
@@ -23,6 +24,7 @@ import {
   SchoolNotFoundError,
   TeacherLimitError,
 } from '../../src/domain/school'
+import type { SchoolCapacityError } from '../../src/domain/school-students'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -94,7 +96,8 @@ if (process.env.INSTITUTIONS_TEST_DATABASE_REQUIRED === '1' && !url) {
  * Todas as tabelas do schema; tabela nova sem política faz o primeiro teste reprovar. E1
  * (04/12/2026, migrations 0014 e 0015): saíram `institution_codes`, `enrollment_plans`,
  * `courtesy_counts`, `courtesies` e `courtesy_grants` (as políticas e as permissões foram junto).
- * E2 (migrations 0017 e 0018): entraram as sete tabelas da escola.
+ * E2 (migrations 0017 e 0018): entraram as sete tabelas da escola. E3 (0019 e 0020): a planilha
+ * enviada, o cadastro do aluno e a matrícula na turma.
  */
 const TABLES = [
   'institutions',
@@ -113,6 +116,9 @@ const TABLES = [
   'contract_modules',
   'charges',
   'implantation_steps',
+  'import_batches',
+  'learner_registrations',
+  'class_enrollments',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
@@ -176,7 +182,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   /** As tarefas semeadas de A e de B (lote 18). */
   let tarefaA: string
   let tarefaB: string
-  /** E2: o ano, a turma, o contrato, a cobrança e o passo semeados de A e de B. */
+  /**
+   * E2: o ano, a turma, o contrato, a cobrança e o passo semeados de A e de B. E3: a planilha, o
+   * cadastro e a matrícula (ativa) também.
+   */
   let semente: { A: Record<string, string>; B: Record<string, string> }
 
   beforeAll(async () => {
@@ -200,7 +209,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.sql`truncate institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
@@ -328,12 +337,31 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         const [passo] = await tx.execute<{ id: string }>(sql`
           insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
           values (${institutionId}, ${contrato?.id}, 'passo', 'Criar as turmas') returning id`)
+        // E3: a planilha salva, o cadastro do aluno e a matrícula ativa na turma.
+        const [planilha] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.import_batches (institution_id, school_year_id, status, file_name,
+            row_count, created_by, applied_at)
+          values (${institutionId}, ${ano?.id}, 'aplicada', 'alunos.csv', 1, ${ACTOR.id}, now())
+          returning id`)
+        const [cadastro] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+            full_name, birth_date, class_name, class_id, source_batch_id, status)
+          values (${institutionId}, 'nome:aluno semente|2016-03-14', 'nome:aluno semente|2016-03-14',
+            'Aluno Semente', '2016-03-14', '5º A', ${turma?.id}, ${planilha?.id}, 'matriculada')
+          returning id`)
+        const [matricula] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.class_enrollments (institution_id, class_id, registration_id,
+            status, activated_at)
+          values (${institutionId}, ${turma?.id}, ${cadastro?.id}, 'ativa', now()) returning id`)
         ids[institutionId] = {
           ano: ano?.id ?? '',
           turma: turma?.id ?? '',
           contrato: contrato?.id ?? '',
           cobranca: cobranca?.id ?? '',
           passo: passo?.id ?? '',
+          planilha: planilha?.id ?? '',
+          cadastro: cadastro?.id ?? '',
+          matricula: matricula?.id ?? '',
         }
       }
       return ids
@@ -515,6 +543,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         contract_modules: 0,
         charges: 0,
         implantation_steps: 0,
+        import_batches: 0,
+        learner_registrations: 0,
+        class_enrollments: 0,
       })
     } finally {
       await single.close()
@@ -2911,5 +2942,666 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(((await erroDe(() => schools.unit(C, renata))) as Error).message).toBe(
       'Você não faz mais parte da equipe desta escola.',
     )
+  })
+
+  // ── E3: a matrícula na turma e a planilha da secretaria ────────────────────────────────────
+
+  function escolaE3Services() {
+    const gateway = new FakeInstitutionsGateway()
+    const deps = { tenant: schoolTenantFactory(connection.db), gateway, logger: silentLogger }
+    return {
+      gateway,
+      schools: new InstitutionSchoolService(deps),
+      students: new InstitutionSchoolStudentsService(deps),
+      admin: new InstitutionSchoolAdminService({
+        repo: new DrizzleSchoolStaffRepository(connection.db),
+        logger: silentLogger,
+      }),
+    }
+  }
+
+  /** Uma escola em uso com a gestão aceita, o contrato em vigor, o ano de 2027 e as turmas. */
+  async function escolaE3(slug: string, opts: { seats?: number; capacities?: number[] } = {}) {
+    const services = escolaE3Services()
+    const RENATA = randomUUID()
+    const C = await escolaE2Nova(slug, RENATA)
+    const gestao = { userId: RENATA, name: 'Renata', roles: ['gestao' as const] }
+    const contrato = await services.admin.createContract(
+      C,
+      { seats: opts.seats ?? 20, startsOn: '2027-02-01' },
+      ACTOR,
+    )
+    await services.admin.activate(C, contrato.id, ACTOR)
+    const ano = await services.schools.createYear(
+      C,
+      { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+      gestao,
+    )
+    const turmas = []
+    for (const [i, capacity] of (opts.capacities ?? [40]).entries())
+      turmas.push(
+        await services.schools.createClass(
+          C,
+          { schoolYearId: ano.id, name: `${5 + i}º ano A`, grade: 'ef5', shift: 'manha', capacity },
+          gestao,
+        ),
+      )
+    return { ...services, C, gestao, contrato, ano, turmas }
+  }
+
+  /** `n` alunos com a matrícula ativa na turma, gravados pela equipe. */
+  async function ativas(institutionId: string, classId: string, n: number): Promise<void> {
+    await withStaff(connection.db, async (tx) => {
+      for (let i = 0; i < n; i++) {
+        const [r] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+            full_name, birth_date, class_name, status)
+          values (${institutionId}, ${`ra:${9000 + i}`}, ${`nome:aluno ${i}|2016-01-01`},
+            ${`Aluno ${i}`}, '2016-01-01', '5º A', 'matriculada') returning id`)
+        await tx.execute(sql`
+          insert into institutions.class_enrollments (institution_id, class_id, registration_id,
+            status, activated_at)
+          values (${institutionId}, ${classId}, ${r?.id}, 'ativa', now())`)
+      }
+    })
+  }
+
+  const CSV_CABECALHO = 'nome;turma;nascimento;e-mail do responsável'
+
+  test('E3: no papel de B, a planilha, o cadastro e a matrícula de A não são lidos, gravados nem mudados', async () => {
+    const repoB = new DrizzleSchoolTenantRepository(connection.db, B)
+    const lido = await repoB.run(null, async (tx) => ({
+      batchA: await tx.findBatch(semente.A.planilha ?? ''),
+      enrollmentA: await tx.findEnrollment(semente.A.matricula ?? ''),
+      studentA: await tx.student(semente.A.cadastro ?? ''),
+      students: (await tx.students({})).map((r) => r.registration.id),
+      byKeys: (await tx.registrationsByKeys(['nome:aluno semente|2016-03-14'])).map((r) => r.id),
+      openOfA: (await tx.openEnrollments([semente.A.cadastro ?? ''])).length,
+      seats: await tx.seatCounts(),
+      counts: await tx.studentCounts(),
+      classesOfA: (await tx.activeClassesOfYear(semente.A.ano ?? '')).length,
+      byClassOfA: (await tx.studentsByClass([semente.A.turma ?? ''])).size,
+      exportOfA: (await tx.exportRows(semente.A.ano ?? '')).length,
+      exportOfB: (await tx.exportRows(semente.B.ano ?? '')).map((r) => r.fullName),
+    }))
+    expect(lido).toEqual({
+      ok: true,
+      value: {
+        batchA: null,
+        enrollmentA: null,
+        studentA: null,
+        students: [semente.B.cadastro],
+        byKeys: [semente.B.cadastro],
+        openOfA: 0,
+        seats: { used: 1, reserved: 0 },
+        counts: { solicitada: 0, ativa: 1, arquivada: 0 },
+        classesOfA: 0,
+        byClassOfA: 0,
+        exportOfA: 0,
+        exportOfB: ['Aluno Semente'],
+      },
+    })
+    // Gravar com o institution_id de A: a política (WITH CHECK) recusa.
+    for (const statement of [
+      sql`insert into institutions.import_batches (institution_id, school_year_id, file_name, row_count, created_by)
+          values (${A}, ${semente.A.ano}, 'intrusa.csv', 0, ${ACTOR.id})`,
+      sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name)
+          values (${A}, 'nome:intruso|2016-01-01', 'nome:intruso|2016-01-01', 'Intruso', '2016-01-01', '5º A')`,
+      sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id)
+          values (${A}, ${semente.A.turma}, ${semente.A.cadastro})`,
+      sql`update institutions.learner_registrations set institution_id = ${A} where id = ${semente.B.cadastro}`,
+      sql`update institutions.class_enrollments set institution_id = ${A} where id = ${semente.B.matricula}`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    // Com o institution_id de B, a turma, o cadastro, a planilha e o ano de A não existem para as
+    // FKs compostas (a matrícula encerrada não esbarra no único da aberta).
+    for (const statement of [
+      sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_at, ended_reason)
+          values (${B}, ${semente.A.turma}, ${semente.B.cadastro}, 'encerrada', now(), 'equipe')`,
+      sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_at, ended_reason)
+          values (${B}, ${semente.B.turma}, ${semente.A.cadastro}, 'encerrada', now(), 'equipe')`,
+      sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name, class_id)
+          values (${B}, 'nome:outro|2016-01-01', 'nome:outro|2016-01-01', 'Outro', '2016-01-01', '5º A', ${semente.A.turma})`,
+      sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name, source_batch_id)
+          values (${B}, 'nome:outra|2016-01-01', 'nome:outra|2016-01-01', 'Outra', '2016-01-01', '5º A', ${semente.A.planilha})`,
+      sql`insert into institutions.import_batches (institution_id, school_year_id, file_name, row_count, created_by)
+          values (${B}, ${semente.A.ano}, 'intrusa.csv', 0, ${ACTOR.id})`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('23503')
+    // Mudar as linhas de A no papel de B não alcança nenhuma.
+    for (const statement of [
+      sql`update institutions.class_enrollments set status = 'encerrada', ended_at = now(), ended_reason = 'equipe' where id = ${semente.A.matricula} returning id`,
+      sql`update institutions.learner_registrations set full_name = 'Invadido' where id = ${semente.A.cadastro} returning id`,
+      sql`update institutions.import_batches set status = 'descartada', applied_at = null where id = ${semente.A.planilha} returning id`,
+    ]) {
+      const rows = await withInstitution(connection.db, B, (tx) => tx.execute(statement))
+      expect(rows.length).toBe(0)
+    }
+    // O repositório de B também não alcança.
+    const mudou = await repoB.run(null, async (tx) => ({
+      enrollment: await tx.updateEnrollment(semente.A.matricula ?? '', ['ativa'], {
+        status: 'encerrada',
+        endedAt: new Date(),
+        endedReason: 'equipe',
+      }),
+      registration: await tx.updateRegistration(semente.A.cadastro ?? '', { status: 'arquivada' }),
+      batch: await tx.updateBatch(semente.A.planilha ?? '', { rows: [] }),
+      endYear: await tx.endEnrollmentsOfYear(semente.A.ano ?? '', new Date(), '2028-03-14'),
+    }))
+    expect(mudou).toEqual({
+      ok: true,
+      value: { enrollment: null, registration: null, batch: null, endYear: 0 },
+    })
+    const [deA] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; reg: string; nome: string; planilha: string }>(sql`
+        select e.status, r.status as reg, r.full_name as nome, b.status as planilha
+        from institutions.class_enrollments e
+        join institutions.learner_registrations r on r.id = e.registration_id
+        join institutions.import_batches b on b.id = r.source_batch_id
+        where e.id = ${semente.A.matricula}`),
+    )
+    expect(deA).toEqual({
+      status: 'ativa',
+      reg: 'matriculada',
+      nome: 'Aluno Semente',
+      planilha: 'aplicada',
+    })
+  })
+
+  test('E3: o espaço não apaga planilha, cadastro nem matrícula (também os próprios)', async () => {
+    for (const table of ['import_batches', 'learner_registrations', 'class_enrollments'])
+      expect(
+        await sqlState(() =>
+          withInstitution(connection.db, B, (tx) =>
+            tx.execute(
+              sql`delete from ${sql.identifier('institutions')}.${sql.identifier(table)} where institution_id = ${B}`,
+            ),
+          ),
+        ),
+      ).toBe('42501')
+  })
+
+  test('E3: as regras do banco: uma matrícula aberta por aluno, a chave estável e os CHECKs', async () => {
+    const naEquipe = (statement: ReturnType<typeof sql>) =>
+      sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement)))
+    const turma = semente.B.turma
+    const cadastro = semente.B.cadastro
+    const casos: [string, ReturnType<typeof sql>, string][] = [
+      [
+        'situação fora da lista',
+        sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_at, ended_reason)
+            values (${B}, ${turma}, ${cadastro}, 'pausada', now(), 'equipe')`,
+        '23514',
+      ],
+      [
+        'encerrada sem a data',
+        sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_reason)
+            values (${B}, ${turma}, ${cadastro}, 'encerrada', 'equipe')`,
+        '23514',
+      ],
+      [
+        'encerrada sem o motivo',
+        sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_at)
+            values (${B}, ${turma}, ${cadastro}, 'encerrada', now())`,
+        '23514',
+      ],
+      [
+        'motivo fora da lista',
+        sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, ended_at, ended_reason)
+            values (${B}, ${turma}, ${cadastro}, 'encerrada', now(), 'sumiu')`,
+        '23514',
+      ],
+      [
+        'apagar em 90 dias na aberta',
+        sql`update institutions.class_enrollments set delete_after = '2028-03-14' where id = ${semente.B.matricula}`,
+        '23514',
+      ],
+      [
+        'ativa sem desde quando',
+        sql`update institutions.class_enrollments set activated_at = null where id = ${semente.B.matricula}`,
+        '23514',
+      ],
+      [
+        'segunda matrícula aberta do mesmo aluno',
+        sql`insert into institutions.class_enrollments (institution_id, class_id, registration_id)
+            values (${B}, ${turma}, ${cadastro})`,
+        '23505',
+      ],
+      [
+        'a mesma chave estável na escola',
+        sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name)
+            values (${B}, 'nome:aluno semente|2016-03-14', 'nome:aluno semente|2016-03-14', 'Aluno Semente', '2016-03-14', '5º A')`,
+        '23505',
+      ],
+      [
+        'chave sem o prefixo',
+        sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name)
+            values (${B}, 'aluno', 'nome:aluno|2016-03-14', 'Aluno Novo', '2016-03-14', '5º A')`,
+        '23514',
+      ],
+      [
+        'e-mail com maiúsculas',
+        sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name, guardian_email)
+            values (${B}, 'ra:1', 'nome:aluno novo|2016-03-14', 'Aluno Novo', '2016-03-14', '5º A', 'Mae@Email.com')`,
+        '23514',
+      ],
+      [
+        'nome com espaço nas pontas',
+        sql`insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name, birth_date, class_name)
+            values (${B}, 'ra:2', 'nome:aluno novo|2016-03-14', ' Aluno Novo', '2016-03-14', '5º A')`,
+        '23514',
+      ],
+      [
+        'planilha com mais de 500 linhas',
+        sql`insert into institutions.import_batches (institution_id, school_year_id, file_name, row_count, created_by)
+            values (${B}, ${semente.B.ano}, 'grande.csv', 501, ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'salva sem a data',
+        sql`insert into institutions.import_batches (institution_id, school_year_id, status, file_name, row_count, created_by)
+            values (${B}, ${semente.B.ano}, 'aplicada', 'a.csv', 1, ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'situação da planilha fora da lista',
+        sql`insert into institutions.import_batches (institution_id, school_year_id, status, file_name, row_count, created_by)
+            values (${B}, ${semente.B.ano}, 'outra', 'a.csv', 1, ${ACTOR.id})`,
+        '23514',
+      ],
+    ]
+    for (const [caso, statement, esperado] of casos)
+      expect({ caso, estado: await naEquipe(statement) }).toEqual({ caso, estado: esperado })
+    // O histórico pode: a encerrada e a nova aberta do mesmo aluno convivem.
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        update institutions.class_enrollments set status = 'encerrada', ended_at = now(),
+          ended_reason = 'mudou_de_turma', delete_after = '2028-03-14' where id = ${semente.B.matricula}`)
+      await tx.execute(sql`
+        insert into institutions.class_enrollments (institution_id, class_id, registration_id)
+        values (${B}, ${turma}, ${cadastro})`)
+    })
+    const [contagem] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.class_enrollments where registration_id = ${cadastro}`,
+      ),
+    )
+    expect(contagem?.n).toBe(2)
+  })
+
+  test('E3: o fluxo no SQL de verdade: prévia, salvar, ativar, mudar de turma, encerrar, exportar e a virada do ano', async () => {
+    const { schools, students, C, gestao, ano, turmas } = await escolaE3('escola-e3-fluxo', {
+      capacities: [40, 2],
+    })
+    const [quinto, sexto] = turmas
+    if (!quinto || !sexto) throw new Error('seed')
+    const csv = [
+      CSV_CABECALHO,
+      'Theo Almeida Costa;5º A;14/03/2016;Mariana.Costa@email.com',
+      'Sofia Almeida Costa;5 ano a;09/07/2017;mariana.costa@email.com',
+      'Caio Nunes;5º A;31/02/2016;',
+      'theo almeida costa;5º A;14/03/2016;',
+      'Lucas Prado;6º A;30/01/2015;',
+      'Yasmin Rocha;6º A;11/05/2015;',
+      'Bruno Tavares;6º A;21/08/2016;',
+      'Davi Souza;8º A;21/08/2016;',
+    ].join('\n')
+    const { batch } = await students.preview(C, { fileName: 'alunos.csv', csv }, gestao)
+    expect(batch.summary).toEqual({
+      ok: 4,
+      erro: 1,
+      duplicada: 1,
+      ja_existe: 0,
+      turma_nao_existe: 1,
+      turma_cheia: 1,
+      sem_vaga: 0,
+    })
+    expect(batch.seats).toEqual({ contracted: 20, used: 0, reserved: 4, free: 16 })
+    // Salvar duas vezes ao mesmo tempo: uma salva, a outra espera e devolve a mesma; nada duplica.
+    const [um, dois] = await Promise.all([
+      students.apply(C, batch.id, gestao),
+      students.apply(C, batch.id, gestao),
+    ])
+    expect([um.batch.status, dois.batch.status]).toEqual(['aplicada', 'aplicada'])
+    expect(dois.batch.summary.ok).toBe(4)
+    const contar = async () => {
+      const [row] = await withStaff(connection.db, (tx) =>
+        tx.execute<{ cadastros: number; matriculas: number; nomes: number }>(sql`
+          select (select count(*)::int from institutions.learner_registrations where institution_id = ${C}) as cadastros,
+                 (select count(*)::int from institutions.class_enrollments where institution_id = ${C}) as matriculas,
+                 (select count(*)::int from institutions.import_batches b, jsonb_array_elements(b.rows) r
+                   where b.institution_id = ${C} and r->>'fullName' is not null) as nomes`),
+      )
+      return row
+    }
+    // As linhas da planilha salva não guardam mais nome nenhum.
+    expect(await contar()).toEqual({ cadastros: 4, matriculas: 4, nomes: 0 })
+    // A mesma planilha de novo: os quatro já estão; nada duplica.
+    const deNovo = await students.preview(C, { csv }, gestao)
+    expect(deNovo.batch.summary).toMatchObject({ ok: 0, ja_existe: 4 })
+    await students.discard(C, deNovo.batch.id, gestao)
+    // Os alunos (G9), ativar e as contas do G5.
+    const lista = await students.students(C, gestao)
+    expect(
+      lista.students.map((s) => [s.fullName, s.enrollment?.className, s.guardianEmail]),
+    ).toEqual([
+      ['Lucas Prado', '6º ano A', null],
+      ['Sofia Almeida Costa', '5º ano A', 'mariana.costa@email.com'],
+      ['Theo Almeida Costa', '5º ano A', 'mariana.costa@email.com'],
+      ['Yasmin Rocha', '6º ano A', null],
+    ])
+    const theo = lista.students.find((s) => s.fullName === 'Theo Almeida Costa')
+    const lucas = lista.students.find((s) => s.fullName === 'Lucas Prado')
+    if (!theo?.enrollment || !lucas?.enrollment) throw new Error('seed')
+    await students.activate(C, theo.enrollment.id, gestao)
+    await students.activate(C, lucas.enrollment.id, gestao)
+    expect((await schools.contract(C, gestao)).contract).toMatchObject({
+      seatsUsed: 2,
+      seatsReserved: 2,
+      seatsFree: 16,
+    })
+    // O 6º A está cheio: o Theo não entra; o Lucas vai para o 5º A e continua ativo.
+    const cheia = await erroDe(() => students.move(C, theo.enrollment?.id ?? '', sexto.id, gestao))
+    expect((cheia as SchoolCapacityError).kind).toBe('class')
+    const mudou = (await students.move(C, lucas.enrollment.id, quinto.id, gestao)).student
+    expect(mudou.enrollment).toMatchObject({ classId: quinto.id, status: 'ativa' })
+    const hoje = saoPauloDayKey(new Date())
+    const em90 = new Date(Date.parse(`${hoje}T00:00:00Z`) + 90 * 86_400_000)
+      .toISOString()
+      .slice(0, 10)
+    const [antiga] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; ended_reason: string; delete_after: string }>(sql`
+        select status, ended_reason, delete_after::text from institutions.class_enrollments
+        where id = ${lucas.enrollment?.id}`),
+    )
+    expect(antiga).toEqual({
+      status: 'encerrada',
+      ended_reason: 'mudou_de_turma',
+      delete_after: em90,
+    })
+    // Encerrar a matrícula do Theo libera a vaga na hora e arquiva o cadastro.
+    const saiu = (await students.end(C, theo.enrollment.id, gestao)).student
+    expect(saiu).toMatchObject({
+      status: 'arquivada',
+      enrollment: { status: 'encerrada', endedReason: 'saiu_da_escola', deleteAfter: em90 },
+    })
+    expect((await schools.unit(C, gestao)).seats).toEqual({
+      contracted: 20,
+      used: 1,
+      reserved: 2,
+      free: 17,
+    })
+    // A turma com alunos não encerra; a planilha das turmas sai antes de encerrar o ano.
+    expect(
+      ((await erroDe(() => schools.closeClass(C, quinto.id, gestao))) as Error).message,
+    ).toContain('ainda tem alunos')
+    const exportada = await students.exportYear(C, ano.id, gestao)
+    // O cabeçalho, as cinco matrículas (a do Lucas antes e depois de mudar) e o fim da última linha.
+    expect(exportada.csv.split('\r\n').length).toBe(1 + 5 + 1)
+    expect(exportada.csv).toContain(
+      '5º ano A;Theo Almeida Costa;14/03/2016;mariana.costa@email.com;Encerrada',
+    )
+    // A virada: encerrar o ano encerra as matrículas abertas (fim do ano, 90 dias) e arquiva.
+    await schools.updateYear(C, ano.id, { status: 'encerrado' }, gestao)
+    const depois = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; ended_reason: string; delete_after: string }>(sql`
+        select status, ended_reason, delete_after::text from institutions.class_enrollments
+        where institution_id = ${C} order by created_at, id`),
+    )
+    expect(depois.filter((e) => e.ended_reason === 'fim_do_ano').length).toBe(3)
+    expect(depois.every((e) => e.status === 'encerrada' && e.delete_after === em90)).toBe(true)
+    expect((await students.students(C, gestao)).counts).toEqual({
+      solicitada: 0,
+      ativa: 0,
+      arquivada: 4,
+    })
+    // O ano seguinte: a planilha volta o Theo para o mesmo cadastro.
+    const proximo = await schools.createYear(
+      C,
+      { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15', status: 'ativo' },
+      gestao,
+    )
+    await schools.createClass(
+      C,
+      { schoolYearId: proximo.id, name: '6º ano B', grade: 'ef6', shift: 'manha' },
+      gestao,
+    )
+    const volta = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nTheo Almeida Costa;6º B;14/03/2016;` },
+      gestao,
+    )
+    expect(volta.batch.rows[0]).toMatchObject({
+      outcome: 'ok',
+      registrationId: theo.registrationId,
+    })
+    await students.apply(C, volta.batch.id, gestao)
+    expect(await contar()).toEqual({ cadastros: 4, matriculas: 6, nomes: 0 })
+  })
+
+  test('E3: as corridas com a trava de verdade: o último lugar da turma e a última vaga do contrato', async () => {
+    const { students, admin, C, gestao, contrato, turmas } = await escolaE3('escola-e3-corrida', {
+      seats: 21,
+      capacities: [1, 40],
+    })
+    const [unica, grande] = turmas
+    if (!unica || !grande) throw new Error('seed')
+    // Duas planilhas, cada uma com um aluno para a turma de um lugar, salvas ao mesmo tempo.
+    const primeira = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nAna Lima;5º A;01/01/2016;` },
+      gestao,
+    )
+    const segunda = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nBia Lima;5º A;02/01/2016;` },
+      gestao,
+    )
+    expect([primeira.batch.summary.ok, segunda.batch.summary.ok]).toEqual([1, 1])
+    const salvas = await Promise.all([
+      students.apply(C, primeira.batch.id, gestao),
+      students.apply(C, segunda.batch.id, gestao),
+    ])
+    expect(salvas.map((r) => r.batch.rows[0]?.outcome).sort()).toEqual(['ok', 'turma_cheia'])
+    const [naTurma] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.class_enrollments where class_id = ${unica.id}`,
+      ),
+    )
+    expect(naTurma?.n).toBe(1)
+    // 18 ativas e três solicitadas ocupam as 21 vagas (a solicitada guarda o lugar). O contrato
+    // baixa para 20 (nunca abaixo das ativas): a da turma de um lugar ativa (19) e as outras duas,
+    // ao mesmo tempo, disputam a última vaga; só uma cabe.
+    await ativas(C, grande.id, 18)
+    const terceira = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nCris Lima;6º A;03/01/2016;\nDuda Lima;6º A;04/01/2016;` },
+      gestao,
+    )
+    expect((await students.apply(C, terceira.batch.id, gestao)).batch.summary.ok).toBe(2)
+    await admin.updateContract(C, contrato.id, { seats: 20 }, ACTOR)
+    const daTurmaUnica = (await students.students(C, gestao, { classId: unica.id })).students[0]
+    await students.activate(C, daTurmaUnica?.enrollment?.id ?? '', gestao)
+    const solicitadas = (await students.students(C, gestao, { status: 'solicitada' })).students
+    expect(solicitadas).toHaveLength(2)
+    const corrida = await Promise.allSettled(
+      solicitadas.map((s) => students.activate(C, s.enrollment?.id ?? '', gestao)),
+    )
+    expect(corrida.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const negada = corrida.find((r) => r.status === 'rejected') as PromiseRejectedResult
+    expect((negada.reason as SchoolCapacityError).kind).toBe('seats')
+    const [ativasAgora] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.class_enrollments where institution_id = ${C} and status = 'ativa'`,
+      ),
+    )
+    expect(ativasAgora?.n).toBe(20)
+  })
+
+  test('E3: baixar as vagas do contrato espera a ativação no meio e confere as ativas que ela gravou', async () => {
+    const { admin, C, contrato, turmas } = await escolaE3('escola-e3-vagas', { seats: 21 })
+    const [turma] = turmas
+    if (!turma) throw new Error('seed')
+    await ativas(C, turma.id, 20)
+    // Outra transação pega a trava das vagas (como a ativação) e grava a 21ª ativa, sem confirmar.
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const outra = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`institutions:seats:${C}`}, 0))`
+      const [r] = await tx<{ id: string }[]>`
+        insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+          full_name, birth_date, class_name, status)
+        values (${C}, 'ra:21', 'nome:aluno 21|2016-01-01', 'Aluno 21', '2016-01-01', '5º A', 'matriculada')
+        returning id`
+      await tx`
+        insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, activated_at)
+        values (${C}, ${turma.id}, ${r?.id ?? ''}, 'ativa', now())`
+      pronta()
+      await solto
+    })
+    await Promise.race([travada, outra])
+    // Baixar para 20 vagas: a mudança do contrato pega a trava das vagas e espera; depois vê 21 ativas.
+    const baixando = erroDe(() => admin.updateContract(C, contrato.id, { seats: 20 }, ACTOR))
+    await esperandoTrava()
+    soltar()
+    await outra
+    const erro = await baixando
+    expect(erro).toBeInstanceOf(SchoolConflictError)
+    expect((erro as Error).message).toContain('matrícula ativa')
+    const [vagas] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ seats: number }>(
+        sql`select seats from institutions.contracts where id = ${contrato.id}`,
+      ),
+    )
+    expect(vagas?.seats).toBe(21)
+  })
+
+  test('E3: salvar a planilha enquanto o ano é encerrado espera e é recusado', async () => {
+    const { students, C, gestao, ano } = await escolaE3('escola-e3-ano')
+    const { batch } = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nAna Lima;5º A;01/01/2016;` },
+      gestao,
+    )
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const outra = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`update institutions.school_years set status = 'encerrado' where id = ${ano.id}`
+      pronta()
+      await solto
+    })
+    await Promise.race([travada, outra])
+    const salvando = erroDe(() => students.apply(C, batch.id, gestao))
+    await esperandoTrava()
+    soltar()
+    await outra
+    const erro = await salvando
+    expect(erro).toBeInstanceOf(SchoolConflictError)
+    expect((erro as Error).message).toBe('Este ano letivo já foi encerrado.')
+    const [nada] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.class_enrollments where institution_id = ${C}`,
+      ),
+    )
+    expect(nada?.n).toBe(0)
+  })
+
+  test('E3: mudar de turma enquanto o ano é encerrado espera e não trava (turmas antes das matrículas)', async () => {
+    const { students, C, gestao, ano, turmas } = await escolaE3('escola-e3-virada', {
+      capacities: [40, 40],
+    })
+    const [origem, alvo] = turmas
+    if (!origem || !alvo) throw new Error('seed')
+    const { batch } = await students.preview(
+      C,
+      { csv: `${CSV_CABECALHO}\nAna Lima;5º A;01/01/2016;` },
+      gestao,
+    )
+    await students.apply(C, batch.id, gestao)
+    const [ana] = (await students.students(C, gestao)).students
+    const matricula = ana?.enrollment?.id ?? ''
+    // Outra transação encerra o ano como o serviço: primeiro as turmas (segura), depois as matrículas.
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const outra = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`update institutions.classes set status = 'encerrada', ended_at = now() where school_year_id = ${ano.id}`
+      pronta()
+      await solto
+      await tx`
+        update institutions.class_enrollments set status = 'encerrada', ended_at = now(),
+          ended_reason = 'fim_do_ano', delete_after = current_date + 90
+        where institution_id = ${C} and status in ('solicitada', 'ativa')`
+    })
+    await Promise.race([travada, outra])
+    // Mudar de turma trava a turma nova antes da matrícula: espera o ano, sem segurar a matrícula
+    // que o ano vai encerrar (na ordem contrária, as duas se travariam e o banco derrubaria uma).
+    const mudando = erroDe(() => students.move(C, matricula, alvo.id, gestao))
+    await esperandoTrava()
+    soltar()
+    await outra
+    const erro = await mudando
+    // Depois da espera, a matrícula já foi encerrada pelo fim do ano: 409 com a frase, sem 40P01.
+    expect(erro).toBeInstanceOf(SchoolConflictError)
+    expect((erro as Error).message).toBe('Esta matrícula já foi encerrada.')
+    const [depois] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number; reason: string }>(sql`
+        select count(*)::int as n, max(ended_reason) as reason
+        from institutions.class_enrollments where institution_id = ${C}`),
+    )
+    expect(depois).toEqual({ n: 1, reason: 'fim_do_ano' })
+    expect(origem.id).not.toBe(alvo.id)
+  })
+
+  test('E3: prova por mutação: abrir a política das matrículas deixa B ler a matrícula de A', async () => {
+    const lerDeA = () =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute<{ n: number }>(
+          sql`select count(*)::int as n from institutions.class_enrollments where institution_id = ${A}`,
+        ),
+      )
+    expect((await lerDeA())[0]?.n).toBe(0)
+    let visto = -1
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe(
+          'alter policy class_enrollments_tenant_isolation on institutions.class_enrollments using (true)',
+        )
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows =
+          await tx`select count(*)::int as n from institutions.class_enrollments where institution_id = ${A}`
+        visto = Number(rows[0]?.n ?? -1)
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(visto).toBe(1)
+    expect((await lerDeA())[0]?.n).toBe(0)
   })
 })

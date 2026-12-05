@@ -31,11 +31,20 @@ import {
   SCHOOL_CLASS_STATUSES,
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
   SCHOOL_CONTRACT_STATUSES,
+  SCHOOL_ENROLLMENT_END_REASONS,
+  SCHOOL_ENROLLMENT_OPEN_STATUSES,
+  SCHOOL_ENROLLMENT_STATUSES,
   SCHOOL_HIGH_SCHOOL_GRADES,
   SCHOOL_IMPLANTATION_STEP_KINDS,
+  SCHOOL_IMPORT_BATCH_STATUSES,
+  SCHOOL_IMPORT_FILE_NAME_MAX,
+  SCHOOL_IMPORT_MAX_ROWS,
   SCHOOL_INVOICE_KEY_MAX,
+  SCHOOL_LEARNER_NAME_MAX,
+  SCHOOL_LEARNER_NAME_MIN,
   SCHOOL_MODULES,
   SCHOOL_PIX_TEXT_MAX,
+  SCHOOL_REGISTRATION_STATUSES,
   SCHOOL_STEP_DETAIL_MAX,
   SCHOOL_YEAR_STATUSES,
   SCHOOL_ZAPPY_RULES,
@@ -44,8 +53,12 @@ import {
   type SchoolClassShift,
   type SchoolClassStatus,
   type SchoolContractStatus,
+  type SchoolEnrollmentEndReason,
+  type SchoolEnrollmentStatus,
   type SchoolImplantationStepKind,
+  type SchoolImportBatchStatus,
   type SchoolModule,
+  type SchoolRegistrationStatus,
   type SchoolYearStatus,
   type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
@@ -79,6 +92,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import type { IdentityIntentPayload } from '../../../domain/identity-sync'
+import type { StoredImportRow } from '../../../domain/school-students'
 
 /** Lista do core como literais do SQL (os valores são ids fixos do core, sem aspas). */
 function sqlList(values: readonly string[]) {
@@ -937,6 +951,214 @@ export const implantationSteps = institutionsSchema.table(
   ],
 )
 
+// ── A matrícula na turma e a importação da planilha (E3) ──────────────────────────────────────
+// Sistema Zero Escola, lote E3 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school-students.ts` e `school-import.ts`). Tabelas na `0019` (gerada) e as políticas de linha e
+// as permissões do espaço na `0020_e3_matricula_rls` (escrita à mão): a escola lê e grava as três
+// (`SELECT, INSERT, UPDATE`; nunca apaga). ⚠️ A `enrollments` antiga é a inscrição da família pelo
+// código (colunas da conta, da criança e da autorização obrigatórias) e não serve para a matrícula
+// na turma: a matrícula mora em `class_enrollments`.
+
+/**
+ * A planilha enviada pela escola (G8): a prévia guarda as linhas lidas e o resultado de cada uma em
+ * `rows` (jsonb, até 500). Salvar refaz a conta com o banco de agora e grava o resultado final; salvar
+ * e descartar tiram das linhas o nome, a turma, o nascimento e o e-mail (só ficam a linha e o
+ * resultado: os dados ficam no cadastro de quem entrou).
+ */
+export const importBatches = institutionsSchema.table(
+  'import_batches',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    schoolYearId: uuid().notNull(),
+    status: text().$type<SchoolImportBatchStatus>().notNull().default('previa'),
+    fileName: varchar({ length: SCHOOL_IMPORT_FILE_NAME_MAX }).notNull(),
+    rowCount: integer().notNull(),
+    rows: jsonb().$type<StoredImportRow[]>().notNull().default(sql`'[]'::jsonb`),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    appliedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    // O alvo da FK composta do cadastro (o cadastro de A nunca aponta para a planilha de B).
+    unique('import_batches_id_institution_uq').on(t.id, t.institutionId),
+    foreignKey({
+      name: 'import_batches_school_year_fk',
+      columns: [t.schoolYearId, t.institutionId],
+      foreignColumns: [schoolYears.id, schoolYears.institutionId],
+    }).onDelete('cascade'),
+    index('import_batches_institution_idx').on(t.institutionId, t.createdAt),
+    check(
+      'import_batches_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_IMPORT_BATCH_STATUSES)})`,
+    ),
+    check(
+      'import_batches_file_name_check',
+      sql`char_length(${t.fileName}) between 1 and ${sql.raw(String(SCHOOL_IMPORT_FILE_NAME_MAX))}`,
+    ),
+    check(
+      'import_batches_row_count_check',
+      sql`${t.rowCount} between 0 and ${sql.raw(String(SCHOOL_IMPORT_MAX_ROWS))}`,
+    ),
+    check(
+      'import_batches_rows_check',
+      sql`jsonb_typeof(${t.rows}) = 'array' and jsonb_array_length(${t.rows}) <= ${sql.raw(String(SCHOOL_IMPORT_MAX_ROWS))}`,
+    ),
+    // A data de salvar existe só na salva.
+    check(
+      'import_batches_applied_check',
+      sql`(${t.status} = 'aplicada') = (${t.appliedAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * O cadastro do aluno na escola, com o mínimo: nome, nascimento, a turma como veio na planilha (e a
+ * achada), o e-mail do responsável e a planilha de onde veio. `stable_key` é a chave estável
+ * (`ra:<número da secretaria>` ou `nome:<nome sem acento>|<nascimento>`, `schoolLearnerStableKey` do
+ * core): um cadastro por chave em cada escola. `name_key` é sempre a do nome e nascimento (a
+ * planilha com o número acha o aluno cadastrado antes sem ele).
+ */
+export const learnerRegistrations = institutionsSchema.table(
+  'learner_registrations',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    stableKey: varchar({ length: 200 }).notNull(),
+    nameKey: varchar({ length: 200 }).notNull(),
+    fullName: varchar({ length: SCHOOL_LEARNER_NAME_MAX }).notNull(),
+    birthDate: date({ mode: 'string' }).notNull(),
+    /** A turma como veio na planilha (a matrícula é quem diz a turma de agora). */
+    className: varchar({ length: 40 }).notNull(),
+    /** A turma achada pelo nome na planilha. */
+    classId: uuid(),
+    guardianEmail: varchar({ length: 254 }),
+    sourceBatchId: uuid(),
+    status: text().$type<SchoolRegistrationStatus>().notNull().default('nova'),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta da matrícula.
+    unique('learner_registrations_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('learner_registrations_stable_key_uq').on(t.institutionId, t.stableKey),
+    index('learner_registrations_name_key_idx').on(t.institutionId, t.nameKey),
+    index('learner_registrations_name_idx').on(t.institutionId, t.fullName),
+    // A turma e a planilha da MESMA escola (MATCH SIMPLE: nulo não confere).
+    foreignKey({
+      name: 'learner_registrations_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }),
+    foreignKey({
+      name: 'learner_registrations_batch_fk',
+      columns: [t.sourceBatchId, t.institutionId],
+      foreignColumns: [importBatches.id, importBatches.institutionId],
+    }),
+    check(
+      'learner_registrations_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_REGISTRATION_STATUSES)})`,
+    ),
+    check(
+      'learner_registrations_stable_key_check',
+      sql`${t.stableKey} ~ '^(ra|nome):' and char_length(${t.stableKey}) between 4 and 200`,
+    ),
+    check(
+      'learner_registrations_name_key_check',
+      sql`${t.nameKey} ~ '^nome:' and char_length(${t.nameKey}) between 6 and 200`,
+    ),
+    check(
+      'learner_registrations_full_name_check',
+      sql`char_length(${t.fullName}) between ${sql.raw(String(SCHOOL_LEARNER_NAME_MIN))} and ${sql.raw(String(SCHOOL_LEARNER_NAME_MAX))} and ${t.fullName} = btrim(${t.fullName})`,
+    ),
+    check(
+      'learner_registrations_class_name_check',
+      sql`char_length(${t.className}) between 1 and 40`,
+    ),
+    check(
+      'learner_registrations_guardian_email_check',
+      sql`${t.guardianEmail} is null or (${t.guardianEmail} = lower(${t.guardianEmail}) and position('@' in ${t.guardianEmail}) > 1)`,
+    ),
+  ],
+)
+
+/**
+ * A matrícula do aluno numa turma: solicitada (a escola pôs o aluno na turma), ativa (ocupa uma vaga
+ * do contrato) e encerrada (com o motivo; os registros saem depois de `delete_after`, 90 dias depois
+ * do fim). No máximo uma matrícula aberta por aluno (único parcial). A turma nunca passa de quantos
+ * cabem e as ativas nunca passam das vagas do contrato: o serviço confere com a trava das vagas da
+ * escola, na mesma transação. FKs compostas: a turma e o cadastro DA MESMA escola.
+ */
+export const classEnrollments = institutionsSchema.table(
+  'class_enrollments',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    classId: uuid().notNull(),
+    registrationId: uuid().notNull(),
+    /** O perfil do aluno no Auth (o perfil provisório da escola chega no E5). */
+    profileId: uuid(),
+    status: text().$type<SchoolEnrollmentStatus>().notNull().default('solicitada'),
+    startedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    activatedAt: timestamp({ withTimezone: true }),
+    endedAt: timestamp({ withTimezone: true }),
+    endedReason: text().$type<SchoolEnrollmentEndReason>(),
+    deleteAfter: date({ mode: 'string' }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'class_enrollments_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'class_enrollments_registration_fk',
+      columns: [t.registrationId, t.institutionId],
+      foreignColumns: [learnerRegistrations.id, learnerRegistrations.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('class_enrollments_open_uq')
+      .on(t.institutionId, t.registrationId)
+      .where(sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_OPEN_STATUSES)})`),
+    index('class_enrollments_class_idx').on(t.institutionId, t.classId, t.status),
+    index('class_enrollments_registration_idx').on(t.institutionId, t.registrationId, t.createdAt),
+    check(
+      'class_enrollments_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_STATUSES)})`,
+    ),
+    check(
+      'class_enrollments_ended_reason_check',
+      sql`${t.endedReason} is null or ${t.endedReason} in (${sqlList(SCHOOL_ENROLLMENT_END_REASONS)})`,
+    ),
+    // A data e o motivo do fim, cada um conferido sozinho contra a situação.
+    check(
+      'class_enrollments_ended_at_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`,
+    ),
+    check(
+      'class_enrollments_ended_reason_presence_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedReason} is not null)`,
+    ),
+    // O apagar em 90 dias só existe na encerrada; a ativa sempre diz desde quando.
+    check(
+      'class_enrollments_delete_after_check',
+      sql`${t.deleteAfter} is null or ${t.status} = 'encerrada'`,
+    ),
+    check(
+      'class_enrollments_activated_check',
+      sql`${t.status} <> 'ativa' or ${t.activatedAt} is not null`,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   invitations,
@@ -954,4 +1176,7 @@ export const schema = {
   contractModules,
   charges,
   implantationSteps,
+  importBatches,
+  learnerRegistrations,
+  classEnrollments,
 }

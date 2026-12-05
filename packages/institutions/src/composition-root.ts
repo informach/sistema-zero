@@ -12,6 +12,7 @@ import { InstitutionMuralService } from './application/institution-mural.service
 import { InstitutionPeopleService } from './application/institution-people.service'
 import { InstitutionSchoolService } from './application/institution-school.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
+import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import type { Env } from './infrastructure/config/env'
 import {
@@ -142,6 +143,12 @@ export function createApplication(env: Env): Application {
     repo: new DrizzleSchoolStaffRepository(connection.db),
     logger,
   })
+  // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola).
+  const students = new InstitutionSchoolStudentsService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+  })
 
   const app = createServer({
     logger,
@@ -152,6 +159,7 @@ export function createApplication(env: Env): Application {
     assignments,
     schools,
     schoolAdmin,
+    students,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

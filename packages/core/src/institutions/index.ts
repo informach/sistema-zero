@@ -793,4 +793,6 @@ export function ageOnDay(birthDate: string, dayKey: string): number | null {
 // põe as linhas em ordem alfabética: nenhum deles lê valor de outro no nível do módulo.
 export * from './assignments'
 export * from './school'
+export * from './school-import'
+export * from './school-students'
 export * from './walls'

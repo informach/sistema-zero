@@ -10,6 +10,7 @@ import type { InstitutionMuralService } from '../../application/institution-mura
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import type { InstitutionSchoolService } from '../../application/institution-school.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
+import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -44,6 +45,7 @@ import {
   SchoolUnavailableError,
   TeacherLimitError,
 } from '../../domain/school'
+import { SchoolCapacityError } from '../../domain/school-students'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
 import { assignmentRoutes } from './assignment.routes'
@@ -52,6 +54,7 @@ import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
 import { schoolRoutes } from './school.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
+import { studentRoutes } from './students.routes'
 
 export interface HttpDeps {
   logger: Logger
@@ -77,6 +80,11 @@ export interface HttpDeps {
    */
   schools?: InstitutionSchoolService
   schoolAdmin?: InstitutionSchoolAdminService
+  /**
+   * E3 (Sistema Zero Escola): os alunos, a planilha e a matrícula na turma. Sem ele (testes de
+   * antes), essas rotas não existem.
+   */
+  students?: InstitutionSchoolStudentsService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -144,13 +152,17 @@ function schoolEnvelope(error: unknown): { status: number; code: string } | null
   if (error instanceof TeacherLimitError) return { status: 409, code: 'TEACHER_LIMIT' }
   if (error instanceof SchoolUnavailableError)
     return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
+  // E3: as vagas do contrato ou os lugares da turma acabaram.
+  if (error instanceof SchoolCapacityError)
+    return { status: 409, code: error.kind === 'seats' ? 'SEATS_FULL' : 'CLASS_FULL' }
   return null
 }
 
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({
-    serve: { maxRequestBodySize: deps.maxRequestBodyBytes ?? 16 * 1024 },
+    // E3: a planilha da secretaria (até 500 alunos) cabe em 512 KB.
+    serve: { maxRequestBodySize: deps.maxRequestBodyBytes ?? 512 * 1024 },
   })
     .onError(({ error, set, code }) => {
       if (code === 'NOT_FOUND') {
@@ -273,6 +285,9 @@ export function createServer(deps: HttpDeps) {
 
   if (deps.schools) {
     app.use(schoolRoutes({ schools: deps.schools, internalToken: deps.internalToken }))
+  }
+  if (deps.students) {
+    app.use(studentRoutes({ students: deps.students, internalToken: deps.internalToken }))
   }
   if (deps.schoolAdmin) {
     app.use(

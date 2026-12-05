@@ -24,6 +24,7 @@ import {
   schoolClassZappyRule,
 } from '@sistemazero/core/institutions'
 import { type SchoolPriceBand, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
+import type { SchoolStudentsTx } from './school-students'
 
 // Sistema Zero Escola, lote E2 (04/12/2026): a unidade, o ano letivo, as turmas e quem dá aula
 // nelas, o contrato com as vagas e as faixas congeladas, as bibliotecas, as cobranças e a
@@ -269,13 +270,15 @@ export interface ContractChange {
 export interface SchoolCounts {
   /** Convites de professor enviados ou aceitos (não cancelados nem retirados). */
   professors: number
+  /** As matrículas ativas nas turmas (E3), contadas com a trava das vagas da escola. */
   seatsUsed: number
 }
 
 /**
  * O que a mudança do contrato decide com a linha TRAVADA (`select ... for update`) e relida na
  * mesma transação: a regra é do serviço, os valores são os de agora. `counts` conta os professores
- * e as vagas usadas com a trava dos professores da escola. Devolve a mudança, ou lança e nada muda.
+ * e as vagas usadas com a trava dos professores e, depois, a das vagas da escola (E3). Devolve a
+ * mudança, ou lança e nada muda.
  */
 export type ContractPlan = (
   current: ContractRecord,
@@ -336,6 +339,7 @@ export interface SchoolStaffRepository {
   charge(institutionId: string, chargeId: string): Promise<ChargeRecord | null>
   steps(institutionId: string): Promise<ImplantationStepRecord[]>
   teacherCounts(institutionId: string): Promise<SchoolTeacherCounts>
+  /** As matrículas ativas nas turmas (a vaga do contrato é de um aluno com matrícula ativa). */
   seatsUsed(institutionId: string): Promise<number>
   /** Os ids das turmas da escola (as bibliotecas só cobrem turmas dela). */
   classIds(institutionId: string): Promise<string[]>
@@ -381,20 +385,16 @@ export interface SchoolStaffRepository {
 /**
  * O que o espaço da escola lê e grava dentro de UMA transação (`withInstitution`). ⚠️ Sem filtro
  * por `institution_id`: quem filtra é a política de linha. Os filtros por pessoa e papel são de
- * AUTORIZAÇÃO.
+ * AUTORIZAÇÃO. E3: o aluno, a matrícula na turma e a planilha (`SchoolStudentsTx`) na mesma
+ * transação.
  */
-export interface SchoolTenantTx {
+export interface SchoolTenantTx extends SchoolStudentsTx {
   institution(): Promise<SchoolInstitution | null>
   /** A pessoa com convite aceito nesta escola (`null` quando não está na equipe). */
   staffPerson(userId: string): Promise<SchoolStaffPerson | null>
   staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]>
   contractInForce(): Promise<ContractRecord | null>
   teacherCounts(): Promise<SchoolTeacherCounts>
-  /**
-   * Alunos com matrícula ativa (as inscrições confirmadas). ⚠️ Costura do E3: a matrícula na turma
-   * passa a contar aqui.
-   */
-  seatsUsed(): Promise<number>
   charges(): Promise<ChargeRecord[]>
   steps(): Promise<ImplantationStepRecord[]>
   years(): Promise<SchoolYearRecord[]>
@@ -423,7 +423,7 @@ export interface SchoolTenantTx {
   removeTeacher(classId: string, userId: string): Promise<boolean>
   /** As turmas ativas em que a pessoa dá aula, com o nome do ano letivo (anos não encerrados). */
   classesTaughtBy(userId: string): Promise<(SchoolClassRecord & { schoolYearLabel: string })[]>
-  /** Alunos por turma. ⚠️ Costura do E3: a matrícula na turma chega lá; até então, nenhum. */
+  /** Alunos por turma: as matrículas abertas (solicitadas e ativas), as que contam no limite. */
   studentsByClass(classIds: readonly string[]): Promise<Map<string, number>>
 }
 

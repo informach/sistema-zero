@@ -1,0 +1,153 @@
+import { ForbiddenError } from '@sistemazero/core/http'
+import {
+  institutionReceivesPeople,
+  isCreatableInstitutionKind,
+  type SchoolStaffRole,
+} from '@sistemazero/core/institutions'
+import type { Logger } from '@sistemazero/core/logging'
+import { InstitutionNotFoundError } from '../domain/institution'
+import { type InstitutionsGateway, UpstreamUnavailableError } from '../domain/invitation'
+import {
+  SCHOOL_FORBIDDEN_MESSAGES,
+  type SchoolActor,
+  type SchoolInstitution,
+  type SchoolTenantRepository,
+  type SchoolTenantTx,
+  SchoolUnavailableError,
+} from '../domain/school'
+
+// Sistema Zero Escola (E2, separado no E3): quem entra no espaço da escola. Toda leitura e escrita
+// roda numa transação do espaço que confere ANTES o convite aceito da pessoa com o papel (tirar da
+// equipe vale na hora); as escritas conferem ainda o vínculo no auth, fora da transação. Os serviços
+// do espaço (`InstitutionSchoolService` e `InstitutionSchoolStudentsService`) passam por aqui.
+
+export const MANAGEMENT: readonly SchoolStaffRole[] = ['gestao']
+export const ORGANIZERS: readonly SchoolStaffRole[] = ['gestao', 'coordenacao']
+export const EVERYONE: readonly SchoolStaffRole[] = ['gestao', 'coordenacao', 'professor']
+
+export interface SchoolAccessDeps {
+  tenant: (institutionId: string) => SchoolTenantRepository
+  gateway: Pick<InstitutionsGateway, 'checkStaffLink'>
+  logger: Logger
+}
+
+/** O trabalho de uma transação do espaço, com o papel que vale (o mais alto ainda aceito). */
+export type SchoolWork<T> = (
+  tx: SchoolTenantTx,
+  institution: SchoolInstitution,
+  role: SchoolStaffRole,
+) => Promise<T>
+
+/**
+ * A porta de entrada do espaço da escola. ⚠️ Nenhuma chamada HTTP dentro de transação: a
+ * conferência do vínculo no auth vem antes.
+ */
+export class SchoolAccess {
+  constructor(private readonly deps: SchoolAccessDeps) {}
+
+  /** A frase do 403 de quem não tem o papel que esta parte pede. */
+  private forbidden(roles: readonly SchoolStaffRole[]): ForbiddenError {
+    return new ForbiddenError(
+      roles === MANAGEMENT
+        ? SCHOOL_FORBIDDEN_MESSAGES.management
+        : SCHOOL_FORBIDDEN_MESSAGES.organize,
+    )
+  }
+
+  /**
+   * Uma transação do espaço. Antes do trabalho, na mesma transação, o banco diz o papel que vale:
+   * o mais alto de `candidates` que ainda tem o convite aceito (nenhum → 403 de quem saiu). Esse
+   * papel precisa estar em `allowed`.
+   */
+  private async run<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    candidates: readonly SchoolStaffRole[],
+    allowed: readonly SchoolStaffRole[],
+    work: SchoolWork<T>,
+  ): Promise<T> {
+    const result = await this.deps
+      .tenant(institutionId)
+      .run({ userId: actor.userId, roles: candidates }, async (tx, role) => {
+        if (!role) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+        if (!allowed.includes(role)) throw this.forbidden(allowed)
+        const institution = await tx.institution()
+        if (!institution) throw new InstitutionNotFoundError()
+        if (!isCreatableInstitutionKind(institution.kind))
+          throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
+        return work(tx, institution, role)
+      })
+    if (!result.ok) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+    return result.value
+  }
+
+  /**
+   * As leituras: um papel do cabeçalho precisa caber em `roles` (senão, 403 sem ir ao banco). Todos
+   * os papéis do cabeçalho vão à conferência do banco: vale o mais alto ainda aceito, e o vínculo de
+   * um papel encerrado não derruba o outro.
+   */
+  read<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    roles: readonly SchoolStaffRole[],
+    work: SchoolWork<T>,
+  ): Promise<T> {
+    if (!actor.roles.some((role) => roles.includes(role))) throw this.forbidden(roles)
+    return this.run(institutionId, actor, actor.roles, roles, work)
+  }
+
+  /**
+   * As escritas (gestão e coordenação): os papéis de organizar do cabeçalho conferidos NA HORA no
+   * auth (fora da transação); dentro dela, vale o mais alto desses que o auth confirmou e que ainda
+   * tem o convite aceito no banco, e a escola em uso (pausada ou encerrada só lê).
+   */
+  async write<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T>): Promise<T> {
+    const organizer = actor.roles.filter((role) => ORGANIZERS.includes(role))
+    if (!organizer.length) throw this.forbidden(ORGANIZERS)
+    const confirmed = await this.linksInForce(institutionId, actor, organizer)
+    return this.run(institutionId, actor, confirmed, ORGANIZERS, async (tx, institution, role) => {
+      if (!institutionReceivesPeople(institution.status)) throw new SchoolUnavailableError()
+      return work(tx, institution, role)
+    })
+  }
+
+  /**
+   * Os papéis cujo vínculo está em vigor no auth agora, na mesma ordem (uma conferência por papel).
+   * Nenhum → 403; o auth fora → 502.
+   */
+  private async linksInForce(
+    institutionId: string,
+    actor: SchoolActor,
+    roles: readonly SchoolStaffRole[],
+  ): Promise<SchoolStaffRole[]> {
+    const results = await Promise.all(
+      roles.map(async (role) => {
+        const result = await this.deps.gateway.checkStaffLink({
+          userId: actor.userId,
+          institutionId,
+          role,
+        })
+        const active = (result.body as { active?: unknown } | null)?.active
+        return { status: result.status, active: typeof active === 'boolean' ? active : null }
+      }),
+    )
+    // Sem resposta clara do auth (fora do ar ou sem `active`): 502, como antes.
+    const failed = results.find((result) => result.status !== 200 || result.active === null)
+    if (failed) {
+      this.deps.logger.warn('institutions.school.link_check_failed', {
+        institutionId,
+        status: failed.status,
+      })
+      throw new UpstreamUnavailableError(SCHOOL_FORBIDDEN_MESSAGES.linkUpstream)
+    }
+    const confirmed = roles.filter((_, i) => results[i]?.active === true)
+    if (confirmed.length) return confirmed
+    this.deps.logger.info('institutions.school.link_not_in_force', {
+      institutionId,
+      actorId: actor.userId,
+    })
+    // Quem ainda tem outro papel na escola (o de professor) só não organiza; quem não tem, saiu.
+    if (actor.roles.some((role) => !ORGANIZERS.includes(role))) throw this.forbidden(ORGANIZERS)
+    throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+  }
+}

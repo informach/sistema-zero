@@ -10,6 +10,7 @@
 
 import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'
 import type { InstitutionGrade, InstitutionStaffRole, InstitutionStatus } from './index'
+import type { SchoolSeatsView } from './school-students'
 
 function includes<T extends string>(list: readonly T[], value: unknown): value is T {
   return typeof value === 'string' && (list as readonly string[]).includes(value)
@@ -325,7 +326,7 @@ export interface SchoolClassView {
   /** A regra que vale (`schoolClassZappyRule`). */
   zappy: SchoolZappyRule
   teachers: SchoolClassTeacherView[]
-  /** Alunos com matrícula ativa na turma. A matrícula na turma chega no E3: até lá, 0. */
+  /** Alunos na turma: as matrículas abertas (solicitadas e ativas), as que contam no limite. */
   students: number
   /** A turma está coberta pela Biblioteca Escolar do contrato em vigor. */
   libraryCovered: boolean
@@ -366,8 +367,11 @@ export interface SchoolContractSummaryView {
   id: string
   status: SchoolContractStatus
   seats: number
-  /** Alunos com matrícula ativa (E3 passa a contar a matrícula na turma). */
+  /** As matrículas ativas nas turmas (a vaga é de um aluno com matrícula ativa). */
   seatsUsed: number
+  /** As matrículas solicitadas (já estão na turma e esperam o acesso; contam no que ainda cabe). */
+  seatsReserved: number
+  /** O que ainda cabe para matrícula nova: as vagas menos as ativas e as solicitadas. */
   seatsFree: number
   maxTeachers: number
   /** Professores com o convite aceito. */
@@ -451,7 +455,7 @@ export interface SchoolUnitView {
   role: InstitutionStaffRole
   activeYear: SchoolYearView | null
   /** Vagas do contrato em vigor (gestão e coordenação; o professor recebe `null`). */
-  seats: { contracted: number; used: number; free: number } | null
+  seats: SchoolSeatsView | null
   /** Professores no plano (gestão e coordenação; o professor recebe `null`). */
   teachers: { active: number; invited: number; max: number } | null
 }
@@ -464,7 +468,7 @@ export interface SchoolTeacherClassView {
   name: string
   grade: InstitutionGrade
   shift: SchoolClassShift
-  /** A matrícula na turma chega no E3: até lá, 0. */
+  /** Alunos na turma (as matrículas abertas). */
   students: number
 }
 

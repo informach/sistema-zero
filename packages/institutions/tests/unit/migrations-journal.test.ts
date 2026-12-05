@@ -64,4 +64,10 @@ describe('journal de migrations', () => {
     // Tabela nova sem as políticas reprova a bateria: as duas sobem juntas, nesta ordem.
     expect(at('0018_e2_escola_rls')).toBe(at('0017_e2_escola_unidade_turma_contrato') + 1)
   })
+  it('E3: a 0019 (gerada) cria a matrícula na turma e a importação; a 0020 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0019_e3_matricula_importacao')).toBe(at('0018_e2_escola_rls') + 1)
+    expect(at('0020_e3_matricula_rls')).toBe(at('0019_e3_matricula_importacao') + 1)
+  })
 })

@@ -2,6 +2,7 @@ import {
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
   type SchoolChargeStatus,
   type SchoolContractStatus,
+  type SchoolEnrollmentStatus,
   type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
@@ -46,6 +47,22 @@ import {
   type SchoolYearPatch,
   type SchoolYearRecord,
 } from '../../../domain/school'
+import type {
+  ClassEnrollmentPatch,
+  ClassEnrollmentRecord,
+  ClassEnrollmentWithClass,
+  ImportBatchPatch,
+  ImportBatchRecord,
+  LearnerRegistrationPatch,
+  LearnerRegistrationRecord,
+  NewClassEnrollment,
+  NewImportBatch,
+  NewLearnerRegistration,
+  SchoolExportRow,
+  SchoolSeatCounts,
+  SchoolStudentRecord,
+  SchoolStudentsFilter,
+} from '../../../domain/school-students'
 import type { Database } from './db'
 import { isUniqueViolation, uniqueConstraintName } from './pg-errors'
 import {
@@ -54,12 +71,12 @@ import {
   classTeachers,
   contractModules,
   contracts,
-  enrollments,
   implantationSteps,
   institutions,
   invitations,
   schoolYears,
 } from './schema'
+import * as students from './school-students.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
 
 // Sistema Zero Escola, lote E2 (04/12/2026): o ano letivo, as turmas, quem dá aula, o contrato, as
@@ -82,6 +99,10 @@ export const SCHOOL_CONFLICT_MESSAGES: Readonly<Record<string, string>> = {
     'Esta escola já tem um contrato em vigor. Encerre o atual antes de ativar outro.',
   charges_month_uq: 'Já existe uma cobrança deste tipo para este mês.',
   charges_implantation_uq: 'A implantação deste contrato já foi cobrada.',
+  // E3: os únicos da matrícula e do cadastro (as travas das vagas fazem a conta antes; estas são a
+  // guarda do banco).
+  class_enrollments_open_uq: 'Este aluno já tem uma matrícula aberta nesta escola.',
+  learner_registrations_stable_key_uq: 'Este aluno já está cadastrado nesta escola.',
 }
 
 /** Roda e troca a violação de único pela frase da regra (a transação já caiu inteira). */
@@ -256,15 +277,12 @@ async function teacherCountsOf(
   return { active: Number(row?.active ?? 0), invited: Number(row?.invited ?? 0) }
 }
 
-/** Alunos com matrícula ativa. ⚠️ Costura do E3: hoje, as inscrições confirmadas. */
+/**
+ * As vagas usadas: as matrículas ATIVAS nas turmas (E3, `class_enrollments`). A inscrição antiga da
+ * família pelo código (`enrollments`) não conta mais: o fluxo saiu no E1 e as linhas são histórico.
+ */
 async function seatsUsedOf(tx: Transaction, institutionId: string | null): Promise<number> {
-  const [row] = await tx
-    .select({ n: sql<number>`count(*)::int` })
-    .from(enrollments)
-    .where(
-      and(scoped(enrollments.institutionId, institutionId), eq(enrollments.status, 'confirmada')),
-    )
-  return Number(row?.n ?? 0)
+  return (await students.seatCountsOf(tx, institutionId)).used
 }
 
 async function modulesOf(
@@ -467,6 +485,8 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
         if (!current || !expected.includes(current.status)) return null
         const change = await plan(current, async () => {
           await lockSchoolTeachers(tx, institutionId)
+          // E3: as vagas também (ativar uma matrícula ao mesmo tempo espera, e a conta é a de agora).
+          await students.lockSchoolSeats(tx, institutionId)
           return {
             professors: await professorInvitationsTaken(tx, institutionId),
             seatsUsed: await seatsUsedOf(tx, institutionId),
@@ -744,10 +764,6 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     return teacherCountsOf(this.tx, null)
   }
 
-  seatsUsed(): Promise<number> {
-    return seatsUsedOf(this.tx, null)
-  }
-
   charges(): Promise<ChargeRecord[]> {
     return chargesOf(this.tx, null)
   }
@@ -915,10 +931,99 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     }))
   }
 
-  async studentsByClass(_classIds: readonly string[]): Promise<Map<string, number>> {
-    // ⚠️ Costura do E3: a matrícula na turma (`enrollments.class_id`) chega lá. Até então, nenhum
-    // aluno está numa turma.
-    return new Map()
+  studentsByClass(classIds: readonly string[]): Promise<Map<string, number>> {
+    return students.studentsByClassOf(this.tx, classIds)
+  }
+
+  // ── E3: o aluno, a matrícula na turma e a planilha (`school-students.repository.ts`) ──────
+
+  lockSeats(): Promise<void> {
+    return students.lockSchoolSeats(this.tx, this.institutionId)
+  }
+
+  seatCounts(): Promise<SchoolSeatCounts> {
+    return students.seatCountsOf(this.tx, null)
+  }
+
+  async activeClassesOfYear(yearId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord[]> {
+    const query = this.tx
+      .select()
+      .from(classes)
+      .where(and(eq(classes.schoolYearId, yearId), eq(classes.status, 'ativa')))
+      .orderBy(asc(classes.name), asc(classes.id))
+    return this.withTeachers(await (lock ? query.for(lock) : query))
+  }
+
+  registrationsByKeys(keys: readonly string[]): Promise<LearnerRegistrationRecord[]> {
+    return students.registrationsByKeys(this.tx, keys)
+  }
+
+  openEnrollments(registrationIds: readonly string[]): Promise<ClassEnrollmentWithClass[]> {
+    return students.openEnrollmentsOf(this.tx, registrationIds)
+  }
+
+  createRegistration(input: NewLearnerRegistration): Promise<LearnerRegistrationRecord> {
+    return students.createRegistration(this.tx, this.institutionId, input)
+  }
+
+  updateRegistration(
+    id: string,
+    patch: LearnerRegistrationPatch,
+  ): Promise<LearnerRegistrationRecord | null> {
+    return students.updateRegistration(this.tx, id, patch)
+  }
+
+  createEnrollment(input: NewClassEnrollment): Promise<ClassEnrollmentRecord> {
+    return students.createEnrollment(this.tx, this.institutionId, input)
+  }
+
+  findEnrollment(id: string, lock?: SchoolRowLock): Promise<ClassEnrollmentRecord | null> {
+    return students.findEnrollment(this.tx, id, lock)
+  }
+
+  updateEnrollment(
+    id: string,
+    expected: readonly SchoolEnrollmentStatus[],
+    patch: ClassEnrollmentPatch,
+  ): Promise<ClassEnrollmentRecord | null> {
+    return students.updateEnrollment(this.tx, id, expected, patch)
+  }
+
+  async endEnrollmentsOfYear(yearId: string, at: Date, deleteAfter: string): Promise<number> {
+    return students.endEnrollmentsOfYear(this.tx, yearId, at, deleteAfter)
+  }
+
+  async archiveIfNoOpenEnrollment(registrationId: string): Promise<void> {
+    await students.archiveWithoutOpenEnrollment(this.tx, [registrationId])
+  }
+
+  students(filter: SchoolStudentsFilter): Promise<SchoolStudentRecord[]> {
+    return students.studentsOf(this.tx, filter)
+  }
+
+  async student(registrationId: string): Promise<SchoolStudentRecord | null> {
+    const [found] = await students.studentsOf(this.tx, { registrationId })
+    return found ?? null
+  }
+
+  studentCounts(): Promise<{ solicitada: number; ativa: number; arquivada: number }> {
+    return students.studentCountsOf(this.tx)
+  }
+
+  createBatch(input: NewImportBatch): Promise<ImportBatchRecord> {
+    return students.createBatch(this.tx, this.institutionId, input)
+  }
+
+  findBatch(id: string, lock?: SchoolRowLock): Promise<ImportBatchRecord | null> {
+    return students.findBatch(this.tx, id, lock)
+  }
+
+  updateBatch(id: string, patch: ImportBatchPatch): Promise<ImportBatchRecord | null> {
+    return students.updateBatch(this.tx, id, patch)
+  }
+
+  exportRows(yearId: string): Promise<SchoolExportRow[]> {
+    return students.exportRowsOf(this.tx, yearId)
   }
 }
 
