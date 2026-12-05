@@ -66,6 +66,10 @@ const OPEN: readonly (readonly [string, string])[] = [
   // O modelo da professora no bloco do Pinta (a mesma autorização das outras leituras, sem admitir).
   ['GET', `${block}/pinta-model`],
   ['GET', `${block}/art-slots`],
+  // C2b: o Python do bloco do Estúdio (ambiente, aquecimento dos objetivos e análise da linguagem).
+  ['POST', `${block}/studio-runtime`],
+  ['POST', `${native}/sections/${SECTION}/project-check/warm`],
+  ['POST', '/members/studio/python-analysis'],
 ]
 
 describe('C2: a sessão do crachá no player comum da aula', () => {
@@ -106,18 +110,32 @@ describe('C2: a sessão do crachá no player comum da aula', () => {
       ['GET', `${lesson}/attachments/${BLOCK}/resolve`],
       ['GET', `${lesson}/blocks/${BLOCK}/ebook/resolve`],
       ['GET', '/members/courses'],
-      // Certificado, mural, ajuda, ação na plataforma, aquecimento e ambiente Python.
+      // Certificado, mural, ajuda e ação na plataforma.
       ['GET', `${block}/certificate`],
       ['POST', `${block}/certificate`],
       ['GET', `${block}/showcase-payload`],
       ['POST', `${native}/section-help`],
       ['POST', `${native}/sections/${SECTION}/action-check`],
-      ['POST', `${native}/sections/${SECTION}/project-check/warm`],
-      ['POST', `${block}/studio-runtime`],
-      // A entrega do desenho do Pinta e da galeria ainda só aceitam o ator de conta.
+      // C2b: só a forma exata dos caminhos do Python abre.
+      ['GET', `${block}/studio-runtime`],
+      ['POST', `${block}/studio-runtime/x`],
+      ['POST', `${native}/sections/nao-e-uuid/project-check/warm`],
+      ['GET', '/members/studio/python-analysis'],
+      ['POST', '/members/studio/python-analysis/x'],
+      ['POST', '/members/studio/free-runtime'],
+      ['POST', '/members/studio/student-tests'],
+      ['GET', '/members/studio/free-options'],
+      // C2b: a entrega do desenho do Pinta do crachá vai só pelo transporte privado do BFF
+      // (HMAC); a da conta e a galeria seguem fora da sessão do crachá.
       ['POST', `${block}/pinta-submission`],
       ['POST', `${block}/pinta-document-prepare`],
       ['POST', `${block}/gallery-prepare`],
+      [
+        'POST',
+        `/members/internal/school-student/lesson-deliveries/pinta/${LESSON}/${BLOCK}/prepare`,
+      ],
+      ['POST', '/members/studio/publish'],
+      ['POST', '/hub/internal/showcase-thread-studio'],
       // Caminhos tortos, outros formatos e as áreas que nunca são do crachá.
       ['GET', '/members/courses/Curso-Maiusculo'],
       ['GET', `/members/courses/${SLUG}/lessons/nao-e-uuid`],
@@ -290,5 +308,24 @@ describe('as rotas do E6 na borda', () => {
         path,
         id: routeId,
       })
+  })
+})
+
+describe('C2b: o Python do bloco na borda, com o limite pelo perfil do crachá', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  test('cada caminho do Python resolve na sua rota JWT, com o limite por principal (o perfil)', () => {
+    for (const [path, id] of [
+      [`${block}/studio-runtime`, 'members-studio-lesson-runtime'],
+      [`${native}/sections/${SECTION}/project-check/warm`, 'members-section-project-check-warm'],
+      ['/members/studio/python-analysis', 'members-studio-python-analysis'],
+    ] as const) {
+      const route = registry.resolve('POST', path, 'v1')?.route
+      expect(route?.id).toBe(id)
+      expect(route?.auth.strategies).toEqual(['jwt'])
+      // O principal da sessão do crachá é o perfil da escola (o `sub` do token do tablet).
+      expect(route?.rateLimit?.by).toBe('principal')
+    }
   })
 })

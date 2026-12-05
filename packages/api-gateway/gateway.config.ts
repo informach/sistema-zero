@@ -37,7 +37,10 @@ import {
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
-import { schoolLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-lesson-creations-routes'
+import {
+  schoolLessonCreationsGatewayRoutes,
+  schoolLessonDeliveriesGatewayRoutes,
+} from './src/infrastructure/config/school-lesson-creations-routes'
 import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
@@ -3515,6 +3518,8 @@ const config: GatewayConfigInput = {
     },
     // C1 (Sistema Zero Escola): os rascunhos da aula do tablet pelo transporte privado do BFF.
     ...schoolLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // C2b: a entrega do desenho do Pinta do crachá, do objeto canônico do C1 (só o BFF, por HMAC).
+    ...schoolLessonDeliveriesGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],

@@ -142,9 +142,11 @@ const SLUG = '[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?'
  * C2: o player comum da aula no tablet, pelos caminhos nativos que o Members despacha para a
  * sessão do crachá (`nativeLearningExecutionRequest`, a vaga da escola e a admissão explícita antes
  * da primeira escrita). Cada caminho com o seu método, provados um a um. Fora: certificado, mural
- * (`showcase-payload`), ajuda da aula, ação na plataforma, aquecimento e ambiente Python, a entrega
- * do desenho do Pinta e da galeria, anexos, e-book, opinião, progresso, Minha lista e a posição do
- * curso (o player grava o vídeo pelo progresso do bloco).
+ * (`showcase-payload`), ajuda da aula, ação na plataforma, a entrega pela galeria, anexos, e-book,
+ * opinião, progresso, Minha lista e a posição do curso (o player grava o vídeo pelo progresso do
+ * bloco). C2b: o ambiente Python do bloco do Estúdio, o aquecimento dos objetivos e a análise da
+ * linguagem Python (só o contexto da aula, conferido no Members). A entrega do desenho do Pinta vai
+ * pelo transporte privado do BFF (HMAC), nunca por aqui.
  */
 const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   { method: 'GET', pattern: new RegExp(`^/members/courses/(?!saved$)${SLUG}$`) },
@@ -189,6 +191,17 @@ const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   // no Members (a vaga e a trava da aula), sem admitir o perfil.
   { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/pinta-model$`) },
   { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/art-slots$`) },
+  // C2b: o Python do bloco do Estúdio. A decisão do ambiente sai presa ao perfil e à sessão do
+  // crachá; o aquecimento só liga o executor; a análise atende só o contexto da aula.
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/studio-runtime$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/sections/${UUID}/project-check/warm$`),
+  },
+  { method: 'POST', pattern: /^\/members\/studio\/python-analysis$/ },
 ]
 /** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */
 const SCHOOL_ATTEMPT_ROUTE =

@@ -56,3 +56,39 @@ export function schoolLessonCreationsGatewayRoutes(
       })
   return routes
 }
+
+/** C2b: as duas operações da entrega do desenho do Pinta, com o teto do corpo de cada uma. */
+export const SCHOOL_LESSON_DELIVERY_OPERATIONS = {
+  // O ator do crachá e o pedido pequeno da entrega (até 1.000 caracteres de recado).
+  prepare: 8 * 1024,
+  // O mesmo, mais a geração da cópia e o endereço assinado que o BFF leu.
+  commit: 16 * 1024,
+} as const
+
+/**
+ * C2b (Sistema Zero Escola): o transporte privado da entrega do desenho do Pinta da sessão do
+ * crachá, do objeto canônico do C1. As mesmas guardas dos rascunhos: só o HMAC do `member-shell`,
+ * o token interno do Members, nenhum JWT (a política do Kids não alcança) e o limite por perfil do
+ * crachá. A entrega pela galeria não tem rota: segue fechada ao crachá.
+ */
+export function schoolLessonDeliveriesGatewayRoutes(
+  membersTransforms: Route['transforms'],
+): Route[] {
+  return Object.entries(SCHOOL_LESSON_DELIVERY_OPERATIONS).map(([operation, maxBodyBytes]) => ({
+    id: `members-internal-school-lesson-delivery-pinta-${operation}`,
+    methods: ['POST'],
+    pathPattern: `/members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId/${operation}`,
+    service: 'members',
+    auth: {
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['member-shell'],
+    },
+    transforms: membersTransforms,
+    // A confirmação relê a cópia inteira no Members (como a entrega da conta, 55 s).
+    timeoutMs: operation === 'commit' ? 55_000 : 15_000,
+    rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.school.profileId' },
+    maxBodyBytes,
+  }))
+}
