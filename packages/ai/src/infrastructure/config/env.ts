@@ -11,11 +11,18 @@ const optionalBool = (def: boolean) =>
     })
     .transform((v) => (v === undefined ? def : v.toLowerCase() === 'true' || v === '1'))
 
-/** Variável vazia no painel do Railway conta como ausente (não como chave ""). */
+/**
+ * Variável vazia, ou com o valor `pendente`, conta como ausente (não como chave). O `pendente`
+ * deixa a variável já criada no Railway (e declarada em `.railway/variables.ts`) até a chave real
+ * chegar: trocar o valor no painel não exige mudar o repositório.
+ */
 const optionalSecret = z
   .string()
   .optional()
-  .transform((v) => (v?.trim() ? v.trim() : undefined))
+  .transform((v) => {
+    const trimmed = v?.trim()
+    return trimmed && trimmed.toLowerCase() !== 'pendente' ? trimmed : undefined
+  })
 
 /** Slug do OpenRouter (`openai/gpt-4.1`): é a forma em que os modelos já estão configurados hoje. */
 const optionalSlug = z
