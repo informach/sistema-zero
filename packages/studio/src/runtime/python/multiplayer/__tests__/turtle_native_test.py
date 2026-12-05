@@ -115,6 +115,63 @@ class NativeTurtleTest(unittest.TestCase):
             first.revoke()
             second.revoke()
 
+    def test_present_settles_tracer_zero_source_and_actor_without_claiming_motion(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        before = self.native.describe(reference)
+        requests.clear()
+        self.native.present(reference)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(requests[0]['query'], {'type': 'present'})
+        actor = [op for op in requests[0]['operations'] if op['op'] == 'actor']
+        self.assertEqual(actor, [{'op': 'actor', 'id': id(pen), 'x': 0.0, 'y': 0.0,
+                                 'items': before['items'], 'visible': True}])
+        self.assertEqual(self.native.describe(reference), before)
+        self.native.guard_local_motion(pen)  # Graphics publication is not the Frame's ACK.
+        self.assertEqual(self.screen._operations, [])
+
+    def test_present_never_calls_author_getters_virtual_screen_methods_or_input_handlers(self):
+        reads, events = [], []
+        class Observed(self.turtle.Turtle):
+            def __getattribute__(self, name):
+                reads.append(name)
+                return object.__getattribute__(self, name)
+        pen = Observed()
+        reference = self.native.capture(pen)
+        self.screen.onkeypress(lambda: events.append('key'), 'Right')
+        self.screen._incoming.append({'type': 'keypress', 'key': 'Right'})
+        def forbidden(*args, **kwargs):
+            raise AssertionError('native flush called a virtual screen method')
+        self.screen._queue = self.screen._flush = self.screen._update = forbidden
+        reads.clear()
+        try:
+            self.native.present(reference)
+            self.assertEqual(reads, [])
+            self.assertEqual(events, [])
+            self.assertEqual(len(self.screen._incoming), 1)
+        finally:
+            del self.screen._queue, self.screen._flush, self.screen._update
+
+    def test_present_refuses_author_queue_containers_without_running_their_methods(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        reads = []
+        class FakeQueue(list):
+            def __iter__(self):
+                reads.append('iterate')
+                return super().__iter__()
+            def __len__(self):
+                reads.append('length')
+                return super().__len__()
+        previous = self.screen._operations
+        self.screen._operations = FakeQueue()
+        try:
+            with self.assertRaises(RuntimeError):
+                self.native.present(reference)
+            self.assertEqual(reads, [])
+        finally:
+            self.screen._operations = previous
+
     def test_empty_compound_costume_keeps_the_same_real_actor_and_confirmed_pose(self):
         pen = self.turtle.Turtle()
         reference = self.native.capture(pen)
