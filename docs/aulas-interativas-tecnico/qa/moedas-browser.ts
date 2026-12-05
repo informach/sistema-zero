@@ -47,7 +47,15 @@ for (const f of readdirSync(runtime))
 // O cenário sem-senao é o projeto da parte em que o baú abre (sem os avisos), que a última parte reprova.
 const p = montarProjetoMoedas(d, scenario === 'sem-senao' ? 'abre' : 'bau'),
   scope = '__sz0123456789abcdef01234567'
-let js = p.files['script.js']
+const style =
+  process.argv.find((value) => value.startsWith('--farol='))?.slice('--farol='.length) ?? 'listrado'
+if (!['listrado', 'de-pedra', 'de-madeira', 'colorido'].includes(style))
+  throw Error('Estilo de farol inválido')
+if (d !== '2d' && style !== 'listrado') throw Error('Estilo de farol só vale no 2D')
+let js = p.files['script.js'].replaceAll('farol-listrado-', `farol-${style}-`)
+const baseJs = js
+if (scenario === 'farol-apagado') js = js.replace(/SZGame2D\.setImage\(farol, [^;]+;/, '')
+if (scenario === 'sem-chave') js = js.replace('temChave = true;', 'temChave = false;')
 // Os erros plausíveis da criança (a tabela da proposta).
 if (scenario === 'sem-remover')
   js = js.replace(
@@ -58,7 +66,7 @@ if (scenario === 'igual-a-5') js = js.replace('moedas >= 5', 'moedas === 5')
 if (scenario === 'maior-que-5') js = js.replace('moedas >= 5', 'moedas > 5')
 if (scenario === 'sem-somar') js = js.replace('moedas = moedas + 1;', '')
 if (scenario === 'sem-zerar') js = js.replace('let moedas = 0;', 'let moedas = 0; moedas = 2;')
-if (!['correto', 'sem-senao'].includes(scenario) && js === p.files['script.js'])
+if (!['correto', 'sem-senao'].includes(scenario) && js === baseJs)
   throw Error('Mutação não aplicada')
 await preloadCourseModels(p.assets, js)
 writeFileSync(
@@ -125,6 +133,8 @@ const REPROVA: Record<string, string[]> =
       }
     : {
         correto: [],
+        'farol-apagado': ['farol'],
+        'sem-chave': ['farol'],
         'sem-remover': ['contar', 'uma-vez', 'meta', 'cinco', 'seis'],
         'igual-a-5': ['seis'],
         'maior-que-5': ['cinco'],

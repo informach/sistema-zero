@@ -1,0 +1,68 @@
+name: Moedas — estilos do farol
+on:
+  push:
+    branches: [fix/moedas-farol-estilos-20261205]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: moedas-farol-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  criteria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir a recusa da madeira no critério anterior
+        shell: bash
+        run: |
+          cp docs/aulas-interativas-tecnico/qa/moedas-criterios.ts /tmp/moedas-criterios-fixed.ts
+          git show 72caa91db8:docs/aulas-interativas-tecnico/qa/moedas-criterios.ts > docs/aulas-interativas-tecnico/qa/moedas-criterios.ts
+          set +e
+          bun test docs/aulas-interativas-tecnico/qa/moedas-farol.test.ts -t 'de-madeira aceso' > /tmp/moedas-red.log 2>&1
+          status=$?
+          set -e
+          cp /tmp/moedas-criterios-fixed.ts docs/aulas-interativas-tecnico/qa/moedas-criterios.ts
+          cat /tmp/moedas-red.log
+          test "$status" -ne 0
+          grep -q 'Received: false' /tmp/moedas-red.log
+      - name: Critério corrigido, formas válidas e negativas
+        run: bun test docs/aulas-interativas-tecnico/qa/moedas-farol.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        style: [listrado, de-pedra, de-madeira, colorido]
+        scenario: [correto, farol-apagado, sem-chave]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Conferir os objetivos de execução no motor oficial
+        shell: bash
+        run: |
+          export SZ_CHECK_CHROMIUM="$(node -e "process.stdout.write(require('./packages/studio/node_modules/playwright-core').chromium.executablePath())")"
+          bun docs/aulas-interativas-tecnico/qa/moedas-browser.ts 2d '${{ matrix.scenario }}' bau '--farol=${{ matrix.style }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moedas-farol-${{ matrix.style }}-${{ matrix.scenario }}
+          include-hidden-files: true
+          path: .cache/moedas-check-2d-*/
