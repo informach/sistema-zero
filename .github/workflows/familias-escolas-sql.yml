@@ -22,6 +22,8 @@ jobs:
             art
             tests
             docs/superpowers
+            docs/estudio-evolucao
+            docs/propostas
             docs/familias-e-escolas
             docs/continuity
             docs/qa
@@ -49,7 +51,7 @@ jobs:
         run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
       - name: Required producer gate and unchanged consumer contract
         run: |
-          bun --no-env-file test scripts/ci/multiplayer-foundation-workflow.test.ts scripts/ci/multiplayer-kernel.test.ts scripts/ci/typecheck-workflow.test.ts
+          bun --no-env-file test scripts/ci/multiplayer-foundation-workflow.test.ts scripts/ci/multiplayer-kernel.test.ts scripts/ci/typecheck-workflow.test.ts scripts/multiplayer/verify-plan-contracts.test.ts
           bun --no-env-file test scripts/multiplayer/qualified-kernel.test.ts
       - name: Same certified parity hosts
         run: |
