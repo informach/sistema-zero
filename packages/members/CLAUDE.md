@@ -5565,3 +5565,15 @@ reusam seus workers. Exclusão seletiva inclui aviso/ledgers, preservando crian�
 com UUID igual e compra. Não remover o bloqueio de namespace ou a ordem
 account→quota→source para resolver concorrência. Guia:
 docs/implantacao/fase-1/demonstracoes-adultas.md.
+
+
+## Fachada adulta nominal sobre o store legado (revisão115,05/12/2026)
+
+CurrentOwnedLessonService e currentOwnedLessonCreationStore usam fonte Auth atual e
+as tabelas/keys/CAS/quota existentes, sem corte canonical. Operação/tool/bloco seguem
+objeto nominal; SQL conserva janela original, constraints immediate e clock DB antes
+COMMIT. Read/list não adotam histórico. Cercas JWT cobrem sujeito adulto mesmo sem
+query/audiencekids; Pinta S2S exige sujeito learner e ticketKids, sem inferência por UUID.
+Prova Authreal3/21 e PG4/16 são separadas dos dublês de codecs; dados staging47sem
+binding continuam hold. Política V1 não é30/90adultlesson: não representar novo acesso
+com grant FREE/child fictício. Nova fonte comercial continua dependente dessa entrega.

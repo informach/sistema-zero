@@ -1763,3 +1763,65 @@ de executar. O RED é o trace remoto; o percurso antigo também passou localment
 Duas fixtures Family também omitiam os novos exports de catálogo parental: corrigidas
 com a fonte parental vazia disponível, preservando os cenários adultos originais.
 Root2/2wrappers verdes. O CI geral precisa ser repetido na composição publicada.
+
+
+## FAM-116 — moldura de transmissão ocupa o tablet na oficina presencial
+
+Os lotes c44dbec42c/4a2167d920 introduziram modalidade e salas presenciais, mas
+substituíam a transmissão por um aviso ainda em16:9, fixo e potencialmente flutuante.
+A aula reservava uma coluna de transmissão mesmo quando só havia o editor. O aviso
+presencial passa a compacto: sem proporção de vídeo, sem fixação ou flutuação. O slot
+compartilhado leva a escolha ao Kids, Família e prévia da professora. A orientação e
+a ferramenta usam a régua adaptativa já existente; não se força coluna única nem se
+monta outra plataforma. Online mantém a transmissão e o comportamento anteriores.
+
+Core3/19 e serviço5/22 qualificam modalidade/capacidade/mídia recusada. Kids51/189
+em2arquivos (inclui wrapper isolado3casos presenciais), regressão online13/65 e
+Admin29/134 verdes. Focal final1/5 confere o componente de aula compacto, ferramenta
+presente e ausência da moldura/fixação. Portas de mídia/serviço dos testes são dublês
+declarados. Ainda não é prova de tablet físico, operação de oficina ou transmissão
+real; os respectivos gates da proposta permanecem. Capacidade oficial8online/20
+presencial não comprova carga nem libera sala Escola40. Reuso de cursos gravados e
+atividades pela autoria das oficinas ainda exige o restante da frente.
+
+
+### FAM115: fechamento da implementação e limites de aceite
+
+Fachada privada por autoridade atual, sobre o mesmo store/keys/CAS, concluída no
+código ec004febbd. Sem novo propósito Auth, migration, corte canônico ou inferência
+de autoria. Cercas recusam sujeito adulto também sem audience ou com audience=kids;
+o Pinta S2S não sobrescreve o tipo do ator com o público do ticket. Kids legítimo
+continua identificado pelo contexto de perfil, inclusive com UUID igual à conta.
+
+Provas: Core3/9, Members59/321 e SQL4/16 em bancos descartáveis. Retirar somente o
+guard final reproduziu erro depois do COMMIT com linha persistida (RED0/1); restaurado,
+row/bindings/generation zeram por rollback. Auth real3/21: login/JWT/SID reais,
+revogação mantendo assinatura válida, aliases legados recusados, expiração original
+sob lock e Auth TCP indisponível. Gateway do probe é declarado; a borda real foi
+qualificada separadamente pela Root2/68, incluindo quota por conta em vez do BFF.
+BFF22cenários/160asserts internos, HMAC e codecs reais; Auth/Members/R2 são dublês
+nessa prova. Root repetiu wrapper+UI+Kids Pinta18/59, preservando esses limites.
+Revisão cruzada Core/Members não encontrou novo defeito; a revisão do BFF/UI achou
+um toast global tardio. Root reproduziu3/3RED no componente real em StrictMode,
+corrigiu lifetime também no catch/finally e qualificou wrapper1/1 com três cenários:
+conta nova, SID novo da mesma conta e desmontagem. Erro da tela atual continua visível.
+Editores/celebração são dublês declarados dessa prova de lifecycle, sem teste de tablet.
+
+**Limites comerciais:** o store V1 preserva consulta/exportação próprias e exige
+acesso vigente na reserva; isso NÃO entrega a política30/90 de novos cursos adultos
+prevista em D22. Não inventar concessão infantil ou FREE para adaptar UUID adulto.
+Esse encadeamento é gate para abertura da nova fonte comercial, junto com o histórico
+47itens sem binding e retenção apropriada. A venda permanece desligada: leitura do
+runtime Funnel61 em17:10:13UTC confirmou FAMILY_COMMERCE_ENABLED ausente/defaultfalse.
+Correção de SID não equivale à conclusão comercial dos cursos adultos.
+
+## FAM117 — consentimento e retenção das gravações recebidas em73c888fd30
+
+Recebido com ad9c8d4e09 e incorporado no merge e4efb7c06b. Revisão independente
+confirmou cinco problemas: pagador antigo decide sem guarda atual; política1dia
+pode virar90 antes do POST; resume atrasado pode superar stopped da revogação;
+retenção nasce no ACK usando política mutável; URL pode ultrapassar retainUntil.
+Correções em andamento, sem aceite. A enumeração de guardas precisa do transporte
+privado correto, reutilizando o Auth existente; não forjar headers de Gateway.
+GC físico de gravações ainda é trabalho declarado da frente, separado desses bugs
+e obrigatório no aceite operacional. Nenhuma gravação ou mensagem real foi criada.

@@ -1745,3 +1745,15 @@ e requalificação na abertura. Demo fecha callbacks de sessão antiga; prazos j
 vencidos exigem refresh antes de renderizar edição/jogo. Exportação usa o projeto
 salvo no formato nativo. As cinco ações de assinatura/biblioteca no BFF exigem
 viewer e SID do documento, inclusive quando a conta é a mesma e só o cookie mudou.
+
+
+## Rascunhos adultos com sessão atual (revisão Família115,05/12/2026)
+
+Cursos e oficinas usam LearningDocument nos layouts: SID regular verificado e
+DocumentSessionBoundary. O player normal captura viewer+SID+lesson por montagem,
+sem reutilizar a cloud de outra vida; fechamento é terminal, flush conserva a origem,
+ACK/erro/sucesso tardios não alteram a próxima tela. Concluir envia viewer e o BFF
+confere também o SID documental. Preview/suporte seguem política própria.
+O BFF adulto lesson-* passa pela fachada privada atual; não usa fallback JWT.
+Histórico não classificado fica em hold. V1 não implementa30/90 de novos cursos
+adultos: esse encadeamento permanece gate comercial, não usar perfil infantil falso.

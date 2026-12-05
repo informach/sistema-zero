@@ -5348,3 +5348,15 @@ creation-cleanup drena também a fila privada activity-demo-private via HMAC
 member-shell. Nunca usar DELETE para essa fila: CAS mantém tombstone na MESMA
 chave contra PUT tardio. ACK exige lease/manifest/hash exatos. Erros privados
 R2 registram apenas operação/status/código permitido, nunca key/cause/SDK cru.
+
+
+## Fachada current-owned dos rascunhos adultos (revisão115,05/12/2026)
+
+Adult lesson-studio/pinta/molda usam os oito POST privados do Core current-owned-lesson,
+com ator da sessão verificada, documento viewer/SID obrigatório, eco/hash e receipt
+privados. Janela original até2s/JWT antes/depois dos signers; nenhum URL parcial.
+Bytes podem demorar: confirmar exige RPC atual novo com o mesmo ator, não rearmar
+recibo. Codecs/formato Studio+partes, Molda e Pinta8 selado são preservados.
+Kids Pinta S2S agora leva subjectKind factual da sessão/perfil; ticket não o escolhe.
+Guards de aula não liberam editor FREE nem ativam canonical global. V1 e gate30/90
+adultlesson são distintos; a fachada não fabrica histórico/binding em GET.

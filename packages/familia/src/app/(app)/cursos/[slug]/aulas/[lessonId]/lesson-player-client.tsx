@@ -155,8 +155,18 @@ function ResumedLessonPlayer({
   const completeBlocked = requirements.some((r) => !r.complete)
 
   const completedRef = useRef(lesson.completed)
+  const actionLifetime = useRef<symbol | null>(null)
+  useLayoutEffect(() => {
+    const lifetime = Symbol()
+    actionLifetime.current = lifetime
+    return () => {
+      if (actionLifetime.current === lifetime) actionLifetime.current = null
+    }
+  }, [])
   const complete = useCallback(async () => {
-    if (completedRef.current) return
+    const lifetime = actionLifetime.current
+    if (!lifetime || completedRef.current) return
+    const current = () => actionLifetime.current === lifetime
     setCompleting(true)
     try {
       const sendCompletion = () =>
@@ -172,6 +182,7 @@ function ResumedLessonPlayer({
             confirm: upToDateWorkspaceIds(sections, sectionPosition?.index ?? 0, sections.length),
           })
         : await sendCompletion()
+      if (!current()) return
       gamification?.reward(result.gamification)
       completedRef.current = true
       setCelebration({
@@ -185,10 +196,11 @@ function ResumedLessonPlayer({
         gamification: result.gamification ?? null,
       })
     } catch (error) {
+      if (!current()) return
       const apiError = error as ApiError
       toast.error(apiError.message || 'Não foi possível concluir a aula. Tente novamente.')
     } finally {
-      setCompleting(false)
+      if (current()) setCompleting(false)
     }
   }, [
     lesson.id,
