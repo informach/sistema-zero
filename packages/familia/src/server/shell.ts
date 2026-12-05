@@ -12,4 +12,6 @@ export const shell = createShell({
   cookieBase: 'sz_member',
   audience: 'adult',
   serviceName: '@sistemazero/familia',
+  // Os cursos para pais (produto do Kids) são vendidos aqui pela oferta de cada curso (#32).
+  parentCourseSales: true,
 })

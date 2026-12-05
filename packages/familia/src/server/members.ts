@@ -10,6 +10,7 @@ export const {
   listCatalog,
   listParentCourses,
   listParentCatalog,
+  getSaleOfferReadonly,
   getMyCourse,
   getLesson,
   openLessonStudio,

@@ -15,7 +15,12 @@ import {
 import { CREATIVE_TOOLS, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { readOwnCourseCredits } from '@/server/family-course-credits-routes'
-import { listCatalog, listMyCourses, listParentCatalog } from '@/server/members'
+import {
+  getSaleOfferReadonly,
+  listCatalog,
+  listMyCourses,
+  listParentCatalog,
+} from '@/server/members'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -66,8 +71,14 @@ export default async function PackageLockPage({
         (parentCatalog?.status !== 200 || !Array.isArray(parentCatalog.body?.courses))))
   )
     throw new Error('Não foi possível consultar o acesso deste curso. Tente novamente.')
-  const course = adultCourse ?? findIn(parentCatalog)
+  const parentCourse = adultCourse ? null : findIn(parentCatalog)
+  const course = adultCourse ?? parentCourse
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
+  // O curso para pais tem compra própria, pela oferta de venda dele (produto do Kids, #32). Sem
+  // oferta à venda agora, só o pacote: nunca preço inventado.
+  const parentOffer = parentCourse?.salesOfferRef
+    ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)
+    : null
   if (
     origin.kind === 'tool' &&
     tools?.kind === 'ready' &&
@@ -85,6 +96,15 @@ export default async function PackageLockPage({
       title={titleFor(origin)}
       courseTitle={course?.title ?? null}
       courseSalesUrl={course?.salesPageUrl ?? null}
+      courseOffer={
+        parentCourse && parentOffer?.pricingMode === 'one_time'
+          ? {
+              offer: parentOffer,
+              courseSlug: parentCourse.courseSlug,
+              coverImageUrl: parentCourse.coverImageUrl ?? null,
+            }
+          : null
+      }
       credit={creditLine(creditCourseNames(credits, new Date()))}
       back={back}
       muralShortcut={ownsCourse && muralOpen(mural) && origin.kind !== 'mural'}

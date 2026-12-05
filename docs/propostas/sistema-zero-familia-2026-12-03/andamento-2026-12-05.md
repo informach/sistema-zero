@@ -254,3 +254,17 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   fragmento do link).
 - **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
   com caso e autoridade).
+
+## Fase 1, item 10: cópia de projeto de casa (NÃO FEITO, decisão pendente)
+
+- **O que a proposta pede** (técnica 08): a família escolhe a criação e aceita; o Members confere
+  cobertura, compatibilidade e ativos e cria a cópia privada; a construção anterior fica marcada.
+- **Por que parou:** o Members não lê o R2. Os arquivos das criações (Estúdio selado) só passam
+  por URLs assinadas pelo BFF, então o Members não tem como abrir o projeto de casa para copiar.
+- **Caminhos possíveis** (precisam de decisão):
+  1. dar ao Members leitura do R2 de criações (credencial e variável novas no Railway);
+  2. a importação pela sala do Estúdio: o aparelho da criança envia o projeto; o Members confere
+     posse no índice das criações, compatibilidade com a aula e o aceite da família registrado na
+     vaga, e grava a proveniência.
+- Nada foi alterado para este item.
+

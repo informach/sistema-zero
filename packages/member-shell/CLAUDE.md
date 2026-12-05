@@ -811,6 +811,15 @@ CLAUDE.md de lá); aqui fica a tela, só na pele Kids (a adulta segue o editor d
   --external playwright-core`); põe a janela na parede, confere o vão, uma janela só, MOVE a mesma
   janela duas vezes (um vão só no fim), desfazer e refazer gravados. Não roda no CI (as peças da Morada não estão no git).
 
+## Curso para pais vendido no Família (proposta Família #32, 05/12/2026)
+
+`createShell({ parentCourseSales: true })` (só o Família) passa `parentCourseOffer` à rota de
+compra: quando a origem é `offer` e o `offerRef` é o `salesOfferRef` de um curso do catálogo dos
+pais (lido a cada pedido), a compra corre no público `kids` (o do produto) com a conta adulta
+própria: `buyer.audience = 'kids'` no funil e na conferência da oferta; os endereços do app (onde
+gerenciar, presentes) continuam os do Família. Qualquer outra oferta do Kids continua fora do app
+adulto. `getSaleOfferReadonly(ref, productAudience)` lê a oferta de outro público.
+
 ## Janela de compra aberta segura o cartão (25/11/2026, revisão do Lote 7)
 
 `useCommerceDialogRefresh(key)` registra a compra com a janela aberta (`OPEN_PURCHASES`, por slug

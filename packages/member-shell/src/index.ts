@@ -64,6 +64,11 @@ export interface ShellConfig {
    * Escola). Ausente = Família. O Kids não usa (a sessão dele é do Kids pelo contexto).
    */
   app?: RegularSessionApp
+  /**
+   * Família (#32): vende os cursos para pais (produto do Kids) pela própria conta adulta, pela
+   * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
+   */
+  parentCourseSales?: boolean
 }
 
 export type Shell = ReturnType<typeof createShell>
@@ -103,7 +108,27 @@ export function createShell(cfg: ShellConfig) {
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
-    ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
+    ...createCommerceRoutes({
+      session,
+      gateway,
+      auth,
+      members,
+      payments,
+      audience: cfg.audience,
+      ...(cfg.parentCourseSales
+        ? {
+            // A oferta precisa ser o `salesOfferRef` de um curso do catálogo dos pais, agora.
+            parentCourseOffer: async (offerRef: string) => {
+              const catalog = await members.listParentCatalog().catch(() => null)
+              return (
+                catalog?.status === 200 &&
+                Array.isArray(catalog.body?.courses) &&
+                catalog.body.courses.some((course) => course.salesOfferRef === offerRef)
+              )
+            },
+          }
+        : {}),
+    }),
     ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),

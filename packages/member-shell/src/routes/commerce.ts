@@ -32,6 +32,12 @@ export interface CommerceRouteDeps {
   members: Pick<MembersClient, 'getLesson'>
   payments: Pick<PaymentsClient, 'listMySubscriptions' | 'getCardConfig'>
   audience: 'kids' | 'adult'
+  /**
+   * Família (proposta Família #32): a oferta de venda de um curso para pais (`salesOfferRef` de um
+   * curso do catálogo dos pais) é um produto do Kids. Quando a origem é ESSA oferta, a compra corre
+   * no público `kids` com a conta adulta própria; o resto do app continua no público dele.
+   */
+  parentCourseOffer?: (offerRef: string) => Promise<boolean>
 }
 const bodySchema = z.strictObject({
   action: z.enum(['inspect', 'redeem', 'pay', 'status', 'restart', 'quote']),
@@ -149,10 +155,13 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
     deps.gateway.gatewayFetch<{ primaryOfferSlug?: unknown }>(
       `/catalog/products/by-sku/${encodeURIComponent(sku)}`,
     )
-  async function offer(ref: string): Promise<CommerceCatalogOffer | null> {
+  async function offer(
+    ref: string,
+    audience: 'kids' | 'adult' = deps.audience,
+  ): Promise<CommerceCatalogOffer | null> {
     const found = await deps.gateway.gatewayFetch(`/catalog/offers/${encodeURIComponent(ref)}`)
     const parsed = CommerceCatalogOfferSchema.safeParse(found.body)
-    return found.status === 200 && parsed.success && parsed.data.product.audience === deps.audience
+    return found.status === 200 && parsed.success && parsed.data.product.audience === audience
       ? parsed.data
       : null
   }
@@ -175,7 +184,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
     if (origin.kind === 'offer') {
       // A página do curso só vende a oferta principal do produto ou uma marcada no Admin
       // "Pode ser vendida na página do produto": a oferta de presente nunca abre à venda.
-      const target = await offer(origin.offerRef)
+      const target = await offer(origin.offerRef, actor.audience)
       if (!target) return null
       const sellable = await pageSellableStatus(target, productBySku)
       if (sellable === 'unavailable') return 'unavailable' as const
@@ -356,6 +365,13 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const parsed = bodySchema.safeParse(await request.json().catch(() => null))
       if (!parsed.success) return failure('Pedido inválido.', 400)
       const input = parsed.data
+      // O curso para pais no Família: só a oferta de venda de um curso do catálogo dos pais, e só
+      // nesta compra, corre no público do Kids (o produto é de lá); a conta é a mesma.
+      const parentOffer =
+        deps.parentCourseOffer !== undefined &&
+        input.origin.kind === 'offer' &&
+        (await deps.parentCourseOffer(input.origin.offerRef))
+      const buyer: CommerceActor = parentOffer ? { ...actor, audience: 'kids' } : actor
       // Nenhuma tela vende pela inscrição de uma instituição, e a tela Planos (lote 15) só existe
       // na área dos pais (antes até de recuperar uma compra).
       if (
@@ -369,11 +385,11 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         // escolheu um plano na tela aberta: a compra em andamento de outro plano não toma o lugar.
         const recovered = await deps.gateway.gatewayFetchHmac<Record<string, unknown>>(
           '/funnel/internal/commerce/recover',
-          { method: 'POST', body: { account: actor, origin: input.origin } },
+          { method: 'POST', body: { account: buyer, origin: input.origin } },
         )
         if (recovered.status === 200 && recovered.body) {
           const recoveredOffer = CommerceCatalogOfferSchema.safeParse(recovered.body.offer)
-          if (!recoveredOffer.success || recoveredOffer.data.product.audience !== deps.audience)
+          if (!recoveredOffer.success || recoveredOffer.data.product.audience !== buyer.audience)
             return failure('Não foi possível conferir sua compra em andamento. Tente novamente.')
           const cardConfig = await deps.payments.getCardConfig()
           return NextResponse.json(
@@ -405,7 +421,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           {
             method: 'POST',
             body: {
-              account: actor,
+              account: buyer,
               origin: input.origin,
               checkoutId: input.checkoutId,
               data: input.data,
@@ -422,7 +438,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           { status: response.status, headers: { 'cache-control': 'no-store' } },
         )
       }
-      const source = await originConfig(input.origin, actor)
+      const source = await originConfig(input.origin, buyer)
       if (source === 'unavailable')
         return failure('Não foi possível consultar esta oferta. Tente novamente.')
       if (!source) return failure('Esta oferta não está disponível neste local.', 404)
@@ -510,13 +526,13 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           headers: { 'cache-control': 'no-store' },
         })
       }
-      const base = await offer(config.offerRef)
+      const base = await offer(config.offerRef, buyer.audience)
       if (!base) return failure('Não foi possível consultar esta oferta.')
       let target = base
       if (input.offerRef && input.offerRef !== base.slug) {
         // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público. Na tela
         // Planos cada alvo é uma origem própria: nunca troca aqui.
-        const chosen = planos ? null : await offer(input.offerRef)
+        const chosen = planos ? null : await offer(input.offerRef, buyer.audience)
         if (!chosen || !siblingOffers(base, chosen))
           return failure('Este plano não está disponível aqui.', 404)
         target = chosen
@@ -548,7 +564,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         {
           method: 'POST',
           body: {
-            account: actor,
+            account: buyer,
             origin: input.origin,
             offerRef: target.slug,
             checkoutId: input.checkoutId,

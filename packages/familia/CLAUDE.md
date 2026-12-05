@@ -72,9 +72,17 @@ Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sess�
   Kids das crianças. Quem decide acesso continua sendo o Members. Com `parents`, a volta é
   "Aprender" e o rótulo é `PARENTS_COURSE_KICKER` ("Curso para pais", em `courseKicker`).
 - **Cadeado:** `/pacote?curso=` acha o curso também no catálogo dos pais.
-- **Ficam no Kids até o aceite** (regra "os caminhos substituídos saem depois do aceite"):
-  `/pais/cursos` (a venda pelo mini checkout com `salesOfferRef`), os links dos e-mails de
-  lembrete e `/pais/certificados`. O mapa de redirecionamentos vem com o corte do ramo dos pais.
+- **Venda do curso para pais aqui (05/12/2026):** o cadeado (`/pacote?curso=`) de um curso do
+  catálogo dos pais com `salesOfferRef` lê a oferta (`getSaleOfferReadonly(ref, 'kids')`: o produto
+  é do Kids) e mostra "Só este curso" com o `CommercePurchaseButton` (origem `offer`, lugar
+  `curso-fechado`, depois "Começar o curso" em `/cursos/<slug>`). O shell do Família liga
+  `parentCourseSales`: a rota `/api/commerce` aceita ESSA oferta no público `kids` com a conta
+  adulta própria (conferida no catálogo dos pais a cada pedido). Sem oferta à venda, só o pacote.
+  ⚠️ A compra pendente desse curso não aparece em `/api/commerce/pending` do Família (a lista é do
+  público adulto). Testes: `tests/package-lock-parent-course.test.tsx` e o bloco "curso para pais
+  vendido no Família" de `member-shell/tests/commerce-routes.test.ts`.
+- **Ficam no Kids até o corte:** os links dos e-mails de lembrete e `/pais/certificados`. O mapa
+  de redirecionamentos vem com o corte do ramo dos pais.
 - Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
   `tests/learn-shelves.test.tsx`.
 

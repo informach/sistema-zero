@@ -632,7 +632,11 @@ export function createMembersClient(
      * o prazo e a garantia do cartão. `null` quando não existe, não está à venda ou é de outro
      * público: o cartão fica sem compra, nunca com preço inventado. Server Component.
      */
-    async getSaleOfferReadonly(ref: string): Promise<CommerceCatalogOffer | null> {
+    async getSaleOfferReadonly(
+      ref: string,
+      /** O público do PRODUTO; o Família lê a oferta do curso para pais, que é do Kids (#32). */
+      productAudience: 'kids' | 'adult' = audience,
+    ): Promise<CommerceCatalogOffer | null> {
       if (!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(ref)) return null
       const found = await gw
         .gatewayFetchReadonly(`/catalog/offers/${encodeURIComponent(ref)}`)
@@ -642,7 +646,7 @@ export function createMembersClient(
         found?.status !== 200 ||
         !parsed.success ||
         !parsed.data.isAvailable ||
-        parsed.data.product.audience !== audience
+        parsed.data.product.audience !== productAudience
       )
         return null
       // A MESMA régua do mini checkout (origem `offer`): o cartão só mostra preço e compra quando
