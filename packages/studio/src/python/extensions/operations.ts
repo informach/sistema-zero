@@ -111,13 +111,6 @@ export function pythonExtensionInstallIssue(
   )
     return 'Esta extensão Python ainda não está disponível.'
   const swapped = pythonRaylibSwapRival(project.installedExtensions, extension)
-  const composition = inspectExtensionRoles([
-    ...project.installedExtensions
-      .filter((item) => item.id !== extension.id && item.id !== swapped?.id)
-      .map((item) => item.id),
-    extension.id,
-  ])
-  if (!composition.ok) return composition.diagnostics.map((issue) => issue.message).join(' ')
   const canvasRival = PYTHON_CANVAS_EXTENSION_IDS.includes(extension.id)
     ? project.installedExtensions.find(
         (item) =>
@@ -130,6 +123,15 @@ export function pythonExtensionInstallIssue(
     const name = (id: string) => PYTHON_EXTENSIONS.find((item) => item.id === id)?.name ?? id
     return `${name(canvasRival.id)} e ${name(extension.id)} usam a mesma tela: remova ${name(canvasRival.id)} antes de instalar ${name(extension.id)}.`
   }
+  // A tela compartilhada vem antes da regra de composição: é a instrução que a criança entende,
+  // e a composição não deve citar o Multiplayer (oculto) para quem nem o instalou.
+  const composition = inspectExtensionRoles([
+    ...project.installedExtensions
+      .filter((item) => item.id !== extension.id && item.id !== swapped?.id)
+      .map((item) => item.id),
+    extension.id,
+  ])
+  if (!composition.ok) return composition.diagnostics.map((issue) => issue.message).join(' ')
   if (!environment) return 'O ambiente Python ainda não está disponível nesta página.'
   if (allowedIds && !allowedIds.includes(extension.id))
     return 'Esta ferramenta não está liberada nesta tarefa.'
