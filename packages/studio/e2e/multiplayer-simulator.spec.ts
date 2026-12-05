@@ -429,8 +429,12 @@ test('100 ciclos de recomeçar e 10 de encerrar: Workers, filas e memória volta
     body: JSON.stringify(samples, null, 2),
     contentType: 'application/json',
   })
-  // Um Worker vivo por painel aberto, nunca acumulando.
-  for (const sample of samples) expect(sample.workers).toBeLessThanOrEqual(1)
+  // One supervisor owns one calculator. Both disappear on close above; neither accumulates.
+  for (const sample of samples) {
+    expect(sample.workers).toBeGreaterThanOrEqual(1)
+    expect(sample.workers).toBeLessThanOrEqual(2)
+    expect(sample.stats?.liveKernelInstances).toBe(3)
+  }
   const first = samples[0]!
   const last = samples.at(-1)!
   // Optional page-memory readings do not measure the Worker's WASM allocations.

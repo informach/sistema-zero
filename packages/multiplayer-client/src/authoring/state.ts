@@ -22,6 +22,8 @@ export type AuthoringEventKind =
 export type AuthoringEvent =
   | { readonly kind: 'started'; readonly tick: number; readonly round: number }
   | KernelEffect
+export const AUTHORING_HANDLER_LIMIT = 64
+
 type Observer = {
   kind: AuthoringEventKind
   subjectId?: string
@@ -255,7 +257,7 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
       if (
         !['started', 'player-joined', 'player-left', 'shared-value', 'objective'].includes(kind) ||
         typeof listener !== 'function' ||
-        observers.size >= 64 ||
+        observers.size >= AUTHORING_HANDLER_LIMIT ||
         (subjectId !== undefined &&
           (kind === 'shared-value'
             ? !publicFields.has(subjectId)

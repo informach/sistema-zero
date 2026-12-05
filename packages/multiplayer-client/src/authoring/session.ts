@@ -12,9 +12,9 @@ import { AuthoringStateError, prepareConfirmedAuthoringView } from './state'
 
 /** The engine validates its own local references, generation and native-authority constraints. */
 export interface AuthoringPresentation<Handle> {
-  bindPlayer(handle: Handle, player: PlayerSlot): void
-  usePlayerControls(handle: Handle): void
-  followPlayer(handle: Handle): void
+  bindPlayer(handle: Handle, player: PlayerSlot): void | Promise<void>
+  usePlayerControls(handle: Handle): void | Promise<void>
+  followPlayer(handle: Handle): void | Promise<void>
   /** Release only this execution's bindings, controls and camera. */
   dispose(): void
 }
@@ -312,15 +312,15 @@ function prepareSession<Handle>(
         live()
         if (player !== 1 && player !== 2 && player !== 3 && player !== 4)
           throw new AuthoringStateError()
-        preparedPresentation.bindPlayer(handle, player)
+        return preparedPresentation.bindPlayer(handle, player)
       },
       usePlayerControls: (handle: Handle) => {
         live()
-        preparedPresentation.usePlayerControls(handle)
+        return preparedPresentation.usePlayerControls(handle)
       },
       followPlayer: (handle: Handle) => {
         live()
-        preparedPresentation.followPlayer(handle)
+        return preparedPresentation.followPlayer(handle)
       },
     })
     return sealBridgeRecord({
