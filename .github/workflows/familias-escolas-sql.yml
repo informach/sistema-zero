@@ -36,7 +36,8 @@ jobs:
           path: .cache/multiplayer-webkit-restart-profile
           include-hidden-files: true
           if-no-files-found: warn
-          retention-days: 7  types:
+          retention-days: 7
+  types:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -52,4 +53,3 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun --no-env-file run --cwd packages/studio typecheck
       - run: bun run ci --diagnostic-level=error --max-diagnostics=none
-
