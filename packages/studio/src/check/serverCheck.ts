@@ -1,3 +1,4 @@
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 /**
  * `@sistemazero/studio/server-check` (etapa 3 dos objetivos, 18/10/2026): o que o Members precisa
  * para pedir ao `studio-runtime` que RODE um projeto e confira os objetivos de execução. Seguro no
@@ -10,7 +11,7 @@
 import type { Project } from '#core'
 import { buildProAssetBundle } from '../core/proAssets'
 import { sanitizeProjectAssets } from '../core/project'
-import { assertProjectContentPreserved, copyStudioProjectJson } from '../core/projectDocument'
+import { assertProjectContentPreserved } from '../core/projectDocument'
 import { renderProjectToPreviewDocAsync } from '../preview/renderProject'
 import { THREE_CDN } from '../three/threeRuntimeContract'
 import { CHECK_SCOPE_PATTERN, instrumentCheckScript } from './instrumentCheckScript'
