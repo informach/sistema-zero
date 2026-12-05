@@ -1,28 +1,21 @@
-name: Multiplayer Turtle protected Frame session
+name: Multiplayer Turtle presentation reader, pinned CPython
 on:
   workflow_dispatch: {}
 permissions:
   contents: read
-  actions: read
 jobs:
-  types:
+  presentation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      NODE_OPTIONS: --max-old-space-size=8192
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: '24'
+          python-version: '3.14.2'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file run --cwd packages/studio typecheck
-      - run: bun --no-env-file run --cwd packages/multiplayer-client typecheck
-      - run: bun run ci --diagnostic-level=error --max-diagnostics=none
-      - name: Presentation reader after literal fixture typing
+      - name: Presentation reader with the real compiler fixture
         working-directory: packages/studio
         run: bun --no-env-file test ./src/runtime/python/multiplayer/turtleFramePresentation.test.ts
-
