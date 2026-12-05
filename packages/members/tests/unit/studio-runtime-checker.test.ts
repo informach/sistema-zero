@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { createEmptyProject } from '@sistemazero/studio/project'
+import { prepareClassicCheckDocument } from '@sistemazero/studio/server-check'
 import {
   ProjectCheckBusyError,
   ProjectCheckRejectedError,
@@ -31,10 +32,10 @@ function setup(reply: (body: Record<string, unknown>) => Response | Promise<Resp
       return reply(body)
     },
   })
-  const run = (screenshots?: boolean) =>
+  const run = (screenshots?: boolean, currentProject = project) =>
     checker.check({
       requester: 'u1',
-      project,
+      project: currentProject,
       kind: 'classic',
       objectives: [objective],
       ...(screenshots ? { screenshots } : {}),
@@ -242,4 +243,27 @@ describe('o aquecimento do contêiner (23/11/2026)', () => {
     await Bun.sleep(1)
     expect(ctx.calls).toHaveLength(2)
   })
+})
+
+test('salvar de novo sem mudar o programa mantém o documento exato e reaproveita o executor', async () => {
+  const later = { ...project, updatedAt: project.updatedAt + 1000 }
+  const scope = '__sz0123456789abcdef01234567'
+  expect(await prepareClassicCheckDocument(later, scope)).toBe(
+    await prepareClassicCheckDocument(project, scope),
+  )
+  const ctx = setup(() => ok())
+  await ctx.run()
+  await ctx.run(false, later)
+  expect(ctx.bodies).toHaveLength(1)
+})
+
+test('o salvamento não apaga mudanças de código da identidade da verificação', async () => {
+  const ctx = setup(() => ok())
+  await ctx.run()
+  await ctx.run(false, {
+    ...project,
+    updatedAt: project.updatedAt + 1000,
+    files: { ...project.files, 'script.js': 'console.log("Mudou de verdade")' },
+  })
+  expect(ctx.bodies).toHaveLength(2)
 })
