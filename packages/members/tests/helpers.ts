@@ -249,6 +249,8 @@ export function buildApp(
       import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
       'admin' | 'catalog' | 'evidence'
     >
+    /** Sistema Zero Escola (E4): o conteúdo da atividade da escola; sem ele, as rotas respondem 424. */
+    schoolContent?: import('../src/application/school-content/school-content.service').SchoolContentService
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
@@ -1459,6 +1461,7 @@ export function buildApp(
       internalToken: opts.internalToken,
       ...opts.lessonSets,
     },
+    schoolContent: { internalToken: opts.internalToken, service: opts.schoolContent },
     content: {
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken: opts.internalToken,

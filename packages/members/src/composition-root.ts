@@ -130,6 +130,7 @@ import { GetRoomService } from './application/room/get-room.service'
 import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
+import { SchoolContentService } from './application/school-content/school-content.service'
 import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from './application/studio/authorize-live-publication-runtime.service'
@@ -253,6 +254,7 @@ import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
+import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
@@ -1939,6 +1941,17 @@ export async function createApplication(env: Env): Promise<Application> {
       admin: new LessonSetAdminService(lessonSetRepository, clock, () => randomUUID()),
       catalog: new LessonSetCatalogService(lessonSetRepository),
       evidence: new LessonEvidenceService(new DrizzleLessonEvidenceRepository(db), clock, logger),
+    },
+    // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela
+    // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.
+    schoolContent: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new SchoolContentService({
+        reader: new DrizzleSchoolContentRepository(db),
+        courses,
+        structures: learningRepository,
+        logger,
+      }),
     },
     content: {
       requireAdminEnabled: env.REQUIRE_ADMIN,

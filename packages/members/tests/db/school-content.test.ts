@@ -1,0 +1,199 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { SchoolContentService } from '../../src/application/school-content/school-content.service'
+import {
+  coursePublicationRevisionIdFor,
+  sha256Hex,
+  stableJson,
+} from '../../src/domain/activity-attempts/attempt'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
+import { DrizzleSchoolContentRepository } from '../../src/infrastructure/persistence/drizzle/school-content.repository'
+import { silentLogger } from '../fakes/in-memory'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Sistema Zero Escola, lote E4 (04/12/2026), no PostgreSQL real com as migrations oficiais: as
+ * leituras do Members para a atividade da escola. A aula da Jornada (só o curso `shared_journey`)
+ * com a revisão publicada do curso, a atividade da biblioteca com a revisão de agora e a retirada, e
+ * a tentativa mais nova de cada perfil com a origem `institution_assignment` DAQUELA escola e
+ * atividade (o filtro no jsonb).
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no Postgres', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  const CURSO = randomUUID()
+  const CURSO_APP = randomUUID()
+  const MODULO = randomUUID()
+  const [aula1, aula2, rascunho, aulaApp] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()]
+  const ESTRUTURA = randomUUID()
+  const BIBLIOTECA = randomUUID()
+  const ATIVIDADE = randomUUID()
+  const REVISAO = randomUUID()
+  const ESCOLA = randomUUID()
+  const OUTRA_ESCOLA = randomUUID()
+  const TAREFA = randomUUID()
+  const [ana, bia, caio] = [randomUUID(), randomUUID(), randomUUID()]
+  const sha = 'a'.repeat(64)
+
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    const { sql } = database.connection
+    // O curso da Jornada (criado como a versão anterior grava e promovido) e um curso de app.
+    for (const [id, title] of [
+      [CURSO, 'Nave Contra Asteroides'],
+      [CURSO_APP, 'Curso do app'],
+    ])
+      await sql`insert into members.courses (id, slug, title, audience, learner, status, created_at, updated_at)
+        values (${id}, ${`escola-${id}`}, ${title}, 'kids', 'child', 'published', now(), now())`
+    await sql`update members.courses set origin = 'shared_journey', destination = null where id = ${CURSO}`
+    await sql`insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
+      values (${MODULO}, ${CURSO}, 'Unidade', 0, now(), now())`
+    const moduloApp = randomUUID()
+    await sql`insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
+      values (${moduloApp}, ${CURSO_APP}, 'Unidade', 0, now(), now())`
+    for (const [id, course, module, order, published] of [
+      [aula1, CURSO, MODULO, 0, true],
+      [aula2, CURSO, MODULO, 1, true],
+      [rascunho, CURSO, MODULO, 2, false],
+      [aulaApp, CURSO_APP, moduloApp, 0, true],
+    ] as const)
+      await sql`insert into members.lessons (id, module_id, course_id, slug, title, sort_order, is_published, created_at, updated_at)
+        values (${id}, ${module}, ${course}, ${`aula-${id}`}, ${`Aula ${order + 1}`}, ${order}, ${published}, now(), now())`
+    await sql`insert into members.lesson_structures (lesson_id, revision, sections)
+      values (${aula1}, ${ESTRUTURA}, '[]'::jsonb)`
+    // A biblioteca publicada, a atividade e a revisão (a cadeia da autoria: rascunho, prévia e revisão editorial).
+    const [rascunhoAtividade, previa, revisao] = [randomUUID(), randomUUID(), randomUUID()]
+    const autor = randomUUID()
+    await sql`insert into members.activity_libraries (id, slug, title, description, state, version, published_at, created_by, updated_by, created_at, updated_at)
+      values (${BIBLIOTECA}, 'biblioteca-escolar', 'Biblioteca Escolar', 'Atividades para a escola.', 'published', 1, now(), ${autor}, ${autor}, now(), now())`
+    await sql`insert into members.activities (id, library_id, created_by, created_at, updated_at)
+      values (${ATIVIDADE}, ${BIBLIOTECA}, ${autor}, now(), now())`
+    await sql`insert into members.activity_drafts (id, activity_id, version, content, content_sha256, state, updated_by, created_at, updated_at)
+      values (${rascunhoAtividade}, ${ATIVIDADE}, 1, '{}'::jsonb, ${sha}, 'active', ${autor}, now(), now())`
+    await sql`insert into members.activity_previews (id, draft_id, draft_version, library_version, content, content_sha256, ready, issues, materials, created_by, created_at)
+      values (${previa}, ${rascunhoAtividade}, 1, 1, '{}'::jsonb, ${sha}, true, '[]'::jsonb, '[]'::jsonb, ${autor}, now())`
+    await sql`insert into members.activity_editorial_reviews (id, preview_id, content_sha256, reviewer_id, decision, summary, criteria, qualification, created_at)
+      values (${revisao}, ${previa}, ${sha}, ${randomUUID()}, 'approved', 'Aprovada.', '{}'::jsonb, '[]'::jsonb, now())`
+    await sql`insert into members.activity_revisions (id, activity_id, library_id, number, title, content, content_sha256, materials, preview_id, review_id, published_by, approved_by, published_at)
+      values (${REVISAO}, ${ATIVIDADE}, ${BIBLIOTECA}, 1, 'Grupos que multiplicam', '{}'::jsonb, ${sha}, '[]'::jsonb, ${previa}, ${revisao}, ${autor}, ${autor}, now())`
+    await sql`update members.activities set current_revision_id = ${REVISAO} where id = ${ATIVIDADE}`
+    // As tentativas: a mais velha e a mais nova da Ana, a da Bia em outra escola, a do Caio na
+    // biblioteca da família (outra origem).
+    const tentativa = async (
+      profileId: string,
+      origin: Record<string, unknown>,
+      state: string,
+      startedAt: string,
+    ) => {
+      const id = randomUUID()
+      const completed = state === 'completed'
+      await sql`insert into members.activity_attempts (id, profile_id, creator_account_id, family_id,
+          library_id, activity_id, revision_id, variant_id, origin_kind, origin, library_license_id,
+          policy, state, version, completed_at, completion_mode, closed_reason, started_at, updated_at)
+        values (${id}, ${profileId}, ${randomUUID()}, ${randomUUID()}, ${BIBLIOTECA}, ${ATIVIDADE},
+          ${REVISAO}, ${randomUUID()}, ${origin.kind as string}, ${JSON.stringify(origin)}::jsonb,
+          ${randomUUID()}, '{}'::jsonb, ${state}, 1, ${completed ? startedAt : null},
+          ${completed ? 'with_support' : null}, ${state === 'abandoned' ? 'abandoned' : null},
+          ${startedAt}, ${startedAt})`
+      return id
+    }
+    const daEscola = (institutionId: string) => ({
+      kind: 'institution_assignment',
+      institutionId,
+      enrollmentId: randomUUID(),
+      assignmentId: TAREFA,
+      recipientId: randomUUID(),
+    })
+    await tentativa(ana, daEscola(ESCOLA), 'abandoned', '2027-03-01T10:00:00.000Z')
+    await tentativa(ana, daEscola(ESCOLA), 'completed', '2027-03-02T10:00:00.000Z')
+    await tentativa(bia, daEscola(OUTRA_ESCOLA), 'in_progress', '2027-03-02T10:00:00.000Z')
+    await tentativa(
+      caio,
+      { kind: 'family_library', familyId: randomUUID(), libraryLicenseId: randomUUID() },
+      'in_progress',
+      '2027-03-02T10:00:00.000Z',
+    )
+  }, 120_000)
+
+  afterAll(async () => {
+    await database?.close()
+  }, 30_000)
+
+  test('a aula da Jornada: o curso, o número, se está no ar e a revisão publicada do curso', async () => {
+    const reader = new DrizzleSchoolContentRepository(database.connection.db)
+    expect(await reader.lesson(aula2)).toEqual({
+      id: aula2,
+      title: 'Aula 2',
+      courseId: CURSO,
+      courseTitle: 'Nave Contra Asteroides',
+      courseStatus: 'published',
+      courseOrigin: 'shared_journey',
+      lessonOnAir: true,
+    })
+    expect((await reader.lesson(aulaApp))?.courseOrigin).toBe('app_specific')
+    expect(await reader.lesson(randomUUID())).toBeNull()
+    const service = new SchoolContentService({
+      reader,
+      courses: new DrizzleCourseRepository(database.connection.db),
+      structures: {
+        getStructure: async (lessonId: string) =>
+          lessonId === aula1 ? { revision: ESTRUTURA, sections: [] } : null,
+      },
+      logger: silentLogger,
+    })
+    const { content } = await service.resolve({ kind: 'jornada_aula', lessonId: aula2 })
+    const manifest = [
+      { lessonId: aula1, structureRevision: ESTRUTURA },
+      { lessonId: aula2, structureRevision: null },
+    ]
+    expect(content).toMatchObject({
+      number: 2,
+      available: true,
+      revisionId: coursePublicationRevisionIdFor(CURSO, sha256Hex(stableJson(manifest))),
+    })
+    const emRascunho = await service.resolve({ kind: 'jornada_aula', lessonId: rascunho })
+    expect([emRascunho.content.available, emRascunho.content.number]).toEqual([false, null])
+  })
+
+  test('a atividade da biblioteca: a revisão de agora, o slug e a retirada', async () => {
+    const reader = new DrizzleSchoolContentRepository(database.connection.db)
+    expect(await reader.libraryActivity(ATIVIDADE)).toEqual({
+      activityId: ATIVIDADE,
+      libraryId: BIBLIOTECA,
+      librarySlug: 'biblioteca-escolar',
+      libraryTitle: 'Biblioteca Escolar',
+      libraryState: 'published',
+      revisionId: REVISAO,
+      revisionTitle: 'Grupos que multiplicam',
+      revisionWithdrawn: false,
+    })
+    expect(await reader.libraryActivity(randomUUID())).toBeNull()
+  })
+
+  test('as tentativas: a mais nova de cada perfil, só da origem daquela escola e atividade', async () => {
+    const reader = new DrizzleSchoolContentRepository(database.connection.db)
+    const rows = await reader.assignmentAttempts({
+      institutionId: ESCOLA,
+      assignmentId: TAREFA,
+      profileIds: [ana, bia, caio],
+    })
+    expect(rows.map((r) => [r.profileId, r.state, r.completionMode])).toEqual([
+      [ana, 'completed', 'with_support'],
+    ])
+    expect(
+      await reader.assignmentAttempts({
+        institutionId: ESCOLA,
+        assignmentId: randomUUID(),
+        profileIds: [ana],
+      }),
+    ).toEqual([])
+    expect(
+      (
+        await reader.assignmentAttempts({
+          institutionId: OUTRA_ESCOLA,
+          assignmentId: TAREFA,
+          profileIds: [ana, bia],
+        })
+      ).map((r) => r.profileId),
+    ).toEqual([bia])
+  })
+})

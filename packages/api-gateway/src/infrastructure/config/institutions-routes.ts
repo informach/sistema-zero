@@ -24,7 +24,8 @@ type Service = GatewayConfigInput['services'][string]
  * válida dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer,
  * password-tokens…). E1 (04/12/2026): saíram criar o perfil da criança inscrita pelo código, a
  * liberação da cortesia (`members-webhook-grant-manual`), a contagem dos pagantes, as idades e os
- * postos da área.
+ * postos da área. E4 (Sistema Zero Escola): as duas leituras do conteúdo da atividade da escola e
+ * das tentativas da biblioteca no members.
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-institution-link-sources-apply',
@@ -37,6 +38,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'members-internal-lesson-sets-list',
   'members-internal-lesson-set-get',
   'members-internal-lesson-evidence',
+  // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
+  'members-internal-school-content-resolve',
+  'members-internal-school-content-attempts',
 ] as const
 
 /**
@@ -83,6 +87,17 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   (`…/school/students`), a matrícula (`…/school/enrollments/:enrollmentId/activate|end|move`) e a
  *   planilha das turmas do ano para baixar (`…/school/years/:yearId/export`, CSV). Só a gestão e a
  *   coordenação (o serviço confere). O Kids não alcança: `/institutions/space/*` fica fechado.
+ * - A atividade da escola, o resultado, os recados e a aula em sala (E4, 04/12/2026), no mesmo
+ *   espaço e com a mesma regra (a professora da turma, a gestão e a coordenação; o serviço confere):
+ *   `…/school/activities*`, `…/school/classes/:classId/session` e `…/school/sessions/:sessionId*`.
+ *   Criar, mudar e atribuir leem o conteúdo no members (o prazo maior); o resultado lê as evidências
+ *   ou as tentativas. A rota interna da regra do Zappy (`POST /institutions/internal/class-sessions/status`)
+ *   é só do consumidor HMAC `members`, com o token interno do serviço. A família lê os recados
+ *   (`GET /institutions/family/children/:profileId/school-messages`, JWT de conta ativa; o serviço
+ *   confere no auth que o perfil é da conta). As leituras do members para a atividade
+ *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
+ *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
+ *   sempre negado.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -712,6 +727,131 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/years/:yearId/export`,
       },
+      // ── A atividade da escola, os recados e a aula em sala (E4) ──────────────────────────────
+      // Criar, mudar e atribuir conferem o vínculo no auth e leem o conteúdo no members antes de
+      // gravar: 20 s. O corpo leva a instrução (até 2.000 caracteres) e até 40 alunos: 16 KB.
+      {
+        ...espaco,
+        id: 'institutions-space-school-activities-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities`,
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 20_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/activities/:activityId`,
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-open',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/open`,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/close`,
+      },
+      // "Enviar para quem entrou depois": até 40 alunos (uuids).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-students',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/students`,
+        maxBodyBytes: 8 * 1024,
+      },
+      // O resultado lê as evidências ou as tentativas no members (uma leitura por página).
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-results',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/results`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-activity-thread',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId`,
+      },
+      // O recado (até 2.000 caracteres): a professora responde mais de um por minuto na aula.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-message',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/messages`,
+        maxBodyBytes: 16 * 1024,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-activity-thread-read',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/activities/:activityId/threads/:enrollmentId/read`,
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-session-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/session`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-session-open',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/session`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-session-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/sessions/:sessionId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-session-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/sessions/:sessionId/close`,
+      },
+      // A regra do Zappy (E6): o members pergunta se há aula em sala aberta na turma. HMAC só do
+      // consumidor `members`, com o token interno do serviço; o teto é o disjuntor do agregado.
+      {
+        id: 'institutions-internal-class-session-status',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/class-sessions/status',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // A família lê os recados da escola do filho (o serviço confere no auth que o perfil é da conta).
+      {
+        ...familia,
+        id: 'institutions-family-school-messages',
+        methods: ['GET'],
+        pathPattern: '/institutions/family/children/:profileId/school-messages',
+      },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de
       // evidências tem o teto do agregado do serviço (o detalhe e o ciclo) e até 60 perfis e 12
@@ -733,6 +873,25 @@ export function institutionsGateway(opts: {
         id: 'members-internal-lesson-evidence',
         methods: ['POST'],
         pathPattern: '/members/internal/lesson-evidence',
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 10_000,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // E4: o conteúdo da atividade da escola (a aula da Jornada lê as estruturas do curso para a
+      // revisão publicada) e as tentativas de até 60 perfis.
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-content-resolve',
+        methods: ['POST'],
+        pathPattern: '/members/internal/school-content/resolve',
+        maxBodyBytes: 4 * 1024,
+        timeoutMs: 10_000,
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-content-attempts',
+        methods: ['POST'],
+        pathPattern: '/members/internal/school-content/attempts',
         maxBodyBytes: 16 * 1024,
         timeoutMs: 10_000,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },

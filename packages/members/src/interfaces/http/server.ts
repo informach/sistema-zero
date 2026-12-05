@@ -100,6 +100,7 @@ import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
+import { type SchoolContentRoutesDeps, schoolContentRoutes } from './routes/school-content.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -178,6 +179,11 @@ export interface HttpDeps {
    * respondem 424 (sem os repositórios montados), com as mesmas guardas.
    */
   lessonSets?: LessonSetsRoutesDeps
+  /**
+   * Sistema Zero Escola, lote E4: o conteúdo da atividade da escola e as tentativas da biblioteca
+   * para o serviço das escolas. Sem ele, as rotas respondem 424 (com as mesmas guardas).
+   */
+  schoolContent?: SchoolContentRoutesDeps
   content: ContentRoutesDeps
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
@@ -478,6 +484,7 @@ export function createServer(deps: HttpDeps) {
       },
     ),
   )
+  app.use(schoolContentRoutes(deps.schoolContent ?? { internalToken: deps.admin.internalToken }))
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))

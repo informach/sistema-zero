@@ -149,6 +149,8 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-sets-list',
         'members-internal-lesson-set-get',
         'members-internal-lesson-evidence',
+        'members-internal-school-content-resolve',
+        'members-internal-school-content-attempts',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor
@@ -1274,6 +1276,227 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('E4: a atividade, os recados e a aula em sala, cada rota com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const ATIVIDADE = 'abababab-abab-4bab-8bab-abababababab'
+    const MATRICULA = 'cdcdcdcd-cdcd-4dcd-8dcd-cdcdcdcdcdcd'
+    const TURMA = 'efefefef-efef-4fef-8fef-efefefefefef'
+    const AULA_EM_SALA = '12121212-1212-4212-8212-121212121212'
+    const atividade = `${espaco}/activities/${ATIVIDADE}`
+    // [método, caminho, id, teto do corpo, prazo, limite por minuto]
+    for (const [metodo, caminho, id, corpo, prazo, limite] of [
+      [
+        'GET',
+        `${espaco}/activities`,
+        'institutions-space-school-activities-list',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/activities`,
+        'institutions-space-school-activity-create',
+        16 * 1024,
+        20_000,
+        20,
+      ],
+      ['GET', atividade, 'institutions-space-school-activity-get', undefined, undefined, 120],
+      ['PATCH', atividade, 'institutions-space-school-activity-update', 16 * 1024, 20_000, 20],
+      ['POST', `${atividade}/open`, 'institutions-space-school-activity-open', 4096, 20_000, 20],
+      ['POST', `${atividade}/close`, 'institutions-space-school-activity-close', 4096, 15_000, 20],
+      [
+        'POST',
+        `${atividade}/students`,
+        'institutions-space-school-activity-students',
+        8192,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${atividade}/results`,
+        'institutions-space-school-activity-results',
+        undefined,
+        15_000,
+        120,
+      ],
+      [
+        'GET',
+        `${atividade}/threads/${MATRICULA}`,
+        'institutions-space-school-activity-thread',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${atividade}/threads/${MATRICULA}/messages`,
+        'institutions-space-school-activity-message',
+        16 * 1024,
+        15_000,
+        60,
+      ],
+      [
+        'POST',
+        `${atividade}/threads/${MATRICULA}/read`,
+        'institutions-space-school-activity-thread-read',
+        4096,
+        15_000,
+        60,
+      ],
+      [
+        'GET',
+        `${espaco}/classes/${TURMA}/session`,
+        'institutions-space-school-class-session-get',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/classes/${TURMA}/session`,
+        'institutions-space-school-class-session-open',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'PATCH',
+        `${espaco}/sessions/${AULA_EM_SALA}`,
+        'institutions-space-school-session-update',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/sessions/${AULA_EM_SALA}/close`,
+        'institutions-space-school-session-close',
+        4096,
+        15_000,
+        20,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      expect(rota?.rateLimit).toMatchObject({ max: limite, by: 'principal' })
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // As rotas do E2 na mesma turma continuam as delas.
+    expect(registry.resolve('PATCH', `${espaco}/classes/${TURMA}`, 'v1')?.route.id).toBe(
+      'institutions-space-school-class-update',
+    )
+    expect(registry.resolve('POST', `${espaco}/classes/${TURMA}/close`, 'v1')?.route.id).toBe(
+      'institutions-space-school-class-close',
+    )
+    // A rota interna da regra do Zappy: só o HMAC do members, com o token interno do serviço.
+    const interna = registry.resolve(
+      'POST',
+      '/institutions/internal/class-sessions/status',
+      'v1',
+    )?.route
+    expect(interna?.id).toBe('institutions-internal-class-session-status')
+    expect(interna?.auth).toEqual({
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['members'],
+    })
+    expect(interna?.transforms).toEqual(tokenInterno)
+    expect(interna?.maxBodyBytes).toBe(4096)
+    // A família lê os recados: conta ativa, sem papel na borda, sem trilha (só leitura).
+    const familia = registry.resolve(
+      'GET',
+      `/institutions/family/children/${MATRICULA}/school-messages`,
+      'v1',
+    )?.route
+    expect(familia?.id).toBe('institutions-family-school-messages')
+    expect(familia?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(familia?.authorize).toEqual({ statuses: ['active'] })
+    expect(familia?.audit).toBeUndefined()
+    // As leituras do members: só o HMAC do institutions, com o token do members.
+    for (const [caminho, id, corpo] of [
+      ['/members/internal/school-content/resolve', 'members-internal-school-content-resolve', 4096],
+      [
+        '/members/internal/school-content/attempts',
+        'members-internal-school-content-attempts',
+        16 * 1024,
+      ],
+    ] as const) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('members')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.transforms).toEqual(membersTransforms)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+    }
+    // Nada a mais: não se apaga atividade, recado nem aula; o recado não muda; a família não escreve.
+    for (const [metodo, caminho] of [
+      ['DELETE', atividade],
+      ['GET', `${atividade}/open`],
+      ['PATCH', `${atividade}/threads/${MATRICULA}/messages`],
+      ['DELETE', `${atividade}/threads/${MATRICULA}`],
+      ['DELETE', `${espaco}/sessions/${AULA_EM_SALA}`],
+      ['GET', `${espaco}/sessions/${AULA_EM_SALA}`],
+      ['POST', `/institutions/family/children/${MATRICULA}/school-messages`],
+      ['GET', '/institutions/internal/class-sessions/status'],
+      ['GET', '/members/internal/school-content/resolve'],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+  })
+
+  test('E4: o aluno e o responsável do Kids não alcançam a atividade, os recados nem a aula em sala', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/activities`],
+      ['POST', `${espaco}/activities/${TAREFA}/threads/${INSCRICAO}/messages`],
+      ['POST', `${espaco}/classes/${TAREFA}/session`],
+      ['GET', `/institutions/family/children/${INSCRICAO}/school-messages`],
+      ['POST', '/institutions/internal/class-sessions/status'],
+      ['POST', '/members/internal/school-content/resolve'],
+      ['POST', '/members/internal/school-content/attempts'],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1306,6 +1529,8 @@ describe('Instituições na requisição', () => {
   const AUDIENCE = 'sistemazero'
   const OUTRO_CONSUMIDOR = 'outro-consumidor-hmac-qa'
   const FUNIL_SEGREDO = 'funnel-hmac-qa-segredo-16'
+  // E4: o members pergunta a aula em sala aberta (a regra do Zappy, E6).
+  const MEMBERS_SEGREDO = 'members-hmac-qa-segredo-16'
   let app: Application
   let encaminhado: { path: string; headers: Headers; url: string } | undefined
 
@@ -1417,6 +1642,7 @@ describe('Instituições na requisição', () => {
             ...(montado.consumer ? [montado.consumer] : []),
             { id: 'outro', hmacSecret: OUTRO_CONSUMIDOR },
             { id: 'funnel', hmacSecret: FUNIL_SEGREDO },
+            { id: 'members', hmacSecret: MEMBERS_SEGREDO },
           ],
         },
         forwarder: fakeForwarder((req) => {
@@ -1772,5 +1998,58 @@ describe('Instituições na requisição', () => {
       expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
       expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:coordenacao`)
     }
+  })
+
+  test('E4: o espaço leva o vínculo; só o members pergunta a aula em sala; só o institutions lê o conteúdo', async () => {
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/activities`],
+      ['POST', `${espaco}/activities`],
+      ['POST', `${espaco}/activities/${TAREFA}/threads/${INSCRICAO}/messages`],
+      ['POST', `${espaco}/classes/${TAREFA}/session`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const professor = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'professor' }],
+      })
+      expect({ caminho, status: professor.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:professor`)
+    }
+    // A aula em sala aberta (E6): só o consumidor members, com o token interno do serviço.
+    const status = '/institutions/internal/class-sessions/status'
+    const corpo = JSON.stringify({ institutionId: ID, classId: TAREFA })
+    const ok = await assinado('members', MEMBERS_SEGREDO, status, corpo)
+    expect(ok.status).toBe(200)
+    expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('members')
+    for (const [consumidor, segredo] of [
+      ['institutions', HMAC_SECRET],
+      ['outro', OUTRO_CONSUMIDOR],
+    ] as const) {
+      expect((await assinado(consumidor, segredo, status, corpo)).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    expect((await pedir('POST', status, 'admin')).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    // O conteúdo e as tentativas no members: só o consumidor institutions.
+    for (const caminho of [
+      '/members/internal/school-content/resolve',
+      '/members/internal/school-content/attempts',
+    ]) {
+      const leitura = await assinado('institutions', HMAC_SECRET, caminho, '{}')
+      expect({ caminho, status: leitura.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.url).toBe('http://members.local')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(MEMBERS_TOKEN)
+      expect((await assinado('members', MEMBERS_SEGREDO, caminho, '{}')).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    // A família: conta ativa; o aluno do Kids é recusado pela política.
+    const familia = `/institutions/family/children/${INSCRICAO}/school-messages`
+    expect((await pedir('GET', familia)).status).toBe(401)
+    expect((await pedir('GET', familia, 'customer')).status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
   })
 })
