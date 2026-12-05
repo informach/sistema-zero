@@ -83,32 +83,55 @@ export interface ConfirmedAuthoringViewOptions {
 
 const copyConfirmed = structuredClone
 
-/** Captured state, digest and API are ready before any author script can run. */
-export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOptions) {
-  // Rules, recipient projection and digest are captured in this synchronous preparation.
-  const checked = validateRules(options.rules)
-  if (!checked.ok) throw new PredictionError('RULES_INVALID')
-  const context = captureBridgeContext(options.context)
-  let current = confirmedProjection(options.initial, checked.value)
-  const onError = options.onError
-  const signal = options.signal
-  const onConfirmed = options.onConfirmed ? captureMethod(options.onConfirmed, undefined) : null
-  if (typeof onError !== 'function') throw new AuthoringStateError()
-  const identityMatches = (state: ConfirmedSnapshot) =>
+function snapshotMatchesContext(
+  state: ConfirmedSnapshot,
+  context: ReturnType<typeof captureBridgeContext>,
+) {
+  return (
     state.simulationId === context.simulationId &&
     state.rulesHash === context.rulesHash &&
     state.kernelHash === context.kernelHash &&
     state.privateState.playerSlot === context.playerSlot &&
     state.privateState.seatEpoch === context.seatEpoch
-  if (!identityMatches(current) || current.processGeneration !== context.processGeneration)
+  )
+}
+
+/** Capture bounded recipient data only. This never admits a port or grants execution rights. */
+export function captureConfirmedAuthoringState(input: {
+  readonly rules: unknown
+  readonly context: unknown
+  readonly initial: unknown
+}) {
+  const checked = validateRules(input.rules)
+  if (!checked.ok) throw new PredictionError('RULES_INVALID')
+  const context = captureBridgeContext(input.context)
+  const initial = confirmedProjection(input.initial, checked.value)
+  if (
+    !snapshotMatchesContext(initial, context) ||
+    initial.processGeneration !== context.processGeneration
+  )
     throw new PredictionError('PROTOCOL_MISMATCH')
-  let cursor: EffectWatermarks = planConfirmedEffects(
-    current.effects,
+  const effectCursor = planConfirmedEffects(
+    initial.effects,
     context,
     { public: 0, own: 0 },
-    current.publicState.tick,
+    initial.publicState.tick,
   ).next
   captureBridgeCodec(context, checked.value, 'sandbox')
+  return sealBridgeRecord({ rules: checked.value, context, initial, effectCursor })
+}
+
+/** Captured state, digest and API are ready before any author script can run. */
+export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOptions) {
+  const captured = captureConfirmedAuthoringState(options)
+  const { rules, context } = captured
+  let current = captured.initial
+  const onError = options.onError
+  const signal = options.signal
+  const onConfirmed = options.onConfirmed ? captureMethod(options.onConfirmed, undefined) : null
+  if (typeof onError !== 'function') throw new AuthoringStateError()
+  const identityMatches = (state: ConfirmedSnapshot) => snapshotMatchesContext(state, context)
+  let cursor: EffectWatermarks = captured.effectCursor
   if (signal?.aborted) throw new AuthoringStateError()
   let disposed = false
   let started = false
@@ -117,12 +140,12 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
   const observers = new Map<number, Observer>()
   const pending: KernelEffect[] = []
   const publicFields = new Set(
-    checked.value.globals.filter((field) => field.scope === 'public').map((field) => field.id),
+    rules.globals.filter((field) => field.scope === 'public').map((field) => field.id),
   )
   const fieldValues = new Map(
     current.publicState.globals.map((field) => [field.fieldId, field.value]),
   )
-  const objectiveTargets = new Map(checked.value.objectives.map((goal) => [goal.id, goal.target]))
+  const objectiveTargets = new Map(rules.objectives.map((goal) => [goal.id, goal.target]))
   const completed = new Set(
     current.publicState.objectives.filter((goal) => goal.completed).map((goal) => goal.objectiveId),
   )
@@ -292,7 +315,7 @@ export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOpt
     },
     accept(input: unknown) {
       if (disposed) return false
-      const next = confirmedProjection(input, checked.value)
+      const next = confirmedProjection(input, rules)
       if (!identityMatches(next)) throw new PredictionError('PROTOCOL_MISMATCH')
       if (next.processGeneration < processGeneration) return false
       if (
