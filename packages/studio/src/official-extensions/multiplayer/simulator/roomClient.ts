@@ -5,7 +5,14 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { createRoomConfirmations, type RoomConfirmationSubscription } from './roomConfirmations'
+import {
+  ROOM_CONTROL_DEADLINE_MS,
+  ROOM_SETUP_DEADLINE_MS,
+  ROOM_TRANSPORT_DEADLINE_MS,
+  type RoomWorkerFailure,
+} from './roomDeadlines'
 import type { RoomRequest, RoomRequestBody, RoomResponse, RoomSnapshot } from './roomProtocol'
+import { createSupervisedRoomWorker, ownDirectRoomWorker } from './roomWorkerOwner'
 import type { ConfirmationCloseReason } from './types'
 import {
   type LocalActionRequest,
@@ -19,15 +26,13 @@ import {
  * O lado da página da sala local. A sala roda num Worker (`room.worker.ts`); a página manda
  * pedidos e recebe só as estatísticas e as visões das vagas (`RoomSnapshot`).
  *
- * Supervisão (contrato: `kernelDeadlineMs`): cada tick tem prazo externo de 100 ms. Passou do
- * prazo, o Worker é encerrado inteiro (com as cinco instâncias do kernel) e a sala fica em
- * `failed`, em vez de travar a página. `dispose()` também encerra o Worker.
+ * Um supervisor separado da interface encerra o calculador em 100 ms por tick. Pintura e
+ * coleta da página não fazem um passo já concluído parecer travado. A parada espera o
+ * supervisor confirmar que encerrou seu filho, com as cinco instâncias do kernel.
  */
 
 /** Prazo para abrir e começar: compilar o kernel cinco vezes leva mais que um tick. */
-export const ROOM_SETUP_DEADLINE_MS = 20_000
-/** Prazo das operações sem kernel (entrar, pausar, mandar controle). */
-export const ROOM_CONTROL_DEADLINE_MS = 2_000
+export { ROOM_CONTROL_DEADLINE_MS, ROOM_SETUP_DEADLINE_MS } from './roomDeadlines'
 
 export interface LocalRoomClient {
   readonly snapshot: RoomSnapshot | null
@@ -67,10 +72,6 @@ export interface OpenLocalRoomOptions {
   createWorker?: () => Worker
 }
 
-function defaultWorker(): Worker {
-  return new Worker(new URL('./room.worker.ts', import.meta.url), { type: 'module' })
-}
-
 export async function openLocalRoom(
   config: LocalRoomConfig,
   options: OpenLocalRoomOptions = {},
@@ -84,7 +85,12 @@ export async function openLocalRoom(
     'SHA-256',
     new Uint8Array(canonicalRulesBytes(checked.value)),
   )
-  const worker = (options.createWorker ?? defaultWorker)()
+  const supervised = options.createWorker === undefined
+  const ownedWorker = options.createWorker
+    ? ownDirectRoomWorker(options.createWorker())
+    : createSupervisedRoomWorker()
+  const worker = ownedWorker.worker
+  let physicallyStopped: Promise<void> | null = null
   let nextId = 1
   let closed = false
   let resetting = 0
@@ -118,7 +124,10 @@ export async function openLocalRoom(
     if (closed) return
     closed = true
     confirmations?.closeAll(failed ? 'failed' : 'disposed')
-    worker.terminate()
+    physicallyStopped = ownedWorker.stop()
+    void physicallyStopped.catch((error) => {
+      console.error('[multiplayer-simulator] o encerramento físico não foi confirmado', error)
+    })
     if (failed && snapshot)
       snapshot = {
         stats: { ...snapshot.stats, status: 'failed', failure: reason, liveKernelInstances: 0 },
@@ -132,8 +141,13 @@ export async function openLocalRoom(
     publish()
   }
 
-  worker.onmessage = (event: MessageEvent<RoomResponse>) => {
+  worker.onmessage = (event: MessageEvent<RoomResponse | RoomWorkerFailure>) => {
     const response = event.data
+    if ('type' in response && response.type === 'room-worker-failed') {
+      close(response.reason, true)
+      return
+    }
+    if (!('id' in response)) return
     const entry = waiting.get(response.id)
     if (!entry) return
     waiting.delete(response.id)
@@ -167,7 +181,13 @@ export async function openLocalRoom(
       return Promise.reject(new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.'))
     const id = nextId++
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => close('RUNTIME_BUDGET_EXCEEDED', true), deadlineMs)
+      // Production execution deadlines live in the supervisor. This guard detects a lost
+      // transport; it must not measure page rendering as kernel execution. Injected direct
+      // workers keep the previous page-owned deadlines used by their fault-injection rigs.
+      const timer = setTimeout(
+        () => close(supervised ? 'SERVICE_UNAVAILABLE' : 'RUNTIME_BUDGET_EXCEEDED', true),
+        supervised ? ROOM_TRANSPORT_DEADLINE_MS : deadlineMs,
+      )
       waiting.set(id, { resolve, reject, timer })
       worker.postMessage({ ...body, id } satisfies RoomRequest)
     })
@@ -195,6 +215,14 @@ export async function openLocalRoom(
   } catch (error) {
     // Sala que não abriu não deixa Worker para trás.
     close('A sala de teste não abriu.', false)
+    try {
+      await physicallyStopped
+    } catch (cleanupError) {
+      throw new AggregateError(
+        [error, cleanupError],
+        'A sala não abriu e sua limpeza não foi confirmada.',
+      )
+    }
     throw error
   }
 
@@ -253,7 +281,10 @@ export async function openLocalRoom(
         })
     },
     async dispose() {
-      if (closed) return
+      if (closed) {
+        await physicallyStopped
+        return
+      }
       stepEpoch = Symbol()
       disposing = true
       confirmations?.closeAll('disposed')
@@ -263,6 +294,7 @@ export async function openLocalRoom(
         // Encerrar é o objetivo: o Worker sai de qualquer jeito.
       }
       close('A sala de teste foi encerrada.', false)
+      await physicallyStopped
     },
     injectNetwork: (profile, slot) =>
       control(

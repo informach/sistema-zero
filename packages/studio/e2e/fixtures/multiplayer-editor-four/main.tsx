@@ -80,12 +80,18 @@ function App() {
   const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof inputs>> | null>(null)
   const [phase, setPhase] = useState('abrindo')
   const [error, setError] = useState<string | null>(null)
+  const [checkingProtection, setCheckingProtection] = useState(false)
+  const protection = useRef<HTMLOutputElement>(null)
+  const protectionWorker = useRef<Worker | null>(null)
   const host = useRef<HTMLDivElement>(null),
     proof = useRef<HTMLOutputElement>(null)
   const room = useRef<LocalRoomClient | null>(null),
     clock = useRef<RoomClock | null>(null)
   const runs = useRef<LocalMultiplayerExecution[]>([])
   const controllers = useRef<AbortController[]>([])
+  const restarts = useRef(0),
+    retiredByRoom = useRef(0)
+  const previousNonces = useRef<string[]>([])
   const factory = useRef<PreviewDocumentFactory | null>(null)
   const fail = useCallback((reason: unknown) => {
     setError(String(reason))
@@ -101,6 +107,8 @@ function App() {
     const state = room.current?.snapshot
     proof.current.textContent = JSON.stringify({
       tick: state?.stats.tick ?? 0,
+      restarts: restarts.current,
+      retiredByRoom: retiredByRoom.current,
       kernelHash: loaded?.kernel.hash ?? null,
       instances: state?.stats.liveKernelInstances ?? 0,
       players: state?.stats.players.length ?? 0,
@@ -135,6 +143,7 @@ function App() {
       .catch(fail)
     return () => {
       canceled = true
+      protectionWorker.current?.terminate()
       clock.current?.stop()
       for (const controller of controllers.current) controller.abort()
       void room.current?.dispose()
@@ -190,10 +199,20 @@ function App() {
     for (const slot of slots) await local.join(slot)
     await local.start()
     local.subscribe(publish)
+    await mountDocuments(local, data)
+    clock.current = createRoomClock({ step: (ticks) => local.step(ticks), onError: fail })
+    clock.current.start()
+    publish()
+    setPhase('jogando')
+  }
+  async function mountDocuments(local: LocalRoomClient, data: Awaited<ReturnType<typeof inputs>>) {
+    const createDocument = factory.current
+    const container = host.current
+    if (!createDocument || !container) throw new Error('Fábrica ou janelas indisponíveis.')
     for (const slot of slots) {
       const controller = new AbortController()
       controllers.current.push(controller)
-      const result = await factory.current({
+      const result = await createDocument({
         parentOrigin: location.origin,
         transformScript: (s) => s,
         trustedScripts: [],
@@ -236,6 +255,9 @@ function App() {
       if (!('document' in result) || !result.execution)
         throw new Error('A fábrica recusou a participação.')
       const execution = result.execution
+      if (previousNonces.current[slot - 1] === execution.context.nonce)
+        throw new Error('Um documento novo reutilizou a identidade da execução anterior.')
+      previousNonces.current[slot - 1] = execution.context.nonce
       runs.current.push(execution)
       const frame = document.createElement('iframe')
       frame.title = `Tela do Jogador ${slot}`
@@ -265,15 +287,68 @@ function App() {
         )
       })
       frame.srcdoc = result.document
-      const section = host.current.querySelector(`[data-host="${slot}"]`)
+      const section = container.querySelector(`[data-host="${slot}"]`)
       if (!section) throw new Error('Janela ausente.')
       section.append(frame)
       await bound
     }
-    clock.current = createRoomClock({ step: (ticks) => local.step(ticks), onError: fail })
-    clock.current.start()
+  }
+  async function restart() {
+    const local = room.current
+    if (!loaded || !local) throw new Error('Sala ausente.')
+    setPhase('recomecando')
+    clock.current?.stop()
+    await local.step()
+    const old = runs.current
+    await local.reset()
+    // The real room must revoke streams before any manual controller cleanup.
+    const reasons = await Promise.all(old.map((run) => run.closed))
+    if (reasons.some((reason) => reason !== 'replaced') || old.some((run) => !run.signal.aborted))
+      throw new Error('A sala não revogou todas as execuções antigas.')
+    retiredByRoom.current += old.length
+    await Promise.all(old.map((run) => run.close('replaced')))
+    for (const controller of controllers.current) controller.abort()
+    controllers.current = []
+    runs.current = []
+    host.current?.querySelectorAll('iframe').forEach((frame) => {
+      frame.remove()
+    })
+    await local.start()
+    await mountDocuments(local, loaded)
+    restarts.current++
+    clock.current?.start()
     publish()
     setPhase('jogando')
+  }
+  async function checkProtection() {
+    if (protectionWorker.current) throw new Error('A prova de proteção já está aberta.')
+    setCheckingProtection(true)
+    const worker = new Worker(new URL('./deadline-probe.worker.ts', import.meta.url), {
+      type: 'module',
+    })
+    protectionWorker.current = worker
+    try {
+      const result = await new Promise<unknown>((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error('A prova de proteção não respondeu.')),
+          5_000,
+        )
+        worker.onmessage = (event: MessageEvent<unknown>) => {
+          clearTimeout(timer)
+          resolve(event.data)
+        }
+        worker.onerror = (event) => {
+          event.preventDefault()
+          clearTimeout(timer)
+          reject(new Error('A prova de proteção não abriu.'))
+        }
+      })
+      if (protection.current) protection.current.textContent = JSON.stringify(result)
+    } finally {
+      worker.terminate()
+      protectionWorker.current = null
+      setCheckingProtection(false)
+    }
   }
   async function leaveFirst() {
     const execution = runs.current[0],
@@ -368,9 +443,25 @@ function App() {
                 type="button"
                 className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
                 disabled={phase !== 'jogando'}
+                onClick={() => void restart().catch(fail)}
+              >
+                Recomeçar a sala
+              </button>
+              <button
+                type="button"
+                className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
+                disabled={phase !== 'jogando'}
                 onClick={replaceProject}
               >
                 Trocar o projeto
+              </button>
+              <button
+                type="button"
+                className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
+                disabled={phase !== 'pronto' || checkingProtection}
+                onClick={() => void checkProtection().catch(fail)}
+              >
+                Conferir proteção do calculador
               </button>
             </div>
             <div ref={host} className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -391,6 +482,7 @@ function App() {
               ref={proof}
               aria-label="Dados públicos da prova"
             />
+            <output ref={protection} aria-label="Prova do prazo" className="block text-xs" />
             <div hidden>
               <PreviewIframe />
             </div>
