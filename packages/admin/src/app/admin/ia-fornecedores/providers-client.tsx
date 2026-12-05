@@ -302,6 +302,7 @@ function UseRow({
                   <span>{AI_PROVIDER_LABELS[provider]}</span>
                   <Input
                     list={listId}
+                    aria-label={`Modelo ${AI_PROVIDER_LABELS[provider]} para ${AI_USE_LABELS[use]}`}
                     value={text}
                     disabled={!canEdit}
                     placeholder={

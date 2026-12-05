@@ -1633,3 +1633,25 @@ em bancos GUID removidos; Admin helpers6/22; configuração Gateway1/7. Contrato
 e Members têm provas próprias descritas na entrega. Nenhuma chamada de fornecedor,
 cobrança, e-mail real ou alteração em produção. Tipos globais, navegador e deploy
 seguem obrigatórios: estes resultados não aprovam a etapa2 nem a oferta comercial.
+
+
+## FAM-110 — rodada atrasada contava na etapa seguinte da biblioteca
+
+Os novos passos reutilizavam o palco do jogo apenas por revisão. Duas etapas
+com revisão1 compartilhavam iframe, permitindo que mensagem da primeira contasse
+como partida da segunda. RED comportamental confirmou uma participação indevida.
+O palco agora pertence à tentativa+etapa+projeto+revisão, destruindo a janela
+anterior na troca. A prova usa player nativo e um editor leve declarado; não é
+execução de jogo real no tablet. Os mocks foram isolados pelo helper existente,
+sem afirmar que a composição anterior reproduziu contaminação do player público.
+A faixa de orientação e a lista de pendências podem repetir texto legitimamente;
+a prova de navegador agora confere a faixa pelo seu escopo sem remover o aceite.
+
+### Qualificação incremental da composição AI
+
+O grupo SQL AI47531291656 passou. O tipo RequestInfo de DOM no teste da fonte
+nominal não existe no tsconfig Bun; trocado por Parameters<typeof fetch>[0], sem
+cast nem alteração de contrato. A prova de navegador identificou nome acessível
+variável do modelo quando aparece o aviso de preço. O campo ganhou rótulo explícito
+por fornecedor/uso, preservando o aviso. A nova rodada de navegador e o CI global
+continuam obrigatórios; não declarar aceite com base na correção de fixtures.

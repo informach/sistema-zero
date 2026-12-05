@@ -3141,3 +3141,17 @@ Aplicação cb142bc45 passou o job obrigatório ci; deploy-staging está em curs
 Novos lotes de bibliotecas atée52a276a2 entram na próxima integração/revisão.
 Não há aceite comercial nem confirmação do corte privado enquanto a implantação
 e o roteiro operacional não forem conferidos. Nenhuma mudança em produção.
+
+
+### Coordenação — integração b92 e bloqueio de implantação anterior
+
+b92e67ed6 publicado nas branches staging/review: AI0001–0002, correções106–109,
+merge bibliotecas atée52 e registro dos três nomes novos de autoridade no IaC.
+GitHub RAILWAY_AI_SERVICE_ID conferido: f8d45a72-17da-4c04-aef5-ffa2baf2e770.
+47523291513 passou ci, mas deploy recusou plano que excluía variáveis AI criadas
+após aquele SHA; nenhuma exclusão aplicada. A execução global e52/47529671432 foi
+cancelada pela coordenação: já tinha interface vermelha e não continha as correções
+AI nem preservava a nova fonte no IaC. Liberou a composição corrigida, sem pular
+gates. CI b92 iniciou; SQL AI passou. Ajustes de tipo do teste, rótulo acessível e
+rodadas da biblioteca seguem na próxima publicação. O serviço AI ainda estava
+sem deployment na última conferência; etapa2 não integrada/ativada.

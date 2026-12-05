@@ -11,7 +11,7 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
 - [Fonte editável](../../propostas/sistema-zero-familia-2026-12-03/index.html) e
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
-  59ca96370, incluindo as demonstrações adultas, conferência automática, níveis e compra avulsa de bibliotecas.
+  e52a276a2, incluindo demonstrações adultas, conferência automática, níveis, compra avulsa, etapas/rodadas do Jogo de Treino e serviço central de IA etapa1.
 - Correções publicadas em staging até `61c448e45d8eaed45b75999d35e0cade13493e77`.
   Inclui FAM-90 (Mural completo por páginas), isolamento das fixtures SQL/fiscal e
   FAM-91 (caminhos oficiais do Jogo de Treino para o catálogo do Zappy).
@@ -19,7 +19,13 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
   FAM-93 atualiza a prova independente dos seis runtimes e dos30pares de conflito.
   CI global47505615964 e implantação concluídos em05/12; Auth, Members, Payments, Fiscal, Família, Kids e Admin no mesmo SHA, anteriores retirados.
   Lotes937af931d/4866cdc75/8b4d81d6e e fixtures872bca5d3 incorporados; correções74fcd94bc/3214aa7d7 publicadas.
-  Correções94–104 publicadas em3a4b4f2cb/b28ac7b2b; fechamento de tipos/fixtures e operação em nova composição. CI completo e corte de emissão ainda pendentes.
+  Correções94–104 publicadas em3a4b4f2cb/b28ac7b2b/cb142bc45. O job obrigatório ci
+  de47523291513 passou; deploy recusado pelo gate de IaC ao encontrar variáveis da IA
+  criada depois, sem aplicar as exclusões propostas. Não equivale a implantação.
+  FAM105–109 e lotes novos incorporados em b92e67ed6; sua qualificação ainda em curso.
+  AI e Auth/Gateway reais têm provas focais; etapa2 dos consumidores não foi recebida
+  nem ativada. Corte de emissão privada, template de retenção e prova do worker após
+  nova implantação continuam pendentes.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -38,6 +44,7 @@ Recebimento, correção, qualificação, deploy e aceite comercial permanecem es
 | Bibliotecas e duplas | Acervo dinâmico, guias e sugestões; páginas completas sem prefixos24/50/200; cursores UTC6 por sujeito/finalidade; sessão do documento e respostas tardias isoladas em Família/Kids. |
 | Experiência | Retomada fiel ao progresso, estados de erro explícitos, variante confirmada antes de começar, validação pendente sem falsa conclusão; identidade visual mantida em computador/tablet/celular. |
 | Jogo de Treino | Categoria oficial composta no mapa e na prova da paleta; Zappy recebe caminhos completos dos40 blocos, preservando os gates da aula e as três áreas do projeto. |
+| Serviço central de IA (etapa1) | Reservas duráveis, orçamento por estimativa, custos incertos preservados, CAS e sessão/papel atuais do Auth. Consumidores antigos seguem fora desse contador até corte próprio; nenhum fornecedor real foi chamado no review. |
 
 O [registro de achados](achados.md) contém causa, reprodução, correção e limites de cada bloco.
 A [revisão anterior do Admin](../admin-melhoria/revisao-2026-12-04.md) foi preservada; seus resultados

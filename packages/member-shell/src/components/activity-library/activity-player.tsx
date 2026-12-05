@@ -468,7 +468,7 @@ export function ActivityPlayer({
             <>
               {latest && playProject ? (
                 <PlayStage
-                  key={latest.revision}
+                  key={`${attempt.id}:${step.id}:${projectStepId}:${latest.revision}`}
                   project={playProject}
                   title={view.activityTitle}
                   onRoundPlayed={recordPlayFromGame}

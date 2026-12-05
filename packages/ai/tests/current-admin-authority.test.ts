@@ -47,7 +47,7 @@ test('native AI client signs only the generic identity source without forwarding
   let calls = 0
   const original = fetch
   const fetchImpl: typeof fetch = Object.assign(
-    async (input: RequestInfo | URL, init?: RequestInit) => {
+    async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       calls++
       expect(String(input)).toBe('http://gateway.test/auth/internal/own-regular-session')
       expect(init?.redirect).toBe('error')

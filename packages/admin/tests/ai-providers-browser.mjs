@@ -295,16 +295,16 @@ try {
   await page.getByLabel('Como Pensa escolhe o fornecedor').selectOption('custom')
   const pensa = page.locator('div.rounded-lg.border.p-3', { hasText: 'Fila em uso' }).nth(3)
   await pensa
-    .getByRole('combobox', { name: 'Claude (Anthropic)', exact: true })
+    .getByLabel('Modelo Claude (Anthropic) para Pensa', { exact: true })
     .fill('claude-haiku-4-5')
-  await pensa.getByRole('combobox', { name: 'OpenAI', exact: true }).fill('gpt-x-sem-preco')
+  await pensa.getByLabel('Modelo OpenAI para Pensa', { exact: true }).fill('gpt-x-sem-preco')
   await page
     .getByText('Sem preço conhecido: cadastre o preço para contabilizar o uso e aplicar o teto')
     .waitFor()
-  const models = pensa.getByRole('combobox', { name: 'OpenAI', exact: true })
+  const models = pensa.getByLabel('Modelo OpenAI para Pensa', { exact: true })
   await models.fill('gpt-4.1,')
   assert.equal(
-    await models.inputValue(),
+    (await models.inputValue()).trimEnd(),
     'gpt-4.1,',
     'digitar a vírgula não apaga o segundo modelo',
   )

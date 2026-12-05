@@ -175,7 +175,10 @@ await runKidsComponentBrowser(
       }
     }
     await page.goto(`${base}/bibliotecas`)
-    await page.getByText('Jogue a versão mais recente do projeto.').waitFor()
+    await page
+      .locator('[data-activity-guidance]')
+      .getByText('Jogue a versão mais recente do projeto.', { exact: true })
+      .waitFor()
     assert.equal(
       await page.getByRole('button', { name: 'Concluir atividade', exact: true }).isDisabled(),
       true,
