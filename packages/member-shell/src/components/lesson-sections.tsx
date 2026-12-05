@@ -264,11 +264,13 @@ function BlockScope({
             }
           : undefined,
         onVideoProgress: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           if (Date.now() - savedAt.current >= 10000) save(position)
         },
         onVideoFlush: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           save(position)
@@ -289,9 +291,13 @@ function BlockScope({
           )
             save(seconds.current)
         },
-        onVideoPlayingChange: videoBus
-          ? (playing) => videoBus.setPlaying(block.id, playing)
-          : undefined,
+        onVideoPlayingChange:
+          videoBus || parent.onLearnerActivity
+            ? (playing) => {
+                if (playing) parent.onLearnerActivity?.()
+                videoBus?.setPlaying(block.id, playing)
+              }
+            : undefined,
         registerVideoControls: videoBus
           ? (controls) => videoBus.setControls(block.id, controls)
           : undefined,
@@ -1031,7 +1037,11 @@ function LessonSectionsContent({
           </p>
         )}
         <BlockScope block={block} lesson={lesson}>
-          {isGalleryBlock(block.content) ? (
+          {isGalleryBlock(block.content) && player?.deliveryUnavailable?.gallery ? (
+            <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+              {player.deliveryUnavailable.gallery}
+            </p>
+          ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery
               block={block}
               tool={block.content.kind}

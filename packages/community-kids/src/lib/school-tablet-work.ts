@@ -82,10 +82,41 @@ export function schoolWorkVersion(): number {
   return version
 }
 
-/** Depois de sair: o próximo colega começa do zero (a lista e os rascunhos). */
+/**
+ * C2: o editor da aula (Estúdio, Pinta e Molda) guarda o rascunho sozinho na nuvem da escola. O
+ * player registra aqui como mandar o que falta (`flushAll` da nuvem do crachá); o "Sair" chama antes
+ * de conferir a lista, e o item aparece como "Salvando", "Salvo" ou o que falhou. Fica registrado
+ * depois de sair da aula (a nuvem continua na memória da página) e some no `resetSchoolWork`.
+ */
+const flushers = new Map<string, { label: string; flush: (limitMs: number) => Promise<void> }>()
+
+export function registerSchoolFlush(
+  key: string,
+  label: string,
+  flush: (limitMs: number) => Promise<void>,
+): void {
+  flushers.set(key, { label, flush })
+}
+
+export async function flushSchoolWork(limitMs: number): Promise<void> {
+  await Promise.all(
+    [...flushers].map(async ([key, { label, flush }]) => {
+      trackSchoolWork(key, label, 'saving')
+      try {
+        await flush(limitMs)
+        trackSchoolWork(key, label, 'saved')
+      } catch {
+        trackSchoolWork(key, label, 'failed')
+      }
+    }),
+  )
+}
+
+/** Depois de sair: o próximo colega começa do zero (a lista, os rascunhos e o editor). */
 export function resetSchoolWork(): void {
   items.clear()
   drafts.clear()
+  flushers.clear()
   emit()
 }
 

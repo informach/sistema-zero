@@ -46,6 +46,8 @@ const parent: KidsSessionClaim = { kind: 'parent', sessionId: randomUUID(), auth
 /** C2: o que a sessão do crachá alcança do player comum, cada caminho com o seu método. */
 const OPEN: readonly (readonly [string, string])[] = [
   ['GET', course],
+  // O tablet chega ao curso pelo id da atividade da escola (o Members aceita o id ou o slug).
+  ['GET', `/members/courses/${LESSON}`],
   ['GET', lesson],
   ['PUT', `${lesson}/position`],
   ['POST', `${native}/complete`],

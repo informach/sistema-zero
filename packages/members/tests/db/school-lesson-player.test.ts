@@ -435,6 +435,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const detail = await course.schoolDetail(request(), slug())
       expect(detail.viewMode).toBe('study')
       expect(detail.access.accessType).toBe('institution_contract')
+      // O tablet chega pelo id do curso da atividade da escola: a mesma projeção, com o slug.
+      const byId = await course.schoolDetail(request(), courseId.toUpperCase())
+      expect([byId.viewMode, byId.slug]).toEqual(['study', slug()])
+      expect(await failure(course.schoolDetail(request(), outsideCourseId))).toBeInstanceOf(
+        CourseNotFoundError,
+      )
       const view = await execution.open(request(), slug(), lessonId, 'kids')
       expect(view.id).toBe(lessonId)
       expect(view.completed).toBe(false)

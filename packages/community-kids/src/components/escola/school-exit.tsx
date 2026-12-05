@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  flushSchoolWork,
   pendingSchoolWork,
   resetSchoolWork,
   SCHOOL_WORK_LABELS,
@@ -100,11 +101,14 @@ export function SchoolExit({
   useEffect(() => {
     if (started.current) return
     started.current = true
-    void settled(waitMs).then(() => {
-      const pending = pendingSchoolWork()
-      if (pending.length) setState({ kind: 'pending', items: pending })
-      else void leave()
-    })
+    // C2: o rascunho do editor da aula sobe antes de conferir (até o mesmo prazo).
+    void flushSchoolWork(waitMs)
+      .then(() => settled(waitMs))
+      .then(() => {
+        const pending = pendingSchoolWork()
+        if (pending.length) setState({ kind: 'pending', items: pending })
+        else void leave()
+      })
   }, [leave, waitMs])
 
   return (

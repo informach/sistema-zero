@@ -23,6 +23,8 @@ import type {
 } from './learning-course-authorization'
 import type { SchoolLearningExecutionRequest } from './learning-execution-request'
 
+const COURSE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export interface CourseContentPreviewView {
   viewMode: 'content_preview'
   id: string
@@ -91,13 +93,18 @@ export class LearnerCourseService {
     }
     return this.projectStudy(scope)
   }
-  /** Backend projection only. Badge entry, admission and the full player are a separate joint cut. */
+  /**
+   * C2: the badge course page. The tablet knows the course by the school activity (its id) or by
+   * the slug; either way the school source (seat, shared Journey) authorizes it, never an account.
+   */
   async schoolDetail(
     request: SchoolLearningExecutionRequest,
     slug: string,
   ): Promise<NativeLearningCourseView> {
     const authorization = this.deps.schoolAuthorization
-    const record = await this.deps.catalogue.findCourseBySlug?.(slug)
+    const record =
+      (await this.deps.catalogue.findCourseBySlug?.(slug)) ??
+      (COURSE_ID.test(slug) ? await this.deps.catalogue.findCourseById(slug.toLowerCase()) : null)
     if (!authorization || !record) throw new ForbiddenError('O curso escolar está indisponível.')
     const scope = await authorization.course(request, record.id)
     return this.projectStudy(scope)

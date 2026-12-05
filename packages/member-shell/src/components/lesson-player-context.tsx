@@ -111,6 +111,18 @@ export interface LessonPlayerContextValue {
    * Ausente = link.
    */
   helpLinks?: boolean
+  /**
+   * C2 (tablet da escola): a criança está fazendo algo que a janela não vê (o vídeo é um iframe).
+   * O `LessonSections` chama a cada andamento, pausa e play do vídeo; o tablet renova a sessão do
+   * crachá com isso. Ausente = nada.
+   */
+  onLearnerActivity?: () => void
+  /**
+   * C2 (tablet da escola): a entrega que esta sessão não alcança. O bloco mostra o texto no lugar do
+   * botão de enviar (o desenho do Pinta e a entrega pela galeria ainda só valem na conta). Ausente =
+   * as entregas de sempre.
+   */
+  deliveryUnavailable?: { pinta?: string; gallery?: string }
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */

@@ -38,7 +38,6 @@ const TABLET = '44444444-4444-4444-8444-444444444444'
 const ESCOLA = '55555555-5555-4555-8555-555555555555'
 const CRACHA = '66666666-6666-4666-8666-666666666666'
 const ATIVIDADE = '77777777-7777-4777-8777-777777777777'
-const AULA = '88888888-8888-4888-8888-888888888888'
 const DEVICE_TOKEN = 'a'.repeat(43)
 
 type Sent = { method: string; path: string; headers: Headers; body: unknown }
@@ -85,7 +84,6 @@ function req(path: string, init: { method?: string; body?: unknown; session?: st
   })
 }
 const params = (id: string) => ({ params: Promise.resolve({ id }) })
-const lesson = (lessonId: string) => ({ params: Promise.resolve({ lessonId }) })
 
 async function json(res: Response) {
   return { status: res.status, body: (await res.json()) as Record<string, unknown> }
@@ -288,7 +286,7 @@ describe('a sessão do crachá nas rotas do aluno (K2 a K5, K7)', () => {
     expect(sent).toEqual([])
   })
 
-  test('a lista, abrir, os recados, o chamado, a tentativa e a aula vão à borda com o Bearer do tablet', async () => {
+  test('a lista, abrir, os recados, o chamado e a tentativa vão à borda com o Bearer do tablet', async () => {
     await signedIn()
     const access = jar.get(names.accessCookie) ?? ''
     await routes.schoolActivities.GET(req('/api/escola/atividades'))
@@ -320,19 +318,9 @@ describe('a sessão do crachá nas rotas do aluno (K2 a K5, K7)', () => {
       req(`/api/escola/atividades/${ATIVIDADE}/tentativa`, { method: 'POST', session: SESSAO }),
       params(ATIVIDADE),
     )
-    await routes.schoolLesson.GET(req(`/api/escola/aulas/${AULA}`), lesson(AULA))
-    await routes.schoolLessonPosition.PUT(
-      req(`/api/escola/aulas/${AULA}/posicao`, {
-        method: 'PUT',
-        session: SESSAO,
-        body: { seconds: 42 },
-      }),
-      lesson(AULA),
-    )
-    await routes.schoolLessonComplete.POST(
-      req(`/api/escola/aulas/${AULA}/concluir`, { method: 'POST', session: SESSAO }),
-      lesson(AULA),
-    )
+    // C2: a aula saiu daqui (player comum, `school-learning.ts`); as rotas do E6 não existem mais.
+    expect('schoolLesson' in routes || 'schoolLessonPosition' in routes).toBe(false)
+    expect('schoolLessonComplete' in routes).toBe(false)
     expect(sent.map((c) => [c.method, c.path, c.body])).toEqual([
       ['GET', '/institutions/school-student/activities', null],
       ['POST', `/institutions/school-student/activities/${ATIVIDADE}/open`, {}],
@@ -348,9 +336,6 @@ describe('a sessão do crachá nas rotas do aluno (K2 a K5, K7)', () => {
         { kind: 'ajuda', part: 'Testar com e sem a chave' },
       ],
       ['POST', `/members/school-student/activities/${ATIVIDADE}/attempt`, null],
-      ['GET', `/members/school-student/lessons/${AULA}`, null],
-      ['PUT', `/members/school-student/lessons/${AULA}/position`, { seconds: 42 }],
-      ['POST', `/members/school-student/lessons/${AULA}/complete`, null],
     ])
     for (const call of sent) expect(call.headers.get('authorization')).toBe(`Bearer ${access}`)
   })

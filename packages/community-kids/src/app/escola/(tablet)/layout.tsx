@@ -1,3 +1,4 @@
+import { SCHOOL_LESSON_API_BASE } from '@sistemazero/member-shell/lib/session-fetch'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import type { ReactNode } from 'react'
@@ -32,6 +33,9 @@ export default async function SchoolTabletLayout({ children }: { children: React
     <SchoolSessionProvider
       session={{ sessionId: session.sessionId, nickname: name, idleExpiresAt: session.expiresAt }}
     >
+      {/* C2: a prova da página e o BFF do player comum (a aula fala com a sessão do crachá). */}
+      <meta name="sz-session" content={session.sessionId} />
+      <meta name="sz-lesson-api" content={SCHOOL_LESSON_API_BASE} />
       <SchoolTabletFrame
         nickname={name}
         className={activities?.[0]?.className ?? null}

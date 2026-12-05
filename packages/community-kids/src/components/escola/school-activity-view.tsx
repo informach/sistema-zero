@@ -17,7 +17,7 @@ const BUTTON =
 export interface SchoolActivityLesson {
   parts: { id: string; title: string }[]
   completed: boolean
-  /** `false`: a aula pede o que só a conta guarda e termina com a professora. */
+  /** `false`: a aula pede o que o tablet ainda não alcança (C2) e termina com a professora. */
   completionAvailable: boolean
 }
 

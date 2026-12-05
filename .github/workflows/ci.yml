@@ -862,9 +862,9 @@ jobs:
         run: node packages/familia/tests/help-routing-browser.mjs
       - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
-      - name: Kids com escola no tablet (lote K, K1 a K7)
+      - name: Kids com escola no tablet (lote K, K1 a K7; C2, a aula no player comum)
         run: |
-          for prova in entrar inicio atividade recados mural sair atividades; do
+          for prova in entrar inicio atividade aula recados mural sair atividades; do
             node "packages/community-kids/tests/escola-${prova}-browser.mjs"
           done
       - name: Família com escola (lote F, F1 a F7)

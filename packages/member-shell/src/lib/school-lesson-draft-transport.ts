@@ -67,8 +67,11 @@ export interface SchoolLessonDraftOptions {
   lessonId: string
   /** A sessão do crachá desta página (`x-sz-session`). */
   sessionId: string
-  /** O perfil do crachá (as marcas de sincronia são do perfil). */
-  profileId: string
+  /**
+   * O perfil do crachá (as marcas de sincronia são do perfil). C2: a página do tablet não recebe o
+   * perfil; sem ele, as marcas ficam presas à sessão do crachá.
+   */
+  profileId?: string
   fetch?: FetchLike
   marks?: Partial<Record<Ferramenta, SyncedMarks>>
   gzip?: (text: string) => Promise<Uint8Array>
@@ -630,7 +633,7 @@ export function createSchoolLessonDraftCloud(
     (typeof localStorage === 'undefined'
       ? createMemorySyncedMarks()
       : createStoredSyncedMarks(
-          `sz:creations-synced:escola:lesson-${ferramenta}:${options.profileId}`,
+          `sz:creations-synced:escola:lesson-${ferramenta}:${options.profileId ?? options.sessionId}`,
         ))
   const channel = (ferramenta: Ferramenta) =>
     canalEscola(ferramenta, {
@@ -662,7 +665,7 @@ export function createSchoolLessonDraftCloud(
 export function schoolLessonDraftCloudFor(input: {
   lessonId: string
   sessionId: string
-  profileId: string
+  profileId?: string
 }): KidsLessonDraftCloud {
   const KEY = Symbol.for('sz.escola.lesson-drafts')
   const store = globalThis as unknown as Record<symbol, Map<string, KidsLessonDraftCloud>>

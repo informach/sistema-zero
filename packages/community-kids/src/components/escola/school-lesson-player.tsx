@@ -1,0 +1,261 @@
+'use client'
+
+import { lessonCompletionRequirements } from '@sistemazero/core/learning'
+import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
+import {
+  type LessonPlayerContextValue,
+  LessonPlayerProvider,
+} from '@sistemazero/member-shell/components/lesson-player-context'
+import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
+import {
+  LessonSections,
+  useLessonLearning,
+} from '@sistemazero/member-shell/components/lesson-sections'
+import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
+import { schoolLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
+import { Spinner } from '@sistemazero/ui/spinner'
+import { CheckCircle2 } from 'lucide-react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
+import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
+import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
+import { apiSend } from '@/lib/api'
+import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
+import { conclusaoRecusada } from '@/lib/lesson-copy'
+import type { PosicaoNaAula } from '@/lib/lesson-progress'
+import { schoolTabletErrorText } from '@/lib/school-tablet'
+import { registerSchoolFlush, trackSchoolWork } from '@/lib/school-tablet-work'
+import type { CourseDetailView, LessonDetailView } from '@/lib/types'
+import { useSchoolActivity, useSchoolApi } from './school-session'
+
+/** O que o tablet ainda não envia: o texto aparece no lugar do botão de enviar. */
+const DELIVERY_UNAVAILABLE = {
+  pinta: 'O envio do desenho ainda não abre no tablet. O seu desenho fica guardado.',
+  gallery: 'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+}
+
+type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
+
+/**
+ * C2 (Sistema Zero Escola): a aula da Jornada no tablet com o player comum (as mesmas peças do Kids
+ * de casa: partes, vídeo, quiz, Estúdio, Pinta, Molda, objetivos e conclusão). A autoridade é a
+ * sessão do crachá: o documento do tablet declara o BFF do crachá (`sz-lesson-api`), e o player
+ * fala com `/api/escola/membros/*` e com os rascunhos do C1, nunca com a sessão do Kids. O Members
+ * decide pela vaga da escola e pela regra real da aula; o que falta continua recusado, com o recado
+ * de sempre. Fora do tablet: certificado, mural, ajuda da aula ("Chamar a professora" é o recado da
+ * atividade), Zappy e as entregas que ainda só valem na conta.
+ */
+export function SchoolLessonPlayer(props: {
+  course: CourseDetailView
+  lesson: LessonDetailView
+  activityId: string
+  /** A sessão do crachá desta página: isola o rascunho local e a nuvem de cada aluno no tablet. */
+  sessionId: string
+}) {
+  return (
+    <LessonResume lesson={props.lesson} viewerId={props.sessionId}>
+      {(lesson) => <ResumedSchoolLessonPlayer {...props} lesson={lesson} />}
+    </LessonResume>
+  )
+}
+
+function ResumedSchoolLessonPlayer({
+  course,
+  lesson,
+  activityId,
+  sessionId,
+}: {
+  course: CourseDetailView
+  lesson: LessonDetailView
+  activityId: string
+  sessionId: string
+}) {
+  const router = useRouter()
+  const refreshLesson = useLessonRefresh(() => router.refresh())
+  const learning = useLessonLearning(lesson, sessionId)
+  const { markActivity } = useSchoolActivity()
+  const { call } = useSchoolApi()
+  const workKey = `aula:${lesson.id}`
+  const lessonDrafts = useMemo(
+    () =>
+      typeof window === 'undefined'
+        ? null
+        : schoolLessonDraftCloudFor({ lessonId: lesson.id, sessionId }),
+    [lesson.id, sessionId],
+  )
+  // O "Sair" sobe o rascunho do editor antes de conferir (a nuvem fica na memória da página).
+  useEffect(() => {
+    if (!lessonDrafts) return
+    registerSchoolFlush(`rascunho:${lesson.id}`, `Rascunho de ${lesson.title}`, (limitMs) =>
+      lessonDrafts.flushAll(limitMs),
+    )
+  }, [lessonDrafts, lesson.id, lesson.title])
+
+  const requirements = lessonCompletionRequirements({
+    ...lesson,
+    learningProgress: learning.progress,
+  })
+  const completeBlocked = requirements.some((r) => !r.complete)
+  const [secao, setSecao] = useState<PosicaoNaAula | null>(null)
+  const aoTrocarSecao = useCallback((p: PosicaoNaAula) => {
+    setSecao((antes) => (antes && antes.index === p.index && antes.total === p.total ? antes : p))
+  }, [])
+  const posicaoInicial = useMemo<PosicaoNaAula | null>(() => {
+    const lista = lesson.sections ?? []
+    if (lista.length === 0) return null
+    const i = lista.findIndex((s) => s.id === lesson.learningProgress?.sectionId)
+    return { index: i >= 0 ? i : 0, total: lista.length }
+  }, [lesson.sections, lesson.learningProgress?.sectionId])
+  const [done, setDone] = useState<Done>(
+    lesson.completed ? { kind: 'ok', text: 'Você já concluiu esta aula.' } : { kind: 'idle' },
+  )
+  const [help, setHelp] = useState<string | null>(null)
+  const completedRef = useRef(lesson.completed)
+
+  const complete = useCallback(async () => {
+    if (completedRef.current) return
+    setDone({ kind: 'busy' })
+    trackSchoolWork(workKey, lesson.title, 'saving')
+    try {
+      const sendCompletion = () =>
+        apiSend(`/api/members/lessons/${encodeURIComponent(lesson.id)}/complete`, 'POST')
+      const sections = lesson.sections ?? []
+      if (lessonDrafts)
+        await lessonDrafts.withSavedDrafts(lesson.id, sendCompletion, {
+          confirm: upToDateWorkspaceIds(sections, secao?.index ?? 0, sections.length),
+        })
+      else await sendCompletion()
+      completedRef.current = true
+      trackSchoolWork(workKey, lesson.title, 'saved')
+      setDone({ kind: 'ok', text: 'Aula concluída! A professora vê que você terminou.' })
+      refreshLesson()
+    } catch (error) {
+      trackSchoolWork(workKey, lesson.title, 'failed')
+      setDone({ kind: 'error', text: conclusaoRecusada(error) })
+    }
+  }, [workKey, lesson.id, lesson.title, lesson.sections, lessonDrafts, secao?.index, refreshLesson])
+
+  async function callTeacher() {
+    const part = (lesson.sections ?? [])[secao?.index ?? posicaoInicial?.index ?? 0]?.title
+    const result = await call(`/api/escola/atividades/${activityId}/ajuda`, {
+      method: 'POST',
+      body: part ? { part } : {},
+    })
+    setHelp(
+      result.status === 201 || result.status === 200
+        ? 'A professora foi chamada. Ela vem até você ou responde aqui no tablet.'
+        : schoolTabletErrorText(result.status, result.code),
+    )
+  }
+
+  const playerContext = useMemo<LessonPlayerContextValue>(
+    () => ({
+      lessonId: lesson.id,
+      courseSlug: course.slug,
+      showActivityRequirement: false,
+      streakHidden: true,
+      viewerWatermark: null,
+      viewerId: sessionId,
+      voiceInput: false,
+      helpRequests: false,
+      helpLinks: false,
+      initialPositionSeconds: lesson.positionSeconds,
+      learningProgress: learning.progress,
+      onLearningProgress: learning.onProgress,
+      refreshAfterLearning: refreshLesson,
+      refreshAfterQuiz: refreshLesson,
+      refreshAfterStudio: refreshLesson,
+      lessonDrafts,
+      onLearnerActivity: markActivity,
+      deliveryUnavailable: DELIVERY_UNAVAILABLE,
+      videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
+      renderInstruction: (text, pose = 'speaking', speech) => (
+        <DialogueBlockView
+          content={{ kind: 'dialogue', text, pose }}
+          speech={speech}
+          mascot={<KidsMascotAnimated expression={pose} className="size-16 sm:size-20" />}
+        />
+      ),
+    }),
+    [
+      lesson.id,
+      lesson.positionSeconds,
+      course.slug,
+      sessionId,
+      learning.progress,
+      learning.onProgress,
+      refreshLesson,
+      lessonDrafts,
+      markActivity,
+    ],
+  )
+
+  const completionAction =
+    done.kind === 'ok' ? (
+      <span className="inline-flex items-center gap-2 font-extrabold text-[0.9375rem]">
+        <CheckCircle2 className="size-5 text-(--success-foreground)" aria-hidden />
+        Aula concluída
+      </span>
+    ) : (
+      <button
+        type="button"
+        onClick={() => void complete()}
+        disabled={done.kind === 'busy' || completeBlocked}
+        className="sz-btn-gradient h-12 gap-2 px-7 text-base disabled:cursor-not-allowed disabled:opacity-55"
+      >
+        {done.kind === 'busy' ? <Spinner /> : <CheckCircle2 className="size-5" aria-hidden />}
+        Concluir aula
+      </button>
+    )
+  const completionMessage =
+    done.kind === 'ok' || done.kind === 'error'
+      ? done.text
+      : kidsLessonCompletionMessage(requirements, { completed: false, nextLessonLocked: false })
+
+  return (
+    <LessonPlayerProvider value={playerContext}>
+      <div className="flex flex-col gap-6">
+        <div className="mx-auto flex w-full max-w-[860px] flex-wrap items-center gap-3 md:gap-4">
+          <Link
+            href={`/escola/atividades/${activityId}`}
+            prefetch={false}
+            className="font-bold underline"
+          >
+            Voltar para a atividade
+          </Link>
+          <KidsLessonProgress
+            progress={lesson.sectionProgress}
+            posicao={secao ?? posicaoInicial}
+            atividades={requirements}
+          />
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center rounded-2xl border-2 border-border px-4 font-bold"
+            onClick={() => void callTeacher()}
+          >
+            Chamar a professora
+          </button>
+        </div>
+        {help ? (
+          <p role="status" className="mx-auto w-full max-w-[860px] font-bold">
+            {help}
+          </p>
+        ) : null}
+        <LessonSections
+          key={`${sessionId}:${lesson.id}`}
+          lesson={lesson}
+          kids
+          lessonTitle={lesson.title}
+          immersive
+          completionAction={completionAction}
+          completionMessage={completionMessage}
+          onSectionChange={aoTrocarSecao}
+          renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
+        />
+      </div>
+    </LessonPlayerProvider>
+  )
+}

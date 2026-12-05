@@ -22,6 +22,7 @@ import { createPintaCausalRoutes } from './routes/pinta-causal'
 import { createPintaPaletteWrites } from './routes/pinta-palette-writes'
 import { createPintaRecoveryHelpRoutes } from './routes/pinta-recovery-help'
 import { createPrivateNarrationRoutes } from './routes/private-narration'
+import { createSchoolLearningRoutes } from './routes/school-learning'
 import { createSchoolLessonCreationRoutes } from './routes/school-lesson-creations'
 import { createSchoolTabletRoutes } from './routes/school-tablet'
 import { createStudioRoutes } from './routes/studio'
@@ -115,6 +116,8 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolTabletRoutes({ tablet: schoolTablet }),
     // C1: os rascunhos da aula da sessão do crachá (transporte privado até o Members).
     ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
+    // C2: o player comum da aula no tablet, pelos caminhos nativos que a borda abre ao crachá.
+    ...createSchoolLearningRoutes({ tablet: schoolTablet }),
     ...createShellRoutes({
       session,
       gateway,

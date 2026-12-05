@@ -4,20 +4,17 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
  * Lote K (K3 e K4): a atividade da escola no tablet (abrir guarda a versão vista, "Chamar a
- * professora", a biblioteca com o "Começar", a aula que termina com a professora) e os recados (o
- * rascunho entra na conferência do "Sair"). Compara textos e booleanos.
+ * professora", a biblioteca com o "Começar", a aula que não conclui no tablet) e os recados (o
+ * rascunho entra na conferência do "Sair"). C2: a aula em si mora no player comum
+ * (`school-lesson-player.test.tsx`). Compara textos e booleanos.
  */
 mock.module('next/navigation', () => ({
   usePathname: () => '/escola/atividades/x',
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
 }))
 const { SchoolActivityView } = await import('../src/components/escola/school-activity-view')
-const { SchoolLessonView } = await import('../src/components/escola/school-lesson-view')
 const { SchoolMessagesView } = await import('../src/components/escola/school-messages-view')
 const { SchoolSessionProvider } = await import('../src/components/escola/school-session')
-const { SchoolTabletWatch } = await import('../src/components/escola/school-tablet-watch')
-const { schoolLessonRead } = await import('../src/lib/school-lesson')
-const { SCHOOL_TABLET_WARN_MS } = await import('../src/lib/school-tablet')
 const work = await import('../src/lib/school-tablet-work')
 
 const SESSAO = '33333333-3333-4333-8333-333333333333'
@@ -77,23 +74,6 @@ const wrap = (children: React.ReactNode) => (
 )
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
 const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 30)))
-const videoPart = {
-  id: 's1',
-  title: 'Assistir: o farol que decide',
-  blocks: [
-    {
-      id: 'v1',
-      kind: 'video',
-      sortOrder: 1,
-      content: { kind: 'video', provider: 'file', src: 'https://videos.test/farol.mp4' },
-    },
-  ],
-}
-function videoElement(): HTMLVideoElement {
-  const element = document.querySelector('video')
-  if (!element) throw new Error('O vídeo da aula não apareceu.')
-  return element
-}
 function thread(messages: { id: string; body: string }[]) {
   return Response.json({
     activityId: farol.id,
@@ -185,114 +165,6 @@ describe('a atividade da escola (K3)', () => {
   })
 })
 
-describe('a aula no tablet (K3)', () => {
-  const parts = [{ id: 's1', title: 'Testar com e sem a chave', blocks: [] }]
-
-  test('a aula que pede o que só a conta guarda: o 409 vira o recado da professora, sem quebrar', async () => {
-    const calls = install(() =>
-      Response.json({ error: { code: 'SCHOOL_LESSON_GATED' } }, { status: 409 }),
-    )
-    render(
-      wrap(
-        <SchoolLessonView
-          lessonId={farol.content.id}
-          activityId={farol.id}
-          courseSlug="a-chave-do-farol"
-          title="A luz do farol"
-          parts={parts}
-          positionSeconds={null}
-          completed={false}
-          completionAvailable
-        />,
-      ),
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Concluir a aula' }))
-    await waitFor(() =>
-      expect(
-        has('Essa aula você termina com a professora. Chame a professora quando chegar lá.'),
-      ).toBe(true),
-    )
-    expect(screen.queryAllByRole('button', { name: 'Concluir a aula' }).length).toBe(0)
-    // "Travei nesta parte" chama a professora com a parte em que o aluno está.
-    fireEvent.click(screen.getByRole('button', { name: 'Travei nesta parte' }))
-    await waitFor(() =>
-      expect(calls.at(-1)).toMatchObject({
-        path: `/api/escola/atividades/${farol.id}/ajuda`,
-        body: { part: 'Testar com e sem a chave' },
-      }),
-    )
-  })
-
-  test('sem concluir no tablet: diz em texto e não mostra o botão; concluída grava "Salvo"', async () => {
-    install(() => Response.json({ completedAt: '2027-03-09T12:00:00Z' }))
-    const { unmount } = render(
-      wrap(
-        <SchoolLessonView
-          lessonId={farol.content.id}
-          activityId={null}
-          courseSlug="a-chave-do-farol"
-          title="A luz do farol"
-          parts={parts}
-          positionSeconds={null}
-          completed={false}
-          completionAvailable={false}
-        />,
-      ),
-    )
-    expect(has('Essa aula você termina com a professora: algumas partes só abrem com ela.')).toBe(
-      true,
-    )
-    expect(screen.queryAllByRole('button', { name: 'Concluir a aula' }).length).toBe(0)
-    expect(screen.queryAllByRole('button', { name: 'Travei nesta parte' }).length).toBe(0)
-    unmount()
-    render(
-      wrap(
-        <SchoolLessonView
-          lessonId={farol.content.id}
-          activityId={null}
-          courseSlug="a-chave-do-farol"
-          title="A luz do farol"
-          parts={parts}
-          positionSeconds={null}
-          completed={false}
-          completionAvailable
-        />,
-      ),
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'Concluir a aula' }))
-    await waitFor(() =>
-      expect(has('Aula concluída! A professora vê que você terminou.')).toBe(true),
-    )
-    expect(work.schoolWorkSnapshot()).toEqual([
-      { key: `aula:${farol.content.id}`, label: 'A luz do farol', state: 'saved' },
-    ])
-  })
-
-  test('a leitura do Members em partes; sem dizer que conclui, não promete concluir', () => {
-    const read = schoolLessonRead({
-      id: 'l1',
-      title: 'A luz do farol',
-      courseSlug: 'farol',
-      positionSeconds: 30,
-      completed: false,
-      blocks: [
-        { id: 'b2', kind: 'video', sortOrder: 2, content: {} },
-        { id: 'b1', kind: 'rich_text', sortOrder: 1, content: {} },
-      ],
-      sections: [{ id: 's1', title: 'Parte 1', blockIds: ['b1', 'b2', 'nao-existe'] }],
-      school: { completedAt: null, completionAvailable: true },
-    })
-    expect(read?.parts.map((p) => [p.title, p.blocks.map((b) => b.id)])).toEqual([
-      ['Parte 1', ['b1', 'b2']],
-    ])
-    expect(read?.completionAvailable).toBe(true)
-    const semPartes = schoolLessonRead({ id: 'l1', title: 'Aula', blocks: [] })
-    expect(semPartes?.parts.map((p) => p.title)).toEqual(['Aula'])
-    expect(semPartes?.completionAvailable).toBe(false)
-    expect(schoolLessonRead({ title: 'x' })).toBeNull()
-  })
-})
-
 describe('os recados com a professora (K4)', () => {
   test('abre a conversa, o rascunho entra na conferência do Sair e o recado mandado vira "Enviado"', async () => {
     let send = Response.json(
@@ -369,83 +241,6 @@ describe('os recados com a professora (K4)', () => {
     await waitFor(() =>
       expect(work.pendingSchoolWork().map((item) => item.state)).toEqual(['failed']),
     )
-  })
-})
-
-describe('revisão do lote K: a aula no tablet', () => {
-  test('o vídeo (o player do YouTube e do Vimeo é um iframe) conta como atividade: sem a pergunta aos 8 minutos e com a sessão renovada', async () => {
-    let now = 1_000_000
-    const calls = install(({ path }) =>
-      path.endsWith('/renovar')
-        ? Response.json({ session: { sessionId: SESSAO } })
-        : Response.json({ seconds: 0 }),
-    )
-    render(
-      wrap(
-        <>
-          <SchoolTabletWatch now={() => now} tickMs={10} navigate={() => {}} />
-          <SchoolLessonView
-            lessonId={farol.content.id}
-            activityId={farol.id}
-            courseSlug="a-chave-do-farol"
-            title="A luz do farol"
-            parts={[videoPart]}
-            positionSeconds={null}
-            completed={false}
-            completionAvailable
-          />
-        </>,
-      ),
-    )
-    const renewals = () => calls.filter((c) => c.path === '/api/escola/sessao/renovar').length
-    // A criança assiste sem tocar na tela: só o player diz que ela está aí (o andamento).
-    now += SCHOOL_TABLET_WARN_MS - 1000
-    fireEvent.timeUpdate(videoElement())
-    now += 2000
-    await waitFor(() => expect(renewals()).toBe(1))
-    expect(screen.queryAllByRole('alertdialog').length).toBe(0)
-    // A pausa do vídeo (a posição gravada na hora) também conta.
-    now += SCHOOL_TABLET_WARN_MS - 1000
-    fireEvent.pause(videoElement())
-    now += 2000
-    await waitFor(() => expect(renewals()).toBe(2))
-    expect(screen.queryAllByRole('alertdialog').length).toBe(0)
-  })
-
-  test('duas gravações da posição ao mesmo tempo: só a mais nova decide o que o Sair confere', async () => {
-    const replies: ((response: Response) => void)[] = []
-    install(
-      ({ path }) =>
-        new Promise<Response>((resolve) => {
-          if (path.endsWith('/posicao')) replies.push(resolve)
-          else resolve(Response.json({ ok: true }))
-        }),
-    )
-    render(
-      wrap(
-        <SchoolLessonView
-          lessonId={farol.content.id}
-          activityId={null}
-          courseSlug="a-chave-do-farol"
-          title="A luz do farol"
-          parts={[videoPart]}
-          positionSeconds={null}
-          completed={false}
-          completionAvailable={false}
-        />,
-      ),
-    )
-    // Pausa duas vezes: cada pausa grava a posição na hora.
-    fireEvent.pause(videoElement())
-    fireEvent.pause(videoElement())
-    await waitFor(() => expect(replies.length).toBe(2))
-    const states = () => work.schoolWorkSnapshot().map((item) => item.state)
-    // A mais nova volta primeiro e salva; a mais antiga volta depois, com a internet fora.
-    replies[1]?.(Response.json({ seconds: 0 }))
-    await waitFor(() => expect(states()).toEqual(['saved']))
-    replies[0]?.(Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 }))
-    await settle()
-    expect(states()).toEqual(['saved'])
   })
 })
 

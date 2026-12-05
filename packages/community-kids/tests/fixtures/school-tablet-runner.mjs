@@ -11,6 +11,46 @@ export const ATIVIDADE = 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a1a1'
 export const BIBLIOTECA = 'a2a2a2a2-a2a2-4a2a-8a2a-a2a2a2a2a2a2'
 export const AULA = 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1'
 export const SESSAO = '33333333-aaaa-4333-8333-333333333333'
+/** C2: a aula do fixture, como o Members a devolve ao player (a mesma do `school-tablet-browser`). */
+export const LESSON = {
+  id: AULA,
+  slug: AULA,
+  title: 'A luz do farol',
+  courseSlug: 'a-chave-do-farol',
+  moduleId: 'unidade',
+  estimatedMinutes: 40,
+  completed: false,
+  positionSeconds: null,
+  attachments: [],
+  blocks: [
+    {
+      id: 'b1',
+      kind: 'rich_text',
+      sortOrder: 1,
+      content: { kind: 'rich_text', markdown: 'O farol acende quando a chave está com você.' },
+    },
+    {
+      id: 'q1',
+      kind: 'quiz',
+      sortOrder: 2,
+      blockRevision: 'a'.repeat(32),
+      content: {
+        kind: 'quiz',
+        passingScore: 100,
+        questions: [
+          {
+            id: 'p1',
+            prompt: 'Quando o farol acende?',
+            choices: [
+              { id: 'com', label: 'Com a chave' },
+              { id: 'sem', label: 'Sem a chave' },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+}
 
 async function bodyOf(request) {
   let raw = ''
@@ -92,8 +132,25 @@ export function schoolTabletApi(posts, overrides = () => null) {
         },
         201,
       )
-    if (url.pathname.endsWith('/posicao')) return send({ positionSeconds: 1 })
-    if (url.pathname.endsWith('/concluir')) return send({ completedAt: '2027-03-09T15:00:00.000Z' })
+    // C2: o player comum do tablet (`/api/escola/membros/*`).
+    if (url.pathname === `/api/escola/membros/courses/a-chave-do-farol/lessons/${AULA}`)
+      return send(LESSON)
+    if (url.pathname.startsWith('/api/escola/membros/') && url.pathname.endsWith('/navigation'))
+      return send({ sectionId: null })
+    if (url.pathname.startsWith('/api/escola/membros/') && url.pathname.endsWith('/quiz-attempts'))
+      return send({
+        score: 100,
+        passed: true,
+        passingScore: 100,
+        attemptsCount: 1,
+        retryAvailableAt: null,
+        questions: [
+          { questionId: 'p1', correct: true, correctChoiceIds: ['com'], explanation: null },
+        ],
+        gamification: null,
+      })
+    if (url.pathname === `/api/escola/membros/lessons/${AULA}/complete`)
+      return send({ completedLessons: 3, totalLessons: 5, percent: 60, lastCompletedAt: null })
     return send({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
   }
 }

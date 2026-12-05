@@ -1,22 +1,19 @@
 import assert from 'node:assert/strict'
 import {
   ATIVIDADE,
-  AULA,
   BIBLIOTECA,
   captureWidths,
   runSchoolTabletBrowser,
   SESSAO,
 } from './fixtures/school-tablet-runner.mjs'
 
-// Lote K (K3): a atividade da escola (a instrução, as partes, "Chamar a professora"), a aula no
-// tablet com a conclusão que fica com a professora, e a atividade da biblioteca com o "Começar".
+// Lote K (K3): a atividade da escola (a instrução, as partes, "Chamar a professora"), o aviso da
+// aula que não conclui no tablet e a atividade da biblioteca com o "Começar". C2: a aula em si
+// (o player comum) tem a prova própria, `escola-aula-browser.mjs`.
 await runSchoolTabletBrowser(
   {
     artifacts: 'escola-k3-atividade',
-    overrides: (path) =>
-      path.endsWith('/concluir')
-        ? { status: 409, body: { error: { code: 'SCHOOL_LESSON_GATED' } } }
-        : null,
+    overrides: () => null,
   },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/atividades/${ATIVIDADE}`)
@@ -32,19 +29,12 @@ await runSchoolTabletBrowser(
     await page
       .getByText('Essa aula você termina com a professora: algumas partes só abrem com ela.')
       .waitFor()
-    await page.goto(`${origin}/escola/aula/${AULA}`)
-    await page.getByText('Esta parte você faz com a professora.').waitFor()
-    await page.getByRole('button', { name: 'Concluir a aula' }).click()
-    await page
-      .getByText('Essa aula você termina com a professora. Chame a professora quando chegar lá.')
-      .waitFor()
-    await captureWidths(page, artifacts, assertFonts, 'aula-com-a-professora')
     await page.goto(`${origin}/escola/atividades/${BIBLIOTECA}`)
     await page.getByRole('button', { name: 'Começar a atividade' }).click()
     await page.getByText(/Você começou a atividade/).waitFor()
     await captureWidths(page, artifacts, assertFonts, 'biblioteca')
     console.log(
-      'OK: K3 atividade, chamado da professora, aula no tablet e biblioteca, sem rolagem lateral.',
+      'OK: K3 atividade, chamado da professora, aviso da aula e biblioteca, sem rolagem lateral.',
     )
   },
 )

@@ -1,6 +1,7 @@
 import 'server-only'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import { cache } from 'react'
+import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 import { shell } from './shell'
 
 /**
@@ -31,11 +32,39 @@ export const readSchoolActivities = cache(async (): Promise<SchoolStudentActivit
     : null
 })
 
-/** A aula da Jornada pela vaga da escola (`status` e o corpo cru, para a página decidir). */
-export const readSchoolLesson = cache(async (lessonId: string) =>
-  tablet.gatewayFetch<Record<string, unknown>>(
-    `/members/school-student/lessons/${lessonId}`,
-    {},
-    { readonly: true },
-  ),
+/**
+ * C2: o curso e a aula da Jornada para o player comum do tablet, pelos caminhos nativos que a borda
+ * abre ao crachá (a vaga da escola decide no Members). O curso vem pelo id da atividade da escola, e
+ * a aula pelo slug que o Members devolveu. Ler nunca admite o perfil nem grava nada.
+ */
+export const readSchoolPlayer = cache(
+  async (
+    courseId: string,
+    lessonId: string,
+  ): Promise<
+    | { state: 'ready'; course: CourseDetailView; lesson: LessonDetailView }
+    | { state: 'refused' | 'missing' | 'unavailable' }
+  > => {
+    const verdict = (status: number) =>
+      status === 404
+        ? ({ state: 'missing' } as const)
+        : status === 403
+          ? ({ state: 'refused' } as const)
+          : ({ state: 'unavailable' } as const)
+    const course = await tablet.gatewayFetch<CourseDetailView>(
+      `/members/courses/${courseId}`,
+      {},
+      { readonly: true },
+    )
+    if (course.status !== 200 || course.body?.viewMode !== 'study' || !course.body.slug)
+      return verdict(course.status === 200 ? 502 : course.status)
+    const lesson = await tablet.gatewayFetch<LessonDetailView>(
+      `/members/courses/${encodeURIComponent(course.body.slug)}/lessons/${lessonId}`,
+      {},
+      { readonly: true },
+    )
+    if (lesson.status !== 200 || !lesson.body || lesson.body.id !== lessonId)
+      return verdict(lesson.status === 200 ? 502 : lesson.status)
+    return { state: 'ready', course: course.body, lesson: lesson.body }
+  },
 )

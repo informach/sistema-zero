@@ -7,13 +7,14 @@ import { SchoolActivityView } from '../../src/components/escola/school-activity-
 import { SchoolEntry } from '../../src/components/escola/school-entry'
 import { SchoolExit } from '../../src/components/escola/school-exit'
 import { SchoolHome } from '../../src/components/escola/school-home'
-import { SchoolLessonView } from '../../src/components/escola/school-lesson-view'
+import { SchoolLessonPlayer } from '../../src/components/escola/school-lesson-player'
 import { SchoolMessagesView } from '../../src/components/escola/school-messages-view'
 import { SchoolMuralView } from '../../src/components/escola/school-mural-view'
 import { SchoolSessionProvider } from '../../src/components/escola/school-session'
 import { SchoolTabletFrame } from '../../src/components/escola/school-tablet-frame'
 import { SchoolTabletWatch } from '../../src/components/escola/school-tablet-watch'
 import { trackSchoolWork, writeSchoolDraft } from '../../src/lib/school-tablet-work'
+import type { CourseDetailView, LessonDetailView } from '../../src/lib/types'
 
 /**
  * Lote K: as telas reais do tablet da escola (K1 a K7), com o CSS e as fontes do Kids e o BFF
@@ -68,6 +69,67 @@ export const pizzaria: SchoolStudentActivityView = {
   unreadMessages: 0,
 }
 const activities = [farol, pizzaria]
+
+/**
+ * C2: a aula do tablet no player comum. O documento declara o BFF do crachá, como o layout do
+ * tablet; o player fala com `/api/escola/membros/*` (o BFF falso de cada prova).
+ */
+const lessonApi = document.createElement('meta')
+lessonApi.name = 'sz-lesson-api'
+lessonApi.content = '/api/escola/membros'
+document.head.append(lessonApi)
+export const schoolCourse = {
+  slug: 'a-chave-do-farol',
+  title: 'A Chave do Farol',
+  subtitle: null,
+  description: null,
+  coverImageUrl: null,
+  access: { accessType: 'institution_contract', expiresAt: null },
+  progress: { completedLessons: 2, totalLessons: 5, percent: 40, lastCompletedAt: null },
+  continueLessonId: farol.content.id,
+  myRating: null,
+  salesPageUrl: null,
+  modules: [],
+} as unknown as CourseDetailView
+export const schoolLesson: LessonDetailView = {
+  id: farol.content.id,
+  slug: farol.content.id,
+  title: 'A luz do farol',
+  courseSlug: 'a-chave-do-farol',
+  moduleId: 'unidade',
+  estimatedMinutes: 40,
+  completed: false,
+  positionSeconds: null,
+  attachments: [],
+  blocks: [
+    {
+      id: 'b1',
+      kind: 'rich_text',
+      sortOrder: 1,
+      content: { kind: 'rich_text', markdown: 'O farol acende quando a chave está com você.' },
+    },
+    {
+      id: 'q1',
+      kind: 'quiz',
+      sortOrder: 2,
+      blockRevision: 'a'.repeat(32),
+      content: {
+        kind: 'quiz',
+        passingScore: 100,
+        questions: [
+          {
+            id: 'p1',
+            prompt: 'Quando o farol acende?',
+            choices: [
+              { id: 'com', label: 'Com a chave' },
+              { id: 'sem', label: 'Sem a chave' },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as LessonDetailView
 
 function Tablet({ children }: { children: React.ReactNode }) {
   return (
@@ -194,36 +256,11 @@ function Screen({ path }: { path: string }) {
   if (path === `/escola/aula/${farol.content.id}`)
     return (
       <Tablet>
-        <SchoolLessonView
-          lessonId={farol.content.id}
+        <SchoolLessonPlayer
+          course={schoolCourse}
+          lesson={schoolLesson}
           activityId={farol.id}
-          courseSlug="a-chave-do-farol"
-          title="A luz do farol"
-          parts={[
-            {
-              id: 's1',
-              title: 'Assistir: o farol que decide',
-              blocks: [
-                {
-                  id: 'b1',
-                  kind: 'rich_text',
-                  sortOrder: 1,
-                  content: {
-                    kind: 'rich_text',
-                    markdown: 'O farol acende quando a chave está com você.',
-                  },
-                },
-              ],
-            },
-            {
-              id: 's2',
-              title: 'Testar com e sem a chave',
-              blocks: [{ id: 'b2', kind: 'studio', sortOrder: 2, content: { kind: 'studio' } }],
-            },
-          ]}
-          positionSeconds={null}
-          completed={false}
-          completionAvailable
+          sessionId={SESSAO}
         />
       </Tablet>
     )

@@ -575,6 +575,8 @@ export function PintaBlockView({
           {expanded ? 'Reduzir' : 'Expandir'}
         </Button>
         {content.purpose !== 'experiment' &&
+          // C2: no tablet da escola o envio do desenho ainda não abre (o texto vai no rodapé).
+          !player?.deliveryUnavailable?.pinta &&
           (!player?.submissionAllowedBlockIds ||
             player.submissionAllowedBlockIds.includes(blockId)) && (
             <Button
@@ -647,9 +649,12 @@ export function PintaBlockView({
         </div>
       ) : (
         <p className="text-xs text-muted-foreground">
-          {player?.submissionAllowedBlockIds && !player.submissionAllowedBlockIds.includes(blockId)
-            ? pinta.continueDesenhando
-            : pinta.paraConcluir}
+          {player?.deliveryUnavailable?.pinta && content.purpose !== 'experiment'
+            ? player.deliveryUnavailable.pinta
+            : player?.submissionAllowedBlockIds &&
+                !player.submissionAllowedBlockIds.includes(blockId)
+              ? pinta.continueDesenhando
+              : pinta.paraConcluir}
         </p>
       )}
 

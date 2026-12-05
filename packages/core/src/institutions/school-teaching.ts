@@ -121,3 +121,48 @@ export interface SchoolFormationCourseView {
 export interface SchoolFormationView {
   courses: SchoolFormationCourseView[]
 }
+
+/**
+ * C2 (Sistema Zero Escola): o tablet da escola usa o player comum, com os mesmos gravadores e
+ * critérios da família (quiz, partes, objetivos, vídeo assistido, Estúdio e Molda pela entrega da
+ * aula). A trava genérica do E6 ("tem editor, não conclui") saiu: a regra real de cada aula decide,
+ * e o que ela pede e não foi feito continua recusado no Members.
+ *
+ * `false` só quando a aula depende de um caminho que a sessão do crachá não alcança:
+ * - o certificado (emitir pede o nome da conta; a borda não abre ao crachá);
+ * - o "em breve" (ninguém conclui);
+ * - a entrega do desenho do Pinta e a entrega pela galeria (a entrega privada ainda só aceita o
+ *   ator de conta, e o crachá não tem galeria de ferramenta livre);
+ * - a parte com ação na plataforma (avatar, tema, quarto) ou com material para baixar (o download
+ *   do material não abre ao crachá).
+ *
+ * É o `tabletCompletion` do cartão do professor (A3) e o aviso da atividade no tablet (K3).
+ */
+const SCHOOL_TABLET_CLOSED_BLOCKS: ReadonlySet<string> = new Set([
+  'certificate',
+  'coming_soon',
+  'pinta',
+])
+
+export function schoolTabletCompletion(
+  blocks: readonly { kind?: string; content?: unknown }[],
+  sections: readonly {
+    intent?: string
+    completion?: { materialItems?: readonly unknown[]; platformAction?: unknown } | null
+  }[],
+): boolean {
+  for (const block of blocks) {
+    const content =
+      typeof block.content === 'object' && block.content !== null
+        ? (block.content as { kind?: unknown; gallery?: unknown })
+        : null
+    const kind = typeof content?.kind === 'string' ? content.kind : block.kind
+    if ((kind && SCHOOL_TABLET_CLOSED_BLOCKS.has(kind)) || content?.gallery) return false
+  }
+  return !sections.some(
+    (section) =>
+      section.intent === 'material' ||
+      (section.completion?.platformAction ?? undefined) !== undefined ||
+      (section.completion?.materialItems?.length ?? 0) > 0,
+  )
+}
