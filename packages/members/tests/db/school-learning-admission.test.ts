@@ -2,11 +2,19 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { and, eq } from 'drizzle-orm'
+import { LearnerCourseService } from '../../src/application/learning/learner-course.service'
 import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
+import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
+import { DrizzleLearningCourseRatingRepository } from '../../src/infrastructure/persistence/drizzle/learning-course-rating.repository'
+import { DrizzleLearningCourseStateReader } from '../../src/infrastructure/persistence/drizzle/learning-course-state.reader'
 import {
   canonicalLearnerProfiles,
+  courses,
   creationSubjectGenerations,
   kidsJourneyEarned,
+  lessons,
+  modules,
   subjectDomainOrigins,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolLearningAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/school-learning-admission.repository'
@@ -77,6 +85,81 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             row.institutionOriginSha256 === profile?.institutionOriginSha256,
         ),
       ).toBe(true)
+    })
+    test('projeção escolar usa o mesmo currículo e fatos SQL, sem consultar autorização de conta', async () => {
+      const f = schoolExecutionRequestFixture(),
+        request = createSchoolLearningExecutionRequest(f.options),
+        db = database.connection.db
+      let covered = true
+      const seats = {
+        covers: async () => (covered ? { grantIds: [randomUUID()], validUntil: null } : null),
+      }
+      await new SchoolLearningAdmissionService({
+        seats,
+        store: new DrizzleSchoolLearningAdmissionRepository(db, f.options.clock),
+      }).prepare(request)
+      const courseId = randomUUID(),
+        moduleId = randomUUID(),
+        lessonId = randomUUID()
+      await db.insert(courses).values({
+        id: courseId,
+        slug: courseId,
+        title: 'Jornada escolar SQL',
+        audience: 'kids',
+        origin: 'shared_journey',
+        learner: 'child',
+        modality: 'recorded',
+        status: 'published',
+        version: 1,
+        createdAt: f.options.clock(),
+        updatedAt: f.options.clock(),
+      })
+      await db.insert(modules).values({
+        id: moduleId,
+        courseId,
+        title: 'Unidade SQL',
+        createdAt: f.options.clock(),
+        updatedAt: f.options.clock(),
+      })
+      await db.insert(lessons).values({
+        id: lessonId,
+        moduleId,
+        courseId,
+        slug: lessonId,
+        title: 'Aula SQL',
+        isPublished: true,
+        createdAt: f.options.clock(),
+        updatedAt: f.options.clock(),
+      })
+      const catalogue = new DrizzleCourseRepository(db)
+      const service = new LearnerCourseService({
+        authorization: {
+          course: async () => {
+            throw new Error('Badge must never resolve an account license')
+          },
+        },
+        schoolAuthorization: new SchoolLessonAuthorization({
+          seats,
+          courses: catalogue,
+          clock: f.options.clock,
+        }),
+        state: new DrizzleLearningCourseStateReader(db, f.options.clock),
+        catalogue,
+        ratings: new DrizzleLearningCourseRatingRepository(db, f.options.clock),
+      })
+      const view = await service.schoolDetail(request, courseId)
+      expect(view.viewMode).toBe('study')
+      expect(view.access.accessType).toBe('institution_contract')
+      expect(view.modules[0]?.lessons[0]?.id).toBe(lessonId)
+      if (view.viewMode !== 'study') throw new Error('Expected actual School study projection')
+      expect(view.progress.completedLessons).toBe(0)
+      covered = false
+      await expect(service.schoolDetail(request, courseId)).rejects.toBeInstanceOf(Error)
+      const [profile] = await db
+        .select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, f.profileId))
+      expect(profile?.creatorAccountSnapshotId).toBeNull()
     })
   },
 )

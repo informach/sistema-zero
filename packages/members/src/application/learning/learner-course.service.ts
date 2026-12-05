@@ -91,6 +91,7 @@ export class LearnerCourseService {
     }
     return this.projectStudy(scope)
   }
+  /** Backend projection only. Badge entry, admission and the full player are a separate joint cut. */
   async schoolDetail(
     request: SchoolLearningExecutionRequest,
     slug: string,

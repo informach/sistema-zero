@@ -1,5 +1,9 @@
 # Continuidade e autorização da Escola
 
+> **Passagem em 05/12:** Helena pediu fechar o lote técnico atual, integrá-lo à staging local e
+> parar para outra frente continuar. O desenho abaixo continua válido; o estado executado,
+> os limites e os próximos cortes estão na [passagem de trabalho](2026-12-05-escola-continuity-handoff.md).
+
 Desenho aprovado por Helena em 05/12/2026, após a análise dos três limites da E5/E6.
 Implementação isolada em `D:/sz-escola-continuity-20261205`, baseada na staging local
 `391dce6e04324568bd0f2608a3594b24822acf69`. A frente Escola continua trabalhando na A2 em outra

@@ -1,5 +1,10 @@
 # Continuidade da Escola — Implementation Plan
 
+> **Diretriz mais recente de Helena (05/12):** encerrar apenas o lote técnico em andamento,
+> documentar a passagem, integrar o lote validado na staging **local** e parar. A execução
+> integral de S01/S02/S03 passa para outra frente. Sem push da staging ou deploy.
+> Estado atual e ponto de retomada: [passagem de trabalho](../../plans/2026-12-05-escola-continuity-handoff.md).
+
 > Execução nesta sessão com a skill executing-plans, em lotes verificáveis; não delegar nem
 > interromper para nova aprovação do desenho já aprovado pela direção.
 
@@ -239,3 +244,25 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   aprovação por revisão do mural; prova real dos caminhos e regressões antes do merge local.
 - Processos pesados continuam exclusivamente nos workflows GitHub. Nesta máquina: leitura,
   edição, Git e formatação estática restrita. Sem banco, testes, build ou renderização locais.
+
+
+## Encerramento do lote e passagem (05/12)
+
+A direção substituiu a instrução de prosseguir até fechar todos os três limites pela de encerrar
+este lote, documentar e integrar na staging local. Não abrir novas frentes após o fechamento.
+A referência atual é [2026-12-05-escola-continuity-handoff.md](../../plans/2026-12-05-escola-continuity-handoff.md).
+
+O lote inclui origem institucional, expansão do armazenamento, fatos duráveis de publicação,
+cerca física dos seis gravadores V1 e fronteiras/projeção nativas da aula. `0274` e o scaffold
+custom `0275` vieram do gerador oficial 47538007035, base `1694b3d0c1`; apenas o SQL custom de
+0275 foi preenchido, mantendo journal/snapshots oficiais intactos. As provas novas cobrem
+concorrência em snapshot antigo, namespace adulto, impossibilidade de remover o marcador,
+publicação/replay/rollback, projeção escolar SQL e revogação da vaga.
+
+O fluxo E6 atualmente exposto foi preservado: a admissão e os arquivos novos ainda não possuem
+BFF/player completos. As novas rotas experimentais que substituíam o E6 foram retiradas do lote.
+O dispatcher nativo está composto, mas a borda mantém os caminhos escolares novos fechados.
+Isso não conclui S02 nem abre o mural do S03. S01 ainda exige conferir todos os consumidores.
+A passagem registra esses limites e a sequência da próxima frente sem nova decisão de produto.
+
+Resultado final do CI e SHA do merge: ver seção de fechamento da passagem, atualizada após aceite.

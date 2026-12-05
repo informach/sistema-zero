@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { createSchoolLearningScopeHttpGateway } from '../../src/infrastructure/gateways/school-learning-scope-http.gateway'
 import { nativeLearningExecutionRequest } from '../../src/interfaces/http/learning-execution-request'
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture as fixture } from '../support/school-execution-request-fixture'
@@ -67,4 +68,25 @@ test('o dispatcher nativo escolhe a fonte escolar antes de qualquer leitor de co
       (headers) => createSchoolLearningExecutionRequest({ ...f.options, headers }),
     ),
   ).toThrow()
+})
+
+test('composição sem configuração Auth inicia mas a consulta escolar falha fechada, sem rede', async () => {
+  const f = fixture(),
+    request = createSchoolLearningExecutionRequest(f.options)
+  let calls = 0
+  for (const baseUrl of [undefined, '', 'not-a-url', 'file:///tmp/auth']) {
+    const authority = createSchoolLearningScopeHttpGateway({
+      baseUrl,
+      internalToken: f.options.internalToken,
+      clock: f.options.clock,
+      fetchImpl: async () => {
+        calls++
+        throw new Error('Network must not run')
+      },
+    })
+    await expect(authority.read(request.actor.school)).rejects.toBeInstanceOf(
+      LearningIdentityUnavailableError,
+    )
+  }
+  expect(calls).toBe(0)
 })

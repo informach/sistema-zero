@@ -8,22 +8,23 @@ import type { SchoolLearningScopeAuthority } from '../../domain/ports/school-lea
 
 /** No cache, redirects or lease renewal. Only private Auth supplies these facts. */
 export function createSchoolLearningScopeHttpGateway(options: {
-  baseUrl: string
+  baseUrl: string | undefined
   internalToken: string | undefined
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
   clock?: () => Date
 }): SchoolLearningScopeAuthority {
-  const url = new URL('/auth/internal/school-learning-scope', options.baseUrl)
-  if (!['http:', 'https:'].includes(url.protocol)) throw new Error('URL de identidade inválida.')
   const send = options.fetchImpl ?? fetch,
     clock = options.clock ?? (() => new Date())
   return {
     async read(input) {
       const request = SchoolLearningScopeRequestSchema.parse(input),
         started = clock().getTime()
-      if (!options.internalToken?.trim() || !Number.isFinite(started))
+      if (!options.baseUrl?.trim() || !options.internalToken?.trim() || !Number.isFinite(started))
         throw new LearningIdentityUnavailableError()
       try {
+        const url = new URL('/auth/internal/school-learning-scope', options.baseUrl)
+        if (!['http:', 'https:'].includes(url.protocol))
+          throw new LearningIdentityUnavailableError()
         const response = await send(url, {
           method: 'POST',
           headers: {

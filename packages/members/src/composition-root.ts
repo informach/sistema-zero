@@ -136,8 +136,10 @@ import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
-import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
-import { SchoolSeatAccess } from './application/school-access/school-student.service'
+import {
+  SchoolSeatAccess,
+  SchoolStudentLessonService,
+} from './application/school-access/school-student.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
 import { SchoolTeachingService } from './application/school-teaching/school-teaching.service'
@@ -272,7 +274,7 @@ import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/d
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
-import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
+import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
@@ -2058,16 +2060,13 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     schoolStudent: {
       internalToken: env.INTERNAL_API_TOKEN,
-      native: {
-        request: schoolLearningRequest,
-        admission: new SchoolLearningAdmissionService({
-          seats: schoolSeats,
-          store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
-        }),
-        courses: courseExecution.courses,
-        catalogue: courses,
-        execution: learningExecution,
-      },
+      lessons: new SchoolStudentLessonService({
+        courses,
+        content: learningRepository,
+        seats: schoolSeats,
+        facts: new DrizzleSchoolStudentLessonFacts(db),
+        clock,
+      }),
     },
     // E6: as referências da BNCC de cada aula (editor de curso do Admin).
     lessonCurriculumRefs: {
