@@ -1,7 +1,6 @@
 """Owner-only access to real browser Turtle objects. No renderer or authority is invented here."""
-import math
 import types
-import weakref
+from weakref import ref as _weak_reference
 
 
 _INVALID = 'Escolha uma tartaruga desta execução para participar da partida.'
@@ -28,8 +27,8 @@ class _Reference:
 
     def __init__(self, owner, obj, image, items):
         self.owner = owner
-        self.object = weakref.ref(obj)
-        self.image = weakref.ref(image)
+        self.object = _weak_reference(obj)
+        self.image = _weak_reference(image)
         self.items = items
 
 
@@ -55,7 +54,7 @@ class TurtleNativeReferences:
         self._image_storage = _storage_descriptor(self._image)
         if not issubclass(type(screen), module.TurtleScreen):
             raise TypeError(_INVALID)
-        self._screen = weakref.ref(screen)
+        self._screen = _weak_reference(screen)
         self._limit = coordinate_limit
         self._closed = False
 
@@ -146,7 +145,7 @@ class TurtleNativeReferences:
         # q and -q have the same heading. Normalize only the presentation direction;
         # never alter the authoritative state or infer physics from a picture.
         norm = qz * qz + qw * qw
-        if not math.isfinite(norm) or abs(norm - 1) > 1e-6:
+        if not 1 - 1e-6 <= norm <= 1 + 1e-6:
             raise ValueError(_POSE)
         position = self._new_vector(self._vector, (x, y))
         orientation = self._new_vector(

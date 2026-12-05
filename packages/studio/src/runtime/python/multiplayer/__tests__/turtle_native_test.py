@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import types
 import unittest
+import weakref
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = ROOT / 'turtle'
@@ -176,6 +177,20 @@ class NativeTurtleTest(unittest.TestCase):
                     delattr(vector, name)
                 else:
                     setattr(vector, name, value)
+
+    def test_reference_creation_does_not_call_replaced_stdlib_ref(self):
+        pen = self.turtle.Turtle()
+        original, reads = weakref.ref, []
+        def trap(*args):
+            reads.append('weakref')
+            raise AssertionError('author replacement ran')
+        weakref.ref = trap
+        try:
+            reference = self.native.capture(pen)
+            self.assertEqual(self.native.describe(reference)['actorId'], id(pen))
+            self.assertEqual(reads, [])
+        finally:
+            weakref.ref = original
 
     def test_invalid_pose_is_atomic_and_has_no_transport_side_effect(self):
         pen = self.turtle.Turtle()
