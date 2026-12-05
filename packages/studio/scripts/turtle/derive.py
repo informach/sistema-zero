@@ -91,6 +91,7 @@ class InternalScreenUpdates(ast.NodeTransformer):
 
 native_motion_checks = 0
 mission_observers = 0
+native_geometry_checks = 0
 for cls in engine.body:
     if cls.name == 'RawTurtle':
         # circle changes speed/tracer before its first movement. Guard it before those
@@ -216,12 +217,26 @@ def _preflight_shape_operation(self, operation, name, visible=None):
                 # Mission identity must describe the very items the real draw just applied.
                 # Keep this in the generator: hand-editing the output loses it on rebuild.
                 item.body.extend(ast.parse("""
-if screen._mission_observation:
+if screen._mission_observation or screen._native_observation:
     screen._observe_turtle(id(self), self._position,
                            titem if isinstance(titem, (list, tuple)) else [titem],
                            not self._hidden_from_screen)
 """).body)
                 mission_observers += 1
+            if item.name in {'_getshapepoly', '_polytrafo', '_cc'}:
+                # Keep one implementation for ordinary drawing and owner-only native snapshots.
+                # The pinned documentation/signatures remain on the public engine methods.
+                if item.name == '_getshapepoly':
+                    body = ('return _native_shape_polygon(polygon, self._resizemode, '
+                            'self._shapetrafo, self._pensize, compound)')
+                elif item.name == '_polytrafo':
+                    body = ('return _native_shape_pose(poly, self._position, self._orient, '
+                            'self.screen.xscale, self.screen.yscale)')
+                else:
+                    body = ('return _native_shape_color(args, self.screen._colormode, '
+                            'TurtleGraphicsError)')
+                item.body = [item.body[0], *ast.parse(body).body]
+                native_geometry_checks += 1
             if item.name in {'_goto', '_rotate', 'teleport', 'reset', 'undo', 'circle'}:
                 index = int(bool(item.body and isinstance(item.body[0], ast.Expr) and
                                  isinstance(item.body[0].value, ast.Constant) and
@@ -250,12 +265,51 @@ if screen._mission_observation:
                 item.body[index:index] = ast.parse("self._preflight_shape_operation('shape', name)").body
                 component_checks += 1
 require(mission_observers == 1, 'Mission observation insertion point changed')
+require(native_geometry_checks == 3, 'Native geometry extraction points changed')
 require(native_motion_checks == 6, 'Native motion guard insertion points changed')
 require(quota_checks == 2, 'Turtle quota insertion points changed')
 require(shape_checks == 2, 'Shape quota insertion points changed')
 require(component_checks == 3, 'Compound validation insertion points changed')
 require(activity_turns == 1, 'Activity turn insertion point changed')
 require(internal_updates == 2, 'Internal screen update insertion points changed')
+
+# The formulas are the pinned RawTurtle methods, with scalar parameters instead of
+# receiver lookups. Native snapshots supply strictly captured data, never a fake Turtle.
+# Drawing calls the same helpers; no second presentation geometry drifts from it.
+engine.body[:0] = ast.parse("""
+def _native_shape_polygon(polygon, resizemode, shapetrafo, pensize, compound=False,
+                          _max=max, _tuple=tuple):
+    if resizemode == 'user' or compound:
+        t11, t12, t21, t22 = shapetrafo
+    elif resizemode == 'auto':
+        length = _max(1, pensize / 5.0)
+        t11, t12, t21, t22 = length, 0, 0, length
+    elif resizemode == 'noresize':
+        return polygon
+    return _tuple((t11*x + t12*y, t21*x + t22*y) for x, y in polygon)
+
+def _native_shape_pose(poly, position, orient, xscale, yscale, _hypot=math.hypot):
+    p0, p1 = position
+    e0, e1 = orient
+    e1 = e1 * yscale / xscale
+    factor = 1.0 / _hypot(e0, e1)
+    e0, e1 = e0 * factor, e1 * factor
+    return [(p0 + (e1*x + e0*y) / xscale,
+             p1 + (-e0*x + e1*y) / yscale) for x, y in poly]
+
+def _native_shape_color(args, colormode, error, _isinstance=isinstance, _str=str, _round=round):
+    if _isinstance(args, _str):
+        return args
+    try:
+        r, g, b = args
+    except (TypeError, ValueError):
+        raise error('bad color arguments: %s' % _str(args))
+    if colormode == 1.0:
+        r, g, b = [_round(255.0 * x) for x in (r, g, b)]
+    if not (0 <= r <= 255 and 0 <= g <= 255 and 0 <= b <= 255):
+        raise error('bad color sequence: %s' % _str(args))
+    return '#%02x%02x%02x' % (r, g, b)
+""").body
 
 screen_names = set('bgcolor bgpic colormode delay getshapes listen mainloop onkey onkeypress '
                    'onkeyrelease onclick ontimer register_shape addshape tracer turtles update '
