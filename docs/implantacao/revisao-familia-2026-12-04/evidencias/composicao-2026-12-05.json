@@ -299,6 +299,31 @@
         "assertions": 6374
       },
       "skipBoundary": "Redis-specific fixtures require Redis; not treated as executed"
+    },
+    {
+      "scope": "hub_seeded_clubs_agreement_fixture",
+      "red": {
+        "passed": 0,
+        "failed": 1
+      },
+      "green_with_agreement_regression": {
+        "passed": 3,
+        "assertions": 39
+      },
+      "boundary": "HTTP and repositories/authority protocol in memory; no PG/Auth deployment qualification"
+    },
+    {
+      "scope": "members_early_exit_v2_http_fixture",
+      "red": {
+        "passed": 2,
+        "failed": 1
+      },
+      "green_with_delivery_regression": {
+        "passed": 4,
+        "assertions": 66
+      },
+      "typescript": "targeted strict semantic TSC exit0, heap1024MB",
+      "boundary": "accepted intent source synthetic; actual AcceptedEarlyExit guard and HTTP validation execute; no money or durable acceptance created"
     }
   ],
   "ci": [

@@ -1226,3 +1226,22 @@ terminou com 514 testes verdes e 6.374 verificações; os dois casos que exigem 
 explicitamente sem execução local. Não foi alterada nenhuma
 permissão de produção para fazer o teste passar. SQL, tipos e interfaces daquele SHA estão
 verdes, mas o CI completo permanece reprovado e não implantou serviços.
+
+## Conferência adicional dos serviços: fixtures de combinados e saída antecipada
+
+Antes de repetir o CI completo, a conferência sequencial encontrou mais duas expectativas
+antigas. Elas foram reproduzidas e corrigidas no teste, preservando as recusas do produto:
+
+- Hub: o cenário do seed tentava publicar no Clube adulto sem aceite dos combinados. Agora
+  participante e administração recebem primeiro 409 `COMMUNITY_AGREEMENT_REQUIRED`, aceitam
+  pelo endpoint HTTP e só então publicam. As verificações de isolamento entre públicos e
+  de canal exclusivo da equipe continuam. Com a regressão dos combinados: 3 testes/39 verificações.
+- Members: a borda da saída antecipada ainda recebia o comando V1. A fixture usa o envelope
+  V2 e uma fonte sintética de intenção aceita, com os hashes canônicos e o prazo original.
+  O port de persistência exige o objeto qualificado do serviço. Comando cru, campos extras,
+  data inválida e hash divergente continuam recusados, sem segunda chamada de persistência.
+  Com a regressão da entrega: 4 testes/66 verificações.
+
+São provas de borda com repositórios/fontes identificados como dublês. Não substituem o SQL
+nem qualificam cobrança ou aceite humano real. Nenhuma rota, permissão ou serviço do produto
+foi alterado para acomodar essas fixtures.

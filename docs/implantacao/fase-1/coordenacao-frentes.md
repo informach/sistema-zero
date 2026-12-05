@@ -2897,3 +2897,9 @@ apenas o teste, acrescentando essas verificações. Arquivo: 64 testes/427 verif
 O CI global segue reprovado, sem deploy. Há uma conferência sequencial dos serviços seguintes
 para evitar nova rodada longa por expectativas antigas. A frente continua autorizada a
 publicar seus próximos lotes; não se integra o trabalho local ainda reservado da Jornada/Escola.
+
+A conferência seguinte encontrou mais duas fixtures antigas, corrigidas pela coordenação:
+`hub/tests/integration/seeded-clubs-access.test.ts` agora exige e faz o aceite HTTP explícito
+dos combinados para adulto e equipe; `members/tests/commerce-fulfillment-routes.test.ts` usa
+a intenção aceita V2, mantendo a recusa de V1 e de provas divergentes. Sem mudanças em produção.
+Provas focais: Hub 3/39 e Members 4/66; não são testes de banco nem atestados de autoridade real.
