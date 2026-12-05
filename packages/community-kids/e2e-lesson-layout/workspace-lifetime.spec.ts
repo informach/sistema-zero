@@ -136,7 +136,17 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       )
       if (process.env.BOOK_INTERACTIONS) {
         proof.phase = 'interaction-resume'
+        const oldFrames = await page.evaluate(
+          () => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0,
+        )
         await page.getByRole('button', { name: 'Livro 3D', exact: true }).click()
+        await expect
+          .poll(
+            () =>
+              page.evaluate(() => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0),
+            { timeout: 30000 },
+          )
+          .toBeGreaterThan(oldFrames)
         const read = () =>
           page.evaluate(
             () =>
