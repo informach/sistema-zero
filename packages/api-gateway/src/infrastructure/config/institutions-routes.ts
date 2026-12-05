@@ -77,6 +77,12 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   o espaço da escola (`/institutions/space/:institutionId/school*`: JWT de conta ativa, sem papel
  *   na borda; o serviço confere o vínculo de escola do `x-auth-institutions`, o convite aceito no
  *   banco e, nas escritas, o vínculo de novo no auth).
+ * - Os alunos, a planilha e a matrícula na turma (E3, 04/12/2026), no mesmo espaço da escola e com
+ *   a mesma regra: a planilha da secretaria (`…/school/imports*`: o corpo leva o CSV, até 512 KB, e
+ *   salvar grava até 500 alunos numa transação, por isso o prazo maior), os alunos
+ *   (`…/school/students`), a matrícula (`…/school/enrollments/:enrollmentId/activate|end|move`) e a
+ *   planilha das turmas do ano para baixar (`…/school/years/:yearId/export`, CSV). Só a gestão e a
+ *   coordenação (o serviço confere). O Kids não alcança: `/institutions/space/*` fica fechado.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -641,6 +647,70 @@ export function institutionsGateway(opts: {
         id: 'institutions-space-school-my-classes',
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/my-classes`,
+      },
+      // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
+      // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
+      // lê a escola inteira para decidir cada linha.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports`,
+        maxBodyBytes: 512 * 1024,
+        timeoutMs: 20_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-import-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/imports/:batchId`,
+      },
+      // Salvar grava até 500 cadastros e matrículas numa transação, com a trava das vagas.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-apply',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports/:batchId/apply`,
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-import-discard',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/imports/:batchId/discard`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-students-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/students`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-activate',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/activate`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-end',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/end`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-enrollment-move',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/enrollments/:enrollmentId/move`,
+      },
+      // A planilha das turmas do ano (CSV para baixar): leitura, como as outras do espaço.
+      {
+        ...espaco,
+        id: 'institutions-space-school-year-export',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/years/:yearId/export`,
       },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de

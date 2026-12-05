@@ -1127,6 +1127,153 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('E3: os alunos, a planilha e a matrícula, cada rota com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const PLANILHA = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+    const MATRICULA = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
+    const ANO = 'ffffffff-ffff-4fff-8fff-ffffffffffff'
+    // [método, caminho, id, teto do corpo, prazo, limite por minuto]
+    for (const [metodo, caminho, id, corpo, prazo, limite] of [
+      [
+        'POST',
+        `${espaco}/imports`,
+        'institutions-space-school-import-create',
+        512 * 1024,
+        20_000,
+        10,
+      ],
+      [
+        'GET',
+        `${espaco}/imports/${PLANILHA}`,
+        'institutions-space-school-import-get',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/imports/${PLANILHA}/apply`,
+        'institutions-space-school-import-apply',
+        4096,
+        30_000,
+        10,
+      ],
+      [
+        'POST',
+        `${espaco}/imports/${PLANILHA}/discard`,
+        'institutions-space-school-import-discard',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${espaco}/students`,
+        'institutions-space-school-students-list',
+        undefined,
+        undefined,
+        120,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/activate`,
+        'institutions-space-school-enrollment-activate',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/end`,
+        'institutions-space-school-enrollment-end',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${MATRICULA}/move`,
+        'institutions-space-school-enrollment-move',
+        4096,
+        15_000,
+        20,
+      ],
+      [
+        'GET',
+        `${espaco}/years/${ANO}/export`,
+        'institutions-space-school-year-export',
+        undefined,
+        undefined,
+        120,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      expect(rota?.rateLimit).toMatchObject({ max: limite, by: 'principal' })
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // O PATCH do ano (E2) continua o dele; a exportação é só leitura.
+    expect(registry.resolve('PATCH', `${espaco}/years/${ANO}`, 'v1')?.route.id).toBe(
+      'institutions-space-school-year-update',
+    )
+    // Nada a mais: o espaço não apaga planilha, cadastro nem matrícula, nem cria matrícula avulsa.
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/imports`],
+      ['DELETE', `${espaco}/imports/${PLANILHA}`],
+      ['PATCH', `${espaco}/imports/${PLANILHA}`],
+      ['POST', `${espaco}/students`],
+      ['GET', `${espaco}/students/${MATRICULA}`],
+      ['POST', `${espaco}/enrollments`],
+      ['GET', `${espaco}/enrollments/${MATRICULA}`],
+      ['DELETE', `${espaco}/enrollments/${MATRICULA}`],
+      ['POST', `${espaco}/years/${ANO}/export`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+  })
+
+  test('E3: o aluno e o responsável do Kids não alcançam os alunos, a planilha nem a matrícula', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['POST', `${espaco}/imports`],
+      ['GET', `${espaco}/students`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
+      ['GET', `${espaco}/years/${INSCRICAO}/export`],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1606,5 +1753,24 @@ describe('Instituições na requisição', () => {
     expect((await pedir('POST', contratos, 'admin')).status).toBe(200)
     expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
     expect((await pedir('GET', `${base}/${ID}/school`, 'staff')).status).toBe(200)
+  })
+
+  test('E3: os alunos e a planilha levam o vínculo do token até o serviço; sem login, 401', async () => {
+    const espaco = `/institutions/space/${ID}/school`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/students`],
+      ['POST', `${espaco}/imports`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/move`],
+      ['GET', `${espaco}/years/${TAREFA}/export`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const coordenacao = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'coordenacao' }],
+      })
+      expect({ caminho, status: coordenacao.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:coordenacao`)
+    }
   })
 })
