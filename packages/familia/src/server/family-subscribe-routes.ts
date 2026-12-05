@@ -33,4 +33,12 @@ export const familySubscribe = createFamilySubscribeRoutes({
       body,
       timeoutMs: 50_000,
     }),
+  workshopGroupQuote: (body) =>
+    shell.gateway.gatewayFetch(`${PATH}/workshop-group-quote`, { method: 'POST', body }),
+  workshopGroupOrder: (body) =>
+    shell.gateway.gatewayFetch(`${PATH}/workshop-group-order`, {
+      method: 'POST',
+      body,
+      timeoutMs: 50_000,
+    }),
 })

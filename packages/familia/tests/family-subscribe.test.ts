@@ -29,6 +29,7 @@ import {
   quoteView,
   sourcePaymentId,
   viewerId,
+  workshopGroupQuoteView,
   workshopOperationId,
   workshopQuoteView,
 } from './fixtures/family-subscribe'
@@ -75,6 +76,12 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const workshopOrder = mock(
     async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
   )
+  const workshopGroupQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: workshopGroupQuoteView() },
+  )
+  const workshopGroupOrder = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
+  )
   const routes = createFamilySubscribeRoutes({
     getSession: async () => (over.session === undefined ? adult : over.session),
     quote,
@@ -84,6 +91,8 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     libraryQuote,
     workshopQuote,
     workshopOrder,
+    workshopGroupQuote,
+    workshopGroupOrder,
   })
   return {
     routes,
@@ -94,6 +103,8 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     libraryQuote,
     workshopQuote,
     workshopOrder,
+    workshopGroupQuote,
+    workshopGroupOrder,
   }
 }
 
@@ -309,6 +320,36 @@ describe('ingresso da oficina pela conta: o BFF', () => {
       code: 'FAMILY_ORDER_CONFLICT',
       message: 'Esta turma já está completa.',
     })
+  })
+})
+
+describe('turma exclusiva pela conta: o BFF', () => {
+  test('cota e pede sem criança, com o corpo estrito e a resposta conferida', async () => {
+    const { routes, workshopGroupQuote, workshopGroupOrder } = setup()
+    const quoteBody = { operationId: workshopOperationId, cohortId }
+    const quoted = await routes.workshopGroupQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(await quoted.json()).toEqual(workshopGroupQuoteView())
+    expect(workshopGroupQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+    // A compra da turma inteira não escolhe criança.
+    expect(
+      (await routes.workshopGroupQuote.POST(post({ ...quoteBody, profileId: childId }))).status,
+    ).toBe(400)
+    const order = {
+      idempotencyKey: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      operationId: workshopOperationId,
+      cohortId,
+      termsVersion: workshopGroupQuoteView().terms.version,
+      termsSha256: workshopGroupQuoteView().terms.sha256,
+      payer,
+      payment: { kind: 'pix' },
+    }
+    expect((await routes.workshopGroupOrder.POST(post(order))).status).toBe(200)
+    expect(workshopGroupOrder.mock.calls[0]?.[0]).toEqual(order)
+    expect(
+      (await routes.workshopGroupOrder.POST(post({ ...order, profileId: childId }))).status,
+    ).toBe(400)
+    expect(workshopGroupOrder).toHaveBeenCalledTimes(1)
   })
 })
 

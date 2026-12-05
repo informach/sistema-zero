@@ -3,6 +3,7 @@
 import type {
   FamilyAccountSubscribeOrderRequest,
   FamilyAccountSubscribeOrderView,
+  FamilyAccountWorkshopGroupOrderRequest,
   FamilyAccountWorkshopOrderRequest,
 } from '@sistemazero/core/commerce/family-order'
 import type { SubscriptionCardConfigView } from '@sistemazero/member-shell/lib/subscription-card'
@@ -49,6 +50,7 @@ export const ORDER_BASE = '/api/familia/conta/assinatura'
 export type CheckoutOrderBody =
   | FamilyAccountSubscribeOrderRequest
   | FamilyAccountWorkshopOrderRequest
+  | FamilyAccountWorkshopGroupOrderRequest
 const POLL_MS = 5000
 
 export function Section({

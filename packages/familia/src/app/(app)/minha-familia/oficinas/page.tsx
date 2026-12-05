@@ -1,5 +1,6 @@
 import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
 import { redirect } from 'next/navigation'
+import { WorkshopGroups } from '@/components/familia/parents/workshop-groups'
 import { WorkshopOffers } from '@/components/familia/parents/workshop-offers'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { isOwnCheckoutSession } from '@/server/own-checkout'
@@ -20,7 +21,12 @@ export default async function ParentWorkshopsPage() {
       />
       <LiveCatalog mode="parent" skin="adult" prepareHref="/minha-familia/criancas" />
       {/* As turmas à venda (Etapa 4): só quem compra pela própria conta. */}
-      {isOwnCheckoutSession(session) ? <WorkshopOffers /> : null}
+      {isOwnCheckoutSession(session) ? (
+        <>
+          <WorkshopGroups />
+          <WorkshopOffers />
+        </>
+      ) : null}
     </ParentShell>
   )
 }

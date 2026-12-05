@@ -249,5 +249,8 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Antes do início:** o comprador libera o lugar e convida outra família (sem devolução). Depois,
   o lugar não troca de criança.
 - **Banco:** sem migration (documento da turma; vaga com origem `group`).
-- **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê, com
-  caso e autoridade); a tela do Família vem no próximo commit.
+- **Telas (Família):** a compra da turma inteira, os lugares em Minha família › Oficinas (convite de
+  uso único, liberar antes do início) e a página do convite (`/convite/oficina`, o convite vai no
+  fragmento do link).
+- **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
+  com caso e autoridade).

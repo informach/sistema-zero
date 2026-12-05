@@ -22,6 +22,7 @@ export const FAMILIA_ROUTES = {
   compras: '/conta/compras',
   bibliotecaAvulsa: '/conta/biblioteca',
   ingressoDeOficina: '/conta/oficina',
+  conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
 } as const
 
@@ -40,6 +41,14 @@ export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, 
 /** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
 export const ingressoDeOficinaHref = (cohortId: string) =>
   `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId })}`
+
+/** A turma inteira (exclusiva), para convidar outras famílias. */
+export const turmaInteiraHref = (cohortId: string) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId, inteira: '1' })}`
+
+/** O convite de um lugar na turma exclusiva: o segredo vai no fragmento, nunca ao servidor. */
+export const conviteDeOficinaHref = (token: string) =>
+  `${FAMILIA_ROUTES.conviteDeOficina}#${encodeURIComponent(token)}`
 
 /** Uma área de Maestria. */
 export const maestriaHref = (areaId: string) => `${FAMILIA_ROUTES.maestrias}/${segment(areaId)}`

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
+import { WorkshopGroupPurchaseClient } from '@/components/familia/account/subscribe/workshop-group-purchase-client'
 import { WorkshopPurchaseClient } from '@/components/familia/account/subscribe/workshop-purchase-client'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readCohortId, readOrderId } from '@/lib/family-subscribe'
@@ -12,7 +13,8 @@ export const metadata = { title: 'Comprar o ingresso de uma oficina' }
 /**
  * O ingresso da oficina oficial pela conta (proposta Família, Etapa 4). A vitrine de Minha família ›
  * Oficinas chega aqui com `?turma=<id>`; a escolha é só navegação (o funil reserva a vaga no
- * Members e confere preço, lugar e criança). `?pedido=` retoma o acompanhamento.
+ * Members e confere preço, lugar e criança). `?inteira=1` compra a turma INTEIRA (exclusiva, para
+ * convidar outras famílias). `?pedido=` retoma o acompanhamento.
  */
 export default async function WorkshopPurchasePage({
   searchParams,
@@ -30,6 +32,7 @@ export default async function WorkshopPurchasePage({
   )
   const orderId = readOrderId(params.pedido)
   const cohortId = readCohortId(params.turma)
+  const whole = params.inteira === '1'
   const notice = (title: string, text: string) => (
     <>
       {band}
@@ -54,7 +57,14 @@ export default async function WorkshopPurchasePage({
       'Escolha a turma',
       'As turmas à venda aparecem em Minha família, na aba Oficinas.',
     )
-  const client = (
+  const client = whole ? (
+    <WorkshopGroupPurchaseClient
+      viewerId={buyer.viewerId}
+      cohortId={cohortId}
+      initialOrderId={orderId}
+      initialPayer={buyer.initialPayer}
+    />
+  ) : (
     <WorkshopPurchaseClient
       viewerId={buyer.viewerId}
       cohortId={cohortId}

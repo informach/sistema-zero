@@ -12,7 +12,7 @@ import { Button } from '@sistemazero/ui/button'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { occurrenceText } from '@/components/familia/account/subscribe/workshop-purchase-client'
-import { ingressoDeOficinaHref } from '@/lib/familia-routes'
+import { ingressoDeOficinaHref, turmaInteiraHref } from '@/lib/familia-routes'
 import { money } from '@/lib/family-subscribe'
 
 type State =
@@ -120,9 +120,17 @@ export function WorkshopOffers() {
                 Turma completa agora. Se uma vaga reservada não for paga, ela volta para cá.
               </p>
             ) : (
-              <Link className="sz-btn self-start" href={ingressoDeOficinaHref(offer.cohortId)}>
-                Comprar o ingresso
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link className="sz-btn" href={ingressoDeOficinaHref(offer.cohortId)}>
+                  Comprar o ingresso
+                </Link>
+                {offer.groupOccurrencePriceCents && offer.empty ? (
+                  <Link className="sz-btn sz-btn-outline" href={turmaInteiraHref(offer.cohortId)}>
+                    Turma inteira para até {offer.capacity} crianças:{' '}
+                    {money(offer.groupOccurrencePriceCents)} por encontro
+                  </Link>
+                ) : null}
+              </div>
             )}
           </article>
         ))}

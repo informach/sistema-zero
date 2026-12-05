@@ -24,6 +24,29 @@
   navegador).
 - Testes: `tests/workshop-purchase.test.tsx` e o bloco do ingresso em `tests/family-subscribe.test.ts`.
 
+## Oficinas: a turma exclusiva (proposta Família, Etapa 4, decisão preservada 9, 05/12/2026)
+
+- **Comprar:** na vitrine, turma com preço de grupo e nenhum lugar tomado mostra "Turma inteira
+  para até N crianças" (`turmaInteiraHref` → `/conta/oficina?turma=&inteira=1`).
+  `WorkshopGroupPurchaseClient`: "Reservar a turma inteira" (cotação, sem criança), resumo com a
+  lotação e o preço do grupo, o texto inteiro, "Li e aceito a compra da turma.", Pix ou cartão.
+  `OrderProgress kind="workshop-group"` ("Turma confirmada", convidar em Minha família ›
+  Oficinas). BFF `POST /api/familia/conta/oficinas/turma/{cotacao,pedido}` →
+  `workshop-group-quote|workshop-group-order`.
+- **Os lugares** (`components/familia/parents/workshop-groups.tsx`, em `/minha-familia/oficinas`,
+  sessão regular própria): `GET /api/familia/live/groups`; cada lugar com "Lugar livre", "Convite
+  enviado, vale até…" ou "Criança confirmada" (sem nome). "Gerar convite" mostra o link UMA vez
+  (`conviteDeOficinaHref`: o convite vai no FRAGMENTO, nunca ao servidor); "Liberar o lugar" pede
+  confirmação e avisa que não há devolução. Depois do início, sem ações.
+- **O convite** (`/convite/oficina`, `GroupInvitationClient`): lê o fragmento e o tira da barra,
+  `invitations/preview` (a oficina e os encontros, sem quem comprou), a família escolhe a própria
+  criança (diretório da família; turma adulta = a própria conta) e `invitations/accept`. Convite
+  usado, vencido ou trocado: "Este convite não vale mais…".
+- A política do member-shell (`live-route-policy.ts`, escopo `parent`) libera `GET groups`,
+  `POST groups/:id/slots/:slot/(invite|release)` e `POST invitations/(preview|accept)`.
+- Testes: `tests/workshop-group.test.tsx` (o URL do happy-dom é fixado só no teste do convite e
+  devolvido depois) e o bloco da turma exclusiva em `tests/family-subscribe.test.ts`.
+
 ## Oficinas: autorização da gravação (proposta Família, Etapa 4, 05/12/2026)
 
 `/minha-familia/oficinas` monta o catálogo de oficinas do responsável (member-shell) com

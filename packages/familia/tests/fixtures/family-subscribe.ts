@@ -3,6 +3,7 @@ import type {
   FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
+  FamilyAccountWorkshopGroupQuoteView,
   FamilyAccountWorkshopQuoteView,
 } from '@sistemazero/core/commerce/family-order'
 
@@ -195,6 +196,26 @@ export function workshopQuoteView(
       version: 'oficina-ingresso-2026-12-v1',
       sha256: 'b'.repeat(64),
       text: 'Ingresso da oficina ao vivo "Jogos de sábado": 2 encontro(s), R$ 89,90 cada.',
+    },
+    ...over,
+  }
+}
+
+/** A cotação da turma exclusiva: a turma inteira reservada para quem compra. */
+export function workshopGroupQuoteView(
+  over: Partial<FamilyAccountWorkshopGroupQuoteView> = {},
+): FamilyAccountWorkshopGroupQuoteView {
+  const { holdId: _holdId, occurrencePriceCents: _price, ...base } = workshopQuoteView()
+  return {
+    ...base,
+    groupBookingId: '99999999-aaaa-4999-8999-999999999999',
+    capacity: 6,
+    groupOccurrencePriceCents: 39900,
+    totalCents: 79800,
+    terms: {
+      version: 'oficina-turma-exclusiva-2026-12-v1',
+      sha256: 'c'.repeat(64),
+      text: 'Turma exclusiva da oficina ao vivo "Jogos de sábado": 2 encontro(s), R$ 399,00 cada, para até 6 criança(s).',
     },
     ...over,
   }

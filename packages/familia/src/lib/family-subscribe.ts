@@ -349,7 +349,7 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
  * O que o pedido compra: o pacote (`/conta/assinar`), uma biblioteca avulsa (`/conta/biblioteca`)
  * ou o ingresso de uma oficina (`/conta/oficina`).
  */
-export type OrderKind = 'subscription' | 'library' | 'workshop'
+export type OrderKind = 'subscription' | 'library' | 'workshop' | 'workshop-group'
 
 const WORKSHOP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
   activating: {
@@ -377,13 +377,30 @@ const LIBRARY_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: stri
   },
 }
 
+const WORKSHOP_GROUP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos confirmando a turma do seu grupo. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Turma confirmada',
+    text: 'Agora convide as famílias: os lugares e os links ficam em Minha família, na aba Oficinas.',
+  },
+  review: {
+    title: 'A equipe está conferindo a sua turma',
+    text: 'Não pague de novo. Se a turma tiver sido ocupada enquanto o pagamento chegava, a equipe oferece outra turma ou devolve o valor.',
+  },
+}
+
 export function phaseCopy(kind: OrderKind, phase: OrderPhase): { title: string; text: string } {
   const own =
     kind === 'library'
       ? LIBRARY_PHASE_COPY[phase]
       : kind === 'workshop'
         ? WORKSHOP_PHASE_COPY[phase]
-        : undefined
+        : kind === 'workshop-group'
+          ? WORKSHOP_GROUP_PHASE_COPY[phase]
+          : undefined
   return own ?? PHASE_COPY[phase]
 }
 

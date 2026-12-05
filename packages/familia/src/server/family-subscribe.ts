@@ -8,6 +8,9 @@ import {
   FamilyAccountSubscribeQuoteRequestSchema,
   FamilyAccountSubscribeQuoteViewSchema,
   FamilyAccountSubscribeStatusRequestSchema,
+  FamilyAccountWorkshopGroupOrderRequestSchema,
+  FamilyAccountWorkshopGroupQuoteRequestSchema,
+  FamilyAccountWorkshopGroupQuoteViewSchema,
   FamilyAccountWorkshopOrderRequestSchema,
   FamilyAccountWorkshopQuoteRequestSchema,
   FamilyAccountWorkshopQuoteViewSchema,
@@ -51,6 +54,9 @@ export type FamilySubscribeDeps = {
    */
   workshopQuote: (body: unknown) => Promise<Upstream>
   workshopOrder: (body: unknown) => Promise<Upstream>
+  /** A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra. */
+  workshopGroupQuote: (body: unknown) => Promise<Upstream>
+  workshopGroupOrder: (body: unknown) => Promise<Upstream>
 }
 
 const PRIVATE = { 'cache-control': 'private, no-store' }
@@ -203,6 +209,24 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountWorkshopOrderRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
         deps.workshopOrder,
+        ORDER_UNKNOWN,
+      ),
+    },
+    workshopGroupQuote: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopGroupQuoteRequestSchema,
+        FamilyAccountWorkshopGroupQuoteViewSchema,
+        deps.workshopGroupQuote,
+        UNAVAILABLE,
+      ),
+    },
+    workshopGroupOrder: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopGroupOrderRequestSchema,
+        FamilyAccountSubscribeOrderViewSchema,
+        deps.workshopGroupOrder,
         ORDER_UNKNOWN,
       ),
     },
