@@ -5,6 +5,7 @@ import {
   LearnerProfileConflictError,
 } from '../../../domain/learning/learner-profile.errors'
 import { lockCanonicalSubject } from './canonical-subject-lock'
+import { creationProfileOrigins } from './creation-profile-origin.schema'
 import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
@@ -39,6 +40,19 @@ async function lockCanonicalLearnerState(
     .from(canonicalLearnerProfiles)
     .where(eq(canonicalLearnerProfiles.profileId, input.profileId))
     .for('update')
+  if (institutional && !existing) {
+    await beforeSql()
+    const [origin] = await tx
+      .select()
+      .from(creationProfileOrigins)
+      .where(eq(creationProfileOrigins.profileId, input.profileId))
+    if (
+      origin &&
+      (origin.origin !== 'institutional' ||
+        origin.institutionOriginSha256 !== institutional.institutionOriginSha256)
+    )
+      throw new LearnerProfileConflictError()
+  }
   await beforeSql()
   const [earned] = await tx
     .select({ accountId: kidsJourneyEarned.accountId })

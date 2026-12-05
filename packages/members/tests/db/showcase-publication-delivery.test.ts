@@ -15,13 +15,15 @@ import { DrizzleShowcasePublicationRepository } from '../../src/infrastructure/p
 import { showcasePublicationReceipts } from '../../src/infrastructure/persistence/drizzle/showcase-publication-delivery.schema'
 import { showcasePublicationFixture } from '../support/showcase-publication-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 describe.skipIf(!accessRightsDatabaseUrl)(
-  'fato de publicação: origem institucional, atomicidade e reenvio no PostgreSQL real',
+  'fato de publicaÃ§Ã£o: origem institucional, atomicidade e reenvio no PostgreSQL real',
   () => {
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
+      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()
@@ -39,7 +41,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
       return { ...f, repo: new DrizzleShowcasePublicationRepository(db()) }
     }
-    test('duas entregas simultâneas registram um marco no perfil, sem conta substituta', async () => {
+    test('duas entregas simultÃ¢neas registram um marco no perfil, sem conta substituta', async () => {
       const f = await prepared()
       const results = await Promise.all([f.repo.apply(f.scope()), f.repo.apply(f.scope())])
       expect(results.map((r) => r.state).join(',')).toBe('applied,applied')
@@ -64,7 +66,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         institutionalProfileProvenance(f.identity, f.birth).institutionOriginSha256,
       )
     })
-    test('reusar o id publicado com outro curso não muda nem repete o fato', async () => {
+    test('reusar o id publicado com outro curso nÃ£o muda nem repete o fato', async () => {
       const f = await prepared()
       await f.repo.apply(f.scope())
       const { factHash: _hash, ...body } = f.fact
@@ -79,7 +81,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ShowcasePublicationDeliveryConflictError,
       )
     })
-    test('sem admissão local ou com prazo vencido a notificação não fabrica perfil nem premia', async () => {
+    test('sem admissÃ£o local ou com prazo vencido a notificaÃ§Ã£o nÃ£o fabrica perfil nem premia', async () => {
       const f = showcasePublicationFixture(),
         repo = new DrizzleShowcasePublicationRepository(db())
       await expect(repo.apply(f.scope())).rejects.toBeInstanceOf(Error)
@@ -99,7 +101,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .length,
       ).toBe(0)
     })
-    test('falha ao gravar recibo reverte também o marco e deixa a entrega repetível', async () => {
+    test('falha ao gravar recibo reverte tambÃ©m o marco e deixa a entrega repetÃ­vel', async () => {
       const f = await prepared()
       await db().execute(
         sql`create function members.qa_showcase_receipt_failure() returns trigger language plpgsql as $$ begin raise exception 'qa-showcase-atomic-rollback'; end $$`,

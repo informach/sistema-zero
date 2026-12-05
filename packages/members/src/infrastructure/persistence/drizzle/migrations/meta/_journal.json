@@ -1919,6 +1919,20 @@
       "when": 1796484618225,
       "tag": "0273_school_storage_origin",
       "breakpoints": true
+    },
+    {
+      "idx": 274,
+      "version": "7",
+      "when": 1796485582870,
+      "tag": "0274_school_storage_origin",
+      "breakpoints": true
+    },
+    {
+      "idx": 275,
+      "version": "7",
+      "when": 1796485585828,
+      "tag": "0275_school_legacy_creation_fence",
+      "breakpoints": true
     }
   ]
 }

@@ -23,11 +23,11 @@ import { isCourseSlug, isLessonId, readCourse, readLesson } from './course-reads
 import { requireEscolaSection } from './escola'
 
 /**
- * A4: as páginas do curso e da aula no Escola, as mesmas nas duas áreas (`/jornada/cursos/...` e
- * `/formacao/cursos/...`). Os `page.tsx` só chamam estas funções com a área. O portão é o de toda
- * página (sessão estrita do Escola, vínculo de equipe, área da função); quem decide o acesso ao
- * curso é o Members (o app atestado, o vínculo e a licença do professor). Molde: as páginas
- * `cursos/[slug]` e `cursos/[slug]/aulas/[lessonId]` do Família.
+ * A4: as pÃ¡ginas do curso e da aula no Escola, as mesmas nas duas Ã¡reas (`/jornada/cursos/...` e
+ * `/formacao/cursos/...`). Os `page.tsx` sÃ³ chamam estas funÃ§Ãµes com a Ã¡rea. O portÃ£o Ã© o de toda
+ * pÃ¡gina (sessÃ£o estrita do Escola, vÃ­nculo de equipe, Ã¡rea da funÃ§Ã£o); quem decide o acesso ao
+ * curso Ã© o Members (o app atestado, o vÃ­nculo e a licenÃ§a do professor). Molde: as pÃ¡ginas
+ * `cursos/[slug]` e `cursos/[slug]/aulas/[lessonId]` do FamÃ­lia.
  */
 
 const isStudy = (course: { viewMode: string }): course is StudyCourseDetailView =>
@@ -39,12 +39,12 @@ export async function escolaCoursePage(section: CourseSection, slug: string) {
   if (!access) return null
   const read = await readCourse(slug)
   if (read.status === 404) notFound()
-  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
+  // Jornada Ãºnica (J7): a cÃ³pia antiga `-adulto` mudou para o curso da Jornada.
   const moved = read.status === 409 ? movedCourseFromBody(read.raw) : null
   if (moved) redirect(escolaCourseHref(section, moved.courseSlug))
   if (read.status === 403) return <CursoView data={{ section, state: 'forbidden' }} />
   if (read.status === 423) {
-    // Revisão da A4: no Escola só a Jornada trava o curso inteiro (a trilha não tem trava de posto).
+    // RevisÃ£o da A4: no Escola sÃ³ a Jornada trava o curso inteiro (a trilha nÃ£o tem trava de posto).
     if (section !== 'jornada') redirect(escolaCourseHref('jornada', slug))
     const lock = creatorCourseLockFromBody(read.raw, 'adult')
     return (
@@ -55,7 +55,7 @@ export async function escolaCoursePage(section: CourseSection, slug: string) {
   }
   if (read.status !== 200 || !read.body || !isStudy(read.body))
     return <CursoView data={{ section, state: 'error' }} />
-  // Revisão da A4: o curso mora na área do tipo dele (a Jornada ou a Formação).
+  // RevisÃ£o da A4: o curso mora na Ã¡rea do tipo dele (a Jornada ou a FormaÃ§Ã£o).
   const owner = courseSectionOf(read.body)
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaCourseHref(owner, slug))
@@ -70,7 +70,7 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
   const courseHref = escolaCourseHref(section, slug)
   const [courseRead, lessonRead] = await Promise.all([readCourse(slug), readLesson(slug, lessonId)])
   if (courseRead.status === 404) notFound()
-  // Jornada única (J7): a cópia antiga mudou para o curso da Jornada (a aula pelo mapa da prova).
+  // Jornada Ãºnica (J7): a cÃ³pia antiga mudou para o curso da Jornada (a aula pelo mapa da prova).
   const moved =
     (lessonRead.status === 409 ? movedCourseFromBody(lessonRead.raw) : null) ??
     (courseRead.status === 409 ? movedCourseFromBody(courseRead.raw) : null)
@@ -84,14 +84,14 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
     return (
       <LessonNotice
         kicker={sectionKicker(section)}
-        title="Esta aula não abre para a sua conta agora"
-        message="A Jornada do professor e as trilhas da formação abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão."
+        title="Esta aula nÃ£o abre para a sua conta agora"
+        message="A Jornada do professor e as trilhas da formaÃ§Ã£o abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestÃ£o."
         href={back.href}
         cta={back.label}
       />
     )
   if (courseRead.status === 423) {
-    // Revisão da A4: no Escola só a Jornada trava o curso inteiro (a trilha não tem trava de posto).
+    // RevisÃ£o da A4: no Escola sÃ³ a Jornada trava o curso inteiro (a trilha nÃ£o tem trava de posto).
     if (section !== 'jornada') redirect(escolaLessonHref('jornada', slug, lessonId))
     const lock = creatorCourseLockFromBody(courseRead.raw, 'adult')
     return (
@@ -109,24 +109,24 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
       <LessonNotice
         tone="alert"
         kicker="Escola"
-        title="A aula não carregou agora"
-        message="O Escola não conseguiu ler o curso agora. Recarregue a página em instantes."
+        title="A aula nÃ£o carregou agora"
+        message="O Escola nÃ£o conseguiu ler o curso agora. Recarregue a pÃ¡gina em instantes."
         href={back.href}
         cta={back.label}
       />
     )
   const course = courseRead.body
-  // Revisão da A4: a aula mora na área do tipo do curso (a Jornada ou a Formação).
-  const owner = courseSectionOf(course)
+  // RevisÃ£o da A4: a aula mora na Ã¡rea do tipo do curso (a Jornada ou a FormaÃ§Ã£o).
+  const owner = isStudy(course) ? courseSectionOf(course) : undefined
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaLessonHref(owner, slug, lessonId))
-  // A trava sequencial (423 do Members): recado gentil, não erro.
+  // A trava sequencial (423 do Members): recado gentil, nÃ£o erro.
   if (lessonRead.status === 423)
     return (
       <LessonNotice
         kicker={course.title}
         title="Aula bloqueada"
-        message="Conclua a aula anterior para liberar esta. Você avança uma de cada vez, na ordem."
+        message="Conclua a aula anterior para liberar esta. VocÃª avanÃ§a uma de cada vez, na ordem."
         href={courseHref}
         cta="Voltar para o curso"
       />
@@ -137,8 +137,8 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
       <LessonNotice
         tone="alert"
         kicker={course.title}
-        title="A aula não carregou agora"
-        message="O Escola não conseguiu ler a aula agora. Recarregue a página em instantes."
+        title="A aula nÃ£o carregou agora"
+        message="O Escola nÃ£o conseguiu ler a aula agora. Recarregue a pÃ¡gina em instantes."
         href={courseHref}
         cta="Voltar para o curso"
       />
@@ -147,7 +147,7 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
   if (!isStudy(course))
     return <LessonContentPreview course={course} lesson={lesson} courseHref={courseHref} />
 
-  // A próxima aula na ORDEM (ignora a trava): concluir a atual destrava a próxima.
+  // A prÃ³xima aula na ORDEM (ignora a trava): concluir a atual destrava a prÃ³xima.
   const flat: LessonOutlineView[] = course.modules.flatMap((module) => module.lessons)
   const index = flat.findIndex((item) => item.id === lesson.id)
   const nextOutline = index >= 0 ? flat[index + 1] : undefined

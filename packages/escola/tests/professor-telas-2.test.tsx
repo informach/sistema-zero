@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 
 /**
  * A3, telas P5 a P9 (happy-dom): Atribuir atividade, Em sala, Resultado da atividade, Trabalho do
- * aluno e Formação. O fetch é dublê: prova o que cada ação manda ao BFF e o que a tela diz depois.
+ * aluno e FormaÃƒÂ§ÃƒÂ£o. O fetch ÃƒÂ© dublÃƒÂª: prova o que cada aÃƒÂ§ÃƒÂ£o manda ao BFF e o que a tela diz depois.
  */
 const pushes: string[] = []
 const replaces: string[] = []
@@ -41,7 +41,7 @@ const data = await import('./fixtures/professor-data')
 
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
 const link = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
-/** O número de um cartão de contagem pelo rótulo dele (o texto, nunca o elemento no `expect`). */
+/** O nÃƒÂºmero de um cartÃƒÂ£o de contagem pelo rÃƒÂ³tulo dele (o texto, nunca o elemento no `expect`). */
 const kpi = (cap: string) =>
   screen.getByText(cap, { selector: '.escola-cap' }).parentElement?.querySelector('.escola-kpi')
     ?.textContent ?? null
@@ -62,7 +62,7 @@ beforeEach(() => {
 const conteudo = {
   kind: 'jornada_aula' as const,
   id: data.AULA_3,
-  label: 'Jornada · A Chave do Farol · aula 3',
+  label: 'Jornada Ã‚Â· A Chave do Farol Ã‚Â· aula 3',
   title: 'A luz do farol',
   meta: 'cerca de 40 min',
   tabletCompletion: false,
@@ -70,7 +70,7 @@ const conteudo = {
 }
 
 describe('A3: P5 Atribuir atividade', () => {
-  test('a turma toda: o aviso do tablet, quem ainda não entrou, e atribuir leva ao resultado', async () => {
+  test('a turma toda: o aviso do tablet, quem ainda nÃƒÂ£o entrou, e atribuir leva ao resultado', async () => {
     render(
       <AtribuirView
         data={{
@@ -83,13 +83,13 @@ describe('A3: P5 Atribuir atividade', () => {
         }}
       />,
     )
-    expect(has('3 alunos com a matrícula ativa na turma')).toBe(true)
+    expect(has('3 alunos com a matrÃƒÂ­cula ativa na turma')).toBe(true)
     expect(has(/No tablet da escola esta aula abre para ler/)).toBe(true)
     expect(
-      has('1 aluno ainda não entrou no Sistema Zero. A atividade fica esperando por eles.'),
+      has('1 aluno ainda nÃƒÂ£o entrou no Sistema Zero. A atividade fica esperando por eles.'),
     ).toBe(true)
-    expect(has(/1 aluno espera o acesso e não recebe agora/)).toBe(true)
-    fireEvent.change(screen.getByLabelText('O que você quer que a turma faça'), {
+    expect(has(/1 aluno espera o acesso e nÃƒÂ£o recebe agora/)).toBe(true)
+    fireEvent.change(screen.getByLabelText('O que vocÃƒÂª quer que a turma faÃƒÂ§a'), {
       target: { value: 'Teste o farol com e sem a chave.' },
     })
     fireEvent.change(screen.getByLabelText('Prazo'), { target: { value: '2027-03-16' } })
@@ -98,7 +98,8 @@ describe('A3: P5 Atribuir atividade', () => {
     await flush()
     const sent = posts[0]?.body as Record<string, unknown>
     expect(posts[0]?.url).toBe('/api/escola/atividades')
-    expect({ ...sent, requestId: typeof sent.requestId }).toEqual({
+    const submitted: Record<string, unknown> = { ...sent, requestId: typeof sent.requestId }
+    expect(submitted).toEqual({
       requestId: 'string',
       classId: data.T5B,
       content: { kind: 'jornada_aula', lessonId: data.AULA_3 },
@@ -111,7 +112,7 @@ describe('A3: P5 Atribuir atividade', () => {
     expect(pushes).toEqual([`/atividades/${data.ATIVIDADE_5B}`])
   })
 
-  test('alguns alunos: só os ativos na lista; a recusa do serviço aparece; trocar de turma vai ao endereço', async () => {
+  test('alguns alunos: sÃƒÂ³ os ativos na lista; a recusa do serviÃƒÂ§o aparece; trocar de turma vai ao endereÃƒÂ§o', async () => {
     render(
       <AtribuirView
         data={{
@@ -143,8 +144,10 @@ describe('A3: P5 Atribuir atividade', () => {
     ]
     fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 1 aluno' }))
     await flush()
+    const selectedEnrollment = data.roster[1]?.enrollmentId
+    if (!selectedEnrollment) throw new Error('Fixture requires the selected enrollment')
     expect((posts[0]?.body as { enrollmentIds: string[] }).enrollmentIds).toEqual([
-      data.roster[1]?.enrollmentId,
+      selectedEnrollment,
     ])
     expect(screen.getByRole('alert').textContent).toBe('Esta aula saiu do ar. Escolha outra.')
     expect(pushes).toEqual([])
@@ -152,7 +155,7 @@ describe('A3: P5 Atribuir atividade', () => {
     expect(replaces).toEqual([`/atividades/atribuir?aula=${data.AULA_3}&turma=${data.T5A}`])
   })
 
-  test('sem conteúdo e sem turma coberta: o caminho em texto', () => {
+  test('sem conteÃƒÂºdo e sem turma coberta: o caminho em texto', () => {
     const { unmount } = render(<AtribuirView data={{ state: 'escolher' }} />)
     expect(has('Escolha o que a turma vai fazer')).toBe(true)
     unmount()
@@ -160,7 +163,7 @@ describe('A3: P5 Atribuir atividade', () => {
     expect(has('Nenhuma das suas turmas tem a Biblioteca Escolar')).toBe(true)
   })
 
-  test('revisão da A3: o requestId é do pedido; repetir mantém, trocar o botão ou a turma muda', async () => {
+  test('revisÃƒÂ£o da A3: o requestId ÃƒÂ© do pedido; repetir mantÃƒÂ©m, trocar o botÃƒÂ£o ou a turma muda', async () => {
     const pronto = {
       state: 'pronto' as const,
       content: conteudo,
@@ -178,7 +181,7 @@ describe('A3: P5 Atribuir atividade', () => {
     await flush()
     fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 3 alunos' }))
     await flush()
-    // A turma troca no endereço e o formulário continua montado (o mesmo componente).
+    // A turma troca no endereÃƒÂ§o e o formulÃƒÂ¡rio continua montado (o mesmo componente).
     rerender(<AtribuirView data={{ ...pronto, classId: data.T5A }} />)
     fireEvent.click(screen.getByRole('button', { name: 'Atribuir a 3 alunos' }))
     await flush()
@@ -196,7 +199,7 @@ describe('A3: P5 Atribuir atividade', () => {
     expect(new Set([rascunho, atribuir, outraTurma]).size).toBe(3)
   })
 
-  test('revisão da A3: trocar o conteúdo leva a turma escolhida junto', () => {
+  test('revisÃƒÂ£o da A3: trocar o conteÃƒÂºdo leva a turma escolhida junto', () => {
     render(
       <AtribuirView
         data={{
@@ -216,26 +219,26 @@ describe('A3: P5 Atribuir atividade', () => {
 })
 
 describe('A3: P6 Em sala', () => {
-  test('sem aula: começar com a duração, a atividade e o Zappy (só no 6º ao 9º)', async () => {
+  test('sem aula: comeÃƒÂ§ar com a duraÃƒÂ§ÃƒÂ£o, a atividade e o Zappy (sÃƒÂ³ no 6Ã‚Âº ao 9Ã‚Âº)', async () => {
     render(
       <EmSalaView
         data={{
           klass: data.sixth,
-          today: 'Terça, 9 de março',
+          today: 'TerÃƒÂ§a, 9 de marÃƒÂ§o',
           session: null,
-          activities: [{ ...data.open5B, classId: data.T6A, className: '6º A' }],
+          activities: [{ ...data.open5B, classId: data.T6A, className: '6Ã‚Âº A' }],
           activity: null,
           results: null,
         }}
       />,
     )
-    expect(has(/a conversa só funciona quando você liga/)).toBe(true)
-    fireEvent.change(screen.getByLabelText('Duração'), { target: { value: '45' } })
+    expect(has(/a conversa sÃƒÂ³ funciona quando vocÃƒÂª liga/)).toBe(true)
+    fireEvent.change(screen.getByLabelText('DuraÃƒÂ§ÃƒÂ£o'), { target: { value: '45' } })
     fireEvent.click(
-      screen.getByRole('checkbox', { name: 'Ligar a conversa com o Zappy desde o começo' }),
+      screen.getByRole('checkbox', { name: 'Ligar a conversa com o Zappy desde o comeÃƒÂ§o' }),
     )
     replies = [{ status: 201, body: { session: data.session } }]
-    fireEvent.click(screen.getByRole('button', { name: 'Começar a aula' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ComeÃƒÂ§ar a aula' }))
     await flush()
     expect(posts).toEqual([
       {
@@ -247,12 +250,12 @@ describe('A3: P6 Em sala', () => {
     expect(refreshes.length).toBe(1)
   })
 
-  test('com a aula aberta: o horário, a turma agora, ligar o Zappy e encerrar com confirmação', async () => {
+  test('com a aula aberta: o horÃƒÂ¡rio, a turma agora, ligar o Zappy e encerrar com confirmaÃƒÂ§ÃƒÂ£o', async () => {
     render(
       <EmSalaView
         data={{
           klass: data.sixth,
-          today: 'Terça, 9 de março',
+          today: 'TerÃƒÂ§a, 9 de marÃƒÂ§o',
           session: data.session,
           activities: [data.open5B],
           activity: data.open5B,
@@ -260,12 +263,14 @@ describe('A3: P6 Em sala', () => {
         }}
       />,
     )
-    // Revisão da A3: "Fazendo" não conta de novo quem está "Para você olhar" (2 + 1, não 3 + 1).
-    expect(kpi('Concluíram')).toBe('2')
+    // RevisÃƒÂ£o da A3: "Fazendo" nÃƒÂ£o conta de novo quem estÃƒÂ¡ "Para vocÃƒÂª olhar" (2 + 1, nÃƒÂ£o 3 + 1).
+    expect(kpi('ConcluÃƒÂ­ram')).toBe('2')
     expect(kpi('Fazendo')).toBe('2')
-    expect(kpi('Para você olhar')).toBe('1')
+    expect(kpi('Para vocÃƒÂª olhar')).toBe('1')
     expect(
-      has('Terça, 9 de março · 15h às 15h50 · Jornada · A Chave do Farol · aula 3: A luz do farol'),
+      has(
+        'TerÃƒÂ§a, 9 de marÃƒÂ§o Ã‚Â· 15h ÃƒÂ s 15h50 Ã‚Â· Jornada Ã‚Â· A Chave do Farol Ã‚Â· aula 3: A luz do farol',
+      ),
     ).toBe(true)
     expect(has('Theo Almeida Costa')).toBe(true)
     expect(has(/desliga sozinha no fim da aula \(15h50\)/)).toBe(true)
@@ -288,7 +293,7 @@ describe('A3: P6 Em sala', () => {
 })
 
 describe('A3: P7 Resultado da atividade', () => {
-  test('os números, a tabela, o filtro, a aula que não conclui no tablet e mudar o prazo', async () => {
+  test('os nÃƒÂºmeros, a tabela, o filtro, a aula que nÃƒÂ£o conclui no tablet e mudar o prazo', async () => {
     render(
       <ResultadoView
         data={{
@@ -301,20 +306,24 @@ describe('A3: P7 Resultado da atividade', () => {
       />,
     )
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('A luz do farol')
-    expect(screen.getByRole('link', { name: '5º B' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: '5Ã‚Âº B' }).getAttribute('href')).toBe(
       `/turmas/${data.T5B}`,
     )
-    expect(has('Jornada · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
+    expect(
+      has('Jornada Ã‚Â· A Chave do Farol Ã‚Â· aula 3 Ã‚Â· 5Ã‚Âº B Ã‚Â· prazo 16/03 Ã‚Â· 22 alunos'),
+    ).toBe(true)
     expect(has('fizeram antes, em casa')).toBe(true)
-    expect(has(/não é concluída lá/)).toBe(true)
-    expect(screen.getByRole('link', { name: 'Para você olhar · 1' }).getAttribute('href')).toBe(
-      `/atividades/${data.ATIVIDADE_5B}?filtro=olhar`,
-    )
+    expect(has(/nÃƒÂ£o ÃƒÂ© concluÃƒÂ­da lÃƒÂ¡/)).toBe(true)
+    expect(
+      screen.getByRole('link', { name: 'Para vocÃƒÂª olhar Ã‚Â· 1' }).getAttribute('href'),
+    ).toBe(`/atividades/${data.ATIVIDADE_5B}?filtro=olhar`)
     expect(has('1 novo')).toBe(true)
     expect(
-      has(/Mostrando 7 de 22\. Mostra o que o aluno fez nesta atividade da escola; não é nota\./),
+      has(
+        /Mostrando 7 de 22\. Mostra o que o aluno fez nesta atividade da escola; nÃƒÂ£o ÃƒÂ© nota\./,
+      ),
     ).toBe(true)
-    expect(has('Lara Pires. Quem entra depois só recebe se você confirmar.')).toBe(true)
+    expect(has('Lara Pires. Quem entra depois sÃƒÂ³ recebe se vocÃƒÂª confirmar.')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Mudar o prazo' }))
     fireEvent.change(screen.getByLabelText('Novo prazo'), { target: { value: '2027-03-19' } })
     fireEvent.click(screen.getByRole('button', { name: 'Salvar o prazo' }))
@@ -330,7 +339,7 @@ describe('A3: P7 Resultado da atividade', () => {
     expect(refreshes.length).toBe(2)
   })
 
-  test('para você olhar; o resultado que não carregou; o rascunho com atribuir e descartar', async () => {
+  test('para vocÃƒÂª olhar; o resultado que nÃƒÂ£o carregou; o rascunho com atribuir e descartar', async () => {
     const { unmount } = render(
       <ResultadoView
         data={{
@@ -356,7 +365,7 @@ describe('A3: P7 Resultado da atividade', () => {
         }}
       />,
     )
-    expect(has('O resultado da atividade não carregou agora.')).toBe(true)
+    expect(has('O resultado da atividade nÃƒÂ£o carregou agora.')).toBe(true)
     second.unmount()
     render(
       <ResultadoView
@@ -375,7 +384,7 @@ describe('A3: P7 Resultado da atividade', () => {
     expect(posts[0]?.url).toBe(`/api/escola/atividades/${data.RASCUNHO_5B}/atribuir`)
   })
 
-  test('revisão da A3: a turma que não abre mais (ano encerrado) não vira um link para o 404', () => {
+  test('revisÃƒÂ£o da A3: a turma que nÃƒÂ£o abre mais (ano encerrado) nÃƒÂ£o vira um link para o 404', () => {
     render(
       <ResultadoView
         data={{
@@ -387,7 +396,7 @@ describe('A3: P7 Resultado da atividade', () => {
         }}
       />,
     )
-    expect(screen.queryAllByRole('link', { name: '5º B' }).length).toBe(0)
+    expect(screen.queryAllByRole('link', { name: '5Ã‚Âº B' }).length).toBe(0)
     expect(screen.getByRole('link', { name: 'Turmas' }).getAttribute('href')).toBe('/turmas')
   })
 })
@@ -395,7 +404,7 @@ describe('A3: P7 Resultado da atividade', () => {
 describe('A3: P8 Trabalho do aluno', () => {
   const recipient = data.detail5B.recipients[5]
   if (!recipient) throw new Error('fixture')
-  test('o que o aluno fez, a instrução vista, os recados na ordem e marcar como lidos', async () => {
+  test('o que o aluno fez, a instruÃƒÂ§ÃƒÂ£o vista, os recados na ordem e marcar como lidos', async () => {
     render(
       <TrabalhoView
         data={{
@@ -410,17 +419,17 @@ describe('A3: P8 Trabalho do aluno', () => {
     )
     await flush()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Theo Almeida Costa')
-    // A volta é o resultado da atividade (P7), que abre sempre que esta página abre.
-    expect(screen.getByRole('link', { name: '5º B › A luz do farol' }).getAttribute('href')).toBe(
-      `/atividades/${data.ATIVIDADE_5B}`,
-    )
-    expect(has('1 de 3 objetivos obrigatórios da aula cumpridos.')).toBe(true)
-    expect(has('O aluno viu a versão 1. A de agora é a 2.')).toBe(true)
+    // A volta ÃƒÂ© o resultado da atividade (P7), que abre sempre que esta pÃƒÂ¡gina abre.
+    expect(
+      screen.getByRole('link', { name: '5Ã‚Âº B Ã¢â‚¬Âº A luz do farol' }).getAttribute('href'),
+    ).toBe(`/atividades/${data.ATIVIDADE_5B}`)
+    expect(has('1 de 3 objetivos obrigatÃƒÂ³rios da aula cumpridos.')).toBe(true)
+    expect(has('O aluno viu a versÃƒÂ£o 1. A de agora ÃƒÂ© a 2.')).toBe(true)
     const bodies = screen
       .getAllByText(/Professora, o farol acende|Boa pergunta!/)
       .map((p) => p.textContent)
     expect(bodies[0]?.startsWith('Professora')).toBe(true)
-    // O recado novo do aluno é marcado como lido ao abrir.
+    // O recado novo do aluno ÃƒÂ© marcado como lido ao abrir.
     expect(posts[0]?.url).toBe(
       `/api/escola/atividades/${data.ATIVIDADE_5B}/recados/${recipient.enrollmentId}/lidos`,
     )
@@ -436,10 +445,10 @@ describe('A3: P8 Trabalho do aluno', () => {
       body: { body: 'Falta testar sem a chave.' },
     })
     expect(has('Recado enviado. Ele aparece para o aluno na atividade.')).toBe(true)
-    expect(has(/A família de Theo lê estes recados no Família/)).toBe(true)
+    expect(has(/A famÃƒÂ­lia de Theo lÃƒÂª estes recados no FamÃƒÂ­lia/)).toBe(true)
   })
 
-  test('revisão da A3: a conversa que não carregou não marca nada como lido', async () => {
+  test('revisÃƒÂ£o da A3: a conversa que nÃƒÂ£o carregou nÃƒÂ£o marca nada como lido', async () => {
     render(
       <TrabalhoView
         data={{
@@ -453,12 +462,12 @@ describe('A3: P8 Trabalho do aluno', () => {
       />,
     )
     await flush()
-    expect(has('Os recados não carregaram agora.')).toBe(true)
+    expect(has('Os recados nÃƒÂ£o carregaram agora.')).toBe(true)
     expect(recipient.unreadMessages > 0).toBe(true)
     expect(posts.map((p) => p.url)).toEqual([])
   })
 
-  test('revisão da A3: a gestão e a coordenação leem a conversa sem marcar como lida', async () => {
+  test('revisÃƒÂ£o da A3: a gestÃƒÂ£o e a coordenaÃƒÂ§ÃƒÂ£o leem a conversa sem marcar como lida', async () => {
     render(
       <TrabalhoView
         data={{
@@ -477,29 +486,29 @@ describe('A3: P8 Trabalho do aluno', () => {
   })
 })
 
-describe('A3: P9 Formação', () => {
+describe('A3: P9 FormaÃƒÂ§ÃƒÂ£o', () => {
   test('as trilhas com o progresso, os encontros, a Jornada e o certificado', () => {
     render(
       <FormacaoView
         data={{
           courses: data.formation,
           meetings: data.meetings,
-          journey: { stage: 'Faísca', done: 2, total: 8 },
+          journey: { stage: 'FaÃƒÂ­sca', done: 2, total: 8 },
           certificates: data.certificates as never,
         }}
       />,
     )
-    expect(has('Mediador de criação · aula 2: Perguntar em vez de resolver')).toBe(true)
+    expect(has('Mediador de criaÃƒÂ§ÃƒÂ£o Ã‚Â· aula 2: Perguntar em vez de resolver')).toBe(true)
     expect(has('1 de 4')).toBe(true)
-    expect(has('Concluída')).toBe(true)
+    expect(has('ConcluÃƒÂ­da')).toBe(true)
     expect(has('Feito')).toBe(true)
-    expect(has('Revisão do primeiro mês')).toBe(true)
-    expect(has(/Faísca · 2 de 8 aulas/)).toBe(true)
+    expect(has('RevisÃƒÂ£o do primeiro mÃƒÂªs')).toBe(true)
+    expect(has(/FaÃƒÂ­sca Ã‚Â· 2 de 8 aulas/)).toBe(true)
     expect(has('Tablets na sala')).toBe(true)
     expect(screen.getByRole('button', { name: 'Baixar o certificado' })).toBeTruthy()
   })
 
-  test('A4: "Continuar" abre a próxima aula da trilha no Escola; a trilha concluída, o curso', () => {
+  test('A4: "Continuar" abre a prÃƒÂ³xima aula da trilha no Escola; a trilha concluÃƒÂ­da, o curso', () => {
     render(
       <FormacaoView
         data={{
@@ -521,21 +530,21 @@ describe('A3: P9 Formação', () => {
       />,
     )
     const next = `/formacao/cursos/mediador-de-criacao/aulas/${data.formation[0]?.lessons[1]?.lessonId}`
-    // O cartão "Continue de onde parou" e o botão da trilha em andamento levam à mesma aula.
+    // O cartÃƒÂ£o "Continue de onde parou" e o botÃƒÂ£o da trilha em andamento levam ÃƒÂ  mesma aula.
     expect(
       screen.getAllByRole('link', { name: 'Continuar' }).map((a) => a.getAttribute('href')),
     ).toEqual([next, next])
     expect(link('Ver a trilha')).toBe('/formacao/cursos/tablets-na-sala')
-    expect(link('Começar')).toBe(`/formacao/cursos/ensinar-a-pensar/aulas/${data.AULA_1}`)
+    expect(link('ComeÃƒÂ§ar')).toBe(`/formacao/cursos/ensinar-a-pensar/aulas/${data.AULA_1}`)
   })
 
   test('sem trilhas publicadas e sem certificado: os textos do canvas', () => {
     render(<FormacaoView data={{ courses: [], meetings: [], journey: null, certificates: [] }} />)
-    expect(has('As trilhas da formação ainda não foram publicadas')).toBe(true)
+    expect(has('As trilhas da formaÃƒÂ§ÃƒÂ£o ainda nÃƒÂ£o foram publicadas')).toBe(true)
     expect(has(/Nenhum encontro marcado ainda/)).toBe(true)
     expect(
       has(
-        'Cada trilha concluída gera um certificado de formação com o seu nome, para você baixar.',
+        'Cada trilha concluÃƒÂ­da gera um certificado de formaÃƒÂ§ÃƒÂ£o com o seu nome, para vocÃƒÂª baixar.',
       ),
     ).toBe(true)
   })

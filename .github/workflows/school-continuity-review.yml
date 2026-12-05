@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [showcase-publication-delivery, activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
+        suite: [school-legacy-creation-fence, showcase-publication-delivery, activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
     services:
       postgres:
         image: postgres:16
@@ -108,7 +108,7 @@ jobs:
         with:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
-      - name: Reproduzir a perda da vaga por perfil antes da correção
+      - name: Reproduzir a perda da vaga por perfil antes da correÃ§Ã£o
         working-directory: packages/members
         run: |
           set -euo pipefail
@@ -125,7 +125,7 @@ jobs:
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
         run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts src/studio/runtime-school-actor.test.ts tests/hub-access.test.ts tests/hub-moderation-delivery.test.ts tests/hub-showcase-delivery.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts tests/subject-domain-origin.test.ts
-      - name: Regressão do acesso gravado legado
+      - name: RegressÃ£o do acesso gravado legado
         working-directory: packages/members
         run: |
           bun test tests/unit/learner-legacy-recorded-access.test.ts
@@ -137,13 +137,13 @@ jobs:
           bun test tests/unit/school-learning-admission.test.ts
           bun test tests/unit/lesson-creation-access.test.ts
           bun test tests/unit/profile-hub-access.test.ts
-      - name: Permissões e publicação do Hub
+      - name: PermissÃµes e publicaÃ§Ã£o do Hub
         working-directory: packages/hub
         run: bun test tests/unit/hub-access-http.gateway.test.ts tests/integration/access-read.test.ts tests/integration/seeded-clubs-access.test.ts tests/integration/showcase-family-tier.test.ts
-      - name: Sessão parental e comprovantes no BFF
+      - name: SessÃ£o parental e comprovantes no BFF
         working-directory: packages/member-shell
         run: bun test tests/family-profile-creation-route.test.ts tests/studio-publication-school-owner.test.ts
-      - name: Fonte, vaga e reserva na transação PostgreSQL real
+      - name: Fonte, vaga e reserva na transaÃ§Ã£o PostgreSQL real
         working-directory: packages/members
         env:
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
@@ -151,12 +151,12 @@ jobs:
         run: bun test tests/db/free-tool-reservation-policy.test.ts
       - name: Criar banco isolado do resgate Auth
         run: docker exec ${{ job.services.postgres.id }} psql -U postgres -c 'create database sistemazero_school_test'
-      - name: Resgate escolar e classificação privada em Auth real
+      - name: Resgate escolar e classificaÃ§Ã£o privada em Auth real
         working-directory: packages/auth
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
         run: bun test tests/db/school-access.test.ts tests/unit/school-learning-scope.test.ts
-      - name: Regressão factual de finanças, Pensa e coorte
+      - name: RegressÃ£o factual de finanÃ§as, Pensa e coorte
         working-directory: packages/auth
         env:
           FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
