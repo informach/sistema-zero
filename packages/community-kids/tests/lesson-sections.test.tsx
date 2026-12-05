@@ -606,6 +606,9 @@ describe('aula por seções', () => {
           <LessonSections
             lesson={{ ...lesson, sectionProgress }}
             renderBlocks={() => <Receive />}
+            sectionControl={
+              variant === 'teacher' ? { openedIds: ['first'], currentId: 'first' } : undefined
+            }
           />
         </LessonPlayerProvider>
       )
@@ -613,7 +616,7 @@ describe('aula por seções', () => {
       const next = () => screen.getByRole('button', { name: 'Próxima parte' }) as HTMLButtonElement
       expect(next().disabled).toBe(true)
       fireEvent.click(screen.getByRole('button', { name: 'Receber confirmação' }))
-      expect(next().disabled).toBe(['old-revision', 'other-sections'].includes(variant))
+      expect(next().disabled).toBe(['old-revision', 'other-sections', 'teacher'].includes(variant))
       if (variant === 'new-server') rerender(view(player.viewerId, progression()))
       if (variant === 'other-viewer') rerender(view('another-child'))
       if (['new-server', 'other-viewer'].includes(variant)) expect(next().disabled).toBe(true)
