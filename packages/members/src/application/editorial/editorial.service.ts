@@ -13,6 +13,7 @@ import {
   editorialItemInputSchema,
   editorialItemPatchSchema,
   FINAL_REVIEW_CHECK,
+  isDeviceQualificationKey,
   QUALIFICATION_CHECKS,
   qualificationState,
 } from '@sistemazero/core/editorial'
@@ -169,8 +170,10 @@ export class EditorialService implements EditorialPublicationGate {
   ): Promise<EditorialItemView> {
     const input = parse(editorialCheckInputSchema, body)
     const item = await this.get(id)
-    if (item.stage === 'publicado') throw editorialLocked()
-    if (!QUALIFICATION_CHECKS[item.kind].some((check) => check.key === key))
+    // Aparelho (tablet por ferramenta, oficina presencial): também depois de publicado.
+    const device = isDeviceQualificationKey(item.kind, key)
+    if (item.stage === 'publicado' && !device) throw editorialLocked()
+    if (!device && !QUALIFICATION_CHECKS[item.kind].some((check) => check.key === key))
       throw invalid('Esta conferência não faz parte da lista deste tipo.')
     // Aviso antecipado; o repositório confere de novo sob a trava do item.
     if (input.done && key === FINAL_REVIEW_CHECK) {
@@ -184,6 +187,7 @@ export class EditorialService implements EditorialPublicationGate {
         ? { done: true, by: { userId: actor.userId, name: actor.name }, note: input.note }
         : { done: false },
       this.clock(),
+      { allowPublished: device },
     )
     if (!updated) {
       const fresh = await this.repository.get(id)

@@ -133,3 +133,44 @@ describe('turma presencial e capacidade por modalidade (proposta Família, Etapa
     expect(room.access.canJoinMedia).toBe(false)
   })
 })
+
+test('turma presencial exige as ferramentas do curso qualificadas no tablet (Etapa 4)', async () => {
+  const { LiveService } = await import('../../src/application/live/live.service')
+  const { InMemoryLiveCourses, InMemoryLiveRepository } = await import('../fakes/live-in-memory')
+  const { LiveConflictError } = await import('../../src/domain/live/live.errors')
+  const { liveQualificationMatrix } = await import('@sistemazero/core/live')
+  const actor = {
+    id: crypto.randomUUID(),
+    accountId: crypto.randomUUID(),
+    name: 'Ana',
+    staff: true,
+    admin: true,
+  }
+  let checked: string[] = []
+  const courses = new InMemoryLiveCourses()
+  const { course } = courses.add({ lessons: 1 })
+  const live = new LiveService(
+    new InMemoryLiveRepository(),
+    () => new Date('2026-11-07T12:00:00.000Z'),
+    { assertOwnership: async () => ({ name: 'Bia' }) },
+    {
+      mediaReady: true,
+      courses,
+      qualification: { forCourse: async () => liveQualificationMatrix(['studio'], checked) },
+    },
+  )
+  const input = {
+    title: 'Presencial',
+    timeZone: 'America/Sao_Paulo',
+    capacity: 20,
+    accessDays: 30,
+    teacherIds: [actor.id],
+    deliveryMode: 'onsite' as const,
+    schedule: [{ startsAt: '2026-11-14T17:00:00.000Z', endsAt: '2026-11-14T18:00:00.000Z' }],
+  }
+  await expect(live.createCohort(actor, course.id, input)).rejects.toBeInstanceOf(LiveConflictError)
+  // Online não depende do tablet.
+  await live.createCohort(actor, course.id, { ...input, deliveryMode: 'online_live', capacity: 8 })
+  checked = ['tablet_estudio']
+  expect((await live.createCohort(actor, course.id, input)).cohort.deliveryMode).toBe('onsite')
+})
