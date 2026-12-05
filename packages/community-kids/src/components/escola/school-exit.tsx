@@ -2,6 +2,7 @@
 
 import { Check, CircleAlert, Info } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   pendingSchoolWork,
@@ -61,8 +62,25 @@ export function SchoolExit({
   navigate?: (href: string) => void
 }) {
   const { call } = useSchoolApi()
+  const router = useRouter()
   const [state, setState] = useState<ExitState>({ kind: 'checking' })
   const started = useRef(false)
+
+  /**
+   * "Voltar e terminar" (revisão do K). Com a sessão viva, volta sem carregar a página: a lista e os
+   * rascunhos da memória da página continuam para a criança terminar, e a volta renova a sessão (o
+   * "Sair" não renova). Com a sessão encerrada, o Início levaria ao crachá sem carregar, e a
+   * `Permissions-Policy` desta página (sem câmera) continuaria valendo lá: o crachá abre como
+   * documento novo.
+   */
+  const backToWork = useCallback(async () => {
+    const renewed = await call('/api/escola/sessao/renovar', { method: 'POST' })
+    if (renewed.status === 401 || renewed.code === 'SESSION_CHANGED') {
+      resetSchoolWork()
+      return navigate('/escola/entrar?saiu=fim')
+    }
+    router.push('/escola')
+  }, [call, navigate, router])
 
   const leave = useCallback(async () => {
     setState({ kind: 'leaving' })
@@ -120,6 +138,11 @@ export function SchoolExit({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/escola"
+              prefetch={false}
+              onClick={(event) => {
+                event.preventDefault()
+                void backToWork()
+              }}
               className="kids-marca inline-flex min-h-14 flex-1 items-center justify-center rounded-2xl px-6 font-bold text-lg"
             >
               Voltar e terminar

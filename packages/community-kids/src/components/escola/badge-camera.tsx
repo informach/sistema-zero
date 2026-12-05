@@ -19,14 +19,63 @@ function qrDetector(): QrDetectorCtor | null {
   return typeof ctor === 'function' ? ctor : null
 }
 
+type PolicyIntrospection = { allowsFeature?: (feature: string) => boolean }
+
+/**
+ * A `Permissions-Policy` deste documento deixa a câmera? `null` quando o navegador não diz (só o
+ * Chromium responde, e é nele que o leitor de QR existe).
+ */
+function cameraAllowedByPolicy(): boolean | null {
+  const doc = document as Document & {
+    permissionsPolicy?: PolicyIntrospection
+    featurePolicy?: PolicyIntrospection
+  }
+  const policy = doc.permissionsPolicy ?? doc.featurePolicy
+  if (typeof policy?.allowsFeature !== 'function') return null
+  try {
+    return policy.allowsFeature('camera')
+  } catch {
+    return null
+  }
+}
+
+/** A marca do endereço que diz que a página já carregou de novo por causa da câmera. */
+const CAMERA_RELOAD_PARAM = 'camera'
+
+/**
+ * Carrega a página de novo uma vez (a marca no endereço impede a segunda). Devolve `false` quando
+ * já carregou.
+ */
+function reloadOnceForCamera(reloadPage: (href: string) => void): boolean {
+  const url = new URL(window.location.href)
+  if (url.searchParams.has(CAMERA_RELOAD_PARAM)) return false
+  url.searchParams.set(CAMERA_RELOAD_PARAM, '1')
+  reloadPage(url.toString())
+  return true
+}
+
 /**
  * Lote K (K1): a câmera lê o QR do crachá (`SZE1-…`). Liga só quando a criança pede, usa a câmera
  * de trás e desliga assim que acha um QR (ou quando a tela sai). Sem o leitor do navegador ou sem a
  * permissão, diz em texto e o código digitado continua valendo.
+ *
+ * Revisão do K: a `Permissions-Policy` vale por documento. Quem chega ao crachá sem carregar a
+ * página (a sessão acabou e um link do tablet caiu aqui) fica com a política da página anterior,
+ * sem câmera. Então, com a câmera bloqueada pela política, a página carrega de novo uma vez (já
+ * com a política daqui); se ainda bloquear, diz em texto.
  */
-export function BadgeCamera({ onQr }: { onQr: (value: string) => void }) {
+export function BadgeCamera({
+  onQr,
+  reloadPage = (href: string) => window.location.replace(href),
+}: {
+  onQr: (value: string) => void
+  /** Existe para o teste; a página carrega de novo de verdade. */
+  reloadPage?: (href: string) => void
+}) {
   const video = useRef<HTMLVideoElement>(null)
   const stream = useRef<MediaStream | null>(null)
+  const reload = useRef(reloadPage)
+  reload.current = reloadPage
   const [state, setState] = useState<CameraState>('idle')
 
   function stop() {
@@ -41,11 +90,20 @@ export function BadgeCamera({ onQr }: { onQr: (value: string) => void }) {
     },
     [],
   )
+  // Chegou com a política de outra página: carrega de novo antes de a criança tocar em "Usar a câmera".
+  useEffect(() => {
+    if (!qrDetector() || !navigator.mediaDevices?.getUserMedia) return
+    if (cameraAllowedByPolicy() === false) reloadOnceForCamera(reload.current)
+  }, [])
 
   async function start() {
     const Detector = qrDetector()
     if (!Detector || !navigator.mediaDevices?.getUserMedia) {
       setState('unsupported')
+      return
+    }
+    if (cameraAllowedByPolicy() === false) {
+      if (!reloadOnceForCamera(reload.current)) setState('denied')
       return
     }
     setState('starting')

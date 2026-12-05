@@ -7,13 +7,23 @@ import type {
 } from '@sistemazero/core/institutions'
 import { Info } from 'lucide-react'
 import Link from 'next/link'
-import { type FormEvent, useCallback, useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/cn'
 import { nicknameInitial, schoolMessageWhen, schoolTabletErrorText } from '@/lib/school-tablet'
-import { trackSchoolWork } from '@/lib/school-tablet-work'
+import {
+  schoolDraft,
+  subscribeSchoolWork,
+  trackSchoolWork,
+  writeSchoolDraft,
+} from '@/lib/school-tablet-work'
 import { useSchoolApi } from './school-session'
 
 const CARD = 'flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-sm'
+
+/** O rascunho de cada conversa (por atividade) e o recado mandado nela, na lista do "Sair". */
+const draftKey = (activityId: string) => `recado:${activityId}`
+const sentKey = (activityId: string) => `recado-enviado:${activityId}`
+const workLabel = (activity: SchoolStudentActivityView) => `Recado sobre ${activity.content.title}`
 
 /** A linha de cima de cada recado: quem escreveu e quando (o chamado diz que chamou). */
 function byline(message: SchoolMessageView, now: Date): string {
@@ -28,6 +38,11 @@ function byline(message: SchoolMessageView, now: Date): string {
  * aparecem no tablet). Abrir a conversa marca os recados da professora como lidos; o recado do
  * aluno vai para a conversa da atividade, e a família lê no Família. O texto escrito e não mandado
  * entra na conferência do "Sair" (K6).
+ *
+ * Revisão do K: um rascunho por conversa, guardado na memória da página
+ * (`lib/school-tablet-work.ts`): trocar de conversa não leva o texto para a outra atividade, e ir
+ * ao "Sair" e voltar encontra o texto. A lista do "Sair" acompanha cada rascunho (apagado ou
+ * mandado, o item sai), e a conversa que chega atrasada não aparece no lugar da que está aberta.
  */
 export function SchoolMessagesView({
   activities,
@@ -45,53 +60,71 @@ export function SchoolMessagesView({
   )
   const [thread, setThread] = useState<SchoolMessageView[] | null>(null)
   const [failed, setFailed] = useState(false)
-  const [draft, setDraft] = useState('')
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [sending, setSending] = useState<ReadonlySet<string>>(() => new Set())
+  const [error, setError] = useState<{ activityId: string; text: string } | null>(null)
   const activity = list.find((item) => item.id === current) ?? null
-  const workKey = current ? `recado:${current}` : null
+  const draft = useSyncExternalStore(
+    subscribeSchoolWork,
+    () => (current ? schoolDraft(draftKey(current)) : ''),
+    () => '',
+  )
+  /** A conversa à mostra: o recado mandado só entra na lista dela. */
+  const shown = useRef(current)
 
-  const load = useCallback(
-    async (id: string) => {
-      setThread(null)
-      setFailed(false)
-      const result = await call<SchoolThreadView>(`/api/escola/atividades/${id}/recados`)
+  useEffect(() => {
+    shown.current = current
+    if (!current) return
+    // A resposta de uma conversa que já foi trocada (ou de uma tela que saiu) não entra aqui.
+    let alive = true
+    setThread(null)
+    setFailed(false)
+    void call<SchoolThreadView>(`/api/escola/atividades/${current}/recados`).then((result) => {
+      if (!alive) return
       if (result.status === 200 && Array.isArray(result.body?.messages))
         setThread([...result.body.messages].reverse())
       else setFailed(true)
-    },
-    [call],
-  )
-  useEffect(() => {
-    if (current) void load(current)
-  }, [current, load])
+    })
+    return () => {
+      alive = false
+    }
+  }, [call, current])
 
   function write(text: string) {
-    setDraft(text)
-    if (workKey) trackSchoolWork(workKey, 'Recado para a professora', text.trim() ? 'draft' : null)
+    if (activity) writeSchoolDraft(draftKey(activity.id), workLabel(activity), text)
   }
 
   async function send(event: FormEvent) {
     event.preventDefault()
-    if (!current || !draft.trim() || !workKey) return
-    setSending(true)
+    if (!activity || sending.has(activity.id)) return
+    const id = activity.id
+    const label = workLabel(activity)
+    const body = schoolDraft(draftKey(id))
+    if (!body.trim()) return
+    setSending((before) => new Set(before).add(id))
     setError(null)
-    trackSchoolWork(workKey, 'Recado para a professora', 'saving')
-    const result = await call<SchoolMessageView>(`/api/escola/atividades/${current}/recados`, {
+    trackSchoolWork(draftKey(id), label, 'saving')
+    const result = await call<SchoolMessageView>(`/api/escola/atividades/${id}/recados`, {
       method: 'POST',
-      body: { body: draft },
+      body: { body },
     })
-    setSending(false)
+    setSending((before) => {
+      const next = new Set(before)
+      next.delete(id)
+      return next
+    })
     if (result.status === 201 && result.body?.id) {
       const sent = result.body
-      setThread((before) => [...(before ?? []), sent])
-      setDraft('')
-      trackSchoolWork(workKey, 'Recado para a professora', 'sent')
+      if (shown.current === id) setThread((before) => [...(before ?? []), sent])
+      writeSchoolDraft(draftKey(id), label, '')
+      trackSchoolWork(sentKey(id), label, 'sent')
       return
     }
-    trackSchoolWork(workKey, 'Recado para a professora', 'failed')
-    setError(schoolTabletErrorText(result.status, result.code))
+    trackSchoolWork(draftKey(id), label, 'failed')
+    setError({ activityId: id, text: schoolTabletErrorText(result.status, result.code) })
   }
+
+  const isSending = current !== null && sending.has(current)
+  const errorText = error && error.activityId === current ? error.text : null
 
   return (
     <>
@@ -203,20 +236,21 @@ export function SchoolMessagesView({
                     rows={3}
                     maxLength={2000}
                     value={draft}
+                    readOnly={isSending}
                     onChange={(event) => write(event.target.value)}
                     className="rounded-2xl border-2 border-border bg-card p-3 text-lg"
                   />
-                  {error ? (
+                  {errorText ? (
                     <p role="alert" className="font-bold">
-                      {error}
+                      {errorText}
                     </p>
                   ) : null}
                   <button
                     type="submit"
-                    disabled={sending || !draft.trim()}
+                    disabled={isSending || !draft.trim()}
                     className="kids-marca inline-flex min-h-12 items-center justify-center self-end rounded-2xl px-6 font-bold disabled:opacity-60"
                   >
-                    {sending ? 'Enviando' : 'Enviar'}
+                    {isSending ? 'Enviando' : 'Enviar'}
                   </button>
                 </form>
               </section>

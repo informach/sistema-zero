@@ -32,12 +32,48 @@ const helpInput = z.strictObject({
     .optional(),
 })
 const positionInput = z.strictObject({ seconds: z.number().int().min(0).max(86_400) })
+// O que o navegador recebe do Auth do tablet: só estes campos (o resto do corpo fica no servidor).
+const deviceView = z.object({
+  label: z.string(),
+  location: z
+    .string()
+    .nullish()
+    .transform((value) => value ?? null),
+  institutionName: z.string(),
+})
+const badgeView = z.object({
+  nickname: z.string(),
+  className: z.string(),
+  institutionName: z.string(),
+})
+const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
 
 type Params = { params: Promise<{ id: string }> }
 type LessonParams = { params: Promise<{ lessonId: string }> }
 
 function error(code: string, status: number) {
   return NextResponse.json({ error: { code } }, { status, headers: NO_STORE })
+}
+/**
+ * Revisão do K: a resposta do Auth do tablet fora do combinado. Estas rotas mandam o token do
+ * aparelho ao Auth, então o corpo de lá nunca volta cru: a recusa leva só o status, o código do
+ * erro (e o `retry-after`), e o sucesso sem os campos esperados vira um erro fixo.
+ */
+function authRefusal(response: GatewayResponse<unknown>) {
+  if (response.status < 400 || response.status > 599) return error('SERVICE_UNAVAILABLE', 502)
+  const code = (response.body as { error?: { code?: unknown } } | null)?.error?.code
+  return NextResponse.json(
+    {
+      error: { code: typeof code === 'string' && ERROR_CODE.test(code) ? code : 'UPSTREAM_ERROR' },
+    },
+    {
+      status: response.status,
+      headers: {
+        ...NO_STORE,
+        ...(response.retryAfter ? { 'retry-after': response.retryAfter } : {}),
+      },
+    },
+  )
 }
 function result(response: GatewayResponse<unknown>) {
   return NextResponse.json(response.body, {
@@ -99,18 +135,20 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
         const parsed = registerInput.safeParse(await bodyOf(req))
         if (!parsed.success) return error('INVALID_INPUT', 400)
         const response = await publicAuthPost<{
-          deviceToken?: string
-          device?: SchoolTabletDeviceView
+          deviceToken?: unknown
+          device?: unknown
         }>('/auth/school/device/register', { code: parsed.data.code })
-        if (response.status !== 201 || !response.body?.deviceToken || !response.body.device)
-          return result(response)
-        // Preparar de novo troca o aparelho: a sessão do crachá de antes não vale mais aqui.
-        await tablet.setDeviceToken(response.body.deviceToken)
+        if (response.status !== 201) return authRefusal(response)
+        const deviceToken = response.body?.deviceToken
+        const device = deviceView.safeParse(response.body?.device)
+        if (typeof deviceToken !== 'string' || !deviceToken || !device.success)
+          return error('SERVICE_UNAVAILABLE', 502)
+        // Preparar de novo troca o aparelho: a sessão do crachá de antes não vale mais aqui. O
+        // token do aparelho só vai para o cookie HttpOnly.
+        await tablet.setDeviceToken(deviceToken)
         await tablet.clearAccess()
-        return NextResponse.json(
-          { device: response.body.device },
-          { status: 201, headers: NO_STORE },
-        )
+        const view: SchoolTabletDeviceView = device.data
+        return NextResponse.json({ device: view }, { status: 201, headers: NO_STORE })
       },
     },
     /** O "É você?": o apelido, a turma e a escola do crachá, sem abrir a sessão. */
@@ -120,12 +158,16 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
         if (!parsed.success) return error('INVALID_INPUT', 400)
         const device = await deviceOr409()
         if ('denied' in device) return device.denied
-        const response = await publicAuthPost<{ badge?: SchoolBadgePreviewView }>(
-          '/auth/school/badge',
-          { deviceToken: device.deviceToken, ...parsed.data },
-        )
+        const response = await publicAuthPost<{ badge?: unknown }>('/auth/school/badge', {
+          deviceToken: device.deviceToken,
+          ...parsed.data,
+        })
         if (response.status === 401) await tablet.clearDevice()
-        return result(response)
+        if (response.status !== 200) return authRefusal(response)
+        const badge = badgeView.safeParse(response.body?.badge)
+        if (!badge.success) return error('SERVICE_UNAVAILABLE', 502)
+        const view: SchoolBadgePreviewView = badge.data
+        return NextResponse.json({ badge: view }, { headers: NO_STORE })
       },
     },
     /** "Sou eu, entrar": abre a sessão do crachá neste tablet (a anterior do tablet acaba). */
@@ -141,8 +183,9 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
           session?: { idleExpiresAt?: string; expiresAt?: string }
         }>('/auth/school/enter', { deviceToken: device.deviceToken, ...parsed.data })
         if (response.status === 401) await tablet.clearDevice()
+        if (response.status !== 200) return authRefusal(response)
         const token = response.body?.tokens?.accessToken
-        if (response.status !== 200 || !token) return result(response)
+        if (typeof token !== 'string' || !token) return error('SERVICE_UNAVAILABLE', 502)
         const verdict = await verifySchoolAccessToken(token)
         if (!verdict.ok) return error('SERVICE_UNAVAILABLE', 502)
         await tablet.setAccess(token)
@@ -178,8 +221,9 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
           await tablet.clearAccess()
           return error('SCHOOL_SESSION_ENDED', 401)
         }
+        if (response.status !== 200) return authRefusal(response)
         const token = response.body?.tokens?.accessToken
-        if (response.status !== 200 || !token) return result(response)
+        if (typeof token !== 'string' || !token) return error('SERVICE_UNAVAILABLE', 502)
         const verdict = await verifySchoolAccessToken(token)
         if (!verdict.ok || verdict.claims.sessionId !== checked.session.sessionId)
           return error('SERVICE_UNAVAILABLE', 502)

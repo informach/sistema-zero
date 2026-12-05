@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { BadgeCamera } from '../src/components/escola/badge-camera'
 import { SchoolEntry } from '../src/components/escola/school-entry'
 import { schoolWorkSnapshot, trackSchoolWork } from '../src/lib/school-tablet-work'
 
@@ -140,5 +141,82 @@ describe('o crachá e o "É você?" (K1)', () => {
     expect(screen.queryByRole('status')?.textContent).toBe(
       'O tablet saiu sozinho depois de 10 minutos parado.',
     )
+  })
+})
+
+/**
+ * O navegador com o leitor de QR e a câmera, e a `Permissions-Policy` do documento (a do documento
+ * anterior, quando a página chegou sem carregar de novo). Tudo volta ao original no fim.
+ */
+function cameraBrowser(allowedByPolicy: boolean) {
+  const scope = globalThis as { BarcodeDetector?: unknown }
+  const hadDetector = 'BarcodeDetector' in scope
+  scope.BarcodeDetector = class {
+    async detect() {
+      return []
+    }
+  }
+  const getUserMedia = mock(async () => {
+    throw new DOMException('Bloqueada pela política do documento.', 'NotAllowedError')
+  })
+  Object.defineProperty(navigator, 'mediaDevices', {
+    configurable: true,
+    value: { getUserMedia },
+  })
+  Object.defineProperty(document, 'featurePolicy', {
+    configurable: true,
+    value: { allowsFeature: (feature: string) => feature !== 'camera' || allowedByPolicy },
+  })
+  const href = window.location.href
+  return {
+    getUserMedia,
+    restore() {
+      if (!hadDetector) Reflect.deleteProperty(scope, 'BarcodeDetector')
+      Reflect.deleteProperty(navigator, 'mediaDevices')
+      Reflect.deleteProperty(document, 'featurePolicy')
+      window.location.href = href
+    },
+  }
+}
+
+describe('revisão do lote K: a câmera depois de chegar sem carregar a página', () => {
+  test('bloqueada pela política do documento anterior, carrega a página uma vez; já recarregada, diz em texto e não repete', async () => {
+    const browser = cameraBrowser(false)
+    try {
+      window.location.href = 'http://kids.test/escola/entrar?saiu=fim'
+      const reloads: string[] = []
+      const { unmount } = render(
+        <BadgeCamera onQr={() => {}} reloadPage={(href) => reloads.push(href)} />,
+      )
+      await waitFor(() =>
+        expect(reloads).toEqual(['http://kids.test/escola/entrar?saiu=fim&camera=1']),
+      )
+      unmount()
+      // A página nova ainda bloqueada (um navegador que não aplica o cabeçalho): não recarrega de novo.
+      window.location.href = 'http://kids.test/escola/entrar?saiu=fim&camera=1'
+      render(<BadgeCamera onQr={() => {}} reloadPage={(href) => reloads.push(href)} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Usar a câmera' }))
+      await waitFor(() =>
+        expect(has('O tablet não deixou usar a câmera. Digite o código do crachá.')).toBe(true),
+      )
+      expect(reloads.length).toBe(1)
+      expect(browser.getUserMedia).toHaveBeenCalledTimes(0)
+    } finally {
+      browser.restore()
+    }
+  })
+
+  test('com a câmera liberada pela política, nada recarrega', async () => {
+    const browser = cameraBrowser(true)
+    try {
+      window.location.href = 'http://kids.test/escola/entrar'
+      const reloads: string[] = []
+      render(<BadgeCamera onQr={() => {}} reloadPage={(href) => reloads.push(href)} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Usar a câmera' }))
+      await waitFor(() => expect(browser.getUserMedia).toHaveBeenCalledTimes(1))
+      expect(reloads).toEqual([])
+    } finally {
+      browser.restore()
+    }
   })
 })

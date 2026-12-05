@@ -12,7 +12,7 @@ import Link from 'next/link'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { schoolTabletErrorText } from '@/lib/school-tablet'
 import { trackSchoolWork } from '@/lib/school-tablet-work'
-import { useSchoolApi } from './school-session'
+import { useSchoolActivity, useSchoolApi } from './school-session'
 
 export interface SchoolLessonPart {
   id: string
@@ -68,7 +68,10 @@ export function SchoolLessonView({
   completionAvailable: boolean
 }) {
   const { call } = useSchoolApi()
+  const { markActivity } = useSchoolActivity()
   const lastSaved = useRef(0)
+  /** A gravação mais nova (posição ou conclusão): só ela diz ao "Sair" se a aula está salva. */
+  const lastWrite = useRef(0)
   const [done, setDone] = useState<Done>(
     completed ? { kind: 'ok', text: 'Você já concluiu esta aula.' } : { kind: 'idle' },
   )
@@ -80,16 +83,23 @@ export function SchoolLessonView({
       const now = Date.now()
       if (!force && now - lastSaved.current < POSITION_EVERY_MS) return
       lastSaved.current = now
+      lastWrite.current += 1
+      const write = lastWrite.current
       trackSchoolWork(workKey, title, 'saving')
       const result = await call(`/api/escola/aulas/${lessonId}/posicao`, {
         method: 'PUT',
         body: { seconds: Math.max(0, Math.min(86_400, Math.floor(seconds))) },
       })
+      // Uma gravação mais antiga que volta depois não desfaz o estado da mais nova.
+      if (write !== lastWrite.current) return
       trackSchoolWork(workKey, title, result.status === 200 ? 'saved' : 'failed')
     },
     [call, lessonId, title, workKey],
   )
 
+  // O player do YouTube e do Vimeo é um iframe: o andamento, a pausa e o play dizem ao relógio do
+  // tablet que a criança está assistindo (sem isso, aos 8 minutos de vídeo vinha "Você ainda está
+  // aí?" e aos 10 o tablet saía sozinho).
   const player = useMemo(
     () => ({
       lessonId,
@@ -99,16 +109,27 @@ export function SchoolLessonView({
       initialPositionSeconds: positionSeconds,
       helpRequests: false,
       helpLinks: false,
-      onVideoProgress: (seconds: number) => void savePosition(seconds, false),
-      onVideoFlush: (seconds: number) => void savePosition(seconds, true),
+      onVideoProgress: (seconds: number) => {
+        markActivity()
+        void savePosition(seconds, false)
+      },
+      onVideoFlush: (seconds: number) => {
+        markActivity()
+        void savePosition(seconds, true)
+      },
+      onVideoPlayingChange: (playing: boolean) => {
+        if (playing) markActivity()
+      },
     }),
-    [courseSlug, lessonId, positionSeconds, savePosition],
+    [courseSlug, lessonId, markActivity, positionSeconds, savePosition],
   )
 
   async function complete() {
     setDone({ kind: 'busy' })
     const result = await call(`/api/escola/aulas/${lessonId}/concluir`, { method: 'POST' })
     if (result.status === 200) {
+      // A conclusão confirmada passa na frente das posições que ainda vão voltar.
+      lastWrite.current += 1
       trackSchoolWork(workKey, title, 'saved')
       setDone({ kind: 'ok', text: 'Aula concluída! A professora vê que você terminou.' })
     } else if (result.code === 'SCHOOL_LESSON_GATED')

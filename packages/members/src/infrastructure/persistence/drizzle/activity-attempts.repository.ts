@@ -273,7 +273,6 @@ export class DrizzleActivityAttemptRepository {
     return rows.map(toAttempt)
   }
 
-  /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
   /**
    * Lote K (Sistema Zero Escola): a tentativa da escola no tablet, sem conta nem família (o CHECK
    * `activity_attempts_owner_check` só deixa na origem `institution_assignment`). Numa transação: a
@@ -298,6 +297,7 @@ export class DrizzleActivityAttemptRepository {
     })
   }
 
+  /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
   async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
     const [row] = await tx
       .insert(activityAttempts)

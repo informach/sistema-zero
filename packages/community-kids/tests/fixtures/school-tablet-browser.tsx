@@ -12,7 +12,8 @@ import { SchoolMessagesView } from '../../src/components/escola/school-messages-
 import { SchoolMuralView } from '../../src/components/escola/school-mural-view'
 import { SchoolSessionProvider } from '../../src/components/escola/school-session'
 import { SchoolTabletFrame } from '../../src/components/escola/school-tablet-frame'
-import { trackSchoolWork } from '../../src/lib/school-tablet-work'
+import { SchoolTabletWatch } from '../../src/components/escola/school-tablet-watch'
+import { trackSchoolWork, writeSchoolDraft } from '../../src/lib/school-tablet-work'
 
 /**
  * Lote K: as telas reais do tablet da escola (K1 a K7), com o CSS e as fontes do Kids e o BFF
@@ -96,13 +97,19 @@ function Screen({ path }: { path: string }) {
     )
   if (path === '/escola/sair') {
     if (params.get('falta') === 'recado')
-      trackSchoolWork(`recado:${farol.id}`, 'Recado para a professora', 'draft')
+      writeSchoolDraft(
+        `recado:${farol.id}`,
+        `Recado sobre ${farol.content.title}`,
+        'Professora, testei sem a chave.',
+      )
     trackSchoolWork(`aula:${farol.content.id}`, 'A luz do farol', 'saved')
+    // Como a página `/escola/sair`: o relógio só de saída (revisão do K).
     return (
       <SchoolSessionProvider
         session={{ sessionId: SESSAO, nickname: 'Raio Azul', idleExpiresAt: 'x' }}
       >
         <SchoolExit nickname="Raio Azul" institutionName={ESCOLA} deviceLabel="Tablet 07" />
+        <SchoolTabletWatch renew={false} />
       </SchoolSessionProvider>
     )
   }

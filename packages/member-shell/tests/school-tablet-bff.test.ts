@@ -216,6 +216,62 @@ describe('preparar o tablet e entrar com o crachá (K1)', () => {
     expect(res.status).toBe(502)
     expect(jar.has(names.accessCookie)).toBe(false)
   })
+
+  test('revisão do K: a resposta do Auth fora do combinado nunca chega crua ao navegador', async () => {
+    // 201 com o token do aparelho e sem o tablet: erro fixo, sem o corpo do Auth e sem gravar nada.
+    reply = () => Response.json({ deviceToken: DEVICE_TOKEN }, { status: 201 })
+    const meio = await routes.schoolTabletDevice.POST(
+      req('/api/escola/tablet', { method: 'POST', body: { code: 'ES4-8273' } }),
+    )
+    const meioBody = await meio.text()
+    expect([meio.status, meioBody]).toEqual([502, '{"error":{"code":"SERVICE_UNAVAILABLE"}}'])
+    expect(jar.size).toBe(0)
+    // A recusa leva só o status e o código (e o `retry-after`), nunca o resto do corpo.
+    reply = () =>
+      Response.json(
+        { error: { code: 'RATE_LIMITED', message: 'x' }, deviceToken: DEVICE_TOKEN },
+        { status: 429, headers: { 'retry-after': '60' } },
+      )
+    const muitas = await routes.schoolTabletDevice.POST(
+      req('/api/escola/tablet', { method: 'POST', body: { code: 'ES4-8273' } }),
+    )
+    expect([muitas.status, muitas.headers.get('retry-after'), await muitas.text()]).toEqual([
+      429,
+      '60',
+      '{"error":{"code":"RATE_LIMITED"}}',
+    ])
+    // O mesmo no "É você?", no entrar e no renovar, que também levam o token do aparelho ao Auth.
+    jar.set(names.deviceCookie, DEVICE_TOKEN)
+    reply = () => Response.json({ deviceToken: DEVICE_TOKEN, tokens: {} })
+    const badge = await routes.schoolTabletBadge.POST(
+      req('/api/escola/cracha', { method: 'POST', body: { code: 'QM74P2' } }),
+    )
+    const enter = await routes.schoolTabletEnter.POST(
+      req('/api/escola/entrar', { method: 'POST', body: { code: 'QM74P2' } }),
+    )
+    await signedIn()
+    const renew = await routes.schoolTabletRenew.POST(
+      req('/api/escola/sessao/renovar', { method: 'POST', session: SESSAO }),
+    )
+    for (const res of [badge, enter, renew]) {
+      expect([res.status, await res.text()]).toEqual([
+        502,
+        '{"error":{"code":"SERVICE_UNAVAILABLE"}}',
+      ])
+    }
+    reply = () =>
+      Response.json(
+        { error: { code: 'SCHOOL_BADGE_INVALID' }, deviceToken: DEVICE_TOKEN },
+        { status: 403 },
+      )
+    const errado = await routes.schoolTabletBadge.POST(
+      req('/api/escola/cracha', { method: 'POST', body: { code: 'QM74P2' } }),
+    )
+    expect([errado.status, await errado.text()]).toEqual([
+      403,
+      '{"error":{"code":"SCHOOL_BADGE_INVALID"}}',
+    ])
+  })
 })
 
 describe('a sessão do crachá nas rotas do aluno (K2 a K5, K7)', () => {

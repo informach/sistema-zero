@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, jest, mock, spyOn, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { SchoolExit } from '../src/components/escola/school-exit'
 import { SchoolSessionProvider } from '../src/components/escola/school-session'
 import { SchoolTabletWatch } from '../src/components/escola/school-tablet-watch'
@@ -9,13 +10,40 @@ import {
   SCHOOL_TABLET_WARN_MS,
   schoolIdleStep,
 } from '../src/lib/school-tablet'
-import { resetSchoolWork, schoolWorkSnapshot, trackSchoolWork } from '../src/lib/school-tablet-work'
+import {
+  pendingSchoolWork,
+  resetSchoolWork,
+  schoolWorkSnapshot,
+  trackSchoolWork,
+} from '../src/lib/school-tablet-work'
 
 /**
  * Lote K (K6): sair do tablet da escola com o salvamento conferido, e a saída sozinha depois de 10
  * minutos parado. Compara textos e booleanos (nunca o elemento num `expect` que falha).
  */
 const SESSAO = '33333333-3333-4333-8333-333333333333'
+// A página `/escola/sair` de verdade, com a sessão do crachá lida dos cookies (falsos aqui).
+mock.module('@/server/school-tablet', () => ({
+  readSchoolSession: async () => ({ sessionId: SESSAO, expiresAt: '2027-03-09T15:10:00Z' }),
+  readSchoolDevice: async () => ({
+    label: 'Tablet 07',
+    location: null,
+    institutionName: 'Escola Ipê Amarelo',
+  }),
+  readSchoolNickname: async () => 'Raio Azul',
+}))
+const { default: SchoolExitPage } = await import('../src/app/escola/sair/page')
+const pushed: string[] = []
+const router = {
+  back() {},
+  forward() {},
+  refresh() {},
+  prefetch() {},
+  replace() {},
+  push: (href: string) => {
+    pushed.push(href)
+  },
+}
 const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; session: string | null }
 function install(handler: (call: Call) => Response) {
@@ -35,7 +63,10 @@ function install(handler: (call: Call) => Response) {
   )
   return calls
 }
-beforeEach(() => resetSchoolWork())
+beforeEach(() => {
+  resetSchoolWork()
+  pushed.length = 0
+})
 afterEach(() => {
   globalThis.fetch = originalFetch
   resetSchoolWork()
@@ -43,11 +74,17 @@ afterEach(() => {
 
 function withSession(children: React.ReactNode) {
   return (
-    <SchoolSessionProvider
-      session={{ sessionId: SESSAO, nickname: 'Raio Azul', idleExpiresAt: '2027-03-09T15:10:00Z' }}
-    >
-      {children}
-    </SchoolSessionProvider>
+    <AppRouterContext.Provider value={router as never}>
+      <SchoolSessionProvider
+        session={{
+          sessionId: SESSAO,
+          nickname: 'Raio Azul',
+          idleExpiresAt: '2027-03-09T15:10:00Z',
+        }}
+      >
+        {children}
+      </SchoolSessionProvider>
+    </AppRouterContext.Provider>
   )
 }
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
@@ -55,7 +92,7 @@ const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
 describe('sair do tablet (K6)', () => {
   test('tudo salvo: encerra a sessão, mostra o que ficou guardado e devolve o tablet', async () => {
     trackSchoolWork('aula:1', 'A luz do farol', 'saved')
-    trackSchoolWork('recado:1', 'Recado para a professora', 'sent')
+    trackSchoolWork('recado-enviado:1', 'Recado sobre A luz do farol', 'sent')
     const calls = install(() => Response.json({ ok: true, revoked: true }))
     const went: string[] = []
     render(
@@ -80,7 +117,7 @@ describe('sair do tablet (K6)', () => {
   })
 
   test('recado não mandado: avisa antes de encerrar; "Sair mesmo assim" encerra', async () => {
-    trackSchoolWork('recado:1', 'Recado para a professora', 'draft')
+    trackSchoolWork('recado:1', 'Recado sobre A luz do farol', 'draft')
     trackSchoolWork('aula:1', 'A luz do farol', 'failed')
     const calls = install(() => Response.json({ ok: true, revoked: true }))
     render(
@@ -173,7 +210,7 @@ describe('o relógio do tablet (K6)', () => {
     let now = 1_000_000
     const calls = install(() => Response.json({ ok: true }))
     const went: string[] = []
-    trackSchoolWork('recado:1', 'Recado para a professora', 'draft')
+    trackSchoolWork('recado:1', 'Recado sobre A luz do farol', 'draft')
     render(
       withSession(
         <SchoolTabletWatch now={() => now} tickMs={10} navigate={(href) => went.push(href)} />,
@@ -213,5 +250,76 @@ describe('o relógio do tablet (K6)', () => {
     fireEvent.pointerDown(window)
     now += SCHOOL_TABLET_RENEW_EVERY_MS
     await waitFor(() => expect(went).toEqual(['/escola/entrar?saiu=fim']))
+  })
+})
+
+describe('revisão do lote K: o "Sair"', () => {
+  test('o "Sair" esquecido aberto sai sozinho aos 10 minutos: esquece a lista, encerra a sessão e carrega o crachá de novo', async () => {
+    jest.useFakeTimers({ now: 1_000_000 })
+    const went: string[] = []
+    const assign = spyOn(window.location, 'assign').mockImplementation((href: string | URL) => {
+      went.push(String(href))
+    })
+    try {
+      trackSchoolWork('recado:1', 'Recado sobre A luz do farol', 'draft')
+      const calls = install(() => Response.json({ ok: true, revoked: true }))
+      const page = await SchoolExitPage()
+      render(<AppRouterContext.Provider value={router as never}>{page}</AppRouterContext.Provider>)
+      await act(async () => {})
+      expect(has('Ainda não está tudo salvo')).toBe(true)
+      // Mexer na tela do "Sair" não renova a sessão do crachá (aqui ninguém está trabalhando).
+      await act(async () => {
+        jest.advanceTimersByTime(1000)
+      })
+      fireEvent.pointerDown(window)
+      await act(async () => {
+        jest.advanceTimersByTime(SCHOOL_TABLET_RENEW_EVERY_MS + 30_000)
+      })
+      expect(calls.length).toBe(0)
+      expect(went).toEqual([])
+      // Parado 10 minutos: encerra a sessão (se ainda vale), esquece tudo e recarrega no crachá.
+      await act(async () => {
+        jest.advanceTimersByTime(SCHOOL_TABLET_IDLE_MS)
+      })
+      for (let i = 0; i < 5 && went.length === 0; i++) await act(async () => {})
+      expect(calls.map((c) => [c.path, c.method, c.session])).toEqual([
+        ['/api/escola/sair', 'POST', SESSAO],
+      ])
+      expect(schoolWorkSnapshot()).toEqual([])
+      expect(went).toEqual(['/escola/entrar?saiu=parado'])
+    } finally {
+      jest.useRealTimers()
+      assign.mockRestore()
+    }
+  })
+
+  test('"Voltar e terminar" volta sem recarregar com a sessão viva; encerrada, carrega o crachá de novo', async () => {
+    trackSchoolWork('recado:1', 'Recado sobre A luz do farol', 'draft')
+    let renew = Response.json({ session: { sessionId: SESSAO } })
+    const calls = install(() => renew.clone())
+    const went: string[] = []
+    render(
+      withSession(
+        <SchoolExit
+          nickname="Raio Azul"
+          institutionName={null}
+          deviceLabel={null}
+          navigate={(href) => went.push(href)}
+        />,
+      ),
+    )
+    await waitFor(() => expect(has('Ainda não está tudo salvo')).toBe(true))
+    // A sessão vale: a volta é sem recarregar, e a memória da página (o rascunho) continua.
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar e terminar' }))
+    await waitFor(() => expect(pushed).toEqual(['/escola']))
+    expect(calls.map((c) => [c.path, c.session])).toEqual([['/api/escola/sessao/renovar', SESSAO]])
+    expect(went).toEqual([])
+    expect(pendingSchoolWork().length).toBe(1)
+    // A sessão acabou: a página do crachá abre como documento novo (a câmera volta a valer).
+    renew = Response.json({ error: { code: 'SCHOOL_SESSION_ENDED' } }, { status: 401 })
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar e terminar' }))
+    await waitFor(() => expect(went).toEqual(['/escola/entrar?saiu=fim']))
+    expect(pushed).toEqual(['/escola'])
+    expect(schoolWorkSnapshot()).toEqual([])
   })
 })

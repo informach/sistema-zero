@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { schoolIdleStep } from '@/lib/school-tablet'
 import { resetSchoolWork } from '@/lib/school-tablet-work'
-import { useSchoolApi } from './school-session'
+import { useSchoolActivity, useSchoolApi } from './school-session'
 
 const ACTIVITY_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'input'] as const
 
@@ -11,20 +11,27 @@ const ACTIVITY_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'input
  * Lote K (K6): o relógio do tablet da escola. Com atividade, renova a sessão do crachá (cada
  * renovação dá mais 10 minutos, até as 4 horas). Aos 8 minutos parado, pergunta se a criança ainda
  * está aí; aos 10, sai sozinho: encerra a sessão no Auth, esquece o que estava na memória da página
- * e volta para o crachá, para o próximo colega não ver nada.
+ * e volta para o crachá (a página carrega de novo), para o próximo colega não ver nada.
+ *
+ * Atividade é o toque, a tecla e a rolagem na janela e o sinal da sessão (`markActivity`, o vídeo
+ * da aula dentro do iframe). Com `renew={false}` (o "Sair", revisão do K) o relógio só sai sozinho:
+ * ali ninguém está trabalhando, e a sessão não ganha mais tempo.
  *
  * `now`, `tickMs` e `navigate` existem para o teste; a página usa os de sempre.
  */
 export function SchoolTabletWatch({
+  renew = true,
   now = Date.now,
   tickMs = 15_000,
   navigate = (href: string) => window.location.assign(href),
 }: {
+  renew?: boolean
   now?: () => number
   tickMs?: number
   navigate?: (href: string) => void
 }) {
   const { call } = useSchoolApi()
+  const { onActivity } = useSchoolActivity()
   const lastActivity = useRef(now())
   const lastRenew = useRef(now())
   const busy = useRef(false)
@@ -51,26 +58,28 @@ export function SchoolTabletWatch({
     })
     if (step === 'exit') return leave('parado')
     setWarning(step === 'warn')
-    if (step !== 'renew') return
+    if (step !== 'renew' || !renew) return
     busy.current = true
     const renewed = await call('/api/escola/sessao/renovar', { method: 'POST' })
     busy.current = false
     if (renewed.status === 200) lastRenew.current = now()
     // A sessão acabou no servidor (encerrada pela escola, ou outro crachá entrou neste tablet).
     else if (renewed.status === 401 || renewed.code === 'SESSION_CHANGED') await leave('fim')
-  }, [call, leave, now])
+  }, [call, leave, now, renew])
 
   useEffect(() => {
     const mark = () => {
       lastActivity.current = now()
     }
     for (const name of ACTIVITY_EVENTS) window.addEventListener(name, mark, { passive: true })
+    const stopSignal = onActivity(mark)
     const timer = window.setInterval(() => void tick(), tickMs)
     return () => {
       for (const name of ACTIVITY_EVENTS) window.removeEventListener(name, mark)
+      stopSignal()
       window.clearInterval(timer)
     }
-  }, [now, tick, tickMs])
+  }, [now, onActivity, tick, tickMs])
 
   if (!warning) return null
   return (
