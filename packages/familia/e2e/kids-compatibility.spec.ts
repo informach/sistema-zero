@@ -1,32 +1,19 @@
 import { randomBytes } from 'node:crypto'
 import { expect, type Page, test } from '@playwright/test'
 
+/** A conta adulta entra pelo próprio Família (o login de responsável do Kids saiu com o #32). */
 async function loginParent(page: Page) {
-  await page.goto('http://127.0.0.1:43108/login/responsavel')
-  await page.getByRole('button', { name: 'Entrar com senha', exact: true }).click()
+  await page.goto('/login')
+  await page.getByRole('button', { name: 'Com senha', exact: true }).click()
   await page.getByLabel('E-mail', { exact: true }).fill('qa-adult@example.invalid')
   await page.getByLabel('Senha', { exact: true }).fill('Local-QA-adult-2026!')
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()
-  await expect(page).toHaveURL(/\/pais/)
+  await expect(page).not.toHaveURL(/\/login/)
 }
 
-test('the same account keeps the Kids parent area and child identity; its parental token cannot select adult data', async ({
-  page,
-  context,
-}) => {
-  await loginParent(page)
-  await expect(page.getByText('Criador QA', { exact: true }).first()).toBeVisible()
-  await expect(
-    page.getByRole('button', { name: 'Ir para a área da criança', exact: true }).first(),
-  ).toBeVisible()
-  const token = (await context.cookies()).find((cookie) =>
-    cookie.name.endsWith('sz_kids_access'),
-  )?.value
-  expect(token).toBeTruthy()
-  const response = await page.request.get('http://127.0.0.1:43100/members/journey/adult', {
-    headers: { authorization: `Bearer ${token}` },
-  })
-  expect(response.status()).toBe(403)
+test('the old Kids responsible login now leads to the Família login', async ({ page }) => {
+  await page.goto('http://127.0.0.1:43108/login/responsavel')
+  await expect(page).toHaveURL(/127\.0\.0\.1:43107\/login/)
 })
 
 test('a real child profile token cannot inherit the adult course purchased by its account', async ({
@@ -35,7 +22,7 @@ test('a real child profile token cannot inherit the adult course purchased by it
 }) => {
   await loginParent(page)
   const parentToken = (await context.cookies()).find((cookie) =>
-    cookie.name.endsWith('sz_kids_access'),
+    cookie.name.endsWith('sz_member_access'),
   )?.value
   expect(parentToken).toBeTruthy()
   const profileId = '22222222-aaaa-4222-8222-222222222222'
