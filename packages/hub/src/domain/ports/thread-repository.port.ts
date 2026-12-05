@@ -4,7 +4,7 @@ import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
-import type { ShowcasePublishedArgs } from './members-gateway.port'
+
 import type { StudioPublicationEvent } from './studio-event-repository.port'
 import type {
   StudioReservationInput,
@@ -53,9 +53,14 @@ export interface CreateThreadInput {
 export interface CreateShowcaseThreadInput {
   learningAuthority?: LearningPublicationAuthority
   studioEvents?: readonly StudioPublicationEvent[]
-  authorAccountId?: string
+  authorAccountId?: string | null
   /** Persisted atomically with the thread for durable journey notification. Absent on standalone games. */
-  coursePublication?: ShowcasePublishedArgs
+  coursePublication?: {
+    userId: string
+    accountId: string | null
+    courseId: string
+    audience: 'kids' | 'adult'
+  }
   id: string
   channelId: string
   /** Perfil da criança (identidade de DADOS — o `authorId` do thread). */

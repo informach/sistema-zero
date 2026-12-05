@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { hubSubjectSnapshotForIdentity } from '@sistemazero/core/hub-moderation-delivery'
 import {
   canonicalWeeklyParentReportGamesResponse,
   WEEKLY_PARENT_REPORT_GAMES_PATH,
@@ -39,12 +40,7 @@ function fixture() {
             calls++
             const request = WeeklyParentReportGamesRequestSchema.parse(input),
               result = request.scope.children.map((child) => ({
-                subject: {
-                  subjectKind: 'learner_profile' as const,
-                  subjectId: child.identity.profileId,
-                  creatorAccountSnapshotId: child.identity.creatorAccountSnapshotId,
-                  subjectCreatedAt: child.generationCreatedAt,
-                },
+                subject: hubSubjectSnapshotForIdentity(child.identity, child.generationCreatedAt),
                 kind: 'showcase' as const,
                 legacyState: 'known' as const,
                 items: [],

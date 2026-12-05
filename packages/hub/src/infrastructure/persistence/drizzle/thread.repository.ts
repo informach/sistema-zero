@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
+import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
 import {
   and,
@@ -42,6 +43,7 @@ import type {
 import {
   captureLearningPublicationAuthority,
   type LearningPublicationAuthority,
+  learningPublicationNotification,
   learningPublicationOriginAccountId,
 } from '../../../domain/showcase/learning-publication-authority'
 import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
@@ -90,14 +92,18 @@ async function assertStudioAccount(tx: Transaction, accountId: string) {
 
 /** Reserva nativa guarda a origem do dado. A sessão do responsável continua apenas na prova atual. */
 async function lockStudioPublicationOrigin(tx: Transaction, input: StudioReservationInput) {
-  if (!input.learningAuthority) return assertStudioAccount(tx, input.accountId)
+  if (!input.learningAuthority) {
+    if (input.accountId === null)
+      throw new PostingNotAllowedError('A reserva sem conta exige uma fonte qualificada.')
+    return assertStudioAccount(tx, input.accountId)
+  }
   const source = input.learningAuthority.source
   if (
     input.accountId !== learningPublicationOriginAccountId(input.learningAuthority) ||
     input.audience !== source.payload.audience
   )
     throw new PostingNotAllowedError('A origem da reserva não corresponde ao projeto conferido.')
-  await lockStudioAccount(tx, input.accountId)
+  if (input.accountId !== null) await lockStudioAccount(tx, input.accountId)
 }
 
 const toThread = (r: ThreadRow): Thread => ({
@@ -179,7 +185,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
 
   private publicationTransaction<T>(
     authority: LearningPublicationAuthority | undefined,
-    expected: { authorId: string; accountId?: string; courseId?: string },
+    expected: { authorId: string; accountId?: string | null; courseId?: string },
     work: (tx: Transaction) => Promise<T>,
   ): Promise<T> {
     const current = authority
@@ -366,11 +372,18 @@ export class DrizzleThreadRepository implements ThreadRepository {
     )
       throw new PostingNotAllowedError('A publicação pertence a outra origem.')
     if (input.coursePublication) {
+      const notification = input.learningAuthority
+        ? learningPublicationNotification(input.learningAuthority, existing)
+        : ShowcasePublicationNotificationSchema.parse(input.coursePublication)
       await tx
         .insert(showcaseDeliveries)
         .values({
           threadId: existing.id,
-          ...input.coursePublication,
+          userId: notification.userId,
+          accountId: notification.accountId,
+          courseId: notification.courseId,
+          audience: notification.audience,
+          publication: 'publication' in notification ? notification.publication : null,
           nextAttemptAt: input.now,
         })
         .onConflictDoNothing({ target: showcaseDeliveries.threadId })

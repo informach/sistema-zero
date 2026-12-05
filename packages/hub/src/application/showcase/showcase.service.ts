@@ -41,6 +41,7 @@ import {
   captureLearningPublicationAuthority,
   type LearningPublicationAuthority,
   learningPublicationIdentityKey,
+  learningPublicationNotification,
   learningPublicationOriginAccountId,
 } from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
@@ -894,12 +895,9 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished({
-      userId: actor.userId,
-      accountId: publicationAccountId,
-      courseId: elig.courseId,
-      audience: elig.audience,
-    })
+    void this.members.notifyShowcasePublished(
+      learningPublicationNotification(current.authority, thread),
+    )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 
@@ -1157,12 +1155,9 @@ export class ShowcaseService {
     // penduraria o "Publicar no Mural" por segundos se o members estivesse lento/fora (o
     // método tem retries internos). O nível do aluno é consistência eventual — o marco
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
-    void this.members.notifyShowcasePublished({
-      userId: actor.userId,
-      accountId: publicationAccountId,
-      courseId: elig.courseId,
-      audience: elig.audience,
-    })
+    void this.members.notifyShowcasePublished(
+      learningPublicationNotification(current.authority, thread),
+    )
     return { thread: toThreadView(await this.identities.one(thread, elig.audience)), deduped }
   }
 

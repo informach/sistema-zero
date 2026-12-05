@@ -1,3 +1,4 @@
+import type { ShowcasePublicationFact } from '@sistemazero/core/hub-showcase-delivery'
 import type { InstitutionalLearningProvenance } from '@sistemazero/core/learning-identity'
 import {
   generalContentSubjects,
@@ -612,7 +613,8 @@ export const showcaseDeliveries = hub.table(
       .primaryKey()
       .references(() => threads.id, { onDelete: 'cascade' }),
     userId: uuid('user_id').notNull(),
-    accountId: uuid('account_id').notNull(),
+    accountId: uuid('account_id'),
+    publication: jsonb('publication').$type<ShowcasePublicationFact>(),
     courseId: uuid('course_id').notNull(),
     audience: audienceEnum('audience').notNull(),
     attempts: integer('attempts').notNull().default(0),
@@ -620,6 +622,10 @@ export const showcaseDeliveries = hub.table(
     deliveredAt: timestamp('delivered_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'showcase_deliveries_origin_ck',
+      sql`(${t.accountId} is not null or (${t.publication} is not null and ${t.audience}='kids' and ${t.publication}->>'protocol'='hub-showcase-publication-v1' and ${t.publication}->>'threadId'=${t.threadId}::text and ${t.publication}->'subject'->>'subjectId'=${t.userId}::text and ${t.publication}->'subject'->'creatorAccountSnapshotId'='null'::jsonb and ${t.publication}->>'courseId'=${t.courseId}::text)) is true`,
+    ),
     index('showcase_deliveries_pending_idx')
       .on(t.nextAttemptAt)
       .where(sql`${t.deliveredAt} is null`),

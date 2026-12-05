@@ -3056,7 +3056,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           sql`select status from institutions.classes where institution_id = ${C} order by created_at`,
         ),
       )
-    expect(await turmas()).toEqual([])
+    expect(Array.from(await turmas())).toEqual([])
     // A ordem contrária: a turma criada antes é encerrada junto com o ano (que travou a linha).
     const ano2 = await schools.createYear(
       C,
@@ -3069,7 +3069,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       gestao,
     )
     await schools.updateYear(C, ano2.id, { status: 'encerrado' }, gestao)
-    expect(await turmas()).toEqual([{ status: 'encerrada' }])
+    expect(Array.from(await turmas())).toEqual([{ status: 'encerrada' }])
   })
 
   test('E2 (revisão): descartar o rascunho, cobrar o encerrado, o teto da cobrança e os dois vínculos', async () => {

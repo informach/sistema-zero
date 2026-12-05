@@ -7654,3 +7654,5 @@ export const creatorJourneyAdultSyncs = members.table(
     ),
   ],
 )
+
+export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'

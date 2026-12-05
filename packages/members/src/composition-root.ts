@@ -87,6 +87,7 @@ import { KidsJourneyProfilesService } from './application/kids-journey/kids-jour
 import { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { KidsProfileAdmissionService } from './application/kids-journey/kids-profile-admission.service'
 import { ProfileCapacityService } from './application/kids-journey/profile-capacity.service'
+import { ApplyShowcasePublicationService } from './application/learning/apply-showcase-publication.service'
 import { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
@@ -275,6 +276,7 @@ import { DrizzleSchoolContentRepository } from './infrastructure/persistence/dri
 import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
@@ -1980,6 +1982,15 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     webhooks: {
+      showcasePublication: new ApplyShowcasePublicationService({
+        lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        repository: new DrizzleShowcasePublicationRepository(db),
+        clock,
+      }),
       grant,
       grantManual,
       revoke,

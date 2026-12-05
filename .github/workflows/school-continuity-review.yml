@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
+        suite: [showcase-publication-delivery, activity-attempts, learning-storage-context, learning-course-collection, learning-course-ratings, native-own-gamification, admin-learning-history, school-content, school-profile-provenance, school-learning-admission, learning-canonical-creations, learning-lesson-creations, learning-pinta-causal, profile-hub-access]
     services:
       postgres:
         image: postgres:16
@@ -124,7 +124,7 @@ jobs:
           test "$status" -ne 0
       - name: Contrato da origem comercial por perfil
         working-directory: packages/core
-        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts src/studio/runtime-school-actor.test.ts tests/hub-access.test.ts tests/hub-moderation-delivery.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts tests/subject-domain-origin.test.ts
+        run: bun test src/learning-identity/school-commercial-origin.test.ts src/learning-identity/school-scope.test.ts src/learning-identity/storage-identity.test.ts src/creations/storage-owner.test.ts src/creations/studio-sealed-storage.test.ts src/studio/runtime-school-actor.test.ts tests/hub-access.test.ts tests/hub-moderation-delivery.test.ts tests/hub-showcase-delivery.test.ts tests/pensa-participant-facts.test.ts tests/ranking-cohort-facts.test.ts tests/subject-domain-origin.test.ts
       - name: Regressão do acesso gravado legado
         working-directory: packages/members
         run: |

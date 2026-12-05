@@ -292,6 +292,7 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
           accountId: args.accountId,
           courseId: args.courseId,
           audience: args.audience,
+          ...('publication' in args ? { publication: args.publication } : {}),
         },
         deliveryId,
       )
