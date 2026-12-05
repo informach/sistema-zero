@@ -26,6 +26,7 @@ const identityFields = [
 ]
 
 export type TurtleNativeCommand =
+  | { readonly op: 'prepare' }
   | { readonly op: 'capture'; readonly source: string }
   | { readonly op: 'refresh'; readonly token: string; readonly source: string }
   | {
@@ -96,6 +97,10 @@ function tagged(value: unknown, tag: string) {
 function command(value: unknown): TurtleNativeCommand {
   // Input here came only from JSON.parse, never an author object or accessor.
   const head = tagged(value, 'op')
+  if (head.op === 'prepare') {
+    record(head, ['op'])
+    return seal({ op: 'prepare' })
+  }
   if (head.op === 'capture') {
     const data = record(head, ['op', 'source'])
     if (typeof data.source !== 'string') fail()

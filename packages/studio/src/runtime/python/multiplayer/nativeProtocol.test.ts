@@ -60,8 +60,9 @@ const reply = (result: unknown) => ({
   result,
 })
 
-test('copies only the complete current execution and six closed native operations', () => {
+test('copies only the complete current execution and seven closed native operations', () => {
   const commands: readonly TurtleNativeCommand[] = [
+    { op: 'prepare' },
     { op: 'capture', source },
     { op: 'refresh', token: 'native_1', source },
     command,
@@ -91,6 +92,7 @@ test('rejects stale identity, wrong engine, extra credentials and invalid refere
     { ...request(), identity: { ...identity, writerEpoch: 1 } },
     { ...request(), identity: { ...identity, roomTicket: 'do-not-forward' } },
     { ...request(), roomToken: 'do-not-forward' },
+    request({ op: 'prepare', token: 'unexpected' }),
     request({ ...command, player: 5 }),
     request({ ...command, generation: 0 }),
     request({ ...command, token: '../other' }),
