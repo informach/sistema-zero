@@ -20,7 +20,7 @@ test(
       timeout: BRIDGE_DEADLINE_MS + 7000,
     })
     if (run.status !== 0) throw new Error(run.error?.message ?? run.stderr)
-    expect(run.stderr).toContain('5 pass')
+    expect(run.stderr).toContain('6 pass')
     expect(run.stderr).toContain('0 fail')
   },
   BRIDGE_DEADLINE_MS + 8000,
