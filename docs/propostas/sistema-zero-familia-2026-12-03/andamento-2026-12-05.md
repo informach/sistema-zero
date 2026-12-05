@@ -268,3 +268,18 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
      vaga, e grava a proveniência.
 - Nada foi alterado para este item.
 
+## Fase 2, 2.1: o que faltava no Família antes do corte (#32)
+
+- **Curso para pais vendido no Família:** "Só este curso" no cadeado, pela oferta de venda do curso
+  (produto do Kids, comprado com a conta adulta).
+- **Convite de outro responsável:** entrada `/convite/responsavel` e aceite
+  `/minha-familia/responsaveis/convite` no Família; o link do painel aponta para o Família.
+- **Bolsas da família:** em Conta › Compras.
+- **Dúvidas dos pais:** filtro por contexto em Recados; a conversa abre em `/recados/<id>`.
+- **Mapa dos endereços antigos:** `/pais/cursos`, as aulas, `/pais/certificados`, `/pais/conta`,
+  `/pais/conta/planos`, `/pais/ajuda`, as dúvidas e o aceite do convite já têm destino no Família.
+- **Planos antigos do Kids:** não portados (a proposta tem um pacote só). A assinatura antiga é vista
+  e cancelada em Conta › Compras.
+- ⚠️ A compra pendente do curso para pais não aparece em "pendentes" do Família (a lista é do
+  público adulto).
+

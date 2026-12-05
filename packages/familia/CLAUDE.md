@@ -55,6 +55,20 @@ por assento, pelo BFF `/api/familia/live/[...path]` (já existente). Corrige tam
 da mudança do 1.6: o catálogo pedia `/api/parents/live/enrollments` (rota que só existia no Kids)
 e era montado com a pele do Kids.
 
+## Bolsas e recados vindos do Kids (proposta Família #32, 05/12/2026)
+
+- **Bolsas da família** em Conta › Compras (`components/familia/account/family-scholarships.tsx`,
+  só a sessão regular própria): percorre as famílias gerenciáveis (`/api/familia/familias/criacao`)
+  e lê `/api/familia/familias/<id>/bolsas` (`createFamilyScholarshipsRoute`); os nomes vêm do
+  diretório da família. Sem bolsa, nada aparece; nunca mostra o motivo; o fim da bolsa não apaga
+  projetos nem outras compras. Teste: `tests/family-scholarships-familia.test.tsx`.
+- **Recados por contexto** (`/recados`): com mais de um tipo de conversa carregado, os botões
+  "Todas", "Dúvida na aula", "Oficina ao vivo"… filtram a lista. As dúvidas dos cursos para pais são
+  conversas da própria conta e abrem em `/recados/<id>` (o Kids manda `/pais/ajuda/duvidas/<id>`
+  para cá). Teste: `tests/recados-context-filter.test.tsx`.
+- **Planos antigos do Kids:** não foram portados. A proposta tem um pacote só (`/conta/assinar`);
+  quem tem um plano antigo vê e cancela a assinatura em Conta › Compras.
+
 ## Convite de outro responsável no Família (proposta Família #32, 05/12/2026)
 
 - **O link** (`guardianInvitationLink` do member-shell) agora aponta para a origem DESTE app: o
