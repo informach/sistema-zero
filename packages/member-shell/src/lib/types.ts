@@ -85,6 +85,13 @@ export interface SessionUser {
    * é o serviço, pelo cabeçalho `x-auth-institutions` da borda.
    */
   institutions?: import('@sistemazero/core/institutions').InstitutionLinkClaim[]
+  /**
+   * O app em que a sessão foi aberta (claim `app`, Jornada única J4b), pela régua única do core
+   * (`resolveSessionApp`): sessão do Kids ou de perfil é `kids`; a regular é `familia` (token
+   * antigo sem a claim também) ou `escola`. Ausente só no desktop de marketing. O app Escola (A1)
+   * recusa a sessão que não for `escola`; quem autoriza os dados continua sendo a borda.
+   */
+  app?: import('@sistemazero/core/security').SessionApp
 }
 
 /** Perfil (estilo Netflix) — a grade do responsável (view do `/auth/profiles`). */

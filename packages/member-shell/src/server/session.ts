@@ -4,6 +4,7 @@ import {
   canonicalHmacMessage,
   parseKidsSessionClaim,
   parseRegularSessionId,
+  resolveSessionApp,
   signHmac,
 } from '@sistemazero/core/security'
 import {
@@ -117,6 +118,14 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
   // Vínculos com instituições (claim `inst`, lote 10): lista vazia sem a claim; entrada fora
   // do formato sai (a régua do core, a mesma da borda).
   user.institutions = parseInstitutionLinkClaims(payload.inst)
+  // O app da sessão (J4b): a régua do core decide pelo contexto do token e só então pela claim.
+  const app = resolveSessionApp({
+    claim: payload.app,
+    kids: payload.kids !== undefined,
+    profile: Boolean(pfl),
+    desktop: payload.desktop !== undefined,
+  })
+  if (app) user.app = app
   if (payload.kids !== undefined) {
     const kids = parseKidsSessionClaim(payload.kids)
     // E5: a sessão do crachá da escola ainda não tem casa nos apps (a entrada do tablet chega com o

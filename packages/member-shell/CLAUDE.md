@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O app da sessão no `SessionUser` (05/12/2026, Sistema Zero Escola A1)
+
+`claimsToUser` (`server/session.ts`) preenche `user.app` pela régua `resolveSessionApp` do core: a
+sessão do Kids e a de perfil são `kids`; a regular é `escola` com a claim `app` do Auth (J4b) e
+`familia` sem ela (token antigo também); o desktop de marketing fica sem. O app Escola
+(`packages/escola`) recusa a sessão que não for `escola`. É só para a tela: quem decide os dados
+segue sendo a borda (`x-auth-app`). Teste: `tests/session-app-claim.test.ts`.
+
 ## Regra do Zappy da escola (05/12/2026, Sistema Zero Escola E6)
 
 A gamificação traz `schoolControls` (a criança com vaga numa escola). `aiChatAllowed(body)` =
