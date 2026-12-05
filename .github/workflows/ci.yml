@@ -1152,6 +1152,7 @@ jobs:
       HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
       LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
       INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1240,6 +1241,8 @@ jobs:
           # Instituições (só no staging por enquanto): fica fora do staging-deploy-baseline.mjs de
           # propósito, porque nasceu depois da fotografia histórica e não tem recibo de bootstrap.
           [ -n "${INSTITUTIONS_SERVICE_ID:-}" ] && SVC_ID[institutions]="$INSTITUTIONS_SERVICE_ID"
+          # Serviço de IA (05/12/2026, só staging): mesmo molde, fora do baseline histórico.
+          [ -n "${AI_SERVICE_ID:-}" ] && SVC_ID[ai]="$AI_SERVICE_ID"
 
           declare -A WANT=()
           add() { WANT[$1]=1; }
@@ -1254,6 +1257,8 @@ jobs:
           add_palco() { [ -z "${SVC_ID[palco-gravacao]:-}" ] || add palco-gravacao; }
           # Instituições: com RAILWAY_INSTITUTIONS_SERVICE_ID vazia o serviço não existe e fica fora.
           add_institutions() { [ -z "${SVC_ID[institutions]:-}" ] || add institutions; }
+          # Serviço de IA: com RAILWAY_AI_SERVICE_ID vazia o serviço não existe e fica fora.
+          add_ai() { [ -z "${SVC_ID[ai]:-}" ] || add ai; }
           add_helpdesk_app() {
             [ -n "${SVC_ID[helpdesk-app]:-}" ] || {
               echo "::error::Configure RAILWAY_HELPDESK_APP_SERVICE_ID antes de deployar packages/helpdesk-app"; exit 1;
@@ -1291,7 +1296,7 @@ jobs:
                   # core é lib COMPARTILHADA: além dos serviços, os 3 apps Next o EMPACOTAM
                   # (admin/community via member-shell+studio; kids direto) — sem eles aqui, o
                   # front servia um core VELHO até alguém deployar na mão.
-                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_ai; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   # O player e as artes ediSVG são empacotados pelos três aplicativos.
                   packages/edisvg/*) add admin; add community; add community-kids; add_palco ;;
                   packages/ui/*) add admin; add community; add community-kids; add_palco; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
@@ -1324,6 +1329,9 @@ jobs:
                   packages/marketing-app/*) add marketing-app ;; # front da ferramenta de marketing
                   packages/referrals/*) add referrals ;; # indicações e bolsas (API)
                   packages/institutions/*) add_institutions ;; # escolas, clínicas e projetos parceiros (API, só staging)
+                  packages/ai/*) add_ai ;; # serviço de IA (só staging por enquanto)
+                  # Contrato do serviço de IA: o serviço, os consumidores e o admin (página de fornecedores).
+                  packages/ai-contracts/*) add_ai; add marketing; add community; add community-kids; add_palco; add admin; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk ;;
                   packages/helpdesk/*) add_helpdesk ;;
                   packages/helpdesk-app/*) add_helpdesk_app ;;
                   # Contrato PURO compartilhado: backend + console + member-shell (BFF dos 2 apps de aluno e o admin).

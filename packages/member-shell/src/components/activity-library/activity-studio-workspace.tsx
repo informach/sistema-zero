@@ -1,9 +1,11 @@
 'use client'
 
+import type { ActivityVariantStudio } from '@sistemazero/core/activity-library'
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createTrainingRoundTracker, readTrainingRound } from '../../lib/training-round'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
 import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
@@ -28,6 +30,8 @@ export type ActivityProjectSource = Readonly<{
 type ActivityStudioEditorProps = Readonly<{
   source: ActivityProjectSource
   readOnly: boolean
+  /** O Estúdio da variante: degrau, blocos e extensões permitidos, montador por cartões. */
+  studio?: ActivityVariantStudio
   readOnlyText?: string
   idleText?: string
   onRevision: (saved: SavedProject) => void
@@ -53,6 +57,7 @@ export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
 function CurrentActivityStudioEditor({
   source,
   readOnly,
+  studio,
   readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
   idleText = 'Seu projeto é salvo enquanto você trabalha.',
   onRevision,
@@ -183,7 +188,7 @@ function CurrentActivityStudioEditor({
           initialProject={initial}
           editingAccess={readOnly ? 'observer' : 'author'}
           autoRun={!readOnly}
-          features={{ preview: !readOnly, extensions: false, professional: false, terminal: false }}
+          {...studioCuration(studio, readOnly)}
           persistence={persistence}
           blockUnloadWhenDirty={false}
         />
@@ -192,12 +197,33 @@ function CurrentActivityStudioEditor({
   )
 }
 
+/**
+ * O que a variante fixa no Estúdio (Jogo de Treino). Sem configuração, o Estúdio de sempre: paleta
+ * inteira e só as extensões que o projeto já traz. Com `allowExtensions`, o painel de extensões
+ * abre só com elas (o Estúdio recusa abrir projeto com extensão fora da lista).
+ */
+export function studioCuration(studio: ActivityVariantStudio | undefined, readOnly = false) {
+  return {
+    features: {
+      preview: !readOnly,
+      extensions: Boolean(studio?.allowExtensions?.length),
+      professional: false,
+      terminal: false,
+    },
+    ...(studio?.level ? { level: studio.level } : {}),
+    ...(studio?.allowBlocks ? { allowBlocks: studio.allowBlocks } : {}),
+    ...(studio?.allowExtensions ? { allowExtensions: studio.allowExtensions } : {}),
+    assembler: studio?.assembler === true,
+  } as const
+}
+
 /** O Estúdio da tentativa da criança (P1-11), pelo cliente do player. */
 export function ActivityStudioWorkspace({
   attemptId,
   stepId,
   api,
   readOnly,
+  studio,
   onRevision,
   onConflict,
 }: ActivityWorkspaceProps) {
@@ -214,24 +240,52 @@ export function ActivityStudioWorkspace({
     <ActivityStudioEditor
       source={source}
       readOnly={readOnly}
+      studio={studio}
       onRevision={onRevision}
       onConflict={onConflict}
     />
   )
 }
 
-/** Jogar a revisão salva, no player isolado do Estúdio (sem editar). */
+/**
+ * Jogar a revisão salva, no player isolado do Estúdio (sem editar). Com `onRoundPlayed`, ouve o
+ * aviso `sz:round-played` do Jogo de Treino: só da janela deste player (a origem da prévia pode
+ * ser opaca, então a origem sozinha não identifica a janela), validado e sem repetir rodadas.
+ */
 export const ActivityStudioPlayStage: ComponentType<ActivityPlayStageProps> = ({
   project,
   title,
+  onRoundPlayed,
 }) => {
   const [failed, setFailed] = useState(false)
   const safe = useMemo(() => sanitizeProjectForHost(project as never), [project])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const report = useRef(onRoundPlayed)
+  useLayoutEffect(() => {
+    report.current = onRoundPlayed
+  })
+  useEffect(() => {
+    if (!safe) return
+    const accept = createTrainingRoundTracker()
+    const listen = (event: MessageEvent) => {
+      const player = frame.current?.contentWindow
+      if (!player || event.source !== player) return
+      const round = readTrainingRound(event.data)
+      if (round && accept(round)) report.current?.(round)
+    }
+    window.addEventListener('message', listen)
+    return () => window.removeEventListener('message', listen)
+  }, [safe])
   return (
     <div className="flex flex-col gap-2">
       {safe ? (
         <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-card">
-          <StudioProjectPlayer project={safe} title={title} onError={() => setFailed(true)} />
+          <StudioProjectPlayer
+            ref={frame}
+            project={safe}
+            title={title}
+            onError={() => setFailed(true)}
+          />
         </div>
       ) : null}
       {failed || !safe ? (

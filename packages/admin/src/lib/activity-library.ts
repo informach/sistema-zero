@@ -2,6 +2,7 @@ import type {
   ActivityDraftContent,
   ActivityMaterialAudience,
   ActivityPublicationIssue,
+  ActivityStudioLevel,
   EditorialCriterionObservation,
 } from '@sistemazero/core/activity-library'
 
@@ -127,6 +128,9 @@ const PATH_LABELS: Record<string, string> = {
   verification: 'conferência',
   ruleRef: 'regra',
   studioObjectives: 'objetivos do Estúdio',
+  studio: 'Estúdio da variante',
+  allowBlocks: 'blocos à vista',
+  allowExtensions: 'extensões permitidas',
   requiresAuthorialChange: 'mudança autoral',
   skillsPracticed: 'habilidades',
   curricularReferences: 'referência curricular',
@@ -421,4 +425,40 @@ export function curriculumFrameworkProblem(value: string): string | undefined {
   return /\s/.test(value.trim())
     ? 'Sem espaços no nome do currículo (por exemplo, BNCC ou BNCC-2018).'
     : undefined
+}
+
+/** Rótulo de cada degrau da paleta do Estúdio (o `Record` reprova degrau novo sem nome). */
+export const ACTIVITY_STUDIO_LEVEL_LABELS: Record<ActivityStudioLevel, string> = {
+  'iniciante-2d': 'Iniciante 2D',
+  'iniciante-3d': 'Iniciante 3D',
+  'intermediario-2d': 'Intermediário 2D',
+  'intermediario-3d': 'Intermediário 3D',
+  'avancado-2d': 'Avançado 2D',
+  'avancado-3d': 'Avançado 3D',
+}
+
+export type EditableVariantStudio = NonNullable<EditableVariant['studio']>
+type MutableVariantStudio = {
+  level?: ActivityStudioLevel
+  allowBlocks?: string[]
+  allowExtensions?: string[]
+  assembler?: boolean
+}
+
+/**
+ * Aplica uma mudança ao Estúdio da variante e devolve o campo como ele deve ser guardado: lista
+ * vazia, degrau "paleta inteira" e montador desligado saem; sem nada, o campo some (`undefined`),
+ * e o Estúdio abre como antes.
+ */
+export function changeVariantStudio(
+  current: EditableVariantStudio | undefined,
+  change: Partial<MutableVariantStudio>,
+): EditableVariantStudio | undefined {
+  const merged = { ...current, ...change }
+  const next: MutableVariantStudio = {}
+  if (merged.level) next.level = merged.level
+  if (merged.allowBlocks?.length) next.allowBlocks = [...merged.allowBlocks]
+  if (merged.allowExtensions?.length) next.allowExtensions = [...merged.allowExtensions]
+  if (merged.assembler) next.assembler = true
+  return Object.keys(next).length ? (next as EditableVariantStudio) : undefined
 }

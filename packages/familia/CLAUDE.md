@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
+
+`LIBRARY_PROMISE` (`components/familia/learn/libraries/library-promise.ts`) entra no `lead` da aba
+Bibliotecas: "Um treino organizado: a criança treina os conceitos da BNCC criando o jogo e jogando
+o que criou." ⚠️ Nada de "aprende mais/melhor" nas bibliotecas antes da comparação justa (estudo de
+04/12/2026, seções 6 e 9): `tests/library-promise.test.ts` varre a copy das bibliotecas no
+Família, no Kids e no player do member-shell com `UNSUPPORTED_LEARNING_CLAIM`.
+
+## Estúdio da variante no "Experimentar como adulto" (Jogo de Treino, 05/12/2026)
+
+O `DemoClient` passa `studio={demo.content.studio}` ao `ActivityStudioEditor`: o adulto experimenta
+com a mesma paleta, as mesmas extensões e o mesmo montador que a criança recebe. Regras e
+armadilhas: `member-shell/CLAUDE.md` e `core/CLAUDE.md` (`allowExtensions` restringe).
+
 ## Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
 
 "Avulsos para não assinantes." Na aba Bibliotecas de atividades, depois das bibliotecas da

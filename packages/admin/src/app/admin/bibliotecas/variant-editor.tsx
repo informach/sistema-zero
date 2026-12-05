@@ -29,6 +29,7 @@ import {
   type ProjectRef,
   ProjectRefField,
 } from './activity-fields'
+import { VariantStudioFields } from './variant-studio-fields'
 
 type Option = { value: string; label: string }
 type WorkspaceKind = 'none' | 'project' | 'playtest' | 'reflection'
@@ -291,6 +292,19 @@ export function VariantEditor({
             />
           </fieldset>
         </div>
+
+        {!variant.baseline || variant.baseline.tool === 'studio' ? (
+          <VariantStudioFields
+            variantId={variant.id}
+            value={variant.studio}
+            disabled={disabled}
+            onChange={(studio) =>
+              onChange((next) => {
+                next.studio = studio
+              })
+            }
+          />
+        ) : null}
 
         <div className="space-y-3">
           <p className="text-sm font-medium">Etapas</p>
@@ -613,6 +627,27 @@ function StepEditor({
               </option>
             ))}
           </Select>
+        </Field>
+      ) : null}
+
+      {workspace?.kind === 'reflection' ? (
+        <Field
+          label="Frases para a criança escolher (opcional, uma por linha, até 6)"
+          htmlFor={`${id}-statements`}
+          hint="Aparecem como cartões no Contar, ao lado das palavras da própria criança."
+        >
+          <LinesField
+            id={`${id}-statements`}
+            value={workspace.statements ?? []}
+            disabled={disabled}
+            onChange={(lines) =>
+              onChange((next) => {
+                if (next.workspace?.kind !== 'reflection') return
+                if (lines.length) next.workspace.statements = lines
+                else delete next.workspace.statements
+              })
+            }
+          />
         </Field>
       ) : null}
 

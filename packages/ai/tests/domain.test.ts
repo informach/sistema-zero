@@ -70,6 +70,7 @@ describe('variáveis', () => {
 
   test('chave vazia no painel conta como ausente; ordem inválida falha no boot', () => {
     expect(loadEnv({ ...base, OPENAI_API_KEY: '  ' }).OPENAI_API_KEY).toBeUndefined()
+    expect(loadEnv({ ...base, ANTHROPIC_API_KEY: 'Pendente' }).ANTHROPIC_API_KEY).toBeUndefined()
     expect(() => loadEnv({ ...base, AI_DEFAULT_ORDER: 'openai,openai' })).toThrow(
       'lista de fornecedores',
     )

@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-library`: frases do Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+O workspace `reflection` ganhou `statements?` (1 a `ACTIVITY_REFLECTION_STATEMENTS_MAX` = 6 frases
+de até `ACTIVITY_REFLECTION_STATEMENT_MAX` = 160 caracteres, sem repetir): os cartões "Escolha o que
+vale para você" do canvas. Ausente = só o texto livre (o conteúdo publicado antes continua igual).
+A projeção da criança leva o workspace inteiro. O relato continua um só (`statement` até
+`PARTICIPATION_STATEMENT_MAX`): o player junta as frases escolhidas e o texto. Teste:
+`tests/activity-reflection-statements.test.ts`.
+
+## `activity-library`: Estúdio da variante (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`activity-library/studio-config.ts`: `ActivityVariantStudioSchema`, opcional na variante (`studio`),
+estrito: `level` (um de `ACTIVITY_STUDIO_LEVELS`), `allowBlocks` (1–2000, sem repetir, cada um
+aparado com 1–128 caracteres), `allowExtensions` (`StudioCatalogIdSchema`, 1–16, sem repetir) e
+`assembler`. Só vale com projeto base do Estúdio (a recusa aponta `variants.N.studio`) e viaja na
+projeção da criança (`learner.ts`). Não é gabarito: só monta a tela.
+- `ACTIVITY_STUDIO_LEVELS` é CÓPIA de `BLOCK_LEVELS` (o core não importa o Estúdio). O teste
+  `studio/src/core/activityStudioLevels.test.ts` falha se os dois divergirem.
+- ⚠️ Com `allowExtensions` presente, a lista RESTRINGE: projeto base com extensão fora dela não abre
+  no Estúdio. Ela precisa incluir todas as extensões que o projeto de partida já usa.
+Teste: `tests/activity-studio-config.test.ts`.
+
 ## `activity-library`: ficha da atividade (nível 0–9, idade sugerida e áreas; Etapa 3, 05/12/2026)
 
 `activity-library/record.ts` (estudo "Jogos que a criança constrói", seção 6; proposta: "a autoria

@@ -9,6 +9,8 @@ export const railwayEnvironments = {
 }
 const applicationNames = new Set([
   'admin',
+  // Só no staging por enquanto (`.railway/staging-services/ai.json`).
+  'ai',
   'api-gateway',
   'arquipelago-api',
   'auth',

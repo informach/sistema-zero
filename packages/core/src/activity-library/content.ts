@@ -13,9 +13,13 @@ import {
   ProfessionalActivityGuideRefSchema,
 } from './materials'
 import { ActivityCurricularPracticeSchema, ActivityRecordSchema } from './record'
+import { ActivityVariantStudioSchema } from './studio-config'
 import { ActivityStudioObjectivesSchema } from './studio-objectives'
 
 const title = z.string().trim().min(1).max(160)
+/** Frases do Contar: poucas e curtas (a criança lê cada uma num cartão). */
+export const ACTIVITY_REFLECTION_STATEMENTS_MAX = 6
+export const ACTIVITY_REFLECTION_STATEMENT_MAX = 160
 const description = z.string().trim().min(1).max(4_000)
 const notes = z.array(description).max(40).readonly()
 export const ActivityObjectiveSchema = z
@@ -48,7 +52,20 @@ const workspace = z
         .readonly(),
     }),
     z.strictObject({ kind: z.literal('playtest'), projectStepId: IdentityUuidSchema }),
-    z.strictObject({ kind: z.literal('reflection') }),
+    z.strictObject({
+      kind: z.literal('reflection'),
+      /**
+       * Frases de autoria que a criança pode escolher no Contar ("Escolha o que vale para você"),
+       * além das próprias palavras. Ausente = só o texto livre.
+       */
+      statements: z
+        .array(z.string().trim().min(1).max(ACTIVITY_REFLECTION_STATEMENT_MAX))
+        .min(1)
+        .max(ACTIVITY_REFLECTION_STATEMENTS_MAX)
+        .refine((items) => new Set(items).size === items.length)
+        .readonly()
+        .optional(),
+    }),
   ])
   .readonly()
 export const ActivityStepSchema = z
@@ -90,8 +107,16 @@ export const ActivityVariantSchema = z
     steps: z.array(ActivityStepSchema).min(2).max(64).readonly(),
     /** Objetivos do Estúdio conferidos pelos critérios `native_check` (P1-11 F3). */
     studioObjectives: ActivityStudioObjectivesSchema.optional(),
+    /** O Estúdio da variante: paleta, extensões e montador (Jogo de Treino). */
+    studio: ActivityVariantStudioSchema.optional(),
   })
   .superRefine((variant, ctx) => {
+    if (variant.studio && variant.baseline.tool !== 'studio')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['studio'],
+        message: 'A configuração do Estúdio só vale para um projeto base do Estúdio.',
+      })
     if (variant.baseline.tool !== variant.solution.tool)
       ctx.addIssue({
         code: 'custom',

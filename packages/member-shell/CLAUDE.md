@@ -1,5 +1,46 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Player: etapas da criança, faixa do Zappy e Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`activity-player.tsx`, pelo canvas do Jogo de Treino, sem copy nova de promessa:
+- **Alto**: `ACTIVITY_FORMAT_LABELS[format]` e `activityLevelsLabel(levels)` (sem ficha, só o formato).
+- **Etapas**: as cinco `stage` do progresso viram quatro (`PHASE_OF`: explorar e construir são
+  "Construir"; depois Conferir, Jogar, Fechar). Só aparecem as que têm passo; o botão leva ao primeiro
+  passo pendente da etapa. Etapa com um passo só leva o título no nome ("2. Jogar: Jogar o que
+  criou"); com mais de um, a lista "Passos de <etapa>" aparece embaixo.
+- **Faixa do Zappy** (`data-activity-guidance`): o primeiro item de `view.missing` da etapa, com a
+  MESMA frase do "Ainda falta" (`missingText`), ou "Esta etapa já está feita."; "Ouvir" é o
+  `ZappyOuvirButton` (some sem voz). Só com a tentativa aberta.
+- **Contar**: com `workspace.statements`, cartões `aria-pressed` e "Ou conte com as suas palavras";
+  o relato junta as escolhidas NA ORDEM DA AUTORIA e o texto, uma por linha. O texto livre cai para
+  `REFLECTION_TEXT_WITH_STATEMENTS_MAX` para tudo caber no `PARTICIPATION_STATEMENT_MAX`.
+
+## Partida contada pelo jogo (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioPlayStage` ouve `sz:round-played` (a prévia manda por `window.__szReportRound`)
+SÓ da janela do próprio player (`event.source === iframe.contentWindow`: a origem da prévia pode
+ser opaca e não identifica a janela). A regra pura é `lib/training-round.ts`: `readTrainingRound`
+(inteiros, `1 <= round <= total <= 50`, booleanos estritos) e `createTrainingRoundTracker` (cada
+rodada nova uma vez; repetida, atrasada ou de outro total fica de fora; a rodada 1 é um recomeço).
+O palco remonta por revisão (`key`), e o player chama `onRoundPlayed`: na primeira rodada da
+revisão atual, com o `playtest` da etapa ainda faltando, registra a partida pelo MESMO
+`api.declare` (`criterionId: null`, `statement: 'Partida registrada pelo jogo'`, `withSupport`
+da caixa), uma vez por (tentativa, etapa, revisão); falhou, a próxima rodada tenta. Nunca conclui,
+nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. A demonstração do
+adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
+`activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
+
+## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player
+passa `view.content.studio`; o "Experimentar como adulto" do Família, `demo.content.studio`).
+`studioCuration(studio, readOnly)` monta as props do `<Studio>`: `features` (prévia só fora do modo
+leitura, painel de extensões só com `allowExtensions`, nunca profissional nem terminal), `level`,
+`allowBlocks`, `allowExtensions` e `assembler`. Sem `studio`, o Estúdio de sempre. `editingAccess` e
+`autoRun` continuam fora do `studioCuration`. Prova: os dois casos novos em
+`tests/fixtures/activity-studio-editor-source.fixture.tsx` (a contagem do
+`activity-studio-editor-source.test.ts` sobe junto com a fixture).
+
 ## "Experimentar como adulto" no BFF e no Estúdio (proposta Família, Etapa 3, 05/12/2026)
 
 - **BFF** (`createGuardianLibraryRoutes({session, gateway, storage})`, agora com o bucket):

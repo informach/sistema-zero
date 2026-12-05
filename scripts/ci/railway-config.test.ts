@@ -303,7 +303,9 @@ describe('origem de Institutions staging qualificada após native off', () => {
   test('preserva repo sem reinjetar branch, checkSuites ou rootDirectory; demais fontes seguem a definição anterior', () => {
     expect(STAGING_QUALIFIED_GITHUB_SOURCES).toEqual({
       institutions: { type: 'github', repo: 'informach/sistema-zero' },
+      ai: { type: 'github', repo: 'informach/sistema-zero' },
     })
+    expect(qualifiedStagingSource('ai')).toEqual({ type: 'github', repo: 'informach/sistema-zero' })
     expect(qualifiedStagingSource('institutions')).toEqual({
       type: 'github',
       repo: 'informach/sistema-zero',

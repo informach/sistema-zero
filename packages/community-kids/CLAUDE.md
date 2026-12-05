@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
+
+O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,
+Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o que falta na etapa
+("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
+"N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
+Teste: `tests/activity-player-stages.test.tsx`.
+
 ## Atividades: o nível da ficha (Etapa 3, 05/12/2026)
 
 "Na tela da criança o nível aparece com número e cor" (estudo, seção 6): `ActivityLevelBadge`
@@ -9,6 +17,14 @@ branco) no cartão da atividade da biblioteca e na ficha (`activity-sheet.tsx`).
 nem as tem). Revisão sem ficha (`levels: null`) não mostra nada. Teste:
 `tests/activity-level-badge.test.tsx`.
 
+
+## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
+
+O passo Jogar da tentativa (`bibliotecas/tentativa/[attemptId]`) usa o `ActivityStudioPlayStage`
+do member-shell: quando o jogo avisa a primeira rodada jogada, a partida fica registrada sem a
+criança apertar "Joguei esta versão" (regra no CLAUDE.md do member-shell). Testes:
+`tests/activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de
+`tests/activity-player.test.tsx`.
 
 ## Atividades: Minhas bibliotecas, Para fazer e Continuar (proposta Família, Etapa 3, 05/12/2026)
 

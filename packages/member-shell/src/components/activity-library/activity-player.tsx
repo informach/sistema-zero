@@ -1,10 +1,18 @@
 'use client'
 
-import type {
-  ActivityAttemptState,
-  ActivityPlayerView,
-  ActivityStage,
+import {
+  type ActivityAttemptState,
+  type ActivityPlayerView,
+  type ActivityStage,
+  PARTICIPATION_STATEMENT_MAX,
 } from '@sistemazero/core/activity-attempts'
+import {
+  ACTIVITY_FORMAT_LABELS,
+  ACTIVITY_REFLECTION_STATEMENT_MAX,
+  ACTIVITY_REFLECTION_STATEMENTS_MAX,
+  type ActivityVariantStudio,
+  activityLevelsLabel,
+} from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
 import {
   type ComponentType,
@@ -12,8 +20,11 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
+import type { TrainingRound } from '../../lib/training-round'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import {
   type ActivityPlayerApi,
   ActivityRequestError,
@@ -26,19 +37,42 @@ export type ActivityWorkspaceProps = Readonly<{
   tool: 'studio' | 'pinta' | 'molda' | 'pensa'
   api: ActivityPlayerApi
   readOnly: boolean
+  /** O Estúdio da variante (paleta, extensões e montador do Jogo de Treino); ausente = o de sempre. */
+  studio?: ActivityVariantStudio
   /** Revisão carregada ou salva por último (o que a conferência e o jogar usam). */
   onRevision: (saved: SavedProject) => void
   onConflict: () => void
 }>
-export type ActivityPlayStageProps = Readonly<{ project: unknown; title: string }>
+export type ActivityPlayStageProps = Readonly<{
+  project: unknown
+  title: string
+  /** Rodada nova do Jogo de Treino nesta execução (o player registra a partida sozinho). */
+  onRoundPlayed?: (round: TrainingRound) => void
+}>
 
-const STAGE_LABEL: Record<ActivityStage, string> = {
-  explore: 'Explorar',
-  create: 'Construir',
+/**
+ * As quatro etapas que a criança vê (canvas do Jogo de Treino): Construir, Conferir, Jogar e
+ * Fechar. Explorar (ver o exemplo) é um passo do Construir.
+ */
+type Phase = 'build' | 'test' | 'play' | 'close'
+const PHASES: readonly Phase[] = ['build', 'test', 'play', 'close']
+const PHASE_OF: Record<ActivityStage, Phase> = {
+  explore: 'build',
+  create: 'build',
+  test: 'test',
+  play: 'play',
+  close: 'close',
+}
+const PHASE_LABEL: Record<Phase, string> = {
+  build: 'Construir',
   test: 'Conferir',
   play: 'Jogar',
   close: 'Fechar',
 }
+/** O texto livre do Contar com frases escolhidas: as frases e o texto cabem num relato só. */
+const REFLECTION_TEXT_WITH_STATEMENTS_MAX =
+  PARTICIPATION_STATEMENT_MAX -
+  ACTIVITY_REFLECTION_STATEMENTS_MAX * (ACTIVITY_REFLECTION_STATEMENT_MAX + 1)
 const STATE_LABEL: Record<ActivityAttemptState, string> = {
   created: 'Em construção',
   in_progress: 'Em construção',
@@ -109,6 +143,7 @@ export function ActivityPlayer({
   const [conflict, setConflict] = useState(false)
   const [withSupport, setWithSupport] = useState(false)
   const [reflection, setReflection] = useState('')
+  const [chosenStatements, setChosenStatements] = useState<readonly string[]>([])
   const attempt = view.attempt
   const open = OPEN.includes(attempt.state)
   const firstPending = view.steps.find((step) => !step.done)?.stepId ?? view.steps[0]?.stepId ?? ''
@@ -181,7 +216,70 @@ export function ActivityPlayer({
       alive = false
     }
   }, [api, attempt.id, playtestStepId, needsPlayProject, onRevision])
+  // O projeto jogado, lido uma vez por revisão (o palco remonta quando a revisão muda).
+  const playProject = useMemo(
+    () => (playtestStepId && latest && latest.revision > 0 ? JSON.parse(latest.text) : null),
+    [playtestStepId, latest],
+  )
+  // Partida contada pelo jogo: na primeira rodada jogada da revisão atual, registra a partida
+  // como a criança faria em "Joguei esta versão". Uma vez por (tentativa, etapa, revisão);
+  // falhou, a próxima rodada tenta de novo. Nunca conclui nada sozinho.
+  const playedByGame = useRef(new Set<string>())
+  const playtestPending =
+    workspace?.kind === 'playtest' &&
+    view.missing.some((item) => item.kind === 'playtest' && item.stepId === step?.id)
+  const recordPlayFromGame = () => {
+    if (!open || !playtestPending || busy || !step || !latest || latest.revision === 0) return
+    const key = `${attempt.id}:${step.id}:${latest.revision}`
+    if (playedByGame.current.has(key)) return
+    playedByGame.current.add(key)
+    void run(
+      () =>
+        api.declare(attempt.id, {
+          stepId: step.id,
+          criterionId: null,
+          projectRevision: latest.revision,
+          statement: 'Partida registrada pelo jogo',
+          withSupport,
+        }),
+      'O jogo registrou a sua partida.',
+    ).then((next) => {
+      if (!next) playedByGame.current.delete(key)
+    })
+  }
   const stepChecks = view.checks.filter((check) => check.stepId === projectStepId)
+  const phases = PHASES.map((phase) => ({
+    phase,
+    steps: view.content.steps.flatMap((item, index) => {
+      const entry = view.steps.find((candidate) => candidate.stepId === item.id)
+      return PHASE_OF[entry?.stage ?? 'create'] === phase
+        ? [{ item, index, done: entry?.done ?? false }]
+        : []
+    }),
+  })).filter((group) => group.steps.length > 0)
+  const currentPhase = phases.find((group) => group.steps.some(({ item }) => item.id === current))
+  const subtitle = [
+    ACTIVITY_FORMAT_LABELS[view.content.format],
+    view.content.levels ? activityLevelsLabel(view.content.levels) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  // A faixa do Zappy: o que falta nesta etapa, com as mesmas frases do "Ainda falta".
+  const stepMissing = view.missing.find((item) => item.stepId === current)
+  const guidance = !open
+    ? null
+    : stepMissing
+      ? missingText(view, stepMissing)
+      : progress?.done
+        ? 'Esta etapa já está feita.'
+        : null
+  const statements = workspace?.kind === 'reflection' ? (workspace.statements ?? []) : []
+  const reflectionStatement = [
+    ...statements.filter((item) => chosenStatements.includes(item)),
+    reflection.trim(),
+  ]
+    .filter(Boolean)
+    .join('\n')
   const declarations = view.missing.filter(
     (item) => item.stepId === current && item.kind === 'learner_declaration' && item.criterionId,
   )
@@ -189,9 +287,12 @@ export function ActivityPlayer({
   return (
     <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 id="atividade-titulo" className="text-2xl font-semibold">
-          {view.activityTitle}
-        </h1>
+        <div className="flex flex-col">
+          <h1 id="atividade-titulo" className="text-2xl font-semibold">
+            {view.activityTitle}
+          </h1>
+          {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
+        </div>
         <span
           className="rounded-full border border-border px-3 py-1 text-sm"
           data-state={attempt.state}
@@ -237,31 +338,68 @@ export function ActivityPlayer({
         </p>
       ) : null}
 
-      <nav aria-label="Etapas da atividade">
+      <nav aria-label="Etapas da atividade" className="flex flex-col gap-2">
         <ol className="flex flex-wrap gap-2">
-          {view.content.steps.map((item, index) => {
-            const done = view.steps.find((entry) => entry.stepId === item.id)?.done ?? false
-            const stage = view.steps.find((entry) => entry.stepId === item.id)?.stage ?? 'create'
+          {phases.map((group, index) => {
+            const only = group.steps.length === 1 ? group.steps[0] : undefined
+            const done = group.steps.every((entry) => entry.done)
+            const target = group.steps.find((entry) => !entry.done) ?? group.steps[0]
             return (
-              <li key={item.id}>
+              <li key={group.phase}>
                 <button
                   type="button"
-                  aria-current={item.id === current ? 'step' : undefined}
+                  aria-current={group === currentPhase ? 'step' : undefined}
                   className="min-h-11 rounded-full border border-border px-4 py-2 text-left text-sm aria-[current=step]:font-semibold"
-                  onClick={() => setCurrent(item.id)}
+                  onClick={() => target && setCurrent(target.item.id)}
                 >
-                  {index + 1}. {STAGE_LABEL[stage]}: {item.title}
+                  {index + 1}. {PHASE_LABEL[group.phase]}
+                  {only ? `: ${only.item.title}` : ''}
                   {done ? ' (feito)' : ''}
                 </button>
               </li>
             )
           })}
         </ol>
+        {currentPhase && currentPhase.steps.length > 1 ? (
+          <ol
+            className="flex flex-wrap gap-2"
+            aria-label={`Passos de ${PHASE_LABEL[currentPhase.phase]}`}
+          >
+            {currentPhase.steps.map((entry, index) => (
+              <li key={entry.item.id}>
+                <button
+                  type="button"
+                  aria-current={entry.item.id === current ? 'step' : undefined}
+                  className="min-h-11 rounded-full px-3 py-2 text-left text-sm underline-offset-4 aria-[current=step]:font-semibold aria-[current=step]:underline"
+                  onClick={() => setCurrent(entry.item.id)}
+                >
+                  {index + 1} · {entry.item.title}
+                  {entry.done ? ' (feito)' : ''}
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : null}
       </nav>
 
       {step && progress ? (
         <div className="flex flex-col gap-3 rounded-3xl border border-border p-4">
           <h2 className="text-lg font-semibold">{step.title}</h2>
+          {guidance ? (
+            <div
+              className="flex flex-wrap items-center gap-3 rounded-2xl bg-muted/40 p-3"
+              data-activity-guidance
+            >
+              <span
+                aria-hidden="true"
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-semibold text-primary-foreground"
+              >
+                Z
+              </span>
+              <p className="min-w-0 flex-1 text-sm">{guidance}</p>
+              <ZappyOuvirButton textos={[guidance]} rotulo="Ouvir o que falta" />
+            </div>
+          ) : null}
           <a
             className="text-sm underline"
             href={api.materialUrl(attempt.id, step.learnerDocument.materialId)}
@@ -280,6 +418,7 @@ export function ActivityPlayer({
                   tool={workspace.tool}
                   api={api}
                   readOnly={!open}
+                  studio={view.content.studio}
                   onRevision={(revision) => onRevision(step.id, revision)}
                   onConflict={() => setConflict(true)}
                 />
@@ -327,8 +466,13 @@ export function ActivityPlayer({
 
           {workspace?.kind === 'playtest' ? (
             <>
-              {latest && latest.revision > 0 ? (
-                <PlayStage project={JSON.parse(latest.text)} title={view.activityTitle} />
+              {latest && playProject ? (
+                <PlayStage
+                  key={latest.revision}
+                  project={playProject}
+                  title={view.activityTitle}
+                  onRoundPlayed={recordPlayFromGame}
+                />
               ) : (
                 <p role="status" className="text-sm">
                   Abra a etapa de construir e salve o projeto para poder jogar.
@@ -363,6 +507,9 @@ export function ActivityPlayer({
                   >
                     Joguei esta versão
                   </Button>
+                  <p className="text-sm text-muted-foreground">
+                    Se o jogo conta as rodadas, a partida fica registrada sozinha quando você joga.
+                  </p>
                 </div>
               ) : null}
             </>
@@ -370,11 +517,47 @@ export function ActivityPlayer({
 
           {workspace?.kind === 'reflection' && open ? (
             <div className="flex flex-col gap-2">
+              {statements.length ? (
+                <fieldset className="flex min-w-0 flex-col gap-2">
+                  <legend className="mb-1 text-sm font-semibold">
+                    Escolha o que vale para você
+                  </legend>
+                  <ul className="flex flex-wrap gap-2">
+                    {statements.map((item) => {
+                      const chosen = chosenStatements.includes(item)
+                      return (
+                        <li key={item}>
+                          <button
+                            type="button"
+                            aria-pressed={chosen}
+                            className="min-h-11 rounded-2xl border border-border px-4 py-2 text-left text-sm aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:font-semibold"
+                            onClick={() =>
+                              setChosenStatements((all) =>
+                                all.includes(item)
+                                  ? all.filter((entry) => entry !== item)
+                                  : [...all, item],
+                              )
+                            }
+                          >
+                            {item}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </fieldset>
+              ) : null}
               <label className="flex flex-col gap-1 text-sm">
-                Conte o que você criou e o que mudou (pode ser curto)
+                {statements.length
+                  ? 'Ou conte com as suas palavras (pode ser curto)'
+                  : 'Conte o que você criou e o que mudou (pode ser curto)'}
                 <textarea
                   className="min-h-24 rounded-2xl border border-border p-3"
-                  maxLength={2000}
+                  maxLength={
+                    statements.length
+                      ? REFLECTION_TEXT_WITH_STATEMENTS_MAX
+                      : PARTICIPATION_STATEMENT_MAX
+                  }
                   value={reflection}
                   onChange={(event) => setReflection(event.target.value)}
                 />
@@ -396,7 +579,7 @@ export function ActivityPlayer({
                         stepId: step.id,
                         criterionId: null,
                         projectRevision: null,
-                        statement: reflection.trim(),
+                        statement: reflectionStatement,
                         withSupport,
                       }),
                     'Guardado.',

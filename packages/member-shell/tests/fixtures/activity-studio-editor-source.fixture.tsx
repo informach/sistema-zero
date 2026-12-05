@@ -259,3 +259,64 @@ test('a closed adapter stays closed when the same target becomes editable again'
   })
   expect(a.writes.length).toBe(1)
 })
+
+test('a variante do Jogo de Treino fixa degrau, blocos, extensões e montador no Estúdio', async () => {
+  const a = source('owner-A:step-A')
+  a.load.resolve(loadValue('A'))
+  render(
+    <ActivityStudioEditor
+      source={a.value}
+      readOnly={false}
+      studio={{
+        level: 'iniciante-2d',
+        allowBlocks: ['treino_rodada'],
+        allowExtensions: ['jogo-de-treino'],
+        assembler: true,
+      }}
+      onRevision={() => {}}
+      onConflict={noConflict}
+    />,
+  )
+  await loaded('A')
+  expect({
+    level: captured.props?.level,
+    allowBlocks: captured.props?.allowBlocks,
+    allowExtensions: captured.props?.allowExtensions,
+    assembler: captured.props?.assembler,
+    features: captured.props?.features,
+  }).toEqual({
+    level: 'iniciante-2d',
+    allowBlocks: ['treino_rodada'],
+    allowExtensions: ['jogo-de-treino'],
+    assembler: true,
+    features: { preview: true, extensions: true, professional: false, terminal: false },
+  })
+})
+
+test('sem configuração da variante, o Estúdio de sempre (paleta inteira, sem painel de extensões)', async () => {
+  const a = source('owner-A:step-A')
+  a.load.resolve(loadValue('A'))
+  render(
+    <ActivityStudioEditor
+      source={a.value}
+      readOnly={false}
+      onRevision={() => {}}
+      onConflict={noConflict}
+    />,
+  )
+  await loaded('A')
+  const props = captured.props
+  expect({
+    hasLevel: props ? 'level' in props : null,
+    hasAllowBlocks: props ? 'allowBlocks' in props : null,
+    hasAllowExtensions: props ? 'allowExtensions' in props : null,
+    assembler: props?.assembler,
+    features: props?.features,
+  }).toEqual({
+    hasLevel: false,
+    hasAllowBlocks: false,
+    hasAllowExtensions: false,
+    assembler: false,
+    features: { preview: true, extensions: false, professional: false, terminal: false },
+  })
+})
