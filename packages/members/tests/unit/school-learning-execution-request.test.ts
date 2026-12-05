@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture as fixture } from '../support/school-execution-request-fixture'

@@ -9,7 +9,7 @@ import {
   lessonStudioProjectExampleIssues,
   validateLessonSections,
 } from '@sistemazero/core/learning'
-import { and, eq, gte, lte } from 'drizzle-orm'
+import { and, eq, gte, lte, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import type { RecordLearningMaterialDownload } from '../../../domain/ports/learning-activity-repository.port'

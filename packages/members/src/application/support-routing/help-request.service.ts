@@ -436,8 +436,10 @@ export class HelpRequestService {
         )
         if (found.audience !== 'kids' || found.context.kind !== 'learner_profile')
           throw helpErrors.originInvalid()
+        const context = AccountSessionLearningStorageContextSchema.parse(found.context)
+        if (context.kind !== 'learner_profile') throw helpErrors.originInvalid()
         return {
-          context: AccountSessionLearningStorageContextSchema.parse(found.context),
+          context,
           assertCurrent: found.assertCurrent,
           mediator: NO_MEDIATOR,
           delivery: {

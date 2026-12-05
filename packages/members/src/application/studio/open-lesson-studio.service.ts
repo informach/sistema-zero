@@ -1,5 +1,6 @@
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LiveConflictError } from '../../domain/live/live.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type {
@@ -19,7 +20,6 @@ export class OpenLessonStudioService {
 
   async execute(
     input: StudioLessonOwner & {
-      accountId: string
       audience?: 'kids' | 'adult'
       privileged: boolean
       lessonId: string
@@ -28,7 +28,10 @@ export class OpenLessonStudioService {
       confirm?: { baselineId: string; environment: unknown }
     },
   ) {
-    await this.access.assert({ ...input, tool: 'lesson-studio', fresh: true })
+    // This adapter authenticates an account session. Badge execution supplies a native reader.
+    const accountId = input.accountId
+    if (accountId === null) throw new AccessDeniedError('Abra o projeto pela aula da escola.')
+    await this.access.assert({ ...input, accountId, tool: 'lesson-studio', fresh: true })
     const lesson = await this.courses.findLessonWithContent(input.lessonId, {
       includeAttachments: false,
     })
