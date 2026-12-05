@@ -2294,8 +2294,7 @@ export const institutionLearnerProfiles = auth.table(
     /**
      * Revisão do E5: a matrícula acabou (o serviço das escolas revogou o aluno). Nulo = em curso.
      * Ativar de novo limpa. O provisório sem conta é arquivado no fim e, 90 dias depois, perde o
-     * nome e o nascimento na purga. O perfil assumido pela família só fica fora do teto do plano
-     * enquanto este campo é nulo.
+     * nome e o nascimento na purga.
      */
     endedAt: timestamp('ended_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),

@@ -37,14 +37,14 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   janela) quando a conferência não foi um código errado (`SchoolAccessService.limited`). Ler o total
   e contar depois, em instruções separadas, deixa 40 pedidos ao mesmo tempo conferirem 40 códigos.
 - **O perfil que veio da escola e o teto do plano (revisão do E5):** assumir o provisório nunca
-  consulta o `maxProfiles` (a família só com a escola, F7, assume com teto 0). Na criação de perfis
-  (`createWithinLimit`) o perfil assumido com a matrícula em curso não conta
-  (`notSchoolSeatedProfile`, `school-seated-profile.ts`: vínculo `take_provisional` com `ended_at`
-  nulo); o perfil da família LIGADO (`link_existing`) segue contando, e o assumido volta a contar
-  quando a matrícula acaba. A admissão dele é só a `profile_admissions` (Jornada no Members, que só
-  grava os postos ganhos): nenhuma intenção nem tentativa da admissão por fonte, então nenhuma
-  alocação da vaga da família. ⚠️ No modelo antigo o Members dá o acesso pago da CONTA a todo perfil
-  selecionável dela: fecha com o acesso por alocação (E6) ou com uma trava por perfil no Members.
+  consulta o `maxProfiles` (a família só com a escola, F7, assume com teto 0). Depois de assumido, ele
+  CONTA no teto de `createWithinLimit` como qualquer filho da conta, com a matrícula em curso ou não.
+  ⚠️ Não tirar da contagem: a família assumiria o aluno e ainda criaria perfis próprios até o teto,
+  todos com o acesso pago da conta. A admissão dele é só a `profile_admissions` (Jornada no Members,
+  que só grava os postos ganhos): nenhuma intenção nem tentativa da admissão por fonte, então nenhuma
+  alocação da vaga da família. ⚠️ Limite: com o plano já cheio, o modelo antigo do Members dá a esse
+  filho o acesso pago da CONTA (o teto vale só na criação). Fecha com a alocação por perfil (E6
+  `institution_contract`, ou a reserva de acesso da coordenação).
 - **Fim da matrícula** (`institution_learner_profiles.ended_at`, migration
   `0056_e5_revisao_fim_da_matricula`): `revokeLearner` grava o fim e arquiva o provisório ainda sem
   família; `ensureLearnerProfile`, `issueTickets` e `issueBadges` reabrem (`reopenLearner`: o mesmo
@@ -54,7 +54,8 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   apagados (o serviço das escolas guarda o `profile_id`); o hash do pedido vira 64 zeros e a próxima
   ativação devolve o cadastro de agora.
 - **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
-  SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista.
+  SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
+  de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
 - **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
   `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
   (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.

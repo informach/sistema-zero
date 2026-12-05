@@ -923,7 +923,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       birthDate: '2017-08-01',
     })
 
-  test('família só com a escola (teto 0) assume o provisório; o perfil da escola não ocupa vaga do plano', async () => {
+  test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {
     // Sem compra do Kids o teto é 0: criar perfil próprio é recusado...
     expect(await failure(createOwn(0, adult))).toBeInstanceOf(ProfileLimitReachedError)
     // ...e assumir o provisório não consulta o teto (a escola paga a vaga).
@@ -950,11 +950,13 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
         .from(profileAdmissionAttempts)
         .where(eq(profileAdmissionAttempts.profileId, student.profileId)),
     ).toEqual([])
-    // Com o plano de 1 perfil, a família ainda cria o filho dela: o da escola não conta.
-    const own = await createOwn(1, adult)
-    expect(own.id).not.toBe(student.profileId)
+    // Assumido, ele é um filho da conta e conta no teto como os outros, com a matrícula em curso:
+    // no plano de 1 perfil a vaga já está ocupada; no de 2, cabe mais um e só.
     expect(await failure(createOwn(1, adult))).toBeInstanceOf(ProfileLimitReachedError)
-    // Encerrada a matrícula, o perfil assumido passa a contar (como um filho da conta): 2 de 2.
+    const own = await createOwn(2, adult)
+    expect(own.id).not.toBe(student.profileId)
+    expect(await failure(createOwn(2, adult))).toBeInstanceOf(ProfileLimitReachedError)
+    // Encerrada a matrícula, segue contando (e segue da família, sem arquivar).
     await service().revokeLearner({
       institutionId: SCHOOL_A,
       registrationId: student.registrationId,

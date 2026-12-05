@@ -1462,7 +1462,13 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
     sessão chegar a eles. O member-shell recusa a sessão do crachá até o K1;
   - ninguém grava ainda a tentativa da escola sem conta no Members (o player da escola é do E6 e do K);
   - `profiles.account_user_id` passou a aceitar NULL: o `typecheck` dos pacotes e as suítes inteiras
-    não rodaram aqui. Ficam com o CI.
+    não rodaram aqui. Ficam com o CI;
+  - assumir o provisório não consulta o teto do plano. Se o plano da família já está cheio quando ela
+    assume, o modelo antigo do Members dá a esse filho o acesso pago do Kids da conta, porque o teto
+    vale só na criação de perfis. Fecha com a alocação por perfil (a fonte `institution_contract` do
+    E6, ou a reserva de acesso da coordenação);
+  - a vaga da tentativa é reservada antes de conferir. Mais de 10 tablets preparados no mesmo
+    instante, do mesmo IP, podem receber 429 num código certo enquanto as vagas não voltam.
 - **Revisão** (05/12/2026, por cima da E5c):
   - tentativas ao mesmo tempo: a vaga da tentativa é reservada no banco antes de conferir o código
     (`INSERT ... ON CONFLICT DO UPDATE ... RETURNING`, contar e ler numa instrução só). Só o código
@@ -1470,9 +1476,9 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
     crachá por tablet, o bilhete por adulto e o código do tablet por IP. Os 5 nascimentos errados
     já contavam na linha travada do bilhete; agora há prova com 12 adultos ao mesmo tempo;
   - assumir o provisório não consulta o teto do plano: a família que só tem a escola (F7, teto 0)
-    assume. O perfil que veio da escola (assumido, matrícula em curso) não conta no teto da criação
-    de perfis. O perfil da família ligado à escola segue contando. Encerrada a matrícula, o perfil
-    assumido passa a contar, como um filho da conta (nada é arquivado). A admissão desse perfil só
+    assume. Depois de assumido, o perfil que veio da escola conta no teto da família como qualquer
+    outro filho da conta, com a matrícula em curso ou não. Não contar abriria mais acesso pago: a
+    família assumiria o aluno e ainda criaria perfis próprios até o teto. A admissão desse perfil só
     prepara a Jornada no Members (`profile_admissions`): não abre reserva nem alocação da vaga da
     família;
   - `gatewayKidsContextFromHeaders` (core) lê `school` como contexto Kids (com a escola da claim).
@@ -1504,10 +1510,5 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
     `institution-school-access.service` (12), `school-student-routes` (4),
     `institution-school-activities.service` (18), `institution-school-students.service` (16) e
     `tests/db/isolation` (61). Cada teste novo falhou antes da correção (a correção desfeita na
-    hora, e depois refeita). O `typecheck` e as suítes inteiras ficam com o CI;
-  - limites: no modelo antigo de acesso (a matrícula da conta), o Members dá o acesso pago da conta a
-    todo perfil selecionável dela, e o teto vale só na criação. Uma família de plano cheio que
-    assume o provisório dá a ele o acesso pago da conta. Fecha com o acesso por alocação (a vaga
-    `institution_contract` do E6) ou com uma trava por perfil no Members. Entre muitos tablets do
-    mesmo IP preparados no mesmo instante, a vaga reservada e ainda não devolvida pode recusar um
-    código certo (429) acima de 10 pedidos simultâneos.
+    hora, e depois refeita). O `typecheck` e as suítes inteiras ficam com o CI. Os dois limites
+    novos estão na lista de limites acima.
