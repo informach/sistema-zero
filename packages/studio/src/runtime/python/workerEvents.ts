@@ -17,6 +17,13 @@ const count = (value: unknown): value is number =>
 export function readPythonWorkerEvent(raw: unknown): PythonWorkerEvent | undefined {
   if (!record(raw)) return
   switch (raw.type) {
+    case 'multiplayer-idle-request':
+      if (Reflect.ownKeys(raw).length === 2 && isPythonRequestId(raw.requestId))
+        return { type: 'multiplayer-idle-request', requestId: raw.requestId }
+      return
+    case 'multiplayer-ended':
+      if (Reflect.ownKeys(raw).length === 1) return { type: 'multiplayer-ended' }
+      return
     case 'mission-result': {
       if (!isPythonRequestId(raw.requestId)) return
       try {

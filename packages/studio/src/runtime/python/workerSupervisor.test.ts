@@ -4,7 +4,9 @@ import {
   StudioPythonActivitySchema,
 } from '@sistemazero/core/studio/python-activity'
 import type { StudioPythonMissionObservation } from '@sistemazero/core/studio/python-mission-observation'
+import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
 import { documentFixture } from '../../state/fixtures/projectDocuments'
+import type { PythonMultiplayerWorkerBootstrap } from './multiplayer/workerBootstrap'
 import type { PythonGraphicsReply, PythonWorkerCommand } from './protocol'
 import { preparePythonProExecutionSnapshot } from './snapshot'
 import { createPythonWorkerSupervisor } from './workerSupervisor'
@@ -14,9 +16,11 @@ class Transport extends EventTarget {
   commands: PythonWorkerCommand[] = []
   transfers: Transferable[][] = []
   terminated = 0
+  onCommand?: (command: PythonWorkerCommand) => void
   postMessage(command: PythonWorkerCommand, options?: { transfer?: Transferable[] }) {
     this.commands.push(command)
     this.transfers.push(options?.transfer ?? [])
+    this.onCommand?.(command)
   }
   terminate() {
     this.terminated++
@@ -39,6 +43,10 @@ async function session(
   audio?: (request: string) => Promise<string>,
   onMissionResult?: (requestId: string, observation: StudioPythonMissionObservation) => void,
   onSavedFile?: (path: string, bytes: Uint8Array<ArrayBuffer>) => void,
+  multiplayer?: Pick<
+    Parameters<typeof createPythonWorkerSupervisor>[0],
+    'createMultiplayerBootstrap' | 'onMultiplayerEnded'
+  >,
 ) {
   const project = documentFixture('python', 'pro')
   project.assets = []
@@ -50,6 +58,7 @@ async function session(
   const supervisor = createPythonWorkerSupervisor({
     worker: transport as unknown as Worker,
     snapshot,
+    ...multiplayer,
     emit: (event) => {
       events.push(event)
       onEvent?.(event, supervisor.stop)
@@ -87,6 +96,7 @@ async function session(
   }
   return {
     transport,
+    snapshot,
     events,
     supervisor,
     boot,
@@ -752,5 +762,222 @@ test('stopping the worker settles an outstanding saved-file flush and cancels it
     expect(timers.mock.calls.length).toBe(count)
   } finally {
     timers.mockRestore()
+  }
+})
+
+async function pendingMultiplayerSession(graphics?: Parameters<typeof session>[1]) {
+  const kernel = await authoringFixture()
+  const room = new MessageChannel(),
+    native = new MessageChannel()
+  let resolve: (bootstrap: PythonMultiplayerWorkerBootstrap) => void = () => {}
+  const pending = new Promise<PythonMultiplayerWorkerBootstrap>((done) => {
+    resolve = done
+  })
+  let calls = 0,
+    ended = 0
+  const live = await session(undefined, graphics, undefined, undefined, undefined, undefined, {
+    createMultiplayerBootstrap() {
+      calls++
+      return pending
+    },
+    onMultiplayerEnded() {
+      ended++
+    },
+  })
+  const snapshot = live.transport.commands.find((command) => command.type === 'prepare')
+  expect(snapshot).toBeUndefined()
+  return {
+    ...live,
+    calls: () => calls,
+    ended: () => ended,
+    confirm() {
+      const identity = {
+        projectId: live.snapshot.projectId,
+        revision: live.snapshot.revision,
+        runtimeManifestSha256: 'b'.repeat(64),
+        instanceId: 'frame_1',
+        runId: 'run_1',
+        writerEpoch: null,
+      }
+      resolve({
+        identity,
+        initialization: {
+          version: 1,
+          identity,
+          engineId: 'python-turtle',
+          rules: kernel.rules,
+          declarationRules: kernel.rules,
+          context: kernel.context,
+          initial: kernel.initial,
+        },
+        roomPort: room.port2,
+        nativePort: native.port2,
+      })
+    },
+    close() {
+      live.supervisor.stop()
+      for (const port of [room.port1, room.port2, native.port1, native.port2]) port.close()
+      kernel.dispose()
+    },
+    ports: [room.port2, native.port2],
+  }
+}
+
+test('Multiplayer bootstrap starts only after boot and transfers the two protected ports exactly once', async () => {
+  const f = await pendingMultiplayerSession()
+  try {
+    expect(f.calls()).toBe(0)
+    f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+    expect(f.calls()).toBe(1)
+    expect(f.transport.commands).toEqual([])
+    f.confirm()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.transport.commands[0]?.type).toBe('prepare')
+    expect(f.transport.transfers[0]).toEqual(f.ports)
+    f.transport.emit({ type: 'prepared' })
+    expect(f.supervisor.phase).toBe('ready')
+    expect(f.calls()).toBe(1)
+  } finally {
+    f.close()
+  }
+})
+
+test('a bootstrap arriving after physical termination never prepares or revives the Worker', async () => {
+  const f = await pendingMultiplayerSession()
+  try {
+    f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+    f.supervisor.stop()
+    f.confirm()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.supervisor.phase).toBe('stopped')
+    expect(f.transport.commands).toEqual([])
+    expect(f.transport.terminated).toBe(1)
+  } finally {
+    f.close()
+  }
+})
+
+test('end-only lifecycle revokes before the next graphics reply and never grants new preparation', async () => {
+  const f = await pendingMultiplayerSession()
+  try {
+    f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+    f.confirm()
+    await Promise.resolve()
+    await Promise.resolve()
+    f.transport.emit({ type: 'prepared' })
+    f.supervisor.endMultiplayer()
+    expect(f.transport.commands.at(-1)).toEqual({ type: 'multiplayer-end' })
+    expect(f.ended()).toBe(1)
+    const count = f.transport.commands.length
+    f.supervisor.endMultiplayer()
+    f.supervisor.pauseMultiplayer(true)
+    expect(f.transport.commands.length).toBe(count)
+    expect(f.ended()).toBe(1)
+    expect(f.supervisor.phase).toBe('ready')
+  } finally {
+    f.close()
+  }
+})
+
+test('a forged prepared event cannot bypass a pending Frame capability handoff', async () => {
+  const f = await pendingMultiplayerSession()
+  try {
+    f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+    f.transport.emit({ type: 'prepared' })
+    expect(f.supervisor.phase).toBe('failed')
+    expect(f.ready).toBe(0)
+    f.confirm()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.transport.commands).toEqual([])
+  } finally {
+    f.close()
+  }
+})
+
+async function startMultiplayerIdle(graphics?: Parameters<typeof session>[1]) {
+  const f = await pendingMultiplayerSession(graphics)
+  f.transport.emit({ type: 'booted', pythonVersion: '3.14.2', pyodideVersion: '314.0.7' })
+  f.confirm()
+  await Promise.resolve()
+  await Promise.resolve()
+  f.transport.emit({ type: 'prepared' })
+  f.supervisor.run()
+  f.transport.emit({ type: 'result', requestId: 'entrypoint', ok: true, text: '' })
+  expect(f.supervisor.phase).toBe('completed')
+  return f
+}
+
+test('idle callbacks obtain one Frame-owned execution turn, may draw and cannot overlap a REPL', async () => {
+  const f = await startMultiplayerIdle(async () => '{}')
+  try {
+    f.transport.emit({ type: 'multiplayer-idle-request', requestId: 'events-1' })
+    expect(f.transport.commands.at(-1)).toEqual({
+      type: 'multiplayer-idle-grant',
+      requestId: 'events-1',
+      accepted: true,
+    })
+    expect(f.supervisor.phase).toBe('running')
+    expect(() => f.supervisor.evaluate('repl', '1')).toThrow()
+    let received: (command: PythonWorkerCommand) => void = () => {}
+    const reply = new Promise<PythonWorkerCommand>((resolve) => {
+      received = resolve
+    })
+    f.transport.onCommand = (command) => {
+      if (command.type === 'graphics-response') received(command)
+    }
+    f.transport.emit({ type: 'graphics', requestId: 'draw', request: '{}', images: [] })
+    expect(await reply).toEqual({
+      type: 'graphics-response',
+      requestId: 'draw',
+      response: '{}',
+    })
+    f.transport.emit({ type: 'result', requestId: 'events-1', ok: true, text: '' })
+    expect(f.supervisor.phase).toBe('completed')
+    expect(f.events.some((event) => event.type === 'repl-result')).toBe(false)
+    f.supervisor.evaluate('repl', '1')
+    expect(f.supervisor.phase).toBe('running')
+  } finally {
+    f.close()
+  }
+})
+
+test('a REPL already sent owns the turn; an idle callback is refused without losing that operation', async () => {
+  const f = await startMultiplayerIdle()
+  try {
+    f.supervisor.evaluate('repl', '1')
+    f.transport.emit({ type: 'multiplayer-idle-request', requestId: 'events-1' })
+    expect(f.transport.commands.at(-1)).toEqual({
+      type: 'multiplayer-idle-grant',
+      requestId: 'events-1',
+      accepted: false,
+    })
+    f.transport.emit({ type: 'result', requestId: 'repl', ok: true, text: '1' })
+    expect(f.supervisor.phase).toBe('completed')
+    expect(f.events.at(-1)).toMatchObject({ type: 'repl-result', requestId: 'repl' })
+  } finally {
+    f.close()
+  }
+})
+
+test('pause and revocation refuse late idle requests and never reopen an ended capability', async () => {
+  const f = await startMultiplayerIdle()
+  try {
+    f.supervisor.pauseMultiplayer(true)
+    f.transport.emit({ type: 'multiplayer-idle-request', requestId: 'events-1' })
+    expect(f.transport.commands.at(-1)).toMatchObject({ accepted: false })
+    f.supervisor.endMultiplayer()
+    f.transport.emit({ type: 'multiplayer-idle-request', requestId: 'events-2' })
+    expect(f.transport.commands.at(-1)).toEqual({
+      type: 'multiplayer-idle-grant',
+      requestId: 'events-2',
+      accepted: false,
+    })
+    expect(f.supervisor.phase).toBe('completed')
+    expect(f.ended()).toBe(1)
+  } finally {
+    f.close()
   }
 })

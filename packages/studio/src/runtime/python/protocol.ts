@@ -11,6 +11,8 @@ import type {
   StudioPythonMissionProbe,
 } from '@sistemazero/core/studio/python-mission-observation'
 
+import type { PythonMultiplayerWorkerMetadata } from './multiplayer/workerBootstrap'
+
 /** Temporary execution filesystem. It never represents a persistence command. */
 export interface PythonExecutionSnapshot {
   version: 1
@@ -58,9 +60,13 @@ export type PythonWorkerCommand =
   | {
       type: 'prepare'
       snapshot: PythonExecutionSnapshot
+      multiplayer?: PythonMultiplayerWorkerMetadata
       activity?: StudioPythonActivity
       mission?: true
     }
+  | { type: 'multiplayer-idle-grant'; requestId: string; accepted: boolean }
+  | { type: 'multiplayer-end' }
+  | { type: 'multiplayer-pause'; paused: boolean }
   | { type: 'mission-observe'; requestId: string; probe: StudioPythonMissionProbe }
   | { type: 'activity-check'; requestId: string }
   | { type: 'run'; requestId: string }
@@ -87,6 +93,8 @@ export const PYTHON_GRAPHICS_REPLY_LIMITS = Object.freeze({
 
 /** Worker output is always untrusted at the supervisor boundary, including these events. */
 export type PythonWorkerEvent =
+  | { type: 'multiplayer-idle-request'; requestId: string }
+  | { type: 'multiplayer-ended' }
   | { type: 'mission-result'; requestId: string; observation: StudioPythonMissionObservation }
   | { type: 'booted'; pythonVersion: string; pyodideVersion: string }
   | { type: 'prepared' }
