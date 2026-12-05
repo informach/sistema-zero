@@ -39,7 +39,14 @@ jobs:
           s=s.replace(a,a+"\n    if(project.id.endsWith('jardim-exit'))console.log('JARDIM_HYDRATION_START',JSON.stringify({id:project.id,blocks:project.blocksState!=null,ir:project.ir!=null,bridge:project.bridgeCodeAhead,adapter:!!adapter?.loadBlocksState}))")
           a='      .then((blocksState) => {'
           assert s.count(a)==1
-          s=s.replace(a,a+"\n        if(project.id.endsWith('jardim-exit'))console.log('JARDIM_HYDRATION_RESULT',JSON.stringify({renamed:JSON.stringify(blocksState)?.includes('memoriaRenomeada'),message:JSON.stringify(blocksState)?.includes('Ultima mensagem preservada'),current:JSON.stringify(store.getState().project?.blocksState)?.includes('memoriaRenomeada'),status:store.getState().blocksHydration}))")
+          s=s.replace(a,a+"\n        if(project.id.endsWith('jardim-exit'))console.log('JARDIM_HYDRATION_RESULT',JSON.stringify({renamed:JSON.stringify(blocksState)?.includes('memoriaRenomeada'),message:JSON.stringify(blocksState)?.includes('Ultima mensagem preservada'),current:JSON.stringify(store.getState().project?.blocksState)?.includes('memoriaRenomeada'),status:store.getState().blocksHydration,currentBytes:JSON.stringify(store.getState().project?.blocksState)?.length,currentIR:!!store.getState().project?.ir}))")
+          p.write_text(s)
+          p=Path('packages/studio/src/state/projectStore.ts')
+          s=p.read_text()
+          for method in ['hydrateProjectState','applyProjectState']:
+            a=method+': (patch) => {'
+            assert s.count(a)==1
+            s=s.replace(a,a+"\n          if(get().project?.id.endsWith('jardim-exit'))console.log('JARDIM_PATCH',JSON.stringify({method:'"+method+"',keys:Object.keys(patch),renamed:JSON.stringify(patch.blocksState??null).includes('memoriaRenomeada'),ir:!!patch.ir,stack:new Error().stack?.slice(0,800)}))")
           p.write_text(s)
           PY
       - name: Editar, sair e reabrir com o editor da aula
