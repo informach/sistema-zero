@@ -8,12 +8,18 @@ composto em `school-lesson-creations.composition.ts`) liga `LessonCreationAccess
 (a composição recusa ator de conta, de responsável e o ciclo de vida da conta). Rotas privadas
 `POST /members/internal/school-student/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`
 (`school-lesson-creations.routes.ts`): só HMAC do `member-shell`, sem `authorization` nem `x-auth-*`.
-A admissão explícita vem antes da reserva; ler e baixar nunca admitem (perfil sem admissão = vazio,
-sem materializar). Só revisão confirmada conta como guardada. `schoolLearningExecutionRequest`
+A admissão explícita vem antes da reserva, e só depois de `NativeLessonCreationsService.authorizeReserve`
+(o pedido e a aula/bloco autorizados sem gravar: pedido torto ou bloco fora da licença não admite);
+ler e baixar nunca admitem (perfil sem admissão = vazio, sem materializar). Só revisão confirmada
+conta como guardada. `schoolLearningExecutionRequest`
 monta o pedido escolar a partir das claims que o BFF conferiu.
 ⚠️ A primeira prova positiva achou dois defeitos do escritor preparado: `FOR UPDATE OF` com tabela
 de `pgSchema` (o Drizzle qualifica, o PostgreSQL recusa: trave a tabela sozinha antes do join) e
 `Date` cru em `sql` (mande `toISOString()` com `::timestamptz`). Prova: `tests/db/school-lesson-creations.test.ts`.
+⚠️ Um `*.schema.ts` não importa o `schema.ts`: o `schema.ts` reexporta esses arquivos e lê tudo no
+objeto `schema` ao carregar, então o ciclo quebra quem começa pelo `*.schema.ts`
+(`lesson-creation-protocol.test.ts` sozinho dava "Cannot access before initialization"). Por isso
+`canonicalLearnerProfiles` fica em `canonical-learner-profile.schema.ts`.
 
 
 ## A vaga da escola nas chaves dos pais (05/12/2026, lote F)

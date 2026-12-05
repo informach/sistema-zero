@@ -27,6 +27,17 @@ const RemoveBody = z.strictObject({
   maxFormatVersion: z.number().int().min(1).max(65_535),
 })
 type Ctx = { params: Promise<{ lessonId: string; tool: string; blockId: string }> }
+/** A intenção aceita relida no Members: o tíquete e o hash dele, conferidos um a um depois. */
+const PendingIntent = z.object({
+  state: z.literal('pending'),
+  ticket: z.record(z.string(), z.unknown()),
+  ticketHash: z.string(),
+})
+/**
+ * Os 401/403 do Members que são a recusa do crachá de agora (a fonte negada no Auth) ou da vaga. Os
+ * outros (HMAC da borda, token interno, consumidor) são defeito de configuração: viram 502.
+ */
+const SCHOOL_REFUSALS: ReadonlySet<string> = new Set(['ACCESS_DENIED', 'SCHOOL_SEAT_REQUIRED'])
 
 function error(status: number, code: string, details?: Record<string, unknown>) {
   return NextResponse.json(
@@ -37,14 +48,20 @@ function error(status: number, code: string, details?: Record<string, unknown>) 
 function ok(body: unknown) {
   return NextResponse.json(body, { headers: NO_STORE })
 }
-/** A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. */
+/**
+ * A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. Um
+ * 401/403 que não é a recusa do crachá ou da vaga nunca chega como "outro aluno no tablet".
+ */
 function upstream(response: GatewayResponse<unknown>) {
   if (response.status < 400 || response.status > 599) return error(502, 'UPSTREAM_ERROR')
-  const code = (response.body as { error?: { code?: unknown } } | null)?.error?.code
-  return error(
-    response.status,
-    typeof code === 'string' && ERROR_CODE.test(code) ? code : 'UPSTREAM_ERROR',
+  const raw = (response.body as { error?: { code?: unknown } } | null)?.error?.code,
+    code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
+  if (
+    (response.status === 401 || response.status === 403) &&
+    !(response.status === 403 && SCHOOL_REFUSALS.has(code))
   )
+    return error(502, 'UPSTREAM_ERROR')
+  return error(response.status, code)
 }
 /** O que a reserva recusou, na língua do cliente das criações (os mesmos códigos de sempre). */
 function refusedReservation(reservation: unknown) {
@@ -233,9 +250,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             .safeParse(response.body)
           if (!parsed.success) return error(502, 'UPSTREAM_ERROR')
           if (!parsed.data.reservation.ok) return refusedReservation(parsed.data.reservation)
-          const pending = z
-            .object({ state: z.literal('pending'), ticket: z.unknown(), ticketHash: z.unknown() })
-            .safeParse(parsed.data.intent)
+          const pending = PendingIntent.safeParse(parsed.data.intent)
           if (!pending.success) return error(502, 'UPSTREAM_ERROR')
           const at = now(),
             intent = captureSchoolLessonIntent({
@@ -290,12 +305,11 @@ export function createSchoolLessonCreationRoutes(deps: {
           // Resposta perdida: só o mesmo pedido, já aceito, recebe o ACK guardado.
           if (state.data.state === 'committed')
             return ok(readCommittedReplay(inspected.body, request.data.request, target))
-          const pending = z
-            .object({ ticket: z.unknown(), ticketHash: z.unknown() })
-            .parse(inspected.body)
+          const pending = PendingIntent.safeParse(inspected.body)
+          if (!pending.success) return error(502, 'UPSTREAM_ERROR')
           const intent = captureSchoolLessonIntent({
-            ticket: pending.ticket,
-            ticketHash: pending.ticketHash,
+            ticket: pending.data.ticket,
+            ticketHash: pending.data.ticketHash,
             request: request.data.request,
             claims: target.session,
             tool: target.tool,

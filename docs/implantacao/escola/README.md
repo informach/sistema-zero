@@ -2952,6 +2952,46 @@ C2.
     retirada no Members, mas o trabalhador que apaga os objetos canônicos ainda não foi ligado (já
     era assim). O BFF nunca apaga: o temporário do Pinta e as revisões anteriores ficam guardados.
   - **Sem lista.** O crachá não lista os rascunhos de outros blocos; só lê o bloco da aula aberta.
-  - `tests/unit/lesson-creation-protocol.test.ts` falha sozinho já no `b1b98d6433` (erro de
-    inicialização do `schema.ts` ao carregar o arquivo isolado). Não é deste lote; fica com o CI.
+  - `tests/unit/lesson-creation-protocol.test.ts` falhava sozinho já no `b1b98d6433`. Corrigido na
+    revisão (ver abaixo).
   - O `typecheck`, o `next build` e as suítes inteiras não rodaram aqui.
+- **Revisão** (correções da revisão de código do C1):
+  - O `confirm` de um bloco já resolvido responde na hora pelo estado, mesmo com outro bloco da
+    mesma ferramenta subindo. Só espera o bloco que está na fila ou subindo agora. Prova:
+    `school-lesson-draft-transport`.
+  - O tíquete aceito tem folga de 30 s no começo (`acceptedAt`), para o relógio do BFF um pouco
+    atrás do Members. O fim (`expiresAt`) continua exato. Prova: `school-lesson-creations-bff`.
+  - O nome e o tipo cortados no limite perdem o espaço do fim, e o pedido passa no esquema do core.
+    O transporte da conta não corta o nome no cliente e ficou como estava. Prova:
+    `school-lesson-draft-transport`.
+  - A reserva confere o pedido e autoriza a aula e o bloco sem gravar
+    (`NativeLessonCreationsService.authorizeReserve`). Só depois admite o perfil e reserva, com uma
+    fonte nova. Pedido torto ou bloco fora da licença não grava perfil, âncora, recibo nem intenção.
+    Provas: `school-lesson-creations.service` e `tests/db/school-lesson-creations.test.ts`.
+  - A leitura do Molda acima do formato 2 (`LESSON_MOLDA_FORMAT_VERSION`) pede a página nova
+    (`LessonDraftOutdatedError`), como na conta. Prova: `school-lesson-draft-transport`.
+  - A intenção pendente sem tíquete ou sem hash na resposta do Members vira 502 `UPSTREAM_ERROR`,
+    na confirmação e na reserva. Prova: `school-lesson-creations-bff`.
+  - Um 401 ou 403 da borda ou do token interno vira 502 no BFF. Só `ACCESS_DENIED` (a fonte do
+    crachá negada no Auth) e `SCHOOL_SEAT_REQUIRED` passam com o código. O cliente mostra o recado
+    de outro aluno só para `SESSION_CHANGED` e `SCHOOL_SESSION_REQUIRED`. Provas:
+    `school-lesson-creations-bff` e `school-lesson-draft-transport`.
+  - Base vencida tem no máximo 2 novas subidas por salvamento. Revisão que não é um inteiro maior
+    ou igual a zero para no estado de conflito, sem marcar nada. O trabalho fica no tablet. Prova:
+    `school-lesson-draft-transport`.
+  - `lesson-creation-protocol` volta a rodar sozinho. O ciclo veio da continuidade (`b526288551`):
+    `creation-subject-generation.schema.ts` importava o `schema.ts`, que reexporta
+    `lesson-creation-intent.schema.ts`. A tabela `canonicalLearnerProfiles` foi para
+    `canonical-learner-profile.schema.ts` com a definição idêntica, e o `schema.ts` reexporta.
+    Nenhum SQL mudou.
+  - Provas locais da revisão, um arquivo por vez: members `school-lesson-creations.service` (5),
+    `native-lesson-creations.service` (3), `lesson-creation-protocol` (12, sozinho) e
+    `school-lesson-creations-routes` (4); no Postgres local, banco novo,
+    `tests/db/school-lesson-creations.test.ts` (5 de 5), `learning-lesson-creations` (3) e
+    `school-profile-provenance` (6); member-shell `school-lesson-creations-bff` (12) e
+    `school-lesson-draft-transport` (11). Cada prova nova falhou antes da correção. Biome nos
+    arquivos mexidos. O `typecheck`, o `next build` e as suítes inteiras ficam com o CI.
+  - **Limites da revisão.** A reserva do crachá agora pergunta ao Auth três vezes (autorizar,
+    admitir e reservar). O escritor numerado da conta (`native-numbered-creation-files.ts`) tem a
+    mesma borda exata do `acceptedAt`, e o transporte da conta também sobe de novo a cada base
+    vencida sem teto. O caminho da conta não mudou.

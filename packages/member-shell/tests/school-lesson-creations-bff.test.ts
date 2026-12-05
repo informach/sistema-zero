@@ -667,4 +667,97 @@ describe('BFF dos rascunhos da aula do tablet', () => {
     expect(h.created).toEqual([finalKey])
     expect(proof?.gzipSha256).toBe(sha(pintaGzip))
   })
+
+  // Revisão do C1.
+  test('relógio do BFF um pouco atrás do Members: o tíquete aceito agora passa; fora da folga e vencido, não', async () => {
+    const file = await moldaFile(),
+      request = lessonRequest(file),
+      ttl = CREATION_UPLOAD_URL_TTL_SECONDS * 1000
+    const at = (acceptedAt: number) =>
+      ticketFor(request, {
+        acceptedAt: new Date(acceptedAt).toISOString(),
+        expiresAt: new Date(acceptedAt + ttl).toISOString(),
+      })
+    for (const [ticket, expected] of [
+      [at(NOW + 50), 200],
+      [at(NOW + 29_000), 200],
+      [at(NOW + 31_000), 409],
+      [at(NOW - ttl), 409],
+      [at(NOW - ttl - 1000), 409],
+    ] as const) {
+      const h = harness()
+      h.answer(() => ({
+        status: 200,
+        body: {
+          reservation: { ok: true, revision: 1, missingParts: [] },
+          intent: { state: 'pending', ...ticket },
+        },
+      }))
+      const response = await h.routes.schoolLessonDraftReserve.POST(
+        req('/reservar', { method: 'POST', body: JSON.stringify(request) }),
+        ctx(),
+      )
+      expect(response.status).toBe(expected)
+      expect(h.puts.length).toBe(expected === 200 ? 1 : 0)
+      if (expected === 409)
+        expect(await response.json()).toEqual({ error: { code: 'SCHOOL_LESSON_FILE_INVALID' } })
+    }
+  })
+
+  test('intenção pendente sem tíquete na resposta do Members: 502 fixo, sem ler nem assinar', async () => {
+    const file = await moldaFile(),
+      request = lessonRequest(file)
+    for (const intent of [
+      { state: 'pending' },
+      { state: 'pending', ticket: 'x', ticketHash: 'a'.repeat(64) },
+      { state: 'pending', ticket: {}, ticketHash: 7 },
+    ]) {
+      const confirm = harness()
+      confirm.answer(() => ({ status: 200, body: intent }))
+      const confirmed = await confirm.routes.schoolLessonDraftConfirm.POST(
+        req('/confirmar', { method: 'POST', body: JSON.stringify({ request }) }),
+        ctx(),
+      )
+      expect(confirmed.status).toBe(502)
+      expect(await confirmed.json()).toEqual({ error: { code: 'UPSTREAM_ERROR' } })
+      expect(confirm.calls.map((call) => call.path.split('/').at(-1))).toEqual(['intent'])
+      expect(confirm.opened).toEqual([])
+      const reserve = harness()
+      reserve.answer(() => ({
+        status: 200,
+        body: { reservation: { ok: true, revision: 1 }, intent },
+      }))
+      const reserved = await reserve.routes.schoolLessonDraftReserve.POST(
+        req('/reservar', { method: 'POST', body: JSON.stringify(request) }),
+        ctx(),
+      )
+      expect(reserved.status).toBe(502)
+      expect(reserve.puts).toEqual([])
+    }
+  })
+
+  test('401/403 da borda ou do token interno vira 502; a recusa do crachá ou da vaga passa com o código', async () => {
+    for (const [status, code, expected] of [
+      [401, 'UNAUTHORIZED', [502, 'UPSTREAM_ERROR']],
+      [401, 'SCHOOL_SESSION_REQUIRED', [502, 'UPSTREAM_ERROR']],
+      [403, 'FORBIDDEN', [502, 'UPSTREAM_ERROR']],
+      [403, 'HMAC_ROUTE_FORBIDDEN', [502, 'UPSTREAM_ERROR']],
+      [403, undefined, [502, 'UPSTREAM_ERROR']],
+      [403, 'ACCESS_DENIED', [403, 'ACCESS_DENIED']],
+      [403, 'SCHOOL_SEAT_REQUIRED', [403, 'SCHOOL_SEAT_REQUIRED']],
+    ] as const) {
+      const h = harness()
+      h.answer(() => ({
+        status,
+        body: code ? { error: { code, message: 'segredo' } } : { message: 'segredo' },
+      }))
+      for (const response of [
+        await h.routes.schoolLessonDraft.GET(req(''), ctx()),
+        await h.routes.schoolLessonDraftDownload.GET(req('/baixar'), ctx()),
+      ]) {
+        expect(response.status).toBe(expected[0])
+        expect(await response.json()).toEqual({ error: { code: expected[1] } })
+      }
+    }
+  })
 })

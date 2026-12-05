@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { CREATION_LIMITS } from '@sistemazero/core/creations'
+import { NativeLessonCreationsService } from '../../src/application/creations/native-lesson-creations.service'
 import { SchoolLessonCreationsService } from '../../src/application/school-access/school-lesson-creations.service'
+import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
 
@@ -58,6 +61,9 @@ function fixture(options: { admitted?: string; admissionFails?: boolean } = {}) 
     }
   const service = new SchoolLessonCreationsService({
     creations: {
+      authorizeReserve: async (request: unknown, input?: unknown) => {
+        calls.push({ op: 'authorizeReserve', request, input })
+      },
       get: record$('get', record),
       download: record$('download', record),
       reserve: record$('reserve', { reservation: { ok: true }, intent: null }),
@@ -85,12 +91,12 @@ function fixture(options: { admitted?: string; admissionFails?: boolean } = {}) 
 }
 
 describe('SchoolLessonCreationsService', () => {
-  test('reserva: admissão explícita antes da escrita, pedido próprio e ids normalizados', async () => {
+  test('reserva: autoriza sem gravar, admite e só então escreve; pedido próprio e ids normalizados', async () => {
     const f = fixture()
     await f.service.reserve(f.target, { any: 'request' })
-    expect(f.calls.map((call) => call.op)).toEqual(['admission', 'reserve'])
-    expect(f.calls[0]?.request).toEqual({ forwarded: f.actor })
-    expect(f.calls[1]?.request).toEqual({
+    expect(f.calls.map((call) => call.op)).toEqual(['authorizeReserve', 'admission', 'reserve'])
+    expect(f.calls[1]?.request).toEqual({ forwarded: f.actor })
+    const access = {
       purpose: 'lesson_creation_access_v1',
       actor: f.actor,
       selection: {
@@ -99,8 +105,11 @@ describe('SchoolLessonCreationsService', () => {
         blockId: f.blockId.toLowerCase(),
         lessonId: f.lessonId.toLowerCase(),
       },
-    })
-    expect(f.calls[1]?.input).toEqual({ any: 'request' })
+    }
+    expect(f.calls[0]?.request).toEqual(access)
+    expect(f.calls[0]?.input).toEqual({ any: 'request' })
+    expect(f.calls[2]?.request).toEqual(access)
+    expect(f.calls[2]?.input).toEqual({ any: 'request' })
   })
 
   test('sem vaga ou com outro perfil admitido, nada é reservado', async () => {
@@ -112,7 +121,7 @@ describe('SchoolLessonCreationsService', () => {
       error = caught
     }
     expect(error).toBeInstanceOf(SchoolSeatRequiredError)
-    expect(seatless.calls.map((call) => call.op)).toEqual(['admission'])
+    expect(seatless.calls.map((call) => call.op)).toEqual(['authorizeReserve', 'admission'])
     const other = fixture({ admitted: randomUUID() })
     error = null
     try {
@@ -121,7 +130,91 @@ describe('SchoolLessonCreationsService', () => {
       error = caught
     }
     expect(error).toBeInstanceOf(LearningIdentityUnavailableError)
-    expect(other.calls.map((call) => call.op)).toEqual(['admission'])
+    expect(other.calls.map((call) => call.op)).toEqual(['authorizeReserve', 'admission'])
+  })
+
+  test('pedido torto ou bloco fora da licença: recusa antes da admissão, sem nenhuma escrita', async () => {
+    const f = fixture()
+    const effects: string[] = []
+    const write = async (): Promise<never> => {
+      effects.push('write')
+      return { reservation: { ok: true, revision: 1, missingParts: [] }, intent: null } as never
+    }
+    const compose = (outside: boolean) =>
+      new SchoolLessonCreationsService({
+        creations: new NativeLessonCreationsService({
+          access: {
+            authorize: async (input) => {
+              effects.push('authorize')
+              if (outside) throw new LessonNotFoundError()
+              const selection = (input as { selection: unknown }).selection
+              return { selection, assertCurrent: () => 0 } as never
+            },
+          },
+          creations: {
+            list: write,
+            get: write,
+            usage: write,
+            reserve: write,
+            intent: write,
+            confirm: write,
+            remove: write,
+          },
+        }),
+        admission: {
+          prepare: async () => {
+            effects.push('admission')
+            return {
+              profileId: f.actor.school.profileId,
+              generationCreatedAt: '2026-12-05T12:00:00.123456Z',
+              creationSource: 'canonical' as const,
+            }
+          },
+        },
+        schoolRequest: (school) => ({ forwarded: school }) as never,
+      })
+    const target = { ...f.target, blockId: f.blockId.toLowerCase() }
+    const request = {
+      operationId: randomUUID(),
+      tool: 'lesson-molda',
+      blockId: target.blockId,
+      baseRevision: 0,
+      name: 'Meu modelo',
+      kind: 'scene',
+      itemUpdatedAt: '2026-12-05T12:30:00.000Z',
+      bytes: 64,
+      formatVersion: 2,
+      maxReadFormatVersion: null,
+      thumb: null,
+      contentFingerprint: `v1:${'a'.repeat(64)}`,
+      gzipSha256: 'c'.repeat(64),
+      encoding: { kind: 'molda_document' },
+      parts: [],
+      limits: {
+        maxItemBytes: CREATION_LIMITS.maxItemBytes,
+        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
+        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
+      },
+    }
+    const refused = async (work: Promise<unknown>) =>
+      work.then(
+        () => null,
+        (error: unknown) => error,
+      )
+
+    for (const malformed of [{}, { ...request, gzipSha256: 'nope' }, { ...request, name: ' x ' }]) {
+      effects.length = 0
+      expect(await refused(compose(false).reserve(target, malformed))).not.toBeNull()
+      expect(effects).toEqual([])
+    }
+    effects.length = 0
+    expect(await refused(compose(true).reserve(target, request))).toBeInstanceOf(
+      LessonNotFoundError,
+    )
+    expect(effects).toEqual(['authorize'])
+    effects.length = 0
+    expect(await refused(compose(false).reserve(target, request))).toBeNull()
+    expect(effects).toEqual(['authorize', 'admission', 'authorize', 'write'])
   })
 
   test('leitura, baixar, intenção, confirmar e apagar nunca admitem o perfil', async () => {

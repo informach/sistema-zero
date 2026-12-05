@@ -10,6 +10,7 @@ import { and, eq } from 'drizzle-orm'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import type { SchoolLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
+import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { lessonCreationHash } from '../../src/domain/creations/lesson-creation-protocol'
 import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -46,7 +47,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     const courseId = randomUUID(),
       moduleId = randomUUID(),
       lessonId = randomUUID(),
-      blockId = randomUUID()
+      blockId = randomUUID(),
+      // Curso só do Kids (fora da Jornada compartilhada): fora da licença da escola.
+      outsideCourseId = randomUUID(),
+      outsideLessonId = randomUUID(),
+      outsideBlockId = randomUUID()
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
       const db = database.connection.db,
@@ -81,6 +86,46 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db.insert(lessonBlocks).values({
         id: blockId,
         lessonId,
+        kind: 'molda',
+        sortOrder: 0,
+        content: { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' },
+        contentRevision: randomUUID().replaceAll('-', ''),
+      })
+      const outsideModuleId = randomUUID()
+      await db.insert(courses).values({
+        id: outsideCourseId,
+        slug: outsideCourseId,
+        title: 'Curso só do Kids C1',
+        audience: 'kids',
+        origin: 'app_specific',
+        destination: 'kids',
+        learner: 'child',
+        modality: 'recorded',
+        status: 'published',
+        version: 1,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(modules).values({
+        id: outsideModuleId,
+        courseId: outsideCourseId,
+        title: 'Unidade fora da licença',
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessons).values({
+        id: outsideLessonId,
+        moduleId: outsideModuleId,
+        courseId: outsideCourseId,
+        slug: outsideLessonId,
+        title: 'Aula fora da licença',
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessonBlocks).values({
+        id: outsideBlockId,
+        lessonId: outsideLessonId,
         kind: 'molda',
         sortOrder: 0,
         content: { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' },
@@ -208,6 +253,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const state = await rows(f.profileId)
       expect(state.profiles).toEqual([])
       expect(state.anchors).toEqual([])
+      expect(state.intents).toEqual([])
+    })
+
+    test('pedido torto ou bloco fora da licença: recusa antes da admissão, sem perfil, âncora ou recibo', async () => {
+      const { f, service, target, request } = compose()
+      for (const malformed of [{}, { ...request, gzipSha256: 'nope' }, { ...request, name: ' x ' }])
+        expect(await failure(service.reserve(target, malformed))).not.toBeNull()
+      // A aula de um curso fora da Jornada compartilhada.
+      const outside = { ...target, lessonId: outsideLessonId, blockId: outsideBlockId }
+      expect(
+        await failure(service.reserve(outside, { ...request, blockId: outsideBlockId })),
+      ).toBeInstanceOf(CourseNotFoundError)
+      // O bloco da aula licenciada pedido com a aula de outro curso.
+      expect(
+        await failure(service.reserve({ ...target, lessonId: outsideLessonId }, request)),
+      ).toBeInstanceOf(LessonNotFoundError)
+      const state = await rows(f.profileId)
+      expect(state.profiles).toEqual([])
+      expect(state.anchors).toEqual([])
+      expect(state.origins).toEqual([])
       expect(state.intents).toEqual([])
     })
 

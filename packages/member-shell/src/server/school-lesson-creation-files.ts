@@ -52,6 +52,11 @@ import type { SchoolTabletClaims } from './session'
  * ferramenta livre, ator de responsável ou permissão de outra operação entra aqui.
  */
 const LIMITS = { compressedBytes: 40 * 1024 * 1024, jsonBytes: 128 * 1024 * 1024 }
+/**
+ * Folga do relógio só no começo do tíquete: o `acceptedAt` vem do relógio do Members, e o BFF um
+ * pouco atrás recusaria toda reserva recém-aceita. O fim (`expiresAt`) continua exato.
+ */
+const SCHOOL_LESSON_TICKET_CLOCK_SKEW_MS = 30_000
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const digest = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 const objectHash = (value: unknown) => digest(canonicalJson(value))
@@ -191,7 +196,7 @@ export function captureSchoolLessonIntent(input: {
           }),
       ) ||
       !Number.isFinite(input.now) ||
-      input.now < Date.parse(ticket.acceptedAt) ||
+      input.now < Date.parse(ticket.acceptedAt) - SCHOOL_LESSON_TICKET_CLOCK_SKEW_MS ||
       input.now >= Date.parse(ticket.expiresAt)
     )
       invalid()

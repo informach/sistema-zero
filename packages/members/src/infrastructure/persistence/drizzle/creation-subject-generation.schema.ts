@@ -11,7 +11,7 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
-import { canonicalLearnerProfiles } from './schema'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')

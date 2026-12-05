@@ -41,6 +41,10 @@ type Ferramenta = 'studio' | 'pinta' | 'molda'
 const TOOL = { studio: 'lesson-studio', pinta: 'lesson-pinta', molda: 'lesson-molda' } as const
 const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 1500, molda: 1500 }
 const RETRY_MS = [2000, 5000, 15000] as const
+/** Base vencida: no máximo 2 novas subidas por salvamento, cada uma sobre a revisão da conta. */
+const MAX_CONFLICT_RETRIES = 2
+/** Só estas recusas são da sessão do crachá; outro 401 (borda, token interno) é defeito do servidor. */
+const SESSION_CODES: ReadonlySet<string> = new Set(['SESSION_CHANGED', 'SCHOOL_SESSION_REQUIRED'])
 const MAX_NAME_CHARS = CREATION_LIMITS.maxNameChars
 const MAX_KIND_CHARS = CREATION_LIMITS.maxKindChars
 const MESSAGES = {
@@ -88,7 +92,9 @@ async function bytesSha256(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', Uint8Array.from(bytes))
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
 }
-const clip = (value: string, max: number) => Array.from(value.trim()).slice(0, max).join('')
+/** O texto canônico do pedido (`value === value.trim()`): o corte pode deixar um espaço no fim. */
+const clip = (value: string, max: number) =>
+  Array.from(value.trim()).slice(0, max).join('').trimEnd()
 
 /** O documento do Estúdio no envelope selado (versão 2), com as partes por conteúdo. */
 async function studioDocument(project: StudioProjectLike) {
@@ -131,6 +137,20 @@ async function studioDocument(project: StudioProjectLike) {
   }
 }
 
+/** Um salvamento na fila do bloco. */
+type PendingUpload = {
+  produce: () => Promise<LessonDraftUpload | null>
+  onConflict?: (
+    remote: LessonDraftRemote,
+    context: { firstContact: boolean },
+  ) => Promise<LessonDraftConflictOutcome | undefined>
+  attempt: number
+  /** Novas subidas depois de uma base vencida, neste salvamento. */
+  conflicts: number
+  /** Não antes de (ms): a espera entre tentativas de rede. */
+  dueAt: number
+}
+
 function canalEscola(
   ferramenta: Ferramenta,
   options: Required<Pick<SchoolLessonDraftOptions, 'lessonId' | 'sessionId'>> & {
@@ -148,24 +168,14 @@ function canalEscola(
       { status: LessonDraftState['status']; message: string | null; code: string | null }
     >(),
     listeners = new Set<() => void>(),
-    pending = new Map<
-      string,
-      {
-        produce: () => Promise<LessonDraftUpload | null>
-        onConflict?: (
-          remote: LessonDraftRemote,
-          context: { firstContact: boolean },
-        ) => Promise<LessonDraftConflictOutcome | undefined>
-        attempt: number
-        /** Não antes de (ms): a espera entre tentativas de rede. */
-        dueAt: number
-      }
-    >(),
+    pending = new Map<string, PendingUpload>(),
     waiters = new Map<string, Array<{ resolve(): void; reject(error: Error): void }>>(),
     // Partes já comprimidas nesta página (hash → bytes gzip): a mesma régua da reserva anterior.
     gzipped = new Map<string, { bytes: Uint8Array; sha256: string }>()
   let timer: ReturnType<typeof setTimeout> | null = null,
     running: Promise<void> | null = null,
+    /** O bloco que `runOne` está subindo agora (fora da fila, mas ainda sem desfecho). */
+    active: string | null = null,
     disposed = false
 
   const url = (blockId: string, suffix = '') =>
@@ -274,6 +284,10 @@ function canalEscola(
     const item = body?.item ?? null
     if (!item) return null
     if (ferramenta === 'pinta' && item.formatVersion !== 8) throw new LessonDraftOutdatedError()
+    // O mesmo teto da conta (`maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION`): a cena de um
+    // editor mais novo só abre na página nova.
+    if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
+      throw new LessonDraftOutdatedError()
     const date = Date.parse(response.headers.get('date') ?? '')
     return remote(item, blockId, Number.isFinite(date) ? date : Date.now())
   }
@@ -379,6 +393,21 @@ function canalEscola(
     const entry = pending.get(blockId)
     if (!entry) return
     pending.delete(blockId)
+    active = blockId
+    try {
+      await uploadOne(blockId, entry)
+    } finally {
+      active = null
+    }
+  }
+
+  /** Para no estado de conflito: o trabalho continua neste tablet, sem laço com o servidor. */
+  function stopConflict(blockId: string, error: Error) {
+    setState(blockId, 'error', MESSAGES.error, 'CREATION_STALE_BASE')
+    settle(blockId, error)
+  }
+
+  async function uploadOne(blockId: string, entry: PendingUpload) {
     setState(blockId, 'saving', null)
     try {
       const subida = await entry.produce()
@@ -400,7 +429,12 @@ function canalEscola(
         const firstContact = options.marks.revision(blockId) === undefined
         try {
           const current = await peek(blockId)
-          const revision = current?.revision ?? Number(error.details.currentRevision ?? 0) ?? 0
+          const revision: unknown = current ? current.revision : error.details.currentRevision
+          // Revisão que não é um inteiro válido não vira base: para sem marcar nada.
+          if (typeof revision !== 'number' || !Number.isInteger(revision) || revision < 0) {
+            stopConflict(blockId, error)
+            return
+          }
           const outcome =
             current && entry.onConflict
               ? await entry.onConflict(current, { firstContact })
@@ -413,7 +447,16 @@ function canalEscola(
             return
           }
           options.marks.set(blockId, options.marks.get(blockId) ?? 0, revision)
-          if (!pending.has(blockId)) pending.set(blockId, { ...entry, attempt: 0, dueAt: 0 })
+          // Uma edição nova durante a subida já está na fila (com a contagem zerada).
+          if (pending.has(blockId)) {
+            schedule(0)
+            return
+          }
+          if (entry.conflicts >= MAX_CONFLICT_RETRIES) {
+            stopConflict(blockId, error)
+            return
+          }
+          pending.set(blockId, { ...entry, attempt: 0, conflicts: entry.conflicts + 1, dueAt: 0 })
           schedule(0)
           return
         } catch (conflict) {
@@ -423,10 +466,7 @@ function canalEscola(
           return
         }
       }
-      if (
-        error instanceof SchoolDraftHttpError &&
-        (error.code === 'SESSION_CHANGED' || error.status === 401)
-      ) {
+      if (error instanceof SchoolDraftHttpError && SESSION_CODES.has(error.code)) {
         setState(blockId, 'error', MESSAGES.session, error.code)
         settle(blockId, error)
         return
@@ -500,7 +540,13 @@ function canalEscola(
     peek: (blockId) => peek(blockId),
     enqueue(blockId, produce, onConflict) {
       if (states.get(blockId)?.code === LESSON_DRAFT_OUTDATED) return
-      pending.set(blockId, { produce, ...(onConflict ? { onConflict } : {}), attempt: 0, dueAt: 0 })
+      pending.set(blockId, {
+        produce,
+        ...(onConflict ? { onConflict } : {}),
+        attempt: 0,
+        conflicts: 0,
+        dueAt: 0,
+      })
       setState(blockId, 'saving', null)
       schedule(options.idleMs)
     },
@@ -514,7 +560,9 @@ function canalEscola(
       await Promise.race([work, new Promise<void>((resolve) => setTimeout(resolve, timeoutMs))])
     },
     confirm(blockId, timeoutMs = 15_000) {
-      if (!pending.has(blockId) && !running) {
+      // Só espera o bloco que ainda vai subir (na fila) ou que está subindo agora; outro bloco
+      // subindo não segura este: o desfecho dele já está no estado.
+      if (!pending.has(blockId) && active !== blockId) {
         const state = states.get(blockId)
         if (!state || state.status === 'saved' || state.status === 'idle') return Promise.resolve()
         return Promise.reject(new Error(state.message ?? MESSAGES.error))

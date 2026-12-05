@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { check, foreignKey, pgSchema, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
-import { canonicalLearnerProfiles } from './schema'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 
 /** Persistent exclusion marker, never a financial source or an account identity. */
 export const creationProfileOrigins = pgSchema('members').table(

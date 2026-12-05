@@ -18,8 +18,8 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
-import { canonicalLearnerProfiles } from './schema'
 import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')

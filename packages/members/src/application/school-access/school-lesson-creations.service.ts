@@ -36,15 +36,16 @@ export type SchoolLessonCreationTarget = z.infer<typeof SchoolLessonCreationTarg
  * receipt or a permission captured for another operation. Each call builds its own access request
  * and resolves a fresh current source; nothing is cached between operations.
  *
- * Admission is explicit and happens only before a reservation (the first write). Reads never
- * admit: an unadmitted profile has no canonical files, and a GET must not materialize it.
+ * Admission is explicit and happens only before a reservation (the first write), after a
+ * write-free authorization of that reservation. Reads never admit: an unadmitted profile has no
+ * canonical files, and a GET must not materialize it.
  */
 export class SchoolLessonCreationsService {
   constructor(
     private readonly deps: {
       creations: Pick<
         NativeLessonCreationsService,
-        'get' | 'download' | 'reserve' | 'intent' | 'confirm' | 'remove'
+        'authorizeReserve' | 'get' | 'download' | 'reserve' | 'intent' | 'confirm' | 'remove'
       >
       admission: Pick<SchoolLearningAdmissionService, 'prepare'>
       /** Private request for the forwarded claims; each effect resolves Auth again. */
@@ -95,10 +96,15 @@ export class SchoolLessonCreationsService {
     }
   }
 
-  /** Explicit admission (current badge and current seat) precedes the first write. */
+  /**
+   * Explicit admission (current badge and current seat) precedes the first write, and comes only
+   * after the body and the lesson/block are accepted without writing: a malformed request or a
+   * block outside the license never admits the profile.
+   */
   async reserve(target: SchoolLessonCreationTarget, request: unknown) {
     const access = this.request(target, 'reserve')
     if (access.actor.kind !== 'school_student') throw new LearningIdentityUnavailableError()
+    await this.deps.creations.authorizeReserve(access, request)
     const admission = await this.deps.admission.prepare(this.deps.schoolRequest(access.actor))
     if (admission.profileId !== access.actor.school.profileId)
       throw new LearningIdentityUnavailableError()

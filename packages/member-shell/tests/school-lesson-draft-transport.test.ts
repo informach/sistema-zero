@@ -1,7 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { CREATION_LIMITS } from '@sistemazero/core/creations'
+import { LessonCreationRequestSchema } from '@sistemazero/core/creations/lesson-creation-intent'
 import { createMemorySyncedMarks } from '../src/lib/creations-sync'
+import {
+  LESSON_MOLDA_FORMAT_VERSION,
+  LessonDraftOutdatedError,
+} from '../src/lib/lesson-draft-cloud'
 import { createSchoolLessonDraftCloud } from '../src/lib/school-lesson-draft-transport'
 
 /**
@@ -19,7 +25,7 @@ function fakeServer() {
   const calls: Call[] = [],
     stored = new Map<string, Uint8Array>()
   let revision = 0,
-    reply: ((call: Call) => Response | undefined) | undefined
+    reply: ((call: Call) => Response | undefined | Promise<Response | undefined>) | undefined
   const fetch = async (input: RequestInfo | URL, init: RequestInit = {}) => {
     const url = String(input),
       method = init.method ?? 'GET',
@@ -33,7 +39,7 @@ function fakeServer() {
             : null
     const call = { method, url, headers, body }
     calls.push(call)
-    const custom = reply?.(call)
+    const custom = await reply?.(call)
     if (custom) return custom
     if (url.startsWith('https://r2.test/')) {
       if (method === 'PUT') {
@@ -273,5 +279,180 @@ describe('rascunho da aula no tablet da escola', () => {
     const manifest = JSON.parse(gunzipSync(server.calls[1]?.body as Uint8Array).toString('utf8'))
     expect(manifest).toMatchObject({ format: 'sz-studio-parts', version: 2, assets: [] })
     expect(manifest.program.id).toBe(BLOCK)
+  })
+
+  // Revisão do C1.
+  test('confirmar um bloco já resolvido responde na hora, mesmo com outro bloco subindo', async () => {
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    const OTHER = '77777777-7777-4777-8777-777777777777',
+      REFUSED = '66666666-6666-4666-8666-666666666666'
+    const gate = Promise.withResolvers<void>(),
+      started = Promise.withResolvers<void>()
+    server.answer((call) => {
+      if (call.url.includes(REFUSED) && call.url.endsWith('/reservar'))
+        return Response.json({ error: { code: 'SCHOOL_LESSON_FILE_INVALID' } }, { status: 409 })
+      if (call.url.includes(OTHER) && call.url.endsWith('/reservar')) {
+        started.resolve()
+        return gate.promise.then(() => undefined)
+      }
+      return undefined
+    })
+    cloud.molda?.enqueue(BLOCK, molda(1000))
+    await cloud.molda?.confirm(BLOCK, 5000)
+    cloud.molda?.enqueue(REFUSED, molda(1000))
+    let refused: unknown = null
+    try {
+      await cloud.molda?.confirm(REFUSED, 5000)
+    } catch (caught) {
+      refused = caught
+    }
+    expect(refused).not.toBeNull()
+    // B fica subindo (a reserva não responde): A guardado e C recusado respondem pelo estado.
+    cloud.molda?.enqueue(OTHER, molda(2000))
+    await started.promise
+    const at = Date.now()
+    await cloud.molda?.confirm(BLOCK, 1000)
+    let again: unknown = null
+    try {
+      await cloud.molda?.confirm(REFUSED, 1000)
+    } catch (caught) {
+      again = caught
+    }
+    expect(Date.now() - at < 500).toBe(true)
+    expect((again as Error | null)?.message).toBe(
+      'Não deu para guardar agora. O trabalho continua neste tablet.',
+    )
+    gate.resolve()
+    await cloud.molda?.confirm(OTHER, 5000)
+    expect(cloud.molda?.getState(OTHER).status).toBe('saved')
+  })
+
+  test('nome e tipo cortados no limite não terminam em espaço: o pedido passa no esquema do core', async () => {
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    const name = `${'a'.repeat(CREATION_LIMITS.maxNameChars - 1)} ${'b'.repeat(10)}`,
+      kind = `${'k'.repeat(CREATION_LIMITS.maxKindChars - 1)} ${'z'.repeat(5)}`
+    cloud.molda?.enqueue(BLOCK, async () => ({
+      document: { kind: 'scene', name, updatedAt: 1000 },
+      name: `  ${name}`,
+      kind,
+      updatedAt: 1000,
+      fingerprint: `v1:${'b'.repeat(64)}`,
+      formatVersion: 2,
+    }))
+    await cloud.molda?.confirm(BLOCK, 5000)
+    const request = server.calls[0]?.body as { name: string; kind: string }
+    expect(LessonCreationRequestSchema.safeParse(request).success).toBe(true)
+    expect(request.name).toBe('a'.repeat(CREATION_LIMITS.maxNameChars - 1))
+    expect(request.kind).toBe('k'.repeat(CREATION_LIMITS.maxKindChars - 1))
+  })
+
+  test('Molda guardado por um editor mais novo: a leitura pede a página nova', async () => {
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    server.answer((call) =>
+      call.url === `${base}/lesson-molda/${BLOCK}`
+        ? Response.json({
+            item: {
+              revision: 4,
+              formatVersion: LESSON_MOLDA_FORMAT_VERSION + 1,
+              syncedAt: '2026-12-05T13:00:00.000Z',
+              contentFingerprint: null,
+            },
+          })
+        : undefined,
+    )
+    let error: unknown = null
+    try {
+      await cloud.molda?.peek(BLOCK)
+    } catch (caught) {
+      error = caught
+    }
+    expect(error).toBeInstanceOf(LessonDraftOutdatedError)
+  })
+
+  test('401 que não é da sessão do crachá não vira "outro aluno no tablet"', async () => {
+    const SESSION_MESSAGE = 'A vez de outro aluno começou neste tablet. Abra a aula de novo.'
+    for (const [code, session] of [
+      ['UNAUTHORIZED', false],
+      ['SCHOOL_SESSION_REQUIRED', true],
+    ] as const) {
+      const server = fakeServer(),
+        { cloud } = cloudWith(server)
+      server.answer(() => Response.json({ error: { code } }, { status: 401 }))
+      cloud.molda?.enqueue(BLOCK, molda(1000))
+      let error: unknown = null
+      try {
+        await cloud.molda?.confirm(BLOCK, 5000)
+      } catch (caught) {
+        error = caught
+      }
+      expect(error).not.toBeNull()
+      expect(server.calls.length).toBe(1)
+      const state = cloud.molda?.getState(BLOCK)
+      expect(state?.status).toBe('error')
+      expect(state?.message === SESSION_MESSAGE).toBe(session)
+    }
+  })
+
+  test('conflito sem fim para depois de duas novas tentativas; revisão inválida para na hora', async () => {
+    // Trava do teste: depois de 10 reservas o servidor recusa, para nunca girar sem fim.
+    const stale = (server: ReturnType<typeof fakeServer>, currentRevision: unknown) => {
+      let reserves = 0
+      server.answer((call) => {
+        if (!call.url.endsWith('/reservar')) return undefined
+        reserves++
+        return reserves > 10
+          ? Response.json({ error: { code: 'SCHOOL_LESSON_FILE_INVALID' } }, { status: 409 })
+          : Response.json(
+              { error: { code: 'CREATION_STALE_BASE' }, details: { currentRevision } },
+              { status: 409 },
+            )
+      })
+      return () => reserves
+    }
+    const attempt = async (cloud: ReturnType<typeof cloudWith>['cloud']) => {
+      try {
+        await cloud.molda?.confirm(BLOCK, 3000)
+        return null
+      } catch (caught) {
+        return caught
+      }
+    }
+
+    const server = fakeServer(),
+      { cloud, marks } = cloudWith(server)
+    server.setRevision(3)
+    const reserves = stale(server, 3)
+    let conflicts = 0
+    cloud.molda?.enqueue(BLOCK, molda(1000), async () => {
+      conflicts++
+      return undefined
+    })
+    expect(await attempt(cloud)).not.toBeNull()
+    expect(reserves()).toBe(3)
+    expect(conflicts).toBe(3)
+    expect(cloud.molda?.getState(BLOCK).status).toBe('error')
+    expect(marks.molda.revision(BLOCK)).toBe(3)
+    // Nada é apagado: o trabalho continua no tablet.
+    expect(server.calls.some((call) => call.method === 'DELETE')).toBe(false)
+
+    for (const [currentRevision, peeked] of [
+      ['x', 0],
+      [-1, 0],
+      [undefined, 0],
+      [3, 2.5],
+    ] as const) {
+      const other = fakeServer(),
+        next = cloudWith(other)
+      other.setRevision(peeked)
+      const count = stale(other, currentRevision)
+      next.cloud.molda?.enqueue(BLOCK, molda(1000))
+      expect(await attempt(next.cloud)).not.toBeNull()
+      expect(count()).toBe(1)
+      expect(next.marks.molda.revision(BLOCK)).toBeUndefined()
+      expect(next.cloud.molda?.getState(BLOCK).status).toBe('error')
+    }
   })
 })

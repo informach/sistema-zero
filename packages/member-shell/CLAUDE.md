@@ -13,6 +13,10 @@ impressão digital. Nunca apaga arquivo incerto. Cliente: `lib/school-lesson-dra
 (`createSchoolLessonDraftCloud`, `schoolLessonDraftCloudFor`), o mesmo contrato `LessonDraftCloud`
 dos blocos; o player do tablet (C2) o monta. Testes: `tests/school-lesson-creations-bff.test.ts` e
 `tests/school-lesson-draft-transport.test.ts`.
+Revisão: o tíquete tem 30 s de folga só no `acceptedAt` (relógio do BFF atrás do Members). Um 401/403
+do upstream que não é `ACCESS_DENIED`/`SCHOOL_SEAT_REQUIRED` vira 502, e o cliente só mostra "outro
+aluno no tablet" para `SESSION_CHANGED`/`SCHOOL_SESSION_REQUIRED`. Base vencida: no máximo 2 novas
+subidas por salvamento.
 
 
 ## O tablet da escola (05/12/2026, Sistema Zero Escola K)
