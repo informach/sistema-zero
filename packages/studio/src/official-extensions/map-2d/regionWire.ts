@@ -2,7 +2,7 @@ import {
   encodePintaHexRegionLayers,
   encodePintaRegionLayers,
   type PintaRegionWire,
-} from '@sistemazero/core/creations'
+} from '@sistemazero/core/creations/pinta-regions'
 import type {
   PintaProjectedScene,
   PintaProjectedSceneMap,
