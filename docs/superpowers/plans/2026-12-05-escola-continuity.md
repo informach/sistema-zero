@@ -104,3 +104,18 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
 - Antes da integração remota: resolver a divergência de migrations da base Escola com o
   staging remoto (ambas possuem uma 0254 diferente); não renomear SQL/journal publicado nem
   enviar a staging local inteira. Consolidar pelo gerador oficial e provar expansão/upgrade.
+- `266da2040`: [rodada 47511082722](https://github.com/informach/sistema-zero/actions/runs/47511082722)
+  inteiramente verde, incluindo consumidores legados, sete pacotes de tipos, navegador e seis
+  suítes SQL adicionais. A suíte de armazenamento executou 295 testes. Auth atestou a sessão
+  real do crachá e preservou a origem institucional após o resgate; os testes do consumidor
+  Members usam transporte controlado e verificam correlação e prazo sem renovar a autoridade.
+- Expansão S02 em andamento: `0263_school_profile_provenance` gerada oficialmente no
+  [runner 47511598377](https://github.com/informach/sistema-zero/actions/runs/47511598377), base
+  `68d641fa6`. SQL limitado ao registro canônico, journal anterior intacto e snapshot ligado à
+  0262; sem DML ou transformação de donos. Copiada literalmente para `c43059bab` após revisão.
+  O teste SQL da origem passou na rodada 47511900879, incluindo upgrade com criador legado,
+  identidade institucional repetível e recusa de origem incompleta/divergente. A rodada completa
+  ainda deve ser conferida após o ajuste de tipagem do leitor de conversa da equipe.
+- A expansão não abre conversas ou editores escolares. Leitores que ainda exigem conta
+  recusam a origem nova com indisponibilidade explícita, sem substituir conta. Esse limite
+  temporário deve sair no corte completo dos consumidores S02, antes da abertura do player.

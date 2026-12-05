@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: escola-continuidade-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   legacy-regression:
     runs-on: ubuntu-24.04
