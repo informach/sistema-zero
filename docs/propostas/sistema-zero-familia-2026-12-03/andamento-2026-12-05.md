@@ -283,3 +283,34 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - ⚠️ A compra pendente do curso para pais não aparece em "pendentes" do Família (a lista é do
   público adulto).
 
+## Fase 2, 2.3: trilhas no Kids
+
+- A página de Cursos do Kids ganhou a prateleira "Trilhas" e a página `/cursos/trilhas/<id>`, com a
+  mesma régua do Aprender do Família (cursos casados pelo id, trilha vazia some).
+
+## Fase 2, 2.4: P1-11 F2 (NÃO FEITO)
+
+- Conferido: a F2 não foi feita. O pedido da chave (`projectKey`) não registra intenção, e o commit
+  não confere uma licença emitida.
+- O que falta é um subsistema no padrão da demonstração privada (`activity-demo-private`):
+  - licença por arquivo, ligada a tentativa, sujeito, geração e revisão;
+  - conferência no commit;
+  - retirada com lease e lápide no R2 pelo cron;
+  - purga na exclusão de conta;
+  - limpeza dos objetos v1 que sobraram.
+- **Banco:** migration nova no members, que colide em número com a Escola local.
+- **Por que parou:** ficou para depois do corte do ramo dos pais (decisão da direção).
+
+## Fase 3: Hub
+
+- **Achado 5 (feito):** saíram o cache de acesso a cursos, o `invalidate` e o webhook de concessão,
+  com as chamadas do members. O cache do mural de instituição ficou (é da Escola, S03).
+- **Achados 1 e 2 (não feitos):** gravar o vínculo do autor nos jogos do Estúdio livre e da
+  oficina pede o escopo de identidade qualificado (`withGeneralHubOperation`) DENTRO da transação
+  de publicação da Mostra (`createShowcaseInTransaction`/`finalizeStudioPublication`). Ela usa outro
+  modelo de transação, sem o contexto do ator, e mexe nas regras da P1-14. Precisa de desenho
+  próprio e do backfill pelos `studio_publication_reservations`.
+- **Achado 3 (não feito):** a consulta S2S `adult-community-access` não tem sessão. O members
+  precisaria repassar o ator qualificado do adulto na leitura das missões.
+- **Achado 4:** fica com a Escola (S03). **Achado 6:** ideia futura (busca por tema e "seguir").
+
