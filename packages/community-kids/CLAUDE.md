@@ -11,10 +11,17 @@ Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
   Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
   `/api/escola/*` são atalhos de `shell.routes.school*`. Chamada do navegador ao BFF do tablet usa
   `useSchoolApi` (prova `x-sz-session` da sessão do crachá), nunca o `sessionFetch` do Kids.
-- O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage) e o relógio
-  `school-tablet-watch.tsx` renova com atividade e sai sozinho com 10 minutos parado.
+- O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage; o texto de cada
+  recado também mora lá, um por conversa) e o relógio `school-tablet-watch.tsx` renova com
+  atividade e sai sozinho com 10 minutos parado. ⚠️ O vídeo da aula é iframe: tela nova com
+  atividade que a janela não vê chama `useSchoolActivity().markActivity()`. O `/escola/sair` fica
+  fora da moldura e tem o relógio só de saída (`<SchoolTabletWatch renew={false} />`).
+- ⚠️ Ir ao "Sair" é navegação SEM carregar (a lista e os rascunhos vivem na memória da página).
+  O que pode cair no `/escola/entrar` com a sessão acabada carrega a página inteira.
 - A câmera abre só em `/escola/entrar` (`Permissions-Policy` própria no `next.config.ts`; teste
-  `tests/escola-entrar-headers.test.ts`).
+  `tests/escola-entrar-headers.test.ts`). A política vale por documento: quem chega ao crachá sem
+  carregar herda a da página anterior, e o `BadgeCamera` carrega a página uma vez (`?camera=1`
+  impede a segunda).
 - Em casa, item novo **Atividades** (`/atividades`, `desktopOnly`): Para fazer, Minhas bibliotecas e
   Continuar. O "Da escola" e o "De casa" em casa esperam a frente Família.
 - Provas de navegador: `tests/escola-<tela>-browser.mjs` (fixture único

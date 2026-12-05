@@ -2615,10 +2615,48 @@ as do canvas: K1 a K7. O Kids de casa ganha a parte Atividades (K7).
     canvas foi ajustada para o que é verdade.
   - **A câmera** depende do `BarcodeDetector` do navegador (Chrome no Android). Sem ele (iPad), o
     tablet diz em texto e o código digitado vale. A `Permissions-Policy` da câmera vale para o
-    primeiro documento; o tablet sempre abre o `/escola/entrar` como página nova.
+    primeiro documento. O tablet abre o `/escola/entrar` como página nova; quem chega sem carregar
+    (a sessão acabou e um link do tablet caiu no crachá) faz uma recarga (revisão, item 4).
   - **"Pode fazer em casa".** O K3 mostra o aviso quando a professora deixou. A continuação em casa
     (a leitura do "Da escola" pelo Kids de casa e o combinado da família) é da frente Família.
   - **Dependências da frente Família no K7:** o "Da escola" em casa e o "De casa" (sugestão dos
     responsáveis). Os dois não aparecem até a frente Família os criar. Em casa, o Para fazer fica
     vazio, com a frase de quando algo aparece.
   - Os números do menu do tablet vêm da lista lida no layout e só mudam na próxima página.
+- **Revisão** (05/12/2026, os achados da revisão de código do K, um por linha; cada teste novo
+  falhou sem a correção):
+  1. **O vídeo conta como atividade.** O player do YouTube e do Vimeo é um iframe e a janela não vê
+     o toque. A sessão do crachá expõe `markActivity` (`useSchoolActivity`), o relógio ouve, e a
+     aula chama no andamento, na pausa e no play do vídeo. Assistir não pergunta "Você ainda está
+     aí?" e renova a sessão. Teste: `school-activity.test.tsx`.
+  2. **Um rascunho por conversa.** O texto do recado mora na memória da página
+     (`writeSchoolDraft` em `lib/school-tablet-work.ts`), um por atividade. Trocar de conversa não
+     leva o texto, e ir ao "Sair" e voltar encontra o texto. Apagado ou mandado, o item sai da lista
+     do "Sair"; o mandado entra à parte como "Enviado". O item diz de qual atividade é ("Recado
+     sobre ..."). Teste: `school-activity.test.tsx`.
+  3. **O "Sair" sai sozinho.** O `/escola/sair` fica fora da moldura e ganhou o relógio só de saída
+     (`renew={false}`). Com 10 minutos parado, encerra a sessão se ainda vale, apaga os cookies do
+     crachá, esquece a lista e carrega o crachá de novo. Teste com relógio falso, na página de
+     verdade: `school-exit.test.tsx`.
+  4. **A câmera depois de chegar sem carregar.** "Voltar e terminar" renova a sessão: viva, volta
+     sem carregar (a lista e os rascunhos continuam); encerrada, abre o crachá como página nova. O
+     `BadgeCamera` carrega a página uma vez quando a política do documento bloqueia a câmera
+     (`?camera=1` impede a segunda). Testes: `school-exit.test.tsx`, `school-entry.test.tsx` e a
+     prova `escola-sair-browser.mjs`.
+  5. **A conversa atrasada.** A resposta de uma conversa já trocada não entra na tela (a leitura
+     guarda se ainda vale). Teste: `school-activity.test.tsx`.
+  6. **Gravações da posição sobrepostas.** Cada gravação tem número, e só a mais nova muda o estado
+     do "Sair". A conclusão confirmada passa na frente das posições que ainda voltam. Teste:
+     `school-activity.test.tsx`.
+  7. **O corpo do Auth nunca volta cru.** Preparar, o "É você?", entrar e renovar levam o token do
+     aparelho ao Auth. A recusa devolve só o status, o código e o `retry-after`; o sucesso sem os
+     campos esperados vira 502 fixo. O token do aparelho só vai para o cookie HttpOnly. Teste:
+     `member-shell/tests/school-tablet-bff.test.ts`.
+  8. **JSDoc no lugar.** O comentário do `insertAttempt` voltou para cima dele no
+     `activity-attempts.repository.ts`; o `startSchoolAttempt` tem o próprio.
+  - **Provas locais:** Kids `school-activity` (10), `school-exit` (9), `school-entry` (8) e os de
+    copy (`copy-sem-travessao`, `copy-vocabulario`, `copy-sem-ia` e `copy-jornada`); member-shell
+    `school-tablet-bff` (13); o fixture das telas empacotado com o `bun build`; Biome nos arquivos
+    mexidos. O `copy-jornada` estava vermelho desde o K7 (o menu de casa ganhou "Atividades" e a
+    lista do teste não): a lista foi acertada. **No CI:** `typecheck`, as suítes inteiras e as
+    provas de navegador.
