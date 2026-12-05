@@ -57,9 +57,16 @@ export interface KeyboardLike {
   readonly key?: unknown
   readonly repeat?: unknown
 }
+export type Game2dControl = 'left' | 'right' | 'up' | 'down' | 'primary' | 'secondary'
+export interface Game2dControlEvent {
+  readonly control: Game2dControl
+  readonly pressed: boolean
+}
 export interface Game2dEventTarget {
   addEventListener(type: string, listener: (event: KeyboardLike) => void): void
   removeEventListener(type: string, listener: (event: KeyboardLike) => void): void
+  /** Physical controls use their own intent source, never synthetic keyboard events. */
+  subscribeControls?(listener: (event: Game2dControlEvent) => void): () => void
 }
 
 /** Aparência aprovada de uma definição (vem dos assets do projeto, nunca do jogador). */
@@ -75,6 +82,8 @@ export interface Game2dReplicaAppearance {
 }
 
 export interface Game2dBridgeOptions {
+  /** Owner-only surface availability. Does not grant control of a sprite. */
+  readonly onControlsActive?: (active: boolean) => void
   readonly api: Game2dBridgeApi
   /** A janela deste jogador: teclado, perda de foco e visibilidade. */
   readonly events: Game2dEventTarget
@@ -192,6 +201,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
   const held = new Set<string>()
+  const heldControls = new Set<Game2dControl>()
   let seq = 0
   let lastMove = '0,0'
 
@@ -235,6 +245,10 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
           y += delta[1]
         }
       }
+    if (!stopped) {
+      x += Number(heldControls.has('right')) - Number(heldControls.has('left'))
+      y += Number(heldControls.has('up')) - Number(heldControls.has('down'))
+    }
     x = Math.max(-1, Math.min(1, x))
     y = Math.max(-1, Math.min(1, y))
     return {
@@ -280,7 +294,18 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   }
   const releaseAll = () => {
     held.clear()
+    heldControls.clear()
     emitMovement()
+  }
+  const onControl = ({ control, pressed }: Game2dControlEvent) => {
+    if (disposed || (pressed && stopped)) return
+    const previous = heldControls.has(control)
+    if (pressed) heldControls.add(control)
+    else heldControls.delete(control)
+    if (control === 'primary' || control === 'secondary') {
+      const action = controls.buttons[control === 'primary' ? 0 : 1]
+      if (pressed && !previous && action) emitInput(action, [])
+    } else emitMovement()
   }
 
   function stageSize() {
@@ -367,6 +392,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
   events.addEventListener('visibilitychange', releaseAll)
+  const stopControlInput = events.subscribeControls?.(onControl)
   ensureDraw()
 
   const host: Game2dRuntimeHost = {
@@ -498,6 +524,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
     dispose() {
       if (disposed) return
       disposed = true
+      stopControlInput?.()
       emitLifecycle('dispose')
       destroyAll(false)
       stopDraw?.()

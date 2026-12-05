@@ -1,6 +1,8 @@
 import { copyStudioProjectJson, StudioProjectJsonError } from '../studio/project-json'
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
 
+const wireTextEncoder = new TextEncoder()
+
 export interface RuleWireSchema {
   $ref?: string
   type?: 'object' | 'array' | 'number' | 'integer' | 'string' | 'boolean' | 'null'
@@ -62,7 +64,7 @@ export function copyRuleWireJson(input: unknown, bytes: number): RuleShapeResult
     // A cópia expande aliases. Todo número reserva 24 bytes, independentemente do host.
     function wireSize(item: unknown): number {
       if (typeof item === 'number') return 24
-      if (typeof item === 'string') return new TextEncoder().encode(JSON.stringify(item)).length
+      if (typeof item === 'string') return wireTextEncoder.encode(JSON.stringify(item)).length
       if (typeof item === 'boolean') return item ? 4 : 5
       if (item === null) return 4
       if (Array.isArray(item))

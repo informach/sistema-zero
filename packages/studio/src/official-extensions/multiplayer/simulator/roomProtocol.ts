@@ -66,7 +66,11 @@ export type RoomConfirmationPacket =
       reason: ConfirmationCloseReason
     }
 
-export type RoomResponse = { confirmations?: readonly RoomConfirmationPacket[] } & (
+export type RoomResponse = {
+  confirmations?: readonly RoomConfirmationPacket[]
+  /** Trusted calculator duration; removed by the supervisor before forwarding to the page. */
+  calculationMs?: number
+} & (
   | { id: number; ok: true; value?: string; snapshot: RoomSnapshot | null }
   | {
       id: number
