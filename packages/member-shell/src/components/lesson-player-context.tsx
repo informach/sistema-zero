@@ -6,6 +6,7 @@ import type {
   PlatformActionResult,
   ProjectObjectiveResult,
   ProjectObjectiveView,
+  SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
 import { createContext, type ReactNode, useContext } from 'react'
@@ -42,6 +43,8 @@ export interface LessonPlayerContextValue {
   ) => ReactNode
   renderActionEvidence?: (result: PlatformActionResult) => ReactNode
   refreshAfterLearning?: () => void
+  /** Progresso confirmado na resposta da atividade; permite continuar antes do refresh. */
+  onSectionProgress?: (progress: SectionProgressView) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso
