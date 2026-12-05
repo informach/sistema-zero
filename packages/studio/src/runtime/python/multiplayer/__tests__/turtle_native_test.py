@@ -60,6 +60,19 @@ class NativeTurtleTest(unittest.TestCase):
         if not self.screen._closed:
             self.screen.bye()
 
+    def test_real_native_engine_publishes_actor_metadata_without_enabling_mission_grading(self):
+        pen = self.turtle.Turtle()
+        pen.penup()
+        pen.goto(20, 30)
+        self.screen.update()
+        annotations = [op for request in requests for op in request.get('operations', [])
+                       if op['op'] == 'actor']
+        self.assertFalse(self.screen._mission_observation)
+        self.assertTrue(self.screen._native_observation)
+        self.assertEqual(annotations[-1]['id'], id(pen))
+        self.assertEqual(annotations[-1]['items'], [pen.turtle._item])
+        self.assertEqual((annotations[-1]['x'], annotations[-1]['y']), (20, 30))
+
     def test_captures_actual_identity_items_pose_and_fresh_primitive_data(self):
         pen = self.turtle.Turtle()
         pen.goto(20, -15)
@@ -266,6 +279,172 @@ class NativeTurtleTest(unittest.TestCase):
         pen.forward(10)
         self.assertEqual(tuple(pen.position()), (90, 90))
 
+    def test_real_shape_is_available_while_hidden_or_tracer_zero_without_drawing_or_pose_dependence(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        before = list(requests)
+        model = self.native.appearance(reference, point_limit=4096, part_limit=128)
+        self.assertTrue(model['visible'])
+        self.assertEqual(model['parts'][0]['points'], [[0, 0], [-9, -5], [-7, 0], [-9, 5]])
+        self.assertEqual(model['parts'][0]['fill'], '#000000')
+        self.assertEqual(model['items'], [pen.turtle._item])
+        self.assertEqual(requests, before)
+        pen.hideturtle()
+        hidden = self.native.appearance(reference, point_limit=4096, part_limit=128)
+        self.assertFalse(hidden['visible'])
+        self.assertEqual(hidden['parts'], model['parts'])
+        self.native.apply_pose(reference, 100, -50, math.sqrt(0.5), math.sqrt(0.5))
+        self.assertEqual(self.native.appearance(reference, point_limit=4096, part_limit=128), hidden)
+
+    def test_compound_model_uses_real_vector_points_resize_and_canonical_colors_as_fresh_data(self):
+        shape = self.turtle.Shape('compound')
+        shape.addcomponent(tuple(self.turtle.Vec2D(x, y) for x, y in ((0, 0), (4, 0), (0, 4))),
+                           (0.5, 0, 1), (1, 1, 0))
+        shape.addcomponent(((0, 0), (-4, 0), (0, -4)), 'blue')
+        self.screen.register_shape('native-compound', shape)
+        pen = self.turtle.Turtle('native-compound')
+        pen.shapesize(2, 3, 2)
+        reference = self.native.capture(pen)
+        model = self.native.appearance(reference, point_limit=6, part_limit=2)
+        self.assertEqual([part['itemId'] for part in model['parts']], pen.turtle._item)
+        self.assertEqual(model['parts'][0]['fill'], '#8000ff')
+        self.assertEqual(model['parts'][0]['outline'], '#ffff00')
+        self.assertEqual(model['parts'][0]['width'], 2)
+        self.assertEqual(model['parts'][1]['fill'], '#0000ff')
+        self.assertIsInstance(json.dumps(model), str)
+        expected = list(model['parts'][0]['points'][0])
+        model['parts'][0]['points'][0][0] = 999
+        model['items'].clear()
+        fresh = self.native.appearance(reference, point_limit=6, part_limit=2)
+        self.assertEqual(fresh['parts'][0]['points'][0], expected)
+        self.assertEqual(fresh['items'], pen.turtle._item)
+
+    def test_actual_blank_and_browser_image_metadata_do_not_pretend_the_frame_admitted_an_asset(self):
+        pen = self.turtle.Turtle('blank')
+        reference = self.native.capture(pen)
+        blank = self.native.appearance(reference, point_limit=1, part_limit=1)
+        self.assertEqual(blank['parts'], [{'itemId': pen.turtle._item, 'kind': 'image', 'imageId': 0}])
+        # This is only real engine-class metadata. The frame must still reject an unloaded 17.
+        self.screen.register_shape('candidate-image', self.turtle.Shape('image', self.turtle.BrowserImage(17)))
+        pen.shape('candidate-image')
+        current = self.native.capture(pen)
+        image = self.native.appearance(current, point_limit=1, part_limit=1)
+        self.assertEqual(image['parts'][0]['imageId'], 17)
+        self.assertEqual(set(image), {'actorId', 'items', 'visible', 'parts'})
+
+    def test_appearance_never_calls_author_turtle_getters_or_replaced_module_helpers(self):
+        active, reads = False, []
+        class Child(self.turtle.Turtle):
+            def __getattribute__(self, name):
+                if active:
+                    reads.append(name)
+                    raise AssertionError('author getter ran')
+                return super().__getattribute__(name)
+        pen = Child()
+        reference = self.native.capture(pen)
+        old = self.turtle._native_shape_polygon
+        def trap(*args):
+            reads.append('helper')
+            raise AssertionError('author helper ran')
+        self.turtle._native_shape_polygon = trap
+        active = True
+        try:
+            model = self.native.appearance(reference, point_limit=4096, part_limit=128)
+            self.assertEqual(len(model['parts'][0]['points']), 4)
+            self.assertEqual(reads, [])
+        finally:
+            active = False
+            self.turtle._native_shape_polygon = old
+
+    def test_custom_shape_iterators_and_numeric_corruption_are_refused_before_callbacks_or_transport(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        definition = self.screen._shapes['classic']
+        original, reads = definition._data, []
+        class Poison(list):
+            def __iter__(self):
+                reads.append('iterator')
+                raise AssertionError('author iterator ran')
+        before = list(requests)
+        try:
+            definition._data = Poison(original)
+            with self.assertRaises(ValueError):
+                self.native.appearance(reference, point_limit=4096, part_limit=128)
+            self.assertEqual(reads, [])
+            definition._data = original
+            pen._shapetrafo = (float('nan'), 0, 0, 1)
+            with self.assertRaises(ValueError):
+                self.native.appearance(reference, point_limit=4096, part_limit=128)
+            self.assertEqual(requests, before)
+        finally:
+            definition._data = original
+
+    def test_appearance_budgets_are_explicit_and_fail_without_mutating_the_actor_or_drawing(self):
+        pen = self.turtle.Turtle()
+        reference = self.native.capture(pen)
+        before, pose = list(requests), self.native.describe(reference)
+        for points, parts in [(0, 1), (3, 1), (4, 0), (True, 1), (4, 1_000_000)]:
+            with self.subTest(points=points, parts=parts), self.assertRaises(ValueError):
+                self.native.appearance(reference, point_limit=points, part_limit=parts)
+        self.assertEqual(self.native.describe(reference), pose)
+        self.assertEqual(requests, before)
+
+    def test_registered_compound_append_matches_only_the_parts_the_real_turtle_has_allocated(self):
+        shape = self.turtle.Shape('compound')
+        triangle = ((0, 0), (4, 0), (0, 4))
+        shape.addcomponent(triangle, 'red')
+        shape.addcomponent(triangle, 'blue')
+        self.screen.register_shape('growing', shape)
+        pen = self.turtle.Turtle('growing')
+        reference = self.native.capture(pen)
+        before = self.native.appearance(reference, point_limit=9, part_limit=3)
+        shape.addcomponent(triangle, 'green')
+        # CPython zip(items, components) still draws two until the shape is selected again.
+        self.assertEqual(self.native.appearance(reference, point_limit=9, part_limit=3), before)
+        pen.shape('growing')
+        with self.assertRaises(ValueError):
+            self.native.appearance(reference, point_limit=9, part_limit=3)
+        current = self.native.capture(pen)
+        self.assertEqual(len(self.native.appearance(current, point_limit=9, part_limit=3)['parts']), 3)
+
+    def test_vector_points_are_captured_without_overridden_vector_iteration(self):
+        shape = self.turtle.Shape('polygon', tuple(self.turtle.Vec2D(x, y)
+                                                  for x, y in ((0, 0), (4, 0), (0, 4))))
+        self.screen.register_shape('vectors', shape)
+        pen = self.turtle.Turtle('vectors')
+        reference = self.native.capture(pen)
+        vector, reads = self.turtle.Vec2D, []
+        original = {name: vector.__dict__.get(name) for name in ('__iter__', '__getitem__')}
+        def trap(*args):
+            reads.append('vector')
+            raise AssertionError('author vector operation ran')
+        vector.__iter__ = vector.__getitem__ = trap
+        try:
+            model = self.native.appearance(reference, point_limit=3, part_limit=1)
+            self.assertEqual(len(model['parts'][0]['points']), 3)
+            self.assertEqual(reads, [])
+        finally:
+            for name, value in original.items():
+                if value is None:
+                    delattr(vector, name)
+                else:
+                    setattr(vector, name, value)
+
+    def test_builtin_numeric_native_coercions_are_captured_but_kernel_pose_stays_strict(self):
+        shape = self.turtle.Shape('compound')
+        shape.addcomponent(((False, False), (True, False), (False, True)), (True, False, False))
+        self.screen.register_shape('builtin-numbers', shape)
+        pen = self.turtle.Turtle('builtin-numbers')
+        pen.goto(True, False)
+        pen.pen(shown=1, pensize=True)
+        reference = self.native.capture(pen)
+        model = self.native.appearance(reference, point_limit=3, part_limit=1)
+        self.assertIs(model['visible'], True)
+        self.assertEqual(model['parts'][0]['fill'], '#ff0000')
+        self.assertEqual(self.native.describe(reference)['position'], [1, 0])
+        with self.assertRaises(ValueError):
+            self.native.apply_pose(reference, True, 0, 0, 1)
+
     def test_invalid_pose_is_atomic_and_has_no_transport_side_effect(self):
         pen = self.turtle.Turtle()
         reference = self.native.capture(pen)
@@ -295,4 +474,23 @@ class NativeTurtleTest(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    if sys.argv[1:] == ['--appearances']:
+        case = NativeTurtleTest()
+        case.setUp()
+        try:
+            pen = case.turtle.Turtle('square')
+            pen.color('red', 'blue')
+            pen.shapesize(2, 3, 0)
+            shape = case.turtle.Shape('compound')
+            shape.addcomponent(((0, 0), (8, 0), (0, 12)), 'red', 'black')
+            shape.addcomponent(((0, 0), (-8, 0), (0, -12)), 'blue', 'green')
+            case.screen.register_shape('dupla', shape)
+            compound = case.turtle.Turtle('dupla')
+            blank = case.turtle.Turtle('blank')
+            print(json.dumps([case.native.appearance(case.native.capture(actor),
+                point_limit=4096, part_limit=128) for actor in (pen, compound, blank)],
+                allow_nan=False))
+        finally:
+            case.tearDown()
+    else:
+        unittest.main()

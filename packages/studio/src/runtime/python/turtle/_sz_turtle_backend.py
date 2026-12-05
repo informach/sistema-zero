@@ -167,12 +167,13 @@ class TurtleScreenBase:
             _native_motion_guard(turtle)
 
     def _observe_turtle(self, object_id, position, items, visible):
-        if _mission_enabled:
+        if _mission_enabled or _native_motion_guard is not None:
             self._queue({'op': 'actor', 'id': object_id, 'x': position[0], 'y': position[1],
                          'items': list(items), 'visible': bool(visible)})
 
     def __init__(self, cv):
         self._mission_observation = _mission_enabled
+        self._native_observation = _native_motion_guard is not None
         self.cv = None  # No DOM or native window is exposed to the engine.
         self.canvwidth, self.canvheight = 400, 300
         self.xscale = self.yscale = 1.0
