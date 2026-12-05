@@ -22,6 +22,20 @@ jobs:
       - name: Preparar o Chromium exato do Community Kids
         working-directory: packages/community-kids
         run: bunx playwright install --with-deps chromium
+      - name: Observar a hidratação sem mudar sua decisão
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('packages/studio/src/persistence/service.ts')
+          s=p.read_text()
+          a='  function hydrateAfterLoad(project: Project): void {'
+          assert s.count(a)==1
+          s=s.replace(a,a+"\n    if(project.id.endsWith('jardim-exit'))console.log('JARDIM_HYDRATION_START',JSON.stringify({id:project.id,blocks:project.blocksState!=null,ir:project.ir!=null,bridge:project.bridgeCodeAhead,adapter:!!adapter?.loadBlocksState}))")
+          a='      .then((blocksState) => {'
+          assert s.count(a)==1
+          s=s.replace(a,a+"\n        if(project.id.endsWith('jardim-exit'))console.log('JARDIM_HYDRATION_RESULT',JSON.stringify({renamed:JSON.stringify(blocksState)?.includes('memoriaRenomeada'),message:JSON.stringify(blocksState)?.includes('Ultima mensagem preservada'),current:JSON.stringify(store.getState().project?.blocksState)?.includes('memoriaRenomeada'),status:store.getState().blocksHydration}))")
+          p.write_text(s)
+          PY
       - name: Editar, sair e reabrir com o editor da aula
         working-directory: packages/community-kids
         run: bun run e2e:lesson-layout --grep 'Jardim 3D preserva'
