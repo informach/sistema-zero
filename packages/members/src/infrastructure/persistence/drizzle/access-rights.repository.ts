@@ -88,6 +88,15 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
 
   async evidence(input: AccessSelection) {
     const selection = AccessSelectionSchema.parse(input)
+    return this.readEvidence(selection.profileId, selection.resource)
+  }
+
+  /** Inventário privado para a coleção do próprio aprendiz já autorizado; não concede acesso. */
+  async profileEvidence(profileId: string) {
+    return this.readEvidence(IdentityUuidSchema.parse(profileId), null)
+  }
+
+  private async readEvidence(profileId: string, resource: AccessSelection['resource'] | null) {
     const rows = await this.db
       .select({
         grant: accessGrants,
@@ -120,21 +129,23 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
         and(
           eq(profileAllocations.sourceKind, accessGrants.sourceKind),
           eq(profileAllocations.sourceId, accessGrants.sourceId),
-          eq(profileAllocations.profileId, selection.profileId),
+          eq(profileAllocations.profileId, profileId),
           eq(profileAllocations.state, 'active'),
         ),
       )
       .where(
         and(
-          or(
-            ...resourcesCovering(selection.resource).map(
-              (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
-            ),
-          ),
+          resource === null
+            ? undefined
+            : or(
+                ...resourcesCovering(resource).map(
+                  (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
+                ),
+              ),
           or(
             and(
               eq(accessGrants.beneficiaryKind, 'profile'),
-              eq(accessGrants.beneficiaryId, selection.profileId),
+              eq(accessGrants.beneficiaryId, profileId),
             ),
             isNotNull(profileAllocations.id),
           ),
