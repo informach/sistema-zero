@@ -28,6 +28,23 @@ function fakeWorker(respond: (request: RoomRequest) => RoomResponse | null) {
 }
 
 describe('sala local no Worker', () => {
+  test('a composição normal usa supervisão independente e espera a parada física ao descartar', async () => {
+    const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules))
+    try {
+      for (const slot of [1, 2, 3, 4]) await client.join(slot)
+      await client.start()
+      await client.sendInput(1, { action: 'move', values: [1, 0] })
+      await client.step(3)
+      expect(client.snapshot?.stats.liveKernelInstances).toBe(5)
+      expect(client.snapshot?.stats.players).toEqual([1, 2, 3, 4])
+      expect(client.snapshot?.stats.tick).toBeGreaterThan(2)
+    } finally {
+      await client.dispose()
+    }
+    expect(client.closed).toBe(true)
+    expect(client.snapshot?.stats.liveKernelInstances).toBe(0)
+  }, 60_000)
+
   test('a página recebe só estatísticas e visões; dispose encerra o Worker', async () => {
     const client = await openLocalRoom(await roomConfig(SCENARIOS.turns2d.rules), {
       createWorker: realWorker,

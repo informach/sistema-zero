@@ -203,7 +203,9 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
 
 self.onmessage = (event: MessageEvent<RoomRequest>) => {
   const request = event.data
+  const receivedWall=Date.now()
   queue = queue.then(async () => {
+    const processingWall=Date.now()
     let response: RoomResponse
     try {
       const value = await handle(request)
@@ -221,6 +223,7 @@ self.onmessage = (event: MessageEvent<RoomRequest>) => {
     }
     const packets = drainConfirmations()
     if (packets.length) response.confirmations = packets
+    Reflect.set(response,'__qaTiming',{id:request.id,receivedWall,processingWall,finishedWall:Date.now()})
     self.postMessage(response)
   })
 }
