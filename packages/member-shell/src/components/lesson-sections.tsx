@@ -460,6 +460,18 @@ function LessonSectionsContent({
   // A equipe não tem progresso de aluno; os objetivos publicados continuam tendo
   // uma revisão autoritativa e podem ser conferidos como ensaio.
   const projectCheckRevision = state?.revision ?? lesson.structureRevision
+  const currentProgressOwner = useRef({
+    source: lesson.sectionProgress,
+    revision: projectCheckRevision,
+    sections,
+    notify: player?.onSectionProgress,
+  })
+  currentProgressOwner.current = {
+    source: lesson.sectionProgress,
+    revision: projectCheckRevision,
+    sections,
+    notify: player?.onSectionProgress,
+  }
   // ⭐ Sala ao vivo (14/10/2026): quem abre as partes é a professora. Com o controle presente, a
   // trava é SÓ "a professora ainda não abriu" (a progressão por conclusão não vale no encontro);
   // sem ele, a régua de sempre.
@@ -1292,14 +1304,17 @@ function LessonSectionsContent({
           ? {
               ...player,
               onSectionProgress: (progress) => {
+                // A mesma verificação pode atravessar uma leitura nova da aula. A
+                // confirmação pertence às props atuais, não à closure antes da espera.
+                const owner = currentProgressOwner.current
                 if (
-                  progress.revision !== projectCheckRevision ||
-                  progress.sections.length !== sections.length ||
-                  !sections.every((item, index) => progress.sections[index]?.id === item.id)
+                  progress.revision !== owner.revision ||
+                  progress.sections.length !== owner.sections.length ||
+                  !owner.sections.every((item, index) => progress.sections[index]?.id === item.id)
                 )
                   return
-                setConfirmedProgress({ source: lesson.sectionProgress, value: progress })
-                player.onSectionProgress?.(progress)
+                setConfirmedProgress({ source: owner.source, value: progress })
+                owner.notify?.(progress)
               },
               videoWatchRequiredBlockIds: sections
                 .filter(
