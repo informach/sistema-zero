@@ -156,7 +156,7 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     await structure(live.lessons[0]!, sections)
     const [stored] = await connection.sql<{ revision: string }[]>`
       select revision from members.lesson_structures where lesson_id = ${live.lessons[0]!}`
-    const revision = stored?.revision
+    const revision = stored?.revision ?? null
     expect(await repository.lessonSections(live.lessons[0]!)).toEqual({
       lessonId: live.lessons[0]!,
       courseId: live.id,

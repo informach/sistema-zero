@@ -6,6 +6,7 @@ import {
   creationStorageKey,
 } from '@sistemazero/core/creations'
 import {
+  CurrentOwnedLessonCommittedSchema,
   type CurrentOwnedLessonOperation,
   type CurrentOwnedLessonReply,
   type CurrentOwnedLessonRequest,
@@ -306,12 +307,14 @@ function correlate<O extends CurrentOwnedLessonOperation>(
         'revision' in input &&
         result.ticket.revision === input.revision,
     )
-  const released =
+  const candidate =
     'releasedStorageKeys' in result
       ? result
       : 'completed' in result && result.completed
         ? result.result
         : null
+  // A forma confirmada é conferida pelo schema do Core (o mesmo da resposta), sem cast.
+  const released = candidate === null ? null : CurrentOwnedLessonCommittedSchema.parse(candidate)
   if (released && 'itemId' in input) {
     for (const key of released.releasedStorageKeys)
       requireOwnedKey(key, actor.accountId, input.tool, input.itemId, released.item.revision - 1)

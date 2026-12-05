@@ -74,7 +74,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               lessonId: block.lessonId,
               kind: 'studio',
               sortOrder: 0,
-              content: { initialProject: block.initialProject },
+              content: { kind: 'studio', initialProject: block.initialProject },
             })
       })
     }

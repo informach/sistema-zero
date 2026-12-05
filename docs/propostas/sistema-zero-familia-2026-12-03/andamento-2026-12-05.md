@@ -178,3 +178,16 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - Core 10;
   - members 129;
   - Postgres real 1 + 300.
+
+## Correções de tipo em commits de outras frentes (aviso)
+
+O job "Tipos dos contratos" reprovava a staging também por commits de outras frentes. Pela decisão
+da direção, esta frente corrigiu só os tipos, sem mudar o comportamento:
+- `member-shell/src/server/current-owned-lesson-creations-client.ts` (FAM115, `ec004feb`/`6fda2533`).
+  - O resultado confirmado passa pelo `CurrentOwnedLessonCommittedSchema` do Core, que foi
+    exportado (é o mesmo schema da resposta).
+  - Sem cast e sem afrouxar a conferência.
+- `members/tests/db/live-recording-boundary.test.ts` e `members/tests/unit/live.service.test.ts`
+  (`d7f8fd73`): o `kind` do bloco Estúdio na fixture e a comparação da sessão.
+
+Os testes afetados passaram aqui, inclusive o de banco (Postgres real).

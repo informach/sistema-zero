@@ -268,11 +268,11 @@ describe('Oficinas: supervisão e participação', () => {
     expect(
       Date.parse(replay.admissionUntil) - Date.parse(replay.admissionCheckedAt),
     ).toBeLessThanOrEqual(2000)
-    expect(replay.actorSessionId).toBe(
+    const expectedSessionId =
       childActor.deliveryActor?.kind === 'learner_profile'
         ? childActor.deliveryActor.actor.sessionId
-        : null,
-    )
+        : null
+    expect(replay.actorSessionId === expectedSessionId).toBe(true)
     await expect(
       service.recording(
         liveReplayActor({ ...learner, accountId: learner.id }, 'adult_account'),

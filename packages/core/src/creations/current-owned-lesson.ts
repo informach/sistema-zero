@@ -64,6 +64,8 @@ const committed = z.strictObject({
   previousStorageKey: z.string().nullable(),
   releasedStorageKeys: z.array(z.string()).max(CREATION_LIMITS.maxPartsPerItem + 1),
 })
+/** O resultado de uma confirmação (direta ou dentro de `completed`), com as chaves liberadas. */
+export const CurrentOwnedLessonCommittedSchema = committed
 const request = <S extends z.ZodType>(input: S) =>
   z.strictObject({
     requestId: z.uuid(),
