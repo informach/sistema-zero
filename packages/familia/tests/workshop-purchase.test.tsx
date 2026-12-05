@@ -117,6 +117,9 @@ describe('ingresso da oficina: a vitrine', () => {
         timeZone: 'America/Sao_Paulo',
         deliveryMode: 'online_live',
         occurrencePriceCents: 8990,
+        groupOccurrencePriceCents: null,
+        capacity: 6,
+        empty: true,
         occurrences: workshopQuoteView().occurrences.map(({ startsAt, endsAt }) => ({
           startsAt,
           endsAt,

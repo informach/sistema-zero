@@ -238,6 +238,12 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     timeoutMs: 20_000,
   })
   expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-order', 'v1')?.route,
+  ).toMatchObject({ audit: {}, maxBodyBytes: 8192, timeoutMs: 45_000 })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-quote', 'v1')?.route,
+  ).toMatchObject({ maxBodyBytes: 2048, timeoutMs: 20_000 })
+  expect(
     registry.resolve('POST', '/funnel/internal/family-account/workshop-order', 'v1')?.route,
   ).toMatchObject({
     id: 'funnel-family-account-workshop-order',

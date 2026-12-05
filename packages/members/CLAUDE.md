@@ -206,9 +206,7 @@ Decisões preservadas 8, 10 e 21. Régua no Core (`live/seat-hold.ts`). Migratio
   - Recibo `completed` com a fonte `purchase` e os ids dos grants.
 - **Expiração:** `reconcileDeadlines` roda `releaseExpiredHolds` no máximo 1×/min
   (`cohortsWithExpiredHolds`): `held` vencida vira `released`. Vencida já não ocupava lugar.
-- **Ainda não:**
-  - turma exclusiva (`official_workshop_group` = `awaiting_dependency`);
-  - formação mínima e cancelamento.
+- **Ainda não:** formação mínima e cancelamento.
 - **Testes:**
   - `tests/unit/live-seat-hold.test.ts`;
   - `tests/db/live-seat-hold.test.ts` (Postgres real; o `prepareLiveTestSchema` aplica a 0261 uma
@@ -234,6 +232,40 @@ não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Se
   vaga. Aluno e Admin não recebem `offers`.
 - **Testes:** `tests/unit/live-cohort-offers.test.ts`, `live-seat-hold.test.ts` (unit e db) e o
   Core `live-workshop-sale.test.ts`.
+
+## Turma exclusiva com convidados de outras famílias (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 9; proposta técnica 08. Régua no Core (`live/group-booking.ts`); o segredo do
+convite e o hash ficam no members (`domain/live/group-invitation.ts`, `node:crypto` não entra no
+índice do Core, que vai ao navegador). Sem migration: o grupo mora em `cohort.group` e a vaga do
+convidado é `live_enrollments` com `source: 'group'` e `groupSlotId`.
+- **Preço:** `sale.groupOccurrencePriceCents` (opcional, mesma régua; `liveCohortSaleOf` guarda só o
+  que existe). Sem ele a turma não é vendida inteira.
+- **Reserva** (`holdGroup`, S2S `POST /members/internal/commerce/workshop-groups`): turma aberta,
+  com preço de grupo, NENHUM lugar tomado e antes do primeiro encontro. Cria o grupo `held` com um
+  slot por vaga da turma. A mesma operação devolve a mesma reserva. Enquanto vale (ou depois de
+  pago), `occupiedSeats` = a lotação: vaga avulsa, outro grupo e matrícula manual recusam, e a
+  vitrine mostra a turma cheia; confirmada, ela sai da vitrine. `releaseGroupHold`
+  (`…/workshop-groups/:cohortId/release`) desfaz; a varredura (`cohortsWithExpiredHolds`, que
+  também lê `document->'group'`) libera a vencida.
+- **Pagamento:** `WorkshopTicketFulfillment` com um recurso `official_workshop_group` →
+  `confirmGroupBooking` (todos os encontros da turma). Reentrega da mesma operação = o mesmo
+  resultado; outra compra, encontros incompletos ou atraso com a turma já tomada = `needs_review`.
+  Recibo `completed` sem grants: as vagas nascem dos convites.
+- **Comprador** (rotas dos pais, `/members/parents/live/…`, conta adulta própria):
+  `GET groups` (`groupsOfBuyer`: as turmas confirmadas dele, com `empty`/`invited`/`accepted` por
+  slot, sem nome nem perfil da criança), `POST groups/:id/slots/:slotId/invite` (link novo de uso
+  único até o primeiro encontro, no máximo 14 dias; o anterior deixa de valer) e
+  `…/release` (antes do início: o convite cai e a vaga aceita é retirada, com os grants; sem
+  devolução). Depois do início, convidar e liberar = 409.
+- **Família convidada:** `POST invitations/preview` (a oficina e os encontros, sem o comprador) e
+  `POST invitations/accept` com a PRÓPRIA criança: `parentAuthority.session` + `profile` (o
+  responsável atual com autoridade sobre o perfil; na turma adulta, o próprio adulto), segredo
+  conferido em tempo constante, convite não vencido e antes do início. Cria a vaga ativa com os
+  grants até a continuidade da compra do grupo e consome o convite. O comprador não vira
+  responsável e não vê a criança.
+- **Testes:** `tests/unit/live-group-booking.test.ts`, o caso do grupo em `tests/db/live-seat-hold.test.ts`
+  (Postgres real) e Core `live-group-booking.test.ts`.
 
 ## Evidência por vaga da oficina (proposta Família, Etapa 4, 05/12/2026)
 

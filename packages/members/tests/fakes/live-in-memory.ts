@@ -174,15 +174,24 @@ export class InMemoryLiveRepository implements LiveRepository {
       .slice(0, query?.limit ?? 50)
       .map((item) => this.read(item)!)
   }
+  async cohortsWithGroupOf(accountId: string) {
+    return [...this.cohorts.values()]
+      .filter((item) => item.cohort.group?.accountId === accountId)
+      .map((item) => structuredClone(item))
+  }
+
   async cohortsWithExpiredHolds(now: Date) {
     return [...this.cohorts.values()]
-      .filter((item) =>
-        item.enrollments.some(
-          (enrollment) =>
-            enrollment.status === 'held' &&
-            !!enrollment.hold &&
-            Date.parse(enrollment.hold.expiresAt) <= now.getTime(),
-        ),
+      .filter(
+        (item) =>
+          item.enrollments.some(
+            (enrollment) =>
+              enrollment.status === 'held' &&
+              !!enrollment.hold &&
+              Date.parse(enrollment.hold.expiresAt) <= now.getTime(),
+          ) ||
+          (item.cohort.group?.status === 'held' &&
+            Date.parse(item.cohort.group.expiresAt) <= now.getTime()),
       )
       .map((item) => item.cohort.id)
       .slice(0, 100)

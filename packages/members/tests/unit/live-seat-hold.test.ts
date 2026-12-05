@@ -257,7 +257,7 @@ describe('vaga da oficina: reservada na compra, confirmada no pagamento (Etapa 4
     expect(receipt).toMatchObject({ status: 'completed', operationId: ok.operationId })
     if (receipt.status !== 'completed') throw new Error('não entregou')
     expect(receipt.grantIds).toHaveLength(2)
-    // Turma exclusiva ainda espera a etapa própria.
+    // Turma exclusiva sem a reserva do grupo nesta turma: revisão, nunca vaga.
     expect(
       (
         await fulfillment.fulfill(
@@ -270,6 +270,6 @@ describe('vaga da oficina: reservada na compra, confirmada no pagamento (Etapa 4
           ]),
         )
       ).status,
-    ).toBe('awaiting_dependency')
+    ).toBe('needs_review')
   })
 })

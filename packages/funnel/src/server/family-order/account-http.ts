@@ -74,6 +74,8 @@ export function familyAccountActions(
       | 'statusForAccount'
       | 'workshopQuoteForAccount'
       | 'workshopOrderForAccount'
+      | 'workshopGroupQuoteForAccount'
+      | 'workshopGroupOrderForAccount'
     >
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
   }>,
@@ -136,6 +138,16 @@ export function familyAccountActions(
       maxBodyBytes: 8 * 1024,
       run: (accountId, body, authority, session) =>
         deps.subscribe.workshopOrderForAccount(accountId, body, session.email, authority),
+    },
+    // A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra.
+    'workshop-group-quote': {
+      run: (accountId, body, authority) =>
+        deps.subscribe.workshopGroupQuoteForAccount(accountId, body, authority),
+    },
+    'workshop-group-order': {
+      maxBodyBytes: 8 * 1024,
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.workshopGroupOrderForAccount(accountId, body, session.email, authority),
     },
   }
 }

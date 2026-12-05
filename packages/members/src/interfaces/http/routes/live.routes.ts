@@ -296,9 +296,47 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       { params: idParams, query: t.Object({ occurrenceId: t.Optional(uuid()) }) },
     )
 
+  const invitationToken = t.String({ minLength: 70, maxLength: 160 })
+  // Venda às famílias: o preço por encontro e, se a turma também é vendida inteira, o do grupo.
+  const saleBody = t.Object({
+    occurrencePriceCents: t.Integer(),
+    groupOccurrencePriceCents: t.Optional(t.Union([t.Null(), t.Integer()])),
+  })
   const parents = new Elysia({ prefix: '/members/parents/live' })
     .onTransform(guard)
     .onBeforeHandle(support)
+    // Turma exclusiva (Etapa 4): quem comprou vê os lugares, convida e libera; a família
+    // convidada vê o convite e aceita com a própria criança.
+    .get('/groups', ({ headers }) => deps.live.groupsOfBuyer(resolveLiveActor(headers)))
+    .post(
+      '/groups/:id/slots/:slotId/invite',
+      ({ headers, params }) =>
+        deps.live.inviteToGroupSlot(resolveLiveActor(headers), params.id, params.slotId),
+      { params: t.Object({ id: uuid(), slotId: uuid() }) },
+    )
+    .post(
+      '/groups/:id/slots/:slotId/release',
+      ({ headers, params }) =>
+        deps.live.releaseGroupSlot(resolveLiveActor(headers), params.id, params.slotId),
+      { params: t.Object({ id: uuid(), slotId: uuid() }) },
+    )
+    .post(
+      '/invitations/preview',
+      ({ headers, body }) =>
+        deps.live.previewGroupInvitation(resolveLiveActor(headers), body.token),
+      { body: t.Object({ token: invitationToken }, { additionalProperties: false }) },
+    )
+    .post(
+      '/invitations/accept',
+      ({ headers, body }) =>
+        deps.live.acceptGroupInvitation(resolveLiveActor(headers), body.token, body.learnerId),
+      {
+        body: t.Object(
+          { token: invitationToken, learnerId: uuid() },
+          { additionalProperties: false },
+        ),
+      },
+    )
     .get(
       '/enrollments',
       ({ headers, query }) => deps.live.catalog(resolveLiveActor(headers), 'parents', query),
@@ -368,7 +406,7 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           deliveryMode: t.Optional(t.Union([t.Literal('online_live'), t.Literal('onsite')])),
           recordingPolicy: t.Optional(recordingPolicy),
           // Venda às famílias: o preço por encontro (a régua é do Core).
-          sale: t.Optional(t.Union([t.Null(), t.Object({ occurrencePriceCents: t.Integer() })])),
+          sale: t.Optional(t.Union([t.Null(), saleBody])),
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),
@@ -397,7 +435,7 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           teacherNames: t.Optional(teacherNames),
           recordingPolicy: t.Optional(recordingPolicy),
           // Venda às famílias: o preço por encontro (a régua é do Core).
-          sale: t.Optional(t.Union([t.Null(), t.Object({ occurrencePriceCents: t.Integer() })])),
+          sale: t.Optional(t.Union([t.Null(), saleBody])),
           // As ações de cada pessoa da equipe; a régua completa é do Core.
           educatorScopes: t.Optional(
             t.Union([

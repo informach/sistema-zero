@@ -6,6 +6,7 @@ import {
   isLiveDeliveryMode,
   isLiveSaveState,
   LIVE_RECORDING_TERMS_VERSION,
+  LIVE_SEAT_HOLD_DEFAULT_MS,
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
@@ -15,6 +16,7 @@ import {
   type LiveCourseSummary,
   type LiveCreateCohort,
   type LiveEnrollment,
+  type LiveGroupHoldView,
   type LiveJoinRequest,
   type LiveOccurrence,
   type LiveParticipation,
@@ -33,7 +35,9 @@ import {
   type LiveUpdateCohort,
   lessonAccess,
   liveCapacityIssue,
+  liveCohortOccupiedSeats,
   liveCohortSaleIssue,
+  liveCohortSaleOf,
   liveContentPlanFor,
   liveContentPlanSectionIds,
   liveContentPlanStale,
@@ -43,6 +47,9 @@ import {
   liveEducatorScope,
   liveEducatorScopesIssue,
   liveEnrollmentEvidence,
+  liveGroupCurrent,
+  liveGroupHoldExpiry,
+  liveGroupSlotState,
   liveOccupiedSeats,
   liveOnsiteQualificationIssue,
   liveRecordingGate,
@@ -60,6 +67,11 @@ import {
   supervisionStatus,
 } from '@sistemazero/core/live'
 import { LIVE_CHAT_OFF_BY_PARENT_MESSAGE } from '@sistemazero/core/parent-controls'
+import {
+  liveGroupInvitationIssue,
+  liveGroupInvitationMatches,
+  liveGroupInvitationToken,
+} from '../../domain/live/group-invitation'
 import {
   LiveAccessError,
   LiveConflictError,
@@ -472,7 +484,7 @@ export class LiveService {
       // Off by default: only an online cohort with a policy chosen by the team records.
       ...(recordingPolicy ? { recordingPolicy } : {}),
       // A venda às famílias (preço por encontro); sem ela, só a equipe inscreve.
-      ...(sale ? { sale: { occurrencePriceCents: sale.occurrencePriceCents } } : {}),
+      ...(sale ? { sale: liveCohortSaleOf(sale) } : {}),
       capacity: input.capacity,
       accessDays: input.accessDays,
       teacherIds,
@@ -634,7 +646,7 @@ export class LiveService {
           const saleIssue = liveCohortSaleIssue(patch.sale)
           if (saleIssue) throw new ValidationError(saleIssue)
         }
-        const next = patch.sale ? { occurrencePriceCents: patch.sale.occurrencePriceCents } : null
+        const next = patch.sale ? liveCohortSaleOf(patch.sale) : null
         if (JSON.stringify(next) !== JSON.stringify(cohort.sale ?? null)) {
           if (next) cohort.sale = next
           else delete cohort.sale
@@ -714,10 +726,7 @@ export class LiveService {
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
         // Reservas da compra que ainda não venceram também ocupam lugar.
-        if (
-          liveOccupiedSeats(aggregate.enrollments, this.clock().getTime()) >=
-          aggregate.cohort.capacity
-        )
+        if (this.occupiedSeats(aggregate, this.clock().getTime()) >= aggregate.cohort.capacity)
           throw new LiveConflictError('Esta turma já está completa.')
         if (
           aggregate.sessions.every(
@@ -910,7 +919,7 @@ export class LiveService {
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
         if (!aggregate.cohort.sale) throw new LiveConflictError('Esta turma não está à venda.')
-        if (liveOccupiedSeats(aggregate.enrollments, now) >= aggregate.cohort.capacity)
+        if (this.occupiedSeats(aggregate, now) >= aggregate.cohort.capacity)
           throw new LiveConflictError('Esta turma já está completa.')
         if (aggregate.sessions.every((session) => validDate(session.startsAt) <= now))
           throw new LiveConflictError('Os encontros desta turma já começaram.')
@@ -946,6 +955,8 @@ export class LiveService {
     if (
       cohort.status !== 'open' ||
       !cohort.sale ||
+      // A turma confirmada para um grupo não volta à venda.
+      cohort.group?.status === 'confirmed' ||
       !cohort.courseId ||
       !discoverable.has(cohort.courseId) ||
       !aggregate.sessions.length ||
@@ -963,7 +974,10 @@ export class LiveService {
         occurrences: [...aggregate.sessions]
           .sort((a, b) => a.order - b.order)
           .map((session) => ({ startsAt: session.startsAt, endsAt: session.endsAt })),
-        full: liveOccupiedSeats(aggregate.enrollments, now) >= cohort.capacity,
+        groupOccurrencePriceCents: cohort.sale.groupOccurrencePriceCents ?? null,
+        capacity: cohort.capacity,
+        empty: this.occupiedSeats(aggregate, now) === 0,
+        full: this.occupiedSeats(aggregate, now) >= cohort.capacity,
       },
     ]
   }
@@ -990,6 +1004,368 @@ export class LiveService {
           endsAt: session.endsAt,
         })),
     }
+  }
+
+  /** Lugares tomados: com a turma exclusiva vigente, todos; senão, vagas e reservas vigentes. */
+  private occupiedSeats(aggregate: LiveCohortAggregate, now: number, exceptId?: string) {
+    return liveCohortOccupiedSeats(
+      {
+        capacity: aggregate.cohort.capacity,
+        group: aggregate.cohort.group,
+        occupied: liveOccupiedSeats(
+          aggregate.enrollments.filter((item) => item.id !== exceptId && item.source !== 'group'),
+          now,
+        ),
+      },
+      now,
+    )
+  }
+
+  private groupView(aggregate: LiveCohortAggregate): LiveGroupHoldView {
+    const group = aggregate.cohort.group
+    if (!group) throw new LiveNotFoundError()
+    const now = this.clock().getTime()
+    return {
+      groupBookingId: group.id,
+      cohortId: aggregate.cohort.id,
+      status: group.status,
+      current: liveGroupCurrent(group, now),
+      expiresAt: group.expiresAt,
+      title: aggregate.cohort.title,
+      timeZone: aggregate.cohort.timeZone,
+      deliveryMode: aggregate.cohort.deliveryMode ?? 'online_live',
+      capacity: group.slots.length,
+      groupOccurrencePriceCents: aggregate.cohort.sale?.groupOccurrencePriceCents ?? null,
+      occurrences: [...aggregate.sessions]
+        .sort((a, b) => a.order - b.order)
+        .map((session) => ({
+          occurrenceId: session.occurrenceId,
+          sessionId: session.id,
+          startsAt: session.startsAt,
+          endsAt: session.endsAt,
+        })),
+    }
+  }
+
+  /**
+   * A turma INTEIRA reservada para um grupo durante a compra (proposta Família, Etapa 4, decisão
+   * preservada 9). Só turma aberta, vendida inteira, sem nenhum lugar tomado e antes do primeiro
+   * encontro. A mesma operação devolve a mesma reserva.
+   */
+  async holdGroup(input: {
+    operationId: string
+    cohortId: string
+    accountId: string
+    holdMs?: number | null
+  }): Promise<LiveGroupHoldView> {
+    return this.repository.transaction(input.cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const { cohort } = aggregate
+      if (!cohort.courseId) throw new LiveNotFoundError()
+      if (cohort.group?.operationId === input.operationId) {
+        if (cohort.group.accountId !== input.accountId)
+          throw new LiveConflictError('Esta reserva é de outra conta.')
+        return this.groupView(aggregate)
+      }
+      if (cohort.status !== 'open')
+        throw new LiveConflictError('Esta turma não está aberta para inscrições.')
+      if (!cohort.sale?.groupOccurrencePriceCents)
+        throw new LiveConflictError('Esta turma não é vendida inteira.')
+      if (this.occupiedSeats(aggregate, now) > 0)
+        throw new LiveConflictError(
+          'Esta turma já tem lugares tomados e não pode ser comprada inteira.',
+        )
+      if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
+        throw new LiveConflictError('Os encontros desta turma já começaram.')
+      cohort.group = {
+        id: this.id(),
+        accountId: input.accountId,
+        operationId: input.operationId,
+        status: 'held',
+        expiresAt: liveGroupHoldExpiry(now, input.holdMs ?? LIVE_SEAT_HOLD_DEFAULT_MS),
+        createdAt: new Date(now).toISOString(),
+        slots: Array.from({ length: cohort.capacity }, () => ({
+          id: this.id(),
+          invitation: null,
+          enrollmentId: null,
+        })),
+        purchase: null,
+      }
+      this.audit(aggregate, COMMERCE_ACTOR, 'group.held', cohort.group.id)
+      return this.groupView(aggregate)
+    })
+  }
+
+  /** Desfaz a reserva do grupo ainda não paga (a compra foi abandonada). */
+  async releaseGroupHold(cohortId: string, operationId: string): Promise<LiveGroupHoldView> {
+    return this.repository.transaction(cohortId, (aggregate) => {
+      const group = aggregate.cohort.group
+      if (!group || group.operationId !== operationId) throw new LiveNotFoundError()
+      if (group.status === 'held') {
+        group.status = 'released'
+        this.audit(aggregate, COMMERCE_ACTOR, 'group.hold-released', group.id)
+      }
+      return this.groupView(aggregate)
+    })
+  }
+
+  /**
+   * O pagamento entregue confirma a turma do grupo, sob a trava da turma. Reentrega devolve a mesma
+   * confirmação; pagamento que chega depois do prazo com a turma já tomada vai para revisão (outra
+   * turma ou devolução), nunca passa da lotação.
+   */
+  async confirmGroupBooking(input: {
+    groupBookingId: string
+    cohortId: string
+    occurrenceIds: readonly string[]
+    purchase: Omit<LiveSeatPurchase, 'confirmedAt'>
+  }): Promise<{ kind: 'confirmed'; groupBookingId: string } | { kind: 'review'; reason: string }> {
+    return this.repository.transaction(input.cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const group = aggregate.cohort.group
+      if (!group || group.id !== input.groupBookingId)
+        return {
+          kind: 'review' as const,
+          reason: 'A turma reservada desta compra não foi encontrada.',
+        }
+      const all = new Set(aggregate.sessions.map((session) => session.occurrenceId))
+      if (
+        new Set(input.occurrenceIds).size !== all.size ||
+        input.occurrenceIds.some((occurrenceId) => !all.has(occurrenceId))
+      )
+        return {
+          kind: 'review' as const,
+          reason: 'A compra não cobre todos os encontros da turma.',
+        }
+      if (group.status === 'confirmed')
+        return group.purchase?.operationId === input.purchase.operationId
+          ? { kind: 'confirmed' as const, groupBookingId: group.id }
+          : { kind: 'review' as const, reason: 'Esta turma já foi confirmada por outra compra.' }
+      const free =
+        liveGroupCurrent(group, now) ||
+        (liveOccupiedSeats(
+          aggregate.enrollments.filter((item) => item.source !== 'group'),
+          now,
+        ) === 0 &&
+          aggregate.sessions.every((session) => validDate(session.startsAt) > now))
+      if (!free)
+        return {
+          kind: 'review' as const,
+          reason:
+            'O pagamento chegou depois do prazo da reserva e a turma já não está livre: escolha outra turma ou devolva.',
+        }
+      group.status = 'confirmed'
+      group.purchase = { ...input.purchase, confirmedAt: new Date(now).toISOString() }
+      this.audit(aggregate, COMMERCE_ACTOR, 'group.confirmed-by-purchase', group.id)
+      return { kind: 'confirmed' as const, groupBookingId: group.id }
+    })
+  }
+
+  /** As turmas exclusivas compradas por esta conta, com o estado mínimo de cada lugar. */
+  async groupsOfBuyer(actor: LiveActor) {
+    if (actor.id !== actor.accountId) throw new LiveAccessError('Entre com a conta do responsável.')
+    const now = this.clock().getTime()
+    const cohorts = await this.repository.cohortsWithGroupOf(actor.accountId)
+    return {
+      groups: cohorts.flatMap((aggregate) => {
+        const group = aggregate.cohort.group
+        if (!group || group.accountId !== actor.accountId || group.status !== 'confirmed') return []
+        return [
+          {
+            ...this.groupView(aggregate),
+            started: aggregate.sessions.some((session) => validDate(session.startsAt) <= now),
+            slots: group.slots.map((slot) => liveGroupSlotState(slot, aggregate.enrollments, now)),
+          },
+        ]
+      }),
+    }
+  }
+
+  private async buyerGroup(actor: LiveActor, cohortId: string) {
+    if (actor.id !== actor.accountId) throw new LiveAccessError('Entre com a conta do responsável.')
+    const found = await this.repository.findCohort(cohortId)
+    if (found?.cohort.group?.accountId !== actor.accountId) throw new LiveNotFoundError()
+    return found
+  }
+
+  /**
+   * O comprador convida uma família para um lugar livre: um link novo de uso único (o anterior
+   * deixa de valer), até o primeiro encontro. Só antes do início.
+   */
+  async inviteToGroupSlot(actor: LiveActor, cohortId: string, slotId: string) {
+    await this.buyerGroup(actor, cohortId)
+    return this.repository.transaction(cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const group = aggregate.cohort.group
+      if (group?.accountId !== actor.accountId || group.status !== 'confirmed')
+        throw new LiveNotFoundError()
+      const slot = group.slots.find((item) => item.id === slotId)
+      if (!slot) throw new LiveNotFoundError()
+      const first = [...aggregate.sessions].sort(
+        (a, b) => validDate(a.startsAt) - validDate(b.startsAt),
+      )[0]
+      if (!first || validDate(first.startsAt) <= now)
+        throw new LiveConflictError('Os encontros já começaram: os lugares não mudam mais.')
+      if (liveGroupSlotState(slot, aggregate.enrollments, now).state === 'accepted')
+        throw new LiveConflictError('Este lugar já tem uma criança. Libere o lugar antes.')
+      const issued = liveGroupInvitationIssue({
+        cohortId,
+        invitationId: this.id(),
+        now,
+        firstStartsAt: first.startsAt,
+      })
+      slot.invitation = issued.invitation
+      this.audit(aggregate, actor, 'group.invited', slot.id)
+      return { slotId: slot.id, token: issued.token, expiresAt: issued.invitation.expiresAt }
+    })
+  }
+
+  /**
+   * O comprador libera um lugar antes do início: o convite deixa de valer e, se uma criança já
+   * tinha aceitado, a vaga dela é retirada (sem devolução: a compra é da turma inteira).
+   */
+  async releaseGroupSlot(actor: LiveActor, cohortId: string, slotId: string) {
+    const found = await this.buyerGroup(actor, cohortId)
+    const result = await this.repository.transaction(cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const group = aggregate.cohort.group
+      if (group?.accountId !== actor.accountId || group.status !== 'confirmed')
+        throw new LiveNotFoundError()
+      const slot = group.slots.find((item) => item.id === slotId)
+      if (!slot) throw new LiveNotFoundError()
+      if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
+        throw new LiveConflictError('Os encontros já começaram: os lugares não mudam mais.')
+      slot.invitation = null
+      const enrollment = aggregate.enrollments.find((item) => item.id === slot.enrollmentId)
+      if (enrollment?.status === 'active') {
+        enrollment.status = 'revoked'
+        for (const grant of aggregate.grants.filter((item) => item.enrollmentId === enrollment.id))
+          grant.revokedAt ??= new Date(now).toISOString()
+      }
+      slot.enrollmentId = null
+      this.audit(aggregate, actor, 'group.slot-released', slot.id)
+      return liveGroupSlotState(slot, aggregate.enrollments, now)
+    })
+    for (const occurrence of found.occurrences)
+      await this.options.onPermissionsChanged?.(occurrence.id)
+    return result
+  }
+
+  private async invitationOf(token: string) {
+    const parsed = liveGroupInvitationToken(token)
+    if (!parsed) throw new LiveNotFoundError()
+    const found = await this.repository.findCohort(parsed.cohortId)
+    const slot = found?.cohort.group?.slots.find(
+      (item) => item.invitation?.id === parsed.invitationId,
+    )
+    if (
+      found?.cohort.group?.status !== 'confirmed' ||
+      !slot?.invitation ||
+      !liveGroupInvitationMatches(slot.invitation, parsed.secret) ||
+      validDate(slot.invitation.expiresAt) <= this.clock().getTime()
+    )
+      throw new LiveNotFoundError()
+    return { found, parsed, slotId: slot.id }
+  }
+
+  /** O que o convite oferece, para a família decidir: a oficina e os encontros, sem o comprador. */
+  async previewGroupInvitation(actor: LiveActor, token: string) {
+    if (actor.id !== actor.accountId) throw new LiveAccessError('Entre com a conta do responsável.')
+    const { found } = await this.invitationOf(token)
+    const view = this.groupView(found)
+    return {
+      cohortId: view.cohortId,
+      title: view.title,
+      courseTitle: found.cohort.course?.title ?? null,
+      audience: found.cohort.course?.audience ?? 'kids',
+      timeZone: view.timeZone,
+      deliveryMode: view.deliveryMode,
+      occurrences: view.occurrences.map(({ startsAt, endsAt }) => ({ startsAt, endsAt })),
+    }
+  }
+
+  /**
+   * A família aceita o convite com a PRÓPRIA criança: o responsável atual com autoridade sobre o
+   * perfil (ou o próprio adulto, na turma adulta). O lugar vira a vaga dela, com o acesso dos
+   * encontros até o fim da continuidade da compra do grupo. Sem pagamento, sem assinatura, e o
+   * comprador não vira responsável. O convite é consumido.
+   */
+  async acceptGroupInvitation(actor: LiveActor, token: string, learnerId: string) {
+    const authority = this.options.parentAuthority
+    if (!authority) throw new LiveUnavailableError()
+    const window = authority.begin(actor)
+    const { found, parsed, slotId } = await this.invitationOf(token)
+    window.assertCurrent()
+    const adult = found.cohort.course?.audience === 'adult'
+    if (adult && learnerId !== actor.id)
+      throw new ValidationError('Nesta turma, o lugar é da própria conta do participante adulto.')
+    await authority.session(actor, window, adult)
+    if (!adult && !(await authority.profile(actor, learnerId, window)))
+      throw new LiveNotFoundError()
+    const identity = await this.profiles.assertOwnership(actor.accountId, adult ? null : learnerId)
+    const result = await this.repository.transaction(
+      parsed.cohortId,
+      (aggregate) => {
+        const now = this.clock().getTime()
+        const group = aggregate.cohort.group
+        const slot = group?.slots.find((item) => item.id === slotId)
+        if (
+          group?.status !== 'confirmed' ||
+          !group.purchase ||
+          !slot?.invitation ||
+          slot.invitation.id !== parsed.invitationId ||
+          !liveGroupInvitationMatches(slot.invitation, parsed.secret) ||
+          validDate(slot.invitation.expiresAt) <= now
+        )
+          throw new LiveNotFoundError()
+        if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
+          throw new LiveConflictError('Os encontros já começaram: o convite não vale mais.')
+        if (
+          aggregate.enrollments.some(
+            (item) => item.learnerId === learnerId && item.status === 'active',
+          )
+        )
+          throw new LiveConflictError('Esta criança já tem uma vaga nesta turma.')
+        const enrollment: LiveEnrollment = {
+          id: this.id(),
+          cohortId: aggregate.cohort.id,
+          accountId: actor.accountId,
+          learnerId,
+          learnerName: adult ? '' : identity.name,
+          status: 'active',
+          source: 'group',
+          groupSlotId: slot.id,
+          createdAt: new Date(now).toISOString(),
+          purchase: group.purchase,
+        }
+        aggregate.enrollments.push(enrollment)
+        const grantIds: string[] = []
+        for (const session of aggregate.sessions) {
+          const endsAt =
+            validDate(group.purchase.continuationEndsAt) > validDate(session.startsAt)
+              ? group.purchase.continuationEndsAt
+              : session.accessEndsAt
+          const grant = {
+            id: this.id(),
+            enrollmentId: enrollment.id,
+            sessionId: session.id,
+            startsAt: session.startsAt,
+            endsAt,
+            revokedAt: null,
+          }
+          aggregate.grants.push(grant)
+          grantIds.push(grant.id)
+        }
+        slot.enrollmentId = enrollment.id
+        slot.invitation = null
+        this.audit(aggregate, actor, 'group.invitation-accepted', slot.id)
+        return { enrollmentId: enrollment.id, cohortId: aggregate.cohort.id, grantIds }
+      },
+      actor.accountId,
+      window,
+    )
+    window.assertCurrent()
+    return result
   }
 
   /** Desfaz uma reserva ainda não confirmada (a compra foi abandonada ou cancelada). */
@@ -1020,6 +1396,12 @@ export class LiveService {
             this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.hold-expired', item.id)
             count++
           }
+        const group = aggregate.cohort.group
+        if (group?.status === 'held' && !liveGroupCurrent(group, now.getTime())) {
+          group.status = 'released'
+          this.audit(aggregate, COMMERCE_ACTOR, 'group.hold-expired', group.id)
+          count++
+        }
         return count
       })
     return released
@@ -1061,10 +1443,7 @@ export class LiveService {
         enrollment,
         operationId: input.purchase.operationId,
         capacity: aggregate.cohort.capacity,
-        occupiedByOthers: liveOccupiedSeats(
-          aggregate.enrollments.filter((item) => item.id !== enrollment.id),
-          now,
-        ),
+        occupiedByOthers: this.occupiedSeats(aggregate, now, enrollment.id),
         now,
       })
       if (decision.kind === 'review') return decision

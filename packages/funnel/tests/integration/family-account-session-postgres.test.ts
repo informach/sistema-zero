@@ -120,6 +120,18 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           async statusForAccount() {
             throw new Error('Pedido fora desta prova.')
           },
+          async workshopQuoteForAccount() {
+            throw new Error('Oficina fora desta prova.')
+          },
+          async workshopOrderForAccount() {
+            throw new Error('Oficina fora desta prova.')
+          },
+          async workshopGroupQuoteForAccount() {
+            throw new Error('Oficina fora desta prova.')
+          },
+          async workshopGroupOrderForAccount() {
+            throw new Error('Oficina fora desta prova.')
+          },
         },
         library: {
           async offersForAccount() {

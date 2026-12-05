@@ -4,7 +4,12 @@ import {
   type FamilyAccountWorkshopOrderRequest,
   FamilyAccountWorkshopQuoteViewSchema,
 } from '@sistemazero/core/commerce/family-order'
-import type { LiveSeatHoldCommand, LiveSeatHoldView } from '@sistemazero/core/live'
+import type {
+  LiveGroupHoldCommand,
+  LiveGroupHoldView,
+  LiveSeatHoldCommand,
+  LiveSeatHoldView,
+} from '@sistemazero/core/live'
 import type {
   CreateWorkshopOrderInput,
   FamilyOrderView,
@@ -18,7 +23,10 @@ import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
 } from '../../src/server/family-order/ports'
-import { workshopTicketTerms } from '../../src/server/family-order/workshop-ticket'
+import {
+  workshopGroupTerms,
+  workshopTicketTerms,
+} from '../../src/server/family-order/workshop-ticket'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 
 // Proposta Família, Etapa 4: a família compra o ingresso da oficina oficial pela conta. A cotação
@@ -91,8 +99,23 @@ async function failure(promise: Promise<unknown>): Promise<unknown> {
   throw new Error('Esperava recusa.')
 }
 
+const groupView = (patch: Partial<LiveGroupHoldView> = {}): LiveGroupHoldView => {
+  const { holdId: _holdId, occurrencePriceCents: _price, ...base } = holdView()
+  return {
+    ...base,
+    status: 'held',
+    expiresAt: '2026-12-05T13:00:00.000Z',
+    groupBookingId: randomUUID(),
+    capacity: 6,
+    groupOccurrencePriceCents: 39900,
+    ...patch,
+  }
+}
+
 function setup(options: { enabled?: boolean; hold?: LiveSeatHoldView } = {}) {
   const held: LiveSeatHoldCommand[] = []
+  const heldGroups: LiveGroupHoldCommand[] = []
+  const group = groupView()
   const created: CreateWorkshopOrderInput[] = []
   const reserved = options.hold ?? holdView()
   const unused = () => {
@@ -129,6 +152,10 @@ function setup(options: { enabled?: boolean; hold?: LiveSeatHoldView } = {}) {
         created.push(input)
         return order
       },
+      async createWorkshopGroupForAccount(input) {
+        created.push(input)
+        return order
+      },
     },
     workshopHolds: {
       async hold(input) {
@@ -136,9 +163,14 @@ function setup(options: { enabled?: boolean; hold?: LiveSeatHoldView } = {}) {
         return reserved
       },
       release: unused,
+      async holdGroup(input) {
+        heldGroups.push(input)
+        return group
+      },
+      releaseGroup: unused,
     },
   }
-  return { held, created, reserved, subscribe: createAccountSubscribe(deps) }
+  return { held, heldGroups, group, created, reserved, subscribe: createAccountSubscribe(deps) }
 }
 
 describe('ingresso da oficina pela conta do Família (Etapa 4)', () => {
@@ -265,5 +297,69 @@ describe('ingresso da oficina pela conta do Família (Etapa 4)', () => {
       await failure(anonymous.subscribe.workshopOrderForAccount(accountId, body, null, again)),
     ).toBeInstanceOf(FamilyOrderConflictError)
     expect(anonymous.created).toEqual([])
+  })
+})
+
+describe('turma exclusiva pela conta do Família (decisão preservada 9)', () => {
+  test('a cotação reserva a turma inteira, sem escolher criança, com o preço do grupo', async () => {
+    const f = setup()
+    const body = { operationId: randomUUID(), cohortId }
+    const view = await f.subscribe.workshopGroupQuoteForAccount(
+      accountId,
+      body,
+      await syntheticFamilyAccountAuthority('workshop-group-quote', accountId, body),
+    )
+    expect(f.heldGroups).toEqual([{ ...body, accountId, holdMs: WORKSHOP_QUOTE_HOLD_MS }])
+    expect(f.held).toEqual([])
+    expect(view).toMatchObject({
+      groupBookingId: f.group.groupBookingId,
+      capacity: 6,
+      groupOccurrencePriceCents: 39900,
+      totalCents: 79800,
+      terms: workshopGroupTerms(f.group),
+    })
+    expect(view.terms.text).toContain('Retirar um convidado não gera devolução')
+  })
+
+  test('o pedido vai como turma exclusiva, sem perfil, com o e-mail da conta', async () => {
+    const f = setup()
+    const terms = workshopGroupTerms(f.group)
+    const body = {
+      idempotencyKey: randomUUID(),
+      operationId: randomUUID(),
+      cohortId,
+      termsVersion: terms.version,
+      termsSha256: terms.sha256,
+      payer: {
+        name: 'Ana Souza',
+        document: '52998224725',
+        phone: '11987654321',
+        birth: '1988-04-12',
+        address: {
+          zipcode: '01310100',
+          street: 'Avenida Paulista',
+          number: '1000',
+          neighborhood: 'Bela Vista',
+          city: 'São Paulo',
+          state: 'SP',
+        },
+      },
+      payment: { kind: 'pix' as const },
+    }
+    await f.subscribe.workshopGroupOrderForAccount(
+      accountId,
+      body,
+      'ana@example.com',
+      await syntheticFamilyAccountAuthority('workshop-group-order', accountId, body),
+    )
+    expect(f.created).toEqual([
+      expect.objectContaining({
+        profileId: null,
+        exclusive: true,
+        cohortId,
+        payer: { ...body.payer, email: 'ana@example.com' },
+        oneTimeMethod: { kind: 'pix' },
+      }),
+    ])
   })
 })

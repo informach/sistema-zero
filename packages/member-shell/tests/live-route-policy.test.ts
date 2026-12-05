@@ -26,6 +26,17 @@ describe('live BFF allowlist', () => {
     expect(liveUpstreamPath('parent', 'GET', ['enrollments', id, 'recording-consent'])).toBeNull()
     expect(liveUpstreamPath('learner', 'POST', ['enrollments', id, 'recording-consent'])).toBeNull()
     expect(liveUpstreamPath('parent', 'POST', ['sessions', id, 'join'])).toBeNull()
+    // Turma exclusiva: os lugares do comprador e o convite da família, só pelo responsável.
+    expect(liveUpstreamPath('parent', 'GET', ['groups'])).toBe('/members/parents/live/groups')
+    expect(liveUpstreamPath('parent', 'POST', ['groups', id, 'slots', id, 'invite'])).toBe(
+      `/members/parents/live/groups/${id}/slots/${id}/invite`,
+    )
+    expect(liveUpstreamPath('parent', 'POST', ['groups', id, 'slots', id, 'delete'])).toBeNull()
+    expect(liveUpstreamPath('parent', 'POST', ['invitations', 'accept'])).toBe(
+      '/members/parents/live/invitations/accept',
+    )
+    expect(liveUpstreamPath('parent', 'GET', ['invitations', 'accept'])).toBeNull()
+    expect(liveUpstreamPath('learner', 'POST', ['invitations', 'accept'])).toBeNull()
     expect(liveUpstreamPath('admin', 'POST', ['programs'])).toBe('/members/admin/live/programs')
     expect(liveUpstreamPath('learner', 'POST', ['programs'])).toBeNull()
     expect(liveUpstreamPath('learner', 'GET', ['sessions', id, 'demonstration'])).toBeNull()

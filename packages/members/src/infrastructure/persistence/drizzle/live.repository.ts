@@ -463,7 +463,25 @@ export class DrizzleLiveRepository implements LiveRepository {
         sql`${liveEnrollments.status} = 'held' and (${liveEnrollments.document}->'hold'->>'expiresAt')::timestamptz <= ${now.toISOString()}::timestamptz`,
       )
       .limit(100)
-    return rows.map((row) => row.cohortId)
+    // A turma exclusiva reservada e não paga (`document.group`).
+    const groups = await this.db
+      .select({ cohortId: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->'group'->>'status' = 'held' and (${liveCohorts.document}->'group'->>'expiresAt')::timestamptz <= ${now.toISOString()}::timestamptz`,
+      )
+      .limit(100)
+    return [...new Set([...rows, ...groups].map((row) => row.cohortId))].slice(0, 100)
+  }
+
+  async cohortsWithGroupOf(accountId: string) {
+    const rows = await this.db
+      .select({ id: liveCohorts.id })
+      .from(liveCohorts)
+      .where(sql`${liveCohorts.document}->'group'->>'accountId' = ${accountId}`)
+      .limit(50)
+    const found = await Promise.all(rows.map((row) => this.findCohort(row.id)))
+    return found.flatMap((item) => (item ? [item] : []))
   }
 
   async transaction<T>(

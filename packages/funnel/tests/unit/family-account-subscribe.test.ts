@@ -190,6 +190,9 @@ function setup(
       async createWorkshopForAccount() {
         throw new Error('Ingresso fora desta prova.')
       },
+      async createWorkshopGroupForAccount() {
+        throw new Error('Turma exclusiva fora desta prova.')
+      },
       async status(id, order) {
         asked.push(['status', id, order])
         if (id !== accountId) throw new FamilyOrderNotFoundError('Pedido não encontrado.')

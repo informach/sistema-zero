@@ -11,6 +11,11 @@ import { addCalendarDays } from './policy'
 export interface LiveCohortSale {
   /** Preço de cada encontro, em centavos. */
   occurrencePriceCents: number
+  /**
+   * Turma inteira (exclusiva, `group-booking.ts`): o preço de cada encontro para o grupo todo.
+   * Ausente = a turma não é vendida inteira.
+   */
+  groupOccurrencePriceCents?: number | null
 }
 
 export const LIVE_TICKET_PRICE_MIN_CENTS = 100
@@ -24,17 +29,33 @@ export function liveCohortSaleIssue(value: unknown): string | null {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     return 'Informe o preço de cada encontro.'
   const sale = value as Record<string, unknown>
-  if (Object.keys(sale).some((key) => key !== 'occurrencePriceCents'))
-    return 'Informe só o preço de cada encontro.'
-  const price = sale.occurrencePriceCents
   if (
-    typeof price !== 'number' ||
-    !Number.isInteger(price) ||
-    price < LIVE_TICKET_PRICE_MIN_CENTS ||
-    price > LIVE_TICKET_PRICE_MAX_CENTS
+    Object.keys(sale).some(
+      (key) => key !== 'occurrencePriceCents' && key !== 'groupOccurrencePriceCents',
+    )
   )
+    return 'Informe só o preço de cada encontro.'
+  const inRange = (price: unknown) =>
+    typeof price === 'number' &&
+    Number.isInteger(price) &&
+    price >= LIVE_TICKET_PRICE_MIN_CENTS &&
+    price <= LIVE_TICKET_PRICE_MAX_CENTS
+  if (!inRange(sale.occurrencePriceCents))
     return 'O preço de cada encontro vai de R$ 1,00 a R$ 10.000,00.'
+  const group = sale.groupOccurrencePriceCents
+  if (group !== undefined && group !== null && !inRange(group))
+    return 'O preço da turma inteira por encontro vai de R$ 1,00 a R$ 10.000,00.'
   return null
+}
+
+/** A venda como fica guardada na turma: só os campos conhecidos, sem o preço do grupo vazio. */
+export function liveCohortSaleOf(sale: LiveCohortSale): LiveCohortSale {
+  return {
+    occurrencePriceCents: sale.occurrencePriceCents,
+    ...(sale.groupOccurrencePriceCents
+      ? { groupOccurrencePriceCents: sale.groupOccurrencePriceCents }
+      : {}),
+  }
 }
 
 export interface LiveTicketOccurrence {
@@ -92,5 +113,26 @@ export function liveTicketTermsText(input: {
     'A vaga fica reservada por um tempo durante o pagamento. Se o pagamento chegar depois disso e a turma estiver completa, a equipe oferece outra turma ou devolve o valor.',
     'Assinar o pacote Sistema Zero não inclui vagas em oficinas.',
     `Versão ${LIVE_TICKET_TERMS_VERSION}.`,
+  ].join('\n')
+}
+
+/** Mudou o texto da turma exclusiva? Suba a versão. */
+export const LIVE_GROUP_TERMS_VERSION = 'oficina-turma-exclusiva-2026-12-v1'
+
+/** O texto da compra da turma inteira (o hash vai no pedido). Só o que a plataforma entrega. */
+export function liveGroupTermsText(input: {
+  title: string
+  occurrences: number
+  capacity: number
+  groupOccurrencePriceCents: number
+}): string {
+  return [
+    `Turma exclusiva da oficina ao vivo "${input.title}": ${input.occurrences} encontro(s), ${brl(input.groupOccurrencePriceCents)} cada, para até ${input.capacity} criança(s).`,
+    'A turma inteira fica para o seu grupo e sai da venda avulsa. Você convida as famílias por um link de uso único, válido até o primeiro encontro.',
+    'Cada família entra com a própria conta e escolhe a própria criança. Você não vê os dados delas e não passa a ser responsável por elas.',
+    'Antes do primeiro encontro, você pode liberar um lugar e convidar outra família. Depois que os encontros começam, a criança de cada lugar não muda.',
+    'Retirar um convidado não gera devolução do valor da turma.',
+    `Inclui o conteúdo e as ferramentas usados na oficina, sem assinatura: salvar, editar, testar e jogar o que começou até ${LIVE_TICKET_CONTINUATION_DAYS} dias depois do último encontro, e consultar e exportar até ${LIVE_TICKET_EXPORT_DAYS} dias.`,
+    `Versão ${LIVE_GROUP_TERMS_VERSION}.`,
   ].join('\n')
 }

@@ -87,6 +87,8 @@ export interface LiveRepository {
   overdueOccurrences(now: Date): Promise<string[]>
   /** Turmas com reserva de compra vencida ainda marcada `held` (até 100). */
   cohortsWithExpiredHolds(now: Date): Promise<string[]>
+  /** As turmas exclusivas compradas por esta conta (poucas; o comprador vê os lugares). */
+  cohortsWithGroupOf(accountId: string): Promise<LiveCohortAggregate[]>
   findCohort(id: string): Promise<LiveCohortAggregate | null>
   findBySession(id: string): Promise<LiveCohortAggregate | null>
   findByOccurrence(id: string): Promise<LiveCohortAggregate | null>

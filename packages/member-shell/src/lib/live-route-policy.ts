@@ -22,9 +22,12 @@ export function liveUpstreamPath(
   )
     return `/members/${path}`
   if (scope === 'parent')
-    return (method === 'GET' && path === 'enrollments') ||
+    return (method === 'GET' && (path === 'enrollments' || path === 'groups')) ||
       (method === 'POST' &&
-        new RegExp(`^enrollments/${UUID}/(?:assign|recording-consent)$`).test(path))
+        (new RegExp(`^enrollments/${UUID}/(?:assign|recording-consent)$`).test(path) ||
+          // Turma exclusiva: quem comprou convida e libera; a família convidada vê e aceita.
+          new RegExp(`^groups/${UUID}/slots/${UUID}/(?:invite|release)$`).test(path) ||
+          /^invitations\/(?:preview|accept)$/.test(path)))
       ? `/members/parents/live/${path}`
       : null
   if (scope === 'admin') {

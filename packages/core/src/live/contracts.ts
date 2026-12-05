@@ -3,6 +3,7 @@ import type { WorkshopDeliveryMode } from '../learning-context'
 import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
 import type { LiveEducatorScope } from './educator-scope'
 import type { LiveEnrollmentEvidence } from './evidence'
+import type { LiveGroupBooking } from './group-booking'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -123,6 +124,8 @@ export interface LiveCohort {
   educatorScopes?: Record<string, LiveEducatorScope>
   /** A venda avulsa da oficina oficial (`workshop-sale.ts`); ausente = não está à venda. */
   sale?: LiveCohortSale | null
+  /** A turma comprada inteira por um grupo (`group-booking.ts`). */
+  group?: LiveGroupBooking | null
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
   /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
@@ -169,7 +172,10 @@ export interface LiveEnrollment {
    * `released` = reserva que venceu ou foi desfeita; `revoked` = retirada pela equipe.
    */
   status: 'active' | 'revoked' | 'held' | 'released'
-  source: 'manual' | 'purchase'
+  /** `group` = convidada da turma exclusiva (aceitou o convite de um slot). */
+  source: 'manual' | 'purchase' | 'group'
+  /** O slot da turma exclusiva desta vaga. */
+  groupSlotId?: string | null
   createdAt: string
   /** A reserva da compra (`seat-hold.ts`). */
   hold?: LiveSeatHold | null
@@ -335,6 +341,12 @@ export interface LiveCohortOffer {
   timeZone: string
   deliveryMode: string
   occurrencePriceCents: number
+  /** A turma inteira à venda: o preço por encontro para o grupo; `null` = só por vaga. */
+  groupOccurrencePriceCents: number | null
+  /** Quantas crianças a turma recebe. */
+  capacity: number
+  /** Nenhum lugar tomado: a turma ainda pode ser comprada inteira. */
+  empty: boolean
   occurrences: { startsAt: string; endsAt: string }[]
   /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
   full: boolean

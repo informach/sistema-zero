@@ -5,6 +5,10 @@ import {
   FamilyAccountSubscribeQuoteRequestSchema,
   type FamilyAccountSubscribeQuoteView,
   FamilyAccountSubscribeStatusRequestSchema,
+  FamilyAccountWorkshopGroupOrderRequestSchema,
+  FamilyAccountWorkshopGroupQuoteRequestSchema,
+  type FamilyAccountWorkshopGroupQuoteView,
+  FamilyAccountWorkshopGroupQuoteViewSchema,
   FamilyAccountWorkshopOrderRequestSchema,
   FamilyAccountWorkshopQuoteRequestSchema,
   type FamilyAccountWorkshopQuoteView,
@@ -28,7 +32,11 @@ import {
   type PixCharges,
   type WorkshopHolds,
 } from './ports'
-import { OFFICIAL_WORKSHOP_GUARANTEE_DAYS, workshopTicketTerms } from './workshop-ticket'
+import {
+  OFFICIAL_WORKSHOP_GUARANTEE_DAYS,
+  workshopGroupTerms,
+  workshopTicketTerms,
+} from './workshop-ticket'
 
 /** Quanto a vaga fica guardada enquanto a família lê o ingresso e paga (o Pix vence antes). */
 export const WORKSHOP_QUOTE_HOLD_MS = 60 * 60_000
@@ -59,6 +67,7 @@ export function createAccountSubscribe(
       | 'courseCreditOptions'
       | 'createForAccount'
       | 'createWorkshopForAccount'
+      | 'createWorkshopGroupForAccount'
       | 'status'
       | 'acceptedAt'
     >
@@ -370,6 +379,104 @@ export function createAccountSubscribe(
           operationId: body.operationId,
           cohortId: body.cohortId,
           profileId: body.profileId,
+          termsVersion: body.termsVersion,
+          termsSha256: body.termsSha256,
+          payer: { ...body.payer, email },
+          oneTimeMethod:
+            payment.kind === 'card'
+              ? { kind: 'card', token: payment.token, brand: payment.brand, last4: payment.last4 }
+              : { kind: 'pix' },
+        },
+        account,
+        raw,
+      )
+      account.assertCurrent()
+      return present(order, account)
+    },
+
+    /**
+     * A turma exclusiva (decisão preservada 9): reserva a turma INTEIRA para quem compra e devolve
+     * o preço do grupo, os encontros, quantas crianças cabem e o texto que ela aceita. As vagas
+     * nascem dos convites aceitos depois; a compra não escolhe criança.
+     */
+    async workshopGroupQuoteForAccount(
+      accountId: string,
+      raw: unknown,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyAccountWorkshopGroupQuoteView> {
+      account.assertAccount(accountId)
+      account.assertFor('workshop-group-quote', raw)
+      const parsed = FamilyAccountWorkshopGroupQuoteRequestSchema.safeParse(raw)
+      if (!parsed.success) throw new FamilyOrderValidationError('Escolha a turma.')
+      const body = parsed.data
+      if (!deps.enabled) throw new FamilyOrderConflictError(WORKSHOP_UNAVAILABLE)
+      if (!deps.workshopHolds)
+        throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
+      const authority = await deps.family.buyerFamily(accountId)
+      account.restrictBy(authority)
+      account.assertCurrent()
+      authority.assertCurrent()
+      const hold = await deps.workshopHolds.holdGroup({
+        operationId: body.operationId,
+        cohortId: body.cohortId,
+        accountId,
+        holdMs: WORKSHOP_QUOTE_HOLD_MS,
+      })
+      account.assertCurrent()
+      if (hold.cohortId !== body.cohortId)
+        throw new OrderDependencyUnavailableError('members', 'Reserva fora do pedido.')
+      if (!hold.current || hold.status !== 'held')
+        throw new FamilyOrderConflictError(
+          'A turma reservada venceu ou mudou. Volte à oficina para reservar de novo.',
+        )
+      const terms = workshopGroupTerms(hold)
+      const price = liveTicketPrice(
+        { occurrencePriceCents: hold.groupOccurrencePriceCents ?? 0 },
+        hold.occurrences,
+        clock().toISOString(),
+        hold.timeZone,
+      )
+      return FamilyAccountWorkshopGroupQuoteViewSchema.parse({
+        operationId: body.operationId,
+        groupBookingId: hold.groupBookingId,
+        cohortId: hold.cohortId,
+        title: hold.title,
+        timeZone: hold.timeZone,
+        expiresAt: hold.expiresAt,
+        capacity: hold.capacity,
+        occurrences: hold.occurrences.map(({ occurrenceId, startsAt, endsAt }) => ({
+          occurrenceId,
+          startsAt,
+          endsAt,
+        })),
+        groupOccurrencePriceCents: hold.groupOccurrencePriceCents,
+        totalCents: price.totalCents,
+        guaranteeDays: OFFICIAL_WORKSHOP_GUARANTEE_DAYS,
+        terms,
+      })
+    },
+
+    /** O pedido da turma exclusiva: relê a MESMA reserva, confere o texto e cobra. */
+    async workshopGroupOrderForAccount(
+      accountId: string,
+      raw: unknown,
+      email: string | null,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyAccountSubscribeOrderView> {
+      account.assertAccount(accountId)
+      account.assertFor('workshop-group-order', raw)
+      const body = FamilyAccountWorkshopGroupOrderRequestSchema.parse(raw)
+      if (!deps.enabled) throw new FamilyOrderConflictError(WORKSHOP_UNAVAILABLE)
+      if (!email) throw new FamilyOrderConflictError('Entre de novo na sua conta para comprar.')
+      const { payment } = body
+      const order = await deps.orders.createWorkshopGroupForAccount(
+        {
+          accountId,
+          idempotencyKey: body.idempotencyKey,
+          operationId: body.operationId,
+          cohortId: body.cohortId,
+          profileId: null,
+          exclusive: true,
           termsVersion: body.termsVersion,
           termsSha256: body.termsSha256,
           payer: { ...body.payer, email },

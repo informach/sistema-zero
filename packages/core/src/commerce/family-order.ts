@@ -918,6 +918,62 @@ export type FamilyAccountWorkshopOrderRequest = z.infer<
   typeof FamilyAccountWorkshopOrderRequestSchema
 >
 
+/**
+ * A turma exclusiva pela conta (decisão preservada 9): a cotação reserva a turma INTEIRA para quem
+ * compra; o pedido relê a mesma reserva, confere o texto aceito e cobra. As vagas nascem dos
+ * convites aceitos por cada família.
+ */
+export const FamilyAccountWorkshopGroupQuoteRequestSchema = z.strictObject({
+  operationId: id,
+  cohortId: id,
+})
+export const FamilyAccountWorkshopGroupQuoteViewSchema = z.strictObject({
+  operationId: id,
+  groupBookingId: id,
+  cohortId: id,
+  title: z.string().min(1).max(200),
+  timeZone: z.string().min(1).max(64),
+  expiresAt: z.iso.datetime({ offset: true }),
+  /** Quantas crianças a turma recebe. */
+  capacity: z.number().int().positive(),
+  occurrences: z
+    .array(
+      z.strictObject({
+        occurrenceId: id,
+        startsAt: z.iso.datetime({ offset: true }),
+        endsAt: z.iso.datetime({ offset: true }),
+      }),
+    )
+    .min(1)
+    .max(24),
+  groupOccurrencePriceCents: z.number().int().positive(),
+  totalCents: z.number().int().positive(),
+  guaranteeDays: z.number().int().min(0).max(30),
+  terms: z.strictObject({
+    version: z.string().min(1).max(100),
+    sha256: Sha256Schema,
+    text: z.string().min(1).max(4000),
+  }),
+})
+export type FamilyAccountWorkshopGroupQuoteView = z.infer<
+  typeof FamilyAccountWorkshopGroupQuoteViewSchema
+>
+export const FamilyAccountWorkshopGroupOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  operationId: id,
+  cohortId: id,
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: Sha256Schema,
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountWorkshopGroupOrderRequest = z.infer<
+  typeof FamilyAccountWorkshopGroupOrderRequestSchema
+>
+
 /** Família (pela borda) → funil: qual pedido acompanhar (só os da própria conta). */
 export const FamilyAccountSubscribeStatusRequestSchema = z.strictObject({ orderId: id })
 

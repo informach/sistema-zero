@@ -10,7 +10,11 @@ import {
 } from '@sistemazero/core/family-commerce'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { LiveSeatHoldCommandSchema, LiveSeatHoldReleaseCommandSchema } from '@sistemazero/core/live'
+import {
+  LiveGroupHoldCommandSchema,
+  LiveSeatHoldCommandSchema,
+  LiveSeatHoldReleaseCommandSchema,
+} from '@sistemazero/core/live'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { FamilyCommerceCoverageService } from '../../../application/commerce/family-commerce-coverage.service'
@@ -32,7 +36,10 @@ export function commerceFulfillmentRoutes(deps: {
   /** Cursos avulsos dos adultos da família (crédito do curso, proposta Família). */
   standaloneCourses?: Pick<StandaloneCoursePurchasesService, 'list'>
   /** Reserva da vaga de oficina durante a compra (Etapa 4). */
-  workshopHolds?: Pick<LiveService, 'holdSeat' | 'releaseSeatHold'>
+  workshopHolds?: Pick<
+    LiveService,
+    'holdSeat' | 'releaseSeatHold' | 'holdGroup' | 'releaseGroupHold'
+  >
 }) {
   return (
     new Elysia({ prefix: '/members/internal/commerce' })
@@ -78,6 +85,31 @@ export function commerceFulfillmentRoutes(deps: {
         {
           body: LiveSeatHoldReleaseCommandSchema,
           params: z.strictObject({ id: IdentityUuidSchema }),
+        },
+      )
+      // A turma exclusiva: a cotação reserva a turma inteira; a compra abandonada a desfaz.
+      .post(
+        '/workshop-groups',
+        ({ body }) => {
+          if (!deps.workshopHolds) throw new LiveUnavailableError('Oficinas indisponíveis agora.')
+          return deps.workshopHolds.holdGroup({
+            operationId: body.operationId,
+            cohortId: body.cohortId,
+            accountId: body.accountId,
+            holdMs: body.holdMs ?? null,
+          })
+        },
+        { body: LiveGroupHoldCommandSchema },
+      )
+      .post(
+        '/workshop-groups/:cohortId/release',
+        ({ body, params }) => {
+          if (!deps.workshopHolds) throw new LiveUnavailableError('Oficinas indisponíveis agora.')
+          return deps.workshopHolds.releaseGroupHold(params.cohortId, body.operationId)
+        },
+        {
+          body: LiveSeatHoldReleaseCommandSchema,
+          params: z.strictObject({ cohortId: IdentityUuidSchema }),
         },
       )
       .post('/profile-selections', ({ body }) => deps.service.selectProfilesAuthorized(body), {

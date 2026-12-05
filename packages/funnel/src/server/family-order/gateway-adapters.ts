@@ -21,7 +21,7 @@ import {
   familyOfferSlug,
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
-import { LiveSeatHoldViewSchema } from '@sistemazero/core/live'
+import { LiveGroupHoldViewSchema, LiveSeatHoldViewSchema } from '@sistemazero/core/live'
 import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
@@ -217,10 +217,25 @@ export function gatewayWorkshopHolds(gateway: GatewayClient): WorkshopHolds {
     }
     return read('members', result, LiveSeatHoldViewSchema)
   }
+  const group = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'Esta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveGroupHoldViewSchema)
+  }
   return {
     hold: (input) => call('/members/internal/commerce/workshop-holds', input),
     release: (holdId, operationId) =>
       call(`/members/internal/commerce/workshop-holds/${holdId}/release`, { operationId }),
+    holdGroup: (input) => group('/members/internal/commerce/workshop-groups', input),
+    releaseGroup: (cohortId, operationId) =>
+      group(`/members/internal/commerce/workshop-groups/${cohortId}/release`, { operationId }),
   }
 }
 

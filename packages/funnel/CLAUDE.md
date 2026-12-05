@@ -188,6 +188,12 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
     `official_workshop_participation` por encontro, `participantId` = a reserva, rateio e prazos
     do Core; cotação sintética sem o Catalog). O resto é o `persistBuiltOrder` de sempre: Pix ou
     cartão, idempotência pela chave, entrega ao Members no pagamento.
+  - **Turma exclusiva** (decisão preservada 9): `workshop-group-quote` (reserva a turma inteira
+    no Members, `holdGroup`, sem escolher criança) e `workshop-group-order` (8 KiB). O pedido é o
+    mesmo `createWorkshopOrder` com `exclusive: true` e `profileId: null`
+    (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
+    `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
+    preço do grupo por encontro e o texto `liveGroupTermsText`.
   - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
     ingresso em `family-account-http.test.ts` e
     `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).

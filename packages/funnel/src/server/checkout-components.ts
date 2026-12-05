@@ -4,6 +4,7 @@ import {
   type ComponentFulfillmentReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
   FamilyAccountSubscribeOrderRequestSchema,
+  FamilyAccountWorkshopGroupOrderRequestSchema,
   FamilyAccountWorkshopOrderRequestSchema,
   FamilyOrderCardSchema,
   type FamilyOrderChargeState,
@@ -62,7 +63,12 @@ import {
 } from './family-order/referral-basis'
 import { readOrderSnapshot } from './family-order/snapshot'
 import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
-import { buildWorkshopTicket, workshopTicketTerms } from './family-order/workshop-ticket'
+import {
+  buildWorkshopGroupTicket,
+  buildWorkshopTicket,
+  workshopGroupTerms,
+  workshopTicketTerms,
+} from './family-order/workshop-ticket'
 
 const uuid = z.uuid()
 export const CreateFamilyOrderInputSchema = z.strictObject({
@@ -114,6 +120,8 @@ export const CreateWorkshopOrderInputSchema = z.strictObject({
   operationId: uuid,
   cohortId: uuid,
   profileId: uuid.nullable(),
+  /** A turma inteira (exclusiva) em vez de uma vaga; sem perfil: as vagas vêm dos convites. */
+  exclusive: z.boolean().default(false),
   termsVersion: z.string().min(1).max(100),
   termsSha256: z.string().regex(/^[0-9a-f]{64}$/),
   payer: FamilyOrderPayerSchema,
@@ -1056,6 +1064,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     }
     if (!deps.workshopHolds)
       throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
+    if (input.exclusive && input.profileId !== null)
+      throw new FamilyOrderValidationError('A turma exclusiva não escolhe criança na compra.')
     const family = await deps.family.buyerFamily(input.accountId)
     account?.restrictBy(family)
     const { familyId } = family
@@ -1067,24 +1077,38 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     account?.assertCurrent()
     const orderId = stableUuid(input.accountId, input.idempotencyKey)
     const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
-    const hold = await deps.workshopHolds.hold({
-      operationId: input.operationId,
-      cohortId: input.cohortId,
-      accountId: input.accountId,
-      profileId: input.profileId,
-    })
+    const reserve = { operationId: input.operationId, cohortId: input.cohortId }
+    const reservation = input.exclusive
+      ? {
+          kind: 'group' as const,
+          hold: await deps.workshopHolds.holdGroup({ ...reserve, accountId: input.accountId }),
+        }
+      : {
+          kind: 'seat' as const,
+          hold: await deps.workshopHolds.hold({
+            ...reserve,
+            accountId: input.accountId,
+            profileId: input.profileId,
+          }),
+        }
     account?.assertCurrent()
-    const terms = workshopTicketTerms(hold)
+    const terms =
+      reservation.kind === 'group'
+        ? workshopGroupTerms(reservation.hold)
+        : workshopTicketTerms(reservation.hold)
     if (terms.version !== input.termsVersion || terms.sha256 !== input.termsSha256)
-      throw new FamilyOrderConflictError('O texto do ingresso mudou. Leia de novo antes de pagar.')
+      throw new FamilyOrderConflictError(
+        reservation.kind === 'group'
+          ? 'O texto da turma mudou. Leia de novo antes de pagar.'
+          : 'O texto do ingresso mudou. Leia de novo antes de pagar.',
+      )
     const now = deps.clock()
     const acceptedAt = now.toISOString()
-    const ticket = buildWorkshopTicket({
-      hold,
-      orderId,
-      operationId: input.operationId,
-      acceptedAt,
-    })
+    const build = { orderId, operationId: input.operationId, acceptedAt }
+    const ticket =
+      reservation.kind === 'group'
+        ? buildWorkshopGroupTicket({ ...build, hold: reservation.hold })
+        : buildWorkshopTicket({ ...build, hold: reservation.hold })
     const built = buildFamilyOrder({
       orderId,
       accountId: input.accountId,
@@ -1206,7 +1230,38 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         payer,
         payment: input.oneTimeMethod,
       })
-      if (JSON.stringify(body) !== JSON.stringify(reconstructed))
+      if (JSON.stringify(body) !== JSON.stringify(reconstructed) || input.exclusive)
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createWorkshopOrder(input, account)
+    },
+
+    /** A turma exclusiva pela conta: só o comando que a sessão autorizou (`workshop-group-order`). */
+    async createWorkshopGroupForAccount(
+      rawInput: CreateWorkshopOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('workshop-group-order', rawRequest)
+      const body = FamilyAccountWorkshopGroupOrderRequestSchema.parse(rawRequest)
+      const input = CreateWorkshopOrderInputSchema.parse(rawInput)
+      const { email: _email, ...payer } = input.payer
+      const reconstructed = FamilyAccountWorkshopGroupOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        operationId: input.operationId,
+        cohortId: input.cohortId,
+        termsVersion: input.termsVersion,
+        termsSha256: input.termsSha256,
+        payer,
+        payment: input.oneTimeMethod,
+      })
+      if (
+        JSON.stringify(body) !== JSON.stringify(reconstructed) ||
+        !input.exclusive ||
+        input.profileId !== null
+      )
         throw new FamilyOrderValidationError(
           'O pedido difere do comando autorizado pela sessão atual.',
         )

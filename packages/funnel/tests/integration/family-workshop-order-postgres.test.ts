@@ -2,7 +2,12 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { FamilyAccountWorkshopOrderRequest } from '@sistemazero/core/commerce/family-order'
-import type { LiveSeatHoldCommand, LiveSeatHoldView } from '@sistemazero/core/live'
+import type {
+  LiveGroupHoldCommand,
+  LiveGroupHoldView,
+  LiveSeatHoldCommand,
+  LiveSeatHoldView,
+} from '@sistemazero/core/live'
 import { eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -18,7 +23,6 @@ import {
   FamilyOrderValidationError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
-import { workshopTicketTerms } from '../../src/server/family-order/workshop-ticket'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import {
@@ -81,6 +85,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
     const members = membersDouble()
     const cohortId = randomUUID()
     const holds = new Map<string, LiveSeatHoldView>()
+    const groups = new Map<string, LiveGroupHoldView>()
     const asked: LiveSeatHoldCommand[] = []
     const workshopHolds = {
       async hold(input: LiveSeatHoldCommand): Promise<LiveSeatHoldView> {
@@ -117,6 +122,25 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
         return view
       },
       async release(): Promise<LiveSeatHoldView> {
+        throw new Error('Desfazer fora desta prova.')
+      },
+      async holdGroup(input: LiveGroupHoldCommand): Promise<LiveGroupHoldView> {
+        const known = groups.get(input.operationId)
+        if (known) return known
+        const seat = await workshopHolds.hold({ ...input, profileId: null })
+        const { holdId: _holdId, occurrencePriceCents: _price, ...base } = seat
+        const view: LiveGroupHoldView = {
+          ...base,
+          status: 'held',
+          expiresAt: '2026-12-05T13:00:00.000Z',
+          groupBookingId: randomUUID(),
+          capacity: 6,
+          groupOccurrencePriceCents: 39900,
+        }
+        groups.set(input.operationId, view)
+        return view
+      },
+      async releaseGroup(): Promise<LiveGroupHoldView> {
         throw new Error('Desfazer fora desta prova.')
       },
     }
@@ -167,7 +191,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
       members,
       service,
       subscribe,
-      async quote(operationId = randomUUID(), profileId: string | null = child) {
+      async quote(operationId: string = randomUUID(), profileId: string | null = child) {
         const body = { operationId, cohortId, profileId }
         return subscribe.workshopQuoteForAccount(
           accountId,
@@ -191,6 +215,23 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
           ...patch,
         }
       },
+      async groupQuote(operationId: string = randomUUID()) {
+        const body = { operationId, cohortId }
+        return subscribe.workshopGroupQuoteForAccount(
+          accountId,
+          body,
+          await syntheticFamilyAccountAuthority('workshop-group-quote', accountId, body, () => now),
+        )
+      },
+      async groupOrder(body: Record<string, unknown>) {
+        return subscribe.workshopGroupOrderForAccount(
+          accountId,
+          body,
+          PAYER.email,
+          await syntheticFamilyAccountAuthority('workshop-group-order', accountId, body, () => now),
+        )
+      },
+      payer,
       async order(body: FamilyAccountWorkshopOrderRequest) {
         return subscribe.workshopOrderForAccount(
           accountId,
@@ -305,6 +346,47 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
       await db.select().from(familyOrders).where(eq(familyOrders.accountId, ctx.accountId)),
     ).toHaveLength(0)
     expect(ctx.payments.calls).toHaveLength(0)
-    expect(workshopTicketTerms(await ctx.quote(quote.operationId)).sha256).toBe(quote.terms.sha256)
+    // A mesma operação devolve a mesma reserva e o mesmo texto.
+    expect((await ctx.quote(quote.operationId)).terms.sha256).toBe(quote.terms.sha256)
+  }, 60_000)
+
+  test('turma exclusiva: um pedido da turma inteira e a entrega do grupo ao Members', async () => {
+    const ctx = setup()
+    const quote = await ctx.groupQuote()
+    expect(quote.totalCents).toBe(79800)
+    const body = {
+      idempotencyKey: randomUUID(),
+      operationId: quote.operationId,
+      cohortId: ctx.cohortId,
+      termsVersion: quote.terms.version,
+      termsSha256: quote.terms.sha256,
+      payer: ctx.payer,
+      payment: { kind: 'pix' },
+    }
+    const view = await ctx.groupOrder(body)
+    expect(view).toMatchObject({ state: 'awaiting_payment', saleTotalCents: 79800 })
+    expect((await ctx.groupOrder(body)).orderId).toBe(view.orderId)
+    expect(ctx.payments.calls.map((call) => [call.kind, call.amountCents])).toEqual([
+      ['one_time', 79800],
+    ])
+    expect(
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-05T12:10:00.000Z'),
+        'grupo-1',
+      ),
+    ).toBe(200)
+    await ctx.service.runCycle()
+    const [command] = ctx.members.commands
+    expect(command?.component.delivery).toMatchObject({
+      kind: 'resource_access',
+      resources: [
+        {
+          kind: 'official_workshop_group',
+          groupBookingId: quote.groupBookingId,
+          offeringId: ctx.cohortId,
+        },
+      ],
+      profileCapacity: 6,
+    })
   }, 60_000)
 })

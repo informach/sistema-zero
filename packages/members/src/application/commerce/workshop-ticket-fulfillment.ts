@@ -13,10 +13,16 @@ import type { LiveService } from '../live/live.service'
  * oficinas confirma sob a trava da turma. Pagamento sem lugar ou ingresso torto voltam como
  * `needs_review` (a fila de atenção do funil), nunca como vaga a mais.
  *
- * A turma exclusiva (`official_workshop_group`) ainda não é entregue aqui.
+ * A turma exclusiva (`official_workshop_group`, um recurso só) confirma o grupo reservado na
+ * cotação para todos os encontros da turma; as vagas nascem depois, quando cada família convidada
+ * aceita com a própria criança.
  */
 export class WorkshopTicketFulfillment {
-  constructor(private readonly deps: { live: Pick<LiveService, 'confirmPurchasedSeat'> }) {}
+  constructor(
+    private readonly deps: {
+      live: Pick<LiveService, 'confirmPurchasedSeat' | 'confirmGroupBooking'>
+    },
+  ) {}
 
   static handles(command: ComponentFulfillmentCommand): boolean {
     return command.component.duration.kind === 'workshop_occurrences'
@@ -33,13 +39,50 @@ export class WorkshopTicketFulfillment {
     if (duration.kind !== 'workshop_occurrences') return review('O ingresso não é de oficina.')
     const delivery = component.delivery
     if (delivery.kind !== 'resource_access') return review('O ingresso não entrega acesso.')
-    if (delivery.resources.some((resource) => resource.kind === 'official_workshop_group'))
-      return {
-        status: 'awaiting_dependency',
-        operationId: command.operationId,
-        dependency: 'P1-16',
-        reason: 'Turma exclusiva: a entrega por convites chega numa etapa própria.',
+    const purchase = {
+      orderId: command.orderId,
+      componentId: command.componentId,
+      operationId: command.operationId,
+      generation: command.generation,
+      continuationEndsAt: duration.continuationEndsAt,
+      exportEndsAt: duration.exportEndsAt,
+    }
+    const completed = (grantIds: string[]): ComponentFulfillmentReceipt => ({
+      status: 'completed',
+      operationId: command.operationId,
+      source: {
+        kind: 'purchase',
+        id: purchaseSourceId(command.orderId, command.componentId),
+        version: command.generation,
+      },
+      grantIds,
+      allocationIds: [],
+    })
+    const groups = delivery.resources.flatMap((resource) =>
+      resource.kind === 'official_workshop_group' ? [resource] : [],
+    )
+    if (groups.length) {
+      const [group] = groups
+      if (
+        groups.length !== 1 ||
+        delivery.resources.length !== 1 ||
+        group!.offeringId !== duration.offeringId
+      )
+        return review('A turma exclusiva não aponta uma reserva só desta turma.')
+      try {
+        const result = await this.deps.live.confirmGroupBooking({
+          groupBookingId: group!.groupBookingId,
+          cohortId: duration.offeringId,
+          occurrenceIds: duration.occurrenceIds,
+          purchase,
+        })
+        return result.kind === 'review' ? review(result.reason) : completed([])
+      } catch (error) {
+        if (error instanceof LiveNotFoundError)
+          return review('A turma do ingresso não existe mais.')
+        throw error
       }
+    }
     const participants = delivery.resources.flatMap((resource) =>
       resource.kind === 'official_workshop_participation' ? [resource] : [],
     )
@@ -58,27 +101,10 @@ export class WorkshopTicketFulfillment {
         cohortId: duration.offeringId,
         occurrenceIds: duration.occurrenceIds,
         profileId: command.beneficiary.kind === 'profile' ? command.beneficiary.profileId : null,
-        purchase: {
-          orderId: command.orderId,
-          componentId: command.componentId,
-          operationId: command.operationId,
-          generation: command.generation,
-          continuationEndsAt: duration.continuationEndsAt,
-          exportEndsAt: duration.exportEndsAt,
-        },
+        purchase,
       })
       if (result.kind === 'review') return review(result.reason)
-      return {
-        status: 'completed',
-        operationId: command.operationId,
-        source: {
-          kind: 'purchase',
-          id: purchaseSourceId(command.orderId, command.componentId),
-          version: command.generation,
-        },
-        grantIds: result.grantIds,
-        allocationIds: [],
-      }
+      return completed(result.grantIds)
     } catch (error) {
       if (error instanceof LiveNotFoundError) return review('A turma do ingresso não existe mais.')
       throw error

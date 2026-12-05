@@ -56,5 +56,8 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     // pedido relê a reserva e cobra no Payments. O estado é o `subscribe-status`.
     route('workshop-quote', 30, { timeoutMs: 20_000 }),
     route('workshop-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
+    // A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra.
+    route('workshop-group-quote', 30, { timeoutMs: 20_000 }),
+    route('workshop-group-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
   ]
 }

@@ -30,7 +30,12 @@ import type {
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
-import type { LiveSeatHoldCommand, LiveSeatHoldView } from '@sistemazero/core/live'
+import type {
+  LiveGroupHoldCommand,
+  LiveGroupHoldView,
+  LiveSeatHoldCommand,
+  LiveSeatHoldView,
+} from '@sistemazero/core/live'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
@@ -128,6 +133,9 @@ export interface LibraryDirectory {
 export interface WorkshopHolds {
   hold(input: Readonly<LiveSeatHoldCommand>): Promise<LiveSeatHoldView>
   release(holdId: string, operationId: string): Promise<LiveSeatHoldView>
+  /** A turma exclusiva: a turma inteira reservada para quem compra. */
+  holdGroup(input: Readonly<LiveGroupHoldCommand>): Promise<LiveGroupHoldView>
+  releaseGroup(cohortId: string, operationId: string): Promise<LiveGroupHoldView>
 }
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {

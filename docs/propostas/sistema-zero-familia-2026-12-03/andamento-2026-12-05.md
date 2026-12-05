@@ -237,6 +237,17 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Pendente:**
   - Desfazer a reserva quando a cobrança fecha sem pagamento. Hoje ela vence sozinha em 60 min,
     pela varredura do members.
-  - Turma exclusiva (item 4).
   - Formação mínima e cancelamento da ocorrência.
   - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
+
+## Fase 1, item 4: turma exclusiva com convidados (decisão preservada 9)
+
+- **Compra:** a turma inteira, pelo preço do grupo por encontro definido pela equipe. Só turma sem
+  nenhum lugar tomado e antes do primeiro encontro; enquanto reservada ou paga, sai da venda avulsa.
+- **Convites:** link de uso único por lugar, até o primeiro encontro. Cada família entra com a própria
+  conta e escolhe só a própria criança; o comprador vê só "vazio / convidado / aceito".
+- **Antes do início:** o comprador libera o lugar e convida outra família (sem devolução). Depois,
+  o lugar não troca de criança.
+- **Banco:** sem migration (documento da turma; vaga com origem `group`).
+- **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê, com
+  caso e autoridade); a tela do Família vem no próximo commit.

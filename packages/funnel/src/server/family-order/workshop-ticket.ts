@@ -5,8 +5,11 @@ import type {
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
 import {
+  LIVE_GROUP_TERMS_VERSION,
   LIVE_TICKET_TERMS_VERSION,
+  type LiveGroupHoldView,
   type LiveSeatHoldView,
+  liveGroupTermsText,
   liveTicketPrice,
   liveTicketTermsText,
 } from '@sistemazero/core/live'
@@ -20,91 +23,116 @@ import { FamilyOrderConflictError } from './ports'
 
 /** O produto "ingresso de oficina oficial do Sistema Zero" (estável, não vem do Catalog). */
 export const OFFICIAL_WORKSHOP_PRODUCT_ID = stableUuid('sistemazero', 'official-workshop-ticket')
+/** A turma exclusiva da oficina oficial (a turma inteira para um grupo). */
+export const OFFICIAL_WORKSHOP_GROUP_PRODUCT_ID = stableUuid(
+  'sistemazero',
+  'official-workshop-group',
+)
 /** Sete dias de arrependimento da compra à distância (CDC art. 49), como as outras compras. */
 export const OFFICIAL_WORKSHOP_GUARANTEE_DAYS = 7
 
+type Terms = { version: string; sha256: string; text: string }
+const termsOf = (version: string, text: string): Terms => ({
+  version,
+  sha256: createHash('sha256').update(text).digest('hex'),
+  text,
+})
+
 /** O texto do ingresso e o hash que a família aceita (o pedido confere de novo). */
-export function workshopTicketTerms(hold: LiveSeatHoldView) {
+export function workshopTicketTerms(hold: LiveSeatHoldView): Terms {
   if (hold.occurrencePriceCents === null)
     throw new FamilyOrderConflictError('Esta turma não está à venda.')
-  const text = liveTicketTermsText({
-    title: hold.title,
-    occurrences: hold.occurrences.length,
-    occurrencePriceCents: hold.occurrencePriceCents,
-  })
-  return {
-    version: LIVE_TICKET_TERMS_VERSION,
-    sha256: createHash('sha256').update(text).digest('hex'),
-    text,
-  }
+  return termsOf(
+    LIVE_TICKET_TERMS_VERSION,
+    liveTicketTermsText({
+      title: hold.title,
+      occurrences: hold.occurrences.length,
+      occurrencePriceCents: hold.occurrencePriceCents,
+    }),
+  )
 }
 
-/**
- * O ingresso montado a partir da RESERVA do Members (proposta Família, Etapa 4): um componente de
- * todos os encontros da turma, com o rateio por encontro, a vaga reservada em cada participação e
- * os prazos do acesso local; a linha da cotação; e a cotação só do ingresso, sem o Catalog (a
- * oferta oficial é da turma). O preço e os encontros vêm do servidor, nunca do corpo.
- */
-export function buildWorkshopTicket(input: {
-  hold: LiveSeatHoldView
-  orderId: string
-  operationId: string
-  acceptedAt: string
-}): {
+/** O texto da turma exclusiva e o hash que quem compra aceita. */
+export function workshopGroupTerms(hold: LiveGroupHoldView): Terms {
+  if (hold.groupOccurrencePriceCents === null)
+    throw new FamilyOrderConflictError('Esta turma não é vendida inteira.')
+  return termsOf(
+    LIVE_GROUP_TERMS_VERSION,
+    liveGroupTermsText({
+      title: hold.title,
+      occurrences: hold.occurrences.length,
+      capacity: hold.capacity,
+      groupOccurrencePriceCents: hold.groupOccurrencePriceCents,
+    }),
+  )
+}
+
+type Ticket = {
   component: PurchasedOfferComponent
   line: PricingQuoteSnapshot['lines'][number]
   quote: Pick<FamilyPricingQuote, 'components' | 'snapshot'>
-} {
-  const { hold } = input
-  if (!hold.current || hold.status !== 'held' || !hold.expiresAt)
-    throw new FamilyOrderConflictError(
-      'A vaga reservada venceu ou mudou. Volte à oficina para reservar de novo.',
-    )
-  if (Date.parse(hold.expiresAt) <= Date.parse(input.acceptedAt))
-    throw new FamilyOrderConflictError(
-      'A vaga reservada venceu. Volte à oficina para reservar de novo.',
-    )
-  if (hold.occurrencePriceCents === null)
-    throw new FamilyOrderConflictError('Esta turma não está à venda.')
-  const terms = workshopTicketTerms(hold)
+}
+type Resources = Extract<
+  PurchasedOfferComponent['delivery'],
+  { kind: 'resource_access' }
+>['resources']
+
+/**
+ * O componente, a linha e a cotação só da oficina (sem o Catalog: a oferta oficial é da turma). O
+ * preço e os encontros vêm da reserva do Members, nunca do corpo; o rateio e os prazos, do Core.
+ */
+function buildTicket(input: {
+  orderId: string
+  operationId: string
+  acceptedAt: string
+  reservationId: string
+  cohortId: string
+  description: string
+  productId: string
+  timeZone: string
+  expiresAt: string
+  unitPriceCents: number
+  occurrences: LiveSeatHoldView['occurrences']
+  resources: Resources
+  profileCapacity: number
+  terms: Terms
+}): Ticket {
+  if (Date.parse(input.expiresAt) <= Date.parse(input.acceptedAt))
+    throw new FamilyOrderConflictError('A reserva venceu. Volte à oficina para reservar de novo.')
   const price = liveTicketPrice(
-    { occurrencePriceCents: hold.occurrencePriceCents },
-    hold.occurrences,
+    { occurrencePriceCents: input.unitPriceCents },
+    input.occurrences,
     input.acceptedAt,
-    hold.timeZone,
+    input.timeZone,
   )
-  const count = hold.occurrences.length
-  const componentId = stableUuid(input.orderId, 'workshop', hold.holdId)
+  const count = input.occurrences.length
+  const componentId = stableUuid(input.orderId, 'workshop', input.reservationId)
   const component: PurchasedOfferComponent = {
     id: componentId,
-    description: `Ingresso da oficina ${hold.title}`.slice(0, 500),
+    description: input.description.slice(0, 500),
     grossCents: price.totalCents,
     discountCents: 0,
     netCents: price.totalCents,
     sourceOffer: {
-      productId: OFFICIAL_WORKSHOP_PRODUCT_ID,
-      offerId: hold.cohortId,
+      productId: input.productId,
+      offerId: input.cohortId,
       offerRevision: 1,
-      termsVersion: terms.version,
-      termsSha256: terms.sha256,
+      termsVersion: input.terms.version,
+      termsSha256: input.terms.sha256,
       acceptanceRecordRef: stableUuid(input.orderId, 'acceptance', componentId),
       acceptedAt: input.acceptedAt,
     },
     delivery: {
       kind: 'resource_access',
-      resources: hold.occurrences.map((occurrence) => ({
-        kind: 'official_workshop_participation' as const,
-        occurrenceId: occurrence.occurrenceId,
-        participantId: hold.holdId,
-      })),
+      resources: input.resources,
       actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
-      profileCapacity: 1,
+      profileCapacity: input.profileCapacity,
     },
     acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
     duration: {
       kind: 'workshop_occurrences',
-      offeringId: hold.cohortId,
-      occurrenceIds: hold.occurrences.map((occurrence) => occurrence.occurrenceId),
+      offeringId: input.cohortId,
+      occurrenceIds: input.occurrences.map((occurrence) => occurrence.occurrenceId),
       preparationStartsAt: price.preparationStartsAt,
       continuationEndsAt: price.continuationEndsAt,
       exportEndsAt: price.exportEndsAt,
@@ -119,11 +147,7 @@ export function buildWorkshopTicket(input: {
   }
   const line: PricingQuoteSnapshot['lines'][number] = {
     componentId,
-    priceScheduleId: stableUuid(
-      'official-workshop-price',
-      hold.cohortId,
-      String(hold.occurrencePriceCents),
-    ),
+    priceScheduleId: stableUuid(input.productId, input.cohortId, String(input.unitPriceCents)),
     priceScheduleVersion: 1,
     qualifyingQuantity: count,
     billableQuantity: count,
@@ -133,7 +157,7 @@ export function buildWorkshopTicket(input: {
         from: 1,
         through: count,
         quantity: count,
-        unitPriceCents: hold.occurrencePriceCents,
+        unitPriceCents: input.unitPriceCents,
         subtotalCents: price.totalCents,
       },
     ],
@@ -146,20 +170,106 @@ export function buildWorkshopTicket(input: {
   return {
     component,
     line,
-    // Sem componente do Catalog: o `buildFamilyOrder` acrescenta a linha do ingresso.
+    // Sem componente do Catalog: o `buildFamilyOrder` acrescenta a linha da oficina.
     quote: {
       components: [],
       snapshot: {
         id: stableUuid(input.operationId, 'workshop-quote'),
         quotedAt: input.acceptedAt,
-        expiresAt: hold.expiresAt,
+        expiresAt: input.expiresAt,
         currency: 'BRL',
         lines: [],
         saleTotalCents: 0,
         appliedCreditCents: 0,
         newMoneyChargedCents: 0,
-        acceptedTermsVersion: terms.version,
+        acceptedTermsVersion: input.terms.version,
       },
     },
   }
+}
+
+/**
+ * O ingresso montado a partir da RESERVA da vaga (proposta Família, Etapa 4): todos os encontros
+ * da turma, com o rateio por encontro, a vaga reservada em cada participação e os prazos do acesso
+ * local.
+ */
+export function buildWorkshopTicket(input: {
+  hold: LiveSeatHoldView
+  orderId: string
+  operationId: string
+  acceptedAt: string
+}): Ticket {
+  const { hold } = input
+  if (!hold.current || hold.status !== 'held' || !hold.expiresAt)
+    throw new FamilyOrderConflictError(
+      'A vaga reservada venceu ou mudou. Volte à oficina para reservar de novo.',
+    )
+  if (hold.occurrencePriceCents === null)
+    throw new FamilyOrderConflictError('Esta turma não está à venda.')
+  if (Date.parse(hold.expiresAt) <= Date.parse(input.acceptedAt))
+    throw new FamilyOrderConflictError(
+      'A vaga reservada venceu. Volte à oficina para reservar de novo.',
+    )
+  return buildTicket({
+    orderId: input.orderId,
+    operationId: input.operationId,
+    acceptedAt: input.acceptedAt,
+    reservationId: hold.holdId,
+    cohortId: hold.cohortId,
+    description: `Ingresso da oficina ${hold.title}`,
+    productId: OFFICIAL_WORKSHOP_PRODUCT_ID,
+    timeZone: hold.timeZone,
+    expiresAt: hold.expiresAt,
+    unitPriceCents: hold.occurrencePriceCents,
+    occurrences: hold.occurrences,
+    resources: hold.occurrences.map((occurrence) => ({
+      kind: 'official_workshop_participation' as const,
+      occurrenceId: occurrence.occurrenceId,
+      participantId: hold.holdId,
+    })),
+    profileCapacity: 1,
+    terms: workshopTicketTerms(hold),
+  })
+}
+
+/**
+ * A turma exclusiva montada a partir da RESERVA do grupo (decisão preservada 9): a turma inteira,
+ * com o preço do grupo por encontro, um recurso de grupo e a capacidade da turma. As vagas nascem
+ * depois, dos convites aceitos.
+ */
+export function buildWorkshopGroupTicket(input: {
+  hold: LiveGroupHoldView
+  orderId: string
+  operationId: string
+  acceptedAt: string
+}): Ticket {
+  const { hold } = input
+  if (!hold.current || hold.status !== 'held')
+    throw new FamilyOrderConflictError(
+      'A turma reservada venceu ou mudou. Volte à oficina para reservar de novo.',
+    )
+  if (hold.groupOccurrencePriceCents === null)
+    throw new FamilyOrderConflictError('Esta turma não é vendida inteira.')
+  return buildTicket({
+    orderId: input.orderId,
+    operationId: input.operationId,
+    acceptedAt: input.acceptedAt,
+    reservationId: hold.groupBookingId,
+    cohortId: hold.cohortId,
+    description: `Turma exclusiva da oficina ${hold.title}`,
+    productId: OFFICIAL_WORKSHOP_GROUP_PRODUCT_ID,
+    timeZone: hold.timeZone,
+    expiresAt: hold.expiresAt,
+    unitPriceCents: hold.groupOccurrencePriceCents,
+    occurrences: hold.occurrences,
+    resources: [
+      {
+        kind: 'official_workshop_group',
+        groupBookingId: hold.groupBookingId,
+        offeringId: hold.cohortId,
+      },
+    ],
+    profileCapacity: hold.capacity,
+    terms: workshopGroupTerms(hold),
+  })
 }

@@ -52,7 +52,7 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
       capacity,
       accessDays: 30,
       teacherIds: [admin.id],
-      sale: { occurrencePriceCents: 8990 },
+      sale: { occurrencePriceCents: 8990, groupOccurrencePriceCents: 39900 },
       schedule: [{ startsAt: '2026-11-14T17:00:00.000Z', endsAt: '2026-11-14T18:00:00.000Z' }],
     })
     await live.updateCohort(admin, cohort.id, { status: 'open' })
@@ -148,5 +148,29 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
       (error: unknown) => error,
     )
     expect(invalid instanceof Error).toBe(true)
+  })
+
+  test('turma exclusiva: a reserva no documento da turma, achada pelo comprador e pela varredura', async () => {
+    const f = await setup(2)
+    const buyer = randomUUID()
+    const held = await f.live.holdGroup({
+      operationId: randomUUID(),
+      cohortId: f.cohort.id,
+      accountId: buyer,
+    })
+    const mine = await f.repository.cohortsWithGroupOf(buyer)
+    expect(mine.map((item) => item.cohort.id)).toEqual([f.cohort.id])
+    expect(mine[0]?.cohort.group?.slots).toHaveLength(2)
+    expect(await f.repository.cohortsWithGroupOf(randomUUID())).toEqual([])
+    expect(
+      await f.repository.cohortsWithExpiredHolds(new Date('2026-11-07T12:10:00.000Z')),
+    ).not.toContain(f.cohort.id)
+    f.setTime('2026-11-07T13:00:00.000Z')
+    expect(
+      await f.repository.cohortsWithExpiredHolds(new Date('2026-11-07T13:00:00.000Z')),
+    ).toContain(f.cohort.id)
+    expect(await f.live.releaseExpiredHolds()).toBeGreaterThanOrEqual(1)
+    const stored = await f.repository.findCohort(f.cohort.id)
+    expect(stored?.cohort.group).toMatchObject({ id: held.groupBookingId, status: 'released' })
   })
 })
