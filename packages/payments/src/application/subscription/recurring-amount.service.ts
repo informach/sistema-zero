@@ -400,7 +400,18 @@ export class RecurringAmountService {
   }
 }
 
-function receipt(
+/**
+ * O contrato do funil continua com quatro estados: a resolução da equipe chega como `confirmed`
+ * (o valor novo vale) ou `abandoned` (a mensalidade ficou com o valor anterior; o funil pede de
+ * novo com outra chave, como em qualquer mudança não feita).
+ */
+function receiptState(state: RecurringAmountChange['state']): RecurringAmountReceipt['state'] {
+  if (state === 'TEAM_CONFIRMED') return 'confirmed'
+  if (state === 'TEAM_RESTORED') return 'abandoned'
+  return state.toLowerCase() as RecurringAmountReceipt['state']
+}
+
+export function receipt(
   subscription: SubscriptionAggregate,
   change: RecurringAmountChange,
 ): RecurringAmountReceipt {
@@ -409,7 +420,7 @@ function receipt(
     key: change.key,
     previousCents: Number(change.fromCents),
     amountCents: Number(change.toCents),
-    state: change.state.toLowerCase() as RecurringAmountReceipt['state'],
+    state: receiptState(change.state),
     requestedAt: change.requestedAt,
     resolvedAt: change.resolvedAt,
     currentCents: Number(subscription.amount.amountInCents),

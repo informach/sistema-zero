@@ -19,6 +19,8 @@ import {
   planRecurringAmountChange,
   RECURRING_AMOUNT_METADATA_KEY,
   type RecurringAmountChange,
+  RecurringAmountConflictError,
+  type RecurringAmountTeamResolution,
   RecurringAmountUnavailableError,
   readRecurringAmountChanges,
 } from './recurring-amount'
@@ -514,6 +516,56 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       note: note ? note.slice(0, 500) : null,
     }
     this.state.metadata = { ...this.state.metadata, [RECURRING_AMOUNT_METADATA_KEY]: next }
+    this.touch()
+    return true
+  }
+
+  /**
+   * A equipe fecha uma mudança em `REVIEW` depois de conferir a Efí de novo: `TEAM_CONFIRMED`
+   * (a Efí cobra o valor novo; o agregado passa a esperá-lo) ou `TEAM_RESTORED` (a Efí continua
+   * com o valor anterior). Quem confere a Efí é o serviço; aqui ficam as regras do agregado.
+   * Repetir a mesma resolução devolve `false`; outra resolução sobre a já fechada é conflito.
+   */
+  resolveRecurringAmountByTeam(
+    input: Readonly<{
+      key: string
+      consumerId: string
+      outcome: RecurringAmountTeamResolution
+      actorId: string
+      note: string
+    }>,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state === input.outcome) return false
+    if (change.state !== 'REVIEW')
+      throw new RecurringAmountConflictError('Esta mudança não está em revisão.')
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.resolvedAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à revisão')
+    if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+      throw new RecurringAmountConflictError('O valor recorrente mudou por outro caminho.')
+    if (input.outcome === 'TEAM_CONFIRMED')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: input.outcome,
+      resolvedAt: now.toISOString(),
+      note: input.note.trim().slice(0, 500),
+      resolvedBy: input.actorId,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(next),
+    }
     this.touch()
     return true
   }

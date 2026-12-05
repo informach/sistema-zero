@@ -123,6 +123,56 @@ describe('Histórico do valor recorrente (leitor estrito)', () => {
   ])('falha fechado: %s', (_name, value) => {
     expect(() => readRecurringAmountChanges(value)).toThrow(ValidationError)
   })
+
+  const ACTOR = '00000000-0000-4000-8000-0000000000aa'
+  const team = (overrides: Record<string, unknown> = {}) => ({
+    ...change({ state: 'TEAM_CONFIRMED', note: 'A cobrança do meio saiu com o valor anterior.' }),
+    resolvedBy: ACTOR,
+    ...overrides,
+  })
+
+  test('resolução da equipe: 12 campos, autor uuid, nota e execução ACK ou incerta', () => {
+    expect(readRecurringAmountChanges([team()])[0]?.resolvedBy).toBe(ACTOR)
+    const uncertain = team({
+      state: 'TEAM_RESTORED',
+      execution: {
+        id: crypto.randomUUID(),
+        startedAt: NOW.toISOString(),
+        outcome: 'UNKNOWN',
+        settledAt: NOW.toISOString(),
+      },
+    })
+    expect(readRecurringAmountChanges([uncertain])[0]?.state).toBe('TEAM_RESTORED')
+  })
+
+  test.each([
+    [
+      'sem autor',
+      (() => {
+        const { resolvedBy: _, ...rest } = team()
+        return [rest]
+      })(),
+    ],
+    ['autor que não é uuid', [team({ resolvedBy: 'equipe' })]],
+    ['sem nota', [team({ note: null })]],
+    ['autor fora da resolução da equipe', [{ ...change(), resolvedBy: ACTOR }]],
+    [
+      'execução NOT_SENT',
+      [
+        team({
+          execution: {
+            id: crypto.randomUUID(),
+            startedAt: NOW.toISOString(),
+            outcome: 'NOT_SENT',
+            settledAt: NOW.toISOString(),
+          },
+        }),
+      ],
+    ],
+    ['sem data de resolução', [team({ resolvedAt: null })]],
+  ])('resolução da equipe falha fechado: %s', (_name, value) => {
+    expect(() => readRecurringAmountChanges(value)).toThrow(ValidationError)
+  })
 })
 
 describe('Plano de mudança do valor recorrente', () => {
@@ -269,6 +319,100 @@ describe('Agregado: valor recorrente', () => {
     expect(() => pending.requestRecurringAmount(input, NOW)).toThrow(
       RecurringAmountUnavailableError,
     )
+  })
+
+  function inReview(cents: bigint = 29_700n) {
+    const subscription = active()
+    subscription.requestRecurringAmount(
+      { ...input, toCents: cents === 29_700n ? 34_690n : cents },
+      NOW,
+    )
+    const executor = crypto.randomUUID()
+    subscription.claimRecurringAmountExecution('k1', 'funnel', executor, NOW)
+    subscription.settleRecurringAmountExecution(
+      'k1',
+      'funnel',
+      executor,
+      'UNKNOWN',
+      'Rede incerta',
+      NOW,
+    )
+    return subscription
+  }
+  const LATER = new Date(NOW.getTime() + 60_000)
+  const teamInput = {
+    key: 'k1',
+    consumerId: 'funnel',
+    actorId: '00000000-0000-4000-8000-0000000000aa',
+    note: '  Conferido na Efí: cobra o valor novo.  ',
+  }
+
+  test('equipe confirma a revisão: o valor novo passa a valer, com autor e nota', () => {
+    const subscription = inReview()
+    expect(
+      subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_CONFIRMED' }, LATER),
+    ).toBe(true)
+    expect(subscription.amount.amountInCents).toBe(34_690n)
+    const [resolved] = SubscriptionAggregate.restore(
+      subscription.toSnapshot(),
+    ).recurringAmountChanges
+    expect(resolved).toMatchObject({
+      state: 'TEAM_CONFIRMED',
+      resolvedBy: teamInput.actorId,
+      note: 'Conferido na Efí: cobra o valor novo.',
+      resolvedAt: LATER.toISOString(),
+    })
+    // Repetir é a mesma coisa; a outra resolução é conflito.
+    expect(
+      subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_CONFIRMED' }, LATER),
+    ).toBe(false)
+    expect(() =>
+      subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_RESTORED' }, LATER),
+    ).toThrow(RecurringAmountConflictError)
+    // Fechada, a revisão deixa de segurar a próxima mudança.
+    subscription.requestRecurringAmount({ ...input, key: 'k2', toCents: 29_700n }, LATER)
+    expect(subscription.recurringAmountChanges[1]?.state).toBe('REQUESTED')
+  })
+
+  test('equipe mantém o valor anterior: o agregado não muda de valor', () => {
+    const subscription = inReview()
+    expect(
+      subscription.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_RESTORED' }, LATER),
+    ).toBe(true)
+    expect(subscription.amount.amountInCents).toBe(29_700n)
+    expect(subscription.recurringAmountChanges[0]?.state).toBe('TEAM_RESTORED')
+  })
+
+  test('equipe só fecha revisão, com relógio coerente e o valor anterior ainda esperado', () => {
+    const requested = active()
+    requested.requestRecurringAmount(input, NOW)
+    expect(() =>
+      requested.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_CONFIRMED' }, LATER),
+    ).toThrow(RecurringAmountConflictError)
+    expect(() =>
+      inReview().resolveRecurringAmountByTeam(
+        { ...teamInput, key: 'outra', outcome: 'TEAM_CONFIRMED' },
+        LATER,
+      ),
+    ).toThrow(ValidationError)
+    expect(() =>
+      inReview().resolveRecurringAmountByTeam(
+        { ...teamInput, outcome: 'TEAM_CONFIRMED' },
+        new Date(NOW.getTime() - 1),
+      ),
+    ).toThrow(ValidationError)
+    expect(() =>
+      inReview().resolveRecurringAmountByTeam(
+        { ...teamInput, actorId: 'equipe', outcome: 'TEAM_CONFIRMED' },
+        LATER,
+      ),
+    ).toThrow(ValidationError)
+    const moved = inReview()
+    const snapshot = moved.toSnapshot()
+    const changed = SubscriptionAggregate.restore({ ...snapshot, amountInCents: 31_000n })
+    expect(() =>
+      changed.resolveRecurringAmountByTeam({ ...teamInput, outcome: 'TEAM_CONFIRMED' }, LATER),
+    ).toThrow(RecurringAmountConflictError)
   })
 
   test('a mudança sobrevive ao snapshot', () => {

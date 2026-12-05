@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Mensalidade em revisão: a fila da equipe (proposta Família, 04/12/2026)
+
+`commerce/family-order.ts`, Payments (admin) ↔ equipe, todos estritos:
+`RecurringAmountReviewItemSchema` (a mudança em revisão: assinatura, consumidor, chave, de/para em
+centavos, item, quando pediu e quando entrou em revisão, motivo, valor atual, estado da assinatura,
+e-mail do cliente), `RecurringAmountReviewListSchema` (até 100), `RecurringAmountReviewDetailSchema`
+(a mudança + a Efí lida agora ou `null`, `canConfirm`, `canRestore`) e
+`RecurringAmountTeamResolutionRequestSchema` (`{consumerId, key, resolution:
+new_amount|previous_amount, note}` com a nota de 10 a 500 caracteres depois do trim). O
+`RecurringAmountReceiptSchema` do funil NÃO mudou (o Payments traduz os estados da equipe).
+
 ## Criança extra na mensalidade: contratos (proposta Família, 04/12/2026)
 
 `commerce/family-order.ts`: `RECURRING_RIDER_STATES` (`joining`, `active`, `leaving`, `ended`,

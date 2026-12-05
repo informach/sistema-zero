@@ -16,8 +16,32 @@ export const RECURRING_AMOUNT_HISTORY_LIMIT = 60
 export const RECURRING_AMOUNT_MIN_CENTS = 300n
 const KNOWN_CHARGES_LIMIT = 400
 
-export type RecurringAmountState = 'REQUESTED' | 'CONFIRMED' | 'ABANDONED' | 'REVIEW'
-const STATES = ['REQUESTED', 'CONFIRMED', 'ABANDONED', 'REVIEW'] as const
+/**
+ * `TEAM_CONFIRMED` e `TEAM_RESTORED`: a equipe fechou uma mudança em `REVIEW` depois de conferir a
+ * Efí de novo (o valor novo vale / o valor anterior continua). Só elas têm `resolvedBy`.
+ */
+export type RecurringAmountState =
+  | 'REQUESTED'
+  | 'CONFIRMED'
+  | 'ABANDONED'
+  | 'REVIEW'
+  | 'TEAM_CONFIRMED'
+  | 'TEAM_RESTORED'
+const STATES = [
+  'REQUESTED',
+  'CONFIRMED',
+  'ABANDONED',
+  'REVIEW',
+  'TEAM_CONFIRMED',
+  'TEAM_RESTORED',
+] as const
+export type RecurringAmountTeamResolution = 'TEAM_CONFIRMED' | 'TEAM_RESTORED'
+export function isTeamResolution(
+  state: RecurringAmountState,
+): state is RecurringAmountTeamResolution {
+  return state === 'TEAM_CONFIRMED' || state === 'TEAM_RESTORED'
+}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export interface RecurringAmountExecution {
   id: string
@@ -41,6 +65,8 @@ export interface RecurringAmountChange {
   knownChargeIds: string[]
   note: string | null
   execution: RecurringAmountExecution | null
+  /** Conta da equipe que fechou a revisão; só em `TEAM_CONFIRMED`/`TEAM_RESTORED`. */
+  resolvedBy?: string
 }
 
 export class RecurringAmountConflictError extends DomainError {
@@ -73,7 +99,7 @@ function readExecution(value: unknown): RecurringAmountExecution | null {
     !record(value) ||
     Object.keys(value).length !== 4 ||
     typeof value.id !== 'string' ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.id) ||
+    !UUID.test(value.id) ||
     !instant(value.startedAt) ||
     !(value.settledAt === null || instant(value.settledAt)) ||
     !(
@@ -96,9 +122,15 @@ function readExecution(value: unknown): RecurringAmountExecution | null {
 }
 
 function readOne(value: unknown): RecurringAmountChange {
+  const team =
+    record(value) && (value.state === 'TEAM_CONFIRMED' || value.state === 'TEAM_RESTORED')
   if (
     !record(value) ||
-    Object.keys(value).length !== 11 ||
+    Object.keys(value).length !== (team ? 12 : 11) ||
+    (team
+      ? typeof value.resolvedBy !== 'string' || !UUID.test(value.resolvedBy)
+      : 'resolvedBy' in value) ||
+    (team && value.note === null) ||
     !text(value.key, 200) ||
     !text(value.consumerId, 200) ||
     !cents(value.fromCents) ||
@@ -127,6 +159,8 @@ function readOne(value: unknown): RecurringAmountChange {
       execution.outcome !== 'ACKNOWLEDGED') ||
     (execution?.outcome === 'EXECUTING' && value.state !== 'REQUESTED') ||
     (value.state === 'REVIEW' && !execution) ||
+    // A equipe só fecha o que a execução deixou em revisão (ACK ou chamada incerta).
+    (team && execution?.outcome !== 'ACKNOWLEDGED' && execution?.outcome !== 'UNKNOWN') ||
     (typeof value.resolvedAt === 'string' &&
       execution?.settledAt &&
       Date.parse(value.resolvedAt) < Date.parse(execution.settledAt))
@@ -144,6 +178,7 @@ function readOne(value: unknown): RecurringAmountChange {
     knownChargeIds: [...(value.knownChargeIds as string[])],
     note: value.note as string | null,
     execution,
+    ...(team ? { resolvedBy: value.resolvedBy as string } : {}),
   }
 }
 

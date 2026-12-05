@@ -24,6 +24,7 @@ import { GetSubscriptionStatsService } from '../../src/application/payments-stat
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { RecurringAmountService } from '../../src/application/subscription/recurring-amount.service'
+import { RecurringAmountReviewService } from '../../src/application/subscription/recurring-amount-review.service'
 import { RetrySubscriptionChargeService } from '../../src/application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from '../../src/application/subscription-card/update-subscription-card.service'
 import { ConfirmSubscriptionPeriodService } from '../../src/application/subscription-recovery/confirm-subscription-period.service'
@@ -396,6 +397,18 @@ function buildApp(opts: BuildOpts = {}) {
     recurringAmounts: new RecurringAmountService(
       subscriptionRepo,
       subscriptionOperations,
+      gateway,
+      silentLogger,
+    ),
+    recurringAmountReview: new RecurringAmountReviewService(
+      {
+        listSubscriptionIdsInReview: async (limit) =>
+          [...subscriptionRepo.byId.values()]
+            .filter((item) => item.recurringAmountChanges.some((c) => c.state === 'REVIEW'))
+            .map((item) => item.id)
+            .slice(0, limit),
+      },
+      subscriptionRepo,
       gateway,
       silentLogger,
     ),
@@ -1098,6 +1111,103 @@ describe('HTTP server', () => {
     expect(((await unavailable.json()) as { error: { code: string } }).error.code).toBe(
       'RECURRING_AMOUNT_UNAVAILABLE',
     )
+  })
+
+  test('mensalidade em revisão: equipe lê, só a própria conta admin fecha, corpo estrito', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp({
+      requireAdmin: true,
+      internalToken: 'qa-recurring-review',
+    })
+    const subscription = SubscriptionAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(29_700),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'plan-familia',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(`familia-${crypto.randomUUID()}`),
+    })
+    subscription.registerProviderSubscription('provider-familia')
+    subscription.activate()
+    const now = new Date()
+    subscription.requestRecurringAmount(
+      {
+        consumerId: 'sys-a',
+        key: 'extra:pedido-1:entra',
+        toCents: 34_690n,
+        itemName: 'Família + 1',
+        knownChargeIds: [],
+      },
+      now,
+    )
+    const executor = crypto.randomUUID()
+    subscription.claimRecurringAmountExecution('extra:pedido-1:entra', 'sys-a', executor, now)
+    subscription.settleRecurringAmountExecution(
+      'extra:pedido-1:entra',
+      'sys-a',
+      executor,
+      'UNKNOWN',
+      'Rede incerta',
+      now,
+    )
+    await subscriptionRepo.save(subscription)
+    gateway.subscriptionPlanIds.set('provider-familia', 'plan-familia')
+    gateway.planIntervals.set('plan-familia', 1)
+    gateway.recurringAmounts.set('provider-familia', 34_690n)
+    const base = 'http://localhost/payments/admin/recurring-amount-review'
+    const staff = {
+      'x-internal-token': 'qa-recurring-review',
+      'x-auth-user-id': '00000000-0000-4000-8000-0000000000aa',
+      'x-auth-user-role': 'staff',
+      'x-auth-user-status': 'active',
+    }
+    const admin = { ...staff, 'x-auth-user-role': 'admin', 'content-type': 'application/json' }
+    expect((await app.handle(new Request(base))).status).toBe(401)
+    const list = await app.handle(new Request(base, { headers: staff }))
+    expect(list.status).toBe(200)
+    expect(list.headers.get('cache-control')).toBe('private, no-store')
+    expect(((await list.json()) as { items: unknown[] }).items).toHaveLength(1)
+    const detail = await app.handle(new Request(`${base}/${subscription.id}`, { headers: staff }))
+    expect(await detail.json()).toMatchObject({ canConfirm: true, canRestore: false })
+    expect((await app.handle(new Request(`${base}/nao-uuid`, { headers: staff }))).status).toBe(400)
+    const body = {
+      consumerId: 'sys-a',
+      key: 'extra:pedido-1:entra',
+      resolution: 'new_amount',
+      note: 'Conferido na Efí: a cobrança de dezembro sai com o valor novo.',
+    }
+    const resolve = (headers: Record<string, string>, value: unknown = body) =>
+      app.handle(
+        new Request(`${base}/${subscription.id}/resolve`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(value),
+        }),
+      )
+    expect((await resolve({ ...staff, 'content-type': 'application/json' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-impersonator-id': 'qa-other' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-account-id': 'qa-parent' })).status).toBe(403)
+    expect((await resolve({ ...admin, 'x-auth-user-id': 'qa-admin' })).status).toBe(401)
+    for (const value of [
+      { ...body, actorId: 'forged' },
+      { ...body, note: 'curta' },
+      { ...body, resolution: 'whatever' },
+    ])
+      expect((await resolve(admin, value)).status).toBe(400)
+    expect((await subscriptionRepo.findById(subscription.id))?.amount.amountInCents).toBe(29_700n)
+    const refused = await resolve(admin, { ...body, resolution: 'previous_amount' })
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_CONFLICT',
+    )
+    const done = await resolve(admin)
+    expect(done.status).toBe(200)
+    expect(await done.json()).toMatchObject({ change: { currentCents: 34_690 } })
+    expect(
+      (await subscriptionRepo.findById(subscription.id))?.recurringAmountChanges[0],
+    ).toMatchObject({
+      state: 'TEAM_CONFIRMED',
+      resolvedBy: staff['x-auth-user-id'],
+    })
   })
 
   test('lookup canônico pela chave original lê o estado atual sem nova cobrança e sem IDOR', async () => {

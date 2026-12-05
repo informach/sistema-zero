@@ -26,6 +26,7 @@ import type { GetSubscriptionStatsService } from '../../application/payments-sta
 import type { ProcessPaymentService } from '../../application/process-payment/process-payment.service'
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
 import type { RecurringAmountService } from '../../application/subscription/recurring-amount.service'
+import type { RecurringAmountReviewService } from '../../application/subscription/recurring-amount-review.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../application/subscription-card/update-subscription-card.service'
 import type { PauseSubscriptionService } from '../../application/subscription-pause/pause-subscription.service'
@@ -59,6 +60,7 @@ import { myRoutes } from './routes/my.routes'
 import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
 import { recurringAmountRoutes } from './routes/recurring-amount.routes'
+import { recurringAmountReviewRoutes } from './routes/recurring-amount-review.routes'
 import { referralBonusFactsRoutes } from './routes/referral-bonus-facts.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
@@ -77,6 +79,8 @@ export interface HttpDeps {
   /** Devolução parcial por componente (proposta Família). */
   partialRefunds?: PartialRefundService
   recurringAmounts?: RecurringAmountService
+  /** Fila da equipe para a mensalidade da família em revisão. */
+  recurringAmountReview?: RecurringAmountReviewService
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -388,6 +392,15 @@ export function createServer(deps: HttpDeps) {
         rateLimiter: deps.rateLimiter,
         ...(deps.familyFundingFacts ? { reader: deps.familyFundingFacts } : {}),
       }),
+    )
+    .use(
+      deps.recurringAmountReview
+        ? recurringAmountReviewRoutes({
+            requireAdminEnabled: deps.requireAdminEnabled,
+            ...(deps.internalToken ? { internalToken: deps.internalToken } : {}),
+            review: deps.recurringAmountReview,
+          })
+        : new Elysia(),
     )
     .use(
       adminRoutes({
