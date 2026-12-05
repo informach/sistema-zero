@@ -73,6 +73,14 @@ export class GuardianService {
     return { family }
   }
 
+  async prepareInitialFamily(actor: VerifiedActor, requestId: string) {
+    this.assertParent(actor)
+    const id = IdentityUuidSchema.parse(requestId)
+    const result = await this.families.prepareInitialForPrincipal(actor, id)
+    if (result.outcome === 'conflict') throw new FamilyStateConflictError()
+    return { requestId: id, ...result }
+  }
+
   async revokeCompanion(
     actor: VerifiedActor,
     command: Readonly<{

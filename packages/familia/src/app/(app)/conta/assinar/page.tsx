@@ -1,4 +1,5 @@
 import { PageBand, PageBody } from '@/components/community/page'
+import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
 import { SubscribeClient } from '@/components/familia/account/subscribe/subscribe-client'
 import { EMPTY_PAYER, readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
 import { getMeReadonly } from '@/server/auth'
@@ -53,12 +54,14 @@ export default async function SubscribePage({
     <>
       {band}
       <PageBody>
-        <SubscribeClient
-          viewerId={session.id}
-          initialPlan={readSubscribePlan(params.plano)}
-          initialOrderId={readOrderId(params.pedido)}
-          initialPayer={{ ...EMPTY_PAYER, name, phone: user?.phone ?? '' }}
-        />
+        <FamilySubscribeSetup viewerId={session.id}>
+          <SubscribeClient
+            viewerId={session.id}
+            initialPlan={readSubscribePlan(params.plano)}
+            initialOrderId={readOrderId(params.pedido)}
+            initialPayer={{ ...EMPTY_PAYER, name, phone: user?.phone ?? '' }}
+          />
+        </FamilySubscribeSetup>
       </PageBody>
     </>
   )
