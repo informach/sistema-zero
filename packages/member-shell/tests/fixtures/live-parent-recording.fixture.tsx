@@ -236,7 +236,7 @@ test('FAM117: escolha de retirar não vira autorização após conflito e decis�
 
 test('FAM117: ACK de um catálogo anterior não altera o atual nem deixa o formulário ocupado', async () => {
   const pending: { resolve?: (response: Response) => void } = {}
-  globalThis.fetch = (async () =>
+  globalThis.fetch = (async (_input: RequestInfo | URL, _init?: RequestInit) =>
     new Promise<Response>((resolve) => {
       pending.resolve = resolve
     })) as typeof fetch
@@ -258,7 +258,7 @@ test('FAM117: ACK de um catálogo anterior não altera o atual nem deixa o formu
 
 test('FAM117: desmontar o cartão descarta resposta tardia de consentimento', async () => {
   const pending: { resolve?: (response: Response) => void } = {}
-  globalThis.fetch = (async () =>
+  globalThis.fetch = (async (_input: RequestInfo | URL, _init?: RequestInit) =>
     new Promise<Response>((resolve) => {
       pending.resolve = resolve
     })) as typeof fetch
