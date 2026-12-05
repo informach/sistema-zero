@@ -108,6 +108,9 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
         textures,
         dpr: process.env.BOOK_DPR,
         viewport: process.env.BOOK_VIEWPORT,
+        browserVersion: browser.version(),
+        userAgent: await page.evaluate(() => navigator.userAgent),
+        channel: process.env.LESSON_LAYOUT_CHANNEL,
       }
       await writeFile(info.outputPath('book.json'), JSON.stringify(result))
       console.log('BOOK_RESULT', JSON.stringify(result))
