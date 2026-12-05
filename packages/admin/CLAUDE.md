@@ -159,7 +159,8 @@ Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 bibliotecas livres (slug imutável, currículo opcional), escreve rascunhos, revisa e publica.
 BFF `src/server/activity-library.ts` + 15 rotas finas em `src/app/api/activity-library/*`
 (private, no-store; corpo validado pelo Zod do Core, campo a mais = 400; id do caminho igual
-ao do corpo). Modelo puro em `src/lib/activity-library.ts` (recados, rótulos, caminho das
+ao do corpo). Modelo puro em `src/lib/activity-library.ts` (recados, rótulos (os de ferramenta,
+aparelho e formato são reexportados do Core `ACTIVITY_*_LABELS` desde 05/12/2026), caminho das
 faltas "variante 1 › etapa 2 › documento da criança", edições imutáveis do rascunho,
 `pendingRequestIds`: o mesmo pedido sem resposta repete o mesmo `requestId`, que o Members
 trata como replay). Telas em `app/admin/bibliotecas/`:

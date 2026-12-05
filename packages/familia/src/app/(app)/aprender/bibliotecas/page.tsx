@@ -1,0 +1,76 @@
+import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
+import Link from 'next/link'
+import { PageBand, PageBody } from '@/components/community/page'
+import { LearnTabs } from '@/components/familia/learn/learn-tabs'
+import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
+import { chosenLibraryChild, type LibraryChild } from '@/lib/activity-libraries'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { canViewParentArea } from '@/lib/parent-view-session'
+import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
+import { getSession } from '@/server/session'
+import { NEW_CHILD_HREF } from '../../minha-familia/parent-routes'
+
+export const dynamic = 'force-dynamic'
+
+/**
+ * Aprender › Bibliotecas de atividades (proposta Família, Etapa 3): "Em cada biblioteca incluída ou
+ * comprada: escolher o filho com direito, consultar o catálogo e sugerir uma atividade sem entrar na
+ * conta da criança." As crianças vêm do diretório da guarda (Auth); a escolha (`?crianca=`) é só
+ * navegação: o servidor confere guarda e licença em cada leitura e gravação.
+ */
+export default async function LibrariesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ crianca?: string | string[] }>
+}) {
+  const session = await getSession()
+  const parent = canViewParentArea(session)
+  const directory = parent ? await readParentLearnerDirectory().catch(() => null) : null
+  const children: LibraryChild[] =
+    directory?.kind === 'ok'
+      ? directory.value.map((entry) => ({
+          id: parentDirectoryProfileId(entry),
+          name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
+        }))
+      : []
+  const requested = (await searchParams).crianca
+  const child = chosenLibraryChild(children, typeof requested === 'string' ? requested : null)
+
+  return (
+    <>
+      <PageBand
+        title="Aprender"
+        lead="Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. Aqui você consulta o guia e sugere uma atividade."
+      >
+        <LearnTabs current="bibliotecas" />
+      </PageBand>
+      <PageBody>
+        {!parent ? (
+          <section role="status" className="sz-card flex flex-col gap-2 p-6">
+            <p>As bibliotecas de atividades são acompanhadas pela conta do próprio responsável.</p>
+          </section>
+        ) : directory?.kind !== 'ok' ? (
+          <section role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
+            <p>Não deu para carregar as crianças da família agora.</p>
+            <a href={FAMILIA_ROUTES.bibliotecas} className="sz-btn-outline">
+              Tentar novamente
+            </a>
+          </section>
+        ) : !child ? (
+          <section className="sz-card flex flex-col items-start gap-3 p-6">
+            <h2 className="sz-h3">Nenhuma criança na família ainda</h2>
+            <p className="text-muted-foreground">
+              As atividades das bibliotecas são feitas pela criança, no Kids. Cadastre uma criança
+              em Minha família para consultar o catálogo e sugerir atividades.
+            </p>
+            <Link href={NEW_CHILD_HREF} prefetch={false} className="sz-btn">
+              Cadastrar uma criança
+            </Link>
+          </section>
+        ) : (
+          <LibrariesClient key={child.id} kids={children} child={child} />
+        )}
+      </PageBody>
+    </>
+  )
+}

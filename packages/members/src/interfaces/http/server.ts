@@ -34,6 +34,7 @@ import { nativeFreeCreationsBodyLimit } from './native-free-creations-body-limit
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
 import { accessRightsInternalRoutes } from './routes/access-rights-internal.routes'
+import { activityGuidanceRoutes } from './routes/activity-guidance.routes'
 import {
   ACTIVITY_DRAFT_BODY_BYTES,
   ACTIVITY_DRAFT_SAVE_PATH,
@@ -129,6 +130,8 @@ export interface HttpDeps {
   /** Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe. */
   lessonQuestions?: Parameters<typeof lessonQuestionRoutes>[0]
   activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
+  /** Bibliotecas no Família: catálogo, guia e sugestões (Etapa 3). */
+  activityGuidance?: Parameters<typeof activityGuidanceRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
   adminLearningHistory?: Parameters<typeof adminLearningHistoryRoutes>[0]
   hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
@@ -523,6 +526,7 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
   app.use(deps.lessonQuestions ? lessonQuestionRoutes(deps.lessonQuestions) : new Elysia())
   app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
+  app.use(deps.activityGuidance ? activityGuidanceRoutes(deps.activityGuidance) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
   app.use(
     deps.conversationHistory

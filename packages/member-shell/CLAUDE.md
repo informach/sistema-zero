@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Bibliotecas do responsável no Família (proposta Família, Etapa 3, 05/12/2026)
+
+`createGuardianLibraryRoutes({session, gateway})` (`routes/activity-player.ts`, ao lado de
+`createGuardianPairRoutes`, com o mesmo `guardianAccess`: sem sessão 401, fora da régua do
+responsável 403, escrita em sessão de suporte 403 `READ_ONLY_SESSION`): `catalogue.GET`
+(`parentPageQuery`, com `libraryId` opcional) → `/members/parents/children/:id/activity-libraries`;
+`guide.GET` → `…/activity-libraries/:biblioteca/activities/:atividade/guide`; `suggestions.GET|POST`
+→ `…/activity-suggestions`; `withdraw.POST` → `…/activity-suggestions/:id/withdraw`. Ids
+conferidos como UUID (senão 404 sem rede), corpos pelos schemas estritos do Core
+(`@sistemazero/core/activity-guidance`) e respostas remontadas pelo contrato (divergente = 503).
+O player da criança ganhou `suggestions.GET` → `/members/activity-suggestions/mine` (o "Para
+fazer"). Só o Família monta as rotas do responsável. Teste: `tests/guardian-library-routes.test.ts`.
+
+
 ## Login com retorno para caminhos declarados (proposta Família, 04/12/2026)
 
 - `createMemberProxy({ loginReturnPaths })`: fora do Kids, sem sessão, um caminho listado vai a

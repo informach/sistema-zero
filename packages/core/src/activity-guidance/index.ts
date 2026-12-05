@@ -1,0 +1,188 @@
+import { z } from 'zod'
+import { ActivityAttemptStateSchema } from '../activity-attempts'
+import {
+  ActivityDeviceSchema,
+  ActivityFormatSchema,
+  ActivityPublicationContentSchema,
+  ActivityToolSchema,
+} from '../activity-library'
+import { IdentityUuidSchema } from '../identity'
+
+/**
+ * Bibliotecas de atividades no Família (proposta Família, Etapa 3).
+ *
+ * O responsável escolhe um filho com direito, consulta o catálogo, lê o guia de mediação e
+ * SUGERE uma atividade sem entrar na conta da criança. A sugestão não concede licença, não
+ * começa tentativa e não vira tarefa obrigatória: a criança a encontra em Kids → Atividades →
+ * Para fazer, e o começo passa pela mesma conferência de licença do player (P1-11).
+ * O corpo nunca informa família, criança aceita sem conferência nem autoria: o perfil vem da
+ * rota e é conferido no Auth (`organize_activities`), a cobertura na licença atual (P1-03).
+ * O catálogo de uma criança usa `GuardianCatalogueQuerySchema`/`GuardianCataloguePageSchema` da
+ * dupla (`@sistemazero/core/activity-attempts`), com um perfil só.
+ */
+
+/** Sugerir a revisão vista no catálogo. A variante é opcional: a criança pode escolher. */
+export const SuggestActivityCommandSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.nullable().default(null),
+})
+export type SuggestActivityCommand = z.infer<typeof SuggestActivityCommandSchema>
+
+export const WithdrawActivitySuggestionCommandSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+})
+
+export const ACTIVITY_SUGGESTION_STATES = ['open', 'withdrawn'] as const
+export const ActivitySuggestionStateSchema = z.enum(ACTIVITY_SUGGESTION_STATES)
+
+/**
+ * Andamento lido das tentativas da própria criança, nunca gravado na sugestão: a sugestão não
+ * é o registro do trabalho. `completed` é a conclusão decidida pelo servidor no player.
+ */
+export const ActivitySuggestionProgressSchema = z.enum(['not_started', 'in_progress', 'completed'])
+export type ActivitySuggestionProgress = z.infer<typeof ActivitySuggestionProgressSchema>
+
+/** O que o responsável vê das sugestões de um filho. `mine` separa quem sugeriu sem expor o outro adulto. */
+export const GuardianActivitySuggestionSchema = z.strictObject({
+  suggestionId: IdentityUuidSchema,
+  profileId: IdentityUuidSchema,
+  libraryId: IdentityUuidSchema,
+  activityId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.nullable(),
+  activityTitle: z.string().max(160),
+  state: ActivitySuggestionStateSchema,
+  progress: ActivitySuggestionProgressSchema,
+  mine: z.boolean(),
+  suggestedAt: z.iso.datetime(),
+})
+export type GuardianActivitySuggestion = z.infer<typeof GuardianActivitySuggestionSchema>
+export const GuardianActivitySuggestionListSchema = z.strictObject({
+  suggestions: z.array(GuardianActivitySuggestionSchema).max(200),
+})
+
+/**
+ * "Para fazer" da criança: só sugestões abertas cuja biblioteca a licença atual ainda cobre,
+ * apontando para a revisão VIGENTE da atividade (a sugerida pode ter sido substituída). Sem
+ * nome nem conta do adulto que sugeriu, sem preço.
+ */
+export const LearnerActivitySuggestionSchema = z.strictObject({
+  suggestionId: IdentityUuidSchema,
+  libraryId: IdentityUuidSchema,
+  activityId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.nullable(),
+  activityTitle: z.string().max(160),
+  suggestedAt: z.iso.datetime(),
+  attempt: z
+    .strictObject({ attemptId: IdentityUuidSchema, state: ActivityAttemptStateSchema })
+    .nullable(),
+})
+export type LearnerActivitySuggestion = z.infer<typeof LearnerActivitySuggestionSchema>
+export const LearnerActivitySuggestionListSchema = z.strictObject({
+  suggestions: z.array(LearnerActivitySuggestionSchema).max(200),
+})
+
+const text = z.string().max(4_000)
+const texts = z.array(text).max(40)
+
+/**
+ * Guia de mediação: o que o responsável precisa para acompanhar, projetado do conteúdo
+ * publicado (P1-10). Só variantes domésticas; nunca a solução, o projeto base nem a regra
+ * executável. Objetivo, requisitos, apoios, construção esperada e como acompanhar.
+ */
+export const ActivityMediationGuideSchema = z.strictObject({
+  libraryId: IdentityUuidSchema,
+  activityId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  title: z.string().max(160),
+  description: text,
+  objectives: texts,
+  criteria: z.array(
+    z.strictObject({
+      statement: text,
+      scope: z.enum(['artifact', 'creator_action']),
+      requiresAuthorialChange: z.boolean(),
+    }),
+  ),
+  curricularReferences: z
+    .array(z.strictObject({ framework: z.string().max(200), code: z.string().max(200) }))
+    .max(40),
+  startingInstructions: text,
+  playtestProcedure: texts,
+  /** Existe um guia em documento para a família (o arquivo em si é servido à parte). */
+  hasHomeGuideDocument: z.boolean(),
+  variants: z
+    .array(
+      z.strictObject({
+        variantId: IdentityUuidSchema,
+        title: z.string().max(160),
+        format: ActivityFormatSchema,
+        tool: ActivityToolSchema,
+        devices: z.array(ActivityDeviceSchema).max(3),
+        estimatedMinutes: z.number().int().min(1).max(240),
+        authorialContribution: text,
+        requiredChanges: texts,
+        prerequisites: texts,
+        supports: texts,
+        alternatives: texts,
+        steps: z
+          .array(
+            z.strictObject({
+              title: z.string().max(160),
+              kind: z.enum(['project', 'playtest', 'reflection']),
+            }),
+          )
+          .max(64),
+      }),
+    )
+    .max(24),
+})
+export type ActivityMediationGuide = z.infer<typeof ActivityMediationGuideSchema>
+
+/**
+ * Projeta o guia de mediação do conteúdo publicado (P1-10): só as variantes `home`. Sem variante
+ * doméstica, `null` (a família não tem o que acompanhar). Nunca leva solução, projeto base,
+ * documentos da criança nem a regra executável dos critérios.
+ */
+export function toActivityMediationGuide(
+  input: unknown,
+  ref: Readonly<{ libraryId: string; activityId: string; revisionId: string }>,
+): ActivityMediationGuide | null {
+  const content = ActivityPublicationContentSchema.parse(input)
+  const variants = content.variants.filter((variant) => variant.audience === 'home')
+  if (variants.length === 0) return null
+  return ActivityMediationGuideSchema.parse({
+    ...ref,
+    title: content.title,
+    description: content.description,
+    objectives: content.objectives.map((objective) => objective.observableResult),
+    criteria: content.criteria.map(({ statement, scope, requiresAuthorialChange }) => ({
+      statement,
+      scope,
+      requiresAuthorialChange,
+    })),
+    curricularReferences: content.curricularReferences.map(({ framework, code }) => ({
+      framework,
+      code,
+    })),
+    startingInstructions: content.startingInstructions,
+    playtestProcedure: content.playtestProcedure,
+    hasHomeGuideDocument: content.homeGuide !== null,
+    variants: variants.map((variant) => ({
+      variantId: variant.id,
+      title: variant.title,
+      format: variant.format,
+      tool: variant.baseline.tool,
+      devices: variant.devices,
+      estimatedMinutes: variant.estimatedMinutes,
+      authorialContribution: variant.authorialContribution,
+      requiredChanges: variant.requiredChanges,
+      prerequisites: variant.prerequisites,
+      supports: variant.supports,
+      alternatives: variant.alternatives,
+      steps: variant.steps.map(({ title, workspace }) => ({ title, kind: workspace.kind })),
+    })),
+  })
+}

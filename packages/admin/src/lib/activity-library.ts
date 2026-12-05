@@ -172,18 +172,11 @@ export const AUDIENCE_LABELS: Record<ActivityMaterialAudience, string> = {
   professional: 'Profissional',
   reviewer: 'Revisão (solução)',
 }
-export const TOOL_LABELS = {
-  studio: 'Estúdio',
-  pinta: 'Pinta',
-  molda: 'Molda',
-  pensa: 'Pensa',
-} as const
-export const DEVICE_LABELS = { desktop: 'Computador', tablet: 'Tablet', phone: 'Celular' } as const
-export const FORMAT_LABELS = {
-  build: 'Construir do zero',
-  complete: 'Completar',
-  adapt: 'Adaptar',
-} as const
+export {
+  ACTIVITY_DEVICE_LABELS as DEVICE_LABELS,
+  ACTIVITY_FORMAT_LABELS as FORMAT_LABELS,
+  ACTIVITY_TOOL_LABELS as TOOL_LABELS,
+} from '@sistemazero/core/activity-library'
 export const VARIANT_AUDIENCE_LABELS = {
   home: 'Em casa',
   professional: 'Com profissional',

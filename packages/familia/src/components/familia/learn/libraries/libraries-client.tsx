@@ -1,0 +1,341 @@
+'use client'
+
+import {
+  type ActivityCatalogueCursor,
+  type ActivityCatalogueLibraryPage,
+  type ActivityCataloguePage,
+  GuardianCataloguePageSchema,
+} from '@sistemazero/core/activity-attempts'
+import {
+  type GuardianActivitySuggestion,
+  GuardianActivitySuggestionListSchema,
+  GuardianActivitySuggestionSchema,
+} from '@sistemazero/core/activity-guidance'
+import {
+  cataloguePageQuery,
+  useCataloguePage,
+} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import Link from 'next/link'
+import { useCallback, useEffect, useState } from 'react'
+import {
+  type LibraryChild,
+  libraryChildHref,
+  openSuggestionFor,
+  suggestionAuthorLabel,
+  suggestionDayLabel,
+  suggestionProgressLabel,
+} from '@/lib/activity-libraries'
+import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { GuidePanel } from './guide-panel'
+import { libraryFetch } from './library-fetch'
+
+type Library = ActivityCatalogueLibraryPage['items'][number]
+type Activity = ActivityCataloguePage['items'][number]
+const libraryKey = (item: Library) => item.libraryId
+const activityKey = (item: Activity) => item.activityId
+
+/**
+ * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
+ * bibliotecas que a licença atual da criança cobre, abre o guia de mediação e sugere uma atividade.
+ * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
+ * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
+ */
+export function LibrariesClient({ kids, child }: { kids: LibraryChild[]; child: LibraryChild }) {
+  const base = `/api/familia/children/${child.id}/bibliotecas`
+  const [library, setLibrary] = useState<Library | null>(null)
+  const [guideOf, setGuideOf] = useState<string | null>(null)
+  const [suggestions, setSuggestions] = useState<GuardianActivitySuggestion[] | null>(null)
+  const [suggestionsError, setSuggestionsError] = useState<string | null>(null)
+  const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
+  const [busy, setBusy] = useState<string | null>(null)
+
+  const loadSuggestions = useCallback(async () => {
+    try {
+      const list = await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionListSchema)
+      setSuggestions(list.suggestions)
+      setSuggestionsError(null)
+    } catch (error) {
+      setSuggestionsError(error instanceof Error ? error.message : String(error))
+    }
+  }, [base])
+  useEffect(() => {
+    void loadSuggestions()
+  }, [loadSuggestions])
+
+  const loadLibraries = useCallback(
+    async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
+      const result = await libraryFetch(
+        `${base}?${cataloguePageQuery(cursor)}`,
+        GuardianCataloguePageSchema,
+        { signal },
+      )
+      if (result.kind !== 'libraries') throw new Error('Não deu para ler as bibliotecas agora.')
+      return result.page
+    },
+    [base],
+  )
+  const libraries = useCataloguePage<Library>(child.id, loadLibraries, libraryKey)
+
+  const libraryId = library?.libraryId ?? null
+  const loadActivities = useCallback(
+    async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
+      if (!libraryId) return { items: [], hasMore: false, nextCursor: null }
+      const query = cataloguePageQuery(cursor)
+      query.set('libraryId', libraryId)
+      const result = await libraryFetch(`${base}?${query}`, GuardianCataloguePageSchema, {
+        signal,
+      })
+      if (result.kind !== 'activities' || result.libraryId !== libraryId)
+        throw new Error('Não deu para ler as atividades agora.')
+      return result.page
+    },
+    [base, libraryId],
+  )
+  const activities = useCataloguePage<Activity>(
+    `${child.id}:${libraryId}`,
+    loadActivities,
+    activityKey,
+  )
+
+  async function suggest(activity: Activity) {
+    setBusy(activity.activityId)
+    setMessage(null)
+    try {
+      await libraryFetch(`${base}/sugestoes`, GuardianActivitySuggestionSchema, {
+        method: 'POST',
+        body: { operationId: crypto.randomUUID(), revisionId: activity.revisionId },
+      })
+      setMessage({
+        tone: 'info',
+        text: `Sugerida. ${child.name} encontra a atividade no Kids, em Atividades › Para fazer.`,
+      })
+      await loadSuggestions()
+    } catch (error) {
+      setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function withdraw(suggestion: GuardianActivitySuggestion) {
+    setBusy(suggestion.suggestionId)
+    setMessage(null)
+    try {
+      await libraryFetch(
+        `${base}/sugestoes/${suggestion.suggestionId}/retirar`,
+        GuardianActivitySuggestionSchema,
+        { method: 'POST', body: { operationId: crypto.randomUUID() } },
+      )
+      setMessage({ tone: 'info', text: 'Sugestão retirada.' })
+      await loadSuggestions()
+    } catch (error) {
+      setMessage({ tone: 'error', text: error instanceof Error ? error.message : String(error) })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {kids.length > 1 ? (
+        <nav aria-label="Escolher a criança" className="flex flex-wrap gap-2">
+          {kids.map((kid) => (
+            <Link
+              key={kid.id}
+              href={libraryChildHref(FAMILIA_ROUTES.bibliotecas, kid.id)}
+              prefetch={false}
+              aria-current={kid.id === child.id ? 'page' : undefined}
+              className={cn('sz-chip min-h-11 px-4', kid.id === child.id && 'sz-chip-acao')}
+            >
+              {kid.name}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+
+      {message ? (
+        <p role={message.tone === 'error' ? 'alert' : 'status'} className="sz-card-sm p-3 text-sm">
+          {message.text}
+        </p>
+      ) : null}
+
+      <section aria-labelledby="bibliotecas-crianca" className="flex flex-col gap-3">
+        <h2 id="bibliotecas-crianca" className="sz-h3">
+          Bibliotecas de {child.name}
+        </h2>
+        {libraries.error ? <p role="alert">{libraries.error}</p> : null}
+        {!libraries.page ? (
+          libraries.error ? null : (
+            <p role="status">Conferindo as bibliotecas...</p>
+          )
+        ) : libraries.page.items.length === 0 && !libraries.page.hasMore ? (
+          <div className="sz-card flex flex-col items-start gap-3 p-6">
+            <p>Nenhuma biblioteca de atividades liberada para {child.name} agora.</p>
+            <p className="text-muted-foreground text-sm">
+              A assinatura do pacote inclui todas as bibliotecas para as crianças da família. Quem
+              não assina pode comprar uma biblioteca avulsa.
+            </p>
+            <Link href="/pacote" prefetch={false} className="sz-btn-outline">
+              Ver o pacote
+            </Link>
+          </div>
+        ) : (
+          <ul className="grid gap-3 md:grid-cols-2">
+            {libraries.page.items.map((item) => {
+              const active = item.libraryId === libraryId
+              return (
+                <li key={item.libraryId}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setLibrary(active ? null : item)
+                      setGuideOf(null)
+                    }}
+                    className={cn(
+                      'sz-card flex w-full flex-col gap-1 p-5 text-left',
+                      active && 'outline-3 outline-(--menu-ativo)',
+                    )}
+                  >
+                    <span className="sz-h4">{item.title}</span>
+                    {item.description ? (
+                      <span className="text-muted-foreground text-sm">{item.description}</span>
+                    ) : null}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        {libraries.page?.hasMore ? (
+          <button
+            type="button"
+            className="sz-btn-outline self-start"
+            disabled={libraries.loading}
+            onClick={() => void libraries.more()}
+          >
+            Ver mais bibliotecas
+          </button>
+        ) : null}
+      </section>
+
+      {library ? (
+        <section aria-labelledby="atividades-biblioteca" className="flex flex-col gap-3">
+          <h2 id="atividades-biblioteca" className="sz-h3">
+            Atividades de {library.title}
+          </h2>
+          {activities.error ? <p role="alert">{activities.error}</p> : null}
+          {!activities.page && !activities.error ? (
+            <p role="status">Abrindo as atividades...</p>
+          ) : null}
+          <ul className="flex flex-col gap-3">
+            {activities.page?.items.map((activity) => {
+              const open = openSuggestionFor(suggestions, activity.activityId)
+              const guideOpen = guideOf === activity.activityId
+              return (
+                <li key={activity.activityId} className="sz-card flex flex-col gap-3 p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <span className="sz-kicker">Atividade {activity.number}</span>
+                      <h3 className="sz-h4">{activity.title}</h3>
+                      <p className="text-muted-foreground text-sm">
+                        {open
+                          ? `Sugerida para ${child.name} · ${suggestionProgressLabel(open.progress)}`
+                          : `Disponível para sugerir a ${child.name}`}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        className="sz-btn-outline sz-btn-sm"
+                        aria-expanded={guideOpen}
+                        onClick={() => setGuideOf(guideOpen ? null : activity.activityId)}
+                      >
+                        Guia de mediação
+                      </button>
+                      {open ? null : (
+                        <button
+                          type="button"
+                          className="sz-btn sz-btn-sm"
+                          disabled={busy !== null || suggestions === null}
+                          onClick={() => void suggest(activity)}
+                        >
+                          Sugerir para {child.name}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  {guideOpen ? (
+                    <GuidePanel
+                      childId={child.id}
+                      libraryId={library.libraryId}
+                      activityId={activity.activityId}
+                    />
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
+          {activities.page && !activities.page.items.length && !activities.page.hasMore ? (
+            <p role="status">Nenhuma atividade publicada nesta biblioteca ainda.</p>
+          ) : null}
+          {activities.page?.hasMore ? (
+            <button
+              type="button"
+              className="sz-btn-outline self-start"
+              disabled={activities.loading}
+              onClick={() => void activities.more()}
+            >
+              Ver mais atividades
+            </button>
+          ) : null}
+        </section>
+      ) : null}
+
+      <section aria-labelledby="sugestoes-crianca" className="flex flex-col gap-3">
+        <h2 id="sugestoes-crianca" className="sz-h3">
+          Sugestões para {child.name}
+        </h2>
+        <p className="text-muted-foreground text-sm">
+          {child.name} encontra as sugestões no Kids, em Atividades › Para fazer. Sugerir não
+          obriga: a criança escolhe quando fazer.
+        </p>
+        {suggestionsError ? <p role="alert">{suggestionsError}</p> : null}
+        {suggestions === null ? (
+          suggestionsError ? null : (
+            <p role="status">Lendo as sugestões...</p>
+          )
+        ) : suggestions.length === 0 ? (
+          <p className="text-sm">Nenhuma sugestão aberta.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {suggestions.map((suggestion) => (
+              <li
+                key={suggestion.suggestionId}
+                className="sz-card-sm flex flex-wrap items-center justify-between gap-3 p-4"
+              >
+                <div className="flex min-w-0 flex-col">
+                  <span className="font-bold">{suggestion.activityTitle}</span>
+                  <span className="text-muted-foreground text-sm">
+                    {suggestionProgressLabel(suggestion.progress)} ·{' '}
+                    {suggestionAuthorLabel(suggestion)} em{' '}
+                    {suggestionDayLabel(suggestion.suggestedAt)}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="sz-btn-quiet sz-btn-sm"
+                  disabled={busy !== null}
+                  onClick={() => void withdraw(suggestion)}
+                >
+                  Retirar sugestão
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  )
+}

@@ -15,6 +15,23 @@ export const ActivityLibrarySlugSchema = z
 export const ActivityToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa'])
 export const ActivityDeviceSchema = z.enum(['desktop', 'tablet', 'phone'])
 export const ActivityFormatSchema = z.enum(['build', 'complete', 'adapt'])
+/** Os nomes que as telas mostram (Admin e Família): uma régua só. */
+export const ACTIVITY_TOOL_LABELS = {
+  studio: 'Estúdio',
+  pinta: 'Pinta',
+  molda: 'Molda',
+  pensa: 'Pensa',
+} as const satisfies Record<z.infer<typeof ActivityToolSchema>, string>
+export const ACTIVITY_DEVICE_LABELS = {
+  desktop: 'Computador',
+  tablet: 'Tablet',
+  phone: 'Celular',
+} as const satisfies Record<z.infer<typeof ActivityDeviceSchema>, string>
+export const ACTIVITY_FORMAT_LABELS = {
+  build: 'Construir do zero',
+  complete: 'Completar',
+  adapt: 'Adaptar',
+} as const satisfies Record<z.infer<typeof ActivityFormatSchema>, string>
 const referenceFields = { materialId: ContentRefSchema, sha256: Sha256Schema }
 export const LearnerDocumentRefSchema = z
   .strictObject({ ...referenceFields, kind: z.literal('learner_document') })

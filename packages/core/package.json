@@ -69,6 +69,7 @@
     "./team-operations": "./src/team-operations/index.ts",
     "./learning-context": "./src/learning-context/index.ts",
     "./activity-attempts": "./src/activity-attempts/index.ts",
+    "./activity-guidance": "./src/activity-guidance/index.ts",
     "./pensa": "./src/pensa/index.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",

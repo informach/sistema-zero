@@ -668,6 +668,8 @@ export const ACTIVITY_ATTEMPT_ERROR_STATUS = {
   SHARED_SESSION_NOT_FOUND: 404,
   SHARED_SESSION_CLOSED: 409,
   JOURNEY_NOT_FOUND: 404,
+  /** Sugestão de atividade do responsável (bibliotecas no Família). */
+  ACTIVITY_SUGGESTION_NOT_FOUND: 404,
 } as const
 export type ActivityAttemptErrorCode = keyof typeof ACTIVITY_ATTEMPT_ERROR_STATUS
 

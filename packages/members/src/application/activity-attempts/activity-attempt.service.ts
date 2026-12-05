@@ -270,28 +270,32 @@ export class ActivityAttemptService {
     const cards = await qualifyCataloguePage(
       page.items,
       async (library): Promise<LearnerLibraryCard | null> => {
-        learner.assertCurrent()
-        const decision = await this.deps.access.decide({
-          actor: learner.actor,
-          resource: {
-            kind: 'activity_library',
-            libraryId: library.libraryId,
-            catalogAudience: 'family',
-          },
-          action: 'read',
-        })
-        if (decision.status === 'temporarily_unavailable')
-          throw new ActivityAccessUnavailableError()
-        if (decision.status !== 'allowed') return null
-        if (!decision.actions.includes('read')) throw new ActivityAccessUnavailableError()
-        learner.admit(decision)
-        const license = decision.sourceGrantIds[0]
-        if (!license) throw new ActivityAccessUnavailableError()
-        return { ...library, libraryLicenseId: license }
+        const license = await this.readLicense(learner, library.libraryId)
+        return license ? { ...library, libraryLicenseId: license } : null
       },
     )
     learner.assertCurrent()
     return LearnerLibraryPageSchema.parse({ ...page, items: cards.filter((card) => card !== null) })
+  }
+
+  /**
+   * Licença atual de leitura da biblioteca para a criança: o grant que a sustenta, ou `null` sem
+   * licença. Indisponível nunca vira "sem licença". Serve ao catálogo e ao "Para fazer".
+   */
+  async readLicense(learner: ActivityLearner, libraryId: string): Promise<string | null> {
+    learner.assertCurrent()
+    const decision = await this.deps.access.decide({
+      actor: learner.actor,
+      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+      action: 'read',
+    })
+    if (decision.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
+    if (decision.status !== 'allowed') return null
+    if (!decision.actions.includes('read')) throw new ActivityAccessUnavailableError()
+    learner.admit(decision)
+    const license = decision.sourceGrantIds[0]
+    if (!license) throw new ActivityAccessUnavailableError()
+    return license
   }
 
   /** Point admission: sheet/invitation never depends on the first catalogue page. */

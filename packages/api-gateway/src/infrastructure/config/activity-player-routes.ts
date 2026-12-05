@@ -12,7 +12,9 @@ const PROJECT_BYTES = 2 * 1024 * 1024 + 64 * 1024
  * - Criança: bibliotecas, fichas, tentativas, projeto, conferência, declaração e conclusão. O
  *   Members exige a sessão de estudo atestada pelo Auth e a licença atual (P1-03); o corpo nunca
  *   escolhe perfil, família, resultado ou autoria.
- * - Responsável: monta e acompanha a dupla dos filhos, com a autorização atual do Auth.
+ * - Responsável: monta e acompanha a dupla dos filhos e, nas bibliotecas do Família, vê o
+ *   catálogo de um filho, lê o guia de mediação e sugere atividades, com a autorização atual
+ *   do Auth.
  */
 export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Route[] {
   const read = (id: string, pathPattern: string, max = 120): Route => ({
@@ -107,5 +109,40 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       'members-parents-child-shared-learning',
       '/members/parents/children/:profileId/shared-learning-sessions',
     ),
+    // Bibliotecas no Família (Etapa 3): catálogo da criança, guia de mediação e sugestões.
+    read(
+      'members-parents-child-activity-libraries',
+      '/members/parents/children/:profileId/activity-libraries',
+      60,
+    ),
+    read(
+      'members-parents-child-activity-guide',
+      '/members/parents/children/:profileId/activity-libraries/:libraryId/activities/:activityId/guide',
+      60,
+    ),
+    read(
+      'members-parents-child-activity-suggestions',
+      '/members/parents/children/:profileId/activity-suggestions',
+    ),
+    {
+      ...write(
+        'members-parents-child-activity-suggest',
+        '/members/parents/children/:profileId/activity-suggestions',
+        30,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    {
+      ...write(
+        'members-parents-child-activity-suggestion-withdraw',
+        '/members/parents/children/:profileId/activity-suggestions/:suggestionId/withdraw',
+        30,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    // "Para fazer" da criança: sugestões abertas com a licença atual.
+    read('members-activity-suggestions-mine', '/members/activity-suggestions/mine'),
   ]
 }
