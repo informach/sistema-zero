@@ -205,3 +205,37 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   por revisão, incluindo filtros de turma em todas as leituras e arquivos.
 - A candidata continua isolada e sem implantação. Integração local somente após tipos, SQL,
   contratos e percursos reais correspondentes. Processos pesados seguem exclusivamente no GitHub.
+
+
+## Andamento após preservação da A4 (05/12)
+
+- Integração permanece **pendente**. A staging local avançou para `5700a4a6f7` (A4 da professora);
+  esse avanço foi preservado na candidata por `62dda75603`, sem conflitos. A branch `staging`
+  não recebeu a candidata, não foi enviada e nenhum ambiente foi implantado.
+- `c00de8b972`: a rodada [47535576052](https://github.com/informach/sistema-zero/actions/runs/47535576052)
+  passou nos contratos, regressões legadas, navegador, suítes Members/PostgreSQL, nas duas suítes
+  Hub/PostgreSQL e na regressão Institutions (incluindo RLS real). Os tipos ainda reprovaram
+  consumidores/fixtures da publicação; é evidência da base, não aceite da candidata posterior.
+- `0271` foi copiada literalmente e qualificada; não continua aguardando geração. `0272`
+  (recibos da moderação) veio do gerador oficial 47535576034, base `c00de8b972`. `0273`
+  (recibo durável do marco de publicação) veio de 47536455070, base `b3ddbd6468`.
+- Hub `0033` veio do gerador 47534937213, base `d665a5eede`; `0034` veio de 47536455124,
+  base `b3ddbd6468`. Todas foram revistas, com base, prefixo do journal, relógio e cadeia
+  dos snapshots conferidos, e copiadas byte a byte. Nenhum SQL/snapshot/journal foi editado.
+- A origem institucional passa a constar dos bindings e de autoria/reação/leitura/moderação do
+  Hub. A correlação exige nascimento e matrícula/escola de origem; NULL igual não basta.
+  A prova SQL da origem após o resgate passou em `c00de8b972`. Isto não abre o mural escolar.
+- O marco `course_showcased` está sendo ligado ao fato durável emitido pelo Hub na mesma TX da
+  publicação. A entrega nova carrega origem/geração/hash, confere lifecycle atual no Auth e
+  usa recibo e premiação na mesma TX Members. A notificação não fabrica Study nem conta. As
+  provas de replay, conflito e rollback estão no GitHub; aguardam a rodada com 0273/0034.
+- Acesso aos arquivos escolares em preparação: ator específico do crachá e fonte Auth nominal,
+  sem ampliar o ator de conta geral. Toda operação escolar exige a aula real, a vaga e o gate
+  de seção atuais, inclusive leitura do arquivo. O escritor canônico ainda precisa ser ligado ao
+  BFF e ao cliente; esta preparação NÃO encerra S02.
+- Restantes obrigatórios: cerca física contra o escritor V1 para perfil institucional; byte proof,
+  assinatura e transporte dos arquivos; sessão/entrada escolar e player JS/Python completos;
+  admissão familiar que conserva a origem e os mesmos trabalhos; fonte atual de turma/equipe e
+  aprovação por revisão do mural; prova real dos caminhos e regressões antes do merge local.
+- Processos pesados continuam exclusivamente nos workflows GitHub. Nesta máquina: leitura,
+  edição, Git e formatação estática restrita. Sem banco, testes, build ou renderização locais.
