@@ -90,6 +90,7 @@ class InternalScreenUpdates(ast.NodeTransformer):
         return self.generic_visit(node)
 
 native_motion_checks = 0
+mission_observers = 0
 for cls in engine.body:
     if cls.name == 'RawTurtle':
         # circle changes speed/tracer before its first movement. Guard it before those
@@ -211,6 +212,16 @@ def _preflight_shape_operation(self, operation, name, visible=None):
                 "raise NotImplementedError('Esta API Turtle não está disponível no navegador: "
                 + item.name + "')").body
         if cls.name == 'RawTurtle' and isinstance(item, ast.FunctionDef):
+            if item.name == '_drawturtle':
+                # Mission identity must describe the very items the real draw just applied.
+                # Keep this in the generator: hand-editing the output loses it on rebuild.
+                item.body.extend(ast.parse("""
+if screen._mission_observation:
+    screen._observe_turtle(id(self), self._position,
+                           titem if isinstance(titem, (list, tuple)) else [titem],
+                           not self._hidden_from_screen)
+""").body)
+                mission_observers += 1
             if item.name in {'_goto', '_rotate', 'teleport', 'reset', 'undo', 'circle'}:
                 index = int(bool(item.body and isinstance(item.body[0], ast.Expr) and
                                  isinstance(item.body[0].value, ast.Constant) and
@@ -238,6 +249,7 @@ def _preflight_shape_operation(self, operation, name, visible=None):
                              if ast.unparse(statement) == 'self.turtle._setshape(name)')
                 item.body[index:index] = ast.parse("self._preflight_shape_operation('shape', name)").body
                 component_checks += 1
+require(mission_observers == 1, 'Mission observation insertion point changed')
 require(native_motion_checks == 6, 'Native motion guard insertion points changed')
 require(quota_checks == 2, 'Turtle quota insertion points changed')
 require(shape_checks == 2, 'Shape quota insertion points changed')
