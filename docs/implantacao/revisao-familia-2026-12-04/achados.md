@@ -786,3 +786,46 @@ e Auth SQL/login reais: papel atual admin permite; papel retirado, SID revogado 
 recusam.2/68 verificações após a extensão ao consumidor Payments, com resultado resolvido/negado
 para os consumidores autorizados e403 para o outro. Rotas Gateway4/67 verdes. Ainda não se declara uma
 única execução com Auth+ledger+operadora; efí/SMTP continuam ausentes das provas sintéticas.
+
+
+## FAM-56/61/62/63 — família inicial e retomada sem criar cadastro em leitura
+
+Correções integradas050b893c6/b0d46570b/3ad0f916f. A preparação inicial é explícita e atômica no
+Auth, com sessão regular atual e o vencimento original do JWT, inclusive sob trava e constraints
+diferidas. GET/SSR não cria família; ausência difere de falha/ambiguidade. A presença de uma só
+família ativa também permite ao segundo adulto chegar à autoridade real de cobrança (62), sem
+conceder permissão pelo estado da tela. Um pedido histórico válido abre diretamente (63), sem
+forçar a criação de família só para consultar uma compra antiga. Auth/Gateway reais com SQL:
+10 testes/39 verificações verdes; setup BFF/UI14/84; SSR real com fontes controladas3/46 e harness1/1.
+
+## FAM-64 — resposta antiga não pode desfazer uma confirmação mais nova
+
+RED reproduzido: consulta manual lenta de pedido pendente retornava depois de um polling já
+confirmado, trocando a tela liberada por cobrança Pix. Sequência de consultas descarta respostas
+anteriores, inclusive erros/finalizações; recomeçar invalida a consulta anterior. A guarda de
+adulto também invalida retornos após a troca de sessão/desmontagem. Composição da interface:
+39 testes/394 verificações em cinco arquivos, fontes HTTP controladas; não é cobrança real.
+
+## FAM-59/60 — correção integrada, operação real ainda não aceita
+
+Delta5390d4acd integrado89896a61e: fechamento só usa executor original durável; UNKNOWN não vira
+NOT_SENT por coincidência de preço. Administração exige fonte Auth atual com SID/JWT originais,
+ação e corpo vinculados, até a guarda final SQL após constraints. Provas da frente:20/87 PG e
+171/639 contratos; repetição da coordenação e inventário de recibos históricos ainda pendentes.
+Nenhuma operadora real foi acionada.
+
+## FAM-58 — testemunha SQL portável no CI
+
+O CI reprovou três testemunhas que não alcançaram o bloqueio antes de terminar o polling, sem
+indicar persistência incorreta na fonte atual. Delta2eac15a4f usa advisory lock dedicado e PID
+bloqueado, em vez de contagem de polls/texto da consulta. A mesma prova acusa os três defeitos
+no repositório anterior e passa na correção (3/17; full70/427 da frente). Repetição integrada
+no CI ainda pendente; não aumentar timeouts ou declarar verde por teste que não chegou à trava.
+
+## Novos lotes recebidos — revisão aberta
+
+Recebidos7e65689fa (fila de extras),697c34e56/5ce038a95 (devolução parcial/fiscal/bônus) e7ed8be17f
+(trilhas editoriais). FAM65–68 reservadas para autoridade atual, encerramento com prova Payments,
+comando original e paginação. A devolução parcial e trilhas permanecem sob revisão da coordenação;
+a migration Referrals0017 remota colide com a sequência0017/0018 da revisão e requer conciliação
+oficial antes da implantação. Não há aceite desses lotes nem abertura de venda.

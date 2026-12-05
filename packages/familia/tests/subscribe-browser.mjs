@@ -6,6 +6,7 @@ import { orderView, payer, quoteView, viewerId } from './fixtures/family-subscri
 
 // Componentes, CSS e fontes reais; API controlada. Não chama Auth, Payments ou Efí.
 const posts = []
+const familyPreparations = []
 let responseLost = true
 let currentQuote = quoteView()
 let currentOrder = orderView()
@@ -20,9 +21,16 @@ await runFamiliaComponentBrowser(
       if (!url.pathname.startsWith('/api/familia/conta/assinatura/'))
         return send({ error: { code: 'NOT_FOUND' } }, 404)
       assert.equal(request.headers['x-sz-viewer'], viewerId)
+      if (url.pathname.endsWith('/familia') && request.method === 'GET')
+        return send({ state: 'absent' })
       let raw = ''
       for await (const chunk of request) raw += chunk
       const body = JSON.parse(raw)
+      if (url.pathname.endsWith('/familia') && request.method === 'POST') {
+        assert.deepEqual(Object.keys(body), ['requestId'])
+        familyPreparations.push(body.requestId)
+        return send({ state: 'present', requestId: body.requestId })
+      }
       if (url.pathname.endsWith('/cotacao')) {
         const base = quoteView().components[0]
         const extras = Array.from({ length: body.extras }, () => ({
@@ -70,8 +78,15 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.goto(`${origin}/conta/assinar`)
+    await page.getByRole('button', { name: 'Preparar minha família', exact: true }).waitFor()
+    assert.equal(familyPreparations.length, 0, 'nenhuma criação em GET ou montagem')
+    assert.equal(posts.length, 0)
+    await page.setViewportSize({ width: 768, height: 1000 })
+    await page.screenshot({ path: join(artifacts, 'preparacao-768.png'), fullPage: true })
+    await page.getByRole('button', { name: 'Preparar minha família', exact: true }).click()
     await page.getByText('Pacote da família por 12 meses', { exact: true }).waitFor()
     await assertFonts()
+    assert.equal(familyPreparations.length, 1)
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
       assert.equal(

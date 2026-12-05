@@ -2730,3 +2730,18 @@ Identidade corrige o novo remotob3c1c8cff, FAM59/60 (fechamento manual da mensal
 as migrations0042 ou0017/18. Root detém a allowlist Payments na fonte OwnRegular e integração
 final/CI. Frente financeira faz somente revisão independente49 após o freeze38. Não publicar
 novos lotes nesses arquivos durante a reserva. Nenhuma produção ou ação financeira real.
+
+
+## 05/12 — orientação da direção: incorporar os próximos lotes
+
+Resposta explícita da direção: "Ela precisa continuar publicando; incorpore os próximos lotes".
+A revisão acompanha o remoto sem exigir pausa da implementação. Cada recebimento mantém estados
+de implementação, revisão e validação separados; merge/push não é aceite. Recebidos até7ed8be17f.
+
+Coordenação integrou56/61/63 e59/60; assume62/64, fixture/browsers e gates. Aprendizagem detém65–68
+em rider-review/Funnel/Admin, com expansão oficial do CHECK para preservar pendingChange em review
+(ordinal a reservar após journal atualizado). Não reconstruir comandos antigos apagados por inferência.
+Financeiro detém produtor Payments de consulta SOMENTE leitura do recibo recorrente66, Core e rota
+Gateway Funnel HMAC; change/request não serve como consulta. Não há RPC sob trava SQL. Coordenação
+revisa697c34e56 (inclusive colisão Referrals0017) e7ed8be17f e fará a composição/CI/deploy final.
+Nenhuma produção, cobrança, estorno, mensagem real ou variável foi alterada.

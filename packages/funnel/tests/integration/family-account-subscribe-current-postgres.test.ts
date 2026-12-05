@@ -17,6 +17,7 @@ import {
 } from '../../src/server/family-order/account-authority'
 import { gatewayFamilyAccountAuthority } from '../../src/server/family-order/account-authority.gateway'
 import { createAccountSubscribe } from '../../src/server/family-order/account-subscribe'
+import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
 import { FamilyOrderValidationError } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
@@ -95,7 +96,7 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
 
   function setup(
     expireOnPayment = false,
-    accountId = randomUUID(),
+    accountId: string = randomUUID(),
     method: 'pix' | 'card' = 'pix',
   ) {
     let now = new Date('2026-12-01T12:03:00.000Z')
@@ -128,6 +129,7 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
       },
       credits: inMemoryCredits(0).port,
       courseCredits: courseCreditFacts().port,
+      courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
       members: membersDouble().port,
       clock: () => now,
       log: () => {},

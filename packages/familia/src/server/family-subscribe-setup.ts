@@ -76,7 +76,7 @@ export function createFamilySubscribeSetupRoutes(deps: Deps) {
     })()
   return {
     GET: (request: Request) =>
-      run(request, async (session) => {
+      run(request, async () => {
         const result = await deps.gateway('/auth/families', {
           method: 'GET',
           query: { limit: 100 },
@@ -95,14 +95,9 @@ export function createFamilySubscribeSetupRoutes(deps: Deps) {
         )
           return unavailable()
         if (!families.length) return reply({ state: 'absent' })
-        if (
-          nextCursor !== null ||
-          families.length !== 1 ||
-          families[0]?.state !== 'active' ||
-          families[0].principalUserId !== session.id
-        )
+        if (nextCursor !== null || families.length !== 1 || families[0]?.state !== 'active')
           return reply({ state: 'attention' })
-        // Apenas presença. O propósito checkout_scope ainda decide a família/permissão atuais.
+        // Apenas presença, também para o segundo adulto. checkout_scope decide cobrança atual.
         return reply({ state: 'present' })
       }),
     POST: (request: Request) =>

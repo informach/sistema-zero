@@ -29,6 +29,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
@@ -118,7 +119,13 @@ type SubscribeClientProps = {
 
 /** A troca de adulto descarta inclusive cartão, pagador, cotação e pedido pendente. */
 export function SubscribeClient(props: SubscribeClientProps) {
-  return <AccountSubscribeClient key={props.viewerId} {...props} />
+  const epoch = useRef({ viewerId: props.viewerId })
+  if (epoch.current.viewerId !== props.viewerId) epoch.current = { viewerId: props.viewerId }
+  const captured = epoch.current
+  const isViewerCurrent = useCallback(() => epoch.current === captured, [captured])
+  return (
+    <AccountSubscribeClient key={props.viewerId} {...props} isViewerCurrent={isViewerCurrent} />
+  )
 }
 
 function AccountSubscribeClient({
@@ -126,7 +133,8 @@ function AccountSubscribeClient({
   initialPlan,
   initialOrderId,
   initialPayer,
-}: SubscribeClientProps) {
+  isViewerCurrent,
+}: SubscribeClientProps & { isViewerCurrent(): boolean }) {
   const id = useId()
   const headers = { 'x-sz-viewer': viewerId }
   const [plan, setPlan] = useState(initialPlan)
@@ -150,10 +158,12 @@ function AccountSubscribeClient({
   const [orderError, setOrderError] = useState('')
   const [checking, setChecking] = useState(false)
   const quoteSeq = useRef(0)
+  const statusSeq = useRef(0)
   const submitting = useRef(false)
   const active = useRef(true)
   const [pollRevision, setPollRevision] = useState(0)
-  useEffect(() => {
+  const current = useCallback(() => active.current && isViewerCurrent(), [isViewerCurrent])
+  useLayoutEffect(() => {
     active.current = true
     return () => {
       active.current = false
@@ -179,7 +189,7 @@ function AccountSubscribeClient({
           { plano: nextPlan, extras: nextExtras },
           { 'x-sz-viewer': viewerId },
         )
-        if (!active.current || seq !== quoteSeq.current) return
+        if (!current() || seq !== quoteSeq.current) return
         setQuoteState({ kind: 'ready', quote: view })
         setCreditId((current) =>
           view.courseCredits.some(
@@ -189,11 +199,11 @@ function AccountSubscribeClient({
             : null,
         )
       } catch (error) {
-        if (active.current && seq === quoteSeq.current)
+        if (current() && seq === quoteSeq.current)
           setQuoteState({ kind: 'error', message: subscribeErrorMessage(error) })
       }
     },
-    [viewerId],
+    [viewerId, current],
   )
 
   useEffect(() => {
@@ -212,6 +222,7 @@ function AccountSubscribeClient({
 
   const checkOrder = useCallback(
     async (target: string) => {
+      const seq = ++statusSeq.current
       setChecking(true)
       try {
         const view = await apiSend<FamilyAccountSubscribeOrderView>(
@@ -220,19 +231,19 @@ function AccountSubscribeClient({
           { orderId: target },
           { 'x-sz-viewer': viewerId },
         )
-        if (!active.current) return
+        if (!current() || seq !== statusSeq.current) return
         setOrder(view)
         setOrderError('')
       } catch (error) {
-        if (active.current) setOrderError(subscribeErrorMessage(error))
+        if (current() && seq === statusSeq.current) setOrderError(subscribeErrorMessage(error))
       } finally {
-        if (active.current) {
+        if (current() && seq === statusSeq.current) {
           setChecking(false)
           setPollRevision((current) => current + 1)
         }
       }
     },
-    [viewerId],
+    [viewerId, current],
   )
 
   const phase = order ? orderPhase(order) : null
@@ -249,7 +260,7 @@ function AccountSubscribeClient({
   }, [orderId, order, phase, checkOrder, pollRevision])
 
   function showOrder(view: FamilyAccountSubscribeOrderView) {
-    if (!active.current) return
+    if (!current()) return
     setOrder(view)
     setOrderId(view.orderId)
     const url = new URL(window.location.href)
@@ -258,6 +269,8 @@ function AccountSubscribeClient({
   }
 
   function restart() {
+    statusSeq.current++
+    setPollRevision(0)
     setOrder(null)
     setOrderId(null)
     setOrderError('')
@@ -270,7 +283,7 @@ function AccountSubscribeClient({
   }
 
   async function send(body: FamilyAccountSubscribeOrderRequest) {
-    if (!active.current) return
+    if (!current()) return
     try {
       const view = await apiSend<FamilyAccountSubscribeOrderView>(
         `${BASE}/pedido`,
@@ -278,11 +291,11 @@ function AccountSubscribeClient({
         body,
         headers,
       )
-      if (!active.current) return
+      if (!current()) return
       setPending(null)
       showOrder(view)
     } catch (error) {
-      if (!active.current) return
+      if (!current()) return
       if (isUncertainFailure(error)) {
         setPending({ body })
         setMessage(
@@ -358,7 +371,7 @@ function AccountSubscribeClient({
       if (chosenMethod === 'card') {
         const recurring = quote.components.some((component) => component.recurring)
         const tokenized = await tokenize(recurring)
-        if (!active.current) return
+        if (!current()) return
         setCard({ number: '', name: '', expiry: '', cvv: '' })
         payment = { kind: 'card', ...tokenized }
       }

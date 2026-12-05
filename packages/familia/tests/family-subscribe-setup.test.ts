@@ -60,17 +60,24 @@ describe('FAM56 setup da assinatura: BFF com transportes dublês explícitos', (
     expect(s.gateway.mock.calls[0]?.[1]?.method).toBe('GET')
     expect(result.headers.get('cache-control')).toBe('private, no-store')
   })
-  test('presença simples não expõe IDs; recuperação, outra principal, ambiguidade e próxima página pedem atenção', async () => {
+  test('presença simples não expõe IDs; recuperação, ambiguidade e próxima página pedem atenção', async () => {
     for (const [families, nextCursor, state] of [
       [[family()], null, 'present'],
       [[family({ state: 'recovery_pending' })], null, 'attention'],
-      [[family({ principalUserId: id })], null, 'attention'],
+      [[family({ principalUserId: id })], null, 'present'],
       [[family(), family({ id: '44444444-4444-4444-8444-444444444444' })], null, 'attention'],
       [[family()], id, 'attention'],
     ] as const) {
       const result = await setup({ families, nextCursor }).GET(request())
       expect(await result.json()).toEqual({ state })
     }
+  })
+  test('FAM62: segundo adulto de família ativa chega à autorização factual da loja', async () => {
+    const s = setup({ families: [family({ principalUserId: id })], nextCursor: null })
+    const result = await s.GET(request())
+    expect(await result.json()).toEqual({ state: 'present' })
+    expect(s.gateway.mock.calls).toHaveLength(1)
+    expect(s.gateway.mock.calls[0]?.[1]?.method).toBe('GET')
   })
   test('infra, diretório inválido, vazio com cursor e duplicação não viram ausência', async () => {
     for (const [body, status] of [

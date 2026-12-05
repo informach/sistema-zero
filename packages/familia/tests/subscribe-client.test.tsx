@@ -288,6 +288,36 @@ describe('a tela de assinar o pacote', () => {
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
   }, 18000)
 
+  test('FAM64: resposta anterior não troca assinatura liberada por Pix pendente', async () => {
+    let reads = 0
+    let finishOlder: ((response: Response) => void) | undefined
+    const done = orderView({
+      state: 'fulfilled',
+      charges: [],
+      components: orderView().components.map((item) => ({ ...item, paid: true, delivered: true })),
+    })
+    install({
+      '/assinatura/estado': () => {
+        reads++
+        if (reads === 2)
+          return new Promise<Response>((resolve) => {
+            finishOlder = resolve
+          })
+        return Response.json(reads >= 3 ? done : orderView())
+      },
+    })
+    renderClient({ initialOrderId: orderId })
+    await screen.findByText('Falta pagar o Pix')
+    fireEvent.click(screen.getByRole('button', { name: 'Já paguei, conferir' }))
+    await waitFor(() => expect(reads).toBe(2))
+    await screen.findByText('Assinatura liberada', {}, { timeout: 8000 })
+    await act(async () => {
+      finishOlder?.(Response.json(orderView()))
+    })
+    expect(screen.queryByText('Falta pagar o Pix') === null).toBe(true)
+    expect(screen.getByText('Assinatura liberada')).toBeTruthy()
+  }, 14000)
+
   for (const kind of ['viewer', 'unmount'] as const) {
     test(`FAM55: dados e resposta do adulto anterior não atravessam ${kind}`, async () => {
       let finishOrder: ((response: Response) => void) | undefined
@@ -321,7 +351,7 @@ describe('a tela de assinar o pacote', () => {
         finishOrder?.(Response.json(orderView()))
       })
       expect(window.location.search).toBe('')
-      expect(screen.queryByText('Falta pagar o Pix')).toBeNull()
+      expect(screen.queryByText('Falta pagar o Pix') === null).toBe(true)
     })
   }
 
