@@ -74,8 +74,8 @@ all expected verdicts, repeated speed improvement and memory below the bound acr
 Run 47574841407: published baseline matched in the completed correct, renamed and no-memory
 scenarios. Three isolated processes were fast on the first program (24–25 s, ~710 MB), but failed
 navigation on valid renamed programs and on the no-memory control. Five processes also failed.
-Shared contexts changed the movement verdict. No candidate is eligible; remaining control jobs
-were superseded because additional negatives cannot rescue a failed valid program.
+Shared contexts changed the movement verdict. No three/five-process candidate is eligible. All five diagnostic jobs ultimately completed;
+the extra negatives do not rescue the failed valid renamed program.
 
 ## Diagnostic round 2 — two workers
 
@@ -84,3 +84,19 @@ samples, across the same five scenarios. All clocks, rules and density remain un
 CPU/available-parallelism/model metadata is recorded to distinguish a CPU quota from actual
 runner capacity. Product source and the published image remain unchanged. Qualification still
 requires all baseline/candidate verdicts, no generic errors, resource headroom and 20 valid runs.
+
+## Round 2 completed — candidate with two isolated processes
+
+Run 47576216452, source 0359b2637b1f98f96cc1ea904a183c805e2e6b7e: all five scenarios, two samples
+per policy, matched the golden table with no generic errors for baseline/shared2/isolated2.
+Four actual host CPUs were recorded. Correct-program timings: baseline 44.670/44.577 ms;
+shared2 31.278/31.539 ms; isolated2 29.685/29.598 ms. Isolated peak memory across cases was
+at most 547,962,880 bytes under a 3-GiB limit. This is exploratory evidence, not release acceptance.
+
+Production candidate: two owned Chromium processes only for classic 3D without captures; fresh
+context per goal, original-index results, original clocks/steps/density/security. Other modes keep
+one process and their previous context concurrency. Launches are serial so a later failure closes
+all completed launches; contexts close per goal and every owned browser closes in finally.
+The existing overall deadline and sandbox destruction remain authoritative on timeout. No memory
+or progress is shared between worlds. Qualification now compares with published c2daf84abf (DPR .15),
+not the pre-rasterization baseline, and rejects generic errors even on negative cases.

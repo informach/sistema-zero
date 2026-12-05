@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { judgeExecutionObservation } from '@sistemazero/core/learning'
 
 // Synthetic official project only. This script is run exclusively on GitHub.
+assert(process.env.GITHUB_ACTIONS === 'true' && process.platform === 'linux', 'GitHub Linux only')
 const root = resolve(import.meta.dirname, '../../..')
 const scenario = process.argv[2] ?? 'correto'
 const count = Number(process.argv[3] ?? 1)
@@ -44,6 +45,8 @@ for (let sample = 0; sample < count; sample++) {
   const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
   const runs = paired ? ordered : ([['candidate', image]] as const)
   for (const [policy, activeImage] of runs) {
+    for (const file of ['check-result.json', 'memory-peak.txt'])
+      await rm(resolve(directory, file), { force: true })
     const started = performance.now()
     const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
       [
@@ -56,14 +59,17 @@ for (let sample = 0; sample < count; sample++) {
         `${uid}:${gid}`,
         '--cpus',
         '4',
+        '--memory',
+        '3g',
         '--mount',
         `type=bind,src=${directory},dst=/workspace`,
         '--workdir',
         '/workspace',
         '--entrypoint',
-        'node',
+        'sh',
         activeImage,
-        '/opt/sz-runtime/check-objectives.mjs',
+        '-c',
+        'node /opt/sz-runtime/check-objectives.mjs; status=$?; cat /sys/fs/cgroup/memory.peak > /workspace/memory-peak.txt; exit "$status"',
       ],
       { cwd: root, stdout: 'pipe', stderr: 'pipe' },
     )
@@ -74,6 +80,20 @@ for (let sample = 0; sample < count; sample++) {
     ])
     assert.equal(exit, 0, stdout + stderr)
     const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
+    const memoryPeakBytes = Number(await readFile(resolve(directory, 'memory-peak.txt'), 'utf8'))
+    assert(
+      Number.isSafeInteger(memoryPeakBytes) &&
+        memoryPeakBytes > 0 &&
+        memoryPeakBytes <= 3 * 1024 ** 3,
+    )
+    assert.equal(output.observations.length, options.objectives.length)
+    assert(
+      output.observations.every(
+        (item: { error?: unknown; errors?: unknown[] } | null) =>
+          item !== null && !Object.hasOwn(item, 'error') && !item.errors?.length,
+      ),
+      'An unavailable execution must not masquerade as a successful negative control',
+    )
     const verdicts = options.objectives.map(
       (o: { id: string; rule: Parameters<typeof judgeExecutionObservation>[0] }) => ({
         id: o.id,
@@ -92,6 +112,7 @@ for (let sample = 0; sample < count; sample++) {
       phase: paired ? 'paired' : 'candidate-only',
       pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
+      memoryPeakBytes,
       verdicts,
     }
     samples.push(result)
