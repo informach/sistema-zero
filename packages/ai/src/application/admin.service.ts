@@ -94,6 +94,7 @@ export class AdminService {
         pausedUntil: pause?.until.toISOString() ?? null,
         pauseReason: pause?.reason ?? null,
         calls: totals.calls,
+        unknownCostCalls: totals.unknownCostCalls,
       })
     }
     const rows = await this.deps.ledger.byUse(periods, authority)

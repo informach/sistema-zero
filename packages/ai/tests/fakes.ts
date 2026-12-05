@@ -133,6 +133,11 @@ export class MemoryLedger implements CallLedger {
         .filter((c) => c.status === 'reserved')
         .reduce((s, c) => s + c.estimateMicroUsd, 0),
       calls: rows.filter((c) => c.createdAt >= start && c.createdAt < end).length,
+      unknownCostCalls: rows.filter(
+        (c) =>
+          ((c.status === 'uncertain' || c.status === 'reserved') && c.estimateMicroUsd === 0) ||
+          (c.status === 'confirmed' && (c.settle?.actualMicroUsd ?? null) === null),
+      ).length,
     }
   }
 

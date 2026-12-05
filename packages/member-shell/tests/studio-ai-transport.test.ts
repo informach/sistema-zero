@@ -13,7 +13,7 @@ import {
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-const { createStudioAiTransport, settlementFrom } = await import(
+const { createStudioAiTransport, edgeNeverRan, settlementFrom } = await import(
   '../src/server/studio-ai-transport'
 )
 const { completePensaJson } = await import('../src/server/pensa-llm')
@@ -359,5 +359,15 @@ describe('Studio provider accounting', () => {
       status: 'uncertain',
     })
     expect(settlementFrom(aiFailure('invalid_request'))).toEqual({ status: 'rejected' })
+  })
+})
+
+describe('edgeNeverRan', () => {
+  test('pedido recusado pelo próprio cliente antes de enviar conta como não cobrado', async () => {
+    const { AiClientError } = await import('@sistemazero/ai-contracts/client')
+    expect(edgeNeverRan(new AiClientError('Pedido de IA inválido', 'invalid_request'))).toBe(true)
+    expect(edgeNeverRan(new AiClientError('Serviço de IA indisponível', 'unavailable'))).toBe(false)
+    expect(edgeNeverRan(new AiClientError('IA recusado (502)', 'unavailable', 502))).toBe(false)
+    expect(edgeNeverRan(new AiClientError('IA recusado (429)', 'unavailable', 429))).toBe(true)
   })
 })

@@ -103,6 +103,14 @@ ambiente):
 **Opcionais:** `AI_MONTHLY_LIMIT_USD_OPENAI` (ex.: `190`), `AI_CREDIT_RESET_DAY_OPENAI` e iguais
 para `ANTHROPIC`/`OPENROUTER`, `AI_DEFAULT_ORDER`. Tudo isso a dona também ajusta na tela.
 
+⚠️ **Hoje `common.ai` declara só** as chaves, o banco, os tokens e `AI_MODEL_HELPDESK`,
+`AI_MODEL_MARKETING`, `AI_MODEL_PENSA` e `AI_MODEL_ZAPPY` (os quatro modelos que existem na staging).
+Qualquer outra desta lista criada no painel precisa entrar em `common.ai` no push seguinte: até lá o
+plano do Railway mostra uma exclusão e o passo "Aplicar configuração de staging" do CI falha para
+todos os serviços. **Prefira a tela do Admin** para modelos, ordem e tetos: não exige variável.
+Na staging (05/12) não existe `OPENROUTER_STUDIO_BUILDER_MODEL`, então o montador segue no modelo do
+Pensa, como antes, sem precisar de `AI_MODEL_STUDIO_BUILDER`.
+
 ## 2. Gateway
 
 No `api-gateway` da staging:
@@ -125,8 +133,10 @@ aceitam só esses três.
 - **IA do helpdesk:**
   - Antes ela ligava só com a chave e o modelo do OpenRouter. Agora liga com `GATEWAY_URL` e
     `HELPDESK_HMAC_SECRET`, que o boot já exige.
-  - Ou seja, chamado novo entra com `ai_status='pending'` em todo ambiente que tiver o serviço
-    `ai` no ar.
+  - Ou seja, chamado novo entra com `ai_status='pending'` em todo ambiente com essas duas
+    variáveis, **inclusive a produção, que já as tem**, com ou sem o serviço `ai` no ar.
+  - No boot, enquanto a fila do serviço de IA não foi lida, os jobs do piloto esperam o próximo
+    ciclo (não vão para humano).
 - **Piloto da automação do helpdesk:**
   - A avaliação passa a conferir `fornecedor:modelo`, o 1º elo da fila do helpdesk (ex.:
     `anthropic:claude-sonnet-4-5`). Antes era só o slug.
@@ -137,23 +147,34 @@ aceitam só esses três.
 - **Botões de IA:** a copy do marketing, a voz e o Pensa aparecem ligados assim que existe o HMAC
   de cada consumidor. Sem o serviço `ai`, o pedido falha com "indisponível" (sem quebrar a tela).
 - **Preço da voz:**
-  - O modelo padrão `gpt-transcribe` não tem preço na tabela embutida.
-  - Enquanto a dona não cadastrar o preço por minuto em Admin → Fornecedores de IA → Preços, a
-    voz direta sem preço é recusada quando há teto finito; cadastrar preço/minuto antes da ativação.
-  - O `gpt-4o-mini-transcribe` e o `gpt-4o-transcribe` já têm preço.
+  - O `gpt-transcribe` entrou na tabela embutida (US$ 0,0045 por minuto, tabela da OpenAI de 12/2026).
+    Ele não devolve a duração; o custo sai da mesma estimativa pelo tamanho do áudio usada na
+    reserva (marcado como estimado).
+  - Direto na OpenAI, o idioma vai em `languages` para o `gpt-transcribe` (os outros usam
+    `language`). Conferir na primeira fala real da staging.
+  - O `gpt-4o-mini-transcribe` e o `gpt-4o-transcribe` já tinham preço.
+- **Chamada sem custo conhecido** (modelo sem preço que respondeu sem informar uso): aparece no
+  cartão do fornecedor no Admin. Com teto ligado, segura novas reservas daquele fornecedor até o
+  mês do contador virar (não dá para provar que cabe). Por isso: modelo novo, só com preço.
 - **Limites na borda:**
   - `/ai/internal/complete`: 6000 por minuto por consumidor. O member-shell é um consumidor só
     para todas as crianças.
   - Voz: 2000 por minuto.
   - Antes não havia limite na borda. Se houver pico, subir em `ai-routes.ts`.
 
-## 3. Watch patterns e CI (para mudanças futuras só no `ai-contracts`)
+## 3. Watch patterns e CI
 
-Neste push os consumidores mudaram junto, então publicam de qualquer jeito. Para uma mudança
-futura só em `packages/ai-contracts`, acrescentar `"/packages/ai-contracts/**"` em
-`.railway/services/{helpdesk,marketing,familia,community-kids,admin}.json`. Ajustar também o
-espelho no `ci.yml` (seleção do deploy da staging, caso `packages/ai-contracts/*)`) e as linhas em
-`scripts/ci/railway-config.test.ts`. Não fiz para não mexer no portão do Railway nesta entrega.
+`"/packages/ai-contracts/**"` está nos watch patterns de helpdesk, marketing, community (Família),
+community-kids e admin, e o `ci.yml` (`packages/ai-contracts/*)`) publica os mesmos serviços;
+`scripts/ci/railway-config.test.ts` confere os dois lados.
+
+## ⚠️ Produção
+
+A etapa 2 liga a IA dos consumidores só pela existência do HMAC de cada um, que a produção já tem.
+Se ela chegar à `main` antes do serviço `ai` de produção (com as chaves) e de `AI_URL` /
+`AI_INTERNAL_TOKEN` no gateway de produção, toda chamada recebe 404 e cai: Zappy, Pensa, montador,
+descrição, voz, rascunho do helpdesk e copy do marketing. Ordem obrigatória: serviço `ai` de
+produção no ar e conferido → gateway com `AI_URL` → só então a promoção que leva a etapa 2.
 
 ## 4. Conferência na staging
 

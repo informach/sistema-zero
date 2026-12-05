@@ -125,8 +125,20 @@ const EnvSchema = z.object({
 
   // ── IA da copy (F5) — pelo serviço de IA (@sistemazero/ai), via gateway com o HMAC do
   // marketing. Fornecedor e modelo ficam no serviço de IA (página IA do Admin), não aqui.
-  AI_COPY_MAX_TOKENS: z.coerce.number().int().positive().default(1200),
-  AI_COPY_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
+  // Presos aos limites do contrato do serviço de IA (saída até 32 mil tokens, prazo de 1 a 180 s):
+  // valor antigo maior não derruba cada pedido com 500.
+  AI_COPY_MAX_TOKENS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(1200)
+    .transform((v) => Math.min(v, 32_000)),
+  AI_COPY_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(60_000)
+    .transform((v) => Math.min(Math.max(v, 1_000), 180_000)),
   // Clamp do material que entra no prompt (roteiro grande não estoura o custo).
   AI_COPY_MAX_INPUT_CHARS: z.coerce.number().int().positive().default(8000),
 

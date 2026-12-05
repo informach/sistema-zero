@@ -222,6 +222,10 @@ export class DrizzleAutomationRepository implements AutomationRepository {
           .where(eq(automationJobs.id, job.id))
         return null
       }
+      // A fila do serviço de IA ainda não foi lida (boot, serviço de IA fora do ar): o modelo
+      // avaliado é desconhecido, não diferente. O job espera o próximo ciclo, sem ir para humano.
+      if (policy.policy.mode === 'pilot' && this.currentModel() === null && job.deadlineAt > at)
+        return null
       if (
         !(await this.policyReady(tx, policy, at)) ||
         job.policyVersion !== policy.version ||

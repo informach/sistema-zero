@@ -238,7 +238,7 @@ describe.skipIf(!aiTestDatabaseUrl)('AI durable monetary ledger on an owned PG d
       await Promise.allSettled([locker, settling, ...(next ? [next] : [])])
     }
   })
-  test('unpriced historical uncertainty cannot become zero when a monthly limit is enabled', async () => {
+  test('unpriced historical uncertainty blocks a monthly limit and is counted on the spend page', async () => {
     const legacy = await ledger.reserve(input(0, null))
     if (!legacy.reserved) throw new Error('Missing unlimited historical call')
     await ledger.settle({
@@ -248,10 +248,13 @@ describe.skipIf(!aiTestDatabaseUrl)('AI durable monetary ledger on an owned PG d
       reason: 'timeout',
     })
     expect((await ledger.reserve(input(10, 100))).reserved).toBe(false)
-    await expect(ledger.totals('openai', input().periodStart, input().periodEnd)).rejects.toThrow()
-    await expect(
-      ledger.byUse([{ provider: 'openai', start: input().periodStart, end: input().periodEnd }]),
-    ).rejects.toThrow()
+    const total = await ledger.totals('openai', input().periodStart, input().periodEnd)
+    expect(total.unknownCostCalls).toBe(1)
+    expect(total.uncertainMicroUsd).toBe(0)
+    const rows = await ledger.byUse([
+      { provider: 'openai', start: input().periodStart, end: input().periodEnd },
+    ])
+    expect(rows).toHaveLength(1)
   })
   test('a late factual ACK resolves an automatically expired reservation without reopening a terminal outcome', async () => {
     const id = await reserved(30)

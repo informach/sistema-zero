@@ -53,7 +53,9 @@ export function settlementFrom(result: AiCompleteResult): Omit<StudioAiSettlemen
 const EDGE_REFUSED = new Set([400, 401, 403, 404, 413, 429])
 const EDGE_NO_UPSTREAM = new Set(['CIRCUIT_OPEN', 'NO_UPSTREAM_AVAILABLE'])
 export function edgeNeverRan(error: unknown): boolean {
-  if (!(error instanceof AiClientError) || error.status === undefined) return false
+  if (!(error instanceof AiClientError)) return false
+  // O cliente recusou o pedido antes de enviar (contrato do ai-contracts): nada saiu daqui.
+  if (error.status === undefined) return error.kind === 'invalid_request'
   if (EDGE_REFUSED.has(error.status)) return true
   return error.status === 503 && error.code !== undefined && EDGE_NO_UPSTREAM.has(error.code)
 }

@@ -179,7 +179,9 @@ async function fixture() {
         onDispatch()
         return {
           status: 200,
-          body: { dispatch: { source: 'openrouter', apiKey: 'adult-test-key' } },
+          body: {
+            dispatch: { source: 'openrouter', apiKey: 'sk-or-v1-adult-test-key-0123456789' },
+          },
         }
       }
       return { status: 200, body: { ok: true } }

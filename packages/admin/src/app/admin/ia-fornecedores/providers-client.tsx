@@ -192,6 +192,17 @@ function ProviderCard({
               está sendo confirmado.
             </p>
           ) : null}
+          {spend && spend.unknownCostCalls > 0 ? (
+            <p role="status" className="rounded-lg bg-[#fff3c4] p-2 text-[#7a4100] text-sm">
+              {spend.unknownCostCalls === 1
+                ? '1 chamada deste mês ficou sem custo conhecido'
+                : `${spend.unknownCostCalls} chamadas deste mês ficaram sem custo conhecido`}{' '}
+              (modelo sem preço na tabela). Elas entram no gasto como zero.
+              {settings.monthlyLimitUsd !== null
+                ? ' Com teto, este fornecedor fica fora da fila até o mês do contador virar.'
+                : ' Se você puser um teto, este fornecedor fica fora da fila até o mês virar.'}
+            </p>
+          ) : null}
         </div>
         <div className="grid grid-cols-2 gap-2">
           <label className="space-y-1 text-sm">

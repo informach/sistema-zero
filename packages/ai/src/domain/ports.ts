@@ -120,6 +120,8 @@ export interface ProviderPeriodTotals {
   uncertainMicroUsd: number
   reservedMicroUsd: number
   calls: number
+  /** Chamadas do período que podem ter custado sem valor conhecido (contam como zero). */
+  unknownCostCalls: number
 }
 
 export interface UseTotalsRow {

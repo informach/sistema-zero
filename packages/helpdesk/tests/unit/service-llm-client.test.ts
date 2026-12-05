@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { AiCompleteResult } from '@sistemazero/ai-contracts'
+import { AI_USES, type AiCompleteResult, type AiStatusView } from '@sistemazero/ai-contracts'
 import { type AiSender, createAiClient } from '@sistemazero/ai-contracts/client'
 import type { AiAttemptView } from '@sistemazero/helpdesk-contracts'
 import { z } from 'zod'
@@ -33,14 +33,20 @@ const ok = (text: string, attempts = [attempt()]): AiCompleteResult => ({
   certainty: 'confirmed',
   attempts,
 })
-const status = {
-  uses: {
-    helpdesk: {
-      configured: true,
-      chain: ['anthropic:claude-sonnet-4-5', 'openrouter:anthropic/claude-sonnet-4.5'],
-    },
-  },
+/** Estado do serviço como ele responde: todos os usos, com a fila dada só nos indicados. */
+function statusOf(uses: Partial<AiStatusView['uses']>): AiStatusView {
+  return {
+    uses: Object.fromEntries(
+      AI_USES.map((use) => [use, uses[use] ?? { configured: false, chain: [] }]),
+    ) as AiStatusView['uses'],
+  }
 }
+const status = statusOf({
+  helpdesk: {
+    configured: true,
+    chain: ['anthropic:claude-sonnet-4-5', 'openrouter:anthropic/claude-sonnet-4.5'],
+  },
+})
 
 function client(send: AiSender) {
   return new ServiceLlmClient(createAiClient(send), { maxTokens: 1500, timeoutMs: 60_000 })

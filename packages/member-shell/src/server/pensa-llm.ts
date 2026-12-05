@@ -96,7 +96,7 @@ export const serviceTransport: PensaJsonTransport = async (body, bodyTimeoutMs, 
 
 /** Aviso da 2ª tentativa (JSON cortado/fora do schema) — ver o laço de reparo. */
 const JSON_REPAIR_NUDGE =
-  'Sua resposta anterior veio CORTADA ou fora do formato. Responda AGORA um ÚNICO objeto JSON VÁLIDO e COMPLETO que obedeça ao schema do começo ao fim, sem texto antes ou depois. Se o conteúdo for grande, seja mais conciso nos textos (frases curtas) para caber.'
+  'Sua resposta anterior veio CORTADA ou fora do formato. Responda AGORA um ÚNICO objeto JSON VÁLIDO e COMPLETO que obedeça ao schema do começo ao fim, sem texto antes ou depois. Se precisar caber, seja mais ENXUTO no texto de cada campo (menos palavras), mas não remova campos obrigatórios nem itens essenciais do plano.'
 
 /**
  * Saída ESTRUTURADA validada: JSON Schema ao fornecedor + parse Zod. 1 reparo em JSON/shape

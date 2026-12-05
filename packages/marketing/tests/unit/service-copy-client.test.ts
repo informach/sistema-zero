@@ -1,9 +1,18 @@
 import { describe, expect, test } from 'bun:test'
-import type { AiCompleteResult } from '@sistemazero/ai-contracts'
+import { AI_USES, type AiCompleteResult, type AiStatusView } from '@sistemazero/ai-contracts'
 import { type AiSender, createAiClient } from '@sistemazero/ai-contracts/client'
 import { z } from 'zod'
 import { AiCopyError } from '../../src/infrastructure/gateways/ai/ai-copy.port'
 import { ServiceAiCopyClient } from '../../src/infrastructure/gateways/ai/service-copy-client'
+
+/** Estado do serviço como ele responde: todos os usos, com a fila dada só nos indicados. */
+function statusOf(uses: Partial<AiStatusView['uses']>): AiStatusView {
+  return {
+    uses: Object.fromEntries(
+      AI_USES.map((use) => [use, uses[use] ?? { configured: false, chain: [] }]),
+    ) as AiStatusView['uses'],
+  }
+}
 
 const Caption = z.object({ caption: z.string(), hashtags: z.array(z.string()).default([]) })
 
@@ -29,7 +38,7 @@ describe('ServiceAiCopyClient', () => {
     const bodies: Record<string, unknown>[] = []
     const copy = client(async ({ path, body }) => {
       if (path === '/ai/internal/status')
-        return { status: 200, body: { uses: { marketing: { configured: true, chain: [] } } } }
+        return { status: 200, body: statusOf({ marketing: { configured: true, chain: [] } }) }
       bodies.push(body as Record<string, unknown>)
       return { status: 200, body: success('{"caption":"Olá","hashtags":["robo"]}') }
     })
@@ -44,9 +53,12 @@ describe('ServiceAiCopyClient', () => {
       use: 'marketing',
       maxOutputTokens: 900,
       temperature: 0.5,
-      timeoutMs: 30_000,
       output: { type: 'json', name: 'marketing_caption' },
     })
+    // O prazo é total (o `completeJson` manda o que ainda resta dos 30 s).
+    const timeoutMs = bodies[0]?.timeoutMs as number
+    expect(timeoutMs).toBeLessThanOrEqual(30_000)
+    expect(timeoutMs).toBeGreaterThan(25_000)
   })
 
   test('JSON cortado: um reparo e depois invalid_output', async () => {
@@ -92,7 +104,7 @@ describe('ServiceAiCopyClient', () => {
     expect(new ServiceAiCopyClient(null, { maxTokens: 1, timeoutMs: 1 }).isConfigured()).toBe(false)
     const copy = client(async () => ({
       status: 200,
-      body: { uses: { marketing: { configured: false, chain: [] } } },
+      body: statusOf({ marketing: { configured: false, chain: [] } }),
     }))
     expect(copy.isConfigured()).toBe(true)
     await new Promise((r) => setTimeout(r, 5))
