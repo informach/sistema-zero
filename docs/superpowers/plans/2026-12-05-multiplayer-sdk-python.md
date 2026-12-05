@@ -101,3 +101,9 @@ O novo gate do job canônico Python foi qualificado com os três navegadores e d
 - [ ] Transferir a capacidade pelo bootstrap real, instalar o controlador de referências/poses Python e comprovar esse caminho na distribuição Pyodide aprovada. Não equivale a habilitar a segunda extensão.
 
 Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produção: 47 casos do grupo SDK/portas/dono e 136 regressões Turtle, zero falhas ou pulos; a rodada final acrescenta duas negativas ao dono, chegando a nove casos/41 asserções nesse arquivo. Doze casos visuais nos três navegadores, seis verificações oficiais, tipos completos e Biome aprovados. Quatro provas do interpretador e a troca de geração de admissão da vaga têm controle negativo documentado. C1 a C5 e as MP inteiras permanecem abertas. Não houve deploy ou banco compartilhado.
+
+
+### Recibo do componente do dono Worker Turtle
+
+- [x] Composição protegida do SDK e das portas reais do Worker: espera confirmação efetiva da sala e preparação real do Frame, vínculo após ACK, poses diretas do kernel e reserva concorrente de referências. Qualificação `47520503492`, tipos completos Estúdio/cliente, 69 casos do grupo, 82 regressões do cliente e cinco checks oficiais. Ver [provas e limites](../../qa/multiplayer/MP-30-turtle-dono-worker-20261205.md).
+- [ ] Instalar o controlador Python, transferir as capacidades pelo bootstrap do editor e qualificar essa composição em Pyodide. Não foi liberado um segundo complemento nem concluída qualquer MP integral.

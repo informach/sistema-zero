@@ -198,6 +198,23 @@ export function createTurtleFrameOwner(options: {
   ): Promise<TurtleNativeResult> {
     if (ended || disposed || signal.aborted) return unavailable
     try {
+      if (command.op === 'prepare') {
+        if (!state) return unavailable
+        const screen = epoch(),
+          layer = base.counts().layer
+        await base.flush()
+        // This acknowledgement comes from a concrete renderer/adapter owner with the
+        // recipient already validated. It is not inferred from document metadata.
+        if (
+          ended ||
+          disposed ||
+          signal.aborted ||
+          epoch() !== screen ||
+          base.counts().layer !== layer
+        )
+          return unavailable
+        return done
+      }
       if (command.op === 'capture') {
         for (const previous of [...captures.values()]) liveCapture(previous.token)
         const model = readTurtleNativeAppearance(command.source)

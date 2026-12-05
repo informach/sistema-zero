@@ -41,6 +41,7 @@ import {
   validatePresentation,
 } from '../adapter-runtime-contract'
 import type { SimulatorControls } from '../simulator/rulesControls'
+import { turtleHeading, turtleKernelHeading } from './pythonTurtlePose'
 
 /** O lado do renderizador que a ponte usa: a porta da sessão ou o renderizador direto. */
 export interface PythonTurtlePresentationTarget {
@@ -403,16 +404,6 @@ export function createPythonTurtleRuntimeBridge(
     return palette[((index % palette.length) + palette.length) % palette.length]!
   }
 
-  function headingOf(replica: Replica, view: AuthorizedEntityView) {
-    const [, , qz, qw] = view.rotation
-    if (qz !== 0) return (2 * Math.atan2(qz, qw) * 180) / Math.PI
-    // A pose do kernel não gira a tartaruga: ela olha para onde andou por último (só na tela).
-    const dx = view.position[0] - replica.view.position[0]
-    const dy = view.position[1] - replica.view.position[1]
-    if (Math.abs(dx) + Math.abs(dy) > 1e-6) return (Math.atan2(dy, dx) * 180) / Math.PI
-    return replica.heading
-  }
-
   function spriteOf(replica: Replica): TurtlePresentationOperation | null {
     const appearance = appearanceOf(replica.kind)
     const { view } = replica
@@ -707,7 +698,9 @@ export function createPythonTurtleRuntimeBridge(
   }
 
   function place(replica: Replica, view: AuthorizedEntityView) {
-    replica.heading = headingOf(replica, view)
+    replica.heading = authoringControls
+      ? turtleKernelHeading(view.rotation)
+      : turtleHeading(replica.view.position, replica.heading, view)
     if (view.ownerSlot !== replica.view.ownerSlot) releaseNative(replica)
     replica.view = view
     if (view.presentation.owned !== true || view.ownerSlot === null) releaseNative(replica)
