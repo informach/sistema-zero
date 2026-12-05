@@ -1,5 +1,8 @@
 import type { SchoolClassSessionStatusView } from '@sistemazero/core/institutions'
-import { parseSchoolClassSessionStatus } from '@sistemazero/core/institutions'
+import {
+  isSchoolProfileNotInClass,
+  parseSchoolClassSessionStatus,
+} from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { SchoolClassSessionSource } from '../../domain/ports/school-zappy.port'
 
@@ -8,8 +11,10 @@ const PATH = '/institutions/internal/class-sessions/status'
 /**
  * E6: a regra do Zappy da escola. O Members pergunta ao serviço das escolas, pela borda (HMAC do
  * consumidor `members`, molde do cliente de mensagens), o estado da turma do perfil naquela escola:
- * o ano, a regra e se a conversa vale agora (`zappyOn`). 404 = o perfil não está numa turma da
- * escola (`'none'`); rede, prazo ou resposta torta = `null` (indisponível, nunca liberado).
+ * o ano, a regra e se a conversa vale agora (`zappyOn`). Só o 404 com o código próprio do serviço
+ * das escolas (`SCHOOL_PROFILE_NOT_IN_CLASS`) quer dizer que o perfil não está numa turma da escola
+ * (`'none'`). Qualquer outro 404 (a borda sem as rotas do serviço das escolas montadas, por exemplo),
+ * rede, prazo ou resposta torta = `null` (indisponível, nunca liberado).
  */
 export function createSchoolClassSessionHttpGateway(options: {
   gatewayUrl: string
@@ -46,7 +51,8 @@ export function createSchoolClassSessionHttpGateway(options: {
           body,
           signal: controller.signal,
         })
-        if (response.status === 404) return 'none'
+        if (response.status === 404)
+          return isSchoolProfileNotInClass(await response.json().catch(() => null)) ? 'none' : null
         if (response.status !== 200) return null
         const status = parseSchoolClassSessionStatus(await response.json())
         return status && status.institutionId === institutionId ? status : null

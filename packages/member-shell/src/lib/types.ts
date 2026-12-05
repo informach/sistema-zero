@@ -1607,8 +1607,13 @@ export interface AiCreditsView {
 
 export interface AiUsageConsumeView {
   allowed: boolean
-  /** `parent` = os pais desligaram a conversa com o Zappy para este perfil. */
-  scope?: 'day' | 'month' | 'parent'
+  /**
+   * `parent` = os pais desligaram a conversa com o Zappy para este perfil; `school` = a regra do
+   * Zappy da escola (E6), com a frase em `message`.
+   */
+  scope?: 'day' | 'month' | 'parent' | 'school'
+  /** E6: a frase da recusa da escola (o motivo: o ano, a aula ou a turma). */
+  message?: string
   usedDay: number
   usedMonth: number
   unlimited?: boolean

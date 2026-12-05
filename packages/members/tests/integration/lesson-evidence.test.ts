@@ -754,6 +754,22 @@ describe('POST /members/internal/lesson-evidence', () => {
     expect((old.json as LessonEvidenceResponse).profiles[0]?.lessons[0]?.completedAt).toBe(
       day(3).toISOString(),
     )
+    // Revisão da E6: a Ana refez a aula depois de receber (a conclusão é única; a passada nova fica
+    // em `last_completed_at`): a escola vê a conclusão com a data de depois, nunca a de antes.
+    const refeita = reader.completions.find((row) => row.userId === ana)
+    if (!refeita) throw new Error('semente')
+    refeita.lastCompletedAt = day(6)
+    const redo = await post(ctx, {
+      institutionId,
+      lessonIds: [lessons.l1],
+      profileIds: [ana, bia],
+      assignedSince: { [ana]: received, [bia]: received },
+    })
+    const redoBody = redo.json as LessonEvidenceResponse
+    expect(redoBody.profiles.find((p) => p.profileId === ana)?.lessons[0]).toMatchObject({
+      completedAt: day(6).toISOString(),
+      opened: true,
+    })
     // O perfil que não foi pedido ou o instante depois do corte recusam o pedido.
     for (const assignedSince of [{ [caio]: received }, { [ana]: '2099-01-01T00:00:00.000Z' }])
       expect(

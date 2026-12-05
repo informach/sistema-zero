@@ -1020,6 +1020,10 @@ export const lessonCompletions = members.table(
     lessonId: uuid('lesson_id').notNull(),
     courseId: uuid('course_id').notNull(),
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
+    // Sistema Zero Escola, revisão da E6 (0262): a passada mais nova pela conclusão (a primeira
+    // também). `completed_at` continua a primeira (prêmios e certificado não mudam); nulo nas linhas
+    // de antes = só a primeira. O "Feita antes" usa a de depois de a escola atribuir a aula.
+    lastCompletedAt: timestamp('last_completed_at', { withTimezone: true }),
   },
   (t) => [
     check(

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { and, eq } from 'drizzle-orm'
 import type { SchoolStudentLessonFacts } from '../../../domain/ports/school-student-lessons.port'
 import type { Database } from './db'
+import { recordLessonCompletion } from './lesson-state-store'
 import { lessonCompletions, lessonProgress } from './schema'
 
 const SUBJECT = 'learner_profile' as const
@@ -10,7 +11,8 @@ const SUBJECT = 'learner_profile' as const
  * E6: os dois fatos da aula que o tablet da escola grava para o perfil sem conta: a conclusão e a
  * posição do vídeo, chaveados pelo perfil e pelo tipo do sujeito (`learner_profile`), os MESMOS
  * fatos que o caminho de sempre grava (a escola e a família leem igual). Sem XP, moedas nem
- * conquistas: a gamificação é da família.
+ * conquistas: a gamificação é da família. Revisão: a conclusão passa pelo MESMO gravador da aula em
+ * casa (`recordLessonCompletion`), então concluir de novo grava a passada nova (`last_completed_at`).
  */
 export class DrizzleSchoolStudentLessonFacts implements SchoolStudentLessonFacts {
   constructor(
@@ -72,23 +74,13 @@ export class DrizzleSchoolStudentLessonFacts implements SchoolStudentLessonFacts
   }
 
   async complete(input: { profileId: string; lessonId: string; courseId: string; now: Date }) {
-    await this.db
-      .insert(lessonCompletions)
-      .values({
-        id: this.id(),
-        userId: input.profileId,
-        subjectKind: SUBJECT,
-        lessonId: input.lessonId,
-        courseId: input.courseId,
-        completedAt: input.now,
-      })
-      .onConflictDoNothing({
-        target: [
-          lessonCompletions.userId,
-          lessonCompletions.subjectKind,
-          lessonCompletions.lessonId,
-        ],
-      })
+    await recordLessonCompletion(
+      this.db,
+      { userId: input.profileId, subjectKind: SUBJECT },
+      input.lessonId,
+      input.courseId,
+      input.now,
+    )
     const [row] = await this.db
       .select({ completedAt: lessonCompletions.completedAt })
       .from(lessonCompletions)

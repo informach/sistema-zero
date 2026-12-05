@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import { InstitutionAdminService } from '../../src/application/institution-admin.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
@@ -305,6 +306,12 @@ describe('rotas da atividade, dos recados e da aula em sala (E4)', () => {
       classId: MISSING,
     })
     expect([semTurma.status, code(semTurma)]).toEqual([404, 'SCHOOL_NOT_FOUND'])
+    // Revisão da E6: o perfil sem matrícula ativa na escola responde o código próprio do Core.
+    const foraDaTurma = await call(server, 'POST', interna, membros, {
+      institutionId: A,
+      profileId: MISSING,
+    })
+    expect([foraDaTurma.status, code(foraDaTurma)]).toEqual([404, SCHOOL_PROFILE_NOT_IN_CLASS])
     const encerrada = await call(server, 'POST', `${sessao}/close`, paula)
     expect((encerrada.body?.session as { open: boolean }).open).toBe(false)
     expect((await call(server, 'GET', turma, paula)).body?.session).toBeNull()

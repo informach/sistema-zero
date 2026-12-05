@@ -292,6 +292,10 @@ export class InstitutionPeopleService {
     for (let attempt = 0; attempt < REVOKE_ATTEMPTS; attempt++) {
       const current = await this.invitation(repo, invitationId)
       if (current.status === 'revoked' || current.status === 'ended') {
+        // Revisão da E6: a repetição de uma retirada que falhou depois de gravar fecha a licença
+        // de novo (repetir não muda nada no Members).
+        if (current.status === 'ended')
+          await this.staffLeft(repo, institutionId, current.acceptedUserId)
         await this.deps.identity.synchronizeEntity('invitation', invitationId)
         return { person: personView(current, this.clock()) }
       }
@@ -300,6 +304,10 @@ export class InstitutionPeopleService {
           ? await repo.revokeInvitation(invitationId)
           : await repo.markEnded(invitationId, this.clock())
       if (!marked) continue
+      // E6: a licença segue a retirada gravada, antes da sincronização com o Auth (que pode falhar;
+      // a repetição cai no ramo de cima).
+      if (current.status !== 'pending')
+        await this.staffLeft(repo, institutionId, marked.acceptedUserId)
       await this.deps.identity.synchronizeEntity('invitation', invitationId)
       this.deps.logger.info(
         current.status === 'pending'
@@ -307,14 +315,6 @@ export class InstitutionPeopleService {
           : 'institutions.person.ended',
         log,
       )
-      // E6: quem sai da escola perde a Jornada do professor, se não tem outro convite aceito nela.
-      const userId = current.status === 'pending' ? null : marked.acceptedUserId
-      if (userId && this.deps.licenses && (await repo.institution())?.kind === 'escola') {
-        const still = (await this.people(institutionId)).some(
-          (person) => person.userId === userId && person.status === 'active',
-        )
-        if (!still) await this.deps.licenses.staffChanged(institutionId, userId, false)
-      }
       return { person: personView(marked, this.clock()) }
     }
     throw new InvitationUnavailableError('O convite mudou durante a retirada. Tente novamente.')
@@ -406,9 +406,30 @@ export class InstitutionPeopleService {
     throw new InvitationUnavailableError()
   }
 
-  /** E6: a Jornada do professor no Members, depois do aceite (repetir não muda nada). */
+  /**
+   * E6: a Jornada do professor no Members, depois do aceite (repetir não muda nada). A licença só
+   * abre com um contrato em vigor (o `SchoolLicenseSyncService` confere).
+   */
   private async staffJoined(institution: { id: string; kind: string }, userId: string) {
     if (institution.kind === 'escola')
       await this.deps.licenses?.staffChanged(institution.id, userId, true)
+  }
+
+  /**
+   * E6: quem sai da escola perde a Jornada do professor, se não tem outro convite aceito nela.
+   * Revisão: lê os convites direto no repositório, sem sincronizar cada um com o Auth (uma falha lá
+   * lançava depois de a retirada ficar gravada, e a licença não fechava).
+   */
+  private async staffLeft(
+    repo: TenantInstitutionRepository,
+    institutionId: string,
+    userId: string | null,
+  ) {
+    if (!userId || !this.deps.licenses) return
+    if ((await repo.institution())?.kind !== 'escola') return
+    const still = (await repo.invitations()).some(
+      (invitation) => invitation.status === 'accepted' && invitation.acceptedUserId === userId,
+    )
+    if (!still) await this.deps.licenses.staffChanged(institutionId, userId, false)
   }
 }

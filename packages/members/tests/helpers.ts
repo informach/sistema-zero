@@ -251,6 +251,11 @@ export function buildApp(
     >
     /** Sistema Zero Escola (E4): o conteúdo da atividade da escola; sem ele, as rotas respondem 424. */
     schoolContent?: import('../src/application/school-content/school-content.service').SchoolContentService
+    /** Sistema Zero Escola (E6): a regra do Zappy da escola nas chaves dos pais (sem ela, só os pais). */
+    schoolZappy?: Pick<
+      import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+      'control'
+    >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
@@ -399,6 +404,7 @@ export function buildApp(
     parentControlsRepo,
     clock,
     opts.guardianAuthority ?? parentControlsRepo.authority(clock),
+    opts.schoolZappy,
   )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()

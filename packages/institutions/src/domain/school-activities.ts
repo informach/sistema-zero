@@ -50,6 +50,18 @@ export class SchoolContentUnavailableError extends Error {
   }
 }
 
+/**
+ * 404 `SCHOOL_PROFILE_NOT_IN_CLASS` (revisão da E6): o perfil não tem matrícula ativa numa turma
+ * desta escola. Só a rota interna da regra do Zappy responde assim; o Members lê esse código (e só
+ * ele) como "sem regra da escola".
+ */
+export class SchoolProfileNotInClassError extends Error {
+  constructor(message = 'Este aluno não está numa turma desta escola.') {
+    super(message)
+    this.name = 'SchoolProfileNotInClassError'
+  }
+}
+
 export const SCHOOL_ACTIVITY_MESSAGES = {
   invalid: 'Confira os dados da atividade.',
   class: 'Não encontramos esta turma nesta escola.',

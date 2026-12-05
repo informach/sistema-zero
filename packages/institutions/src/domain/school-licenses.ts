@@ -39,10 +39,12 @@ export interface LicenseSeatHolder {
 
 /**
  * As leituras das licenças, pela porta do espaço de cada escola (as políticas de linha valem):
- * o contrato (pelo id ou o em vigor) e as matrículas abertas com o perfil.
+ * o contrato (pelo id ou o em vigor), as matrículas abertas com o perfil e a equipe.
  */
 export interface SchoolLicenseReader {
   contract(institutionId: string, contractId?: string): Promise<LicenseContractRecord | null>
+  /** Revisão da E6: as contas com convite aceito na escola (a equipe de agora), sem repetir. */
+  activeStaff(institutionId: string): Promise<string[]>
   /** As matrículas abertas da escola (ou só dos cadastros pedidos), com o perfil e a turma. */
   openSeats(
     institutionId: string,

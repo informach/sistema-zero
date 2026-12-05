@@ -83,6 +83,7 @@ import {
   type SchoolActivityRecord,
   type SchoolContentGateway,
   SchoolContentUnavailableError,
+  SchoolProfileNotInClassError,
   sessionView,
 } from '../domain/school-activities'
 import { EVERYONE, SchoolAccess } from './school-access'
@@ -840,13 +841,17 @@ export class InstitutionSchoolActivitiesService {
       if (activity.content.kind === 'jornada_aula') {
         const request = { lessonIds: [activity.content.id], profileIds: profiles }
         // E6 ("Feita antes"): quando cada aluno recebeu. O que ele fez antes só volta do Members
-        // quando a família deixou compartilhar com a escola.
+        // quando a família deixou compartilhar com a escola. Revisão: o `created_at` vem do relógio
+        // do banco e o corte do relógio do processo; o Members recusa o pedido inteiro com um
+        // instante depois do corte, então cada um fica no máximo no corte.
         const assignedSince: Record<string, string> = {}
+        const untilMs = now.getTime()
         for (const row of page)
           if (row.profileId) {
+            const at = Math.min(Date.parse(row.createdAt), untilMs)
             const current = assignedSince[row.profileId]
-            if (!current || Date.parse(row.createdAt) < Date.parse(current))
-              assignedSince[row.profileId] = new Date(row.createdAt).toISOString()
+            if (!current || at < Date.parse(current))
+              assignedSince[row.profileId] = new Date(at).toISOString()
           }
         const result = await this.deps.gateway.lessonEvidence({
           institutionId,
@@ -1211,6 +1216,9 @@ export class InstitutionSchoolActivitiesService {
       ? { classId: readUuid(body.classId, MSG.class) }
       : { profileId: readUuid(body.profileId, MSG.invalid) }
     const found = await this.deps.system.classSessionStatus(institutionId, ref)
+    // Revisão da E6: o perfil fora de uma turma tem o 404 próprio (o Members só lê esse código como
+    // "sem regra da escola"); a turma que não existe segue `SCHOOL_NOT_FOUND`.
+    if (!found && hasProfile) throw new SchoolProfileNotInClassError()
     if (!found) throw new SchoolNotFoundError(MSG.class)
     const now = this.now()
     const zappy = schoolClassZappyRule(found.grade, found.zappyRule)

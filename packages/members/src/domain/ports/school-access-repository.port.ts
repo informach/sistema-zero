@@ -22,12 +22,18 @@ export interface SchoolAccessRepository {
   ): Promise<{ journey: SchoolLicenseChange; library: SchoolLicenseChange }>
   applySeats(command: SchoolSeatsCommand, now: Date): Promise<SchoolSeatsReceipt>
   applyStaff(command: SchoolStaffLicenseCommand, now: Date): Promise<SchoolLicenseChange>
-  /** A pessoa tem a Jornada do professor vigente em alguma destas escolas? */
+  /**
+   * A pessoa tem a Jornada do professor vigente em alguma destas escolas? Revisão da E6: só com o
+   * contrato da escola em vigor agora.
+   */
   staffJourneyLicensed(
     userId: string,
     institutionIds: readonly string[],
     now: Date,
   ): Promise<boolean>
-  /** As escolas em que o perfil tem vaga agora (fonte confirmada, alocação ativa). */
-  seatInstitutions(profileId: string): Promise<string[]>
+  /**
+   * As escolas em que o perfil tem vaga agora (fonte confirmada, alocação ativa e a concessão da
+   * revisão de agora dentro da vigência).
+   */
+  seatInstitutions(profileId: string, now: Date): Promise<string[]>
 }

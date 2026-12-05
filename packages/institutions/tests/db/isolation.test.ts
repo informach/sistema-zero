@@ -70,6 +70,7 @@ import {
   DrizzleSchoolActivitiesTenantRepository,
   schoolActivitiesTenantFactory,
 } from '../../src/infrastructure/persistence/drizzle/school-activities.repository'
+import { DrizzleSchoolLicenseReader } from '../../src/infrastructure/persistence/drizzle/school-licenses.repository'
 import { DrizzleSchoolProfileLinksRepository } from '../../src/infrastructure/persistence/drizzle/school-profile-links.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
@@ -728,6 +729,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
     // O segundo aceite não grava de novo.
     expect(await repoA.markAccepted(convite.id, tokenHash, aceite)).toBeNull()
+    // Revisão da E6: a equipe de agora (a Jornada do professor) pela porta do espaço de cada escola.
+    const licencas = new DrizzleSchoolLicenseReader(connection.db)
+    expect(await licencas.activeStaff(A)).toEqual([USER])
+    expect(await licencas.activeStaff(B)).toEqual([])
 
     // Pessoa ativa: outro convite aberto para o mesmo e-mail é recusado pelo banco.
     let conflito: unknown = null
@@ -757,6 +762,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const retirado = await repoA.markEnded(convite.id, new Date())
     expect(retirado?.status).toBe('ended')
     expect(retirado?.endedAt).not.toBeNull()
+    expect(await licencas.activeStaff(A)).toEqual([])
     expect(await repoA.markEnded(convite.id, new Date())).toBeNull()
     // Retirada, a pessoa pode ser convidada de novo.
     const novo = await repoA.createInvitation({

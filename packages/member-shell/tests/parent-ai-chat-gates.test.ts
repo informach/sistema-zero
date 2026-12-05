@@ -69,4 +69,22 @@ describe('a regra do Zappy da escola junto da chave dos pais (E6)', () => {
       }),
     ).toBe(false)
   })
+
+  test('revisão: a recusa da escola no consumo diz que foi a escola, com a frase do Members', async () => {
+    const message = 'A escola deixa o Zappy desligado até o 5º ano.'
+    const members = {
+      aiUsageConsume: async () => ({
+        status: 200,
+        body: { allowed: false, scope: 'school', message, usedDay: 0, usedMonth: 0 },
+      }),
+    }
+    const loose = await consumeAiQuota(members as never, 'studio-describe')
+    const strict = await consumeAiQuotaStrict(members as never, 'studio-describe')
+    expect(loose).toMatchObject({ allowed: false, scope: 'school', message })
+    expect(strict).toMatchObject({ allowed: false, scope: 'school', message })
+    expect(aiQuotaMessage('school', message)).toBe(message)
+    // Sem a frase (Members antigo), a escola continua sendo quem desligou, nunca os pais.
+    expect(aiQuotaMessage('school')).toContain('escola')
+    expect(aiQuotaMessage('school').includes('responsáveis')).toBe(false)
+  })
 })

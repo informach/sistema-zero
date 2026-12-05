@@ -17,6 +17,7 @@ import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from '../../src/infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonEvidenceRepository } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolStudentLessonFacts } from '../../src/infrastructure/persistence/drizzle/school-student-lessons.repository'
 import { silentLogger } from '../fakes/in-memory'
@@ -152,8 +153,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     expect(await service.seats(seats)).toEqual({ allocated: 0, released: 0, unchanged: 3 })
     expect(await allocations(CONTRATO)).toEqual([ana, bia, provisorio].sort())
     expect(await allocations(schoolLibrarySource(CONTRATO).id)).toEqual([ana, provisorio].sort())
-    expect(await repository.seatInstitutions(ana)).toEqual([ESCOLA])
-    expect(await repository.seatInstitutions(caio)).toEqual([])
+    expect(await repository.seatInstitutions(ana, now)).toEqual([ESCOLA])
+    expect(await repository.seatInstitutions(caio, now)).toEqual([])
     // A turma da Bia passou a ser coberta, e a da Ana deixou de ser.
     expect(
       await service.seats({
@@ -165,6 +166,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
       }),
     ).toEqual({ allocated: 2, released: 0, unchanged: 0 })
     expect(await allocations(schoolLibrarySource(CONTRATO).id)).toEqual([bia, provisorio].sort())
+  }, 30_000)
+
+  test('revisão da E6: a vaga só vale na vigência da revisão de agora do contrato', async () => {
+    expect(await repository.seatInstitutions(ana, now)).toEqual([ESCOLA])
+    // Antes do primeiro dia e a partir do fim do último dia de São Paulo, a regra da escola não vale.
+    expect(await repository.seatInstitutions(ana, new Date('2027-01-31T12:00:00.000Z'))).toEqual([])
+    expect(await repository.seatInstitutions(ana, new Date('2028-01-01T03:00:00.000Z'))).toEqual([])
   }, 30_000)
 
   test('a família liga o perfil que já tinha: o provisório solta e o da família ocupa, na mesma capacidade', async () => {
@@ -260,6 +268,67 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     expect(facts.map((row) => row.subject_kind)).toEqual(['learner_profile'])
   }, 30_000)
 
+  test('revisão da E6: concluir de novo grava a nova passada, sem mudar a primeira conclusão', async () => {
+    const { sql } = database.connection
+    const iso = (value: unknown) => new Date(String(value)).toISOString()
+    // O tablet da escola: a Ana concluiu a aula livre no teste de cima e de novo 1 min depois.
+    const [tablet] = await sql<{ completed_at: Date; last_completed_at: Date | null }[]>`
+      select completed_at, last_completed_at from members.lesson_completions
+      where user_id = ${ana} and lesson_id = ${aulaLivre}`
+    expect(iso(tablet?.last_completed_at)).toBe(now.toISOString())
+    expect(Date.parse(iso(tablet?.completed_at))).toBeLessThan(now.getTime())
+    // Em casa (o gravador da aula e do certificado): a primeira devolve verdadeiro; a de novo, falso
+    // (nenhum prêmio novo). Uma passada com o relógio atrasado não volta a data.
+    const progress = new DrizzleProgressRepository(database.connection.db)
+    const first = new Date('2027-03-01T10:00:00.000Z')
+    const again = new Date('2027-03-12T10:00:00.000Z')
+    expect(await progress.markComplete(bia, aulaLivre, CURSO, first, 'learner_profile')).toBe(true)
+    expect(await progress.markComplete(bia, aulaLivre, CURSO, again, 'learner_profile')).toBe(false)
+    expect(
+      await progress.markComplete(
+        bia,
+        aulaLivre,
+        CURSO,
+        new Date('2027-03-05T10:00:00.000Z'),
+        'learner_profile',
+      ),
+    ).toBe(false)
+    const [casa] = await sql<{ completed_at: Date; last_completed_at: Date | null }[]>`
+      select completed_at, last_completed_at from members.lesson_completions
+      where user_id = ${bia} and lesson_id = ${aulaLivre}`
+    expect(iso(casa?.completed_at)).toBe(first.toISOString())
+    expect(iso(casa?.last_completed_at)).toBe(again.toISOString())
+    // As evidências trazem a última passada até o corte; com o corte antes dela, nenhuma.
+    const reader = new DrizzleLessonEvidenceRepository(database.connection.db)
+    const read = (until: string) =>
+      reader.facts({
+        profileIds: [bia],
+        lessonIds: [aulaLivre],
+        quizBlockIds: [],
+        until: new Date(until),
+      })
+    const facts = await read('2027-03-20T00:00:00.000Z')
+    expect(facts.completions.map((row) => row.lastCompletedAt?.toISOString())).toEqual([
+      again.toISOString(),
+    ])
+    expect(facts.completions.map((row) => row.completedAt.toISOString())).toEqual([
+      first.toISOString(),
+    ])
+    const cut = await read('2027-03-10T00:00:00.000Z')
+    expect(cut.completions.map((row) => row.lastCompletedAt ?? null)).toEqual([null])
+  }, 30_000)
+
+  test('revisão da E6: sem contrato em vigor no Members, a Jornada do professor não abre', async () => {
+    expect(await service.staff({ institutionId: OUTRA, userId: professora, active: true })).toEqual(
+      { change: 'unchanged' },
+    )
+    expect(await repository.staffJourneyLicensed(professora, [OUTRA], now)).toBe(false)
+    const { sql } = database.connection
+    const [row] = await sql`select count(*)::int as n from members.access_grant_sources
+      where kind = 'institution_link' and id = ${schoolStaffSource(OUTRA, professora).id}`
+    expect(row?.n).toBe(0)
+  }, 30_000)
+
   test('a Jornada do professor abre, fecha quando a pessoa sai e reabre na volta', async () => {
     expect(
       await service.staff({ institutionId: ESCOLA, userId: professora, active: true }),
@@ -298,6 +367,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     expect(source).toMatchObject({ beneficiary_kind: 'institution', profile_capacity: 1 })
   }, 30_000)
 
+  test('revisão da E6: a Jornada do professor não vale fora da vigência do contrato', async () => {
+    expect(await repository.staffJourneyLicensed(professora, [ESCOLA], now)).toBe(true)
+    expect(
+      await repository.staffJourneyLicensed(
+        professora,
+        [ESCOLA],
+        new Date('2028-01-01T03:00:00.000Z'),
+      ),
+    ).toBe(false)
+  }, 30_000)
+
   test('o contrato encerrado revoga as fontes e encerra as vagas na mesma transação', async () => {
     expect(await service.contract(contract({ seats: 3, state: 'ended' }))).toMatchObject({
       journey: 'ended',
@@ -305,7 +385,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     })
     expect(await allocations(CONTRATO)).toEqual([])
     expect(await allocations(schoolLibrarySource(CONTRATO).id)).toEqual([])
-    expect(await repository.seatInstitutions(ana)).toEqual([])
+    expect(await repository.seatInstitutions(ana, now)).toEqual([])
     // Encerrado não volta, e as vagas de um contrato encerrado são recusadas.
     const reopen = await service.contract(contract()).then(
       () => null,
@@ -328,6 +408,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     const [ending] = await sql`select cause from members.access_source_endings
       where source_kind = 'institution_contract' and source_id = ${CONTRATO}`
     expect(ending?.cause).toBe('commercial_end')
+  }, 30_000)
+
+  test('revisão da E6: com o contrato encerrado, a Jornada do professor fecha numa revisão nova', async () => {
+    expect(await repository.staffJourneyLicensed(professora, [ESCOLA], now)).toBe(false)
+    now = new Date(now.getTime() + 60_000)
+    // A equipe mandada de novo sem contrato em vigor: o pedido de abrir fecha (sem revogar).
+    expect(
+      await service.staff({ institutionId: ESCOLA, userId: professora, active: true }),
+    ).toEqual({ change: 'ended' })
+    expect(
+      await service.staff({ institutionId: ESCOLA, userId: professora, active: false }),
+    ).toEqual({ change: 'unchanged' })
+    const { sql } = database.connection
+    const [source] = await sql`select state from members.access_grant_sources
+      where kind = 'institution_link' and id = ${schoolStaffSource(ESCOLA, professora).id}`
+    expect(source?.state).toBe('confirmed')
   }, 30_000)
 
   test('a fonte da escola sem capacidade é recusada pelo banco', async () => {

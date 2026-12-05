@@ -36,7 +36,16 @@ const contract = (patch: Partial<LicenseContractRecord> = {}): LicenseContractRe
   ...patch,
 })
 
-function harness(options: { holders?: LicenseSeatHolder[][]; status?: number } = {}) {
+function harness(
+  options: {
+    holders?: LicenseSeatHolder[][]
+    status?: number
+    /** O contrato pelo id (ou o em vigor, sem id); `null` = nenhum. */
+    contract?: (contractId?: string) => LicenseContractRecord | null
+    /** Quem tem convite aceito na escola. */
+    staff?: string[]
+  } = {},
+) {
   const calls = {
     contracts: [] as SchoolContractLicenseCommand[],
     seats: [] as SchoolSeatsCommand[],
@@ -46,8 +55,10 @@ function harness(options: { holders?: LicenseSeatHolder[][]; status?: number } =
   const result: GatewayResult = { status: options.status ?? 200, body: {} }
   const service = new SchoolLicenseSyncService({
     reader: {
-      contract: async () => contract(),
+      contract: async (_institutionId, contractId) =>
+        options.contract ? options.contract(contractId) : contract(),
       openSeats: async () => reads.shift() ?? [],
+      activeStaff: async () => options.staff ?? [],
     },
     gateway: {
       putSchoolContract: async (command) => {
@@ -180,5 +191,54 @@ describe('as licenças da escola no Members', () => {
     await service.contractChanged(ESCOLA, CONTRATO)
     // O contrato não gravou no Members: as vagas não seguem.
     expect(calls.seats).toEqual([])
+  })
+
+  test('revisão: a Jornada do professor só abre com um contrato ativo ou em aviso', async () => {
+    const semContrato = harness({ contract: () => null })
+    await semContrato.service.staffChanged(ESCOLA, FAM, true)
+    expect(semContrato.calls.staff).toEqual([{ institutionId: ESCOLA, userId: FAM, active: false }])
+    const emAviso = harness({ contract: () => contract({ status: 'em_aviso' }) })
+    await emAviso.service.staffChanged(ESCOLA, FAM, true)
+    expect(emAviso.calls.staff).toEqual([{ institutionId: ESCOLA, userId: FAM, active: true }])
+    // Sair fecha sempre, com ou sem contrato.
+    await semContrato.service.staffChanged(ESCOLA, FAM, false)
+    expect(semContrato.calls.staff.at(-1)).toEqual({
+      institutionId: ESCOLA,
+      userId: FAM,
+      active: false,
+    })
+  })
+
+  test('revisão: o contrato que entra em vigor abre a equipe; o encerrado fecha', async () => {
+    const ativado = harness({ staff: [FAM, P2] })
+    await ativado.service.contractChanged(ESCOLA, CONTRATO)
+    expect(ativado.calls.staff).toEqual([
+      { institutionId: ESCOLA, userId: FAM, active: true },
+      { institutionId: ESCOLA, userId: P2, active: true },
+    ])
+    // Encerrado, sem outro contrato em vigor: a equipe inteira perde a licença (revisão nova no
+    // Members, que reabre se outro contrato entrar em vigor).
+    const encerrado = harness({
+      staff: [FAM, P2],
+      contract: (contractId) => (contractId ? contract({ status: 'encerrado' }) : null),
+    })
+    await encerrado.service.contractChanged(ESCOLA, CONTRATO)
+    expect(encerrado.calls.contracts.map((c) => c.state)).toEqual(['ended'])
+    expect(encerrado.calls.staff).toEqual([
+      { institutionId: ESCOLA, userId: FAM, active: false },
+      { institutionId: ESCOLA, userId: P2, active: false },
+    ])
+    // Encerrado com outro contrato em vigor (a renovação): a equipe continua.
+    const renovado = harness({
+      staff: [FAM],
+      contract: (contractId) =>
+        contractId ? contract({ status: 'encerrado' }) : contract({ id: P2 }),
+    })
+    await renovado.service.contractChanged(ESCOLA, CONTRATO)
+    expect(renovado.calls.staff).toEqual([{ institutionId: ESCOLA, userId: FAM, active: true }])
+    // O rascunho não vai ao Members e não mexe na equipe.
+    const rascunho = harness({ staff: [FAM], contract: () => contract({ status: 'rascunho' }) })
+    await rascunho.service.contractChanged(ESCOLA, CONTRATO)
+    expect(rascunho.calls.staff).toEqual([])
   })
 })

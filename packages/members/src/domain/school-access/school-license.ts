@@ -57,9 +57,20 @@ export function schoolLibrarySource(contractId: string): SchoolSourceRef {
   return { kind: 'institution_contract', id: stableAccessId('school-library', contractId) }
 }
 
-/** A fonte da Jornada do professor (id estável derivado da escola e da pessoa). */
+/**
+ * A fonte da Jornada do professor (id estável derivado da escola e da pessoa). Os ids entram
+ * normalizados (sem espaços, em minúsculas): a escrita chega pelo Core em minúsculas e a leitura
+ * vem dos cabeçalhos como chegaram; sem isso, o mesmo professor teria duas fontes.
+ */
 export function schoolStaffSource(institutionId: string, userId: string): SchoolSourceRef {
-  return { kind: 'institution_link', id: stableAccessId('school-staff', institutionId, userId) }
+  return {
+    kind: 'institution_link',
+    id: stableAccessId(
+      'school-staff',
+      institutionId.trim().toLowerCase(),
+      userId.trim().toLowerCase(),
+    ),
+  }
 }
 
 /**

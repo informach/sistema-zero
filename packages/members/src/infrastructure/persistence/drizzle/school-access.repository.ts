@@ -84,6 +84,46 @@ async function activeAllocations(tx: AccessSourceTransaction, source: SchoolSour
 }
 
 /**
+ * Revisão da E6: as escolas (entre as pedidas) com um contrato em vigor no Members. Uma fonte
+ * `institution_contract` confirmada da escola, com a concessão da Jornada Kids ativa da revisão de
+ * agora e ainda não vencida. Com `started`, a vigência também já começou (a leitura do acesso); sem
+ * ele, vale o contrato que ainda vai começar (a gravação da Jornada do professor, que a leitura só
+ * abre quando o contrato começa).
+ */
+async function schoolsWithContractInForce(
+  store: Pick<Database, 'selectDistinct'> | AccessSourceTransaction,
+  institutionIds: readonly string[],
+  now: Date,
+  options: { started: boolean },
+): Promise<Set<string>> {
+  if (institutionIds.length === 0) return new Set()
+  const rows = await store
+    .selectDistinct({ institutionId: accessGrantSources.beneficiaryId })
+    .from(accessGrantSources)
+    .innerJoin(
+      accessGrants,
+      and(
+        eq(accessGrants.sourceKind, accessGrantSources.kind),
+        eq(accessGrants.sourceId, accessGrantSources.id),
+        eq(accessGrants.sourceVersion, accessGrantSources.version),
+      ),
+    )
+    .where(
+      and(
+        eq(accessGrantSources.kind, 'institution_contract'),
+        eq(accessGrantSources.beneficiaryKind, 'institution'),
+        inArray(accessGrantSources.beneficiaryId, [...institutionIds]),
+        eq(accessGrantSources.state, 'confirmed'),
+        eq(accessGrants.status, 'active'),
+        sql`${accessGrants.resource} = ${JSON.stringify(SCHOOL_JOURNEY_RESOURCE)}::jsonb`,
+        options.started ? lte(accessGrants.startsAt, now) : undefined,
+        or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
+      ),
+    )
+  return new Set(rows.map((row) => row.institutionId))
+}
+
+/**
  * E6: as vagas e as licenças da escola. Cada pedido compara o que quer com o que está gravado, com
  * a fonte travada (a mesma trava da compra e da bolsa), e só então grava: repetir não abre revisão
  * nova nem aloca de novo. As revisões passam por `applyAccessSourceInTransaction` (o mesmo ledger,
@@ -311,13 +351,20 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         current.grant !== null &&
         current.grant.startsAt.getTime() <= at &&
         (current.grant.endsAt === null || current.grant.endsAt.getTime() > at)
-      if (command.active === open) return 'unchanged'
+      // Revisão da E6: a licença só existe com um contrato da escola em vigor (ativo ou em aviso,
+      // ainda não vencido). Sem ele, o pedido de abrir vira fechar (o estado desejado).
+      const active =
+        command.active &&
+        (
+          await schoolsWithContractInForce(tx, [command.institutionId], now, { started: false })
+        ).has(command.institutionId)
+      if (active === open) return 'unchanged'
       if (current?.state === 'revoked')
         throw new EntitlementConflictError('A licença do professor foi revogada no Members.')
       // A saída não revoga a fonte (revogada não volta): a revisão nova fecha a concessão agora, e a
-      // volta para a escola abre outra revisão com a concessão sem fim.
-      const startsAt = command.active ? now : (current?.grant?.startsAt ?? now)
-      const endsAt = command.active ? null : new Date(Math.max(at, startsAt.getTime() + 1))
+      // volta para a escola (ou o contrato novo) abre outra revisão com a concessão sem fim.
+      const startsAt = active ? now : (current?.grant?.startsAt ?? now)
+      const endsAt = active ? null : new Date(Math.max(at, startsAt.getTime() + 1))
       const version = (current?.version ?? 0) + 1
       await applyAccessSourceInTransaction(
         tx,
@@ -341,7 +388,7 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         },
         now,
       )
-      return command.active ? (current ? 'updated' : 'created') : 'ended'
+      return active ? (current ? 'updated' : 'created') : 'ended'
     })
   }
 
@@ -352,8 +399,8 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
   ): Promise<boolean> {
     if (institutionIds.length === 0) return false
     const ids = institutionIds.map((institutionId) => schoolStaffSource(institutionId, userId).id)
-    const [row] = await this.db
-      .select({ id: accessGrants.id })
+    const rows = await this.db
+      .selectDistinct({ institutionId: accessGrants.beneficiaryId })
       .from(accessGrants)
       .innerJoin(
         accessGrantSources,
@@ -370,15 +417,29 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           eq(accessGrants.sourceVersion, accessGrantSources.version),
           eq(accessGrants.status, 'active'),
           sql`${accessGrants.resource} = ${JSON.stringify(SCHOOL_STAFF_JOURNEY_RESOURCE)}::jsonb`,
+          eq(accessGrants.beneficiaryKind, 'institution'),
           lte(accessGrants.startsAt, now),
           or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
         ),
       )
-      .limit(1)
-    return Boolean(row)
+    if (rows.length === 0) return false
+    // Revisão da E6: a licença vale só enquanto o contrato da escola está em vigor agora (o contrato
+    // que venceu pelo fim combinado, sem o encerramento, também fecha).
+    const inForce = await schoolsWithContractInForce(
+      this.db,
+      rows.map((row) => row.institutionId),
+      now,
+      { started: true },
+    )
+    return rows.some((row) => inForce.has(row.institutionId))
   }
 
-  async seatInstitutions(profileId: string): Promise<string[]> {
+  /**
+   * As escolas em que o perfil tem vaga agora. Revisão da E6: a fonte confirmada, a alocação ativa e
+   * a concessão da revisão de agora dentro da vigência (o contrato que passou do fim combinado não
+   * aplica mais a regra da escola).
+   */
+  async seatInstitutions(profileId: string, now: Date): Promise<string[]> {
     const rows = await this.db
       .selectDistinct({ institutionId: profileAllocations.beneficiaryId })
       .from(profileAllocations)
@@ -389,6 +450,14 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           eq(accessGrantSources.id, profileAllocations.sourceId),
         ),
       )
+      .innerJoin(
+        accessGrants,
+        and(
+          eq(accessGrants.sourceKind, accessGrantSources.kind),
+          eq(accessGrants.sourceId, accessGrantSources.id),
+          eq(accessGrants.sourceVersion, accessGrantSources.version),
+        ),
+      )
       .where(
         and(
           eq(profileAllocations.profileId, profileId),
@@ -396,6 +465,9 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           eq(profileAllocations.sourceKind, 'institution_contract'),
           eq(profileAllocations.beneficiaryKind, 'institution'),
           eq(accessGrantSources.state, 'confirmed'),
+          eq(accessGrants.status, 'active'),
+          lte(accessGrants.startsAt, now),
+          or(isNull(accessGrants.endsAt), gt(accessGrants.endsAt, now)),
         ),
       )
       .limit(10)

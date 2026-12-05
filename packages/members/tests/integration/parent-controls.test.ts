@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { SCHOOL_AI_CHAT_REASON_LABELS } from '@sistemazero/core/institutions'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { AI_CHAT_OFF_MESSAGE } from '../../src/application/parent-controls/parent-controls.service'
 import { buildApp, grantCommunity } from '../helpers'
@@ -244,6 +245,36 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
       }),
     )
     expect(((await siblingRes.json()) as { allowed: boolean }).allowed).toBe(true)
+  })
+
+  test('revisão da E6: o consumo recusado pela escola diz que foi a escola, e não gasta crédito', async () => {
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      aiLimits: { daily: 5, monthly: 50 },
+      schoolZappy: { control: async () => ({ aiChat: false, rule: 'desligado', reason: 'ano' }) },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const res = await ctx.app.handle(
+      new Request('http://local/members/ai-usage/consume', {
+        method: 'POST',
+        headers: childHeaders(profileId, accountId),
+        body: JSON.stringify({ feature: 'studio-describe' }),
+      }),
+    )
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as {
+      allowed: boolean
+      scope: string
+      message?: string
+      credits: { dayRemaining: number }
+    }
+    expect(body).toMatchObject({
+      allowed: false,
+      scope: 'school',
+      message: SCHOOL_AI_CHAT_REASON_LABELS.ano,
+    })
+    expect(body.credits.dayRemaining).toBe(5)
   })
 
   test('a pergunta nova ao Zappy é recusada com o recado dos pais', async () => {

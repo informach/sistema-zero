@@ -45,7 +45,9 @@ export class SchoolZappyService {
     profileId: string,
     sessionInstitutionId?: string,
   ): Promise<SchoolAiChatControl | null> {
-    const institutions = new Set(await this.deps.seats.seatInstitutions(profileId))
+    const institutions = new Set(
+      await this.deps.seats.seatInstitutions(profileId, this.deps.clock()),
+    )
     if (sessionInstitutionId) institutions.add(sessionInstitutionId)
     if (institutions.size === 0) return null
     const statuses: (SchoolClassSessionStatusView | null)[] = []

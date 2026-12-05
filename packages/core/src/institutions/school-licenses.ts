@@ -188,6 +188,19 @@ const GRADE = /^(ef[1-9]|em[1-3])$/
 const EARLY_GRADE = /^ef[1-5]$/
 
 /**
+ * O código do 404 de `POST /institutions/internal/class-sessions/status` quando o perfil não tem
+ * matrícula ativa numa turma da escola. Só ele quer dizer "sem regra da escola"; qualquer outro 404
+ * (a borda sem as rotas do serviço das escolas, por exemplo) é regra indisponível (desligada).
+ */
+export const SCHOOL_PROFILE_NOT_IN_CLASS = 'SCHOOL_PROFILE_NOT_IN_CLASS'
+
+/** O corpo de erro é o 404 de "fora da turma" do serviço das escolas (`{error:{code}}`)? */
+export function isSchoolProfileNotInClass(input: unknown): boolean {
+  const error = isRecord(input) ? input.error : null
+  return isRecord(error) && error.code === SCHOOL_PROFILE_NOT_IN_CLASS
+}
+
+/**
  * Lê a resposta de `POST /institutions/internal/class-sessions/status` (`{status}`); fora da forma,
  * `null` (quem lê trata como regra indisponível, nunca como liberada).
  */

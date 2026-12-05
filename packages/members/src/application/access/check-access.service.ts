@@ -212,7 +212,8 @@ export class CheckAccessService {
    *
    * E6: no app Escola, quem é da equipe de uma escola tem a Jornada do professor (a fonte
    * `institution_link` vigente daquela escola). O progresso é o da conta adulta, o mesmo do
-   * Família; a licença só vale na sessão do Escola com o vínculo de equipe atestado.
+   * Família; a licença só vale na sessão do Escola com o vínculo de equipe atestado, e segue a
+   * mesma régua da cópia: antes da conversão, só abre o curso que tem cópia provada.
    */
   private async assertSharedJourneyAdult(
     userId: string,
@@ -233,17 +234,35 @@ export class CheckAccessService {
       }
     }
     const active = await this.entitlements.listActiveByUser(userId, now)
-    if (!entitlement && (await this.adultCopies?.adultJourneyConverted())) {
+    // A conversão da J5 é lida no máximo uma vez, e só quando a compra pela cópia não abriu.
+    let converted: boolean | undefined
+    const journeyConverted = async () =>
+      (converted ??= Boolean(await this.adultCopies?.adultJourneyConverted()))
+    if (!entitlement && (await journeyConverted())) {
       entitlement = active.find((item) => item.accessType === 'all_courses') ?? null
     }
     if (
       !entitlement &&
       session.app === 'escola' &&
       session.schoolStaff &&
-      session.schoolStaffInstitutionIds?.length &&
-      (await this.schoolStaff?.staffJourneyLicensed(userId, session.schoolStaffInstitutionIds, now))
-    )
-      entitlement = EntitlementAggregate.virtualSchoolStaff(userId, now)
+      session.schoolStaffInstitutionIds?.length
+    ) {
+      // Revisão da E6: a licença do professor segue a régua do adulto. Antes da conversão, sem
+      // cópia provada o curso não está na Jornada adulta (e a trava e o currículo são lidos pela
+      // cópia); depois dela, pelo canônico.
+      const copy = (await journeyConverted()) ? undefined : copies[0]
+      if (
+        (copy || converted) &&
+        (await this.schoolStaff?.staffJourneyLicensed(
+          userId,
+          session.schoolStaffInstitutionIds,
+          now,
+        ))
+      ) {
+        entitlement = EntitlementAggregate.virtualSchoolStaff(userId, now)
+        via = copy
+      }
+    }
     if (!entitlement) throw new AccessDeniedError()
     const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null
     const ids = via ? [via.id, course.id] : [course.id]

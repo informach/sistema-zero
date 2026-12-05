@@ -48,7 +48,9 @@ function chunks<T>(list: readonly T[], size: number): T[][] {
  *   e a da Biblioteca Escolar no Members, e então a conciliação de todas as vagas.
  * - A matrícula ativada, encerrada ou mudada de turma, e o perfil trocado (a família ligou o perfil
  *   que já tinha): só os alunos daquele cadastro.
- * - A pessoa da equipe que entra ou sai: a Jornada do professor.
+ * - A pessoa da equipe que entra ou sai: a Jornada do professor. Revisão: a licença só existe com um
+ *   contrato ativo ou em aviso. O aceite sem contrato em vigor não abre; o contrato que entra em
+ *   vigor abre a equipe de agora, e o que acaba (sem outro em vigor) fecha a equipe inteira.
  *
  * Nunca lança e nunca roda dentro de uma transação: o Members fora fica no log
  * (`institutions.school_license.*_failed`) e a próxima mudança, ou o ciclo da tarefa, refaz. As
@@ -63,7 +65,10 @@ export class SchoolLicenseSyncService {
     },
   ) {}
 
-  /** O contrato mudou: a fonte no Members e, em vigor, todas as vagas de novo. */
+  /**
+   * O contrato mudou: a fonte no Members e, em vigor, todas as vagas de novo. Revisão: a Jornada do
+   * professor de toda a equipe segue o contrato (abre com um em vigor, fecha sem nenhum).
+   */
   async contractChanged(institutionId: string, contractId: string): Promise<void> {
     try {
       const contract = await this.deps.reader.contract(institutionId, contractId)
@@ -80,8 +85,24 @@ export class SchoolLicenseSyncService {
         return
       }
       if (command.state === 'in_force') await this.resyncSeats(institutionId)
+      await this.resyncStaff(institutionId)
     } catch (error) {
       this.failed('contract_failed', institutionId, error)
+    }
+  }
+
+  /**
+   * Revisão da E6: a Jornada do professor de toda a equipe de agora, pelo estado desejado. Com um
+   * contrato ativo ou em aviso, aberta; sem nenhum, fechada (revisão nova no Members, que reabre
+   * quando outro contrato entra em vigor). Repetir não muda nada.
+   */
+  async resyncStaff(institutionId: string): Promise<void> {
+    try {
+      const inForce = (await this.deps.reader.contract(institutionId)) !== null
+      for (const userId of await this.deps.reader.activeStaff(institutionId))
+        await this.putStaff(institutionId, userId, inForce)
+    } catch (error) {
+      this.failed('staff_failed', institutionId, error)
     }
   }
 
@@ -147,19 +168,27 @@ export class SchoolLicenseSyncService {
     return value
   }
 
-  /** A pessoa entrou na equipe (convite aceito) ou saiu: a Jornada do professor no Members. */
+  /**
+   * A pessoa entrou na equipe (convite aceito) ou saiu: a Jornada do professor no Members. Revisão:
+   * a licença só abre com um contrato ativo ou em aviso (sem contrato, o pedido é fechar).
+   */
   async staffChanged(institutionId: string, userId: string, active: boolean): Promise<void> {
     try {
-      const result = await this.deps.gateway.putSchoolStaff({ institutionId, userId, active })
-      if (!isSuccess(result))
-        this.deps.logger.warn('institutions.school_license.staff_failed', {
-          institutionId,
-          active,
-          status: result.status,
-        })
+      const open = active && (await this.deps.reader.contract(institutionId)) !== null
+      await this.putStaff(institutionId, userId, open)
     } catch (error) {
       this.failed('staff_failed', institutionId, error)
     }
+  }
+
+  private async putStaff(institutionId: string, userId: string, active: boolean): Promise<void> {
+    const result = await this.deps.gateway.putSchoolStaff({ institutionId, userId, active })
+    if (!isSuccess(result))
+      this.deps.logger.warn('institutions.school_license.staff_failed', {
+        institutionId,
+        active,
+        status: result.status,
+      })
   }
 
   private async read(

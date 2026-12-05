@@ -39,7 +39,11 @@ const TOKEN_ANTIGO = 'A'.repeat(43)
 const TOKEN_ANTIGO_ESCOLA = 'B'.repeat(43)
 
 async function montar(
-  opts: { communityUrl?: string | null; gateway?: FakeInstitutionsGateway } = {},
+  opts: {
+    communityUrl?: string | null
+    gateway?: FakeInstitutionsGateway
+    licenses?: ConstructorParameters<typeof InstitutionPeopleService>[0]['licenses']
+  } = {},
 ) {
   const staff = new InMemoryStaffRepository()
   const store = new InMemoryInvitationStore(staff)
@@ -51,6 +55,7 @@ async function montar(
     lookup: store,
     gateway,
     communityUrl: opts.communityUrl === undefined ? COMMUNITY : opts.communityUrl,
+    licenses: opts.licenses,
     logger: silentLogger,
     clock: () => clock.now,
   })
@@ -223,6 +228,39 @@ describe('review-001: pendência observável e convergência', () => {
     await identity.runCycle()
     expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
     await service.revoke(escola, person.invitationId, ACTOR)
+  })
+
+  test('revisão da E6: a retirada gravada fecha a Jornada do professor mesmo com o Auth falhando, e a repetição fecha de novo', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    const staffCalls: { institutionId: string; userId: string; active: boolean }[] = []
+    const licenses = {
+      staffChanged: async (institutionId: string, userId: string, active: boolean) => {
+        staffCalls.push({ institutionId, userId, active })
+      },
+    }
+    const { service, gateway, escola, store } = await montar({ gateway: transport, licenses })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+    await service.accept(tokenDoEmail(gateway), PAULA)
+    expect(staffCalls).toEqual([{ institutionId: escola, userId: PAULA.userId, active: true }])
+    // A sincronização com o Auth falha depois de a retirada ficar gravada.
+    transport.failEnd = true
+    expect(await falha(() => service.revoke(escola, person.invitationId, ACTOR))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    expect(store.rows.find((row) => row.id === person.invitationId)?.status).toBe('ended')
+    transport.failEnd = false
+    // A repetição cai no convite já encerrado e fecha a licença de novo (repetir não muda nada).
+    await service.revoke(escola, person.invitationId, ACTOR)
+    const closes = staffCalls.filter((call) => !call.active)
+    expect(closes.length).toBeGreaterThan(0)
+    expect(
+      closes.every((call) => call.userId === PAULA.userId && call.institutionId === escola),
+    ).toBe(true)
+    expect(staffCalls.at(-1)?.active).toBe(false)
   })
 })
 

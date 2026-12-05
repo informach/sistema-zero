@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import { Elysia } from 'elysia'
 import { CheckAccessService } from '../../src/application/access/check-access.service'
 import {
@@ -7,6 +8,7 @@ import {
 } from '../../src/application/parent-controls/parent-controls.service'
 import { SchoolZappyService } from '../../src/application/school-access/school-zappy.service'
 import type { Course } from '../../src/domain/course/course'
+import { CourseJourneyLockedError } from '../../src/domain/course/course.errors'
 import type { CourseSession } from '../../src/domain/course/course-distribution'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import {
@@ -17,7 +19,9 @@ import { schoolLessonGated } from '../../src/domain/school-access/school-lesson'
 import {
   schoolContractWindow,
   schoolSourceCapacity,
+  schoolStaffSource,
 } from '../../src/domain/school-access/school-license'
+import { createSchoolClassSessionHttpGateway } from '../../src/infrastructure/gateways/school-class-session-http.gateway'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
 import { schoolStudentRoutes } from '../../src/interfaces/http/routes/school-student.routes'
@@ -54,6 +58,16 @@ describe('as réguas puras do E6', () => {
   test('a capacidade nunca fica abaixo das vagas já alocadas', () => {
     expect(schoolSourceCapacity(20, 3)).toBe(20)
     expect(schoolSourceCapacity(20, 25)).toBe(25)
+  })
+
+  test('revisão: a fonte do professor é a mesma com os ids em maiúsculas ou com espaços', () => {
+    // A escrita chega em minúsculas (`parseSchoolStaffLicenseCommand`); a leitura, como o pedido veio.
+    expect(schoolStaffSource(ESCOLA.toUpperCase(), PERFIL.toUpperCase())).toEqual(
+      schoolStaffSource(ESCOLA, PERFIL),
+    )
+    expect(schoolStaffSource(` ${ESCOLA} `, ` ${PERFIL}`)).toEqual(
+      schoolStaffSource(ESCOLA, PERFIL),
+    )
   })
 
   test('a aula travada no tablet: blocos que só a conta guarda ou parte com critério', () => {
@@ -119,6 +133,38 @@ describe('as réguas puras do E6', () => {
     expect(visible.quizzes).toEqual([])
     expect(visible.opened.map((row) => row.profileId)).toEqual(['p3'])
     expect(hideFactsBeforeAssignment(facts, new Map(), new Map())).toBe(facts)
+  })
+
+  test('revisão: sem a família deixar, a conclusão de antes conta só com uma passada depois de receber, com a data dela', () => {
+    const before = new Date('2027-03-01T10:00:00.000Z')
+    const redo = new Date('2027-03-12T10:00:00.000Z')
+    const since = new Date('2027-03-10T00:00:00.000Z')
+    const facts: LessonEvidenceFacts = {
+      completions: [
+        // p1 fez em casa antes e refez na aula depois de receber; p2 só antes; p3 é linha antiga.
+        { profileId: 'p1', lessonId: AULA, completedAt: before, lastCompletedAt: redo },
+        { profileId: 'p2', lessonId: AULA, completedAt: before, lastCompletedAt: before },
+        { profileId: 'p3', lessonId: AULA, completedAt: before },
+      ],
+      verifications: [],
+      passes: [],
+      quizzes: [],
+      opened: [
+        { profileId: 'p1', lessonId: AULA },
+        { profileId: 'p2', lessonId: AULA },
+      ],
+    }
+    const hidden = new Map([
+      ['p1', since],
+      ['p2', since],
+      ['p3', since],
+    ])
+    const visible = hideFactsBeforeAssignment(facts, hidden, new Map())
+    // A escola vê a passada de depois (nunca a data de antes) e a navegação de quem passou depois.
+    expect(
+      visible.completions.map((row) => [row.profileId, row.completedAt.toISOString()]),
+    ).toEqual([['p1', redo.toISOString()]])
+    expect(visible.opened.map((row) => row.profileId)).toEqual(['p1'])
   })
 })
 
@@ -188,6 +234,57 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
       expect(denied).toBeInstanceOf(AccessDeniedError)
     }
   })
+
+  test('revisão: antes da conversão, a licença abre só pela cópia provada; depois, pelo canônico', async () => {
+    const copy = { id: '33333333-3333-4333-8333-333333333333', slug: 'jornada-cade-adulto' }
+    const states: string[][] = []
+    const licenses = (
+      copies: { id: string; slug: string }[],
+      converted: boolean,
+      lockedIds: string[] = [],
+    ) =>
+      new CheckAccessService(
+        { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
+        { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
+        { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+        () => now,
+        {} as never,
+        {
+          courseState: async (_user: string, ids: readonly string[]) => {
+            states.push([...ids])
+            return {
+              locks: new Map(lockedIds.map((id) => [id, { locked: true, reason: 'stage' }])),
+              courseContexts: new Map(),
+            }
+          },
+        } as never,
+        { adultCopiesOf: async () => copies, adultJourneyConverted: async () => converted },
+        { staffJourneyLicensed: async () => true },
+      )
+    const open = (service: CheckAccessService) =>
+      service.requireById(teacherId, canonical.id, false, teacherId, 'course', teacher)
+    // Antes da conversão e sem cópia provada, o curso ainda não está na Jornada adulta.
+    expect(
+      await open(licenses([], false)).then(
+        () => null,
+        (reason: unknown) => reason,
+      ),
+    ).toBeInstanceOf(AccessDeniedError)
+    expect(states).toEqual([])
+    // Com a cópia provada: abre, e a trava e o currículo são os da cópia.
+    const opened = await open(licenses([copy], false))
+    expect(opened.entitlement.toSnapshot().sourceId).toBe('school-staff')
+    expect(states.at(-1)).toEqual([copy.id, canonical.id])
+    expect(
+      await open(licenses([copy], false, [copy.id])).then(
+        () => null,
+        (reason: unknown) => reason,
+      ),
+    ).toBeInstanceOf(CourseJourneyLockedError)
+    // Depois da conversão: o canônico, mesmo sem cópia.
+    await open(licenses([], true))
+    expect(states.at(-1)).toEqual([canonical.id])
+  })
 })
 
 describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
@@ -239,6 +336,23 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
       reason: 'turma',
     })
     expect((await zappy(true, status('em2', 'livre', true)).control(PERFIL))?.aiChat).toBe(true)
+  })
+
+  test('revisão: só o 404 do serviço das escolas com o código de "fora da turma" vira sem regra', async () => {
+    const reply = (status: number, body: string) =>
+      createSchoolClassSessionHttpGateway({
+        gatewayUrl: 'http://borda.local/',
+        hmacSecret: 'segredo-hmac-de-teste-0123456789',
+        fetchImpl: async () =>
+          new Response(body, { status, headers: { 'content-type': 'application/json' } }),
+      }).status(ESCOLA, PERFIL)
+    const envelope = (code: string) => JSON.stringify({ error: { code, message: 'Não achei.' } })
+    expect(await reply(404, envelope(SCHOOL_PROFILE_NOT_IN_CLASS))).toBe('none')
+    // A borda sem as rotas do serviço das escolas, outro 404 do serviço, corpo torto: indisponível.
+    expect(await reply(404, envelope('NOT_FOUND'))).toBeNull()
+    expect(await reply(404, envelope('SCHOOL_NOT_FOUND'))).toBeNull()
+    expect(await reply(404, 'Not Found')).toBeNull()
+    expect(await reply(503, envelope(SCHOOL_PROFILE_NOT_IN_CLASS))).toBeNull()
   })
 
   test('sem conseguir ler a regra, desligado; fora de uma turma da escola, sem regra', async () => {

@@ -6,6 +6,7 @@ import {
   readTextBodyWithLimit,
   UnauthorizedError,
 } from '@sistemazero/core/http'
+import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
@@ -54,7 +55,10 @@ import {
   SchoolUnavailableError,
   TeacherLimitError,
 } from '../../domain/school'
-import { SchoolContentUnavailableError } from '../../domain/school-activities'
+import {
+  SchoolContentUnavailableError,
+  SchoolProfileNotInClassError,
+} from '../../domain/school-activities'
 import { SchoolCapacityError } from '../../domain/school-students'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { activityRoutes } from './activities.routes'
@@ -191,6 +195,9 @@ function schoolEnvelope(error: unknown): { status: number; code: string } | null
   // E4: a aula ou a atividade fora do ar, de fora da Jornada, ou a biblioteca que a turma não tem.
   if (error instanceof SchoolContentUnavailableError)
     return { status: 409, code: 'SCHOOL_CONTENT_UNAVAILABLE' }
+  // Revisão da E6: o perfil fora de uma turma (a regra do Zappy); o código mora no Core.
+  if (error instanceof SchoolProfileNotInClassError)
+    return { status: 404, code: SCHOOL_PROFILE_NOT_IN_CLASS }
   return null
 }
 

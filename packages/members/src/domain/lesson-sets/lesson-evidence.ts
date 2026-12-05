@@ -37,8 +37,12 @@ export interface LessonEvidenceLessonRow {
 
 /** Os fatos lidos até o corte, já agregados no banco (nenhuma linha de verificação inteira). */
 export interface LessonEvidenceFacts {
-  /** A primeira conclusão de cada aula (`lesson_completions`). */
-  completions: { profileId: string; lessonId: string; completedAt: Date }[]
+  /**
+   * A primeira conclusão de cada aula (`lesson_completions`). `lastCompletedAt` (revisão da E6): a
+   * passada mais nova até o corte (`last_completed_at`); ausente quando só a primeira é conhecida ou
+   * quando a mais nova veio depois do corte.
+   */
+  completions: { profileId: string; lessonId: string; completedAt: Date; lastCompletedAt?: Date }[]
   /** Quantas verificações do projeto e a última, por perfil, aula e parte. */
   verifications: {
     profileId: string
@@ -75,6 +79,10 @@ export interface LessonEvidenceFacts {
  * compartilhar. É conservador: o que não tem data (a navegação, o quiz sem aprovação) só fica se o
  * perfil tem outro fato da aula depois de receber, e a verificação fica só quando a última veio
  * depois (a contagem dela pode incluir as de antes, já que o banco devolve o total agregado).
+ *
+ * Revisão: a conclusão é única por perfil e aula, então quem fez em casa antes e refez na aula depois
+ * de receber tem a primeira data antes. Ela conta quando há uma passada (`lastCompletedAt`) depois de
+ * receber, e a data que vai para a escola é a dessa passada (a escola não fica sabendo da de antes).
  */
 export function hideFactsBeforeAssignment(
   facts: LessonEvidenceFacts,
@@ -86,7 +94,12 @@ export function hideFactsBeforeAssignment(
     const since = hidden.get(profileId)
     return since === undefined || at.getTime() >= since.getTime()
   }
-  const completions = facts.completions.filter((row) => after(row.profileId, row.completedAt))
+  const completions = facts.completions.flatMap((row) => {
+    if (after(row.profileId, row.completedAt)) return [row]
+    if (row.lastCompletedAt && after(row.profileId, row.lastCompletedAt))
+      return [{ ...row, completedAt: row.lastCompletedAt }]
+    return []
+  })
   const verifications = facts.verifications.filter((row) => after(row.profileId, row.lastAt))
   const passes = facts.passes.filter((row) => after(row.profileId, row.passedAt))
   const quizzes = facts.quizzes.filter(

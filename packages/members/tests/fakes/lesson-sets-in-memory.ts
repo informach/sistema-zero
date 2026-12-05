@@ -282,7 +282,13 @@ function verificationPassed(payload: unknown): boolean {
 }
 
 export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
-  readonly completions: { userId: string; lessonId: string; completedAt: Date }[] = []
+  /** `lastCompletedAt`: a passada mais nova (revisão da E6, `last_completed_at`); ausente = só a primeira. */
+  readonly completions: {
+    userId: string
+    lessonId: string
+    completedAt: Date
+    lastCompletedAt?: Date
+  }[] = []
   readonly evidence: FakeEvidenceRow[] = []
   readonly quizAttempts: FakeQuizAttempt[] = []
   readonly navigation: { userId: string; lessonId: string }[] = []
@@ -480,6 +486,10 @@ export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
         profileId: row.userId,
         lessonId: row.lessonId,
         completedAt: row.completedAt,
+        // Como o repositório: a passada mais nova só quando cabe no corte.
+        ...(row.lastCompletedAt && row.lastCompletedAt.getTime() <= until
+          ? { lastCompletedAt: row.lastCompletedAt }
+          : {}),
       }))
 
     const verifications = this.evidence.filter(

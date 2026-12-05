@@ -90,11 +90,22 @@ export class ParentControlsService {
    * vira recusa com a frase de indisponível.
    */
   async aiChatRefusal(actor: AiChatActor): Promise<string | null> {
+    return (await this.aiChatBlock(actor))?.message ?? null
+  }
+
+  /**
+   * Quem desligou a conversa com IA (`parent` ou `school`) e a frase, ou `null` quando vale. A
+   * mesma ordem de `aiChatRefusal`; serve às portas que respondem o escopo da recusa (o consumo).
+   */
+  async aiChatBlock(
+    actor: AiChatActor,
+  ): Promise<{ by: 'parent' | 'school'; message: string } | null> {
     if (actor.privileged || actor.audience === 'adult') return null
-    if (!(await this.forChild(actor.userId)).aiChat) return AI_CHAT_OFF_MESSAGE
+    if (!(await this.forChild(actor.userId)).aiChat)
+      return { by: 'parent', message: AI_CHAT_OFF_MESSAGE }
     const school = this.school ? await this.school.control(actor.userId) : null
     if (!school || school.aiChat) return null
-    return SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel']
+    return { by: 'school', message: SCHOOL_AI_CHAT_REASON_LABELS[school.reason ?? 'indisponivel'] }
   }
 
   /** Cada operação consulta Auth novamente; não há reserva por progresso ou cache de guarda. */

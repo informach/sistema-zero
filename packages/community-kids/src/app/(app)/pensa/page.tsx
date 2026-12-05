@@ -1,7 +1,9 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import {
+  aiChatAllowed,
   hasKidsCapability,
   kidsJourneyAccess,
+  parentAllowsAiChat,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { KidsJourneyLockedPensa } from '@/components/kids/kids-journey-locked-pensa'
@@ -54,13 +56,25 @@ export default async function PensaPage({
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
   const journey = kidsJourneyAccess(gam.body)
   if (!journey) return <ToolRouteRecado screen={KidsPensaUnavailable} />
-  // Conversa com o Zappy desligada pelos pais: o motivo é da família, não um posto que falta.
+  // Conversa com o Zappy desligada pelos pais ou pela regra do Zappy da escola (revisão da E6: a
+  // mesma régua `aiChatAllowed` do servidor). O motivo é da família ou da escola, não um posto que
+  // falta; os pais vêm primeiro, como na recusa do Members.
   if (
-    gam.body?.parentControls?.aiChat === false &&
+    !aiChatAllowed(gam.body) &&
     hasKidsCapability(journey, 'pensa') &&
     hasKidsCapability(journey, 'ai')
   )
-    return <ToolRouteRecado screen={KidsPensaAiOff} />
+    return (
+      <ToolRouteRecado
+        screen={
+          parentAllowsAiChat(gam.body) ? (
+            <KidsPensaAiOff schoolReason={gam.body?.schoolControls?.reason ?? 'indisponivel'} />
+          ) : (
+            KidsPensaAiOff
+          )
+        }
+      />
+    )
   if (!hasKidsCapability(journey, 'pensa') || !hasKidsCapability(journey, 'ai')) {
     return <ToolRouteRecado screen={KidsJourneyLockedPensa} />
   }

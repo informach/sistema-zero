@@ -20,7 +20,9 @@ import { SchoolAccessInvalidError } from '../../domain/school-access/school-acce
  *   encerra as vagas na mesma transação.
  * - `seats`: quem tem vaga agora e quem perdeu (o provisório trocado pelo perfil da família solta a
  *   vaga antes de o perfil da família ocupar a sua).
- * - `staff`: a Jornada do professor abre com o vínculo aceito e fecha quando a pessoa sai.
+ * - `staff`: a Jornada do professor abre com o vínculo aceito e fecha quando a pessoa sai. Revisão:
+ *   só abre com um contrato da escola em vigor no Members (sem ele, o pedido de abrir fecha), e a
+ *   leitura do acesso confere o contrato em vigor de novo.
  */
 export class SchoolAccessService {
   constructor(

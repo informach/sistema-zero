@@ -9,7 +9,10 @@ import {
   SchoolNotFoundError,
   SchoolUnavailableError,
 } from '../../src/domain/school'
-import { SchoolContentUnavailableError } from '../../src/domain/school-activities'
+import {
+  SchoolContentUnavailableError,
+  SchoolProfileNotInClassError,
+} from '../../src/domain/school-activities'
 import { silentLogger } from '../fakes/in-memory'
 import { FakeActivitiesGateway, InMemoryActivitiesWorld } from '../fakes/in-memory-activities'
 
@@ -532,6 +535,29 @@ describe('o resultado (E4, P7)', () => {
     expect(fora.counts.sem_acesso).toBe(1)
   })
 
+  test('revisão da E6: o assignedSince nunca passa do corte (o relógio do banco à frente do processo)', async () => {
+    const { service, gateway, clock, quinto } = montar()
+    const { activity } = await service.create(
+      A,
+      { classId: quinto, content: jornada, open: true },
+      paula,
+    )
+    // O `created_at` vem do relógio do banco; o corte, do relógio do processo, um pouco atrás.
+    const recebidos = (await service.get(A, activity.id, paula)).recipients
+    expect(recebidos.length).toBeGreaterThan(0)
+    clock.now = new Date(Math.min(...recebidos.map((r) => Date.parse(r.addedAt))) - 500)
+    const calls: { until: string; assignedSince?: Record<string, string> }[] = []
+    gateway.evidence = (body) => {
+      calls.push(body as (typeof calls)[number])
+      return { until: body.until, lessons: [], profiles: [] }
+    }
+    await service.results(A, activity.id, paula)
+    // O Members recusa (400) o pedido inteiro com um instante depois do corte: fica no corte.
+    const call = calls.at(-1)
+    expect(call?.until).toBe(clock.now.toISOString())
+    expect(Object.values(call?.assignedSince ?? {})).toEqual([clock.now.toISOString()])
+  })
+
   test('a biblioteca pela tentativa mais nova com a origem desta atividade', async () => {
     const { service, gateway, world, quinto } = montar()
     const dani = world.addStudent(A, quinto, 'Dani Lima', { profileId: perfil(2) })
@@ -760,6 +786,12 @@ describe('a aula em sala e a janela do Zappy (E4, P6)', () => {
     expect(
       await falha(() => service.classSessionStatus({ institutionId: B, classId: sexto })),
     ).toBeInstanceOf(SchoolNotFoundError)
+    // Revisão da E6: o perfil fora de uma turma da escola tem o erro próprio (o Members só lê esse
+    // 404 como "sem regra"; qualquer outro é regra indisponível).
+    const fora = await falha(() =>
+      service.classSessionStatus({ institutionId: A, profileId: perfil(9) }),
+    )
+    expect(fora).toBeInstanceOf(SchoolProfileNotInClassError)
     expect(
       await falha(() =>
         service.classSessionStatus({ institutionId: A, classId: sexto, profileId: perfil(4) }),

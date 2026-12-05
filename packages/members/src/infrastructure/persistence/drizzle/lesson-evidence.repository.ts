@@ -241,6 +241,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
           profileId: lessonCompletions.userId,
           lessonId: lessonCompletions.lessonId,
           completedAt: lessonCompletions.completedAt,
+          lastCompletedAt: lessonCompletions.lastCompletedAt,
         })
         .from(lessonCompletions)
         .where(
@@ -307,7 +308,13 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         ),
     ])
     return {
-      completions,
+      // Revisão da E6: a passada mais nova só quando cabe no corte (depois dele, não se sabe de outra
+      // passada até o corte).
+      completions: completions.map(({ lastCompletedAt, ...row }) =>
+        lastCompletedAt && lastCompletedAt.getTime() <= until.getTime()
+          ? { ...row, lastCompletedAt }
+          : row,
+      ),
       verifications,
       passes,
       quizzes: quizzes.map((row) => ({ ...row, passed: row.passed === true })),

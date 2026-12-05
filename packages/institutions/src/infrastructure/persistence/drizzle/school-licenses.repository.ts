@@ -1,12 +1,12 @@
 import { SCHOOL_CONTRACT_IN_FORCE_STATUSES } from '@sistemazero/core/institutions'
-import { and, asc, eq, inArray } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNotNull } from 'drizzle-orm'
 import type {
   LicenseContractRecord,
   LicenseSeatHolder,
   SchoolLicenseReader,
 } from '../../../domain/school-licenses'
 import type { Database } from './db'
-import { classEnrollments, classes, contractModules, contracts } from './schema'
+import { classEnrollments, classes, contractModules, contracts, invitations } from './schema'
 import { withInstitution } from './tenant'
 
 /**
@@ -47,6 +47,18 @@ export class DrizzleSchoolLicenseReader implements SchoolLicenseReader {
         ...row,
         modules: modules.map((m) => ({ ...m, classIds: [...m.classIds] })),
       }
+    })
+  }
+
+  /** Revisão da E6: quem tem convite aceito nesta escola (a política de linha filtra a escola). */
+  activeStaff(institutionId: string): Promise<string[]> {
+    return withInstitution(this.db, institutionId, async (tx) => {
+      const rows = await tx
+        .selectDistinct({ userId: invitations.acceptedUserId })
+        .from(invitations)
+        .where(and(eq(invitations.status, 'accepted'), isNotNull(invitations.acceptedUserId)))
+        .orderBy(asc(invitations.acceptedUserId))
+      return rows.flatMap((row) => (row.userId ? [row.userId] : []))
     })
   }
 

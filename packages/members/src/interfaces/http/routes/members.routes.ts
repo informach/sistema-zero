@@ -542,21 +542,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               body.feature.startsWith('pensa') ? 'pensa' : 'studio',
             )
           }
-          // Conversa com IA desligada pelos pais: recusa de DOMÍNIO, como a cota (o BFF mostra o
-          // recado e não chama o provedor). Nada é consumido.
-          if (
-            query.audience !== 'adult' &&
-            deps.parentControls &&
-            !(await deps.parentControls.aiChatAllowed({
-              userId: resolveUserId(headers),
-              accountId: resolveAccountId(headers),
-              privileged: isPrivilegedActor(headers),
-            }))
-          ) {
+          // Conversa com IA desligada pelos pais ou pela regra do Zappy da escola (E6): recusa de
+          // DOMÍNIO, como a cota (o BFF mostra o recado e não chama o provedor). Nada é consumido.
+          // O escopo diz quem desligou (`parent` ou `school`), e a frase vai junto.
+          const blocked =
+            query.audience !== 'adult' && deps.parentControls
+              ? await deps.parentControls.aiChatBlock({
+                  userId: resolveUserId(headers),
+                  accountId: resolveAccountId(headers),
+                  privileged: isPrivilegedActor(headers),
+                })
+              : null
+          if (blocked) {
             const credits = await deps.aiCredits.execute(resolveAccountId(headers), false)
             return {
               allowed: false,
-              scope: 'parent' as const,
+              scope: blocked.by,
+              message: blocked.message,
               usedDay: credits.dayLimit - credits.dayRemaining,
               usedMonth: credits.monthLimit - credits.monthRemaining,
               credits,

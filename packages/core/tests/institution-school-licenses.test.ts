@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  isSchoolProfileNotInClass,
   parseSchoolClassSessionStatus,
   parseSchoolContractLicenseCommand,
   parseSchoolSeatsCommand,
   parseSchoolStaffLicenseCommand,
   SCHOOL_AI_CHAT_REASON_LABELS,
   SCHOOL_AI_CHAT_REASONS,
+  SCHOOL_PROFILE_NOT_IN_CLASS,
   SCHOOL_SEATS_SYNC_MAX,
   schoolAiChatControl,
   schoolAllowsAiChat,
@@ -152,5 +154,21 @@ describe('"Feita antes" no pedido das evidências', () => {
       [P1],
     ])
       expect(parseLessonEvidenceRequest({ ...body, assignedSince }, now)).toBeNull()
+  })
+})
+
+describe('o 404 de "fora da turma" (revisão da E6)', () => {
+  test('só o código próprio do serviço das escolas; qualquer outro corpo não é', () => {
+    expect(
+      isSchoolProfileNotInClass({ error: { code: SCHOOL_PROFILE_NOT_IN_CLASS, message: 'x' } }),
+    ).toBe(true)
+    for (const body of [
+      { error: { code: 'NOT_FOUND' } },
+      { error: 'SCHOOL_PROFILE_NOT_IN_CLASS' },
+      null,
+      'Not Found',
+      {},
+    ])
+      expect(isSchoolProfileNotInClass(body)).toBe(false)
   })
 })
