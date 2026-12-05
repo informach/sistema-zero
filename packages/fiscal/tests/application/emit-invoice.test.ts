@@ -496,3 +496,30 @@ describe('buildDpsId', () => {
     expect(id).toBe('DPS310620024358875800010300002000000000000001')
   })
 })
+
+describe('emissão após devolução parcial', () => {
+  test('liquidada depois do agendamento: reduz sob o claim e emite pelo líquido', async () => {
+    const { invoices, payments, sefin, service } = build()
+    payments.set(paidSnapshot({ partialRefundedInCents: 1200n }))
+    const invoice = await scheduledInvoice(invoices)
+
+    await service.execute(structuredClone(invoice), invoice.claimToken!)
+
+    const after = await invoices.findById(invoice.id)
+    expect(after?.status).toBe('EMITTED')
+    expect(after?.amountInCents).toBe(2500n)
+    expect(sefin.emitted[0]?.valor).toBe('25.00')
+    expect(invoices.events.some((e) => e.type === 'AMOUNT_REDUCED')).toBe(true)
+  })
+
+  test('devolvido inteiro em partes: SKIPPED sem chamar a Sefin', async () => {
+    const { invoices, payments, sefin, service } = build()
+    payments.set(paidSnapshot({ partialRefundedInCents: 3700n }))
+    const invoice = await scheduledInvoice(invoices)
+
+    await service.execute(invoice, invoice.claimToken!)
+
+    expect((await invoices.findById(invoice.id))?.status).toBe('SKIPPED')
+    expect(sefin.emitted).toHaveLength(0)
+  })
+})

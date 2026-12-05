@@ -167,6 +167,24 @@ export class InMemoryInvoiceRepository implements InvoiceRepository {
     return this.schedule(input)
   }
 
+  async reduceScheduledAmount(
+    id: string,
+    amountInCents: bigint,
+    claimToken?: string,
+  ): Promise<boolean> {
+    const inv = this.invoices.get(id)
+    if (
+      amountInCents <= 0n ||
+      inv?.status !== 'SCHEDULED' ||
+      inv.amountInCents <= amountInCents ||
+      (claimToken ? inv.claimToken !== claimToken : (inv.claimToken ?? null) !== null)
+    )
+      return false
+    inv.amountInCents = amountInCents
+    inv.version += 1
+    return true
+  }
+
   async skip(
     id: string,
     reason: SkipReason,
@@ -733,6 +751,7 @@ export function paidSnapshot(overrides: Partial<PaymentSnapshot> = {}): PaymentS
     id: 'pay-1',
     status: 'PAID',
     amountInCents: 3700n,
+    partialRefundedInCents: 0n,
     paidAt: new Date('2026-06-01T12:00:00Z'),
     customer: { name: 'Maria Compradora', email: 'maria@example.com', document: '52998224725' },
     metadata: { offerId: 'offer-1' },

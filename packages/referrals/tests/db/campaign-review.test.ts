@@ -207,6 +207,7 @@ describe.skipIf(!url)('regressões do full review de campanhas — PostgreSQL re
         paidAt,
         customer: { email, name: 'Pessoa' },
         amountInCents: 9700n,
+        partialRefundedInCents: 0n,
         subscriptionId: null,
         metadata: { offerId: OFFER_ID },
       })

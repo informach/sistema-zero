@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { toAdminPaymentView } from '../../src/application/mappers/admin-payment-view'
 import { PartialRefundService } from '../../src/application/partial-refund/partial-refund.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { PartialRefundConflictError } from '../../src/domain/payment/partial-refund'
@@ -137,6 +138,33 @@ describe('devolução parcial por componente (Pix)', () => {
     const payment = await ctx.repo.findById(ctx.id)
     expect(payment?.status).toBe('PAID')
     expect(new Set(payment?.partialRefunds.map((item) => item.providerRefundId)).size).toBe(2)
+    // Cada liquidação provada vira UM evento, com o total devolvido até ali (bônus e nota fiscal
+    // se ajustam por ele); repetir a mesma chave não emite de novo.
+    const events = ctx.repo.outbox.filter((item) => item.eventName === 'payment.partially_refunded')
+    const [first, second] = payment?.partialRefunds ?? []
+    expect(events.map((item) => item.payload)).toEqual([
+      {
+        paymentId: ctx.id,
+        consumerId: 'funnel',
+        partialRefundId: first?.id,
+        amountInCents: '13291',
+        settledRefundedInCents: '13291',
+        paidAmountInCents: '372900',
+        completedAt: first?.completedAt,
+      },
+      {
+        paymentId: ctx.id,
+        consumerId: 'funnel',
+        partialRefundId: second?.id,
+        amountInCents: '150000',
+        settledRefundedInCents: '163291',
+        paidAmountInCents: '372900',
+        completedAt: second?.completedAt,
+      },
+    ])
+    expect(toAdminPaymentView(payment as PaymentAggregate).partialRefundedAmountInCents).toBe(
+      '163291',
+    )
   })
 
   test('a soma nunca passa do pago, a mesma chave não muda de valor e o estorno integral para', async () => {
@@ -192,6 +220,10 @@ describe('devolução parcial por componente (Pix)', () => {
     expect(await lost).toBeInstanceOf(Error)
     const stored = (await ctx.repo.findById(ctx.id))?.partialRefunds[0]
     expect(stored?.state).toBe('UNKNOWN')
+    // Sem prova de liquidação não há evento: nada se ajusta pelo que pode não ter saído.
+    expect(ctx.repo.outbox.some((item) => item.eventName === 'payment.partially_refunded')).toBe(
+      false,
+    )
     // Outra devolução espera a primeira terminar.
     ctx.gateway.failRefund = false
     expect(
@@ -219,6 +251,9 @@ describe('devolução parcial por componente (Pix)', () => {
     })
     expect(again.refund.state).toBe('succeeded')
     expect(ctx.gateway.refundedPix).toHaveLength(0)
+    expect(
+      ctx.repo.outbox.filter((item) => item.eventName === 'payment.partially_refunded'),
+    ).toHaveLength(1)
   })
 
   test('cartão, outro consumidor e pagamento não pago são recusados sem efeito', async () => {

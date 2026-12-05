@@ -93,9 +93,20 @@ pago; não convive com estorno integral em andamento nem com crédito (troca de 
 vivo. Depois de qualquer devolução parcial, o estorno integral recusa
 (`PARTIAL_REFUND_CONFLICT`): devolveria de novo o que já saiu.
 
-Pendente (não fingir pronto): devolução parcial NÃO emite evento de pagamento, então a redução
-proporcional do bônus do embaixador e o tratamento fiscal da devolução ficam para a equipe; o
-`refundedAmountInCents` das leituras de negócio ainda conta só o estorno integral.
+**Evento `payment.partially_refunded` (05/12/2026).** Quando uma devolução parcial LIQUIDA
+(`observePartialRefund` → `SUCCEEDED`), o agregado emite `PaymentPartiallyRefundedEvent` no outbox
+da mesma transação: `{paymentId, consumerId, partialRefundId, amountInCents (desta devolução),
+settledRefundedInCents (soma liquidada), paidAmountInCents, completedAt}`, valores em string. O
+fan-out (`registerPaymentEventHandlers`) usa o dedup `<paymentId>:partial:<refundId>` (uma entrega
+por devolução e consumidor) e envia a quem assina `payment.partially_refunded` **ou**
+`payment.refunded` (`alsoSubscribedTo`): os consumidores já registrados com `payment.refunded`
+(fiscal, referrals, funil) recebem sem rodar de novo o seed, que rotacionaria o segredo. Quem não
+trata o evento responde ok. A leitura interna e a do Admin trazem
+`partialRefundedAmountInCents` (soma liquidada, string); os consumidores leem o total dali, nunca
+somam payloads, então ordem e repetição não importam. Quem consome: referrals (bônus proporcional)
+e fiscal (nota pelo valor líquido). As leituras de negócio já descontam a parcial liquidada
+(`settledRefundsSql`). ⚠️ Deploy: Payments ANTES de referrals e fiscal (os dois leem o campo novo;
+ausente vale zero).
 
 ## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
 

@@ -18,6 +18,27 @@ O funil grava na cobrança que leva a base da família a base do bônus
   e `conversions_subscriber_uq` são os de sempre (renovação não converte).
 - Teste: `tests/application/family-bonus.test.ts`.
 
+## Devolução parcial reduz o bônus na mesma proporção (proposta Família, 05/12/2026)
+
+Regra da proposta: "Devolução integral cancela o bônus; parcial reduz na mesma proporção. Ajustes
+posteriores usam saldo contratual e conciliação, sem débito automático surpresa."
+- `RecordConversionService.onPartiallyRefunded` trata `payment.partially_refunded` (o Payments
+  entrega a quem assina `payment.refunded`). Relê o pagamento: o total devolvido vem de
+  `partialRefundedInCents` (Payments), nunca do payload. Tudo devolvido = mesmo caminho do estorno.
+- Conta pura em `domain/partial-refund-bonus.ts` (`bonusAfterPartialRefundCents`):
+  `acordado × (pago − devolvido) ÷ pago`, arredondado para baixo, em bigint.
+- A migration `0017` acrescenta `conversions.bonus_before_refund_cents`, o bônus acordado na
+  conversão. A redução parte sempre dele e só diminui (`reducePendingConversionBonusByPayment`,
+  `FOR UPDATE`): reentrega e entrega fora de ordem não aumentam nem reduzem duas vezes.
+- Só conversão `pending` é reduzida. `eligible`/`paid` não mudam (o Pix pode já ter saído): alerta
+  ERROR `referrals.partial_refund_after_bonus_eligible`, para a equipe conciliar. Sem débito
+  automático.
+- `payment.paid` com parcial já liquidada nasce com o bônus escalado. A corrida paid × parcial é
+  coberta pela releitura em `cancelIfNoLongerPaid`.
+- Testes: `tests/unit/partial-refund-bonus.test.ts`, `tests/application/conversions.test.ts`
+  ("devolução parcial") e `tests/db/conversions.repository.test.ts`.
+- ⚠️ Deploy do Payments antes (o campo ausente vale zero).
+
 ## Presente com prazo em meses (27/11/2026)
 
 Decisão da dona: cada curso avulso tem uma oferta só, de 6 meses, e o presente é essa mesma

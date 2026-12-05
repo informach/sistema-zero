@@ -367,6 +367,11 @@ export const conversions = referralsSchema.table(
     amountCents: bigint({ mode: 'bigint' }).notNull(),
     /** Snapshot do bônus no momento (env BONUS_AMOUNT_CENTS; 0 em self_blocked). */
     bonusCents: integer().notNull(),
+    /**
+     * Bônus combinado antes da primeira devolução PARCIAL do pagamento (proposta Família): as
+     * reduções proporcionais partem dele. Null enquanto não houve devolução parcial.
+     */
+    bonusBeforeRefundCents: integer(),
     /** pending | eligible | paid | canceled | self_blocked | unrewarded | superseded */
     status: varchar({ length: 16 }).notNull().default('pending'),
     /** paid_at do PAGAMENTO (âncora da maturação). */

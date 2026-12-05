@@ -446,6 +446,37 @@ describe.skipIf(!testDatabaseUrl)(
       )
     })
 
+    test('reduceScheduledAmount: só agendada, só para baixo, respeitando o claim', async () => {
+      const invoice = await repo.schedule(
+        scheduleInput({ scheduledFor: new Date(Date.now() - 1000) }),
+      )
+      // Livre: reduz; repetir com o mesmo valor ou maior não muda nada.
+      expect(await repo.reduceScheduledAmount(invoice.id, 2700n)).toBe(true)
+      expect(await repo.reduceScheduledAmount(invoice.id, 2700n)).toBe(false)
+      expect(await repo.reduceScheduledAmount(invoice.id, 3000n)).toBe(false)
+      expect(await repo.reduceScheduledAmount(invoice.id, 0n)).toBe(false)
+
+      // Reivindicada: sem o token recusa; com o token reduz e o claim continua.
+      const [claimed] = await repo.claimDueForEmission({
+        batchSize: 1,
+        staleMs: 60_000,
+        maxAttempts: 10,
+      })
+      expect(claimed?.id).toBe(invoice.id)
+      expect(await repo.reduceScheduledAmount(invoice.id, 2500n)).toBe(false)
+      expect(await repo.reduceScheduledAmount(invoice.id, 2500n, 'outro-token')).toBe(false)
+      expect(await repo.reduceScheduledAmount(invoice.id, 2500n, claimed?.claimToken ?? '')).toBe(
+        true,
+      )
+      const after = await repo.findById(invoice.id)
+      expect(after?.amountInCents).toBe(2500n)
+      expect(after?.claimToken).toBe(claimed?.claimToken ?? null)
+
+      // Emitida: nunca muda.
+      await conn.sql`UPDATE fiscal.invoices SET status = 'EMITTED', claim_token = NULL WHERE id = ${invoice.id}`
+      expect(await repo.reduceScheduledAmount(invoice.id, 1000n)).toBe(false)
+    })
+
     test('advisory lock entrega a transação bloqueada ao trabalho de retenção', async () => {
       const result = await withAdvisoryLock(conn.db, 7_223_991_888n, async (tx) => {
         const [row] = await tx.execute<{ value: number }>(sql`SELECT 1 AS value`)

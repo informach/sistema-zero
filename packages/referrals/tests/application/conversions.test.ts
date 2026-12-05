@@ -67,6 +67,7 @@ function paymentSnapshot(overrides: Partial<PaymentSnapshot> = {}): PaymentSnaps
     id: 'pay-1',
     status: 'PAID',
     amountInCents: 9700n,
+    partialRefundedInCents: 0n,
     paidAt: PAID_AT,
     customer: { name: 'Paula Prado', email: 'Paula@Example.com' },
     metadata: { offerId: '0ffe0000-0000-4000-8000-000000000001', billingAudience: 'kids' },
@@ -738,6 +739,86 @@ describe('RecordConversionService', () => {
     repo.conversions[0]!.status = 'eligible'
     expect((await svc.execute(refund())).kind).toBe('ok')
     expect(errors).toEqual(['referrals.refund_after_bonus_eligible'])
+  })
+
+  describe('devolução parcial (proposta Família: "parcial reduz na mesma proporção")', () => {
+    const partial = (refundId: string, paymentId = 'pay-1') => ({
+      deliveryId: `p-${refundId}`,
+      eventName: 'payment.partially_refunded',
+      payload: { paymentId, partialRefundId: refundId },
+    })
+    const refunded = (cents: bigint) => {
+      payments.byId.get('pay-1')!.partialRefundedInCents = cents
+    }
+
+    test('reduz a pendente a partir do combinado, em qualquer ordem e repetida', async () => {
+      await seedGift()
+      await service.execute(paidDelivery())
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 3000, bonusBeforeRefundCents: null })
+      // 9700 pagos; devolvidos 2425 (um quarto): 3000 × 7275 ÷ 9700 = 2250.
+      refunded(2425n)
+      expect((await service.execute(partial('r-1'))).kind).toBe('ok')
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 2250, bonusBeforeRefundCents: 3000 })
+      // Segunda devolução (metade no total): parte do combinado, não do já reduzido.
+      refunded(4850n)
+      await service.execute(partial('r-2'))
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 1500, bonusBeforeRefundCents: 3000 })
+      // A entrega antiga chega depois: o valor vem do Payments (a soma liquidada), nunca sobe.
+      await service.execute(partial('r-1'))
+      expect(repo.conversions[0]!.bonusCents).toBe(1500)
+      expect(repo.conversions[0]!.status).toBe('pending')
+    })
+
+    test('a devolução já liquidada quando o pagamento converte faz o bônus nascer reduzido', async () => {
+      await seedGift()
+      refunded(4850n)
+      await service.execute(paidDelivery())
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 1500, bonusBeforeRefundCents: 3000 })
+    })
+
+    test('liquidada durante a gravação: a releitura do pagamento reduz', async () => {
+      await seedGift()
+      const insert = repo.insertConversion.bind(repo)
+      repo.insertConversion = async (input) => {
+        const created = await insert(input)
+        refunded(4850n) // a entrega da parcial foi consumida antes de a conversão existir
+        return created
+      }
+      await service.execute(paidDelivery())
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 1500, bonusBeforeRefundCents: 3000 })
+    })
+
+    test('tudo devolvido em partes cancela como o estorno integral', async () => {
+      await seedGift()
+      await service.execute(paidDelivery())
+      refunded(9700n)
+      await service.execute(partial('r-1'))
+      expect(repo.conversions[0]!.status).toBe('canceled')
+      expect(acquisitions.items.find((a) => a.paymentId === 'pay-1')?.status).toBe('refunded')
+    })
+
+    test('elegível ou paga não muda sozinha: aflora à equipe; Payments fora pede reentrega', async () => {
+      const errors: string[] = []
+      const capturing = { ...silentLogger, error: (msg: string) => void errors.push(msg) }
+      const svc = new RecordConversionService(
+        repo,
+        acquisitions,
+        campaigns,
+        payments,
+        catalog,
+        CONFIG,
+        capturing,
+      )
+      await seedGift()
+      await svc.execute(paidDelivery())
+      repo.conversions[0]!.status = 'eligible'
+      refunded(4850n)
+      expect((await svc.execute(partial('r-1'))).kind).toBe('ok')
+      expect(repo.conversions[0]).toMatchObject({ bonusCents: 3000, status: 'eligible' })
+      expect(errors).toEqual(['referrals.partial_refund_after_bonus_eligible'])
+      payments.fail = true
+      expect((await svc.execute(partial('r-2'))).kind).toBe('retryable')
+    })
   })
 
   test('estornou na garantia e assinou de novo no prazo → converte de novo', async () => {

@@ -32,3 +32,14 @@ export function formatXmlDecimalBrl(value: string | null | undefined): string | 
   const frac = `${fracRaw}00`.slice(0, 2)
   return `${negative ? '-' : ''}R$ ${grouped},${frac}`
 }
+
+/**
+ * O valor do serviço que a nota descreve: o pago menos o que já foi devolvido em parte
+ * (saída antecipada do anual por componente). Zero ou menos = nada a faturar.
+ */
+export function netPaidCents(payment: {
+  amountInCents: bigint
+  partialRefundedInCents: bigint
+}): bigint {
+  return payment.amountInCents - payment.partialRefundedInCents
+}

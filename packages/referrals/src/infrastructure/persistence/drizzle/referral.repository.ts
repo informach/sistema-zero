@@ -15,6 +15,7 @@ import {
 import type { CampaignReferralSnapshot } from '../../../domain/campaign-referral'
 import { CourseBenefitUnavailableError } from '../../../domain/course-benefit'
 import { monthsSpanDays } from '../../../domain/gift-policy'
+import { bonusAfterPartialRefundCents } from '../../../domain/partial-refund-bonus'
 import type {
   AmbassadorListItem,
   AmbassadorRecord,
@@ -110,6 +111,7 @@ function toConversion(row: ConversionRow): ConversionRecord {
     offerSlug: row.offerSlug,
     amountCents: row.amountCents,
     bonusCents: row.bonusCents,
+    bonusBeforeRefundCents: row.bonusBeforeRefundCents,
     status: row.status as ConversionStatus,
     paidAt: row.paidAt,
     maturesAt: row.maturesAt,
@@ -1171,6 +1173,47 @@ export class DrizzleReferralRepository implements ReferralRepository {
       .limit(1)
     if (!existing) return { kind: 'not_found' }
     return { kind: 'not_pending', status: existing.status as ConversionStatus }
+  }
+
+  async reducePendingConversionBonusByPayment(
+    paymentId: string,
+    amounts: { paidCents: bigint; refundedCents: bigint },
+  ): Promise<
+    | { kind: 'reduced'; fromCents: number; toCents: number }
+    | { kind: 'unchanged' }
+    | { kind: 'not_found' }
+    | { kind: 'not_pending'; status: ConversionStatus; bonusCents: number }
+  > {
+    // A linha travada decide sob a mesma transação: a maturação (pending → eligible) ou outra
+    // devolução esperam, e o bônus só desce a partir do combinado.
+    return await this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .select({
+          id: conversions.id,
+          status: conversions.status,
+          bonusCents: conversions.bonusCents,
+          bonusBeforeRefundCents: conversions.bonusBeforeRefundCents,
+        })
+        .from(conversions)
+        .where(eq(conversions.paymentId, paymentId))
+        .for('update')
+        .limit(1)
+      if (!row) return { kind: 'not_found' as const }
+      if (row.status !== 'pending')
+        return {
+          kind: 'not_pending' as const,
+          status: row.status as ConversionStatus,
+          bonusCents: row.bonusCents,
+        }
+      const agreedCents = row.bonusBeforeRefundCents ?? row.bonusCents
+      const toCents = bonusAfterPartialRefundCents({ agreedCents, ...amounts })
+      if (toCents >= row.bonusCents) return { kind: 'unchanged' as const }
+      await tx
+        .update(conversions)
+        .set({ bonusCents: toCents, bonusBeforeRefundCents: agreedCents, updatedAt: sql`now()` })
+        .where(eq(conversions.id, row.id))
+      return { kind: 'reduced' as const, fromCents: row.bonusCents, toCents }
+    })
   }
 
   async matureConversions(now: Date, limit: number): Promise<number> {

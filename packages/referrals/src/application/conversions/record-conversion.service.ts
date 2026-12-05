@@ -21,6 +21,7 @@ import {
 import { normalizeEmail } from '../../domain/codes'
 import { familyBaseBonusCents } from '../../domain/family-bonus'
 import { offerGiftAudience } from '../../domain/gift-policy'
+import { bonusAfterPartialRefundCents } from '../../domain/partial-refund-bonus'
 import type { AcquisitionRepository } from '../../domain/ports/acquisition-repository.port'
 import type { CampaignRepository } from '../../domain/ports/campaign-repository.port'
 import type {
@@ -111,6 +112,8 @@ export class RecordConversionService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partially_refunded':
+        return this.onPartiallyRefunded(paymentId)
       default:
         // Evento não-assinado/futuro: consumir sem efeito.
         return { kind: 'ok' }
@@ -288,6 +291,14 @@ export class RecordConversionService {
           : (terms.monthlyCents ?? 0)
         : (terms.fixedCents ?? 0)
     if (!winner.codeId) return this.cancelIfNoLongerPaid(paymentId)
+    // Devolução parcial já liquidada antes de a conversão nascer: o bônus nasce reduzido na
+    // mesma proporção (a releitura abaixo cobre a que liquidar durante a gravação).
+    const bonusCents = bonusAfterPartialRefundCents({
+      agreedCents: agreedBonus,
+      paidCents: snapshot.amountInCents,
+      refundedCents: snapshot.partialRefundedInCents,
+    })
+    const rewarded = !selfBlocked && !unrewarded
 
     const { created } = await this.repo.insertConversion({
       redemptionId: winner.redemptionId,
@@ -300,7 +311,8 @@ export class RecordConversionService {
       subscriptionId: snapshot.subscriptionId,
       offerSlug: offer.slug,
       amountCents: snapshot.amountInCents,
-      bonusCents: selfBlocked || unrewarded ? 0 : agreedBonus,
+      bonusCents: rewarded ? bonusCents : 0,
+      bonusBeforeRefundCents: rewarded && bonusCents < agreedBonus ? agreedBonus : null,
       status: unrewarded ? 'unrewarded' : selfBlocked ? 'self_blocked' : 'pending',
       paidAt,
       maturesAt: new Date(paidAt.getTime() + this.config.matureHours * 3600_000),
@@ -497,7 +509,12 @@ export class RecordConversionService {
       this.logger.warn('referrals.conversion_recheck_failed', { paymentId, error: msg(error) })
       return { kind: 'retryable', reason: `conferência do pagamento indisponível: ${msg(error)}` }
     }
-    if (fresh && fresh.status === 'PAID') return { kind: 'ok' }
+    if (fresh && fresh.status === 'PAID') {
+      // Devolução parcial liquidada entre a leitura e a gravação: a entrega dela pode ter sido
+      // consumida sem conversão para reduzir. Reduz aqui (idempotente).
+      if (fresh.partialRefundedInCents > 0n) await this.reduceForPartialRefund(fresh)
+      return { kind: 'ok' }
+    }
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
     this.logger.error('referrals.conversion_canceled_refund_race', {
@@ -506,6 +523,59 @@ export class RecordConversionService {
       outcome: outcome.kind,
     })
     return { kind: 'ok' }
+  }
+
+  /**
+   * Devolução PARCIAL liquidada (saída antecipada do anual por componente). "Devolução integral
+   * cancela o bônus; parcial reduz na mesma proporção. Ajustes posteriores usam saldo contratual
+   * e conciliação, sem débito automático surpresa." O valor devolvido vem do Payments (a soma
+   * liquidada, não o corpo da entrega), então a ordem e a repetição das entregas não importam.
+   */
+  private async onPartiallyRefunded(paymentId: string): Promise<HandleResult> {
+    let snapshot: PaymentSnapshot | null
+    try {
+      snapshot = await this.payments.getPayment(paymentId)
+    } catch (error) {
+      return { kind: 'retryable', reason: `payments indisponível: ${msg(error)}` }
+    }
+    if (!snapshot) {
+      this.logger.error('referrals.partial_refund_payment_not_found', { paymentId })
+      return { kind: 'ok' }
+    }
+    if (snapshot.status === 'REFUNDED') return this.onRefunded(paymentId)
+    if (snapshot.status !== 'PAID') return { kind: 'ok' }
+    // Tudo devolvido em partes é a devolução integral: cancela como o estorno.
+    if (snapshot.partialRefundedInCents >= snapshot.amountInCents) return this.onRefunded(paymentId)
+    await this.reduceForPartialRefund(snapshot)
+    return { kind: 'ok' }
+  }
+
+  private async reduceForPartialRefund(snapshot: PaymentSnapshot): Promise<void> {
+    const paymentId = snapshot.id
+    const outcome = await this.repo.reducePendingConversionBonusByPayment(paymentId, {
+      paidCents: snapshot.amountInCents,
+      refundedCents: snapshot.partialRefundedInCents,
+    })
+    if (outcome.kind === 'reduced') {
+      this.logger.info('referrals.bonus_reduced_on_partial_refund', {
+        paymentId,
+        fromCents: outcome.fromCents,
+        toCents: outcome.toCents,
+      })
+    } else if (
+      outcome.kind === 'not_pending' &&
+      (outcome.status === 'eligible' || outcome.status === 'paid') &&
+      outcome.bonusCents > 0
+    ) {
+      // Bônus já elegível/pago: nada é descontado sozinho. Aflora à equipe, que concilia.
+      this.logger.error('referrals.partial_refund_after_bonus_eligible', {
+        paymentId,
+        status: outcome.status,
+        bonusCents: outcome.bonusCents,
+        paidCents: snapshot.amountInCents.toString(),
+        refundedCents: snapshot.partialRefundedInCents.toString(),
+      })
+    }
   }
 
   private async onRefunded(paymentId: string): Promise<HandleResult> {

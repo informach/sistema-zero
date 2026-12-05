@@ -161,6 +161,37 @@ describe.skipIf(!testDatabaseUrl)('Conversões — Postgres real', () => {
     expect(await repo.cancelPendingConversionByPayment('pay-x')).toEqual({ kind: 'not_found' })
   })
 
+  test('devolução parcial: só a pending desce, a partir do combinado guardado, sem subir', async () => {
+    const seed = await seedRedemption()
+    await repo.insertConversion({ ...conversionInput(seed, 'pay-1'), amountCents: 9700n })
+    const reduce = (refundedCents: bigint) =>
+      repo.reducePendingConversionBonusByPayment('pay-1', { paidCents: 9700n, refundedCents })
+    expect(await reduce(2425n)).toEqual({ kind: 'reduced', fromCents: 3000, toCents: 2250 })
+    expect(await reduce(4850n)).toEqual({ kind: 'reduced', fromCents: 2250, toCents: 1500 })
+    // A entrega antiga repetida não sobe o bônus.
+    expect(await reduce(2425n)).toEqual({ kind: 'unchanged' })
+    const [row] = (await repo.listConversions({ limit: 10, offset: 0 })).items
+    expect(row).toMatchObject({ bonusCents: 1500, bonusBeforeRefundCents: 3000 })
+    // Duas devoluções ao mesmo tempo: a trava da linha deixa o menor valor.
+    await Promise.all([reduce(7275n), reduce(4850n)])
+    const [after] = (await repo.listConversions({ limit: 10, offset: 0 })).items
+    expect(after?.bonusCents).toBe(750)
+    // Elegível não muda.
+    await repo.setConversionMaturesNow(after!.id)
+    await repo.matureConversions(new Date(), 50)
+    expect(await reduce(9000n)).toEqual({
+      kind: 'not_pending',
+      status: 'eligible',
+      bonusCents: 750,
+    })
+    expect(
+      await repo.reducePendingConversionBonusByPayment('pay-x', {
+        paidCents: 1n,
+        refundedCents: 0n,
+      }),
+    ).toEqual({ kind: 'not_found' })
+  })
+
   test('UNIQUE parcial: canceled NÃO ocupa a vaga — nova assinatura volta a converter', async () => {
     const seed = await seedRedemption()
     await repo.insertConversion(conversionInput(seed, 'pay-1'))
