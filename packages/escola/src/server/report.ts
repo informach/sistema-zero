@@ -84,7 +84,12 @@ async function refsOf(
     { method: 'POST', body: { lessonIds: lessonIds.slice(0, 60) } },
   )
   if (res.status !== 200 || !Array.isArray(res.body?.lessons)) return null
-  return new Map(res.body.lessons.map((lesson) => [lesson.lessonId, lesson.refs ?? []]))
+  return new Map(
+    res.body.lessons.map((lesson): [string, LessonCurriculumRefView[]] => [
+      lesson.lessonId,
+      lesson.refs ?? [],
+    ]),
+  )
 }
 
 export async function loadSchoolReport(

@@ -276,7 +276,7 @@ function StudentCard({
       ) : enrollment ? (
         <StudentActions
           enrollmentId={enrollment.id}
-          status={enrollment.status}
+          status={enrollment.status === 'solicitada' ? 'solicitada' : 'ativa'}
           name={firstName(student.fullName)}
           classId={enrollment.classId}
           classes={classes

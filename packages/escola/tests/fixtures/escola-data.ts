@@ -314,7 +314,7 @@ export const students: SchoolStudentView[] = [
   student(5, 'Theo Almeida Costa', T5B, '5º B', 'matriculada', 'ativa'),
 ]
 
-export const importBatch: SchoolImportBatchView = (() => {
+export const importBatch: SchoolImportBatchView = ((): SchoolImportBatchView => {
   const rows: SchoolImportBatchView['rows'] = [
     {
       line: 2,
