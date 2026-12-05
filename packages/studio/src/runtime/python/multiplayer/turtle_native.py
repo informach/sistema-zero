@@ -357,6 +357,10 @@ class TurtleNativeEngine:
             raise ValueError('O motor não forneceu o limite das suas referências.')
         self._binding_limit = binding_limit
         self._raw = module.RawTurtle
+        self._class_mro = type.__dict__['__mro__'].__get__
+        self._class_dict = type.__dict__['__dict__'].__get__
+        self._function = types.FunctionType
+        self._method_wrappers = (staticmethod, classmethod)
         self._image = module._TurtleImage
         self._vector = module.Vec2D
         self._new_vector = tuple.__new__
@@ -375,6 +379,7 @@ class TurtleNativeEngine:
         self._graphics_error = module.TurtleGraphicsError
         provided_backend = sys.modules[module.TurtleScreenBase.__module__]
         self._present_native = provided_backend._present_native_turtle
+        self._screens = provided_backend._screens.__iter__
         self._color = provided_backend.color
         self._max_source_points = provided_backend.LIMITS['points']
         self._max_source_parts = provided_backend.LIMITS['operations']
@@ -387,3 +392,60 @@ class TurtleNativeEngine:
 
     def references(self, screen):
         return self._new_references(self._definition, screen)
+
+
+    def screen_for(self, obj):
+        """Resolve the actual engine screen without executing subclass accessors."""
+        if not issubclass(type(obj), self._raw):
+            raise ValueError(_INVALID)
+        data = self._object_storage(obj, type(obj))
+        if type(data) is not dict:
+            raise ValueError(_STALE)
+        screen = data.get('screen')
+        if not issubclass(type(screen), self._screen_class):
+            raise ValueError(_STALE)
+        state = self._screen_storage(screen, type(screen))
+        if type(state) is not dict or state.get('_closed') is not False:
+            raise ValueError(_STALE)
+        return screen
+
+    def execution_state(self):
+        """Actual screen lifetime/update scope, never an author's virtual method."""
+        opened, seen, updating = False, False, False
+        for screen in self._screens():
+            if not issubclass(type(screen), self._screen_class):
+                continue
+            state = self._screen_storage(screen, type(screen))
+            if type(state) is not dict or type(state.get('_closed')) is not bool:
+                raise ValueError(_STALE)
+            depth = state.get('_activity_update_depth')
+            if type(depth) is not int or depth < 0:
+                raise ValueError(_STALE)
+            seen = True
+            if not state['_closed']:
+                opened = True
+                updating = updating or depth > 0
+        return (not seen or opened), updating
+
+
+    def is_constructing(self, frame):
+        code = frame.f_code
+        if code.co_argcount:
+            receiver = frame.f_locals.get(code.co_varnames[0])
+        elif code.co_flags & 4:  # CO_VARARGS: __init__(*args) is also a real constructor.
+            arguments = frame.f_locals.get(code.co_varnames[code.co_kwonlyargcount])
+            receiver = arguments[0] if type(arguments) is tuple and arguments else None
+        else:
+            return False
+        cls = receiver if issubclass(type(receiver), type) else type(receiver)
+        if not any(issubclass(cls, base) for base in (self._raw, self._screen_class, self._image)):
+            return False
+        for base in self._class_mro(cls, type(cls)):
+            definition = self._class_dict(base, type(base))
+            for name in ('__init__', '__new__'):
+                method = definition.get(name)
+                if type(method) in self._method_wrappers:
+                    method = method.__func__
+                if type(method) is self._function and method.__code__ is code:
+                    return True
+        return False
