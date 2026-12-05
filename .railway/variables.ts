@@ -503,6 +503,23 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). O único
+  // que chama OpenAI, Anthropic e OpenRouter. As chaves da OpenAI e da Anthropic nascem com o valor
+  // `pendente` (conta como ausente): trocar no painel não exige mudar este arquivo.
+  ai: [
+    'AI_MODEL_HELPDESK',
+    'AI_MODEL_MARKETING',
+    'AI_MODEL_PENSA',
+    'AI_MODEL_ZAPPY',
+    'ANTHROPIC_API_KEY',
+    'DATABASE_URL',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'NODE_ENV',
+    'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'PORT',
+  ],
   // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
   // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
   // painel do staging antes do push que declara o serviço.
@@ -548,6 +565,10 @@ const extra: Record<string, Record<string, string[]>> = {
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
       // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
       'ADMIN_HMAC_SECRET',
+      // Serviço de IA (05/12/2026), só no staging: a rota /ai/* existe com AI_URL; o token é o
+      // INTERNAL_API_TOKEN do serviço (referência no painel).
+      'AI_INTERNAL_TOKEN',
+      'AI_URL',
     ],
     fiscal: [],
     marketing: [],
@@ -573,6 +594,7 @@ const extra: Record<string, Record<string, string[]>> = {
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],
+    ai: [],
   },
   production: {
     'arquipelago-api': [],
