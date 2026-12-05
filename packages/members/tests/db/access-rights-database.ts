@@ -28,7 +28,10 @@ function identifiedDatabaseUrl(raw: string) {
 }
 if (accessRightsDatabaseUrl) identifiedDatabaseUrl(accessRightsDatabaseUrl)
 
-export async function openAccessRightsDatabase(baseDatabaseUrl = accessRightsDatabaseUrl): Promise<{
+export async function openAccessRightsDatabase(
+  baseDatabaseUrl = accessRightsDatabaseUrl,
+  beforeLatest?: (connection: DbConnection) => Promise<void>,
+): Promise<{
   connection: DbConnection
   /** URL do banco novo (o probe da P1-05 sobe o Members completo apontando para ele). */
   url: string
@@ -72,6 +75,15 @@ export async function openAccessRightsDatabase(baseDatabaseUrl = accessRightsDat
       for (const statement of migration.sql)
         if (statement.trim()) await connection.sql.unsafe(statement)
       await connection.sql`insert into drizzle.members_migrations (hash, created_at) values (${migration.hash}, ${migration.folderMillis})`
+    }
+    if (beforeLatest) {
+      // Upgrade proof only: same published SQL, with a fixture inserted before the last expansion.
+      for (const migration of history.slice(boundary, -1)) {
+        for (const statement of migration.sql)
+          if (statement.trim()) await connection.sql.unsafe(statement)
+        await connection.sql`insert into drizzle.members_migrations (hash, created_at) values (${migration.hash}, ${migration.folderMillis})`
+      }
+      await beforeLatest(connection)
     }
     await migrate(connection.db, options)
     await migrate(connection.db, options)

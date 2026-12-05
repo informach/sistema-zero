@@ -1,0 +1,40 @@
+name: Escola — geração oficial da proveniência
+on:
+  push:
+    branches: [feat/escola-continuity-20261205]
+    paths:
+      - packages/members/src/infrastructure/persistence/drizzle/schema.ts
+      - .github/workflows/school-continuity-schema.yml
+permissions:
+  contents: read
+concurrency:
+  group: escola-proveniencia-generation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Gerar incremento pelo script oficial, sem conexão com ambientes
+        run: bun run --cwd packages/members db:generate --name school_profile_provenance
+      - name: Registrar origem e delta
+        run: |
+          mkdir -p .cache/escola-proveniencia
+          git rev-parse HEAD > .cache/escola-proveniencia/base-sha.txt
+          git diff --stat > .cache/escola-proveniencia/diff.txt
+          git status --short >> .cache/escola-proveniencia/diff.txt
+          cat .cache/escola-proveniencia/diff.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escola-proveniencia-generated
+          path: |
+            packages/members/src/infrastructure/persistence/drizzle/migrations/0263*
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0263*
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json
+            .cache/escola-proveniencia
+          if-no-files-found: error
