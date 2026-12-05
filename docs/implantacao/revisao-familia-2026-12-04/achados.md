@@ -1245,3 +1245,33 @@ antigas. Elas foram reproduzidas e corrigidas no teste, preservando as recusas d
 São provas de borda com repositórios/fontes identificados como dublês. Não substituem o SQL
 nem qualificam cobrança ou aceite humano real. Nenhuma rota, permissão ou serviço do produto
 foi alterado para acomodar essas fixtures.
+
+## Qualificação do Kids: mocks de atividades contaminavam outros testes
+
+Quatro arquivos novos registravam mocks parciais de Next Link, navegação e mascote no processo
+compartilhado do Bun. As propriedades ARIA, os estilos e os marcadores da trilha eram descartados;
+outros arquivos também perdiam os exports `usePathname`, `redirect` e `ZAPPY_SRC`.
+
+A composição catálogo + botão Voltar reproduziu a falha: o link existia, mas perdia o nome
+acessível. Os quatro corpos passaram para fixtures em subprocessos, com preload explícito
+e uma única instalação de DOM por filho. Uma comparação automática com o Git confirmou que
+casos e asserções ficaram iguais; só os imports relativos mudaram. O wrapper exige saída zero,
+casos efetivamente executados e ausência de timeout. O filho tem deadline, encerramento próprio
+e drenagem dos logs com tamanho limitado, para uma falha DOM não esgotar a memória do coordenador.
+
+A composição corrigida de dez arquivos passou com 39 cenários e 150 verificações externas,
+incluindo os quatro wrappers e as telas anteriormente afetadas. Os casos internos dos filhos
+não são somados novamente como testes únicos. Revisão independente somente leitura não confirmou
+defeito no delta. A regressão completa do Kids e os gates remotos ainda precisam terminar;
+a execução global de 62e4d364e foi cancelada por estar superada por este defeito reproduzido.
+SQL e tipos dessa versão terminaram verdes, sem implantação. Nenhum componente do produto,
+regra de acesso ou timeout original dos casos foi alterado.
+
+A regressão local completa após o isolamento terminou com 1.848 testes aprovados e um
+timeout no cenário de abertura de oficina. Esse cenário passou isoladamente em 844 ms,
+mantendo o limite original de 15 s. A bateria completa continua registrada com exit 1;
+o focal não a transforma em execução aprovada. Os três timeouts locais do Família também
+passaram isoladamente nos prazos originais. O relatório da conferência distingue esses
+limites de máquina das recusas de contrato efetivamente reproduzidas e corrigidas.
+O helper e os wrappers passaram na checagem TypeScript estrita focal (exit 0), e o Biome
+dos nove arquivos passou. A composição final de dez arquivos foi repetida: 39/150 verdes.

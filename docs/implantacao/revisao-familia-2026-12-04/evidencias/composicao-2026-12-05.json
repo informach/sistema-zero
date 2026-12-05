@@ -324,6 +324,35 @@
       },
       "typescript": "targeted strict semantic TSC exit0, heap1024MB",
       "boundary": "accepted intent source synthetic; actual AcceptedEarlyExit guard and HTTP validation execute; no money or durable acceptance created"
+    },
+    {
+      "scope": "Kids_fixture_module_isolation",
+      "movedBodiesPreserved": 4,
+      "redComposition": {
+        "passed": 0,
+        "failed": 1
+      },
+      "finalComposition": {
+        "outerPassed": 39,
+        "outerAssertions": 150,
+        "files": 10,
+        "childrenNotAddedAgain": true
+      },
+      "typescript": "strict targeted helper/wrappers exit0; not a full Kids TSC claim",
+      "biome": "nine files passed",
+      "wholeKids": {
+        "passed": 1848,
+        "failed": 1,
+        "assertions": 9948,
+        "failure": "15s timeout in live-classroom-opening, no assertion/export error"
+      },
+      "originalDeadlineFocal": {
+        "passed": 1,
+        "failed": 0,
+        "durationMs": 844,
+        "deadlineMs": 15000
+      },
+      "wholeSuiteNotReclassified": true
     }
   ],
   "ci": [
@@ -510,6 +539,27 @@
       "workflow": "types",
       "status": "success",
       "groups": 5
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483735036,
+      "workflow": "SQL",
+      "status": "success",
+      "groups": 11
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483735110,
+      "workflow": "types",
+      "status": "success",
+      "groups": 5
+    },
+    {
+      "sha": "62e4d364e",
+      "runId": 47483734916,
+      "workflow": "global",
+      "status": "cancelled_after_local_reproduction_of_processwide_Kids_mock_contamination",
+      "deploymentApproved": false
     }
   ],
   "runtime": {
@@ -541,7 +591,7 @@
   },
   "cloudCurrent": {
     "codeHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
-    "status": "general_ci_failed_stale_gateway_fixture_correction_qualified_locally",
+    "status": "cancelled_known_test_mock_leak_corrected_locally_awaiting_next_composition",
     "deploymentApproved": false
   },
   "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"

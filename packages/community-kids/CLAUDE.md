@@ -4308,3 +4308,12 @@ LibrariesHome usa listas independentes para catálogo e duplas; cada uma tem cur
 continuação. /api/bibliotecas/duplas conserva sessionFetch/SID e vida por sujeito. Home não
 reintroduz pairs cru nem quota50. Join usa lookup pontual da licença e o writer atual, sem
 assumir que uma biblioteca está na primeira página. Gateway existente/políticaKids têm teste.
+## Isolamento dos testes de atividades (05/12/2026)
+
+Os quatro testes de catálogo, continuidade, ficha e Para fazer são wrappers. Seus corpos
+estão em `tests/fixtures/*.fixture.tsx`; `tests/support/isolated-activity-ui.ts` executa cada
+um em processo próprio, a partir da raiz, com preload explícito e único do DOM. Os mocks do
+Bun são globais ao processo: não recolocar mocks parciais de Next/mascote nos wrappers, pois
+removem exports e propriedades de outros testes. Os casos/asserções das fixtures continuam
+obrigatórios; o wrapper confere execução efetiva, saída zero e prazo, drenando logs limitados.
+Os wrappers HTTP/SSR que já instalam seu próprio DOM mantêm seu protocolo específico.

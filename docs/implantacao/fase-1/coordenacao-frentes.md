@@ -2903,3 +2903,23 @@ A conferência seguinte encontrou mais duas fixtures antigas, corrigidas pela co
 dos combinados para adulto e equipe; `members/tests/commerce-fulfillment-routes.test.ts` usa
 a intenção aceita V2, mantendo a recusa de V1 e de provas divergentes. Sem mudanças em produção.
 Provas focais: Hub 3/39 e Members 4/66; não são testes de banco nem atestados de autoridade real.
+
+## 05/12 — isolamento dos testes de atividades e rodada 62e4d364e
+
+SQL 47483735036 e tipos 47483735110 passaram integralmente. A rodada global 47483734916 foi
+cancelada quando a conferência local confirmou contaminação entre módulos do Kids. Não recebe
+aceite nem declara deploy. A coordenação moveu os quatro testes de catálogo/continuidade/ficha/
+Para fazer para fixtures isoladas, preservando todas as asserções. Um helper comum controla
+preload único, deadline, término do filho e logs limitados; os wrappers exigem testes executados.
+RED: o mock do catálogo retirava o nome do botão Voltar de outro arquivo. GREEN: composição
+de dez arquivos, 39 cenários/150 verificações externas, sem regressões nas telas afetadas.
+O code review independente confirmou paths, isolamento e preservação dos quatro corpos.
+A suíte completa está sendo repetida; resultados locais com timeout não são apresentados como
+baterias aprovadas. Não há alteração de serviço de produto, banco, variável, venda ou produção.
+
+Resultado da repetição: Kids 1.848 aprovados/um timeout, sem erro de asserção/export nem dump;
+focal da oficina aprovado em 844 ms com os 15 s originais. Família teve três timeouts na
+bateria e os três focais passaram depois sem relaxamento. Helper/wrappers com TSC focal exit 0;
+Biome dos nove arquivos aprovado; composição final de dez arquivos 39/150 aprovada novamente.
+Próximo passo: publicar o isolamento e obter o CI completo, seguido do deploy e leitura real
+dos serviços. Esses resultados locais não autorizam abrir venda nem qualificam a implantação.
