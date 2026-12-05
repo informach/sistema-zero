@@ -143,3 +143,24 @@ test('a failed new adoption cannot resurrect a source retired by the previous en
     fixture.bitmaps.dispose()
   }
 })
+
+test('preserving an ended source keeps only its bounded glyph until the confirmed replica retires', () => {
+  const f = source(true)
+  try {
+    const raw = f.model(1),
+      binding = f.owner.adopt(1, 1, 1, raw)
+    binding.preserve()
+    expect(() => binding.replace(raw)).toThrow()
+    expect(f.owner.suppressed(f.items.get(1)!)).toBe(true)
+    f.owner.reset()
+    expect(f.bitmaps.inspect().leases).toBe(1)
+    expect(() => f.owner.adopt(1, 1, 1, raw)).toThrow()
+    f.owner.presentationChanged(new Set([1]))
+    expect(f.bitmaps.inspect().leases).toBe(0)
+    binding.retire()
+    expect(f.bitmaps.inspect().leases).toBe(0)
+  } finally {
+    f.owner.dispose()
+    f.bitmaps.dispose()
+  }
+})

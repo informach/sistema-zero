@@ -28,6 +28,8 @@ export interface TurtleNativeAdoptionSource {
 export interface TurtleNativeBinding {
   replace(raw: string): void
   release(): void
+  /** Execution ended: retain the confirmed glyph, never its mutable source ownership. */
+  preserve(): void
   /** Authority/actor generation ended: do not return this actor to local painting. */
   retire(): void
 }
@@ -40,6 +42,7 @@ interface Entry {
   glyph: TurtleNativeGlyph
   points: number
   released: boolean
+  preserved: boolean
 }
 function fail(): never {
   throw new TurtleNativeAppearanceError()
@@ -68,6 +71,7 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
     if (
       disposed ||
       entry.released ||
+      entry.preserved ||
       source.epoch() !== entry.epoch ||
       !source.hasSprite(entry.layer, entry.spriteId)
     )
@@ -173,6 +177,7 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
         glyph: candidate.glyph,
         points: candidate.count,
         released: false,
+        preserved: false,
       }
       actors.set(entry.actorId, entry)
       sprites.set(spriteId, entry)
@@ -223,6 +228,14 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
         release() {
           retire(entry)
         },
+        preserve() {
+          if (disposed || entry.released || entry.preserved) return
+          entry.preserved = true
+          // Keep the bounded glyph lease; no mutable child item belongs to the finished run.
+          for (const item of entry.sources) retiredSources.add(item)
+          retiredActors.add(entry.actorId)
+          suppress(entry, [])
+        },
         retire() {
           retire(entry, true, true)
         },
@@ -247,7 +260,7 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
         }
         return changed
       }
-      if (!entry || disposed || entry.epoch !== source.epoch()) return false
+      if (!entry || disposed || entry.epoch !== source.epoch() || entry.preserved) return false
       const ids = source.actorItems(actorId)
       if (!ids || ids.length > TURTLE_NATIVE_MODEL_LIMITS.parts) fail()
       const items = ids.map((id) => source.item(id) ?? fail())
@@ -276,7 +289,13 @@ export function createTurtleNativeAdoption(source: TurtleNativeAdoptionSource) {
       return true
     },
     reset() {
-      releaseAll(true)
+      // The admitted owner may retain an ended execution's appearance until the kernel
+      // removes its entity. A new child screen never acquires that old receipt.
+      for (const entry of [...actors.values()]) if (!entry.preserved) retire(entry, false)
+      hidden.clear()
+      retiredActors.clear()
+      retiredSources = new WeakSet()
+      source.changed()
     },
     dispose() {
       if (disposed) return

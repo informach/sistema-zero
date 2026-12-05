@@ -97,7 +97,7 @@ export function createTurtleFrameOwner(options: {
   function liveCapture(token: string): Capture | null {
     const capture = captures.get(token)
     if (!capture) return null
-    if (capture.epoch !== epoch() || (capture.bound && !currentEntity(capture.bound))) {
+    if ((!ended && capture.epoch !== epoch()) || (capture.bound && !currentEntity(capture.bound))) {
       forget(capture, true)
       return null
     }
@@ -109,8 +109,13 @@ export function createTurtleFrameOwner(options: {
     const errors: unknown[] = []
     for (const capture of [...captures.values()]) {
       try {
-        if (capture.bound) releaseInput(capture)
-        else forget(capture, false)
+        if (capture.bound) {
+          try {
+            releaseInput(capture)
+          } finally {
+            capture.bound.receipt.preserve()
+          }
+        } else forget(capture, false)
       } catch (error) {
         errors.push(error)
       }
@@ -304,5 +309,14 @@ export function createTurtleFrameOwner(options: {
       throw error
     }
   }
-  return Object.freeze({ runtime, handle, endExecution })
+  return Object.freeze({
+    runtime,
+    handle,
+    endExecution,
+    hasLiveBinding() {
+      for (const capture of captures.values())
+        if (capture.bound && currentEntity(capture.bound)) return true
+      return false
+    },
+  })
 }

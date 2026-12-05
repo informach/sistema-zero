@@ -596,3 +596,43 @@ test('native authoring heading is confirmed rotation, independent of motion or c
     }
   }
 })
+
+test('authored non-drawing games use participant colors without fake fields, private demo HUD or a full-board warning', async () => {
+  const port = fakeTarget()
+  const palette = ['#ef4444', '#16a34a', '#2563eb', '#9333ea']
+  const bridge = createPythonTurtleRuntimeBridge({
+    target: port.target,
+    definitions: ['hero'],
+    appearance: [{ role: 'turtle', size: 12, colorField: null }],
+    palette,
+    descriptor: PYTHON_TURTLE_PRESENTATION,
+    controls,
+    drawingBudget: 0,
+    buttons: {},
+    authoringControls: true,
+    systemHud: false,
+  })
+  try {
+    for (const slot of [1, 2, 3, 4])
+      bridge.createReplica(turtleView(slot, slot, [slot, 0], slot === 1))
+    await bridge.flush()
+    const operations = port.batches.flatMap((batch) => batch.operations)
+    const sprites = operations.filter((operation) => operation.op === 'sprite')
+    expect(sprites).toHaveLength(4)
+    expect(sprites.map((sprite) => sprite.color)).toEqual(palette)
+    expect(sprites.map((sprite) => sprite.label)).toEqual([
+      'Jogador 1',
+      'Jogador 2',
+      'Jogador 3',
+      'Jogador 4',
+    ])
+    expect(operations.filter((operation) => operation.op === 'notice')).toEqual([
+      { op: 'notice', text: null },
+    ])
+    expect(operations.filter((operation) => operation.op === 'hud')).toEqual([
+      { op: 'hud', lines: [] },
+    ])
+  } finally {
+    bridge.dispose()
+  }
+})

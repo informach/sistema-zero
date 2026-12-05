@@ -116,6 +116,8 @@ export interface TurtleRenderer {
   /** Private owner port. Not part of graphics/presentation messages accepted from Python. */
   readonly native: {
     epoch(): number
+    /** One protected owner, invoked before source reset/close and before Python resumes. */
+    onSourceEnding(listener: () => void): () => void
     adopt(epoch: number, layer: number, spriteId: number, source: string): TurtleNativeBinding
   }
   readonly readyForActivityControls: boolean
@@ -141,6 +143,7 @@ export function createTurtleRenderer(
   const mission = createPythonMissionPoseTracker(LIMITS.turtles)
   const actorItems = new Map<number, number[]>()
   let sourceEpoch = 0
+  let sourceEnding: (() => void) | null = null
   // 128 live models plus one synchronous replacement candidate; decoded image/pixel
   // budgets remain unchanged. A refused replacement preserves the last working glyph.
   const images = createTurtleBitmapOwnership({ ...LIMITS, leases: LIMITS.turtles + 1 })
@@ -707,6 +710,7 @@ export function createTurtleRenderer(
         )
         break
       case 'open':
+        sourceEnding?.()
         sourceEpoch++
         native.reset()
         mission.clearStage()
@@ -752,6 +756,7 @@ export function createTurtleRenderer(
       }
       case 'delete':
         if (operation.id === 'all') {
+          sourceEnding?.()
           sourceEpoch++
           native.reset()
           scene.clear()
@@ -815,6 +820,7 @@ export function createTurtleRenderer(
         break
       }
       case 'close':
+        sourceEnding?.()
         closed = true
         native.detachSources()
         actorItems.clear()
@@ -868,6 +874,14 @@ export function createTurtleRenderer(
     },
     native: {
       epoch: () => sourceEpoch,
+      onSourceEnding(listener) {
+        active()
+        if (sourceEnding) throw new Error('A tela Turtle já possui um anfitrião.')
+        sourceEnding = listener
+        return () => {
+          if (sourceEnding === listener) sourceEnding = null
+        }
+      },
       adopt(epoch, layer, spriteId, raw) {
         active()
         return native.adopt(epoch, layer, spriteId, raw)
@@ -1090,6 +1104,7 @@ export function createTurtleRenderer(
       actorItems.clear()
       if (disposed) return
       disposed = true
+      sourceEnding = null
       host.dispose()
       settleActivityReadiness(new Error('A execução Turtle foi encerrada.'))
       wake(new Error('A execução Turtle foi encerrada.'))
