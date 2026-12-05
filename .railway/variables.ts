@@ -539,8 +539,11 @@ const common: Record<string, string[]> = {
   // antes da variável de repositório `RAILWAY_ESCOLA_SERVICE_ID`, que põe o serviço na IaC
   // (`staging-gates.mjs`).
   escola: [
-    // Revisão da A2: a `FAMILIA_URL` (o QR do bilhete da família) entra aqui com o `/bilhete` do
-    // Família (lote F). Até lá o bilhete sai sem QR, com o caminho da Conta em texto.
+    // Lote F: a `FAMILIA_URL` (o QR e o endereço impresso do bilhete da família,
+    // `<FAMILIA_URL>/bilhete#codigo=…`) é a URL pública do Família (a do `community`), que agora tem
+    // o `/bilhete`. Entra com o portão do `escola` (o serviço só é declarado com
+    // `ESCOLA_SERVICE_ID`): criar no painel na ativação (A1, passo 3), antes da variável de
+    // repositório. Sem ela, o bilhete sai sem QR, com o caminho da Conta em texto.
     // A4: a aula da professora usa as rotas de aula do member-shell, como o Família: o R2 (anexos e
     // envios) e os runtimes do Estúdio (Pro e Python), com os valores do `community`. Revisão da A4:
     // a voz do Zappy (ElevenLabs) saiu com as rotas do Estúdio livre, que a aula não chama.
@@ -550,6 +553,7 @@ const common: Record<string, string[]> = {
     // que leem a variável como a própria origem (publicar no Mural, OpenRouter, Estúdio livre,
     // arquivos do avatar e da morada) não existem no Escola (`escola/tests/aula-rotas.test.ts`).
     'APP_PUBLIC_URL',
+    'FAMILIA_URL',
     'GATEWAY_URL',
     'JWT_AUDIENCE',
     'JWT_ISSUER',
