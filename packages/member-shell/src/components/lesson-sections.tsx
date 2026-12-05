@@ -1194,9 +1194,10 @@ function LessonSectionsContent({
     </Button>
   )
   // Na sala ao vivo o pedido de ajuda é o da barra da chamada (a professora vê na hora): dois
-  // botões de ajuda na mesma tela confundiam.
+  // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
+  // não oferece o pedido: a resposta não teria onde aparecer.
   const helpButton =
-    !preview && !controlled ? (
+    !preview && !controlled && player?.helpRequests !== false ? (
       <Button
         variant="ghost"
         className="sz-lesson-nav-help"

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## A trilha da formação abre pela licença do professor (05/12/2026, lote A4)
+
+O curso específico do Escola (`origin: 'app_specific'`, `destination: 'escola'`, as trilhas da
+formação) abre SÓ pela licença do professor: `CheckAccessService.assertSchoolCourse` pede a sessão do
+app Escola com o vínculo de equipe atestado (`courseServesSession` antes) e a fonte `institution_link`
+vigente com o contrato da escola em vigor (`staffJourneyLicensed`, a mesma da Jornada do professor). A
+compra pelo slug e a chave-mestra do adulto não abrem (nem são consultadas); no Kids e no Família o
+curso é recusado antes, também pelo id direto. A entrada é a virtual `virtualSchoolStaff`, sem trava
+de posto e sem currículo. Os dois caminhos nativos (curso e aula) chegam aqui por `requireById` com a
+sessão. Prova: `tests/unit/school-formation-access.test.ts`. Limite herdado da J7: o registro do
+download de material (`/internal/material-downloads`) não leva a sessão, então o bloco de material
+que exige o download não fecha no Escola (nem no curso canônico do adulto no Família).
+
 ## O que quem dá aula lê no app Escola (05/12/2026, lote A3)
 
 `SchoolTeachingService` (`application/school-teaching/`) + `school-teaching.routes.ts`, só leitura,

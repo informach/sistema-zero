@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A aula no app Escola (05/12/2026, Sistema Zero Escola A4)
+
+O Escola monta a aula com as mesmas peças que o Família (`LessonResume`, `LessonSections`,
+`CreatorLessonBlocks`, `LessonOutlineContent`, `LessonCelebration`) e reexporta as mesmas rotas de
+aula (`shell.routes.*`, o teste `escola/tests/aula-rotas.test.ts` confere byte a byte com o Família).
+Chave nova no `LessonPlayerContextValue`: `helpRequests: false` tira o "Preciso de ajuda" (o app não
+tem onde mostrar a resposta; ausente, segue como sempre). O Escola também liga `helpLinks: false` e
+`enableStudioShare={false}`. Teste: `tests/lesson-help-requests.test.tsx`.
+
 ## O app da sessão no `SessionUser` (05/12/2026, Sistema Zero Escola A1)
 
 `claimsToUser` (`server/session.ts`) preenche `user.app` pela régua `resolveSessionApp` do core: a

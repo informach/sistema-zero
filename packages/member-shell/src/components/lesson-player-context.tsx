@@ -92,6 +92,11 @@ export interface LessonPlayerContextValue {
    */
   helpThread?: { href: (threadId: string) => string; label: string }
   /**
+   * `false` tira o "Preciso de ajuda" da aula: o app não tem onde mostrar a resposta (o app Escola,
+   * A4, que não tem Recados). Ausente = o botão de sempre.
+   */
+  helpRequests?: boolean
+  /**
    * P1-14: o "Preciso de ajuda" da CRIANÇA passa pelo roteamento (`/api/members/help-requests`):
    * o servidor decide quem responde; com vínculo e sem principal válida o pedido fica guardado
    * com a família. Só o player da criança no Kids liga; adulto e cursos para pais seguem iguais.
