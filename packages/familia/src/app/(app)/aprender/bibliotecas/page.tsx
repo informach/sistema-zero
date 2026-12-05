@@ -4,6 +4,7 @@ import { PageBand, PageBody } from '@/components/community/page'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
 import { LibraryOffers } from '@/components/familia/learn/libraries/library-offers'
+import { LIBRARY_PROMISE } from '@/components/familia/learn/libraries/library-promise'
 import { chosenLibraryChild, type LibraryChild } from '@/lib/activity-libraries'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { canViewParentArea } from '@/lib/parent-view-session'
@@ -43,7 +44,7 @@ export default async function LibrariesPage({
     <>
       <PageBand
         title="Aprender"
-        lead="Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. Aqui você consulta o guia e sugere uma atividade."
+        lead={`Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. ${LIBRARY_PROMISE} Aqui você consulta o guia e sugere uma atividade.`}
       >
         <LearnTabs current="bibliotecas" />
       </PageBand>
