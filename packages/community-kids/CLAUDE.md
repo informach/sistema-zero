@@ -10,6 +10,14 @@ nem as tem). Revisão sem ficha (`levels: null`) não mostra nada. Teste:
 `tests/activity-level-badge.test.tsx`.
 
 
+## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
+
+O passo Jogar da tentativa (`bibliotecas/tentativa/[attemptId]`) usa o `ActivityStudioPlayStage`
+do member-shell: quando o jogo avisa a primeira rodada jogada, a partida fica registrada sem a
+criança apertar "Joguei esta versão" (regra no CLAUDE.md do member-shell). Testes:
+`tests/activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de
+`tests/activity-player.test.tsx`.
+
 ## Atividades: Minhas bibliotecas, Para fazer e Continuar (proposta Família, Etapa 3, 05/12/2026)
 
 A proposta diz "No Kids → Atividades: Minhas bibliotecas, Para fazer, Continuar". A página

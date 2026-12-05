@@ -13,8 +13,10 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
+import type { TrainingRound } from '../../lib/training-round'
 import {
   type ActivityPlayerApi,
   ActivityRequestError,
@@ -33,7 +35,12 @@ export type ActivityWorkspaceProps = Readonly<{
   onRevision: (saved: SavedProject) => void
   onConflict: () => void
 }>
-export type ActivityPlayStageProps = Readonly<{ project: unknown; title: string }>
+export type ActivityPlayStageProps = Readonly<{
+  project: unknown
+  title: string
+  /** Rodada nova do Jogo de Treino nesta execução (o player registra a partida sozinho). */
+  onRoundPlayed?: (round: TrainingRound) => void
+}>
 
 const STAGE_LABEL: Record<ActivityStage, string> = {
   explore: 'Explorar',
@@ -184,6 +191,37 @@ export function ActivityPlayer({
       alive = false
     }
   }, [api, attempt.id, playtestStepId, needsPlayProject, onRevision])
+  // O projeto jogado, lido uma vez por revisão (o palco remonta quando a revisão muda).
+  const playProject = useMemo(
+    () => (playtestStepId && latest && latest.revision > 0 ? JSON.parse(latest.text) : null),
+    [playtestStepId, latest],
+  )
+  // Partida contada pelo jogo: na primeira rodada jogada da revisão atual, registra a partida
+  // como a criança faria em "Joguei esta versão". Uma vez por (tentativa, etapa, revisão);
+  // falhou, a próxima rodada tenta de novo. Nunca conclui nada sozinho.
+  const playedByGame = useRef(new Set<string>())
+  const playtestPending =
+    workspace?.kind === 'playtest' &&
+    view.missing.some((item) => item.kind === 'playtest' && item.stepId === step?.id)
+  const recordPlayFromGame = () => {
+    if (!open || !playtestPending || busy || !step || !latest || latest.revision === 0) return
+    const key = `${attempt.id}:${step.id}:${latest.revision}`
+    if (playedByGame.current.has(key)) return
+    playedByGame.current.add(key)
+    void run(
+      () =>
+        api.declare(attempt.id, {
+          stepId: step.id,
+          criterionId: null,
+          projectRevision: latest.revision,
+          statement: 'Partida registrada pelo jogo',
+          withSupport,
+        }),
+      'O jogo registrou a sua partida.',
+    ).then((next) => {
+      if (!next) playedByGame.current.delete(key)
+    })
+  }
   const stepChecks = view.checks.filter((check) => check.stepId === projectStepId)
   const declarations = view.missing.filter(
     (item) => item.stepId === current && item.kind === 'learner_declaration' && item.criterionId,
@@ -331,8 +369,13 @@ export function ActivityPlayer({
 
           {workspace?.kind === 'playtest' ? (
             <>
-              {latest && latest.revision > 0 ? (
-                <PlayStage project={JSON.parse(latest.text)} title={view.activityTitle} />
+              {latest && playProject ? (
+                <PlayStage
+                  key={latest.revision}
+                  project={playProject}
+                  title={view.activityTitle}
+                  onRoundPlayed={recordPlayFromGame}
+                />
               ) : (
                 <p role="status" className="text-sm">
                   Abra a etapa de construir e salve o projeto para poder jogar.
@@ -367,6 +410,9 @@ export function ActivityPlayer({
                   >
                     Joguei esta versão
                   </Button>
+                  <p className="text-sm text-muted-foreground">
+                    Se o jogo conta as rodadas, a partida fica registrada sozinha quando você joga.
+                  </p>
                 </div>
               ) : null}
             </>

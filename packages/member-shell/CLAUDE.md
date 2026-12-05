@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Partida contada pelo jogo (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioPlayStage` ouve `sz:round-played` (a prévia manda por `window.__szReportRound`)
+SÓ da janela do próprio player (`event.source === iframe.contentWindow`: a origem da prévia pode
+ser opaca e não identifica a janela). A regra pura é `lib/training-round.ts`: `readTrainingRound`
+(inteiros, `1 <= round <= total <= 50`, booleanos estritos) e `createTrainingRoundTracker` (cada
+rodada nova uma vez; repetida, atrasada ou de outro total fica de fora; a rodada 1 é um recomeço).
+O palco remonta por revisão (`key`), e o player chama `onRoundPlayed`: na primeira rodada da
+revisão atual, com o `playtest` da etapa ainda faltando, registra a partida pelo MESMO
+`api.declare` (`criterionId: null`, `statement: 'Partida registrada pelo jogo'`, `withSupport`
+da caixa), uma vez por (tentativa, etapa, revisão); falhou, a próxima rodada tenta. Nunca conclui,
+nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. A demonstração do
+adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
+`activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
+
 ## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player

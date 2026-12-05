@@ -5,6 +5,7 @@ import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createTrainingRoundTracker, readTrainingRound } from '../../lib/training-round'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
 import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
@@ -246,18 +247,45 @@ export function ActivityStudioWorkspace({
   )
 }
 
-/** Jogar a revisão salva, no player isolado do Estúdio (sem editar). */
+/**
+ * Jogar a revisão salva, no player isolado do Estúdio (sem editar). Com `onRoundPlayed`, ouve o
+ * aviso `sz:round-played` do Jogo de Treino: só da janela deste player (a origem da prévia pode
+ * ser opaca, então a origem sozinha não identifica a janela), validado e sem repetir rodadas.
+ */
 export const ActivityStudioPlayStage: ComponentType<ActivityPlayStageProps> = ({
   project,
   title,
+  onRoundPlayed,
 }) => {
   const [failed, setFailed] = useState(false)
   const safe = useMemo(() => sanitizeProjectForHost(project as never), [project])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const report = useRef(onRoundPlayed)
+  useLayoutEffect(() => {
+    report.current = onRoundPlayed
+  })
+  useEffect(() => {
+    if (!safe) return
+    const accept = createTrainingRoundTracker()
+    const listen = (event: MessageEvent) => {
+      const player = frame.current?.contentWindow
+      if (!player || event.source !== player) return
+      const round = readTrainingRound(event.data)
+      if (round && accept(round)) report.current?.(round)
+    }
+    window.addEventListener('message', listen)
+    return () => window.removeEventListener('message', listen)
+  }, [safe])
   return (
     <div className="flex flex-col gap-2">
       {safe ? (
         <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-card">
-          <StudioProjectPlayer project={safe} title={title} onError={() => setFailed(true)} />
+          <StudioProjectPlayer
+            ref={frame}
+            project={safe}
+            title={title}
+            onError={() => setFailed(true)}
+          />
         </div>
       ) : null}
       {failed || !safe ? (

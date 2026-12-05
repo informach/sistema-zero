@@ -95,6 +95,53 @@ describe('player da atividade', () => {
     )
   })
 
+  test('o jogo conta a partida: a primeira rodada registra uma vez, sem a criança declarar', async () => {
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : Response.json(playerView({ missing: [] })),
+    )
+    type Round = { round: number; total: number; correct: boolean; firstTry: boolean }
+    const RoundStage = ({ onRoundPlayed }: { onRoundPlayed?: (round: Round) => void }) => (
+      <button
+        type="button"
+        onClick={() => onRoundPlayed?.({ round: 1, total: 10, correct: true, firstTry: true })}
+      >
+        rodada jogada
+      </button>
+    )
+    render(
+      <ActivityPlayer
+        initial={playerView()}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={RoundStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
+    await waitFor(() => expect(screen.queryByText('rodada jogada') !== null).toBe(true))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    await waitFor(() =>
+      expect(screen.queryByText('O jogo registrou a sua partida.') !== null).toBe(true),
+    )
+    const declared = calls.filter((call) => call.url.endsWith('/participation-records'))
+    expect(declared.length).toBe(1)
+    expect(declared[0]?.body).toMatchObject({
+      stepId: PLAYER_IDS.play,
+      criterionId: null,
+      projectRevision: 1,
+      statement: 'Partida registrada pelo jogo',
+      withSupport: false,
+    })
+    // Com a partida registrada, outra rodada não registra de novo.
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    expect(calls.filter((call) => call.url.endsWith('/participation-records')).length).toBe(1)
+    expect(
+      (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
+    ).toBe(false)
+  })
+
   test('conferir manda o texto salvo e mostra o resultado do servidor; sem XP na tela', async () => {
     const calls = fakeFetch(() =>
       Response.json(
