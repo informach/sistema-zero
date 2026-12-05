@@ -2,6 +2,7 @@
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import {
   BRIDGE_DEADLINE_MS,
+  captureMethod,
   captureNativeBridgePortFactory,
 } from '@sistemazero/multiplayer-client/bridge'
 import type { StudioExecutionIdentity } from '../../types'
@@ -19,6 +20,14 @@ import {
 } from './nativeProtocol'
 
 const capturePort = captureNativeBridgePortFactory(MessagePort.prototype)
+const NativePromise = Promise
+const rejectPromise = captureMethod(Promise.reject, Promise)
+const schedule = captureMethod(setTimeout, globalThis)
+const cancelTimer = captureMethod(clearTimeout, globalThis)
+const signalAborted = Object.getOwnPropertyDescriptor(AbortSignal.prototype, 'aborted')?.get
+const signalAdd = AbortSignal.prototype.addEventListener
+const signalRemove = AbortSignal.prototype.removeEventListener
+const mapSize = Object.getOwnPropertyDescriptor(Map.prototype, 'size')?.get
 const encoder = new TextEncoder()
 const decoder = new TextDecoder('utf-8', { fatal: true })
 const encode = encoder.encode.bind(encoder)
@@ -59,12 +68,19 @@ function text(raw: unknown) {
 function link(options: Options, receive: (raw: string) => void, ended: () => void) {
   const port = capturePort(options.port)
   const signal = options.signal
+  if (typeof signalAborted !== 'function') {
+    port.close()
+    throw new TurtleNativeProtocolError()
+  }
+  const aborted = captureMethod(signalAborted, signal)
+  const addAbort = captureMethod(signalAdd, signal)
+  const removeAbort = captureMethod(signalRemove, signal)
   const onFailure = options.onFailure
   let closed = false
   function close(failed = false) {
     if (closed) return
     closed = true
-    signal.removeEventListener('abort', abort)
+    removeAbort('abort', abort)
     port.removeEventListener('message', message)
     port.removeEventListener('messageerror', malformed)
     port.close()
@@ -89,16 +105,16 @@ function link(options: Options, receive: (raw: string) => void, ended: () => voi
   }
   port.addEventListener('message', message)
   port.addEventListener('messageerror', malformed)
-  signal.addEventListener('abort', abort, { once: true })
+  addAbort('abort', abort, { once: true })
   port.start()
   return seal({
-    live: () => !closed && !signal.aborted,
+    live: () => !closed && !aborted(),
     activate() {
-      if (signal.aborted) close()
+      if (aborted()) close()
     },
     close,
     send(raw: string) {
-      if (closed || signal.aborted) throw new TurtleNativeProtocolError()
+      if (closed || aborted()) throw new TurtleNativeProtocolError()
       try {
         port.postMessage(bytes(raw))
       } catch (error) {
@@ -121,46 +137,58 @@ export function createTurtleNativeRequester(options: Options) {
       timer: ReturnType<typeof setTimeout>
     }
   >()
+  // The requester is prepared before author code. Python may later access JS prototypes;
+  // no promise resolver or private queue may pass through a replaced collection method.
+  const get = captureMethod(pending.get, pending)
+  const put = captureMethod(pending.set, pending)
+  const drop = captureMethod(pending.delete, pending)
+  const each = captureMethod(pending.forEach, pending)
+  const clear = captureMethod(pending.clear, pending)
+  if (typeof mapSize !== 'function') {
+    capturePort(options.port).close()
+    throw new TurtleNativeProtocolError()
+  }
+  const size = captureMethod(mapSize, pending)
   let sequence = 0
   const connection = link(
     options,
     (raw) => {
       const reply = readTurtleNativeReply(raw, identity)
-      const request = pending.get(reply.sequence)
+      const request = get(reply.sequence)
       if (
         !request ||
         (reply.result.ok && (request.operation === 'capture') !== (reply.result.token !== null))
       )
         throw new TurtleNativeProtocolError()
-      pending.delete(reply.sequence)
-      clearTimeout(request.timer)
+      drop(reply.sequence)
+      cancelTimer(request.timer)
       request.resolve(reply.result)
     },
     () => {
-      for (const request of pending.values()) {
-        clearTimeout(request.timer)
+      each((request) => {
+        cancelTimer(request.timer)
         request.reject(new TurtleNativeProtocolError())
-      }
-      pending.clear()
+      })
+      clear()
     },
   )
   connection.activate()
   return seal({
     request(rawCommand: string): Promise<TurtleNativeResult> {
-      if (!connection.live() || pending.size >= maxPending || sequence >= 2 ** 31 - 1)
-        return Promise.reject(new TurtleNativeProtocolError())
+      if (!connection.live() || size() >= maxPending || sequence >= 2 ** 31 - 1)
+        return rejectPromise(new TurtleNativeProtocolError())
       const next = sequence + 1
       let raw: string, command: TurtleNativeCommand
       try {
         raw = writeTurtleNativeRequest(rawCommand, identity, next)
         command = readTurtleNativeRequest(raw, identity).command
       } catch {
-        return Promise.reject(new TurtleNativeProtocolError())
+        return rejectPromise(new TurtleNativeProtocolError())
       }
       sequence = next
-      return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => connection.close(true), BRIDGE_DEADLINE_MS)
-        pending.set(next, { operation: command.op, resolve, reject, timer })
+      return new NativePromise((resolve, reject) => {
+        const timer = schedule(() => connection.close(true), BRIDGE_DEADLINE_MS)
+        put(next, { operation: command.op, resolve, reject, timer })
         try {
           connection.send(raw)
         } catch {
@@ -202,7 +230,7 @@ export function createTurtleNativeReceiver(options: TurtleNativeReceiverOptions)
     () => {
       operations.abort()
       queue.length = 0
-      if (timer !== undefined) clearTimeout(timer)
+      if (timer !== undefined) cancelTimer(timer)
     },
   )
   async function pump() {
@@ -211,9 +239,9 @@ export function createTurtleNativeReceiver(options: TurtleNativeReceiverOptions)
     try {
       while (queue.length && connection.live()) {
         const request = queue.shift()!
-        timer = setTimeout(() => connection.close(true), BRIDGE_DEADLINE_MS)
+        timer = schedule(() => connection.close(true), BRIDGE_DEADLINE_MS)
         const result = await handle(request.command, operations.signal)
-        clearTimeout(timer)
+        cancelTimer(timer)
         timer = undefined
         if (!connection.live() || operations.signal.aborted) return
         connection.send(writeTurtleNativeReply(result, identity, request.sequence))

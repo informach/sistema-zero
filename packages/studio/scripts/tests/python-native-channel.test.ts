@@ -193,3 +193,101 @@ test(
   },
   BRIDGE_DEADLINE_MS + 3000,
 )
+
+test('late JavaScript prototype and timer changes never observe private pending requests', async () => {
+  const p = pair()
+  const get = Object.getOwnPropertyDescriptor(Map.prototype, 'get')
+  const put = Object.getOwnPropertyDescriptor(Map.prototype, 'set')
+  const aborted = Object.getOwnPropertyDescriptor(AbortSignal.prototype, 'aborted')
+  const remove = Object.getOwnPropertyDescriptor(AbortSignal.prototype, 'removeEventListener')
+  const nativeGet = Map.prototype.get,
+    nativePut = Map.prototype.set
+  const nativeRemove = AbortSignal.prototype.removeEventListener
+  const nativeTimer = globalThis.setTimeout,
+    nativePromise = globalThis.Promise
+  if (!get || !put || typeof aborted?.get !== 'function') throw new Error('Native realm missing')
+  const nativeAborted = aborted.get
+  let queueReads = 0,
+    signalReads = 0,
+    removals = 0,
+    timers = 0,
+    promises = 0
+  function privateRequest(value: unknown) {
+    if (!value || typeof value !== 'object') return false
+    const fields = Object.getOwnPropertyDescriptors(value)
+    return (
+      typeof fields.operation?.value === 'string' && typeof fields.resolve?.value === 'function'
+    )
+  }
+  let activeDetector = 0
+  try {
+    Object.defineProperty(Map.prototype, 'get', {
+      ...get,
+      value: function (key: unknown) {
+        const value: unknown = Reflect.apply(nativeGet, this, [key])
+        if (privateRequest(value)) queueReads++
+        return value
+      },
+    })
+    Object.defineProperty(Map.prototype, 'set', {
+      ...put,
+      value: function (key: unknown, value: unknown) {
+        if (privateRequest(value)) queueReads++
+        return Reflect.apply(nativePut, this, [key, value])
+      },
+    })
+    Object.defineProperty(AbortSignal.prototype, 'aborted', {
+      ...aborted,
+      get() {
+        if (this === p.owner.signal) signalReads++
+        return Reflect.apply(nativeAborted, this, [])
+      },
+    })
+    Object.defineProperty(AbortSignal.prototype, 'removeEventListener', {
+      configurable: true,
+      value: function (...args: unknown[]) {
+        if (this === p.owner.signal) removals++
+        return Reflect.apply(nativeRemove, this, args)
+      },
+    })
+    globalThis.setTimeout = new Proxy(nativeTimer, {
+      apply(target, receiver, args) {
+        if (args[1] === BRIDGE_DEADLINE_MS) timers++
+        return Reflect.apply(target, receiver, args)
+      },
+    })
+    globalThis.Promise = new Proxy(nativePromise, {
+      construct(target, args, newTarget) {
+        promises++
+        return Reflect.construct(target, args, newTarget)
+      },
+    })
+    // A positive control proves the installed detector is live, rather than inert instrumentation.
+    const probe = new Map()
+    probe.set(1, { operation: 'release', resolve() {} })
+    probe.get(1)
+    activeDetector = queueReads
+    queueReads = 0
+    const pending = p.client.request(command)
+    globalThis.Promise = nativePromise
+    await pending
+    p.client.dispose()
+  } finally {
+    Object.defineProperty(Map.prototype, 'get', get)
+    Object.defineProperty(Map.prototype, 'set', put)
+    Object.defineProperty(AbortSignal.prototype, 'aborted', aborted)
+    if (remove) Object.defineProperty(AbortSignal.prototype, 'removeEventListener', remove)
+    else Reflect.deleteProperty(AbortSignal.prototype, 'removeEventListener')
+    globalThis.setTimeout = nativeTimer
+    globalThis.Promise = nativePromise
+    p.close()
+  }
+  expect(activeDetector).toBe(2)
+  expect({ queueReads, signalReads, removals, timers, promises }).toEqual({
+    queueReads: 0,
+    signalReads: 0,
+    removals: 0,
+    timers: 0,
+    promises: 0,
+  })
+})
