@@ -30,6 +30,7 @@ import type {
   PaymentsClient,
 } from '../../domain/ports/clients.port'
 import type { ReferralRepository } from '../../domain/ports/referral-repository.port'
+import type { BonusReconciliationService } from './bonus-reconciliation.service'
 
 export interface WebhookDelivery {
   deliveryId: string
@@ -87,6 +88,7 @@ export class RecordConversionService {
     private readonly giftRepair?: {
       repairGifts(limit?: number, email?: string): Promise<number>
     },
+    private readonly bonus?: BonusReconciliationService,
   ) {}
 
   private get defaults(): BonusDefaults {
@@ -111,6 +113,8 @@ export class RecordConversionService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partial_refund_updated':
+        return this.reconcileBonus(paymentId)
       default:
         // Evento não-assinado/futuro: consumir sem efeito.
         return { kind: 'ok' }
@@ -489,6 +493,10 @@ export class RecordConversionService {
   }
 
   private async cancelIfNoLongerPaid(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const reconciled = await this.reconcileBonus(paymentId)
+      if (reconciled.kind !== 'ok') return reconciled
+    }
     let fresh: Awaited<ReturnType<PaymentsClient['getPayment']>>
     try {
       fresh = await this.payments.getPayment(paymentId)
@@ -497,7 +505,9 @@ export class RecordConversionService {
       this.logger.warn('referrals.conversion_recheck_failed', { paymentId, error: msg(error) })
       return { kind: 'retryable', reason: `conferência do pagamento indisponível: ${msg(error)}` }
     }
-    if (fresh && fresh.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status !== 'REFUNDED')
+      return { kind: 'retryable', reason: 'Liquidação do pagamento não confirmada.' }
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
     this.logger.error('referrals.conversion_canceled_refund_race', {
@@ -509,6 +519,19 @@ export class RecordConversionService {
   }
 
   private async onRefunded(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const result = await this.reconcileBonus(paymentId)
+      if (result.kind !== 'ok') return result
+      // Webhook order is not authority: only the current whole-payment fact cancels acquisition.
+      let current: PaymentSnapshot | null
+      try {
+        current = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+      }
+      if (current?.status !== 'REFUNDED')
+        return { kind: 'retryable', reason: 'Estorno integral não confirmado.' }
+    }
     // A compra estornada deixa de contar (resultados, entrada da pessoa e bônus futuros).
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
@@ -532,6 +555,16 @@ export class RecordConversionService {
       })
     }
     return { kind: 'ok' }
+  }
+
+  private async reconcileBonus(paymentId: string): Promise<HandleResult> {
+    if (!this.bonus) return { kind: 'retryable', reason: 'Conferência financeira não configurada.' }
+    try {
+      await this.bonus.reconcilePayment(paymentId)
+      return { kind: 'ok' }
+    } catch {
+      return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+    }
   }
 }
 

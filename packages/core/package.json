@@ -28,6 +28,7 @@
     "./commerce": "./src/commerce/index.ts",
     "./commerce/family-order": "./src/commerce/family-order.ts",
     "./commerce/family-refund-attribution": "./src/commerce/family-refund-attribution.ts",
+    "./referrals/bonus-reconciliation": "./src/referrals/bonus-reconciliation.ts",
     "./identity": "./src/identity/index.ts",
     "./account-session": "./src/account-session/index.ts",
     "./account-removal": "./src/account-removal/index.ts",

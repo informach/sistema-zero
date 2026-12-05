@@ -120,6 +120,20 @@
       "when": 1795800538261,
       "tag": "0016_redemption_gift_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796425296664,
+      "tag": "0017_bonus_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796425344386,
+      "tag": "0018_bonus_reconciliation_guard",
+      "breakpoints": true
     }
   ]
 }

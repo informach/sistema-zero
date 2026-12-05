@@ -1567,6 +1567,9 @@ export interface AmbassadorRedemptionView {
 
 /** Bônus do embaixador (bolsista que assinou). `amountCents` é string (bigint, régua do payments). */
 export interface ConversionAdminView {
+  reconciliation?:
+    | import('@sistemazero/core/referrals/bonus-reconciliation').BonusReconciliationView
+    | null
   id: string
   status: ConversionStatus
   offerSlug: string
