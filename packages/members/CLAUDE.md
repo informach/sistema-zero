@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## A aula do crachá pelos gravadores nativos (05/12/2026, lote C2)
+
+`LearningExecutionService` admite a sessão do crachá (`schoolAdmission`, o
+`SchoolLearningAdmissionService` composto em `learning-execution.composition.ts`) em toda escrita,
+pelo `writable()`: depois da autorização da aula/vaga/trava e antes do gravador canônico. Leituras
+(abrir, contexto do Estúdio sem confirmação, ambiente, continuação, vagas de arte, entrega guardada)
+nunca admitem. ⚠️ Escrita nova do player que aceite o crachá passa por `writable()`, nunca por
+`authorize()` direto. `GET /members/courses/:slug` despacha o crachá para `schoolDetail` (slug ou
+id do curso). Saíram as rotas da aula do E6, `SchoolStudentLessonService`,
+`DrizzleSchoolStudentLessonFacts` e `SCHOOL_LESSON_GATED`; `tabletCompletion` usa
+`schoolTabletCompletion` (core). Os gravadores dão XP/moedas/conquistas ao perfil da escola (origem
+institucional). Prova: `tests/db/school-lesson-player.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Rascunhos da aula do crachá pelo escritor canônico (05/12/2026, lote C1)
 
 `SchoolLessonCreationsService` (`application/school-access/school-lesson-creations.service.ts`,

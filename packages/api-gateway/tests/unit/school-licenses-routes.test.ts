@@ -49,7 +49,6 @@ const OPEN: readonly (readonly [string, string])[] = [
   // O tablet chega ao curso pelo id da atividade da escola (o Members aceita o id ou o slug).
   ['GET', `/members/courses/${LESSON}`],
   ['GET', lesson],
-  ['PUT', `${lesson}/position`],
   ['POST', `${native}/complete`],
   ['PUT', `${native}/navigation`],
   ['PUT', `${block}/learning-progress`],
@@ -93,7 +92,9 @@ describe('C2: a sessão do crachá no player comum da aula', () => {
       ['GET', oldLesson],
       ['PUT', `${oldLesson}/position`],
       ['POST', `${oldLesson}/complete`],
-      // Minha lista, progresso, opinião, baú, anexos e e-book.
+      // A posição do curso (o player grava o vídeo pelo progresso do bloco), Minha lista,
+      // progresso, opinião, baú, anexos e e-book.
+      ['PUT', `${lesson}/position`],
       ['GET', '/members/courses/saved'],
       ['PUT', `${course}/saved`],
       ['GET', `${course}/progress`],

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O player comum no tablet da escola (05/12/2026, lote C2)
+
+`routes/school-learning.ts` (`shell.routes.schoolLearning`, no Kids `/api/escola/membros/*`): só os
+caminhos do player que a borda abre ao crachá, com a sessão do crachá e a prova da página
+(`x-sz-session` ou `x-sz-viewer`) em toda chamada, o corpo pelos `learningSchemas` de
+`routes/learning.ts` e a recusa só com código e frase. O player não muda de endereço: o documento do
+tablet declara `<meta name="sz-lesson-api" content="/api/escola/membros">`, e o `sessionFetch` desvia
+SÓ `/api/members/lessons/...` e `/api/members/courses/...` para lá (`SCHOOL_LESSON_API_BASE`). O resto
+de `/api/members` vai ao BFF do Kids, que recusa a página do tablet. ⚠️ Chamada nova do player com
+`fetch` cru não passa pelo desvio: use `apiSend`/`apiGet` ou o `sessionFetch`. Contexto do player:
+`onLearnerActivity` e `deliveryUnavailable`. Testes: `school-learning-bff`,
+`session-fetch-lesson-api`.
+
 ## Rascunhos da aula no tablet da escola (05/12/2026, lote C1)
 
 BFF `routes/school-lesson-creations.ts` (`shell.routes.schoolLessonDraft*`; no Kids,

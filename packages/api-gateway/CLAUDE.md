@@ -1,5 +1,16 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O player comum para a sessão do crachá (05/12/2026, Sistema Zero Escola C2)
+
+O ramo `school` do `kidsMayAccess` abre os caminhos NATIVOS do player, um a um
+(`SCHOOL_PLAYER_ROUTES` em `kids-access-policy.ts`), cada um com o seu método: curso (slug ou id,
+nunca `saved`), aula, conclusão, navegação, progresso e tentativa das partes, quiz, objetivos,
+contexto e entrega do Estúdio e do Molda, leituras do Pinta, continuação e vagas de arte. As rotas
+da aula do E6 saíram (`school-licenses-routes.ts`). Fora: certificado, mural, ajuda, ação na
+plataforma, aquecimento, ambiente Python, entregas do Pinta e da galeria, anexos, e-book, opinião,
+progresso, Minha lista e a posição do curso. Caminho novo só entra depois da prova no Members.
+Teste: `tests/unit/school-licenses-routes.test.ts`.
+
 ## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
 
 `src/infrastructure/config/school-lesson-creations-routes.ts`: 18 rotas exatas

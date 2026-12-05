@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A aula do tablet no player comum (05/12/2026, lote C2)
+
+`/escola/aula/[lessonId]` abre só pela atividade recebida (`?atividade=`) e monta
+`components/escola/school-lesson-player.tsx` (as peças do player de casa) com os rascunhos do C1
+(`schoolLessonDraftCloudFor`, sem o id do perfil no navegador). O layout do tablet declara
+`sz-session` e `sz-lesson-api`: o player fala com `/api/escola/membros/*` (atalho de
+`shell.routes.schoolLearning`). `server/school-tablet.ts` `readSchoolPlayer` lê o curso pelo id da
+atividade e a aula pelo slug. O "Sair" chama `flushSchoolWork` (o rascunho do editor registrado por
+`registerSchoolFlush`). Saíram `school-lesson-view.tsx`, `lib/school-lesson.ts` e os atalhos da aula
+do E6. Testes: `school-lesson-player.test.tsx`; navegador: `escola-aula-browser.mjs`.
+
 ## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
 
 `/pais/conta` (ainda no Kids): "De onde vem o acesso de cada filho" ganha a fonte Escola POR PERFIL
@@ -20,8 +31,9 @@ Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
   O `/login/aluno` (entrega do aparelho da família) não mudou.
 - O menu do tablet sai de `navItemsForSession('school')` em `components/kids/nav.ts` (Início,
   Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
-  `/api/escola/*` são atalhos de `shell.routes.school*`. Chamada do navegador ao BFF do tablet usa
-  `useSchoolApi` (prova `x-sz-session` da sessão do crachá), nunca o `sessionFetch` do Kids.
+  `/api/escola/*` são atalhos de `shell.routes.school*`. As telas do tablet chamam o BFF com
+  `useSchoolApi` (prova `x-sz-session` da sessão do crachá). C2: o player comum usa o `sessionFetch`,
+  que no tablet leva a prova do crachá (meta `sz-session` do layout do tablet).
 - O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage; o texto de cada
   recado também mora lá, um por conversa) e o relógio `school-tablet-watch.tsx` renova com
   atividade e sai sozinho com 10 minutos parado. ⚠️ O vídeo da aula é iframe: tela nova com

@@ -143,12 +143,12 @@ const SLUG = '[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?'
  * sessão do crachá (`nativeLearningExecutionRequest`, a vaga da escola e a admissão explícita antes
  * da primeira escrita). Cada caminho com o seu método, provados um a um. Fora: certificado, mural
  * (`showcase-payload`), ajuda da aula, ação na plataforma, aquecimento e ambiente Python, a entrega
- * do desenho do Pinta e da galeria, anexos, e-book, opinião, progresso e Minha lista.
+ * do desenho do Pinta e da galeria, anexos, e-book, opinião, progresso, Minha lista e a posição do
+ * curso (o player grava o vídeo pelo progresso do bloco).
  */
 const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   { method: 'GET', pattern: new RegExp(`^/members/courses/(?!saved$)${SLUG}$`) },
   { method: 'GET', pattern: new RegExp(`^/members/courses/${SLUG}/lessons/${UUID}$`) },
-  { method: 'PUT', pattern: new RegExp(`^/members/courses/${SLUG}/lessons/${UUID}/position$`) },
   { method: 'POST', pattern: new RegExp(`^/members/lessons/${UUID}/complete$`) },
   { method: 'PUT', pattern: new RegExp(`^/members/lessons/${UUID}/navigation$`) },
   {

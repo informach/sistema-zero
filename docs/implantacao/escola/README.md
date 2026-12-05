@@ -2995,3 +2995,115 @@ C2.
     admitir e reservar). O escritor numerado da conta (`native-numbered-creation-files.ts`) tem a
     mesma borda exata do `acceptedAt`, e o transporte da conta também sobe de novo a cada base
     vencida sem teto. O caminho da conta não mudou.
+
+### C2. Entrada e player do crachá com a autoridade real (commit local)
+
+Segundo item da passagem da continuidade. A entrada, os cookies HttpOnly, a renovação e o isolamento
+da navegação já vinham do lote K. Aqui a aula do tablet passa a ser o player comum, o mesmo do Kids
+de casa, com a autoridade da sessão do crachá. É o mesmo `learner_profile`, com a origem
+institucional, sem conta inventada.
+
+- **Members: os gravadores nativos para o crachá.**
+  - `LearningExecutionService` chama a admissão explícita (`SchoolLearningAdmissionService`) em
+    toda escrita da sessão do crachá. Ela vem depois da autorização da aula, da vaga e da trava de
+    sequência, e antes do gravador canônico, na mesma janela curta do Auth.
+  - Escritas: conclusão, posição, navegação, progresso e tentativa das partes, quiz, objetivos do
+    projeto, entrega do Estúdio e do Molda e o vínculo confirmado do Estúdio.
+  - Leituras nunca admitem: abrir a aula e o curso, o contexto do Estúdio sem confirmação, a
+    continuação, as vagas de arte, a entrega guardada e o ambiente do Estúdio. Um GET não cria
+    perfil canônico, âncora, recibo nem fato.
+  - A trava genérica do E6 saiu. A regra real da aula decide: sem o quiz, sem a entrega ou sem o
+    objetivo, a conclusão é recusada com o código de sempre (`QUIZ_GATE_NOT_PASSED`,
+    `STUDIO_GATE_NOT_SUBMITTED` e os outros).
+  - `GET /members/courses/:slug` despacha o crachá para `LearnerCourseService.schoolDetail` (a vaga
+    da escola, nunca a licença da conta). O curso aceita o slug ou o id da atividade da escola. O
+    público adulto é recusado.
+  - Saíram as três rotas da aula do E6, `SchoolStudentLessonService`, o gravador
+    `DrizzleSchoolStudentLessonFacts` e `SCHOOL_LESSON_GATED`. A tentativa da biblioteca (lote K)
+    continua em `/members/school-student/activities/:id/attempt`.
+  - `tabletCompletion` do cartão do professor (A3) segue a régua nova `schoolTabletCompletion`, no
+    core. O app Escola diz "Não conclui no tablet" e explica o que falta.
+- **Borda.** A política do Kids abre ao crachá só os caminhos nativos provados, cada um com o seu
+  método: o curso, a aula, a conclusão, a navegação, o progresso e a tentativa das partes, o quiz,
+  os objetivos, o contexto e a entrega do Estúdio e do Molda, as leituras do Pinta, a continuação e
+  as vagas de arte. As três rotas do E6 saíram da borda.
+- **member-shell: o BFF do player** (`routes/school-learning.ts`). No Kids, `/api/escola/membros/*`.
+  - Só a lista acima. O caminho de dentro é o do Members sem o `/members/`. O resto é 404, sem ir à
+    borda.
+  - Toda chamada, inclusive a leitura, pede a sessão do crachá de agora e a prova da página
+    (`x-sz-session` ou `x-sz-viewer`, iguais à sessão). A página do colega anterior não lê nem grava.
+  - O corpo passa pelo mesmo esquema do player da família (`learningSchemas`). A recusa volta só com
+    o código, a frase do Members e o prazo do quiz. Um 401 é a sessão que acabou e apaga o cookie.
+  - As leituras do Pinta recusam um desenho entregue (só a família assina a cópia).
+- **member-shell: o player fala com o BFF certo.**
+  - O layout do tablet declara a prova da sessão (`sz-session`) e o BFF do player
+    (`<meta name="sz-lesson-api">`). O `sessionFetch` manda só `/api/members/lessons/...` e
+    `/api/members/courses/...` para `/api/escola/membros/...`. O resto de `/api/members` continua no
+    BFF do Kids, que recusa a página do tablet. Sem a meta, nada muda.
+  - Contexto do player: `onLearnerActivity` (o vídeo renova a sessão do tablet) e
+    `deliveryUnavailable` (o Pinta e a galeria mostram o texto no lugar do envio).
+- **Kids: a aula no tablet** (`/escola/aula/[lessonId]`, `components/escola/school-lesson-player.tsx`).
+  - Abre só pela atividade que o aluno recebeu (`?atividade=`). O curso vem do id da atividade.
+  - O player comum: partes, vídeo, quiz, Estúdio, Pinta, Molda, objetivos e "Concluir aula". Os
+    rascunhos dos três editores vão pelo cliente do C1 (`schoolLessonDraftCloudFor`).
+  - "Chamar a professora" manda o recado da atividade com a parte de agora. Sem ajuda da aula,
+    Zappy, voz, certificado, mural e opinião.
+  - O "Sair" sobe o rascunho do editor antes de conferir (`registerSchoolFlush`, até 5 s).
+  - O K3 lê as partes pela mesma leitura e o aviso "Essa aula você termina com a professora" pela
+    régua do core. A vista de leitura do K e os atalhos da aula do E6 saíram.
+- **Provas locais** (um arquivo por vez; cada prova nova falhou sem a mudança):
+  - members no Postgres local, banco novo: `tests/db/school-lesson-player.test.ts` (4 de 4). Abrir o
+    curso, pelo slug e pelo id, e a aula antes da primeira escrita sem materializar nada; concluir
+    antes do quiz recusado pela regra real, já com a admissão; quiz errado e certo; posição;
+    conclusão e repetição; Estúdio (contexto, entrega e leitura) e Molda pela regra do bloco;
+    continuação e vagas de arte; navegação; objetivo do projeto (sem o laço recusa, com o laço
+    passa); partes (vídeo assistido e tentativa interativa); Pinta (leituras abertas, conclusão
+    recusada); reabrir com os mesmos fatos; outro aluno sem nada do colega; vaga retirada que não
+    grava nem admite; curso fora da Jornada recusado. Também `school-access` (15);
+  - members: `school-course-detail` (2), `school-e6` (18), `school-teaching` (6),
+    `school-learning-execution-request` (5), `learning-execution-window` (6),
+    `school-learning-admission` (2), `school-lesson-creations.service` (5) e
+    `school-lesson-creations-routes` (4);
+  - gateway: `school-licenses-routes` (10), `school-session` (7), `kids-access-policy` (24),
+    `school-lesson-creations-routes` (3), `route-registry` (41), `config` (64),
+    `kids-access-consertos` (8), `institutions-config` (42) e `assurance-config` (2);
+  - member-shell: `school-learning-bff` (5), `session-fetch-lesson-api` (2), `school-tablet-bff`
+    (13), `kids-bff-policy` (8), `school-lesson-creations-bff` (12),
+    `school-lesson-draft-transport` (11), `kids-study-bff` (24) e `lesson-video-float` (18);
+  - Kids: `school-lesson-player` (3), `school-activity` (5), `school-exit` (9), `school-entry` (8),
+    `school-nav` (4), `school-activities-sections` (6), `lesson-completion-refresh` (10),
+    `lesson-gallery-delivery` (1), `lesson-quiz-retry` (2) e os de copy;
+  - escola: `professor-telas-1` (14) e `professor-telas-2` (16);
+  - o fixture das telas do tablet empacotado com o `bun build`; Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de
+  navegador. A prova nova `community-kids/tests/escola-aula-browser.mjs` entrou no passo "Kids com
+  escola no tablet"; `escola-atividade-browser.mjs` e as provas `jornada` e `resultado` do app
+  Escola foram acertadas.
+- **Limites:**
+  - **Entrega do desenho do Pinta e entrega pela galeria.** Continuam fechadas ao crachá: a entrega
+    privada só aceita o ator de conta, e a fonte da entrega escolar tem de ser o objeto canônico
+    confirmado no C1, nunca um recibo de ferramenta livre. O Pinta desenha e guarda o rascunho no
+    tablet, mas a aula com Pinta não conclui lá (o bloco diz em texto). O crachá não tem galeria.
+  - **Python no tablet.** O ambiente Python (`studio-runtime`), o aquecimento do contêiner
+    (`project-check/warm`) e a análise da linguagem não abrem ao crachá. O projeto JavaScript e os
+    blocos rodam no navegador. A prova JS e Python do C5 depende de abrir esses caminhos antes.
+  - **Objetivos que rodam o jogo.** O caminho é o mesmo do objetivo estático, provado no SQL, mas o
+    executor (`/v1/check`) não roda aqui. Fica para o CI e a staging.
+  - **Fechados ao crachá:** certificado, mural (`showcase-payload`), ajuda da aula e "Preciso de
+    ajuda", ação na plataforma, anexos, e-book, download de material, opinião, progresso do curso e
+    Minha lista. A aula que depende de um deles não conclui no tablet (`schoolTabletCompletion`).
+  - **Gamificação.** Os gravadores canônicos dão XP, moedas e conquistas ao perfil da escola, na
+    origem institucional que a admissão prepara (a prova SQL viu o XP e as conquistas). O tablet não
+    mostra XP nem moedas. A frase do lote F "o tablet da escola não grava habilidade nem XP" deixou
+    de valer: alinhar as telas do Família no C3.
+  - **A primeira escrita é a abertura.** O player grava a parte de agora ao abrir a aula (a navegação
+    nativa). Essa escrita admite o perfil, depois da vaga conferida. Um GET nunca admite.
+  - **O navegador não recebe o perfil.** As marcas de sincronia dos rascunhos ficam presas à sessão
+    do crachá, e o rascunho local do player usa o id da sessão: outro aluno no mesmo tablet não vê
+    nada. A volta do mesmo aluno numa sessão nova lê a revisão confirmada da nuvem.
+  - **Os limites do C1 continuam:** partes do Estúdio com o gzip do aparelho, retirada dos objetos
+    antigos sem o trabalhador ligado, sem lista de rascunhos. Cada escrita do crachá agora confere a
+    vaga duas vezes (autorizar e admitir) com uma fonte do Auth por pedido.
+  - A posição do vídeo vai pelo progresso do bloco de vídeo, como na família. A rota de posição do
+    curso não é usada pelo player do tablet e ficou fora da borda do crachá.
+  - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
