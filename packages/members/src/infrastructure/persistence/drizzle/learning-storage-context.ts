@@ -102,14 +102,7 @@ export async function withLearningStorageRead<T>(
         const guard = sqlBudget(tx, current),
           budget = guard.beforeSql
         await budget()
-        await assertLifecycle(
-          tx,
-          current.identity,
-          current.context.kind === 'learner_profile'
-            ? current.context.scope.authCreatedAtUTC6
-            : undefined,
-          budget,
-        )
+        await assertLifecycle(tx, current.identity, current.authCreatedAtUTC6, budget)
         guard.assertCurrent()
         const result = await work(tx, current.identity, budget)
         guard.assertCurrent()
@@ -143,10 +136,7 @@ export async function withLearningStorageWrite<T>(
         budget = guard.beforeSql
       await budget()
       if (identity.kind === 'learner_profile') {
-        const birth =
-          current.context.kind === 'learner_profile'
-            ? current.context.scope.authCreatedAtUTC6
-            : undefined
+        const birth = current.authCreatedAtUTC6
         const provenance = (() => {
           if (identity.creatorAccountSnapshotId !== null)
             return {
@@ -168,14 +158,7 @@ export async function withLearningStorageWrite<T>(
         )
       }
       await budget()
-      await assertLifecycle(
-        tx,
-        identity,
-        current.context.kind === 'learner_profile'
-          ? current.context.scope.authCreatedAtUTC6
-          : undefined,
-        budget,
-      )
+      await assertLifecycle(tx, identity, current.authCreatedAtUTC6, budget)
       guard.assertCurrent()
       const result = await work(tx, identity, current.started, budget)
       guard.assertCurrent()

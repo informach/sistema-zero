@@ -4,6 +4,7 @@ on:
     branches: [feat/escola-continuity-20261205]
     paths:
       - packages/members/src/infrastructure/persistence/drizzle/schema.ts
+      - packages/members/src/infrastructure/persistence/drizzle/*.schema.ts
       - .github/workflows/school-continuity-schema.yml
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
       - name: Gerar incremento pelo script oficial, sem conexão com ambientes
-        run: bun run --cwd packages/members db:generate --name school_profile_provenance
+        run: bun run --cwd packages/members db:generate --name school_storage_origin
       - name: Registrar origem e delta
         run: |
           mkdir -p .cache/escola-proveniencia
@@ -29,12 +30,11 @@ jobs:
           git diff --stat > .cache/escola-proveniencia/diff.txt
           git status --short >> .cache/escola-proveniencia/diff.txt
           cat .cache/escola-proveniencia/diff.txt
+          { git diff --name-only -- packages/members/src/infrastructure/persistence/drizzle/migrations; git ls-files --others --exclude-standard -- packages/members/src/infrastructure/persistence/drizzle/migrations; } | sort -u > .cache/escola-proveniencia/generated-files.txt
+          test -s .cache/escola-proveniencia/generated-files.txt
+          tar -czf .cache/escola-proveniencia/generated.tgz -T .cache/escola-proveniencia/generated-files.txt
       - uses: actions/upload-artifact@v4
         with:
           name: escola-proveniencia-generated
-          path: |
-            packages/members/src/infrastructure/persistence/drizzle/migrations/0263*
-            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0263*
-            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json
-            .cache/escola-proveniencia
+          path: .cache/escola-proveniencia
           if-no-files-found: error

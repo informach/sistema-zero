@@ -6,14 +6,21 @@ import {
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { eq } from 'drizzle-orm'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import { SchoolLearningContext } from '../../src/domain/learning/school-learning-context'
 import { lockCanonicalLearnerProfile } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile'
+import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
+import { readCreationSubjectGenerationOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation-sql'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import {
   withLearningStorageRead,
   withLearningStorageWrite,
 } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
-import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  canonicalLearnerProfiles,
+  learningMoldaObjects,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2026-12-05T13:00:00Z'),
@@ -175,5 +182,96 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
         scope: { ...context.scope, authCreatedAtUTC6: undefined },
       }).success,
     ).toBe(false)
+  })
+  test('a sessão escolar escreve na mesma geração, com FK institucional efetiva e sem conta fictícia', async () => {
+    const value = identity(),
+      clock = () => new Date(base)
+    const request = {
+      purpose: 'school_learning_scope_v1' as const,
+      profileId: value.profileId,
+      institutionId: value.provenance.institutionId,
+      sessionId: randomUUID(),
+    }
+    // Auth transport fixture, real context and real PostgreSQL effects. Actual Auth is tested separately.
+    const school = await SchoolLearningContext.resolve(
+      {
+        read: async () => ({
+          state: 'resolved',
+          request,
+          identity: value,
+          principal: { kind: 'learner_profile', profileId: value.profileId },
+          generationCreatedAt: birth,
+          authorizationVersion: 1,
+          registrationId: value.provenance.registrationId,
+          deviceId: randomUUID(),
+          badgeId: randomUUID(),
+          checkedAt: new Date(base).toISOString(),
+          validUntil: new Date(base + 2000).toISOString(),
+        }),
+      },
+      request,
+      clock,
+    )
+    const context = LearningCreationContext.captureSchool(school, clock)
+    expect(context.originSourceKind).toBe('school_learning_scope_v1')
+    expect(context.financialOrigin.accountId).toBeNull()
+    await withLearningStorageWrite(
+      db(),
+      context.storage,
+      clock,
+      async (tx, _identity, _at, budget) => {
+        await qualifyCreationSubjectGeneration(tx, context, true, budget)
+        const generation = await readCreationSubjectGenerationOn(tx, value, budget)
+        expect(generation?.origin).toBeNull()
+        expect(generation?.birth).toBe(birth)
+        expect(generation?.hashValid).toBe(true)
+        expect(generation?.institutionFingerprint).toBe(
+          institutionalProfileProvenance(value, birth).institutionOriginSha256,
+        )
+      },
+    )
+    const object = {
+      id: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+      userId: value.profileId,
+      accountId: null,
+      audience: 'kids' as const,
+      itemId: 'modelo-escolar',
+      objectKey: `subject-creations/v1/learner_profile/creations/${value.profileId}/molda/modelo-escolar/1.json.gz`,
+      notBefore: new Date(base + 600000),
+    }
+    await db().insert(learningMoldaObjects).values(object)
+    // NULL no longer bypasses a MATCH SIMPLE FK: the generated origin coordinate is non-null.
+    const otherProfile = randomUUID()
+    for (const changed of [
+      {
+        ...object,
+        id: randomUUID(),
+        userId: otherProfile,
+        objectKey: object.objectKey.replace(value.profileId, otherProfile),
+      },
+      {
+        ...object,
+        id: randomUUID(),
+        accountId: randomUUID(),
+        objectKey: object.objectKey.replace('1.json', '2.json'),
+      },
+      {
+        ...object,
+        id: randomUUID(),
+        subjectKind: 'adult_account' as const,
+        audience: 'adult' as const,
+        objectKey: `subject-creations/v1/adult_account/creations/adult/${value.profileId}/molda/modelo-escolar/1.json.gz`,
+      },
+    ])
+      expect(await failure(db().insert(learningMoldaObjects).values(changed))).not.toBeNull()
+    await withLearningStorageWrite(
+      db(),
+      context.storage,
+      clock,
+      async (tx, _identity, _at, budget) => {
+        await qualifyCreationSubjectGeneration(tx, context, true, budget)
+      },
+    )
   })
 })

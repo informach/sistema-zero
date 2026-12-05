@@ -1,11 +1,13 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { canonicalJson } from '@sistemazero/core/creations'
 import {
+  LearningStorageContextSchema,
   type SchoolLearningScope,
   type SchoolLearningScopeRequest,
   SchoolLearningScopeRequestSchema,
   SchoolLearningScopeSchema,
 } from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
 import { AccessDeniedError } from '../entitlement/entitlement.errors'
 import type { SchoolLearningScopeAuthority } from '../ports/school-learning-scope-authority.port'
 import { LearningIdentityUnavailableError } from './learning-identity.errors'
@@ -73,6 +75,22 @@ export class SchoolLearningContext {
   get generationCreatedAt() {
     this.assertCurrent()
     return this.#scope.generationCreatedAt
+  }
+  get checkedAt() {
+    this.assertCurrent()
+    return this.#scope.checkedAt
+  }
+  get frameHash() {
+    this.assertCurrent()
+    return sha256Hex(canonicalJson(this.#scope))
+  }
+  get storage() {
+    this.assertCurrent()
+    return LearningStorageContextSchema.parse({
+      kind: 'learner_profile',
+      scope: this.#scope,
+      executionWindow: { checkedAt: this.checkedAt, validUntil: this.validUntil },
+    })
   }
   get validUntil() {
     this.assertCurrent()

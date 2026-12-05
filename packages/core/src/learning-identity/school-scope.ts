@@ -14,37 +14,38 @@ export const SchoolLearningScopeRequestSchema = z
 export type SchoolLearningScopeRequest = z.infer<typeof SchoolLearningScopeRequestSchema>
 
 /** Private Auth fact. It supplies neither a lesson license nor a parental or staff account. */
+export const ResolvedSchoolLearningScopeSchema = z
+  .strictObject({
+    state: z.literal('resolved'),
+    request: SchoolLearningScopeRequestSchema,
+    identity: LearnerStorageIdentitySchema,
+    authorizationVersion: VersionSchema,
+    principal: z.strictObject({
+      kind: z.literal('learner_profile'),
+      profileId: IdentityUuidSchema,
+    }),
+    generationCreatedAt: z.iso.datetime({ precision: 6 }),
+    registrationId: IdentityUuidSchema,
+    deviceId: IdentityUuidSchema,
+    badgeId: IdentityUuidSchema,
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((scope, context) => {
+    const start = Date.parse(scope.checkedAt),
+      end = Date.parse(scope.validUntil)
+    if (
+      scope.request.profileId !== scope.identity.profileId ||
+      scope.principal.profileId !== scope.identity.profileId ||
+      Date.parse(scope.generationCreatedAt) > start ||
+      !(end > start && end <= start + 2000)
+    )
+      context.addIssue({ code: 'custom', message: 'Sujeito ou janela escolar inconsistente.' })
+  })
 export const SchoolLearningScopeSchema = z
   .discriminatedUnion('state', [
     z.strictObject({ state: z.literal('denied'), request: SchoolLearningScopeRequestSchema }),
-    z
-      .strictObject({
-        state: z.literal('resolved'),
-        request: SchoolLearningScopeRequestSchema,
-        identity: LearnerStorageIdentitySchema,
-        authorizationVersion: VersionSchema,
-        principal: z.strictObject({
-          kind: z.literal('learner_profile'),
-          profileId: IdentityUuidSchema,
-        }),
-        generationCreatedAt: z.iso.datetime({ precision: 6 }),
-        registrationId: IdentityUuidSchema,
-        deviceId: IdentityUuidSchema,
-        badgeId: IdentityUuidSchema,
-        checkedAt: InstantSchema,
-        validUntil: InstantSchema,
-      })
-      .superRefine((scope, context) => {
-        const start = Date.parse(scope.checkedAt),
-          end = Date.parse(scope.validUntil)
-        if (
-          scope.request.profileId !== scope.identity.profileId ||
-          scope.principal.profileId !== scope.identity.profileId ||
-          Date.parse(scope.generationCreatedAt) > start ||
-          !(end > start && end <= start + 2000)
-        )
-          context.addIssue({ code: 'custom', message: 'Sujeito ou janela escolar inconsistente.' })
-      }),
+    ResolvedSchoolLearningScopeSchema,
   ])
   .readonly()
 export type SchoolLearningScope = z.infer<typeof SchoolLearningScopeSchema>

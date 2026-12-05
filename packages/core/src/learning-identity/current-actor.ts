@@ -265,6 +265,9 @@ export function beginCurrentLearningActor(
           return fail(true)
         if (
           profile.creatorAccountSnapshotId !== study.identity.creatorAccountSnapshotId ||
+          (study.identity.creatorAccountSnapshotId === null &&
+            (canonicalJson(profile.provenance) !== canonicalJson(study.identity.provenance) ||
+              study.authCreatedAtUTC6 !== profile.createdAt)) ||
           (profile.custody?.kind === 'family_account' ? profile.custody.familyId : null) !==
             familyId
         )

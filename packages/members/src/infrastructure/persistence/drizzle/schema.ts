@@ -28,6 +28,7 @@ import {
   creationSourceImportObjects,
 } from './creation-source-cut.schema'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
 export {
@@ -3628,21 +3629,22 @@ function canonicalCreationOwnerFields() {
   return {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     userId: uuid('subject_id').notNull(),
-    accountId: uuid('creator_account_snapshot_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
   }
 }
 
 function creationGenerationForeignKey(
   name: string,
-  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; storageOriginKey: AnyPgColumn },
 ) {
   return foreignKey({
     name,
-    columns: [t.subjectKind, t.userId, t.accountId],
+    columns: [t.subjectKind, t.userId, t.storageOriginKey],
     foreignColumns: [
       creationSubjectGenerations.subjectKind,
       creationSubjectGenerations.subjectId,
-      creationSubjectGenerations.creatorAccountSnapshotId,
+      creationSubjectGenerations.storageOriginKey,
     ],
   })
 }
@@ -5403,6 +5405,11 @@ export const canonicalLearnerProfiles = members.table(
     unique('canonical_learner_profiles_institution_origin_uq').on(
       t.profileId,
       t.institutionOriginSha256,
+    ),
+    unique('canonical_learner_profiles_institution_generation_uq').on(
+      t.profileId,
+      t.institutionOriginSha256,
+      t.originAuthCreatedAt,
     ),
     check(
       'canonical_learner_profiles_provenance_ck',

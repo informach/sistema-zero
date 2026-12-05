@@ -15,6 +15,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import { storageOriginKeyColumn } from './storage-origin-key.schema'
 
 const members = pgSchema('members')
 /** Separate durable byte admission. Curriculum identifiers are snapshots, never cascading FKs. */
@@ -23,7 +24,8 @@ export const lessonCreationIntents = members.table(
   {
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -58,7 +60,7 @@ export const lessonCreationIntents = members.table(
     unique('lesson_creation_intents_object_origin_uq').on(
       t.subjectKind,
       t.subjectId,
-      t.creatorAccountSnapshotId,
+      t.storageOriginKey,
       t.authCreatedAt,
       t.operationId,
       t.tool,
@@ -68,11 +70,11 @@ export const lessonCreationIntents = members.table(
     ),
     foreignKey({
       name: 'lesson_creation_intents_generation_fk',
-      columns: [t.subjectKind, t.subjectId, t.creatorAccountSnapshotId, t.authCreatedAt],
+      columns: [t.subjectKind, t.subjectId, t.storageOriginKey, t.authCreatedAt],
       foreignColumns: [
         creationSubjectGenerations.subjectKind,
         creationSubjectGenerations.subjectId,
-        creationSubjectGenerations.creatorAccountSnapshotId,
+        creationSubjectGenerations.storageOriginKey,
         creationSubjectGenerations.authCreatedAt,
       ],
     }),
@@ -103,7 +105,8 @@ export const lessonCreationIntents = members.table(
     and ${t.ticket}->>'generationCreatedAt'=to_char(${t.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')
     and ${t.ticket}->'identity'->>'kind'=${t.subjectKind}
     and (case when ${t.subjectKind}='adult_account' then ${t.ticket}->'identity'->>'accountId'=${t.subjectId}::text
-      else ${t.ticket}->'identity'->>'profileId'=${t.subjectId}::text and ${t.ticket}->'identity'->>'creatorAccountSnapshotId'=${t.creatorAccountSnapshotId}::text end)
+      else ${t.ticket}->'identity'->>'profileId'=${t.subjectId}::text and (${t.ticket}->'identity'->>'creatorAccountSnapshotId' is not distinct from ${t.creatorAccountSnapshotId}::text)
+        and (${t.creatorAccountSnapshotId} is not null or (jsonb_typeof(${t.ticket}->'identity'->'provenance')='object' and ${t.ticket}->'identity'->'provenance'->>'kind'='institution')) end)
     and ${t.request}->>'operationId'=${t.operationId}::text and ${t.request}->>'tool'=${t.tool}
     and ${t.request}->>'blockId'=${t.blockId}::text
   ) is true`,
@@ -122,7 +125,8 @@ export const learningLessonCreationObjects = members.table(
     id: uuid('id').primaryKey(),
     subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
+    storageOriginKey: storageOriginKeyColumn(),
     authCreatedAt: timestamp('auth_created_at', {
       withTimezone: true,
       precision: 6,
@@ -150,7 +154,7 @@ export const learningLessonCreationObjects = members.table(
       columns: [
         t.subjectKind,
         t.subjectId,
-        t.creatorAccountSnapshotId,
+        t.storageOriginKey,
         t.authCreatedAt,
         t.operationId,
         t.tool,
@@ -161,7 +165,7 @@ export const learningLessonCreationObjects = members.table(
       foreignColumns: [
         lessonCreationIntents.subjectKind,
         lessonCreationIntents.subjectId,
-        lessonCreationIntents.creatorAccountSnapshotId,
+        lessonCreationIntents.storageOriginKey,
         lessonCreationIntents.authCreatedAt,
         lessonCreationIntents.operationId,
         lessonCreationIntents.tool,

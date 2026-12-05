@@ -3,18 +3,19 @@ import { LearningStorageContextSchema } from '@sistemazero/core/learning-identit
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
+import { SchoolLearningContext } from '../learning/school-learning-context'
 import { OwnParentLessonCreationOrigin } from './own-parent-lesson-creation-origin'
 
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
-  #source: CurrentLearningActorContext | OwnParentLessonCreationOrigin
+  #source: CurrentLearningActorContext | OwnParentLessonCreationOrigin | SchoolLearningContext
   #clock: () => Date
   #deadline: number
   #last: number
   #closed = false
   #restrictions: (() => number)[] = []
   private constructor(
-    source: CurrentLearningActorContext | OwnParentLessonCreationOrigin,
+    source: CurrentLearningActorContext | OwnParentLessonCreationOrigin | SchoolLearningContext,
     clock: () => Date,
   ) {
     this.#source = source
@@ -26,13 +27,17 @@ export class LearningCreationContext {
     this.assertCurrent()
   }
   static capture(source: CurrentLearningActorContext, clock: () => Date) {
-    if (source instanceof OwnParentLessonCreationOrigin)
+    if (source instanceof OwnParentLessonCreationOrigin || source instanceof SchoolLearningContext)
       throw new LearningIdentityUnavailableError()
     return new LearningCreationContext(source, clock)
   }
   static captureOwnParent(source: OwnParentLessonCreationOrigin, clock: () => Date) {
     if (!(source instanceof OwnParentLessonCreationOrigin))
       throw new LearningIdentityUnavailableError()
+    return new LearningCreationContext(source, clock)
+  }
+  static captureSchool(source: SchoolLearningContext, clock: () => Date) {
+    if (!(source instanceof SchoolLearningContext)) throw new LearningIdentityUnavailableError()
     return new LearningCreationContext(source, clock)
   }
   assertCurrent() {
@@ -82,15 +87,23 @@ export class LearningCreationContext {
   /** A finalidade nominal original acompanha a prova; um arquivo parental não qualifica XP. */
   get originSourceKind() {
     this.assertCurrent()
+    if (this.#source instanceof SchoolLearningContext) return 'school_learning_scope_v1' as const
     return this.#source instanceof OwnParentLessonCreationOrigin
       ? ('own_parent_lesson_creation_v1' as const)
       : ('current_learning_actor' as const)
   }
   get financialOrigin() {
+    if (this.#source instanceof SchoolLearningContext)
+      return Object.freeze({
+        state: 'known' as const,
+        accountId: null,
+        familyId: null,
+        allocationRequired: true as const,
+      })
     return this.#source.financialOrigin
   }
   get requiresProfileAllocation() {
-    const origin = this.#source.financialOrigin
+    const origin = this.financialOrigin
     return (
       this.#source.identity.kind === 'learner_profile' &&
       'allocationRequired' in origin &&
@@ -98,6 +111,7 @@ export class LearningCreationContext {
     )
   }
   get currentRole() {
+    if (this.#source instanceof SchoolLearningContext) return 'aluno' as const
     return this.#source.currentRole
   }
   get validUntil() {
@@ -106,7 +120,10 @@ export class LearningCreationContext {
   }
   get storage() {
     this.assertCurrent()
-    if (this.#source instanceof OwnParentLessonCreationOrigin) {
+    if (
+      this.#source instanceof OwnParentLessonCreationOrigin ||
+      this.#source instanceof SchoolLearningContext
+    ) {
       return LearningStorageContextSchema.parse({
         ...this.#source.storage,
         executionWindow: {

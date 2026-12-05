@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { LearnerProfileActorSchema, VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
+import { ResolvedSchoolLearningScopeSchema } from './school-scope'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
@@ -80,7 +81,9 @@ export const LearningStorageContextSchema = z
     }),
     z.strictObject({
       kind: z.literal('learner_profile'),
-      scope: ResolvedLearnerStorageScopeSchema.readonly(),
+      scope: z
+        .union([ResolvedLearnerStorageScopeSchema, ResolvedSchoolLearningScopeSchema])
+        .readonly(),
       executionWindow: LearningExecutionWindowSchema.optional(),
     }),
   ])

@@ -40,5 +40,18 @@ export function captureLearningStorageWindow(
     last = end
     return end
   }
-  return { context, identity, started: new Date(started), deadline, assertCurrent }
+  const authCreatedAtUTC6 =
+    context.kind === 'learner_profile'
+      ? 'generationCreatedAt' in context.scope
+        ? context.scope.generationCreatedAt
+        : context.scope.authCreatedAtUTC6
+      : undefined
+  return {
+    context,
+    identity,
+    authCreatedAtUTC6,
+    started: new Date(started),
+    deadline,
+    assertCurrent,
+  }
 }

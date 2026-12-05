@@ -29,7 +29,7 @@ export type LearningEventDeliveryLifecycleRequest = z.infer<
 >
 
 /** Qualificação atual do registro; não concede estudo, envio ou autoridade parental. */
-export const LearningEventProfileLifecycleSchema = LearnerProfileLifecycleSchema.extend({
+export const LearningEventProfileLifecycleSchema = LearnerProfileLifecycleSchema.safeExtend({
   registrationKind: z.enum(['legacy_private', 'custody', 'unproven']),
 }).superRefine((profile, ctx) => {
   if (
