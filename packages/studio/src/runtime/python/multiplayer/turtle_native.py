@@ -380,6 +380,7 @@ class TurtleNativeEngine:
         provided_backend = sys.modules[module.TurtleScreenBase.__module__]
         self._present_native = provided_backend._present_native_turtle
         self._screens = provided_backend._screens.__iter__
+        self._seen_screen = False
         self._color = provided_backend.color
         self._max_source_points = provided_backend.LIMITS['points']
         self._max_source_parts = provided_backend.LIMITS['operations']
@@ -425,7 +426,8 @@ class TurtleNativeEngine:
             if not state['_closed']:
                 opened = True
                 updating = updating or depth > 0
-        return (not seen or opened), updating
+        self._seen_screen = self._seen_screen or seen
+        return (not self._seen_screen or opened), updating
 
 
     def is_constructing(self, frame):

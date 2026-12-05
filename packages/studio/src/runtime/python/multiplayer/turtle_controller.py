@@ -163,10 +163,10 @@ class TurtleNativeController:
     def synchronize(self):
         """Pure primitive status/pose sync after JSPI: no RPC, drawing or author callbacks."""
         if self._closed:
-            return False
+            raise RuntimeError(_CLOSED)
         state = self._snapshot()
         if not state['live']:
-            return False
+            raise RuntimeError(_CLOSED)
         seen = set()
         for item in state['bindings']:
             if type(item) is not dict:
@@ -206,7 +206,7 @@ class TurtleNativeController:
         for token, capture in self._tokens.items():
             if token not in seen:
                 capture.retired = True
-        return True
+        return None
 
     def _prune(self):
         for token, capture in tuple(self._tokens.items()):

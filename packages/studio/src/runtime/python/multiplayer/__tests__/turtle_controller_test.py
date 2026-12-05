@@ -122,7 +122,7 @@ class ControllerTest(unittest.TestCase):
         token = self.controller.token_for(pen)
         self.worker.bind(token)
         before = len(fixture['requests'])
-        self.assertTrue(self.controller.synchronize())
+        self.assertIsNone(self.controller.synchronize())
         self.assertEqual(len(fixture['requests']), before)
         self.assertEqual(pen.position(), (40, -60))
         self.assertEqual(pen.heading(), 0)
@@ -283,7 +283,8 @@ class ControllerTest(unittest.TestCase):
         self.controller.revoke()
         self.assertFalse(self.controller.ready())
         self.assertFalse(self.controller.can_dispatch())
-        self.assertFalse(self.controller.synchronize())
+        with self.assertRaises(RuntimeError):
+            self.controller.synchronize()
         self.assertEqual((len(self.worker.commands), len(fixture['requests'])), before)
         with self.assertRaises(RuntimeError):
             self.controller.token_for(pen)

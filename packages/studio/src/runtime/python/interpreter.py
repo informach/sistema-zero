@@ -605,10 +605,16 @@ class _StudioExecution:
             raise RuntimeError('Esta execução não possui observador de missão.')
         self._mission.checkpoint()
 
-    def install_turtle(self, directory, graphics):
+    def install_turtle(self, directory, graphics, native=None, reference_source=None,
+                       controller_source=None, native_limits_json=None):
         # The adapted stdlib turtle follows author paths and precedes the
         # desktop stdlib copy. Its private package searches only trusted files.
         # Do not pre-import turtle: an author's own turtle.py must still shadow it.
+        if self._multiplayer_requested and native is None:
+            raise RuntimeError('O executor não forneceu as referências reais desta partida.')
+        if native is not None and (not self._multiplayer_requested or self._started or
+                                   self._multiplayer_native is not None):
+            raise RuntimeError('As referências desta partida não podem ser substituídas.')
         sys.path.insert(1, directory)
         package = types.ModuleType('_sz_turtle_runtime')
         package.__path__ = [directory]
@@ -619,9 +625,54 @@ class _StudioExecution:
         backend = module_from_spec(spec)
         sys.modules[spec.name] = backend
         spec.loader.exec_module(backend)
+        if native is not None:
+            self._multiplayer_native = self._install_turtle_native(
+                directory, native, reference_source, controller_source, native_limits_json)
         backend.configure(graphics, str(Path.cwd()),
                           self._checkpoint if self._grader is not None or self._mission is not None or self._multiplayer_requested else None,
-                          mission=self._mission is not None)
+                          mission=self._mission is not None,
+                          native_motion_guard=(self._multiplayer_native.guard_local_motion
+                                               if native is not None else None))
+
+    def _install_turtle_native(self, directory, native, reference_source, controller_source, limits_json):
+        # Sources/capability are supplied only by the admitted Worker owner. Never read them
+        # from a project file or accept a replacement for a source that was already installed.
+        from importlib.util import find_spec, module_from_spec
+        if (any(type(source) is not str or not 0 < len(source) <= 262144
+                for source in (reference_source, controller_source)) or
+                type(limits_json) is not str or len(limits_json) > 16384):
+            raise TypeError('O executor não forneceu o controlador completo da partida.')
+        # Preserve the normal import priority. A learner's turtle.py/package wins in solo;
+        # multiplayer refuses it before evaluating the learner module, never overrides it.
+        if 'turtle' in sys.modules:
+            raise RuntimeError('A partida precisa de uma execução nova do Turtle.')
+        spec = find_spec('turtle')
+        expected = (Path(directory) / 'turtle.py').resolve()
+        if (spec is None or type(spec.origin) is not str or
+                Path(spec.origin).resolve() != expected or
+                type(spec.loader) is not SourceFileLoader or spec.submodule_search_locations is not None):
+            raise RuntimeError('O arquivo turtle do projeto não pode substituir o motor desta partida.')
+        module = module_from_spec(spec)
+        sys.modules['turtle'] = module
+        try:
+            spec.loader.exec_module(module)
+            references = {'__name__': '_sz_turtle_execution_references'}
+            controller = {'__name__': '_sz_turtle_execution_controller'}
+            exec(compile(reference_source, '<referências Turtle do Estúdio>', 'exec', dont_inherit=True), references)
+            exec(compile(controller_source, '<controlador Turtle do Estúdio>', 'exec', dont_inherit=True), controller)
+            limits = json.loads(limits_json)
+            engine = references['TurtleNativeEngine'](module,
+                      coordinate_limit=limits['coordinate'], binding_limit=limits['models'])
+            owner = controller['TurtleNativeController'](engine, request=native.request,
+                      status=native.status, wait=run_sync, limits=limits)
+            if not owner.ready():
+                owner.revoke()
+                raise RuntimeError('A partida ainda não confirmou as referências desta execução.')
+            return owner
+        except BaseException:
+            if sys.modules.get('turtle') is module:
+                del sys.modules['turtle']
+            raise
 
     def install_pgzero(self, directory, exchange, decode):
         # Pygame Zero runs like `pgzrun main.py`: the program's top level runs first with the
