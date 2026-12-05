@@ -166,13 +166,42 @@ publicação, leitura/anexos e esquema de revisão/aprovação; Gateway e BFFs c
   A origem e os arquivos novos estão qualificados isoladamente, mas ainda faltam consumidores
   de fatos de aula, Jornada, galeria, conversas e publicação que aceitem a ausência real de
   conta criadora. Não usar casts, conta do responsável ou ids fictícios para fechar esses erros.
-- Dependência de coordenação: perguntar à direção qual frente é responsável por ligar o
-  armazenamento canônico por perfil à aplicação. A pergunta foi enviada; resposta pendente.
-  S02 e o percurso de publicação S03 não podem ser aceitos com escritores apenas preparados.
-  Preservar a A2 e os outros lotes concorrentes, e manter os dois bloqueios até o aceite completo.
+- Coordenação resolvida pela direção: esta sessão conclui os gravadores necessários e a
+  integração local, preservando A2/A3. Não há mais espera por outra frente para esse corte.
+  S02 e S03 exigem percurso completo; escritores preparados continuam insuficientes para aceite.
 - `92b09b2e4`: enviada a prova adicional de finanças V1/Pensa/coorte e corrigida a tipagem da
   fila de objetos do Estúdio para usar a entrada real do adaptador, sem forçar origem escolar
   para a forma legada. Rodada 47520199174 em andamento no momento deste registro.
   Próxima ação após alinhar a frente: escolher e executar o corte único dos gravadores, concluir
   os consumidores pendentes e então qualificar S02/S03 completos. A candidata não foi integrada
   à staging local/remota nem implantada; nenhum dado de cliente foi alterado.
+
+## Retomada e evidência após a ordem de integração local
+
+- A staging local está limpa em `4cb4ba97b`, com A2/A3. Foi incorporada na candidata por
+  `07007b3a5`; não houve sobrescrita ou envio dessa staging ao remoto.
+- `e9551765a`: a [rodada 47531359069](https://github.com/informach/sistema-zero/actions/runs/47531359069)
+  passou nas **12 suítes PostgreSQL**, nos contratos, regressões legadas e no navegador de vagas.
+  Inclui a admissão escolar real no banco: geração imutável, cinco recibos de domínio e Jornada
+  sem conta criadora, idempotente. O transporte Auth e a vaga nessa prova são fixtures declaradas;
+  não é aceite HTTP/browser do percurso completo. A rodada falhou em tipos de consumidores;
+  portanto não é candidata liberada para merge.
+- `0267`/`0268`: expansão oficial dos fatos de aula e das conquistas; original institucional
+  conserva matrícula e nascimento. Adulto continua exigindo conta. O binding da aula distingue
+  tipos; outra classificação do mesmo UUID não significa uma aula vazia. Duas identidades
+  coexistem somente com seus bindings explícitos.
+- `0269` e `0270`: geradas oficialmente no GitHub e copiadas literalmente, primeiro a nova chave
+  dos recibos e depois a nulabilidade. Avatar/quarto preservam origem; atualização da casa não
+  reescreve a conta histórica. O teste de origem e a prova de admissão passaram em banco real.
+- Nova expansão de certificados, conversas e tentativas da família foi gerada em 47531965858,
+  base `3c8425ccd`; aguardam revisão/cópia e qualificação dos consumidores. Nenhum certificado
+  de cliente ou dado de ambiente foi alterado.
+- Lacuna confirmada no caminho do tablet: o BFF ainda recusa `kids.kind=school`, não há a
+  superfície escolar do aluno no Kids e o Gateway só abre as três rotas E6 anteriores. Concluir
+  sessão/entrada, composição, BFF e player compartilhado, sem fingir que basta retirar o aviso.
+- Próximos cortes obrigatórios: finalizar leitores/gravações da origem nula e admissão após o
+  resgate; ligar os arquivos canônicos a cada efeito com fonte única e barrar o escritor V1
+  para o perfil institucional; percurso JS/Python e tablet; fonte atual do mural e aprovação
+  por revisão, incluindo filtros de turma em todas as leituras e arquivos.
+- A candidata continua isolada e sem implantação. Integração local somente após tipos, SQL,
+  contratos e percursos reais correspondentes. Processos pesados seguem exclusivamente no GitHub.

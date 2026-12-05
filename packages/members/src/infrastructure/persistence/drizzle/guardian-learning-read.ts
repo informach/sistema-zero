@@ -1,4 +1,5 @@
 import {
+  AccountCreatedLearnerStorageIdentitySchema,
   type LearnerStorageIdentity,
   LearnerStorageIdentitySchema,
 } from '@sistemazero/core/learning-identity'
@@ -8,13 +9,13 @@ import {
   captureGuardianActionWindow,
   type GuardianActionAuthorization,
 } from '../../../domain/guardians/guardian-action-authorization'
-import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { readInstitutionalSubjectOn } from './institutional-subject-origin'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
@@ -42,10 +43,11 @@ export async function withGuardianConversationWrite<T>(
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, scope.profileId))
       if (!profile) throw new LearningSubjectClassificationRequiredError()
-      // Expand first: account-only conversations cannot reinterpret the institutional provenance.
-      if (profile.creatorAccountSnapshotId === null) throw new LearningIdentityUnavailableError()
       for (const accountId of [
-        ...new Set([scope.actor.userId, profile.creatorAccountSnapshotId]),
+        ...new Set([
+          scope.actor.userId,
+          ...(profile.creatorAccountSnapshotId === null ? [] : [profile.creatorAccountSnapshotId]),
+        ]),
       ].sort())
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
@@ -53,12 +55,23 @@ export async function withGuardianConversationWrite<T>(
       current.assertCurrent()
       if (await isAdultNamespaceClosed(tx, scope.actor.userId))
         throw new ContentNotFoundError('Perfil não encontrado.')
-      const identity = {
-        kind: 'learner_profile' as const,
-        profileId: scope.profileId,
-        creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+      let identity: LearnerStorageIdentity
+      if (profile.creatorAccountSnapshotId === null) {
+        const origin = await readInstitutionalSubjectOn(tx, scope.profileId)
+        await lockExistingCanonicalLearnerProfile(tx, {
+          ...origin.identity,
+          authCreatedAtUTC6: origin.authCreatedAtUTC6,
+        })
+        identity = origin.identity
+      } else {
+        const accountCreated = AccountCreatedLearnerStorageIdentitySchema.parse({
+          kind: 'learner_profile',
+          profileId: scope.profileId,
+          creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+        })
+        await lockExistingCanonicalLearnerProfile(tx, accountCreated)
+        identity = accountCreated
       }
-      await lockExistingCanonicalLearnerProfile(tx, identity)
       await assertCanonicalConversationSource(tx)
       current.assertCurrent()
       const result = await work(tx, identity)
@@ -119,12 +132,14 @@ export async function withGuardianSubjectRead<T>(
           .where(eq(canonicalLearnerProfiles.profileId, scope.profileId))
         if (!profile) throw new LearningSubjectClassificationRequiredError()
         if (profile.deletedAt) throw new ContentNotFoundError('Perfil não encontrado.')
-        if (profile.creatorAccountSnapshotId === null) throw new LearningIdentityUnavailableError()
-        const identity = LearnerStorageIdentitySchema.parse({
-          kind: 'learner_profile',
-          profileId: profile.profileId,
-          creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
-        })
+        const identity =
+          profile.creatorAccountSnapshotId === null
+            ? (await readInstitutionalSubjectOn(tx, profile.profileId)).identity
+            : LearnerStorageIdentitySchema.parse({
+                kind: 'learner_profile',
+                profileId: profile.profileId,
+                creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+              })
         const result = await work(tx, identity, beforeSql)
         current.assertCurrent()
         return result

@@ -1898,6 +1898,13 @@
       "when": 1796480751771,
       "tag": "0270_school_storage_origin",
       "breakpoints": true
+    },
+    {
+      "idx": 271,
+      "version": "7",
+      "when": 1796481765143,
+      "tag": "0271_school_storage_origin",
+      "breakpoints": true
     }
   ]
 }

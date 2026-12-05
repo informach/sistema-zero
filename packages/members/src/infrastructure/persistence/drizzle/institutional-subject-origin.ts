@@ -6,6 +6,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
 import type { Database } from './db'
+import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import { canonicalLearnerProfiles } from './schema'
 
 /** The caller holds the qualified storage window. No inferred owner or financial authority. */
@@ -50,14 +51,11 @@ export async function institutionalProfileOriginOn(
 }
 
 /** Data lock only; the calling domain retains current session, license and purpose authority. */
-export async function lockInstitutionalSubjectOn(
-  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
-  profileId: string,
-  options: { allowDeleted?: boolean } = {},
-) {
+export async function readInstitutionalSubjectOn(tx: Pick<Database, 'select'>, profileId: string) {
   const [row] = await tx
     .select({
       creator: canonicalLearnerProfiles.creatorAccountSnapshotId,
+      hash: canonicalLearnerProfiles.institutionOriginSha256,
       institutionId: canonicalLearnerProfiles.originInstitutionId,
       registrationId: canonicalLearnerProfiles.originRegistrationId,
       birth: sql<
@@ -77,9 +75,20 @@ export async function lockInstitutionalSubjectOn(
       registrationId: row.registrationId,
     },
   })
+  if (row.hash !== institutionalProfileProvenance(identity, row.birth).institutionOriginSha256)
+    throw new LearningConflictError()
+  return { identity, authCreatedAtUTC6: row.birth }
+}
+
+export async function lockInstitutionalSubjectOn(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  profileId: string,
+  options: { allowDeleted?: boolean } = {},
+) {
+  const source = await readInstitutionalSubjectOn(tx, profileId)
   await lockExistingCanonicalLearnerProfile(
     tx,
-    { ...identity, authCreatedAtUTC6: row.birth },
+    { ...source.identity, authCreatedAtUTC6: source.authCreatedAtUTC6 },
     options,
   )
 }
