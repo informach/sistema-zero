@@ -367,6 +367,30 @@ describe('o perfil do aluno no Auth (E5)', () => {
     // O perfil de outra escola não muda nada aqui.
     expect(await access.syncStudentProfile(B, familia)).toBe(false)
   })
+
+  test('lote F: depois do bilhete, a correção pelo perfil acerta as matrículas e repetir não muda', async () => {
+    const { students, auth, access, world, A, theo } = await montar()
+    await students.activate(A, theo.enrollment?.id ?? '', gestao)
+    const familia = perfil(51)
+    // Sem vínculo no Auth para o perfil: nada muda.
+    expect(await access.syncProfileLinks(familia)).toBe(0)
+    auth.links.set(theo.registrationId, {
+      institutionId: A,
+      registrationId: theo.registrationId,
+      profileId: familia,
+      provisional: false,
+    })
+    expect(await access.syncProfileLinks(familia.toUpperCase())).toBe(1)
+    expect(
+      world.state.enrollments.find((e) => e.registrationId === theo.registrationId)?.profileId,
+    ).toBe(familia)
+    expect(await access.syncProfileLinks(familia)).toBe(0)
+    // O Auth fora: indisponível, nunca "nada mudou".
+    auth.down = true
+    expect(await falha(() => access.syncProfileLinks(familia))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+  })
 })
 
 describe('bilhetes e crachás (G10)', () => {

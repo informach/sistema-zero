@@ -3,6 +3,7 @@ import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import { InstitutionAdminService } from '../../src/application/institution-admin.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
+import { activityRoutes } from '../../src/interfaces/http/activities.routes'
 import { createServer } from '../../src/interfaces/http/server'
 import {
   FakeInstitutionsGateway,
@@ -379,5 +380,70 @@ describe('rotas da atividade, dos recados e da aula em sala (E4)', () => {
     const encerrada = await call(server, 'POST', `${sessao}/close`, paula)
     expect((encerrada.body?.session as { open: boolean }).open).toBe(false)
     expect((await call(server, 'GET', turma, paula)).body?.session).toBeNull()
+  })
+})
+
+describe('lote F: a escola do filho e a correção depois do bilhete', () => {
+  const conta = {
+    'content-type': 'application/json',
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': FAMILIA,
+    'x-auth-user-status': 'active',
+  }
+
+  test('a família lê a escola do filho; outra conta 404, sessão de perfil 403, sem token 401', async () => {
+    const { server } = montar()
+    const path = `/institutions/family/children/${PERFIL}/school`
+    const lida = await call(server, 'GET', path, conta)
+    expect(lida.status).toBe(200)
+    expect(lida.cache).toBe('private, no-store')
+    const enrollments = (lida.body?.school as { enrollments: { className: string }[] }).enrollments
+    expect(enrollments.map((e) => e.className)).toEqual(['6º A'])
+    expect((await call(server, 'GET', path, { ...conta, 'x-auth-user-id': MISSING })).status).toBe(
+      404,
+    )
+    expect(
+      (await call(server, 'GET', path, { ...conta, 'x-auth-account-id': PERFIL })).status,
+    ).toBe(403)
+    expect(
+      (await call(server, 'GET', path, { ...conta, 'x-internal-token': 'outro' })).status,
+    ).toBe(401)
+  })
+
+  test('a correção: só a conta dona, nunca a sessão de suporte; sem o serviço do acesso, 502', async () => {
+    const { activities, server } = montar()
+    const synced: string[] = []
+    const app = activityRoutes({
+      activities,
+      internalToken: TOKEN,
+      access: {
+        syncProfileLinks: async (profileId: string) => {
+          synced.push(profileId)
+          return 1
+        },
+      },
+    })
+    const post = (headers: Record<string, string>, profileId = PERFIL) =>
+      app.handle(
+        new Request(`http://local/institutions/family/children/${profileId}/school-sync`, {
+          method: 'POST',
+          headers,
+          body: '{}',
+        }),
+      )
+    const ok = await post(conta)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ changed: 1 })
+    expect(synced).toEqual([PERFIL])
+    // Os erros pela borda do serviço inteiro (o mapa dos erros mora no `createServer`): a conferência
+    // da conta vem antes de qualquer correção.
+    const pelaBorda = (headers: Record<string, string>, profileId = PERFIL) =>
+      call(server, 'POST', `/institutions/family/children/${profileId}/school-sync`, headers, {})
+    expect((await pelaBorda(conta, MISSING)).status).toBe(404)
+    expect((await pelaBorda({ ...conta, 'x-auth-impersonator-id': MISSING })).status).toBe(403)
+    expect((await pelaBorda({ ...conta, 'x-auth-account-id': PERFIL })).status).toBe(403)
+    const semAcesso = await pelaBorda(conta)
+    expect([semAcesso.status, code(semAcesso)]).toEqual([502, 'UPSTREAM_ERROR'])
+    expect(synced).toEqual([PERFIL])
   })
 })

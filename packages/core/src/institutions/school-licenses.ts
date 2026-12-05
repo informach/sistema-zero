@@ -177,6 +177,27 @@ export interface SchoolAiChatControl {
   reason: SchoolAiChatReason | null
 }
 
+/**
+ * Lote F (Família com escola): a vaga da escola do filho como os pais leem, junto das chaves dos pais
+ * (`GET /members/parents/children/:profileId/controls`, campo `school`, ausente sem vaga). É a
+ * concessão efetiva do perfil na fonte `institution_contract`, não uma conta feita pela conta da
+ * família. `aiChat` e `reason` são a regra do Zappy da escola de agora (os pais só desligam além dela).
+ */
+export interface ParentChildSchoolView {
+  aiChat: boolean
+  reason: SchoolAiChatReason | null
+}
+
+/** Lê o campo `school` das chaves dos pais; ausente ou fora da forma, `null` (sem vaga ou sem leitura). */
+export function parseParentChildSchool(input: unknown): ParentChildSchoolView | null {
+  if (!isRecord(input)) return null
+  const { aiChat, reason } = input
+  if (typeof aiChat !== 'boolean') return null
+  if (reason !== null && !(SCHOOL_AI_CHAT_REASONS as readonly unknown[]).includes(reason))
+    return null
+  return { aiChat, reason: reason as SchoolAiChatReason | null }
+}
+
 /** A regra da escola deixa a conversa com IA? Sem o campo (Members antigo ou sem escola), deixa. */
 export function schoolAllowsAiChat(
   body: { readonly schoolControls?: { readonly aiChat?: boolean } | null } | null | undefined,

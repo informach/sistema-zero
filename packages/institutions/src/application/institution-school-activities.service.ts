@@ -21,6 +21,7 @@ import {
   SCHOOL_ACTIVITY_RESULTS_PAGE_SIZE,
   SCHOOL_ATTEMPTS_MAX_PROFILES,
   SCHOOL_ATTENTION_MAX_ACTIVITIES,
+  SCHOOL_FAMILY_ACTIVITIES_MAX,
   SCHOOL_HELP_CALL_TEXT,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MESSAGES_PAGE_MAX,
@@ -40,6 +41,7 @@ import {
   type SchoolClassSessionView,
   type SchoolClassStudentView,
   type SchoolContentRef,
+  type SchoolFamilyChildView,
   type SchoolFamilyThreadView,
   type SchoolMessageView,
   type SchoolStaffRole,
@@ -1620,16 +1622,7 @@ export class InstitutionSchoolActivitiesService {
    * da conta (`profileOwnership`); a leitura filtra pelo perfil (filtro de AUTORIZAÇÃO).
    */
   async familyThreads(accountId: string, profileId: string): Promise<SchoolFamilyThreadView[]> {
-    const ownership = await this.deps.gateway.profileOwnership({ accountId, profileId })
-    const valid = (ownership.body as { valid?: unknown } | null)?.valid
-    if (ownership.status === 404 || (ownership.status === 200 && valid === false))
-      throw new SchoolNotFoundError(MSG.child)
-    if (ownership.status !== 200 || valid !== true) {
-      this.deps.logger.warn('institutions.school_activity.family_check_failed', {
-        status: ownership.status,
-      })
-      throw new UpstreamUnavailableError()
-    }
+    await this.assertFamilyChild(accountId, profileId)
     const threads = await this.deps.system.familyThreads(profileId, {
       threads: FAMILY_THREADS,
       messages: FAMILY_MESSAGES,
@@ -1641,5 +1634,56 @@ export class InstitutionSchoolActivitiesService {
       activityTitle: thread.activityTitle,
       messages: thread.messages.map((m) => messageView(m, m.authorName)),
     }))
+  }
+
+  /**
+   * Lote F: a escola do filho (F4, F5, F7), só para ler: as matrículas ativas, quem dá aula e as
+   * atividades que ele recebeu. O auth confere ANTES que o perfil é da conta.
+   */
+  async familySchool(accountId: string, profileId: string): Promise<SchoolFamilyChildView> {
+    await this.assertFamilyChild(accountId, profileId)
+    const records = await this.deps.system.familySchool(profileId, {
+      activities: SCHOOL_FAMILY_ACTIVITIES_MAX,
+    })
+    return {
+      enrollments: records.map((record) => ({
+        institutionName: record.institutionName,
+        unitName: record.unitName,
+        className: record.className,
+        grade: record.grade,
+        teacherNames: record.teacherNames,
+        activeSince: record.activeSince,
+        activities: record.activities.map((activity) => ({
+          activityId: activity.activityId,
+          title: activity.content.title,
+          parentTitle: activity.content.parentTitle,
+          kind: activity.content.kind,
+          number: activity.content.number,
+          status: activity.status,
+          dueAt: activity.dueAt,
+          dueOn: activity.dueAt ? assignmentDueDay(activity.dueAt) : null,
+          mayContinueAtHome: activity.mayContinueAtHome,
+          receivedAt: activity.receivedAt,
+          endedAt: activity.endedAt,
+        })),
+      })),
+    }
+  }
+
+  /**
+   * O perfil é da conta? (o auth confere a dona do perfil). 404 sem dizer se o perfil existe; o
+   * auth fora é 502, nunca uma lista vazia.
+   */
+  async assertFamilyChild(accountId: string, profileId: string): Promise<void> {
+    const ownership = await this.deps.gateway.profileOwnership({ accountId, profileId })
+    const valid = (ownership.body as { valid?: unknown } | null)?.valid
+    if (ownership.status === 404 || (ownership.status === 200 && valid === false))
+      throw new SchoolNotFoundError(MSG.child)
+    if (ownership.status !== 200 || valid !== true) {
+      this.deps.logger.warn('institutions.school_activity.family_check_failed', {
+        status: ownership.status,
+      })
+      throw new UpstreamUnavailableError()
+    }
   }
 }

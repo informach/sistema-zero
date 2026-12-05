@@ -4560,6 +4560,78 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(segunda.nextCursor).toBeNull()
   })
 
+  test('F: a escola do filho no SQL de verdade: só a matrícula ativa do perfil, nada dos colegas nem de outra escola', async () => {
+    const { C, quinto, PERFIL, paula, gateway, activities } = await escolaE4('escola-f-familia')
+    const outra = await escolaE4('escola-f-outra')
+    const jornada = { kind: 'jornada_aula', lessonId: AULA }
+    const { activity: aberta } = await activities.create(
+      C,
+      { classId: quinto.id, content: jornada, mayContinueAtHome: true, open: true },
+      paula,
+    )
+    // Só para o Aluno 1: o perfil (Aluno 0) não recebeu e não vê.
+    const aluno1 = aberta.recipients.find((r) => r.name === 'Aluno 1')?.enrollmentId ?? ''
+    await activities.create(
+      C,
+      {
+        classId: quinto.id,
+        content: jornada,
+        audience: 'alunos',
+        enrollmentIds: [aluno1],
+        open: true,
+      },
+      paula,
+    )
+    const { activity: encerrada } = await activities.create(
+      C,
+      { classId: quinto.id, content: jornada, open: true },
+      paula,
+    )
+    await activities.close(C, encerrada.id, paula)
+    await activities.create(C, { classId: quinto.id, content: jornada }, paula)
+    // A outra escola com uma atividade aberta para o perfil DELA (outro perfil).
+    await outra.activities.create(
+      outra.C,
+      { classId: outra.quinto.id, content: jornada, open: true },
+      outra.paula,
+    )
+    const FAMILIA = randomUUID()
+    gateway.owners.set(PERFIL, FAMILIA)
+    const escola = await activities.familySchool(FAMILIA, PERFIL)
+    expect(escola.enrollments).toHaveLength(1)
+    expect(escola.enrollments[0]).toMatchObject({ className: quinto.name, teacherNames: ['Paula'] })
+    expect(escola.enrollments[0]?.activeSince).not.toBeNull()
+    expect(escola.enrollments[0]?.activities.map((a) => [a.activityId, a.status])).toEqual([
+      [aberta.id, 'ativa'],
+      [encerrada.id, 'encerrada'],
+    ])
+    expect(escola.enrollments[0]?.activities[0]?.mayContinueAtHome).toBe(true)
+    // Outra família não lê; o perfil da outra escola não vê a escola desta.
+    expect(await erroDe(() => activities.familySchool(randomUUID(), PERFIL))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    outra.gateway.owners.set(outra.PERFIL, FAMILIA)
+    const daOutra = await outra.activities.familySchool(FAMILIA, outra.PERFIL)
+    expect(daOutra.enrollments.map((e) => e.institutionName)).toEqual([
+      (
+        await withStaff(connection.db, (tx) =>
+          tx.execute<{ name: string }>(
+            sql`select name from institutions.institutions where id = ${outra.C}`,
+          ),
+        )
+      )[0]?.name,
+    ])
+    expect(daOutra.enrollments[0]?.activities.every((a) => a.activityId !== aberta.id)).toBe(true)
+    // A matrícula encerrada some da leitura da família.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.class_enrollments
+        set status = 'encerrada', ended_at = now(), ended_reason = 'saiu_da_escola'
+        where profile_id = ${PERFIL}`),
+    )
+    expect((await activities.familySchool(FAMILIA, PERFIL)).enrollments).toEqual([])
+  })
+
   test('A3 (revisão): o que pede a atenção só nas turmas de quem dá aula; a política esconde a outra escola', async () => {
     const c = await escolaE4('escola-a3-atencao-c')
     const d = await escolaE4('escola-a3-atencao-d')

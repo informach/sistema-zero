@@ -363,6 +363,26 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(await zappy(true, 'none').control(PERFIL)).toBeNull()
   })
 
+  test('lote F: a vaga para os pais vem da concessão do perfil, com a regra do Zappy junto', async () => {
+    const calls = { n: 0 }
+    expect(await zappy(false, null, calls).parentView(PERFIL)).toBeNull()
+    expect(calls.n).toBe(0)
+    expect(await zappy(true, status('ef4', 'desligado', false)).parentView(PERFIL)).toEqual({
+      aiChat: false,
+      reason: 'ano',
+    })
+    expect(await zappy(true, status('em2', 'livre', true)).parentView(PERFIL)).toEqual({
+      aiChat: true,
+      reason: null,
+    })
+    // A vaga existe, mas o perfil saiu da turma: a escola não desliga nada.
+    expect(await zappy(true, 'none').parentView(PERFIL)).toEqual({ aiChat: true, reason: null })
+    expect(await zappy(true, null).parentView(PERFIL)).toEqual({
+      aiChat: false,
+      reason: 'indisponivel',
+    })
+  })
+
   test('a leitura fica 15 s no processo (a falha não fica presa)', async () => {
     const calls = { n: 0 }
     const service = zappy(true, status('ef7', 'em_aula', true), calls)

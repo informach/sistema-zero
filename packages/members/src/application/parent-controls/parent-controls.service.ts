@@ -3,7 +3,10 @@ import type {
   ParentProfileActor,
   ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
-import { SCHOOL_AI_CHAT_REASON_LABELS } from '@sistemazero/core/institutions'
+import {
+  type ParentChildSchoolView,
+  SCHOOL_AI_CHAT_REASON_LABELS,
+} from '@sistemazero/core/institutions'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
@@ -38,8 +41,12 @@ export class ParentControlsService {
     private readonly repository: ParentControlsRepository,
     private readonly clock: () => Date,
     private readonly authority?: GuardianAuthorizationAuthority,
-    /** E6: a regra do Zappy da escola (a criança com vaga numa escola). Sem ela, só os pais. */
-    private readonly school?: Pick<SchoolZappyService, 'control'>,
+    /**
+     * E6: a regra do Zappy da escola (a criança com vaga numa escola). Sem ela, só os pais. Lote F:
+     * `parentView` dá aos pais a vaga da escola do filho (opcional: sem ela, os pais não leem).
+     */
+    private readonly school?: Pick<SchoolZappyService, 'control'> &
+      Partial<Pick<SchoolZappyService, 'parentView'>>,
   ) {}
 
   /** Leitura exige autorização para os controles, independente de quem paga. */
@@ -48,6 +55,24 @@ export class ParentControlsService {
     const result = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
     this.assertCurrent(request)
     return result
+  }
+
+  /**
+   * Lote F (Família com escola): as chaves e a vaga da escola do filho numa leitura só. A vaga só é
+   * lida depois de a autorização dos pais passar (a mesma de `read`); sem vaga, `school` é `null`.
+   * Falha ao ler a vaga não derruba as chaves: a tela dos pais fica sem a parte da escola.
+   */
+  async readWithSchool(
+    actor: ParentProfileActor,
+    profileId: string,
+  ): Promise<{ controls: ParentControls; school: ParentChildSchoolView | null }> {
+    const request = await this.authorize(actor, profileId, 'manage_consents')
+    const controls = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
+    this.assertCurrent(request)
+    const school = this.school?.parentView
+      ? await this.school.parentView(request.profileId).catch(() => null)
+      : null
+    return { controls, school }
   }
 
   async save(

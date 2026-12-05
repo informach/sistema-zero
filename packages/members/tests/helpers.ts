@@ -255,7 +255,13 @@ export function buildApp(
     schoolZappy?: Pick<
       import('../src/application/school-access/school-zappy.service').SchoolZappyService,
       'control'
-    >
+    > &
+      Partial<
+        Pick<
+          import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+          'parentView'
+        >
+      >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']

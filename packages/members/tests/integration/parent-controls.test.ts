@@ -134,6 +134,57 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(ctx.parentControlsRepo.rows.size).toBe(0)
   })
 
+  test('lote F: com vaga numa escola, a leitura dos pais traz a vaga e a regra do Zappy da escola', async () => {
+    const asked: string[] = []
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      schoolZappy: {
+        control: async () => null,
+        parentView: async (profileId: string) => {
+          asked.push(profileId)
+          return { aiChat: false, reason: 'ano' as const }
+        },
+      },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const res = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+    )
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      school: { aiChat: false, reason: 'ano' },
+    })
+    expect(asked).toEqual([profileId])
+
+    // Perfil de outra família: 404 antes de qualquer leitura da vaga.
+    const other = randomUUID()
+    ctx.parentControlsRepo.admitKidsProfile(other, randomUUID())
+    const refused = await ctx.app.handle(
+      new Request(controlsUrl(other), { headers: parentHeaders(accountId) }),
+    )
+    expect(refused.status).toBe(404)
+    expect(asked).toEqual([profileId])
+  })
+
+  test('lote F: sem vaga (ou a leitura da vaga falhou), a resposta fica só com as chaves', async () => {
+    const views = [async () => null, async () => Promise.reject(new Error('fora'))]
+    for (const parentView of views) {
+      const ctx = buildApp({
+        internalToken: TOKEN,
+        schoolZappy: { control: async () => null, parentView },
+      })
+      const { accountId, profileId } = ids()
+      ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+      const res = await ctx.app.handle(
+        new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+      )
+      expect(res.status).toBe(200)
+      expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+    }
+  })
+
   test('pedido vazio, chave desconhecida ou limite fora da régua é recusado', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()

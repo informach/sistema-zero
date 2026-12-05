@@ -36,6 +36,7 @@ import type {
   ClassSessionRecord,
   ClassSessionStatusRecord,
   ClassStudentRef,
+  FamilySchoolRecord,
   FamilyThreadRecord,
   MessagePage,
   MessageReader,
@@ -1059,6 +1060,116 @@ export class DrizzleSchoolActivitiesSystemRepository implements SchoolActivities
               m.row.authorKind === 'professor'
                 ? (nameOf.get(m.row.authorUserId) ?? null)
                 : thread.studentName,
+          })),
+        })
+      }
+      return out
+    })
+  }
+
+  /**
+   * Lote F: as matrículas ATIVAS do perfil (o filtro de AUTORIZAÇÃO: só o perfil que o auth disse ser
+   * da família), com a escola, a turma, quem dá aula (convite aceito) e as atividades que ele
+   * recebeu. Nada dos colegas, do resultado nem da conversa: a conversa é a leitura irmã.
+   */
+  familySchool(profileId: string, limits: { activities: number }): Promise<FamilySchoolRecord[]> {
+    return withStaff(this.db, async (tx) => {
+      const enrollments = await tx
+        .select({
+          id: classEnrollments.id,
+          institutionId: classEnrollments.institutionId,
+          classId: classEnrollments.classId,
+          activatedAt: classEnrollments.activatedAt,
+          className: classes.name,
+          grade: classes.grade,
+          institutionName: institutions.name,
+          unitName: institutions.unitName,
+        })
+        .from(classEnrollments)
+        .innerJoin(
+          classes,
+          and(
+            eq(classes.id, classEnrollments.classId),
+            eq(classes.institutionId, classEnrollments.institutionId),
+          ),
+        )
+        .innerJoin(institutions, eq(institutions.id, classEnrollments.institutionId))
+        .where(and(eq(classEnrollments.profileId, profileId), eq(classEnrollments.status, 'ativa')))
+        .orderBy(asc(institutions.name), asc(classEnrollments.id))
+        .limit(10)
+      const out: FamilySchoolRecord[] = []
+      for (const enrollment of enrollments) {
+        const teachers = await tx
+          .selectDistinctOn([classTeachers.userId], {
+            userId: classTeachers.userId,
+            name: invitations.acceptedName,
+            since: classTeachers.createdAt,
+          })
+          .from(classTeachers)
+          .innerJoin(
+            invitations,
+            and(
+              eq(invitations.institutionId, classTeachers.institutionId),
+              eq(invitations.acceptedUserId, classTeachers.userId),
+              eq(invitations.status, 'accepted'),
+            ),
+          )
+          .where(
+            and(
+              eq(classTeachers.classId, enrollment.classId),
+              eq(classTeachers.institutionId, enrollment.institutionId),
+            ),
+          )
+          .orderBy(asc(classTeachers.userId), desc(invitations.acceptedAt))
+        const activities = await tx
+          .select({ row: assignments, receivedAt: assignmentStudents.createdAt })
+          .from(assignmentStudents)
+          .innerJoin(
+            assignments,
+            and(
+              eq(assignments.id, assignmentStudents.assignmentId),
+              eq(assignments.institutionId, assignmentStudents.institutionId),
+            ),
+          )
+          .where(
+            and(
+              eq(assignmentStudents.classEnrollmentId, enrollment.id),
+              eq(assignmentStudents.institutionId, enrollment.institutionId),
+              CLASS_ACTIVITY,
+              inArray(assignments.status, ['ativa', 'encerrada']),
+            ),
+          )
+          .orderBy(
+            sql`case when ${assignments.status} = 'ativa' then 0 else 1 end`,
+            desc(sql`coalesce(${assignments.endedAt}, ${assignmentStudents.createdAt})`),
+            desc(assignments.id),
+          )
+          .limit(limits.activities)
+        out.push({
+          institutionName: enrollment.institutionName,
+          unitName: enrollment.unitName,
+          className: enrollment.className,
+          grade: enrollment.grade,
+          teacherNames: teachers
+            .sort((a, b) => a.since.getTime() - b.since.getTime())
+            .flatMap((teacher) => (teacher.name ? [teacher.name] : [])),
+          activeSince: iso(enrollment.activatedAt),
+          activities: activities.map(({ row, receivedAt }) => ({
+            activityId: row.id,
+            content: {
+              kind: required(row.contentKind, 'content_kind'),
+              id: required(row.contentRefId, 'content_ref_id'),
+              revisionId: required(row.contentRevisionId, 'content_revision_id'),
+              title: required(row.contentTitle, 'content_title'),
+              parentId: required(row.contentParentId, 'content_parent_id'),
+              parentTitle: required(row.contentParentTitle, 'content_parent_title'),
+              number: row.contentNumber,
+            },
+            status: row.status === 'ativa' ? 'ativa' : 'encerrada',
+            dueAt: iso(row.dueAt),
+            mayContinueAtHome: row.mayContinueAtHome,
+            receivedAt: receivedAt.toISOString(),
+            endedAt: iso(row.endedAt),
           })),
         })
       }

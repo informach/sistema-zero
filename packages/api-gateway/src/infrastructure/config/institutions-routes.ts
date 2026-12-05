@@ -109,7 +109,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   ou as tentativas. A rota interna da regra do Zappy (`POST /institutions/internal/class-sessions/status`)
  *   é só do consumidor HMAC `members`, com o token interno do serviço. A família lê os recados
  *   (`GET /institutions/family/children/:profileId/school-messages`, JWT de conta ativa; o serviço
- *   confere no auth que o perfil é da conta). As leituras do members para a atividade
+ *   confere no auth que o perfil é da conta). Lote F: a escola do filho (`…/school`, só leitura) e a
+ *   correção das matrículas depois do resgate do bilhete (`POST …/school-sync`, com trilha). As leituras do members para a atividade
  *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
  *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
  *   sempre negado.
@@ -1176,6 +1177,22 @@ export function institutionsGateway(opts: {
         id: 'institutions-family-school-messages',
         methods: ['GET'],
         pathPattern: '/institutions/family/children/:profileId/school-messages',
+      },
+      // Lote F: a escola do filho (as matrículas ativas e as atividades que ele recebeu), só leitura,
+      // e a correção das matrículas depois do resgate do bilhete (o perfil da família no lugar do
+      // provisório; o serviço confere no auth que o perfil é da conta e recusa a sessão de suporte).
+      {
+        ...familia,
+        id: 'institutions-family-school',
+        methods: ['GET'],
+        pathPattern: '/institutions/family/children/:profileId/school',
+      },
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-family-school-sync',
+        methods: ['POST'],
+        pathPattern: '/institutions/family/children/:profileId/school-sync',
+        maxBodyBytes: 1024,
       },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de

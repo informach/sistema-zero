@@ -436,6 +436,29 @@ export interface FamilyThreadRecord {
   messages: (ActivityMessageRecord & { authorName: string | null })[]
 }
 
+/**
+ * Lote F: a matrícula ATIVA do filho numa escola, como a família lê (o perfil já conferido no auth).
+ * Só o que a tela da família mostra: a escola, a turma, quem dá aula, desde quando e as atividades
+ * que ele recebeu (nada do que fez, nada dos colegas).
+ */
+export interface FamilySchoolRecord {
+  institutionName: string
+  unitName: string | null
+  className: string
+  grade: InstitutionGrade
+  teacherNames: string[]
+  activeSince: string | null
+  activities: {
+    activityId: string
+    content: ActivityContentSnapshot
+    status: 'ativa' | 'encerrada'
+    dueAt: string | null
+    mayContinueAtHome: boolean
+    receivedAt: string
+    endedAt: string | null
+  }[]
+}
+
 /** A turma e a aula aberta, para a rota interna do Members (a regra do Zappy, E6). */
 export interface ClassSessionStatusRecord {
   classId: string
@@ -459,6 +482,11 @@ export interface SchoolActivitiesSystemRepository {
     profileId: string,
     limits: { threads: number; messages: number },
   ): Promise<FamilyThreadRecord[]>
+  /**
+   * Lote F: as matrículas ATIVAS do perfil, em todas as escolas, com as atividades abertas e
+   * encerradas que ele recebeu (as abertas primeiro, até `activities` por matrícula).
+   */
+  familySchool(profileId: string, limits: { activities: number }): Promise<FamilySchoolRecord[]>
 }
 
 /**

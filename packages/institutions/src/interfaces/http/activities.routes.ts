@@ -1,5 +1,7 @@
 import { Elysia, t } from 'elysia'
+import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
+import { UpstreamUnavailableError } from '../../domain/invitation'
 import { assertInternalCaller, familyAccount, requireInternalConsumer, schoolActor } from './auth'
 
 const uuid = t.String({ format: 'uuid' })
@@ -95,6 +97,8 @@ const emptyBody = t.Optional(t.Object({}))
 export function activityRoutes(deps: {
   activities: InstitutionSchoolActivitiesService
   internalToken?: string
+  /** Lote F: a correção das matrículas depois do resgate do bilhete (sem ela, 503). */
+  access?: Pick<InstitutionSchoolAccessService, 'syncProfileLinks'>
 }) {
   const space = new Elysia({ prefix: '/institutions/space' })
     .onTransform(({ headers, set }) => {
@@ -344,7 +348,8 @@ export function activityRoutes(deps: {
       { body: statusBody },
     )
 
-  // A família lê os recados (o perfil conferido no auth pelo serviço). Só leitura.
+  // A família lê os recados e a escola do filho (o perfil conferido no auth pelo serviço). Lote F: a
+  // única escrita é a correção das matrículas depois do resgate do bilhete (sem sessão de suporte).
   const family = new Elysia({ prefix: '/institutions/family' })
     .onTransform(({ headers, set }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
@@ -359,6 +364,27 @@ export function activityRoutes(deps: {
         ),
       }),
       { params: childParams },
+    )
+    .get(
+      '/children/:profileId/school',
+      async ({ params, headers }) => ({
+        school: await deps.activities.familySchool(
+          familyAccount(headers).userId,
+          params.profileId.toLowerCase(),
+        ),
+      }),
+      { params: childParams },
+    )
+    .post(
+      '/children/:profileId/school-sync',
+      async ({ params, headers }) => {
+        const { userId } = familyAccount(headers, { write: true })
+        const profileId = params.profileId.toLowerCase()
+        await deps.activities.assertFamilyChild(userId, profileId)
+        if (!deps.access) throw new UpstreamUnavailableError()
+        return { changed: await deps.access.syncProfileLinks(profileId) }
+      },
+      { params: childParams, body: emptyBody },
     )
 
   return new Elysia().use(space).use(internal).use(family)

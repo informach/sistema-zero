@@ -1,4 +1,5 @@
 import {
+  type ParentChildSchoolView,
   type SchoolAiChatControl,
   type SchoolClassSessionStatusView,
   schoolAiChatControl,
@@ -49,6 +50,27 @@ export class SchoolZappyService {
       await this.deps.seats.seatInstitutions(profileId, this.deps.clock()),
     )
     if (sessionInstitutionId) institutions.add(sessionInstitutionId)
+    return this.controlFor(profileId, institutions)
+  }
+
+  /**
+   * Lote F: a vaga da escola do filho para os pais (`null` = o perfil não tem vaga em escola
+   * nenhuma), pela concessão efetiva do perfil. A regra do Zappy vem junto: sem regra lida (fora de
+   * uma turma), a escola não desliga nada.
+   */
+  async parentView(profileId: string): Promise<ParentChildSchoolView | null> {
+    const institutions = new Set(
+      await this.deps.seats.seatInstitutions(profileId, this.deps.clock()),
+    )
+    if (institutions.size === 0) return null
+    const control = await this.controlFor(profileId, institutions)
+    return { aiChat: control?.aiChat ?? true, reason: control?.reason ?? null }
+  }
+
+  private async controlFor(
+    profileId: string,
+    institutions: ReadonlySet<string>,
+  ): Promise<SchoolAiChatControl | null> {
     if (institutions.size === 0) return null
     const statuses: (SchoolClassSessionStatusView | null)[] = []
     for (const institutionId of [...institutions].sort()) {

@@ -28,6 +28,7 @@ import type {
   ClassSessionRecord,
   ClassSessionStatusRecord,
   ClassStudentRef,
+  FamilySchoolRecord,
   FamilyThreadRecord,
   MessagePage,
   MessageReader,
@@ -913,6 +914,65 @@ class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
                   ? (s.members.get(`${thread.institutionId}:${m.authorUserId}`)?.name ?? null)
                   : (student?.name ?? null),
             })),
+        }
+      })
+  }
+
+  async familySchool(
+    profileId: string,
+    limits: { activities: number },
+  ): Promise<FamilySchoolRecord[]> {
+    const s = this.world.state
+    return s.enrollments
+      .filter((e) => e.profileId === profileId && e.status === 'ativa')
+      .map((enrollment) => {
+        const klass = s.classes.find(
+          (c) => c.id === enrollment.classId && c.institutionId === enrollment.institutionId,
+        )
+        const school = s.institutions.get(enrollment.institutionId)
+        const activities = s.students
+          .filter(
+            (row) =>
+              row.classEnrollmentId === enrollment.enrollmentId &&
+              row.institutionId === enrollment.institutionId,
+          )
+          .flatMap((row) => {
+            const activity = s.activities.find(
+              (a) => a.id === row.activityId && a.institutionId === row.institutionId,
+            )
+            if (!activity || (activity.status !== 'ativa' && activity.status !== 'encerrada'))
+              return []
+            return [
+              {
+                activityId: activity.id,
+                content: { ...activity.content },
+                status: activity.status === 'ativa' ? ('ativa' as const) : ('encerrada' as const),
+                dueAt: activity.dueAt,
+                mayContinueAtHome: activity.mayContinueAtHome,
+                receivedAt: row.createdAt,
+                endedAt: activity.endedAt,
+              },
+            ]
+          })
+          .sort((a, b) =>
+            a.status === b.status
+              ? (b.endedAt ?? b.receivedAt).localeCompare(a.endedAt ?? a.receivedAt)
+              : a.status === 'ativa'
+                ? -1
+                : 1,
+          )
+          .slice(0, limits.activities)
+        return {
+          institutionName: school?.name ?? '',
+          unitName: school?.unitName ?? null,
+          className: klass?.name ?? '',
+          grade: klass?.grade ?? 'ef5',
+          teacherNames: (klass?.teacherIds ?? []).flatMap((userId) => {
+            const name = s.members.get(`${enrollment.institutionId}:${userId}`)?.name
+            return name ? [name] : []
+          }),
+          activeSince: enrollment.activatedAt,
+          activities,
         }
       })
   }
