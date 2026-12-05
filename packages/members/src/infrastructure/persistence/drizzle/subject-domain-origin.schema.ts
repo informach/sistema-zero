@@ -150,7 +150,7 @@ export const subjectDomainOrigins = members.table(
   {
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
-    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id'),
     storageOriginKey: storageOriginKeyColumn(),
     originInstitutionId: uuid('origin_institution_id'),
     originRegistrationId: uuid('origin_registration_id'),
