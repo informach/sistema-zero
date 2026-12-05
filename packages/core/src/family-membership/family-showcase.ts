@@ -18,6 +18,20 @@ export const FAMILY_SHOWCASE_ROSTER_CHILDREN_MAX = 200
 /** Jogos por leitura, dos mais novos. */
 export const FAMILY_SHOWCASE_LIMIT = 48
 
+/** Navigation only; every page still requires the current family roster and session. */
+export const FamilyShowcaseCursorSchema = z.strictObject({
+  viewerId: IdentityUuidSchema,
+  rosterHash: z.string().regex(/^[a-f0-9]{64}$/),
+  createdAt: z.iso.datetime({ precision: 6 }),
+  threadId: IdentityUuidSchema,
+})
+export type FamilyShowcaseCursor = z.infer<typeof FamilyShowcaseCursorSchema>
+export const FamilyShowcaseQuerySchema = z.strictObject({
+  limit: z.coerce.number().int().min(1).max(FAMILY_SHOWCASE_LIMIT).default(FAMILY_SHOWCASE_LIMIT),
+  after: z.string().min(1).max(600).optional(),
+})
+export type FamilyShowcaseQuery = z.infer<typeof FamilyShowcaseQuerySchema>
+
 const distinct = (ids: readonly string[]) => new Set(ids).size === ids.length
 
 /** Hub → Auth (S2S, token interno, fora do Gateway): o ator vem da sessão que o Gateway atestou. */
@@ -72,7 +86,11 @@ export const FamilyShowcaseItemSchema = z.strictObject({
 })
 export type FamilyShowcaseItem = z.infer<typeof FamilyShowcaseItemSchema>
 
-export const FamilyShowcaseViewSchema = z.strictObject({
-  items: z.array(FamilyShowcaseItemSchema).max(FAMILY_SHOWCASE_LIMIT),
-})
+export const FamilyShowcaseViewSchema = z
+  .strictObject({
+    items: z.array(FamilyShowcaseItemSchema).max(FAMILY_SHOWCASE_LIMIT),
+    hasMore: z.boolean(),
+    nextCursor: FamilyShowcaseCursorSchema.nullable(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inconsistente.')
 export type FamilyShowcaseView = z.infer<typeof FamilyShowcaseViewSchema>

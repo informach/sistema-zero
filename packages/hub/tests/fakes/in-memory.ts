@@ -896,9 +896,14 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }))
   }
 
-  async listFamilyShowcase(context: FamilyShowcaseReadContext, limit: number) {
+  async listFamilyShowcase(
+    context: FamilyShowcaseReadContext,
+    limit: number,
+    cursor?: import('@sistemazero/core/family-membership').FamilyShowcaseCursor | null,
+  ) {
     context.assertCurrent()
-    return this.threads
+    const seen = new Set<string>()
+    const rows = this.threads
       .flatMap((t) => {
         if (!t.isShowcase || t.status !== 'visible' || !t.playId) return []
         if (this.institutionForChannel?.(t.channelId)) return []
@@ -926,7 +931,35 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (a, b) =>
           b.createdAt.getTime() - a.createdAt.getTime() || b.threadId.localeCompare(a.threadId),
       )
-      .slice(0, Math.max(0, limit))
+      .filter((row) => {
+        if (seen.has(row.playId)) return false
+        seen.add(row.playId)
+        return true
+      })
+      .filter(
+        (row) =>
+          !cursor ||
+          row.createdAt.toISOString().replace('Z', '000Z') < cursor.createdAt ||
+          (row.createdAt.toISOString().replace('Z', '000Z') === cursor.createdAt &&
+            row.threadId < cursor.threadId),
+      )
+      .slice(0, limit + 1)
+    const items = rows.slice(0, limit),
+      last = items.at(-1),
+      hasMore = rows.length > limit
+    return {
+      items,
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? {
+              viewerId: context.viewerId,
+              rosterHash: context.rosterHash,
+              createdAt: last.createdAt.toISOString().replace('Z', '000Z'),
+              threadId: last.threadId,
+            }
+          : null,
+    }
   }
 
   async listShowcaseByAuthor(

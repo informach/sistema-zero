@@ -1,4 +1,5 @@
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-python-remix'
 import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
@@ -9,6 +10,10 @@ import {
   MuralAudienceSwitch,
   readMuralAudience,
 } from '@/components/familia/criar/family-showcase'
+import {
+  FamilyMuralSessionBoundary,
+  FamilyShowcaseFeed,
+} from '@/components/familia/criar/family-showcase-feed'
 import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
 import { readFamilyShowcase } from '@/lib/family-showcase'
@@ -151,10 +156,18 @@ export default async function AdultShowcasePage({
  * junta os da família num lugar que os outros pais não veem.
  */
 async function FamilyMuralPage() {
+  const parent = parentSessionOf(await getSession())
+  const regular = parent?.carrier === 'regular' ? parent : null
   const response = await shell.hub.familyShowcaseReadonly().catch(() => null)
   const state = readFamilyShowcase(response)
   return (
     <>
+      {regular ? (
+        <>
+          <meta name="sz-session" content={regular.sessionId} />
+          <FamilyMuralSessionBoundary />
+        </>
+      ) : null}
       <PageBand
         kicker="Mural dos Criadores"
         title="Criar jogos"
@@ -164,7 +177,16 @@ async function FamilyMuralPage() {
         <MuralAudienceSwitch current="familia" />
       </PageBand>
       <PageBody className="gap-8 pt-9">
-        <FamilyShowcase state={state} kidsBase={kidsBaseUrl()?.toString() ?? null} />
+        {regular ? (
+          <FamilyShowcaseFeed
+            initialState={state}
+            viewerId={regular.userId}
+            sessionId={regular.sessionId}
+            kidsBase={kidsBaseUrl()?.toString() ?? null}
+          />
+        ) : (
+          <FamilyShowcase state={state} kidsBase={kidsBaseUrl()?.toString() ?? null} />
+        )}
       </PageBody>
     </>
   )

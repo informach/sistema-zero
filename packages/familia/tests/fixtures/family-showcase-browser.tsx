@@ -55,7 +55,10 @@ function Fixture() {
       ? { kind: 'refused' }
       : mode === 'fora'
         ? { kind: 'unavailable' }
-        : { kind: 'ready', view: { items: mode === 'vazio' ? [] : items } }
+        : {
+            kind: 'ready',
+            view: { items: mode === 'vazio' ? [] : items, hasMore: false, nextCursor: null },
+          }
   return (
     <AppRouterContext.Provider value={router as never}>
       <header className="sz-band">

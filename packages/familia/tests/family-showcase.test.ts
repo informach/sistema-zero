@@ -27,7 +27,7 @@ const now = new Date('2026-12-04T12:00:00.000Z')
 
 describe('readFamilyShowcase', () => {
   test('200 no contrato vira a lista; 403 é recusa; o resto, indisponível', () => {
-    const body = { items: [item()] }
+    const body = { items: [item()], hasMore: false, nextCursor: null }
     expect(readFamilyShowcase({ status: 200, body })).toEqual({ kind: 'ready', view: body })
     expect(readFamilyShowcase({ status: 403, body: {} })).toEqual({ kind: 'refused' })
     expect(readFamilyShowcase({ status: 503, body: {} })).toEqual({ kind: 'unavailable' })

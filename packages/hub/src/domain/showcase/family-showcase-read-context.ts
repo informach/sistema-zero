@@ -22,6 +22,24 @@ export class FamilyShowcaseReadContext {
   get viewerId() {
     return this.frame.request.actor.userId
   }
+  /** Stable navigation context only; the original Auth frame remains the authority. */
+  get rosterHash() {
+    this.assertCurrent()
+    return sha256Hex(
+      JSON.stringify(
+        this.subjects
+          .map((subject) =>
+            JSON.stringify([
+              subject.subjectKind,
+              subject.subjectId,
+              subject.creatorAccountSnapshotId,
+              subject.subjectCreatedAt,
+            ]),
+          )
+          .sort(),
+      ),
+    )
+  }
   get validUntil() {
     return this.frame.validUntil
   }

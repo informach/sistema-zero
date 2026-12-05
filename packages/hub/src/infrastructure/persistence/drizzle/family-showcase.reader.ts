@@ -1,7 +1,12 @@
 import { DomainError } from '@sistemazero/core/errors'
+import {
+  FAMILY_SHOWCASE_LIMIT,
+  type FamilyShowcaseCursor,
+} from '@sistemazero/core/family-membership'
 import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import { AccessUnavailableError } from '../../../domain/hub-errors'
 import { HubSubjectClassificationRequiredError } from '../../../domain/identity/hub-general-context'
+import { FamilyShowcaseChangedError } from '../../../domain/showcase/family-showcase-errors'
 import type { FamilyShowcaseReadContext } from '../../../domain/showcase/family-showcase-read-context'
 import type { Database } from './db'
 import { generalSubjectPredicate, projectGeneralSubjects } from './general-subject-context'
@@ -12,9 +17,17 @@ export async function readFamilyShowcase(
   db: Database,
   context: FamilyShowcaseReadContext,
   limit: number,
+  cursor: FamilyShowcaseCursor | null = null,
 ) {
   context.assertCurrent()
-  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 96) throw new AccessUnavailableError()
+  if (
+    !Number.isSafeInteger(limit) ||
+    limit < 1 ||
+    limit > FAMILY_SHOWCASE_LIMIT ||
+    (cursor && cursor.viewerId !== context.viewerId)
+  )
+    throw new AccessUnavailableError()
+  if (cursor && cursor.rosterHash !== context.rosterHash) throw new FamilyShowcaseChangedError()
   try {
     const result = await db.transaction(
       async (tx) => {
@@ -48,8 +61,8 @@ export async function readFamilyShowcase(
         context.assertCurrent()
         if (unclassified) throw new HubSubjectClassificationRequiredError()
         await budget()
-        const rows = await tx
-          .select({
+        const latest = tx
+          .selectDistinctOn([threads.playId], {
             id: threads.id,
             authorId: threads.authorId,
             authorAccountId: threads.authorAccountId,
@@ -57,6 +70,10 @@ export async function readFamilyShowcase(
             playId: threads.playId,
             coverImageUrl: threads.coverImageUrl,
             createdAt: threads.createdAt,
+            cursorCreatedAt:
+              sql<string>`to_char(${threads.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`.as(
+                'cursor_created_at',
+              ),
           })
           .from(threads)
           .innerJoin(channels, eq(channels.id, threads.channelId))
@@ -74,12 +91,22 @@ export async function readFamilyShowcase(
               ),
             ),
           )
-          .orderBy(desc(threads.createdAt), desc(threads.id))
-          .limit(limit)
+          .orderBy(threads.playId, desc(threads.createdAt), desc(threads.id))
+          .as('latest_family_games')
+        const rows = await tx
+          .select()
+          .from(latest)
+          .where(
+            cursor
+              ? sql`(${latest.createdAt}<${cursor.createdAt}::timestamptz or (${latest.createdAt}=${cursor.createdAt}::timestamptz and ${latest.id}<${cursor.threadId}::uuid))`
+              : undefined,
+          )
+          .orderBy(desc(latest.createdAt), desc(latest.id))
+          .limit(limit + 1)
         context.assertCurrent()
         const projected = await projectGeneralSubjects(tx, 'thread', rows, budget)
         context.assertCurrent()
-        return projected.flatMap((row) =>
+        const items = projected.slice(0, limit).flatMap((row) =>
           row.playId && row.authorSubject
             ? [
                 {
@@ -97,6 +124,21 @@ export async function readFamilyShowcase(
               ]
             : [],
         )
+        const hasMore = rows.length > limit,
+          last = rows.slice(0, limit).at(-1)
+        return {
+          items,
+          hasMore,
+          nextCursor:
+            hasMore && last
+              ? {
+                  viewerId: context.viewerId,
+                  rosterHash: context.rosterHash,
+                  createdAt: last.cursorCreatedAt,
+                  threadId: last.id,
+                }
+              : null,
+        }
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )

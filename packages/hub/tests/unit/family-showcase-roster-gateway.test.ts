@@ -90,17 +90,21 @@ test('prazo expira na projeção de nomes: nenhum DTO parcial sai', async () => 
     },
     threads: {
       async listFamilyShowcase() {
-        return [
-          {
-            threadId: randomUUID(),
-            authorId: actor.userId,
-            authorKind: 'adult',
-            title: 'Jogo',
-            playId: randomUUID(),
-            coverImageUrl: null,
-            createdAt: new Date(start),
-          },
-        ]
+        return {
+          items: [
+            {
+              threadId: randomUUID(),
+              authorId: actor.userId,
+              authorKind: 'adult',
+              title: 'Jogo',
+              playId: randomUUID(),
+              coverImageUrl: null,
+              createdAt: new Date(start),
+            },
+          ],
+          hasMore: false,
+          nextCursor: null,
+        }
       },
     },
     adultNames: new AdultAuthorNames({

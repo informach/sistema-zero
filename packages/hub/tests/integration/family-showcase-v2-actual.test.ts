@@ -55,8 +55,8 @@ describe.skipIf(!base)('Auth HTTP V2 → Hub SQL', () => {
       const service = new FamilyShowcaseService({
         roster,
         threads: {
-          listFamilyShowcase: (context, limit) =>
-            readFamilyShowcase(hub.connection.db, context, limit),
+          listFamilyShowcase: (context, limit, cursor) =>
+            readFamilyShowcase(hub.connection.db, context, limit, cursor),
         },
         adultNames: new AdultAuthorNames({
           async read() {
@@ -85,7 +85,9 @@ describe.skipIf(!base)('Auth HTTP V2 → Hub SQL', () => {
       await expect(
         new FamilyShowcaseService({
           roster: wrong,
-          threads: { listFamilyShowcase: async () => [] },
+          threads: {
+            listFamilyShowcase: async () => ({ items: [], hasMore: false, nextCursor: null }),
+          },
           adultNames: new AdultAuthorNames(),
           members: {},
         }).execute(actor),

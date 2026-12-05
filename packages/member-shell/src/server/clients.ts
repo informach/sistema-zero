@@ -8,7 +8,7 @@ import type {
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import { type PublishedTrack, publishedTrackListSchema } from '@sistemazero/core/editorial'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
-import type { FamilyShowcaseView } from '@sistemazero/core/family-membership'
+import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
 import type {
   LearningCourseDeliveryActor,
@@ -2037,8 +2037,16 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
      * Server Component (sem refresh nem escrita de cookie); o Hub pede ao Auth quem é da família
      * agora e devolve só jogos já publicados.
      */
-    familyShowcaseReadonly(): Promise<GatewayResponse<FamilyShowcaseView>> {
-      return gw.gatewayFetchReadonly('/hub/showcase/family')
+    familyShowcaseReadonly(
+      query?: FamilyShowcaseQuery,
+    ): Promise<GatewayResponse<FamilyShowcaseView>> {
+      return gw.gatewayFetchReadonly('/hub/showcase/family', { query })
+    },
+    familyShowcase(
+      query: FamilyShowcaseQuery,
+      signal: AbortSignal,
+    ): Promise<GatewayResponse<FamilyShowcaseView>> {
+      return gw.gatewayFetch('/hub/showcase/family', { query, signal })
     },
     createThread(
       channelId: string,

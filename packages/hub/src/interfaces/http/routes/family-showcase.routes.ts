@@ -6,6 +6,7 @@ import {
 import { Elysia } from 'elysia'
 import type { FamilyShowcaseService } from '../../../application/showcase/family-showcase.service'
 import { AccessDeniedError } from '../../../domain/hub-errors'
+import { ValidationError } from '../../../domain/shared/errors'
 import { assertInternalCaller, resolveActor } from '../auth'
 
 /**
@@ -21,7 +22,7 @@ export function familyShowcaseRoutes(deps: {
     .onBeforeHandle(({ headers }) =>
       assertInternalCaller(headers['x-internal-token'], deps.internalToken),
     )
-    .get('/hub/showcase/family', async ({ headers, set }) => {
+    .get('/hub/showcase/family', async ({ headers, set, request }) => {
       set.headers['cache-control'] = 'private, no-store'
       const carrier = guardianSessionFromGatewayHeaders(headers)
       if (carrier?.carrier !== 'regular' || headers['x-auth-impersonation-mode'])
@@ -29,10 +30,16 @@ export function familyShowcaseRoutes(deps: {
       const actor = resolveActor(headers)
       const expiry = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
       if (!expiry.success) throw new AccessDeniedError('Sessão regular inválida.')
-      return deps.service.execute({
-        userId: actor.userId,
-        sessionId: carrier.sessionId,
-        sessionExpiresAt: expiry.data,
-      })
+      const params = new URL(request.url).searchParams
+      for (const key of params.keys())
+        if (params.getAll(key).length !== 1) throw new ValidationError('Página inválida.')
+      return deps.service.execute(
+        {
+          userId: actor.userId,
+          sessionId: carrier.sessionId,
+          sessionExpiresAt: expiry.data,
+        },
+        Object.fromEntries(params),
+      )
     })
 }

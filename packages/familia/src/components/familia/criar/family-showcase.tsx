@@ -154,8 +154,9 @@ export function FamilyShowcase({
       </h2>
       {items.length === 0 ? (
         <p className="sz-card m-0">
-          Ainda não há jogos publicados pela sua família. Quando alguém publicar um jogo no Mural,
-          ele aparece aqui.
+          {state.view.hasMore
+            ? 'Há mais jogos para conferir. Carregue a próxima página.'
+            : 'Ainda não há jogos publicados pela sua família. Quando alguém publicar um jogo no Mural, ele aparece aqui.'}
         </p>
       ) : (
         <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 xl:grid-cols-3">
