@@ -51,7 +51,7 @@ import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
 import { ContentPlanDialog } from './content-plan-dialog'
 import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
-import { DEFAULT_OCCURRENCE_PRICE, SaleFields, saleOf } from './sale-fields'
+import { DEFAULT_OCCURRENCE_PRICE, priceText, SaleFields, saleOf } from './sale-fields'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
 const field = 'flex flex-col gap-1.5 text-sm font-medium'
@@ -587,6 +587,7 @@ function CohortCreateDialog({
   const [retentionDays, setRetentionDays] = useState(String(DEFAULT_RETENTION_DAYS))
   const [selling, setSelling] = useState(false)
   const [price, setPrice] = useState(DEFAULT_OCCURRENCE_PRICE)
+  const [groupPrice, setGroupPrice] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
@@ -649,7 +650,7 @@ function CohortCreateDialog({
       setError(recordingPolicy.error)
       return
     }
-    const sale = saleOf(selling, price)
+    const sale = saleOf(selling, price, groupPrice)
     if (!sale.ok) {
       setError(sale.error)
       return
@@ -877,6 +878,8 @@ function CohortCreateDialog({
           disabled={busy}
           onEnabled={setSelling}
           onPrice={setPrice}
+          groupPrice={groupPrice}
+          onGroupPrice={setGroupPrice}
         />
         {course.lessons.map((lesson, index) => (
           <fieldset
@@ -998,9 +1001,10 @@ function CohortSettingsDialog({
   const [recording, setRecording] = useState(currentPolicy !== null)
   const [selling, setSelling] = useState(Boolean(cohort.sale))
   const [price, setPrice] = useState(
-    cohort.sale
-      ? (cohort.sale.occurrencePriceCents / 100).toFixed(2).replace('.', ',')
-      : DEFAULT_OCCURRENCE_PRICE,
+    cohort.sale ? priceText(cohort.sale.occurrencePriceCents) : DEFAULT_OCCURRENCE_PRICE,
+  )
+  const [groupPrice, setGroupPrice] = useState(
+    cohort.sale?.groupOccurrencePriceCents ? priceText(cohort.sale.groupOccurrencePriceCents) : '',
   )
   const [retentionDays, setRetentionDays] = useState(
     String(currentPolicy?.retentionDays ?? DEFAULT_RETENTION_DAYS),
@@ -1028,7 +1032,7 @@ function CohortSettingsDialog({
       }
       recordingPolicy = policy ? policy.policy : null
     }
-    const sale = saleOf(selling, price)
+    const sale = saleOf(selling, price, groupPrice)
     if (!sale.ok) {
       setError(sale.error)
       return
@@ -1153,6 +1157,8 @@ function CohortSettingsDialog({
           disabled={busy || archived}
           onEnabled={setSelling}
           onPrice={setPrice}
+          groupPrice={groupPrice}
+          onGroupPrice={setGroupPrice}
         />
       </form>
       {confirmDialog}

@@ -12,6 +12,14 @@ PATCH quando ele muda. Editar avisa que mudar pede de novo a autorização de to
 Testes: os três casos de gravação em `tests/live-workshops-admin.test.tsx` e
 `tests/live-teachers.test.ts`.
 
+## Oficinas: venda às famílias (proposta Família, Etapa 4, 05/12/2026)
+
+`app/admin/oficinas/sale-fields.tsx` (`SaleFields`, `saleOf`), na criação e nas configurações da
+turma: "Vender ingressos desta turma no Família" com o preço de cada encontro e, opcional, "Turma
+inteira, preço de cada encontro" (turma exclusiva: uma família compra a turma toda e convida as
+outras; em branco = só por vaga). A régua é do Core (`liveCohortSaleIssue`); o toggle tem
+`data-sale-toggle`. Testes: `tests/workshop-sale-fields.test.ts`.
+
 ## Oficinas: turma online ou presencial (proposta Família, Etapa 4, 05/12/2026)
 
 "Nova turma" (`oficinas/workshops-admin.tsx`, `CohortCreateDialog`) ganhou "Formato" (Online ao
