@@ -19,7 +19,10 @@ import {
   type TurtleHostPresentationContents,
   type TurtleHostPresentationCounts,
 } from './hostPresentation'
+import { createTurtleBitmapOwnership } from './imageOwnership'
 import { decodeTurtleImage, readTurtleImage, TurtleImageError } from './images'
+import { createTurtleNativeAdoption, type TurtleNativeBinding } from './nativeAdoption'
+import { drawTurtlePolygon } from './polygon'
 import type { TurtlePresentationBatch } from './presentationProtocol'
 import { canvasTurtleFont, layoutTurtleText } from './text'
 
@@ -110,6 +113,11 @@ export interface TurtleRendererPresentation {
 }
 export interface TurtleRenderer {
   readonly presentation: TurtleRendererPresentation
+  /** Private owner port. Not part of graphics/presentation messages accepted from Python. */
+  readonly native: {
+    epoch(): number
+    adopt(epoch: number, layer: number, spriteId: number, source: string): TurtleNativeBinding
+  }
   readonly readyForActivityControls: boolean
   prepareActivityControls(): Promise<void>
   dispatchActivityControls(recipe: Pick<StudioPythonPlaytestRecipe, 'keys' | 'clicks'>): void
@@ -132,7 +140,10 @@ export function createTurtleRenderer(
   const scene = new Map<number, SceneItem>()
   const mission = createPythonMissionPoseTracker(LIMITS.turtles)
   const actorItems = new Map<number, number[]>()
-  const images = new Map<number, ImageBitmap>()
+  let sourceEpoch = 0
+  // 128 live models plus one synchronous replacement candidate; decoded image/pixel
+  // budgets remain unchanged. A refused replacement preserves the last working glyph.
+  const images = createTurtleBitmapOwnership({ ...LIMITS, leases: LIMITS.turtles + 1 })
   const inputs: TurtleInputEvent[] = []
   let listeners = new AbortController()
   let canvas: HTMLCanvasElement | undefined
@@ -140,7 +151,6 @@ export function createTurtleRenderer(
   let background = '#ffffff'
   let width = 640
   let height = 480
-  let imagePixels = 0
   let pointCount = 0
   let textChars = 0
   let disposed = false
@@ -185,7 +195,23 @@ export function createTurtleRenderer(
       if (!disposed) paintHost()
     })
   }
-  const host = createTurtleHostPresentation(scheduleHostPaint)
+  const host = createTurtleHostPresentation(scheduleHostPaint, (ctx, layer, sprite) =>
+    native.draw(ctx, layer, sprite),
+  )
+  const native = createTurtleNativeAdoption({
+    epoch: () => sourceEpoch,
+    settled: () => !disposed && !closed && !busy && !dirty,
+    actorItems: (id) => actorItems.get(id),
+    item: (id) => scene.get(id),
+    retainImage: (id) => images.lease(id),
+    hasSprite: (layer, id) => host.ownsSprite(layer, id),
+    changed() {
+      dropLayer()
+      // Redraw only the last complete child frame. Native repaint is never a program frame.
+      if (!disposed && !closed && !busy && !dirty) paintHost()
+      else scheduleHostPaint()
+    },
+  })
 
   function settleActivityReadiness(error?: Error) {
     for (const waiting of activityReadiness) {
@@ -290,6 +316,7 @@ export function createTurtleRenderer(
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     try {
       for (const [id, item] of [...scene].reverse()) {
+        if (native.suppressed(item)) continue
         // Tk picks the topmost geometric item before looking up its binding.
         // Even an unfilled polygon owns its interior and occludes lower items.
         if (
@@ -407,19 +434,22 @@ export function createTurtleRenderer(
     return ctx
   }
   function draw(ctx: CanvasRenderingContext2D, item: SceneItem) {
-    if (item.kind === 'line' || item.kind === 'polygon') {
+    if (native.suppressed(item)) return
+    if (item.kind === 'polygon') {
+      drawTurtlePolygon(
+        ctx,
+        item.points ?? [],
+        item.fill ?? '',
+        item.outline ?? '',
+        item.width ?? 1,
+      )
+    } else if (item.kind === 'line') {
       if (!item.points?.length) return
-      const shape = path(item.points, item.kind === 'polygon')
-      if (item.kind === 'polygon' && item.fill) {
-        ctx.fillStyle = item.fill
-        // Tk fills a polygon by the even-odd rule: a star drawn with begin_fill() has a hollow
-        // middle on the computer, so it has one here too.
-        ctx.fill(shape, 'evenodd')
-      }
-      const stroke = item.kind === 'line' ? item.fill : item.outline
+      const shape = path(item.points, false)
+      const stroke = item.fill
       if (stroke && (item.width ?? 1) > 0) {
         const [x, y] = item.points[0]!
-        if (item.kind === 'line' && item.points.every(([px, py]) => px === x && py === y)) {
+        if (item.points.every(([px, py]) => px === x && py === y)) {
           // Canvas prunes zero-length segments, so their round caps paint nothing. Tk draws
           // them as a disc, and turtle.dot() is exactly such a line: paint the disc.
           ctx.fillStyle = stroke
@@ -668,9 +698,17 @@ export function createTurtleRenderer(
         if (operation.items.some((id) => !scene.has(id)))
           throw new Error('A tartaruga observada não possui desenho no motor gráfico.')
         actorItems.set(operation.id, operation.items)
-        mission.stage(operation.id, operation.x, operation.y, operation.visible)
+        if (native.refreshActor(operation.id)) dropLayer()
+        mission.stage(
+          operation.id,
+          operation.x,
+          operation.y,
+          operation.visible && operation.items.length > 0,
+        )
         break
       case 'open':
+        sourceEpoch++
+        native.reset()
         mission.clearStage()
         actorItems.clear()
         releaseScreen()
@@ -714,6 +752,8 @@ export function createTurtleRenderer(
       }
       case 'delete':
         if (operation.id === 'all') {
+          sourceEpoch++
+          native.reset()
           scene.clear()
           actorItems.clear()
           mission.clearStage()
@@ -776,6 +816,7 @@ export function createTurtleRenderer(
       }
       case 'close':
         closed = true
+        native.detachSources()
         actorItems.clear()
         mission.clearStage()
         settleActivityReadiness(new Error('A tela Turtle foi fechada.'))
@@ -792,30 +833,58 @@ export function createTurtleRenderer(
     canvasHasHost = false
     listeners.abort()
     wake()
-    for (const image of images.values()) image.close()
-    images.clear()
-    scene.clear()
-    layer = lastId = undefined
-    inputs.length = 0
-    imagePixels = pointCount = textChars = 0
-    presentedWidth = presentedHeight = 0
-    drag = undefined
-    canvas?.remove()
-    canvas = undefined
-    context = undefined
+    try {
+      images.clear()
+    } finally {
+      scene.clear()
+      layer = lastId = undefined
+      inputs.length = 0
+      pointCount = textChars = 0
+      presentedWidth = presentedHeight = 0
+      drag = undefined
+      canvas?.remove()
+      canvas = undefined
+      context = undefined
+    }
   }
   return {
     presentation: {
       apply(batch) {
         active()
-        return host.apply(batch)
+        const result = host.apply(batch)
+        if (result === 'applied')
+          native.presentationChanged(
+            new Set(
+              batch.operations
+                .filter((operation) => operation.op === 'sprite-remove')
+                .map((operation) => operation.id),
+            ),
+          )
+        return result
       },
       subscribeKeys: (listener) => host.subscribeKeys(listener),
       counts: () => host.counts(),
       inspect: () => host.inspect(),
     },
+    native: {
+      epoch: () => sourceEpoch,
+      adopt(epoch, layer, spriteId, raw) {
+        active()
+        return native.adopt(epoch, layer, spriteId, raw)
+      },
+    },
     missionPose(objectId) {
-      if (disposed || closed || !actorItems.get(objectId)?.every((id) => scene.has(id))) return null
+      const items = actorItems.get(objectId)
+      if (
+        disposed ||
+        closed ||
+        !items?.length ||
+        !items.every((id) => {
+          const source = scene.get(id)
+          return source !== undefined && !native.suppressed(source)
+        })
+      )
+        return null
       return mission.read(objectId)
     },
     get readyForActivityControls() {
@@ -962,7 +1031,7 @@ export function createTurtleRenderer(
           if (images.has(operation.id)) throw new Error('Imagem Turtle duplicada.')
           const source = readTurtleImage(supplied.get(operation.id))
           const pixels = source.width * source.height
-          if (imagePixels + pixels > LIMITS.totalImagePixels)
+          if (images.pixels + pixels > LIMITS.totalImagePixels)
             throw new Error('Limite de imagens Turtle atingido.')
           const decoded = await decodeTurtleImage(source)
           if (disposed || closed) {
@@ -970,8 +1039,7 @@ export function createTurtleRenderer(
             active()
             throw new Error('A tela Turtle foi fechada.')
           }
-          imagePixels += pixels
-          images.set(operation.id, decoded)
+          images.adopt(operation.id, decoded)
         }
         let value: unknown = null
         if (request.query?.type === 'viewport') {
@@ -1034,14 +1102,20 @@ export function createTurtleRenderer(
       presentationTimer = undefined
       pendingPresent?.reject(new Error('A execução Turtle foi encerrada.'))
       pendingPresent = undefined
-      for (const image of images.values()) image.close()
-      images.clear()
-      scene.clear()
-      layer = layerSurface = childFrame = lastId = undefined
-      inputs.length = 0
-      canvas?.remove()
-      canvas = undefined
-      context = undefined
+      try {
+        try {
+          native.dispose()
+        } finally {
+          images.dispose()
+        }
+      } finally {
+        scene.clear()
+        layer = layerSurface = childFrame = lastId = undefined
+        inputs.length = 0
+        canvas?.remove()
+        canvas = undefined
+        context = undefined
+      }
     },
   }
 }

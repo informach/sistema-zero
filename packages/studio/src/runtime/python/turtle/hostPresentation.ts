@@ -46,6 +46,8 @@ export interface TurtleHostPresentation {
   /** Alguma camada foi aberta e ainda não foi descartada. */
   live(): boolean
   counts(): TurtleHostPresentationCounts
+  /** Owner-only identity check without copying the draw list. */
+  ownsSprite(layer: number, spriteId: number): boolean
   inspect(): TurtleHostPresentationContents
   /** Desenha no espaço da cena (origem no centro, y para baixo). */
   draw(ctx: CanvasRenderingContext2D): void
@@ -76,7 +78,10 @@ function pointsOf(strokes: ReadonlyMap<number, Stroke>) {
   return total
 }
 
-export function createTurtleHostPresentation(onChange: () => void): TurtleHostPresentation {
+export function createTurtleHostPresentation(
+  onChange: () => void,
+  drawNative?: (ctx: CanvasRenderingContext2D, layer: number, sprite: Sprite) => boolean,
+): TurtleHostPresentation {
   let layer = 0
   let disposed = false
   let sprites = new Map<number, Sprite>()
@@ -187,6 +192,8 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
       return 'applied'
     },
     live: () => !disposed && layer > 0,
+    ownsSprite: (expectedLayer, spriteId) =>
+      !disposed && expectedLayer === layer && sprites.has(spriteId),
     counts: () => ({
       layer,
       sprites: sprites.size,
@@ -225,14 +232,16 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
             ctx.arc(0, 0, sprite.size + 5, 0, Math.PI * 2)
             ctx.stroke()
           }
-          // Na tela do Turtle o y desce: o giro anti-horário do mundo vira negativo aqui.
-          ctx.rotate((-sprite.heading * Math.PI) / 180)
-          spritePath(ctx, sprite)
-          ctx.fillStyle = sprite.color
-          ctx.fill()
-          ctx.strokeStyle = '#1f2937'
-          ctx.lineWidth = 1.5
-          ctx.stroke()
+          if (!drawNative?.(ctx, layer, sprite)) {
+            // Na tela do Turtle o y desce: o giro anti-horário do mundo vira negativo aqui.
+            ctx.rotate((-sprite.heading * Math.PI) / 180)
+            spritePath(ctx, sprite)
+            ctx.fillStyle = sprite.color
+            ctx.fill()
+            ctx.strokeStyle = '#1f2937'
+            ctx.lineWidth = 1.5
+            ctx.stroke()
+          }
           ctx.restore()
         }
         // Posições próximas não podem esconder a identidade da pessoa atrás de outro nome.
