@@ -4,8 +4,6 @@ import { randomUUID } from 'node:crypto'
 import { LearningShowcaseSourceSchema } from '@sistemazero/core/learning-identity'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
-import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import {
   courses,
   lessonBlocks,
@@ -20,6 +18,7 @@ import {
   profiles,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantP102FinancialResource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl()
@@ -109,23 +108,13 @@ describe.skipIf(!configured)('P1-02 E8: geração factual na fonte de Showcase',
         fulfillment: null,
         resolvedAt: now.toISOString(),
         accessPolicy: { mode: 'lifetime' as const, durationValue: null, durationUnit: null },
-      },
-      entitlement = EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId: financialOwner,
-        productId,
-        productKind: 'course',
-        accessType: 'course',
-        courseRef: slug,
-        snapshot,
-        offerId,
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: now,
-        expiresAt: null,
-        idempotencyKey: randomUUID(),
-      })
-    expect(await new DrizzleEntitlementRepository(db).save(entitlement)).toBe(true)
+      }
+    const entitlement = await grantP102FinancialResource(db, {
+      accountId: financialOwner,
+      snapshot,
+      purchasedAt: now,
+    })
+    expect(entitlement.toSnapshot().sourceKind).toBe('payment')
     const actor = {
         kind: 'learner_profile' as const,
         actor: {

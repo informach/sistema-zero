@@ -5,9 +5,7 @@ import { KIDS_IDENTITY_HEADERS, SESSION_EXPIRATION_HEADER } from '@sistemazero/c
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
-import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import type { EntitlementSnapshot } from '../../../members/src/domain/entitlement/entitlement-snapshot'
-import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleKidsJourneyRepository } from '../../../members/src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
   certificatesIssued,
@@ -27,6 +25,7 @@ import {
   refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantP102FinancialResource, revokeP102Resource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl(),
@@ -144,23 +143,12 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
         resolvedAt: now.toISOString(),
         accessPolicy: { mode: 'fixed' as const, durationValue: 1, durationUnit: 'days' as const },
       },
-      entitlement = EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId: financialOwner,
-        productId: snapshot.productId,
-        productKind: 'course',
-        accessType: 'course',
-        courseRef: snapshot.courseRef,
+      entitlement = await grantP102FinancialResource(db, {
+        accountId: financialOwner,
         snapshot,
-        offerId: snapshot.offerId,
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: now,
-        expiresAt,
-        idempotencyKey: randomUUID(),
-      }),
-      enrollment = new DrizzleEntitlementRepository(db)
-    expect(await enrollment.save(entitlement)).toBe(true)
+        purchasedAt: now,
+      })
+    expect(entitlement.toSnapshot().sourceKind).toBe('payment')
     // Perda do principal não transfere cobrança para B nem apaga a origem financeira C ou o perfil de A.
     await s.db
       .update(familyAccounts)
@@ -325,8 +313,9 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
           ),
         ),
     ).toHaveLength(1)
-    entitlement.revoke(new Date())
-    expect(await enrollment.update(entitlement)).toBe(true)
+    expect(await revokeP102Resource(db, entitlement.id, new Date())).toMatchObject({
+      status: 'revoked',
+    })
     expect((await s.membersRequest(coursePath, { headers })).status).toBe(403)
     const exported = await s.membersRequest(`/members/certificates/${certificate.id}/export`, {
       headers,
@@ -453,23 +442,7 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
       resolvedAt: at.toISOString(),
       accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
     }
-    await new DrizzleEntitlementRepository(db).save(
-      EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId,
-        productId: snapshot.productId,
-        productKind: 'course',
-        accessType: 'course',
-        courseRef: slug,
-        snapshot,
-        offerId: snapshot.offerId,
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: at,
-        expiresAt: null,
-        idempotencyKey: randomUUID(),
-      }),
-    )
+    await grantP102FinancialResource(db, { accountId: userId, snapshot, purchasedAt: at })
     const response = await s.membersRequest('/members/courses?audience=kids&learner=parents', {
       headers,
     })
@@ -572,23 +545,7 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
       resolvedAt: now.toISOString(),
       accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
     }
-    await new DrizzleEntitlementRepository(db).save(
-      EntitlementAggregate.grant({
-        id: randomUUID(),
-        userId: creator,
-        productId: snapshot.productId,
-        productKind: 'course',
-        accessType: 'course',
-        courseRef: slug,
-        offerId: snapshot.offerId,
-        snapshot,
-        sourceKind: 'payment',
-        sourceId: randomUUID(),
-        grantedAt: now,
-        expiresAt: null,
-        idempotencyKey: randomUUID(),
-      }),
-    )
+    await grantP102FinancialResource(db, { accountId: creator, snapshot, purchasedAt: now })
     const headers = {
       'x-auth-user-id': profileId,
       'x-auth-account-id': creator,

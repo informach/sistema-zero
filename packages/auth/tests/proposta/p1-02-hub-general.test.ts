@@ -29,9 +29,8 @@ import {
   spaces,
   threads,
 } from '../../../hub/src/infrastructure/persistence/drizzle/schema'
-import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
-import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import * as memberSchema from '../../../members/src/infrastructure/persistence/drizzle/schema'
+import { grantProvedIndependentResource } from '../../../members/tests/fixtures/proved-independent-course'
 import {
   adultPublicIdentities,
   familyAccounts,
@@ -40,6 +39,7 @@ import {
   refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { revokeP102Resource } from './support/p102-original-grants'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl()
@@ -345,43 +345,18 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
     expect((await s.settleAdmission(p)).profile).toBe('ready')
     const guardian = await s.inviteGuardian(home, p, ['read_progress', 'organize_activities']),
       study = await s.studySession(guardian.guestId, p),
-      c = await s.user(),
-      entitlements = new DrizzleEntitlementRepository(
-        drizzle(s.membersSql, { schema: memberSchema }),
-      )
+      c = await s.user()
+    const membersDb = drizzle(s.membersSql, { schema: memberSchema })
     const grant = async (accountId: string, ref: string) => {
-      const at = new Date(),
-        offerId = randomUUID(),
-        productId = randomUUID(),
-        entry = EntitlementAggregate.grant({
-          id: randomUUID(),
-          userId: accountId,
-          productId,
-          productKind: 'community',
-          accessType: 'community',
-          courseRef: ref,
-          offerId,
-          snapshot: {
-            productId,
-            offerId,
-            offerSlug: ref,
-            sku: ref,
-            name: 'Concessão histórica manual sintética',
-            kind: 'community',
-            accessType: 'community',
-            courseRef: ref,
-            fulfillment: null,
-            resolvedAt: at.toISOString(),
-            accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
-          },
-          sourceKind: 'manual',
-          sourceId: `fixture:${randomUUID()}`,
-          grantedAt: at,
-          expiresAt: null,
-          idempotencyKey: randomUUID(),
-        })
-      expect(await entitlements.save(entry)).toBe(true)
-      return entry
+      const at = new Date()
+      return grantProvedIndependentResource(membersDb, {
+        userId: accountId,
+        accessType: 'community',
+        courseRef: ref,
+        grantedAt: at,
+        asOf: at,
+        sku: ref,
+      })
     }
     await grant(guardian.guestId, 'mural-dos-criadores')
     await grant(c, 'clube-dos-criadores')
@@ -437,8 +412,9 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
       status: 200,
       body: { locked: false, canInteract: true },
     })
-    muralGrant.revoke(new Date())
-    expect(await entitlements.update(muralGrant)).toBe(true)
+    expect(await revokeP102Resource(membersDb, muralGrant.id, new Date())).toMatchObject({
+      status: 'revoked',
+    })
     expect((await current('mural-dos-criadores')).status).toBe(403)
     await s.db
       .update(familyAccounts)
