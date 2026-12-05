@@ -1,4 +1,5 @@
 """Owner-only access to real browser Turtle objects. No renderer or authority is invented here."""
+import sys
 import types
 from weakref import ref as _weak_reference
 
@@ -6,11 +7,18 @@ from weakref import ref as _weak_reference
 _INVALID = 'Escolha uma tartaruga desta execução para participar da partida.'
 _STALE = 'Esta tartaruga mudou ou não está mais disponível nesta execução.'
 _POSE = 'A posição confirmada desta tartaruga não confere.'
+_APPEARANCE = 'A forma desta tartaruga não está disponível para a partida.'
 
 
 def _number(value, bound):
     # Bound before conversion: enormous Python integers must not overflow math.isfinite.
     return type(value) in (int, float) and -bound <= value <= bound
+
+
+def _presentation_number(value, bound):
+    # Turtle accepts builtin bool as 0/1. Capture its value without custom conversion;
+    # the kernel pose writer deliberately keeps the stricter _number contract.
+    return type(value) in (bool, int, float) and -bound <= value <= bound
 
 
 def _storage_descriptor(cls):
@@ -56,6 +64,18 @@ class TurtleNativeReferences:
         self._object_storage = _storage_descriptor(self._raw)
         self._screen_storage = _storage_descriptor(module.TurtleScreen)
         self._image_storage = _storage_descriptor(self._image)
+        self._shape = module.Shape
+        self._shape_storage = _storage_descriptor(self._shape)
+        self._browser_image = module.BrowserImage
+        self._browser_image_storage = _storage_descriptor(self._browser_image)
+        self._polygon = module._native_shape_polygon
+        self._polygon_pose = module._native_shape_pose
+        self._shape_color = module._native_shape_color
+        self._graphics_error = module.TurtleGraphicsError
+        provided_backend = sys.modules[module.TurtleScreenBase.__module__]
+        self._color = provided_backend.color
+        self._max_source_points = provided_backend.LIMITS['points']
+        self._max_source_parts = provided_backend.LIMITS['operations']
         if not issubclass(type(screen), module.TurtleScreen):
             raise TypeError(_INVALID)
         self._screen = _weak_reference(screen)
@@ -125,12 +145,13 @@ class TurtleNativeReferences:
         if type(items) is int:
             items = (items,)
         elif type(items) in (tuple, list):
-            if not items or len(items) > len(renderer):
+            if (len(items) > len(renderer) or
+                    (not items and appearance.get('_type') != 'compound')):
                 raise ValueError(_STALE)
             items = tuple(items)
         else:
             raise ValueError(_STALE)
-        if (not items or len(items) > len(renderer) or
+        if (len(items) > len(renderer) or
                 any(type(item) is not int or item <= 0 or item not in renderer for item in items) or
                 len(set(items)) != len(items)):
             raise ValueError(_STALE)
@@ -140,11 +161,11 @@ class TurtleNativeReferences:
             raise ValueError(_STALE)
         position = (self._vector_item(position, 0), self._vector_item(position, 1))
         orientation = (self._vector_item(orientation, 0), self._vector_item(orientation, 1))
-        if any(not _number(value, self._limit) for value in position):
+        if any(not _presentation_number(value, self._limit) for value in position):
             raise ValueError(_POSE)
-        if any(not _number(value, 1.000001) for value in orientation):
+        if any(not _presentation_number(value, 1.000001) for value in orientation):
             raise ValueError(_STALE)
-        return data, image, items, position, orientation
+        return data, image, items, tuple(float(value) for value in position), tuple(float(value) for value in orientation)
 
     def capture(self, obj):
         _, image, items, _, _ = self._read(obj)
@@ -167,6 +188,134 @@ class TurtleNativeReferences:
         return {'kind': 'turtle', 'actorId': id(obj), 'items': list(items),
                 'position': [position[0], position[1]],
                 'direction': [orientation[0], orientation[1]]}
+
+    def appearance(self, reference, *, point_limit, part_limit):
+        """A bounded, actor-local model of the actual shape, even when hidden or tracer(0).
+
+        This does not authorize or adopt anything. The frame separately validates its source
+        item IDs and image resources. No Python callback, object or world pose crosses FFI.
+        """
+        obj, data, items, _, _ = self._resolve(reference)
+        if (type(point_limit) is not int or not 0 < point_limit <= self._max_source_points or
+                type(part_limit) is not int or not 0 < part_limit <= self._max_source_parts or
+                len(items) > part_limit):
+            raise ValueError(_APPEARANCE)
+        screen = self._screen()
+        if screen is None:
+            raise ValueError(_STALE)
+        state = self._screen_storage(screen, type(screen))
+        image = reference.image()
+        image_data = self._image_storage(image, self._image)
+        shapes = state.get('_shapes')
+        name = image_data.get('shapeIndex')
+        if type(shapes) is not dict or type(name) is not str:
+            raise ValueError(_APPEARANCE)
+        shape = shapes.get(name)
+        if not issubclass(type(shape), self._shape):
+            raise ValueError(_APPEARANCE)
+        definition = self._shape_storage(shape, type(shape))
+        kind = definition.get('_type')
+        if type(kind) is not str or kind != image_data.get('_type'):
+            raise ValueError(_APPEARANCE)
+        visible = data.get('_shown')
+        if type(visible) not in (bool, int, float) or visible not in (False, True):
+            raise ValueError(_APPEARANCE)
+        visible = bool(visible)
+        model = {'actorId': id(obj), 'items': list(items), 'visible': visible, 'parts': []}
+        if kind == 'image':
+            if len(items) != 1:
+                raise ValueError(_APPEARANCE)
+            value = definition.get('_data')
+            if value is None:
+                identifier = 0  # The engine's actual blank image, not a substitute bitmap.
+            elif type(value) is self._browser_image:
+                identifier = self._browser_image_storage(value, self._browser_image).get('identifier')
+            else:
+                raise ValueError(_APPEARANCE)
+            if type(identifier) is not int or not 0 <= identifier <= (1 << 53) - 1:
+                raise ValueError(_APPEARANCE)
+            model['parts'].append({'itemId': items[0], 'kind': 'image', 'imageId': identifier})
+            return model
+        resize, matrix = data.get('_resizemode'), data.get('_shapetrafo')
+        pen, outline = data.get('_pensize'), data.get('_outlinewidth')
+        mode = state.get('_colormode')
+        if (type(resize) is not str or resize not in ('user', 'auto', 'noresize') or
+                type(matrix) is not tuple or len(matrix) != 4 or
+                any(not _presentation_number(value, self._limit) for value in matrix) or
+                not _presentation_number(pen, 4096) or pen < 0 or
+                not _presentation_number(outline, 4096) or outline < 0 or
+                type(mode) not in (bool, int, float) or mode not in (1.0, 255)):
+            raise ValueError(_APPEARANCE)
+        pen, outline = float(pen), float(outline)
+        remaining = point_limit
+
+        def polygon(value):
+            nonlocal remaining
+            if type(value) not in (tuple, list) or len(value) > remaining:
+                raise ValueError(_APPEARANCE)
+            remaining -= len(value)
+            result = []
+            for point in value:
+                if type(point) in (tuple, self._vector):
+                    size, get = tuple.__len__, self._vector_item
+                elif type(point) is list:
+                    size, get = list.__len__, list.__getitem__
+                else:
+                    raise ValueError(_APPEARANCE)
+                if size(point) != 2:
+                    raise ValueError(_APPEARANCE)
+                x, y = get(point, 0), get(point, 1)
+                if not _presentation_number(x, 10_000_000) or not _presentation_number(y, 10_000_000):
+                    raise ValueError(_APPEARANCE)
+                result.append((x, y))
+            return tuple(result)
+
+        def color(value):
+            if type(value) is str:
+                if len(value) > 128:
+                    raise ValueError(_APPEARANCE)
+            elif type(value) in (tuple, list):
+                if len(value) != 3 or any(not _presentation_number(channel, 256) for channel in value):
+                    raise ValueError(_APPEARANCE)
+                value = tuple(value)
+            else:
+                raise ValueError(_APPEARANCE)
+            resolved = self._color(self._shape_color(value, mode, self._graphics_error))
+            if type(resolved) is not str or len(resolved) > 128:
+                raise ValueError(_APPEARANCE)
+            return resolved
+
+        def add(item, points, fill, edge, width, compound):
+            local = self._polygon(polygon(points), resize, matrix, pen, compound)
+            # Same engine geometry at model origin/east, not a fake object or a temporary
+            # change of the actual turtle's pose. Turtle's backend converts y up to canvas y down.
+            local = self._polygon_pose(local, (0, 0), (1, 0), 1, 1)
+            canvas = []
+            for x, y in local:
+                if not _number(x, self._limit) or not _number(y, self._limit):
+                    raise ValueError(_APPEARANCE)
+                canvas.append([x, -y])
+            model['parts'].append({'itemId': item, 'kind': 'polygon', 'points': canvas,
+                                   'fill': color(fill), 'outline': color(edge), 'width': width})
+
+        try:
+            if kind == 'polygon' and len(items) == 1:
+                width = 1 if resize == 'noresize' else pen if resize == 'auto' else outline
+                add(items[0], definition.get('_data'), data.get('_fillcolor'),
+                    data.get('_pencolor'), width, False)
+            elif kind == 'compound':
+                components = definition.get('_data')
+                if type(components) not in (list, tuple) or len(components) < len(items):
+                    raise ValueError(_APPEARANCE)
+                for item, component in zip(items, components):
+                    if type(component) not in (list, tuple) or len(component) != 3:
+                        raise ValueError(_APPEARANCE)
+                    add(item, component[0], component[1], component[2], outline, True)
+            else:
+                raise ValueError(_APPEARANCE)
+        except (KeyError, TypeError, OverflowError, ZeroDivisionError, self._graphics_error):
+            raise ValueError(_APPEARANCE) from None
+        return model
 
     def apply_pose(self, reference, x, y, qz, qw):
         """Apply a validated native 2D pose without animation, drawing, pen or undo effects.
