@@ -68,3 +68,19 @@ all expected verdicts, repeated speed improvement and memory below the bound acr
 - [ ] Publish the exact image staging→production with binding/catalog/rollout checks and real
   privileged nonpersistent checks. Remove the ephemeral credential after the operation.
 - [ ] Update the main performance plan with actual first/repeated latency and remaining limits.
+
+## Diagnostic round 1 — rejected
+
+Run 47574841407: published baseline matched in the completed correct, renamed and no-memory
+scenarios. Three isolated processes were fast on the first program (24–25 s, ~710 MB), but failed
+navigation on valid renamed programs and on the no-memory control. Five processes also failed.
+Shared contexts changed the movement verdict. No candidate is eligible; remaining control jobs
+were superseded because additional negatives cannot rescue a failed valid program.
+
+## Diagnostic round 2 — two workers
+
+The current driver compares `baseline`, `shared2`, `isolated2`, in opposite orders across two
+samples, across the same five scenarios. All clocks, rules and density remain unchanged. Host
+CPU/available-parallelism/model metadata is recorded to distinguish a CPU quota from actual
+runner capacity. Product source and the published image remain unchanged. Qualification still
+requires all baseline/candidate verdicts, no generic errors, resource headroom and 20 valid runs.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { availableParallelism, cpus } from 'node:os'
 import { resolve } from 'node:path'
 import { judgeExecutionObservation } from '@sistemazero/core/learning'
 
@@ -56,20 +57,20 @@ options.screenshots = false
 await writeFile(optionsFile, JSON.stringify(options))
 const outputDirectory = resolve(root, '.cache/native-processes')
 await mkdir(outputDirectory, { recursive: true })
-const policies = ['baseline', 'shared3', 'isolated3', 'isolated5']
+const policies = ['baseline', 'shared2', 'isolated2']
 function replaceOnce(value, before, after) {
   assert.equal(value.split(before).length - 1, 1, `Unique anchor: ${before.slice(0, 60)}`)
   return value.replace(before, after)
 }
 function variant(policy) {
   if (policy === 'baseline') return source
-  if (policy === 'shared3')
+  if (policy === 'shared2')
     return replaceOnce(
       source,
       'const concurrency = renders3d ? 1 : CONCURRENCY',
-      'const concurrency = CONCURRENCY',
+      'const concurrency = renders3d ? 2 : CONCURRENCY',
     )
-  const size = policy === 'isolated3' ? 3 : 5
+  const size = 2
   let result = replaceOnce(source, 'let browser\n', 'const browsers = []\nlet browser\n')
   const launchStart = result.indexOf('  browser = await chromium.launch({')
   const launchEnd = result.indexOf('  const queue =', launchStart)
@@ -116,6 +117,12 @@ const expected = (id) =>
       : scenario === 'sem-decisao'
         ? id !== 'sem-regador'
         : true
+const hardware = {
+  cpuCount: cpus().length,
+  availableParallelism: availableParallelism(),
+  model: cpus()[0]?.model,
+}
+console.log(JSON.stringify({ hardware }))
 const results = []
 for (let sample = 0; sample < count; sample++) {
   const order = sample % 2 ? [...policies].reverse() : policies
@@ -220,6 +227,10 @@ const summary = Object.fromEntries(
 )
 await writeFile(
   resolve(outputDirectory, `${scenario}-summary.json`),
-  JSON.stringify({ diagnosticOnly: true, scenario, image, sourceHash: hash, summary }, null, 2),
+  JSON.stringify(
+    { diagnosticOnly: true, scenario, image, sourceHash: hash, hardware, summary },
+    null,
+    2,
+  ),
 )
 console.log(JSON.stringify({ diagnosticOnly: true, scenario, summary }))
