@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import type { EscolaSection } from '@/lib/escola-menu'
 import { type EscolaAccess, readEscolaAccessFrom, sectionGate } from '@/lib/escola-session'
+import { readUnit } from './school-reads'
 import { shell } from './shell'
 
 /**
@@ -28,18 +29,12 @@ export async function requireEscolaSection(section: EscolaSection) {
 /**
  * A unidade para o cabeçalho do menu (nome da escola e da unidade), pela rota do espaço da escola
  * no serviço das escolas (`GET /institutions/space/:id/school`, E2). Leitura de Server Component:
- * sem renovar o token (o proxy já renovou). Falha ou serviço fora do ar: o menu sai sem o cartão
- * da unidade, e nada mais muda.
+ * sem renovar o token (o proxy já renovou). A mesma leitura da Visão da unidade (deduplicada no
+ * pedido). Falha ou serviço fora do ar: o menu sai sem o cartão da unidade, e nada mais muda.
  */
 export const readSchoolUnit = cache(
   async (institutionId: string): Promise<SchoolUnitView | null> => {
-    try {
-      const res = await shell.gateway.gatewayFetchReadonly<{ school?: SchoolUnitView }>(
-        `/institutions/space/${encodeURIComponent(institutionId)}/school`,
-      )
-      return res.status === 200 && res.body?.school ? res.body.school : null
-    } catch {
-      return null
-    }
+    const read = await readUnit(institutionId)
+    return read.ok && read.data.school ? read.data.school : null
   },
 )

@@ -1,7 +1,15 @@
 import type { ReactNode } from 'react'
 import type { EscolaSection } from '@/lib/escola-menu'
 
-export type EscolaIconName = EscolaSection | 'escola' | 'sair'
+export type EscolaIconName =
+  | EscolaSection
+  | 'escola'
+  | 'sair'
+  | 'check'
+  | 'x'
+  | 'info'
+  | 'seta'
+  | 'relogio'
 
 /** Os ícones de traço das telas do canvas (os mesmos desenhos, 24×24, cor do texto). */
 const PATHS: Record<EscolaIconName, ReactNode> = {
@@ -66,6 +74,22 @@ const PATHS: Record<EscolaIconName, ReactNode> = {
   ),
   escola: <path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5" />,
   sair: <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />,
+  // A2: as listas, as dicas e os encontros das telas da gestão.
+  check: <path d="m5 12 5 5 9-10" />,
+  x: <path d="M6 6l12 12M18 6 6 18" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7h.01" />
+    </>
+  ),
+  seta: <path d="M5 12h14M13 6l6 6-6 6" />,
+  relogio: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
 }
 
 export function EscolaIcon({ name, className }: { name: EscolaIconName; className?: string }) {
