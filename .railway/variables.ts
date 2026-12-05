@@ -503,10 +503,12 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
-  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). O único
-  // que chama OpenAI, Anthropic e OpenRouter. As chaves da OpenAI e da Anthropic nascem com o valor
+  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). Destinado a centralizar
+  // OpenAI, Anthropic e OpenRouter após o corte dos consumidores na etapa2. As chaves da OpenAI e da Anthropic nascem com o valor
   // `pendente` (conta como ausente): trocar no painel não exige mudar este arquivo.
   ai: [
+    'AI_HMAC_SECRET',
+    'GATEWAY_URL',
     'AI_MODEL_HELPDESK',
     'AI_MODEL_MARKETING',
     'AI_MODEL_PENSA',
@@ -567,6 +569,7 @@ const extra: Record<string, Record<string, string[]>> = {
       'ADMIN_HMAC_SECRET',
       // Serviço de IA (05/12/2026), só no staging: a rota /ai/* existe com AI_URL; o token é o
       // INTERNAL_API_TOKEN do serviço (referência no painel).
+      'AI_HMAC_SECRET',
       'AI_INTERNAL_TOKEN',
       'AI_URL',
     ],

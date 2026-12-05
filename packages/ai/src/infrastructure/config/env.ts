@@ -64,7 +64,7 @@ const EnvSchema = z
 
     // O gateway injeta `x-internal-token` com ESTE valor; o serviço o exige em todas as rotas.
     INTERNAL_API_TOKEN: z.string().min(16, 'INTERNAL_API_TOKEN deve ter ao menos 16 caracteres'),
-    // RBAC do Admin conferido nos X-Auth-User-* (o RBAC real é do gateway).
+    // A administração exige sessão/papel atuais na fonte Auth, além do RBAC da borda.
     REQUIRE_STAFF: optionalBool(true),
     GATEWAY_URL: z.preprocess(
       (value) => (typeof value === 'string' && value.trim() ? value.trim() : undefined),
