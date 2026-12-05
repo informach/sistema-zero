@@ -659,7 +659,61 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
   page,
 }) => {
   test.setTimeout(600_000)
+  await page.addInitScript(() => {
+    const counts = { message: 0, otherListeners: 0, ports: 0, portsClosed: 0, intervals: 0, timeouts: 0, raf: 0 }
+    Object.defineProperty(window, '__szDiag', { value: counts })
+    const add = EventTarget.prototype.addEventListener
+    const remove = EventTarget.prototype.removeEventListener
+    EventTarget.prototype.addEventListener = function (type, ...rest) {
+      if (this === window) type === 'message' ? counts.message++ : counts.otherListeners++
+      return add.call(this, type, ...rest)
+    }
+    EventTarget.prototype.removeEventListener = function (type, ...rest) {
+      if (this === window) type === 'message' ? counts.message-- : counts.otherListeners--
+      return remove.call(this, type, ...rest)
+    }
+    const Channel = window.MessageChannel
+    window.MessageChannel = class extends Channel {
+      constructor() {
+        super()
+        counts.ports += 2
+      }
+    }
+    const close = MessagePort.prototype.close
+    MessagePort.prototype.close = function () {
+      counts.portsClosed++
+      return close.call(this)
+    }
+    const si = window.setInterval, ci = window.clearInterval, st = window.setTimeout, ct = window.clearTimeout
+    const live = new Set()
+    window.setInterval = (...a) => { const id = si(...a); live.add(id); counts.intervals = live.size; return id }
+    window.clearInterval = (id) => { live.delete(id); counts.intervals = live.size; return ci(id) }
+    let pendingTimeouts = 0
+    window.setTimeout = (fn, ...a) => { pendingTimeouts++; counts.timeouts = pendingTimeouts; return st((...x) => { pendingTimeouts--; counts.timeouts = pendingTimeouts; typeof fn === 'function' && fn(...x) }, ...a) }
+    window.clearTimeout = (id) => ct(id)
+    const raf = window.requestAnimationFrame
+    let pendingRaf = 0
+    window.requestAnimationFrame = (cb) => { pendingRaf++; counts.raf = pendingRaf; return raf((t) => { pendingRaf--; counts.raf = pendingRaf; cb(t) }) }
+  })
   await open(page)
+  const resources = async () => {
+    const parent = await page.evaluate(() => ({
+      dom: document.querySelectorAll('*').length,
+      iframes: document.querySelectorAll('iframe').length,
+      ...(window as unknown as { __szDiag: Record<string, number> }).__szDiag,
+    }))
+    const frames = page.frames()
+    const children = await Promise.all(
+      frames
+        .filter((f) => f !== page.mainFrame())
+        .map((f) =>
+          f
+            .evaluate(() => (window as unknown as { __szDiag?: Record<string, number> }).__szDiag ?? null)
+            .catch(() => 'inacessível'),
+        ),
+    )
+    return { frames: frames.length, workers: page.workers().length, parent, children }
+  }
   // Diagnóstico registrado ANTES de qualquer prazo: o ciclo e a fase em andamento, a duração de
   // cada fase e os últimos fatos públicos confirmados. A falha nunca lê o DOM depois do timeout.
   const started = Date.now()
@@ -715,7 +769,10 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
         sourceSaved: true,
       })
       enter('entre-ciclos')
-      if (cycle % 10 === 0) report('ROOM_RESTART_PROGRESS')
+      if (cycle % 10 === 0) {
+        report('ROOM_RESTART_PROGRESS')
+        console.log('ROOM_RESTART_RESOURCES', cycle, JSON.stringify(await resources()))
+      }
     } catch (error) {
       report('ROOM_RESTART_FAILURE')
       throw new Error(`Recomeço ${cycle} (${progress.phase}): ${String(error).slice(0, 240)}`)
