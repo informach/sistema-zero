@@ -117,6 +117,13 @@ export interface NewLearnerRegistration {
 export interface LearnerRegistrationPatch {
   /** Só para passar da chave do nome para a do número da secretaria. */
   stableKey?: string
+  /**
+   * O nome, o nascimento e a chave do nome mudam só quando a planilha acha o aluno pelo número da
+   * secretaria e traz os dados corrigidos (`importRegistrationRefresh`).
+   */
+  fullName?: string
+  birthDate?: string
+  nameKey?: string
   className?: string
   classId?: string | null
   guardianEmail?: string | null
@@ -193,6 +200,15 @@ export interface SchoolStudentsFilter {
   status?: SchoolEnrollmentStatus
 }
 
+/**
+ * Uma página da lista dos alunos, em ordem de nome e id: os que vêm depois de `after` (o último da
+ * página anterior; `null` na primeira), até `limit`.
+ */
+export interface SchoolStudentsPage {
+  after: { fullName: string; id: string } | null
+  limit: number
+}
+
 // ── A porta ─────────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -236,7 +252,8 @@ export interface SchoolStudentsTx {
   endEnrollmentsOfYear(yearId: string, at: Date, deleteAfter: string): Promise<number>
   /** Arquiva o cadastro quando ele ficou sem matrícula aberta. */
   archiveIfNoOpenEnrollment(registrationId: string): Promise<void>
-  students(filter: SchoolStudentsFilter): Promise<SchoolStudentRecord[]>
+  /** Uma página dos alunos do filtro, em ordem de nome e id. */
+  students(filter: SchoolStudentsFilter, page: SchoolStudentsPage): Promise<SchoolStudentRecord[]>
   student(registrationId: string): Promise<SchoolStudentRecord | null>
   /** Quantos alunos com matrícula solicitada, ativa, e sem matrícula aberta (arquivados). */
   studentCounts(): Promise<{ solicitada: number; ativa: number; arquivada: number }>
@@ -244,6 +261,12 @@ export interface SchoolStudentsTx {
   /** A planilha enviada. Com `lock`, a linha fica travada até o fim da transação. */
   findBatch(id: string, lock?: SchoolRowLock): Promise<ImportBatchRecord | null>
   updateBatch(id: string, patch: ImportBatchPatch): Promise<ImportBatchRecord | null>
+  /**
+   * Descarta as prévias criadas antes de `before` (a prévia esquecida), tirando os dados dos alunos
+   * das linhas como no descartar. A prévia travada por outra transação (sendo salva ou descartada)
+   * fica para a próxima vez. Devolve quantas descartou.
+   */
+  expireImportPreviews(before: Date): Promise<number>
   /** As matrículas (todas as situações) das turmas do ano, com o aluno, para a planilha baixada. */
   exportRows(yearId: string): Promise<SchoolExportRow[]>
 }
@@ -272,6 +295,24 @@ export interface ImportPlanContext {
 export type ImportRowInput = StoredImportRow
 
 /**
+ * O que salvar muda nos dados do cadastro que já existia: quando a linha acha o aluno pelo número da
+ * secretaria, o nome, o nascimento e a chave do nome passam a ser os da planilha (a secretaria
+ * corrigiu). Achado pelo nome e nascimento, nada muda (são os mesmos por definição). `null` quando
+ * nada muda.
+ */
+export function importRegistrationRefresh(
+  row: Pick<StoredImportRow, 'stableKey' | 'nameKey' | 'fullName' | 'birthDate'>,
+  found: Pick<LearnerRegistrationRecord, 'stableKey' | 'nameKey' | 'fullName' | 'birthDate'>,
+): { fullName: string; birthDate: string; nameKey: string } | null {
+  const { stableKey, nameKey, fullName, birthDate } = row
+  if (!stableKey?.startsWith('ra:') || found.stableKey !== stableKey) return null
+  if (!nameKey || !fullName || !birthDate) return null
+  if (found.fullName === fullName && found.birthDate === birthDate && found.nameKey === nameKey)
+    return null
+  return { fullName, birthDate, nameKey }
+}
+
+/**
  * O cadastro que a linha quer dizer: pela chave estável; sem ela, pelo nome e nascimento, só quando
  * um dos dois lados não tem o número da secretaria (dois números diferentes são dois alunos).
  * `ambiguous` quando mais de um cadastro com número tem o mesmo nome e nascimento.
@@ -296,12 +337,17 @@ function registrationFor(
  * da turma e as vagas do contrato (contando as linhas que já entram). As linhas com erro de leitura
  * e as repetidas ficam como vieram. É a mesma conta na prévia e no salvar (que roda com as travas
  * e decide de novo também o que na prévia era turma que não existia, turma cheia ou sem vaga).
+ * Duas linhas que acham o MESMO cadastro (uma pelo número e outra pelo nome, ou dois números
+ * diferentes para o cadastro sem número) não entram as duas: a primeira que entra fica com ele e a
+ * outra sai como repetida, com a frase (salvar as duas daria duas matrículas abertas do mesmo aluno).
  */
 export function planSchoolImportRows(
   rows: readonly ImportRowInput[],
   ctx: ImportPlanContext,
 ): StoredImportRow[] {
   const taken = new Map<string, number>()
+  /** O cadastro já tomado por uma linha que entra → a linha do arquivo. */
+  const claimed = new Map<string, number>()
   let entering = 0
   const exact = new Map<string, ImportClassSlot[]>()
   const loose = new Map<string, ImportClassSlot[]>()
@@ -350,6 +396,13 @@ export function planSchoolImportRows(
           : `Já está na turma ${open.className}. Para trocar, use Mudar de turma.`,
         { classId: slot.id, registrationId: found.id },
       )
+    const claimedBy = found ? claimed.get(found.id) : undefined
+    if (found && claimedBy !== undefined)
+      return decide(
+        'duplicada',
+        `É o mesmo aluno da linha ${claimedBy}, que já está cadastrado na escola. Confira o nome, o nascimento e a matrícula das duas linhas.`,
+        { classId: slot.id, registrationId: found.id },
+      )
     const inClass = slot.students + (taken.get(slot.id) ?? 0)
     if (inClass >= slot.capacity)
       return decide('turma_cheia', SCHOOL_CAPACITY_MESSAGES.classFull(slot.name, slot.capacity), {
@@ -367,28 +420,37 @@ export function planSchoolImportRows(
       )
     taken.set(slot.id, (taken.get(slot.id) ?? 0) + 1)
     entering += 1
+    if (found) claimed.set(found.id, row.line)
+    const refreshed = found ? importRegistrationRefresh(row, found) !== null : false
     return decide(
       'ok',
-      found
-        ? `Já estava cadastrado: volta para a turma ${slot.name}.`
-        : `Entra na turma ${slot.name}.`,
+      !found
+        ? `Entra na turma ${slot.name}.`
+        : refreshed
+          ? `Já estava cadastrado: volta para a turma ${slot.name}. O nome e o nascimento passam a ser os desta planilha.`
+          : `Já estava cadastrado: volta para a turma ${slot.name}.`,
       { classId: slot.id, registrationId: found?.id ?? null },
     )
   })
 }
 
+/**
+ * Os campos com os dados do aluno, apagados da linha depois de salvar, de descartar ou de a prévia
+ * passar de 7 dias (o banco aplica o mesmo objeto por cima de cada linha no `jsonb`).
+ */
+export const STRIPPED_IMPORT_ROW_FIELDS = {
+  fullName: null,
+  className: null,
+  birthDate: null,
+  birthDateText: null,
+  guardianEmail: null,
+  stableKey: null,
+  nameKey: null,
+} as const satisfies Partial<StoredImportRow>
+
 /** A linha sem os dados do aluno (depois de salvar ou descartar). */
 export function strippedImportRow(row: StoredImportRow): StoredImportRow {
-  return {
-    ...row,
-    fullName: null,
-    className: null,
-    birthDate: null,
-    birthDateText: null,
-    guardianEmail: null,
-    stableKey: null,
-    nameKey: null,
-  }
+  return { ...row, ...STRIPPED_IMPORT_ROW_FIELDS }
 }
 
 // ── Vistas ──────────────────────────────────────────────────────────────────────────────────

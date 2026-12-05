@@ -139,15 +139,15 @@ export function createApplication(env: Env): Application {
     gateway,
     logger,
   })
-  const schoolAdmin = new InstitutionSchoolAdminService({
-    repo: new DrizzleSchoolStaffRepository(connection.db),
-    logger,
-  })
-  // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola).
+  const schoolStaff = new DrizzleSchoolStaffRepository(connection.db)
+  const schoolAdmin = new InstitutionSchoolAdminService({ repo: schoolStaff, logger })
+  // E3: os alunos, a planilha da secretaria e a matrícula na turma (o mesmo espaço da escola). A
+  // porta da equipe serve só para o ciclo descartar as prévias esquecidas de todas as escolas.
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),
     gateway,
     logger,
+    staff: schoolStaff,
   })
 
   const app = createServer({
@@ -196,9 +196,17 @@ export function createApplication(env: Env): Application {
           intervalMs: env.MURAL_SYNC_INTERVAL_MS,
           logger,
         })
-        // Lote 18: o ciclo da tarefa e do plano (`ASSIGNMENT_CYCLE_INTERVAL_MS=0` o desliga).
+        // Lote 18: o ciclo da tarefa e do plano (`ASSIGNMENT_CYCLE_INTERVAL_MS=0` o desliga). Revisão
+        // da E3: a mesma volta descarta as prévias da planilha com mais de 7 dias, de todas as escolas
+        // (cada pedido da planilha de uma escola também descarta as dela; a falha fica no log).
         assignmentCycle = startAssignmentCycle({
-          run: () => assignments.runCycle(),
+          run: async () => {
+            try {
+              await assignments.runCycle()
+            } finally {
+              await students.expireStalePreviews()
+            }
+          },
           intervalMs: env.ASSIGNMENT_CYCLE_INTERVAL_MS,
           logger,
         })

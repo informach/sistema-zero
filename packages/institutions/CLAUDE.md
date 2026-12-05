@@ -13,6 +13,8 @@ do CSV e a chave estável em `@sistemazero/core/institutions` (`school-students.
   aluno (únicos); FKs compostas para a turma, o cadastro, a planilha e o ano da MESMA escola.
 - **Vagas:** `used` = matrículas ativas (a vaga do G5), `reserved` = solicitadas (guardam o lugar).
   Salvar a planilha cabe se ativas + solicitadas ficam dentro das vagas; ativar, se as ativas ficam.
+  O contrato (mudar as vagas ou ativar) nunca fica abaixo de ativas + solicitadas (`SchoolCounts`
+  traz `seatsReserved`).
   Encerrar libera na hora. Tudo que muda vagas ou lugares de turma pega `lockSeats()` (trava de
   transação por escola, `school-students.repository.ts`), também a mudança do contrato (depois da
   trava dos professores). `studentsByClass` conta as abertas (o limite da turma).
@@ -22,12 +24,23 @@ do CSV e a chave estável em `@sistemazero/core/institutions` (`school-students.
   (`application/school-access.ts`), usado pelos dois. Encerrar o ano (`updateYear`) encerra também
   as matrículas abertas (`fim_do_ano`, `delete_after` = hoje + 90); a turma com matrícula aberta não
   se encerra.
-- **Ordem das travas:** vagas → planilha (`update`) → ano (`share`) → turmas do ano (`share`) no
-  salvar; vagas → turma nova (`share`) → matrícula (`update`) no mudar de turma (turmas antes das
-  matrículas, como encerrar o ano: a ordem contrária dá deadlock, provado na bateria).
+- **Ordem das travas:** vagas → prévias vencidas (`skip locked`) → planilha (`update`) → ano
+  (`share`) → turmas do ano (`share`) no salvar; vagas → turma nova (`share`) → matrícula (`update`)
+  → cadastro no mudar de turma (turmas, matrículas, cadastros, como encerrar o ano: a ordem
+  contrária dá deadlock, provado na bateria).
 - **Rotas** (`students.routes.ts`, prefixo `/institutions/space/:institutionId/school`): `imports*`,
   `students`, `enrollments/:id/activate|end|move`, `years/:yearId/export`. Erros novos 409
-  `SEATS_FULL` e `CLASS_FULL`. `MAX_REQUEST_BODY_BYTES` padrão agora 512 KB (a planilha).
+  `SEATS_FULL` e `CLASS_FULL`. `GET students` em páginas (`limit` até 500, `cursor` =
+  `nextCursor`, ordem nome e id). Corpo: `MAX_REQUEST_BODY_BYTES` 16 KB; só `POST …/imports` aceita
+  512 KB (`requestBodyLimit` no `onParse` do `server.ts`, 413 `PAYLOAD_TOO_LARGE`).
+- **Revisão da E3 (sem migration):** a planilha casa o título INTEIRO da lista
+  `SCHOOL_IMPORT_HEADER_NAMES` (core); a chave do nome guarda letras de qualquer alfabeto e o nome
+  precisa de 2 letras; os tamanhos contam code points (como `char_length`). Duas linhas no mesmo
+  cadastro: a segunda sai `duplicada` (`planSchoolImportRows`). Achado pelo número, salvar atualiza
+  nome, nascimento e `name_key` (`importRegistrationRefresh`). Mudar de turma atualiza `class_id` e
+  `class_name` do cadastro. A prévia com mais de 7 dias vira `descartada` sem os dados
+  (`expireImportPreviews`: a cada pedido da planilha no espaço e, pela equipe, na volta do ciclo da
+  tarefa via `expireStalePreviews`).
 - **Não existe ainda:** o ciclo que apaga depois de `delete_after`, o `.xlsx`, o perfil provisório,
   o bilhete e o crachá (E5) e a vaga no Members (E6). Até o E5, ativar é da gestão ou coordenação.
 

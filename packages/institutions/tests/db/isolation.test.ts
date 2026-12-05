@@ -3014,7 +3014,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       batchA: await tx.findBatch(semente.A.planilha ?? ''),
       enrollmentA: await tx.findEnrollment(semente.A.matricula ?? ''),
       studentA: await tx.student(semente.A.cadastro ?? ''),
-      students: (await tx.students({})).map((r) => r.registration.id),
+      students: (await tx.students({}, { after: null, limit: 500 })).map((r) => r.registration.id),
       byKeys: (await tx.registrationsByKeys(['nome:aluno semente|2016-03-14'])).map((r) => r.id),
       openOfA: (await tx.openEnrollments([semente.A.cadastro ?? ''])).length,
       seats: await tx.seatCounts(),
@@ -3413,9 +3413,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ),
     )
     expect(naTurma?.n).toBe(1)
-    // 18 ativas e três solicitadas ocupam as 21 vagas (a solicitada guarda o lugar). O contrato
-    // baixa para 20 (nunca abaixo das ativas): a da turma de um lugar ativa (19) e as outras duas,
-    // ao mesmo tempo, disputam a última vaga; só uma cabe.
+    // 18 ativas e três solicitadas ocupam as 21 vagas (a solicitada guarda o lugar). Baixar o
+    // contrato para 20 é recusado (revisão da E3: nunca abaixo das ativas mais as solicitadas). O
+    // contrato que já estava abaixo (dado de antes da regra, gravado direto) mostra a trava da
+    // ativação: a da turma de um lugar ativa (19) e as outras duas, ao mesmo tempo, disputam a
+    // última vaga; só uma cabe.
     await ativas(C, grande.id, 18)
     const terceira = await students.preview(
       C,
@@ -3423,7 +3425,12 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       gestao,
     )
     expect((await students.apply(C, terceira.batch.id, gestao)).batch.summary.ok).toBe(2)
-    await admin.updateContract(C, contrato.id, { seats: 20 }, ACTOR)
+    expect(
+      await erroDe(() => admin.updateContract(C, contrato.id, { seats: 20 }, ACTOR)),
+    ).toBeInstanceOf(SchoolConflictError)
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.contracts set seats = 20 where id = ${contrato.id}`),
+    )
     const daTurmaUnica = (await students.students(C, gestao, { classId: unica.id })).students[0]
     await students.activate(C, daTurmaUnica?.enrollment?.id ?? '', gestao)
     const solicitadas = (await students.students(C, gestao, { status: 'solicitada' })).students
@@ -3575,6 +3582,174 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(depois).toEqual({ n: 1, reason: 'fim_do_ano' })
     expect(origem.id).not.toBe(alvo.id)
+  })
+
+  test('E3 (revisão): o cadastro repetido, o número que corrige, a turma do cadastro, as vagas com as solicitadas e as páginas', async () => {
+    const { students, admin, C, gestao, contrato, turmas } = await escolaE3('escola-e3-revisao', {
+      seats: 25,
+      capacities: [40, 40],
+    })
+    const [quinto, sexto] = turmas
+    if (!quinto || !sexto) throw new Error('seed')
+    const COM_NUMERO = 'nome;turma;nascimento;e-mail do responsável;matrícula'
+    const entrar = async (linhas: string[]) => {
+      const { batch } = await students.preview(
+        C,
+        { csv: [COM_NUMERO, ...linhas].join('\n') },
+        gestao,
+      )
+      return (await students.apply(C, batch.id, gestao)).batch
+    }
+    // O Theo entra sem número e o 77 com número; os dois saem.
+    await entrar(['Theo Almeida Costa;5º A;14/03/2016;;', 'Caio Nunes;5º A;03/02/2016;;77'])
+    for (const aluno of (await students.students(C, gestao)).students)
+      await students.end(C, aluno.enrollment?.id ?? '', gestao)
+    // Dois números para o Theo (que não tinha): só a primeira linha entra; salvar não dá 409.
+    // O 77 volta com o nome e o nascimento corrigidos pela secretaria.
+    const salva = await entrar([
+      'Theo Almeida Costa;5º A;14/03/2016;;101',
+      'Theo Almeida Costa;5º A;14/03/2016;;102',
+      'Caio Nunes da Silva;5º A;04/02/2016;;77',
+    ])
+    expect(salva.rows.map((r) => r.outcome)).toEqual(['ok', 'duplicada', 'ok'])
+    const cadastros = await withStaff(connection.db, (tx) =>
+      tx.execute<{
+        stable_key: string
+        full_name: string
+        birth_date: string
+        name_key: string
+      }>(sql`
+        select stable_key, full_name, birth_date::text, name_key from institutions.learner_registrations
+        where institution_id = ${C} order by stable_key`),
+    )
+    expect([...cadastros]).toEqual([
+      {
+        stable_key: 'ra:101',
+        full_name: 'Theo Almeida Costa',
+        birth_date: '2016-03-14',
+        name_key: 'nome:theo almeida costa|2016-03-14',
+      },
+      {
+        stable_key: 'ra:77',
+        full_name: 'Caio Nunes da Silva',
+        birth_date: '2016-02-04',
+        name_key: 'nome:caio nunes da silva|2016-02-04',
+      },
+    ])
+    // Mudar de turma leva o cadastro junto (class_id e class_name), na mesma transação.
+    const theo = (await students.students(C, gestao)).students.find(
+      (s) => s.fullName === 'Theo Almeida Costa',
+    )
+    await students.move(C, theo?.enrollment?.id ?? '', sexto.id, gestao)
+    const [turmaDoCadastro] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ class_id: string; class_name: string }>(sql`
+        select class_id, class_name from institutions.learner_registrations where id = ${theo?.registrationId}`),
+    )
+    expect(turmaDoCadastro).toEqual({ class_id: sexto.id, class_name: '6º ano A' })
+    // 21 ativas e as 2 solicitadas: 23. Baixar para 22 é recusado (só as ativas caberiam); 23 cabe.
+    await ativas(C, quinto.id, 21)
+    const baixar = await erroDe(() => admin.updateContract(C, contrato.id, { seats: 22 }, ACTOR))
+    expect(baixar).toBeInstanceOf(SchoolConflictError)
+    expect((baixar as Error).message).toContain('esperando o acesso')
+    expect((await admin.updateContract(C, contrato.id, { seats: 23 }, ACTOR)).seats).toBe(23)
+    // As páginas no SQL de verdade: 23 alunos abertos, de 5 em 5, sem repetir nem pular. Dois deles
+    // passam a ter o mesmo nome: o empate sai pelo id, na mesma ordem do `order by`.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.learner_registrations set full_name = 'Aluno Igual'
+        where institution_id = ${C} and stable_key in ('ra:9000', 'ra:9001')`),
+    )
+    const vistos: string[] = []
+    let cursor: string | undefined
+    for (let i = 0; i < 10; i++) {
+      const page = await students.students(C, gestao, { limit: '5', cursor })
+      vistos.push(...page.students.map((s) => s.registrationId))
+      if (!page.nextCursor) break
+      cursor = page.nextCursor
+    }
+    const todos = (await students.students(C, gestao, { limit: '500' })).students
+    expect(todos).toHaveLength(23)
+    expect(vistos).toEqual(todos.map((s) => s.registrationId))
+    expect(new Set(vistos).size).toBe(23)
+  })
+
+  test('E3 (revisão): a prévia esquecida passa de 7 dias e perde os dados, no espaço e no ciclo da equipe', async () => {
+    const { students, C, gestao } = await escolaE3('escola-e3-previa-velha')
+    const outra = await escolaE3('escola-e3-previa-velha-2')
+    const csv = `${CSV_CABECALHO}\nAna Lima;5º A;01/01/2016;mae@email.com`
+    const velha = (await students.preview(C, { csv }, gestao)).batch
+    const nova = (await students.preview(C, { csv }, gestao)).batch
+    const daOutra = (await outra.students.preview(outra.C, { csv }, outra.gestao)).batch
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.import_batches set created_at = now() - interval '8 days'
+        where id in (${velha.id}, ${daOutra.id})`),
+    )
+    const linhas = (id: string) =>
+      withStaff(connection.db, async (tx) => {
+        const [row] = await tx.execute<{ status: string; rows: string }>(
+          sql`select status, rows::text as rows from institutions.import_batches where id = ${id}`,
+        )
+        return row
+          ? { status: row.status, rows: JSON.parse(row.rows) as Record<string, unknown>[] }
+          : null
+      })
+    // Qualquer pedido da planilha da escola descarta as dela: a velha perde os dados, a nova fica.
+    expect((await students.batch(C, velha.id, gestao)).batch.status).toBe('descartada')
+    expect(await linhas(velha.id)).toEqual({
+      status: 'descartada',
+      rows: [
+        expect.objectContaining({
+          line: 2,
+          outcome: 'ok',
+          fullName: null,
+          className: null,
+          birthDate: null,
+          birthDateText: null,
+          guardianEmail: null,
+          stableKey: null,
+          nameKey: null,
+        }),
+      ],
+    })
+    expect((await linhas(nova.id))?.status).toBe('previa')
+    expect((await linhas(nova.id))?.rows[0]?.fullName).toBe('Ana Lima')
+    // A da outra escola não é alcançada pelo espaço de C; o ciclo da equipe descarta.
+    expect((await linhas(daOutra.id))?.status).toBe('previa')
+    const equipe = new DrizzleSchoolStaffRepository(connection.db)
+    const corte = new Date(Date.now() - 7 * 86_400_000)
+    expect(await equipe.expireImportPreviews(corte)).toBeGreaterThanOrEqual(1)
+    expect(await linhas(daOutra.id)).toMatchObject({
+      status: 'descartada',
+      rows: [expect.objectContaining({ fullName: null, guardianEmail: null })],
+    })
+    expect((await linhas(nova.id))?.status).toBe('previa')
+    // A descartada pelo prazo não salva mais.
+    const erro = await erroDe(() => students.apply(C, velha.id, gestao))
+    expect((erro as Error).message).toContain('descartada')
+    // A prévia travada por quem salva agora fica para depois (skip locked): ninguém espera.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.import_batches set created_at = now() - interval '8 days'
+        where id = ${nova.id}`),
+    )
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const segurando = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`select id from institutions.import_batches where id = ${nova.id} for update`
+      pronta()
+      await solto
+    })
+    await Promise.race([travada, segurando])
+    expect(await equipe.expireImportPreviews(corte)).toBe(0)
+    soltar()
+    await segurando
+    expect(await equipe.expireImportPreviews(corte)).toBe(1)
+    expect((await linhas(nova.id))?.status).toBe('descartada')
   })
 
   test('E3: prova por mutação: abrir a política das matrículas deixa B ler a matrícula de A', async () => {

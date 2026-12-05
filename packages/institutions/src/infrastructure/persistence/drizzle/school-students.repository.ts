@@ -2,22 +2,24 @@ import {
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   type SchoolEnrollmentStatus,
 } from '@sistemazero/core/institutions'
-import { type AnyColumn, and, asc, desc, eq, inArray, or, type SQL, sql } from 'drizzle-orm'
-import type {
-  ClassEnrollmentPatch,
-  ClassEnrollmentRecord,
-  ClassEnrollmentWithClass,
-  ImportBatchPatch,
-  ImportBatchRecord,
-  LearnerRegistrationPatch,
-  LearnerRegistrationRecord,
-  NewClassEnrollment,
-  NewImportBatch,
-  NewLearnerRegistration,
-  SchoolExportRow,
-  SchoolSeatCounts,
-  SchoolStudentRecord,
-  SchoolStudentsFilter,
+import { type AnyColumn, and, asc, desc, eq, inArray, lt, or, type SQL, sql } from 'drizzle-orm'
+import {
+  type ClassEnrollmentPatch,
+  type ClassEnrollmentRecord,
+  type ClassEnrollmentWithClass,
+  type ImportBatchPatch,
+  type ImportBatchRecord,
+  type LearnerRegistrationPatch,
+  type LearnerRegistrationRecord,
+  type NewClassEnrollment,
+  type NewImportBatch,
+  type NewLearnerRegistration,
+  type SchoolExportRow,
+  type SchoolSeatCounts,
+  type SchoolStudentRecord,
+  type SchoolStudentsFilter,
+  type SchoolStudentsPage,
+  STRIPPED_IMPORT_ROW_FIELDS,
 } from '../../../domain/school-students'
 import { classEnrollments, classes, importBatches, learnerRegistrations } from './schema'
 import type { Transaction } from './tenant'
@@ -297,11 +299,14 @@ export async function endEnrollmentsOfYear(
 
 /**
  * Os alunos com a matrícula "de agora" de cada um: a aberta ou, sem ela, a mais nova (o único
- * parcial garante uma aberta por cadastro). Sem situação no filtro, só as matrículas abertas.
+ * parcial garante uma aberta por cadastro). Sem situação no filtro, só as matrículas abertas. Em
+ * páginas por nome e id (revisão da E3): `(full_name, id) > (o último da página anterior)`, a mesma
+ * ordem e a mesma collation do `order by`, com o índice `learner_registrations_name_idx`.
  */
 export async function studentsOf(
   tx: Transaction,
   filter: SchoolStudentsFilter & { registrationId?: string },
+  page: SchoolStudentsPage,
 ): Promise<SchoolStudentRecord[]> {
   const current = tx
     .selectDistinctOn([classEnrollments.registrationId], {
@@ -356,10 +361,13 @@ export async function studentsOf(
         filter.registrationId ? eq(learnerRegistrations.id, filter.registrationId) : undefined,
         filter.classId ? eq(current.classId, filter.classId) : undefined,
         statusFilter,
+        page.after
+          ? sql`(${learnerRegistrations.fullName}, ${learnerRegistrations.id}) > (${page.after.fullName}, ${page.after.id}::uuid)`
+          : undefined,
       ),
     )
     .orderBy(asc(learnerRegistrations.fullName), asc(learnerRegistrations.id))
-    .limit(5000)
+    .limit(page.limit)
   return rows.map((r) => ({
     registration: registrationRecord(r.registration),
     enrollment:
@@ -429,6 +437,50 @@ export async function updateBatch(
     .where(eq(importBatches.id, id))
     .returning()
   return row ? batchRecord(row) : null
+}
+
+/**
+ * Revisão da E3: descarta as prévias criadas antes de `before` e tira das linhas os dados dos alunos
+ * (`STRIPPED_IMPORT_ROW_FIELDS` por cima de cada linha do `jsonb`, na ordem). No espaço, a política
+ * filtra a escola (`institutionId` nulo); na equipe, `null` alcança todas. `skip locked`: a prévia
+ * travada por quem salva ou descarta agora fica para a próxima vez, e ninguém espera ninguém.
+ */
+export async function expireImportPreviews(
+  tx: Transaction,
+  before: Date,
+  institutionId: string | null = null,
+): Promise<number> {
+  const stale = await tx
+    .select({ id: importBatches.id })
+    .from(importBatches)
+    .where(
+      and(
+        scoped(importBatches.institutionId, institutionId),
+        eq(importBatches.status, 'previa'),
+        lt(importBatches.createdAt, before),
+      ),
+    )
+    .orderBy(asc(importBatches.id))
+    .for('update', { skipLocked: true })
+  if (!stale.length) return 0
+  const expired = await tx
+    .update(importBatches)
+    .set({
+      status: 'descartada',
+      rows: sql`coalesce((select jsonb_agg(r.value || ${JSON.stringify(STRIPPED_IMPORT_ROW_FIELDS)}::jsonb order by r.ordinality) from jsonb_array_elements(${importBatches.rows}) with ordinality as r), '[]'::jsonb)`,
+      updatedAt: sql`now()`,
+    })
+    .where(
+      and(
+        inArray(
+          importBatches.id,
+          stale.map((batch) => batch.id),
+        ),
+        eq(importBatches.status, 'previa'),
+      ),
+    )
+    .returning({ id: importBatches.id })
+  return expired.length
 }
 
 export async function exportRowsOf(tx: Transaction, yearId: string): Promise<SchoolExportRow[]> {

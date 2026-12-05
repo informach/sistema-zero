@@ -38,15 +38,16 @@ const EnvSchema = z
     PORT: z.coerce.number().int().positive().default(3016),
     HOST: z.string().min(1).default('::'),
     /**
-     * Teto do corpo no Bun.serve (413 automático). E3 (04/12/2026): 512 KB, para a planilha da
-     * secretaria (até 500 alunos e 200 mil caracteres no JSON); as outras rotas têm a régua do
-     * corpo no schema e, na borda, o próprio teto.
+     * Teto do corpo das rotas do serviço (413). Revisão da E3 (04/12/2026): volta a 16 KB; só a
+     * prévia da planilha da secretaria (`POST …/school/imports`) aceita até 512 KB
+     * (`SCHOOL_IMPORT_MAX_BODY_BYTES`, no código). O Bun.serve aceita até o maior dos dois e o
+     * `onParse` do servidor confere o teto de cada rota.
      */
     MAX_REQUEST_BODY_BYTES: z.coerce
       .number()
       .int()
       .positive()
-      .default(512 * 1024),
+      .default(16 * 1024),
 
     DATABASE_URL: z.string().min(1, 'DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),

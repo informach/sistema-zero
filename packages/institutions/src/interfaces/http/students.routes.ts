@@ -2,6 +2,22 @@ import { Elysia, t } from 'elysia'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import { assertInternalCaller, schoolActor } from './auth'
 
+/**
+ * O teto do corpo da prévia da planilha (até 500 alunos e 200 mil caracteres no JSON). Só esta rota
+ * passa dos 16 KB do serviço (`MAX_REQUEST_BODY_BYTES`): o `onParse` do servidor escolhe o teto pelo
+ * caminho (`requestBodyLimit`).
+ */
+export const SCHOOL_IMPORT_MAX_BODY_BYTES = 512 * 1024
+
+const IMPORT_PREVIEW_PATH = /^\/institutions\/space\/[^/]+\/school\/imports\/?$/
+
+/** O teto do corpo deste pedido: o da prévia da planilha (POST `…/school/imports`) ou o do serviço. */
+export function requestBodyLimit(request: Request, serviceLimit: number): number {
+  return request.method === 'POST' && IMPORT_PREVIEW_PATH.test(new URL(request.url).pathname)
+    ? Math.max(serviceLimit, SCHOOL_IMPORT_MAX_BODY_BYTES)
+    : serviceLimit
+}
+
 const uuid = t.String({ format: 'uuid' })
 const spaceParams = t.Object({ institutionId: uuid })
 const batchParams = t.Object({ institutionId: uuid, batchId: uuid })
@@ -9,7 +25,8 @@ const enrollmentParams = t.Object({ institutionId: uuid, enrollmentId: uuid })
 const yearParams = t.Object({ institutionId: uuid, yearId: uuid })
 // A régua de cada campo é a do serviço e a do core (a frase vai no 400 `SCHOOL_INVALID`): aqui só a
 // forma. O texto da planilha passa do teto do core de propósito: quem passa um pouco recebe a frase
-// do core ("grande demais"), não o envelope fixo; o teto de verdade é o do corpo (`MAX_REQUEST_BODY_BYTES`).
+// do core ("grande demais"), não o envelope fixo; o teto de verdade é o do corpo
+// (`SCHOOL_IMPORT_MAX_BODY_BYTES`, só nesta rota).
 const importBody = t.Object({
   fileName: t.Optional(t.String({ maxLength: 500 })),
   csv: t.String({ maxLength: 400_000 }),
@@ -18,6 +35,9 @@ const importBody = t.Object({
 const studentsQuery = t.Object({
   classId: t.Optional(uuid),
   status: t.Optional(t.String({ maxLength: 20 })),
+  // A página: o `nextCursor` da anterior e quantos por vez (o serviço confere, com a frase).
+  cursor: t.Optional(t.String({ maxLength: 1000 })),
+  limit: t.Optional(t.String({ maxLength: 10 })),
 })
 const moveBody = t.Object({ classId: uuid })
 const emptyBody = t.Optional(t.Object({}))
@@ -31,7 +51,8 @@ const emptyBody = t.Optional(t.Object({}))
  *
  * - `POST /imports` `{fileName?, csv, schoolYearId?}` (201): a prévia da planilha (G8).
  * - `GET /imports/:batchId`, `POST /imports/:batchId/apply` e `/discard`.
- * - `GET /students?classId=&status=` (G9): os alunos com a matrícula de agora.
+ * - `GET /students?classId=&status=&cursor=&limit=` (G9): os alunos com a matrícula de agora, em
+ *   páginas por nome (200 sem dizer, até 500; `nextCursor` pede a próxima).
  * - `POST /enrollments/:enrollmentId/activate`, `/end` e `/move` `{classId}`.
  * - `GET /years/:yearId/export`: a planilha das turmas do ano (CSV, para baixar).
  */
@@ -92,6 +113,8 @@ export function studentRoutes(deps: {
         return deps.students.students(institutionId, schoolActor(headers, institutionId), {
           classId: query.classId,
           status: query.status,
+          cursor: query.cursor,
+          limit: query.limit,
         })
       },
       { params: spaceParams, query: studentsQuery },

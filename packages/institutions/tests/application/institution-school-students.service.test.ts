@@ -52,11 +52,14 @@ async function montar() {
   const world = new InMemorySchoolWorld(staff, store)
   const gateway = new FakeInstitutionsGateway()
   const clock = { now: new Date('2026-12-04T15:00:00Z') }
+  // A data da planilha enviada é a do relógio do serviço (o `created_at` do banco é o de agora).
+  world.clock = () => clock.now
   const deps = {
     tenant: (id: string) => world.tenant(id),
     gateway,
     logger: silentLogger,
     clock: () => clock.now,
+    staff: world.staffRepository(),
   }
   const schools = new InstitutionSchoolService(deps)
   const students = new InstitutionSchoolStudentsService(deps)
@@ -259,9 +262,11 @@ describe('a planilha da secretaria (G8)', () => {
     )
     world.locks.length = 0
     const salvo = (await students.apply(A, batch.id, coordenacao)).batch
-    // A trava das vagas, a linha da planilha, o ano e as turmas do ano, nesta ordem.
+    // A trava das vagas, as prévias esquecidas (`skip locked`, ninguém espera), a linha da planilha,
+    // o ano e as turmas do ano, nesta ordem.
     expect(world.locks).toEqual([
       'seats',
+      'previews:expire',
       `batch:update:${batch.id}`,
       `year:share:${ano.id}`,
       `classes:share:${ano.id}`,
@@ -343,6 +348,140 @@ describe('a planilha da secretaria (G8)', () => {
     expect(await falha(() => students.discard(A, outra.batch.id, gestao))).toBeInstanceOf(
       SchoolConflictError,
     )
+  })
+
+  test('revisão: duas linhas que acham o mesmo cadastro não ficam as duas prontas para entrar', async () => {
+    const ctx = await montar()
+    const { students, world, A } = ctx
+    const COM_NUMERO = 'nome;turma;nascimento;e-mail do responsável;matrícula'
+    // O Theo entrou sem número e saiu; a Ana entrou com o número 5 e saiu.
+    const antes = await importar(
+      ctx,
+      [COM_NUMERO, 'Theo Almeida Costa;5º B;14/03/2016;;', 'Ana Lima;5º B;01/01/2016;;5'].join(
+        '\n',
+      ),
+    )
+    for (const aluno of antes) await students.end(A, aluno.enrollment?.id ?? '', gestao)
+    const theo = antes.find((s) => s.fullName === 'Theo Almeida Costa')
+    const ana = antes.find((s) => s.fullName === 'Ana Lima')
+    // Dois números diferentes para o Theo (cadastrado sem número): os dois achariam o mesmo cadastro
+    // pelo nome. A Ana pelo número (com outro nome) e pelo nome (sem número): o mesmo cadastro.
+    const { batch } = await students.preview(
+      A,
+      {
+        csv: [
+          COM_NUMERO,
+          'Theo Almeida Costa;5º B;14/03/2016;;101',
+          'Theo Almeida Costa;5º B;14/03/2016;;102',
+          'Ana Maria Lima;5º B;01/01/2016;;5',
+          'Ana Lima;5º B;01/01/2016;;',
+        ].join('\n'),
+      },
+      gestao,
+    )
+    expect(batch.rows.map((r) => [r.line, r.outcome, r.registrationId])).toEqual([
+      [2, 'ok', theo?.registrationId],
+      [3, 'duplicada', theo?.registrationId],
+      [4, 'ok', ana?.registrationId],
+      [5, 'duplicada', ana?.registrationId],
+    ])
+    expect(batch.rows[1]?.message).toBe(
+      'É o mesmo aluno da linha 2, que já está cadastrado na escola. Confira o nome, o nascimento e a matrícula das duas linhas.',
+    )
+    expect(batch.summary).toMatchObject({ ok: 2, duplicada: 2 })
+    expect(batch.seats).toMatchObject({ reserved: 2 })
+    // Salvar não esbarra na matrícula aberta repetida: entram as duas primeiras, uma vez cada.
+    const salvo = (await students.apply(A, batch.id, gestao)).batch
+    expect(salvo.summary).toMatchObject({ ok: 2, duplicada: 2 })
+    expect(
+      world.state.enrollments.filter((e) => e.status === 'solicitada').map((e) => e.registrationId),
+    ).toEqual([theo?.registrationId, ana?.registrationId])
+    expect(world.state.registrations.map((r) => r.stableKey)).toEqual(['ra:101', 'ra:5'])
+  })
+
+  test('revisão: achado pelo número, o cadastro ganha o nome e o nascimento da planilha', async () => {
+    const ctx = await montar()
+    const { students, world, A } = ctx
+    const COM_NUMERO = 'nome;turma;nascimento;e-mail do responsável;matrícula'
+    const antes = await importar(
+      ctx,
+      [COM_NUMERO, 'Theo Almeida Costa;5º B;14/03/2016;;77', 'Ana Lima;5º B;01/01/2016;;'].join(
+        '\n',
+      ),
+    )
+    for (const aluno of antes) await students.end(A, aluno.enrollment?.id ?? '', gestao)
+    // A secretaria corrigiu o nome e o nascimento do 77; a Ana volta pelo nome (em maiúsculas).
+    const { batch } = await students.preview(
+      A,
+      {
+        csv: [
+          COM_NUMERO,
+          'Theo Almeida da Costa;5º B;15/03/2016;;77',
+          'ANA LIMA;5º B;01/01/2016;;',
+        ].join('\n'),
+      },
+      gestao,
+    )
+    expect(batch.rows.map((r) => [r.outcome, r.message])).toEqual([
+      [
+        'ok',
+        'Já estava cadastrado: volta para a turma 5º ano B. O nome e o nascimento passam a ser os desta planilha.',
+      ],
+      ['ok', 'Já estava cadastrado: volta para a turma 5º ano B.'],
+    ])
+    await students.apply(A, batch.id, gestao)
+    expect(
+      world.state.registrations.map((r) => [r.stableKey, r.fullName, r.birthDate, r.nameKey]),
+    ).toEqual([
+      ['ra:77', 'Theo Almeida da Costa', '2016-03-15', 'nome:theo almeida da costa|2016-03-15'],
+      // Pelo nome, os dados ficam (são os mesmos, sem acento e sem maiúsculas).
+      ['nome:ana lima|2016-01-01', 'Ana Lima', '2016-01-01', 'nome:ana lima|2016-01-01'],
+    ])
+  })
+
+  test('revisão: a prévia esquecida passa de 7 dias, perde os dados e não salva mais', async () => {
+    const ctx = await montar()
+    const { students, world, clock, A } = ctx
+    const csv = planilha('Theo Almeida Costa;5º B;14/03/2016;mae@email.com')
+    const velha = (await students.preview(A, { csv }, gestao)).batch
+    // Seis dias depois, ainda vale.
+    clock.now = new Date('2026-12-10T15:00:00Z')
+    expect((await students.batch(A, velha.id, gestao)).batch.status).toBe('previa')
+    // Com mais de 7 dias, qualquer pedido da planilha da escola descarta e tira os dados das linhas.
+    clock.now = new Date('2026-12-11T15:00:01Z')
+    const lida = (await students.batch(A, velha.id, gestao)).batch
+    expect(lida.status).toBe('descartada')
+    expect(lida.rows[0]).toMatchObject({
+      line: 2,
+      outcome: 'ok',
+      fullName: null,
+      className: null,
+      birthDate: null,
+      birthDateText: null,
+      guardianEmail: null,
+    })
+    const stored = world.state.batches.find((b) => b.id === velha.id)
+    expect([stored?.rows[0]?.stableKey, stored?.rows[0]?.nameKey]).toEqual([null, null])
+    const erro = await falha(() => students.apply(A, velha.id, gestao))
+    expect((erro as Error).message).toContain('descartada')
+    expect(world.state.registrations).toEqual([])
+    // A nova prévia (de agora) não é tocada; o ciclo, pela porta da equipe, descarta a esquecida.
+    const nova = (await students.preview(A, { csv }, gestao)).batch
+    expect(await students.expireStalePreviews()).toBe(0)
+    clock.now = new Date('2026-12-19T15:00:00Z')
+    expect(await students.expireStalePreviews()).toBe(1)
+    expect(world.state.batches.find((b) => b.id === nova.id)).toMatchObject({
+      status: 'descartada',
+    })
+    expect(world.state.batches.find((b) => b.id === nova.id)?.rows[0]?.fullName).toBeNull()
+    // Sem a porta da equipe, o ciclo não faz nada (fica o descarte a cada pedido).
+    const semEquipe = new InstitutionSchoolStudentsService({
+      tenant: (id: string) => world.tenant(id),
+      gateway: ctx.gateway,
+      logger: silentLogger,
+      clock: () => clock.now,
+    })
+    expect(await semEquipe.expireStalePreviews()).toBe(0)
   })
 
   test('as recusas: planilha que não dá para ler, sem ano letivo, ano encerrado, papel e escola', async () => {
@@ -458,6 +597,75 @@ describe('a matrícula na turma e as vagas', () => {
     )
   })
 
+  test('revisão: as vagas do contrato nunca ficam abaixo das ativas mais as solicitadas', async () => {
+    const ctx = await montar()
+    const { admin, world, A } = ctx
+    const [contrato] = (await admin.view(A)).contracts
+    if (!contrato) throw new Error('seed')
+    await admin.updateContract(A, contrato.id, { seats: 25 }, EQUIPE)
+    // 20 ativas e 3 solicitadas (que guardam o lugar): 23 matrículas.
+    await importar(
+      ctx,
+      planilha(
+        'Ana Lima;5º B;01/01/2016;',
+        'Bia Lima;5º B;02/01/2016;',
+        'Cris Lima;5º B;03/01/2016;',
+      ),
+    )
+    world.seatsUsed.set(A, 20)
+    const baixar = await falha(() => admin.updateContract(A, contrato.id, { seats: 22 }, EQUIPE))
+    expect(baixar).toBeInstanceOf(SchoolConflictError)
+    expect((baixar as Error).message).toBe(
+      'Não dá para ter menos vagas do que alunos com matrícula ativa ou esperando o acesso nas turmas.',
+    )
+    expect((await admin.updateContract(A, contrato.id, { seats: 23 }, EQUIPE)).seats).toBe(23)
+    // O contrato novo também: 18 ativas e 3 solicitadas não cabem em 20 vagas.
+    await admin.end(A, contrato.id, EQUIPE)
+    world.seatsUsed.set(A, 18)
+    const novo = await admin.createContract(A, { seats: 20, startsOn: '2027-02-01' }, EQUIPE)
+    const ativar = await falha(() => admin.activate(A, novo.id, EQUIPE))
+    expect((ativar as Error).message).toContain('esperando o acesso')
+    world.seatsUsed.set(A, 17)
+    expect((await admin.activate(A, novo.id, EQUIPE)).status).toBe('ativo')
+  })
+
+  test('revisão: a lista dos alunos vem em páginas pelo nome, com o cursor da próxima', async () => {
+    const ctx = await montar()
+    const { students, A } = ctx
+    await importar(
+      ctx,
+      planilha(
+        'Eva Lima;5º B;05/01/2016;',
+        'Ana Lima;5º B;01/01/2016;',
+        'Duda Lima;5º B;04/01/2016;',
+        'Bia Lima;5º B;02/01/2016;',
+        'Cris Lima;5º B;03/01/2016;',
+      ),
+    )
+    const nomes: string[][] = []
+    let cursor: string | undefined
+    for (let i = 0; i < 5; i++) {
+      const page = await students.students(A, gestao, { limit: '2', cursor })
+      nomes.push(page.students.map((s) => s.fullName))
+      // As contagens são da escola inteira em toda página.
+      expect(page.counts.solicitada).toBe(5)
+      if (!page.nextCursor) break
+      cursor = page.nextCursor
+    }
+    expect(nomes).toEqual([['Ana Lima', 'Bia Lima'], ['Cris Lima', 'Duda Lima'], ['Eva Lima']])
+    // Sem dizer, 200 por página: todos de uma vez, sem próxima.
+    const todos = await students.students(A, gestao)
+    expect([todos.students.length, todos.nextCursor]).toEqual([5, null])
+    for (const limit of ['0', '501', 'dez', '2.5'])
+      expect((await falha(() => students.students(A, gestao, { limit }))) as Error).toMatchObject({
+        message: 'Peça de 1 a 500 alunos por página.',
+      })
+    for (const torto of ['nao-e-cursor', Buffer.from('["Ana",1]').toString('base64url')])
+      expect(await falha(() => students.students(A, gestao, { cursor: torto }))).toBeInstanceOf(
+        SchoolInvalidError,
+      )
+  })
+
   test('sem contrato em vigor, a planilha diz sem vaga e ninguém ativa', async () => {
     const ctx = await montar()
     const { students, admin, A } = ctx
@@ -518,6 +726,12 @@ describe('a matrícula na turma e as vagas', () => {
       enrollment: { classId: quinto.id, className: '5º ano B', status: 'ativa', endedAt: null },
     })
     expect(mudou.enrollment?.id).not.toBe(ana.enrollment.id)
+    // Revisão: o cadastro acompanha a turma nova na mesma transação.
+    expect(
+      world.state.registrations
+        .filter((r) => r.id === ana.registrationId)
+        .map((r) => [r.classId, r.className]),
+    ).toEqual([[quinto.id, '5º ano B']])
     const antiga = world.state.enrollments.find((e) => e.id === ana.enrollment?.id)
     expect(antiga).toMatchObject({
       status: 'encerrada',

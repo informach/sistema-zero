@@ -79,7 +79,8 @@ const MESSAGES = {
   discardCharged: 'Este rascunho tem cobrança e não pode ser descartado.',
   inForceFields: 'Depois de ativo, o contrato só muda as vagas, os professores e o fim.',
   noticeFields: 'Em aviso, o contrato só muda as vagas e os professores.',
-  seatsUsed: 'Não dá para ter menos vagas do que alunos com matrícula ativa.',
+  seatsUsed:
+    'Não dá para ter menos vagas do que alunos com matrícula ativa ou esperando o acesso nas turmas.',
   teachers:
     'Não dá para ter menos professores no plano do que os convidados e os que já aceitaram.',
   charge_contract: 'Um contrato em rascunho não é cobrado. Ative o contrato antes.',
@@ -351,8 +352,8 @@ export class InstitutionSchoolAdminService {
    * No rascunho, tudo muda. Em vigor, só as vagas, os professores e o fim (as faixas e a
    * implantação ficam congeladas); em aviso, só as vagas e os professores; encerrado, nada. As datas,
    * o total do mês (que cabe numa cobrança) e as contagens são conferidos com a linha do contrato
-   * travada e relida: as vagas nunca ficam abaixo dos alunos com matrícula ativa, e o limite de
-   * professores nunca abaixo dos convidados e aceitos.
+   * travada e relida: as vagas nunca ficam abaixo das matrículas ativas mais as solicitadas (que
+   * guardam o lugar), e o limite de professores nunca abaixo dos convidados e aceitos.
    */
   async updateContract(
     institutionId: string,
@@ -395,8 +396,8 @@ export class InstitutionSchoolAdminService {
           isSchoolContractInForce(fresh.status) &&
           (change.seats !== undefined || change.maxTeachers !== undefined)
         ) {
-          const { seatsUsed, professors } = await counts()
-          if (change.seats !== undefined && change.seats < seatsUsed)
+          const { seatsUsed, seatsReserved, professors } = await counts()
+          if (change.seats !== undefined && change.seats < seatsUsed + seatsReserved)
             throw new SchoolConflictError(MESSAGES.seatsUsed)
           if (change.maxTeachers !== undefined && change.maxTeachers < professors)
             throw new SchoolConflictError(MESSAGES.teachers)
@@ -415,7 +416,8 @@ export class InstitutionSchoolAdminService {
 
   /**
    * Rascunho → em vigor (um só por escola). Já em vigor devolve igual. As vagas e o limite de
-   * professores conferidos são os da linha travada (uma mudança no meio não escapa da conta).
+   * professores conferidos são os da linha travada (uma mudança no meio não escapa da conta); as
+   * vagas cobrem as matrículas ativas e as solicitadas que já estão nas turmas.
    */
   async activate(
     institutionId: string,
@@ -430,8 +432,9 @@ export class InstitutionSchoolAdminService {
       contractId,
       ['rascunho'],
       async (fresh, counts) => {
-        const { seatsUsed, professors } = await counts()
-        if (fresh.seats < seatsUsed) throw new SchoolConflictError(MESSAGES.seatsUsed)
+        const { seatsUsed, seatsReserved, professors } = await counts()
+        if (fresh.seats < seatsUsed + seatsReserved)
+          throw new SchoolConflictError(MESSAGES.seatsUsed)
         if (fresh.maxTeachers < professors) throw new SchoolConflictError(MESSAGES.teachers)
         return { status: 'ativo' }
       },

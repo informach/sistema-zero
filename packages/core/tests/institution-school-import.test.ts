@@ -10,6 +10,8 @@ import {
   parseSchoolBirthDate,
   parseSchoolImportCsv,
   SCHOOL_ENROLLMENT_STATUSES,
+  SCHOOL_IMPORT_COLUMNS,
+  SCHOOL_IMPORT_HEADER_NAMES,
   SCHOOL_IMPORT_MAX_ROWS,
   SCHOOL_IMPORT_ROW_OUTCOMES,
   schoolClassMatchKey,
@@ -160,6 +162,107 @@ describe('a leitura da planilha (E3)', () => {
       // Com número, mas a primeira não tinha: o mesmo aluno.
       [8, 2],
     ])
+  })
+
+  test('revisão: o título vale inteiro, da lista; parecido não vira coluna e o repetido recusa', () => {
+    // "Data da matrícula", "Situação da matrícula", "Local de nascimento", "Professor da turma" e
+    // "E-mail do aluno" só parecem as colunas: são ignoradas (antes, viravam matrícula, nascimento,
+    // turma e e-mail, e a planilha era recusada por coluna repetida).
+    const parsed = ler(
+      'Nº de matrícula;Nome do aluno;Data da matrícula;Situação da matrícula;Turma;Professor da turma;' +
+        'Data de nascimento;Local de nascimento;E-mail do aluno;E-mail do responsável\n' +
+        '00123;Caio Nunes;01/02/2026;Ativa;5º B;Paula;03/02/2016;Recife;caio@escola.br;mae@email.com\n',
+    )
+    expect(parsed.columns).toEqual(['matricula', 'nome', 'turma', 'nascimento', 'email'])
+    expect(parsed.ignoredColumns).toEqual([
+      'Data da matrícula',
+      'Situação da matrícula',
+      'Professor da turma',
+      'Local de nascimento',
+      'E-mail do aluno',
+    ])
+    expect(parsed.rows[0]).toMatchObject({
+      fullName: 'Caio Nunes',
+      className: '5º B',
+      birthDate: '2016-02-03',
+      guardianEmail: 'mae@email.com',
+      registrationNumber: '123',
+      issues: [],
+    })
+    // Os nomes aceitos de cada coluna, com acento, maiúsculas e pontuação.
+    for (const [titulos, colunas] of [
+      ['ALUNO;Classe;Dt. Nasc.;E-mail;RA', ['nome', 'turma', 'nascimento', 'email', 'matricula']],
+      [
+        'Nome completo;Turma;Data nasc;Email do responsavel;Número de matrícula',
+        ['nome', 'turma', 'nascimento', 'email', 'matricula'],
+      ],
+    ] as const)
+      expect({ titulos, colunas: ler(`${titulos}\nAna Lima;5A;14/03/2016;;\n`).columns }).toEqual({
+        titulos,
+        colunas: [...colunas],
+      })
+    // Dois títulos aceitos da mesma coluna: a planilha é recusada.
+    expect(recusa('Nome;Aluno;Turma;Nascimento\nAna;Ana;5A;14/03/2016')).toBe(
+      'A coluna nome aparece mais de uma vez.',
+    )
+    expect(recusa('Nome;Turma;Nascimento;E-mail;E-mail do responsável\nAna;5A;14/03/2016;;')).toBe(
+      'A coluna e-mail do responsável aparece mais de uma vez.',
+    )
+    expect(recusa('Nome do responsável;Turma;Nascimento\nRenato;5A;14/03/2016')).toBe(
+      'Falta a coluna nome.',
+    )
+    // Cada título aceito pertence a uma coluna só.
+    const todos = SCHOOL_IMPORT_COLUMNS.flatMap((c) => SCHOOL_IMPORT_HEADER_NAMES[c])
+    expect(new Set(todos).size).toBe(todos.length)
+  })
+
+  test('revisão: o nome em qualquer alfabeto; menos de 2 letras recusa a linha', () => {
+    const parsed = ler(
+      'nome;turma;nascimento\n' +
+        'Łukasz Øster;5A;14/03/2016\n' +
+        'Ukasz Ster;5A;14/03/2016\n' +
+        '김민준;5A;14/03/2016\n' +
+        'Иван Петров;5A;14/03/2016\n' +
+        '1 A;5A;14/03/2016\n' +
+        '---a;5A;14/03/2016\n',
+    )
+    expect(parsed.rows.map((r) => [r.line, r.nameKey, r.duplicateOf, r.issues])).toEqual([
+      // As letras sem decomposição (Ł, Ø) continuam: não é o mesmo aluno que "Ukasz Ster".
+      [2, 'nome:łukasz øster|2016-03-14', null, []],
+      [3, 'nome:ukasz ster|2016-03-14', null, []],
+      // Hangul e cirílico continuam letras (antes, a chave ficava `nome:|...` e todos empatavam).
+      [4, 'nome:김민준|2016-03-14', null, []],
+      [5, 'nome:иван петров|2016-03-14', null, []],
+      [6, null, null, ['O nome precisa ter pelo menos 2 letras.']],
+      [7, null, null, ['O nome precisa ter pelo menos 2 letras.']],
+    ])
+    expect(normalizeSchoolLearnerName('Lé')).toBeNull()
+    expect(normalizeSchoolLearnerName('A. B')).toBe('A. B')
+    expect(normalizeSchoolLearnerName('9 B')).toBeNull()
+  })
+
+  test('revisão: os tamanhos contam caracteres (code points), como o char_length do banco', () => {
+    const raro = '𠀀' // uma letra fora do plano básico: 2 unidades no JavaScript, 1 no Postgres
+    expect(normalizeSchoolLearnerName(raro.repeat(2))).toBeNull()
+    expect(normalizeSchoolLearnerName(raro.repeat(3))).toBe(raro.repeat(3))
+    expect(normalizeSchoolLearnerName(raro.repeat(120))).toBe(raro.repeat(120))
+    expect(normalizeSchoolLearnerName(raro.repeat(121))).toBeNull()
+    const parsed = ler(
+      'nome;turma;nascimento\n' +
+        `${raro.repeat(2)};5A;14/03/2016\n` +
+        `${raro.repeat(121)};5A;14/03/2016\n` +
+        `Ana Lima;${raro.repeat(40)};14/03/2016\n` +
+        `Bia Lima;${raro.repeat(41)};14/03/2016\n`,
+    )
+    expect(parsed.rows.map((r) => r.issues)).toEqual([
+      ['O nome precisa ter de 3 a 120 caracteres.'],
+      ['O nome precisa ter de 3 a 120 caracteres.'],
+      [],
+      ['O nome da turma tem mais de 40 caracteres.'],
+    ])
+    // O corte para a tela também conta caracteres: nenhuma letra partida ao meio.
+    expect(parsed.rows[1]?.fullName).toBe(raro.repeat(120))
+    expect(parsed.rows[3]?.className).toBe(raro.repeat(40))
   })
 
   test('a planilha inteira é recusada quando não dá para ler', () => {

@@ -105,6 +105,18 @@ describe('env', () => {
     )
   })
 
+  test('revisão da E3: o teto do corpo é 16 KB sem dizer (só a prévia da planilha tem os 512 KB)', () => {
+    expect(loadEnv(prodEnv({ MAX_REQUEST_BODY_BYTES: undefined })).MAX_REQUEST_BODY_BYTES).toBe(
+      16 * 1024,
+    )
+    expect(loadEnv(prodEnv({ MAX_REQUEST_BODY_BYTES: '32768' })).MAX_REQUEST_BODY_BYTES).toBe(
+      32_768,
+    )
+    expect(() => loadEnv(prodEnv({ MAX_REQUEST_BODY_BYTES: '0' }))).toThrow(
+      /MAX_REQUEST_BODY_BYTES/,
+    )
+  })
+
   test('sem DATABASE_URL não sobe', () => {
     expect(() => loadEnv(prodEnv({ DATABASE_URL: '' }))).toThrow(/DATABASE_URL/)
   })

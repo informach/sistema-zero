@@ -272,6 +272,11 @@ export interface SchoolCounts {
   professors: number
   /** As matrículas ativas nas turmas (E3), contadas com a trava das vagas da escola. */
   seatsUsed: number
+  /**
+   * As matrículas solicitadas (guardam o lugar), contadas na mesma trava: as vagas do contrato nunca
+   * ficam abaixo das ativas mais as solicitadas (revisão da E3).
+   */
+  seatsReserved: number
 }
 
 /**
@@ -341,6 +346,12 @@ export interface SchoolStaffRepository {
   teacherCounts(institutionId: string): Promise<SchoolTeacherCounts>
   /** As matrículas ativas nas turmas (a vaga do contrato é de um aluno com matrícula ativa). */
   seatsUsed(institutionId: string): Promise<number>
+  /**
+   * Revisão da E3: descarta as prévias da planilha de TODAS as escolas criadas antes de `before`,
+   * tirando os dados dos alunos das linhas (o ciclo chama; o espaço faz o mesmo na escola dele a
+   * cada pedido da planilha). Devolve quantas descartou.
+   */
+  expireImportPreviews(before: Date): Promise<number>
   /** Os ids das turmas da escola (as bibliotecas só cobrem turmas dela). */
   classIds(institutionId: string): Promise<string[]>
   createContract(input: NewContract): Promise<ContractRecord>

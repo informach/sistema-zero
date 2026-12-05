@@ -112,6 +112,11 @@ export const SCHOOL_IMPORT_MAX_ROWS = 500
 export const SCHOOL_IMPORT_MAX_CHARS = 200_000
 /** O nome do arquivo, como veio (só para a escola reconhecer a planilha). */
 export const SCHOOL_IMPORT_FILE_NAME_MAX = 200
+/**
+ * A prévia que ninguém salva nem descarta vale 7 dias. Depois, ela é descartada e as linhas perdem
+ * os dados dos alunos (nome, turma, nascimento e e-mail), como no descartar.
+ */
+export const SCHOOL_IMPORT_PREVIEW_DAYS = 7
 
 /**
  * O que acontece com cada linha: entra (`ok`), tem erro para corrigir, repete outra linha da mesma
@@ -192,10 +197,17 @@ export interface SchoolStudentView {
   createdAt: string
 }
 
+/** A lista dos alunos vem em páginas: 200 por vez, até 500 quando a tela pede. */
+export const SCHOOL_STUDENTS_PAGE_SIZE = 200
+export const SCHOOL_STUDENTS_PAGE_MAX = 500
+
 export interface SchoolStudentsView {
+  /** Uma página, em ordem de nome (e do id, no empate). */
   students: SchoolStudentView[]
   /** Quantos alunos em cada situação (na escola inteira, sem o filtro). */
   counts: { solicitada: number; ativa: number; arquivada: number }
+  /** O `cursor` da próxima página, com o mesmo filtro (`null`: esta é a última). */
+  nextCursor: string | null
 }
 
 /** Uma linha da planilha na prévia. Depois de salvar ou descartar, só a linha e o resultado. */

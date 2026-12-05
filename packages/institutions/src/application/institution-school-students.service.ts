@@ -6,6 +6,10 @@ import {
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   SCHOOL_ENROLLMENT_STATUS_LABELS,
   SCHOOL_IMPORT_FILE_NAME_MAX,
+  SCHOOL_IMPORT_PREVIEW_DAYS,
+  SCHOOL_LEARNER_NAME_MAX,
+  SCHOOL_STUDENTS_PAGE_MAX,
+  SCHOOL_STUDENTS_PAGE_SIZE,
   type SchoolImportBatchView,
   type SchoolSeatsView,
   type SchoolStudentsView,
@@ -13,7 +17,7 @@ import {
   schoolRecordsDeleteAfter,
   schoolSeatsView,
 } from '@sistemazero/core/institutions'
-import type { Logger } from '@sistemazero/core/logging'
+import { type Logger, serializeError } from '@sistemazero/core/logging'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import type { InstitutionsGateway } from '../domain/invitation'
 import {
@@ -22,6 +26,7 @@ import {
   SchoolInvalidError,
   SchoolNotFoundError,
   type SchoolRowLock,
+  type SchoolStaffRepository,
   type SchoolTenantRepository,
   type SchoolTenantTx,
   type SchoolYearRecord,
@@ -29,6 +34,8 @@ import {
 import {
   type ClassEnrollmentRecord,
   importBatchView,
+  importRegistrationRefresh,
+  type LearnerRegistrationRecord,
   planSchoolImportRows,
   SCHOOL_CAPACITY_MESSAGES,
   SchoolCapacityError,
@@ -60,7 +67,12 @@ const MESSAGES = {
   sameClass: 'O aluno já está nesta turma.',
   student: 'Não encontramos este aluno nesta escola.',
   status: 'Escolha a situação da matrícula: solicitada, ativa ou encerrada.',
+  cursor: 'Não deu para continuar a lista. Abra a lista dos alunos de novo.',
+  pageSize: `Peça de 1 a ${SCHOOL_STUDENTS_PAGE_MAX} alunos por página.`,
 } as const
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const DAY_MS = 86_400_000
 
 const OPEN = SCHOOL_ENROLLMENT_OPEN_STATUSES
 
@@ -69,12 +81,25 @@ export interface SchoolStudentsServiceDeps {
   gateway: Pick<InstitutionsGateway, 'checkStaffLink'>
   logger: Logger
   clock?: () => Date
+  /**
+   * A porta da equipe, só para o ciclo descartar as prévias esquecidas de todas as escolas
+   * (`expireStalePreviews`). Sem ela, só o descarte de cada escola a cada pedido da planilha.
+   */
+  staff?: Pick<SchoolStaffRepository, 'expireImportPreviews'>
 }
 
 export interface SchoolImportInput {
   fileName?: string
   csv?: string
   schoolYearId?: string
+}
+
+/** O filtro e a página da lista dos alunos (o `cursor` é o `nextCursor` da página anterior). */
+export interface SchoolStudentsQuery {
+  classId?: string
+  status?: string
+  cursor?: string
+  limit?: string | number
 }
 
 /** As vagas do contrato em vigor (`null` sem contrato) e as já ocupadas. */
@@ -108,6 +133,41 @@ function okRows(rows: readonly StoredImportRow[]): number {
   return rows.filter((row) => row.outcome === 'ok').length
 }
 
+/** O `cursor` da página seguinte: o nome e o id do último aluno, em base64url (opaco para a tela). */
+function encodeCursor(last: { fullName: string; id: string }): string {
+  return Buffer.from(JSON.stringify([last.fullName, last.id]), 'utf8').toString('base64url')
+}
+
+/** O último aluno da página anterior, lido do `cursor`; o que não dá para ler é 400 com a frase. */
+function decodeCursor(raw: string | undefined): { fullName: string; id: string } | null {
+  if (raw === undefined || raw === '') return null
+  let value: unknown = null
+  try {
+    value = JSON.parse(Buffer.from(raw, 'base64url').toString('utf8'))
+  } catch {
+    throw new SchoolInvalidError(MESSAGES.cursor)
+  }
+  if (
+    !Array.isArray(value) ||
+    value.length !== 2 ||
+    typeof value[0] !== 'string' ||
+    typeof value[1] !== 'string' ||
+    !UUID.test(value[1]) ||
+    [...value[0]].length > SCHOOL_LEARNER_NAME_MAX
+  )
+    throw new SchoolInvalidError(MESSAGES.cursor)
+  return { fullName: value[0], id: value[1].toLowerCase() }
+}
+
+/** Quantos alunos por página: 200 sem dizer; de 1 a 500 quando a tela pede. */
+function pageSizeOf(raw: string | number | undefined): number {
+  if (raw === undefined || raw === '') return SCHOOL_STUDENTS_PAGE_SIZE
+  const size = typeof raw === 'number' ? raw : /^\d{1,4}$/.test(raw) ? Number(raw) : Number.NaN
+  if (!Number.isInteger(size) || size < 1 || size > SCHOOL_STUDENTS_PAGE_MAX)
+    throw new SchoolInvalidError(MESSAGES.pageSize)
+  return size
+}
+
 /**
  * Os alunos, a planilha e a matrícula na turma (app Escola). ⚠️ Nenhuma chamada HTTP dentro de
  * transação.
@@ -123,6 +183,31 @@ export class InstitutionSchoolStudentsService {
 
   private today(): string {
     return saoPauloDayKey(this.clock())
+  }
+
+  /** A prévia criada antes deste instante passou dos 7 dias e é descartada. */
+  private previewCutoff(): Date {
+    return new Date(this.clock().getTime() - SCHOOL_IMPORT_PREVIEW_DAYS * DAY_MS)
+  }
+
+  /**
+   * Revisão da E3: o descarte das prévias esquecidas (mais de 7 dias) de TODAS as escolas, pela porta
+   * da equipe. O ciclo chama a cada volta; cada pedido da planilha de uma escola faz o mesmo nas
+   * prévias dela. Nunca lança: a falha fica no log e a próxima volta tenta de novo.
+   */
+  async expireStalePreviews(): Promise<number> {
+    if (!this.deps.staff) return 0
+    try {
+      const expired = await this.deps.staff.expireImportPreviews(this.previewCutoff())
+      if (expired > 0)
+        this.deps.logger.info('institutions.school.import_previews_expired', { expired })
+      return expired
+    } catch (error) {
+      this.deps.logger.error('institutions.school.import_previews_expiry_failed', {
+        error: serializeError(error),
+      })
+      return 0
+    }
   }
 
   private async seatState(tx: SchoolTenantTx): Promise<SeatState> {
@@ -163,7 +248,11 @@ export class InstitutionSchoolStudentsService {
     year: SchoolYearRecord,
     rows: readonly StoredImportRow[],
     lock?: SchoolRowLock,
-  ): Promise<{ rows: StoredImportRow[]; seats: SeatState }> {
+  ): Promise<{
+    rows: StoredImportRow[]
+    seats: SeatState
+    registrations: Map<string, LearnerRegistrationRecord>
+  }> {
     const classes = await tx.activeClassesOfYear(year.id, lock)
     const counts = await tx.studentsByClass(classes.map((c) => c.id))
     const keys = [
@@ -186,7 +275,7 @@ export class InstitutionSchoolStudentsService {
       ),
       seats,
     })
-    return { rows: planned, seats }
+    return { rows: planned, seats, registrations: new Map(registrations.map((r) => [r.id, r])) }
   }
 
   private async findEnrollment(
@@ -243,6 +332,8 @@ export class InstitutionSchoolStudentsService {
       }),
     )
     const batch = await this.access.write(institutionId, actor, async (tx) => {
+      // As prévias esquecidas desta escola saem antes (mais de 7 dias).
+      await tx.expireImportPreviews(this.previewCutoff())
       const year = await this.yearFor(tx, yearId)
       const planned = await this.plan(tx, year, rows)
       const created = await tx.createBatch({
@@ -271,6 +362,8 @@ export class InstitutionSchoolStudentsService {
     actor: SchoolActor,
   ): Promise<{ batch: SchoolImportBatchView }> {
     return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => {
+      // A prévia de mais de 7 dias chega descartada, já sem os dados dos alunos.
+      await tx.expireImportPreviews(this.previewCutoff())
       const found = await tx.findBatch(batchId)
       if (!found) throw new SchoolNotFoundError(MESSAGES.batch)
       const entering = found.status === 'previa' ? okRows(found.rows) : 0
@@ -292,6 +385,8 @@ export class InstitutionSchoolStudentsService {
   ): Promise<{ batch: SchoolImportBatchView }> {
     const result = await this.access.write(institutionId, actor, async (tx) => {
       await tx.lockSeats()
+      // A prévia de mais de 7 dias foi descartada e não salva mais (409, como a descartada).
+      await tx.expireImportPreviews(this.previewCutoff())
       const batch = await tx.findBatch(batchId, 'update')
       if (!batch) throw new SchoolNotFoundError(MESSAGES.batch)
       if (batch.status === 'aplicada')
@@ -310,9 +405,12 @@ export class InstitutionSchoolStudentsService {
         }
         let registrationId = row.registrationId
         if (registrationId) {
+          const found = planned.registrations.get(registrationId)
           await tx.updateRegistration(registrationId, {
             // A planilha com o número da secretaria passa a achar o aluno pelo número.
             ...(row.stableKey.startsWith('ra:') ? { stableKey: row.stableKey } : {}),
+            // Achado pelo número, o nome, o nascimento e a chave do nome são os da planilha.
+            ...(found ? (importRegistrationRefresh(row, found) ?? {}) : {}),
             className: row.className ?? '',
             classId: row.classId,
             sourceBatchId: batch.id,
@@ -370,6 +468,7 @@ export class InstitutionSchoolStudentsService {
     actor: SchoolActor,
   ): Promise<{ batch: SchoolImportBatchView }> {
     const batch = await this.access.write(institutionId, actor, async (tx) => {
+      await tx.expireImportPreviews(this.previewCutoff())
       const found = await tx.findBatch(batchId, 'update')
       if (!found) throw new SchoolNotFoundError(MESSAGES.batch)
       if (found.status === 'aplicada') throw new SchoolConflictError(MESSAGES.batchApplied)
@@ -395,22 +494,35 @@ export class InstitutionSchoolStudentsService {
 
   /**
    * Os alunos com a matrícula de agora e a turma. Sem situação, os que têm matrícula aberta; com
-   * `encerrada`, os que saíram (a última matrícula de cada um).
+   * `encerrada`, os que saíram (a última matrícula de cada um). Em páginas por nome (200 sem dizer,
+   * até 500): `nextCursor` pede a próxima com o mesmo filtro.
    */
   students(
     institutionId: string,
     actor: SchoolActor,
-    filter: { classId?: string; status?: string } = {},
+    filter: SchoolStudentsQuery = {},
   ): Promise<SchoolStudentsView> {
     const status = filter.status
     if (status !== undefined && !isSchoolEnrollmentStatus(status))
       throw new SchoolInvalidError(MESSAGES.status)
+    const limit = pageSizeOf(filter.limit)
+    const after = decodeCursor(filter.cursor)
     return this.access.read(institutionId, actor, ORGANIZERS, async (tx) => {
+      // Um a mais que a página: se vier, há próxima.
       const [records, counts] = await Promise.all([
-        tx.students({ classId: filter.classId?.toLowerCase(), status }),
+        tx.students(
+          { classId: filter.classId?.toLowerCase(), status },
+          { after, limit: limit + 1 },
+        ),
         tx.studentCounts(),
       ])
-      return { students: records.map(studentView), counts }
+      const page = records.slice(0, limit)
+      const last = page.at(-1)?.registration
+      const nextCursor =
+        records.length > limit && last
+          ? encodeCursor({ fullName: last.fullName, id: last.id })
+          : null
+      return { students: page.map(studentView), counts, nextCursor }
     })
   }
 
@@ -487,9 +599,10 @@ export class InstitutionSchoolStudentsService {
    * Muda o aluno de turma (também para uma turma do ano seguinte, na virada): a matrícula de agora
    * se encerra com `mudou_de_turma` (os registros da turma antiga saem em 90 dias) e uma nova abre
    * na turma pedida com a mesma situação (a ativa continua ocupando a mesma vaga). A turma nova
-   * precisa estar ativa e ter lugar (409 `CLASS_FULL`). Ordem das travas: as vagas, a turma nova
-   * (`for share`) e só então a matrícula (`for update`), a mesma ordem de encerrar o ano (turmas
-   * antes das matrículas): as duas ao mesmo tempo esperam uma pela outra, sem se travar.
+   * precisa estar ativa e ter lugar (409 `CLASS_FULL`). O cadastro passa a apontar a turma nova
+   * (`class_id` e `class_name`). Ordem das travas: as vagas, a turma nova (`for share`), a matrícula
+   * (`for update`) e por último o cadastro, a mesma ordem de encerrar o ano (turmas, matrículas,
+   * cadastros): as duas ao mesmo tempo esperam uma pela outra, sem se travar.
    */
   async move(
     institutionId: string,
@@ -527,6 +640,12 @@ export class InstitutionSchoolStudentsService {
         profileId: current.profileId,
         status,
         activatedAt: status === 'ativa' ? at : null,
+      })
+      // O cadastro acompanha a turma de agora (na mesma transação, depois da matrícula: a ordem de
+      // encerrar o ano, que muda as matrículas e só então os cadastros).
+      await tx.updateRegistration(current.registrationId, {
+        classId: targetId,
+        className: target.name,
       })
       return { student: await this.studentOf(tx, current.registrationId), opened: opened.id }
     })

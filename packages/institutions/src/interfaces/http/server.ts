@@ -1,4 +1,11 @@
-import { envelope, ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import {
+  envelope,
+  ForbiddenError,
+  PayloadTooLargeError,
+  RequestBodyTooLargeError,
+  readTextBodyWithLimit,
+  UnauthorizedError,
+} from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
@@ -54,7 +61,16 @@ import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
 import { schoolRoutes } from './school.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
-import { studentRoutes } from './students.routes'
+import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
+
+/** O teto do corpo do serviço quando o env não diz (as rotas pequenas; a planilha tem o dela). */
+export const DEFAULT_MAX_REQUEST_BODY_BYTES = 16 * 1024
+
+/**
+ * Os pedidos cujo corpo passou do teto da rota, marcados no `onParse` (que vira 400 `PARSE` quando
+ * lança) e recusados com 413 no `onTransform`.
+ */
+const oversizeBodies = new WeakSet<Request>()
 
 export interface HttpDeps {
   logger: Logger
@@ -91,7 +107,11 @@ export interface HttpDeps {
   metricsToken?: string
   /** Contagem para o `/metrics`. */
   countByStatus?: () => Promise<Record<string, number>>
-  /** Teto de corpo no nível do Bun.serve (413 automático). */
+  /**
+   * O teto do corpo das rotas do serviço (16 KB sem dizer). Revisão da E3: só a prévia da planilha
+   * passa dele (`SCHOOL_IMPORT_MAX_BODY_BYTES`); o Bun.serve aceita até o maior dos dois e o
+   * `onParse` confere o teto de cada rota, também sem `content-length`.
+   */
   maxRequestBodyBytes?: number
   /** Probe de readiness (select 1). */
   readiness: () => Promise<void>
@@ -160,14 +180,37 @@ function schoolEnvelope(error: unknown): { status: number; code: string } | null
 
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
+  const bodyLimit = deps.maxRequestBodyBytes ?? DEFAULT_MAX_REQUEST_BODY_BYTES
   const app = new Elysia({
-    // E3: a planilha da secretaria (até 500 alunos) cabe em 512 KB.
-    serve: { maxRequestBodySize: deps.maxRequestBodyBytes ?? 512 * 1024 },
+    // O Bun.serve recusa sozinho (413) o que passa do maior teto: o da planilha da secretaria.
+    serve: { maxRequestBodySize: Math.max(bodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES) },
   })
+    // Revisão da E3: cada rota com o seu teto (16 KB; a prévia da planilha, 512 KB), contado no
+    // stream: o `content-length` ausente ou mentiroso não escapa.
+    .onParse({ as: 'global' }, async ({ request, contentType }) => {
+      if (!request.body) return undefined
+      let text: string
+      try {
+        text = await readTextBodyWithLimit(request, requestBodyLimit(request, bodyLimit))
+      } catch (error) {
+        if (!(error instanceof RequestBodyTooLargeError)) throw error
+        oversizeBodies.add(request)
+        return {}
+      }
+      if (contentType === 'application/json') return text ? JSON.parse(text) : {}
+      return text
+    })
+    .onTransform({ as: 'global' }, ({ request }) => {
+      if (oversizeBodies.has(request)) throw new PayloadTooLargeError('Requisição grande demais')
+    })
     .onError(({ error, set, code }) => {
       if (code === 'NOT_FOUND') {
         set.status = 404
         return envelope('NOT_FOUND', 'Página não encontrada')
+      }
+      if (error instanceof PayloadTooLargeError) {
+        set.status = 413
+        return envelope('PAYLOAD_TOO_LARGE', error.message)
       }
       if (error instanceof InstitutionNotFoundError) {
         set.status = 404

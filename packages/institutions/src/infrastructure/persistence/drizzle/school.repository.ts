@@ -62,6 +62,7 @@ import type {
   SchoolSeatCounts,
   SchoolStudentRecord,
   SchoolStudentsFilter,
+  SchoolStudentsPage,
 } from '../../../domain/school-students'
 import type { Database } from './db'
 import { isUniqueViolation, uniqueConstraintName } from './pg-errors'
@@ -435,6 +436,10 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
     return withStaff(this.db, (tx) => seatsUsedOf(tx, institutionId))
   }
 
+  expireImportPreviews(before: Date): Promise<number> {
+    return withStaff(this.db, (tx) => students.expireImportPreviews(tx, before, null))
+  }
+
   classIds(institutionId: string): Promise<string[]> {
     return withStaff(this.db, async (tx) => {
       const rows = await tx
@@ -487,9 +492,11 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
           await lockSchoolTeachers(tx, institutionId)
           // E3: as vagas também (ativar uma matrícula ao mesmo tempo espera, e a conta é a de agora).
           await students.lockSchoolSeats(tx, institutionId)
+          const seats = await students.seatCountsOf(tx, institutionId)
           return {
             professors: await professorInvitationsTaken(tx, institutionId),
-            seatsUsed: await seatsUsedOf(tx, institutionId),
+            seatsUsed: seats.used,
+            seatsReserved: seats.reserved,
           }
         })
         const rows = await tx
@@ -997,12 +1004,16 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     await students.archiveWithoutOpenEnrollment(this.tx, [registrationId])
   }
 
-  students(filter: SchoolStudentsFilter): Promise<SchoolStudentRecord[]> {
-    return students.studentsOf(this.tx, filter)
+  students(filter: SchoolStudentsFilter, page: SchoolStudentsPage): Promise<SchoolStudentRecord[]> {
+    return students.studentsOf(this.tx, filter, page)
   }
 
   async student(registrationId: string): Promise<SchoolStudentRecord | null> {
-    const [found] = await students.studentsOf(this.tx, { registrationId })
+    const [found] = await students.studentsOf(
+      this.tx,
+      { registrationId },
+      { after: null, limit: 1 },
+    )
     return found ?? null
   }
 
@@ -1020,6 +1031,10 @@ class DrizzleSchoolTx implements SchoolTenantTx {
 
   updateBatch(id: string, patch: ImportBatchPatch): Promise<ImportBatchRecord | null> {
     return students.updateBatch(this.tx, id, patch)
+  }
+
+  expireImportPreviews(before: Date): Promise<number> {
+    return students.expireImportPreviews(this.tx, before)
   }
 
   exportRows(yearId: string): Promise<SchoolExportRow[]> {

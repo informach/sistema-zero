@@ -6,8 +6,12 @@
  *
  * A planilha: texto UTF-8, separado por `;` ou `,`, com a primeira linha de títulos em português.
  * Colunas que valem: nome, turma, nascimento (dd/mm/aaaa), e-mail do responsável (opcional) e
- * matrícula (opcional, o número da secretaria). As outras colunas são ignoradas: o Sistema Zero
- * guarda só o mínimo.
+ * matrícula (opcional, o número da secretaria), cada uma por um dos títulos de
+ * `SCHOOL_IMPORT_HEADER_NAMES` (o título inteiro, sem acento). As outras colunas são ignoradas: o
+ * Sistema Zero guarda só o mínimo.
+ *
+ * Os tamanhos contam caracteres (code points), como o `char_length` dos CHECKs do banco: um nome com
+ * letras fora do plano básico (ideogramas raros, por exemplo) conta cada letra uma vez.
  */
 
 import { isSchoolDay } from './school'
@@ -17,27 +21,73 @@ import { SCHOOL_IMPORT_MAX_CHARS, SCHOOL_IMPORT_MAX_ROWS } from './school-studen
 
 export const SCHOOL_LEARNER_NAME_MIN = 3
 export const SCHOOL_LEARNER_NAME_MAX = 120
+/** O nome do aluno tem pelo menos 2 letras (de qualquer alfabeto) depois de tirar os acentos. */
+export const SCHOOL_LEARNER_NAME_MIN_LETTERS = 2
+/** O nome da turma como veio na planilha (o mesmo teto do nome da turma no banco). */
+export const SCHOOL_IMPORT_CLASS_NAME_MAX = 40
 /** O número de matrícula da secretaria (só letras e números depois de limpo). */
 export const SCHOOL_REGISTRATION_NUMBER_MAX = 30
 /** A idade que faz sentido para um aluno (anos completos no dia da planilha). */
 export const SCHOOL_LEARNER_AGE_MIN = 2
 export const SCHOOL_LEARNER_AGE_MAX = 25
 
-/** Sem acento, minúsculo, só letras e números separados por um espaço. */
+/** Quantos caracteres o texto tem, contados como o `char_length` do Postgres (code points). */
+function charLength(text: string): number {
+  return [...text].length
+}
+
+/** Os primeiros `max` caracteres (code points), sem partir uma letra fora do plano básico. */
+function sliceChars(text: string, max: number): string {
+  return charLength(text) <= max ? text : [...text].slice(0, max).join('')
+}
+
+/**
+ * Minúsculo, sem acento (NFD e sem as marcas combinantes, depois recomposto em NFC) e só letras e
+ * números de qualquer alfabeto, separados por um espaço. "Ana-Clara Ferreira" vira `ana clara
+ * ferreira`; "Łukasz Øster" vira `łukasz øster` (as letras sem decomposição continuam); "김민준" e
+ * "Иван" continuam letras.
+ */
 function fold(raw: string): string {
   return raw
+    .toLowerCase()
     .normalize('NFD')
     .replace(/\p{M}+/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 }
 
-/** O nome do aluno: aparado, espaços juntados, de 3 a 120 caracteres e com alguma letra. */
+/** Quantas letras o nome tem depois de tirar os acentos (as marcas sozinhas não contam). */
+function letterCount(name: string): number {
+  return fold(name).match(/\p{L}/gu)?.length ?? 0
+}
+
+/** O nome aparado, em NFC e com os espaços juntados (ainda sem as réguas). */
+function cleanLearnerName(raw: string): string {
+  return raw.normalize('NFC').replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * O nome do aluno: aparado, espaços juntados, de 3 a 120 caracteres (code points, como o CHECK do
+ * banco) e com pelo menos 2 letras depois de tirar os acentos; senão `null`.
+ */
 export function normalizeSchoolLearnerName(raw: string): string | null {
-  const name = raw.normalize('NFC').replace(/\s+/g, ' ').trim()
-  if (name.length < SCHOOL_LEARNER_NAME_MIN || name.length > SCHOOL_LEARNER_NAME_MAX) return null
-  return /\p{L}/u.test(name) ? name : null
+  const name = cleanLearnerName(raw)
+  const length = charLength(name)
+  if (length < SCHOOL_LEARNER_NAME_MIN || length > SCHOOL_LEARNER_NAME_MAX) return null
+  return letterCount(name) >= SCHOOL_LEARNER_NAME_MIN_LETTERS ? name : null
+}
+
+/** A frase do nome que não serve (`null`: o nome serve). */
+function learnerNameIssue(raw: string): string | null {
+  const name = cleanLearnerName(raw)
+  if (!name) return 'Falta o nome do aluno.'
+  const length = charLength(name)
+  if (length < SCHOOL_LEARNER_NAME_MIN || length > SCHOOL_LEARNER_NAME_MAX)
+    return `O nome precisa ter de ${SCHOOL_LEARNER_NAME_MIN} a ${SCHOOL_LEARNER_NAME_MAX} caracteres.`
+  if (letterCount(name) < SCHOOL_LEARNER_NAME_MIN_LETTERS)
+    return `O nome precisa ter pelo menos ${SCHOOL_LEARNER_NAME_MIN_LETTERS} letras.`
+  return null
 }
 
 /**
@@ -56,7 +106,7 @@ export function normalizeSchoolRegistrationNumber(raw: string): string | null | 
 /** O e-mail do responsável: aparado, minúsculo e com a forma de um e-mail; senão `null`. */
 export function normalizeSchoolGuardianEmail(raw: string): string | null {
   const email = raw.normalize('NFC').trim().toLowerCase()
-  if (email.length > 254) return null
+  if (charLength(email) > 254) return null
   return /^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test(email) ? email : null
 }
 
@@ -152,34 +202,84 @@ export const SCHOOL_IMPORT_COLUMN_LABELS: Readonly<Record<SchoolImportColumn, st
 
 const REQUIRED_COLUMNS: readonly SchoolImportColumn[] = ['nome', 'turma', 'nascimento']
 
-const NAME_HEADERS = new Set([
-  'nome',
-  'nome do aluno',
-  'nome da aluna',
-  'nome completo',
-  'nome completo do aluno',
-  'nome completo da aluna',
-  'aluno',
-  'aluna',
-  'estudante',
-  'nome do estudante',
-])
-const CLASS_HEADERS = new Set(['turma', 'classe', 'sala', 'turma do aluno', 'turma da aluna'])
-const REGISTRATION_HEADERS = new Set(['ra', 'registro', 'registro do aluno', 'codigo do aluno'])
+/**
+ * Os títulos aceitos de cada coluna, na forma comparada: minúsculo, sem acento, sem `º`/`ª` e com a
+ * pontuação virando espaço ("E-mail do responsável" vira `e mail do responsavel`; "Nº de matrícula",
+ * `n de matricula`). Vale só o título INTEIRO: "Data da matrícula", "Situação da matrícula", "Local
+ * de nascimento", "Professor da turma", "Nome do responsável" e "E-mail do aluno" são colunas
+ * ignoradas. Dois títulos da mesma coluna na planilha recusam a planilha.
+ */
+export const SCHOOL_IMPORT_HEADER_NAMES: Readonly<Record<SchoolImportColumn, readonly string[]>> = {
+  nome: [
+    'nome',
+    'nome do aluno',
+    'nome da aluna',
+    'nome do estudante',
+    'nome completo',
+    'nome completo do aluno',
+    'nome completo da aluna',
+    'aluno',
+    'aluna',
+    'estudante',
+  ],
+  turma: ['turma', 'turma do aluno', 'turma da aluna', 'classe', 'sala'],
+  nascimento: [
+    'nascimento',
+    'data de nascimento',
+    'data do nascimento',
+    'data nascimento',
+    'data de nasc',
+    'data nasc',
+    'dt de nascimento',
+    'dt nascimento',
+    'dt nasc',
+    'nasc',
+  ],
+  email: [
+    'email',
+    'e mail',
+    'email do responsavel',
+    'e mail do responsavel',
+    'email da responsavel',
+    'e mail da responsavel',
+    'email dos responsaveis',
+    'e mail dos responsaveis',
+    'email responsavel',
+    'e mail responsavel',
+    'email da familia',
+    'e mail da familia',
+  ],
+  matricula: [
+    'matricula',
+    'matricula do aluno',
+    'numero de matricula',
+    'numero da matricula',
+    'n de matricula',
+    'n da matricula',
+    'no de matricula',
+    'no da matricula',
+    'ra',
+    'ra do aluno',
+    'registro',
+    'registro do aluno',
+    'codigo do aluno',
+  ],
+}
 
-/** A coluna que o título quer dizer, ou `null` (coluna ignorada). */
+/** O título na forma comparada (`º`, `°` e `ª` saem antes: "Nº" vira `n`). */
+function headerKey(header: string): string {
+  return fold(header.replace(/[º°ª]/g, ' '))
+}
+
+const COLUMN_BY_HEADER: ReadonlyMap<string, SchoolImportColumn> = new Map(
+  SCHOOL_IMPORT_COLUMNS.flatMap((column) =>
+    SCHOOL_IMPORT_HEADER_NAMES[column].map((name) => [name, column] as const),
+  ),
+)
+
+/** A coluna que o título quer dizer (só o título inteiro, da lista), ou `null` (ignorada). */
 function columnOf(header: string): SchoolImportColumn | null {
-  const key = fold(header)
-  if (!key) return null
-  if (key.includes('mail')) return 'email'
-  // "Nome do responsável", "telefone da mãe": dados da família que o Sistema Zero não guarda.
-  if (/\b(responsavel|mae|pai|familia)\b/.test(key)) return null
-  if (NAME_HEADERS.has(key)) return 'nome'
-  if (CLASS_HEADERS.has(key) || /\bturma\b/.test(key)) return 'turma'
-  if (key.includes('nascimento') || key === 'nasc' || key === 'data de nasc' || key === 'dt nasc')
-    return 'nascimento'
-  if (key.includes('matricula') || REGISTRATION_HEADERS.has(key)) return 'matricula'
-  return null
+  return COLUMN_BY_HEADER.get(headerKey(header)) ?? null
 }
 
 export interface SchoolImportParsedRow {
@@ -343,15 +443,12 @@ export function parseSchoolImportCsv(text: string, opts: { today: string }): Sch
     const issues: string[] = []
     const rawName = cell(record.fields, 'nome')
     const fullName = normalizeSchoolLearnerName(rawName)
-    if (!fullName)
-      issues.push(
-        rawName
-          ? `O nome precisa ter de ${SCHOOL_LEARNER_NAME_MIN} a ${SCHOOL_LEARNER_NAME_MAX} letras.`
-          : 'Falta o nome do aluno.',
-      )
+    const nameIssue = fullName ? null : learnerNameIssue(rawName)
+    if (nameIssue) issues.push(nameIssue)
     const className = cell(record.fields, 'turma').replace(/\s+/g, ' ')
     if (!className) issues.push('Falta a turma.')
-    else if (className.length > 40) issues.push('O nome da turma tem mais de 40 caracteres.')
+    else if (charLength(className) > SCHOOL_IMPORT_CLASS_NAME_MAX)
+      issues.push(`O nome da turma tem mais de ${SCHOOL_IMPORT_CLASS_NAME_MAX} caracteres.`)
     const birthDateText = cell(record.fields, 'nascimento')
     const birth = parseSchoolBirthDate(birthDateText, opts.today)
     if (!birth.ok) issues.push(birth.issue)
@@ -365,10 +462,10 @@ export function parseSchoolImportCsv(text: string, opts: { today: string }): Sch
       )
     const base = {
       line: record.line,
-      fullName: fullName ?? rawName.replace(/\s+/g, ' ').slice(0, SCHOOL_LEARNER_NAME_MAX),
-      className: className.slice(0, 40),
+      fullName: fullName ?? sliceChars(rawName.replace(/\s+/g, ' '), SCHOOL_LEARNER_NAME_MAX),
+      className: sliceChars(className, SCHOOL_IMPORT_CLASS_NAME_MAX),
       birthDate: birth.ok ? birth.day : null,
-      birthDateText: birthDateText.slice(0, 40),
+      birthDateText: sliceChars(birthDateText, 40),
       guardianEmail,
       registrationNumber: registrationNumber ?? null,
       issues,

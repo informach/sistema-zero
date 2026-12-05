@@ -36,21 +36,23 @@ import {
   type SchoolYearPatch,
   type SchoolYearRecord,
 } from '../../src/domain/school'
-import type {
-  ClassEnrollmentPatch,
-  ClassEnrollmentRecord,
-  ClassEnrollmentWithClass,
-  ImportBatchPatch,
-  ImportBatchRecord,
-  LearnerRegistrationPatch,
-  LearnerRegistrationRecord,
-  NewClassEnrollment,
-  NewImportBatch,
-  NewLearnerRegistration,
-  SchoolExportRow,
-  SchoolSeatCounts,
-  SchoolStudentRecord,
-  SchoolStudentsFilter,
+import {
+  type ClassEnrollmentPatch,
+  type ClassEnrollmentRecord,
+  type ClassEnrollmentWithClass,
+  type ImportBatchPatch,
+  type ImportBatchRecord,
+  type LearnerRegistrationPatch,
+  type LearnerRegistrationRecord,
+  type NewClassEnrollment,
+  type NewImportBatch,
+  type NewLearnerRegistration,
+  type SchoolExportRow,
+  type SchoolSeatCounts,
+  type SchoolStudentRecord,
+  type SchoolStudentsFilter,
+  type SchoolStudentsPage,
+  strippedImportRow,
 } from '../../src/domain/school-students'
 import { SCHOOL_CONFLICT_MESSAGES } from '../../src/infrastructure/persistence/drizzle/school.repository'
 import type { InMemoryInvitationStore, InMemoryStaffRepository } from './in-memory'
@@ -113,6 +115,11 @@ export class InMemorySchoolWorld {
    * gravaria no meio (a corrida entre a leitura do serviço e a gravação).
    */
   beforeContractLock: (() => Promise<void>) | null = null
+  /**
+   * O relógio do serviço, para a data da planilha enviada (o `created_at` do banco, que é o relógio
+   * de agora). Sem ele, a data é a do contador (`now()`).
+   */
+  clock: (() => Date) | null = null
   private seq = 0
   private tick = 0
 
@@ -199,6 +206,23 @@ export class InMemorySchoolWorld {
         r.role === 'professor' &&
         (r.status === 'pending' || r.status === 'accepted'),
     ).length
+  }
+
+  /** Descarta as prévias criadas antes de `before` e tira os dados dos alunos das linhas. */
+  expirePreviews(before: Date, institutionId: string | null): number {
+    const stale = this.state.batches.filter(
+      (b) =>
+        (institutionId === null || b.institutionId === institutionId) &&
+        b.status === 'previa' &&
+        b.createdAt < before.toISOString(),
+    )
+    for (const b of stale)
+      Object.assign(b, {
+        status: 'descartada',
+        rows: b.rows.map(strippedImportRow),
+        updatedAt: this.now(),
+      })
+    return stale.length
   }
 
   /** O que o banco recusaria (os únicos e os CHECKs que importam aqui). */
@@ -677,17 +701,26 @@ class InMemorySchoolTx implements SchoolTenantTx {
     }
   }
 
-  async students(filter: SchoolStudentsFilter): Promise<SchoolStudentRecord[]> {
+  async students(
+    filter: SchoolStudentsFilter,
+    page: SchoolStudentsPage,
+  ): Promise<SchoolStudentRecord[]> {
+    // A ordem do banco: o nome e, no empate, o id; a página começa depois do último da anterior.
+    const order = (a: { fullName: string; id: string }, b: { fullName: string; id: string }) =>
+      a.fullName.localeCompare(b.fullName) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+    const { after } = page
     return this.ownRegistrations()
       .map((r) => this.studentRecord(r))
-      .filter(({ enrollment }) => {
+      .filter(({ enrollment, registration }) => {
         if (!enrollment) return false
+        if (after && order(registration, after) <= 0) return false
         if (filter.classId && enrollment.classId !== filter.classId) return false
         return filter.status
           ? enrollment.status === filter.status
           : isSchoolEnrollmentOpen(enrollment.status)
       })
-      .sort((a, b) => a.registration.fullName.localeCompare(b.registration.fullName))
+      .sort((a, b) => order(a.registration, b.registration))
+      .slice(0, page.limit)
   }
 
   async student(registrationId: string): Promise<SchoolStudentRecord | null> {
@@ -705,7 +738,7 @@ class InMemorySchoolTx implements SchoolTenantTx {
   }
 
   async createBatch(input: NewImportBatch): Promise<ImportBatchRecord> {
-    const at = this.world.now()
+    const at = this.world.clock?.().toISOString() ?? this.world.now()
     const row: StoredBatch = {
       id: this.world.id(),
       institutionId: this.institutionId,
@@ -736,6 +769,11 @@ class InMemorySchoolTx implements SchoolTenantTx {
     if (appliedAt !== undefined) row.appliedAt = appliedAt?.toISOString() ?? null
     const { institutionId: _, ...b } = row
     return structuredClone(b)
+  }
+
+  async expireImportPreviews(before: Date): Promise<number> {
+    this.world.locks.push('previews:expire')
+    return this.world.expirePreviews(before, this.institutionId)
   }
 
   async exportRows(yearId: string): Promise<SchoolExportRow[]> {
@@ -843,6 +881,10 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
     return this.world.teacherCounts(institutionId)
   }
 
+  async expireImportPreviews(before: Date): Promise<number> {
+    return this.world.transaction(async () => this.world.expirePreviews(before, null))
+  }
+
   async seatsUsed(institutionId: string): Promise<number> {
     return this.world.seatCounts(institutionId).used
   }
@@ -881,10 +923,14 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
         (c) => c.institutionId === institutionId && c.id === contractId,
       )
       if (!found || !expected.includes(found.status)) return null
-      const change = await plan(structuredClone(found), async () => ({
-        professors: this.world.professorsTaken(institutionId),
-        seatsUsed: this.world.seatCounts(institutionId).used,
-      }))
+      const change = await plan(structuredClone(found), async () => {
+        const seats = this.world.seatCounts(institutionId)
+        return {
+          professors: this.world.professorsTaken(institutionId),
+          seatsUsed: seats.used,
+          seatsReserved: seats.reserved,
+        }
+      })
       Object.assign(found, structuredClone(change), { updatedAt: this.world.now() })
       return structuredClone(found)
     })

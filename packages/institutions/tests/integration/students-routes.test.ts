@@ -285,6 +285,83 @@ describe('rotas dos alunos, da planilha e da matrícula (E3)', () => {
     expect(quinto.id).not.toBe(sexto.id)
   })
 
+  test('revisão: o corpo tem 16 KB; só a prévia da planilha aceita até 512 KB', async () => {
+    const { server, A, quinto } = await montar()
+    const base = `/institutions/space/${A}/school`
+    const gestao = espaco(RENATA, A, 'gestao')
+    const pedir = (path: string, body: string, comTamanho: boolean) =>
+      server.handle(
+        new Request(`http://local${path}`, {
+          method: 'POST',
+          headers: comTamanho
+            ? { ...gestao, 'content-length': String(Buffer.byteLength(body, 'utf8')) }
+            : gestao,
+          body,
+        }),
+      )
+    // 20 KB numa rota pequena: 413, com o tamanho dito e sem ele (contado no stream).
+    const grande = JSON.stringify({ classId: quinto.id, sobra: 'x'.repeat(20 * 1024) })
+    for (const comTamanho of [true, false]) {
+      const res = await pedir(`${base}/enrollments/${MISSING}/move`, grande, comTamanho)
+      const body = (await res.json()) as { error?: { code?: string } }
+      expect({ comTamanho, status: res.status, code: body.error?.code }).toEqual({
+        comTamanho,
+        status: 413,
+        code: 'PAYLOAD_TOO_LARGE',
+      })
+    }
+    // A prévia com uma planilha de mais de 16 KB (450 alunos) entra.
+    const linhas = Array.from(
+      { length: 450 },
+      (_, i) => `Aluno Número ${String(i).padStart(3, '0')} da Silva Santos;5º B;14/03/2016`,
+    )
+    const planilha = JSON.stringify({ csv: ['nome;turma;nascimento', ...linhas].join('\n') })
+    expect(Buffer.byteLength(planilha, 'utf8')).toBeGreaterThan(16 * 1024)
+    for (const comTamanho of [true, false]) {
+      const res = await pedir(`${base}/imports`, planilha, comTamanho)
+      expect({ comTamanho, status: res.status }).toEqual({ comTamanho, status: 201 })
+    }
+    // Acima de 512 KB, nem a prévia.
+    const enorme = JSON.stringify({ csv: 'x'.repeat(520 * 1024) })
+    expect((await pedir(`${base}/imports`, enorme, true)).status).toBe(413)
+    expect((await pedir(`${base}/imports`, enorme, false)).status).toBe(413)
+    // O que cabe continua igual: a rota pequena com o corpo pequeno responde normalmente (404).
+    const pequeno = JSON.stringify({ classId: quinto.id })
+    expect((await pedir(`${base}/enrollments/${MISSING}/move`, pequeno, true)).status).toBe(404)
+  })
+
+  test('revisão: a lista dos alunos em páginas (limit e cursor na query)', async () => {
+    const { server, A } = await montar()
+    const base = `/institutions/space/${A}/school`
+    const gestao = espaco(RENATA, A, 'gestao')
+    const previa = await call(server, 'POST', `${base}/imports`, gestao, {
+      csv: 'nome;turma;nascimento\nTheo Almeida Costa;5º B;14/03/2016\nBruno Tavares;6º A;21/08/2016',
+    })
+    await call(
+      server,
+      'POST',
+      `${base}/imports/${(previa.body?.batch as { id: string }).id}/apply`,
+      gestao,
+    )
+    const primeira = await call(server, 'GET', `${base}/students?limit=1`, gestao)
+    const nomes = (r: typeof primeira) =>
+      (r.body?.students as { fullName: string }[]).map((s) => s.fullName)
+    expect(nomes(primeira)).toEqual(['Bruno Tavares'])
+    const cursor = primeira.body?.nextCursor as string
+    expect(typeof cursor).toBe('string')
+    const segunda = await call(
+      server,
+      'GET',
+      `${base}/students?limit=1&cursor=${encodeURIComponent(cursor)}`,
+      gestao,
+    )
+    expect([nomes(segunda), segunda.body?.nextCursor]).toEqual([['Theo Almeida Costa'], null])
+    const torta = await call(server, 'GET', `${base}/students?limit=999`, gestao)
+    expect([torta.status, code(torta)]).toEqual([400, 'SCHOOL_INVALID'])
+    const semCursor = await call(server, 'GET', `${base}/students?cursor=abc`, gestao)
+    expect([semCursor.status, code(semCursor)]).toEqual([400, 'SCHOOL_INVALID'])
+  })
+
   test('a planilha das turmas do ano sai em CSV para baixar', async () => {
     const { server, A, ano } = await montar()
     const base = `/institutions/space/${A}/school`

@@ -1033,9 +1033,12 @@ export const learnerRegistrations = institutionsSchema.table(
     nameKey: varchar({ length: 200 }).notNull(),
     fullName: varchar({ length: SCHOOL_LEARNER_NAME_MAX }).notNull(),
     birthDate: date({ mode: 'string' }).notNull(),
-    /** A turma como veio na planilha (a matrícula é quem diz a turma de agora). */
+    /**
+     * A turma como veio na planilha; mudar de turma grava o nome da turma nova (a matrícula aberta
+     * continua sendo quem diz a turma de agora).
+     */
     className: varchar({ length: 40 }).notNull(),
-    /** A turma achada pelo nome na planilha. */
+    /** A turma achada pelo nome na planilha; mudar de turma grava a nova. */
     classId: uuid(),
     guardianEmail: varchar({ length: 254 }),
     sourceBatchId: uuid(),
