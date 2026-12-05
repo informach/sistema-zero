@@ -10,6 +10,12 @@
 atividade e a aula pelo slug. O "Sair" chama `flushSchoolWork` (o rascunho do editor registrado por
 `registerSchoolFlush`). Saíram `school-lesson-view.tsx`, `lib/school-lesson.ts` e os atalhos da aula
 do E6. Testes: `school-lesson-player.test.tsx`; navegador: `escola-aula-browser.mjs`.
+Revisão do C2: `readSchoolPlayer` tem o estado `locked` (423, a trava de sequência: a professora não
+mandou esta aula), com o texto `SCHOOL_LESSON_LOCKED_TEXT` na aula e na atividade. A atividade usa só
+`lesson.tabletCompletion` do Members. `registerSchoolFlush(key, label, flush, pending)`: o "Sair"
+lista só o editor com rascunho pendente, com um prazo só. Teste das páginas com os módulos do
+servidor trocados: `school-tablet-pages.test.ts` (processo próprio). ⚠️ `kids-component-browser.mjs`
+empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
 
 ## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
 

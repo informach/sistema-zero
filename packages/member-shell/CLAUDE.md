@@ -12,6 +12,11 @@ de `/api/members` vai ao BFF do Kids, que recusa a página do tablet. ⚠️ Cha
 `fetch` cru não passa pelo desvio: use `apiSend`/`apiGet` ou o `sessionFetch`. Contexto do player:
 `onLearnerActivity` e `deliveryUnavailable`. Testes: `school-learning-bff`,
 `session-fetch-lesson-api`.
+Revisão do C2: o BFF abre também `GET .../blocks/:blockId/pinta-model` e passa da recusa só os
+detalhes que o cliente comum lê (`currentRevision`, `requiredVersion`, `hashes` até 64). A nuvem do
+crachá guarda as marcas de sincronia só na memória, por sessão (sem `localStorage`, sem
+`profileId`), e expõe `unsaved()` para o "Sair" do tablet. `LessonDetailView.tabletCompletion` só
+vem na leitura do crachá.
 
 ## Rascunhos da aula no tablet da escola (05/12/2026, lote C1)
 

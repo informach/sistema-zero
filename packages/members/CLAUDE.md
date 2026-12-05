@@ -12,6 +12,13 @@ id do curso). Saíram as rotas da aula do E6, `SchoolStudentLessonService`,
 `DrizzleSchoolStudentLessonFacts` e `SCHOOL_LESSON_GATED`; `tabletCompletion` usa
 `schoolTabletCompletion` (core). Os gravadores dão XP/moedas/conquistas ao perfil da escola (origem
 institucional). Prova: `tests/db/school-lesson-player.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+Revisão do C2: a trava de sequência da aula do crachá cede só quando o serviço das escolas confirma
+a atividade da professora (`schoolAssignments`, porta `SchoolLessonAssignmentSource`, gateway
+`school-lesson-assignment-http.gateway.ts`, 1 s). Só pergunta quando a sequência tranca; erro ou
+prazo mantêm o 423; a conta nunca pergunta. `open()` do crachá traz `tabletCompletion` pela
+estrutura guardada (`schoolLessonTabletCompletion`, a mesma do cartão A3). ⚠️ Nas provas SQL, nunca
+`expect(promise).rejects` (pendura com o postgres.js): `try/catch` e a classe do erro. Testes:
+`tests/unit/school-lesson-sequence.test.ts` e o caso novo de `school-lesson-player`.
 
 ## Rascunhos da aula do crachá pelo escritor canônico (05/12/2026, lote C1)
 

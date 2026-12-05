@@ -10,6 +10,11 @@ da aula do E6 saíram (`school-licenses-routes.ts`). Fora: certificado, mural, a
 plataforma, aquecimento, ambiente Python, entregas do Pinta e da galeria, anexos, e-book, opinião,
 progresso, Minha lista e a posição do curso. Caminho novo só entra depois da prova no Members.
 Teste: `tests/unit/school-licenses-routes.test.ts`.
+Revisão do C2: o crachá alcança também `GET .../blocks/:blockId/pinta-model`. Rota interna nova
+`institutions-internal-school-student-lesson-assignment` (`school-lesson-assignment-routes.ts`,
+montada com o serviço das escolas): só o HMAC do `members` (`allowedConsumers`; o consumidor
+`members` não tem lista própria), teto alto por principal. Teste:
+`tests/unit/school-lesson-assignment-routes.test.ts`.
 
 ## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
 

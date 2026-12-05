@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
+
+- Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor
+  `members`, em `school-access.routes.ts`): `studentLessonAssignment` responde só
+  `{assigned, assignmentId}`, sempre 200. Sim só com a atividade ABERTA da Jornada
+  (`jornada_aula`) para a aula, recebida numa matrícula ATIVA do perfil na escola da sessão. O
+  rascunho, a encerrada, o colega e a outra escola dão não. O perfil fora da matrícula é corrigido
+  pelo Auth uma vez. Porta nova do espaço: `receivedLessonActivity` (a política de linha filtra a
+  escola). Provas: `school-student-routes` e o caso C2 de `tests/db/isolation.test.ts`.
+
 ## A escola do filho para a família (05/12/2026, lote F)
 
 - `GET /institutions/family/children/:profileId/school` (`familySchool`): as matrículas ATIVAS do

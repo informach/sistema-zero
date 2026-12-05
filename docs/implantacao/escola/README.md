@@ -3098,12 +3098,84 @@ institucional, sem conta inventada.
     de valer: alinhar as telas do Família no C3.
   - **A primeira escrita é a abertura.** O player grava a parte de agora ao abrir a aula (a navegação
     nativa). Essa escrita admite o perfil, depois da vaga conferida. Um GET nunca admite.
-  - **O navegador não recebe o perfil.** As marcas de sincronia dos rascunhos ficam presas à sessão
-    do crachá, e o rascunho local do player usa o id da sessão: outro aluno no mesmo tablet não vê
-    nada. A volta do mesmo aluno numa sessão nova lê a revisão confirmada da nuvem.
+  - **O navegador não recebe o perfil.** As marcas de sincronia dos rascunhos ficam só na memória
+    da página, por sessão do crachá (revisão), e o rascunho local do player usa o id da sessão:
+    outro aluno no mesmo tablet não vê nada. A volta do mesmo aluno numa sessão nova lê a revisão
+    confirmada da nuvem.
+  - **A sequência no tablet (revisão).** A aula abre fora da ordem só quando o serviço das escolas
+    confirma a atividade aberta que a professora mandou. A pergunta vai a cada leitura e escrita
+    dessa aula, sem cache, com prazo de 1 s dentro da janela do Auth. Sem resposta, com erro ou com
+    a atividade encerrada, a trava continua (423) e o tablet diz "Esta aula abre depois das
+    anteriores. Fale com a professora.". O teto da rota na borda é do consumidor `members` inteiro
+    (6000 por minuto, todos os tablets juntos).
+  - **O "Sair" sobe a fila da nuvem (revisão).** A edição dos últimos segundos que o editor ainda
+    não pôs na fila não entra na conferência.
   - **Os limites do C1 continuam:** partes do Estúdio com o gzip do aparelho, retirada dos objetos
     antigos sem o trabalhador ligado, sem lista de rascunhos. Cada escrita do crachá agora confere a
     vaga duas vezes (autorizar e admitir) com uma fonte do Auth por pedido.
   - A posição do vídeo vai pelo progresso do bloco de vídeo, como na família. A rota de posição do
     curso não é usada pelo player do tablet e ficou fora da borda do crachá.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código do C2):
+  - **A trava de sequência.** A atividade da professora decide, nunca o navegador. Rota interna
+    nova no serviço das escolas, `POST /institutions/internal/school-student/lesson-assignment`
+    (só o HMAC do `members`). Ela diz só se o perfil recebeu, numa matrícula ativa da escola da
+    sessão, uma atividade aberta da Jornada para a aula, e o id dela. Na borda,
+    `school-lesson-assignment-routes.ts`. No Members, a porta `SchoolLessonAssignmentSource` e o
+    gateway HTTP (prazo de 1 s). `LearningExecutionService` só pergunta quando a sequência tranca a
+    aula do crachá, e só a trava cede: vaga, licença e curso continuam. Erro, prazo ou outra forma
+    mantêm o 423. No Kids, `readSchoolPlayer` ganhou o estado `locked`, com o texto próprio na aula
+    e na atividade. Provas: `school-lesson-sequence`, `tests/db/school-lesson-player.test.ts`
+    (curso com 7 aulas e trava ligada: a mandada abre, a do meio dá 423), `school-student-routes`,
+    o caso C2 de `isolation`, `school-lesson-assignment-routes` e `school-tablet-pages`.
+  - **Concluir no tablet.** O Members calcula `tabletCompletion` na leitura da aula do crachá pela
+    estrutura guardada, com a mesma função do cartão da professora (`schoolLessonTabletCompletion`).
+    O tablet usa só esse campo; sem ele, não promete concluir. Provas: `school-lesson-sequence`,
+    `school-lesson-player` (parte de material e ação na plataforma numa parte trancada) e
+    `school-tablet-pages`.
+  - **O modelo do Pinta.** `GET .../blocks/:blockId/pinta-model` abriu ao crachá na borda e no BFF.
+    O Members já servia com a mesma autorização das outras leituras, sem admitir. Provas:
+    `school-licenses-routes`, `school-learning-bff` e `school-lesson-player`.
+  - **O "Sair".** Um prazo só para subir o rascunho e esperar as gravações. Só entra na lista o
+    editor com rascunho que a nuvem não confirmou (`unsaved()` da nuvem do crachá). Depois da
+    subida, "Salvo" ou "Não salvou" pelo que a nuvem diz. Provas: `school-exit` (relógio falso) e
+    `school-lesson-draft-transport`.
+  - **As marcas de sincronia.** Ficam só na memória da página, uma coleção por sessão do crachá.
+    Nada vai ao `localStorage` do tablet, e a sessão nova descarta as da anterior. Saiu a opção
+    `profileId`. Prova: `school-lesson-draft-transport`.
+  - **Os detalhes da recusa.** O BFF do player passa só `currentRevision`, `requiredVersion` e
+    `hashes` (até 64), cada um na sua forma, como o cliente comum lê. O resto do corpo nunca sai.
+    Prova: `school-learning-bff`.
+  - **A prova SQL da admissão.** Pendurava em `expect(promise).rejects` com o postgres.js. Virou um
+    `try/catch` que confere `SchoolSeatRequiredError`. O `schoolDetail` não tinha defeito: recusa
+    na hora. Não havia outro `.rejects` nos arquivos `school-*`.
+  - **Achado na conferência.** O fixture do tablet não empacotava no `bun build` das provas de
+    navegador. O player traz o Estúdio, que importa CSS, e com `--outfile` o JS e o CSS caíam no
+    mesmo arquivo. `kids-component-browser.mjs` passou a `--outdir` com o nome fixo e serve o CSS
+    do pacote. Valia para todas as provas `escola-*-browser.mjs` desde o C2.
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou antes da correção):
+    - members: `school-lesson-sequence` (6), `school-e6` (18), `school-teaching` (6),
+      `school-course-detail` (2), `lesson-locking` (7), `lesson-opening` (6), `learning` (15),
+      `pinta-lesson-model-authoring` (8), `learning-execution-window` (6),
+      `school-learning-execution-request` (5) e `school-learning-admission` (2);
+    - members no Postgres local, banco novo em cada arquivo: `school-access` (15),
+      `school-content` (4), `school-learning-admission` (2), `school-legacy-creation-fence` (3),
+      `school-lesson-creations` (5), `school-lesson-player` (5), `school-profile-provenance` (6) e
+      `school-teaching` (2);
+    - institutions: `school-student-routes` (8), `institution-school-activities.service` (23) e
+      `activities-routes` (8); no Postgres local, banco novo, `isolation` (66);
+    - core: `institution-school-activities` (9);
+    - gateway: `school-lesson-assignment-routes` (3), `school-licenses-routes` (10),
+      `institutions-config` (42), `kids-access-policy` (24), `route-registry` (41), `config` (64),
+      `kids-access-consertos` (8) e `school-lesson-creations-routes` (3);
+    - member-shell: `school-learning-bff` (6), `school-lesson-draft-transport` (13),
+      `learning-routes` (14), `kids-study-bff` (24), `session-fetch-lesson-api` (2),
+      `school-tablet-bff` (13) e `kids-bff-policy` (8);
+    - Kids: `school-tablet-pages` (processo próprio, 2 casos), `school-exit` (12),
+      `school-lesson-player` (3), `school-activity` (5), `school-entry` (8), `school-nav` (4) e os
+      de copy;
+    - o fixture do tablet empacotado com o mesmo `bun build` da prova; Biome nos arquivos mexidos.
+  - **Limites da revisão.** Ver "A sequência no tablet" e "O Sair sobe a fila da nuvem" acima.
+    Nenhuma rota do player do crachá manda hoje os detalhes permitidos: o contrato fica igual ao da
+    família para quando mandar. O `typecheck`, o `next build`, as suítes inteiras e as provas de
+    navegador ficam com o CI.
