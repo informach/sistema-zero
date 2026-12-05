@@ -16,6 +16,10 @@ import type { StudioRuntimeInput } from '../types'
 import { summarizePythonError } from './errorSummary'
 import type { PythonRuntimePayload } from './frameProtocol'
 import {
+  closePythonBootstrapPorts,
+  type PythonMultiplayerWorkerBootstrap,
+} from './multiplayer/workerBootstrap'
+import {
   PYTHON_GRAPHICS_REPLY_LIMITS,
   type PythonExecutionSnapshot,
   type PythonGraphicsReply,
@@ -49,6 +53,10 @@ export function createPythonWorkerSupervisor(options: {
   onReady(): void
   /** Releases bootstrap URLs and other frame-owned resources, never learner cleanup. */
   onRelease(): void
+  /** Protected Frame capability factory, called only after Pyodide boots. */
+  createMultiplayerBootstrap?(): Promise<PythonMultiplayerWorkerBootstrap>
+  /** Revokes the local execution only, never grants or changes admission. */
+  onMultiplayerEnded?(): void
   audio?(request: string): Promise<string>
   /** A file the program saved (savedFiles.ts); without it the files only live in this run. */
   onSavedFile?(path: string, bytes: Uint8Array<ArrayBuffer> | null): void
@@ -67,7 +75,10 @@ export function createPythonWorkerSupervisor(options: {
   if (options.mission && !options.onMissionResult)
     throw new Error('O canal de observação da missão não está disponível.')
   let phase: Phase = 'booting'
-  let operation: { kind: 'run' | 'evaluate'; id: string } | undefined
+  let multiplayerEnded = false
+  let multiplayerPaused = false
+  let prepareSent = false
+  let operation: { kind: 'run' | 'evaluate' | 'multiplayer'; id: string } | undefined
   let inputId: string | undefined
   let windowStart = performance.now()
   let messages = 0
@@ -124,8 +135,55 @@ export function createPythonWorkerSupervisor(options: {
     release()
     if (phase === 'failed') options.emit({ type: 'failed', code, message })
   }
+  function endMultiplayer() {
+    if (multiplayerEnded || !options.createMultiplayerBootstrap) return
+    multiplayerEnded = true
+    // Same Worker FIFO as graphics replies: native status is revoked before Python resumes.
+    try {
+      if (!terminal() && phase !== 'booting') send({ type: 'multiplayer-end' })
+    } catch {
+      fail('runtime-unavailable', 'Não foi possível encerrar a execução da partida.')
+    } finally {
+      options.onMultiplayerEnded?.()
+    }
+  }
+  async function prepare() {
+    let bootstrap: PythonMultiplayerWorkerBootstrap | undefined
+    try {
+      bootstrap = await options.createMultiplayerBootstrap?.()
+      if (terminal() || multiplayerEnded) {
+        if (bootstrap) closePythonBootstrapPorts([bootstrap.roomPort, bootstrap.nativePort])
+        return
+      }
+      send(
+        {
+          type: 'prepare',
+          snapshot: options.snapshot,
+          ...(activity ? { activity } : {}),
+          ...(options.mission ? { mission: true } : {}),
+          ...(bootstrap
+            ? {
+                multiplayer: {
+                  identity: bootstrap.identity,
+                  initialization: bootstrap.initialization,
+                },
+              }
+            : {}),
+        },
+        bootstrap ? [bootstrap.roomPort, bootstrap.nativePort] : [],
+      )
+      if (multiplayerPaused) send({ type: 'multiplayer-pause', paused: true })
+    } catch (error) {
+      if (bootstrap) closePythonBootstrapPorts([bootstrap.roomPort, bootstrap.nativePort])
+      fail(
+        'runtime-unavailable',
+        error instanceof Error ? error.message : 'Não foi possível preparar a partida.',
+      )
+    }
+  }
   function send(command: PythonWorkerCommand, transfer: Transferable[] = []) {
     worker.postMessage(command, { transfer })
+    if (command.type === 'prepare') prepareSent = true
   }
   function state(next: 'ready' | 'running' | 'waiting-input' | 'completed') {
     phase = next
@@ -162,6 +220,31 @@ export function createPythonWorkerSupervisor(options: {
       return
     }
     switch (value.type) {
+      case 'multiplayer-idle-request': {
+        if (!options.createMultiplayerBootstrap) break
+        if (multiplayerEnded) {
+          send({ type: 'multiplayer-idle-grant', requestId: value.requestId, accepted: false })
+          return
+        }
+        const accepted =
+          phase === 'completed' &&
+          !multiplayerPaused &&
+          !operation &&
+          !pendingActivity &&
+          !pendingMission &&
+          !pendingGraphics &&
+          !pendingAudio &&
+          !inputId
+        if (accepted) {
+          operation = { kind: 'multiplayer', id: value.requestId }
+          if (!state('running')) return
+        }
+        send({ type: 'multiplayer-idle-grant', requestId: value.requestId, accepted })
+        return
+      }
+      case 'multiplayer-ended':
+        endMultiplayer()
+        return
       case 'mission-result': {
         const pending = pendingMission
         if (
@@ -325,19 +408,22 @@ export function createPythonWorkerSupervisor(options: {
         )
           break
         phase = 'preparing'
-        try {
-          send({
-            type: 'prepare',
-            snapshot: options.snapshot,
-            ...(activity ? { activity } : {}),
-            ...(options.mission ? { mission: true } : {}),
-          })
-        } catch {
-          fail('runtime-unavailable', 'Não foi possível preparar os arquivos do programa.')
+        if (options.createMultiplayerBootstrap) void prepare()
+        else {
+          try {
+            send({
+              type: 'prepare',
+              snapshot: options.snapshot,
+              ...(activity ? { activity } : {}),
+              ...(options.mission ? { mission: true } : {}),
+            })
+          } catch {
+            fail('runtime-unavailable', 'Não foi possível preparar os arquivos do programa.')
+          }
         }
         return
       case 'prepared':
-        if (phase !== 'preparing') break
+        if (phase !== 'preparing' || !prepareSent) break
         clearTimeout(bootTimer)
         if (state('ready')) options.onReady()
         return
@@ -525,6 +611,12 @@ export function createPythonWorkerSupervisor(options: {
         fail('runtime-unavailable', 'Não foi possível enviar a resposta.')
         throw error
       }
+    },
+    endMultiplayer,
+    pauseMultiplayer(paused: boolean) {
+      multiplayerPaused = paused
+      if (!terminal() && prepareSent && !multiplayerEnded && options.createMultiplayerBootstrap)
+        send({ type: 'multiplayer-pause', paused })
     },
     /** Asks the worker for the saved files still in its queue, waiting at most `ms`. */
     flushSaved(ms: number): Promise<void> {
