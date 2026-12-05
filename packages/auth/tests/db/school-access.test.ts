@@ -8,6 +8,7 @@ import { eq, inArray, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { decodeJwt } from 'jose'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
@@ -26,6 +27,7 @@ import {
 import { schoolAttemptKey, schoolSecretHash } from '../../src/domain/school-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -46,6 +48,7 @@ import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persiste
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { schoolAccessRoutes } from '../../src/interfaces/http/routes/school-access.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
@@ -922,6 +925,73 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       name: 'Filha da família',
       birthDate: '2017-08-01',
     })
+
+  test('a origem comercial permanece escolar depois do resgate e do fim da matrícula; a ligação não reclassifica filho antigo', async () => {
+    const origin = new DrizzleAccessIdentityRepository(conn.db, {
+      validateSession: async () => false,
+    })
+    const school = await learner()
+    expect((await origin.commercialProfile(school.profileId, new Date())).model).toBe(
+      'profile_allocation',
+    )
+    const code = await ticket(school.registrationId)
+    await service().redeemTicket(claimsOf(adult), {
+      code,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    await service().revokeLearner({
+      institutionId: SCHOOL_A,
+      registrationId: school.registrationId,
+    })
+    expect((await origin.commercialProfile(school.profileId, new Date())).model).toBe(
+      'profile_allocation',
+    )
+    const existing = await createOwn(10, otherAdult),
+      second = await learner()
+    await conn.db
+      .update(profiles)
+      .set({ admissionState: 'ready' })
+      .where(eq(profiles.id, existing.id))
+    await service().redeemTicket(claimsOf(otherAdult), {
+      code: await ticket(second.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: existing.id,
+    })
+    expect((await origin.commercialProfile(existing.id, new Date())).model).toBe('legacy_account')
+    expect((await origin.commercialProfile(second.profileId, new Date())).model).toBe(
+      'unavailable_profile',
+    )
+    const app = new Elysia().use(
+      accessIdentityRoutes({
+        service: new ReadAccessIdentityService(origin, () => new Date()),
+        internalToken: INTERNAL_TOKEN,
+      }),
+    )
+    const read = (headers: Record<string, string>) =>
+      app.handle(
+        new Request('http://local/auth/internal/profile-commercial-origin', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...headers },
+          body: JSON.stringify({
+            purpose: 'profile_commercial_origin',
+            profileId: school.profileId,
+          }),
+        }),
+      )
+    const response = await read({ 'x-internal-token': INTERNAL_TOKEN })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      profileId: school.profileId,
+      model: 'profile_allocation',
+    })
+    expect((await read({})).status).not.toBe(200)
+    expect(
+      (await read({ 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': adult.id })).status,
+    ).not.toBe(200)
+  })
 
   test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {
     // Sem compra do Kids o teto é 0: criar perfil próprio é recusado...

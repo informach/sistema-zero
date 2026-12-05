@@ -46,7 +46,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('o conteúdo da atividade da escola no
       [CURSO, 'Nave Contra Asteroides'],
       [CURSO_APP, 'Curso do app'],
       [CURSO_AO_VIVO, 'Jornada ao vivo'],
-    ])
+    ] as const)
       await sql`insert into members.courses (id, slug, title, audience, learner, status, created_at, updated_at)
         values (${id}, ${`escola-${id}`}, ${title}, 'kids', 'child', 'published', now(), now())`
     await sql`update members.courses set origin = 'shared_journey', destination = null where id = ${CURSO}`

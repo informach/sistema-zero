@@ -256,8 +256,8 @@ describe('SchoolAccessService sem banco (E5)', () => {
         service.issueTickets({
           ...base,
           items: [
-            { registrationId, className: '5º B' },
-            { registrationId, className: '5º B' },
+            { registrationId, className: '5º B', fullName: 'Aluno Teste', birthDate: '2016-01-02' },
+            { registrationId, className: '5º B', fullName: 'Aluno Teste', birthDate: '2016-01-02' },
           ],
         }),
       ),

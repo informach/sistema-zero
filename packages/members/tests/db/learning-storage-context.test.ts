@@ -6036,13 +6036,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await sectionFixture()
     await preferences().setPalette(c.scope, 'green')
     await seedGuardianDashboardJourney(c)
-    await current().db.insert(lessonCompletions).values({
-      id: randomUUID(),
-      userId: c.profileId,
-      lessonId: fixture.lessonId,
-      courseId: fixture.courseId,
-      completedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonCompletions)
+      .values({
+        id: randomUUID(),
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        lessonId: fixture.lessonId,
+        courseId: fixture.courseId,
+        completedAt: clock(),
+      })
     expect(
       await rejected(() =>
         new DrizzleGuardianDashboardReader(current().db, clock).read(guardianSelection(c)),
@@ -6180,6 +6183,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await nativeSections().checkAction(c.scope, fixture.lesson, fixture.command)
     const rows = Array.from({ length: 2000 }, (_, index): typeof lessonEvidence.$inferInsert => ({
       id: randomUUID(),
+      subjectKind: 'learner_profile' as const,
       userId: c.profileId,
       accountId: c.creator,
       lessonId: fixture.lessonId,
@@ -6197,6 +6201,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(lessonEvidence)
       .values({
         id: randomUUID(),
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: c.creator,
         lessonId: fixture.lessonId,
@@ -7473,13 +7478,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await sectionFixture(),
       reader = new DrizzleLearningCourseProgressReader(current().db, clock)
-    await current().db.insert(lessonNavigation).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      lessonId: fixture.lessonId,
-      sectionId: fixture.sectionId,
-      updatedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonNavigation)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        lessonId: fixture.lessonId,
+        sectionId: fixture.sectionId,
+        updatedAt: clock(),
+      })
     expect(await rejected(() => reader.read(c.scope, fixture.courseId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -7519,13 +7527,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.update(lessons)
       .set({ courseId: known.courseId, moduleId: known.lesson.moduleId, sortOrder: 1 })
       .where(eq(lessons.id, unknown.lessonId))
-    await current().db.insert(lessonNavigation).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      lessonId: unknown.lessonId,
-      sectionId: unknown.sectionId,
-      updatedAt: clock(),
-    })
+    await current()
+      .db.insert(lessonNavigation)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        lessonId: unknown.lessonId,
+        sectionId: unknown.sectionId,
+        updatedAt: clock(),
+      })
     expect(await rejected(() => reader.read(c.scope, known.courseId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -7792,11 +7803,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     if (kind === 'completion')
       await current()
         .db.insert(lessonCompletions)
-        .values({ ...coordinates, completedAt: clock() })
+        .values({ ...coordinates, subjectKind: 'learner_profile', completedAt: clock() })
     else
       await current()
         .db.insert(lessonProgress)
-        .values({ ...coordinates, positionSeconds: 17, updatedAt: clock() })
+        .values({
+          ...coordinates,
+          subjectKind: 'learner_profile',
+          positionSeconds: 17,
+          updatedAt: clock(),
+        })
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -8330,17 +8346,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       fixture = await quizFixture(),
       repo = new DrizzleLearningQuizAttemptRepository(current().db, clock)
     const command = fixture.command()
-    await current().db.insert(quizAttempts).values({
-      id: command.id,
-      userId: c.profileId,
-      lessonId: fixture.lessonId,
-      courseId: fixture.courseId,
-      blockId: fixture.blockId,
-      answers: command.answers,
-      score: command.score,
-      passed: command.passed,
-      createdAt: clock(),
-    })
+    await current()
+      .db.insert(quizAttempts)
+      .values({
+        id: command.id,
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        lessonId: fixture.lessonId,
+        courseId: fixture.courseId,
+        blockId: fixture.blockId,
+        answers: command.answers,
+        score: command.score,
+        passed: command.passed,
+        createdAt: clock(),
+      })
     expect(await rejected(() => repo.summarize(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )
@@ -8368,17 +8387,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       accountId = randomUUID(),
       command = fixture.command(),
       repo = new DrizzleQuizAttemptRepository(current().db)
-    await current().db.insert(lessonEvidence).values({
-      id: command.id,
-      userId: randomUUID(),
-      accountId: randomUUID(),
-      lessonId: fixture.lessonId,
-      blockId: null,
-      kind: 'platform_action',
-      revision: fixture.revision,
-      payload: {},
-      createdAt: clock(),
-    })
+    await current()
+      .db.insert(lessonEvidence)
+      .values({
+        id: command.id,
+        subjectKind: 'learner_profile' as const,
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        lessonId: fixture.lessonId,
+        blockId: null,
+        kind: 'platform_action',
+        revision: fixture.revision,
+        payload: {},
+        createdAt: clock(),
+      })
     expect(
       await rejected(() =>
         repo.save(
@@ -8709,12 +8731,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const c = child(),
       fixture = await studioBindingFixture()
     await current().db.insert(studioLessonBaselines).values(fixture.baseline)
-    await current().db.insert(studioLessonBindings).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      blockId: fixture.blockId,
-      baselineId: fixture.baseline.id,
-    })
+    await current()
+      .db.insert(studioLessonBindings)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        blockId: fixture.blockId,
+        baselineId: fixture.baseline.id,
+      })
     expect(
       await rejected(() => fixture.repo.prepare(c.scope, fixture.block, fixture.publication)),
     ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
@@ -9857,6 +9882,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               requestId = randomUUID()
             return {
               generation,
+              subjectKind: 'learner_profile' as const,
               userId: c.profileId,
               accountId: c.creator,
               blockId,
@@ -9913,6 +9939,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .db.insert(galleryCopyAttempts)
       .values({
         generation: randomUUID(),
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: c.creator,
         blockId: other.blockId,
@@ -11783,13 +11810,16 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         updatedAt: clock(),
       })
     await current().db.insert(studioLessonBaselines).values(baseline)
-    await current().db.insert(studioLessonBindings).values({
-      userId: c.profileId,
-      accountId: c.creator,
-      blockId: fixture.blockId,
-      baselineId: baseline.id,
-      workspaceId,
-    })
+    await current()
+      .db.insert(studioLessonBindings)
+      .values({
+        subjectKind: 'learner_profile' as const,
+        userId: c.profileId,
+        accountId: c.creator,
+        blockId: fixture.blockId,
+        baselineId: baseline.id,
+        workspaceId,
+      })
     // Classificação explícita já qualificada da ligação histórica; GET não produz binding nem identidade.
     await current().db.insert(learningLessonSubjects).values({
       subjectId: c.profileId,
@@ -12942,6 +12972,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     await current()
       .db.insert(lessonSectionProgress)
       .values({
+        subjectKind: 'learner_profile' as const,
         userId: c.profileId,
         accountId: randomUUID(),
         lessonId: kids.lessonId,
@@ -12996,22 +13027,28 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         fixture.sectionId,
       )
     if (kind === 'completion')
-      await current().db.insert(lessonCompletions).values({
-        id: randomUUID(),
-        userId: c.profileId,
-        lessonId: fixture.lessonId,
-        courseId: fixture.courseId,
-        completedAt: clock(),
-      })
+      await current()
+        .db.insert(lessonCompletions)
+        .values({
+          id: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+          userId: c.profileId,
+          lessonId: fixture.lessonId,
+          courseId: fixture.courseId,
+          completedAt: clock(),
+        })
     if (kind === 'watched')
-      await current().db.insert(lessonProgress).values({
-        id: randomUUID(),
-        userId: c.profileId,
-        lessonId: fixture.lessonId,
-        courseId: fixture.courseId,
-        positionSeconds: 20,
-        updatedAt: clock(),
-      })
+      await current()
+        .db.insert(lessonProgress)
+        .values({
+          id: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+          userId: c.profileId,
+          lessonId: fixture.lessonId,
+          courseId: fixture.courseId,
+          positionSeconds: 20,
+          updatedAt: clock(),
+        })
     expect(await rejected(() => repo.read(c.scope, fixture.lessonId))).toBeInstanceOf(
       LearningSubjectClassificationRequiredError,
     )

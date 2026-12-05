@@ -2,7 +2,7 @@ import type { CourseLearner } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import type { JourneyCourseLock } from '@sistemazero/core/journey'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
-import type { CourseAudience } from '../../domain/course/course'
+import { type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   independentCourseAccessReason,
@@ -172,10 +172,16 @@ export class LearnerCoursesService {
       if (missing.length)
         candidates.push(...(await this.deps.courses.findAccessibleCoursesBySlugs(missing, learner)))
     }
+    if (profileLicense && recorded.profileCourseIds?.length) {
+      const present = new Set(candidates.map((course) => course.id))
+      const missing = recorded.profileCourseIds.filter((id) => !present.has(id))
+      if (missing.length) candidates.push(...(await this.deps.courses.findCoursesByIds(missing)))
+    }
     assertCurrent()
     const courses = candidates.filter(
         (course) =>
           course.modality === 'recorded' &&
+          isCourseAccessible(course.status) &&
           (!profileLicense || profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||

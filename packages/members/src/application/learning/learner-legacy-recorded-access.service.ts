@@ -54,7 +54,19 @@ export class LearnerLegacyRecordedAccessService {
     if (origin.allocationRequired && !inventory) throw new LearningIdentityUnavailableError()
     const evidence = inventory ? await inventory.profileEvidence(profileId) : null
     origin.assertCurrent()
-    const selectedLicenses = new Map<string, { course: Course; ids: readonly string[] }>()
+    const selectedLicenses = new Map<
+      string,
+      { course: Course; ids: readonly string[]; seal: string }
+    >()
+    const seal = (
+      items: readonly import('../../domain/access-rights/access-facts').GrantEvidence[],
+      ids: readonly string[],
+    ) =>
+      JSON.stringify(
+        items
+          .filter((item) => ids.includes(item.grant.id))
+          .sort((a, b) => a.grant.id.localeCompare(b.grant.id)),
+      )
     for (const item of active) {
       const state = item.toSnapshot()
       if (
@@ -79,6 +91,13 @@ export class LearnerLegacyRecordedAccessService {
         ),
       ...(evidence !== null
         ? {
+            profileCourseIds: [
+              ...new Set(
+                evidence.flatMap((item) =>
+                  item.grant.resource.kind === 'course' ? [item.grant.resource.courseId] : [],
+                ),
+              ),
+            ],
             profileLicense: (course: Course) => {
               const covered = profileCourseCoverage(
                 profileId,
@@ -87,7 +106,11 @@ export class LearnerLegacyRecordedAccessService {
                 new Date(origin.assertCurrent()),
               )
               if (covered)
-                selectedLicenses.set(course.id, { course, ids: covered.coverage.sourceGrantIds })
+                selectedLicenses.set(course.id, {
+                  course,
+                  ids: covered.coverage.sourceGrantIds,
+                  seal: seal(evidence, covered.coverage.sourceGrantIds),
+                })
               return covered
             },
           }
@@ -97,7 +120,7 @@ export class LearnerLegacyRecordedAccessService {
         if (inventory) {
           const latest = await inventory.profileEvidence(profileId)
           origin.assertCurrent()
-          for (const { course, ids } of selectedLicenses.values()) {
+          for (const { course, ids, seal: previous } of selectedLicenses.values()) {
             const fresh = profileCourseCoverage(
               profileId,
               course,
@@ -107,7 +130,8 @@ export class LearnerLegacyRecordedAccessService {
             if (
               !fresh ||
               fresh.coverage.sourceGrantIds.length !== ids.length ||
-              fresh.coverage.sourceGrantIds.some((id) => !ids.includes(id))
+              fresh.coverage.sourceGrantIds.some((id) => !ids.includes(id)) ||
+              seal(latest, ids) !== previous
             )
               throw new LearningIdentityUnavailableError()
           }

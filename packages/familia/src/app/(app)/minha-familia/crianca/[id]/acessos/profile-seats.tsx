@@ -34,11 +34,15 @@ const SOURCE_NAMES: Record<GrantSource['kind'], string> = {
   institution_link: 'Vínculo escolar',
 }
 const TOOL_NAMES = { studio: 'Estúdio', pinta: 'Pinta', pensa: 'Pensa', molda: 'Molda' }
-function resourceName(resource: ResourceRef) {
+function resourceName(resource: ResourceRef, source: FamilyProfileSourceView) {
   if (resource.kind === 'free_tool') return TOOL_NAMES[resource.tool]
   if (resource.kind === 'journey')
     return resource.audience === 'kids' ? 'Jornada da criança' : 'Jornada do adulto'
-  if (resource.kind === 'course') return 'Curso avulso'
+  if (resource.kind === 'course')
+    return (
+      source.courseTitles?.find((course) => course.courseId === resource.courseId)?.title ??
+      'Curso com título indisponível'
+    )
   if (resource.kind === 'activity_library') return 'Biblioteca de atividades'
   if (resource.kind === 'community') return 'Comunidade'
   return 'Atividades e recursos incluídos'
@@ -340,6 +344,11 @@ export function ProfileSeats({
               {sources.map((item, index) => {
                 const free = Math.max(0, item.profileCapacity - item.allocated)
                 const assigned = allocations.some((row) => keyOf(row.source) === keyOf(item.source))
+                const titlesUnavailable = item.resources.some(
+                  (ref) =>
+                    ref.kind === 'course' &&
+                    !item.courseTitles?.some((course) => course.courseId === ref.courseId),
+                )
                 return (
                   <label key={keyOf(item.source)} className="sz-card flex items-start gap-3 p-5">
                     <input
@@ -347,7 +356,7 @@ export function ProfileSeats({
                       name="source"
                       value={keyOf(item.source)}
                       checked={selected === keyOf(item.source)}
-                      disabled={free === 0 || assigned}
+                      disabled={free === 0 || assigned || titlesUnavailable}
                       onChange={(event) => setSelected(event.target.value)}
                       className="mt-1"
                     />
@@ -355,7 +364,17 @@ export function ProfileSeats({
                       <span className="font-bold">
                         {SOURCE_NAMES[item.source.kind]} · opção {index + 1}
                       </span>
-                      <span>{[...new Set(item.resources.map(resourceName))].join(' · ')}</span>
+                      <span>
+                        {[...new Set(item.resources.map((ref) => resourceName(ref, item)))].join(
+                          ' · ',
+                        )}
+                      </span>
+                      {titlesUnavailable && (
+                        <span className="text-sm">
+                          Não foi possível identificar o curso. Atualize a lista antes de escolher
+                          esta opção.
+                        </span>
+                      )}
                       <span className="text-muted-foreground text-sm">
                         {free} de {item.profileCapacity} vagas livres
                         {assigned ? ' · já atribuída a este perfil' : ''}

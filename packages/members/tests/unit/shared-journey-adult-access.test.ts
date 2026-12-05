@@ -55,7 +55,6 @@ function service(
           options.master
             ? [
                 {
-                  accessType: 'all_courses',
                   ...EntitlementAggregate.virtualAllCourses(accountId, now),
                 },
               ]

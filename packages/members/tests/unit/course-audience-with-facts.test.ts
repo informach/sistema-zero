@@ -19,6 +19,13 @@ describe('público do curso com progresso de alunos', () => {
       salesPageUrl: null,
       status: 'draft',
       audience: 'kids',
+      sequentialLock: null,
+      videoBeforeActivity: null,
+      workloadHours: null,
+      level: null,
+      track: null,
+      modality: null,
+      learner: null,
     })
     return { courses, service, created }
   }
@@ -33,6 +40,13 @@ describe('público do curso com progresso de alunos', () => {
       coverImageUrl: null,
       salesPageUrl: null,
       status: 'draft' as const,
+      sequentialLock: null,
+      videoBeforeActivity: null,
+      workloadHours: null,
+      level: null,
+      track: null,
+      modality: null,
+      learner: null,
     }
     const changed = await service.update(created.id, {
       ...base,

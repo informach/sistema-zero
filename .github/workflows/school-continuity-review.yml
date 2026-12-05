@@ -36,10 +36,10 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: sistemazero
+          POSTGRES_DB: sistemazero_school_test
         ports: ['55432:5432']
         options: >-
-          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-cmd "pg_isready -U postgres -d sistemazero_school_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
@@ -77,9 +77,14 @@ jobs:
       - name: Fonte, vaga e reserva na transação PostgreSQL real
         working-directory: packages/members
         env:
-          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
         run: bun test tests/db/free-tool-reservation-policy.test.ts
+      - name: Resgate escolar e classificação privada em Auth real
+        working-directory: packages/auth
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero_school_test
+        run: bun test tests/db/school-access.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -25,6 +25,7 @@ export class ReadAccessIdentityService {
     const request = ProfileCommercialOriginRequestSchema.parse(input)
     if (!this.repository.commercialProfile) throw new StudyAuthorityUnavailableError()
     const start = this.clock().getTime()
+    if (!Number.isFinite(start)) throw new StudyAuthorityUnavailableError()
     const proof = ProfileCommercialOriginSchema.parse(
       await this.repository.commercialProfile(request.profileId, new Date(start)),
     )
