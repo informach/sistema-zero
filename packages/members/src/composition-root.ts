@@ -1622,7 +1622,7 @@ export async function createApplication(env: Env): Promise<Application> {
       games: guardianGames,
       internalToken: env.INTERNAL_API_TOKEN,
     },
-    ...commerceFulfillmentHttpDeps({ db, clock, env }),
+    ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
     editorial: {

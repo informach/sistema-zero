@@ -25,6 +25,7 @@ import {
   type LiveRecordingSummary,
   type LiveRecordingVimeo,
   type LiveRoomView,
+  type LiveSeatPurchase,
   type LiveSession,
   type LiveSessionContentPlan,
   type LiveUpdateCohort,
@@ -35,6 +36,7 @@ import {
   liveContentPlanStale,
   liveDeliveryModeOf,
   liveDeliveryUsesMedia,
+  liveOccupiedSeats,
   liveRecordingGate,
   liveRecordingPolicyIssue,
   liveRecordingPolicyOf,
@@ -42,6 +44,9 @@ import {
   liveRecordingPurgeFailure,
   liveRecordingPurgeStart,
   liveRecordingRetentionEnded,
+  liveSeatConfirmation,
+  liveSeatHoldCurrent,
+  liveSeatHoldExpiry,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
   supervisionStatus,
@@ -160,6 +165,13 @@ const recordingExpired = (recording: LiveOccurrence['recording'], now: number) =
   !Number.isFinite(Date.parse(recording.retainUntil)) ||
   recording.retainUntil !== recording.policySnapshot.retainUntil ||
   Date.parse(recording.retainUntil) <= now
+/** Quem fica na trilha de auditoria pelas reservas e confirmações vindas da compra. */
+const COMMERCE_ACTOR: LiveActor = {
+  id: '00000000-0000-4000-8000-00000000c0de',
+  accountId: '00000000-0000-4000-8000-00000000c0de',
+  name: 'Compra',
+  staff: false,
+}
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
   aggregate.occurrences.some(
     (item) =>
@@ -284,6 +296,7 @@ export class LiveService {
 
   private readonly publicIdentities: PublicLiveIdentities
 
+  private lastHoldSweep = Number.NEGATIVE_INFINITY
   private readonly sectionsCache = new Map<
     string,
     { until: number; lesson: LivePublishedLessonParts | null }
@@ -625,7 +638,11 @@ export class LiveService {
         }
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
-        if (active.length >= aggregate.cohort.capacity)
+        // Reservas da compra que ainda não venceram também ocupam lugar.
+        if (
+          liveOccupiedSeats(aggregate.enrollments, this.clock().getTime()) >=
+          aggregate.cohort.capacity
+        )
           throw new LiveConflictError('Esta turma já está completa.')
         if (
           aggregate.sessions.every(
@@ -772,6 +789,205 @@ export class LiveService {
       for (const occurrenceId of result.live)
         await this.options.onPermissionsChanged?.(occurrenceId)
     return result.enrollment
+  }
+
+  /**
+   * Reserva uma vaga durante a compra (a cotação do funil; proposta Família, Etapa 4). Ocupa lugar
+   * até o prazo, sem acesso à sala nem à aula (só a vaga confirmada tem). Idempotente pela
+   * operação da cotação: repetir devolve a mesma reserva.
+   */
+  async holdSeat(input: {
+    operationId: string
+    cohortId: string
+    accountId: string
+    learnerId: string | null
+    holdMs?: number | null
+  }) {
+    const found = await this.repository.findCohort(input.cohortId)
+    if (!found?.cohort.courseId) throw new LiveNotFoundError()
+    const adult = found.cohort.course?.audience === 'adult'
+    if (adult && input.learnerId !== null && input.learnerId !== input.accountId)
+      throw new ValidationError('Nesta turma, a vaga é da própria conta do participante adulto.')
+    const learnerId = adult ? input.accountId : input.learnerId
+    // Quem compra escolhe só o próprio perfil (o pagador nunca vira responsável de outra criança).
+    const identity = await this.profiles.assertOwnership(input.accountId, adult ? null : learnerId)
+    return this.repository.transaction(
+      input.cohortId,
+      (aggregate) => {
+        const now = this.clock().getTime()
+        const repeated = aggregate.enrollments.find(
+          (item) => item.hold?.operationId === input.operationId,
+        )
+        if (repeated) {
+          if (repeated.accountId !== input.accountId)
+            throw new LiveConflictError('Esta reserva é de outra conta.')
+          return this.holdView(aggregate, repeated)
+        }
+        if (
+          learnerId &&
+          aggregate.enrollments.some(
+            (item) =>
+              item.learnerId === learnerId &&
+              (item.status === 'active' || liveSeatHoldCurrent(item, now)),
+          )
+        )
+          throw new LiveConflictError('Esta criança já tem uma vaga nesta turma.')
+        if (aggregate.cohort.status !== 'open')
+          throw new LiveConflictError('Esta turma não está aberta para inscrições.')
+        if (liveOccupiedSeats(aggregate.enrollments, now) >= aggregate.cohort.capacity)
+          throw new LiveConflictError('Esta turma já está completa.')
+        if (aggregate.sessions.every((session) => validDate(session.startsAt) <= now))
+          throw new LiveConflictError('Os encontros desta turma já começaram.')
+        const enrollment: LiveEnrollment = {
+          id: this.id(),
+          cohortId: input.cohortId,
+          accountId: input.accountId,
+          learnerId,
+          learnerName: learnerId ? identity.name : '',
+          status: 'held',
+          source: 'purchase',
+          createdAt: new Date(now).toISOString(),
+          hold: {
+            operationId: input.operationId,
+            expiresAt: liveSeatHoldExpiry(now, input.holdMs),
+          },
+        }
+        aggregate.enrollments.push(enrollment)
+        this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.held', enrollment.id)
+        return this.holdView(aggregate, enrollment)
+      },
+      input.accountId,
+    )
+  }
+
+  private holdView(aggregate: LiveCohortAggregate, enrollment: LiveEnrollment) {
+    const now = this.clock().getTime()
+    return {
+      holdId: enrollment.id,
+      cohortId: aggregate.cohort.id,
+      status: enrollment.status,
+      current: liveSeatHoldCurrent(enrollment, now) || enrollment.status === 'active',
+      expiresAt: enrollment.hold?.expiresAt ?? null,
+      courseId: aggregate.cohort.courseId ?? null,
+      title: aggregate.cohort.title,
+      deliveryMode: aggregate.cohort.deliveryMode ?? 'online_live',
+      occurrences: [...aggregate.sessions]
+        .sort((a, b) => a.order - b.order)
+        .map((session) => ({
+          occurrenceId: session.occurrenceId,
+          sessionId: session.id,
+          startsAt: session.startsAt,
+          endsAt: session.endsAt,
+        })),
+    }
+  }
+
+  /** Desfaz uma reserva ainda não confirmada (a compra foi abandonada ou cancelada). */
+  async releaseSeatHold(holdId: string, operationId: string) {
+    const found = await this.repository.findByEnrollment(holdId)
+    if (!found) throw new LiveNotFoundError()
+    return this.repository.transaction(found.cohort.id, (aggregate) => {
+      const item = aggregate.enrollments.find((entry) => entry.id === holdId)
+      if (!item || item.hold?.operationId !== operationId) throw new LiveNotFoundError()
+      if (item.status === 'held') {
+        item.status = 'released'
+        this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.hold-released', item.id)
+      }
+      return this.holdView(aggregate, item)
+    })
+  }
+
+  /** Reservas vencidas já não ocupam lugar; aqui ficam registradas como liberadas. */
+  async releaseExpiredHolds(): Promise<number> {
+    const now = this.clock()
+    let released = 0
+    for (const cohortId of await this.repository.cohortsWithExpiredHolds(now))
+      released += await this.repository.transaction(cohortId, (aggregate) => {
+        let count = 0
+        for (const item of aggregate.enrollments)
+          if (item.status === 'held' && !liveSeatHoldCurrent(item, now.getTime())) {
+            item.status = 'released'
+            this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.hold-expired', item.id)
+            count++
+          }
+        return count
+      })
+    return released
+  }
+
+  /**
+   * O pagamento entregue confirma a vaga reservada, sob a trava da turma, sem passar da lotação
+   * (decisões preservadas 8 e 21). A vaga ganha o acesso local do ingresso: só os encontros
+   * comprados, até o fim da continuidade da compra (decisão preservada 10). Reentrega devolve a
+   * mesma confirmação; pagamento sem lugar volta como revisão, com o motivo, e nada é gravado.
+   */
+  async confirmPurchasedSeat(input: {
+    holdId: string
+    cohortId: string
+    occurrenceIds: readonly string[]
+    purchase: Omit<LiveSeatPurchase, 'confirmedAt'>
+    /** O perfil da compra, quando ela é de um perfil: precisa ser o da vaga reservada. */
+    profileId?: string | null
+  }): Promise<
+    | { kind: 'confirmed'; enrollmentId: string; grantIds: string[] }
+    | { kind: 'review'; reason: string }
+  > {
+    return this.repository.transaction(input.cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const enrollment = aggregate.enrollments.find((item) => item.id === input.holdId)
+      if (enrollment?.source !== 'purchase' || !enrollment.hold)
+        return {
+          kind: 'review' as const,
+          reason: 'A vaga reservada desta compra não foi encontrada.',
+        }
+      if (input.profileId && enrollment.learnerId !== input.profileId)
+        return { kind: 'review' as const, reason: 'A vaga reservada é de outro perfil.' }
+      const sessions = aggregate.sessions.filter((session) =>
+        input.occurrenceIds.includes(session.occurrenceId),
+      )
+      if (!sessions.length || sessions.length !== new Set(input.occurrenceIds).size)
+        return { kind: 'review' as const, reason: 'Os encontros comprados não são desta turma.' }
+      const decision = liveSeatConfirmation({
+        enrollment,
+        operationId: input.purchase.operationId,
+        capacity: aggregate.cohort.capacity,
+        occupiedByOthers: liveOccupiedSeats(
+          aggregate.enrollments.filter((item) => item.id !== enrollment.id),
+          now,
+        ),
+        now,
+      })
+      if (decision.kind === 'review') return decision
+      if (decision.kind === 'already-confirmed')
+        return {
+          kind: 'confirmed' as const,
+          enrollmentId: enrollment.id,
+          grantIds: aggregate.grants
+            .filter((grant) => grant.enrollmentId === enrollment.id)
+            .map((grant) => grant.id),
+        }
+      enrollment.status = 'active'
+      enrollment.purchase = { ...input.purchase, confirmedAt: new Date(now).toISOString() }
+      const grantIds: string[] = []
+      for (const session of sessions) {
+        const endsAt =
+          validDate(input.purchase.continuationEndsAt) > validDate(session.startsAt)
+            ? input.purchase.continuationEndsAt
+            : session.accessEndsAt
+        const grant = {
+          id: this.id(),
+          enrollmentId: enrollment.id,
+          sessionId: session.id,
+          startsAt: session.startsAt,
+          endsAt,
+          revokedAt: null,
+        }
+        aggregate.grants.push(grant)
+        grantIds.push(grant.id)
+      }
+      this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.confirmed-by-purchase', enrollment.id)
+      return { kind: 'confirmed' as const, enrollmentId: enrollment.id, grantIds }
+    })
   }
 
   async revoke(actor: LiveActor, enrollmentId: string) {
@@ -1245,6 +1461,12 @@ export class LiveService {
   async reconcileDeadlines(): Promise<void> {
     const ids = await this.repository.overdueOccurrences(this.clock())
     for (const id of ids) await this.endExpiredOccurrence(id)
+    // Reservas de compra vencidas: no máximo uma varredura por minuto (elas já não ocupam lugar).
+    const now = this.clock().getTime()
+    if (now - this.lastHoldSweep >= 60_000) {
+      this.lastHoldSweep = now
+      await this.releaseExpiredHolds()
+    }
   }
 
   private async endExpiredOccurrence(id: string): Promise<void> {

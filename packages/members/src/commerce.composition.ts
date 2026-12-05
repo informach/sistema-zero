@@ -1,5 +1,7 @@
 import { FulfillPurchasedComponentsService } from './application/commerce/fulfill-purchased-components.service'
 import { StandaloneCoursePurchasesService } from './application/commerce/standalone-course-purchases.service'
+import { WorkshopTicketFulfillment } from './application/commerce/workshop-ticket-fulfillment'
+import type { LiveService } from './application/live/live.service'
 import {
   familyCommerceAuthority,
   familyCommerceCoverageHttpDeps,
@@ -23,6 +25,8 @@ export function commerceFulfillmentHttpDeps(input: {
     AUTH_BASE_URL?: string
     AUTH_INTERNAL_TOKEN?: string
   }>
+  /** O serviço das oficinas: o ingresso pago confirma a vaga reservada (Etapa 4). */
+  live?: Pick<LiveService, 'confirmPurchasedSeat' | 'holdSeat' | 'releaseSeatHold'>
 }) {
   return {
     commerceFulfillment: {
@@ -35,8 +39,10 @@ export function commerceFulfillmentHttpDeps(input: {
           clock: input.clock,
         }),
         authority: familyCommerceAuthority(input),
+        ...(input.live ? { workshops: new WorkshopTicketFulfillment({ live: input.live }) } : {}),
       }),
       deliveryToken: input.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
+      ...(input.live ? { workshopHolds: input.live } : {}),
       coverage: familyCommerceCoverageHttpDeps(input),
       standaloneCourses: new StandaloneCoursePurchasesService({
         reader: new DrizzleStandaloneCoursePurchaseReader(input.db),

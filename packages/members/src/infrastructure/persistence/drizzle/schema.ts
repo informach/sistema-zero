@@ -3874,7 +3874,15 @@ export const liveEnrollments = members.table(
     uniqueIndex('live_enrollments_active_learner_uq')
       .on(t.cohortId, t.learnerId)
       .where(sql`${t.status} = 'active'`),
-    check('live_enrollments_status_check', sql`${t.status} in ('active', 'revoked')`),
+    // Vaga da oficina vendida (05/12/2026): reservada na compra (`held`), confirmada no pagamento
+    // (`active`) ou liberada (`released`). Uma reserva por operação de cotação.
+    check(
+      'live_enrollments_status_check',
+      sql`${t.status} in ('active', 'revoked', 'held', 'released')`,
+    ),
+    uniqueIndex('live_enrollments_hold_operation_uq')
+      .on(sql`(${t.document}->'hold'->>'operationId')`)
+      .where(sql`${t.document}->'hold'->>'operationId' is not null`),
   ],
 )
 

@@ -174,6 +174,19 @@ export class InMemoryLiveRepository implements LiveRepository {
       .slice(0, query?.limit ?? 50)
       .map((item) => this.read(item)!)
   }
+  async cohortsWithExpiredHolds(now: Date) {
+    return [...this.cohorts.values()]
+      .filter((item) =>
+        item.enrollments.some(
+          (enrollment) =>
+            enrollment.status === 'held' &&
+            !!enrollment.hold &&
+            Date.parse(enrollment.hold.expiresAt) <= now.getTime(),
+        ),
+      )
+      .map((item) => item.cohort.id)
+      .slice(0, 100)
+  }
   async overdueOccurrences(now: Date) {
     return [...this.cohorts.values()]
       .flatMap((item) => item.occurrences)

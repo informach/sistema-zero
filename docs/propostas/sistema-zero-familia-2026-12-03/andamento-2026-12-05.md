@@ -118,3 +118,23 @@ Fase 3 (Hub) e Fase 4 (oficinas da escola).
   - Kids: 62 + 1;
   - Admin 1;
   - Família 2.
+
+## Fase 1, itens 3 e 5 (etapa A): vaga reservada e confirmada; ingresso como acesso local
+
+- **Reserva e confirmação:** a cotação reserva a vaga com prazo (`held`), que ocupa a lotação sem
+  dar acesso. O pagamento entregue confirma sob a trava da turma.
+- **Acesso do ingresso:** só os encontros comprados, até o fim da continuidade da compra, sem
+  assinatura.
+- **Pago sem lugar:** reserva vencida com a turma cheia, compra duplicada, perfil ou encontro errado
+  voltam ao funil como `needs_review`, com o motivo. Nunca passam da lotação.
+- **Banco:** ⚠️ migration **Members 0261** (`0261_watery_lightspeed`): status `held`/`released` e o
+  índice único da operação de reserva. Colide em número com a 0261 da Escola local.
+- **Gateway:** `workshop-holds` e `workshop-holds/:id/release`, só para o funil.
+- **Testes:**
+  - members: unidade 6, Postgres real 15 e comércio no banco 25;
+  - regressões de oficinas e comércio 75;
+  - gateway 187.
+- **Próxima etapa (B):**
+  - oferta de oficina no Catalog;
+  - cotação real no funil (`WorkshopQuotes`, hoje o stub P1-16);
+  - tela de compra no Família.

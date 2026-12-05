@@ -1211,9 +1211,13 @@ function EnrollmentDialog({
                       ·{' '}
                       {item.status === 'revoked'
                         ? 'Inscrição tirada'
-                        : item.learnerId
-                          ? 'Inscrição ativa'
-                          : 'Vaga reservada'}
+                        : item.status === 'held'
+                          ? 'Reservada na compra, aguardando o pagamento'
+                          : item.status === 'released'
+                            ? 'Reserva da compra não concluída'
+                            : item.learnerId
+                              ? 'Inscrição ativa'
+                              : 'Vaga reservada'}
                     </span>
                   </p>
                   <p className="truncate text-xs text-muted-foreground">

@@ -50,6 +50,48 @@ A régua é do Core (`live/recording-policy.ts`).
   - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
     `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
 
+## Vaga da oficina vendida: reservada na compra, confirmada no pagamento (Etapa 4, 05/12/2026)
+
+Decisões preservadas 8, 10 e 21. Régua no Core (`live/seat-hold.ts`). Migration gerada
+`0261_watery_lightspeed`: o CHECK de `live_enrollments.status` aceita `held` e `released`, e o
+índice único `live_enrollments_hold_operation_uq` fixa uma reserva por operação de cotação.
+- **Reservar:** `LiveService.holdSeat`, pela rota interna `POST /members/internal/commerce/workshop-holds`
+  (só o funil: token de entrega + consumer `funnel`; mesma autenticação das `/fulfillments`).
+  - Sob a trava da turma, cria a vaga `held` com `hold.expiresAt` (5 min a 24 h; padrão 30 min),
+    origem `purchase` e sem acesso.
+  - Repetir a operação devolve a mesma reserva.
+  - Recusa turma fechada, turma completa, criança já com vaga e encontros já começados.
+  - O perfil passa por `assertOwnership` da conta: o pagador escolhe só os próprios filhos.
+  - `POST …/workshop-holds/:id/release {operationId}` desfaz.
+- **Lotação:** `liveOccupiedSeats` conta as confirmadas mais as reservas que ainda não venceram.
+  Vale também para o `enroll` da equipe.
+- **Confirmar:** o funil entrega o componente pago em `/fulfillments`; `WorkshopTicketFulfillment`
+  (quando `duration.kind = 'workshop_occurrences'`) chama `confirmPurchasedSeat` sob a trava da
+  turma.
+  - **Componente válido:** a vaga em `official_workshop_participation.participantId`, uma por
+    encontro comprado, `offeringId` = a turma.
+  - **Reserva vigente, ou vencida com lugar livre:** a vaga vira `active`, com `purchase`
+    (pedido, componente, operação, prazos).
+  - **Acesso do ingresso:** grants só dos encontros comprados, até `continuationEndsAt` da compra
+    (decisão 10, sem assinatura).
+  - **Reentrega da mesma operação:** o mesmo recibo.
+  - **Vão para `needs_review` com o motivo, sem gravar nada** (fila de atenção do funil):
+    - outra compra sobre a mesma vaga;
+    - reserva vencida com a turma cheia;
+    - perfil diferente;
+    - encontro de fora.
+  - Recibo `completed` com a fonte `purchase` e os ids dos grants.
+- **Expiração:** `reconcileDeadlines` roda `releaseExpiredHolds` no máximo 1×/min
+  (`cohortsWithExpiredHolds`): `held` vencida vira `released`. Vencida já não ocupava lugar.
+- **Ainda não:**
+  - turma exclusiva (`official_workshop_group` = `awaiting_dependency`);
+  - oferta no Catalog, cotação no funil e tela de compra;
+  - formação mínima e cancelamento.
+- **Testes:**
+  - `tests/unit/live-seat-hold.test.ts`;
+  - `tests/db/live-seat-hold.test.ts` (Postgres real; o `prepareLiveTestSchema` aplica a 0261 uma
+    vez).
+
 ## Ajuda pedida numa oficina ao vivo (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 20 ("ajuda segue a origem").
@@ -141,7 +183,8 @@ Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
   recusando o início.
 - As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
   "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
-- ⚠️ Ainda não feito: vaga `held → confirmed`, compra e educador por escopo. (A gravação com
+- ⚠️ Ainda não feito: oferta, cotação e tela de compra do ingresso, turma exclusiva e educador por
+  escopo (a vaga `held → active` está na seção acima). (A gravação com
   autorização das famílias e o plano de conteúdo por encontro estão nas seções acima.)
 - Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
   `tests/integration/live.test.ts`.

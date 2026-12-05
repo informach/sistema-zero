@@ -8,6 +8,7 @@ import type {
 } from './recording-policy'
 import type { LiveRecordingPurge } from './recording-purge'
 import type { LiveSaveState } from './save-state'
+import type { LiveSeatHold, LiveSeatPurchase } from './seat-hold'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -153,9 +154,17 @@ export interface LiveEnrollment {
   accountId: string
   learnerId: string | null
   learnerName: string
-  status: 'active' | 'revoked'
+  /**
+   * `held` = reservada durante a compra (ocupa lugar até `hold.expiresAt`); `active` = confirmada;
+   * `released` = reserva que venceu ou foi desfeita; `revoked` = retirada pela equipe.
+   */
+  status: 'active' | 'revoked' | 'held' | 'released'
   source: 'manual' | 'purchase'
   createdAt: string
+  /** A reserva da compra (`seat-hold.ts`). */
+  hold?: LiveSeatHold | null
+  /** A compra que confirmou a vaga e os prazos do ingresso. */
+  purchase?: LiveSeatPurchase | null
   /** A decisão da família sobre a gravação. Ausente = ainda não decidiu (não grava). */
   recordingConsent?: LiveRecordingConsent | null
 }

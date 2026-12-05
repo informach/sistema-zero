@@ -455,6 +455,17 @@ export class DrizzleLiveRepository implements LiveRepository {
     return rows.map((row) => row.id)
   }
 
+  async cohortsWithExpiredHolds(now: Date) {
+    const rows = await this.db
+      .selectDistinct({ cohortId: liveEnrollments.cohortId })
+      .from(liveEnrollments)
+      .where(
+        sql`${liveEnrollments.status} = 'held' and (${liveEnrollments.document}->'hold'->>'expiresAt')::timestamptz <= ${now.toISOString()}::timestamptz`,
+      )
+      .limit(100)
+    return rows.map((row) => row.cohortId)
+  }
+
   async transaction<T>(
     id: string,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,
