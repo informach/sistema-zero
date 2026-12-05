@@ -303,16 +303,105 @@ describe('origem de Institutions staging qualificada após native off', () => {
   test('preserva repo sem reinjetar branch, checkSuites ou rootDirectory; demais fontes seguem a definição anterior', () => {
     expect(STAGING_QUALIFIED_GITHUB_SOURCES).toEqual({
       institutions: { type: 'github', repo: 'informach/sistema-zero' },
+      escola: { type: 'github', repo: 'informach/sistema-zero' },
     })
-    expect(qualifiedStagingSource('institutions')).toEqual({
-      type: 'github',
-      repo: 'informach/sistema-zero',
-    })
+    for (const name of ['institutions', 'escola'])
+      expect(qualifiedStagingSource(name)).toEqual({
+        type: 'github',
+        repo: 'informach/sistema-zero',
+      })
     for (const name of [...PRODUCTION_APPLICATION_NAMES, 'palco-gravacao', 'toString'])
       expect(qualifiedStagingSource(name)).toBeUndefined()
     const definition = readFileSync(new URL('../../.railway/railway.ts', import.meta.url), 'utf8')
     expect(definition).toContain('qualifiedStagingSource(name) ??')
     expect(definition).toContain('? productionSource(name)')
     expect(definition).toContain("branch: 'staging'")
+  })
+})
+
+describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
+  const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
+  const stagingPlan = (changes: unknown[]) => ({
+    ...plan(changes),
+    environmentId: railwayEnvironments.staging,
+  })
+  const escolaBuild = {
+    ...build,
+    address: 'service.escola',
+    after: { builder: 'DOCKERFILE', dockerfilePath: 'packages/escola/Dockerfile' },
+  }
+
+  test('o gate atualiza build e deploy do serviço existente, mas nunca o cria', () => {
+    expect(validatePinnedPlan(stagingPlan([escolaBuild]), 'staging', tree)).toBe(1)
+    expect(
+      validatePinnedPlan(
+        stagingPlan([
+          { ...escolaBuild, field: 'deploy', after: { healthcheckPath: '/api/healthz' } },
+        ]),
+        'staging',
+        tree,
+      ),
+    ).toBe(1)
+    // Sem o serviço criado no painel, o plano pede criação e o deploy do staging para aqui.
+    expect(() =>
+      validatePinnedPlan(
+        stagingPlan([{ ...escolaBuild, kind: 'resource.create' }]),
+        'staging',
+        tree,
+      ),
+    ).toThrow('escopo')
+    expect(() =>
+      validatePinnedPlan(
+        stagingPlan([{ ...escolaBuild, field: 'source', after: { type: 'github' } }]),
+        'staging',
+        tree,
+      ),
+    ).toThrow('escopo')
+  })
+
+  test('a definição mora em staging-services, com o Dockerfile e o healthcheck do app', () => {
+    expect(readdirSync(new URL('../../.railway/services/', import.meta.url))).not.toContain(
+      'escola.json',
+    )
+    expect(PRODUCTION_APPLICATION_NAMES).not.toContain('escola')
+    const escola = JSON.parse(read('.railway/staging-services/escola.json')) as {
+      build: { builder: string; dockerfilePath: string; watchPatterns: string[] }
+      deploy: { healthcheckPath: string; restartPolicyMaxRetries: number }
+    }
+    expect(escola.build.builder).toBe('DOCKERFILE')
+    expect(escola.build.dockerfilePath).toBe('packages/escola/Dockerfile')
+    expect(escola.deploy).toEqual({ healthcheckPath: '/api/healthz', restartPolicyMaxRetries: 3 })
+    // O Escola compila o mesmo grafo do member-shell que o Família: os mesmos caminhos vigiados.
+    const familia = JSON.parse(read('.railway/services/community.json')) as {
+      build: { watchPatterns: string[] }
+    }
+    expect(escola.build.watchPatterns).toEqual(
+      familia.build.watchPatterns.map((pattern) =>
+        pattern === '/packages/familia/**' ? '/packages/escola/**' : pattern,
+      ),
+    )
+    expect(read('packages/escola/Dockerfile')).toContain('cd packages/escola && npm run build')
+    expect(read('packages/escola/src/app/api/healthz/route.ts')).toContain('shell.routes.healthz')
+  })
+
+  test('as variáveis do Escola ficam só no staging', () => {
+    const source = read('.railway/variables.ts')
+    const common = source.slice(0, source.indexOf('const extra:'))
+    const declaration = common.match(/ {2}escola: \[([\s\S]*?)\n {2}\]/)
+    expect(declaration).not.toBeNull()
+    for (const key of [
+      'GATEWAY_URL',
+      'JWT_AUDIENCE',
+      'JWT_ISSUER',
+      'JWT_JWKS_URL',
+      'MEMBER_SHELL_HMAC_SECRET',
+      'NODE_ENV',
+      'PORT',
+    ])
+      expect(declaration?.[1]).toContain(`'${key}'`)
+    const production = source.slice(source.indexOf('  production: {'))
+    expect(production).not.toMatch(/\bescola:/)
+    const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
+    expect(staging).toContain('    escola: [],')
   })
 })

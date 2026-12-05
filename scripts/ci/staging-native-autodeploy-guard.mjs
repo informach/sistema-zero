@@ -16,7 +16,11 @@ export class NativeAutodeployGuardError extends Error {
   }
 }
 
-/** O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. */
+/**
+ * O inventário vem do mesmo mapa do deploy; Institutions é posterior ao baseline histórico. O app
+ * Escola (A1 do Sistema Zero Escola, só no staging) entra quando `ESCOLA_SERVICE_ID` existe, como
+ * no mapa do deploy: sem a variável ele não é publicado pela onda e não há o que conferir.
+ */
 export function stagingNativeServiceIds(workflow, env = {}) {
   let services
   try {
@@ -32,6 +36,12 @@ export function stagingNativeServiceIds(workflow, env = {}) {
     if (!uuidPattern.test(institutionId ?? ''))
       throw new NativeAutodeployGuardError('institutions-ausente')
     services.institutions = institutionId
+  }
+  const escolaId = env.ESCOLA_SERVICE_ID
+  if (escolaId) {
+    if (!uuidPattern.test(escolaId) || services.escola)
+      throw new NativeAutodeployGuardError('escola-invalido')
+    services.escola = escolaId
   }
   return services
 }

@@ -174,6 +174,29 @@ test('reutiliza o mapa canônico e as variáveis existentes, incluindo Instituti
   expect(() => stagingNativeServiceIds('sem mapa', {})).toThrow('inventario-invalido')
 })
 
+test('o app Escola entra no inventário só com a variável, e com um id válido', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const semEscola = stagingNativeServiceIds(workflow, { INSTITUTIONS_SERVICE_ID: ids[3] })
+  expect(Object.hasOwn(semEscola, 'escola')).toBe(false)
+  const comEscola = stagingNativeServiceIds(workflow, {
+    INSTITUTIONS_SERVICE_ID: ids[3],
+    ESCOLA_SERVICE_ID: ids[4],
+  })
+  expect(comEscola.escola).toBe(ids[4])
+  expect(() =>
+    stagingNativeServiceIds(workflow, {
+      INSTITUTIONS_SERVICE_ID: ids[3],
+      ESCOLA_SERVICE_ID: 'nao-e-uuid',
+    }),
+  ).toThrow('escola-invalido')
+  // O deploy espelha: o id da variável entra no mapa e o caminho do pacote chama o add_escola.
+  expect(workflow).toContain(`ESCOLA_SERVICE_ID: \${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}`)
+  expect(workflow).toContain(
+    `[ -n "\${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"`,
+  )
+  expect(workflow).toContain('packages/escola/*) add_escola ;;')
+})
+
 test('CLI em ref de produção falha antes de consultar e sem imprimir segredo', () => {
   const child = spawnSync('node', [resolve('scripts/ci/staging-native-autodeploy-guard.mjs')], {
     encoding: 'utf8',

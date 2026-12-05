@@ -525,6 +525,20 @@ const common: Record<string, string[]> = {
     'NODE_ENV',
     'PORT',
   ],
+  // App Escola (A1 do Sistema Zero Escola, 05/12/2026), só no staging: a definição mora em
+  // `staging-services/` e o serviço não tem entrada em `extra.production`. É o BFF do member-shell
+  // como o Família: a borda, a verificação do token pelo JWKS do gateway e o consumidor HMAC
+  // `member-shell`. Os valores são os mesmos do `community` do staging. Criar no painel do staging
+  // antes do push que declara o serviço.
+  escola: [
+    'GATEWAY_URL',
+    'JWT_AUDIENCE',
+    'JWT_ISSUER',
+    'JWT_JWKS_URL',
+    'MEMBER_SHELL_HMAC_SECRET',
+    'NODE_ENV',
+    'PORT',
+  ],
 }
 
 const extra: Record<string, Record<string, string[]>> = {
@@ -573,6 +587,7 @@ const extra: Record<string, Record<string, string[]>> = {
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],
+    escola: [],
   },
   production: {
     'arquipelago-api': [],

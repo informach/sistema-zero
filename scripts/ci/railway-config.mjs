@@ -15,6 +15,9 @@ const applicationNames = new Set([
   'catalog',
   'community',
   'community-kids',
+  // App Escola (A1 do Sistema Zero Escola), só no staging (`.railway/staging-services/`). O gate
+  // aceita só atualizar build/deploy: o serviço é criado no painel antes do push que o declara.
+  'escola',
   'fiscal',
   'funnel',
   'helpdesk',
