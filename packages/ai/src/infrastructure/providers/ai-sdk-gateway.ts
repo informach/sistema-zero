@@ -143,7 +143,8 @@ function rawJsonOutput(
  * opcional vai sem estrito (o fornecedor recusaria com 400); o Zod de quem pediu valida igual.
  */
 export function strictCompatible(schema: unknown, depth = 0): boolean {
-  if (depth > 32 || schema === null || typeof schema !== 'object') return true
+  if (depth > 32) return false
+  if (schema === null || typeof schema !== 'object') return true
   if (Array.isArray(schema)) return schema.every((s) => strictCompatible(s, depth + 1))
   const node = schema as Record<string, unknown>
   const properties = node.properties as Record<string, unknown> | undefined
@@ -187,12 +188,19 @@ function nonNegativeInt(value: unknown): number | null {
     : null
 }
 
+function safeReportedUsd(value: unknown): number | null {
+  return typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    Number.isSafeInteger(Math.ceil(value * 1_000_000))
+    ? value
+    : null
+}
+
 function reportedCost(metadata: unknown): number | null {
   const cost = (metadata as { openrouter?: { usage?: { cost?: unknown } } } | undefined)?.openrouter
     ?.usage?.cost
-  return typeof cost === 'number' && Number.isFinite(cost) && cost >= 0 && cost <= 1000
-    ? cost
-    : null
+  return safeReportedUsd(cost)
 }
 
 export class AiSdkProviderGateway implements ProviderGateway {
@@ -243,6 +251,7 @@ export class AiSdkProviderGateway implements ProviderGateway {
   }
 
   async generate(call: ProviderTextCall): Promise<ProviderTextOutcome> {
+    if (call.signal.aborted) return { kind: 'error', reason: 'timeout', certainty: 'rejected' }
     const { instructions, rest } = splitMessages(call.messages)
     const output: AiOutput = call.output
     const strict = output.type === 'json' && strictCompatible(output.schema)
@@ -277,6 +286,7 @@ export class AiSdkProviderGateway implements ProviderGateway {
   }
 
   async transcribe(call: ProviderTranscribeCall): Promise<ProviderTranscribeOutcome> {
+    if (call.signal.aborted) return { kind: 'error', reason: 'timeout', certainty: 'rejected' }
     if (call.provider === 'openrouter') return this.transcribeOpenRouter(call)
     if (call.provider !== 'openai')
       return { kind: 'error', reason: 'invalid_request', certainty: 'rejected' }
@@ -347,7 +357,11 @@ export class AiSdkProviderGateway implements ProviderGateway {
     } catch (error) {
       if (call.signal.aborted || isAbort(error))
         return { kind: 'error', reason: 'timeout', certainty: 'uncertain' }
-      return { kind: 'error', reason: 'unavailable', certainty: 'rejected' }
+      return {
+        kind: 'error',
+        reason: 'unavailable',
+        certainty: connectionFailure(error) ? 'rejected' : 'uncertain',
+      }
     }
     if (!res.ok) {
       await res.body?.cancel().catch(() => undefined)
@@ -359,7 +373,9 @@ export class AiSdkProviderGateway implements ProviderGateway {
         return { kind: 'error', reason: 'rate_limit', certainty: 'rejected', status }
       if (status === 408 || status >= 500)
         return { kind: 'error', reason: 'unavailable', certainty: 'rejected', status }
-      // 400/404/413/422: este modelo não aceitou o pedido; o próximo da fila pode aceitar.
+      if (status === 400 || status === 413 || status === 422)
+        return { kind: 'error', reason: 'invalid_request', certainty: 'rejected', status }
+      // Modelo ausente ou falha do fornecedor permite procurar outro elo.
       return { kind: 'error', reason: 'unavailable', certainty: 'rejected', status }
     }
     let body: unknown
@@ -398,10 +414,7 @@ export class AiSdkProviderGateway implements ProviderGateway {
       return {
         found: true,
         generationId,
-        costUsd:
-          typeof cost === 'number' && Number.isFinite(cost) && cost >= 0 && cost <= 1000
-            ? cost
-            : null,
+        costUsd: safeReportedUsd(cost),
         inputTokens: nonNegativeInt(data.native_tokens_prompt),
         outputTokens: nonNegativeInt(data.native_tokens_completion),
       }

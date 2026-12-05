@@ -1581,3 +1581,55 @@ limitando a compactação ao lote fora da retenção. Não muda a política nem
 compacta tombstones privados das demos, que pertencem a outro ledger.
 A borda usa upstream controlado nessa prova; o efeito remoto ainda exige
 a próxima implantação. O agendador não foi publicado nem acionado manualmente.
+
+
+## FAM-106 — falhas no controle de custo liberavam chamadas de IA
+
+O novo serviço tratava falhas de reserva e configuração como permissão para
+chamar o fornecedor, reservava zero sem preço e truncava custos altos. A reserva
+agora precisa ser durável; configuração/pausa indisponível bloqueia inclusive
+chave familiar. Preço desconhecido com teto finito e incerteza sem valor não
+viram zero. Micros são inteiros seguros, sem truncamento a US$1000. JSON schema
+entra na estimativa. O teto controla admissão por estimativa, sem garantir a
+fatura externa. Migrações AI0001–0002 oficiais; AI0000 e Members0258 intactas.
+
+## FAM-107 — concorrência e identidade atual na administração da IA
+
+Duas telas podiam sobrescrever configuração; o papel do JWT não provava que a
+sessão continuava válida. CAS obrigatório vincula versão esperada ao save e
+preserva o rascunho em409. Leituras e gravações consultam a fonte Auth existente
+own_regular_session pelo Gateway/HMAC exclusivo ai, sem novo propósito de Auth.
+O cap local vincula ator/operação/comando e mantém o menor prazo original de2s,
+JWT e Auth até queries, restrições diferidas e guarda dentro da transação.
+Rebaixamento, SID revogado, eco inválido e outage não autorizam. A UI desabilita
+campos enquanto salva e ignora respostas após desmontagem. O Gateway só permite
+ao consumidor ai essa consulta nominal.
+
+## FAM-108 — retomadas e contabilização da IA perdiam a origem
+
+Reserva/settlement compartilham lock do fornecedor; replay terminal divergente
+não reabre resultado. Pausa curta atrasada não encurta a maior. A janela do mês é
+conferida pelo relógio real após lock, e o painel usa o período de cada fornecedor.
+Members registra cada tentativa com seu fornecedor/modelo e recusa mudança no
+replay, em vez de atribuir todo custo ao último elo. JSON repair preserva funding,
+pin, preço máximo e prazo total. Abort anterior não despacha; erro de áudio400
+não autoriza fallback; reset após envio é incerto. Sem duração, áudio não ganha
+custo confirmado inventado. Nova chamada HTTP não tem deduplicação por prompt.
+
+## FAM-109 — formulário e provas da IA eram incompletos
+
+A edição apagava a vírgula do segundo modelo, confundia nenhum modelo com padrão
+e podia salvar o teto anterior quando o campo era inválido. Texto em edição é
+preservado, terceiro modelo/estado inválido bloqueia save, e traço representa
+explicitamente nenhum. Falha de leitura de gasto não deixa valores antigos com
+aparência atual; recuperação limpa o alerta. A prova de navegador inclui duas
+telas concorrentes, ACK atrasado, campos bloqueados e retorno após falha. Sua
+qualificação Linux continua pendente nesta publicação; não é prova com serviço
+ou fornecedor real.
+
+Provas locais coordenadas: AI70/204 em seis arquivos com fornecedores simulados;
+AI PostgreSQL16/39 + Auth/Gateway reais6/30, rodados juntos pela coordenação22/69
+em bancos GUID removidos; Admin helpers6/22; configuração Gateway1/7. Contratos
+e Members têm provas próprias descritas na entrega. Nenhuma chamada de fornecedor,
+cobrança, e-mail real ou alteração em produção. Tipos globais, navegador e deploy
+seguem obrigatórios: estes resultados não aprovam a etapa2 nem a oferta comercial.

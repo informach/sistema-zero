@@ -7,8 +7,9 @@ export const AI_TRANSCRIBE_MAX_BASE64 = 3 * 1024 * 1024
 
 export const AI_AUDIO_FORMATS = ['webm', 'ogg', 'mp3', 'mp4', 'm4a', 'wav'] as const
 
-export const aiTranscribeRequestSchema = z.object({
-  audioBase64: z.string().min(1).max(AI_TRANSCRIBE_MAX_BASE64),
+const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/
+export const aiTranscribeRequestSchema = z.strictObject({
+  audioBase64: z.string().min(1).max(AI_TRANSCRIBE_MAX_BASE64).regex(BASE64),
   format: z.enum(AI_AUDIO_FORMATS),
   language: z
     .string()
@@ -44,7 +45,7 @@ export const aiTranscribeResultSchema = z.discriminatedUnion('ok', [
 export type AiTranscribeResult = z.infer<typeof aiTranscribeResultSchema>
 
 /** Consulta de uma geração do OpenRouter (conferência de custo do Estúdio). */
-export const aiGenerationLookupRequestSchema = z.object({
+export const aiGenerationLookupRequestSchema = z.strictObject({
   generationId: z.string().regex(/^gen-[0-9A-Za-z-]{1,124}$/),
   /** Chave do responsável, quando a chamada original foi com ela. */
   apiKey: z.string().min(20).max(512).regex(/^\S+$/).optional(),

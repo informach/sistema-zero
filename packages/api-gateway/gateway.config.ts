@@ -171,6 +171,12 @@ const AUTH_ALLOWED_CIDRS = (process.env.AUTH_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
 // MEMBERS_HMAC_SECRET do members.
 const MEMBERS_HMAC_SECRET = process.env.MEMBERS_HMAC_SECRET ?? ''
 const MESSAGING_HMAC_SECRET = process.env.MESSAGING_HMAC_SECRET ?? ''
+// Identidade nominal atual para o Admin da IA; nunca habilita outras rotas.
+const AI_HMAC_SECRET = process.env.AI_HMAC_SECRET?.trim() ?? ''
+const AI_ALLOWED_CIDRS = (process.env.AI_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean)
 const MEMBERS_ALLOWED_CIDRS = (process.env.MEMBERS_ALLOWED_CIDRS ?? '0.0.0.0/0,::/0')
   .split(',')
   .map((c) => c.trim())
@@ -427,6 +433,16 @@ const config: GatewayConfigInput = {
             id: 'member-shell',
             hmacSecret: MEMBER_SHELL_HMAC_SECRET,
             allowedCidrs: MEMBER_SHELL_ALLOWED_CIDRS,
+          },
+        ]
+      : []),
+    ...(AI_HMAC_SECRET
+      ? [
+          {
+            id: 'ai',
+            hmacSecret: AI_HMAC_SECRET,
+            allowedCidrs: AI_ALLOWED_CIDRS,
+            allowedRouteIds: ['auth-early-exit-own-session'],
           },
         ]
       : []),

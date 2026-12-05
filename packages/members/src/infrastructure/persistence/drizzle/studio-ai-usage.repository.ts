@@ -1,9 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import type {
-  StudioAiActor,
-  StudioAiCostView,
-  StudioAiFundingSource,
-  StudioAiSettlement,
+import {
+  type StudioAiActor,
+  type StudioAiCostGroup,
+  type StudioAiCostView,
+  type StudioAiFundingSource,
+  type StudioAiSettlement,
+  studioAiProviderMetadataValid,
 } from '@sistemazero/core/ai-credits'
 import { and, eq, gt, isNull, notInArray, sql } from 'drizzle-orm'
 import { StudioAiConflictError } from '../../../domain/ai-usage/studio-ai.errors'
@@ -277,7 +279,17 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
       )!
       const [attempt] = await tx.select().from(studioAiAttempts).where(predicate)
       if (
+        !studioAiProviderMetadataValid(settlement) ||
+        (run.source === 'openrouter' &&
+          settlement.provider !== undefined &&
+          settlement.provider !== 'openrouter') ||
         !attempt ||
+        (settlement.provider !== undefined &&
+          attempt.provider !== null &&
+          settlement.provider !== attempt.provider) ||
+        (settlement.model !== undefined &&
+          attempt.model !== null &&
+          settlement.model !== attempt.model) ||
         (attempt.generationId &&
           settlement.generationId &&
           attempt.generationId !== settlement.generationId)
@@ -287,7 +299,9 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
         // Lost acknowledgement can replay the same settlement, never alter a final amount.
         if (
           attempt.status === settlement.status &&
-          attempt.actualMicroUsd === (settlement.actualMicroUsd ?? null)
+          attempt.actualMicroUsd === (settlement.actualMicroUsd ?? null) &&
+          (settlement.provider === undefined || settlement.provider === attempt.provider) &&
+          (settlement.model === undefined || settlement.model === attempt.model)
         )
           return
         throw new StudioAiConflictError()
@@ -393,6 +407,7 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
           and(
             sql`${studioAiAttempts.status} in ('dispatched', 'uncertain')`,
             sql`${studioAiAttempts.generationId} is not null and ${studioAiAttempts.reconcileAttempts} < 8`,
+            sql`(${studioAiAttempts.provider} is null or ${studioAiAttempts.provider} = 'openrouter')`,
             sql`${studioAiAttempts.createdAt} < ${new Date(now.getTime() - 90_000).toISOString()}::timestamptz`,
             sql`(${studioAiAttempts.reconcileAfter} is null or ${studioAiAttempts.reconcileAfter} <= ${now.toISOString()}::timestamptz)`,
           ),
@@ -460,37 +475,56 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
         ),
       )
   }
-  stats(month: string, now: Date, excludeAccountIds: readonly string[] = []) {
-    const confirmed = sql`coalesce((select sum(${studioAiAttempts.actualMicroUsd}) from ${studioAiAttempts} where ${studioAiAttempts.runId} = ${studioAiRuns.id}), 0)`
-    // O modelo que de fato respondeu (a última tentativa com fornecedor), não o rótulo da reserva.
-    const model = sql<string>`coalesce((select ${studioAiAttempts.provider} || ':' || ${studioAiAttempts.model} from ${studioAiAttempts} where ${studioAiAttempts.runId} = ${studioAiRuns.id} and ${studioAiAttempts.model} is not null order by ${studioAiAttempts.attempt} desc limit 1), ${studioAiRuns.model})`
-    return this.db
-      .select({
-        source: studioAiRuns.source,
-        model,
-        purpose: studioAiRuns.purpose,
-        privileged: studioAiRuns.privileged,
-        confirmedMicroUsd: sql<number>`coalesce(sum(${confirmed}), 0)`.mapWith(Number),
-        uncertainMicroUsd:
-          sql<number>`coalesce(sum(${studioAiRuns.spentMicroUsd} - ${confirmed}), 0)`.mapWith(
-            Number,
-          ),
-        reservedMicroUsd:
-          sql<number>`coalesce(sum(case when ${active(now)} then greatest(0, ${studioAiRuns.estimateMicroUsd} * ${studioAiRuns.maxAttempts} - ${studioAiRuns.spentMicroUsd}) else 0 end), 0)`.mapWith(
-            Number,
-          ),
-        calls: sql<number>`coalesce(sum(${studioAiRuns.dispatched}), 0)`.mapWith(Number),
-      })
-      .from(studioAiRuns)
-      .where(
-        and(
-          sql`${studioAiRuns.day} >= ${`${month}-01`}::date and ${studioAiRuns.day} < ${`${month}-01`}::date + interval '1 month'`,
-          excludeAccountIds.length
-            ? notInArray(studioAiRuns.accountId, [...excludeAccountIds])
-            : undefined,
-        ),
+  async stats(
+    month: string,
+    now: Date,
+    excludeAccountIds: readonly string[] = [],
+  ): Promise<StudioAiCostGroup[]> {
+    const cohort = and(
+      sql`${studioAiRuns.day} >= ${`${month}-01`}::date and ${studioAiRuns.day} < ${`${month}-01`}::date + interval '1 month'`,
+      excludeAccountIds.length
+        ? notInArray(studioAiRuns.accountId, [...excludeAccountIds])
+        : undefined,
+    )
+    // Attribute each dispatched attempt once. Future/unused reservation has no factual provider:
+    // keep that amount under the reserved routing label instead of inventing a last-model charge.
+    const rows = await this.db.execute<{
+      source: StudioAiFundingSource
+      model: string
+      purpose: 'tutor' | 'builder'
+      privileged: boolean
+      confirmedMicroUsd: string | number
+      uncertainMicroUsd: string | number
+      reservedMicroUsd: string | number
+      calls: string | number
+    }>(sql`
+      with eligible as (
+        select ${studioAiRuns.id} as id,${studioAiRuns.source} as source,${studioAiRuns.model} as model,
+          ${studioAiRuns.purpose} as purpose,${studioAiRuns.privileged} as privileged,
+          ${studioAiRuns.estimateMicroUsd} as estimate,${studioAiRuns.spentMicroUsd} as spent,
+          ${studioAiRuns.maxAttempts} as max_attempts,(${active(now)}) as active
+        from ${studioAiRuns} where ${cohort}
+      ), facts as (
+        select r.source,coalesce(a.provider || ':' || a.model,r.model) as model,r.purpose,r.privileged,
+          case when a.status='confirmed' then a.actual_micro_usd else 0 end as confirmed,
+          case when a.status in ('dispatched','uncertain') then r.estimate else 0 end as uncertain,
+          0::bigint as reserved,1::bigint as calls
+        from eligible r join ${studioAiAttempts} a on a.run_id=r.id
+        union all
+        select source,model,purpose,privileged,0::bigint,0::bigint,
+          greatest(0,estimate*max_attempts-spent),0::bigint
+        from eligible where active and estimate*max_attempts>spent
       )
-      .groupBy(studioAiRuns.source, model, studioAiRuns.purpose, studioAiRuns.privileged)
-      .orderBy(studioAiRuns.source, model, studioAiRuns.purpose, studioAiRuns.privileged)
+      select source,model,purpose,privileged,sum(confirmed) as "confirmedMicroUsd",
+        sum(uncertain) as "uncertainMicroUsd",sum(reserved) as "reservedMicroUsd",sum(calls) as calls
+      from facts group by source,model,purpose,privileged order by source,model,purpose,privileged
+    `)
+    return Array.from(rows, (row) => ({
+      ...row,
+      confirmedMicroUsd: Number(row.confirmedMicroUsd),
+      uncertainMicroUsd: Number(row.uncertainMicroUsd),
+      reservedMicroUsd: Number(row.reservedMicroUsd),
+      calls: Number(row.calls),
+    }))
   }
 }

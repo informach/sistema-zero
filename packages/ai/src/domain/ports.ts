@@ -7,6 +7,7 @@ import type {
   AiSettings,
   AiUse,
 } from '@sistemazero/ai-contracts'
+import type { CurrentAiAdminAuthority } from './current-admin-authority'
 
 // ── Fornecedores ─────────────────────────────────────────────────────────────
 
@@ -124,12 +125,26 @@ export interface UseTotalsRow {
   spentMicroUsd: number
 }
 
+export interface ProviderPeriod {
+  provider: AiProvider
+  start: Date
+  end: Date
+}
+
 export interface CallLedger {
   /** Reserva atômica: soma do mês + estimativa ≤ teto, sob trava por fornecedor. */
   reserve(input: ReserveInput): Promise<ReserveResult>
   settle(input: SettleInput): Promise<void>
-  totals(provider: AiProvider, periodStart: Date, periodEnd: Date): Promise<ProviderPeriodTotals>
-  byUse(since: Date): Promise<UseTotalsRow[]>
+  totals(
+    provider: AiProvider,
+    periodStart: Date,
+    periodEnd: Date,
+    authority?: CurrentAiAdminAuthority,
+  ): Promise<ProviderPeriodTotals>
+  byUse(
+    periods: readonly ProviderPeriod[],
+    authority?: CurrentAiAdminAuthority,
+  ): Promise<UseTotalsRow[]>
 }
 
 // ── Pausas e configuração ────────────────────────────────────────────────────
@@ -141,7 +156,7 @@ export interface ProviderPause {
 }
 
 export interface PauseStore {
-  active(now: Date): Promise<ProviderPause[]>
+  active(now: Date, authority?: CurrentAiAdminAuthority): Promise<ProviderPause[]>
   pause(pause: ProviderPause): Promise<void>
 }
 
@@ -149,9 +164,15 @@ export interface SettingsRecord {
   document: Partial<AiSettings>
   updatedAt: Date
   updatedBy: string | null
+  version: number
 }
 
 export interface SettingsStore {
-  read(): Promise<SettingsRecord | null>
-  write(document: AiSettings, updatedBy: string): Promise<SettingsRecord>
+  read(authority?: CurrentAiAdminAuthority): Promise<SettingsRecord | null>
+  write(
+    document: AiSettings,
+    updatedBy: string,
+    expectedVersion: number,
+    authority: CurrentAiAdminAuthority,
+  ): Promise<SettingsRecord>
 }

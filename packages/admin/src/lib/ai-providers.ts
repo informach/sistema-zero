@@ -54,12 +54,12 @@ export function missingPriceWarning(
   if (prices[`${provider}:${model.trim()}`]) return null
   return AI_BILLED_USES.has(use)
     ? 'Sem preço conhecido: não será usado no Estúdio. Cadastre o preço abaixo.'
-    : 'Sem preço conhecido: o gasto deste modelo não entra no teto. Cadastre o preço abaixo.'
+    : 'Sem preço conhecido: cadastre o preço para contabilizar o uso e aplicar o teto.'
 }
 
 /** Texto do campo de modelos (até dois, o segundo é a reserva no mesmo fornecedor). */
 export function modelsToText(models: string[] | null): string {
-  return models === null ? '' : models.join(', ')
+  return models === null ? '' : models.length === 0 ? '-' : models.join(', ')
 }
 
 /**
@@ -70,11 +70,7 @@ export function textToModels(text: string): string[] | null {
   const trimmed = text.trim()
   if (!trimmed) return null
   if (trimmed === '-') return []
-  return trimmed
-    .split(',')
-    .map((m) => m.trim())
-    .filter(Boolean)
-    .slice(0, 2)
+  return trimmed.split(',').map((m) => m.trim())
 }
 
 /** Gasto que conta no teto (confirmado + não confirmado + reservado), em US$. */

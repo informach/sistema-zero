@@ -4,10 +4,12 @@ import { sql } from 'drizzle-orm'
 import { AdminService } from './application/admin.service'
 import { AiEngine } from './application/engine'
 import { SettingsService } from './application/settings.service'
+import type { AiAdminAuthoritySource } from './domain/current-admin-authority'
 import type { ProviderGateway } from './domain/ports'
 import { parsePriceOverrides } from './domain/prices'
 import type { SettingsEnv } from './domain/settings'
 import { type Env, providerKey, providerKeys } from './infrastructure/config/env'
+import { AiAdminAuthorityClient } from './infrastructure/gateways/current-admin-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { createDbConnection } from './infrastructure/persistence/drizzle/db'
 import {
@@ -62,7 +64,11 @@ export interface Application {
 
 export function createApplication(
   env: Env,
-  overrides: { gateway?: ProviderGateway; logger?: Logger } = {},
+  overrides: {
+    gateway?: ProviderGateway
+    logger?: Logger
+    adminAuthority?: AiAdminAuthoritySource
+  } = {},
 ): Application {
   const logger =
     overrides.logger ??
@@ -103,6 +109,9 @@ export function createApplication(
     maxBodyBytes: env.MAX_REQUEST_BODY_BYTES,
     engine,
     admin,
+    adminAuthority:
+      overrides.adminAuthority ??
+      new AiAdminAuthorityClient({ baseUrl: env.GATEWAY_URL, hmacSecret: env.AI_HMAC_SECRET }),
     readiness: async () => {
       try {
         await connection.db.execute(sql`select 1`)

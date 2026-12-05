@@ -1,7 +1,7 @@
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
-/** Current own-session facts for financial owners; durable exit intents remain Members-only.
+/** Current own-session identity for financial owners and AI administrative policy; durable exit intents remain Members-only.
  * Neither source is available to a browser JWT or another HMAC consumer. */
 export function earlyExitAuthorityGatewayRoutes(
   authTransforms: Route['transforms'],
@@ -17,7 +17,7 @@ export function earlyExitAuthorityGatewayRoutes(
         required: true,
         mode: 'any',
         strategies: ['hmac'],
-        allowedConsumers: ['funnel', 'referrals', 'payments'],
+        allowedConsumers: ['funnel', 'referrals', 'payments', 'ai'],
       },
       transforms: authTransforms,
       maxBodyBytes: 2048,

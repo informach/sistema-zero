@@ -66,6 +66,14 @@ test('private usage API gates consumers and new calls by entitlement; settlement
       })
     ).status,
   ).toBe(422)
+  for (const settlement of [
+    { attempt: 1, status: 'confirmed', actualMicroUsd: 1, provider: 'openai' },
+    { attempt: 1, status: 'confirmed', actualMicroUsd: 1, model: 'gpt-4.1' },
+    { ...withProvider, generationId: 'gen-invalid-direct' },
+  ]) {
+    expect((await send({ operation: 'settle', runId, settlement })).status).not.toBe(200)
+    expect(calls).toBe(2)
+  }
   entitled = true
   const dispatched = await send({ operation: 'dispatch', runId, attempt: 1 })
   expect(dispatched.status).toBe(200)

@@ -1,3 +1,5 @@
+import { studioAiProviderMetadataValid } from '@sistemazero/core/ai-credits'
+import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
 import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
@@ -73,6 +75,8 @@ export function studioAiUsageRoutes(deps: {
               dispatch: await deps.service.dispatch(actor, action.runId, action.attempt),
             }
           case 'settle':
+            if (!studioAiProviderMetadataValid(action.settlement))
+              throw new ValidationError('Fornecedor/modelo do uso inválido.')
             await deps.service.settle(actor, action.runId, action.settlement)
             return { ok: true }
           case 'finish':

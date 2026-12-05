@@ -1,16 +1,28 @@
 import {
   aiCompleteRequestSchema,
   aiGenerationLookupRequestSchema,
+  aiSettingsUpdateRequestSchema,
   aiTranscribeRequestSchema,
 } from '@sistemazero/ai-contracts'
 import { ValidationError } from '@sistemazero/core/errors'
-import { PayloadTooLargeError } from '@sistemazero/core/http'
+import { ForbiddenError, PayloadTooLargeError, UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { ZodType } from 'zod'
 import type { AdminService } from '../../application/admin.service'
 import type { AiEngine } from '../../application/engine'
-import { assertInternalCaller, requireAdmin, requireStaff, resolveConsumer } from './auth'
+import {
+  type AiAdminAuthoritySource,
+  AiAdminAuthorityUnavailableError,
+  type AiAdminOperation,
+} from '../../domain/current-admin-authority'
+import { assertInternalCaller, resolveConsumer } from './auth'
 import { buildErrorResponse } from './error-handler'
 
 export type ReadinessProbe = () => Promise<{ ready: boolean; checks: Record<string, string> }>
@@ -23,6 +35,7 @@ export interface HttpDeps {
   readiness: ReadinessProbe
   engine: AiEngine
   admin: AdminService
+  adminAuthority?: AiAdminAuthoritySource
 }
 
 const OVERSIZE = new WeakSet<Request>()
@@ -44,6 +57,10 @@ function parse<T>(schema: ZodType<T>, body: unknown): T {
  */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({ serve: { maxRequestBodySize: deps.maxBodyBytes } })
+    .onRequest(({ request, set }) => {
+      if (['/ai/admin/settings', '/ai/admin/spend'].includes(new URL(request.url).pathname))
+        set.headers['cache-control'] = 'private, no-store'
+    })
     .onParse({ as: 'global' }, async ({ request, contentType }) => {
       const declared = Number(request.headers.get('content-length') ?? '0')
       if (Number.isFinite(declared) && declared > deps.maxBodyBytes) {
@@ -98,21 +115,56 @@ export function createServer(deps: HttpDeps) {
     )
     .get('/status', () => deps.engine.status())
 
+  const authorize = async (
+    headers: Record<string, string | undefined>,
+    operation: AiAdminOperation,
+    command: unknown,
+  ) => {
+    if (
+      headers['x-auth-impersonator-id'] ||
+      headers['x-auth-impersonation-mode'] ||
+      headers['x-auth-account-id'] ||
+      headers['x-auth-profile-id'] ||
+      headers['x-auth-desktop-device-id'] ||
+      headers[KIDS_IDENTITY_HEADERS.context]
+    )
+      throw new ForbiddenError('Use a própria sessão regular da equipe.')
+    const user = IdentityUuidSchema.safeParse(headers['x-auth-user-id']),
+      sid = IdentityUuidSchema.safeParse(headers[REGULAR_SESSION_HEADER]),
+      expiry = headers[SESSION_EXPIRATION_HEADER]
+    if (!user.success || !sid.success || !expiry)
+      throw new UnauthorizedError('Sessão regular necessária.')
+    if (!deps.adminAuthority) throw new AiAdminAuthorityUnavailableError()
+    try {
+      return await deps.adminAuthority.capture(
+        { userId: user.data, sessionId: sid.data, sessionExpiresAt: expiry },
+        operation,
+        command,
+      )
+    } catch (error) {
+      if (error instanceof ForbiddenError) throw error
+      throw new AiAdminAuthorityUnavailableError()
+    }
+  }
   const admin = new Elysia({ prefix: '/ai/admin' })
     .onBeforeHandle(({ headers }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     })
-    .get('/spend', ({ headers }) => {
-      requireStaff(headers, deps.requireStaff)
-      return deps.admin.spendView()
+    .get('/spend', async ({ headers }) => {
+      return deps.admin.spendView(await authorize(headers, 'spend_read', {}))
     })
-    .get('/settings', ({ headers }) => {
-      requireStaff(headers, deps.requireStaff)
-      return deps.admin.settingsView()
+    .get('/settings', async ({ headers }) => {
+      return deps.admin.settingsView(await authorize(headers, 'settings_read', {}))
     })
-    .put('/settings', ({ headers, body }) => {
-      const userId = requireAdmin(headers, deps.requireStaff)
-      return deps.admin.saveSettings((body as { settings?: unknown } | null)?.settings, userId)
+    .put('/settings', async ({ headers, body }) => {
+      const parsed = parse(aiSettingsUpdateRequestSchema, body)
+      const authority = await authorize(headers, 'settings_write', parsed)
+      return deps.admin.saveSettings(
+        parsed.settings,
+        authority.actorId,
+        parsed.expectedVersion,
+        authority,
+      )
     })
 
   return app
