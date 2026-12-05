@@ -3,6 +3,7 @@
 No learner code is read or executed. Run with CPython 3.14.2 -I.
 """
 import ast
+import copy
 import hashlib
 import importlib.util
 import inspect
@@ -88,8 +89,19 @@ class InternalScreenUpdates(ast.NodeTransformer):
             internal_updates += 1
         return self.generic_visit(node)
 
+native_motion_checks = 0
 for cls in engine.body:
     if cls.name == 'RawTurtle':
+        # circle changes speed/tracer before its first movement. Guard it before those
+        # changes, while delegating all geometry/signature/doc to the pinned base method.
+        navigator = next(node for node in module.body
+                         if isinstance(node, ast.ClassDef) and node.name == 'TNavigator')
+        original_circle = next(node for node in navigator.body
+                               if isinstance(node, ast.FunctionDef) and node.name == 'circle')
+        circle = copy.deepcopy(original_circle)
+        circle.body = [copy.deepcopy(original_circle.body[0]),
+                       ast.parse('return TNavigator.circle(self, radius, extent, steps)').body[0]]
+        cls.body.append(circle)
         cls.body.extend(ast.parse('''
 def _shape_polygons(self, name):
     # The same pose, resize and pen rules as CPython's _drawturtle and stamp.
@@ -199,6 +211,13 @@ def _preflight_shape_operation(self, operation, name, visible=None):
                 "raise NotImplementedError('Esta API Turtle não está disponível no navegador: "
                 + item.name + "')").body
         if cls.name == 'RawTurtle' and isinstance(item, ast.FunctionDef):
+            if item.name in {'_goto', '_rotate', 'teleport', 'reset', 'undo', 'circle'}:
+                index = int(bool(item.body and isinstance(item.body[0], ast.Expr) and
+                                 isinstance(item.body[0].value, ast.Constant) and
+                                 isinstance(item.body[0].value.value, str)))
+                item.body[index:index] = ast.parse(
+                    'self.screen._guard_native_turtle_motion(self)').body
+                native_motion_checks += 1
             if item.name == 'clone':
                 item.body[1:1] = ast.parse(
                     "self._preflight_shape_operation('clone', self.turtle.shapeIndex)").body
@@ -219,6 +238,7 @@ def _preflight_shape_operation(self, operation, name, visible=None):
                              if ast.unparse(statement) == 'self.turtle._setshape(name)')
                 item.body[index:index] = ast.parse("self._preflight_shape_operation('shape', name)").body
                 component_checks += 1
+require(native_motion_checks == 6, 'Native motion guard insertion points changed')
 require(quota_checks == 2, 'Turtle quota insertion points changed')
 require(shape_checks == 2, 'Shape quota insertion points changed')
 require(component_checks == 3, 'Compound validation insertion points changed')

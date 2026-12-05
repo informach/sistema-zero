@@ -14,6 +14,6 @@ test('real bundled Turtle owns native references and poses without author getter
   })
   if (result.error || result.status !== 0)
     throw new Error(`Contrato Turtle/CPython falhou: ${result.error?.message ?? result.stderr}`)
-  expect(result.stderr).toContain('Ran 11 tests')
+  expect(result.stderr).toContain('Ran 13 tests')
   expect(result.stderr).toContain('OK')
 })

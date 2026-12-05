@@ -1763,6 +1763,7 @@ class RawTurtle(TPen, TNavigator):
         >>> turtle.heading()
         0.0
         """
+        self.screen._guard_native_turtle_motion(self)
         TNavigator.reset(self)
         TPen._reset(self)
         self._clear()
@@ -1931,6 +1932,7 @@ class RawTurtle(TPen, TNavigator):
         >>> turtle.pos()
         (20.00,30.00)
         """
+        self.screen._guard_native_turtle_motion(self)
         pendown = self.isdown()
         was_filling = self.filling()
         if pendown:
@@ -2244,11 +2246,6 @@ class RawTurtle(TPen, TNavigator):
                     screen._drawpoly(item, ((0, 0), (0, 0), (0, 0)), '', '')
             self._hidden_from_screen = True
 
-        if screen._mission_observation:
-            screen._observe_turtle(id(self), self._position,
-                                   titem if isinstance(titem, (list, tuple)) else [titem],
-                                   not self._hidden_from_screen)
-
     def stamp(self):
         """Stamp a copy of the turtleshape onto the canvas and return its id.
 
@@ -2364,6 +2361,7 @@ class RawTurtle(TPen, TNavigator):
         if pen is down. All other methods for turtle movement depend
         on this one.
         """
+        self.screen._guard_native_turtle_motion(self)
         go_modes = (self._drawing, self._pencolor, self._pensize, isinstance(self._fillpath, list))
         screen = self.screen
         undo_entry = ('go', self._position, end, go_modes, (self.currentLineItem, self.currentLine[:], screen._pointlist(self.currentLineItem), self.items[:]))
@@ -2452,6 +2450,7 @@ class RawTurtle(TPen, TNavigator):
     def _rotate(self, angle):
         """Turns pen clockwise by angle.
         """
+        self.screen._guard_native_turtle_motion(self)
         if self.undobuffer:
             self.undobuffer.push(('rot', angle, self._degreesPerAU))
         angle *= self._degreesPerAU
@@ -2831,8 +2830,42 @@ class RawTurtle(TPen, TNavigator):
             self.undobuffer.pop()
 
     def undo(self):
+        self.screen._guard_native_turtle_motion(self)
         raise NotImplementedError('Esta API Turtle não está disponível no navegador: undo')
     turtlesize = shapesize
+
+    def circle(self, radius, extent=None, steps=None):
+        """ Draw a circle with given radius.
+
+        Arguments:
+        radius -- a number
+        extent (optional) -- a number
+        steps (optional) -- an integer
+
+        Draw a circle with given radius. The center is radius units left
+        of the turtle; extent - an angle - determines which part of the
+        circle is drawn. If extent is not given, draw the entire circle.
+        If extent is not a full circle, one endpoint of the arc is the
+        current pen position. Draw the arc in counterclockwise direction
+        if radius is positive, otherwise in clockwise direction. Finally
+        the direction of the turtle is changed by the amount of extent.
+
+        As the circle is approximated by an inscribed regular polygon,
+        steps determines the number of steps to use. If not given,
+        it will be calculated automatically. Maybe used to draw regular
+        polygons.
+
+        call: circle(radius)                  # full circle
+        --or: circle(radius, extent)          # arc
+        --or: circle(radius, extent, steps)
+        --or: circle(radius, steps=6)         # 6-sided polygon
+
+        Example (for a Turtle instance named turtle):
+        >>> turtle.circle(50)
+        >>> turtle.circle(120, 180)  # semicircle
+        """
+        self.screen._guard_native_turtle_motion(self)
+        return TNavigator.circle(self, radius, extent, steps)
 
     def _shape_polygons(self, name):
         shape = self.screen._shapes[name]
