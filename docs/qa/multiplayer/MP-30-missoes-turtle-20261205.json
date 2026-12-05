@@ -1,0 +1,11 @@
+{
+  "run": 47501496927,
+  "source": "bb66b6e542f066a4a16875a940ccdd2f5970e497",
+  "result": "success",
+  "bunTests": 9,
+  "backendCPythonCases": 57,
+  "missionCases": 33,
+  "healthCases": 4,
+  "sourceBlobsCompared": 4,
+  "globalMPsClosed": false
+}
