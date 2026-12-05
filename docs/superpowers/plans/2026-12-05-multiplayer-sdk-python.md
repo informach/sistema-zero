@@ -119,3 +119,9 @@ Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produçã
 
 - [x] Entrada privada do interpretador para o dono Turtle confirmado, instalação anterior ao programa e laço de callbacks serializado. Dez provas combinadas CPython, regressões Pyodide em sandbox sem rede e qualificação `47524286173`; [achados corrigidos e limites](../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md).
 - [ ] Bootstrap real do Frame/Worker, quatro participantes com Multiplayer em Pyodide, demais motores e aprovação da release. C2/C3/C4 integrais continuam abertas.
+
+
+### Recibo da composição protegida do Frame Turtle
+
+- [x] Frame com apresentação transitória validada, ponte externa preservada e duas capacidades internas de retirada única para o Worker. Ciclo de vida oficial do renderizador antes de limpar/fechar a origem e conservação limitada do modelo confirmado, sem referência mutável. Componente `797c3bd3e`; [provas, achados e limites](../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md).
+- [ ] Conectar esse componente aos pontos reais do supervisor, Worker e inicialização do Frame; integrar a entrada admitida do editor e qualificar Multiplayer em quatro instâncias de Pyodide. O componente montável não conclui C nem D integrais.

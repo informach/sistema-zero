@@ -173,3 +173,8 @@ O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando 
 
 
 Atualização de 05/12: a finalização de MP-30 a MP-38 avançou na dependência real do SDK Python. Donos protegidos de Frame/Worker, controlador Turtle nativo e instalação privada no interpretador foram incorporados após qualificações específicas, com [dois achados de composição corrigidos](../../qa/multiplayer/MP-30-turtle-instalacao-interpretador-20261205.md). A transferência pelo bootstrap real e o Multiplayer em Pyodide ainda faltam. A otimização das leituras dos cem recomeços passou isoladamente, mas a rodada canônica `47520275693` voltou a registrar watchdog/timeout no WebKit; não há aceite global novo. As tarefas integrais continuam abertas e a matriz preserva suas caixas sem marcação antecipada.
+
+
+### Continuação da integração Python em 05/12/2026
+
+Composição protegida do Frame Turtle incorporada em `797c3bd3e`: apresentação transitória validada, ponte externa conservada e duas portas internas para um Worker. Tipos completos, regressões nativas e preservação individual em Pyodide conferidos em fontes congeladas. A revisão corrigiu a perda do modelo na troca de tela e a pintura extra no Turtle individual. [Recibo e limites](../../qa/multiplayer/MP-30-turtle-sessao-frame-20261205.md). Faltam os chamadores reais do bootstrap e o aceite Multiplayer em Pyodide. Nenhuma MP de 30 a 38 foi encerrada por esse componente.
