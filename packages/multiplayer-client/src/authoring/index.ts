@@ -7,6 +7,7 @@ export {
   prepareAuthoringSession,
 } from './session'
 export {
+  AUTHORING_HANDLER_LIMIT,
   type AuthoringEvent,
   type AuthoringEventKind,
   AuthoringStateError,
