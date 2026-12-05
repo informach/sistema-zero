@@ -390,6 +390,13 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
           FISCAL_TEST_REQUIRED: '1'
 
+      - name: Reserva, liquidação e CAS da IA (Postgres real em GUID próprio)
+        working-directory: packages/ai
+        run: test -n "$AI_TEST_DATABASE_URL" && test -n "$FAMILY_IDENTITY_TEST_DATABASE_URL" && bun --no-env-file test tests/repositories.postgres.test.ts tests/integration/current-admin-auth-postgres.test.ts
+        env:
+          AI_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
       - name: Preços e cotações familiares Catalog (Postgres real)
         working-directory: packages/catalog
         run: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/db/family-library-quotes.test.ts tests/db/family-pricing-state.test.ts tests/db/family-library-offers-pagination.test.ts tests/proposta/p1-04.test.ts

@@ -58,11 +58,11 @@ export const calls = aiSchema.table(
     check('calls_provider_ck', sql`${t.provider} in ('openai', 'anthropic', 'openrouter')`),
     check(
       'calls_estimate_ck',
-      sql`${t.estimateMicroUsd} >= 0 and ${t.estimateMicroUsd} <= 1000000000`,
+      sql`${t.estimateMicroUsd} >= 0 and ${t.estimateMicroUsd} <= 9007199254740991`,
     ),
     check(
       'calls_actual_ck',
-      sql`${t.actualMicroUsd} is null or (${t.actualMicroUsd} >= 0 and ${t.actualMicroUsd} <= 1000000000)`,
+      sql`${t.actualMicroUsd} is null or (${t.actualMicroUsd} >= 0 and ${t.actualMicroUsd} <= 9007199254740991)`,
     ),
   ],
 )
@@ -87,8 +87,12 @@ export const settings = aiSchema.table(
     document: jsonb().$type<AiSettings>().notNull(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedBy: varchar({ length: 120 }),
+    version: integer().notNull().default(1),
   },
-  (t) => [check('settings_single_row_ck', sql`${t.id} = 1`)],
+  (t) => [
+    check('settings_single_row_ck', sql`${t.id} = 1`),
+    check('settings_version_ck', sql`${t.version} > 0`),
+  ],
 )
 
 export const schema = { calls, providerPauses, settings }

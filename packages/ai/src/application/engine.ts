@@ -25,7 +25,7 @@ import type {
   ProviderFailure,
   ProviderGateway,
 } from '../domain/ports'
-import { costMicroUsd, estimateTokens, microToUsd } from '../domain/prices'
+import { costMicroUsd, estimateTokens, microToUsd, usdToMicro } from '../domain/prices'
 import type { SettingsService } from './settings.service'
 
 /** Menos que isso de prazo não vale começar outro elo. */
@@ -120,13 +120,15 @@ export class AiEngine {
     return this.deps.now?.() ?? new Date()
   }
 
-  private async pausedProviders(): Promise<Map<AiProvider, Date>> {
+  private async pausedProviders(): Promise<Map<AiProvider, Date> | null> {
     try {
       const list = await this.deps.pauses.active(this.now())
       return new Map(list.map((p) => [p.provider, p.until]))
     } catch (error) {
-      this.deps.logger.warn('ai.pauses_unavailable', { error: String(error) })
-      return new Map()
+      this.deps.logger.warn('ai.pauses_unavailable', {
+        kind: error instanceof Error ? error.name : 'unknown',
+      })
+      return null
     }
   }
 
@@ -157,8 +159,8 @@ export class AiEngine {
       // variáveis, se o Admin tirou o OpenRouter da fila), fora do teto e da pausa.
       const envModel = this.deps.settings.envModelsView()[use].openrouter[0]
       const link =
-        configured.find((l) => l.provider === 'openrouter') ??
-        (envModel ? { provider: 'openrouter' as const, model: envModel } : undefined)
+        chain.find((l) => l.provider === 'openrouter') ??
+        (!opts.pin && envModel ? { provider: 'openrouter' as const, model: envModel } : undefined)
       if (link)
         plans.push({
           link,
@@ -177,7 +179,9 @@ export class AiEngine {
       let reason: AiFailureReason | null = null
       if (!provider.enabled) reason = 'disabled'
       else if (!apiKey) reason = 'no_key'
+      else if (!paused) reason = 'unavailable'
       else if (paused.has(link.provider)) reason = 'paused'
+      else if (provider.monthlyLimitUsd !== null && !price && !opts.priceCaps) reason = 'no_price'
       else if (opts.needsPrice && !price && link.provider !== 'openrouter') reason = 'no_price'
       else if (
         opts.priceCaps &&
@@ -211,7 +215,10 @@ export class AiEngine {
       })
       this.deps.logger.warn('ai.provider_paused', { provider, reason })
     } catch (error) {
-      this.deps.logger.error('ai.pause_failed', { provider, error: String(error) })
+      this.deps.logger.error('ai.pause_failed', {
+        provider,
+        kind: error instanceof Error ? error.name : 'unknown',
+      })
     }
   }
 
@@ -221,8 +228,17 @@ export class AiEngine {
     signal?: AbortSignal,
   ): Promise<AiCompleteResult> {
     const started = this.now().getTime()
+    const monotonicStarted = performance.now()
     const deadline = started + request.timeoutMs
-    const { settings } = await this.deps.settings.current()
+    const settings = await this.currentSettings()
+    if (!settings)
+      return {
+        ok: false,
+        kind: 'unavailable',
+        message: 'Controles de IA indisponíveis',
+        certainty: 'rejected',
+        attempts: [],
+      }
     const needsPrice = AI_BILLED_USES.has(request.use) || request.priceCaps !== undefined
     const { plans, skips } = await this.plan(settings, request.use, {
       credentialKey: request.credential?.apiKey,
@@ -231,10 +247,17 @@ export class AiEngine {
       pin: request.pin,
     })
     const attempts: AiAttempt[] = skips.map((s) => skippedAttempt(s.skip))
-    const inputBytes = Buffer.byteLength(JSON.stringify(request.messages), 'utf8')
+    // The structured output schema is also sent to the model, not just the message history.
+    const inputBytes = Buffer.byteLength(
+      JSON.stringify({ messages: request.messages, output: request.output }),
+      'utf8',
+    )
 
     for (const plan of plans) {
-      const remaining = deadline - this.now().getTime()
+      const remaining = Math.min(
+        deadline - this.now().getTime(),
+        request.timeoutMs - (performance.now() - monotonicStarted),
+      )
       if (remaining < MIN_LINK_MS || signal?.aborted) break
       const { link, price } = plan
       // Estimativa para o teto: tokens de entrada aproximados + todo o teto de saída.
@@ -259,12 +282,31 @@ export class AiEngine {
         expiresAt: new Date(this.now().getTime() + remaining + RESERVATION_GRACE_MS),
       })
       if (!reservation.reserved) {
-        attempts.push(skippedAttempt({ link, reason: 'ceiling' }))
+        attempts.push(skippedAttempt({ link, reason: reservation.reason }))
         continue
       }
 
+      const dispatchRemaining = Math.min(
+        deadline - this.now().getTime(),
+        request.timeoutMs - (performance.now() - monotonicStarted),
+      )
+      if (dispatchRemaining < MIN_LINK_MS || signal?.aborted) {
+        await this.settle(reservation.callId, {
+          status: 'rejected',
+          actualMicroUsd: 0,
+          estimated: false,
+          inputTokens: null,
+          outputTokens: null,
+          generationId: null,
+          reason: 'timeout',
+          durationMs: 0,
+        })
+        attempts.push(skippedAttempt({ link, reason: 'timeout' }))
+        break
+      }
+
       const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), remaining)
+      const timer = setTimeout(() => controller.abort(), dispatchRemaining)
       const onAbort = () => controller.abort()
       signal?.addEventListener('abort', onAbort, { once: true })
       const linkStart = this.now().getTime()
@@ -281,6 +323,9 @@ export class AiEngine {
           priceCaps: link.provider === 'openrouter' ? request.priceCaps : undefined,
           signal: controller.signal,
         })
+      } catch {
+        // An exception after dispatch is never proof of non-billing.
+        outcome = { kind: 'error', reason: 'unavailable', certainty: 'uncertain' }
       } finally {
         clearTimeout(timer)
         signal?.removeEventListener('abort', onAbort)
@@ -290,7 +335,7 @@ export class AiEngine {
       if (outcome.kind === 'ok') {
         const computed =
           outcome.reportedCostUsd !== null
-            ? Math.ceil(outcome.reportedCostUsd * 1_000_000)
+            ? usdToMicro(outcome.reportedCostUsd)
             : price && outcome.inputTokens !== null && outcome.outputTokens !== null
               ? costMicroUsd(price, outcome.inputTokens, outcome.outputTokens)
               : null
@@ -381,8 +426,16 @@ export class AiEngine {
     signal?: AbortSignal,
   ): Promise<AiTranscribeResult> {
     const started = this.now().getTime()
+    const monotonicStarted = performance.now()
     const deadline = started + request.timeoutMs
-    const { settings } = await this.deps.settings.current()
+    const settings = await this.currentSettings()
+    if (!settings)
+      return {
+        ok: false,
+        kind: 'unavailable',
+        message: 'Controles de IA indisponíveis',
+        attempts: [],
+      }
     const { plans, skips } = await this.plan(settings, 'voice', { needsPrice: false })
     const attempts: AiAttempt[] = skips.map((s) => skippedAttempt(s.skip))
     const audio = Buffer.from(request.audioBase64, 'base64')
@@ -390,12 +443,23 @@ export class AiEngine {
     let first = true
 
     for (const plan of plans) {
-      const remaining = deadline - this.now().getTime()
+      const remaining = Math.min(
+        deadline - this.now().getTime(),
+        request.timeoutMs - (performance.now() - monotonicStarted),
+      )
       if (remaining < MIN_LINK_MS || signal?.aborted) break
       const { link, price } = plan
-      const estimateMicro = price?.perMinute
-        ? Math.ceil((estimatedSeconds / 60) * price.perMinute * 1_000_000)
-        : 0
+      if (
+        settings.providers[link.provider].monthlyLimitUsd !== null &&
+        price?.perMinute === undefined
+      ) {
+        attempts.push(skippedAttempt({ link, reason: 'no_price' }))
+        continue
+      }
+      const estimateMicro =
+        price?.perMinute !== undefined
+          ? Math.ceil((estimatedSeconds / 60) * price.perMinute * 1_000_000)
+          : 0
       const reservation = await this.reserve({
         use: 'voice',
         consumer,
@@ -407,11 +471,29 @@ export class AiEngine {
         expiresAt: new Date(this.now().getTime() + remaining + RESERVATION_GRACE_MS),
       })
       if (!reservation.reserved) {
-        attempts.push(skippedAttempt({ link, reason: 'ceiling' }))
+        attempts.push(skippedAttempt({ link, reason: reservation.reason }))
         continue
       }
+      const dispatchRemaining = Math.min(
+        deadline - this.now().getTime(),
+        request.timeoutMs - (performance.now() - monotonicStarted),
+      )
+      if (dispatchRemaining < MIN_LINK_MS || signal?.aborted) {
+        await this.settle(reservation.callId, {
+          status: 'rejected',
+          actualMicroUsd: 0,
+          estimated: false,
+          inputTokens: null,
+          outputTokens: null,
+          generationId: null,
+          reason: 'timeout',
+          durationMs: 0,
+        })
+        attempts.push(skippedAttempt({ link, reason: 'timeout' }))
+        break
+      }
       const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), Math.min(remaining, 20_000))
+      const timer = setTimeout(() => controller.abort(), Math.min(dispatchRemaining, 20_000))
       const onAbort = () => controller.abort()
       signal?.addEventListener('abort', onAbort, { once: true })
       const linkStart = this.now().getTime()
@@ -429,6 +511,8 @@ export class AiEngine {
           keywords: first ? request.keywords : undefined,
           signal: controller.signal,
         })
+      } catch {
+        outcome = { kind: 'error', reason: 'unavailable', certainty: 'uncertain' }
       } finally {
         clearTimeout(timer)
         signal?.removeEventListener('abort', onAbort)
@@ -437,10 +521,10 @@ export class AiEngine {
       const ms = this.now().getTime() - linkStart
 
       if (outcome.kind === 'ok') {
-        const seconds = outcome.durationSeconds ?? estimatedSeconds
-        const computed = price?.perMinute
-          ? Math.ceil((seconds / 60) * price.perMinute * 1_000_000)
-          : null
+        const computed =
+          price?.perMinute !== undefined && outcome.durationSeconds !== null
+            ? usdToMicro((outcome.durationSeconds / 60) * price.perMinute)
+            : null
         await this.settle(reservation.callId, {
           status: computed === null ? 'uncertain' : 'confirmed',
           actualMicroUsd: computed,
@@ -489,6 +573,13 @@ export class AiEngine {
       const attempt = failedAttempt(link, outcome, estimateMicro, ms)
       attempts.push(attempt)
       this.log('voice', consumer, attempt)
+      if (outcome.reason === 'invalid_request')
+        return {
+          ok: false,
+          kind: 'invalid_request',
+          message: 'O pedido foi recusado pelo fornecedor de IA',
+          attempts,
+        }
       if (PAUSE_REASONS.has(outcome.reason))
         await this.pause(link.provider, outcome.reason as 'quota' | 'auth')
     }
@@ -530,21 +621,32 @@ export class AiEngine {
     return { uses }
   }
 
-  /**
-   * Reserva no contador. Banco fora do ar não derruba a IA: segue sem reserva (sem teto) e avisa
-   * no log — o teto é proteção de gasto, não pode virar ponto único de falha.
-   */
+  private async currentSettings(): Promise<AiSettings | null> {
+    try {
+      return (await this.deps.settings.current()).settings
+    } catch (error) {
+      this.deps.logger.error('ai.settings_unavailable', {
+        kind: error instanceof Error ? error.name : 'unknown',
+      })
+      return null
+    }
+  }
+
+  /** No dispatch without its durable reservation, even while the database is unavailable. */
   private async reserve(
     input: Parameters<CallLedger['reserve']>[0],
-  ): Promise<{ reserved: true; callId: string | null } | { reserved: false }> {
+  ): Promise<
+    { reserved: true; callId: string } | { reserved: false; reason: 'ceiling' | 'unavailable' }
+  > {
     try {
-      return await this.deps.ledger.reserve(input)
+      const result = await this.deps.ledger.reserve(input)
+      return result.reserved ? result : { reserved: false, reason: 'ceiling' }
     } catch (error) {
       this.deps.logger.error('ai.reserve_failed', {
         provider: input.provider,
-        error: String(error),
+        kind: error instanceof Error ? error.name : 'unknown',
       })
-      return { reserved: true, callId: null }
+      return { reserved: false, reason: 'unavailable' }
     }
   }
 
@@ -558,7 +660,10 @@ export class AiEngine {
     } catch (error) {
       // O contador falhar não pode apagar uma resposta que a pessoa já recebeu: a reserva expira
       // sozinha e passa a contar como incerta.
-      this.deps.logger.error('ai.settle_failed', { callId, error: String(error) })
+      this.deps.logger.error('ai.settle_failed', {
+        callId,
+        kind: error instanceof Error ? error.name : 'unknown',
+      })
     }
   }
 

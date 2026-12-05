@@ -296,6 +296,8 @@ const EnvSchema = z
     // conferidos em `aiGatewayFromEnv`, que desliga só estas rotas (a borda nunca cai por elas).
     AI_URL: z.string().optional(),
     AI_INTERNAL_TOKEN: z.string().optional(),
+    AI_HMAC_SECRET: optionalSecret,
+    AI_ALLOWED_CIDRS: z.string().optional(),
   })
   .refine((e) => e.STATE_BACKEND !== 'redis' || Boolean(e.REDIS_URL?.trim()), {
     message: 'REDIS_URL é obrigatória quando STATE_BACKEND=redis',

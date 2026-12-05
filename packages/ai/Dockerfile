@@ -1,7 +1,7 @@
 # Imagem do serviço @sistemazero/ai (único serviço que chama os fornecedores de IA).
 # IMPORTANTE: o contexto de build é a RAIZ do monorepo (não esta pasta), pois o
 # Bun precisa do workspace inteiro para instalar as dependências (inclui @sistemazero/core e @sistemazero/ai-contracts).
-FROM oven/bun:1
+FROM oven/bun:1.3.11
 
 WORKDIR /app
 ENV NODE_ENV=production

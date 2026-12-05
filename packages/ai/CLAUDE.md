@@ -1,9 +1,9 @@
 # @sistemazero/ai — serviço de IA
 
-O **único** lugar da plataforma que chama fornecedores de IA (OpenAI, Anthropic e OpenRouter).
+Serviço central destinado às chamadas de IA (OpenAI, Anthropic e OpenRouter). Na etapa1, os consumidores ainda permanecem nos clientes antigos.
 Criado em 05/12/2026 para trocar os seis clientes de OpenRouter escritos à mão (Zappy e montador
 do Estúdio, descrição do Mural, Pensa, voz, helpdesk e marketing) e aproveitar os créditos
-mensais das assinaturas da dona (OpenAI e Anthropic), com o OpenRouter de reserva.
+disponíveis nas contas de API configuradas pela gestão (OpenAI e Anthropic), com o OpenRouter de reserva.
 
 **Ativação em duas etapas:** a etapa 1 (este serviço, `ai-contracts`, gateway, Members, Admin) entrou
 primeiro; a etapa 2 (os consumidores trocando o OpenRouter direto pelo serviço) entra depois que o
@@ -50,8 +50,7 @@ Implantação: `docs/implantacao/fase-1/repasse-servico-ia.md`.
    responsável nunca pausa o fornecedor da plataforma.
 4. **Teto mensal:** reserva sob `pg_advisory_xact_lock` por fornecedor. Soma do período =
    confirmados (custo real) + incertos (estimativa) + reservas abertas. Reserva vencida vira
-   incerta. Banco do contador fora do ar **não derruba a IA** (segue sem reserva e loga
-   `ai.reserve_failed`).
+   incerta. Banco do contador indisponível recusa novas chamadas, inclusive com chave externa familiar: não há dispatch sem reserva durável. Pausas/configuração indisponíveis também não reativam fornecedor.
 5. **Estúdio (usos `zappy` e `studio-builder`) e pedidos com `priceCaps`:** modelo direto sem
    preço conhecido não entra; elo com preço acima do teto do pedido é pulado; no OpenRouter o teto
    vira `provider.max_price` (o próprio OpenRouter recusa rota mais cara). O OpenRouter não
@@ -85,3 +84,32 @@ Implantação: `docs/implantacao/fase-1/repasse-servico-ia.md`.
 cd packages/ai && bun test tests/engine.test.ts      # um arquivo por vez
 bun run --filter @sistemazero/ai db:generate          # migration nova (when = relógio)
 ```
+
+
+## Correções da revisão coordenada de05/12
+
+Configuração usa CAS por version (0 sem override,>=1persistida); esperada é
+obrigatória e conflito responde409, preservando o rascunho.0001 e0002 foram
+geradas oficialmente;0000 publicada permanece intacta.0001 amplia bounds
+monetários seguros,0002 acrescenta version/CHECK.
+
+Reserve e settle compartilham provider-lock; resultado final não é reaberto.
+Reserva expirada pode receber ACK factual tardio, com correlação preservada.
+Custo desconhecido não é zero: fonte sem preço não obtém reserva finita, e
+incerteza sem estimativa impede novos gastos finitos até resolução. Os limites
+são controles de admissão por estimativa e custo conhecido, sem consulta do
+saldo/franquia do fornecedor ou garantia de sua fatura. A gestão deve conferir
+o crédito e o regime de cobrança do acesso de API antes da ativação.
+
+JSON repair conserva funding, teto, pin e o prazo total; sinal já abortado não
+despacha. Output.schema entra na estimativa. Áudio400/413/422 não autoriza novo
+elo, reset após envio é incerto e custo acima de1000USD não vira null.
+A autoria de dois modelos não trunca o terceiro silenciosamente: o formulário
+preserva texto em edição e impede salvar estado inválido.
+
+A configuração administrativa requer a identidade atual da sessão regular
+via Auth, além do JWT da borda. GATEWAY_URL e AI_HMAC_SECRET são necessários
+para essa fonte nominal; consumidor ai só alcança own-regular-session. Não
+substituir por permissões antigas das claims. A implantação do serviço e a
+migração dos consumidores continuam fases separadas, sem fornecedor real
+qualificado nesta revisão.

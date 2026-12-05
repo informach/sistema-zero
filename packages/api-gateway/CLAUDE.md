@@ -1019,3 +1019,12 @@ indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, 
 justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
 família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
 para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.
+
+
+## Compactação do worker de criações (FAM105,05/12/2026)
+
+POST /members/creations/tombstones/compact é literal e HMAC exclusivo
+member-shell. O worker já chamava a rota nativa do Members; sem este registro
+a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
+JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
+os tombstones privados activity-demo-private, que precisam impedir PUT tardio.

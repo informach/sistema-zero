@@ -11,6 +11,9 @@ import {
   type AiSettingsView,
   type AiSpendView,
   type AiUse,
+  aiModelPriceSchema,
+  aiSettingsSchema,
+  aiSettingsViewSchema,
 } from '@sistemazero/ai-contracts'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
@@ -29,7 +32,7 @@ import {
   TableRow,
 } from '@sistemazero/ui/table'
 import { ArrowDown, ArrowUp, RefreshCw, Save, Trash2 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { useSessionRole } from '@/components/admin/session-role'
@@ -118,6 +121,7 @@ function ProviderCard({
   hasKey,
   canEdit,
   onChange,
+  onLimitInvalid,
 }: {
   provider: AiProvider
   settings: AiSettings['providers'][AiProvider]
@@ -125,6 +129,7 @@ function ProviderCard({
   hasKey: boolean
   canEdit: boolean
   onChange: (next: AiSettings['providers'][AiProvider]) => void
+  onLimitInvalid: (invalid: boolean) => void
 }) {
   const [limitText, setLimitText] = useState(
     settings.monthlyLimitUsd === null ? '' : String(settings.monthlyLimitUsd),
@@ -174,6 +179,10 @@ function ProviderCard({
               <span className="text-muted-foreground"> (sem teto)</span>
             )}
           </p>
+          <p className="text-muted-foreground text-xs">
+            O teto orienta novas reservas. O contador inclui estimativas e valores pendentes de
+            confirmação.
+          </p>
           {fraction !== null ? (
             <Progress value={fraction} aria-label={`Teto usado: ${AI_PROVIDER_LABELS[provider]}`} />
           ) : null}
@@ -196,6 +205,7 @@ function ProviderCard({
               onChange={(e) => {
                 setLimitText(e.target.value)
                 const parsed = parseLimit(e.target.value)
+                onLimitInvalid(parsed === undefined)
                 if (parsed !== undefined) onChange({ ...settings, monthlyLimitUsd: parsed })
               }}
             />
@@ -357,14 +367,16 @@ function PricesCard({
       toast.error('Preencha o modelo e os preços (tokens, ou por minuto para áudio).')
       return
     }
-    onChange({
-      ...draft.prices,
-      [`${provider}:${model.trim()}`]: {
-        input: inputUsd,
-        output: outputUsd,
-        ...(minuteUsd !== undefined ? { perMinute: minuteUsd } : {}),
-      },
+    const price = aiModelPriceSchema.safeParse({
+      input: inputUsd,
+      output: outputUsd,
+      ...(minuteUsd !== undefined ? { perMinute: minuteUsd } : {}),
     })
+    if (!price.success) {
+      toast.error('Preencha preços válidos, não negativos e dentro dos limites.')
+      return
+    }
+    onChange({ ...draft.prices, [`${provider}:${model.trim()}`]: price.data })
     setModel('')
     setInput('')
     setOutput('')
@@ -487,30 +499,53 @@ export function AiProvidersClient() {
   const [draft, setDraft] = useState<AiSettings | null>(null)
   const [spend, setSpend] = useState<AiSpendView | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [spendError, setSpendError] = useState<string | null>(null)
+  const [formEpoch, setFormEpoch] = useState(0)
+  const [invalidLimits, setInvalidLimits] = useState<Partial<Record<AiProvider, boolean>>>({})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
+  const alive = useRef(true)
+  const sequence = useRef(0)
   const load = useCallback(async () => {
+    const own = ++sequence.current
+    const current = () => alive.current && sequence.current === own
     setLoading(true)
     setError(null)
+    setSpendError(null)
     const [settingsResult, spendResult] = await Promise.allSettled([
-      apiGet<AiSettingsView>('/api/ai/settings'),
+      apiGet<unknown>('/api/ai/settings').then((value) => aiSettingsViewSchema.parse(value)),
       apiGet<AiSpendView>('/api/ai/spend'),
     ])
+    if (!current()) return
     if (settingsResult.status === 'fulfilled') {
       setView(settingsResult.value)
       setDraft(structuredClone(settingsResult.value.settings))
+      setInvalidLimits({})
+      setFormEpoch((value) => value + 1)
     } else
       setError(
         (settingsResult.reason as ApiError | undefined)?.message ??
           'A configuração da IA não carregou. O serviço de IA está no ar?',
       )
     if (spendResult.status === 'fulfilled') setSpend(spendResult.value)
+    else {
+      setSpend(null)
+      setSpendError(
+        'Não foi possível conferir o gasto atual. Atualize a página para tentar de novo.',
+      )
+    }
     setLoading(false)
   }, [])
-
+  useLayoutEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+      sequence.current++
+    }
+  }, [])
   useEffect(() => {
-    load()
+    void load()
   }, [load])
 
   const dirty = useMemo(
@@ -518,23 +553,57 @@ export function AiProvidersClient() {
     [view, draft],
   )
 
+  const validDraft = Boolean(
+    draft &&
+      aiSettingsSchema.safeParse(draft).success &&
+      !Object.values(invalidLimits).some(Boolean),
+  )
   const save = async () => {
-    if (!draft) return
+    if (!draft || !view || saving || loading || !canEdit || !validDraft) return
+    const own = ++sequence.current
+    const current = () => alive.current && sequence.current === own
     setSaving(true)
+    setError(null)
     try {
-      const saved = await apiSend<AiSettingsView>('/api/ai/settings', 'PUT', { settings: draft })
+      const result = await apiSend<unknown>('/api/ai/settings', 'PUT', {
+        settings: draft,
+        expectedVersion: view.version,
+      })
+      if (!current()) return
+      const saved = aiSettingsViewSchema.parse(result)
       setView(saved)
       setDraft(structuredClone(saved.settings))
+      setInvalidLimits({})
+      setFormEpoch((value) => value + 1)
       toast.success('Configuração salva. Vale em até 30 segundos.')
-      apiGet<AiSpendView>('/api/ai/spend')
-        .then(setSpend)
-        .catch(() => undefined)
+      void apiGet<AiSpendView>('/api/ai/spend')
+        .then((value) => {
+          if (current()) {
+            setSpend(value)
+            setSpendError(null)
+          }
+        })
+        .catch(() => {
+          if (current()) {
+            setSpend(null)
+            setSpendError(
+              'A configuração foi salva, mas o gasto atual não pôde ser conferido. Atualize para tentar de novo.',
+            )
+          }
+        })
     } catch (err) {
-      toast.error((err as ApiError).message ?? 'Não foi possível salvar. Tente de novo.')
+      if (!current()) return
+      const conflict = (err as ApiError).code === 'AI_SETTINGS_CONFLICT'
+      const message = conflict
+        ? 'Outra pessoa alterou a configuração. Suas alterações não foram gravadas. Atualize antes de revisar e salvar de novo.'
+        : ((err as ApiError).message ?? 'Não foi possível salvar. Tente de novo.')
+      if (conflict) setError(message)
+      toast.error(message)
     } finally {
-      setSaving(false)
+      if (current()) setSaving(false)
     }
   }
+  const canChange = canEdit && !loading && !saving
 
   const spendBy = new Map((spend?.providers ?? []).map((p) => [p.provider, p]))
 
@@ -542,14 +611,18 @@ export function AiProvidersClient() {
     <div className="space-y-6">
       <AdminHeader
         title="Fornecedores de IA"
-        description="Quem responde em cada uso de IA da plataforma, em que ordem, com que modelo e até quanto gastar por mês. As chaves ficam no serviço de IA, nunca aqui."
+        description="Configuração do serviço central de IA: fornecedor, ordem, modelo e limite para novas chamadas. As chaves ficam no serviço, nunca aqui."
         action={
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={load} disabled={loading}>
-              {loading ? <Spinner /> : <RefreshCw className="size-4" aria-hidden />} Atualizar
+            <Button variant="outline" onClick={() => void load()} disabled={loading || saving}>
+              {loading ? <Spinner /> : <RefreshCw className="size-4" aria-hidden />}{' '}
+              {dirty ? 'Descartar e atualizar' : 'Atualizar'}
             </Button>
             {canEdit ? (
-              <Button onClick={save} disabled={!dirty || saving || !draft}>
+              <Button
+                onClick={save}
+                disabled={!dirty || saving || loading || !draft || !validDraft}
+              >
                 {saving ? <Spinner /> : <Save className="size-4" aria-hidden />} Salvar
               </Button>
             ) : null}
@@ -557,12 +630,26 @@ export function AiProvidersClient() {
         }
       />
 
+      <p className="text-muted-foreground text-sm">
+        Este contador inclui os usos conectados ao serviço central. Durante a migração, chamadas
+        pelo caminho anterior ainda não aparecem aqui.
+      </p>
       {error ? (
         <p
           role="alert"
           className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-destructive text-sm"
         >
           {error}
+        </p>
+      ) : null}
+      {draft && !validDraft ? (
+        <p role="alert" className="text-destructive text-sm">
+          Revise os modelos e os valores antes de salvar. Use no máximo dois modelos por fornecedor.
+        </p>
+      ) : null}
+      {spendError ? (
+        <p role="alert" className="text-destructive text-sm">
+          {spendError}
         </p>
       ) : null}
       {!canEdit && view ? (
@@ -581,12 +668,15 @@ export function AiProvidersClient() {
           <section aria-label="Fornecedores" className="grid gap-4 lg:grid-cols-3">
             {AI_PROVIDERS.map((provider) => (
               <ProviderCard
-                key={provider}
+                key={`${provider}:${formEpoch}`}
                 provider={provider}
                 settings={draft.providers[provider]}
+                onLimitInvalid={(invalid) =>
+                  setInvalidLimits((values) => ({ ...values, [provider]: invalid }))
+                }
                 spend={spendBy.get(provider)}
                 hasKey={view.keys[provider]}
-                canEdit={canEdit}
+                canEdit={canChange}
                 onChange={(next) =>
                   setDraft({ ...draft, providers: { ...draft.providers, [provider]: next } })
                 }
@@ -607,7 +697,7 @@ export function AiProvidersClient() {
               <OrderEditor
                 label="Ordem padrão dos fornecedores"
                 order={fullOrder(draft.defaultOrder)}
-                disabled={!canEdit}
+                disabled={!canChange}
                 onChange={(next) => setDraft({ ...draft, defaultOrder: next })}
               />
             </CardContent>
@@ -627,7 +717,7 @@ export function AiProvidersClient() {
                   use={use}
                   view={view}
                   draft={draft}
-                  canEdit={canEdit}
+                  canEdit={canChange}
                   onChange={(next) => setDraft({ ...draft, uses: { ...draft.uses, [use]: next } })}
                 />
               ))}
@@ -635,9 +725,10 @@ export function AiProvidersClient() {
           </Card>
 
           <PricesCard
+            key={formEpoch}
             view={view}
             draft={draft}
-            canEdit={canEdit}
+            canEdit={canChange}
             onChange={(prices) => setDraft({ ...draft, prices })}
           />
         </>

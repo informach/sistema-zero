@@ -1,10 +1,10 @@
 # Fornecedores de IA: como trocar, pôr teto e ver o gasto
 
 > **Ativação em duas etapas (05/12/2026).** O serviço e esta página já estão no código. A IA da
-> plataforma passa a usá-los na **etapa 2**, depois que a frente de implantação criar o serviço
+> plataforma passa a usá-los na **etapa 2**, depois da implantação qualificada do serviço
 > no Railway (`docs/implantacao/fase-1/repasse-servico-ia.md`). Até lá, tudo segue no OpenRouter.
 
-Toda a IA da plataforma passa a usar um serviço só, o **serviço de IA**. Ele atende:
+Após o corte dos consumidores da etapa2, a IA da plataforma passa a usar um serviço só, o **serviço de IA**. Ele atende:
 
 - o Zappy e o montador do Estúdio;
 - a descrição do projeto no Mural;
@@ -13,13 +13,13 @@ Toda a IA da plataforma passa a usar um serviço só, o **serviço de IA**. Ele 
 - o helpdesk;
 - o marketing.
 
-É o único lugar com as chaves da OpenAI, da Claude (Anthropic) e do OpenRouter. Você troca
+Esse será o lugar central com as chaves da OpenAI, da Claude (Anthropic) e do OpenRouter. Você troca
 fornecedor, modelo e teto na tela, sem mexer no código.
 
 ## Onde mexer
 
 Admin → **Configuração** → **Fornecedores de IA**. Toda a equipe vê a página; só a administração
-salva. O que você salvar vale em até 30 segundos.
+salva. O que você salvar vale em até 30 segundos. A sessão e o papel são conferidos no Auth a cada operação. Se outra pessoa salvar antes, seu rascunho é preservado e você escolhe quando descartar e atualizar.
 
 ## Como cada uso escolhe quem responde
 
@@ -55,12 +55,16 @@ entra nos usos em que você colocar um modelo dela.
   créditos das famílias saem dessa tabela, em dólares por milhão de tokens. Quando o fornecedor
   mudar o preço, corrija aqui. Um modelo direto sem preço não é usado no Zappy nem no montador,
   porque não daria para cobrar certo da família. ⚠️ A voz padrão (`gpt-transcribe`) ainda não tem
-  preço na tabela: cadastre o preço por minuto dela para a voz contar no teto.
+  preço na tabela: cadastre o preço por minuto antes de ativá-la sob teto finito; sem preço a chamada é recusada.
 
-## Para não pagar além do crédito que você ganha
+## Como configurar os controles de gasto
 
-1. No painel da OpenAI e no da Anthropic, **desligue a recarga automática**. Assim, quando o
-   crédito acabar, o fornecedor recusa a chamada, em vez de cobrar no cartão.
+O teto usa estimativas e custos conhecidos; não consulta o saldo externo e não garante a
+fatura final. O contador mostra apenas chamadas que passaram pelo serviço central.
+Gasto indisponível aparece como indisponível, sem reapresentar número antigo como atual.
+
+1. Confira a cobrança e o crédito da **conta de API** de cada fornecedor e configure seus
+   limites no próprio painel. Uma assinatura de chat não comprova crédito de API.
 2. Na tela, ponha o **teto do mês** um pouco abaixo do crédito, por exemplo US$ 190 para US$ 200.
    Também acerte o dia em que o crédito renova.
 3. Quando o teto chega ou o crédito acaba, a fila passa sozinha para o próximo fornecedor
@@ -86,3 +90,10 @@ entra nos usos em que você colocar um modelo dela.
 | `AI_MODEL_PRICES` | Preços extras em JSON (a tela é mais fácil) |
 
 O que for salvo na tela vence essas variáveis.
+
+
+Configuração ou reserva indisponível impede chamadas. Uma tentativa incerta sem valor
+estimável bloqueia novas reservas com teto finito até a resolução factual. Usar chave
+própria da família não contorna a conferência do serviço. Áudio sem duração pode ser
+entregue com custo ainda incerto; o sistema não transforma tamanho do arquivo em custo
+confirmado. Uma nova requisição é uma nova chamada; não há deduplicação por prompt.

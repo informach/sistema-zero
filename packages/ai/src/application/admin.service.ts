@@ -7,8 +7,9 @@ import {
   type AiUse,
   linkLabel,
 } from '@sistemazero/ai-contracts'
+import type { CurrentAiAdminAuthority } from '../domain/current-admin-authority'
 import { creditPeriod } from '../domain/period'
-import type { CallLedger, PauseStore } from '../domain/ports'
+import type { CallLedger, PauseStore, ProviderPeriod } from '../domain/ports'
 import { microToUsd } from '../domain/prices'
 import type { SettingsService } from './settings.service'
 
@@ -29,10 +30,14 @@ export class AdminService {
     return this.deps.now?.() ?? new Date()
   }
 
-  async settingsView(): Promise<AiSettingsView> {
-    const snap = await this.deps.settings.current()
+  async settingsView(authority: CurrentAiAdminAuthority): Promise<AiSettingsView> {
+    authority.assertFor('settings_read', {})
+    return this.view(authority)
+  }
+  private async view(authority: CurrentAiAdminAuthority): Promise<AiSettingsView> {
+    const snap = await this.deps.settings.current(authority)
     const usable = this.deps.settings.usableChains(snap.settings)
-    return {
+    const view: AiSettingsView = {
       settings: snap.settings,
       defaults: this.deps.settings.defaults(),
       prices: this.deps.settings.prices(snap.settings),
@@ -44,26 +49,37 @@ export class AdminService {
       keys: this.deps.settings.keys(),
       updatedAt: snap.updatedAt?.toISOString() ?? null,
       updatedBy: snap.updatedBy,
+      version: snap.version,
     }
+    authority.assertCurrent()
+    return view
   }
 
-  async saveSettings(input: unknown, updatedBy: string): Promise<AiSettingsView> {
-    await this.deps.settings.save(input, updatedBy)
-    return this.settingsView()
+  async saveSettings(
+    input: unknown,
+    updatedBy: string,
+    expectedVersion: number,
+    authority: CurrentAiAdminAuthority,
+  ): Promise<AiSettingsView> {
+    await this.deps.settings.save(input, updatedBy, expectedVersion, authority)
+    return this.view(authority)
   }
 
-  async spendView(): Promise<AiSpendView> {
-    const { settings } = await this.deps.settings.current()
+  async spendView(authority: CurrentAiAdminAuthority): Promise<AiSpendView> {
+    authority.assertFor('spend_read', {})
+    const { settings } = await this.deps.settings.current(authority)
     const keys = this.deps.settings.keys()
     const now = this.now()
-    const pauses = new Map((await this.deps.pauses.active(now)).map((p) => [p.provider, p]))
+    const pauses = new Map(
+      (await this.deps.pauses.active(now, authority)).map((p) => [p.provider, p]),
+    )
     const providers: AiProviderSpend[] = []
-    let earliest = now
+    const periods: ProviderPeriod[] = []
     for (const provider of AI_PROVIDERS) {
       const conf = settings.providers[provider]
       const period = creditPeriod(now, conf.creditResetDay)
-      if (period.start < earliest) earliest = period.start
-      const totals = await this.deps.ledger.totals(provider, period.start, period.end)
+      periods.push({ provider, ...period })
+      const totals = await this.deps.ledger.totals(provider, period.start, period.end, authority)
       const pause = pauses.get(provider)
       providers.push({
         provider,
@@ -80,8 +96,9 @@ export class AdminService {
         calls: totals.calls,
       })
     }
-    const rows = await this.deps.ledger.byUse(earliest)
-    return {
+    const rows = await this.deps.ledger.byUse(periods, authority)
+    authority.assertCurrent()
+    const view: AiSpendView = {
       providers,
       byUse: rows
         .filter((r) => USES.has(r.use) && (AI_PROVIDERS as readonly string[]).includes(r.provider))
@@ -95,5 +112,7 @@ export class AdminService {
         }))
         .sort((a, b) => b.spentUsd - a.spentUsd),
     }
+    authority.assertCurrent()
+    return view
   }
 }

@@ -3100,6 +3100,15 @@ A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
 executado e nenhuma variável foi alterada.
 
 
+### FAM105 — achado da conferência operacional automática
+
+Cron observado pelo tail oficial às13:30UTC: staging200, filas vazias, flag
+de falha da compactação antiga. Corrigido registro faltante da rota no Gateway
+com HMAC member-shell, sem mudar worker, política, SQL ou produção. Teste de
+chamada literal reproduziu404 e passou após a inclusão, junto com as cinco
+rotas privadas. O globalcb142bc45 está saudável e continua; não cancelá-lo.
+A correção estreita seguinte deve cumprir seus próprios gates e implantação.
+
 ## 05/12 — frente Serviço de IA único (`packages/ai` + `packages/ai-contracts`)
 
 Pedido da dona: tirar os seis clientes de OpenRouter escritos à mão (Zappy e montador do
@@ -3117,3 +3126,18 @@ Entrega em duas etapas (decisão da dona, 05/12): **etapa 1** (este envio) = ser
 tentativa, migration aditiva) e a página do Admin. Os consumidores seguem no OpenRouter: nada muda
 para ninguém. **Etapa 2** (Zappy, montador, descrição, Pensa, voz, helpdesk e marketing pelo
 serviço) só depois que a frente de implantação criar o serviço `ai` no Railway da staging.
+
+
+### Coordenação — 05/12 — novos lotes continuam durante o review
+
+Orientação da dona: incorporar os próximos lotes sem pausar a outra sessão.
+Revisão AI etapa1 b5ef761d3: correções FAM106–109 compostas na worktree de review,
+com AI0001/0002 oficiais, CAS, orçamento fail-closed e identidade nominal pelo Auth
+existente. Não integrar etapa2 por inferência. A frente publicou depois788e4e30c
+com o serviço ai na staging; coordenação verificou sua existência e configurou
+apenas AI_HMAC_SECRET pareado AI/Gateway e GATEWAY_URL no AI, sem redeploy, sem
+mudar chaves dos fornecedores. Declarar os nomes após incorporar esse lote.
+Aplicação cb142bc45 passou o job obrigatório ci; deploy-staging está em curso.
+Novos lotes de bibliotecas atée52a276a2 entram na próxima integração/revisão.
+Não há aceite comercial nem confirmação do corte privado enquanto a implantação
+e o roteiro operacional não forem conferidos. Nenhuma mudança em produção.

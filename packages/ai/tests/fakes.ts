@@ -1,7 +1,13 @@
 import type { AiProvider, AiSettings } from '@sistemazero/ai-contracts'
+import type { UserRole } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { AiEngine } from '../src/application/engine'
 import { SettingsService } from '../src/application/settings.service'
+import {
+  type AiAdminAuthoritySource,
+  type AiAdminOperation,
+  CurrentAiAdminAuthority,
+} from '../src/domain/current-admin-authority'
 import type {
   CallLedger,
   GenerationLookup,
@@ -18,6 +24,46 @@ import type {
   SettleInput,
 } from '../src/domain/ports'
 import type { SettingsEnv } from '../src/domain/settings'
+import { AiSettingsConflictError } from '../src/domain/settings-conflict'
+
+export const QA_ADMIN_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+export const QA_STAFF_ID = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+export const QA_SID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+/** Explicit Auth protocol fixture; no JWT claims are consulted for the current role. */
+export function fakeAdminSource(
+  roleFor: (id: string) => UserRole = () => 'admin',
+  clock: () => number = Date.now,
+): AiAdminAuthoritySource {
+  return {
+    capture(actor, operation, command) {
+      return CurrentAiAdminAuthority.capture({
+        actor,
+        operation,
+        command,
+        clock,
+        read: async (request) => {
+          const at = clock()
+          return {
+            state: 'resolved',
+            request,
+            accountId: request.actor.userId,
+            role: roleFor(request.actor.userId),
+            userVersion: 1,
+            checkedAt: new Date(at).toISOString(),
+            validUntil: new Date(at + 2000).toISOString(),
+          }
+        },
+      })
+    },
+  }
+}
+export function qaAuthority(operation: AiAdminOperation, command: unknown, userId = QA_ADMIN_ID) {
+  return fakeAdminSource().capture(
+    { userId, sessionId: QA_SID, sessionExpiresAt: new Date(Date.now() + 60000).toISOString() },
+    operation,
+    command,
+  )
+}
 
 export const silentLogger: Logger = {
   debug: () => {},
@@ -101,17 +147,32 @@ export class MemoryPauses implements PauseStore {
     return this.pauses.filter((p) => p.until > now)
   }
   async pause(pause: ProviderPause) {
+    if (
+      this.pauses.some(
+        (current) => current.provider === pause.provider && current.until > pause.until,
+      )
+    )
+      return
     this.pauses = this.pauses.filter((p) => p.provider !== pause.provider).concat(pause)
   }
 }
 
 export class MemorySettingsStore implements SettingsStore {
   record: SettingsRecord | null = null
-  async read() {
+  async read(authority?: CurrentAiAdminAuthority) {
+    authority?.assertCurrent()
     return this.record
   }
-  async write(document: AiSettings, updatedBy: string) {
-    this.record = { document, updatedAt: new Date(), updatedBy }
+  async write(
+    document: AiSettings,
+    updatedBy: string,
+    expectedVersion: number,
+    authority: CurrentAiAdminAuthority,
+  ) {
+    authority.assertFor('settings_write', { settings: document, expectedVersion }, updatedBy)
+    if ((this.record?.version ?? 0) !== expectedVersion)
+      throw new AiSettingsConflictError('QA version conflict')
+    this.record = { document, updatedAt: new Date(), updatedBy, version: expectedVersion + 1 }
     return this.record
   }
 }

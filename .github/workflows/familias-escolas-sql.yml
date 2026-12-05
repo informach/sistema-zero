@@ -14,6 +14,8 @@ name: Famílias e Escolas — SQL
     branches:
     - staging
     paths:
+    - packages/ai/**
+    - packages/ai-contracts/**
     - packages/auth/**
     - packages/institutions/**
     - packages/hub/**
@@ -173,6 +175,14 @@ jobs:
             HELPDESK_TEST_REQUIRED: '1'
             TEAM_AUTHORITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
             TEAM_AUTHORITY_TEST_REQUIRED: '1'
+        - service: AI
+          package: packages/ai
+          port: '55432'
+          databases: ''
+          command: test -n "$AI_TEST_DATABASE_URL" && test -n "$FAMILY_IDENTITY_TEST_DATABASE_URL" && bun --no-env-file test tests/repositories.postgres.test.ts tests/integration/current-admin-auth-postgres.test.ts
+          database_env:
+            AI_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+            FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
         - service: Catalog
           package: packages/catalog
           port: '55432'

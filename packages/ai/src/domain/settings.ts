@@ -60,7 +60,11 @@ export function defaultSettings(env: SettingsEnv): AiSettings {
  * Junta o que foi salvo no Admin com o padrão: o salvo vence; uso ou fornecedor que não existia
  * quando salvaram (versão nova do serviço) cai no padrão.
  */
-export function mergeSettings(defaults: AiSettings, saved: Partial<AiSettings> | null): AiSettings {
+export type SavedSettings = Partial<Omit<AiSettings, 'providers' | 'uses'>> & {
+  providers?: Partial<AiSettings['providers']>
+  uses?: Partial<AiSettings['uses']>
+}
+export function mergeSettings(defaults: AiSettings, saved: SavedSettings | null): AiSettings {
   if (!saved) return defaults
   return {
     providers: Object.fromEntries(

@@ -1,0 +1,2 @@
+ALTER TABLE "ai"."settings" ADD COLUMN "version" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "ai"."settings" ADD CONSTRAINT "settings_version_ck" CHECK ("ai"."settings"."version" > 0);

@@ -5,6 +5,7 @@ import {
   knownModels,
   limitFraction,
   missingPriceWarning,
+  modelsToText,
   moveProvider,
   parseLimit,
   textToModels,
@@ -44,7 +45,10 @@ describe('Fornecedores de IA: regras da tela', () => {
   test('campo de modelos: vazio = padrão, traço = não usar, até dois nomes', () => {
     expect(textToModels('')).toBeNull()
     expect(textToModels(' - ')).toEqual([])
-    expect(textToModels('gpt-4.1, gpt-4o-mini, outro')).toEqual(['gpt-4.1', 'gpt-4o-mini'])
+    expect(textToModels('gpt-4.1, gpt-4o-mini, outro')).toEqual(['gpt-4.1', 'gpt-4o-mini', 'outro'])
+    expect(textToModels('gpt-4.1,')).toEqual(['gpt-4.1', ''])
+    expect(modelsToText([])).toBe('-')
+    expect(modelsToText(textToModels('gpt-4.1,')!)).toBe('gpt-4.1, ')
   })
 
   test('teto: vazio = sem teto, vírgula aceita, inválido recusado', () => {

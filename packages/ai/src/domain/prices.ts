@@ -65,7 +65,11 @@ export function costMicroUsd(
   inputTokens: number,
   outputTokens: number,
 ): number {
-  return Math.ceil(inputTokens * price.input + outputTokens * price.output)
+  assertMicroUsd(inputTokens)
+  assertMicroUsd(outputTokens)
+  const cost = Math.ceil(inputTokens * price.input + outputTokens * price.output)
+  assertMicroUsd(cost)
+  return cost
 }
 
 export function microToUsd(micro: number): number {
@@ -73,5 +77,12 @@ export function microToUsd(micro: number): number {
 }
 
 export function usdToMicro(usd: number): number {
-  return Math.ceil(usd * 1_000_000)
+  if (!Number.isFinite(usd) || usd < 0) throw new Error('Custo de IA inválido')
+  const micro = Math.ceil(usd * 1_000_000)
+  assertMicroUsd(micro)
+  return micro
+}
+
+export function assertMicroUsd(value: number): void {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error('Valor monetário de IA inválido')
 }

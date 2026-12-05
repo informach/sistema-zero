@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Serviço de IA (05/12/2026): a página "Fornecedores de IA" do Admin no navegador, com o BFF
@@ -17,12 +17,14 @@ const studio = createRequire(new URL('../../studio/package.json', import.meta.ur
 const { chromium } = studio('playwright-core')
 const postcss = createRequire(admin.resolve('@tailwindcss/postcss'))('postcss')
 const from = resolve(here, '../src/app/globals.css')
+console.log('ai providers: compile real stylesheet')
 const css = (
   await postcss([admin('@tailwindcss/postcss')({ base: resolve(here, '..') })]).process(
     readFileSync(from, 'utf8'),
     { from },
   )
 ).css
+console.log('ai providers: stylesheet compiled')
 const temp = mkdtempSync(join(tmpdir(), 'sz-ai-providers-browser-'))
 const artifacts = resolve(process.env.SZ_ARTIFACTS ?? join(root, '.cache/servico-ia/admin'))
 mkdirSync(artifacts, { recursive: true })
@@ -93,7 +95,12 @@ const chainsFor = (s) =>
       ]
     }),
   )
+let version = 1
+let delayNextSave = false
+let acknowledgeSave = null
+let failSpend = false
 const view = () => ({
+  version,
   settings,
   defaults: settings,
   prices: { ...prices, ...settings.prices },
@@ -215,10 +222,25 @@ try {
       for await (const chunk of req) raw += chunk
       const body = JSON.parse(raw)
       puts.push(body)
+      if (body.expectedVersion !== version)
+        return send(
+          { error: { code: 'AI_SETTINGS_CONFLICT', message: 'A configuração foi alterada.' } },
+          409,
+        )
       settings = body.settings
+      version++
+      if (delayNextSave) {
+        delayNextSave = false
+        await new Promise((resolve) => {
+          acknowledgeSave = resolve
+        })
+      }
       return send(view())
     }
-    if (url.pathname === '/api/ai/spend') return send(spend)
+    if (url.pathname === '/api/ai/spend')
+      return failSpend
+        ? send({ error: { code: 'SERVICE_UNAVAILABLE', message: 'Gasto indisponível' } }, 503)
+        : send(spend)
     if (url.pathname === '/fixture.js') {
       res.writeHead(200, { 'content-type': 'text/javascript' })
       return res.end(js)
@@ -254,6 +276,11 @@ try {
     await page.close()
   }
 
+  const stale = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
+  stale.on('pageerror', (error) => errors.push(error.message))
+  await stale.goto(base)
+  await stale.getByText('Sem crédito: fora da fila').waitFor()
+
   // Interação: Claude primeiro na ordem padrão, Pensa personalizado, teto novo na OpenAI.
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
   page.on('pageerror', (error) => errors.push(error.message))
@@ -271,10 +298,41 @@ try {
     .getByRole('combobox', { name: 'Claude (Anthropic)', exact: true })
     .fill('claude-haiku-4-5')
   await pensa.getByRole('combobox', { name: 'OpenAI', exact: true }).fill('gpt-x-sem-preco')
-  await page.getByText('Sem preço conhecido: o gasto deste modelo não entra no teto').waitFor()
+  await page
+    .getByText('Sem preço conhecido: cadastre o preço para contabilizar o uso e aplicar o teto')
+    .waitFor()
+  const models = pensa.getByRole('combobox', { name: 'OpenAI', exact: true })
+  await models.fill('gpt-4.1,')
+  assert.equal(
+    await models.inputValue(),
+    'gpt-4.1,',
+    'digitar a vírgula não apaga o segundo modelo',
+  )
+  await models.fill('gpt-4.1, gpt-4.1-mini')
+  assert.equal(await models.inputValue(), 'gpt-4.1, gpt-4.1-mini')
+  await models.fill('-')
+  assert.equal(await models.inputValue(), '-', 'nenhum modelo é diferente de seguir o padrão')
+  await models.fill('gpt-x-sem-preco')
+  await page.getByLabel('Teto do mês (US$)').first().fill('-1')
+  assert.equal(await salvar.isDisabled(), true, 'teto inválido bloqueia salvar o rascunho')
   await page.getByLabel('Teto do mês (US$)').first().fill('150')
   await page.screenshot({ path: join(artifacts, 'fornecedores-editando.png'), fullPage: true })
+  await page.getByRole('switch').first().click()
+  delayNextSave = true
   await salvar.click()
+  await page.waitForFunction(() => document.querySelector('button') !== null)
+  const acknowledgementDeadline = Date.now() + 5000
+  while (!acknowledgeSave && Date.now() < acknowledgementDeadline)
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  assert.ok(acknowledgeSave, 'the save must reach its controlled ACK gate')
+  assert.equal(
+    await page.getByLabel('Teto do mês (US$)').first().isDisabled(),
+    true,
+    'campo fica bloqueado até confirmar gravação',
+  )
+  acknowledgeSave()
+  acknowledgeSave = null
+
   await page.getByText('Configuração salva').waitFor()
   assert.equal(puts.length, 1)
   const saved = puts[0].settings
@@ -283,6 +341,45 @@ try {
   assert.deepEqual(saved.uses.pensa.models.openai, ['gpt-x-sem-preco'])
   assert.equal(saved.providers.openai.monthlyLimitUsd, 150)
   await page.screenshot({ path: join(artifacts, 'fornecedores-salvo.png'), fullPage: true })
+  assert.equal(puts[0].expectedVersion, 1)
+  assert.equal(settings.providers.openai.enabled, false)
+  await stale.getByLabel('Teto do mês (US$)').first().fill('275')
+  await stale.getByRole('button', { name: 'Salvar', exact: true }).click()
+  await stale
+    .getByRole('alert')
+    .filter({ hasText: 'Outra pessoa alterou a configuração.' })
+    .waitFor()
+  assert.equal(
+    await stale.getByLabel('Teto do mês (US$)').first().inputValue(),
+    '275',
+    'conflito preserva o rascunho',
+  )
+  assert.equal(settings.providers.openai.enabled, false, 'rascunho antigo não reativa fornecedor')
+  assert.equal(puts[1].expectedVersion, 1)
+  await stale.getByRole('button', { name: 'Descartar e atualizar', exact: true }).click()
+  await stale.waitForFunction(
+    () => document.querySelector('[role="switch"]')?.getAttribute('aria-checked') === 'false',
+  )
+  assert.equal(await stale.getByRole('switch').first().isChecked(), false)
+  await stale.close()
+  failSpend = true
+  await page.getByRole('button', { name: 'Atualizar', exact: true }).click()
+  await page
+    .getByRole('alert')
+    .filter({ hasText: 'Não foi possível conferir o gasto atual.' })
+    .waitFor()
+  assert.equal(await page.getByText('Gasto neste mês:').count(), 3)
+  failSpend = false
+  await page.getByLabel('Teto do mês (US$)').first().fill('151')
+  await salvar.click()
+  await page.getByRole('button', { name: 'Atualizar', exact: true }).waitFor()
+  await page.waitForFunction(
+    () =>
+      ![...document.querySelectorAll('[role="alert"]')].some((el) =>
+        el.textContent.includes('Não foi possível conferir o gasto atual.'),
+      ),
+  )
+  assert.equal(settings.providers.openai.monthlyLimitUsd, 151)
   await page.close()
 
   // A equipe vê, mas não salva.
@@ -296,6 +393,10 @@ try {
   console.log(`ok: fotos em ${artifacts}`)
 } finally {
   await browser?.close()
+  acknowledgeSave?.()
+  server?.closeAllConnections()
   server?.close()
+  assert.equal(dirname(temp), resolve(tmpdir()))
+  assert.equal(basename(temp).startsWith('sz-ai-providers-browser-'), true)
   rmSync(temp, { recursive: true, force: true })
 }

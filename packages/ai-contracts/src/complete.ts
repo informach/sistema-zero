@@ -4,14 +4,14 @@ import { aiLinkSchema, aiProviderSchema, aiUseSchema } from './uses'
 /** Teto do corpo de um pedido de texto (prompt + histórico). */
 export const AI_COMPLETE_MAX_BYTES = 512 * 1024
 
-export const aiMessageSchema = z.object({
+export const aiMessageSchema = z.strictObject({
   role: z.enum(['system', 'user', 'assistant']),
   content: z.string().max(AI_COMPLETE_MAX_BYTES),
 })
 export type AiMessage = z.infer<typeof aiMessageSchema>
 
 /** Preço máximo aceito no pedido, em USD por MILHÃO de tokens (mesma unidade do OpenRouter). */
-export const aiPriceCapsSchema = z.object({
+export const aiPriceCapsSchema = z.strictObject({
   prompt: z.number().nonnegative().max(1000),
   completion: z.number().nonnegative().max(1000),
   /** Preço por requisição aceito (o Estúdio manda 0: nenhum modelo cobrado por chamada). */
@@ -20,8 +20,8 @@ export const aiPriceCapsSchema = z.object({
 export type AiPriceCaps = z.infer<typeof aiPriceCapsSchema>
 
 export const aiOutputSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('text') }),
-  z.object({
+  z.strictObject({ type: z.literal('text') }),
+  z.strictObject({
     type: z.literal('json'),
     name: z
       .string()
@@ -37,13 +37,13 @@ export type AiOutput = z.infer<typeof aiOutputSchema>
  * Chave própria do responsável (Estúdio, conta do OpenRouter ligada pelos pais). A chamada vai só
  * ao OpenRouter com essa chave, fora da fila e do teto da plataforma: quem paga é a família.
  */
-export const aiCredentialSchema = z.object({
+export const aiCredentialSchema = z.strictObject({
   provider: z.literal('openrouter'),
   apiKey: z.string().min(20).max(512).regex(/^\S+$/),
 })
 export type AiCredential = z.infer<typeof aiCredentialSchema>
 
-export const aiCompleteRequestSchema = z.object({
+export const aiCompleteRequestSchema = z.strictObject({
   use: aiUseSchema,
   messages: z.array(aiMessageSchema).min(1).max(200),
   output: aiOutputSchema.default({ type: 'text' }),

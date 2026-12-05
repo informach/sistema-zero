@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { AiSdkProviderGateway } from '../src/infrastructure/providers/ai-sdk-gateway'
+import {
+  AiSdkProviderGateway,
+  strictCompatible,
+} from '../src/infrastructure/providers/ai-sdk-gateway'
 
 type Seen = { url: string; init: RequestInit; body: unknown }
 
@@ -470,4 +473,125 @@ describe('OpenAI transcrição direta', () => {
     expect(form.get('language')).toBe('pt')
     expect(form.get('prompt')).toBe('Aula do Zappy')
   })
+})
+
+describe('provider review: audio rejection, uncertainty and factual cost', () => {
+  const audio = (signal = new AbortController().signal) => ({
+    provider: 'openrouter' as const,
+    model: 'openai/gpt-transcribe',
+    apiKey: 'synthetic-not-a-key',
+    audio: new Uint8Array([1, 2, 3]),
+    format: 'webm',
+    language: 'pt',
+    signal,
+  })
+  for (const status of [400, 413, 422]) {
+    test(`audio HTTP${status} refuses invalid input without authorizing fallback`, async () => {
+      const { impl, seen } = fakeFetch(() => json({ error: { message: 'invalid input' } }, status))
+      const result = await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe(audio())
+      expect(result).toEqual({
+        kind: 'error',
+        reason: 'invalid_request',
+        certainty: 'rejected',
+        status,
+      })
+      expect(seen).toHaveLength(1)
+    })
+  }
+  test('an audio connection lost after dispatch retains uncertain cost', async () => {
+    const { impl } = fakeFetch(() => {
+      throw Object.assign(new TypeError('fetch failed'), {
+        cause: Object.assign(new Error('reset'), { code: 'ECONNRESET' }),
+      })
+    })
+    expect(await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe(audio())).toEqual({
+      kind: 'error',
+      reason: 'unavailable',
+      certainty: 'uncertain',
+    })
+  })
+  test('known pre-connect audio failure is rejected, while pre-aborted calls never dispatch', async () => {
+    const { impl } = fakeFetch(() => {
+      throw Object.assign(new Error('refused'), { code: 'ECONNREFUSED' })
+    })
+    expect(await new AiSdkProviderGateway({ fetchImpl: impl }).transcribe(audio())).toMatchObject({
+      certainty: 'rejected',
+    })
+    const { impl: abortedFetch, seen } = fakeFetch(() => json({ text: 'must not run' }))
+    const controller = new AbortController()
+    controller.abort()
+    expect(
+      await new AiSdkProviderGateway({ fetchImpl: abortedFetch }).transcribe(
+        audio(controller.signal),
+      ),
+    ).toMatchObject({ certainty: 'rejected' })
+    expect(seen).toHaveLength(0)
+  })
+  test('a reported generation cost above1000USD remains factual rather than becoming null', async () => {
+    const { impl } = fakeFetch(() =>
+      json(
+        chatCompletion({
+          id: 'gen-owned-cost',
+          usage: {
+            prompt_tokens: 120,
+            completion_tokens: 30,
+            total_tokens: 150,
+            cost: 1000.000001,
+          },
+        }),
+      ),
+    )
+    expect(
+      await new AiSdkProviderGateway({ fetchImpl: impl }).generate({
+        ...baseCall,
+        provider: 'openrouter',
+        model: 'openai/gpt-4.1',
+        apiKey: 'synthetic',
+        output: { type: 'text' },
+        signal: new AbortController().signal,
+      }),
+    ).toMatchObject({ kind: 'ok', reportedCostUsd: 1000.000001 })
+    const { impl: lookup } = fakeFetch(() =>
+      json({
+        data: {
+          id: 'gen-owned-cost',
+          total_cost: 1000.000001,
+          native_tokens_prompt: 120,
+          native_tokens_completion: 30,
+        },
+      }),
+    )
+    expect(
+      await new AiSdkProviderGateway({ fetchImpl: lookup }).lookupGeneration(
+        'gen-owned-cost',
+        'synthetic',
+      ),
+    ).toMatchObject({ found: true, costUsd: 1000.000001 })
+  })
+})
+
+test('deep uninspected JSON schema never claims strict compatibility', async () => {
+  let schema: Record<string, unknown> = {
+    type: 'object',
+    properties: { optional: { type: 'string' } },
+    required: [],
+    additionalProperties: false,
+  }
+  for (let i = 0; i < 40; i++) schema = { type: 'array', items: schema }
+  expect(strictCompatible(schema)).toBe(false)
+  const { impl, seen } = fakeFetch(() => json(chatCompletion()))
+  expect(
+    await new AiSdkProviderGateway({ fetchImpl: impl }).generate({
+      ...baseCall,
+      provider: 'openai',
+      model: 'gpt-4.1',
+      apiKey: 'synthetic',
+      output: { type: 'json', name: 'deep', schema },
+      signal: new AbortController().signal,
+    }),
+  ).toMatchObject({ kind: 'ok' })
+  expect(
+    (seen[0]?.body as { response_format: { json_schema: { strict: boolean } } }).response_format
+      .json_schema.strict,
+  ).toBe(false)
 })

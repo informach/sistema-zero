@@ -28,8 +28,19 @@ ao `ai` pelo gateway, com o HMAC que já têm.
 - **Como pedir:** avise a frente do serviço de IA quando o `ai` responder pelo gateway
   (`/ai/internal/status`). O código da etapa 2 está pronto na branch `feat/ia-servico-20261205`.
 
-Não houve mudança no `.railway/` de propósito: o CI criaria o serviço sem chaves nem banco e
-poderia travar a publicação da staging.
+### Estado atualizado pela coordenação (05/12)
+
+O lote788e4e30c criou o serviço **ai** somente em staging
+(`f8d45a72-17da-4c04-aef5-ffa2baf2e770`) e declarou `.railway/staging-services/ai.json`.
+A coordenação acrescentou `GATEWAY_URL` no AI e `AI_HMAC_SECRET` pareado AI/Gateway,
+sem disparar deploy e sem alterar chaves de fornecedores. A implantação continua
+condicionada ao CI completo. Não recriar serviço ou sobrescrever segredo existente.
+
+A correção coordenada acrescenta as migrations oficiais AI0001–0002 após0000:
+bounds monetários seguros e versão da configuração. Members0258 permanece intacta.
+A existência do serviço não autoriza antecipar a etapa2: o corte dos consumidores
+exige entrega própria e revisão. Os contadores centrais ainda não incluem os clientes
+antigos. Nenhuma chamada real de fornecedor foi usada na qualificação desta rodada.
 
 ## 1. Criar o serviço `ai` na staging
 
@@ -66,8 +77,11 @@ ambiente):
 |---|---|
 | `DATABASE_URL` | referência ao Postgres (como os outros serviços) |
 | `INTERNAL_API_TOKEN` | segredo novo (≥ 16 caracteres) |
+| `GATEWAY_URL` | `http://api-gateway.railway.internal:3000` (fonte Auth existente) |
+| `AI_HMAC_SECRET` | mesmo segredo forte no AI e Gateway; consumidor exclusivo `ai` |
+| `REQUIRE_STAFF` | padrão `true`; obrigatório em execução production do serviço |
 | `HOST` / `PORT` / `NODE_ENV` | `::` / `3017` / `production` |
-| `OPENAI_API_KEY` | chave da conta da OpenAI (crédito mensal da dona) |
+| `OPENAI_API_KEY` | chave da conta de API; vazio/`pendente` significa ausente |
 | `ANTHROPIC_API_KEY` | chave da Anthropic (opcional; sem ela a Claude fica fora) |
 | `OPENROUTER_API_KEY` | a mesma de hoje dos apps (reserva) |
 | `OPENROUTER_REFERER` | opcional, como hoje |
@@ -95,7 +109,12 @@ No `api-gateway` da staging:
 - `AI_URL=http://ai.railway.internal:3017` (rede privada);
 - `AI_INTERNAL_TOKEN` com o MESMO valor do `INTERNAL_API_TOKEN` do `ai`.
 
-Declarar os dois em `.railway/variables.ts` (lista de staging do `api-gateway`).
+Declarar os nomes em `.railway/variables.ts`, incluindo `AI_HMAC_SECRET` no Gateway
+e `GATEWAY_URL`/`AI_HMAC_SECRET` no AI. Essa identidade serviço→Auth só pode consultar
+`/auth/internal/own-regular-session`; não recebe acesso genérico às rotas Auth.
+Leitura exige papel atual de equipe; escrita, admin/superadmin. Revogação/rebaixamento
+vale sem relogin. Prazo original de até2s, reduzido pelo JWT/Auth, não renova após RPC/SQL.
+Salvar exige `{settings, expectedVersion}`;409 preserva rascunho e requer recarga explícita.
 
 Confirmar que os consumidores HMAC já existem na staging: `HELPDESK_HMAC_SECRET`,
 `MARKETING_HMAC_SECRET` e `MEMBER_SHELL_HMAC_SECRET` (no gateway e nos serviços). As rotas `/ai/*`
@@ -120,7 +139,7 @@ aceitam só esses três.
 - **Preço da voz:**
   - O modelo padrão `gpt-transcribe` não tem preço na tabela embutida.
   - Enquanto a dona não cadastrar o preço por minuto em Admin → Fornecedores de IA → Preços, a
-    voz direta na OpenAI não entra no teto do mês.
+    voz direta sem preço é recusada quando há teto finito; cadastrar preço/minuto antes da ativação.
   - O `gpt-4o-mini-transcribe` e o `gpt-4o-transcribe` já têm preço.
 - **Limites na borda:**
   - `/ai/internal/complete`: 6000 por minuto por consumidor. O member-shell é um consumidor só
@@ -167,3 +186,23 @@ espelho no `ci.yml` (seleção do deploy da staging, caso `packages/ai-contracts
 - O agente de terminal (`agent-runtime`/TUI) segue com o OpenRouter próprio (decisão da dona).
 - O login dos pais no OpenRouter (OAuth, `members/.../openrouter-oauth.ts`) segue igual. A
   chamada com a chave do responsável passa pelo `ai`, fora do teto da plataforma.
+
+
+## Limites qualificados da revisão
+
+O teto é controle de admissão por estimativa/custo conhecido, não leitura do saldo
+nem garantia da fatura do fornecedor. Conferir crédito e cobrança da conta de API;
+assinatura de aplicativo de chat não prova crédito de API. Configuração, reserva ou
+fonte de pausa indisponível bloqueia despacho, inclusive com chave familiar. Custo
+incerto sem estimativa impede gasto adicional sob teto finito até resolução factual.
+Sem duração de áudio não se inventa custo confirmado a partir dos bytes.
+
+Reservas e settlement serializam por fornecedor. Resultado terminal não aceita
+replay divergente; ACK factual tardio de reserva expirada conserva a correlação.
+HTTP novo continua sendo chamada nova, sem deduplicação por prompt. A borda não
+repete automaticamente a chamada de IA. Não há conciliação externa automática nova.
+
+Provas locais: motor/provider/HTTP com fornecedores simulados; ledger PostgreSQL real
+com GUID próprio; Auth/login/sessão/Gateway HMAC reais com downstream AI declarado.
+Nenhuma delas é chamada de fornecedor ou aprovação comercial. Linux/browser, tipos,
+SQL e CI global da composição final devem passar antes do aceite de implantação.

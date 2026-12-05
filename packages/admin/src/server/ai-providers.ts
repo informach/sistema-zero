@@ -9,8 +9,11 @@ export function getAiSettings(): Promise<GatewayResponse<AiSettingsView>> {
   return gatewayFetch('/ai/admin/settings')
 }
 
-export function saveAiSettings(settings: AiSettings): Promise<GatewayResponse<AiSettingsView>> {
-  return gatewayFetch('/ai/admin/settings', { method: 'PUT', body: { settings } })
+export function saveAiSettings(
+  settings: AiSettings,
+  expectedVersion: number,
+): Promise<GatewayResponse<AiSettingsView>> {
+  return gatewayFetch('/ai/admin/settings', { method: 'PUT', body: { settings, expectedVersion } })
 }
 
 export function getAiSpend(): Promise<GatewayResponse<AiSpendView>> {

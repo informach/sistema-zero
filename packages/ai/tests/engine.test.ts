@@ -4,6 +4,7 @@ import {
   aiCompleteRequestSchema,
   aiTranscribeRequestSchema,
 } from '@sistemazero/ai-contracts'
+import type { SettingsService } from '../src/application/settings.service'
 import {
   baseEnv,
   FakeGateway,
@@ -12,7 +13,17 @@ import {
   MemorySettingsStore,
   makeEngine,
   ok,
+  QA_ADMIN_ID,
+  qaAuthority,
 } from './fakes'
+
+const saveSettings = async (settings: SettingsService, document: AiSettings, version: number) =>
+  settings.save(
+    document,
+    QA_ADMIN_ID,
+    version,
+    await qaAuthority('settings_write', { settings: document, expectedVersion: version }),
+  )
 
 const request = (over: Record<string, unknown> = {}) =>
   aiCompleteRequestSchema.parse({
@@ -278,12 +289,12 @@ describe('configuração do Admin', () => {
       order: null,
       models: { openai: null, anthropic: ['claude-haiku-4-5'], openrouter: null },
     }
-    await settings.save(doc, 'admin-1')
+    await saveSettings(settings, doc, 0)
     const result = await engine.complete(request(), 'm')
     expect(result.ok && result.text).toBe('claude')
 
     doc.uses.marketing.order = ['openai']
-    await settings.save(doc, 'admin-1')
+    await saveSettings(settings, doc, 1)
     const custom = await engine.complete(request(), 'm')
     expect(custom.ok && custom.text).toBe('openai')
   })
@@ -293,7 +304,7 @@ describe('configuração do Admin', () => {
     const { engine, settings } = makeEngine({ gateway })
     const doc = structuredClone(settings.defaults())
     doc.providers.openai.enabled = false
-    await settings.save(doc, 'admin-1')
+    await saveSettings(settings, doc, 0)
     const result = await engine.complete(request(), 'm')
     expect(result.ok && result.provider).toBe('openrouter')
     if (!result.ok) return
@@ -304,7 +315,7 @@ describe('configuração do Admin', () => {
     const { settings } = makeEngine({ gateway: new FakeGateway() })
     const doc = structuredClone(settings.defaults())
     doc.defaultOrder = ['openai', 'openai']
-    await expect(settings.save(doc, 'admin-1')).rejects.toThrow('Configuração inválida')
+    await expect(saveSettings(settings, doc, 0)).rejects.toThrow('Configuração inválida')
   })
 
   test('status mostra a fila que vale em cada uso', async () => {
@@ -326,12 +337,12 @@ describe('correções da revisão', () => {
     const doc = structuredClone(first.settings.defaults())
     doc.providers.openai.enabled = false
     doc.providers.openai.monthlyLimitUsd = 50
-    await first.settings.save(doc, 'admin-1')
+    await saveSettings(first.settings, doc, 0)
     // Outra réplica (ou o mesmo serviço depois do deploy): só o banco.
     const restarted = makeEngine({ gateway, store })
     const snap = await restarted.settings.current()
     expect(snap.settings.providers.openai).toMatchObject({ enabled: false, monthlyLimitUsd: 50 })
-    expect(snap.updatedBy).toBe('admin-1')
+    expect(snap.updatedBy).toBe(QA_ADMIN_ID)
     const result = await restarted.engine.complete(request(), 'm')
     expect(result.ok && result.provider).toBe('openrouter')
   })
@@ -366,7 +377,7 @@ describe('correções da revisão', () => {
     const { engine, settings } = makeEngine({ gateway })
     const doc = structuredClone(settings.defaults())
     doc.uses.zappy = { order: null, models: { openai: null, anthropic: null, openrouter: [] } }
-    await settings.save(doc, 'admin-1')
+    await saveSettings(settings, doc, 0)
     const result = await engine.complete(
       request({
         use: 'zappy',

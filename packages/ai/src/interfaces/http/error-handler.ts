@@ -12,6 +12,8 @@ import type { Logger } from '@sistemazero/core/logging'
 const DOMAIN_STATUS: Record<string, number> = {
   VALIDATION_ERROR: 400,
   AI_SETTINGS_INVALID: 400,
+  AI_SETTINGS_CONFLICT: 409,
+  AI_ADMIN_AUTHORITY_UNAVAILABLE: 503,
 }
 
 /** Traduz qualquer erro num par status + corpo padronizado (nunca ecoa conteúdo do pedido). */

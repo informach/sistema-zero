@@ -4,6 +4,8 @@ on:
     branches: [staging]
     paths:
       - 'packages/admin/**'
+      - 'packages/ai/**'
+      - 'packages/ai-contracts/**'
       - 'packages/catalog/**'
       - 'packages/funnel/**'
       - 'packages/core/**'
@@ -48,6 +50,9 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
         run: node packages/admin/tests/adult-removal-browser.mjs
+      - name: Fornecedores de IA, revisão concorrente e formulário durante gravação
+        run: node packages/admin/tests/ai-providers-browser.mjs
+        timeout-minutes: 3
       - name: Instalar Chromium da prova Pinta e Estúdio
         working-directory: packages/community-kids
         run: node node_modules/@playwright/test/cli.js install chromium
@@ -104,6 +109,7 @@ jobs:
           name: catalogo-familias-${{ github.sha }}
           path: |
             .cache/fase1-familias
+            .cache/servico-ia/admin
             packages/community-kids/.cache/art-slots-results
             packages/community-kids/.cache/art-slots-*.png
           if-no-files-found: ignore

@@ -1,5 +1,12 @@
 import { z } from 'zod'
-import { AI_PROVIDERS, AI_USES, type AiProvider, type AiUse, aiProviderSchema } from './uses'
+import {
+  AI_PROVIDERS,
+  AI_USES,
+  type AiProvider,
+  type AiUse,
+  aiProviderSchema,
+  aiUseSchema,
+} from './uses'
 
 /** Teto mensal máximo aceito no Admin (proteção contra erro de digitação). */
 export const AI_MONTHLY_LIMIT_MAX_USD = 100_000
@@ -83,8 +90,17 @@ export const aiSettingsSchema = aiSettingsObjectSchema.superRefine((value, ctx) 
 })
 export type AiSettings = z.infer<typeof aiSettingsSchema>
 
+/** Optimistic CAS: an old form cannot overwrite a newer provider decision. */
+export const aiSettingsUpdateRequestSchema = z.strictObject({
+  settings: aiSettingsSchema,
+  expectedVersion: z.number().int().nonnegative(),
+})
+export type AiSettingsUpdateRequest = z.infer<typeof aiSettingsUpdateRequestSchema>
+
 /** Resposta de `GET /ai/admin/settings`. */
 export interface AiSettingsView {
+  /** 0: no persisted override; >=1: exact persisted revision. */
+  version: number
   settings: AiSettings
   /** O que vale sem nada salvo (variáveis do serviço) — o botão "Restaurar padrão". */
   defaults: AiSettings
@@ -98,6 +114,25 @@ export interface AiSettingsView {
   updatedAt: string | null
   updatedBy: string | null
 }
+
+export const aiSettingsViewSchema = z.strictObject({
+  version: z.number().int().nonnegative(),
+  settings: aiSettingsSchema,
+  defaults: aiSettingsSchema,
+  prices: z.record(aiPriceKeySchema, aiModelPriceSchema),
+  chains: z.record(aiUseSchema, z.array(z.string())),
+  envModels: z.record(
+    aiUseSchema,
+    z.object({
+      openai: z.array(modelName),
+      anthropic: z.array(modelName),
+      openrouter: z.array(modelName),
+    }),
+  ),
+  keys: z.object({ openai: z.boolean(), anthropic: z.boolean(), openrouter: z.boolean() }),
+  updatedAt: z.iso.datetime().nullable(),
+  updatedBy: z.string().nullable(),
+}) satisfies z.ZodType<AiSettingsView>
 
 export interface AiProviderSpend {
   provider: AiProvider
@@ -136,5 +171,5 @@ export interface AiStatusView {
 }
 
 export const aiStatusViewSchema = z.object({
-  uses: z.record(z.string(), z.object({ configured: z.boolean(), chain: z.array(z.string()) })),
+  uses: z.record(aiUseSchema, z.object({ configured: z.boolean(), chain: z.array(z.string()) })),
 })
