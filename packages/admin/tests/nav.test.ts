@@ -61,7 +61,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
         'Jogo',
       ],
       ['Vendas', 'Ofertas e preços', 'Origem das vendas', 'Custos de uso'],
-      ['Equipe e filas', 'Políticas', 'Auditoria', 'Transição'],
+      ['Equipe e filas', 'Fornecedores de IA', 'Políticas', 'Auditoria', 'Transição'],
     ])
   })
 

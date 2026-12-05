@@ -3098,3 +3098,22 @@ O inicializador passa a usar somente metadados reais Railway já conferidos,
 sem criar variável paralela. Negativas de contexto continuam antes doSQL2/18.
 A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
 executado e nenhuma variável foi alterada.
+
+
+## 05/12 — frente Serviço de IA único (`packages/ai` + `packages/ai-contracts`)
+
+Pedido da dona: tirar os seis clientes de OpenRouter escritos à mão (Zappy e montador do
+Estúdio, Pensa, descrição do Mural, voz, helpdesk e marketing) e usar os créditos mensais da
+OpenAI e da Anthropic, com o OpenRouter só de reserva. Serviço novo `ai` (Elysia, schema `ai`,
+migrations próprias): único lugar com as chaves, a fila por uso, a tabela de preços, o contador
+central e o teto mensal por fornecedor; ordem, modelo por uso e tetos editáveis na página IA do
+Admin. Consumidores falam com ele pelo gateway (HMAC: helpdesk, marketing, member-shell). Rotas
+`/ai/*` só existem com `AI_URL` no gateway. Worktree `D:/sz-ia-servico-20261205`, branch
+`feat/ia-servico-20261205`. Fica com a frente de implantação: criar o serviço no Railway da
+staging (repasse em `docs/implantacao/fase-1/repasse-servico-ia.md`) antes dos consumidores novos.
+
+Entrega em duas etapas (decisão da dona, 05/12): **etapa 1** (este envio) = serviço `ai`,
+`ai-contracts`, rotas `/ai/*` no gateway (só com `AI_URL`), Members (fornecedor e modelo por
+tentativa, migration aditiva) e a página do Admin. Os consumidores seguem no OpenRouter: nada muda
+para ninguém. **Etapa 2** (Zappy, montador, descrição, Pensa, voz, helpdesk e marketing pelo
+serviço) só depois que a frente de implantação criar o serviço `ai` no Railway da staging.

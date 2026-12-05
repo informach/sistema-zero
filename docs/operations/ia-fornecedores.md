@@ -1,0 +1,88 @@
+# Fornecedores de IA: como trocar, pôr teto e ver o gasto
+
+> **Ativação em duas etapas (05/12/2026).** O serviço e esta página já estão no código. A IA da
+> plataforma passa a usá-los na **etapa 2**, depois que a frente de implantação criar o serviço
+> no Railway (`docs/implantacao/fase-1/repasse-servico-ia.md`). Até lá, tudo segue no OpenRouter.
+
+Toda a IA da plataforma passa a usar um serviço só, o **serviço de IA**. Ele atende:
+
+- o Zappy e o montador do Estúdio;
+- a descrição do projeto no Mural;
+- o Pensa;
+- a voz (fala para texto);
+- o helpdesk;
+- o marketing.
+
+É o único lugar com as chaves da OpenAI, da Claude (Anthropic) e do OpenRouter. Você troca
+fornecedor, modelo e teto na tela, sem mexer no código.
+
+## Onde mexer
+
+Admin → **Configuração** → **Fornecedores de IA**. Toda a equipe vê a página; só a administração
+salva. O que você salvar vale em até 30 segundos.
+
+## Como cada uso escolhe quem responde
+
+Cada uso tem uma **fila**: tenta o 1º fornecedor. O próximo da fila entra quando o anterior:
+- falha;
+- está sem crédito;
+- está desligado;
+- já passou do teto do mês.
+
+Sem nada salvo na tela, a fila de cada uso é **o mesmo modelo de antes**: primeiro direto no dono
+do modelo e, de reserva, o mesmo modelo pelo OpenRouter. Exemplo: um uso configurado com
+`openai/gpt-4.1` tenta `gpt-4.1` na OpenAI e depois `openai/gpt-4.1` no OpenRouter. A Claude só
+entra nos usos em que você colocar um modelo dela.
+
+## O que dá para mudar na tela
+
+- **Fornecedores:**
+  - ligar ou desligar cada um;
+  - o **teto do mês** em dólares (vazio = sem teto);
+  - o **dia em que o crédito renova**.
+
+  O cartão mostra o gasto do mês. Quando o fornecedor fica sem crédito ou a chave é recusada, ele
+  sai da fila por 30 minutos, e o cartão avisa até quando.
+- **Ordem padrão:** a ordem dos três fornecedores, com as setas.
+- **Por uso:** "Seguir o padrão" ou "Personalizar". Ao personalizar, você escolhe a ordem daquele
+  uso e o modelo de cada fornecedor:
+  - campo vazio = o padrão;
+  - um traço (`-`) = não usar aquele fornecedor naquele uso;
+  - dois modelos separados por vírgula = o segundo é a reserva dentro do mesmo fornecedor.
+
+  A linha mostra a fila que está valendo.
+- **Preços:** a OpenAI e a Claude não informam quanto custou cada chamada. O gasto, o teto e os
+  créditos das famílias saem dessa tabela, em dólares por milhão de tokens. Quando o fornecedor
+  mudar o preço, corrija aqui. Um modelo direto sem preço não é usado no Zappy nem no montador,
+  porque não daria para cobrar certo da família. ⚠️ A voz padrão (`gpt-transcribe`) ainda não tem
+  preço na tabela: cadastre o preço por minuto dela para a voz contar no teto.
+
+## Para não pagar além do crédito que você ganha
+
+1. No painel da OpenAI e no da Anthropic, **desligue a recarga automática**. Assim, quando o
+   crédito acabar, o fornecedor recusa a chamada, em vez de cobrar no cartão.
+2. Na tela, ponha o **teto do mês** um pouco abaixo do crédito, por exemplo US$ 190 para US$ 200.
+   Também acerte o dia em que o crédito renova.
+3. Quando o teto chega ou o crédito acaba, a fila passa sozinha para o próximo fornecedor
+   (o OpenRouter, se ele estiver na fila).
+
+## O que fica fora da tela
+
+- **As chaves:** ficam só nas variáveis do serviço de IA no Railway (`OPENAI_API_KEY`,
+  `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`). A tela só mostra se cada uma existe.
+- **A conta própria dos pais no OpenRouter:** continua igual. Quando a família usa a chave dela,
+  a chamada vai só ao OpenRouter com essa chave, fora do teto da plataforma.
+
+## Variáveis do serviço de IA (valores iniciais)
+
+| Variável | Para quê |
+|---|---|
+| `AI_MODEL_DEFAULT` | Modelo padrão (formato do OpenRouter, ex.: `openai/gpt-4o-mini`) |
+| `AI_MODEL_ZAPPY`, `AI_MODEL_PENSA`, `AI_MODEL_STUDIO_BUILDER`, `AI_MODEL_STUDIO_DESCRIPTION`, `AI_MODEL_HELPDESK`, `AI_MODEL_MARKETING` | Modelo de cada uso (sem valor, segue o encadeamento de antes: Zappy → Pensa → padrão) |
+| `AI_MODEL_VOICE`, `AI_MODEL_VOICE_FALLBACK` | Transcrição (`openai/gpt-transcribe` e `openai/gpt-4o-mini-transcribe`) |
+| `AI_DEFAULT_ORDER` | Ordem padrão (`openai,anthropic,openrouter`) |
+| `AI_MONTHLY_LIMIT_USD_OPENAI` etc. | Teto inicial de cada fornecedor |
+| `AI_CREDIT_RESET_DAY_OPENAI` etc. | Dia de renovação inicial |
+| `AI_MODEL_PRICES` | Preços extras em JSON (a tela é mais fácil) |
+
+O que for salvo na tela vence essas variáveis.
