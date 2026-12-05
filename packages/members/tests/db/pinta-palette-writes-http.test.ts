@@ -11,7 +11,8 @@ import {
 import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
-import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
+import { optInKidsJourneyDatabase } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = optInKidsJourneyDatabase('PINTA_PALETTE_TEST_DATABASE_URL')
 const legacy = process.env.PINTA_PALETTE_PREDECESSOR_ROOT
@@ -22,13 +23,13 @@ const gateway = { 'x-internal-token': token, 'x-consumer-id': 'member-shell' }
 const fixture = () => ({ userId: randomUUID(), accountId: randomUUID(), audience: 'kids' as const })
 
 // Sem flag nem lista de perfis (23/11/2026): a composição real negocia a paleta com todo perfil.
-async function server(options: { predecessor?: string } = {}) {
+async function server(databaseUrl: string, options: { predecessor?: string } = {}) {
   const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
   const port = socket.port!
   await socket.stop(true)
   const env = {
     NODE_ENV: 'test',
-    DATABASE_URL: target,
+    DATABASE_URL: databaseUrl,
     HOST: '127.0.0.1',
     PORT: String(port),
     GATEWAY_HMAC_SECRET: 'local-verified-upstream-fixture',
@@ -81,15 +82,15 @@ function clients(service: Awaited<ReturnType<typeof server>>, actor: ReturnType<
 }
 
 describe.skipIf(!target)('palette writer across actual Members HTTP deployments', () => {
-  let db: Awaited<ReturnType<typeof openKidsJourneyTestDatabase>>
+  let db: Awaited<ReturnType<typeof openOwnedKidsJourneyTestDatabase>>
   beforeAll(async () => {
-    db = await openKidsJourneyTestDatabase(target!)
+    db = await openOwnedKidsJourneyTestDatabase(target!)
   }, 60_000)
   afterAll(() => db?.close())
 
   test('strict negotiation returns an adopted head and never reopens the legacy writer after a restart', async () => {
     const actor = fixture()
-    const active = await server()
+    const active = await server(db.url)
     const current = clients(active, actor)
     const absent = { protocol, adopted: false, generation: null, exists: false, revision: 0 }
     const command = {
@@ -206,7 +207,7 @@ describe.skipIf(!target)('palette writer across actual Members HTTP deployments'
     }
     // Outro processo do mesmo serviço (reinício, outra réplica): a adoção continua valendo. O
     // escritor antigo lê, mas não grava por cima; quem nunca adotou segue no caminho antigo.
-    const restarted = await server()
+    const restarted = await server(db.url)
     try {
       const rolled = clients(restarted, actor)
       expect(await (await rolled.internal('head', {})).json()).toMatchObject({
@@ -232,9 +233,9 @@ describe.skipIf(!target)('palette writer across actual Members HTTP deployments'
     'a running predecessor can read but rolls back all SQL writes after adoption',
     async () => {
       const actor = fixture()
-      const previous = await server({ predecessor: legacy })
+      const previous = await server(db.url, { predecessor: legacy })
       const old = clients(previous, actor)
-      const next = await server()
+      const next = await server(db.url)
       const current = clients(next, actor)
       const name = 'Paletas do Pinta'
       const when = new Date().toISOString()
